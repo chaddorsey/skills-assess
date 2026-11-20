@@ -19,13 +19,16 @@ Options (after `--`)
     --spike               mannequin only: also render Hazbot's eleven clips, read from
                           assets/hazbot/hazbot.glb (never written), replayed by bone name
     --rest-renders DIR    render only the four rest views into DIR, then stop
+    --pose CLIP:FRAC      with --rest-renders: pose the model with that clip's pose function first
     --without-telescope   omit the telescope tubes (for the "invisible at
                           rest" comparison; never used for a shipped file)
 
 SPEC (spec.json) -- see docs/completion/F1.md "Writing a character spec":
     id, scale, outline, palette{name: "#RRGGBB"}, parts[...], telescope{tube_r, tone},
     optional: bones[...] (add-ons), face{head{...}} (the surface the face lies on),
-    clips ("clips_<id>.py"), renders{...}
+    clips ("clips_<id>.py"), objects{name: {stow: {bone, factor}}} (a prop that rests stowed),
+    sign{clear_margin (au), tilt_deg}, renders{clear_sign, rest, wide, frames, frame_view}
+    -- docs/completion/F3.md has the recipe for a character with add-ons and own clips.
 """
 import bpy
 import json
@@ -69,11 +72,23 @@ SHARED_BONES, ADDONS = info["shared"], info["addons"]
 if REST_ONLY:
     cam = lib.setup_preview()
     Poser(rig).reset()
+    view_kw = dict((spec.get("renders") or {}).get("rest") or {})
+    if opt("--pose", True):                            # look at one pose without a full build
+        cname, frac = opt("--pose", True).split(":")
+        table = {n: fn for n, s, l, fn, extra in clips_shared.SHARED}
+        if spec.get("clips"):
+            table.update({n: fn for n, s, l, fn, extra in runpy.run_path(os.path.join(HERE, spec["clips"]))["CLIPS"]})
+        table[cname](float(frac), Poser(rig))
+        view_kw = dict((spec.get("renders") or {}).get("frame_view") or view_kw)
+        view_kw.pop("size", None)
+    if "look" in view_kw:
+        view_kw["look"] = tuple(view_kw["look"])
     for view, az, el in (("front", 0, 0), ("side", -90, 0), ("back", 180, 0), ("three-quarter", -35, 12)):
-        lib.render(cam, os.path.join(os.path.abspath(REST_ONLY), f"{CHAR}-{view}.png"), az, el)
+        lib.render(cam, os.path.join(os.path.abspath(REST_ONLY), f"{CHAR}-{view}.png"), az, el, **view_kw)
     raise SystemExit(0)
 
 # ----------------------------------------------------------------- clip table
+REPLACEABLE = ("eager-idle",)                          # plan, Amendment F1-d
 rows = [dict(extra, name=n, seconds=s, loop=l, fn=fn, shared=True) for n, s, l, fn, extra in clips_shared.SHARED]
 SHARED_NAMES = [r["name"] for r in rows]
 if spec.get("clips"):
@@ -81,6 +96,7 @@ if spec.get("clips"):
     for n, s, l, fn, extra in own:
         row = dict(extra, name=n, seconds=s, loop=l, fn=fn, shared=False)
         if n in SHARED_NAMES:                          # the override mechanism: same name, own clip
+            assert n in REPLACEABLE, f"{n}: only {REPLACEABLE} may be replaced (plan, Amendment F1-d)"
             assert l == rows[SHARED_NAMES.index(n)]["loop"], f"{n}: an override keeps the loop flag"
             rows[SHARED_NAMES.index(n)] = dict(row, replaces_shared=True)
         else:
@@ -168,6 +184,36 @@ sign["thrust_rise"] = round(sign["thrust_peak_R"][1] - sign["hold_R"][1], 5)
 pos_acc = [js["accessors"][p["attributes"]["POSITION"]] for m in js["meshes"] for p in m["primitives"]]
 pos_min = [min(a["min"][i] for a in pos_acc) for i in range(3)]
 pos_max = [max(a["max"][i] for a in pos_acc) for i in range(3)]
+# A board whose bottom edge is at or above the character's highest point cannot
+# touch its head whatever the board's width: `clear.pole_length` is the length
+# of pole, from the grip socket up to the board's bottom edge, that puts it
+# `margin` above that point in sign-hold. (A short pole keeps the board BESIDE
+# the head instead, which only works while the head is narrower than the hold
+# is wide: see hold_* against bounds.)
+# `tilt_deg` (spec sign.tilt_deg, default 0) leans the pole outward about the
+# character's front axis, pivoting at the grip: a prop rotation the runtime
+# applies, not a clip. A head wider than the hold (the chick's cap brim) needs it.
+SIGN_MARGIN = float((spec.get("sign") or {}).get("clear_margin", 1.0))        # au
+SIGN_TILT = float((spec.get("sign") or {}).get("tilt_deg", 0.0))
+sign["clear"] = {"top": round(pos_max[1], 5), "margin": round(SIGN_MARGIN * S, 5), "tilt_deg": SIGN_TILT,
+                 "pole_length": round((pos_max[1] + SIGN_MARGIN * S - sign["hold_R"][1])
+                                      / math.cos(math.radians(SIGN_TILT)), 5),
+                 "note": "GLB units, unscaled: top = the mesh's highest point at rest; tilt_deg = how far the "
+                         "runtime leans the pole outward (about the front axis, at the grip) to clear the head; "
+                         "pole_length = grip socket to the board's bottom edge, along the pole, for that edge "
+                         "to sit `margin` above `top` in sign-hold at that tilt"}
+# props: mesh objects of their own that rest stowed (shrunk into the body) and
+# show only while a clip scales their bone up; `clips` are the clips that do
+props = {}
+for oname, pr in info["props"].items():
+    shown = [r["name"] for r in rows if (pr["bone"], "scale") in keep[r["name"]]]
+    props[oname] = {"node": oname, "bone": pr["bone"], "stowed_scale": 1, "shown_scale": pr["factor"],
+                    "clips": shown,
+                    "note": "a separate mesh object skinned to `bone` alone. At rest it is 1/shown_scale of its "
+                            "size, hidden inside the body; the listed clips key the bone's scale to shown_scale "
+                            "(times any squash). Start those clips without a cross-fade from a clip that does "
+                            "not show it, or it is seen growing. The runtime may also set the object's "
+                            "visibility itself."}
 face = lib.face_spec(spec)
 glass = face["screen"]["glass"]
 card_c = lib.face_bones(face)["screen_card"][0]
@@ -187,12 +233,17 @@ manifest = {
                  "centre": gl(card_c), "width": round(2 * glass[0] * S, 5), "height": round(2 * glass[1] * S, 5),
                  "uv": "u 0..1 = the viewer's left..right; v 0..1 = top..bottom (glTF); texture.flipY = false"},
     },
+    "props": props,
     "telescope": {"stroke": round(lib.TELE_STROKE * S, 5), "nodes": {"L": ["tele_L", "hand_L"], "R": ["tele_R", "hand_R"]},
                   "axis": "local +Y (the forearm's axis); a translation track holds rest translation + the slide",
                   "note": "tele_* is a sibling of hand_* (Amendment F0-a): thrust-sign slides both by the same amount"},
     "sign": sign,
-    "shared_clips": [r["name"] for r in rows if r["shared"]],
-    "own_clips": [r["name"] for r in rows if not r["shared"]],
+    # shared_clips is always the 25 names of FK4 (the contract's C-CLIP-1); a
+    # name also in replaces_shared holds the character's own clip, not the
+    # library's (its entry in `clips` has shared: false, replaces_shared: true)
+    "shared_clips": SHARED_NAMES,
+    "replaces_shared": [r["name"] for r in rows if r.get("replaces_shared")],
+    "own_clips": [r["name"] for r in rows if r["name"] not in SHARED_NAMES],
     "clips": {r["name"]: dict({k: v for k, v in r.items() if k not in ("fn", "name", "seconds")},
                               seconds=r["frames"] / FPS, digest=digests[r["name"]]) for r in rows},
 }
@@ -223,14 +274,34 @@ def held(side):
     return lambda node: node.endswith("_" + side)
 
 
+# spec `renders` (all optional): clear_sign (bool: the stand-in sign's pole is
+# sign.clear.pole_length instead of 30 au), rest {ortho, look}, wide {ortho, look}
+# (the sign pictures' framing), frames {clip: [fractions of the clip]} and
+# frame_view {size, ortho, look} for those.
+RSPEC = spec.get("renders") or {}
+REST = dict(RSPEC.get("rest") or {})
 P.reset()
-shot("front", 0, 0)
-shot("side", -90, 0)
-shot("back", 180, 0)
-shot("three-quarter", -35, 12)
+shot("front", 0, 0, **REST)
+shot("side", -90, 0, **REST)
+shot("back", 180, 0, **REST)
+shot("three-quarter", -35, 12, **REST)
+shot("three-quarter-left", 35, 12, **REST)
+shot("back-three-quarter", -145, 12, **REST)
+# On-stage size beside Hazbot: the camera of assets/hazbot/renders/hazbot-small-160px.png
+# (176 px, 80 px per GLB unit, ground 80 px below the centre) with this character's
+# manifest scale applied, so the two pictures sit side by side at true relative size.
+PX_PER_UNIT = 176 / 2.2 * spec["scale"]
+shot("stage-size", -35, 8, size=176, ortho=176 / PX_PER_UNIT, look=(0, 0, 80 / PX_PER_UNIT))
+shot("stage-size-front", 0, 0, size=176, ortho=176 / PX_PER_UNIT, look=(0, 0, 80 / PX_PER_UNIT))
 
 # the sign hold, right hand only (the runtime's per-arm filter), with a stand-in sign
 WIDE = dict(ortho=4.2, look=(0, -0.25, 1.35))
+WIDE.update(RSPEC.get("wide") or {})
+WIDE["look"] = tuple(WIDE["look"])
+POLE = manifest["sign"]["clear"]["pole_length"] / S if RSPEC.get("clear_sign") else 30.0
+_preview_sign = lib.preview_sign
+lib.preview_sign = lambda rig_, side_: _preview_sign(
+    rig_, side_, pole_au=POLE, tilt_deg=SIGN_TILT if RSPEC.get("clear_sign") else 0.0)
 glb.apply(rig, "sign-hold", 0, only=held("R"))
 prop = lib.preview_sign(rig, "R")
 shot("sign-hold-front", 0, 0, **WIDE)
@@ -239,7 +310,7 @@ shot("sign-hold-side", -90, 0, **WIDE)
 lib.remove_objects(prop)
 glb.apply(rig, "sign-hold", 0, only=held("L"))
 prop = lib.preview_sign(rig, "L")
-shot("sign-hold-left-hand-front", 0, 0, ortho=4.2, look=(0, 0.25, 1.35))
+shot("sign-hold-left-hand-front", 0, 0, ortho=WIDE["ortho"], look=(0, -WIDE["look"][1], WIDE["look"][2]))
 lib.remove_objects(prop)
 n = glb.frames("thrust-sign")
 peak = max(range(n + 1), key=lambda f: (glb.apply(rig, "thrust-sign", f, only=held("R")),
@@ -282,12 +353,15 @@ P.reset()
 FRAMES = os.path.join(RENDERS, "frames")
 os.makedirs(FRAMES, exist_ok=True)
 SMALL = dict(size=300, ortho=3.6, look=(0, 0, 1.1))
+SMALL.update(RSPEC.get("frame_view") or {})
+SMALL["look"] = tuple(SMALL["look"])
 for row in rows:
     if row["channel"] == "sign":
         continue
     n = glb.frames(row["name"])
-    for frac in ((0.5,) if row["channel"] == "eye" else (0.35, 0.7) if n > 8 else (1.0,) if row.get("held") else (0.5,)):
-        f = round(n * frac)
+    fracs = (RSPEC.get("frames") or {}).get(row["name"]) or (
+        (0.5,) if row["channel"] == "eye" else (0.35, 0.7) if n > 8 else (1.0,) if row.get("held") else (0.5,))
+    for f in sorted({round(n * frac) for frac in fracs}):
         glb.apply(rig, row["name"], f)
         lib.render(cam, os.path.join(FRAMES, f"{row['name']}-{f:02d}.png"), -40, 6, **SMALL)
 

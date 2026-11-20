@@ -22,6 +22,11 @@ WHAT IS DIFFERENT FROM HAZBOT'S SCRIPTS
     screen_card      carries the pictogram card; rest scale 0 in the GLB
 - Parts come from a spec (spec.json), not from code.
 
+ADDED IN UNIT F3 (the chick; docs/completion/F3.md), all additive:
+- shape `shell` (a walled dome or bowl with a zigzag rim);
+- spec `objects`: a second mesh object that rests STOWED (see `realise`);
+- `preview_sign(..., tilt_deg)`; previews cull the hull from shadows.
+
 UNITS. "au" = Hazbot's art unit (one unit of its 48-unit SVG bust);
 1 au = S = 2/66 Blender/glTF units. Spec points are [front, left, up] in au,
 `up` measured from the ground. docs/design/family/STYLE.md plan units convert
@@ -255,6 +260,41 @@ def tube(path, r, segs=8):
                       for k in range(segs)])
     rings.append([path[-1] + tang[-1] * r])
     return rings
+
+
+def shell(center, rx, ry, height, up=True, teeth=12, tooth=4.0, flare=0.0, thick=1.2, rows=7, n=2.0,
+          tip_front=True):
+    """An open shell with a wall and a zigzag rim (Unit F3: the chick's eggshell
+    halves; any cracked-open cap or bowl). A dome over the rim (`up`) or a bowl
+    under it, elliptical in plan (rx to the front, ry to the side), `height`
+    from the rim's valleys to the pole. The rim has `teeth` teeth of length
+    `tooth` pointing AWAY from the pole, their tips pushed out by `flare`;
+    `tip_front` puts a tip (else a valley) at the front. Two shells with the
+    same rx, ry and teeth and opposite `up` and `tip_front` mesh.
+
+    Returns (rings, first inner row): a closed solid -- outer pole, outer
+    surface down to the rim, inner surface back to the inner pole -- so
+    backface culling does not open it. Face rows below `first inner row` are
+    the outside (and the rim's edge); the rest are the inside."""
+    segs, e, s = 2 * teeth, 2.0 / n, (1.0 if up else -1.0)
+
+    def ring(j, inset):
+        phi = pi / 2 * j / rows
+        k, z = cos(phi) ** e, s * (height - inset) * sin(phi) ** e
+        pts = []
+        for i in range(segs):
+            a = 2 * pi * i / segs
+            tip = j == 0 and ((i % 2 == 0) == tip_front)
+            out = flare if tip else 0.0
+            pts.append(center + Vector((((rx - inset) * k + out) * cos(a), ((ry - inset) * k + out) * sin(a),
+                                        z - (s * tooth if tip else 0.0))))
+        return pts
+
+    rings = [[center + Z * (s * height)]]
+    rings += [ring(j, 0.0) for j in range(rows - 1, -1, -1)]
+    rings += [ring(j, thick) for j in range(rows)]
+    rings.append([center + Z * (s * (height - thick))])
+    return rings, rows + 1
 
 
 def patch(depth_fn, lat_c, h_c, a, b, n, offset, rows=14, cols=14):
@@ -505,7 +545,7 @@ def mirror_part(part):
 
 
 def add_part(B, R, part):
-    """One spec part -> Builder. Shapes: capsule, ellipsoid, egg, lathe, dome, tube."""
+    """One spec part -> Builder. Shapes: capsule, ellipsoid, egg, lathe, dome, tube, shell."""
     shape, bone = part["shape"], part["bone"]
     tone = tone_fn(part["tone"])
     hull = part.get("hull", True)
@@ -530,6 +570,16 @@ def add_part(B, R, part):
                      segs=part.get("segs", 16), rows=part.get("rows", 4), rim=part.get("rim", 0.0))
     elif shape == "tube":
         rings = tube([R.pt(p) for p in part["path"]], part["r"], segs=part.get("segs", 8))
+    elif shape == "shell":         # r = [front, left] rim radii; tone_in = the inside's tone (see `shell`)
+        rings, inner = shell(R.pt(part["center"]), part["r"][0], part["r"][1], part["height"],
+                             up=part.get("up", True), teeth=part.get("teeth", 12), tooth=part.get("tooth", 4.0),
+                             flare=part.get("flare", 0.0), thick=part.get("thick", 1.2),
+                             rows=part.get("rows", 7), n=part.get("n", 2.0), tip_front=part.get("tip_front", True))
+        outside, inside = tone, tone_fn(part.get("tone_in", part["tone"]))
+
+        def tone(c, nrm, row):
+            pick = inside if row >= inner else outside
+            return pick if isinstance(pick, str) else pick(c, nrm, row)
     else:
         raise ValueError(f"unknown shape {shape}")
     B.add(rings, tone, bone, hull=hull)
@@ -575,8 +625,16 @@ def make_material(name, hexcol):
     return mat
 
 
-def realise(name, B, rig, mats, mat_names, outline):
-    """One Builder -> one mesh object skinned rigidly to `rig`, hull included."""
+def realise(name, B, rig, mats, mat_names, outline, stow=None):
+    """One Builder -> one mesh object skinned rigidly to `rig`, hull included.
+
+    stow = (pivot in au, factor): the finished mesh, hull and all, is shrunk
+    about the pivot by 1/factor. Used for a prop that must not show at rest
+    (the chick's lower eggshell): the pivot is its bone's head, placed inside
+    the body, so the prop rests as a speck hidden in the body, and a clip
+    that scales the bone by `factor` shows it at its modelled size and
+    place. (A rest scale of 0 would do the same, but the family contract
+    allows that for `screen_card` alone, and it needs the runtime to show it.)"""
     tmp = bpy.data.meshes.new("tmp")
     tmp.from_pydata([tuple(v) for v in B.verts], [], B.faces)
     tmp.update()
@@ -595,6 +653,9 @@ def realise(name, B, rig, mats, mat_names, outline):
             faces.append(tuple(i + base for i in reversed(B.faces[fi])))
             fmat.append("outline")
 
+    if stow:
+        pivot, factor = stow
+        verts = [pivot + (v - pivot) / factor for v in verts]
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(v * S) for v in verts], [], faces)
     for n in mat_names:
@@ -644,9 +705,18 @@ def build_model(spec):
             add_part(B, R, mirror_part(part))
     add_face(builders["body"], face)
     add_telescope(builders["body"], R, spec["telescope"])
-    objs = [realise(oname, B, rig, mats, mat_names, spec.get("outline", 0.55))
+    # spec `objects`: {"<object name>": {"stow": {"bone": b, "factor": k}}} -- see `realise`
+    props = {}
+    for oname, o in (spec.get("objects") or {}).items():
+        assert oname in builders and oname != "body", f"objects: no part is in an object named {oname}"
+        bone, factor = o["stow"]["bone"], float(o["stow"]["factor"])
+        assert bone in addons, f"objects.{oname}.stow.bone must be an add-on bone"
+        assert set(builders[oname].vbone) == {bone}, f"every part of {oname} must be bound to {bone}"
+        props[oname] = {"bone": bone, "factor": factor}
+    objs = [realise(oname, B, rig, mats, mat_names, spec.get("outline", 0.55),
+                    stow=(R.head[props[oname]["bone"]], props[oname]["factor"]) if oname in props else None)
             for oname, B in builders.items()]
-    info = {"shared": shared, "addons": addons,
+    info = {"shared": shared, "addons": addons, "props": props,
             "verts": sum(len(o.data.vertices) for o in objs),
             "faces": sum(len(o.data.polygons) for o in objs),
             "height": max(v.co.z for o in objs for v in o.data.vertices),
@@ -1152,6 +1222,12 @@ def setup_preview():
     bg.inputs[0].default_value = (0.33, 0.42, 0.30, 1)     # a terrain-ish green, as Hazbot's previews
     bg.inputs[1].default_value = 1.0
     scene.world = world
+    # The inverted hull lies just outside every surface; without this its lit
+    # side shadows the surface under it in blotches (previews only: glTF has no
+    # such setting, and this runs after the export).
+    for mat in bpy.data.materials:
+        if hasattr(mat, "use_backface_culling_shadow"):
+            mat.use_backface_culling_shadow = True
     sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", 'SUN'))
     sun.data.energy = 2.5
     sun.rotation_euler = (math.radians(50), 0, math.radians(60))
@@ -1179,7 +1255,7 @@ def render(cam, path, az_deg=0.0, el_deg=0.0, size=720, ortho=3.0, look=(0, 0, 1
     print("RENDERED", path)
 
 
-def preview_sign(rig, side, pole_au=30.0, board_au=(15.0, 15.0), below_au=8.0):
+def preview_sign(rig, side, pole_au=30.0, board_au=(15.0, 15.0), below_au=8.0, tilt_deg=0.0):
     """A stand-in sign for PREVIEW RENDERS ONLY (never exported; the real
     prop is the stage's, Unit F2). Built in place from the POSED grip socket:
     a pole along the socket's +Y through the socket's head, and a board at
@@ -1189,6 +1265,8 @@ def preview_sign(rig, side, pole_au=30.0, board_au=(15.0, 15.0), below_au=8.0):
     pb = rig.pose.bones[f"grip_{side}"]
     origin = pb.head.copy()
     up = (pb.matrix.to_3x3() @ Y).normalized()
+    if tilt_deg:                                 # lean the pole outward, about the front axis (the prop's tilt)
+        up = Quaternion(X, -side_sign(side) * math.radians(tilt_deg)) @ up
     across = up.cross(X)
     across = across.normalized() if across.length > 1e-6 else Y.copy()
     front = across.cross(up).normalized()

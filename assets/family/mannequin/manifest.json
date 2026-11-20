@@ -73,6 +73,7 @@
       "uv": "u 0..1 = the viewer's left..right; v 0..1 = top..bottom (glTF); texture.flipY = false"
     }
   },
+  "props": {},
   "telescope": {
     "stroke": 0.15455,
     "nodes": {
@@ -139,7 +140,14 @@
       1.11092,
       0.67823
     ],
-    "thrust_rise": 0.4594
+    "thrust_rise": 0.4594,
+    "clear": {
+      "top": 1.72576,
+      "margin": 0.0303,
+      "tilt_deg": 0.0,
+      "pole_length": 1.10454,
+      "note": "GLB units, unscaled: top = the mesh's highest point at rest; tilt_deg = how far the runtime leans the pole outward (about the front axis, at the grip) to clear the head; pole_length = grip socket to the board's bottom edge, along the pole, for that edge to sit `margin` above `top` in sign-hold at that tilt"
+    }
   },
   "shared_clips": [
     "idle",
@@ -168,6 +176,7 @@
     "thrust-sign",
     "blink"
   ],
+  "replaces_shared": [],
   "own_clips": [],
   "clips": {
     "idle": {
