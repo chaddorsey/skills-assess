@@ -214,6 +214,33 @@ the orchestrator: 852 students, 3,776 runs, 0 mismatches).**
 18. In a worktree, `node_modules/@hazbot/*` must point at the worktree's own
     packages, not the main checkout's.
 
+**Amendments after E5 (2026-11-20; evidence in `docs/completion/E5.md`; tests run by
+the orchestrator: activity 499 passed, 1 skipped; `engine/state` 77 passed).** Rulings
+by the orchestrating session on the questions E5 left for E7:
+
+19. **Keeping a claim is evidence.** A student who looks again and keeps their claim
+    must be able to say so. E7 adds `kept: boolean` to the `thinking` entry and an
+    "I still think this" control to the thinking box; pressing it writes a new version
+    with unchanged text and `kept: true`. This overrides amendment 5 for that one
+    control only. The `claim-not-revisited` gap clears on either a change or a keep.
+20. E7 row 5 reads `claim.sinceCurrent`: at least one completed run that bears on the
+    current version since it was written.
+21. E7 row 7 is the narrow test: a fair-test run, the graph open after it, and a
+    `think` version (changed or kept) written after it. It does not require a prediction.
+22. Run-to-run comparisons (both zones mild, then both medium) are not counted as a
+    controlled comparison on rung 1 in this pass. Open; revisit with the wind page.
+23. `affirm` does not require the student to have acted unaided. It names what the
+    student did; the assistance state stays in the record.
+24. `prediction-not-made` after the first run is reported in the state and not acted on.
+25. Claims are per page.
+26. Gaps come in a fixed report order; choosing among them is the policy's job (E7).
+27. The vegetation key is a noticing target (`NOTICING_TARGET_IDS`), not an engine
+    target. `graph-line`, `burned-region` and `instructions` cannot be observed as
+    noticed, because nothing is logged for them.
+28. The map view and the graph of one run are counted as two sources for "converging
+    evidence", though they are not independent in Ault's sense. Recorded as a known
+    weakness of that reading.
+
 ### Wave 1 — parallel
 
 - [ ] **Unit E1: The graph.** Opus. Patch
@@ -278,7 +305,7 @@ the orchestrator: 852 students, 3,776 runs, 0 mismatches).**
 
 ### Wave 2 — parallel
 
-- [ ] **Unit E5: Learner state.** Opus. `apps/activity/src/engine/state/`: a pure
+- [x] **Unit E5: Learner state.** Opus. `apps/activity/src/engine/state/`: a pure
   fold from entries and facts to the state of REQ §4.3 — process axis; reasoning axis
   (dimensions linked, taken from the frame and from which variables the student
   varied; kind of warrant, from which evidence the student's runs provide); current
