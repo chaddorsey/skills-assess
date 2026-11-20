@@ -1,0 +1,18 @@
+{
+  "name": "@hazbot/activity",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@hazbot/contracts": "*",
+    "@hazbot/sim-host": "*",
+    "@hazbot/stage": "*"
+  }
+}

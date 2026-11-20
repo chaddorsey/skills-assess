@@ -1,7 +1,9 @@
 node_modules
 upstream/
-apps/activity/public/sim/
+apps/activity/public/sim
 dist
 test-results
 playwright-report
 .DS_Store
+.vite
+*.tsbuildinfo

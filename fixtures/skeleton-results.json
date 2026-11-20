@@ -1,0 +1,234 @@
+{
+  "pin": "wildfire-model@10193cc + patches 0001, 0002",
+  "probes": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "7": true
+  },
+  "evidence": {
+    "1": {
+      "firstLog": {
+        "name": "SimulationMouseEnter",
+        "data": {
+          "clientX": 546,
+          "clientY": 683,
+          "percentX": 46,
+          "percentY": 95
+        },
+        "at": 1795153735928
+      },
+      "hostSaw": [
+        "hello",
+        "hello"
+      ]
+    },
+    "2": {
+      "ours": {
+        "x": 678,
+        "y": 675,
+        "width": 60,
+        "height": 76
+      },
+      "playwright": {
+        "x": 678,
+        "y": 675,
+        "width": 60,
+        "height": 76
+      },
+      "clicked": {
+        "x": 708,
+        "y": 713
+      },
+      "startedAfterClick": true
+    },
+    "3": [
+      {
+        "cell": {
+          "x": 60,
+          "y": 40
+        },
+        "pixel": {
+          "x": 429.7792249464667,
+          "y": 502.00391291072435
+        },
+        "spark": {
+          "x": 60,
+          "y": 40
+        },
+        "within2": true
+      },
+      {
+        "cell": {
+          "x": 20,
+          "y": 20
+        },
+        "pixel": {
+          "x": 285.6132324800496,
+          "y": 567.3263874668564
+        },
+        "spark": {
+          "x": 20,
+          "y": 20
+        },
+        "within2": true
+      },
+      {
+        "cell": {
+          "x": 100,
+          "y": 70
+        },
+        "pixel": {
+          "x": 567.0524100514843,
+          "y": 410.9712172220044
+        },
+        "spark": {
+          "x": 100,
+          "y": 70
+        },
+        "within2": true
+      }
+    ],
+    "4": {
+      "focusOnInertStart": null,
+      "tabLandedOnWhileInert": null,
+      "keyboardBlocked": true,
+      "clickBlocked": true,
+      "tabLandedOnAfterRestore": "start-button",
+      "focusedBeforeEnter": "start-button",
+      "keyboardRestored": true,
+      "clickRestored": true
+    },
+    "5": {
+      "events": 7,
+      "eventNames": [
+        "SimulationMouseEnter",
+        "AnalysisEngineActivated",
+        "SparkButtonClicked",
+        "SparkPlaced",
+        "SimulationStarted",
+        "SimulationEnded",
+        "HazbotButtonClicked"
+      ],
+      "hazbotClicks": 1,
+      "comparisons": [
+        {
+          "simulation": {
+            "matchedCategory": 2,
+            "categoryUsed": 2,
+            "categoryCurrent": 2
+          },
+          "host": {
+            "best": 2,
+            "current": 2,
+            "used": 2,
+            "label": "range_cc 1 · 1 of 1 runs"
+          },
+          "same": true
+        }
+      ],
+      "engineActive": true
+    },
+    "6": {
+      "order": [
+        "probe 1",
+        "probe 2",
+        "probe 3",
+        "probe 4"
+      ],
+      "log": {
+        "name": "SimulationMouseEnter",
+        "data": {
+          "clientX": 546,
+          "clientY": 683,
+          "percentX": 46,
+          "percentY": 95
+        },
+        "at": 1795154385432
+      },
+      "anchorRect": {
+        "ok": false,
+        "error": "SecurityError: Failed to read a named property 'document' from 'Window': Blocked a frame with origin \"http://localhost:5180\" from accessing a cross-origin frame."
+      },
+      "projectCell": {
+        "ok": false,
+        "error": "SecurityError: Failed to read a named property 'document' from 'Window': Blocked a frame with origin \"http://localhost:5180\" from accessing a cross-origin frame."
+      },
+      "setInert": {
+        "ok": false,
+        "error": "SecurityError: Failed to read a named property 'document' from 'Window': Blocked a frame with origin \"http://localhost:5180\" from accessing a cross-origin frame."
+      }
+    },
+    "7": {
+      "vegetationKeyOff": {
+        "nearBefore": [
+          92,
+          135,
+          29
+        ],
+        "nearOn": [
+          164,
+          0,
+          152
+        ],
+        "nearCleared": [
+          92,
+          135,
+          29
+        ],
+        "farBefore": [
+          91,
+          134,
+          28
+        ],
+        "farOn": [
+          91,
+          134,
+          28
+        ],
+        "nearChange": 135,
+        "farChange": 0,
+        "nearAfterClear": 0
+      },
+      "vegetationKeyOn": {
+        "nearBefore": [
+          55,
+          84,
+          14
+        ],
+        "nearOn": [
+          164,
+          0,
+          152
+        ],
+        "nearCleared": [
+          55,
+          84,
+          14
+        ],
+        "farBefore": [
+          91,
+          134,
+          29
+        ],
+        "farOn": [
+          91,
+          134,
+          29
+        ],
+        "nearChange": 138,
+        "farChange": 0,
+        "nearAfterClear": 0
+      }
+    }
+  },
+  "networkViolations": []
+}

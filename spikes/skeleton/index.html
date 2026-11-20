@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Walking skeleton (throwaway)</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #222; }
+      /* Offset on purpose, so a rectangle that ignores the iframe's position is caught. */
+      #sim { position: absolute; left: 40px; top: 30px; width: 1180px; height: 720px; border: 0; }
+    </style>
+  </head>
+  <body>
+    <iframe id="sim" title="simulation"></iframe>
+    <script type="module" src="./probe.ts"></script>
+  </body>
+</html>

@@ -306,7 +306,7 @@ host file containing `logger.concord.org` fails the guard.
 `git -C upstream/wildfire-model remote get-url --push origin` does not contain
 `github.com`.
 
-- [ ] **Unit 1: Walking skeleton — prove the load-bearing premises at runtime**
+- [x] **Unit 1: Walking skeleton — prove the load-bearing premises at runtime**
 
 **Requirements:** R4, R6, R17, R22 · **Dependencies:** 0 (both patches applied)
 **Files:** `spikes/skeleton/{index.html,probe.ts}`, `spikes/skeleton/skeleton.spec.ts`,
@@ -340,7 +340,7 @@ probes 1–4 and 7 are true; probe 5 is true or its failure is diagnosed in the
 spike document; probe 6 lists four booleans. **If any of probes 1–4 or 7 is
 false, stop the build: bail out and report — do not decide.**
 
-- [ ] **Unit 2: Contracts**
+- [x] **Unit 2: Contracts**
 
 **Requirements:** R13, R16, R25 · **Dependencies:** 1
 **Files:** `packages/contracts/src/{actions.ts,evidence.ts,bridge.ts,shield.ts,rung.ts,index.ts}`;
