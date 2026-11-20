@@ -125,7 +125,9 @@ The rabbit's legs stay on the shared skeleton and read as long only in motion
 Each unit ends by writing `docs/completion/F<n>.md`: what was built, test
 output, what failed and why, and every render looked at.
 
-- [ ] **F0: Skeleton file; sockets on Hazbot**
+- [x] **F0: Skeleton file; sockets on Hazbot** — done 2026-11-20, commit `9e3f547` on branch `family`; tests re-run by the orchestrator (stage 56 passed; render diff 0 in all three views). See `docs/completion/F0.md`.
+
+**Amendment F0-a (2026-11-20).** `tele_L/R` are SIBLINGS of `hand_*` under `arm_lower_*`, not links in the chain, because inserting them would change the hand's parent and rest translation, which `skeleton.json` pins. Consequence for F1 and F2: moving `tele_*` does not carry the hand. `thrust-sign` therefore translates `hand_*` along the forearm by the same amount it extends the telescope tube on `tele_*`; "only `thrust-sign` keys `tele_*`" still holds. `grip_*` are children of `hand_*` at the palm with local +Y to the front at rest; F2 may orient the pole from the socket as it needs.
 
 **Dependencies:** none · **Model:** Opus 5.5 (four unweighted leaf bones and a file extraction; the pixel comparison is the safeguard, so the strongest model is not needed)
 **Files:** `tools/extract-skeleton.mjs`, `assets/family/skeleton.json`;
