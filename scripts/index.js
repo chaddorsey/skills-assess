@@ -1,0 +1,5 @@
+// Node 24's `node --test scripts/` resolves a directory argument as a module
+// (scripts/index.js) instead of globbing it. This entry point makes that literal
+// command run every test file in this directory.
+import './check-no-notify.test.mjs';
+import './upstream-sync.test.mjs';

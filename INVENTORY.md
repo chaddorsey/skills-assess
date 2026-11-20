@@ -5,7 +5,7 @@ upstream. On 2026-11-19 the work moved to its own local repository at
 `/Users/chaddorsey/Dropbox/dev/hazbot`; this file sits at its root.
 
 Sources read (all public, all MIT):
-- `github.com/concord-consortium/wildfire-model` @ `10193cc` (v1.7.0)
+- `github.com/concord-consortium/wildfire-model` @ `10193cc` (`package.json` says `1.7.0`; `git describe` says `v1.7.0-11-g10193cc`, i.e. eleven commits after the `v1.7.0` tag. Observed in the clone on 2026-11-20 by Unit 0; "v1.7.0" alone was imprecise)
 - `github.com/concord-consortium/coachmarks` @ `ace70bc` (0.0.1-pre.13)
 - `github.com/concord-consortium/activity-player` (shallow)
 
@@ -73,7 +73,8 @@ Source: the public sequence "Wildfire Module with Hazbot (26-27)",
 The `hazbotRules` number is activity digit + page digit (rule-set 23 = Activity 2,
 page 3). Rule-set 54 is requested by Activity 5 page 5 but has no rule-set: upstream
 removed that page's Hazbot deliberately because it is a performance assessment
-(`wildfire-model/LOGGED-EVENTS.md:141-146`).
+(`wildfire-model/LOGGED-EVENTS.md:141-146`; documented upstream, so not a gap to
+fill. Checked 2026-11-20 in the Unit 0 clone).
 
 | Page | Title | Preset | Zones | Fire line | Helitack | Severe drought | Suppressed forest | Burn index | Other |
 |---|---|---|---|---|---|---|---|---|---|
@@ -101,3 +102,18 @@ Configuration is read from the URL when the simulation is constructed.
 `SimulationModel.load(presetConfig)` cannot change rung in place: URL parameters
 always overlay the passed config (`src/config.ts:321-328`) and `config` is not
 observable (`src/models/simulation.ts:80`). A rung change reloads the iframe.
+
+## Corrections made by Unit 0 (2026-11-20)
+
+- **The camera is NOT reachable with zero upstream changes.** The plan's pass-2
+  claim that it is was wrong. `window.debugCamera` is assigned only by `CameraDebugTracker`, which `View3d`
+  mounts only when `config.cameraSettings` is true (`src/components/view-3d/view-3d.tsx`,
+  the `{cameraSettingsEnabled && <CameraDebugTracker .../>}` line); the default is
+  false (`src/config.ts`), and turning it on adds a debug panel and enables panning.
+  Patch `0001-expose-camera.patch` therefore publishes `window.hazbotCamera` and
+  `window.hazbotCameraControls` unconditionally.
+- **The default terrain has no colour hook.** Per-cell colours are computed inside
+  `updateColors` in `terrain.tsx`, and the textured shader path composites fire in the
+  fragment shader. Patch `0002-highlight-hook.patch` adds the hook for both.
+- Build note: upstream installs with `npm ci --legacy-peer-deps` (its CI does the
+  same); plain `npm ci` fails with ERESOLVE on `react-chartjs-2`'s React 17 peer range.

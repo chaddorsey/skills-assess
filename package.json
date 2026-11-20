@@ -1,0 +1,16 @@
+{
+  "name": "hazbot",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "upstream:sync": "node scripts/upstream-sync.mjs",
+    "build:sim": "node scripts/build-sim.mjs",
+    "check:no-notify": "node scripts/check-no-notify.mjs",
+    "test:scripts": "node --test scripts/*.test.mjs"
+  }
+}

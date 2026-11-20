@@ -1,0 +1,51 @@
+From b4df51cf7bcf1af99971fcb0bc0bf5d377cec9f4 Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH 1/2] Expose the live camera and orbit controls on window
+
+window.debugCamera only exists while ?cameraSettings=true, which also adds a
+debug panel and enables panning. Publish the live three.js camera as
+window.hazbotCamera and the OrbitControls instance as
+window.hazbotCameraControls unconditionally, so a same-origin host page can
+read the projection to place overlays and write a pose (position, target,
+update()) to direct the view. Additive; no behaviour change.
+
+diff --git a/src/components/view-3d/view-3d.tsx b/src/components/view-3d/view-3d.tsx
+index 0cc1ecd..4890380 100644
+--- a/src/components/view-3d/view-3d.tsx
++++ b/src/components/view-3d/view-3d.tsx
+@@ -156,6 +156,26 @@ const CameraDebugTracker = ({ designTarget }: { designTarget: [number, number, n
+   return null;
+ };
+ 
++// Publishes the live three.js camera and its OrbitControls on window, always (unlike window.debugCamera,
++// which exists only while cameraSettings is on). A host page that embeds the model in a same-origin iframe
++// reads camera.matrixWorld / camera.projectionMatrix to place its own overlays over the terrain, and may write
++// camera.position and controls.target, then call controls.update(), to direct the view.
++// Note: TopDownFraming applies zoom/view offset through the projection matrix, so read the matrix off the camera
++// rather than rebuilding it from fov.
++const CameraExposer = () => {
++  const { camera, controls } = useThree();
++  useEffect(() => {
++    const w = window as unknown as { hazbotCamera?: unknown; hazbotCameraControls?: unknown };
++    w.hazbotCamera = camera;
++    w.hazbotCameraControls = controls;
++    return () => {
++      if (w.hazbotCamera === camera) delete w.hazbotCamera;
++      if (w.hazbotCameraControls === controls) delete w.hazbotCameraControls;
++    };
++  }, [camera, controls]);
++  return null;
++};
++
+ export const View3d = observer(function View3d() {
+   const stores = useStores();
+   const simulation = stores.simulation;
+@@ -202,6 +222,7 @@ export const View3d = observer(function View3d() {
+         <CameraFitter targetPos={targetPos} designPos={cameraPos} offsetPx={centerOffsetPx} fovDeg={fov}/>
+         <TopDownFraming targetPos={targetPos} designPos={cameraPos}/>
+         {cameraSettingsEnabled && <CameraDebugTracker designTarget={targetPos}/>}
++        <CameraExposer/>
+         {/* Target is intentionally NOT passed: CameraFitter owns it (otherwise
+             drei would apply the prop to each new instance over the fit). */}
+         <OrbitControls

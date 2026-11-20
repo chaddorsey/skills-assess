@@ -1,0 +1,96 @@
+// Offline tests for upstream-sync: everything runs against throwaway local git repos.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, copyFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { syncUpstream, DISABLED_PUSH_URL } from './upstream-sync.mjs';
+
+const ID = {
+  GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@invalid', GIT_AUTHOR_DATE: '2020-01-01T00:00:00Z',
+  GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@invalid', GIT_COMMITTER_DATE: '2020-01-01T00:00:00Z'
+};
+const git = (cwd, ...args) =>
+  execFileSync('git', ['-C', cwd, '-c', 'commit.gpgsign=false', ...args], {
+    encoding: 'utf8', env: { ...process.env, ...ID }, stdio: ['ignore', 'pipe', 'pipe']
+  }).trim();
+
+// Builds: a local "upstream" repo with one commit, plus a patches dir holding a
+// series of two valid patches and (optionally) one that cannot apply.
+const makeWorld = () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'hazbot-sync-'));
+  const origin = path.join(dir, 'origin');
+  mkdirSync(origin);
+  git(origin, 'init', '-q', '-b', 'main');
+  writeFileSync(path.join(origin, 'a.txt'), 'one\ntwo\nthree\n');
+  writeFileSync(path.join(origin, 'b.txt'), 'alpha\nbeta\n');
+  git(origin, 'add', '.');
+  git(origin, 'commit', '-q', '-m', 'base');
+  const commit = git(origin, 'rev-parse', 'HEAD');
+  // A later upstream commit that the pin must ignore.
+  writeFileSync(path.join(origin, 'a.txt'), 'later\n');
+  git(origin, 'commit', '-q', '-am', 'later');
+
+  const work = path.join(dir, 'work');
+  git(dir, 'clone', '-q', origin, work);
+  git(work, 'checkout', '-q', '--detach', commit);
+  const patchesDir = path.join(dir, 'patches');
+  mkdirSync(patchesDir);
+  writeFileSync(path.join(work, 'a.txt'), 'one\nTWO\nthree\n');
+  git(work, 'commit', '-q', '-am', 'first');
+  writeFileSync(path.join(work, 'b.txt'), 'alpha\nBETA\n');
+  git(work, 'commit', '-q', '-am', 'second');
+  const out = git(work, 'format-patch', '-2', '-o', patchesDir);
+  const files = out.split('\n').map((p) => path.basename(p));
+  return { dir, origin, commit, patchesDir, files, cloneDir: path.join(dir, 'clone') };
+};
+
+const opts = (w) => ({ cloneDir: w.cloneDir, patchesDir: w.patchesDir, url: w.origin, commit: w.commit });
+
+test('sync leaves HEAD at the locked commit plus the series', () => {
+  const w = makeWorld();
+  const r = syncUpstream(opts(w));
+  assert.equal(r.cloned, true);
+  assert.deepEqual(r.applied, w.files);
+  assert.equal(git(w.cloneDir, 'rev-parse', 'HEAD~2'), w.commit);
+  assert.equal(git(w.cloneDir, 'rev-list', '--count', `${w.commit}..HEAD`), '2');
+  assert.equal(readFileSync(path.join(w.cloneDir, 'a.txt'), 'utf8'), 'one\nTWO\nthree\n');
+  assert.equal(readFileSync(path.join(w.cloneDir, 'b.txt'), 'utf8'), 'alpha\nBETA\n');
+  assert.equal(git(w.cloneDir, 'remote', 'get-url', '--push', 'origin'), DISABLED_PUSH_URL);
+});
+
+test('sync twice yields the identical HEAD sha, and does not fetch when the pin is present', () => {
+  const w = makeWorld();
+  const a = syncUpstream(opts(w));
+  const b = syncUpstream(opts(w));
+  assert.equal(a.head, b.head);
+  assert.equal(b.fetched, false);
+  assert.equal(b.cloned, false);
+  // Dirty state is cleaned on the next sync; ignored dirs survive.
+  writeFileSync(path.join(w.cloneDir, 'a.txt'), 'dirty\n');
+  writeFileSync(path.join(w.cloneDir, 'stray.txt'), 'x\n');
+  const c = syncUpstream(opts(w));
+  assert.equal(c.head, a.head);
+});
+
+test('a patch that does not apply fails sync, names the file, and leaves the clone at the pin', () => {
+  const w = makeWorld();
+  // Third patch edits a line the first patch already changed, so it cannot apply.
+  const bad = path.join(w.patchesDir, '0003-conflicting.patch');
+  writeFileSync(bad, [
+    'From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001',
+    'From: t <t@invalid>', 'Date: Wed, 1 Jan 2020 00:00:00 +0000', 'Subject: [PATCH] conflicting', '', '---',
+    ' a.txt | 2 +-', ' 1 file changed, 1 insertion(+), 1 deletion(-)', '',
+    'diff --git a/a.txt b/a.txt', '--- a/a.txt', '+++ b/a.txt', '@@ -1,3 +1,3 @@', ' one', '-two', '+NOPE', ' three', '-- ', '2.0', ''
+  ].join('\n'));
+  assert.throws(() => syncUpstream(opts(w)), (e) => {
+    assert.match(e.message, /0003-conflicting\.patch/);
+    return true;
+  });
+  assert.equal(git(w.cloneDir, 'rev-parse', 'HEAD'), w.commit);
+  assert.equal(git(w.cloneDir, 'status', '--porcelain'), '');
+  // A fixed series syncs cleanly afterwards.
+  rmSync(bad);
+  assert.equal(syncUpstream(opts(w)).applied.length, 2);
+});

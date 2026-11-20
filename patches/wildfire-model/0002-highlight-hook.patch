@@ -1,0 +1,285 @@
+From 734c77370b61734bc62a9b2915013c458063f4ab Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH 2/2] Add a per-cell terrain highlight hook
+
+A small module-level store, exposed as window.hazbotHighlight {set, clear,
+get}, holds a colour override for a set of grid cells. The terrain consults it
+in both render paths: blended into the per-vertex colours in updateColors, and
+as a per-cell premultiplied texture composited last in the textured shader
+(vegetation key on), so it shows over burnt and burning cells too. A version
+counter drives the repaint, so it appears while the simulation is idle and
+touches no simulation state. Clearing restores the original colours exactly.
+
+diff --git a/src/components/view-3d/terrain-highlight.ts b/src/components/view-3d/terrain-highlight.ts
+new file mode 100644
+index 0000000..72bb911
+--- /dev/null
++++ b/src/components/view-3d/terrain-highlight.ts
+@@ -0,0 +1,92 @@
++import { useSyncExternalStore } from "react";
++
++// A per-cell colour override for the terrain, set and cleared from outside the model. It lets a host page
++// call attention to a region (tint it, outline it, blink it) inside the model's own rendering. It touches no
++// simulation or experiment state: the terrain re-reads it when `version` changes, and the canvas renders
++// every frame, so the next frame shows it whether or not the simulation is running.
++//
++// window.hazbotHighlight.set(cells, [r, g, b, a])  // 0..1 floats, sRGB; replaces any previous override
++// window.hazbotHighlight.clear()
++// window.hazbotHighlight.get()                      // { count, color } plain data
++
++export type HighlightColor = [number, number, number, number];
++
++interface HighlightState {
++  version: number;
++  cells: Array<{ x: number; y: number }>;
++  color: HighlightColor | null;
++}
++
++let state: HighlightState = { version: 0, cells: [], color: null };
++const listeners = new Set<() => void>();
++
++const commit = (cells: Array<{ x: number; y: number }>, color: HighlightColor | null) => {
++  state = { version: state.version + 1, cells, color };
++  listeners.forEach(listener => listener());
++};
++
++export const setHighlight = (cells: Array<{ x: number; y: number }>, color: number[]) => {
++  if (!Array.isArray(color) || color.length !== 4 || !color.every(c => Number.isFinite(c))) {
++    throw new TypeError("hazbotHighlight.set: color must be [r, g, b, a], four finite numbers");
++  }
++  const clamp = (c: number) => Math.min(1, Math.max(0, c));
++  // De-duplicated; non-integer coordinates are dropped. Cells outside the current grid are kept, so a
++  // highlight set before a preset change simply has no effect on cells the new grid lacks.
++  const unique = new Map<string, { x: number; y: number }>();
++  (cells ?? []).forEach(cell => {
++    if (cell && Number.isInteger(cell.x) && Number.isInteger(cell.y)) {
++      unique.set(`${cell.x},${cell.y}`, { x: cell.x, y: cell.y });
++    }
++  });
++  commit(Array.from(unique.values()), color.map(clamp) as HighlightColor);
++};
++
++export const clearHighlight = () => {
++  if (state.color === null && state.cells.length === 0) return;
++  commit([], null);
++};
++
++export const getHighlight = () => ({ count: state.cells.length, color: state.color ? [...state.color] : null });
++
++export const subscribeHighlight = (listener: () => void) => {
++  listeners.add(listener);
++  return () => { listeners.delete(listener); };
++};
++
++export const getHighlightVersion = () => state.version;
++
++// Changes whenever the override is set or cleared. Components read it to know when to repaint.
++export const useHighlightVersion = () => useSyncExternalStore(subscribeHighlight, getHighlightVersion);
++
++export interface HighlightLookup {
++  color: HighlightColor;
++  // Grid indices (x + y * gridWidth) of the highlighted cells that exist in the current grid.
++  indices: Set<number>;
++}
++
++let lookupCache: { version: number; gridWidth: number; gridHeight: number; lookup: HighlightLookup | null } | null = null;
++
++// Null when nothing is highlighted. Memoised per version and grid size, so a running simulation, which
++// recolours every tick, does not rebuild it.
++export const getHighlightLookup = (gridWidth: number, gridHeight: number): HighlightLookup | null => {
++  if (lookupCache && lookupCache.version === state.version &&
++      lookupCache.gridWidth === gridWidth && lookupCache.gridHeight === gridHeight) {
++    return lookupCache.lookup;
++  }
++  let lookup: HighlightLookup | null = null;
++  if (state.color) {
++    const indices = new Set<number>();
++    state.cells.forEach(({ x, y }) => {
++      if (x >= 0 && y >= 0 && x < gridWidth && y < gridHeight) indices.add(x + y * gridWidth);
++    });
++    if (indices.size > 0) lookup = { color: state.color, indices };
++  }
++  lookupCache = { version: state.version, gridWidth, gridHeight, lookup };
++  return lookup;
++};
++
++(window as unknown as { hazbotHighlight?: unknown }).hazbotHighlight = {
++  set: setHighlight,
++  clear: clearHighlight,
++  get: getHighlight
++};
+diff --git a/src/components/view-3d/terrain-shader.ts b/src/components/view-3d/terrain-shader.ts
+index 1445033..b7223db 100644
+--- a/src/components/view-3d/terrain-shader.ts
++++ b/src/components/view-3d/terrain-shader.ts
+@@ -71,6 +71,7 @@ export interface TerrainShaderUniforms {
+   uVegetationTiles: { value: THREE.Texture };
+   uVegetationWeights: { value: THREE.DataTexture | null };
+   uBurnState: { value: THREE.DataTexture | null };
++  uCellHighlight: { value: THREE.DataTexture | null };
+   uGridSize: { value: THREE.Vector2 };
+   uPlaneSize: { value: THREE.Vector2 };
+   uTileRepeat: { value: THREE.Vector2 };
+@@ -117,6 +118,7 @@ const FRAGMENT_DECL = /* glsl */`
+ uniform sampler2D uVegetationTiles;
+ uniform sampler2D uVegetationWeights;
+ uniform sampler2D uBurnState;
++uniform sampler2D uCellHighlight;
+ uniform vec2 uGridSize;
+ uniform vec2 uTileRepeat;
+ uniform vec2 uSlopeFade;
+@@ -333,6 +335,11 @@ const FRAGMENT_BODY = /* glsl */`
+   fireColor *= mix(0.88, 1.12, lum);
+ 
+   diffuseColor.rgb = mix(surface, fireColor, fireMask * uFireOpacity);
++
++  // Host-set per-cell highlight (terrain-highlight.ts), over everything else. Premultiplied, so the
++  // colour is recovered by dividing the alpha back out.
++  vec4 cellHighlight = texture2D(uCellHighlight, dataUv);
++  diffuseColor.rgb = mix(diffuseColor.rgb, cellHighlight.rgb / max(cellHighlight.a, 0.0001), cellHighlight.a);
+ }
+ `;
+ 
+@@ -356,6 +363,7 @@ export const createTexturedTerrainMaterial = (
+     uVegetationTiles: { value: textures.vegetationTiles },
+     uVegetationWeights: { value: null },
+     uBurnState: { value: null },
++    uCellHighlight: { value: null },
+     uGridSize: { value: new THREE.Vector2(config.gridWidth, config.gridHeight) },
+     uPlaneSize: { value: planeSize },
+     uSlopeFade: { value: new THREE.Vector2(...SLOPE_FADE) },
+diff --git a/src/components/view-3d/terrain.tsx b/src/components/view-3d/terrain.tsx
+index 006a8fe..24ee825 100644
+--- a/src/components/view-3d/terrain.tsx
++++ b/src/components/view-3d/terrain.tsx
+@@ -20,6 +20,7 @@ import {
+ import { buildNearEdgeMask } from "./near-edge-mask";
+ import { useTerrainTextures } from "./terrain-textures";
+ import { createTexturedTerrainMaterial } from "./terrain-shader";
++import { getHighlightLookup, HighlightLookup, useHighlightVersion } from "./terrain-highlight";
+ 
+ const vertexIdx = (cell: Cell, gridWidth: number, gridHeight: number) => (gridHeight - 1 - cell.y) * gridWidth + cell.x;
+ 
+@@ -104,7 +105,10 @@ const setVertexColor = (
+   // way down the side of the model. Suppressing the river color across that
+   // two-cell band leaves the whole face reading as ground, which is what a
+   // cross-section should look like.
+-  nearTerrainEdge = false
++  nearTerrainEdge = false,
++  // A host-set per-cell override (terrain-highlight.ts), blended over whatever the cell would have shown.
++  // Null on the textured path, where the same override is applied in the fragment shader instead.
++  highlight: HighlightLookup | null = null
+ ) => {
+   const idx = vertexIdx(cell, gridWidth, gridHeight) * 4;
+   const debugColor = debugColors?.get(getGridIndexForLocation(cell.x, cell.y, gridWidth));
+@@ -122,6 +126,10 @@ const setVertexColor = (
+   } else {
+     color = getTerrainColor(cell.droughtLevel);
+   }
++  if (highlight?.indices.has(getGridIndexForLocation(cell.x, cell.y, gridWidth))) {
++    const [r, g, b, a] = highlight.color;
++    color = [color[0] * (1 - a) + r * a, color[1] * (1 - a) + g * a, color[2] * (1 - a) + b * a];
++  }
+   // Note that we're using sRGB colorspace here (default while working with web). THREE.js needs to operate in linear
+   // color space, so we need to convert it first. See:
+   // https://discourse.threejs.org/t/updates-to-color-management-in-three-js-r152/50791
+@@ -146,12 +154,14 @@ const updateColors = (
+   // Hoisting keeps two recomputes per cell off the per-tick path. `config` is a
+   // plain object, grouped here only to keep the three reads together.
+   const { gridWidth, gridHeight, config } = simulation;
++  const highlight = baseColorOnly ? null : getHighlightLookup(gridWidth, gridHeight);
+   simulation.cells.forEach(cell => {
+     setVertexColor(
+       colArray, cell, gridWidth, gridHeight, config, debugColors, baseColorOnly,
+       // Gated on the textured path so the untextured render stays byte-identical
+       // to the unmodified app.
+-      baseColorOnly && !!nearEdgeMask?.[cell.y * gridWidth + cell.x]
++      baseColorOnly && !!nearEdgeMask?.[cell.y * gridWidth + cell.x],
++      highlight
+     );
+   });
+   (geometry.attributes.color as BufferAttribute).needsUpdate = true;
+@@ -257,6 +267,25 @@ const updateBurnState = ({ texture, data }: CellDataTexture, simulation: Simulat
+   texture.needsUpdate = true;
+ };
+ 
++// Premultiplied linear RGBA per cell for the textured terrain shader, so linear filtering fades a highlight
++// out at its edge instead of bleeding black into it. Cleared to zero when nothing is highlighted.
++const updateHighlight = ({ texture, data }: CellDataTexture, simulation: SimulationModel) => {
++  data.fill(0);
++  const { gridWidth, gridHeight } = simulation;
++  const highlight = getHighlightLookup(gridWidth, gridHeight);
++  if (highlight) {
++    const [r, g, b, a] = highlight.color;
++    const linear = new THREE.Color().setRGB(r, g, b, THREE.SRGBColorSpace);
++    highlight.indices.forEach(index => {
++      data[index * 4] = Math.round(linear.r * a * 255);
++      data[index * 4 + 1] = Math.round(linear.g * a * 255);
++      data[index * 4 + 2] = Math.round(linear.b * a * 255);
++      data[index * 4 + 3] = Math.round(a * 255);
++    });
++  }
++  texture.needsUpdate = true;
++};
++
+ const setupElevation = (geometry: THREE.PlaneGeometry, simulation: SimulationModel) => {
+   const posArray = geometry.attributes.position.array as number[];
+   const mult = ftToViewUnit(simulation);
+@@ -278,6 +307,9 @@ export const Terrain = observer(forwardRef<THREE.Mesh>(function WrappedComponent
+   // The Vegetation Key drives the textured terrain. Until the tiles finish
+   // loading — or if they fail to — `textured` stays false and the original
+   // vertex-color path renders, so the sim is never blocked on them.
++  // Bumps when a host sets or clears the per-cell highlight, so the colours below are recomputed even while
++  // the simulation is idle.
++  const highlightVersion = useHighlightVersion();
+   const terrainTextures = useTerrainTextures(ui.showVegetationKey);
+   const textured = ui.showVegetationKey && !!terrainTextures;
+   const nearEdgeMask = useNearEdgeMask(simulation, textured);
+@@ -285,7 +317,8 @@ export const Terrain = observer(forwardRef<THREE.Mesh>(function WrappedComponent
+   const cellData = useMemo(() => textured
+     ? {
+       vegetationWeights: createCellDataTexture(simulation.gridWidth, simulation.gridHeight),
+-      burnState: createCellDataTexture(simulation.gridWidth, simulation.gridHeight)
++      burnState: createCellDataTexture(simulation.gridWidth, simulation.gridHeight),
++      cellHighlight: createCellDataTexture(simulation.gridWidth, simulation.gridHeight)
+     }
+     : null,
+   [textured, simulation.gridWidth, simulation.gridHeight]);
+@@ -297,12 +330,14 @@ export const Terrain = observer(forwardRef<THREE.Mesh>(function WrappedComponent
+     );
+     shader.uniforms.uVegetationWeights.value = cellData.vegetationWeights.texture;
+     shader.uniforms.uBurnState.value = cellData.burnState.texture;
++    shader.uniforms.uCellHighlight.value = cellData.cellHighlight.texture;
+     return shader;
+   }, [textured, terrainTextures, cellData, simulation.config, height]);
+ 
+   useEffect(() => () => {
+     cellData?.vegetationWeights.texture.dispose();
+     cellData?.burnState.texture.dispose();
++    cellData?.cellHighlight.texture.dispose();
+   }, [cellData]);
+ 
+   useEffect(() => () => terrainShader?.material.dispose(), [terrainShader]);
+@@ -325,7 +360,7 @@ export const Terrain = observer(forwardRef<THREE.Mesh>(function WrappedComponent
+       updateColors(geometryRef.current, simulation, textured, nearEdgeMask);
+     }
+     // simulation.sparks.length retriggers the tpiDebug overlay as sparks are placed.
+-  }, [simulation, simulation.cellsStateFlag, simulation.sparks.length, textured, nearEdgeMask]);
++  }, [simulation, simulation.cellsStateFlag, simulation.sparks.length, textured, nearEdgeMask, highlightVersion]);
+ 
+   // Vegetation is a property of the zone, not the cell, so this only needs to run
+   // when a zone's vegetation changes or the zone layout is rebuilt — not per tick.
+@@ -342,6 +377,12 @@ export const Terrain = observer(forwardRef<THREE.Mesh>(function WrappedComponent
+     }
+   }, [cellData, simulation, simulation.cellsStateFlag]);
+ 
++  useLayoutEffect(() => {
++    if (cellData) {
++      updateHighlight(cellData.cellHighlight, simulation);
++    }
++  }, [cellData, simulation, simulation.gridWidth, simulation.gridHeight, highlightVersion]);
++
+   const interactions: InteractionHandler[] = [
+     usePlaceSparkInteraction(),
+     useDrawFireLineInteraction(),

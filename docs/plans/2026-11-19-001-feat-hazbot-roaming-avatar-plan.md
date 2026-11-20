@@ -280,7 +280,7 @@ anything that failed and why.
 
 ### Wave 0 — sequential, one agent each
 
-- [ ] **Unit 0: Workspace, pinned mirror, patch series, no-notify guard**
+- [x] **Unit 0: Workspace, pinned mirror, patch series, no-notify guard**
 
 **Requirements:** R1, R2 · **Dependencies:** none
 **Files:** `package.json`, `tsconfig.base.json`, `.gitignore`, `upstream.lock.json`
