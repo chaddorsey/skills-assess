@@ -1,0 +1,224 @@
+{
+  "rung": "a2p3",
+  "targetVariable": "drought",
+  "runs": [
+    {
+      "run": 1,
+      "startedSeq": 7,
+      "endedSeq": 8,
+      "setup": {
+        "zones": [
+          {
+            "zoneIndex": 0,
+            "terrain": "Plains",
+            "vegetation": "Shrub",
+            "drought": "Mild Drought",
+            "code": "Ps1",
+            "sparks": 1
+          },
+          {
+            "zoneIndex": 1,
+            "terrain": "Plains",
+            "vegetation": "Shrub",
+            "drought": "Mild Drought",
+            "code": "Ps1",
+            "sparks": 1
+          }
+        ],
+        "codes": [
+          "Ps1",
+          "Ps1"
+        ],
+        "wind": {
+          "speed": 0,
+          "direction": 0,
+          "mph": 0
+        },
+        "sparks": [
+          {
+            "x": 0.25,
+            "y": 0.5,
+            "zoneIndex": 0,
+            "position": "neither"
+          },
+          {
+            "x": 0.75,
+            "y": 0.5,
+            "zoneIndex": 1,
+            "position": "neither"
+          }
+        ],
+        "oneSparkPerZone": true
+      },
+      "zonesDifferOn": [],
+      "fairTest": {
+        "target": "drought",
+        "targetVaried": false,
+        "alsoVaried": [],
+        "fair": false,
+        "undetermined": null
+      },
+      "atStartingState": true,
+      "differsFromPreviousOn": null,
+      "repeatOfPrevious": false,
+      "identicalInARow": 1,
+      "level2": {
+        "letter": "N",
+        "marker": null,
+        "symbol": "N"
+      },
+      "outcome": {
+        "reason": "ByItself",
+        "durationMinutes": 342.5,
+        "durationHours": 5.7083,
+        "zones": [
+          {
+            "zoneIndex": 0,
+            "burnedAcres": 11202.9385,
+            "burnPercentage": 10.0826,
+            "burnRates": [
+              0.0114,
+              0.0342,
+              0.0455,
+              0.0797,
+              0.1252,
+              0.0683
+            ],
+            "maxBurnRate": 0.1252,
+            "timeOfMaxBurnRate": 5
+          },
+          {
+            "zoneIndex": 1,
+            "burnedAcres": 10950.012,
+            "burnPercentage": 9.8549,
+            "burnRates": [
+              0.0114,
+              0.0455,
+              0.0342,
+              0.0797,
+              0.1138,
+              0.0569
+            ],
+            "maxBurnRate": 0.1138,
+            "timeOfMaxBurnRate": 5
+          }
+        ],
+        "towns": 0,
+        "townsBurned": [],
+        "mostBurnedZone": 0,
+        "fastestZone": 0
+      },
+      "graphAfter": {
+        "seen": false,
+        "firstBy": null,
+        "firstSeq": null
+      }
+    }
+  ],
+  "abandoned": [],
+  "inProgress": null,
+  "codes": {
+    "level2": "N",
+    "level3": "E",
+    "streaks": [
+      {
+        "kind": "E",
+        "runs": [
+          1
+        ]
+      }
+    ],
+    "simGroup": 1,
+    "ecGroup": 1
+  },
+  "coverage": {
+    "target": "drought",
+    "targetValuesUsed": [
+      "Mild Drought"
+    ],
+    "targetValuesAvailable": [
+      "No Drought",
+      "Mild Drought",
+      "Medium Drought"
+    ],
+    "allTargetValuesUsed": false,
+    "fairTestRuns": [],
+    "confoundedRuns": [],
+    "runsAtStartingState": [
+      1
+    ],
+    "valuesUsed": {
+      "terrain": [
+        "Plains"
+      ],
+      "vegetation": [
+        "Shrub"
+      ],
+      "drought": [
+        "Mild Drought"
+      ]
+    }
+  },
+  "view": {
+    "graph": {
+      "first": {
+        "seen": false,
+        "firstBy": null,
+        "firstSeq": null
+      },
+      "firstByStudentSeq": null,
+      "shownBy": {
+        "student": 0,
+        "hazbot": 0,
+        "activity": 0
+      },
+      "hidden": 0,
+      "open": false,
+      "openedBy": null,
+      "showAllData": null,
+      "showAllToggles": 0
+    },
+    "vegetationKey": {
+      "first": {
+        "seen": false,
+        "firstBy": null,
+        "firstSeq": null
+      },
+      "firstByStudentSeq": null,
+      "shownBy": {
+        "student": 0,
+        "hazbot": 0,
+        "activity": 0
+      },
+      "hidden": 0,
+      "open": false,
+      "openedBy": null
+    },
+    "setup": {
+      "opened": 0,
+      "saved": 0,
+      "cancelled": 0,
+      "cancelledWithChanges": 0,
+      "open": false
+    },
+    "speed": {
+      "changes": 0,
+      "label": null,
+      "multiplier": null
+    },
+    "camera": null
+  },
+  "supports": [],
+  "elicitations": [
+    {
+      "questionId": "q-trying",
+      "askedSeq": 9,
+      "answeredSeq": 10,
+      "supportSeq": null
+    }
+  ],
+  "thinking": {
+    "think": null,
+    "maybe": null
+  }
+}
