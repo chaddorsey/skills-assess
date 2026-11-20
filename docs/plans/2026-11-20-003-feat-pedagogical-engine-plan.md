@@ -501,7 +501,7 @@ run by the orchestrator: activity 801 passed, 1 skipped).**
 
 ### Wave 5 — sequential. Ends at milestone M2.
 
-- [ ] **Unit E10: M2 end to end.** Fable. `apps/activity/e2e/m2.spec.ts`, written by
+- [x] **Unit E10: M2 end to end.** Fable. `apps/activity/e2e/m2.spec.ts`, written by
   the orchestrator, on `/?engine=causal`, rung 1:
   1. a spark in each zone and Start with default zones → after the run ends the record
      holds an `elicitation` entry before any `support` entry whose intent is `nameGap`;

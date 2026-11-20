@@ -1,0 +1,54 @@
+{
+  "A.budgetAfterQuestion": {
+    "started": 1,
+    "remaining": 5,
+    "lastEndedAt": 1795204835372
+  },
+  "A.try1.acres": [
+    21637,
+    21746
+  ],
+  "A.tries": 1,
+  "A.plot": {
+    "x": 1032.2533984375,
+    "y": 120,
+    "width": 196.74660156250002,
+    "height": 254.68
+  },
+  "A.haloPixels": {
+    "lit": 1200,
+    "cleared": 0,
+    "changed": 1626
+  },
+  "A.budgetAtEnd": {
+    "started": 2,
+    "remaining": 4,
+    "lastEndedAt": 1795205299106
+  },
+  "A.refused": [],
+  "A.supports": [
+    "predict:thinking-box:1",
+    "predict:thinking-box:2",
+    "predict:thinking-box:6",
+    "nameGap:setup-button:6",
+    "nameGap:setup-button:7",
+    "notice:graph-tab:1",
+    "notice:graph-tab:2",
+    "notice:graph-tab:3",
+    "notice:graph-tab:4",
+    "notice:graph-tab:5",
+    "notice:graph-tab:6"
+  ],
+  "B.try1.acres": [
+    31944,
+    30814
+  ],
+  "B.tries": 1,
+  "B.supports": [
+    "predict:thinking-box:1",
+    "predict:thinking-box:2",
+    "notice:graph-tab:1",
+    "notice:graph-tab:2"
+  ],
+  "B.assistanceOnGraphShown": "cued"
+}
