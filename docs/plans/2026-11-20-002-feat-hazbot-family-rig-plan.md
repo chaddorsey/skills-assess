@@ -207,7 +207,13 @@ and the card's to 1, `hideCard` restores all of them; with reduced motion,
 `thrust` is skipped and the sign stays in `sign-hold`; no request leaves
 localhost.
 
-- [ ] **F3: The chick — pathfinder**
+- [ ] **F3: The chick — pathfinder** — GLB half done 2026-11-20, commit `669ecd0` (merged to `family` as `baabc7c`); `chick-glb.test.ts` re-run by the orchestrator (stage 138 passed; `chick.glb` 819,812 bytes). On-stage checks wait on F2. See `docs/completion/F3.md`.
+
+**Amendments after F3 (2026-11-20), binding on F2, F4, F5, F6.**
+- **F3-a, sign geometry per character.** A manifest may carry `sign.clear` (`tilt_deg`, `pole_length`, in unscaled GLB units). The runtime `SignProp` uses them when present. Each character sets them so pole and board clear its head in hold, thrust and rest.
+- **F3-b, stowed props.** A second object may rest stowed (scaled 1/64 about its bone inside the body) and be keyed to full size by its own clips; recorded in `manifest.props`. Clips that un-stow a prop start without a cross-fade.
+- **F3-c, library.** F4 and F5 run in parallel: express a character through its `spec.json` and its own clips file. A change to `lib.py`, `build_character.py` or `clips_shared.py` is made only if unavoidable, is additive, and is listed in the completion note so the orchestrator can reconcile the two branches and rebuild every character.
+- **F3-d, known defects, not gates, owner's call later.** At 0.62 scale the chick's brows are about 1 px and nearly lost (face unaltered, as ruled). In shared `celebrate` and `react-positive` the chick's raised wings sink into its wide head; F1-d forbids replacing those clips. The beak overlaps the bottom centre of the pictogram card.
 
 **Dependencies:** F1 (F2 for its stage test) · **Model:** Fable 5.2
 **Files:** `assets/family/chick/{spec.json,chick.glb,clips.json,manifest.json,renders/}`,
