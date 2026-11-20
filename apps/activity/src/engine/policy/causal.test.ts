@@ -220,7 +220,7 @@ describe("elicitation comes before any nameGap", () => {
 });
 
 describe("row 1: a spark placed with the thinking box empty", () => {
-  it("fires once per run cycle, keyed by the first spark; not once the box has a version; not during a run", () => {
+  it("is keyed by the first spark; not once the box has a version; not during a run", () => {
     const s = new Session("r1", RUNG_1);
     expect(run(s.entries(), RUNG_1)).toEqual([]);
     s.sparks([SPARK_A]);
@@ -454,5 +454,75 @@ describe("a row does not re-fire for the same evidence", () => {
     ask(s, d.question!.questionId, d.question!.text);
     const reloaded = parseJsonl(s.entries().map((e) => JSON.stringify(e)).join("\n") + "\n");
     expect(run(reloaded, RUNG_1, 1_000)).toEqual([]);
+  });
+});
+
+// ---- Follow-up after review: plan amendments 49 and 50 ---------------------------------
+
+describe("row 1 fires at most once, and only before the first completed run (plan amendment 49)", () => {
+  it("not after a run has completed, though a spark is placed and the box is still empty", () => {
+    const s = new Session("r1-after", RUNG_1);
+    s.sparks([SPARK_A, SPARK_B]);
+    s.run(FAIR, [FLAT_1, MEDIUM]);
+    s.ev("ChartTabShown"); // so row 4 is out of the way
+    s.restart([FLAT_1, MEDIUM]);
+    s.sparks([SPARK_A]);
+    expect(policySignals(s.entries(), RUNG_1).sparkPlacedSeq).not.toBeNull();
+    expect(run(s.entries(), RUNG_1).some((d) => d.row === 1)).toBe(false);
+  });
+
+  it("not a second time before the first run either: a new spark cycle after the invitation gives nothing", () => {
+    const s = new Session("r1-once", RUNG_1);
+    s.sparks([SPARK_A]);
+    const first = run(s.entries(), RUNG_1);
+    expect(short(first)).toEqual([[1, "predict", "thinking-box", 1]]);
+    const sup = s.record.append({ kind: "support", intent: "predict", target: "thinking-box", ladderRung: 1, source: "rules", decisionKey: first[0]!.key });
+    s.uptake(sup.seq, "timed-out");
+    // A run started and cut short, then a spark again: a new spark seq, but no second invitation.
+    s.ev("SimulationStarted", {});
+    s.ev("SimulationRestarted");
+    s.sparks([SPARK_B]);
+    expect(policySignals(s.entries(), RUNG_1).sparkPlacedSeq).toBeGreaterThan(first[0]!.triggerSeq);
+    expect(deriveFacts(s.entries(), RUNG_1).runs).toEqual([]);
+    expect(run(s.entries(), RUNG_1)).toEqual([]);
+  });
+});
+
+describe("fired keys after a reload match the support's decisionKey exactly (plan amendment 50)", () => {
+  const keyed = (s: Session, key: string, ladderRung: 1 | 2 | 3) =>
+    s.record.append({ kind: "support", intent: "notice", target: "graph-tab", ladderRung, source: "rules", decisionKey: key });
+
+  it("a new trigger while the old episode for the same target is still climbing is NOT read as already fired", () => {
+    const s = new Session("climbing", RUNG_1);
+    s.run(FAIR, [FLAT_1, MEDIUM]);
+    const old = run(s.entries(), RUNG_1)[0]!;
+    expect(old.row).toBe(4);
+    const r1 = keyed(s, old.key, 1);
+    s.uptake(r1.seq, "timed-out");
+    // The student restarts and a second fair run ends while Hazbot is still leading to the graph for the first.
+    s.restart([FLAT_1, MEDIUM]);
+    s.run(FAIR, [FLAT_1, MEDIUM]);
+    const r2 = keyed(s, old.key, 2); // the OLD episode's next rung, written after the NEW trigger
+    const fresh = run(s.entries(), RUNG_1).find((d) => d.row === 4)!;
+    expect(fresh.key).not.toBe(old.key);
+    expect(r2.seq).toBeGreaterThan(fresh.triggerSeq);
+    expect(firedFromRecord(s.entries(), RUNG_1, [old, fresh])).toEqual([old.key]);
+    // The same record with the keys stripped (supports written before the amendment) is read the old way: both.
+    const unkeyed = s.entries().map((e) => (e.kind === "support" ? { ...e, decisionKey: undefined } : e));
+    expect(firedFromRecord(unkeyed, RUNG_1, [old, fresh])).toEqual([old.key, fresh.key]);
+  });
+
+  it("a keyed support for another decision with the same intent and target does not count; an unkeyed one after the trigger does; a refusal does", () => {
+    const s = new Session("keys", RUNG_1);
+    s.run(FAIR, [FLAT_1, MEDIUM]);
+    const d = run(s.entries(), RUNG_1)[0]!;
+    keyed(s, "4:999", 1);
+    expect(firedFromRecord(s.entries(), RUNG_1, [d])).toEqual([]);
+    s.support("notice", "graph-tab", 1);
+    expect(firedFromRecord(s.entries(), RUNG_1, [d])).toEqual([d.key]);
+    const t = new Session("keys2", RUNG_1);
+    t.run(FAIR, [FLAT_1, MEDIUM]);
+    t.record.append({ kind: "intent-refused", intent: "notice", target: "graph-tab", reason: "budget" });
+    expect(firedFromRecord(t.entries(), RUNG_1, [d])).toEqual([d.key]);
   });
 });

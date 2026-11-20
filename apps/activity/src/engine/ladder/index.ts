@@ -55,6 +55,18 @@ export interface StartOptions {
   // them those rungs do not exist for this episode.
   readonly ask?: LadderWords;
   readonly tell?: LadderWords;
+  // Written on every `support` entry of the episode (plan amendment 50).
+  readonly decisionKey?: string;
+  // Plan amendment 48: this episode is the routed reply to a question. The
+  // value is the seq of that question's answering `elicitation` entry (or its
+  // asking entry, when it lapsed unanswered). Accepted only when the ladder
+  // has seen that entry on this page visit, no earlier start has continued
+  // the same question, and the entry is no older than
+  // LADDER_TIMING.continuationWindowMs. An accepted continuation is the same
+  // intervention as its question: it is not counted against the budget and is
+  // not held by the quiet interval (the rung cap during a run still applies).
+  // One that is not accepted is an ordinary start.
+  readonly continues?: number;
 }
 
 export type StartResult =
@@ -65,6 +77,7 @@ export interface LadderOptions extends LadderPorts {
   readonly budget?: Partial<BudgetLimits>;
   readonly waits?: Partial<{ readonly [R in LadderRung]: number }>;
   readonly graceMs?: number;
+  readonly continuationWindowMs?: number;
 }
 
 export interface LadderState {
@@ -109,6 +122,27 @@ export function createLadder(opts: LadderOptions): Ladder {
   const tracker = createRunTracker();
   for (const e of history) if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
   const runInProgress = () => tracker.openSeq !== null;
+
+  // Questions seen on this page visit (plan amendment 48), by questionId.
+  const continuationWindowMs = opts.continuationWindowMs ?? LADDER_TIMING.continuationWindowMs;
+  const questions = new Map<string, { seqs: Map<number, number>; continued: boolean }>();
+  const noteQuestion = (e: EvidenceEntry) => {
+    if (e.kind === "rung") questions.clear();
+    if (e.kind !== "elicitation") return;
+    const q = questions.get(e.questionId) ?? { seqs: new Map<number, number>(), continued: false };
+    q.seqs.set(e.seq, e.at);
+    questions.set(e.questionId, q);
+  };
+  for (const e of history) noteQuestion(e);
+  // The question a start may continue, if it may.
+  const continuable = (seq: number | undefined) => {
+    if (seq === undefined) return null;
+    for (const q of questions.values()) {
+      const at = q.seqs.get(seq);
+      if (at !== undefined) return !q.continued && ports.now() - at <= continuationWindowMs ? q : null;
+    }
+    return null;
+  };
 
   let open: Episode | null = null;
   let last: Episode | null = null;
@@ -169,28 +203,38 @@ export function createLadder(opts: LadderOptions): Ladder {
       // climbs to rung 1 or above (`admit`), and cannot climb if the budget or
       // the quiet interval then forbids a start.
       let isCounted = rung >= 1;
-      if (isCounted) {
+      const question = isCounted ? continuable(o.continues) : null;
+      if (question) {
+        // The reply to a question: the same intervention (plan amendment 48).
+        if (runInProgress() && rung > budget.cap(true)) {
+          return refuse("run-in-progress", `start at rung ${rung} refused: run-in-progress`);
+        }
+        isCounted = false;
+      } else if (isCounted) {
         const why = budget.check(rung, ports.now(), runInProgress(), open !== null);
         if (why) return refuse(why, `start at rung ${rung} refused: ${why}`);
       }
       if (open) open.end("superseded", "superseded");
+      if (question) question.continued = true;
+      const continuation = question !== null;
 
       if (isCounted) budget.started();
       const ep = createEpisode(
-        { id: nextId++, intent: intent.name, target, source: o.source ?? "rules", startRung: rung, ceiling, options },
+        { id: nextId++, intent: intent.name, target, source: o.source ?? "rules", startRung: rung, ceiling, options, decisionKey: o.decisionKey },
         {
           ports,
           waits,
           cap: () => budget.cap(runInProgress()),
           admit: () => {
-            if (isCounted) return true;
+            if (isCounted || continuation) return true;
             if (budget.check(1, ports.now(), runInProgress(), false) !== null) return false;
             isCounted = true;
             budget.started();
             return true;
           },
           onSupport,
-          onEnded: (e) => onEnded(e, isCounted),
+          // A continuation showed something: its end starts a quiet interval like any other.
+          onEnded: (e) => onEnded(e, isCounted || continuation),
         },
       );
       open = ep;
@@ -205,6 +249,7 @@ export function createLadder(opts: LadderOptions): Ladder {
     },
 
     onEntry(e) {
+      noteQuestion(e);
       switch (e.kind) {
         case "rung":
           open?.end("superseded", "page-changed");

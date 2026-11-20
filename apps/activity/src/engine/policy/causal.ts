@@ -193,11 +193,13 @@ export const ROWS: readonly PolicyRow[] = [
     // prediction in one category of 52 (1-upstream-hazbot-code.md §6.2, N6). Wordless first
     // (REQ §5 rule 3); the page asks only at the top rung (6-durable-skills.md: ask before telling).
     row: 1,
-    name: "spark placed, thinking box empty",
+    name: "spark placed before the first completed run, thinking box empty, not yet invited",
     source: "REQ §2 decision 6, §7.2; 1-upstream-hazbot-code.md §6.2 N6",
     when(v) {
       const spark = v.signals.sparkPlacedSeq;
       if (spark === null || v.facts.inProgress !== null || v.facts.thinking.think !== null) return [];
+      // Plan amendment 49: only before the first completed run, and never repeated.
+      if (v.facts.runs.length > 0 || v.facts.supports.some((s) => s.intent === "predict")) return [];
       return [
         decision(1, "predict", "thinking-box", 1, spark, {
           ceiling: 6,
@@ -444,8 +446,17 @@ export function firedFromRecord(entries: readonly EvidenceEntry[], rung: string 
     (e): e is Extract<EvidenceEntry, { kind: "support" | "intent-refused" }> =>
       (e.kind === "support" || e.kind === "intent-refused") && (rung === null || e.rung === rung),
   );
+  // Plan amendment 50: a support that carries a decision key answers for that
+  // key and no other. Only entries without one (supports written before the
+  // amendment, and refusals) are matched by intent and target after the trigger.
+  const keyOf = (e: (typeof acted)[number]): string | undefined => (e.kind === "support" ? e.decisionKey : undefined);
   return decisions
-    .filter((d) => acted.some((e) => e.seq > d.triggerSeq && e.intent === d.intent && e.target === d.target))
+    .filter((d) =>
+      acted.some((e) => {
+        const key = keyOf(e);
+        return key !== undefined ? key === d.key : e.seq > d.triggerSeq && e.intent === d.intent && e.target === d.target;
+      }),
+    )
     .map((d) => d.key);
 }
 

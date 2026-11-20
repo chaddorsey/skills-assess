@@ -246,7 +246,7 @@ export function createEngine(opts: EngineOptions): Engine {
 
     if (d.intent === "holdBack") {
       fired.add(d.key);
-      record.append({ kind: "support", intent: "holdBack", target: d.target, ladderRung: 0, source: "rules" });
+      record.append({ kind: "support", intent: "holdBack", target: d.target, ladderRung: 0, source: "rules", decisionKey: d.key });
       return true;
     }
 
@@ -287,7 +287,9 @@ export function createEngine(opts: EngineOptions): Engine {
     const ceiling = d.ceiling ?? 7;
     const faded = isLadderTargetState(ls, d.target) ? ls.targets[d.target].fadeStart : null;
     const expected = Math.min(faded ?? startRung, ceiling);
-    if (expected >= 1) {
+    // The reply to a question is the same intervention as the question (plan
+    // amendment 48): no second unit of the budget, no quiet interval.
+    if (expected >= 1 && !d.continues) {
       // Questions count toward the page's interventions; the ladder counts only its own.
       if (questionsAsked > 0 && interventions() >= maxInterventions) {
         // (With no question asked the ladder's own count is the whole count, and it refuses itself.)
@@ -307,6 +309,8 @@ export function createEngine(opts: EngineOptions): Engine {
         fade: true,
         ceiling,
         source: "rules",
+        decisionKey: d.key,
+        ...(d.continues ? { continues: d.triggerSeq } : {}),
         ...(d.words?.ask ? { ask: { presenter: "activity" as const, text: d.words.ask } } : {}),
         ...(d.words?.tell ? { tell: { presenter: "activity" as const, text: d.words.tell } } : {}),
       },

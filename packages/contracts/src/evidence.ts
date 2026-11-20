@@ -187,6 +187,11 @@ export interface SupportEntry extends EntryBase {
   // ladder put words in the card; such words pass through no dispatcher
   // action, so this is their only place in the record.
   readonly words?: string;
+  // The policy decision that started the episode, "<row>:<triggerSeq>" (plan
+  // amendment 50): what the engine reads after a reload to know the decision
+  // was already acted on. Absent on supports written before the amendment and
+  // on supports no policy row chose.
+  readonly decisionKey?: string;
 }
 
 // How a support ended (REQ §5 rule 2).

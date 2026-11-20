@@ -548,3 +548,103 @@ describe("pages", () => {
     expect(w.engine.state()!.process.investigation!.fairTestRuns).toEqual([2]);
   });
 });
+
+// ---- Follow-up after review: plan amendments 48, 49, 50 ---------------------------------
+
+describe("follow-up after review (plan amendments 48–50)", () => {
+  it("the M2 walk spends at most four of six interventions; the reply to the answer costs none and does not wait", async () => {
+    const w = load();
+    await toFairTest(w);
+    await w.clock.advance(LADDER_WAIT_MS[1] + LADDER_WAIT_MS[2] + LADDER_WAIT_MS[3] + LADDER_WAIT_MS[4] + LADDER_WAIT_MS[5] + LADDER_WAIT_MS[6] + DEBOUNCE);
+    // The invitation to predict (1), the question with its reply (2), the graph (3).
+    expect(w.supports().map((s) => s.intent).filter((x, i, a) => a.indexOf(x) === i)).toEqual(["predict", "nameGap", "notice"]);
+    const spent = w.engine.ladder().budget.started + w.engine.status().questionsAsked;
+    expect(w.engine.ladder().budget.started).toBe(2);
+    expect(w.engine.status().questionsAsked).toBe(1);
+    expect(spent).toBe(3);
+    expect(spent).toBeLessThanOrEqual(4);
+    expect(w.of("intent-refused")).toEqual([]);
+    // Amendment 49: sparks were placed twice, the box stayed empty, and the invitation came once.
+    expect(w.of("student-event").filter((e) => e.name === "SparkPlaced")).toHaveLength(4);
+    expect(w.supports("thinking-box").map((s) => s.ladderRung)).toEqual([1, 2]);
+    // Amendment 50: every support carries the key of the decision that started its episode.
+    const ended = w.of("student-event").filter((e) => e.name === "SimulationEnded").map((e) => e.seq);
+    expect(new Set(w.supports("graph-tab").map((s) => s.decisionKey))).toEqual(new Set([`4:${ended[1]}`]));
+    expect(w.supports().every((s) => typeof s.decisionKey === "string" && w.engine.fired().includes(s.decisionKey))).toBe(true);
+  });
+
+  it("the reply starts at once even inside the quiet interval of an episode that has just ended", async () => {
+    const w = load();
+    sparks(w);
+    await w.clock.advance(DEBOUNCE);
+    // A short run: the prediction episode times out at rung 2 during it; the run ends 15 s later.
+    w.ev("SimulationStarted", startPayload(DEFAULTS));
+    await w.clock.advance(LADDER_WAIT_MS[1] + LADDER_WAIT_MS[2]);
+    const episodeEnded = w.engine.ladder().budget.lastEndedAt!;
+    w.ev("SimulationEnded", endPayload([FLAT_1, FLAT_2]));
+    // The question itself is a new exchange: it waits out the quiet interval.
+    await w.clock.advance(DEBOUNCE);
+    expect(w.of("elicitation")).toEqual([]);
+    await w.clock.advance(episodeEnded + QUIET - w.clock.now());
+    const q = w.of("elicitation")[0]!;
+    // Answered at once; a second episode ended meanwhile would not hold the reply either.
+    w.engine.answer(q.questionId, { choice: "find-out", text: null });
+    await w.clock.advance(DEBOUNCE);
+    expect(w.supports().at(-1)).toMatchObject({ intent: "nameGap", ladderRung: 6 });
+    expect(w.engine.ladder().budget.started).toBe(1);
+    expect(w.engine.status().questionsAsked).toBe(1);
+  });
+
+  it("a seventh independent intervention is still refused and recorded", async () => {
+    const w = load();
+    // Six fair runs of one setup with large fires, the graph never opened by the student.
+    // Interventions: the invitation to predict (1); the graph after runs 1–4 (2–5); and after
+    // the third identical run, once the graph episode is over, the repeat question (6).
+    sparks(w);
+    await w.clock.advance(1_000);
+    for (let i = 0; i < 6; i++) {
+      if (i > 0) w.ev("SimulationRestarted");
+      await runFor(w, FAIR, [FLAT_1, MEDIUM], 30_000);
+      // Let the whole graph episode play out, the quiet interval pass, and any question lapse.
+      await w.clock.advance(DEBOUNCE + 8_000 + 10_000 + 10_000 + 12_000 + 12_000 + 30_000 + QUIET + ENGINE_TIMING.elicitTimeoutMs + QUIET + 1_000);
+    }
+    expect(w.of("elicitation").map((e) => e.question)).toEqual([WORDS.row6.question.text]);
+    expect(w.engine.status().questionsAsked).toBe(1);
+    expect(w.engine.ladder().budget.started).toBe(5);
+    expect(w.supports().filter((s) => s.intent === "holdBack")).toHaveLength(1); // the lapsed question's reply: free
+    // Runs 5 and 6 each brought a graph decision the budget refused: recorded, one per refusal.
+    expect(w.of("intent-refused")).toMatchObject([
+      { intent: "notice", target: "graph-tab", reason: "budget" },
+      { intent: "notice", target: "graph-tab", reason: "budget" },
+    ]);
+    expect(new Set(w.supports("graph-tab").map((s) => s.decisionKey)).size).toBe(4);
+  });
+
+  it("across a reload: a new trigger whose turn had not come, while the old episode was still climbing, is acted on afterwards", async () => {
+    const a = load();
+    // No spark event, so no invitation to predict is in the way.
+    await runFor(a, FAIR, [FLAT_1, MEDIUM]);
+    await a.clock.advance(DEBOUNCE);
+    expect(a.supports("graph-tab").map((s) => s.ladderRung)).toEqual([1]);
+    const oldKey = a.supports("graph-tab")[0]!.decisionKey!;
+    // A second fair run is started and ends while the first episode is still open… (rung cap 2 during the run)
+    a.ev("SimulationRestarted");
+    a.ev("SimulationStarted", startPayload(FAIR));
+    await a.clock.advance(LADDER_WAIT_MS[1] - 1_000);
+    const end2 = a.ev("SimulationEnded", endPayload([FLAT_1, MEDIUM]));
+    await a.clock.advance(1_000 + DEBOUNCE);
+    // …and the old episode climbs on AFTER the new trigger.
+    expect(a.supports("graph-tab").map((s) => [s.ladderRung, s.decisionKey])).toEqual([[1, oldKey], [2, oldKey]]);
+    expect(a.supports("graph-tab")[1]!.seq).toBeGreaterThan(end2.seq);
+    expect(a.engine.decisions().map((d) => d.key)).toEqual([`4:${end2.seq}`]);
+    a.engine.dispose(); // the page is reloaded now
+
+    const b = load("a2p3", { store: a.store, clock: a.clock });
+    expect(b.engine.fired()).toEqual([]);
+    expect(b.engine.decisions().map((d) => d.key)).toEqual([`4:${end2.seq}`]);
+    await b.clock.advance(DEBOUNCE);
+    // Acted on once, faded from the rung the old episode reached (2 -> 1).
+    expect(b.supports("graph-tab").at(-1)).toMatchObject({ ladderRung: 1, decisionKey: `4:${end2.seq}` });
+    expect(b.engine.fired()).toEqual([`4:${end2.seq}`]);
+  });
+});

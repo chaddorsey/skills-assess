@@ -848,3 +848,92 @@ describe("a holdBack support in the history (Unit E7 records one itself)", () =>
     expect(b.ladder.state().targets["graph-tab"]).toMatchObject({ lastRung: 3, fadeStart: 2 });
   });
 });
+
+// ---- Follow-up after review: plan amendments 48 and 50 ---------------------------------
+
+describe("the reply to a question is the same intervention (plan amendment 48)", () => {
+  const SETUP_NOTICE: Intent = { name: "notice", target: "setup-button", rung: 1 };
+  const asked = (h: Harness, questionId = "q1") =>
+    h.record.append({ kind: "elicitation", questionId, format: "statements", question: "What were you trying to find out?", response: null, assistance: "prompted-neutral", supportSeq: null });
+  const answered = (h: Harness, questionId = "q1") =>
+    h.record.append({ kind: "elicitation", questionId, format: "statements", question: "What were you trying to find out?", response: { choice: "find-out", text: null }, assistance: "prompted-neutral", supportSeq: null });
+
+  it("is not counted against the budget and is not held by the quiet interval; its end starts one", async () => {
+    const h = harness();
+    h.ladder.start(GRAPH_TAB, { ceiling: 1 });
+    await h.clock.advance(LADDER_WAIT_MS[1]); // ended just now: the quiet interval is running
+    expect(h.ladder.start(SETUP_NOTICE)).toMatchObject({ ok: false, reason: "quiet-interval" });
+    asked(h);
+    const a = answered(h);
+    expect(h.ladder.start(SETUP_NOTICE, { continues: a.seq, ceiling: 1 })).toMatchObject({ ok: true, rung: 1 });
+    expect(h.ladder.state().budget.started).toBe(1);
+    await h.clock.advance(LADDER_WAIT_MS[1]);
+    expect(h.ladder.state().budget).toMatchObject({ started: 1, lastEndedAt: h.clock.now() });
+    expect(h.ladder.start(GRAPH_TAB)).toMatchObject({ ok: false, reason: "quiet-interval" });
+  });
+
+  it("is accepted even with the budget spent; an independent start is still refused", async () => {
+    const h = harness();
+    for (let i = 0; i < ENGINE_BUDGET.maxInterventionsPerPageVisit; i++) {
+      expect(h.ladder.start(GRAPH_TAB, { ceiling: 1 }).ok).toBe(true);
+      await h.clock.advance(LADDER_WAIT_MS[1] + ENGINE_BUDGET.minQuietIntervalMs);
+    }
+    asked(h);
+    const a = answered(h);
+    expect(h.ladder.start(SETUP_NOTICE)).toMatchObject({ ok: false, reason: "budget" });
+    expect(h.ladder.start(SETUP_NOTICE, { continues: a.seq })).toMatchObject({ ok: true });
+    expect(h.ladder.state().budget.started).toBe(ENGINE_BUDGET.maxInterventionsPerPageVisit);
+  });
+
+  it("one reply per question; an unknown seq, a stale answer, or a question from before the page was entered is an ordinary start", async () => {
+    const h = harness();
+    const q = asked(h);
+    const a = answered(h);
+    expect(h.ladder.start(SETUP_NOTICE, { continues: a.seq, ceiling: 1 }).ok).toBe(true);
+    await h.clock.advance(LADDER_WAIT_MS[1]);
+    // The same question again (by its asking entry): counted, so held by the quiet interval.
+    expect(h.ladder.start(SETUP_NOTICE, { continues: q.seq })).toMatchObject({ ok: false, reason: "quiet-interval" });
+    // Not an elicitation entry at all.
+    expect(h.ladder.start(SETUP_NOTICE, { continues: 1 })).toMatchObject({ ok: false, reason: "quiet-interval" });
+    await h.clock.advance(ENGINE_BUDGET.minQuietIntervalMs);
+
+    // Stale: older than the window.
+    asked(h, "q2");
+    const late = answered(h, "q2");
+    await h.clock.advance(LADDER_TIMING.continuationWindowMs + 1);
+    const before = h.ladder.state().budget.started;
+    expect(h.ladder.start(SETUP_NOTICE, { continues: late.seq, ceiling: 1 }).ok).toBe(true);
+    expect(h.ladder.state().budget.started).toBe(before + 1);
+    await h.clock.advance(LADDER_WAIT_MS[1] + ENGINE_BUDGET.minQuietIntervalMs);
+
+    // A new page forgets the page's questions.
+    asked(h, "q3");
+    const old = answered(h, "q3");
+    h.record.setRung("mountainTwoZone");
+    expect(h.ladder.start(SETUP_NOTICE, { continues: old.seq, ceiling: 1 }).ok).toBe(true);
+    expect(h.ladder.state().budget.started).toBe(1);
+  });
+
+  it("a lapsed question is continued by its asking entry, 45 s later; the rung cap during a run still applies", async () => {
+    const h = harness();
+    const q = asked(h);
+    await h.clock.advance(45_000);
+    expect(LADDER_TIMING.continuationWindowMs).toBeGreaterThan(45_000);
+    h.student("SimulationStarted");
+    expect(h.ladder.start({ ...SETUP_NOTICE, rung: 3 }, { continues: q.seq })).toMatchObject({ ok: false, reason: "run-in-progress" });
+    // The refused start did not use the question up.
+    expect(h.ladder.start(SETUP_NOTICE, { continues: q.seq })).toMatchObject({ ok: true, rung: 1 });
+    expect(h.ladder.state().budget.started).toBe(0);
+  });
+});
+
+describe("decisionKey (plan amendment 50)", () => {
+  it("is written on every support of the episode, and on none without it", async () => {
+    const h = harness();
+    h.ladder.start(GRAPH_TAB, { ceiling: 2, decisionKey: "4:17" });
+    await h.clock.advance(LADDER_WAIT_MS[1] + LADDER_WAIT_MS[2] + ENGINE_BUDGET.minQuietIntervalMs);
+    expect(h.supports().map((s) => [s.ladderRung, s.decisionKey])).toEqual([[1, "4:17"], [2, "4:17"]]);
+    h.ladder.start(GRAPH_TAB, { ceiling: 1 });
+    expect("decisionKey" in h.supports().at(-1)!).toBe(false);
+  });
+});

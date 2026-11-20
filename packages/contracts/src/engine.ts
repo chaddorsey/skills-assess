@@ -197,6 +197,11 @@ export const LADDER_TIMING = {
   // stamped with that episode's assistance, not `unaided-after-support`: the
   // support was plausibly still working. A guess.
   uptakeGraceMs: 10_000,
+  // Plan amendment 48: an episode that is the routed reply to a question is
+  // part of the same intervention only if it starts this soon after the
+  // question's answering entry (or, when nobody answered, its asking entry —
+  // so this must exceed ENGINE_TIMING.elicitTimeoutMs). A guess.
+  continuationWindowMs: 60_000,
 } as const;
 
 // Why the ladder refused to start an episode. The CALLER records a refusal

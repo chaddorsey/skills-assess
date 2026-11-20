@@ -69,6 +69,8 @@ export interface EpisodeSpec {
   // The caller's ceiling (never above 7; rung 8 does not exist).
   readonly ceiling: LadderRung;
   readonly options: RealiseOptions;
+  // Written on every support of the episode (plan amendment 50).
+  readonly decisionKey?: string;
 }
 
 export interface EpisodeDeps {
@@ -205,6 +207,7 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
       ladderRung: rung,
       source: spec.source,
       ...(words !== null ? { words } : {}),
+      ...(spec.decisionKey !== undefined ? { decisionKey: spec.decisionKey } : {}),
     }) as SupportEntry;
     const seq = support.seq;
     current = { rung, seq };

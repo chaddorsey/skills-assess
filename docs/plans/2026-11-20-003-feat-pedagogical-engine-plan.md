@@ -328,6 +328,25 @@ which 45 are the ladder's).** Rulings by the orchestrating session for E7:
     "experiment", "control" and "variable" appear in nothing shown before the student
     has set up a comparison themselves.
 
+**Amendments after E7 (2026-11-20; evidence in `docs/completion/E7.md`; unit tests
+run by the orchestrator: activity 801 passed, 1 skipped).**
+
+48. A question and its routed reply are one intervention. The reply does not spend
+    the budget and is not held by the quiet interval (`continues` on `ladder.start`,
+    accepted within 60 seconds).
+49. Row 1 (the invitation to predict) fires at most once per page, before the first
+    completed run, and is not repeated after a reload.
+50. `support` entries carry `decisionKey` ("row:triggerSeq"); reload matching is exact
+    on it. `intent-refused` entries carry no key and still match by intent and target.
+51. Accepted as built for this pass: row 4 climbs on to a question about the lines
+    after the highlight; row 6 (three identical setups) has its own question and
+    three statements, designed by the building agent; `ClaimVersion` does not carry
+    `kept`; `holdBack` is recorded as a rung-0 support; dismissing a question routes
+    like "Something else".
+52. Not exercised in a browser by E7: the card being answered, any worded rung, the
+    graph episode, Hazbot moving to the thinking box, going home. E10 covers the
+    first four on the drought page. The terrain page remains unverified (amendment 17).
+
 ### Wave 1 — parallel
 
 - [x] **Unit E1: The graph.** Opus. Patch
@@ -414,7 +433,7 @@ which 45 are the ladder's).** Rulings by the orchestrating session for E7:
 
 ### Wave 3 — sequential
 
-- [ ] **Unit E7: The causal policy, wired.** Fable. `policy/causal.ts`, `engine/index.ts`,
+- [x] **Unit E7: The causal policy, wired.** Fable. `policy/causal.ts`, `engine/index.ts`,
   `features/engine.ts`, mounted from `main.ts` when `engine=causal`. First rows:
   1. spark placed, thinking box empty → `predict`, target thinking box, from rung 1;
   2. run ended, zones identical on every variable → `elicit` ("What were you trying
