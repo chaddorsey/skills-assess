@@ -1,0 +1,57 @@
+[
+  {
+    "name": "idle",
+    "seconds": 2,
+    "loop": true
+  },
+  {
+    "name": "travel",
+    "seconds": 0.8,
+    "loop": true
+  },
+  {
+    "name": "point",
+    "seconds": 1,
+    "loop": false
+  },
+  {
+    "name": "look-hold",
+    "seconds": 1.2,
+    "loop": false
+  },
+  {
+    "name": "speak",
+    "seconds": 0.9,
+    "loop": false
+  },
+  {
+    "name": "indicate-region",
+    "seconds": 1.4,
+    "loop": false
+  },
+  {
+    "name": "react-positive",
+    "seconds": 0.9,
+    "loop": false
+  },
+  {
+    "name": "react-concern",
+    "seconds": 1.5,
+    "loop": false
+  },
+  {
+    "name": "celebrate",
+    "seconds": 1.6,
+    "loop": false
+  },
+  {
+    "name": "go-home",
+    "seconds": 0.8,
+    "loop": true
+  },
+  {
+    "name": "blink",
+    "seconds": 0.35,
+    "loop": false
+  }
+]
