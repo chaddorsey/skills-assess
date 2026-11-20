@@ -262,7 +262,7 @@ by the orchestrating session on the questions E5 left for E7:
 
 ### Wave 1 — parallel
 
-- [ ] **Unit E1: The graph.** Opus. Patch
+- [x] **Unit E1: The graph.** Opus. Patch
   `patches/wildfire-model/0003-graph-hook.patch` adding
   `window.hazbotGraph { get(), highlight(spec | null) }`: `get()` returns whether the
   panel is open, whether all data is shown, the plot area in canvas pixels, both axis
@@ -288,7 +288,7 @@ by the orchestrating session on the questions E5 left for E7:
     drawing, and after `clearGraphHighlight` at most 10 do;
   - `docs/completion/E1.md` states, from a measured run, the largest pixel rise of a
     line on that run, and whether the vertical axis expands past 100.
-- [ ] **Unit E2: Floating.** Sonnet. `packages/stage`: `MoveOptions.gait`, float as
+- [x] **Unit E2: Floating.** Sonnet. `packages/stage`: `MoveOptions.gait`, float as
   default for `moveTo` and `goHome`, walk for `stepTo`; realiser for `stepTo`.
   Complete when: `packages/stage` vitest passes with a new test asserting that during
   a float no track of the `travel` clip is playing and the foot point still lands
