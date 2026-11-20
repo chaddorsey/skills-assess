@@ -241,6 +241,25 @@ by the orchestrating session on the questions E5 left for E7:
     evidence", though they are not independent in Ault's sense. Recorded as a known
     weakness of that reading.
 
+**Amendments after E1 (2026-11-20; evidence in `docs/completion/E1.md`).**
+
+29. **E7 row 4 is redefined, replacing amendment 13.** No rise between consecutive
+    drawn points reached 15 px in either measured run (5.1 and 2.5 px). The graph
+    "has something to show" when, for the fair-test run, some zone's final burned
+    area is at least 6,000 acres — about 15 px of rise on the fixed 0–100 thousand
+    acre axis (plot height ≈ 250 px). This is a fact from `SimulationEnded`, needs no
+    geometry, and is a constant in `packages/contracts/src/engine.ts`.
+30. **The same setup gives very different fires.** Two runs of the E1 spec's setup on
+    rung 1 burned 27k/44k acres over 139 hours and 1.6k/2.3k acres over 42.7 hours.
+    On the small run the graph is nearly flat (10 px over the whole line with all
+    data shown). Row 4 therefore fires on some fair-test runs and not others; that is
+    intended.
+31. The graph highlight is not cleared automatically. The ladder (E6) clears it when
+    the episode for that target ends.
+32. After merging E1 the orchestrator rebuilt the simulation in the main checkout
+    (`npm run upstream:sync && npm run build:sim`); `apps/activity/public/sim` now
+    carries patch `0003`.
+
 ### Wave 1 — parallel
 
 - [ ] **Unit E1: The graph.** Opus. Patch
