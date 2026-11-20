@@ -163,3 +163,6 @@ Hands must be able to hold a sign pole: a mitten that can close around a stick.
 - Hazbot is rebuilt onto the family skeleton if that causes no noticeable visual
   change; details and the required before/after check are in `README.md`.
 - See `README.md` for the index, state of every piece, and what is open.
+- Hazbot's face does not change. Where Hazbot and the family differ, the family
+  is changed to cohere with Hazbot.
+- The rabbit's legs may read as long only in motion; the shared skeleton is kept.

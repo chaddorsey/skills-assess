@@ -19,7 +19,7 @@ design only: 2D sheets and specifications. Nothing here is built in 3D yet.
 
 | Piece | Where | State |
 |---|---|---|
-| Rabbit | `rabbit/` | Two rounds. Strongest. Has `turnaround-neutral` for 3D, and the only telescoping arm that reads (`pose-holding-sign.png`). **Owner still to judge the leg length.** |
+| Rabbit | `rabbit/` | Two rounds. Strongest. Has `turnaround-neutral` for 3D, and the only telescoping arm that reads (`pose-holding-sign.png`). Leg length accepted by the owner (long only in motion). |
 | Mole | `mole/` | Two rounds. Sign pose solved; thumbless grip diagrammed. Part ids repeat across views in `turnaround.svg` — fix before a build reads it. |
 | Crocodile | `crocodile/` | Two rounds. Reads in colour; front/back fail in pure silhouette, accepted. |
 | Chick | `chick/` | One round. Sign pose already one-handed. Thin outlines on small parts. |
@@ -48,6 +48,18 @@ Each character folder regenerates from its `build.py`.
 - NEW — **Hazbot is rebuilt onto the family skeleton if that causes no
   noticeable visual change; otherwise discuss first.** (OQ-1.) Assessment below.
 
+- NEW (later) — **Hazbot's face does not change; it is well known.** This answers
+  `rig/OPEN-QUESTIONS.md` OQ-5: Hazbot keeps its modelled face and will not move
+  to the family's drawn screen. Accepted consequence: Hazbot cannot show a
+  pictogram on its visor. **Where the two differ, the family is changed to
+  cohere with Hazbot, never the reverse** — plan for that work. Concretely: the
+  family's eyes, brows, mouth and blink must match Hazbot's as built in shape,
+  size relative to the screen, and motion, judged side by side on the stage; if
+  a drawn screen cannot match closely enough, the family's faces are modelled
+  the way Hazbot's are, with pictograms shown by a swappable screen surface.
+- NEW (later) — **The rabbit's legs may read as long only in motion.** The shared
+  skeleton matters more (answers OQ-9). No raised hips.
+
 ## The Hazbot rebuild (OQ-1): what it would do
 
 Measured by the rig agent from `assets/hazbot/hazbot.glb`; not re-measured since.
@@ -60,9 +72,9 @@ Measured by the rig agent from `assets/hazbot/hazbot.glb`; not re-measured since
 - **Add bones with no geometry**: two telescope sleeves and eight sockets (sign
   grips and similar). Invisible.
 - **Keep** Hazbot's extra `helmet` and `brow` bones. No change.
-- **Not part of this rebuild:** replacing Hazbot's modelled face with the
-  family's drawn screen (OQ-5). That WOULD change how Hazbot looks and is a
-  separate decision.
+- **Not part of this rebuild, and now ruled out:** replacing Hazbot's modelled
+  face with the family's drawn screen (OQ-5). The owner has decided Hazbot's face
+  does not change.
 
 Verdict against the owner's test: no noticeable visual issue is expected, so the
 rebuild should go ahead — AFTER the build session's goal
@@ -82,8 +94,9 @@ difference, stop and discuss.
 
 ## Open
 
-- Owner: rabbit leg length (OQ-9); whether Hazbot's face moves to the drawn
-  screen (OQ-5); whether rabbit and mole stay.
+- Owner: whether rabbit and mole stay.
+- Design: a side-by-side face comparison of the family against Hazbot as built,
+  and whatever change to the family's faces it shows is needed.
 - Design not started: hedgehog redesign; longer-answer signs (reopens board size,
   spacing, how many fit); the other entrances; a properly drawn telescoping
   forearm for all five (rabbit's is the model); a line-up of all five beside
