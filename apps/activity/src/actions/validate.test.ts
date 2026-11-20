@@ -153,6 +153,9 @@ describe("validateAction — rejections", () => {
     );
     expect(rejected({ type: "view", region: { name: "burned", colour: "red" } }).code).toBe("invalid-parameter");
   });
+  it("the thinking box is a valid surface target (Unit E4)", () => {
+    expect(validateRequest({ source: "script", action: { type: "pointAt", target: { kind: "surface", id: "thinking" } } }).ok).toBe(true);
+  });
   it("unknown target: anchor, surface id, region name, target kind", () => {
     expect(rejected({ type: "moveTo", target: anchor("moon-button") }).code).toBe("unknown-target");
     expect(rejected({ type: "moveTo", target: { kind: "surface", id: "ceiling" } }).code).toBe("unknown-target");

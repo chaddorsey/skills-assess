@@ -20,6 +20,9 @@ import {
 } from "./index";
 
 describe("vocabulary", () => {
+  it("names four places on our own surface, the thinking box among them (Unit E4)", () => {
+    expect(contracts.SURFACE_IDS).toEqual(["home", "prompt", "sim", "thinking"]);
+  });
   it("gives every action exactly one tier", () => {
     expect(Object.keys(ACTION_SPECS).sort()).toEqual([...ACTION_TYPES].sort());
     expect(new Set(ACTION_TYPES).size).toBe(ACTION_TYPES.length);

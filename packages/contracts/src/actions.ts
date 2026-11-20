@@ -52,7 +52,8 @@ export const ANY_ANCHOR_IDS = [...ANCHOR_IDS, ...EXTRA_ANCHOR_IDS] as const;
 export type AnyAnchorId = (typeof ANY_ANCHOR_IDS)[number];
 
 // Places on our own surface a target may name.
-export const SURFACE_IDS = ["home", "prompt", "sim"] as const;
+// `thinking` is the thinking box's own region (Unit E4); empty unless the page URL carries engine=causal.
+export const SURFACE_IDS = ["home", "prompt", "sim", "thinking"] as const;
 export type SurfaceId = (typeof SURFACE_IDS)[number];
 
 // Named regions the bridge derives from cell state. `zone`, `spark` and `town`
