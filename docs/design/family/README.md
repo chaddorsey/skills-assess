@@ -113,9 +113,11 @@ difference, stop and discuss.
     pale mask-like muzzle, long claws, forward lean. The mole's files stay in
     `mole/` as the record; its thumbless-grip idea is not needed (the elephant
     has mitten hands).
-  - Temperament and entrance are not yet decided. Suggested: careful with its
-    weight, remembers what happened last run, stomps in and makes the others
-    bounce.
+  - Temperament and entrance, accepted by the owner ON TRIAL (2026-11-20:
+    "let's give those two a trial as we experiment"), so open to change once
+    seen: careful with its weight; REMEMBERS what happened last run and
+    compares this run against it — the one character who does; stomps in and
+    makes the others bounce.
 - **The scramble must be reworked for the elephant.** `group/SCRAMBLE.md`, the
   storyboard, `group/SCENARIOS.md` and `group/RIG-NEEDS.md` are written for a
   mole that pops up through the bottom edge; the gag "mole pops up under the
