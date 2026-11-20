@@ -18,6 +18,9 @@ import type {
   CameraPose,
   CellBounds,
   Emote,
+  GraphHighlightSpec,
+  GraphSeries,
+  GraphStretch,
   HighlightRequest,
   HighlightStyle,
   HoldAction,
@@ -146,6 +149,29 @@ export interface HighlightHook {
   status(): HighlightStatus;
 }
 
+// ---- Unit E1 ports ---------------------------------------------------------------
+// The simulation's graph (patch 0003), through the bridge. Plain data (K2).
+
+// What pressing the graph's own tab did: "pressed"; "already" when the panel
+// was already in the wanted state (nothing pressed); null when it could not
+// be pressed (simulation not loaded, no tab).
+export type GraphTabOutcome = "pressed" | "already" | null;
+
+export interface SimGraphPort {
+  open(): GraphTabOutcome;
+  close(): GraphTabOutcome;
+  // Settles once the panel has finished sliding (its plot area is steady and
+  // inside the frame), or after a bound. Absent: done at once.
+  settled?(): Promise<void>;
+  // What to mark for a series and stretch on the graph AS DRAWN NOW: the
+  // whole line, or the hours of its steepest stretch. Null when the line is
+  // not drawn now (panel closed, no data, hidden through the legend).
+  spec(series: GraphSeries, stretch: GraphStretch): GraphHighlightSpec | null;
+  // Marks the spec in the chart's own drawing; null clears. False when the
+  // graph's hook is not there.
+  highlight(spec: GraphHighlightSpec | null): boolean;
+}
+
 // What the orchestrator wires. Every port is optional: a realiser whose port
 // is absent refuses with a reason naming it, so a partly-wired surface still
 // runs and the record says exactly what could not be shown.
@@ -173,6 +199,15 @@ export interface RealiserPorts {
   readonly timers?: RealiserTimers;
   // Receives the highlight test hook once, when the realisers are created.
   readonly exposeHighlight?: (hook: HighlightHook) => void;
+
+  // Unit E1.
+  readonly simGraph?: SimGraphPort;
+  // The record's `expectEcho` (plan KE4, amendment 2): a realiser that makes
+  // the simulation log something as if the student did it calls this from its
+  // `recorded(seq)` callback, so the echo is stamped `actor: "hazbot"`,
+  // `causeSeq: seq`. Safe there because the simulation's log reaches the host
+  // by postMessage, i.e. after the synchronous `recorded` call.
+  readonly expectEcho?: (name: string, causeSeq: number, ttlMs: number) => void;
 }
 
 export interface RealiserContext extends RealiserPorts {

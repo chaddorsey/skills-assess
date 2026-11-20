@@ -1,0 +1,183 @@
+From 4931c7ae67eede2b41eb2d5377b4ed5545bef31d Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH 3/3] Expose the graph's geometry and a highlight hook
+
+A small module, exposed as window.hazbotGraph {get, highlight}, lets a host
+page read the Acres Burned graph and mark a line inside the chart's own
+drawing. get() returns plain data from the chart's own scales and chartArea:
+whether the panel is open, whether every recorded hour is drawn, the canvas
+rectangle, the plot area, both axis ranges, and per series its zone, colour
+and drawn points as { hour, acres, x, y }. highlight({ zone, fromHour?,
+toHour? }) draws a halo under that line (or the hours from..to of it) from a
+chart.js plugin before the lines are stroked; highlight(null) removes it. It
+touches no simulation state.
+
+diff --git a/src/charts/components/line-chart.tsx b/src/charts/components/line-chart.tsx
+index 8be4af3..812ee03 100644
+--- a/src/charts/components/line-chart.tsx
++++ b/src/charts/components/line-chart.tsx
+@@ -9,6 +9,7 @@ import { hexToRGBValue } from "../utils";
+ import { LineChartControls } from "./line-chart-controls";
+ import { BaseComponent } from "../../components/base";
+ import { annotationIconPlugin, iconBandHeight } from "./annotation-icons";
++import { hazbotGraphPlugin } from "../../components/graph-hook";
+ 
+ const LEGEND_LINE_LENGTH = 25;
+ 
+@@ -351,7 +352,7 @@ export class LineChart extends BaseComponent<ILineProps, ILineState> {
+         // annotationIconPlugin must stay after ChartAnnotation: the annotation plugin also
+         // self-registers globally, so it strokes its lines twice per frame, and only a later array
+         // position beats the second pass. Moving it first puts the lines over the icons.
+-        plugins={[ChartAnnotation, legendPlugin, yAxisLinePlugin, annotationIconPlugin]}
++        plugins={[ChartAnnotation, legendPlugin, yAxisLinePlugin, annotationIconPlugin, hazbotGraphPlugin]}
+       />;
+     return (
+       <div className="line-chart-container">
+diff --git a/src/components/graph-hook.ts b/src/components/graph-hook.ts
+new file mode 100644
+index 0000000..38567ef
+--- /dev/null
++++ b/src/components/graph-hook.ts
+@@ -0,0 +1,119 @@
++// The graph, read and marked from outside the model. It lets a host page find a zone's line (or the hours
++// where it climbs) and call attention to it inside the graph's own drawing. It touches no simulation state.
++//
++// window.hazbotGraph.get()                  // plain data: open, allData, canvas, plot, axes, series
++// window.hazbotGraph.highlight({ zone, fromHour?, toHour? })  // a halo under that zone's line
++// window.hazbotGraph.highlight(null)        // removes it
++//
++// Geometry comes from the chart's own scales and chartArea, in chart pixels (the canvas's CSS pixels, origin
++// at its top-left); `canvas` is the canvas's rectangle in the simulation's viewport. A series' points are the
++// points drawn now (the "Show Recent Data" window, downsampled), and `acres` is the plotted value, in
++// thousands of acres as the axis says.
++
++export interface GraphHighlight {
++  zone: number;
++  fromHour?: number;
++  toHour?: number;
++}
++
++interface GraphSource {
++  isOpen: () => boolean;
++  dataSets: () => Array<{ dataPoints: Array<{ a1: number }>; visibleDataPoints: Array<{ a1: number }> }>;
++}
++
++const HALO_COLOR = "rgba(255, 196, 0, 0.6)";
++const HALO_WIDTH = 12;
++
++let chartInstance: any = null;
++let source: GraphSource | null = null;
++let highlight: GraphHighlight | null = null;
++
++// The Graph component supplies what the chart instance does not know: whether the panel is open, and every
++// recorded point. Returns the uninstaller.
++export const installGraphSource = (s: GraphSource) => {
++  source = s;
++  return () => { if (source === s) source = null; };
++};
++
++const zoneOf = (dataset: any, index: number) => {
++  const match = /(\d+)\s*$/.exec(String(dataset?.label ?? ""));
++  return match ? Number(match[1]) : index + 1;
++};
++
++const range = (points: Array<{ a1: number }>) => points.length
++  ? [Math.min(...points.map(p => p.a1)), Math.max(...points.map(p => p.a1))] : [];
++
++export const getGraph = () => {
++  const open = !!source?.isOpen();
++  const allData = (source?.dataSets() ?? []).every(ds =>
++    range(ds.visibleDataPoints).join() === range(ds.dataPoints).join());
++  const chart = chartInstance;
++  const xScale = chart?.scales?.["x-axis-0"];
++  const yScale = chart?.scales?.["y-axis-0"];
++  if (!chart?.canvas || !chart.chartArea || !xScale || !yScale) {
++    return { open, allData, canvas: null, plot: null, hours: null, acres: null, series: [],
++      highlight: highlight && { ...highlight } };
++  }
++  const rect = chart.canvas.getBoundingClientRect();
++  const area = chart.chartArea;
++  return {
++    open,
++    allData,
++    canvas: { left: rect.left, top: rect.top, width: rect.width, height: rect.height,
++      chartWidth: chart.width, chartHeight: chart.height },
++    plot: { left: area.left, top: area.top, right: area.right, bottom: area.bottom },
++    hours: { min: xScale.min, max: xScale.max },
++    acres: { min: yScale.min, max: yScale.max },
++    series: (chart.data.datasets ?? []).map((dataset: any, i: number) => ({
++      zone: zoneOf(dataset, i),
++      color: String(dataset.borderColor),
++      visible: chart.isDatasetVisible(i),
++      points: (dataset.data ?? []).map((p: { x: number; y: number }) => ({
++        hour: Number(p.x), acres: Number(p.y), x: xScale.getPixelForValue(p.x), y: yScale.getPixelForValue(p.y)
++      }))
++    })),
++    highlight: highlight && { ...highlight }
++  };
++};
++
++export const setGraphHighlight = (spec: GraphHighlight | null) => {
++  const finiteOrAbsent = (v: unknown) => v === undefined || Number.isFinite(v);
++  if (spec !== null && !(spec && Number.isInteger(spec.zone) && finiteOrAbsent(spec.fromHour) &&
++      finiteOrAbsent(spec.toHour))) {
++    throw new TypeError("hazbotGraph.highlight: spec must be null or { zone, fromHour?, toHour? }");
++  }
++  highlight = spec && { zone: spec.zone, fromHour: spec.fromHour, toHour: spec.toHour };
++  chartInstance?.draw();
++};
++
++// Registered on the line chart. Keeps the live chart (react-chartjs-2 rebuilds it on every render) and draws
++// the halo under the highlighted line, clipped to the plot area and the hour range, before the lines draw.
++export const hazbotGraphPlugin = {
++  afterInit(chart: any) { chartInstance = chart; },
++  destroy(chart: any) { if (chartInstance === chart) chartInstance = null; },
++  beforeDatasetsDraw(chart: any) {
++    const zone = highlight?.zone;
++    const index = (chart.data.datasets ?? []).findIndex((d: any, i: number) => zoneOf(d, i) === zone);
++    if (!highlight || index < 0 || !chart.isDatasetVisible(index)) return;
++    const line = chart.getDatasetMeta(index).dataset;
++    const xScale = chart.scales["x-axis-0"];
++    const area = chart.chartArea;
++    const left = highlight.fromHour === undefined ? area.left : Math.max(area.left, xScale.getPixelForValue(highlight.fromHour));
++    const right = highlight.toHour === undefined ? area.right : Math.min(area.right, xScale.getPixelForValue(highlight.toHour));
++    if (!line?._view || right <= left) return;
++    const ctx = chart.ctx;
++    const view = line._view;
++    ctx.save();
++    ctx.beginPath();
++    ctx.rect(left, area.top, right - left, area.bottom - area.top);
++    ctx.clip();
++    line._view = { ...view, borderColor: HALO_COLOR, borderWidth: HALO_WIDTH, borderDash: [],
++      borderCapStyle: "round", borderJoinStyle: "round" };
++    try { line.draw(); } finally { line._view = view; ctx.restore(); }
++  }
++};
++
++(window as unknown as { hazbotGraph?: unknown }).hazbotGraph = {
++  get: getGraph,
++  highlight: setGraphHighlight
++};
+diff --git a/src/components/graph.tsx b/src/components/graph.tsx
+index ca10dce..3e6add1 100644
+--- a/src/components/graph.tsx
++++ b/src/components/graph.tsx
+@@ -7,6 +7,7 @@ import { Annotation } from "../charts/models/chart-annotation";
+ import { DataPoint, ChartDataSet } from "../charts/models/chart-data-set";
+ import { AnnotationEventKind, FIRE_LINE_EVENT, HELITACK_EVENT } from "../charts/components/annotation-icons";
+ import { ChartDataModel } from "../charts/models/chart-data";
++import { installGraphSource } from "./graph-hook";
+ 
+ const chartColor0 = "#e85bd4";
+ const chartColor1 = "#2b95f0";
+@@ -61,6 +62,9 @@ const buildEventAnnotation = (kind: AnnotationEventKind, hour: number, actionOrd
+ export const Graph = observer(function WrappedComponent() {
+   const { simulation, chartStore, ui } = useStores();
+ 
++  useEffect(() => installGraphSource({ isOpen: () => ui.showChart, dataSets: () => chartStore.chart.dataSets }),
++    [ui, chartStore]);
++
+   // A restored run draws its saved graph, so the effects that build the graph live skip it.
+   useEffect(() => {
+     // only add chart annotation after the simulation has been started

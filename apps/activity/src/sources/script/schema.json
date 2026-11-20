@@ -84,7 +84,8 @@
         "terrain-next",
         "terrain-wind",
         "right-panel-tab",
-        "right-panel"
+        "right-panel",
+        "vegetation-key-switch"
       ]
     },
     "surfaceId": {

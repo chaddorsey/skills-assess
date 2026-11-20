@@ -74,6 +74,23 @@ test('sync twice yields the identical HEAD sha, and does not fetch when the pin 
   assert.equal(c.head, a.head);
 });
 
+// Unit E1 (pedagogical engine plan): the real series has three patches. A third
+// valid patch, numbered after the first two, is applied last, on top of them.
+test('a three-patch series applies in file-name order, reproducibly', () => {
+  const w = makeWorld();
+  const third = path.join(w.patchesDir, '0003-third.patch');
+  writeFileSync(third, [
+    'From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001',
+    'From: t <t@invalid>', 'Date: Wed, 1 Jan 2020 00:00:00 +0000', 'Subject: [PATCH] third', '', '---',
+    'diff --git a/a.txt b/a.txt', '--- a/a.txt', '+++ b/a.txt', '@@ -1,3 +1,3 @@', ' one', '-TWO', '+2', ' three', '-- ', '2.0', ''
+  ].join('\n'));
+  const a = syncUpstream(opts(w));
+  assert.deepEqual(a.applied, [...w.files, '0003-third.patch']);
+  assert.equal(git(w.cloneDir, 'rev-list', '--count', `${w.commit}..HEAD`), '3');
+  assert.equal(readFileSync(path.join(w.cloneDir, 'a.txt'), 'utf8'), 'one\n2\nthree\n');
+  assert.equal(syncUpstream(opts(w)).head, a.head);
+});
+
 test('a patch that does not apply fails sync, names the file, and leaves the clone at the pin', () => {
   const w = makeWorld();
   // Third patch edits a line the first patch already changed, so it cannot apply.

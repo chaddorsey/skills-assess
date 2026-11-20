@@ -670,13 +670,11 @@ describe("the default realisers, through the gate", () => {
 
   // Pedagogical engine plan, Unit E0: the five new actions are validated and
   // permitted like any other, and their realisers refuse until E1 / E2.
+  // (Unit E1 realised the four graph actions; without the simGraph port they
+  // now refuse naming the port — the next test.)
   it("the graph actions and stepTo refuse, naming the unit that will realise them", () => {
     const w = world();
     for (const [action, reason] of [
-      [{ type: "openGraph" }, "openGraph is not realised yet (Unit E1)"],
-      [{ type: "closeGraph" }, "closeGraph is not realised yet (Unit E1)"],
-      [{ type: "highlightGraph", series: "zone1", stretch: "whole" }, "highlightGraph is not realised yet (Unit E1)"],
-      [{ type: "clearGraphHighlight" }, "clearGraphHighlight is not realised yet (Unit E1)"],
       [{ type: "stepTo", target: startAnchor }, "stepTo is not realised yet (Unit E2)"],
     ] as const) {
       for (const source of ["rules", "model"]) {
@@ -688,6 +686,63 @@ describe("the default realisers, through the gate", () => {
     expect(w.calls).toEqual([]);
     expect(w.ofKind("action-dispatched")).toEqual([]);
     expect(w.dispatcher.queued()).toBe(0);
+  });
+
+  // Unit E1: the graph actions, through the gate, with a fake simGraph port.
+  it("the graph actions refuse, naming the port, when the simGraph port is not wired", () => {
+    const w = world();
+    for (const action of [
+      { type: "openGraph" },
+      { type: "closeGraph" },
+      { type: "highlightGraph", series: "zone1", stretch: "whole" },
+      { type: "clearGraphHighlight" },
+    ] as const) {
+      expect(w.dispatcher.dispatch(script(action)).outcome(), action.type).toMatchObject({
+        ok: false, code: "refused", reason: expect.stringContaining("simGraph port not wired"),
+      });
+    }
+  });
+
+  it("openGraph presses the tab once, and the simulation's echo is stamped hazbot with the dispatch's seq", () => {
+    let open = false;
+    const presses: string[] = [];
+    const record: { current: ReturnType<typeof world>["record"] | null } = { current: null };
+    const simGraph = {
+      open: () => (open ? "already" as const : (presses.push("open"), (open = true), "pressed" as const)),
+      close: () => (!open ? "already" as const : (presses.push("close"), (open = false), "pressed" as const)),
+      spec: () => null,
+      highlight: () => true,
+    };
+    const w = world({
+      context: {
+        simGraph,
+        expectEcho: (name: string, causeSeq: number, ttlMs: number) => record.current!.expectEcho(name, causeSeq, ttlMs),
+      },
+    });
+    record.current = w.record;
+    const out = w.dispatcher.dispatch({ source: "rules", action: { type: "openGraph" } }).outcome();
+    expect(out).toMatchObject({ ok: true });
+    const dispatched = w.ofKind("action-dispatched").at(-1)!;
+    // The simulation logs the press as it logs a student's click; it arrives after.
+    w.emit("ChartTabShown");
+    expect(w.ofKind("student-event").at(-1)).toMatchObject({ name: "ChartTabShown", actor: "hazbot", causeSeq: dispatched.seq });
+    // Already open: accepted, nothing pressed, no echo expected — a later
+    // student click on the tab is the student's.
+    expect(w.dispatcher.dispatch({ source: "rules", action: { type: "openGraph" } }).outcome()).toMatchObject({ ok: true });
+    expect(presses).toEqual(["open"]);
+    w.emit("ChartTabHidden");
+    w.emit("ChartTabShown");
+    expect(w.ofKind("student-event").slice(-2).map((e) => [e.name, e.actor, e.causeSeq])).toEqual([
+      ["ChartTabHidden", "student", null],
+      ["ChartTabShown", "student", null],
+    ]);
+    // closeGraph: the hidden echo is Hazbot's.
+    open = true;
+    w.dispatcher.dispatch({ source: "rules", action: { type: "closeGraph" } });
+    const closed = w.ofKind("action-dispatched").at(-1)!;
+    w.emit("ChartTabHidden");
+    expect(w.ofKind("student-event").at(-1)).toMatchObject({ name: "ChartTabHidden", actor: "hazbot", causeSeq: closed.seq });
+    expect(presses).toEqual(["open", "close"]);
   });
 
   it("the new actions go through permission: each is denied when its tier is off, and only then", () => {

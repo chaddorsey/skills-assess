@@ -102,3 +102,59 @@ export interface HighlightRequest {
   readonly cells: readonly CellRef[];
   readonly color: HighlightColor;
 }
+
+// ---- The graph (patch 0003, `window.hazbotGraph`; plan Unit E1) ----------------
+// The simulation's "Acres Burned vs. Time" graph, read from the chart's own
+// scales and plot area. Every pixel here is a HOST-PAGE viewport pixel, like
+// every other bridge rectangle; the bridge converts from the chart's pixels.
+
+// One point the chart draws now. `acres` is the plotted value, in THOUSANDS of
+// acres (the axis's unit; upstream rounds each sample up to a whole thousand).
+export interface GraphPoint {
+  readonly hour: number;
+  readonly acres: number;
+  readonly x: number;
+  readonly y: number;
+}
+
+export interface GraphLine {
+  // 1-based, as the legend says ("Zone 1"); `zone1` in the action vocabulary.
+  readonly zone: number;
+  // The line's colour as the chart strokes it, e.g. "rgba(232,91,212,1)".
+  readonly color: string;
+  // False when hidden through the legend.
+  readonly visible: boolean;
+  // The points drawn now, in the chart's order (hour order): only the "Show
+  // Recent Data" window unless all data is shown, downsampled as upstream draws.
+  readonly points: readonly GraphPoint[];
+}
+
+export interface AxisRange {
+  readonly min: number;
+  readonly max: number;
+}
+
+// What `hazbotGraph.highlight` marks: a halo under one zone's line, over the
+// whole line or over the hours fromHour..toHour.
+export interface GraphHighlightSpec {
+  readonly zone: number;
+  readonly fromHour?: number;
+  readonly toHour?: number;
+}
+
+export interface GraphSnapshot {
+  // The graph panel is open (upstream `ui.showChart`).
+  readonly open: boolean;
+  // Every recorded hour lies within the drawn range. False in the default
+  // "Show Recent Data" mode once a run is longer than its 20-sample window.
+  readonly allData: boolean;
+  // The chart's canvas and its plot area; null until the chart has drawn
+  // (no data yet). A closed panel's canvas lies off to the right of the frame.
+  readonly canvas: Rect | null;
+  readonly plot: Rect | null;
+  // Axis ranges as drawn: hours, and thousands of acres.
+  readonly hours: AxisRange | null;
+  readonly acres: AxisRange | null;
+  readonly series: readonly GraphLine[];
+  readonly highlight: GraphHighlightSpec | null;
+}

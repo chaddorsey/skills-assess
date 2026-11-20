@@ -5,6 +5,7 @@
 // by Unit 10 are imported HERE, never from anywhere else.
 
 import type { ActionOf, Point, Target } from "@hazbot/contracts";
+import { clearGraphHighlightRealiser, closeGraphRealiser, highlightGraphRealiser, openGraphRealiser } from "./graph";
 import { createHighlighter } from "./highlight";
 import { restoreViewRealiser } from "./restore-view";
 import { createViewDirector } from "./view";
@@ -96,11 +97,11 @@ export function createRealisers(context: RealiserContext): RealiserTable {
     highlight: (action) => highlighter.highlight(action),
     clearHighlight: () => highlighter.clearHighlight(),
 
-    // Unit E1: the graph (patch 0003). Unit E2: walking as a gait.
-    openGraph: notYet("openGraph", "E1"),
-    closeGraph: notYet("closeGraph", "E1"),
-    highlightGraph: notYet("highlightGraph", "E1"),
-    clearGraphHighlight: notYet("clearGraphHighlight", "E1"),
+    // Unit E1: the graph (graph.ts, patch 0003). Unit E2: walking as a gait.
+    openGraph: openGraphRealiser,
+    closeGraph: closeGraphRealiser,
+    highlightGraph: highlightGraphRealiser,
+    clearGraphHighlight: clearGraphHighlightRealiser,
     stepTo: notYet("stepTo", "E2"),
 
     cover: (action, context) => (context.gate ? context.gate.cover(action.anchor) : refuse(NO_GATE)),

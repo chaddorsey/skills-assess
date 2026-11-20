@@ -20,6 +20,8 @@ import type {
   CellBounds,
   CellRef,
   CellStateSnapshot,
+  GraphHighlightSpec,
+  GraphSnapshot,
   HighlightRequest,
   Projected,
   Region,
@@ -29,6 +31,7 @@ import { anchorRect } from "./anchors";
 import { createBlocking } from "./blocking";
 import { framePose, readLimits, snapshotCamera, writePose, type CameraLimits } from "./camera";
 import { clearHighlight, getHighlight, setHighlight, type HighlightState } from "./highlight";
+import { readGraph, setGraphHighlight, setGraphOpen, type GraphTabOutcome } from "./graph";
 import { createPointerWatch } from "./pointer";
 import { projectCell, projectCells } from "./projection";
 import { createReachIn, type NotReadyReason, type SimStatus } from "./reach-in";
@@ -93,6 +96,19 @@ export interface Bridge {
     // the function that removes the listener.
     onDown(listener: () => void): () => void;
   };
+  // UNIT E1 ADDITION: the simulation's graph (patch 0003, graph.ts).
+  readonly graph: {
+    // The graph now, host-page pixels; null when the hook is absent.
+    read(): GraphSnapshot | null;
+    // Marks a series (or hours of it) inside the chart's own drawing; null
+    // removes the mark. False when the hook is absent or the spec is bad.
+    highlight(spec: GraphHighlightSpec | null): boolean;
+    // Opens / closes the panel by pressing the simulation's own tab, only if
+    // it is not already in that state. See GraphTabOutcome.
+    open(): GraphTabOutcome;
+    close(): GraphTabOutcome;
+  };
+
   // True while blocking has an observer or load listener installed.
   watching(): boolean;
 
@@ -159,6 +175,12 @@ export function createBridge(iframe: HTMLIFrameElement): Bridge {
       isDown: () => pointer.isDown(),
       onDown: (listener) => pointer.onDown(listener),
     },
+    graph: {
+      read: () => readGraph(reach),
+      highlight: (spec) => setGraphHighlight(reach, spec),
+      open: () => setGraphOpen(reach, true),
+      close: () => setGraphOpen(reach, false),
+    },
     watching: () => blocking.watching(),
     dispose() {
       blocking.releaseAll();
@@ -174,5 +196,7 @@ export { createReachIn } from "./reach-in";
 export type { CameraLimits, WorldBox } from "./camera";
 export { framePoseForBox } from "./camera";
 export type { HighlightState } from "./highlight";
+export type { GraphTabOutcome, Stretch } from "./graph";
+export { drawnSeries, largestRisePx, pointOnGraph, steepestStretch, wholeLinePoint } from "./graph";
 export { cellToWorld, projectWorld } from "./projection";
 export { deriveRegions, findRegion, FIRE_STATE } from "./regions";
