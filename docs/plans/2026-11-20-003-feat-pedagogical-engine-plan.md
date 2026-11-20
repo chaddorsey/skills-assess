@@ -1,0 +1,355 @@
+---
+title: "feat: pedagogical engine, first pass — causal pages, support ladder, thinking box"
+type: feat
+status: active
+date: 2026-11-20
+origin: docs/brainstorms/2026-11-20-pedagogical-engine-requirements.md
+---
+
+# feat: pedagogical engine, first pass
+
+**This document governs.** A goal statement written from it
+(`docs/GOAL-ENGINE-E0-E10.md`) is a pointer; where the two differ, this document wins.
+
+**Milestone M2, in one sentence:** on a private local surface, on the drought page, a
+student who runs the default setup is asked what they were trying to find out; after
+a run that compares drought levels, Hazbot leads them to the simulation's graph by
+graded steps, opens it only if they do not, and the zone's line lights up inside the
+simulation's own graph — and the record says who opened the graph and how much help
+each piece of evidence had.
+
+## Start here
+
+Paths are relative to `/Users/chaddorsey/Dropbox/dev/hazbot` (branch `main`, no
+remote). Upstream pin: `wildfire-model@10193cc`, in `upstream/wildfire-model`
+(git-ignored), with patches `0001` and `0002` applied. Read in order:
+
+1. `docs/brainstorms/2026-11-20-pedagogical-engine-requirements.md` — what the engine
+   is for, the owner's seventeen decisions, the architecture, the support ladder.
+   Its section numbers are cited below as "REQ §n".
+2. This plan.
+3. `docs/research/pedagogy/README.md` — index of the twelve source catalogs. Read a
+   catalog only when a unit names it.
+4. `docs/completion/graph-probe.md` and `docs/research/pedagogy/12-presets.md` — two
+   checks made before this plan was written; their findings are built in below.
+5. `docs/plans/2026-11-19-001-feat-hazbot-roaming-avatar-plan.md` and
+   `docs/completion/M1.md` — what Units 0–11 built. That plan's Units 12–18 are
+   superseded by this plan where they overlap (see "Relation to Units 12–18").
+6. `packages/contracts/src/actions.ts`, `evidence.ts`; `apps/activity/src/actions/dispatcher.ts`;
+   `apps/activity/src/features/actions.ts` — the gate everything goes through.
+
+Progress is read from the unit checkboxes below, each unit's named tests, and
+`docs/completion/E<n>.md`. A unit's box is ticked only after the orchestrator has run
+that unit's tests itself.
+
+## What the two pre-plan checks found
+
+- **Graph probe** (`docs/completion/graph-probe.md`): the graph is one readable 2D
+  canvas, but finding a line by colour also catches the legend, and pixels cannot be
+  tied to hours or acres. By default the graph shows only recent hours, and its
+  vertical axis is fixed at 0–100 thousand acres, so a small fire draws as a flat
+  line. Consequence: patch `0003` exposes the chart's own geometry as well as a
+  highlight, and the engine must know when the graph has something to show.
+- **Presets** (`docs/research/pedagogy/12-presets.md`, read from source, not run): on
+  the drought and terrain pages the default zones are identical, so running the
+  defaults compares nothing. URL `windSpeed` is scaled by 0.2 for display. "Do not
+  change the setup" on later pages is not enforced by the simulation.
+
+## Scope
+
+In: the two causal pages this pass targets — rung 1 (`plainsTwoZone`, the drought
+page, Concord rule-set 23) and rung 3 (`mountainTwoZoneFixedTerrain`, the terrain
+page, rule-set 25) — and everything general they need: evidence additions, the graph,
+floating movement, facts, the thinking box, learner state, the support ladder, the
+causal policy, the external-source interface, and an offline replay.
+
+Out, by owner decision or by this plan:
+
+- Forecasting and mitigation policies (defined in REQ §4.4; not built).
+- The family signs (REQ §7.1) and everything in REQ §9.
+- Hazbot operating the simulation. The `operate` tier stays off for every source.
+- Any teacher-facing view.
+- Reading free text with a language model. The "because" text is stored, not interpreted.
+- Rungs other than 1 and 3.
+
+## Key decisions (made by the orchestrating session unless marked owner)
+
+- **KE1 — Opt-in.** The engine runs only when the page URL carries `engine=causal`.
+  Without it the surface behaves exactly as at M1, so every Unit 0–11 spec stays valid.
+- **KE2 — Where it lives.** Types and constant tables in `packages/contracts/src/engine.ts`
+  (no functions, as for the other contracts). Code in `apps/activity/src/engine/`:
+  `facts/`, `state/`, `ladder/`, `policy/`, `external/`. The engine dispatches as
+  source `rules`; an external proposer dispatches as source `model`. The dispatcher
+  remains the only thing that realises an action, and the import-graph test of Unit 9
+  is extended to say so for `engine/`.
+- **KE3 — New actions and targets** (owner decisions 11, 12, 17):
+  - `openGraph`, `closeGraph` — view tier, no parameters.
+  - `highlightGraph { series: "zone1"|"zone2"|"zone3", stretch: "whole"|"steepest" }`
+    and `clearGraphHighlight` — annotate tier.
+  - `stepTo { target }` — indicate tier; Hazbot walks. `moveTo` and `goHome` now
+    **float**: no limb cycle, a forward lean and a bob, built in code from the `idle`
+    clip. No new clip; the rig contract (`packages/stage/src/rig-contract.ts`) and the
+    `.glb` are not touched.
+  - A fourth target kind, `graph { series, stretch }`, usable by `lookAt`, `pointAt`,
+    `moveTo`, `stepTo`.
+  - Three more anchors, kept apart from Concord's ten in `EXTRA_ANCHOR_IDS`:
+    `right-panel-tab`, `right-panel`, and the vegetation-key control (its test id is
+    found by Unit E1 and added to the upstream-contract spec).
+- **KE4 — Evidence additions** (owner decisions 7, 11):
+  - `StudentEventEntry` gains `actor: "student" | "hazbot" | "activity"` and
+    `causeSeq: number | null`. The simulation logs a Hazbot-opened graph as if the
+    student opened it, so the dispatcher registers an expected echo
+    (`record.expectEcho(name, causeSeq, ttlMs)`) before it opens the graph, and the
+    record stamps the next matching stream event `actor: "hazbot"`.
+  - Every `student-event` and every new student-authored entry carries
+    `assistance`, one of `unaided`, `cued`, `revealed`, `prompted-neutral`,
+    `prompted-content`, `told`, `unaided-after-support`, and `supportSeq`, the entry
+    that set it. "Not observed" is expressed by absence of evidence, never by a value.
+  - New entry kinds: `thinking` (a version of the thinking box), `elicitation` (a
+    question put and the answer given), `support` (an intent realised at a rung on a
+    target), `uptake` (a support was taken up, or timed out).
+  - Adding fields changes the bytes of Unit 7's fixture. The fixture is regenerated
+    once in E0, deliberately; `docs/completion/E0.md` records the diff.
+- **KE5 — Facts are pure folds** over the record: `deriveFacts(entries, rung)`. No
+  clocks, no DOM. The run coding follows the researchers' level 1–3 scheme as ported
+  in `/Users/chaddorsey/Dropbox/dev/ISLAND-intro-analysis/src/island/rules.py`.
+- **KE6 — The thinking box** (owner decision 16) is a region of its own on our
+  surface, not the prompt area, so Unit 3's "prompt area has no children" metric still
+  holds. It is: "Right now, I think ____", "because ____", and a "maybe ____" box.
+  Each save is a new version in the record. A structured frame ("If I increase ____,
+  then ____ will increase / decrease / stay the same") fills the first box; free text
+  is always allowed. Evidence slots are typed references (`run`, `runPoint`, `graph`,
+  `snapshot`); in this pass only `run` can be filled.
+- **KE7 — The support ladder** is REQ §5, rungs 0–7 (rung 8 is on hold). Its runtime
+  is generic over targets; a target supplies an uptake test and a realisation per rung.
+- **KE8 — The causal policy is a table**, `apps/activity/src/engine/policy/causal.ts`:
+  rows of (condition over facts and state) → (intent, target, starting rung). First
+  rows are listed under Unit E7. Elicitation comes before any `nameGap`.
+- **KE9 — Budget.** At most six engine-initiated interventions per page visit; at
+  least 20 seconds between them; during a run only rungs 1–2 (wordless). Constants in
+  `packages/contracts/src/engine.ts`.
+- **KE10 — No model, no spend.** The external interface is exercised with recorded
+  proposals only. Nothing in this plan calls a model API.
+- **KE11 — Student data stays out of this repo.** The replay reads the pseudonymous
+  file `/Users/chaddorsey/Dropbox/dev/ISLAND-intro-analysis/data/replay/drought-runs.json`
+  in place and writes aggregates only.
+
+## Implementation units
+
+Discipline, carried from the avatar plan: Fable 5.2 orchestrates. Units in a wave run
+in parallel, one git worktree each, on the model named. A subagent's report is a
+claim: the orchestrator runs each unit's tests itself before ticking the box. Each
+unit writes `docs/completion/E<n>.md` (what was built, test output, corrections with
+evidence, what was not verified). Path-scoped `git add` only; `docs/design/family/`
+is another session's and is left alone.
+
+"All existing tests" means: `tsc --noEmit` exits 0 in every package; `vitest run`
+passes in `packages/contracts`, `packages/stage`, `packages/sim-host`, `apps/activity`;
+`node --test scripts/` passes; `node scripts/check-no-notify.mjs` exits 0.
+
+### Wave 0 — sequential
+
+- [ ] **Unit E0: Contracts.** Fable. `packages/contracts/src/engine.ts` (assistance
+  states, ladder rungs, intent names, target kinds for the engine, budget constants,
+  thinking-box and evidence-reference types, facts and learner-state shapes);
+  additions to `actions.ts` and `evidence.ts` per KE3 and KE4; `DEFAULT_PERMISSIONS`
+  unchanged for `operate`.
+  Complete when:
+  - `tsc --noEmit` exits 0 in all packages;
+  - `packages/contracts/src/engine.test.ts` passes and asserts: `engine.ts` exports no
+    function; exactly seven assistance states and eight ladder rungs (0–7) with the
+    state each rung records; exactly fifteen intent names equal to REQ §4.4's table;
+  - `contracts.test.ts` passes and asserts `openGraph`/`closeGraph` are view tier,
+    `highlightGraph`/`clearGraphHighlight` annotate, `stepTo` indicate, and that
+    default permissions still deny `operate` for every source;
+  - all existing tests pass (dispatcher validation extended for the new actions and
+    target kind; realisers for them may reject with `not-implemented` until E1/E2).
+
+### Wave 1 — parallel
+
+- [ ] **Unit E1: The graph.** Opus. Patch
+  `patches/wildfire-model/0003-graph-hook.patch` adding
+  `window.hazbotGraph { get(), highlight(spec | null) }`: `get()` returns whether the
+  panel is open, whether all data is shown, the plot area in canvas pixels, both axis
+  ranges, and per series its zone index, colour and points as
+  `{ hour, acres, x, y }`; `highlight` marks a whole series or an hour range in the
+  chart's own drawing. `packages/sim-host/src/bridge/graph.ts`; realisers for
+  `openGraph`, `closeGraph`, `highlightGraph`, `clearGraphHighlight`; resolution of
+  the `graph` target to a page point; the echo attribution of KE4; the three extra
+  anchors.
+  Complete when:
+  - `node scripts/upstream-sync.mjs` applies `0001`, `0002`, `0003` to the pin and
+    `node scripts/check-no-notify.mjs` exits 0;
+  - `apps/activity/e2e/upstream-contract.spec.ts` passes with added checks that
+    `window.hazbotGraph.get` and `.highlight` are functions and the three extra
+    anchors resolve;
+  - `apps/activity/e2e/graph.spec.ts` passes: after a two-spark run on rung 1 with
+    zone 2 set to a higher drought than zone 1, dispatching `openGraph` produces a
+    `ChartTabShown` record entry with `actor: "hazbot"`, and a student click on the
+    tab produces one with `actor: "student"`; the page point for
+    `graph{zone1, steepest}` lies inside the plot area and within 3 pixels of a pixel
+    of zone 1's line colour; after `highlightGraph{zone1, whole}` at least 40 pixels
+    inside the plot area differ by ≥40 in some channel from the unhighlighted
+    drawing, and after `clearGraphHighlight` at most 10 do;
+  - `docs/completion/E1.md` states, from a measured run, the largest pixel rise of a
+    line on that run, and whether the vertical axis expands past 100.
+- [ ] **Unit E2: Floating.** Sonnet. `packages/stage`: `MoveOptions.gait`, float as
+  default for `moveTo` and `goHome`, walk for `stepTo`; realiser for `stepTo`.
+  Complete when: `packages/stage` vitest passes with a new test asserting that during
+  a float no track of the `travel` clip is playing and the foot point still lands
+  within 2 px of the target after a resize; `packages/stage/e2e/stage.spec.ts` passes;
+  `apps/activity/e2e/hazbot-on-surface.spec.ts` and `m1.spec.ts` pass unedited except
+  for assertions that named the travel clip (none are expected; any edit is listed
+  in `E2.md`); `hazbot.glb` bytes unchanged (`git diff --stat` shows no change under
+  `assets/hazbot/`).
+- [ ] **Unit E3: Facts.** Opus. `apps/activity/src/engine/facts/`: per-run setup
+  codes, within-run zone comparison, between-run comparison, repeat / tweak / streak
+  markers, target-variable coverage, outcomes, what was seen and by whom, supports
+  given. Fixtures in `fixtures/engine/`.
+  Complete when:
+  - `apps/activity/src/engine/facts/*.test.ts` pass, including six named fixtures:
+    `never-ran`, `ran-defaults`, `confounded`, `fair-test-drought`, `repeat-x3`,
+    `explore-then-control`, each asserting the exact facts object;
+  - with `HAZBOT_ISLAND_REPLAY` set to the file in KE11, the parity test compares the
+    TypeScript run coding with `rules.py` run on the same file and reports mismatches;
+    `E3.md` records students compared and mismatches. Target: 0 mismatches. A nonzero
+    count is written up with examples by pseudonymous key and does not block E5.
+  - facts functions import nothing from `realisers/`, `features/` or the DOM
+    (asserted by the import-graph test).
+- [ ] **Unit E4: The thinking box.** Sonnet. `apps/activity/src/features/thinking.ts`
+  and a `thinking` surface region: the three boxes, the fill-in frame, versioning,
+  one `run` evidence slot. Appears only with `engine=causal`.
+  Complete when: `apps/activity/e2e/thinking.spec.ts` passes — without `engine=causal`
+  the region has no children and `sim-boots.spec.ts` passes unedited; with it, saving
+  twice yields two `thinking` entries with versions 1 and 2, the second's
+  `previousSeq` equal to the first's `seq`; choosing "drought", "spread", "increase"
+  in the frame yields `frame: {variable:"drought", outcome:"spread", direction:"increase"}`;
+  a reload restores the latest version; every control is reachable by keyboard and
+  has an accessible name.
+
+### Wave 2 — parallel
+
+- [ ] **Unit E5: Learner state.** Opus. `apps/activity/src/engine/state/`: a pure
+  fold from entries and facts to the state of REQ §4.3 — process axis; reasoning axis
+  (dimensions linked, taken from the frame and from which variables the student
+  varied; kind of warrant, from which evidence the student's runs provide); current
+  claim; noticing per target with assistance state; persistence across reload.
+  Complete when: `state/*.test.ts` pass on the six E3 fixtures plus `predicted-then-ran`
+  and `revised-after-run`, each asserting the exact state; the state JSON-round-trips;
+  no field of the state is a score or an average (asserted over the type by a test
+  that lists every numeric field and its meaning).
+- [ ] **Unit E6: The support ladder.** Opus. `apps/activity/src/engine/ladder/`:
+  rungs, uptake tests, climb on no uptake, fade, budget (KE9); targets for the graph
+  tab, a graph line, the thinking box, the Setup button, the burned region.
+  Complete when: `ladder/*.test.ts` pass with a fake clock and a fake dispatcher,
+  asserting for the graph-tab target the exact action sequence at rungs 1–5
+  (`lookAt`; `moveTo`+`pointAt`; `pulse`; `openGraph`; `pointAt graph`), that uptake at
+  rung 2 stops the climb and stamps later evidence `cued`, that the next episode for
+  the same target starts one rung lower, that a student doing it unprompted after
+  support is stamped `unaided-after-support`, and that a seventh intervention on one
+  page is refused with a `budget` reason.
+
+### Wave 3 — sequential
+
+- [ ] **Unit E7: The causal policy, wired.** Fable. `policy/causal.ts`, `engine/index.ts`,
+  `features/engine.ts`, mounted from `main.ts` when `engine=causal`. First rows:
+  1. spark placed, thinking box empty → `predict`, target thinking box, from rung 1;
+  2. run ended, zones identical on every variable → `elicit` ("What were you trying
+     to find out?"), then on answer or timeout `nameGap`;
+  3. run ended, zones differ on the target variable and on another → `compare`, then `reason`;
+  4. run ended, fair test, graph never opened by the student, a line rises ≥ 15 px
+     → `notice`, target graph tab, from rung 1, continuing to the line;
+  5. fair test and the thinking box unchanged since before the run → `returnToSim`
+     reversed: `notice`, target thinking box ("Does this change what you think?");
+  6. third consecutive identical setup → `elicit`;
+  7. fair test, graph seen, box revised → `affirm`, then `holdBack` for the page.
+  Each row carries its source in the catalogs as a comment.
+  Complete when: `policy/causal.test.ts` passes, asserting for each E3/E5 fixture the
+  exact ordered list of intents with targets and rungs; a test asserts no `nameGap`
+  precedes an `elicit` in any fixture's output; all existing tests pass.
+
+### Wave 4 — parallel
+
+- [ ] **Unit E8: External source.** Sonnet. `engine/external/`: `snapshot()` (facts,
+  state, budget remaining; contains no name, no free text longer than 280 characters
+  per field) and `propose()` accepting an intent or a list of actions, checked against
+  budget and permissions, dispatched as source `model`; a recorded-proposal mode
+  selected by `model=recorded:<name>` reading `fixtures/engine/proposals/<name>.json`.
+  Complete when: `external/*.test.ts` pass — a recorded `notice` proposal produces the
+  same actions the ladder would; a proposal containing `operate` is rejected with
+  `not-permitted` and recorded; an unknown intent is rejected naming it; the test
+  suite makes no network request (the Playwright guard for e2e; a vitest check that
+  `fetch` is never called).
+- [ ] **Unit E9: Offline replay.** Sonnet. A vitest file gated by `HAZBOT_ISLAND_REPLAY`
+  that turns each student's runs into record entries, runs facts → state → policy, and
+  writes `docs/completion/E9-replay.json`: for each policy row, how many students
+  would trigger it, and at which run. Aggregates only; any cell under 5 is written as
+  "<5".
+  Complete when: with the variable unset the file reports itself skipped and exits 0;
+  with it set the JSON exists, names the number of students read, and contains no key
+  or value matching the pseudonymous id pattern `R\d{4}`.
+
+### Wave 5 — sequential. Ends at milestone M2.
+
+- [ ] **Unit E10: M2 end to end.** Fable. `apps/activity/e2e/m2.spec.ts`, written by
+  the orchestrator, on `/?engine=causal`, rung 1:
+  1. a spark in each zone and Start with default zones → after the run ends the record
+     holds an `elicitation` entry before any `support` entry whose intent is `nameGap`;
+  2. Setup: zone 2 to a higher drought; a spark in each zone; Start; run ends → `support`
+     entries for the graph-tab target at rungs 1, 2, 3 in order, with no student
+     input, then `openGraph`, then a `ChartTabShown` entry with `actor: "hazbot"` and
+     assistance `revealed`;
+  3. `highlightGraph` follows and at least 40 pixels in the plot area change;
+  4. a second pass in a fresh session where the test clicks the graph tab after rung
+     2 → no `openGraph` is dispatched and the `ChartTabShown` entry has
+     `actor: "student"`, assistance `cued`;
+  5. no request leaves localhost and Google Fonts.
+  Complete when `m2.spec.ts` passes, all existing tests pass, the seven M1-era
+  activity specs and the stage e2e pass, and `docs/completion/M2.md` records the run.
+
+## Relation to Units 12–18 of the avatar plan
+
+Unit 12 (rules source): Concord's engine is not imported in this pass; E3 computes
+facts directly. Unit 13 (covers, coverage): coverage is in E3; covers are not used.
+Unit 15 (onboarding): not in this pass. Unit 16 (student marking): REQ §9. Unit 17
+(surface inputs): E4. Unit 18 (model source): E8, without a live model. Units 12–18
+are not to be started as written.
+
+## Boundaries — do not
+
+- Push, fork, comment, open issues or PRs, or run `gh` or any GitHub tool against
+  `concord-consortium`. No contact with Concord staff; nothing that makes this work
+  visible to them.
+- Deploy, or add a git remote.
+- Call any model API, or spend money.
+- Modify upstream beyond patches `0001`, `0002` and `0003`.
+- Enable the `operate` tier for any source, or have Hazbot press a simulation control
+  other than the graph tab.
+- Draw anything of ours over the terrain or the graph.
+- Copy student data, pseudonymous or not, into this repository.
+- Change `packages/stage/src/rig-contract.ts`, `assets/hazbot/`, or anything under
+  `docs/design/family/`.
+- Start the family signs, saved runs, notebook, storyboard or any teacher view.
+
+## Bail out and report — do not decide
+
+- A fourth upstream patch seems necessary, or `0003` cannot be made to apply to the pin.
+- The rig contract or the `.glb` would have to change.
+- Anything would cost money, including any model API call.
+- A metric can only be met by changing the metric.
+- Any step would contact Concord or make this work visible to them.
+- Student data would have to leave `/Users/chaddorsey/Dropbox/dev/ISLAND-intro-analysis`.
+
+Anything else that fails: diagnose it in the unit's completion note and continue. An
+honest failure is a written reason with evidence, never a loosened metric.
+
+## Known risks
+
+- **The graph may have nothing to show on the pages this pass targets.** If E1's
+  measured run shows no line rising 15 px even with a drought contrast, policy row 4
+  never fires on rung 1; E1 reports it and E7 keeps the row, tested on fixtures.
+- **Parity with `rules.py` needs that project's Python environment.** If it cannot be
+  run, E3 says so and tests against its own fixtures only.
+- **Pushed support may irritate.** Nothing here measures that; the budget is a guess.
+- **Simulation load is about a minute in headless Chrome**; e2e specs are slow and
+  must run one worker at a time when the machine is busy.
