@@ -462,3 +462,147 @@ describe("engine/ladder imports nothing from realisers/, features/, actions/, th
     }
   });
 });
+
+// ---- engine/policy/ and engine/index.ts (plan Unit E7) ---------------------------
+// The policy is PURE: the facts-and-state rule (nothing from realisers/,
+// features/, the bridge, the DOM or a clock) and, beyond it, nothing from the
+// ladder or actions/ and no timer — it only decides. engine/index.ts assembles
+// the engine and may import the ladder, facts, state and policy, but never
+// realisers/ (the single gate), features/ (the DOM), actions/ (it is handed
+// `dispatch`), the bridge, the DOM, a clock or a timer: time and the world are
+// injected, so it runs under a fake clock.
+
+const POLICY_DIR = "engine/policy/";
+const ENGINE_INDEX = "engine/index.ts";
+const FORBIDDEN_FOR_POLICY = [...FORBIDDEN_FOR_LADDER, /(^|\/)ladder(\/|$)/];
+
+function closureOf(start: (p: string) => boolean, files: readonly SourceFile[]): { reached: Set<string>; imports: ResolvedImport[] } {
+  const byPath = new Map(files.map((f) => [f.path, f]));
+  const find = (p: string) => byPath.get(p) ?? byPath.get(`${p}.ts`) ?? byPath.get(`${p}/index.ts`);
+  const queue = files.filter((f) => start(f.path) && !isTest(f.path)).map((f) => f.path);
+  const reached = new Set(queue);
+  const imports: ResolvedImport[] = [];
+  while (queue.length > 0) {
+    const file = queue.shift()!;
+    for (const specifier of specifiersOf(byPath.get(file)!.source)) {
+      const relative = specifier.startsWith(".");
+      const resolved = relative
+        ? posix(path.posix.normalize(path.posix.join(path.posix.dirname(file), specifier)))
+        : specifier;
+      imports.push({ file, specifier, resolved });
+      const target = relative ? find(resolved) : undefined;
+      if (target && !reached.has(target.path)) {
+        reached.add(target.path);
+        queue.push(target.path);
+      }
+    }
+  }
+  return { reached, imports };
+}
+
+function engineOffences(start: (p: string) => boolean, forbidden: readonly RegExp[], files: readonly SourceFile[]): string[] {
+  const { reached, imports } = closureOf(start, files);
+  const offences = imports.filter((i) => forbidden.some((re) => re.test(i.resolved))).map((i) => `${i.file} imports ${i.specifier}`);
+  for (const p of reached) {
+    const source = files.find((f) => f.path === p)?.source ?? "";
+    const code = source.replace(/\/\*[^]*?\*\//g, "").replace(/(^|[^:"'])\/\/.*$/gm, "$1");
+    const m = DOM_OR_CLOCK.exec(code) ?? TIMERS.exec(code);
+    if (m) offences.push(`${p} uses ${m[0]}`);
+  }
+  return offences;
+}
+const policyOffences = (files: readonly SourceFile[]) => engineOffences((p) => p.startsWith(POLICY_DIR), FORBIDDEN_FOR_POLICY, files);
+const indexOffences = (files: readonly SourceFile[]) => engineOffences((p) => p === ENGINE_INDEX, FORBIDDEN_FOR_LADDER, files);
+
+describe("engine/policy is pure: nothing from realisers/, features/, actions/, the ladder, the bridge, the DOM, a clock or a timer", () => {
+  const files = walk(SRC);
+
+  it("walked the policy modules", () => {
+    const { reached } = closureOf((p) => p.startsWith(POLICY_DIR), files);
+    expect(reached).toContain("engine/policy/causal.ts");
+    expect(reached).toContain("engine/policy/words.ts");
+    // It reaches nothing else in the app: only the contracts package.
+    expect([...reached].sort()).toEqual(["engine/policy/causal.ts", "engine/policy/words.ts"]);
+  });
+
+  it("no offence in the real tree", () => {
+    expect(policyOffences(files)).toEqual([]);
+  });
+
+  describe("the check bites", () => {
+    const base: SourceFile[] = [
+      { path: "engine/policy/causal.ts", source: 'import { WORDS } from "./words";\n' },
+      { path: "engine/policy/words.ts", source: "export const WORDS = 1; // Date.now is mentioned in a comment\n" },
+    ];
+    it("a clean synthetic tree has no offence", () => {
+      expect(policyOffences(base)).toEqual([]);
+    });
+    const bad: [string, string, string][] = [
+      ["a realiser", "engine/policy/causal.ts", 'import { createRealisers } from "../../realisers/index";'],
+      ["a feature", "engine/policy/causal.ts", 'import { mountThinking } from "../../features/thinking";'],
+      ["the dispatcher", "engine/policy/causal.ts", 'import type { DispatchHandle } from "../../actions/dispatcher";'],
+      ["the ladder", "engine/policy/causal.ts", 'import { createLadder } from "../ladder/index";'],
+      ["the sim-host package", "engine/policy/causal.ts", 'import type { Bridge } from "@hazbot/sim-host";'],
+      ["the DOM", "engine/policy/causal.ts", "const w = document.body;"],
+      ["a clock", "engine/policy/causal.ts", "const t = Date.now();"],
+      ["a timer", "engine/policy/causal.ts", "setTimeout(() => {}, 10);"],
+      ["a clock, one hop away", "engine/policy/words.ts", "export const t = new Date();"],
+    ];
+    for (const [name, p, source] of bad) {
+      it(`catches ${name}`, () => {
+        const tree = base.map((f) => (f.path === p ? { path: p, source: f.source + source + "\n" } : f));
+        expect(policyOffences(tree)).toHaveLength(1);
+      });
+    }
+  });
+});
+
+describe("engine/index.ts imports nothing from realisers/, features/, actions/, the bridge, the DOM, a clock or a timer", () => {
+  const files = walk(SRC);
+
+  it("walked the engine: ladder, facts, state and policy are all reached from it", () => {
+    const { reached } = closureOf((p) => p === ENGINE_INDEX, files);
+    for (const p of ["engine/index.ts", "engine/ladder/index.ts", "engine/facts/index.ts", "engine/state/index.ts", "engine/policy/causal.ts", "engine/policy/words.ts"]) {
+      expect(reached).toContain(p);
+    }
+  });
+
+  it("no offence in the real tree", () => {
+    expect(indexOffences(files)).toEqual([]);
+  });
+
+  it("the one module that mounts the engine on the DOM is features/engine.ts", () => {
+    const importers = files
+      .filter((f) => !isTest(f.path) && !f.path.startsWith("engine/"))
+      .filter((f) => specifiersOf(f.source).some((s) => /(^|\/)engine\/index$/.test(posix(path.posix.normalize(path.posix.join(path.posix.dirname(f.path), s))))))
+      .map((f) => f.path);
+    expect(importers).toEqual(["features/engine.ts"]);
+  });
+
+  describe("the check bites", () => {
+    const base: SourceFile[] = [
+      { path: "engine/index.ts", source: 'import { createLadder } from "./ladder/index";\nimport { decide } from "./policy/causal";\n' },
+      { path: "engine/ladder/index.ts", source: "export const createLadder = 1;\n" },
+      { path: "engine/policy/causal.ts", source: "export const decide = 1; // window is mentioned in a comment\n" },
+    ];
+    it("a clean synthetic tree has no offence", () => {
+      expect(indexOffences(base)).toEqual([]);
+    });
+    const bad: [string, string, string][] = [
+      ["a realiser", "engine/index.ts", 'import { createRealisers } from "../realisers/index";'],
+      ["a feature", "engine/index.ts", 'import { mountThinking } from "../features/thinking";'],
+      ["the dispatcher", "engine/index.ts", 'import { createDispatcher } from "../actions/dispatcher";'],
+      ["the sim-host package", "engine/index.ts", 'import type { Bridge } from "@hazbot/sim-host";'],
+      ["the DOM", "engine/index.ts", "const w = window.innerWidth;"],
+      ["a clock", "engine/index.ts", "const t = Date.now();"],
+      ["a timer", "engine/index.ts", "const t = setTimeout(() => {}, 10);"],
+      ["a realiser, one hop away", "engine/ladder/index.ts", 'export * from "../../realisers/index";'],
+    ];
+    for (const [name, p, source] of bad) {
+      it(`catches ${name}`, () => {
+        const tree = base.map((f) => (f.path === p ? { path: p, source: f.source + source + "\n" } : f));
+        expect(indexOffences(tree)).toHaveLength(1);
+      });
+    }
+  });
+});

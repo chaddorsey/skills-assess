@@ -1,0 +1,420 @@
+// The pedagogical engine, assembled (plan Unit E7, KE1, KE2): the record, the
+// facts and learner state folded from it, the causal policy, and the support
+// ladder — with the loop that re-reads the record and acts on at most one
+// decision at a time. The model is written out in docs/completion/E7.md.
+//
+//   const engine = createEngine({ record, dispatch, now, schedule, ui, places });
+//   createRecord({ assist: engine.assist })      // late-bound; see features/engine.ts
+//
+// Everything the engine does toward the student goes through `dispatch` (the
+// single gate) or `ui` (the page's own card, plan amendment 46). No DOM, no
+// clock, no timer of its own: time is `now()` and `schedule()`. It imports
+// nothing from realisers/, features/ or actions/ (asserted by the import-graph
+// test), so it runs unchanged under a fake clock and a fake dispatcher.
+//
+// THE LOOP. A relevant record entry (a run ended or started, a spark placed,
+// the thinking box saved or kept, a question answered, an uptake, the graph
+// shown, a new page) schedules one evaluation after ENGINE_TIMING.debounceMs.
+// An evaluation folds facts, state and the policy's signals from the record,
+// asks the policy for its decisions, and then:
+//   - does nothing while an episode is open on the ladder or a question card
+//     is open (it is evaluated again when that ends);
+//   - `holdBack`: appends a rung-0 `support` entry with intent `holdBack`
+//     (deliberately doing nothing, recorded) and goes on to the next decision;
+//   - `elicit`: appends the asking `elicitation` entry and shows the card;
+//   - anything else: starts a ladder episode (fade on, plan amendment 36). A
+//     refused start is recorded as `intent-refused` (amendment 33) and the
+//     next decision is considered.
+// Before a start it waits out the quiet interval (re-evaluating when it is
+// over) instead of collecting a `quiet-interval` refusal: a decision that is
+// still right 20 seconds later should be acted on then, and one that is not
+// should be dropped, which re-reading the record does.
+// After an episode that moved Hazbot has ended, and nothing else started at
+// once, Hazbot is sent home (amendment 40).
+import {
+  ENGINE_BUDGET,
+  ENGINE_TIMING,
+  type ActionRequest,
+  type AssistanceStamp,
+  type ElicitationResponse,
+  type EvidenceDraft,
+  type EvidenceEntry,
+  type Facts,
+  type LadderRung,
+  type LearnerState,
+  type Target,
+} from "@hazbot/contracts";
+import { deriveFacts } from "./facts/index";
+import {
+  createLadder,
+  type Cancel,
+  type Ladder,
+  type LadderDispatchHandle,
+  type LadderOptions,
+  type LadderState,
+  type LadderSubject,
+} from "./ladder/index";
+import { candidates, decide, firedFromRecord, nextLapseAt, policySignals, SOMETHING_ELSE, type Decision } from "./policy/causal";
+import type { QuestionOption } from "./policy/words";
+import { deriveState } from "./state/index";
+import { inquiryOf } from "./state/pages";
+
+// The page's card, in the thinking region (features/engine.ts builds it).
+export interface EngineUi {
+  showQuestion(q: { readonly questionId: string; readonly text: string; readonly options: readonly QuestionOption[] }): void;
+  hideQuestion(): void;
+  // A plain sentence in the same card (ladder rungs 6 and 7).
+  showSentence(text: string): void;
+  hideSentence(): void;
+}
+
+export interface EngineOptions {
+  readonly record: {
+    entries(): readonly EvidenceEntry[];
+    append(draft: EvidenceDraft): EvidenceEntry;
+    subscribe(listener: (entry: EvidenceEntry) => void): () => void;
+  };
+  dispatch(request: ActionRequest): LadderDispatchHandle;
+  // The record's clock.
+  now(): number;
+  schedule(fn: () => void, ms: number): Cancel;
+  readonly ui: EngineUi;
+  readonly places?: { readonly thinkingBox?: Target };
+  // Overrides, for tests.
+  readonly timing?: Partial<{ debounceMs: number; elicitTimeoutMs: number }>;
+  readonly ladder?: Pick<LadderOptions, "budget" | "waits" | "graceMs">;
+}
+
+export interface EngineStatus {
+  // The page (simulation rung) the record is on now.
+  readonly page: string | null;
+  // Whether the causal policy acts on this page.
+  readonly active: boolean;
+  readonly note: string;
+  // The question card that is open, if any.
+  readonly openQuestion: string | null;
+  // Questions asked on this page visit (they count toward the budget).
+  readonly questionsAsked: number;
+}
+
+export interface Engine {
+  // For createRecord({ assist }). Never throws.
+  readonly assist: (subject: LadderSubject) => AssistanceStamp;
+  // The student answered (or, with choice and text both null, dismissed) the open question.
+  answer(questionId: string, response: ElicitationResponse): boolean;
+  // Evaluate now (the loop normally does this itself).
+  evaluate(): void;
+  status(): EngineStatus;
+  facts(): Facts | null;
+  state(): LearnerState | null;
+  ladder(): LadderState;
+  // What the policy would act on now, first first.
+  decisions(): readonly Decision[];
+  // The keys already acted on.
+  fired(): readonly string[];
+  dispose(): void;
+}
+
+// Stream events after which the policy's reading can change.
+const RELEVANT_EVENTS = new Set([
+  "SimulationStarted",
+  "SimulationEnded",
+  "SimulationRestarted",
+  "SimulationReloaded",
+  "SparkPlaced",
+  "ChartTabShown",
+]);
+const FREE_TEXT_MAX = 280;
+
+export function createEngine(opts: EngineOptions): Engine {
+  const { record, ui } = opts;
+  const timing = { ...ENGINE_TIMING, ...opts.timing };
+  const maxInterventions = opts.ladder?.budget?.maxInterventionsPerPageVisit ?? ENGINE_BUDGET.maxInterventionsPerPageVisit;
+  const quietMs = opts.ladder?.budget?.minQuietIntervalMs ?? ENGINE_BUDGET.minQuietIntervalMs;
+
+  const ladder: Ladder = createLadder({
+    dispatch: opts.dispatch,
+    append: (d) => record.append(d),
+    subscribe: (l) => record.subscribe(l),
+    now: opts.now,
+    schedule: opts.schedule,
+    history: record.entries().slice(),
+    places: opts.places,
+    card: { show: (text) => ui.showSentence(text), clear: () => ui.hideSentence() },
+    ...opts.ladder,
+  });
+
+  let page: string | null = null;
+  for (const e of record.entries()) if (e.kind === "rung") page = e.enteredRung;
+  const active = (): boolean => inquiryOf(page) === "causal";
+
+  const fired = new Set<string>();
+  let openQuestion: { id: string; askedAt: number; options: readonly QuestionOption[] } | null = null;
+  let questionsAsked = 0;
+  let questionClosedAt: number | null = null;
+  let homedFor: number | null = null;
+  let disposed = false;
+
+  const read = () => {
+    const entries = record.entries();
+    const facts = deriveFacts(entries, page);
+    const state = deriveState(entries, facts, page);
+    const signals = policySignals(entries, page);
+    return { entries, facts, state, signals };
+  };
+  const context = (signals: ReturnType<typeof policySignals>) => ({
+    now: opts.now(),
+    fired,
+    signals,
+    elicitTimeoutMs: timing.elicitTimeoutMs,
+  });
+
+  // After a reload the record says what was already acted on.
+  const recallFired = () => {
+    fired.clear();
+    if (!active()) return;
+    const r = read();
+    for (const key of firedFromRecord(r.entries, page, candidates(r.facts, r.state, context(r.signals)))) fired.add(key);
+  };
+  recallFired();
+
+  // ---- scheduling: one debounce, one wake-up ----
+  let debounce: Cancel | null = null;
+  const poke = () => {
+    if (disposed || debounce) return;
+    debounce = opts.schedule(() => {
+      debounce = null;
+      evaluate();
+    }, timing.debounceMs);
+  };
+  let wake: { at: number; cancel: Cancel } | null = null;
+  const wakeAt = (at: number) => {
+    if (disposed) return;
+    if (wake && wake.at <= at && wake.at > opts.now()) return;
+    wake?.cancel();
+    const entry = {
+      at,
+      cancel: opts.schedule(() => {
+        if (wake === entry) wake = null;
+        evaluate();
+      }, Math.max(0, at - opts.now())),
+    };
+    wake = entry;
+  };
+
+  const closeQuestion = () => {
+    if (!openQuestion) return;
+    openQuestion = null;
+    questionClosedAt = opts.now();
+    ui.hideQuestion();
+  };
+
+  const refuse = (d: Decision, reason: string) => {
+    fired.add(d.key);
+    record.append({ kind: "intent-refused", intent: d.intent, target: d.target, reason });
+  };
+
+  const interventions = (): number => ladder.state().budget.started + questionsAsked;
+
+  // When a start that shows something may next be made, or null for now.
+  const quietUntil = (d: Decision): number | null => {
+    const ends: number[] = [];
+    const ladderEnded = ladder.state().budget.lastEndedAt;
+    // The ladder's own interval binds every episode start.
+    if (ladderEnded !== null && d.intent !== "elicit") ends.push(ladderEnded + quietMs);
+    // The engine's: a new exchange also waits after a question closed, and a
+    // question waits after an episode; a reply to an answer does not.
+    if (!d.continues) {
+      if (ladderEnded !== null) ends.push(ladderEnded + quietMs);
+      if (questionClosedAt !== null) ends.push(questionClosedAt + quietMs);
+    }
+    const until = Math.max(0, ...ends);
+    return until > opts.now() ? until : null;
+  };
+
+  // One step: true when another decision should be considered at once.
+  const step = (): boolean => {
+    const r = read();
+    if (openQuestion && opts.now() - openQuestion.askedAt >= timing.elicitTimeoutMs) closeQuestion();
+    const lapse = nextLapseAt(r.signals, opts.now(), timing.elicitTimeoutMs);
+    if (lapse !== null) wakeAt(lapse);
+    const ls = ladder.state();
+    if (ls.open !== null || openQuestion !== null) return false;
+
+    const d = decide(r.facts, r.state, context(r.signals))[0];
+    if (!d) return false;
+
+    if (d.intent === "holdBack") {
+      fired.add(d.key);
+      record.append({ kind: "support", intent: "holdBack", target: d.target, ladderRung: 0, source: "rules" });
+      return true;
+    }
+
+    if (d.intent === "elicit") {
+      if (!d.question) {
+        refuse(d, "invalid-request");
+        return true;
+      }
+      if (interventions() >= maxInterventions) {
+        refuse(d, "budget");
+        return true;
+      }
+      const until = quietUntil(d);
+      if (until !== null) {
+        wakeAt(until);
+        return false;
+      }
+      fired.add(d.key);
+      questionsAsked++;
+      const asked = record.append({
+        kind: "elicitation",
+        questionId: d.question.questionId,
+        format: "statements",
+        question: d.question.text,
+        response: null,
+        assistance: "prompted-neutral",
+        supportSeq: null,
+      });
+      openQuestion = { id: d.question.questionId, askedAt: asked.at, options: d.question.options };
+      ui.showQuestion({ questionId: d.question.questionId, text: d.question.text, options: d.question.options });
+      wakeAt(asked.at + timing.elicitTimeoutMs);
+      return false;
+    }
+
+    // A ladder episode. With fade on, the start may be rung 0 (watch only),
+    // which costs nothing and waits for nothing (plan amendment 37).
+    const startRung = (d.startRung ?? 1) as LadderRung;
+    const ceiling = d.ceiling ?? 7;
+    const faded = isLadderTargetState(ls, d.target) ? ls.targets[d.target].fadeStart : null;
+    const expected = Math.min(faded ?? startRung, ceiling);
+    if (expected >= 1) {
+      // Questions count toward the page's interventions; the ladder counts only its own.
+      if (questionsAsked > 0 && interventions() >= maxInterventions) {
+        // (With no question asked the ladder's own count is the whole count, and it refuses itself.)
+        refuse(d, "budget");
+        return true;
+      }
+      const until = quietUntil(d);
+      if (until !== null) {
+        wakeAt(until);
+        return false;
+      }
+    }
+    fired.add(d.key);
+    const started = ladder.start(
+      { name: d.intent, target: d.target, rung: startRung, ...(d.series ? { series: d.series } : {}) },
+      {
+        fade: true,
+        ceiling,
+        source: "rules",
+        ...(d.words?.ask ? { ask: { presenter: "activity" as const, text: d.words.ask } } : {}),
+        ...(d.words?.tell ? { tell: { presenter: "activity" as const, text: d.words.tell } } : {}),
+      },
+    );
+    if (started.ok) return false;
+    record.append({ kind: "intent-refused", intent: d.intent, target: d.target, reason: started.reason });
+    return true;
+  };
+
+  // Plan amendment 40: after an episode in which Hazbot looked, went or
+  // pointed somewhere (rungs 1–5), and nothing else has started, it goes home.
+  const goHomeIfDue = () => {
+    const ls = ladder.state();
+    const last = ls.last;
+    if (ls.open !== null || last === null || last.id === homedFor) return;
+    homedFor = last.id;
+    const seqs = new Set(last.supportSeqs);
+    const moved = record.entries().some((e) => e.kind === "support" && seqs.has(e.seq) && e.ladderRung >= 1 && e.ladderRung <= 5);
+    if (moved) opts.dispatch({ source: "rules", action: { type: "goHome" } });
+  };
+
+  function evaluate(): void {
+    if (disposed || !active()) return;
+    // Bounded: each pass either stops or marks one more decision as fired.
+    for (let i = 0; i < 32 && step(); i++);
+    goHomeIfDue();
+  }
+
+  const unsubscribe = record.subscribe((e) => {
+    switch (e.kind) {
+      case "rung":
+        page = e.enteredRung;
+        openQuestion = null;
+        ui.hideQuestion();
+        questionsAsked = 0;
+        questionClosedAt = null;
+        recallFired();
+        poke();
+        return;
+      case "student-event":
+        if (RELEVANT_EVENTS.has(e.name)) poke();
+        return;
+      case "thinking":
+      case "uptake":
+        poke();
+        return;
+      case "elicitation":
+        if (e.response !== null) poke();
+        return;
+      default:
+        return;
+    }
+  });
+
+  // What is already in the record may call for something (a reload after a run).
+  poke();
+
+  return {
+    assist: (subject) => ladder.assist(subject),
+    answer(questionId, response) {
+      if (disposed || !openQuestion || openQuestion.id !== questionId) return false;
+      const choice =
+        typeof response.choice === "string" && response.choice !== SOMETHING_ELSE && openQuestion.options.some((o) => o.id === response.choice)
+          ? response.choice
+          : null;
+      const trimmed = typeof response.text === "string" ? response.text.trim().slice(0, FREE_TEXT_MAX) : "";
+      const text = choice === null && trimmed !== "" ? trimmed : null;
+      const asked = record.entries().find((e) => e.kind === "elicitation" && e.questionId === questionId);
+      closeQuestion();
+      record.append({
+        kind: "elicitation",
+        questionId,
+        format: "statements",
+        question: asked && asked.kind === "elicitation" ? asked.question : "",
+        response: { choice, text },
+        assistance: "prompted-neutral",
+        supportSeq: null,
+      });
+      return true;
+    },
+    evaluate,
+    status: () => ({
+      page,
+      active: active(),
+      note: active()
+        ? "the causal policy is active on this page"
+        : `the causal policy is inactive on this page (${page ?? "no page"}): only the drought page (a2p3) and the terrain page (a2p5) are supported in this pass`,
+      openQuestion: openQuestion?.id ?? null,
+      questionsAsked,
+    }),
+    facts: () => (active() ? read().facts : null),
+    state: () => (active() ? read().state : null),
+    ladder: () => ladder.state(),
+    decisions() {
+      if (!active()) return [];
+      const r = read();
+      return decide(r.facts, r.state, context(r.signals));
+    },
+    fired: () => [...fired],
+    dispose() {
+      disposed = true;
+      debounce?.();
+      wake?.cancel();
+      unsubscribe();
+      ladder.dispose();
+      ui.hideQuestion();
+    },
+  };
+}
+
+const isLadderTargetState = (ls: LadderState, t: string): t is keyof LadderState["targets"] => t in ls.targets;

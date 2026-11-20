@@ -21,9 +21,9 @@
 // `unaided-after-support` (supportSeq = the rung-0 support) if the target
 // needed support before, else `unaided`.
 //
-// A Hazbot- or activity-caused entry outside 1–2 is `unaided` / null: the
-// ladder has no support to name, and the record's `actor` already says the
-// student did not do it.
+// A Hazbot-caused entry that a target shows, outside 1–2, is `revealed` / null
+// (plan amendment 38); one that no target shows, and any activity-caused
+// entry, is `unaided` / null.
 import { LADDER_RUNGS, type AssistanceStamp, type LadderRung } from "@hazbot/contracts";
 import type { Episode } from "./episode";
 import type { TargetMemory } from "./fade";
@@ -31,6 +31,7 @@ import type { LadderSubject } from "./ports";
 import { LADDER_TARGETS, LADDER_TARGET_IDS, studentAuthored, type LadderTargetId } from "./targets";
 
 export const UNAIDED: AssistanceStamp = { assistance: "unaided", supportSeq: null };
+export const REVEALED_UNSUPPORTED: AssistanceStamp = { assistance: "revealed", supportSeq: null };
 
 export interface AssistView {
   readonly open: Episode | null;
@@ -74,5 +75,9 @@ export function assistFor(subject: LadderSubject, view: AssistView): AssistanceS
       return { assistance: "unaided-after-support", supportSeq: memory.lastNeededSeq };
     }
   }
+  // Plan amendment 38: something Hazbot did outside any episode (a scripted
+  // `openGraph`, say) brought the thing into view — `revealed`, with no
+  // support to name. Never `unaided`: the student did not do it.
+  if (subject.kind === "student-event" && subject.actor === "hazbot") return REVEALED_UNSUPPORTED;
   return UNAIDED;
 }

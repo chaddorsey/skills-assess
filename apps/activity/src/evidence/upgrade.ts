@@ -14,8 +14,16 @@ import type { EvidenceEntry } from "@hazbot/contracts";
 // append-only, an old entry keeps its old bytes under its key, and the
 // storage prefix stays `hazbot.evidence.v1.`. A field that is present is kept
 // as it is; an entry needing nothing is returned as the same object.
+//
+// Unit E7 (plan amendment 19) added `kept` to `thinking` entries; one written
+// before it is read as `kept: false` (nothing could be kept before the
+// control existed).
 export function upgradeEntry(entry: EvidenceEntry): EvidenceEntry {
-  if (entry === null || typeof entry !== "object" || entry.kind !== "student-event") return entry;
+  if (entry === null || typeof entry !== "object") return entry;
+  if (entry.kind === "thinking") {
+    return (entry as { kept?: boolean }).kept === undefined ? { ...entry, kept: false } : entry;
+  }
+  if (entry.kind !== "student-event") return entry;
   const e = entry as Partial<typeof entry> & typeof entry;
   if (e.actor !== undefined && e.causeSeq !== undefined && e.assistance !== undefined && e.supportSeq !== undefined) {
     return entry;

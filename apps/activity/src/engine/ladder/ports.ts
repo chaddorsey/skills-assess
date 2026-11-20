@@ -50,6 +50,17 @@ export interface LadderPorts {
   // the action contract yet (SURFACE_IDS is home / prompt / sim), so until
   // Unit E4/E7 adds one the thinking box has no wordless rung (E6.md).
   places?: { readonly thinkingBox?: Target };
+  // The page's card (plan amendment 46: the ACTIVITY asks and tells, in the
+  // thinking region; Hazbot does not speak). When given, words whose presenter
+  // is `activity` at rungs 6 and 7 are shown here instead of in the prompt
+  // area, recorded in the `support` entry's `words`, and cleared when the
+  // episode ends. The narrowest port: show one sentence, clear it.
+  card?: LadderCard;
+}
+
+export interface LadderCard {
+  show(text: string): void;
+  clear(): void;
 }
 
 // What the record shows the `assist` hook: the entry about to be appended,

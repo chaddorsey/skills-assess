@@ -153,6 +153,22 @@ export const ENGINE_BUDGET = {
   readonly maxRungDuringRun: LadderRung;
 };
 
+// ---- The engine's own timing and thresholds (Unit E7) ---------------------------------
+//
+// GUESSES, like the budget: nothing has been measured with students.
+export const ENGINE_TIMING = {
+  // After a relevant record entry the engine waits this long before it
+  // re-evaluates, so a burst of entries is read once.
+  debounceMs: 250,
+  // An elicitation card with no answer after this long lapses (plan amendment 43).
+  elicitTimeoutMs: 45_000,
+} as const;
+
+// Plan amendment 29: the graph "has something to show" for a run when some
+// zone's final burned area is at least this many acres — about 15 px of rise
+// on the graph's fixed 0–100 thousand acre axis (docs/completion/E1.md).
+export const GRAPH_WORTH_SHOWING_ACRES = 6_000;
+
 // ---- The ladder's timing and refusals (Unit E6; docs/completion/E6.md) -------------
 //
 // How long the ladder waits for uptake after a rung's actions have finished
@@ -760,8 +776,8 @@ export interface ProcessObservation {
 //   graph-not-seen       a fair test exists; the graph was not in view after any fair run
 //   claim-not-stated     no `think` version on the page
 //   claim-not-revisited  a fair test and a claim exist; no `think` version was saved after the first
-//                        fair run ended (a student who looked and kept their claim unchanged is
-//                        indistinguishable from one who did not look: an unchanged box writes no entry)
+//                        fair run ended. Cleared by a changed version OR by a kept one (plan
+//                        amendment 19: "I still think this" writes a version with `kept: true`)
 // "no-outcome-compared" is deliberately absent: the map shows both zones' burn
 // at the end of every run and nothing logs whether the student compared them;
 // the only logged comparing representation is the graph (`graph-not-seen`).

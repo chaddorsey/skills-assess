@@ -55,7 +55,9 @@ export function processState(
     // on this page: the version and the ends of those runs.
     "claim-revised-after-run": sortedSeqs(
       think.flatMap((t, i) => {
-        if (i === 0) return [];
+        // A kept version (plan amendment 19) is the claim looked at again and
+        // NOT revised; it clears `claim-not-revisited` below and is not a revision.
+        if (i === 0 || t.kept) return [];
         const ends = runs.filter((r) => r.endedSeq > think[i - 1]!.seq && r.endedSeq < t.seq).map((r) => r.endedSeq);
         return ends.length === 0 ? [] : [t.seq, ...ends];
       }),

@@ -42,6 +42,7 @@ import {
 } from "@hazbot/contracts";
 import type { Cancel, LadderPorts, Observed } from "./ports";
 import {
+  cardWords,
   cleanupFor,
   isUptake,
   realisation,
@@ -71,10 +72,14 @@ export interface EpisodeSpec {
 }
 
 export interface EpisodeDeps {
-  readonly ports: Pick<LadderPorts, "dispatch" | "append" | "now" | "schedule">;
+  readonly ports: Pick<LadderPorts, "dispatch" | "append" | "now" | "schedule" | "card">;
   readonly waits: { readonly [R in LadderRung]: number };
   // The budget's cap now (lowered during a run).
   cap(): LadderRung;
+  // Asked when an episode that started at rung 0 (watch only; not counted
+  // against the budget, plan amendment 37) is about to show something: true
+  // if the budget admits it now, and it is then counted.
+  admit(): boolean;
   onSupport(entry: SupportEntry): void;
   onEnded(episode: Episode): void;
 }
@@ -134,6 +139,7 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
   let highest: { rung: LadderRung; seq: number } | null = null;
   const supportSeqs: number[] = [];
   const cleanups: Action[] = [];
+  let cardShown = false;
   let timer: Cancel | null = null;
   let outcome: UptakeOutcome | null = null;
   let endReason: EpisodeEndReason | null = null;
@@ -171,7 +177,7 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
 
   const climb = (from: LadderRung) => {
     const next = nextRung(from);
-    if (next === null) {
+    if (next === null || (from === 0 && !deps.admit())) {
       self.end("timed-out", "exhausted");
       return;
     }
@@ -191,12 +197,14 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
 
   const realise = (rung: LadderRung) => {
     phase = "realising";
+    const words = ports.card ? cardWords(rung, spec.options) : null;
     const support = ports.append({
       kind: "support",
       intent: spec.intent,
       target: spec.target.id,
       ladderRung: rung,
       source: spec.source,
+      ...(words !== null ? { words } : {}),
     }) as SupportEntry;
     const seq = support.seq;
     current = { rung, seq };
@@ -206,6 +214,10 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
     if (ended) return;
 
     const actions = realisation(spec.target, rung, spec.options) ?? [];
+    if (words !== null) {
+      ports.card!.show(words);
+      cardShown = true;
+    }
     if (actions.length === 0) {
       markRealised(rung, seq);
       wait(rung);
@@ -253,6 +265,7 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
       endedAt = ports.now();
       if (current) uptake(current.seq, o);
       for (const c of cleanups) dispatch(c);
+      if (cardShown) ports.card?.clear();
       deps.onEnded(self);
     },
     highest: () => highest,

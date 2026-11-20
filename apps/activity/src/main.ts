@@ -9,6 +9,7 @@ import { mountHazbot } from "./features/hazbot";
 import { mountActions } from "./features/actions";
 import { mountScript } from "./features/script";
 import { isCausalEngine, mountThinking } from "./features/thinking";
+import { mountEngine } from "./features/engine";
 
 export interface FeatureContext {
   readonly surface: Surface;
@@ -66,4 +67,9 @@ export const actions = mountActions(ctx, bridge, hazbot, RUNGS[0]!.id);
 const script = mountScript(actions.dispatcher, host);
 debug.script = () => ({ name: script.name, running: script.run !== null, errors: script.errors });
 // Unit E4: the thinking box, only when the URL carries engine=causal (plan KE1).
-if (isCausalEngine(window.location.search)) mountThinking(ctx, actions.record);
+// Unit E7: the pedagogical engine, under the same switch. Without it nothing
+// of the engine is created and the surface behaves exactly as at M1.
+if (isCausalEngine(window.location.search)) {
+  mountThinking(ctx, actions.record);
+  mountEngine(ctx, actions);
+}

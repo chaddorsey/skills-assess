@@ -35,6 +35,8 @@ export interface RealiseOptions {
   readonly thinkingBox?: Target;
   readonly ask?: LadderWords;
   readonly tell?: LadderWords;
+  // The page's card is available (LadderPorts.card): `activity` words go there.
+  readonly card?: boolean;
 }
 
 type WordlessRung = 1 | 2 | 3 | 4 | 5;
@@ -49,6 +51,9 @@ export interface LadderTarget {
   // Unobservable targets only: the next relevant student action, on which an
   // episode ends (recorded `timed-out`; never `taken`).
   movesOn(e: Observed): boolean;
+  // Narrows uptake below `shows` (which also decides the assistance stamp).
+  // Absent: every entry the target shows, by the student, is uptake.
+  takes?(e: Observed): boolean;
   wordless(rung: WordlessRung, o: RealiseOptions): readonly Action[] | null;
 }
 
@@ -156,14 +161,16 @@ export const LADDER_TARGETS: { readonly [T in LadderTargetId]: LadderTarget } = 
       }
     },
   },
-  // Our own thinking box (Unit E4). Uptake: any `thinking` entry. It has no
-  // dispatcher target in this pass unless one is supplied (LadderPorts.places);
-  // without one only rungs 6–7 exist. Nothing to pulse (pulse takes anchors),
+  // Our own thinking box (Unit E4). Uptake: a version of the `think` box,
+  // changed or kept (plan amendment 42) — a `maybe` version is stamped with the
+  // episode's assistance but does not end it. It has no dispatcher target
+  // unless one is supplied (LadderPorts.places); without one only rungs 6–7 exist. Nothing to pulse (pulse takes anchors),
   // reveal or focus: it is always on screen.
   "thinking-box": {
     id: "thinking-box",
     observable: true,
     shows: (e) => e.kind === "thinking",
+    takes: (e) => e.kind === "thinking" && e.box === "think",
     movesOn: never,
     wordless(rung, o) {
       if (!o.thinkingBox) return null;
@@ -233,13 +240,25 @@ const speak = (w: LadderWords): Action =>
 // Rung 0 is available everywhere and realises nothing.
 export function realisation(target: LadderTarget, rung: LadderRung, o: RealiseOptions): readonly Action[] | null {
   if (rung === 0) return [];
-  if (rung === 6) return o.ask && wordsProblem(o.ask) === null ? [speak(o.ask)] : null;
-  if (rung === 7) return o.tell && wordsProblem(o.tell) === null ? [speak(o.tell)] : null;
+  if (rung === 6 || rung === 7) {
+    const w = rung === 6 ? o.ask : o.tell;
+    if (!w || wordsProblem(w) !== null) return null;
+    // Shown in the page's card by the episode itself (cardWords): no action.
+    return cardWords(rung, o) !== null ? [] : [speak(w)];
+  }
   return target.wordless(rung, o);
 }
 
+// The sentence the page's card shows at `rung`, or null when the rung has no
+// words or they go through an action (`say`, `setPrompt`) instead.
+export function cardWords(rung: LadderRung, o: RealiseOptions): string | null {
+  const w = rung === 6 ? o.ask : rung === 7 ? o.tell : undefined;
+  return w && o.card && w.presenter === "activity" && wordsProblem(w) === null ? w.text : null;
+}
+
 // The student has done the thing (REQ §5 rule 2).
-export const isUptake = (target: LadderTarget, e: Observed): boolean => target.shows(e) && studentAuthored(e);
+export const isUptake = (target: LadderTarget, e: Observed): boolean =>
+  target.shows(e) && studentAuthored(e) && (target.takes?.(e) ?? true);
 
 // The uptake test over the entries since a support: the first entry that is
 // the student's uptake, or null.

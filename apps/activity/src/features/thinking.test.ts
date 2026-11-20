@@ -18,6 +18,7 @@ import {
   isCausalEngine,
   latestVersions,
   normalise,
+  planKeep,
   planSave,
   runChoices,
   type BoxContent,
@@ -171,5 +172,64 @@ describe("the runs a student can point to", () => {
   });
   it("lists nothing before a run completes", () => {
     expect(runChoices([])).toEqual([]);
+  });
+});
+
+// ---- Unit E7, plan amendment 19: "I still think this" -------------------------------
+describe("keeping a claim (planKeep)", () => {
+  const START = { name: "SimulationStarted", data: { zones: [], sparks: [], wind: { speed: 0, direction: 0 } }, at: 0 };
+  const END = { name: "SimulationEnded", data: { reason: "ByItself", outcome: { durationMinutes: 60, zones: [] } }, at: 0 };
+  function withClaim() {
+    const rec = createRecord({ store: createMemoryStore(), now: () => 1000 });
+    rec.append(planSave(rec.entries(), "think", c({ text: "more drought, more fire", because: "dry plants" }))!);
+    return rec;
+  }
+  const onScreen = c({ text: "more drought, more fire", because: "dry plants" });
+
+  it("is not offered with nothing saved, nor before a run has completed since the save", () => {
+    const empty = createRecord({ store: createMemoryStore(), now: () => 1000 });
+    expect(planKeep(empty.entries(), onScreen)).toBeNull();
+    const rec = withClaim();
+    expect(planKeep(rec.entries(), onScreen)).toBeNull();
+    rec.appendStreamEvent(START);
+    expect(planKeep(rec.entries(), onScreen)).toBeNull();
+  });
+
+  it("after a run: a new version with the same content, kept: true, and the count goes on", () => {
+    const rec = withClaim();
+    rec.appendStreamEvent(START);
+    rec.appendStreamEvent(END);
+    const first = thinking(rec.entries())[0]!;
+    expect(first.kept).toBe(false);
+    const draft = planKeep(rec.entries(), onScreen)!;
+    expect(draft).toEqual({
+      kind: "thinking",
+      box: "think",
+      version: 2,
+      previousSeq: first.seq,
+      text: "more drought, more fire",
+      because: "dry plants",
+      frame: null,
+      evidence: [],
+      ideaSource: "student",
+      kept: true,
+    });
+    const kept = rec.append(draft) as ThinkingEntry;
+    expect(kept).toMatchObject({ kept: true, version: 2, assistance: "unaided" });
+    // Kept once: not again until another run completes.
+    expect(planKeep(rec.entries(), onScreen)).toBeNull();
+    // An ordinary save after it counts on from the kept version, and is not kept.
+    const next = planSave(rec.entries(), "think", c({ text: "changed my mind" }))!;
+    expect(next).toMatchObject({ version: 3, previousSeq: kept.seq, kept: false });
+    // Saving the unchanged text is still "nothing new" (amendment 5 holds for the save button).
+    expect(planSave(rec.entries(), "think", onScreen)).toBeNull();
+  });
+
+  it("is not offered while what is on screen differs from the saved version", () => {
+    const rec = withClaim();
+    rec.appendStreamEvent(START);
+    rec.appendStreamEvent(END);
+    expect(planKeep(rec.entries(), c({ text: "more drought, more fire!", because: "dry plants" }))).toBeNull();
+    expect(planKeep(rec.entries(), c({ text: " more drought, more fire ", because: "dry plants" }))).not.toBeNull();
   });
 });

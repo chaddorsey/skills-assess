@@ -29,7 +29,9 @@ export function fadeStart(memory: TargetMemory): LadderRung | null {
 export function memoryFromHistory(entries: readonly EvidenceEntry[]): Map<LadderTargetId, TargetMemory> {
   const out = new Map<LadderTargetId, TargetMemory>();
   for (const e of entries) {
-    if (e.kind !== "support" || !isLadderTarget(e.target)) continue;
+    // A `holdBack` support is the engine recording that it chose to do nothing
+    // (Unit E7); it is not a rung reached and must not lower the next start.
+    if (e.kind !== "support" || !isLadderTarget(e.target) || e.intent === "holdBack") continue;
     const prev = out.get(e.target) ?? NO_MEMORY;
     out.set(e.target, {
       lastRung: e.ladderRung,

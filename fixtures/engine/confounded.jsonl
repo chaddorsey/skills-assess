@@ -1,6 +1,6 @@
 {"seq":1,"at":1795154101500,"rung":null,"kind":"session","sessionId":"fixture-confounded","persisted":false}
 {"seq":2,"at":1795154103000,"rung":"a2p3","kind":"rung","enteredRung":"a2p3"}
-{"seq":3,"at":1795154104500,"rung":"a2p3","kind":"thinking","box":"think","version":1,"previousSeq":null,"text":"If I increase drought, then spread will increase","because":"","frame":{"variable":"drought","outcome":"spread","direction":"increase"},"evidence":[],"ideaSource":"student","assistance":"unaided","supportSeq":null}
+{"seq":3,"at":1795154104500,"rung":"a2p3","kind":"thinking","box":"think","version":1,"previousSeq":null,"text":"If I increase drought, then spread will increase","because":"","frame":{"variable":"drought","outcome":"spread","direction":"increase"},"evidence":[],"ideaSource":"student","kept":false,"assistance":"unaided","supportSeq":null}
 {"seq":4,"at":1795154107500,"rung":"a2p3","kind":"student-event","name":"TerrainPanelButtonClicked","actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
 {"seq":5,"at":1795154110500,"rung":"a2p3","kind":"student-event","name":"TerrainPanelZoneChanged","data":{"zone":1},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
 {"seq":6,"at":1795154113500,"rung":"a2p3","kind":"student-event","name":"ZoneUpdated","data":{"zone":1,"vegetation":"Grass","moisture":"Medium Drought"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}

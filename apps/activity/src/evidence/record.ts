@@ -11,6 +11,7 @@ import type { EvidenceStore } from "./store";
 import { upgradeEntry } from "./upgrade";
 
 type Stamped = "seq" | "at" | "rung" | "assistance" | "supportSeq";
+// (`kept` is part of the subject: the hook may read it.)
 
 // What the `assist` hook is shown: the entry about to be appended, complete
 // except for its stamps. For a stream event `actor` and `causeSeq` are
@@ -104,7 +105,10 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       };
     }
     if (draft.kind === "thinking") {
-      const { assistance, supportSeq, ...subject } = draft;
+      const { assistance, supportSeq, kept, ...rest } = draft;
+      // `kept` (plan amendment 19) defaults to false; only the box's "I still
+      // think this" control sets it.
+      const subject = { ...rest, kept: kept ?? false };
       const stamp = assistance !== undefined && supportSeq !== undefined ? UNAIDED : assistFor(subject);
       return {
         ...subject,

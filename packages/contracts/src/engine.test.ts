@@ -185,6 +185,14 @@ describe("the other closed lists", () => {
     for (const kind of ["thinking", "elicitation", "support", "uptake"]) expect(EVIDENCE_KINDS).toContain(kind);
     expect(new Set(EVIDENCE_KINDS).size).toBe(EVIDENCE_KINDS.length);
   });
+
+  // Unit E7 (plan amendments 29, 33).
+  it("Unit E7: intent-refused is an evidence kind (the last, fourteen in all); the engine's timing and the graph threshold", () => {
+    expect(EVIDENCE_KINDS.at(-1)).toBe("intent-refused");
+    expect(EVIDENCE_KINDS).toHaveLength(14);
+    expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
+    expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
+  });
 });
 
 // Type-level: checked by `tsc --noEmit`, not at runtime.

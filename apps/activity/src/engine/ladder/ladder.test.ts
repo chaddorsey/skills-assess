@@ -335,11 +335,15 @@ describe("a Hazbot-opened graph", () => {
     expect(h.supports().at(-1)!.ladderRung).toBe(5);
   });
 
-  it("a Hazbot echo with no episode is unaided (the ladder has no support to name)", () => {
+  // Changed by Unit E7 (plan amendment 38): was `unaided`.
+  it("a Hazbot echo with no episode is revealed with a null support seq (the ladder has no support to name)", () => {
     const h = harness();
     const d = h.record.append({ kind: "action-dispatched", source: "script", action: { type: "openGraph" } });
     h.record.expectEcho("ChartTabShown", d.seq, 3000);
-    expect(h.student("ChartTabShown")).toMatchObject({ actor: "hazbot", assistance: "unaided", supportSeq: null });
+    expect(h.student("ChartTabShown")).toMatchObject({ actor: "hazbot", assistance: "revealed", supportSeq: null });
+    // A Hazbot-caused event that no target shows stays unaided.
+    h.record.expectEcho("ChartTabHidden", d.seq, 3000);
+    expect(h.student("ChartTabHidden")).toMatchObject({ actor: "hazbot", assistance: "unaided", supportSeq: null });
   });
 });
 
@@ -710,5 +714,137 @@ describe("timing constants", () => {
     const wordless = LADDER_RUNGS.filter((r) => r.wordless && r.rung > 0).map((r) => LADDER_WAIT_MS[r.rung]);
     const worded = LADDER_RUNGS.filter((r) => !r.wordless).map((r) => LADDER_WAIT_MS[r.rung]);
     expect(Math.max(...wordless)).toBeLessThan(Math.min(...worded));
+  });
+});
+
+// ---- Unit E7: plan amendments 37, 42, 46 and the hold-back record ------------------
+
+describe("rung-0 episodes and the budget (plan amendment 37)", () => {
+  it("a rung-0 episode that only watches costs no intervention and starts no quiet interval", async () => {
+    const h = harness();
+    expect(h.ladder.start({ ...GRAPH_TAB, rung: 0 }, { ceiling: 0 })).toMatchObject({ ok: true, rung: 0 });
+    expect(h.ladder.state().budget).toMatchObject({ started: 0, remaining: ENGINE_BUDGET.maxInterventionsPerPageVisit });
+    await h.clock.advance(LADDER_WAIT_MS[0]);
+    expect(h.ladder.state().open).toBeNull();
+    expect(h.ladder.state().budget).toMatchObject({ started: 0, lastEndedAt: null });
+    // No quiet interval to wait out: a counted start is accepted at once.
+    expect(h.ladder.start(GRAPH_TAB)).toMatchObject({ ok: true, rung: 1 });
+    expect(h.ladder.state().budget.started).toBe(1);
+  });
+
+  it("a rung-0 episode is counted when it climbs to rung 1", async () => {
+    const h = harness();
+    h.ladder.start({ ...GRAPH_TAB, rung: 0 }, { ceiling: 1 });
+    expect(h.ladder.state().budget.started).toBe(0);
+    await h.clock.advance(LADDER_WAIT_MS[0]);
+    expect(h.supports().map((s) => s.ladderRung)).toEqual([0, 1]);
+    expect(h.ladder.state().budget.started).toBe(1);
+    await h.clock.advance(LADDER_WAIT_MS[1]);
+    expect(h.ladder.state().budget.lastEndedAt).not.toBeNull();
+  });
+
+  it("with the budget spent a rung-0 start is still accepted, shows nothing, and cannot climb", async () => {
+    const h = harness();
+    for (let i = 0; i < ENGINE_BUDGET.maxInterventionsPerPageVisit; i++) {
+      expect(h.ladder.start(GRAPH_TAB, { ceiling: 1 }).ok).toBe(true);
+      await h.clock.advance(LADDER_WAIT_MS[1] + ENGINE_BUDGET.minQuietIntervalMs);
+    }
+    expect(h.ladder.start(GRAPH_TAB)).toMatchObject({ ok: false, reason: "budget" });
+    const n = h.requests.length;
+    expect(h.ladder.start({ ...GRAPH_TAB, rung: 0 })).toMatchObject({ ok: true, rung: 0 });
+    await h.clock.advance(LADDER_WAIT_MS[0]);
+    expect(h.requests.length).toBe(n);
+    expect(h.ladder.state().open).toBeNull();
+    expect(h.supports().at(-1)!.ladderRung).toBe(0);
+    expect(h.uptakes().at(-1)).toMatchObject({ supportSeq: h.supports().at(-1)!.seq, outcome: "timed-out" });
+    expect(h.ladder.state().budget.started).toBe(ENGINE_BUDGET.maxInterventionsPerPageVisit);
+  });
+
+  it("a rung-0 start inside the quiet interval is accepted, and does not climb while the interval lasts", async () => {
+    const h = harness({ waits: { 0: 5_000 } });
+    h.ladder.start(GRAPH_TAB, { ceiling: 1 });
+    await h.clock.advance(LADDER_WAIT_MS[1]);
+    expect(h.ladder.start(GRAPH_TAB)).toMatchObject({ ok: false, reason: "quiet-interval" });
+    expect(h.ladder.start({ ...GRAPH_TAB, rung: 0 })).toMatchObject({ ok: true, rung: 0 });
+    await h.clock.advance(5_000);
+    expect(h.ladder.state().open).toBeNull();
+    expect(h.supports().at(-1)!.ladderRung).toBe(0);
+  });
+});
+
+describe("thinking-box uptake is the think box only (plan amendment 42)", () => {
+  const maybe = (h: Harness) =>
+    h.record.append({ kind: "thinking", box: "maybe", version: 1, previousSeq: null, text: "maybe wind", because: "", frame: null, evidence: [], ideaSource: "student" });
+
+  it("a maybe version is stamped with the episode's help and does not end it; a think version does", async () => {
+    const h = harness({ places: { thinkingBox: { kind: "surface", id: "thinking" } } });
+    h.ladder.start({ name: "predict", target: "thinking-box", rung: 1 });
+    await h.clock.advance(1_000);
+    const s = h.supports().at(-1)!;
+    expect(maybe(h)).toMatchObject({ assistance: "cued", supportSeq: s.seq });
+    expect(h.ladder.state().open).not.toBeNull();
+    expect(h.think()).toMatchObject({ assistance: "cued", supportSeq: s.seq, kept: false });
+    expect(h.ladder.state().open).toBeNull();
+    expect(h.uptakes().at(-1)).toMatchObject({ supportSeq: s.seq, outcome: "taken" });
+  });
+
+  it("a kept version is uptake", async () => {
+    const h = harness({ places: { thinkingBox: { kind: "surface", id: "thinking" } } });
+    h.ladder.start({ name: "notice", target: "thinking-box", rung: 1 });
+    await h.clock.advance(1_000);
+    h.record.append({ kind: "thinking", box: "think", version: 2, previousSeq: 3, text: "x", because: "", frame: null, evidence: [], ideaSource: "student", kept: true });
+    expect(h.uptakes().at(-1)!.outcome).toBe("taken");
+  });
+});
+
+describe("the page's card (plan amendment 46)", () => {
+  function withCard() {
+    const shown: (string | null)[] = [];
+    const h = harness({ card: { show: (t) => shown.push(t), clear: () => shown.push(null) } });
+    return { h, shown };
+  }
+  const ASK = { presenter: "activity", text: "Which line climbs faster?" } as const;
+  const TELL = { presenter: "activity", text: "Look at both lines." } as const;
+
+  it("activity words at rungs 6 and 7 go to the card, into the support entry, through no action, and are cleared at the end", async () => {
+    const { h, shown } = withCard();
+    expect(h.ladder.start({ ...GRAPH_TAB, rung: 6 }, { ask: ASK, tell: TELL })).toMatchObject({ ok: true, rung: 6 });
+    expect(shown).toEqual([ASK.text]);
+    expect(h.supports().at(-1)).toMatchObject({ ladderRung: 6, words: ASK.text });
+    await h.clock.advance(LADDER_WAIT_MS[6]);
+    expect(shown).toEqual([ASK.text, TELL.text]);
+    expect(h.supports().at(-1)).toMatchObject({ ladderRung: 7, words: TELL.text });
+    expect(h.requests).toEqual([]);
+    // The student's act now is stamped `told`.
+    expect(h.student("ChartTabShown")).toMatchObject({ assistance: "told", supportSeq: h.supports().at(-1)!.seq });
+    expect(shown).toEqual([ASK.text, TELL.text, null]);
+    expect(h.record.entries().some((e) => e.kind === "action-dispatched")).toBe(false);
+  });
+
+  it("a wordless support carries no words; hazbot words still go through `say` even with a card", async () => {
+    const { h, shown } = withCard();
+    h.ladder.start({ ...GRAPH_TAB, rung: 5, series: "zone1" }, { ask: { presenter: "hazbot", text: "Hm?" }, ceiling: 6 });
+    await h.clock.advance(LADDER_WAIT_MS[5]);
+    expect(h.supports().every((s) => !("words" in s))).toBe(true);
+    expect(h.actions().at(-1)).toEqual({ type: "say", presenter: "hazbot", text: "Hm?" });
+    expect(shown).toEqual([]);
+  });
+
+  it("without a card, activity words go to the prompt area as before", () => {
+    const h = harness();
+    h.ladder.start({ ...GRAPH_TAB, rung: 6 }, { ask: ASK });
+    expect(h.actions()).toEqual([{ type: "setPrompt", presenter: "activity", text: ASK.text }]);
+    expect("words" in h.supports().at(-1)!).toBe(false);
+  });
+});
+
+describe("a holdBack support in the history (Unit E7 records one itself)", () => {
+  it("does not lower the next faded start", async () => {
+    const a = harness();
+    a.ladder.start(GRAPH_TAB, { ceiling: 3 });
+    await a.clock.advance(LADDER_WAIT_MS[1] + LADDER_WAIT_MS[2] + LADDER_WAIT_MS[3]);
+    a.record.append({ kind: "support", intent: "holdBack", target: "graph-tab", ladderRung: 0, source: "rules" });
+    const b = harness({}, a.record.entries().slice());
+    expect(b.ladder.state().targets["graph-tab"]).toMatchObject({ lastRung: 3, fadeStart: 2 });
   });
 });

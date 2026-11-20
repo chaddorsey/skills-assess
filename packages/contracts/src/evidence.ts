@@ -33,6 +33,8 @@ export const EVIDENCE_KINDS = [
   "elicitation",
   "support",
   "uptake",
+  // Added by Unit E7 (plan amendment 33).
+  "intent-refused",
 ] as const;
 export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
 
@@ -129,7 +131,12 @@ export interface AbandonedEntry extends EntryBase {
 // One saved version of one box of the thinking box (plan KE6, REQ §7.2).
 // Versions count from 1 PER BOX; `previousSeq` is the entry holding the
 // version before this one of the same box, null for version 1. A save writes
-// an entry only for a box whose content changed. `because` belongs to the
+// an entry only for a box whose content changed — with ONE exception (plan
+// amendment 19): the "I still think this" control writes a new version of the
+// `think` box with unchanged content and `kept: true`. Keeping a claim after
+// looking again is evidence; `kept` is false on every other version. Entries
+// written before Unit E7 lack the field and are read as `kept: false`
+// (apps/activity/src/evidence/upgrade.ts). `because` belongs to the
 // `think` box and is "" for `maybe`, or when the student gave none. Free text
 // is stored, never interpreted.
 export interface ThinkingEntry extends EntryBase, AssistanceStamp {
@@ -144,6 +151,7 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   // The filled evidence slots, in slot order. In this pass only `run`.
   readonly evidence: readonly EvidenceRef[];
   readonly ideaSource: IdeaSource;
+  readonly kept: boolean;
 }
 
 // A question put to the student and the answer given (REQ §4.4 "elicit
@@ -174,6 +182,11 @@ export interface SupportEntry extends EntryBase {
   readonly ladderRung: LadderRung;
   // Who chose it: `rules` is the engine's policy, `model` an external proposer.
   readonly source: Source;
+  // The sentence the PAGE showed in its card for a worded rung (6 ask, 7 tell;
+  // plan amendment 46: the activity asks, not Hazbot). Present only when the
+  // ladder put words in the card; such words pass through no dispatcher
+  // action, so this is their only place in the record.
+  readonly words?: string;
 }
 
 // How a support ended (REQ §5 rule 2).
@@ -181,6 +194,17 @@ export interface UptakeEntry extends EntryBase {
   readonly kind: "uptake";
   readonly supportSeq: number;
   readonly outcome: UptakeOutcome;
+}
+
+// An intent the engine chose and could not start (plan amendment 33): the
+// ladder refused the start (`reason` is then a LadderStartRefusal — budget,
+// quiet-interval, run-in-progress, episode-open, invalid-request), or the
+// engine's own budget check refused a question. One entry per refusal.
+export interface IntentRefusedEntry extends EntryBase {
+  readonly kind: "intent-refused";
+  readonly intent: IntentName;
+  readonly target: EngineTargetId;
+  readonly reason: string;
 }
 
 export type EvidenceEntry =
@@ -196,16 +220,18 @@ export type EvidenceEntry =
   | ThinkingEntry
   | ElicitationEntry
   | SupportEntry
-  | UptakeEntry;
+  | UptakeEntry
+  | IntentRefusedEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a
 // stream event (default student / null), and the assistance stamp of a
 // `student-event` or `thinking` entry (from the record's `assist` hook;
-// default unaided / null). A value given in the draft is kept as given.
+// default unaided / null), and a thinking entry's `kept` (default false). A
+// value given in the draft is kept as given.
 type RecordFilled<E> = E extends StudentEventEntry
   ? "actor" | "causeSeq" | "assistance" | "supportSeq"
   : E extends ThinkingEntry
-    ? "assistance" | "supportSeq"
+    ? "assistance" | "supportSeq" | "kept"
     : never;
 
 // An entry before the record stamps it.

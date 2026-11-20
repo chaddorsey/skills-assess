@@ -12,7 +12,7 @@ import {
   type RealiserPorts,
   type SurfacePort,
 } from "../actions/dispatcher";
-import { createRecord, type EvidenceRecord } from "../evidence/record";
+import { createRecord, type AssistHook, type EvidenceRecord } from "../evidence/record";
 import { openStore } from "../evidence/store";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
@@ -20,6 +20,11 @@ import type { Hazbot } from "./hazbot";
 // How far Hazbot stands from what it attends to, so it is never on top of it
 // (plan "Interaction defaults": keep-out).
 const STAND_OFF = 64;
+// Unit E7 (plan amendment 42): for the thinking box Hazbot stands BELOW it, in
+// the gutter above its resting place — feet this far under the box's lower
+// edge, so that all of Hazbot (150 px tall) is under the box, not on it, and
+// not on the simulation either.
+const THINKING_STAND_BELOW = 170;
 const PULSE_MS = 1600;
 // Controls in the simulation's bottom bar beyond Concord's ten (EXTRA_ANCHOR_IDS):
 // Hazbot stands by them as by any bar control.
@@ -35,6 +40,11 @@ export interface Actions {
   readonly dispatcher: Dispatcher;
   // Resolves once Hazbot is on the stage (or has failed to load).
   readonly hazbotReady: Promise<boolean>;
+  // Unit E7: gives the record its assistance hook (the ladder's `assist`),
+  // late, because the ladder needs the record first (docs/completion/E6.md,
+  // "Wiring"). Until it is called — always, without `engine=causal` — every
+  // entry is stamped unaided, exactly as before.
+  bindAssist(hook: AssistHook): void;
 }
 
 const centre = (r: Rect): Point => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 });
@@ -52,7 +62,11 @@ export function mountActions(
 
   // The record hears the stream BEFORE the dispatcher does, so a hold's
   // release is written after the event that caused it (docs/completion/U9.md).
-  const record = createRecord({ store: openStore() });
+  let assistHook: AssistHook | null = null;
+  const record = createRecord({
+    store: openStore(),
+    assist: (subject) => assistHook?.(subject) ?? { assistance: "unaided", supportSeq: null },
+  });
   record.setRung(rungId);
   host.subscribe((event) => void record.appendStreamEvent(event));
 
@@ -129,6 +143,15 @@ export function mountActions(
   // whole burn.
   const standingSpot = (point: Point): Point => {
     const sim = surface.rectOf("sim");
+    // The thinking box (Unit E7): below it, centred, never on it. The region
+    // is empty (zero size) without `engine=causal`, so this never applies then.
+    const box = surface.rectOf("thinking");
+    if (box.width > 0 && box.height > 0 && inside(point, box)) {
+      return {
+        x: clamp(box.x + box.width / 2, 40, window.innerWidth - 40),
+        y: clamp(box.y + box.height + THINKING_STAND_BELOW, 120, window.innerHeight - 8),
+      };
+    }
     if (!inside(point, sim)) return point;
     const graphSide = graphSideAt(point);
     if (graphSide) {
@@ -139,9 +162,9 @@ export function mountActions(
     }
     const control = controlAt(point);
     if (control) return { x: clamp(control.x - 40, sim.x + 40, sim.x + sim.width - 40), y: control.y - 6 };
-    const box = regionBoxAt(point);
-    const left = (box ? box.x : point.x) - STAND_OFF;
-    const y = box ? box.y + box.height * 0.75 : point.y + 12;
+    const burn = regionBoxAt(point);
+    const left = (burn ? burn.x : point.x) - STAND_OFF;
+    const y = burn ? burn.y + burn.height * 0.75 : point.y + 12;
     return { x: clamp(left, 40, window.innerWidth - 40), y: clamp(y, 120, window.innerHeight - 8) };
   };
 
@@ -354,5 +377,12 @@ export function mountActions(
       : { ready: false };
   ctx.debug.hazbotReady = () => hazbotReady;
 
-  return { record, dispatcher, hazbotReady };
+  return {
+    record,
+    dispatcher,
+    hazbotReady,
+    bindAssist(hook) {
+      assistHook = hook;
+    },
+  };
 }

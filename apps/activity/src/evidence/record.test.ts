@@ -262,7 +262,8 @@ describe("the assist hook", () => {
     // The hook saw exactly the two, complete but for their stamps, with the actor already decided.
     expect(seen).toEqual([
       { kind: "student-event", name: "ChartTabShown", data: undefined, actor: "hazbot", causeSeq: 7 },
-      thinking,
+      // Changed by Unit E7: the record fills `kept` (plan amendment 19) before the hook sees the entry.
+      { ...thinking, kept: false },
     ]);
     expect(record.entries().at(-1)).toMatchObject({ kind: "elicitation", assistance: "prompted-neutral", supportSeq: 5 });
     expect(record.entries().find((e) => e.kind === "support")).toMatchObject({ rung: "rung-1", ladderRung: 2 });
@@ -357,6 +358,20 @@ describe("records written before KE4 still load", () => {
     const suffix = ',"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}';
     expect(upgraded.split("\n")[2]).toBe(JSON.stringify(OLD[2]).slice(0, -1) + suffix);
     expect(upgraded.split("\n")[4]).toBe(JSON.stringify(OLD[4]));
+  });
+
+  // Unit E7 (plan amendment 19): `kept` on thinking entries.
+  it("a thinking entry stored before Unit E7 is read as kept: false; a draft without it is written kept: false", () => {
+    const old = { seq: 3, at: 1, rung: "a2p3", kind: "thinking", box: "think", version: 1, previousSeq: null, text: "t", because: "", frame: null, evidence: [], ideaSource: "student", assistance: "unaided", supportSeq: null };
+    expect(upgradeEntry(old as never)).toEqual({ ...old, kept: false });
+    const now = { ...old, kept: true };
+    expect(upgradeEntry(now as never)).toBe(now);
+    const reloaded = createRecord({ store: createMemoryStore([old as never]) });
+    expect(reloaded.entries()[0]).toMatchObject({ kind: "thinking", kept: false });
+    const written = reloaded.append({ kind: "thinking", box: "think", version: 2, previousSeq: 3, text: "t", because: "", frame: null, evidence: [], ideaSource: "student" });
+    expect(written).toMatchObject({ kept: false });
+    expect(Object.keys(written).slice(-3)).toEqual(["kept", "assistance", "supportSeq"]);
+    expect(reloaded.append({ kind: "thinking", box: "think", version: 3, previousSeq: written.seq, text: "t", because: "", frame: null, evidence: [], ideaSource: "student", kept: true })).toMatchObject({ kept: true });
   });
 
   it("upgradeEntry keeps what is present and returns an up-to-date entry as the same object", () => {

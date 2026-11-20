@@ -33,7 +33,7 @@ import { fadeStart, memoryFromHistory, NO_MEMORY, type TargetMemory } from "./fa
 import type { LadderPorts, LadderSubject } from "./ports";
 import { isLadderTarget, LADDER_TARGETS, LADDER_TARGET_IDS, wordsProblem, type LadderTargetId, type LadderWords } from "./targets";
 
-export type { LadderPorts, LadderSubject, LadderDispatchHandle, LadderDispatchOutcome, Cancel } from "./ports";
+export type { LadderPorts, LadderSubject, LadderDispatchHandle, LadderDispatchOutcome, LadderCard, Cancel } from "./ports";
 export type { LadderWords, LadderTargetId } from "./targets";
 export type { EpisodeSnapshot, EpisodeEndReason } from "./episode";
 export type { BudgetLimits, BudgetSnapshot } from "./budget";
@@ -122,8 +122,8 @@ export function createLadder(opts: LadderOptions): Ladder {
     const prev = memory.get(s.target) ?? NO_MEMORY;
     memory.set(s.target, { lastRung: s.ladderRung, lastNeededSeq: s.ladderRung >= 1 ? s.seq : prev.lastNeededSeq });
   };
-  const onEnded = (ep: Episode) => {
-    budget.ended(ep.endedAt() ?? ports.now());
+  const onEnded = (ep: Episode, counted: boolean) => {
+    if (counted) budget.ended(ep.endedAt() ?? ports.now());
     lastEnded.set(ep.target.id, ep);
     last = ep;
     if (open === ep) open = null;
@@ -156,6 +156,7 @@ export function createLadder(opts: LadderOptions): Ladder {
         thinkingBox: ports.places?.thinkingBox,
         ask: o.ask,
         tell: o.tell,
+        card: ports.card !== undefined,
       };
       const rung = firstAvailable(target, requested, ceiling, options);
       if (rung === null) {
@@ -163,14 +164,34 @@ export function createLadder(opts: LadderOptions): Ladder {
       }
 
       if (open && !o.supersede) return refuse("episode-open", `episode ${open.id} on ${open.target.id} is open`);
-      const why = budget.check(rung, ports.now(), runInProgress(), open !== null);
-      if (why) return refuse(why, `start at rung ${rung} refused: ${why}`);
+      // A rung-0 start shows nothing: it is not counted against the budget or
+      // the quiet interval (plan amendment 37). It is counted if and when it
+      // climbs to rung 1 or above (`admit`), and cannot climb if the budget or
+      // the quiet interval then forbids a start.
+      let isCounted = rung >= 1;
+      if (isCounted) {
+        const why = budget.check(rung, ports.now(), runInProgress(), open !== null);
+        if (why) return refuse(why, `start at rung ${rung} refused: ${why}`);
+      }
       if (open) open.end("superseded", "superseded");
 
-      budget.started();
+      if (isCounted) budget.started();
       const ep = createEpisode(
         { id: nextId++, intent: intent.name, target, source: o.source ?? "rules", startRung: rung, ceiling, options },
-        { ports, waits, cap: () => budget.cap(runInProgress()), onSupport, onEnded },
+        {
+          ports,
+          waits,
+          cap: () => budget.cap(runInProgress()),
+          admit: () => {
+            if (isCounted) return true;
+            if (budget.check(1, ports.now(), runInProgress(), false) !== null) return false;
+            isCounted = true;
+            budget.started();
+            return true;
+          },
+          onSupport,
+          onEnded: (e) => onEnded(e, isCounted),
+        },
       );
       open = ep;
       ep.begin();

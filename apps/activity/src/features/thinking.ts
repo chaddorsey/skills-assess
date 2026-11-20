@@ -140,6 +140,31 @@ export function planSave(entries: readonly EvidenceEntry[], box: ThinkingBox, co
     frame: c.frame,
     evidence: c.evidence,
     ideaSource: "student",
+    kept: false,
+  };
+}
+
+// "I still think this" (plan amendment 19): a new version of the `think` box
+// with the SAVED content unchanged and `kept: true`. Offered only when there
+// is something to keep and a reason to say so: a saved version exists, what
+// is on screen is that version, and at least one run has completed since it
+// was saved. Null otherwise.
+export function planKeep(entries: readonly EvidenceEntry[], onScreen: BoxContent): ThinkingDraft | null {
+  const latest = latestVersions(entries).think;
+  if (!latest) return null;
+  if (contentChanged("think", contentOf(latest), onScreen)) return null;
+  if (!deriveRuns(entries).some((r) => r.endedSeq > latest.seq)) return null;
+  return {
+    kind: "thinking",
+    box: "think",
+    version: latest.version + 1,
+    previousSeq: latest.seq,
+    text: latest.text,
+    because: latest.because,
+    frame: latest.frame,
+    evidence: latest.evidence.map((e) => ({ ...e })),
+    ideaSource: "student",
+    kept: true,
   };
 }
 
@@ -243,9 +268,12 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
   thinkSet.append(evidence.wrap, placeholders);
 
   const thinkSave = el("button", { type: "button", class: "thinking-save", "data-testid": "thinking-save-think" }, "That's what I think");
+  // Plan amendment 19. Disabled (so out of the tab order) until there is a
+  // saved version, unchanged on screen, and a run has completed since.
+  const thinkKeep = el("button", { type: "button", class: "thinking-save", "data-testid": "thinking-keep-think", disabled: "" }, "I still think this");
   const thinkStatus = status("think");
   const thinkRow = el("div");
-  thinkRow.append(thinkSave, thinkStatus);
+  thinkRow.append(thinkSave, thinkKeep, thinkStatus);
   thinkSet.append(thinkRow);
 
   // -- the "maybe" box
@@ -328,12 +356,17 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
           el("span", { class: "when" }, `${e.box === "think" ? "Right now, I think" : "Maybe"} · version ${e.version} · ${timeOf(e.at)}`),
           el("span", {}, e.text || "(left empty)"),
         );
+        if (e.kept) li.append(el("br"), el("span", {}, "kept after looking again"));
         if (e.because) li.append(el("br"), el("span", {}, `because ${e.because}`));
         const run = e.evidence.find((x) => x.kind === "run");
         if (run && run.kind === "run") li.append(el("br"), el("span", {}, `shown by ${runLabel(run.run)}`));
         return li;
       }),
     );
+  };
+
+  const refreshKeep = (): void => {
+    thinkKeep.disabled = planKeep(record.entries(), readContent("think")) === null;
   };
 
   const save = (box: ThinkingBox, explicit: boolean): void => {
@@ -343,12 +376,23 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
       record.append(draft);
       statusEl.textContent = "Saved.";
       refreshHistory();
+      refreshKeep();
     } else if (explicit) {
       statusEl.textContent = readContent(box).text || readContent(box).because ? "Already saved." : "Write something first.";
     }
   };
 
   thinkSave.addEventListener("click", () => save("think", true));
+  thinkKeep.addEventListener("click", () => {
+    const draft = planKeep(record.entries(), readContent("think"));
+    if (!draft) return;
+    record.append(draft);
+    thinkStatus.textContent = "Kept.";
+    refreshHistory();
+    refreshKeep();
+  });
+  thinkSet.addEventListener("input", refreshKeep);
+  thinkSet.addEventListener("change", refreshKeep);
   maybeSave.addEventListener("click", () => save("maybe", true));
   // Save on blur: when focus leaves a whole box (moving between its own parts
   // does not count).
@@ -366,7 +410,10 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
   }
   // A run finishing is the one thing that adds a choice to the evidence slot.
   record.subscribe((e) => {
-    if (e.kind === "student-event" && e.name === "SimulationEnded") refreshRuns();
+    if (e.kind === "student-event" && e.name === "SimulationEnded") {
+      refreshRuns();
+      refreshKeep();
+    }
   });
 
   // ---- restore the latest version of each box from the record
@@ -387,6 +434,7 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
   }
   if (latest.maybe) maybe.area.value = latest.maybe.text;
   refreshHistory();
+  refreshKeep();
 
   const feature: ThinkingFeature = {
     values: () => ({ think: readContent("think"), maybe: readContent("maybe") }),

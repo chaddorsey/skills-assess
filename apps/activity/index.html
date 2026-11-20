@@ -206,6 +206,61 @@
         font-size: 11.5px;
         color: #5a5147;
       }
+      /* The page's card (Unit E7): a question with statements to pick from, or
+         one sentence. At the top of the thinking region, only while shown. */
+      .engine-card {
+        margin: 0 0 12px;
+        padding: 10px 10px 8px;
+        border-radius: 8px;
+        background: #fff6dc;
+        box-shadow: 0 0 0 1px rgba(150, 105, 0, 0.35);
+      }
+      .engine-card-text {
+        margin: 0 0 8px;
+        font: 600 14.5px/1.35 system-ui, sans-serif;
+      }
+      .engine-card-options {
+        display: grid;
+        gap: 6px;
+      }
+      .engine-card button {
+        padding: 6px 10px;
+        border: 1px solid rgba(52, 44, 34, 0.45);
+        border-radius: 8px;
+        background: #fff;
+        color: #2f2a24;
+        font: 500 13.5px/1.3 system-ui, sans-serif;
+        text-align: left;
+        cursor: pointer;
+      }
+      .engine-card-free {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 6px;
+        margin-top: 8px;
+      }
+      .engine-card-free label {
+        grid-column: 1 / -1;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .engine-card-free input {
+        min-width: 0;
+        padding: 5px 7px;
+        border: 1px solid rgba(52, 44, 34, 0.35);
+        border-radius: 6px;
+        font: 400 14px/1.35 system-ui, sans-serif;
+      }
+      .engine-card-free[hidden] {
+        display: none;
+      }
+      .engine-card .engine-card-dismiss {
+        margin-top: 8px;
+        border-color: transparent;
+        background: transparent;
+        color: #5a5147;
+        text-decoration: underline;
+      }
       .surface-thinking :focus-visible {
         outline: 3px solid #1a5fb4;
         outline-offset: 2px;
