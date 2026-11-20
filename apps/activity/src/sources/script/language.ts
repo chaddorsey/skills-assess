@@ -1,0 +1,550 @@
+// The script language (R11, R14, R15): line notation for authors, canonical
+// JSON for execution. Ported in spirit from the earlier demo language: two
+// surfaces, typed errors carrying line numbers, and untrusted input validated
+// completely before anything moves. A script with any error yields no runnable
+// script at all.
+//
+// The verbs are not written here. A verb is an action type, and its arguments
+// follow that action's parameters in ACTION_SPECS order, parsed by parameter
+// KIND. Adding an action to the contracts adds a verb with no change here.
+//
+// Grammar (one step per line; `#` starts a comment; blank lines are ignored):
+//
+//   script   := line*
+//   line     := action | wait-for | wait | on
+//   action   := VERB arg*                 args follow ACTION_SPECS[VERB].params
+//   wait-for := "wait" "for" PREDICATE
+//   wait     := "wait" DURATION
+//   on       := "on" PREDICATE NEWLINE (INDENT (action | wait-for | wait))+
+//   arg      := target | region | anchor | enum | text | duration (by param kind)
+//   target   := "anchor:"ANCHOR | "surface:"SURFACE | "region:"region
+//   region   := NAME | NAME":"INDEX | "region:"region      e.g. burned, zone:1
+//   anchor   := ANCHOR                    a bare test id
+//   enum     := VALUE                     a bare value
+//   text     := '"' chars '"'             \" and \\ are escapes
+//   duration := NUMBER("ms"|"s")          1500ms, 30s
+
+import {
+  ACTION_SPECS,
+  ACTION_TYPES,
+  ANCHOR_IDS,
+  HOLD_MAX_MS_LIMIT,
+  PREDICATE_NAMES,
+  REGION_NAMES,
+  SURFACE_IDS,
+  TEXT_MAX_LENGTH,
+} from "@hazbot/contracts";
+import type { Action, ActionType, ParamSpec, PredicateName, RegionRef, Target } from "@hazbot/contracts";
+import { validateAction } from "../../actions/validate";
+
+// ---- Canonical JSON ---------------------------------------------------------
+
+export const SCRIPT_VERSION = 1 as const;
+export const MAX_SCRIPT_LINES = 500;
+export const MAX_WAIT_MS = HOLD_MAX_MS_LIMIT;
+
+export interface ActionStep { readonly kind: "action"; readonly line: number; readonly action: Action }
+export interface WaitForStep { readonly kind: "waitFor"; readonly line: number; readonly predicate: PredicateName }
+export interface WaitStep { readonly kind: "wait"; readonly line: number; readonly ms: number }
+export type SimpleStep = ActionStep | WaitForStep | WaitStep;
+export interface OnStep {
+  readonly kind: "on";
+  readonly line: number;
+  readonly predicate: PredicateName;
+  readonly steps: readonly SimpleStep[];
+}
+export type Step = SimpleStep | OnStep;
+export interface Script { readonly version: 1; readonly steps: readonly Step[] }
+
+export const ERROR_KINDS = [
+  "unknown-verb",
+  "wrong-argument-count",
+  "bad-argument",
+  "unknown-predicate",
+  "unterminated-string",
+  "empty-block",
+  "unexpected-indent",
+  "nested-handler",
+  "too-long",
+  "invalid-script",
+] as const;
+export type ScriptErrorKind = (typeof ERROR_KINDS)[number];
+
+export interface ScriptError {
+  // 1-based source line; for canonical JSON, the step's own `line` (0 when absent).
+  readonly line: number;
+  readonly kind: ScriptErrorKind;
+  readonly message: string;
+  // Only for canonical JSON: where in the document.
+  readonly path?: string;
+}
+
+export type ParseResult =
+  | { readonly ok: true; readonly script: Script }
+  | { readonly ok: false; readonly errors: readonly ScriptError[] };
+
+// ---- Tokens -----------------------------------------------------------------
+
+interface Token { readonly text: string; readonly quoted: boolean }
+
+type Tokenised = { ok: true; tokens: Token[] } | { ok: false; message: string };
+
+function tokenise(body: string): Tokenised {
+  const tokens: Token[] = [];
+  let i = 0;
+  while (i < body.length) {
+    const c = body[i]!;
+    if (c === " " || c === "\t") { i++; continue; }
+    if (c === "#") break;
+    if (c === '"') {
+      let text = "";
+      i++;
+      let closed = false;
+      while (i < body.length) {
+        const d = body[i]!;
+        if (d === "\\" && (body[i + 1] === '"' || body[i + 1] === "\\")) { text += body[i + 1]; i += 2; continue; }
+        if (d === '"') { closed = true; i++; break; }
+        text += d;
+        i++;
+      }
+      if (!closed) return { ok: false, message: "a quoted string is not closed" };
+      tokens.push({ text, quoted: true });
+      continue;
+    }
+    let j = i;
+    while (j < body.length && body[j] !== " " && body[j] !== "\t") {
+      if (body[j] === '"') return { ok: false, message: 'a quote may not appear inside a word; put whole text in "double quotes"' };
+      j++;
+    }
+    tokens.push({ text: body.slice(i, j), quoted: false });
+    i = j;
+  }
+  return { ok: true, tokens };
+}
+
+// ---- Parameter kinds ---------------------------------------------------------
+
+type Parsed<T> = { ok: true; value: T } | { ok: false; message: string };
+const good = <T>(value: T): Parsed<T> => ({ ok: true, value });
+const bad = (message: string): Parsed<never> => ({ ok: false, message });
+
+export function parseDuration(s: string, label = "duration"): Parsed<number> {
+  const m = /^(\d+(?:\.\d+)?)(ms|s)$/.exec(s);
+  if (!m) return bad(`${label} must look like 30s or 1500ms, got ${JSON.stringify(s)}`);
+  const ms = Math.round(Number(m[1]) * (m[2] === "s" ? 1000 : 1));
+  if (ms <= 0) return bad(`${label} must be greater than zero, got ${s}`);
+  if (ms > MAX_WAIT_MS) return bad(`${label} ${s} is over the limit of ${MAX_WAIT_MS / 1000}s`);
+  return good(ms);
+}
+
+function parseRegion(s: string): Parsed<RegionRef> {
+  const raw = s.startsWith("region:") ? s.slice("region:".length) : s;
+  const parts = raw.split(":");
+  const name = parts[0]!;
+  if (!(REGION_NAMES as readonly string[]).includes(name)) {
+    return bad(`no such region ${JSON.stringify(name)} (known: ${REGION_NAMES.join(", ")})`);
+  }
+  if (parts.length > 2) return bad(`a region is NAME or NAME:INDEX, got ${JSON.stringify(s)}`);
+  if (parts.length === 1) return good({ name } as RegionRef);
+  if (!/^\d+$/.test(parts[1]!)) return bad(`a region index must be a whole number, got ${JSON.stringify(parts[1])}`);
+  return good({ name, index: Number(parts[1]) } as RegionRef);
+}
+
+function parseTarget(s: string): Parsed<Target> {
+  const colon = s.indexOf(":");
+  const kind = colon < 0 ? s : s.slice(0, colon);
+  const rest = colon < 0 ? "" : s.slice(colon + 1);
+  if (kind === "region") {
+    const r = parseRegion(rest);
+    return r.ok ? good({ kind: "region", region: r.value }) : r;
+  }
+  if (kind === "anchor" || kind === "surface") {
+    const list: readonly string[] = kind === "anchor" ? ANCHOR_IDS : SURFACE_IDS;
+    if (!list.includes(rest)) return bad(`no such ${kind} ${JSON.stringify(rest)} (known: ${list.join(", ")})`);
+    return good({ kind, id: rest } as Target);
+  }
+  return bad(`a target looks like anchor:ID, surface:ID or region:NAME, got ${JSON.stringify(s)}`);
+}
+
+function parseParam(spec: ParamSpec, name: string, tok: Token): Parsed<unknown> {
+  if (spec.kind === "text") {
+    if (!tok.quoted) return bad(`${name} must be text in "double quotes"`);
+    if (tok.text.trim().length === 0) return bad(`${name} must not be empty`);
+    if (tok.text.length > TEXT_MAX_LENGTH) return bad(`${name} is ${tok.text.length} characters; the limit is ${TEXT_MAX_LENGTH}`);
+    return good(tok.text);
+  }
+  if (tok.quoted) return bad(`${name} must not be in quotes, got ${JSON.stringify(tok.text)}`);
+  switch (spec.kind) {
+    case "target": return parseTarget(tok.text);
+    case "region": return parseRegion(tok.text);
+    case "anchor":
+      return (ANCHOR_IDS as readonly string[]).includes(tok.text)
+        ? good(tok.text)
+        : bad(`${name} names no known anchor ${JSON.stringify(tok.text)} (known: ${ANCHOR_IDS.join(", ")})`);
+    case "durationMs": return parseDuration(tok.text, name);
+    case "enum":
+      return spec.values.includes(tok.text)
+        ? good(tok.text)
+        : bad(`${name} must be one of ${spec.values.join(", ")}; got ${JSON.stringify(tok.text)}`);
+  }
+}
+
+const paramsOf = (type: ActionType): [string, ParamSpec][] =>
+  Object.entries(ACTION_SPECS[type].params as Record<string, ParamSpec>);
+
+const isPredicate = (s: string): s is PredicateName => (PREDICATE_NAMES as readonly string[]).includes(s);
+const isVerb = (s: string): s is ActionType => Object.hasOwn(ACTION_SPECS, s);
+
+// ---- Parsing one line --------------------------------------------------------
+
+type LineResult =
+  | { ok: true; step: SimpleStep | { kind: "on"; predicate: PredicateName } }
+  | { ok: false; kind: ScriptErrorKind; message: string };
+const fail = (kind: ScriptErrorKind, message: string): LineResult => ({ ok: false, kind, message });
+
+function parseLine(tokens: Token[], line: number): LineResult {
+  const head = tokens[0]!;
+  const word = head.quoted ? "" : head.text;
+  const args = tokens.slice(1);
+
+  if (word === "on") {
+    if (args.length !== 1) return fail("wrong-argument-count", `on takes one predicate, got ${args.length} argument(s)`);
+    const p = args[0]!.text;
+    if (args[0]!.quoted || !isPredicate(p)) return fail("unknown-predicate", `unknown predicate ${JSON.stringify(p)} (known: ${PREDICATE_NAMES.join(", ")})`);
+    return { ok: true, step: { kind: "on", predicate: p } };
+  }
+  if (word === "wait") {
+    if (args[0] !== undefined && !args[0].quoted && args[0].text === "for") {
+      if (args.length !== 2) return fail("wrong-argument-count", `wait for takes one predicate, got ${args.length - 1} argument(s)`);
+      const p = args[1]!.text;
+      if (args[1]!.quoted || !isPredicate(p)) return fail("unknown-predicate", `unknown predicate ${JSON.stringify(p)} (known: ${PREDICATE_NAMES.join(", ")})`);
+      return { ok: true, step: { kind: "waitFor", line, predicate: p } };
+    }
+    if (args.length !== 1) return fail("wrong-argument-count", `wait takes one duration (or "for PREDICATE"), got ${args.length} argument(s)`);
+    const d = parseDuration(args[0]!.text, "wait");
+    return d.ok ? { ok: true, step: { kind: "wait", line, ms: d.value } } : fail("bad-argument", d.message);
+  }
+  if (head.quoted || !isVerb(word)) {
+    return fail("unknown-verb", `unknown verb ${JSON.stringify(head.text)}`);
+  }
+  const params = paramsOf(word);
+  if (args.length !== params.length) {
+    const sig = params.map(([n]) => n).join(" ");
+    return fail("wrong-argument-count", `${word} takes ${params.length} argument(s)${sig ? ` (${sig})` : ""}, got ${args.length}`);
+  }
+  const action: Record<string, unknown> = { type: word };
+  for (let i = 0; i < params.length; i++) {
+    const [name, spec] = params[i]!;
+    const r = parseParam(spec, `${word} ${name}`, args[i]!);
+    if (!r.ok) return fail("bad-argument", r.message);
+    action[name] = r.value;
+  }
+  const v = validateAction(action);
+  if (!v.ok) return fail("bad-argument", v.reason);
+  return { ok: true, step: { kind: "action", line, action: v.value } };
+}
+
+// ---- parseScript --------------------------------------------------------------
+
+export function parseScript(text: string): ParseResult {
+  try {
+    return parseUnsafe(text);
+  } catch (e) {
+    return { ok: false, errors: [{ line: 0, kind: "invalid-script", message: `the script could not be read: ${String(e)}` }] };
+  }
+}
+
+function parseUnsafe(text: string): ParseResult {
+  if (typeof text !== "string") return { ok: false, errors: [{ line: 0, kind: "invalid-script", message: "a script must be text" }] };
+  const lines = text.split(/\r\n|\r|\n/);
+  if (lines.length > MAX_SCRIPT_LINES) {
+    return {
+      ok: false,
+      errors: [{ line: MAX_SCRIPT_LINES + 1, kind: "too-long", message: `a script may have at most ${MAX_SCRIPT_LINES} lines; this one has ${lines.length}` }],
+    };
+  }
+  const errors: ScriptError[] = [];
+  const steps: Step[] = [];
+  let open: { line: number; predicate: PredicateName; steps: SimpleStep[] } | null = null;
+  // After a bad `on` line its indented block is skipped rather than reported as stray indent.
+  let skipBlock = false;
+
+  const closeBlock = () => {
+    if (open === null) return;
+    if (open.steps.length === 0) {
+      errors.push({ line: open.line, kind: "empty-block", message: `on ${open.predicate} has nothing indented under it` });
+    } else {
+      steps.push({ kind: "on", line: open.line, predicate: open.predicate, steps: open.steps });
+    }
+    open = null;
+  };
+
+  for (let n = 0; n < lines.length; n++) {
+    const line = n + 1;
+    const raw = lines[n]!;
+    const indent = raw.length - raw.trimStart().length;
+    const tk = tokenise(raw.slice(indent));
+    if (!tk.ok) { errors.push({ line, kind: "unterminated-string", message: tk.message }); continue; }
+    if (tk.tokens.length === 0) continue;
+    const indented = indent > 0;
+    if (!indented) { closeBlock(); skipBlock = false; }
+    const r = parseLine(tk.tokens, line);
+    if (!r.ok) {
+      errors.push({ line, kind: r.kind, message: r.message });
+      if (!indented && tk.tokens[0]!.text === "on" && !tk.tokens[0]!.quoted) skipBlock = true;
+      continue;
+    }
+    if (r.step.kind === "on") {
+      if (indented) { errors.push({ line, kind: "nested-handler", message: "an on handler cannot be inside another on block" }); continue; }
+      open = { line, predicate: r.step.predicate, steps: [] };
+      continue;
+    }
+    if (indented) {
+      if (open === null) {
+        if (!skipBlock) errors.push({ line, kind: "unexpected-indent", message: "an indented line must belong to an on block" });
+        continue;
+      }
+      open.steps.push(r.step);
+    } else {
+      steps.push(r.step);
+    }
+  }
+  closeBlock();
+  if (errors.length > 0) return { ok: false, errors: errors.sort((a, b) => a.line - b.line) };
+  return { ok: true, script: { version: SCRIPT_VERSION, steps } };
+}
+
+// ---- Formatting (the inverse notation) -----------------------------------------
+
+const quote = (s: string): string => `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+const formatRegion = (r: RegionRef): string => (r.index === undefined ? r.name : `${r.name}:${r.index}`);
+const formatDuration = (ms: number): string => (ms % 1000 === 0 ? `${ms / 1000}s` : `${ms}ms`);
+
+function formatTarget(t: Target): string {
+  return t.kind === "region" ? `region:${formatRegion(t.region)}` : `${t.kind}:${t.id}`;
+}
+
+export function formatAction(action: Action): string {
+  const a = action as unknown as Record<string, unknown>;
+  const parts: string[] = [action.type];
+  for (const [name, spec] of paramsOf(action.type)) {
+    const v = a[name];
+    switch (spec.kind) {
+      case "target": parts.push(formatTarget(v as Target)); break;
+      case "region": parts.push(formatRegion(v as RegionRef)); break;
+      case "text": parts.push(quote(String(v))); break;
+      case "durationMs": parts.push(formatDuration(v as number)); break;
+      default: parts.push(String(v));
+    }
+  }
+  return parts.join(" ");
+}
+
+const formatSimple = (s: SimpleStep): string =>
+  s.kind === "action" ? formatAction(s.action) : s.kind === "waitFor" ? `wait for ${s.predicate}` : `wait ${formatDuration(s.ms)}`;
+
+export function formatScript(script: Script): string {
+  const out: string[] = [];
+  for (const s of script.steps) {
+    if (s.kind === "on") {
+      out.push(`on ${s.predicate}`);
+      for (const inner of s.steps) out.push(`  ${formatSimple(inner)}`);
+    } else out.push(formatSimple(s));
+  }
+  return `${out.join("\n")}\n`;
+}
+
+// ---- Canonical JSON: validation ---------------------------------------------------
+
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
+const lineOf = (x: unknown): number => (isObj(x) && typeof x.line === "number" && Number.isInteger(x.line) && x.line >= 1 ? x.line : 0);
+
+// Structural validation of canonical JSON arriving from elsewhere. Agrees with
+// schema.json (which is buildScriptSchema() written out; a test keeps them
+// equal). Returns a fresh copy holding only the known keys.
+export function validateScript(json: unknown): ParseResult {
+  const errors: ScriptError[] = [];
+  const err = (line: number, path: string, message: string, kind: ScriptErrorKind = "invalid-script") =>
+    errors.push({ line, kind, message, path });
+  try {
+    if (!isObj(json)) return { ok: false, errors: [{ line: 0, kind: "invalid-script", message: "a script must be an object", path: "" }] };
+    for (const k of Object.keys(json)) if (k !== "version" && k !== "steps") err(0, k, `unknown key ${k}`);
+    if (json.version !== SCRIPT_VERSION) err(0, "version", `version must be ${SCRIPT_VERSION}`);
+    if (!Array.isArray(json.steps)) {
+      err(0, "steps", "steps must be a list");
+      return { ok: false, errors };
+    }
+    if (json.steps.length > MAX_SCRIPT_LINES) err(0, "steps", `at most ${MAX_SCRIPT_LINES} steps`, "too-long");
+
+    const simple = (x: unknown, path: string): SimpleStep | null => {
+      const ln = lineOf(x);
+      if (!isObj(x)) { err(0, path, "a step must be an object"); return null; }
+      if (ln === 0) err(0, `${path}.line`, "line must be a whole number of at least 1");
+      const allowed = (keys: string[]) => {
+        for (const k of Object.keys(x)) if (!keys.includes(k)) err(ln, `${path}.${k}`, `unknown key ${k}`);
+      };
+      if (x.kind === "action") {
+        allowed(["kind", "line", "action"]);
+        const a = validateAction(x.action);
+        if (!a.ok) {
+          err(ln, `${path}.action`, a.reason, a.code === "unknown-type" ? "unknown-verb" : "bad-argument");
+          return null;
+        }
+        return { kind: "action", line: ln, action: a.value };
+      }
+      if (x.kind === "waitFor") {
+        allowed(["kind", "line", "predicate"]);
+        if (typeof x.predicate !== "string" || !isPredicate(x.predicate)) {
+          err(ln, `${path}.predicate`, `unknown predicate ${JSON.stringify(x.predicate)}`, "unknown-predicate");
+          return null;
+        }
+        return { kind: "waitFor", line: ln, predicate: x.predicate };
+      }
+      if (x.kind === "wait") {
+        allowed(["kind", "line", "ms"]);
+        if (typeof x.ms !== "number" || !Number.isFinite(x.ms) || x.ms <= 0 || x.ms > MAX_WAIT_MS) {
+          err(ln, `${path}.ms`, `ms must be a number above 0 and at most ${MAX_WAIT_MS}`, "bad-argument");
+          return null;
+        }
+        return { kind: "wait", line: ln, ms: x.ms };
+      }
+      err(ln, `${path}.kind`, `a step's kind must be action, waitFor, wait or on; got ${JSON.stringify(x.kind)}`);
+      return null;
+    };
+
+    const steps: Step[] = [];
+    json.steps.forEach((x: unknown, i: number) => {
+      const path = `steps[${i}]`;
+      if (isObj(x) && x.kind === "on") {
+        const ln = lineOf(x);
+        for (const k of Object.keys(x)) if (!["kind", "line", "predicate", "steps"].includes(k)) err(ln, `${path}.${k}`, `unknown key ${k}`);
+        if (ln === 0) err(0, `${path}.line`, "line must be a whole number of at least 1");
+        const predOk = typeof x.predicate === "string" && isPredicate(x.predicate);
+        if (!predOk) err(ln, `${path}.predicate`, `unknown predicate ${JSON.stringify(x.predicate)}`, "unknown-predicate");
+        if (!Array.isArray(x.steps) || x.steps.length === 0) {
+          err(ln, `${path}.steps`, "an on block needs at least one step", "empty-block");
+          return;
+        }
+        const inner: SimpleStep[] = [];
+        x.steps.forEach((y: unknown, j: number) => {
+          if (isObj(y) && y.kind === "on") {
+            err(lineOf(y), `${path}.steps[${j}]`, "an on handler cannot be inside another on block", "nested-handler");
+            return;
+          }
+          const s = simple(y, `${path}.steps[${j}]`);
+          if (s) inner.push(s);
+        });
+        if (predOk) steps.push({ kind: "on", line: ln, predicate: x.predicate as PredicateName, steps: inner });
+        return;
+      }
+      const s = simple(x, path);
+      if (s) steps.push(s);
+    });
+    if (errors.length > 0) return { ok: false, errors };
+    return { ok: true, script: { version: SCRIPT_VERSION, steps } };
+  } catch (e) {
+    return { ok: false, errors: [{ line: 0, kind: "invalid-script", message: `the script could not be read: ${String(e)}` }] };
+  }
+}
+
+// ---- Canonical JSON: schema ---------------------------------------------------------
+
+type Json = Record<string, unknown>;
+
+function paramSchema(spec: ParamSpec): Json {
+  switch (spec.kind) {
+    case "target": return { $ref: "#/$defs/target" };
+    case "region": return { $ref: "#/$defs/regionRef" };
+    case "anchor": return { $ref: "#/$defs/anchorId" };
+    case "text": return { type: "string", minLength: 1, maxLength: TEXT_MAX_LENGTH, pattern: "\\S" };
+    case "durationMs": return { type: "number", exclusiveMinimum: 0, maximum: HOLD_MAX_MS_LIMIT };
+    case "enum": return { enum: [...spec.values] };
+  }
+}
+
+// The JSON Schema (draft 2020-12) for canonical scripts, derived from the
+// contracts. schema.json is this value written out; a test keeps them equal.
+export function buildScriptSchema(): Json {
+  const actionDefs = ACTION_TYPES.map((type) => {
+    const params = paramsOf(type);
+    return {
+      type: "object",
+      required: ["type", ...params.map(([n]) => n)],
+      additionalProperties: false,
+      properties: {
+        type: { const: type },
+        ...Object.fromEntries(params.map(([n, s]) => [n, paramSchema(s)])),
+      },
+    };
+  });
+  const lineSchema = { type: "integer", minimum: 1 };
+  return {
+    $schema: "https://json-schema.org/draft/2020-12/schema",
+    $id: "hazbot-script.schema.json",
+    title: "Hazbot script (canonical)",
+    type: "object",
+    required: ["version", "steps"],
+    additionalProperties: false,
+    properties: {
+      version: { const: SCRIPT_VERSION },
+      steps: { type: "array", maxItems: MAX_SCRIPT_LINES, items: { $ref: "#/$defs/topStep" } },
+    },
+    $defs: {
+      verb: { enum: [...ACTION_TYPES] },
+      predicate: { enum: [...PREDICATE_NAMES] },
+      anchorId: { enum: [...ANCHOR_IDS] },
+      surfaceId: { enum: [...SURFACE_IDS] },
+      regionRef: {
+        type: "object",
+        required: ["name"],
+        additionalProperties: false,
+        properties: { name: { enum: [...REGION_NAMES] }, index: { type: "integer", minimum: 0 } },
+      },
+      target: {
+        oneOf: [
+          { type: "object", required: ["kind", "id"], additionalProperties: false, properties: { kind: { const: "anchor" }, id: { $ref: "#/$defs/anchorId" } } },
+          { type: "object", required: ["kind", "id"], additionalProperties: false, properties: { kind: { const: "surface" }, id: { $ref: "#/$defs/surfaceId" } } },
+          { type: "object", required: ["kind", "region"], additionalProperties: false, properties: { kind: { const: "region" }, region: { $ref: "#/$defs/regionRef" } } },
+        ],
+      },
+      action: { oneOf: actionDefs },
+      actionStep: {
+        type: "object",
+        required: ["kind", "line", "action"],
+        additionalProperties: false,
+        properties: {
+          kind: { const: "action" },
+          line: lineSchema,
+          action: {
+            allOf: [{ $ref: "#/$defs/action" }, { type: "object", properties: { type: { $ref: "#/$defs/verb" } } }],
+          },
+        },
+      },
+      waitForStep: {
+        type: "object",
+        required: ["kind", "line", "predicate"],
+        additionalProperties: false,
+        properties: { kind: { const: "waitFor" }, line: lineSchema, predicate: { $ref: "#/$defs/predicate" } },
+      },
+      waitStep: {
+        type: "object",
+        required: ["kind", "line", "ms"],
+        additionalProperties: false,
+        properties: { kind: { const: "wait" }, line: lineSchema, ms: { type: "number", exclusiveMinimum: 0, maximum: MAX_WAIT_MS } },
+      },
+      simpleStep: { oneOf: [{ $ref: "#/$defs/actionStep" }, { $ref: "#/$defs/waitForStep" }, { $ref: "#/$defs/waitStep" }] },
+      onStep: {
+        type: "object",
+        required: ["kind", "line", "predicate", "steps"],
+        additionalProperties: false,
+        properties: {
+          kind: { const: "on" },
+          line: lineSchema,
+          predicate: { $ref: "#/$defs/predicate" },
+          steps: { type: "array", minItems: 1, items: { $ref: "#/$defs/simpleStep" } },
+        },
+      },
+      topStep: { oneOf: [{ $ref: "#/$defs/simpleStep" }, { $ref: "#/$defs/onStep" }] },
+    },
+  };
+}

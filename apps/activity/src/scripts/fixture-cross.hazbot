@@ -1,0 +1,21 @@
+# Milestone 1: the character crosses the surface to the real simulation,
+# turns to the burn, and the burn lights up in the model itself.
+# Wordless on purpose: before the first run ends, onboarding is nonverbal.
+
+# Nothing happens until a run has burned out.
+wait for sim.runEnded
+
+# Hazbot crosses to the burned region and looks at it.
+moveTo region:burned
+lookAt region:burned
+
+# The burn lights up in the model while Hazbot points toward it.
+highlight burned tint
+pointAt region:burned
+
+# Let it be seen for a moment.
+wait 3s
+
+# Tidy up: clear the highlight, and Hazbot goes home.
+clearHighlight
+goHome

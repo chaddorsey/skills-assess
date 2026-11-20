@@ -1,0 +1,328 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { ACTION_SPECS, ACTION_TYPES, PREDICATE_NAMES } from "@hazbot/contracts";
+import type { Action, ActionType, ParamSpec } from "@hazbot/contracts";
+import { validateRequest } from "../../actions/validate";
+import {
+  MAX_SCRIPT_LINES,
+  buildScriptSchema,
+  formatAction,
+  formatScript,
+  parseScript,
+  validateScript,
+} from "./language";
+import type { ScriptError } from "./language";
+import schema from "./schema.json";
+
+const errorsOf = (text: string): readonly ScriptError[] => {
+  const r = parseScript(text);
+  if (r.ok) throw new Error("expected parse errors");
+  return r.errors;
+};
+const actionsOf = (text: string): Action[] => {
+  const r = parseScript(text);
+  if (!r.ok) throw new Error(JSON.stringify(r.errors));
+  return r.script.steps.flatMap((s) => (s.kind === "action" ? [s.action] : []));
+};
+
+describe("parseScript: the notation", () => {
+  it("three lines are three actions, in order, with their source lines", () => {
+    const r = parseScript("moveTo region:burned\n\n# a comment\nlookAt surface:home  # trailing\npointAt anchor:start-button\n");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.script.version).toBe(1);
+    expect(r.script.steps.map((s) => s.line)).toEqual([1, 4, 5]);
+    expect(r.script.steps.map((s) => s.kind === "action" && s.action)).toEqual([
+      { type: "moveTo", target: { kind: "region", region: { name: "burned" } } },
+      { type: "lookAt", target: { kind: "surface", id: "home" } },
+      { type: "pointAt", target: { kind: "anchor", id: "start-button" } },
+    ]);
+  });
+
+  it("parses the documented examples", () => {
+    expect(actionsOf('say hazbot "Look where it burned."')).toEqual([
+      { type: "say", presenter: "hazbot", text: "Look where it burned." },
+    ]);
+    expect(actionsOf("highlight burned tint")).toEqual([
+      { type: "highlight", region: { name: "burned" }, style: "tint" },
+    ]);
+    expect(actionsOf("moveTo region:zone:1")).toEqual([
+      { type: "moveTo", target: { kind: "region", region: { name: "zone", index: 1 } } },
+    ]);
+    expect(actionsOf("view region:zone:2")).toEqual([{ type: "view", region: { name: "zone", index: 2 } }]);
+    expect(actionsOf('hold activity start-button "Change the setup, then run again." sim.setupChangedThenRun 60s')).toEqual([
+      {
+        type: "hold",
+        presenter: "activity",
+        anchor: "start-button",
+        reason: "Change the setup, then run again.",
+        until: "sim.setupChangedThenRun",
+        maxMs: 60_000,
+      },
+    ]);
+    expect(actionsOf("hold activity start-button \"x\" sim.runEnded 1500ms")[0]).toMatchObject({ maxMs: 1500 });
+  });
+
+  it("parses wait for, wait and on blocks", () => {
+    const r = parseScript("wait for sim.runEnded\nwait 2s\non sim.runStarted\n  pulse start-button\n  wait 500ms\ngoHome\n");
+    expect(r).toEqual({
+      ok: true,
+      script: {
+        version: 1,
+        steps: [
+          { kind: "waitFor", line: 1, predicate: "sim.runEnded" },
+          { kind: "wait", line: 2, ms: 2000 },
+          {
+            kind: "on",
+            line: 3,
+            predicate: "sim.runStarted",
+            steps: [
+              { kind: "action", line: 4, action: { type: "pulse", anchor: "start-button" } },
+              { kind: "wait", line: 5, ms: 500 },
+            ],
+          },
+          { kind: "action", line: 6, action: { type: "goHome" } },
+        ],
+      },
+    });
+  });
+
+  it("a # inside quotes is text, and escapes work", () => {
+    expect(actionsOf('say hazbot "Look #1 \\"here\\" \\\\ ok"')[0]).toEqual({
+      type: "say",
+      presenter: "hazbot",
+      text: 'Look #1 "here" \\ ok',
+    });
+  });
+
+  it("an empty script is a valid, empty script", () => {
+    expect(parseScript("# nothing\n\n")).toEqual({ ok: true, script: { version: 1, steps: [] } });
+  });
+});
+
+describe("parseScript: every error is reported at parse with its line", () => {
+  const cases: [string, string, number, string, RegExp][] = [
+    ["unknown verb", "goHome\ngoHome\nflyAway region:burned\n", 3, "unknown-verb", /flyAway/],
+    ["too few arguments", "goHome\nmoveTo\n", 2, "wrong-argument-count", /moveTo takes 1/],
+    ["too many arguments", "goHome now\n", 1, "wrong-argument-count", /goHome takes 0/],
+    ["bad target kind", "goHome\nmoveTo burned\n", 2, "bad-argument", /target/],
+    ["bad anchor in a target", "moveTo anchor:nope\n", 1, "bad-argument", /nope/],
+    ["bad surface", "moveTo surface:nope\n", 1, "bad-argument", /nope/],
+    ["bad region", "moveTo region:lava\n", 1, "bad-argument", /lava/],
+    ["bad region index", "view zone:x\n", 1, "bad-argument", /index/],
+    ["bad anchor", "pulse start\n", 1, "bad-argument", /anchor/],
+    ["bad enum", "highlight burned glow\n", 1, "bad-argument", /glow/],
+    ["bad presenter", 'say robot "hi"\n', 1, "bad-argument", /robot/],
+    ["unquoted text", "say hazbot hello\n", 1, "bad-argument", /double quotes/],
+    ["quoted non-text", 'highlight "burned" tint\n', 1, "bad-argument", /quotes/],
+    ["bad duration", 'hold activity start-button "x" sim.runEnded soon\n', 1, "bad-argument", /30s or 1500ms/],
+    ["zero duration", "wait 0s\n", 1, "bad-argument", /zero/],
+    ["over-long duration", "wait 600s\n", 1, "bad-argument", /limit/],
+    ["unknown predicate in wait for", "goHome\nwait for sim.exploded\n", 2, "unknown-predicate", /sim\.exploded/],
+    ["unknown predicate in on", "on sim.exploded\n  goHome\n", 1, "unknown-predicate", /sim\.exploded/],
+    ["unknown predicate in hold", 'hold activity start-button "x" sim.nope 5s\n', 1, "bad-argument", /sim\.nope/],
+    ["unterminated string", 'goHome\nsay hazbot "oops\n', 2, "unterminated-string", /not closed/],
+    ["empty block at end", "goHome\non sim.runEnded\n", 2, "empty-block", /nothing/],
+    ["empty block before more steps", "on sim.runEnded\n# only a comment\ngoHome\n", 1, "empty-block", /nothing/],
+    ["stray indent", "goHome\n  goHome\n", 2, "unexpected-indent", /on block/],
+    ["nested handler", "on sim.runEnded\n  on sim.runStarted\n    goHome\n", 2, "nested-handler", /inside/],
+    ["empty text", 'say hazbot "  "\n', 1, "bad-argument", /empty/],
+    ["text over the limit", `say hazbot "${"a".repeat(401)}"\n`, 1, "bad-argument", /limit/],
+  ];
+  for (const [name, text, line, kind, msg] of cases) {
+    it(name, () => {
+      const errs = errorsOf(text);
+      const e = errs.find((x) => x.kind === kind);
+      expect(e, JSON.stringify(errs)).toBeDefined();
+      expect(e!.line).toBe(line);
+      expect(e!.message).toMatch(msg);
+    });
+  }
+
+  it("an over-long script is refused with the too-long error and no script", () => {
+    const text = "goHome\n".repeat(MAX_SCRIPT_LINES + 1);
+    const r = parseScript(text);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errors[0]).toMatchObject({ kind: "too-long", line: MAX_SCRIPT_LINES + 1 });
+    expect(parseScript("goHome\n".repeat(MAX_SCRIPT_LINES - 1)).ok).toBe(true);
+  });
+
+  it("reports every error, not just the first, in line order, and returns no script", () => {
+    const r = parseScript("goHome\nfly\nmoveTo\nwait for sim.nope\n");
+    expect(r.ok).toBe(false);
+    expect("script" in r).toBe(false);
+    if (!r.ok) expect(r.errors.map((e) => [e.line, e.kind])).toEqual([
+      [2, "unknown-verb"],
+      [3, "wrong-argument-count"],
+      [4, "unknown-predicate"],
+    ]);
+  });
+
+  it("never throws, whatever it is handed", () => {
+    for (const bad of [undefined, null, 42, {}, "\u0000\"\\", "\"", "on", "wait", "wait for", "on \"x\""]) {
+      expect(() => parseScript(bad as unknown as string)).not.toThrow();
+    }
+    expect(parseScript(undefined as unknown as string).ok).toBe(false);
+  });
+});
+
+// ---- Every verb round-trips ----------------------------------------------------
+
+function samples(type: ActionType): Action[] {
+  const params = Object.entries(ACTION_SPECS[type].params as Record<string, ParamSpec>);
+  const variants = (spec: ParamSpec): unknown[] => {
+    switch (spec.kind) {
+      case "target":
+        return [
+          { kind: "anchor", id: "terrain-wind" },
+          { kind: "surface", id: "sim" },
+          { kind: "region", region: { name: "burned" } },
+          { kind: "region", region: { name: "zone", index: 1 } },
+        ];
+      case "region": return [{ name: "burning" }, { name: "town", index: 3 }];
+      case "anchor": return ["spark-button"];
+      case "text": return ['Say "this" \\ # that'];
+      case "durationMs": return [1500, 30_000];
+      case "enum": return [...spec.values];
+    }
+  };
+  let out: Record<string, unknown>[] = [{ type }];
+  for (const [name, spec] of params) {
+    out = out.flatMap((o) => variants(spec).map((v) => ({ ...o, [name]: v })));
+  }
+  return out as unknown as Action[];
+}
+
+describe("round trip through the notation", () => {
+  for (const type of ACTION_TYPES) {
+    it(`${type}`, () => {
+      for (const action of samples(type)) {
+        const line = formatAction(action);
+        const r = parseScript(line);
+        expect(r.ok, `${line}: ${JSON.stringify(r)}`).toBe(true);
+        if (r.ok) expect(r.script.steps).toEqual([{ kind: "action", line: 1, action }]);
+      }
+    });
+  }
+
+  it("a whole script round-trips, and the notation survives JSON", () => {
+    const text = "wait for sim.runEnded\nmoveTo region:zone:1\non sim.runStarted\n  pulse start-button\n  wait 2s\nwait 1500ms\n";
+    const r = parseScript(text);
+    if (!r.ok) throw new Error("parse");
+    expect(formatScript(r.script)).toBe(text);
+    expect(validateScript(JSON.parse(JSON.stringify(r.script)))).toEqual(r);
+  });
+});
+
+// ---- Canonical JSON and the schema -------------------------------------------------
+
+describe("schema.json", () => {
+  const defs = (schema as unknown as { $defs: Record<string, { enum?: string[] }> }).$defs;
+  it("is draft 2020-12", () => {
+    expect(schema.$schema).toBe("https://json-schema.org/draft/2020-12/schema");
+  });
+  it("the verb enum equals ACTION_TYPES and the predicate enum equals PREDICATE_NAMES", () => {
+    expect(defs.verb!.enum).toEqual([...ACTION_TYPES]);
+    expect(defs.predicate!.enum).toEqual([...PREDICATE_NAMES]);
+  });
+  it("has a per-action definition for exactly the contracts' verbs, with their parameters", () => {
+    const one = (schema as unknown as { $defs: { action: { oneOf: { required: string[]; properties: { type: { const: string } } }[] } } }).$defs.action.oneOf;
+    expect(one.map((o) => o.properties.type.const)).toEqual([...ACTION_TYPES]);
+    for (const o of one) {
+      const t = o.properties.type.const as ActionType;
+      expect(o.required).toEqual(["type", ...Object.keys(ACTION_SPECS[t].params)]);
+    }
+  });
+  it("is exactly what the contracts generate (so it cannot drift)", () => {
+    expect(JSON.parse(JSON.stringify(buildScriptSchema()))).toEqual(schema);
+  });
+});
+
+describe("validateScript", () => {
+  const good = { version: 1, steps: [{ kind: "action", line: 1, action: { type: "goHome" } }] };
+  it("accepts canonical JSON and returns a fresh copy", () => {
+    const r = validateScript(good);
+    expect(r).toEqual({ ok: true, script: good });
+    if (r.ok) expect(r.script).not.toBe(good);
+  });
+  const bad: [string, unknown, string][] = [
+    ["not an object", 3, "invalid-script"],
+    ["wrong version", { version: 2, steps: [] }, "invalid-script"],
+    ["steps not a list", { version: 1, steps: {} }, "invalid-script"],
+    ["extra top key", { ...good, extra: 1 }, "invalid-script"],
+    ["unknown verb", { version: 1, steps: [{ kind: "action", line: 7, action: { type: "fly" } }] }, "unknown-verb"],
+    ["missing parameter", { version: 1, steps: [{ kind: "action", line: 7, action: { type: "moveTo" } }] }, "bad-argument"],
+    ["unknown predicate", { version: 1, steps: [{ kind: "waitFor", line: 7, predicate: "sim.nope" }] }, "unknown-predicate"],
+    ["bad wait", { version: 1, steps: [{ kind: "wait", line: 7, ms: -1 }] }, "bad-argument"],
+    ["missing line", { version: 1, steps: [{ kind: "wait", ms: 10 }] }, "invalid-script"],
+    ["empty on", { version: 1, steps: [{ kind: "on", line: 7, predicate: "sim.runEnded", steps: [] }] }, "empty-block"],
+    [
+      "nested on",
+      { version: 1, steps: [{ kind: "on", line: 7, predicate: "sim.runEnded", steps: [{ kind: "on", line: 8, predicate: "sim.runStarted", steps: [] }] }] },
+      "nested-handler",
+    ],
+    ["unknown step kind", { version: 1, steps: [{ kind: "dance", line: 7 }] }, "invalid-script"],
+  ];
+  for (const [name, json, kind] of bad) {
+    it(`rejects: ${name}`, () => {
+      const r = validateScript(json);
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.errors.map((e) => e.kind)).toContain(kind);
+    });
+  }
+  it("reports the step's own line", () => {
+    const r = validateScript({ version: 1, steps: [{ kind: "action", line: 7, action: { type: "fly" } }] });
+    if (!r.ok) expect(r.errors[0]).toMatchObject({ line: 7, kind: "unknown-verb" });
+  });
+  it("never throws", () => {
+    const trap = new Proxy({}, { get() { throw new Error("boom"); }, ownKeys() { throw new Error("boom"); } });
+    for (const x of [undefined, null, trap, { version: 1, steps: [trap] }]) {
+      expect(() => validateScript(x)).not.toThrow();
+    }
+  });
+});
+
+// ---- The fixture ---------------------------------------------------------------------
+
+describe("fixture-cross.hazbot", () => {
+  const text = readFileSync(new URL("../../scripts/fixture-cross.hazbot", import.meta.url), "utf8");
+  const r = parseScript(text);
+
+  it("parses with zero errors", () => {
+    expect(r.ok).toBe(true);
+  });
+
+  it("is the M1 choreography, wordless, with no operate or hold", () => {
+    if (!r.ok) throw new Error("parse");
+    const kinds = r.script.steps.map((s) =>
+      s.kind === "action" ? s.action.type : s.kind === "waitFor" ? `waitFor:${s.predicate}` : s.kind === "wait" ? `wait:${s.ms}` : "on",
+    );
+    expect(kinds).toEqual([
+      "waitFor:sim.runEnded",
+      "moveTo",
+      "lookAt",
+      "highlight",
+      "pointAt",
+      "wait:3000",
+      "clearHighlight",
+      "goHome",
+    ]);
+    const actions = actionsOf(text);
+    expect(actions[0]).toEqual({ type: "moveTo", target: { kind: "region", region: { name: "burned" } } });
+    expect(actions[2]).toEqual({ type: "highlight", region: { name: "burned" }, style: "tint" });
+    for (const forbidden of ["say", "operate", "hold", "setPrompt"]) {
+      expect(actions.map((a) => a.type)).not.toContain(forbidden);
+    }
+  });
+
+  it("its actions pass validateRequest as script requests", () => {
+    for (const action of actionsOf(text)) {
+      expect(validateRequest({ source: "script", action, owner: "t" })).toMatchObject({ ok: true });
+    }
+  });
+
+  it("is valid canonical JSON and matches the schema's step shapes", () => {
+    if (!r.ok) throw new Error("parse");
+    expect(validateScript(JSON.parse(JSON.stringify(r.script)))).toEqual(r);
+  });
+});

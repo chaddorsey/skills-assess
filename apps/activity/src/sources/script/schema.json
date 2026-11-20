@@ -1,0 +1,602 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hazbot-script.schema.json",
+  "title": "Hazbot script (canonical)",
+  "type": "object",
+  "required": [
+    "version",
+    "steps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "steps": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/topStep"
+      }
+    }
+  },
+  "$defs": {
+    "verb": {
+      "enum": [
+        "moveTo",
+        "lookAt",
+        "pointAt",
+        "emote",
+        "goHome",
+        "pulse",
+        "say",
+        "view",
+        "restoreView",
+        "highlight",
+        "clearHighlight",
+        "cover",
+        "uncover",
+        "hold",
+        "operate",
+        "setPrompt",
+        "clearPrompt"
+      ]
+    },
+    "predicate": {
+      "enum": [
+        "sim.runStarted",
+        "sim.runEnded",
+        "sim.restarted",
+        "sim.sparkPlaced",
+        "sim.setupChanged",
+        "sim.setupChangedThenRun"
+      ]
+    },
+    "anchorId": {
+      "enum": [
+        "restart-button",
+        "clear-all-button",
+        "terrain-button",
+        "spark-button",
+        "start-button",
+        "fireline-button",
+        "helitack-button",
+        "terrain-panel-container",
+        "terrain-next",
+        "terrain-wind"
+      ]
+    },
+    "surfaceId": {
+      "enum": [
+        "home",
+        "prompt",
+        "sim"
+      ]
+    },
+    "regionRef": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "burned",
+            "burning",
+            "zone",
+            "spark",
+            "town"
+          ]
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "anchor"
+            },
+            "id": {
+              "$ref": "#/$defs/anchorId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "surface"
+            },
+            "id": {
+              "$ref": "#/$defs/surfaceId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "region"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "region"
+            },
+            "region": {
+              "$ref": "#/$defs/regionRef"
+            }
+          }
+        }
+      ]
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "moveTo"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "lookAt"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "pointAt"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "emote"
+            },
+            "name": {
+              "enum": [
+                "react-positive",
+                "react-concern",
+                "celebrate"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "goHome"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "anchor"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "pulse"
+            },
+            "anchor": {
+              "$ref": "#/$defs/anchorId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "presenter",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "say"
+            },
+            "presenter": {
+              "enum": [
+                "hazbot",
+                "activity"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "pattern": "\\S"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "region"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "view"
+            },
+            "region": {
+              "$ref": "#/$defs/regionRef"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "restoreView"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "region",
+            "style"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "highlight"
+            },
+            "region": {
+              "$ref": "#/$defs/regionRef"
+            },
+            "style": {
+              "enum": [
+                "tint",
+                "outline",
+                "blink"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "clearHighlight"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "anchor"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "cover"
+            },
+            "anchor": {
+              "$ref": "#/$defs/anchorId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "anchor"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "uncover"
+            },
+            "anchor": {
+              "$ref": "#/$defs/anchorId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "presenter",
+            "anchor",
+            "reason",
+            "until",
+            "maxMs"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "hold"
+            },
+            "presenter": {
+              "enum": [
+                "activity"
+              ]
+            },
+            "anchor": {
+              "$ref": "#/$defs/anchorId"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "pattern": "\\S"
+            },
+            "until": {
+              "enum": [
+                "sim.runStarted",
+                "sim.runEnded",
+                "sim.restarted",
+                "sim.sparkPlaced",
+                "sim.setupChanged",
+                "sim.setupChangedThenRun"
+              ]
+            },
+            "maxMs": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 300000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "anchor"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "operate"
+            },
+            "anchor": {
+              "$ref": "#/$defs/anchorId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "presenter",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setPrompt"
+            },
+            "presenter": {
+              "enum": [
+                "hazbot",
+                "activity"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "pattern": "\\S"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "clearPrompt"
+            }
+          }
+        }
+      ]
+    },
+    "actionStep": {
+      "type": "object",
+      "required": [
+        "kind",
+        "line",
+        "action"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "action"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/action"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "$ref": "#/$defs/verb"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "waitForStep": {
+      "type": "object",
+      "required": [
+        "kind",
+        "line",
+        "predicate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "waitFor"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "predicate": {
+          "$ref": "#/$defs/predicate"
+        }
+      }
+    },
+    "waitStep": {
+      "type": "object",
+      "required": [
+        "kind",
+        "line",
+        "ms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "wait"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ms": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 300000
+        }
+      }
+    },
+    "simpleStep": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/actionStep"
+        },
+        {
+          "$ref": "#/$defs/waitForStep"
+        },
+        {
+          "$ref": "#/$defs/waitStep"
+        }
+      ]
+    },
+    "onStep": {
+      "type": "object",
+      "required": [
+        "kind",
+        "line",
+        "predicate",
+        "steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "on"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "predicate": {
+          "$ref": "#/$defs/predicate"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/simpleStep"
+          }
+        }
+      }
+    },
+    "topStep": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/simpleStep"
+        },
+        {
+          "$ref": "#/$defs/onStep"
+        }
+      ]
+    }
+  }
+}
