@@ -20,8 +20,8 @@ WHITE = "#FFFFFF"; SHADE = "#D6E8E8"
 
 def S(**kw):
     a = {"stroke": INK, "stroke-width": SW, "stroke-linejoin": "round", "stroke-linecap": "round"}
-    a.update(kw)
-    return " ".join(f'{k.replace("_","-")}="{v}"' for k, v in a.items())
+    a.update({k.replace("_", "-"): v for k, v in kw.items()})
+    return " ".join(f'{k}="{v}"' for k, v in a.items())
 
 def visor(cx, cy, w, h, gaze=(0, 0), mood="eyes"):
     """Screen face. gaze in -1..1 shifts pupils. mood: eyes|dizzy|squint|wide."""
@@ -69,6 +69,7 @@ def char(kind, x, g, gaze=(0, 0), mood="eyes", lean=0, sx=1.0, sy=1.0):
         p.append(f'<circle cx="0" cy="-29" r="28" fill="{B}" {S()}/>')
         p.append(lamp(0, -58))
         p.append(visor(0, -32, 34, 20, gaze, mood))
+        p.append(f'<path d="M-6,-19 L6,-19 L0,-9 Z" fill="{L}" {S(stroke_width=2)}/><circle cx="0" cy="-10" r="2.2" fill="{INK}"/>')
     elif kind == "chick":
         p.append(f'<path d="M-12,0 l-5,4 M-12,0 l3,4 M12,0 l-3,4 M12,0 l5,4" stroke="{ORANGE}" stroke-width="3"/>')
         p.append(f'<ellipse cx="0" cy="-26" rx="24" ry="26" fill="{B}" {S()}/>')
@@ -82,7 +83,8 @@ def char(kind, x, g, gaze=(0, 0), mood="eyes", lean=0, sx=1.0, sy=1.0):
         p.append(f'<rect x="-27" y="-70" width="54" height="70" rx="22" fill="{B}" {S()}/>')
         p.append(lamp(0, -70))
         p.append(visor(0, -46, 36, 22, gaze, mood))
-        p.append(f'<circle cx="0" cy="-27" r="3" fill="{PINK}" stroke="{INK}" stroke-width="1.4"/>')
+        p.append(f'<rect x="-4" y="-22" width="8" height="6" fill="{WHITE}" stroke="{INK}" stroke-width="1.4"/><path d="M0,-22 v6" stroke="{INK}" stroke-width="1.2"/>')
+        p.append(f'<circle cx="0" cy="-26" r="3.6" fill="{PINK}" stroke="{INK}" stroke-width="1.6"/><circle cx="-1" cy="-27" r="1.1" fill="#fff"/>')
     elif kind == "mole":
         p.append(f'<rect x="-34" y="-52" width="68" height="52" rx="24" fill="{B}" {S()}/>')
         for hx in (-36, 36):
@@ -90,7 +92,7 @@ def char(kind, x, g, gaze=(0, 0), mood="eyes", lean=0, sx=1.0, sy=1.0):
         p.append(f'<rect x="-9" y="-60" width="18" height="9" rx="4" fill="{D}" {S(stroke_width=2)}/>')
         p.append(lamp(0, -60))
         p.append(visor(0, -32, 38, 20, gaze, mood))
-        p.append(f'<ellipse cx="0" cy="-14" rx="6" ry="4" fill="{PINK}" stroke="{INK}" stroke-width="1.6"/>')
+        p.append(f'<path d="M-8,-21 C-8,-13 -5,-9 0,-9 C5,-9 8,-13 8,-21 Z" fill="{L}" {S(stroke_width=2)}/><ellipse cx="0" cy="-10" rx="5" ry="3.5" fill="{PINK}" stroke="{INK}" stroke-width="1.6"/>')
     body = "".join(p)
     return f'<g transform="translate({x},{g}) rotate({lean}) scale({sx},{sy})">{body}</g>'
 
@@ -123,10 +125,28 @@ def egg(x, g, rot=0, crack=False):
 def shell_half(x, g, rot=0):
     return f'<g transform="translate({x},{g}) rotate({rot})"><path d="M-20,-14 C-20,4 20,4 20,-14 L14,-9 L8,-15 L2,-9 L-4,-15 L-10,-9 L-16,-15 Z" fill="{WHITE}" {S(stroke_width=2.4)}/></g>'
 
-def sign_back(kind, hx, hy, tilt=0, high=True):
+def sign_back(kind, hx, hy, tilt=0, high=True, pole_dx=0):
     """Sign held with its BACK to the student: holder's colour, blank. (hx,hy) = hand point."""
     L, B, D = PAL[kind]
     return (f'<g transform="translate({hx},{hy}) rotate({tilt})">'
-            f'<rect x="-2.5" y="-48" width="5" height="52" rx="2" fill="#C9CFDA" {S(stroke_width=2)}/>'
+            f'<rect x="{pole_dx-2.5}" y="-48" width="5" height="{52 + (40 if pole_dx else 0)}" rx="2" fill="#C9CFDA" {S(stroke_width=2)}/>'
             f'<rect x="-22" y="-86" width="44" height="40" rx="7" fill="{B}" {S()}/>'
             f'<rect x="-17" y="-81" width="34" height="7" rx="3" fill="{L}"/></g>')
+
+
+def sign_side(kind, x, g, head_top, gap, side=1, tele=False, tilt=0):
+    """Back-out sign held ONE-HANDED at the side on a long pole (STYLE.md 2026-11-20).
+    x,g = foot; head_top = px above ground (negative); gap = board bottom above head top."""
+    L, B, D = PAL[kind]
+    px = x + 26 * side
+    hand_y = g - 26 if not tele else g + head_top - 4
+    top = g + head_top - gap - 40
+    out = ""
+    if tele:
+        out += f'<rect x="{px-4}" y="{hand_y}" width="8" height="{g-26-hand_y}" rx="3" fill="#C9CFDA" {S(stroke_width=2)}/>'
+        out += "".join(f'<path d="M{px-4},{y} h8" stroke="{INK}" stroke-width="1.6"/>' for y in range(int(hand_y)+10, g-28, 10))
+    out += (f'<g transform="rotate({tilt} {px} {hand_y})"><rect x="{px-2.5}" y="{top+38}" width="5" height="{hand_y-top-30}" rx="2" fill="#C9CFDA" {S(stroke_width=2)}/>'
+            f'<rect x="{px-22}" y="{top}" width="44" height="40" rx="7" fill="{B}" {S()}/>'
+            f'<rect x="{px-17}" y="{top+5}" width="34" height="7" rx="3" fill="{L}"/></g>'
+            f'<circle cx="{px}" cy="{hand_y}" r="7" fill="{B}" {S(stroke_width=2.2)}/>')
+    return out

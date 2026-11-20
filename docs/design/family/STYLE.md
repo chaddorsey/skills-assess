@@ -102,3 +102,64 @@ Hands must be able to hold a sign pole: a mitten that can close around a stick.
   at is not finished.
 - Judge by: does it read instantly as that animal in silhouette alone; does it
   look like it came from the same factory as Hazbot; is it endearing.
+
+## Owner decisions after the first round of sheets (2026-11-20)
+
+- **Signs are held one-handed, to the side.** The pole may be long. A two-handed
+  overhead hold is impossible on this body plan (four characters measured it
+  independently: arm reach is about half of what the head size needs), and the
+  first-round sign poses that layer the pole behind the head are withdrawn. The
+  free hand stays free to point or gesture; the sign must never cover the screen
+  face.
+- **Telescoping forearm as an occasional flourish.** A robot forearm that extends
+  to thrust the sign high is allowed as a rare comic beat (the "breathlessly
+  eager" moment), not as the standard hold.
+- **One piece of species hardware below the visor.** Each character carries one
+  physical feature under the screen that names the animal — crocodile jaw, rabbit
+  nose light and teeth, mole snout, chick beak — and the hedgehog gets a short
+  pointed snout. The screen remains the only place expression lives.
+- **Method that worked best:** project one small 3D skeleton to the four view
+  angles so the views agree by construction (see `rabbit/build.py`).
+
+## Further owner decisions (2026-11-20, later)
+
+- **The scramble is one of several entrances**, not the entrance. Others are to
+  be designed.
+- **Ageless appeal.** Characters and animation must not read as made for young
+  children; the audience includes middle-schoolers and older. Charm through
+  timing, personality and craft, not cuteness for its own sake.
+- **Hazbot owns the left** of the screen; the family keeps to the right.
+- **Answers go on the signs, and they may be lengthy** — bigger boards than the
+  first-round examples (larger than the crocodile's). The 58 px one-pictogram
+  board and the "question post + short answer" split form are therefore not the
+  only forms; the sign system must be reworked for longer answers, which also
+  reopens spacing and how many signs fit at once.
+- **Work is paused here to conserve usage.** Nothing new is to be started until
+  the owner says so.
+
+### State at the pause (2026-11-20)
+
+- Crocodile, rabbit, mole: two rounds done. Chick: one round done (sign pose
+  already uses the side hold). Group choreography and sign system: two rounds
+  done, but the sign system predates the "lengthy answers" decision above.
+- **Hedgehog: second round was STOPPED just after it began**, to conserve usage.
+  Its first-round sheets are in `hedgehog/round1/`; files in `hedgehog/` may be
+  first-round or partly rewritten. The second-round brief (short pointed snout,
+  rounder ball-like body, 12–16 large quill plates swept back rather than
+  radiating, one-handed side sign hold, projected-skeleton method) has not been
+  carried out.
+- Family rig spec: `rig/FAMILY-RIG.md` written; the contract and open-questions
+  files were still being written at the pause.
+- Not started: other entrances besides the scramble; longer-answer signs; a
+  large, properly drawn telescoping forearm (the rabbit's is the model); a family
+  line-up at true relative scale.
+
+## Owner decisions at the pause (2026-11-20, last)
+
+- The body may react beyond the screen face (tuft, ears, quills, lamp). Item 1
+  above, "Expression lives ONLY on the screen", is relaxed to: the FACE is only
+  on the screen.
+- The family adopts Hazbot's lit look as built, not a separate flat shader.
+- Hazbot is rebuilt onto the family skeleton if that causes no noticeable visual
+  change; details and the required before/after check are in `README.md`.
+- See `README.md` for the index, state of every piece, and what is open.
