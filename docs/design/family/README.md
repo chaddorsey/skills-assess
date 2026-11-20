@@ -20,10 +20,10 @@ design only: 2D sheets and specifications. Nothing here is built in 3D yet.
 | Piece | Where | State |
 |---|---|---|
 | Rabbit | `rabbit/` | Two rounds. Strongest. Has `turnaround-neutral` for 3D, and the only telescoping arm that reads (`pose-holding-sign.png`). Leg length accepted by the owner (long only in motion). |
-| Mole | `mole/` | Two rounds. Sign pose solved; thumbless grip diagrammed. Part ids repeat across views in `turnaround.svg` — fix before a build reads it. |
+| Mole | `mole/` | **Rejected by the owner as creepy; an alternative is to be designed.** Two rounds. Sign pose solved; thumbless grip diagrammed. Part ids repeat across views in `turnaround.svg` — fix before a build reads it. |
 | Crocodile | `crocodile/` | Two rounds. Reads in colour; front/back fail in pure silhouette, accepted. |
 | Chick | `chick/` | One round. Sign pose already one-handed. Thin outlines on small parts. |
-| Hedgehog | `hedgehog/` | One round only; **needs the redesign** (brief in `STYLE.md`, "State at the pause"). `round1/` is a copy of the same first-round files. |
+| Hedgehog | `hedgehog/` | One round only; owner finds it cute, spikes a little imposing; **needs the redesign** (brief in `STYLE.md`, "State at the pause"). `round1/` is a copy of the same first-round files. |
 | Group entrance and signs | `group/` | Two rounds: `SCRAMBLE.md`, storyboard, `SIGNS.md`, signs sheet, `SCENARIOS.md`, `RIG-NEEDS.md`. Sign system predates the "answers may be lengthy" decision. |
 | Family rig | `rig/` | `FAMILY-RIG.md`, `family-rig-contract.md`, `OPEN-QUESTIONS.md`. Written against the built Hazbot (`assets/hazbot/hazbot.glb`) and `packages/stage/src/rig-contract.ts`. |
 | First sketch | `2026-11-20-concept-sheet-01.png` | Busts only; superseded. |
@@ -94,7 +94,19 @@ difference, stop and discuss.
 
 ## Open
 
-- Owner: whether rabbit and mole stay.
+- Owner: whether the rabbit stays.
+- **Mole: rejected as drawn — the owner finds it "creepy" (2026-11-20). Design an
+  alternative when usage allows.** The owner's words were "design an
+  alternative", which does not say whether that means a different take on the
+  mole or a different animal in its place; confirm before starting, or offer
+  both. Not diagnosed by the owner; the designer's guesses at the cause, to test
+  rather than assume: the pinched goggle visor, the pale muzzle reading as a
+  mask, long pink claws hanging to the ground, the forward lean. What the group
+  design needs from this slot regardless: a squat, heavy shape and an entrance up
+  through the bottom edge of the screen (`group/SCRAMBLE.md`).
+- **Hedgehog: the owner finds it cute but its spikes "a little imposing".** Keep
+  the charm of the round 1 face and body; the redesign should soften the quills
+  (fewer, shorter, rounder-tipped, lying back), not only reduce their number.
 - Design: a side-by-side face comparison of the family against Hazbot as built,
   and whatever change to the family's faces it shows is needed.
 - Design not started: hedgehog redesign; longer-answer signs (reopens board size,
