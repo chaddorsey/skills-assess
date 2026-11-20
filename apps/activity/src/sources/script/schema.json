@@ -92,7 +92,8 @@
       "enum": [
         "home",
         "prompt",
-        "sim"
+        "sim",
+        "thinking"
       ]
     },
     "regionRef": {

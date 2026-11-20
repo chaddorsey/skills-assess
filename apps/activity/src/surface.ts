@@ -9,6 +9,9 @@
 //   │      │        prompt area           │
 //   └──────┴──────────────────────────────┘
 //
+// With `engine=causal` the left gutter widens and holds the thinking box above
+// `home` (Unit E4); without it the thinking region is empty and takes no space.
+//
 // `home` is Hazbot's resting place: the lower part of a quiet gutter to the
 // lower-left of the simulation frame, off the terrain (plan "Interaction
 // defaults"). The prompt area starts with no children and no text; nothing on
@@ -22,6 +25,9 @@ export interface Surface {
   // Empty at start; units add prompts to it.
   readonly promptArea: HTMLElement;
   readonly home: HTMLElement;
+  // The thinking box's region (Unit E4). Has no children unless the URL
+  // carries `engine=causal`; then it sits in the left gutter, above `home`.
+  readonly thinking: HTMLElement;
   // The named place's rectangle in viewport pixels, measured now (plain data).
   rectOf(id: SurfaceId): Rect;
 }
@@ -44,15 +50,18 @@ export function createSurface(root: HTMLElement): Surface {
   // Prompts announce themselves politely when units add them.
   promptArea.setAttribute("aria-live", "polite");
 
-  root.replaceChildren(home, simSlot, promptArea);
+  const thinking = div("surface-thinking", "thinking-region");
 
-  const byId: Record<SurfaceId, HTMLElement> = { home, prompt: promptArea, sim: simSlot };
+  root.replaceChildren(home, simSlot, promptArea, thinking);
+
+  const byId: Record<SurfaceId, HTMLElement> = { home, prompt: promptArea, sim: simSlot, thinking };
 
   return {
     root,
     simSlot,
     promptArea,
     home,
+    thinking,
     rectOf(id) {
       const r = byId[id].getBoundingClientRect();
       return { x: r.left, y: r.top, width: r.width, height: r.height };

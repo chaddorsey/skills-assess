@@ -8,6 +8,7 @@ import { RUNGS, rungQuery } from "./rungs/rungs";
 import { mountHazbot } from "./features/hazbot";
 import { mountActions } from "./features/actions";
 import { mountScript } from "./features/script";
+import { isCausalEngine, mountThinking } from "./features/thinking";
 
 export interface FeatureContext {
   readonly surface: Surface;
@@ -64,3 +65,5 @@ export const actions = mountActions(ctx, bridge, hazbot, RUNGS[0]!.id);
 // Unit 11: an authored script, when the URL asks for one (?script=fixture-cross).
 const script = mountScript(actions.dispatcher, host);
 debug.script = () => ({ name: script.name, running: script.run !== null, errors: script.errors });
+// Unit E4: the thinking box, only when the URL carries engine=causal (plan KE1).
+if (isCausalEngine(window.location.search)) mountThinking(ctx, actions.record);
