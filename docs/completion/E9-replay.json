@@ -1,0 +1,349 @@
+{
+  "unit": "E9 offline replay of the causal policy (aggregates only; a count of 1 to 4 is written \"<5\")",
+  "dataFile": "drought-runs.json",
+  "studentsRead": 852,
+  "runsTotal": 3776,
+  "studentsWithNoRuns": 116,
+  "dataHasPerRun": "t (start time, seconds), zones (setting code per zone), sparks (a count per zone), wind (speed, compass point)",
+  "dataLacks": "spark positions, graph events, thinking-box entries, SparkPlaced events, burned-acre outcomes, run durations",
+  "rowsNotEvaluable": {
+    "1": {
+      "evaluable": false,
+      "status": "not evaluable from this data",
+      "why": "Needs a SparkPlaced event and the thinking-box state; the file has neither (only a spark count per zone per run), and the legacy page had no thinking box."
+    },
+    "4": {
+      "evaluable": false,
+      "status": "not evaluable from this data",
+      "why": "Needs a burned-acre outcome (some zone at 6,000 acres or more) and whether the student opened the graph; the file has no outcome and no graph events."
+    },
+    "5": {
+      "evaluable": false,
+      "status": "not evaluable from this data",
+      "why": "Needs a thinking-box claim; the legacy page had no thinking box."
+    },
+    "7": {
+      "evaluable": false,
+      "status": "not evaluable from this data",
+      "why": "Needs the graph in view after the run and a thinking-box version written after it; the file has neither."
+    },
+    "8": {
+      "evaluable": false,
+      "status": "not evaluable from this data",
+      "why": "Needs a burned-acre outcome (no zone at 6,000 acres); the file has none, so the condition would hold after every fair run and would say nothing."
+    }
+  },
+  "scenarios": {
+    "unanswered": {
+      "assumption": "Assumption: the student does nothing in response to any support. No graph opened, no thinking-box entry, every question card unanswered (it lapses after 45 s).",
+      "rows": {
+        "2": {
+          "evaluable": true,
+          "studentsFiringAtLeastOnce": 524,
+          "firstFiringRun": {
+            "1": 499,
+            "2": 13,
+            "3": 5,
+            "4": "<5",
+            "5+": 6
+          },
+          "totalFirings": 836,
+          "firingsByIntent": {
+            "elicit": 524,
+            "notice": 312
+          },
+          "studentsRefusedForBudget": 5
+        },
+        "3": {
+          "evaluable": true,
+          "studentsFiringAtLeastOnce": 245,
+          "firstFiringRun": {
+            "1": 95,
+            "2": 55,
+            "3": 37,
+            "4": 21,
+            "5+": 37
+          },
+          "totalFirings": 852,
+          "firingsByIntent": {
+            "compare": 440,
+            "reason": 412
+          },
+          "studentsRefusedForBudget": 63
+        },
+        "6": {
+          "evaluable": true,
+          "studentsFiringAtLeastOnce": 220,
+          "firstFiringRun": {
+            "1": 0,
+            "2": 0,
+            "3": 120,
+            "4": 36,
+            "5+": 64
+          },
+          "totalFirings": 297,
+          "firingsByIntent": {
+            "elicit": 220,
+            "holdBack": 77
+          },
+          "studentsRefusedForBudget": 36
+        }
+      },
+      "budget": {
+        "maxInterventionsPerPageVisit": "6",
+        "studentsExhaustingBudget": 85,
+        "runAtWhichBudgetExhausted": {
+          "1": 0,
+          "2": 0,
+          "3": 24,
+          "4": 16,
+          "5+": 45
+        },
+        "interventionsPerStudent": {
+          "0": 202,
+          "1": 249,
+          "2": 199,
+          "3": 51,
+          "4": 44,
+          "5": 22,
+          "6": 16,
+          "refused-beyond-6": 69
+        }
+      },
+      "studentsWhoNeverTriggerAnything": 202,
+      "bySimGroup": {
+        "0": {
+          "row2": {
+            "students": 0,
+            "share": "0.0%"
+          },
+          "row3": {
+            "students": 0,
+            "share": "0.0%"
+          },
+          "row6": {
+            "students": 0,
+            "share": "0.0%"
+          },
+          "studentsInGroup": 116
+        },
+        "1": {
+          "row2": {
+            "students": 256,
+            "share": "83.4%"
+          },
+          "row3": {
+            "students": 43,
+            "share": "14.0%"
+          },
+          "row6": {
+            "students": 104,
+            "share": "33.9%"
+          },
+          "studentsInGroup": 307
+        },
+        "2": {
+          "row2": {
+            "students": 45,
+            "share": "51.1%"
+          },
+          "row3": {
+            "students": 80,
+            "share": "90.9%"
+          },
+          "row6": {
+            "students": 16,
+            "share": "18.2%"
+          },
+          "studentsInGroup": 88
+        },
+        "3": {
+          "row2": {
+            "students": 23,
+            "share": "65.7%"
+          },
+          "row3": {
+            "students": 21,
+            "share": "60.0%"
+          },
+          "row6": {
+            "students": 12,
+            "share": "34.3%"
+          },
+          "studentsInGroup": 35
+        },
+        "4": {
+          "row2": {
+            "students": 200,
+            "share": "65.4%"
+          },
+          "row3": {
+            "students": 101,
+            "share": "33.0%"
+          },
+          "row6": {
+            "students": 88,
+            "share": "28.8%"
+          },
+          "studentsInGroup": 306
+        }
+      }
+    },
+    "thirdOption": {
+      "assumption": "Assumption: as above, except every question card is answered at once with its third statement (row 2: \"Find out what changes how a fire spreads\"; row 6: \"Not sure what to change\").",
+      "rows": {
+        "2": {
+          "evaluable": true,
+          "studentsFiringAtLeastOnce": 524,
+          "firstFiringRun": {
+            "1": 499,
+            "2": 13,
+            "3": 5,
+            "4": "<5",
+            "5+": 6
+          },
+          "totalFirings": 1048,
+          "firingsByIntent": {
+            "elicit": 524,
+            "nameGap": 524
+          },
+          "studentsRefusedForBudget": 5
+        },
+        "3": {
+          "evaluable": true,
+          "studentsFiringAtLeastOnce": 245,
+          "firstFiringRun": {
+            "1": 95,
+            "2": 55,
+            "3": 37,
+            "4": 22,
+            "5+": 36
+          },
+          "totalFirings": 854,
+          "firingsByIntent": {
+            "compare": 441,
+            "reason": 413
+          },
+          "studentsRefusedForBudget": 63
+        },
+        "6": {
+          "evaluable": true,
+          "studentsFiringAtLeastOnce": 226,
+          "firstFiringRun": {
+            "1": 0,
+            "2": 0,
+            "3": 153,
+            "4": 24,
+            "5+": 49
+          },
+          "totalFirings": 452,
+          "firingsByIntent": {
+            "elicit": 226,
+            "notice": 226
+          },
+          "studentsRefusedForBudget": 36
+        }
+      },
+      "budget": {
+        "maxInterventionsPerPageVisit": "6",
+        "studentsExhaustingBudget": 86,
+        "runAtWhichBudgetExhausted": {
+          "1": 0,
+          "2": 0,
+          "3": 24,
+          "4": 16,
+          "5+": 46
+        },
+        "interventionsPerStudent": {
+          "0": 202,
+          "1": 244,
+          "2": 204,
+          "3": 50,
+          "4": 44,
+          "5": 22,
+          "6": 17,
+          "refused-beyond-6": 69
+        }
+      },
+      "studentsWhoNeverTriggerAnything": 202,
+      "bySimGroup": {
+        "0": {
+          "row2": {
+            "students": 0,
+            "share": "0.0%"
+          },
+          "row3": {
+            "students": 0,
+            "share": "0.0%"
+          },
+          "row6": {
+            "students": 0,
+            "share": "0.0%"
+          },
+          "studentsInGroup": 116
+        },
+        "1": {
+          "row2": {
+            "students": 256,
+            "share": "83.4%"
+          },
+          "row3": {
+            "students": 43,
+            "share": "14.0%"
+          },
+          "row6": {
+            "students": 108,
+            "share": "35.2%"
+          },
+          "studentsInGroup": 307
+        },
+        "2": {
+          "row2": {
+            "students": 45,
+            "share": "51.1%"
+          },
+          "row3": {
+            "students": 80,
+            "share": "90.9%"
+          },
+          "row6": {
+            "students": 16,
+            "share": "18.2%"
+          },
+          "studentsInGroup": 88
+        },
+        "3": {
+          "row2": {
+            "students": 23,
+            "share": "65.7%"
+          },
+          "row3": {
+            "students": 21,
+            "share": "60.0%"
+          },
+          "row6": {
+            "students": 13,
+            "share": "37.1%"
+          },
+          "studentsInGroup": 35
+        },
+        "4": {
+          "row2": {
+            "students": 200,
+            "share": "65.4%"
+          },
+          "row3": {
+            "students": 101,
+            "share": "33.0%"
+          },
+          "row6": {
+            "students": 89,
+            "share": "29.1%"
+          },
+          "studentsInGroup": 306
+        }
+      }
+    }
+  },
+  "notModelled": "the 20 s quiet interval between interventions; ladder episode lengths; students leaving the page; fade"
+}
