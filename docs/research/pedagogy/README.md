@@ -83,6 +83,10 @@ the correction wins; file 2 has not been edited to match.
 14. Avatar motion: mostly float between places for larger on-page moves; keep the
     arm-and-leg walking motion for select actions.
 
+15. The page asks, not Hazbot; Hazbot is a helpful avatar on the side.
+16. First questions are worded neutrally (not "test"); the last option is "Something
+    else" with an open response.
+
 The requirements and proposed architecture built from this catalog and these
 decisions are in `docs/brainstorms/2026-11-20-pedagogical-engine-requirements.md`.
 

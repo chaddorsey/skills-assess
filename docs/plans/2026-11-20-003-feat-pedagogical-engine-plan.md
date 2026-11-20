@@ -309,6 +309,25 @@ which 45 are the ladder's).** Rulings by the orchestrating session for E7:
     acres the spec restarts and runs again, up to three times, and `M2.md` records
     how many tries it took.
 
+**Owner rulings received while E7 was building (Chad Dorsey, in session,
+2026-11-20).** They override amendments 39 and 43 where they differ.
+
+46. **The page asks, not Hazbot.** Hazbot is a helpful avatar on the side: it
+    glances, floats over, points, pulses, opens the graph and lights a line. It does
+    not pose questions or make statements. Every question and sentence — elicitation,
+    the invitation to predict, ladder rungs 6 and 7, affirmation — is presented by
+    the activity, in the thinking region as a "box" question. Hazbot's speech bubble
+    is not used by the engine. The page's separate prompt area stays unused.
+47. **Neutral wording for the first question.** Do not say "test" or "compare":
+    naming them steers the student from the start. The options for row 2 ("What were
+    you trying to find out?") are: "Explore what the fire does" · "Try out the
+    controls" · "Find out what changes how a fire spreads" · "Something else…" with an
+    open response. The first two are exploring (`affirm`, then `holdBack`); the third
+    is inquiry about a cause (`nameGap`); "Something else", or no answer in 45
+    seconds, gets `notice` on the Setup button. The words "test", "compare",
+    "experiment", "control" and "variable" appear in nothing shown before the student
+    has set up a comparison themselves.
+
 ### Wave 1 — parallel
 
 - [x] **Unit E1: The graph.** Opus. Patch

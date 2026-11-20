@@ -75,6 +75,12 @@ A governing plan with units and completion metrics comes after the owner reviews
 17. Avatar motion (after the owner tried the surface): the avatar is good. Hazbot
     should mostly float from place to place for larger moves across the page; the
     arm-and-leg walking motion is kept for select actions.
+18. The page asks, not Hazbot. Hazbot is a helpful avatar on the side; the page
+    poses the "box" questions. (Changes REQ §5's channel column for rungs 6 and 7:
+    the words come from the page.)
+19. First questions are worded neutrally. Not "test" — that influences from the
+    start. Verbs such as understand, explore, try, find out; the last option is
+    "Something else" with an open response.
 
 ## 3. What the inventory established
 
