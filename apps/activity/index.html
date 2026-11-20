@@ -64,6 +64,28 @@
         grid-row: 2;
         min-height: 0;
       }
+      .surface-prompt .prompt {
+        margin: 0;
+        padding: 10px 4px;
+        font: 500 17px/1.4 system-ui, sans-serif;
+        color: #2f2a24;
+      }
+      /* A nonverbal cue around one of the simulation's controls (R24). */
+      .pulse-ring {
+        position: fixed;
+        z-index: 15;
+        pointer-events: none;
+        border-radius: 12px;
+        box-shadow: 0 0 0 3px #ffb300, 0 0 14px 4px rgba(255, 179, 0, 0.55);
+        animation: pulse-ring 0.8s ease-in-out infinite alternate;
+      }
+      @keyframes pulse-ring {
+        from { opacity: 0.35; }
+        to { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-ring { animation: none; }
+      }
     </style>
   </head>
   <body>

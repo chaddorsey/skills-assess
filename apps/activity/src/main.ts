@@ -5,6 +5,8 @@ import type { Rect, StreamEvent, SurfaceId } from "@hazbot/contracts";
 import { createSurface, type Surface } from "./surface";
 import { createSimFrame } from "./sim-frame";
 import { RUNGS, rungQuery } from "./rungs/rungs";
+import { mountHazbot } from "./features/hazbot";
+import { mountActions } from "./features/actions";
 
 export interface FeatureContext {
   readonly surface: Surface;
@@ -49,5 +51,12 @@ export function registerFeature(feature: Feature): void {
   feature(ctx);
 }
 
-// Features: one registerFeature(...) line per unit, added at merge.
-registerFeature((ctx) => { ctx.debug.bridge = createBridge(ctx.frame); }); // Unit 8: window.__hazbot.bridge
+// Features, registered here and nowhere else.
+// Unit 8: the bridge into the simulation (window.__hazbot.bridge).
+const bridge = createBridge(frame);
+registerFeature((c) => {
+  c.debug.bridge = bridge;
+});
+// Units 4, 5: Hazbot on the stage. Units 7, 9: the record and the single gate.
+const hazbot = mountHazbot(surface);
+export const actions = mountActions(ctx, bridge, hazbot, RUNGS[0]!.id);
