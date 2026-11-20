@@ -447,7 +447,7 @@ unavailable the session is marked not persisted.
 
 ### Wave 2 — parallel
 
-- [ ] **Unit 8: Bridge and geometry** (`packages/sim-host/src/bridge/`)
+- [x] **Unit 8: Bridge and geometry** (`packages/sim-host/src/bridge/`)
 
 **Requirements:** R4, R17 · **Dependencies:** 1, 3
 **Files:** `packages/sim-host/src/bridge/{reach-in.ts,anchors.ts,regions.ts,projection.ts,blocking.ts,camera.ts,highlight.ts}`,
