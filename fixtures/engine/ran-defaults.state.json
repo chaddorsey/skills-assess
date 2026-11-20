@@ -1,0 +1,187 @@
+{
+  "rung": "a2p3",
+  "inquiry": "causal",
+  "targetVariable": "drought",
+  "process": {
+    "phases": {
+      "generating": [
+        {
+          "fact": "ran",
+          "seqs": [
+            7,
+            8
+          ]
+        }
+      ],
+      "transforming": [],
+      "arguing": []
+    },
+    "abandonedRuns": [],
+    "investigation": {
+      "inquiry": "causal",
+      "wellFormed": false,
+      "fairTestRuns": [],
+      "gaps": [
+        {
+          "gap": "prediction-not-made",
+          "phase": "generating",
+          "seqs": [
+            7
+          ]
+        },
+        {
+          "gap": "at-starting-state",
+          "phase": "generating",
+          "seqs": [
+            7,
+            8
+          ]
+        },
+        {
+          "gap": "target-not-varied",
+          "phase": "generating",
+          "seqs": [
+            7,
+            8
+          ]
+        },
+        {
+          "gap": "single-condition",
+          "phase": "generating",
+          "seqs": [
+            7,
+            8
+          ]
+        },
+        {
+          "gap": "claim-not-stated",
+          "phase": "arguing",
+          "seqs": []
+        }
+      ],
+      "undetermined": null
+    }
+  },
+  "reasoning": {
+    "dimensions": {
+      "materials": {
+        "status": "not-observed",
+        "by": []
+      },
+      "space": {
+        "status": "not-observed",
+        "by": []
+      },
+      "time": {
+        "status": "not-observed",
+        "by": []
+      }
+    },
+    "links": [],
+    "warrants": {
+      "controlled-comparison": {
+        "status": "not-available",
+        "seqs": []
+      },
+      "converging-evidence": {
+        "status": "not-available",
+        "seqs": [],
+        "sources": []
+      },
+      "back-from-outcome": {
+        "status": "not-observable",
+        "reason": "reasoning back from an outcome to its cause is visible only in what the student writes or in an interaction not built in this pass (REQ §7.1 'match'); no free text is read"
+      },
+      "analogy-and-limits": {
+        "status": "not-observable",
+        "reason": "an analogy between the simulation and a real fire, and its limits, is visible only in what the student writes; no free text is read and no limits question exists in this pass"
+      }
+    }
+  },
+  "claim": null,
+  "noticing": {
+    "graph-tab": {
+      "status": "not-observed",
+      "highestRungReached": null,
+      "lastRungReached": null
+    },
+    "graph-line": {
+      "status": "not-observable",
+      "reason": "nothing the student does inside the graph is logged; a line in view is not a line noticed (Unit E1's highlight is ours)",
+      "highestRungReached": null,
+      "lastRungReached": null
+    },
+    "thinking-box": {
+      "status": "not-observed",
+      "highestRungReached": null,
+      "lastRungReached": null
+    },
+    "setup-button": {
+      "status": "not-observed",
+      "highestRungReached": null,
+      "lastRungReached": null
+    },
+    "burned-region": {
+      "status": "not-observable",
+      "reason": "the simulation logs no pointer or camera event over the map, so looking at a burned region is not recorded",
+      "highestRungReached": null,
+      "lastRungReached": null
+    },
+    "instructions": {
+      "status": "not-observable",
+      "reason": "the page logs no reading of, or scrolling to, the instructions in this pass",
+      "highestRungReached": null,
+      "lastRungReached": null
+    },
+    "vegetation-key": {
+      "status": "not-observed",
+      "highestRungReached": null,
+      "lastRungReached": null
+    }
+  },
+  "help": {
+    "supports": [],
+    "elicitations": [
+      {
+        "questionId": "q-trying",
+        "askedSeq": 9,
+        "answeredSeq": 10,
+        "supportSeq": null
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "seq": 7,
+      "kind": "student-event",
+      "name": "SimulationStarted",
+      "actor": "student",
+      "assistance": "unaided",
+      "supportSeq": null
+    },
+    {
+      "seq": 8,
+      "kind": "student-event",
+      "name": "SimulationEnded",
+      "actor": "student",
+      "assistance": "unaided",
+      "supportSeq": null
+    },
+    {
+      "seq": 9,
+      "kind": "elicitation",
+      "name": null,
+      "actor": null,
+      "assistance": null,
+      "supportSeq": null
+    },
+    {
+      "seq": 10,
+      "kind": "elicitation",
+      "name": null,
+      "actor": "student",
+      "assistance": "prompted-neutral",
+      "supportSeq": null
+    }
+  ]
+}

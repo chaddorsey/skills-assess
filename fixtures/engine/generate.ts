@@ -15,7 +15,7 @@
 // Nothing here is student data: every value is invented.
 
 import { readFileSync } from "node:fs";
-import type { AssistanceStamp, EvidenceEntry, ThinkingFrame } from "@hazbot/contracts";
+import type { AssistanceStamp, EvidenceEntry, EvidenceRef, ThinkingFrame } from "@hazbot/contracts";
 import { createRecord, type EvidenceRecord } from "../../apps/activity/src/evidence/record";
 import { createMemoryStore } from "../../apps/activity/src/evidence/store";
 
@@ -164,7 +164,15 @@ export class Session {
     return this;
   }
 
-  think(box: "think" | "maybe", version: number, previousSeq: number | null, text: string, frame: ThinkingFrame | null, because = ""): EvidenceEntry {
+  think(
+    box: "think" | "maybe",
+    version: number,
+    previousSeq: number | null,
+    text: string,
+    frame: ThinkingFrame | null,
+    because = "",
+    evidence: readonly EvidenceRef[] = [],
+  ): EvidenceEntry {
     return this.record.append({
       kind: "thinking",
       box,
@@ -173,7 +181,7 @@ export class Session {
       text,
       because,
       frame,
-      evidence: [],
+      evidence: [...evidence],
       ideaSource: "student",
     });
   }
@@ -330,6 +338,54 @@ export const FIXTURES: { readonly [name: string]: () => readonly EvidenceEntry[]
 };
 
 export const FIXTURE_NAMES = Object.keys(FIXTURES);
+
+const DROUGHT_DOWN = frame("drought", "spread", "decrease");
+const MEDIUM_ZONE_2: Zone = ["Plains", "Shrub", "Medium Drought"];
+
+// Two more fixtures, added by Unit E5 (learner state). Kept apart from
+// FIXTURES so that the E3 facts test, which names exactly six, is unchanged;
+// their facts are checked by apps/activity/src/engine/state/fixtures.test.ts.
+// Regenerate: cd apps/activity && HAZBOT_WRITE_FIXTURES=1 npx vitest run src/engine/state/fixtures.test.ts
+export const STATE_FIXTURES: { readonly [name: string]: () => readonly EvidenceEntry[] } = {
+  // A framed prediction (with a because) saved before any run; then a fair
+  // test of drought that agrees with it; then the student opens the graph
+  // unaided. The claim is not returned to afterwards.
+  "predicted-then-ran": () => {
+    const s = new Session("predicted-then-ran", RUNG_1);
+    s.think("think", 1, null, "If I increase drought, then spread will increase", DROUGHT_UP, "dry plants catch fire faster");
+    s.setup([{ zone: 1, moisture: "Medium Drought" }]);
+    s.sparks([SPARK_A, SPARK_B]);
+    s.run({ zones: [DEFAULT_ZONE, MEDIUM_ZONE_2], sparks: [SPARK_A, SPARK_B] }, [FLAT_1, MEDIUM]);
+    s.ev("ChartTabShown");
+    return s.entries();
+  },
+
+  // A framed prediction that drought DECREASES spread; a fair test whose
+  // outcome disagrees; a glance at the graph tab (ladder rung 1) after which
+  // the student opens the graph (cued); then a revised version citing run 1.
+  "revised-after-run": () => {
+    const s = new Session("revised-after-run", RUNG_1);
+    const v1 = s.think("think", 1, null, "If I increase drought, then spread will decrease", DROUGHT_DOWN);
+    s.setup([{ zone: 1, moisture: "Medium Drought" }]);
+    s.sparks([SPARK_A, SPARK_B]);
+    s.run({ zones: [DEFAULT_ZONE, MEDIUM_ZONE_2], sparks: [SPARK_A, SPARK_B] }, [FLAT_1, MEDIUM]);
+    const r1 = s.support("notice", "graph-tab", 1);
+    s.ev("ChartTabShown", undefined, { assistance: "cued", supportSeq: r1.seq });
+    s.uptake(r1.seq, "taken");
+    s.think(
+      "think",
+      2,
+      v1.seq,
+      "If I increase drought, then spread will increase",
+      DROUGHT_UP,
+      "the drier zone burned faster in run 1",
+      [{ kind: "run", run: 1 }],
+    );
+    return s.entries();
+  },
+};
+
+export const STATE_FIXTURE_NAMES = Object.keys(STATE_FIXTURES);
 
 // Also used by the focused tests.
 export const RESULTS = { FLAT_1, FLAT_2, MEDIUM, GRASS_MEDIUM, NONE, DRY_0, DRY_2, WINDY };
