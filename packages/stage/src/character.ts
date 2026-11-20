@@ -1,0 +1,672 @@
+// Ported from Dot's web/src/character.js (`Axolotl`). Kept as Dot had it: the
+// animation mixer and one-shot/base clip layering, quaternion hemisphere
+// repair, stripping of rest-pose tracks, screen-space locomotion with Dot's
+// motion profile (attack ramp, uniform cruise, sharp late brake, overshoot-
+// settle on arrival), procedural gaze over body clips, scheduled blink, eased
+// facing, ambient bob, emotes, depth-occluder covers.
+//
+// Generalised for Hazbot (plan Unit 4):
+// - Instances, not a singleton (R12): any number may share one Stage.
+// - `Character.load` checks the file against the rig contract
+//   (rig-contract.ts) and rejects a non-conforming file, naming each problem.
+// - The root is the FOOT POINT (rig contract: the GLB origin is ground
+//   contact). Dot lifted its model so the root was the body centre; here
+//   `moveTo(x, y)` leaves the feet at (x, y).
+// - Clip names are the contract's ten (see CLIP MAPPING below).
+// - Reduced motion: roaming fades out and in at the destination instead of
+//   flying, and the ambient bob stops (plan "Interaction defaults").
+// - A new movement command resolves the one in flight with `false`
+//   ("superseded") and takes over from where the character is — Dot's
+//   "interruptible by design" rule.
+//
+// CLIP MAPPING (Dot -> Hazbot): idle -> idle; swim -> travel; point_L/point_R
+// -> point; curious -> look-hold; tap_L/tap_R -> indicate-region; nod ->
+// react-positive; droop -> react-concern; celebrate -> celebrate. New: speak,
+// go-home. Dropped (Hazbot does not sleep or do kitten business): dozeoff,
+// sleep, hop, wave, scratch, dance, nod_L/R, tinkerbell, stretch, …
+// `blink` stays an optional EYE clip.
+import * as THREE from "three";
+import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
+import { EmoteBubble, DEFAULT_FONT_URL } from "./emotes";
+import { PointDouble, type PointDoubleOptions } from "./props";
+import type { Stage, ScreenPoint, Updatable } from "./stage";
+import {
+  REQUIRED_NODES,
+  checkRig,
+  describeProblem,
+  type ClipManifestEntry,
+  type RequiredClip,
+  type RigDescription,
+  type RigProblem,
+} from "./rig-contract";
+
+const FRONT = new THREE.Vector3(1, 0, 0); // character faces +X at rest
+// Dot's model was 3.7 units tall; sizes Dot tuned in model units are scaled
+// by (this model's height / DOT_HEIGHT) so proportions carry over.
+const DOT_HEIGHT = 3.7;
+
+export type ClipName = RequiredClip | "blink" | (string & {});
+
+export class RigContractError extends Error {
+  readonly problems: readonly RigProblem[];
+  constructor(url: string, problems: readonly RigProblem[]) {
+    super(`${url} breaks the rig contract: ${problems.map(describeProblem).join("; ")}`);
+    this.name = "RigContractError";
+    this.problems = problems;
+  }
+}
+
+/** Describe a loaded glTF for `checkRig`. Track node names are read raw. */
+export function describeLoadedRig(gltf: Pick<GLTF, "scene" | "animations">, byteLength?: number): RigDescription {
+  const nodes: string[] = [];
+  gltf.scene.traverse((o) => {
+    if (o.name) nodes.push(o.name);
+  });
+  const clips = gltf.animations.map((clip) => ({
+    name: clip.name,
+    trackNodes: clip.tracks.map((t) => t.name.slice(0, t.name.lastIndexOf("."))),
+  }));
+  return byteLength === undefined ? { nodes, clips } : { nodes, clips, byteLength };
+}
+
+export interface CharacterLoadOptions {
+  url: string;
+  clipsUrl: string;
+  // Display height in pixels (default 160).
+  pixelHeight?: number;
+  // Where `goHome()` goes, in viewport pixels (the foot point).
+  home?: ScreenPoint;
+  fontUrl?: string;
+  // Offset of the hand tip from the hand node origin, in the node's local
+  // frame (Dot's PAW_TIP was [0, 0.30, 0]). Default: the node origin.
+  handTip?: readonly [number, number, number];
+}
+
+export interface MoveOptions {
+  pixelsPerSecond?: number;
+  // true: brake and settle on arrival; false: carry speed (waypoint chains).
+  arrive?: boolean;
+  // Base clip while travelling (default "travel").
+  base?: ClipName;
+}
+
+export interface PlayOptions {
+  fade?: number;
+  // Keep the final pose until release().
+  hold?: boolean;
+}
+
+type FlyMotion = {
+  kind: "fly";
+  target: THREE.Vector3;
+  cruise: number;
+  v: number;
+  arrive: boolean;
+  resolve: (arrived: boolean) => void;
+  settle: number;
+  dir: THREE.Vector3 | null;
+};
+type FadeMotion = {
+  kind: "fade";
+  target: THREE.Vector3;
+  phase: "out" | "in";
+  resolve: (arrived: boolean) => void;
+};
+type Motion = FlyMotion | FadeMotion;
+
+const FADE_SECONDS = 0.2;
+
+function withCacheBust(url: string): string {
+  // stale cached GLBs after asset rebuilds have repeatedly masqueraded as
+  // animation bugs (Dot)
+  return `${url}${url.includes("?") ? "&" : "?"}v=${Date.now()}`;
+}
+
+export class Character implements Updatable {
+  static async load(stage: Stage, opts: CharacterLoadOptions): Promise<Character> {
+    const { url, clipsUrl } = opts;
+    const [glbRes, clipsRes] = await Promise.all([fetch(withCacheBust(url)), fetch(withCacheBust(clipsUrl))]);
+    if (!glbRes.ok) throw new Error(`${url}: HTTP ${glbRes.status}`);
+    if (!clipsRes.ok) throw new Error(`${clipsUrl}: HTTP ${clipsRes.status}`);
+    const [buffer, clipMeta] = await Promise.all([
+      glbRes.arrayBuffer(),
+      clipsRes.json() as Promise<ClipManifestEntry[]>,
+    ]);
+    const base = url.slice(0, url.lastIndexOf("/") + 1);
+    const gltf = await new GLTFLoader().parseAsync(buffer, base);
+    const problems = checkRig(describeLoadedRig(gltf, buffer.byteLength));
+    if (problems.length) throw new RigContractError(url, problems);
+    return new Character(stage, gltf, clipMeta, opts);
+  }
+
+  readonly stage: Stage;
+  readonly root = new THREE.Group(); // screen position (the foot point) + facing
+  readonly model: THREE.Object3D;
+  readonly modelHeight: number;
+  readonly mixer: THREE.AnimationMixer;
+  readonly actions: Record<string, THREE.AnimationAction> = {};
+  readonly meta: Record<string, ClipManifestEntry & { anchorShift?: [number, number] }> = {};
+  readonly bones: Record<(typeof REQUIRED_NODES)[number], THREE.Object3D>;
+  readonly emotes: EmoteBubble;
+
+  pixelHeight = 160;
+  home: ScreenPoint;
+  reducedMotion = false;
+  facingOverride = false;
+  speedFactor = 1;
+
+  private base: THREE.AnimationAction | null = null;
+  private oneShot: THREE.AnimationAction | null = null;
+  private holdingOneShot = false;
+  private oneShotDone: (() => void) | null = null;
+  private gaze: ScreenPoint | null = null;
+  private readonly gazeSmoothed = new THREE.Vector3();
+  private motion: Motion | null = null;
+  private facing = 0;
+  private targetFacing = 0;
+  private clock = 0;
+  private blinkAt = 2;
+  private bobAmp = 0;
+  private opacity = 1;
+  private covers: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[] = [];
+  private readonly handTip: THREE.Vector3;
+  private readonly materials: THREE.Material[] = [];
+  private disposed = false;
+
+  constructor(stage: Stage, gltf: Pick<GLTF, "scene" | "animations">, clipMeta: readonly ClipManifestEntry[], opts: Partial<CharacterLoadOptions> = {}) {
+    this.stage = stage;
+    this.model = gltf.scene;
+    // the GLB origin is the foot point: no lift, unlike Dot
+    const bbox = new THREE.Box3().setFromObject(this.model);
+    this.modelHeight = Math.max(1e-3, bbox.max.y - Math.min(0, bbox.min.y));
+    this.root.add(this.model);
+    this.handTip = new THREE.Vector3(...(opts.handTip ?? [0, 0, 0]));
+    stage.scene.add(this.root);
+
+    // enforce hemisphere continuity on quaternion tracks: the exporter may
+    // canonicalize key signs (q and -q are the same rotation), and linear
+    // interpolation across such a flip takes the long way around
+    for (const clip of gltf.animations) {
+      for (const tr of clip.tracks) {
+        if (!tr.name.endsWith(".quaternion")) continue;
+        const v = tr.values;
+        for (let i = 4; i < v.length; i += 4) {
+          const dot = v[i]! * v[i - 4]! + v[i + 1]! * v[i - 3]! + v[i + 2]! * v[i - 2]! + v[i + 3]! * v[i - 1]!;
+          if (dot < 0) {
+            v[i] = -v[i]!;
+            v[i + 1] = -v[i + 1]!;
+            v[i + 2] = -v[i + 2]!;
+            v[i + 3] = -v[i + 3]!;
+          }
+        }
+      }
+    }
+
+    // An exporter may bake rest-pose tracks for every node into every clip,
+    // which voids the layering contract at runtime: clips fight each other on
+    // nodes they don't animate. Strip tracks that are constant at the bind
+    // value; keep constant-but-posed tracks. (The contract check above ran on
+    // the raw file, before this.)
+    for (const clip of gltf.animations) {
+      clip.tracks = clip.tracks.filter((tr) => {
+        const stride = tr.getValueSize();
+        const v = tr.values;
+        for (let i = stride; i < v.length; i++) {
+          if (Math.abs(v[i]! - v[i % stride]!) > 1e-4) return true; // animated
+        }
+        const dot = tr.name.lastIndexOf(".");
+        const node = this.model.getObjectByName(tr.name.slice(0, dot));
+        if (!node) return false;
+        const prop = tr.name.slice(dot + 1);
+        if (prop === "quaternion") {
+          const q = node.quaternion;
+          const d = v[0]! * q.x + v[1]! * q.y + v[2]! * q.z + v[3]! * q.w;
+          return Math.abs(d) < 0.9999; // constant but not rest
+        }
+        const bind = (prop === "position" ? node.position : node.scale).toArray();
+        for (let i = 0; i < stride; i++) {
+          if (Math.abs(v[i]! - bind[i]!) > 1e-3) return true;
+        }
+        return false; // constant at rest: drop
+      });
+      clip.resetDuration();
+    }
+
+    this.mixer = new THREE.AnimationMixer(this.model);
+    for (const m of clipMeta) this.meta[m.name] = m;
+    for (const clip of gltf.animations) {
+      const a = this.mixer.clipAction(clip);
+      const loop = this.meta[clip.name]?.loop;
+      a.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+      a.clampWhenFinished = true;
+      this.actions[clip.name] = a;
+    }
+    // blink bypasses the managed one-shot path (raw timer play), so it must
+    // not clamp at its final frame — a clamped finished blink holds the eyes
+    // at full weight forever, halving every later eye animation
+    if (this.actions.blink) this.actions.blink.clampWhenFinished = false;
+
+    const bones: Partial<Record<(typeof REQUIRED_NODES)[number], THREE.Object3D>> = {};
+    for (const n of REQUIRED_NODES) {
+      const b = this.model.getObjectByName(n);
+      if (!b) throw new RigContractError("model", [{ kind: "missing-node", node: n }]);
+      bones[n] = b;
+    }
+    this.bones = bones as Record<(typeof REQUIRED_NODES)[number], THREE.Object3D>;
+    // bind-pose bookkeeping for the gaze pass
+    this.model.updateMatrixWorld(true);
+    for (const n of ["eye_L", "eye_R"] as const) {
+      const b = this.bones[n];
+      const qWorld = b.getWorldQuaternion(new THREE.Quaternion());
+      b.userData.restLocal = b.quaternion.clone();
+      b.userData.fBone = FRONT.clone().applyQuaternion(qWorld.clone().invert());
+    }
+
+    this.model.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        if (this.materials.includes(m)) continue;
+        m.userData.baseOpacity = m.opacity;
+        m.userData.baseTransparent = m.transparent;
+        this.materials.push(m);
+      }
+    });
+
+    // Emotes float above the head; Dot's sizes were tuned for a 3.7-unit
+    // model, so the bubble lives in a holder scaled to this model.
+    const k = this.modelHeight / DOT_HEIGHT;
+    const emoteHolder = new THREE.Group();
+    emoteHolder.scale.setScalar(k);
+    this.root.add(emoteHolder);
+    this.emotes = new EmoteBubble(emoteHolder, { height: DOT_HEIGHT + 0.85, fontUrl: opts.fontUrl ?? DEFAULT_FONT_URL });
+
+    this.mixer.addEventListener("finished", (e) => {
+      if (e.action === this.oneShot && !this.holdingOneShot) this.endOneShot();
+    });
+
+    this.setBase("idle", 0);
+    this.home = opts.home ?? { x: stage.width / 2, y: stage.height / 2 };
+    this.setPixelHeight(opts.pixelHeight ?? 160);
+    this.setPosition(this.home.x, this.home.y);
+    stage.add(this);
+  }
+
+  // ------------------------------------------------------------ placement
+  /** Put the foot point at a viewport pixel, immediately. */
+  setPosition(px: number, py: number): void {
+    this.root.position.copy(this.stage.worldFromScreen(px, py));
+  }
+
+  /** The foot point in viewport pixels. */
+  footPoint(): ScreenPoint {
+    return this.stage.screenFromWorld(this.root.position);
+  }
+
+  /** The head node in viewport pixels, as currently animated. */
+  headPoint(): ScreenPoint {
+    this.root.updateMatrixWorld(true);
+    return this.stage.screenFromWorld(this.bones.head.getWorldPosition(new THREE.Vector3()));
+  }
+
+  /** Display height of the character in pixels. */
+  setPixelHeight(px: number): void {
+    this.pixelHeight = px;
+    this.root.scale.setScalar(px / (this.modelHeight * this.stage.pixelsPerUnit));
+  }
+
+  setHome(px: number, py: number): void {
+    this.home = { x: px, y: py };
+  }
+
+  setReducedMotion(on: boolean): void {
+    this.reducedMotion = on;
+  }
+
+  // ------------------------------------------------------------ animation
+  setBase(name: ClipName, fade = 0.35): void {
+    const next = this.actions[name];
+    if (!next || this.base === next) return;
+    next.reset().fadeIn(fade).play();
+    if (this.base) this.base.fadeOut(fade);
+    this.base = next;
+  }
+
+  /**
+   * Play a one-shot clip over/instead of the base loop. With `hold`, keep the
+   * final pose until release(). Resolves when the clip finishes (immediately
+   * for holds, and for a clip the rig does not have).
+   */
+  play(name: ClipName, { fade = 0.25, hold = false }: PlayOptions = {}): Promise<void> {
+    const a = this.actions[name];
+    if (!a) return Promise.resolve();
+    if (name === "blink") {
+      a.reset().play();
+      return Promise.resolve();
+    }
+    if (this.oneShot) this.endOneShot(0.1);
+    // clips with net root displacement are authored with the END pose as rest
+    // frame; shift the screen anchor by the same offset at launch, with zero
+    // fade, so the takeoff is seamless and it ends parked at the new anchor
+    const shift = this.meta[name]?.anchorShift;
+    if (shift) {
+      const s = this.root.scale.x;
+      this.root.position.z -= shift[0] * s; // std x(right) -> world -z
+      this.root.position.y += shift[1] * s;
+      fade = 0;
+    }
+    this.oneShot = a;
+    this.holdingOneShot = hold;
+    a.reset().fadeIn(fade).play();
+    this.base?.fadeOut(fade);
+    if (hold) return Promise.resolve();
+    return new Promise((res) => {
+      this.oneShotDone = res;
+    });
+  }
+
+  release(fade = 0.35): void {
+    if (this.oneShot) this.endOneShot(fade);
+  }
+
+  /** Cancel any in-flight motion / one-shot / hold / gaze / emote and return
+   *  to the idle base. Pending moveTo promises resolve `false`. */
+  stop(fade = 0.2): void {
+    this.endMotion(false);
+    this.setOpacity(1);
+    this.targetFacing = 0;
+    if (this.oneShot) this.endOneShot(fade);
+    this.clearGaze();
+    this.clearEmote();
+    this.clearCovers(); // never leave the body half-hidden
+    this.setBase("idle", fade);
+  }
+
+  private endOneShot(fade = 0.35): void {
+    this.oneShot?.fadeOut(fade);
+    this.oneShot = null;
+    this.holdingOneShot = false;
+    this.base?.reset().fadeIn(fade).play();
+    const done = this.oneShotDone;
+    this.oneShotDone = null;
+    done?.();
+  }
+
+  // ------------------------------------------------------------ locomotion
+  /**
+   * Travel so the FOOT POINT ends at viewport pixel (px, py). Resolves `true`
+   * on arrival, `false` if a later command superseded it. Under reduced
+   * motion it fades out, jumps, and fades in instead of flying.
+   */
+  moveTo(px: number, py: number, { pixelsPerSecond, arrive = true, base = "travel" }: MoveOptions = {}): Promise<boolean> {
+    const speed = pixelsPerSecond ?? 260 * this.speedFactor;
+    const target = this.stage.worldFromScreen(px, py);
+    const carryV = this.motion?.kind === "fly" ? this.motion.v : 0; // chained legs keep their speed
+    this.endMotion(false);
+    return new Promise((resolve) => {
+      if (this.reducedMotion) {
+        this.motion = { kind: "fade", target, phase: "out", resolve };
+        return;
+      }
+      this.setBase(base);
+      // Dot's motion profile: attack ramp -> uniform cruise -> sharp late
+      // brake; arrive:true adds the overshoot-settle, arrive:false carries
+      // speed through the corner for waypoint chains
+      this.motion = {
+        kind: "fly",
+        target,
+        cruise: speed / this.stage.pixelsPerUnit,
+        v: carryV,
+        arrive,
+        resolve,
+        settle: -1,
+        dir: null,
+      };
+    });
+  }
+
+  /** Go to the home point (rest position) with the go-home clip as travel. */
+  goHome(opts: Omit<MoveOptions, "base"> = {}): Promise<boolean> {
+    return this.moveTo(this.home.x, this.home.y, { ...opts, base: "go-home" });
+  }
+
+  private endMotion(arrived: boolean): void {
+    const m = this.motion;
+    this.motion = null;
+    m?.resolve(arrived);
+  }
+
+  /** Face a screen x (yaw only); within 30 px faces the viewer. */
+  faceToward(px: number): void {
+    if (this.facingOverride) return;
+    const here = this.footPoint();
+    this.targetFacing = Math.abs(px - here.x) < 30 ? 0 : px > here.x ? Math.PI / 2 : -Math.PI / 2;
+  }
+
+  /** Viewport position of a hand tip (Dot's pawScreen). */
+  handPoint(side: "L" | "R" = "L"): ScreenPoint {
+    const b = this.bones[`hand_${side}`];
+    this.root.updateMatrixWorld(true);
+    const p = b.getWorldPosition(new THREE.Vector3());
+    const q = b.getWorldQuaternion(new THREE.Quaternion());
+    const s = b.getWorldScale(new THREE.Vector3()).x;
+    p.add(this.handTip.clone().applyQuaternion(q).multiplyScalar(s));
+    return this.stage.screenFromWorld(p);
+  }
+
+  /** Turn three-quarters toward a point, look at it, and point; the pose
+   *  holds until release(). */
+  pointAt(px: number, py: number): Promise<void> {
+    const right = px > this.footPoint().x;
+    this.targetFacing = (right ? 1 : -1) * Math.PI * 0.38;
+    this.lookAt(px, py);
+    return this.play("point", { hold: true });
+  }
+
+  /** Turn toward a region and sweep a gesture over it (one-shot). */
+  indicateAt(px: number, py: number): Promise<void> {
+    const right = px > this.footPoint().x;
+    this.targetFacing = (right ? 1 : -1) * Math.PI * 0.38;
+    this.lookAt(px, py);
+    return this.play("indicate-region");
+  }
+
+  /** Spawn a visual double of a point at (px, py) — see props.ts. */
+  spawnDot(px: number, py: number, opts?: PointDoubleOptions): PointDouble {
+    return new PointDouble(this.stage, px, py, opts);
+  }
+
+  // ------------------------------------------------------------ covers
+  // "Behind furniture" is faked with depth-occluder quads: invisible
+  // (colorWrite:false) depth-writing rectangles between the camera and the
+  // character, rendered first — fragments behind them fail the depth test and
+  // the transparent canvas shows the page through.
+
+  /** Hide whatever parts of the body sit behind these viewport rects. */
+  coverRects(rects: readonly { x: number; y: number; w: number; h: number }[]): void {
+    this.clearCovers();
+    const ppu = this.stage.pixelsPerUnit;
+    this.covers = rects.map((r) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(r.w / ppu, r.h / ppu), new THREE.MeshBasicMaterial({ colorWrite: false }));
+      const c = this.stage.worldFromScreen(r.x + r.w / 2, r.y + r.h / 2);
+      m.position.set(4, c.y, c.z); // between camera (+X) and the character
+      m.rotation.y = Math.PI / 2; // face the ortho camera
+      m.renderOrder = -1; // depth-fill before the character renders
+      this.stage.scene.add(m);
+      return m;
+    });
+  }
+
+  clearCovers(): void {
+    for (const m of this.covers) {
+      m.parent?.remove(m);
+      m.geometry.dispose();
+      m.material.dispose();
+    }
+    this.covers = [];
+  }
+
+  // ------------------------------------------------------------ emotes
+  /** Show '?', '!', or '?!' bobbing above the head. duration 0 = sticky. */
+  emote(symbols: string, opts?: { duration?: number }): Promise<void> {
+    return this.emotes.show(symbols, opts);
+  }
+
+  clearEmote(): void {
+    this.emotes.hide();
+  }
+
+  // ------------------------------------------------------------ gaze
+  lookAt(px: number, py: number): void {
+    this.gaze = { x: px, y: py };
+  }
+
+  clearGaze(): void {
+    this.gaze = null;
+  }
+
+  private gazePass(dt: number): void {
+    const k = Math.min(1, dt * 8);
+    if (!this.gaze) {
+      // rest: exactly the authored bind orientation
+      for (const n of ["eye_L", "eye_R"] as const) {
+        const b = this.bones[n];
+        b.quaternion.slerp(b.userData.restLocal as THREE.Quaternion, k);
+      }
+      return;
+    }
+    // one shared, parallel rotation for both eyes (from the head centre, not
+    // per eye) so the pupils always stay aligned with each other
+    this.root.updateMatrixWorld(true);
+    const want = this.stage.worldFromScreen(this.gaze.x, this.gaze.y).setX(10);
+    this.gazeSmoothed.lerp(want, k);
+    const headPos = this.bones.head.getWorldPosition(new THREE.Vector3());
+    const dir = this.gazeSmoothed.clone().sub(headPos).normalize();
+    const q = new THREE.Quaternion();
+    for (const n of ["eye_L", "eye_R"] as const) {
+      const b = this.bones[n];
+      if (!b.parent) continue;
+      b.parent.getWorldQuaternion(q);
+      const base = q.clone().multiply(b.userData.restLocal as THREE.Quaternion);
+      const fw = (b.userData.fBone as THREE.Vector3).clone().applyQuaternion(base);
+      const delta = new THREE.Quaternion().setFromUnitVectors(fw, dir);
+      const clamped = new THREE.Quaternion().rotateTowards(delta, 0.45);
+      b.quaternion.copy(q.clone().invert().multiply(clamped).multiply(base));
+    }
+  }
+
+  // ------------------------------------------------------------ fading
+  private setOpacity(o: number): void {
+    this.opacity = o;
+    for (const m of this.materials) {
+      const wantTransparent = o < 1 || (m.userData.baseTransparent as boolean);
+      if (m.transparent !== wantTransparent) {
+        m.transparent = wantTransparent;
+        m.needsUpdate = true;
+      }
+      m.opacity = (m.userData.baseOpacity as number) * o;
+    }
+    this.root.visible = o > 0.001;
+  }
+
+  // ------------------------------------------------------------ frame tick
+  update(dt: number): void {
+    if (this.disposed) return;
+    this.clock += dt;
+    this.mixer.update(dt);
+
+    const m = this.motion;
+    if (m?.kind === "fade") {
+      if (m.phase === "out") {
+        this.setOpacity(Math.max(0, this.opacity - dt / FADE_SECONDS));
+        if (this.opacity <= 0) {
+          this.root.position.copy(m.target);
+          m.phase = "in";
+        }
+      } else {
+        this.setOpacity(Math.min(1, this.opacity + dt / FADE_SECONDS));
+        if (this.opacity >= 1) {
+          this.root.position.copy(m.target);
+          this.endMotion(true);
+        }
+      }
+    } else if (m?.kind === "fly") {
+      if (m.settle >= 0) {
+        // arrival ritual: small overshoot past the target, ease back, done
+        m.settle += dt;
+        const s = m.settle;
+        const ov = 0.16 * Math.sin(Math.min(1, s / 0.28) * Math.PI) * Math.max(0, 1 - s / 0.45);
+        this.root.position.copy(m.target).addScaledVector(m.dir!, ov);
+        if (s >= 0.45) {
+          this.root.position.copy(m.target);
+          if (!this.facingOverride) {
+            this.targetFacing = 0;
+            this.setBase("idle");
+          }
+          this.endMotion(true);
+        }
+      } else {
+        const delta = m.target.clone().sub(this.root.position);
+        const dist = delta.length();
+        // attack fast, cruise uniform, brake sharply near the target
+        const brakeDist = m.arrive ? m.cruise * 0.24 : 0;
+        const want = dist < brakeDist ? Math.max(0.18 * m.cruise, m.cruise * (dist / brakeDist) ** 1.5) : m.cruise;
+        m.v += (want - m.v) * Math.min(1, dt * (want > m.v ? 10 : 16));
+        const step = m.v * dt;
+        this.faceToward(this.stage.screenFromWorld(m.target).x);
+        if (dist <= Math.max(step, 0.02)) {
+          m.dir = dist > 1e-5 ? delta.normalize() : new THREE.Vector3(0, 0, -1);
+          if (m.arrive) {
+            m.settle = 0; // begin the overshoot-settle
+          } else {
+            this.root.position.copy(m.target); // chained leg: keep speed, go
+            this.endMotion(true);
+          }
+        } else {
+          delta.normalize();
+          m.dir = delta;
+          this.root.position.addScaledVector(delta, step);
+          this.root.position.y += Math.sin(this.clock * 5) * 0.012; // travel bob
+        }
+      }
+    }
+
+    // facing (eased yaw)
+    this.facing += (this.targetFacing - this.facing) * Math.min(1, dt * 6);
+    this.root.rotation.y = this.facing;
+
+    // blink scheduling (eye clip, if the rig has one)
+    if (this.clock > this.blinkAt) {
+      void this.play("blink");
+      this.blinkAt = this.clock + 1.8 + Math.random() * 3.5;
+    }
+
+    // ambient bounce; none under reduced motion
+    const bobTarget = this.reducedMotion ? 0 : 0.05 * (this.modelHeight / DOT_HEIGHT);
+    this.bobAmp += (bobTarget - this.bobAmp) * Math.min(1, dt * 1.5);
+    this.model.position.y = Math.sin(this.clock * 2.1) * this.bobAmp;
+
+    this.emotes.update(dt, this.facing);
+    this.gazePass(dt);
+  }
+
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.endMotion(false);
+    const done = this.oneShotDone;
+    this.oneShotDone = null;
+    done?.();
+    this.clearCovers();
+    this.stage.remove(this);
+    this.mixer.stopAllAction();
+    this.mixer.uncacheRoot(this.model);
+    this.emotes.dispose();
+    this.root.parent?.remove(this.root);
+    this.root.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (mesh.isMesh) mesh.geometry.dispose();
+    });
+    for (const mat of this.materials) mat.dispose();
+  }
+}

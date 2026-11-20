@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage test page</title>
+    <style>
+      body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: #eef2f5; color: #1d2433; }
+      main { padding: 24px 32px; }
+      #under {
+        position: fixed; left: 560px; top: 360px; width: 160px; height: 60px;
+        font-size: 16px; background: #2f6fd5; color: #fff; border: 0; border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Stage test page</h1>
+      <p>Ordinary page content underneath the stage. The canvas above it never takes pointer events.</p>
+      <p>Clicks on the button: <span id="clicks" data-testid="clicks">0</span></p>
+    </main>
+    <button id="under" data-testid="under" type="button">Under the stage</button>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
