@@ -1,0 +1,185 @@
+[
+  {
+    "id": "a2p3",
+    "index": 0,
+    "sourceActivity": 2,
+    "sourcePage": 3,
+    "title": "Not all wildfires behave the same way",
+    "params": {
+      "preset": "plainsTwoZone",
+      "helitackAvailable": "false",
+      "fireLineAvailable": "false",
+      "severeDroughtAvailable": "false",
+      "showBurnIndex": "false",
+      "forestWithSuppressionAvailable": "false",
+      "showZoneLines": ""
+    },
+    "ruleSet": "23"
+  },
+  {
+    "id": "a2p4",
+    "index": 1,
+    "sourceActivity": 2,
+    "sourcePage": 4,
+    "title": "Red Flag Warning",
+    "params": {
+      "preset": "plainsTwoZone",
+      "helitackAvailable": "false",
+      "fireLineAvailable": "false",
+      "showBurnIndex": "false",
+      "severeDroughtAvailable": "false",
+      "forestWithSuppressionAvailable": "false",
+      "showZoneLines": ""
+    },
+    "ruleSet": "24"
+  },
+  {
+    "id": "a2p5",
+    "index": 2,
+    "sourceActivity": 2,
+    "sourcePage": 5,
+    "title": "The lay of the land",
+    "params": {
+      "preset": "mountainTwoZoneFixedTerrain",
+      "helitackAvailable": "false",
+      "fireLineAvailable": "false",
+      "showBurnIndex": "false",
+      "severeDroughtAvailable": "false",
+      "forestWithSuppressionAvailable": "false",
+      "showZoneLines": ""
+    },
+    "ruleSet": "25"
+  },
+  {
+    "id": "a3p2",
+    "index": 3,
+    "sourceActivity": 3,
+    "sourcePage": 2,
+    "title": "Natural Vegetation",
+    "params": {
+      "preset": "threeGreenZonePlains",
+      "helitackAvailable": "false",
+      "fireLineAvailable": "false",
+      "showBurnIndex": "false",
+      "severeDroughtAvailable": "false",
+      "showZoneLines": ""
+    },
+    "ruleSet": "32"
+  },
+  {
+    "id": "a3p3",
+    "index": 4,
+    "sourceActivity": 3,
+    "sourcePage": 3,
+    "title": "Back to Suppression",
+    "params": {
+      "preset": "mountainTwoZone",
+      "helitackAvailable": "false",
+      "fireLineAvailable": "false",
+      "showBurnIndex": "false",
+      "severeDroughtAvailable": "false",
+      "showZoneLines": ""
+    },
+    "ruleSet": "33"
+  },
+  {
+    "id": "a3p4",
+    "index": 5,
+    "sourceActivity": 3,
+    "sourcePage": 4,
+    "title": "Fire Intensity",
+    "params": {
+      "preset": "shrubThreeZone",
+      "helitackAvailable": "false",
+      "fireLineAvailable": "false",
+      "showBurnIndex": "true",
+      "severeDroughtAvailable": "false",
+      "showZoneLines": ""
+    },
+    "ruleSet": "34"
+  },
+  {
+    "id": "a3p5",
+    "index": 6,
+    "sourceActivity": 3,
+    "sourcePage": 5,
+    "title": "Standing through fire",
+    "params": {
+      "preset": "mountainTwoZone",
+      "helitackAvailable": "false",
+      "fireLineAvailable": "false",
+      "showBurnIndex": "true",
+      "severeDroughtAvailable": "false",
+      "showZoneLines": ""
+    },
+    "ruleSet": "35"
+  },
+  {
+    "id": "a4p1",
+    "index": 7,
+    "sourceActivity": 4,
+    "sourcePage": 1,
+    "title": "Estimating risk",
+    "params": {
+      "preset": "defaultTwoZoneFixedTerrain",
+      "windSpeed": "2",
+      "windDirection": "270.5",
+      "sparks": "[[74500,34420],[74500,34420]]",
+      "helitackAvailable": "false",
+      "fireLineAvailable": "false",
+      "severeDroughtAvailable": "false",
+      "showBurnIndex": "false",
+      "showZoneLines": ""
+    },
+    "ruleSet": "41"
+  },
+  {
+    "id": "a4p4",
+    "index": 8,
+    "sourceActivity": 4,
+    "sourcePage": 4,
+    "title": "Fighting fires",
+    "params": {
+      "preset": "townsThreeZone",
+      "windSpeed": "4",
+      "windDirection": "100",
+      "sparks": "[[50000,40000],[50000,40000],[50000,40000]]",
+      "severeDroughtAvailable": "false",
+      "showBurnIndex": "false",
+      "showZoneLines": ""
+    },
+    "ruleSet": "44"
+  },
+  {
+    "id": "a4p6",
+    "index": 9,
+    "sourceActivity": 4,
+    "sourcePage": 6,
+    "title": "The Concord Wildfire",
+    "params": {
+      "preset": "dryTownsThreeZone",
+      "sparks": "[[35000,31000],[35000,31000],[35000,31000]]",
+      "windSpeed": "6",
+      "windDirection": "265",
+      "severeDroughtAvailable": "false",
+      "showZoneLines": ""
+    },
+    "ruleSet": "46"
+  },
+  {
+    "id": "a5p5",
+    "index": 10,
+    "sourceActivity": 5,
+    "sourcePage": 5,
+    "title": "Future wildfire risk",
+    "params": {
+      "preset": "fiveTownsThreeZone",
+      "severeDroughtAvailable": "",
+      "windSpeed": "2",
+      "windDirection": "165",
+      "showBurnIndex": "true",
+      "showZoneLines": ""
+    },
+    "ruleSet": "54"
+  }
+]
