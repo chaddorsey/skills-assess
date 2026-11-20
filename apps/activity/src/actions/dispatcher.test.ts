@@ -645,16 +645,18 @@ describe("the default realisers, through the gate", () => {
     expect(w.dispatcher.dispatch(script({ type: "cover", anchor: "terrain-button" })).outcome()).toMatchObject({ ok: true });
   });
 
-  it("highlight, clearHighlight, view and restoreView refuse until Unit 10 realises them", () => {
+  // Unit 10 realised these four (realisers/{highlight,view,restore-view}.ts);
+  // without their ports wired each refuses with a reason naming the port.
+  it("highlight, clearHighlight, view and restoreView refuse, naming the port, when Unit 10's ports are not wired", () => {
     const w = world();
-    for (const action of [
-      { type: "highlight", region: { name: "burned" }, style: "tint" },
-      { type: "clearHighlight" },
-      { type: "view", region: { name: "burned" } },
-      { type: "restoreView" },
-    ]) {
+    for (const [action, port] of [
+      [{ type: "highlight", region: { name: "burned" }, style: "tint" }, "simHighlight port not wired"],
+      [{ type: "clearHighlight" }, "simHighlight port not wired"],
+      [{ type: "view", region: { name: "burned" } }, "simCamera port not wired"],
+      [{ type: "restoreView" }, "simCamera port not wired"],
+    ] as const) {
       expect(w.dispatcher.dispatch(script(action)).outcome()).toMatchObject({
-        ok: false, code: "refused", reason: `${action.type} is not yet realised (Unit 10)`,
+        ok: false, code: "refused", reason: expect.stringContaining(port),
       });
     }
   });

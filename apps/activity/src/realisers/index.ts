@@ -5,6 +5,9 @@
 // by Unit 10 are imported HERE, never from anywhere else.
 
 import type { ActionOf, Point, Target } from "@hazbot/contracts";
+import { createHighlighter } from "./highlight";
+import { restoreViewRealiser } from "./restore-view";
+import { createViewDirector } from "./view";
 import type { PortResult, RealiserContext, RealiserResult, RealiserTable } from "./types";
 
 const refuse = (reason: string): RealiserResult => ({ ok: false, reason });
@@ -51,16 +54,13 @@ const words = (action: ActionOf<"say" | "setPrompt">, context: RealiserContext):
   return { ok: true };
 };
 
-// ---- UNIT 10 REPLACES THESE FOUR ---------------------------------------------
-// `highlight`, `clearHighlight`, `view` and `restoreView` are realised by Unit
-// 10 in sibling files (highlight.ts, view.ts, restore-view.ts). Until then
-// each refuses, and the refusal is what the evidence record shows.
-const notYetRealised = (type: string) => (): RealiserResult => refuse(`${type} is not yet realised (Unit 10)`);
-
-export function createRealisers(_context: RealiserContext): RealiserTable {
-  // `_context` is accepted so Unit 10's realisers can be built from the ports
-  // (a blink timer, a captured camera pose); the simple ones below take the
+export function createRealisers(context: RealiserContext): RealiserTable {
+  // Unit 10's realisers hold state (a blink timer, a captured camera pose), so
+  // they are built once from the ports; the simple ones below take the
   // context per call instead and hold no state.
+  const highlighter = createHighlighter(context);
+  context.exposeHighlight?.(highlighter.hook);
+  const director = createViewDirector(context);
   return {
     moveTo: toward("moveTo"),
     lookAt: toward("lookAt"),
@@ -77,11 +77,11 @@ export function createRealisers(_context: RealiserContext): RealiserTable {
       return { ok: true };
     },
 
-    // UNIT 10: replace.
-    view: notYetRealised("view"),
-    restoreView: notYetRealised("restoreView"),
-    highlight: notYetRealised("highlight"),
-    clearHighlight: notYetRealised("clearHighlight"),
+    // Unit 10 (highlight.ts, view.ts, restore-view.ts).
+    view: (action) => director.view(action),
+    restoreView: restoreViewRealiser(director),
+    highlight: (action) => highlighter.highlight(action),
+    clearHighlight: () => highlighter.clearHighlight(),
 
     cover: (action, context) => (context.gate ? context.gate.cover(action.anchor) : refuse(NO_GATE)),
     uncover: (action, context) => (context.gate ? context.gate.uncover(action.anchor) : refuse(NO_GATE)),

@@ -14,10 +14,17 @@ import type {
   ActionOf,
   ActionType,
   AnchorId,
+  CameraPose,
+  CellBounds,
   Emote,
+  HighlightRequest,
+  HighlightStyle,
   HoldAction,
   Point,
+  Region,
+  RegionRef,
   Source,
+  StreamEvent,
   Target,
 } from "@hazbot/contracts";
 
@@ -64,16 +71,107 @@ export interface GatePort {
     | { readonly ok: false; readonly reason: string };
 }
 
+// ---- Unit 10 ports ------------------------------------------------------------
+// All plain data in and out (K2); wired in features/actions.ts from the bridge
+// and our own surface.
+
+// The simulation's own per-cell colour override (patch 0002, K12), through the
+// bridge. `set` replaces any previous highlight; both are false when the hook
+// is not there (simulation not loaded).
+export interface SimHighlightPort {
+  set(request: HighlightRequest): boolean;
+  clear(): boolean;
+}
+
+// The simulation's camera, through the bridge. Poses are plain numbers.
+export interface SimCameraPort {
+  // The pose now, or null when the camera cannot be read.
+  readPose(): CameraPose | null;
+  // A pose framing the cells in `bounds`; writes nothing.
+  framePose(bounds: CellBounds): CameraPose | null;
+  // Returns the pose reached (upstream clamps), or null when not written.
+  writePose(pose: CameraPose): CameraPose | null;
+}
+
+// A pointer on the simulation (the student acting on it).
+export interface SimPointerPort {
+  isDown(): boolean;
+  onDown(listener: () => void): () => void;
+}
+
+// The simulation's event stream, and reloads of its frame.
+export interface SimEventsPort {
+  subscribe(listener: (event: StreamEvent) => void): () => void;
+  onReload(listener: () => void): () => void;
+}
+
+// The "back to my view" button on OUR surface, outside the terrain (R29).
+// `show` replaces any button already shown; pressing it calls `onPress`.
+export interface RestoreButtonPort {
+  show(onPress: () => void): void;
+  hide(): void;
+  shown(): boolean;
+}
+
+// Timers for blink; the dispatcher's `Timers` fits.
+export interface RealiserTimers {
+  set(fn: () => void, ms: number): unknown;
+  clear(handle: unknown): void;
+}
+
+// What a highlight is doing now, as plain data (for tests and the debug handle).
+export interface HighlightStatus {
+  readonly active: boolean;
+  readonly requested: HighlightStyle | null;
+  // `blink` under reduced motion is realised as `tint`.
+  readonly realisedAs: HighlightStyle | null;
+  readonly region: RegionRef | null;
+  readonly cells: number;
+  // Blink only: the phase showing now, the cycle (1..BLINK_CYCLES), and
+  // whether the phase was forced by the test hook (timer stopped).
+  readonly phase: "on" | "off" | null;
+  readonly cycle: number;
+  readonly forced: boolean;
+  // Why the last highlight ended, e.g. "clearHighlight", "replaced",
+  // "pointer-down", "event:SimulationRestarted", "frame-reload", "blink-done".
+  readonly lastEnded: string | null;
+}
+
+// The test hook for highlight (plan Unit 10: "a test hook that forces the
+// phase"). Forcing stops the blink timer and shows that phase until the
+// highlight is cleared or replaced. False when no blink is active.
+export interface HighlightHook {
+  forceBlinkPhase(phase: "on" | "off"): boolean;
+  status(): HighlightStatus;
+}
+
 // What the orchestrator wires. Every port is optional: a realiser whose port
 // is absent refuses with a reason naming it, so a partly-wired surface still
 // runs and the record says exactly what could not be shown.
-// Unit 10 adds its own ports here (bridge highlight, camera) as it needs them.
 export interface RealiserPorts {
   readonly character?: CharacterPort;
   readonly surface?: SurfacePort;
   // Where a target is right now, in viewport pixels; null when it does not
   // currently exist (no burned region yet, an anchor not on screen).
   readonly resolveTarget?: (target: Target) => Point | null;
+
+  // Unit 10.
+  // A named region now (cells, boundary, bounds), or null when it does not exist.
+  readonly findRegion?: (ref: RegionRef) => Region | null;
+  readonly simHighlight?: SimHighlightPort;
+  readonly simCamera?: SimCameraPort;
+  readonly simPointer?: SimPointerPort;
+  readonly simEvents?: SimEventsPort;
+  readonly restoreButton?: RestoreButtonPort;
+  // Writes a text equivalent of a nonverbal action to a polite live region
+  // (plan "Interaction defaults": assistive text).
+  readonly announce?: (text: string) => void;
+  // True under `prefers-reduced-motion: reduce`. Absent means false.
+  readonly reducedMotion?: () => boolean;
+  // Blink's timer; absent means setTimeout.
+  readonly timers?: RealiserTimers;
+  // Receives the highlight test hook once, when the realisers are created.
+  readonly exposeHighlight?: (hook: HighlightHook) => void;
 }
 
 export interface RealiserContext extends RealiserPorts {
