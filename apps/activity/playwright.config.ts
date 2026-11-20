@@ -14,7 +14,9 @@ export default defineConfig({
   webServer: {
     command: "npx vite --port 5173 --strictPort",
     url: "http://localhost:5173/",
-    reuseExistingServer: false,
+    // Default: start a fresh server. HAZBOT_REUSE_SERVER=1 uses one already on 5173
+    // (for example the owner's own `npm run dev`).
+    reuseExistingServer: process.env.HAZBOT_REUSE_SERVER === "1",
     timeout: 60_000,
   },
 });
