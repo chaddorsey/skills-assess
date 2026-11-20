@@ -189,7 +189,71 @@ export function mountActions(
     }
   };
 
-  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget };
+  // ---- Unit 10: highlight inside the simulation, and the view -----------------
+  // Assistive text: a polite live region, visually hidden (plan "Interaction
+  // defaults"). Empty at start.
+  const liveRegion = document.createElement("div");
+  liveRegion.className = "visually-hidden";
+  liveRegion.dataset.testid = "assistive-text";
+  liveRegion.setAttribute("role", "status");
+  liveRegion.setAttribute("aria-live", "polite");
+  document.body.appendChild(liveRegion);
+
+  // "Back to my view": a real button on OUR surface, in the gutter below
+  // Hazbot's home (left of the prompt band), never on the terrain (R29).
+  let restoreButton: HTMLButtonElement | null = null;
+  const unit10: RealiserPorts = {
+    findRegion: (ref) => bridge.region(ref),
+    simHighlight: {
+      set: (request) => bridge.highlight.setHighlight(request),
+      clear: () => bridge.highlight.clearHighlight(),
+    },
+    simCamera: {
+      readPose() {
+        const c = bridge.camera.readCamera();
+        return c ? { position: c.position, target: c.target, up: c.up } : null;
+      },
+      framePose: (bounds) => bridge.camera.framePose(bounds),
+      writePose: (pose) => bridge.camera.writePose(pose),
+    },
+    simPointer: { isDown: () => bridge.pointer.isDown(), onDown: (listener) => bridge.pointer.onDown(listener) },
+    simEvents: {
+      subscribe: (listener) => host.subscribe(listener),
+      onReload(listener) {
+        const onLoad = (): void => listener();
+        ctx.frame.addEventListener("load", onLoad);
+        return () => ctx.frame.removeEventListener("load", onLoad);
+      },
+    },
+    restoreButton: {
+      show(onPress) {
+        restoreButton?.remove();
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "restore-view";
+        button.dataset.testid = "restore-view";
+        button.textContent = "Back to my view";
+        button.addEventListener("click", () => onPress());
+        surface.root.appendChild(button);
+        restoreButton = button;
+      },
+      hide() {
+        restoreButton?.remove();
+        restoreButton = null;
+      },
+      shown: () => restoreButton !== null,
+    },
+    announce(text) {
+      liveRegion.textContent = text;
+    },
+    reducedMotion: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    exposeHighlight(hook) {
+      // For tests: force a blink phase; read what the highlight is doing.
+      ctx.debug.highlight = hook;
+    },
+  };
+
+  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10 };
   const dispatcher = createDispatcher({ record, stream: host, context: ports });
 
   // For tests: issue a request and read the record, as plain data.

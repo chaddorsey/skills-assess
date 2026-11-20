@@ -29,6 +29,7 @@ import { anchorRect } from "./anchors";
 import { createBlocking } from "./blocking";
 import { framePose, readLimits, snapshotCamera, writePose, type CameraLimits } from "./camera";
 import { clearHighlight, getHighlight, setHighlight, type HighlightState } from "./highlight";
+import { createPointerWatch } from "./pointer";
 import { projectCell, projectCells } from "./projection";
 import { createReachIn, type NotReadyReason, type SimStatus } from "./reach-in";
 import { deriveRegions, findRegion } from "./regions";
@@ -82,16 +83,28 @@ export interface Bridge {
   // the release function. Counted per anchor.
   block(testId: string): () => void;
   blocked(): { testId: string; count: number }[];
+
+  // UNIT 10 ADDITION: the pointer on the simulation (pointer.ts). Listening
+  // starts at the first call and follows reloads.
+  readonly pointer: {
+    // True while a pointer is down in the simulation's document.
+    isDown(): boolean;
+    // Calls back on every pointer-down in the simulation's document; returns
+    // the function that removes the listener.
+    onDown(listener: () => void): () => void;
+  };
   // True while blocking has an observer or load listener installed.
   watching(): boolean;
 
-  // Releases every block and removes the bridge's own load listener.
+  // Releases every block, stops the pointer watch, and removes the bridge's
+  // own load listener.
   dispose(): void;
 }
 
 export function createBridge(iframe: HTMLIFrameElement): Bridge {
   const reach = createReachIn(iframe);
   const blocking = createBlocking(reach);
+  const pointer = createPointerWatch(reach);
 
   // The regions cache holds plain data only (never anything from the frame).
   let cache: { key: string; regions: readonly Region[] } | null = null;
@@ -142,9 +155,14 @@ export function createBridge(iframe: HTMLIFrameElement): Bridge {
     },
     block: (testId) => blocking.block(testId),
     blocked: () => blocking.blocked(),
+    pointer: {
+      isDown: () => pointer.isDown(),
+      onDown: (listener) => pointer.onDown(listener),
+    },
     watching: () => blocking.watching(),
     dispose() {
       blocking.releaseAll();
+      pointer.stop();
       stopLoadListener();
       cache = null;
     },

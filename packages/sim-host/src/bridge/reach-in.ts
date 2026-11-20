@@ -110,6 +110,12 @@ export interface ReachIn {
   observe(callback: () => void): Reach<() => void>;
   // Calls back each time the frame finishes loading a document.
   onLoad(callback: () => void): () => void;
+  // UNIT 10 ADDITION (minimal): calls back on `pointerdown` ("down") and on
+  // `pointerup` / `pointercancel` ("up") anywhere in the simulation's CURRENT
+  // document, in the capture phase, so it is heard before the simulation's own
+  // handlers. Only listens; never prevents or stops anything. Returns the
+  // function that stops listening. A reload makes a new document: listen again.
+  onPointer(callback: (phase: "down" | "up") => void): Reach<() => void>;
 }
 
 const selector = (testId: string): string => `[data-testid="${testId.replace(/["\\]/g, "\\$&")}"]`;
@@ -322,6 +328,26 @@ export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
       const listener = (): void => callback();
       iframe.addEventListener("load", listener);
       return () => iframe.removeEventListener("load", listener);
+    },
+
+    // UNIT 10 ADDITION. The document is resolved now, held only by the
+    // listener closures for as long as they are installed, and released by the
+    // returned stop function (which `pointer.ts` calls on every reload).
+    onPointer(callback) {
+      const d = doc();
+      if (!d.ok) return d;
+      const target = d.value;
+      const down = (): void => callback("down");
+      const up = (): void => callback("up");
+      const options = { capture: true, passive: true } as const;
+      target.addEventListener("pointerdown", down, options);
+      target.addEventListener("pointerup", up, options);
+      target.addEventListener("pointercancel", up, options);
+      return ok(() => {
+        target.removeEventListener("pointerdown", down, options);
+        target.removeEventListener("pointerup", up, options);
+        target.removeEventListener("pointercancel", up, options);
+      });
     },
   };
 }
