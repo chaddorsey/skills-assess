@@ -1,0 +1,508 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hazbot-engine-snapshot.schema.json",
+  "title": "Hazbot engine snapshot",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "takenAt",
+    "page",
+    "facts",
+    "state",
+    "budget",
+    "openEpisode",
+    "openQuestion",
+    "recentDecisions",
+    "menu",
+    "truncatedPaths"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "takenAt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "page": {
+      "type": "object",
+      "required": [
+        "rung",
+        "inquiry",
+        "supported"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rung": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "inquiry": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "causal",
+                "forecasting",
+                "mitigation"
+              ]
+            }
+          ]
+        },
+        "supported": {
+          "type": "boolean"
+        }
+      }
+    },
+    "facts": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "rung",
+            "targetVariable",
+            "runs",
+            "abandoned",
+            "inProgress",
+            "codes",
+            "coverage",
+            "view",
+            "supports",
+            "elicitations",
+            "thinking"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "rung": {
+              "$ref": "#/$defs/json"
+            },
+            "targetVariable": {
+              "$ref": "#/$defs/json"
+            },
+            "runs": {
+              "$ref": "#/$defs/json"
+            },
+            "abandoned": {
+              "$ref": "#/$defs/json"
+            },
+            "inProgress": {
+              "$ref": "#/$defs/json"
+            },
+            "codes": {
+              "$ref": "#/$defs/json"
+            },
+            "coverage": {
+              "$ref": "#/$defs/json"
+            },
+            "view": {
+              "$ref": "#/$defs/json"
+            },
+            "supports": {
+              "$ref": "#/$defs/json"
+            },
+            "elicitations": {
+              "$ref": "#/$defs/json"
+            },
+            "thinking": {
+              "$ref": "#/$defs/json"
+            }
+          }
+        }
+      ]
+    },
+    "state": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "rung",
+            "inquiry",
+            "targetVariable",
+            "process",
+            "reasoning",
+            "claim",
+            "noticing",
+            "help",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "rung": {
+              "$ref": "#/$defs/json"
+            },
+            "inquiry": {
+              "$ref": "#/$defs/json"
+            },
+            "targetVariable": {
+              "$ref": "#/$defs/json"
+            },
+            "process": {
+              "$ref": "#/$defs/json"
+            },
+            "reasoning": {
+              "$ref": "#/$defs/json"
+            },
+            "claim": {
+              "$ref": "#/$defs/json"
+            },
+            "noticing": {
+              "$ref": "#/$defs/json"
+            },
+            "help": {
+              "$ref": "#/$defs/json"
+            },
+            "evidence": {
+              "$ref": "#/$defs/json"
+            }
+          }
+        }
+      ]
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "interventionsRemaining",
+        "interventionsStarted",
+        "maxInterventions",
+        "minQuietIntervalMs",
+        "lastEpisodeEndedAt",
+        "runInProgress"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "interventionsRemaining": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interventionsStarted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxInterventions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minQuietIntervalMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastEpisodeEndedAt": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "runInProgress": {
+          "type": "boolean"
+        }
+      }
+    },
+    "openEpisode": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "intent",
+            "target",
+            "source",
+            "startRung",
+            "ceiling",
+            "rung",
+            "phase"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "intent": {
+              "enum": [
+                "elicit",
+                "predict",
+                "notice",
+                "orient",
+                "compare",
+                "nameGap",
+                "reason",
+                "returnToSim",
+                "seekEvidence",
+                "rival",
+                "backFromOutcome",
+                "limits",
+                "affirm",
+                "encourage",
+                "holdBack"
+              ]
+            },
+            "target": {
+              "enum": [
+                "graph-tab",
+                "graph-line",
+                "thinking-box",
+                "setup-button",
+                "burned-region",
+                "instructions"
+              ]
+            },
+            "source": {
+              "enum": [
+                "script",
+                "rules",
+                "model"
+              ]
+            },
+            "startRung": {
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "ceiling": {
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "rung": {
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                null
+              ]
+            },
+            "phase": {
+              "enum": [
+                "realising",
+                "waiting",
+                "ended"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "openQuestion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 280
+    },
+    "recentDecisions": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "seq",
+          "kind",
+          "intent",
+          "target",
+          "ladderRung",
+          "source",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "kind": {
+            "enum": [
+              "support",
+              "refused",
+              "question"
+            ]
+          },
+          "intent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 280
+          },
+          "target": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 280
+          },
+          "ladderRung": {
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              null
+            ]
+          },
+          "source": {
+            "enum": [
+              "script",
+              "rules",
+              "model",
+              null
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 280
+          }
+        }
+      }
+    },
+    "menu": {
+      "type": "object",
+      "required": [
+        "intents",
+        "targets",
+        "rungs",
+        "series"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "intents": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "elicit",
+              "predict",
+              "notice",
+              "orient",
+              "compare",
+              "nameGap",
+              "reason",
+              "returnToSim",
+              "seekEvidence",
+              "rival",
+              "backFromOutcome",
+              "limits",
+              "affirm",
+              "encourage",
+              "holdBack"
+            ]
+          }
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "graph-tab",
+              "graph-line",
+              "thinking-box",
+              "setup-button",
+              "burned-region",
+              "instructions"
+            ]
+          }
+        },
+        "rungs": {
+          "type": "array",
+          "items": {
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "zone1",
+              "zone2",
+              "zone3"
+            ]
+          }
+        }
+      }
+    },
+    "truncatedPaths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 280
+      }
+    }
+  },
+  "$defs": {
+    "json": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 280
+        },
+        {
+          "type": [
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/json"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/json"
+          }
+        }
+      ]
+    }
+  }
+}

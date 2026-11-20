@@ -1,0 +1,5 @@
+[
+  { "when": "run-ended", "index": 1, "proposal": { "actions": [{ "type": "pulse", "anchor": "start-button" }, { "type": "operate", "anchor": "start-button" }] } },
+  { "when": "run-ended", "index": 2, "proposal": { "intent": { "name": "frobnicate", "target": "graph-tab", "rung": 1 } } },
+  { "when": "run-ended", "index": 3, "proposal": { "intent": { "name": "affirm", "target": "thinking-box", "rung": 7 }, "words": "That is correct." } }
+]

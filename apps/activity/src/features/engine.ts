@@ -18,8 +18,11 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
-import type { Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
+import { createExternal } from "../engine/external/propose";
+import { RECORDED_PROPOSALS } from "../engine/external/library";
+import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { SOMETHING_ELSE, CARD_WORDS, type QuestionOption } from "../engine/policy/words";
 import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
@@ -126,6 +129,7 @@ function createCard(region: HTMLElement, onAnswer: (questionId: string, choice: 
 const plain = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
 
 export function mountEngine(ctx: FeatureContext, actions: Actions): Engine {
+  const model = modelParam(window.location.search);
   let engine: Engine | null = null;
   const card = createCard(ctx.surface.thinking, (questionId, choice, text) => {
     engine?.answer(questionId, { choice, text });
@@ -141,8 +145,39 @@ export function mountEngine(ctx: FeatureContext, actions: Actions): Engine {
     },
     ui: card,
     places: { thinkingBox: THINKING_BOX },
+    // Unit E8: with `model=` in the URL only proposals act; the policy is off.
+    policy: model.kind === "none",
   });
   const e = engine;
+  const external = createExternal({
+    record: actions.record,
+    engine: e,
+    dispatch: (request) => actions.dispatcher.dispatch(request),
+    now: Date.now,
+  });
+  // `model=recorded:<name>`: the bundled file's proposals, replayed on their triggers. No network.
+  let proposer: RecordedProposer | null = null;
+  let proposerNote = model.kind === "none" ? "no external proposer (the built-in policy acts)" : "";
+  if (model.kind === "recorded") {
+    const file = parseRecordedFile(RECORDED_PROPOSALS[model.name]);
+    if (!(model.name in RECORDED_PROPOSALS)) proposerNote = `no recorded proposals named ${model.name} (known: ${Object.keys(RECORDED_PROPOSALS).join(", ")})`;
+    else if (!file.ok) proposerNote = `recorded proposals ${model.name} are not valid: ${file.error}`;
+    else {
+      proposerNote = `replaying recorded proposals ${model.name}`;
+      proposer = createRecordedProposer({
+        record: actions.record,
+        external,
+        items: file.items,
+        schedule: (fn, ms) => {
+          const t = window.setTimeout(fn, ms);
+          return () => window.clearTimeout(t);
+        },
+        debounceMs: ENGINE_TIMING.debounceMs,
+      });
+    }
+  } else if (model.kind === "invalid") {
+    proposerNote = `model=${model.value} is not understood (use model=recorded:<name>); nothing acts`;
+  }
   // From here on the record asks the ladder what help each entry had.
   actions.bindAssist((subject) => e.assist(subject));
 
@@ -155,6 +190,10 @@ export function mountEngine(ctx: FeatureContext, actions: Actions): Engine {
     decisions: () => plain(e.decisions()),
     fired: () => plain(e.fired()),
     card: () => plain(card.shown()),
+    // Unit E8: what an outside model reads, how it answers, and the recorded stand-in.
+    snapshot: () => external.snapshot(),
+    propose: async (input: unknown) => plain(await external.propose(input)),
+    proposer: () => plain({ policy: model.kind === "none" ? "on" : "off", note: proposerNote, ...(proposer?.status() ?? {}) }),
   };
   return engine;
 }

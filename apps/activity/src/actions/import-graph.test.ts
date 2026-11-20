@@ -606,3 +606,90 @@ describe("engine/index.ts imports nothing from realisers/, features/, actions/, 
     }
   });
 });
+
+// ---- engine/external/ (plan Unit E8, KE10): the external source reads the
+// snapshot and answers with a proposal. Everything it does toward the student
+// goes through the dispatcher it is handed, so: nothing from realisers/,
+// features/ (the DOM is mounted only by features/engine.ts, which imports
+// this), the bridge or the other packages; of actions/ only the pure
+// validate.ts and permissions.ts (never the dispatcher); no DOM, no clock, no
+// timer; and no way to reach a network (fetch, XMLHttpRequest, WebSocket,
+// EventSource, sendBeacon, a dynamic import). Test support (*.testkit.ts) is
+// not walked; it is imported only by tests.
+
+const EXTERNAL_DIR = "engine/external/";
+const isTestkit = (p: string) => /\.testkit\.tsx?$/.test(p);
+const NETWORK = /\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts)\b|\bimport\s*\(/;
+const PURE_ACTIONS = /(^|\/)actions\/(validate|permissions)$/;
+
+function externalOffences(files: readonly SourceFile[]): string[] {
+  const live = files.filter((f) => !isTestkit(f.path));
+  const { reached, imports } = closureOf((p) => p.startsWith(EXTERNAL_DIR), live);
+  const offences = imports
+    .filter((i) => FORBIDDEN_FOR_FACTS.some((re) => re.test(i.resolved)) || (/(^|\/)actions(\/|$)/.test(i.resolved) && !PURE_ACTIONS.test(i.resolved)))
+    .map((i) => `${i.file} imports ${i.specifier}`);
+  for (const p of reached) {
+    const source = live.find((f) => f.path === p)?.source ?? "";
+    const code = source.replace(/\/\*[^]*?\*\//g, "").replace(/(^|[^:"'])\/\/.*$/gm, "$1");
+    const m = DOM_OR_CLOCK.exec(code) ?? TIMERS.exec(code) ?? NETWORK.exec(code);
+    if (m) offences.push(`${p} uses ${m[0]}`);
+  }
+  return offences;
+}
+
+describe("engine/external imports no realiser, feature, bridge or dispatcher, and touches no DOM, clock, timer or network", () => {
+  const files = walk(SRC);
+
+  it("walked the external modules, and the pure validators it reuses", () => {
+    const { reached } = closureOf((p) => p.startsWith(EXTERNAL_DIR) && !isTestkit(p), files.filter((f) => !isTestkit(f.path)));
+    for (const p of ["propose", "snapshot", "snapshot-schema", "rules", "recorded", "library", "index"]) {
+      expect(reached).toContain(`engine/external/${p}.ts`);
+    }
+    expect(reached).toContain("actions/validate.ts");
+    expect(reached).toContain("actions/permissions.ts");
+    expect(reached).not.toContain("actions/dispatcher.ts");
+  });
+
+  it("no offence in the real tree", () => {
+    expect(externalOffences(files)).toEqual([]);
+  });
+
+  it("only features/engine.ts mounts the external interface", () => {
+    const importers = files
+      .filter((f) => !isTest(f.path) && !isTestkit(f.path) && !f.path.startsWith("engine/"))
+      .filter((f) => specifiersOf(f.source).some((s) => /(^|\/)engine\/external\//.test(posix(path.posix.normalize(path.posix.join(path.posix.dirname(f.path), s))))))
+      .map((f) => f.path);
+    expect(importers).toEqual(["features/engine.ts"]);
+  });
+
+  describe("the check bites", () => {
+    const base: SourceFile[] = [
+      { path: "engine/external/propose.ts", source: 'import { validateAction } from "../../actions/validate";\nimport { x } from "./rules";\n' },
+      { path: "engine/external/rules.ts", source: "export const x = 1; // fetch and window are mentioned in a comment\n" },
+      { path: "actions/validate.ts", source: "export const validateAction = 1;\n" },
+    ];
+    it("a clean synthetic tree has no offence", () => {
+      expect(externalOffences(base)).toEqual([]);
+    });
+    const bad: [string, string, string][] = [
+      ["a realiser", "engine/external/propose.ts", 'import { createRealisers } from "../../realisers/index";'],
+      ["a feature", "engine/external/propose.ts", 'import { mountEngine } from "../../features/engine";'],
+      ["the dispatcher", "engine/external/propose.ts", 'import { createDispatcher } from "../../actions/dispatcher";'],
+      ["the sim-host package", "engine/external/propose.ts", 'import type { Bridge } from "@hazbot/sim-host";'],
+      ["the DOM", "engine/external/rules.ts", "const w = window.location;"],
+      ["a clock", "engine/external/rules.ts", "const t = Date.now();"],
+      ["a timer", "engine/external/rules.ts", "setTimeout(() => {}, 10);"],
+      ["fetch", "engine/external/rules.ts", 'const r = fetch("https://example.com");'],
+      ["XMLHttpRequest", "engine/external/rules.ts", "const x = new XMLHttpRequest();"],
+      ["a WebSocket", "engine/external/rules.ts", 'const s = new WebSocket("wss://example.com");'],
+      ["a dynamic import", "engine/external/rules.ts", 'const m = await import("https://example.com/x.js");'],
+      ["the DOM, one hop away", "actions/validate.ts", "export const el = document.body;"],
+    ];
+    for (const [name, p, source] of bad) {
+      it(`catches ${name}`, () => {
+        const tree = base.map((f) => (f.path === p ? { path: p, source: f.source + source + "\n" } : f));
+        expect(externalOffences(tree)).toHaveLength(1);
+      });
+    }
+  });
+});
