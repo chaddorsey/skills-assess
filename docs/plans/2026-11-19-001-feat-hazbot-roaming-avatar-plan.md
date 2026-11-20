@@ -176,7 +176,13 @@ is still a source reading.
 - **K1. Same-origin hosting plus a one-purpose private patch.** The surface
   builds the pinned simulation and serves it from its own origin in an iframe
   without `allowfullscreen` (so Concord's fullscreen button does not render and
-  cannot strip our overlays). Patch `0001` exposes the live camera on `window`
+  cannot strip our overlays). **Corrected 2026-11-20 (Unit 3, measured):** omitting
+  `allowfullscreen` is not enough for a same-origin iframe — the Permissions
+  Policy default for `fullscreen` is `'self'`, `document.fullscreenEnabled`
+  stayed true inside the frame, and the button rendered on the first e2e run.
+  The iframe now also carries `allow="fullscreen 'none'"`; `sim-boots.spec.ts`
+  asserts `fullscreenEnabled === false` and no `[title="Toggle Fullscreen"]`
+  element inside the frame. See `docs/completion/U3.md`. Patch `0001` exposes the live camera on `window`
   unconditionally — a few additive lines, the first entry in the series R2
   describes. Patch `0002` is the highlight hook (K12). No third patch is planned. Rejected: `?cameraSettings=true` (adds a debug panel, enables
   panning, changes framing); reading the react-three-fiber store (module-private
@@ -358,7 +364,7 @@ table denies `operate` for `script`, `rules`, `model`.
 
 ### Wave 1 — parallel
 
-- [ ] **Unit 3: LARA host and the surface** (`packages/sim-host/src/lara/`, `apps/activity/`)
+- [x] **Unit 3: LARA host and the surface** (`packages/sim-host/src/lara/`, `apps/activity/`)
 
 **Requirements:** R3, R5, R6 · **Dependencies:** 2
 **Files:** `packages/sim-host/src/lara/{host.ts,messages.ts}`,
