@@ -1,0 +1,254 @@
+{
+  "rung": "a2p3",
+  "targetVariable": "drought",
+  "runs": [
+    {
+      "run": 1,
+      "startedSeq": 13,
+      "endedSeq": 14,
+      "setup": {
+        "zones": [
+          {
+            "zoneIndex": 0,
+            "terrain": "Plains",
+            "vegetation": "Shrub",
+            "drought": "Mild Drought",
+            "code": "Ps1",
+            "sparks": 1
+          },
+          {
+            "zoneIndex": 1,
+            "terrain": "Plains",
+            "vegetation": "Grass",
+            "drought": "Medium Drought",
+            "code": "Pg2",
+            "sparks": 1
+          }
+        ],
+        "codes": [
+          "Ps1",
+          "Pg2"
+        ],
+        "wind": {
+          "speed": 0,
+          "direction": 0,
+          "mph": 0
+        },
+        "sparks": [
+          {
+            "x": 0.25,
+            "y": 0.5,
+            "zoneIndex": 0,
+            "position": "neither"
+          },
+          {
+            "x": 0.75,
+            "y": 0.5,
+            "zoneIndex": 1,
+            "position": "neither"
+          }
+        ],
+        "oneSparkPerZone": true
+      },
+      "zonesDifferOn": [
+        "vegetation",
+        "drought"
+      ],
+      "fairTest": {
+        "target": "drought",
+        "targetVaried": true,
+        "alsoVaried": [
+          "vegetation"
+        ],
+        "fair": false,
+        "undetermined": null
+      },
+      "atStartingState": false,
+      "differsFromPreviousOn": null,
+      "repeatOfPrevious": false,
+      "identicalInARow": 1,
+      "level2": {
+        "letter": "M",
+        "marker": null,
+        "symbol": "M"
+      },
+      "outcome": {
+        "reason": "ByItself",
+        "durationMinutes": 402.5,
+        "durationHours": 6.7083,
+        "zones": [
+          {
+            "zoneIndex": 0,
+            "burnedAcres": 11202.9385,
+            "burnPercentage": 10.0826,
+            "burnRates": [
+              0.0114,
+              0.0342,
+              0.0455,
+              0.0797,
+              0.1252,
+              0.0683
+            ],
+            "maxBurnRate": 0.1252,
+            "timeOfMaxBurnRate": 5
+          },
+          {
+            "zoneIndex": 1,
+            "burnedAcres": 64312.25,
+            "burnPercentage": 57.8812,
+            "burnRates": [
+              0.1594,
+              0.4553,
+              0.9107,
+              1.2522,
+              1.0245,
+              0.6831,
+              0.3415
+            ],
+            "maxBurnRate": 1.2522,
+            "timeOfMaxBurnRate": 4
+          }
+        ],
+        "towns": 0,
+        "townsBurned": [],
+        "mostBurnedZone": 1,
+        "fastestZone": 1
+      },
+      "graphAfter": {
+        "seen": false,
+        "firstBy": null,
+        "firstSeq": null
+      }
+    }
+  ],
+  "abandoned": [],
+  "inProgress": null,
+  "codes": {
+    "level2": "M",
+    "level3": "E",
+    "streaks": [
+      {
+        "kind": "E",
+        "runs": [
+          1
+        ]
+      }
+    ],
+    "simGroup": 2,
+    "ecGroup": 1
+  },
+  "coverage": {
+    "target": "drought",
+    "targetValuesUsed": [
+      "Mild Drought",
+      "Medium Drought"
+    ],
+    "targetValuesAvailable": [
+      "No Drought",
+      "Mild Drought",
+      "Medium Drought"
+    ],
+    "allTargetValuesUsed": false,
+    "fairTestRuns": [],
+    "confoundedRuns": [
+      1
+    ],
+    "runsAtStartingState": [],
+    "valuesUsed": {
+      "terrain": [
+        "Plains"
+      ],
+      "vegetation": [
+        "Grass",
+        "Shrub"
+      ],
+      "drought": [
+        "Mild Drought",
+        "Medium Drought"
+      ]
+    }
+  },
+  "view": {
+    "graph": {
+      "first": {
+        "seen": false,
+        "firstBy": null,
+        "firstSeq": null
+      },
+      "firstByStudentSeq": null,
+      "shownBy": {
+        "student": 0,
+        "hazbot": 0,
+        "activity": 0
+      },
+      "hidden": 0,
+      "open": false,
+      "openedBy": null,
+      "showAllData": null,
+      "showAllToggles": 0
+    },
+    "vegetationKey": {
+      "first": {
+        "seen": false,
+        "firstBy": null,
+        "firstSeq": null
+      },
+      "firstByStudentSeq": null,
+      "shownBy": {
+        "student": 0,
+        "hazbot": 0,
+        "activity": 0
+      },
+      "hidden": 0,
+      "open": false,
+      "openedBy": null
+    },
+    "setup": {
+      "opened": 1,
+      "saved": 1,
+      "cancelled": 0,
+      "cancelledWithChanges": 0,
+      "open": false
+    },
+    "speed": {
+      "changes": 0,
+      "label": null,
+      "multiplier": null
+    },
+    "camera": null
+  },
+  "supports": [],
+  "elicitations": [],
+  "thinking": {
+    "think": {
+      "seq": 3,
+      "version": 1,
+      "text": "If I increase drought, then spread will increase",
+      "because": "",
+      "frame": {
+        "variable": "drought",
+        "outcome": "spread",
+        "direction": "increase"
+      },
+      "evidence": [],
+      "ideaSource": "student",
+      "assistance": "unaided",
+      "completedRunsSince": 1,
+      "bearing": {
+        "run": 1,
+        "endedAfterSave": true,
+        "bears": true,
+        "within": {
+          "alsoVaried": [
+            "vegetation"
+          ],
+          "observed": "increase",
+          "agrees": true,
+          "undetermined": null
+        },
+        "fromPrevious": null
+      }
+    },
+    "maybe": null
+  }
+}

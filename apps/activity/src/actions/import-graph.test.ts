@@ -184,3 +184,115 @@ describe("the check bites", () => {
     ]);
   });
 });
+
+// ---- engine/facts/ (plan Unit E3, KE5): facts are pure folds over the record.
+// Every module reachable from a non-test file under engine/facts/ by relative
+// imports must import nothing from realisers/ or features/, nothing from the
+// bridge (@hazbot/sim-host, or any path through a `bridge` directory), and
+// must not touch the DOM or a clock.
+
+const FACTS_DIR = "engine/facts/";
+const FORBIDDEN_FOR_FACTS = [
+  /(^|\/)realisers(\/|$)/,
+  /(^|\/)features(\/|$)/,
+  /(^|\/)bridge(\/|$)/,
+  /^@hazbot\/sim-host(\/|$)/,
+  /^@hazbot\/stage(\/|$)/,
+];
+const DOM_OR_CLOCK =
+  /\b(window|document|navigator|localStorage|sessionStorage|HTMLElement|requestAnimationFrame|performance\.now|Date\.now|Math\.random)\b|new Date\(/;
+const isTest = (p: string) => /\.test\.tsx?$/.test(p);
+
+interface ResolvedImport {
+  readonly file: string;
+  readonly specifier: string;
+  // Relative specifiers resolved against src; others as written.
+  readonly resolved: string;
+}
+
+// The imports of every file reachable from engine/facts/ (non-test) through
+// relative imports.
+function factsClosure(files: readonly SourceFile[]): { reached: Set<string>; imports: ResolvedImport[] } {
+  const byPath = new Map(files.map((f) => [f.path, f]));
+  const find = (p: string) => byPath.get(p) ?? byPath.get(`${p}.ts`) ?? byPath.get(`${p}/index.ts`);
+  const queue = files.filter((f) => f.path.startsWith(FACTS_DIR) && !isTest(f.path)).map((f) => f.path);
+  const reached = new Set(queue);
+  const imports: ResolvedImport[] = [];
+  while (queue.length > 0) {
+    const file = queue.shift()!;
+    for (const specifier of specifiersOf(byPath.get(file)!.source)) {
+      const relative = specifier.startsWith(".");
+      const resolved = relative
+        ? posix(path.posix.normalize(path.posix.join(path.posix.dirname(file), specifier)))
+        : specifier;
+      imports.push({ file, specifier, resolved });
+      const target = relative ? find(resolved) : undefined;
+      if (target && !reached.has(target.path)) {
+        reached.add(target.path);
+        queue.push(target.path);
+      }
+    }
+  }
+  return { reached, imports };
+}
+
+function factsOffences(files: readonly SourceFile[]): string[] {
+  const { reached, imports } = factsClosure(files);
+  const offences = imports
+    .filter((i) => FORBIDDEN_FOR_FACTS.some((re) => re.test(i.resolved)))
+    .map((i) => `${i.file} imports ${i.specifier}`);
+  for (const p of reached) {
+    const source = files.find((f) => f.path === p)?.source ?? "";
+    // Comments may name these words; code may not.
+    const code = source.replace(/\/\*[^]*?\*\//g, "").replace(/(^|[^:"'])\/\/.*$/gm, "$1");
+    const m = DOM_OR_CLOCK.exec(code);
+    if (m) offences.push(`${p} uses ${m[0]}`);
+  }
+  return offences;
+}
+
+describe("engine/facts imports nothing from realisers/, features/, the bridge or the DOM", () => {
+  const files = walk(SRC);
+
+  it("walked the facts modules and what they import", () => {
+    const { reached } = factsClosure(files);
+    expect(reached).toContain("engine/facts/index.ts");
+    expect(reached).toContain("engine/facts/coding.ts");
+    // The fold shares the record's run tracker and entry upgrade.
+    expect(reached).toContain("evidence/runs.ts");
+    expect(reached).toContain("evidence/upgrade.ts");
+  });
+
+  it("no offence in the real tree", () => {
+    expect(factsOffences(files)).toEqual([]);
+  });
+
+  describe("the check bites", () => {
+    const base: SourceFile[] = [
+      { path: "engine/facts/index.ts", source: 'import { x } from "./helper";\n' },
+      { path: "engine/facts/helper.ts", source: 'import { upgradeEntry } from "../../evidence/upgrade";\n' },
+      { path: "evidence/upgrade.ts", source: "export const upgradeEntry = 1; // window is mentioned in a comment\n" },
+    ];
+
+    it("a clean synthetic tree has no offence", () => {
+      expect(factsOffences(base)).toEqual([]);
+    });
+
+    const bad: [string, string, string][] = [
+      ["a realiser", "engine/facts/helper.ts", 'import { createRealisers } from "../../realisers/index";'],
+      ["a feature", "engine/facts/helper.ts", 'import { mountThinking } from "../../features/thinking";'],
+      ["the sim-host package", "engine/facts/helper.ts", 'import type { Bridge } from "@hazbot/sim-host";'],
+      ["a bridge directory", "engine/facts/helper.ts", 'import { graph } from "../../bridge/graph";'],
+      ["the DOM", "engine/facts/helper.ts", "const w = window.innerWidth;"],
+      ["a clock", "engine/facts/helper.ts", "const t = Date.now();"],
+      ["a feature, one hop away", "evidence/upgrade.ts", 'export * from "../features/actions";'],
+      ["the DOM, one hop away", "evidence/upgrade.ts", "export const el = document.body;"],
+    ];
+    for (const [name, p, source] of bad) {
+      it(`catches ${name}`, () => {
+        const tree = base.map((f) => (f.path === p ? { path: p, source: f.source + source + "\n" } : f));
+        expect(factsOffences(tree)).toHaveLength(1);
+      });
+    }
+  });
+});

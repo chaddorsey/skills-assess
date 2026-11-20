@@ -1,0 +1,11 @@
+{"seq":1,"at":1795154101500,"rung":null,"kind":"session","sessionId":"fixture-never-ran","persisted":false}
+{"seq":2,"at":1795154103000,"rung":"a2p3","kind":"rung","enteredRung":"a2p3"}
+{"seq":3,"at":1795154106000,"rung":"a2p3","kind":"student-event","name":"SimulationMouseEnter","data":{"clientX":546,"clientY":683,"percentX":46,"percentY":95},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":4,"at":1795154109000,"rung":"a2p3","kind":"student-event","name":"SparkButtonClicked","actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":5,"at":1795154112000,"rung":"a2p3","kind":"student-event","name":"SparkPlaced","data":{"x":0.25,"y":0.5,"elevation":600},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":6,"at":1795154115000,"rung":"a2p3","kind":"student-event","name":"TerrainPanelButtonClicked","actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":7,"at":1795154118000,"rung":"a2p3","kind":"student-event","name":"TerrainPanelButtonClicked","actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":8,"at":1795154121000,"rung":"a2p3","kind":"student-event","name":"TerrainPanelClosed","data":{"reason":"cancel","changed":false,"panel":"zones","reachedWind":false},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":9,"at":1795154124000,"rung":"a2p3","kind":"student-event","name":"ChartTabShown","actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":10,"at":1795154127000,"rung":"a2p3","kind":"student-event","name":"ChartTabHidden","actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":11,"at":1795154128500,"rung":"a2p3","kind":"thinking","box":"think","version":1,"previousSeq":null,"text":"If I increase drought, then spread will increase","because":"dry plants burn","frame":{"variable":"drought","outcome":"spread","direction":"increase"},"evidence":[],"ideaSource":"student","assistance":"unaided","supportSeq":null}
