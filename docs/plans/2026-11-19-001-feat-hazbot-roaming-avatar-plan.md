@@ -424,7 +424,7 @@ in the result: per rung, source activity and page, title, parameters with
 the saved sequence file's parameters key for key; no rung's parameters contain
 `hazbotRules`.
 
-- [ ] **Unit 7: Evidence record** (`apps/activity/src/evidence/`)
+- [x] **Unit 7: Evidence record** (`apps/activity/src/evidence/`)
 
 **Requirements:** R26 · **Dependencies:** 2
 **Files:** `apps/activity/src/evidence/{record.ts,store.ts,runs.ts,export.ts}`,
