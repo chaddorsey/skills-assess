@@ -4,9 +4,9 @@
 // check a rig described from three.js at load time or from a GLB read in Node.
 //
 // Conventions a conforming GLB follows (Dot's, carried over):
-// - glTF space: +Y up, the character's FRONT is +X. The stage
-//   turns the model a quarter turn to face its camera. In Blender terms the
-//   character is built facing +X with +Z up, and exported with +Y up.
+// - glTF space: +Y up, the character's FRONT is +X. The stage's camera sits on
+//   +X looking at the origin, so a conforming model already faces it. In Blender
+//   terms the character is built facing +X with +Z up, and exported with +Y up.
 // - The scene origin is the FOOT POINT: ground contact, centred under the body.
 // - One animation per clip, named exactly as below (underscores or hyphens,
 //   never dots — three.js strips dots from track names).

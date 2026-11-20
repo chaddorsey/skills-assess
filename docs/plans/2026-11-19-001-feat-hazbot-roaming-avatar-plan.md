@@ -382,7 +382,7 @@ and ignored; e2e — the real simulation boots, occupies at least 70% of viewpor
 height at 1280×800, the prompt area has zero child elements, and starting a run
 puts a `SimulationStarted` event on the stream.
 
-- [ ] **Unit 4: Stage port with a placeholder character** (`packages/stage/`)
+- [x] **Unit 4: Stage port with a placeholder character** (`packages/stage/`)
 
 **Requirements:** R9, R10, R12 · **Dependencies:** 2 (built against a bare test page)
 **Files:** `packages/stage/src/{stage.ts,character.ts,emotes.ts,props.ts,timeline.ts,cursor.ts,speech.ts,rig-contract.ts}`,
@@ -400,7 +400,7 @@ DOM bubble at the head point, a polite live region, rendering only
 a required clip is rejected naming the clip; a click under the canvas reaches the
 element beneath; WebGL context loss reports degraded and does not throw.
 
-- [ ] **Unit 5: 3D Hazbot** (`assets/hazbot/`)
+- [x] **Unit 5: 3D Hazbot** (`assets/hazbot/`)
 
 **Requirements:** R8, R10, R11 · **Dependencies:** 4's `rig-contract.ts`
 **Files:** `assets/hazbot/reference/*.svg` (copied from
@@ -471,7 +471,7 @@ e2e contract — at rung 1's real URL the camera global, `sim.cells[0].fireState
 from Unit 1 project within 2 cells by the same spark-placement check, and again
 after the camera is orbited.
 
-- [ ] **Unit 9: Dispatcher** (`apps/activity/src/actions/`)
+- [x] **Unit 9: Dispatcher** (`apps/activity/src/actions/`)
 
 **Requirements:** R13, R16, R18, R25 · **Dependencies:** 2, 7
 **Files:** `apps/activity/src/actions/{validate.ts,dispatcher.ts,permissions.ts,holds.ts,predicates.ts}`;
