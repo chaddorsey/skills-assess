@@ -1,0 +1,555 @@
+// A member of the Hazbot family on the stage (plan Unit F2, FK6:
+// "FamilyCharacter extends Character in a new file"). `character.ts` is not
+// edited: everything here goes through Character's public and protected-free
+// surface (the constructor, `mixer`, `actions`, `model`, `update`, `play`).
+//
+// What it adds to Character:
+// - `load` fetches the sidecar (`manifest.json`), the GLB, the clip manifest
+//   and the family skeleton, runs the stage's rig contract (`checkRig`) and the
+//   family contract (`checkFamilyRig`, on the GLB's own floats), and rejects
+//   with every problem named.
+// - Size: a family character is sized by PIXELS PER GLB UNIT, not by its
+//   bounding box, so skeletons stay in proportion (Amendment F1-a: the
+//   mannequin has no helmet and its box is shorter than Hazbot's). A character
+//   of manifest scale s gets s x the pixels per unit of a scale-1 character,
+//   which is Hazbot's: `sizeLike(hazbot)`.
+// - Sign clips: the shared sign clips key BOTH arms (mirror images, F1
+//   decision 5); the stage plays only the holding arm's tracks, over the body
+//   clips, with its own player (below), so the body clips go on for the rest
+//   of the body. `swap-hands` plays both arms.
+// - The pictogram card (ScreenCard), with blink suspended while it shows
+//   (Amendment F1-c).
+//
+// Why a separate sign player rather than a second AnimationMixer or more
+// actions on Character's mixer: three.js's mixer averages the weights of every
+// action on a property, so a sign clip at weight 1 over `idle` at weight 1
+// would come out half-way between the two; and a second mixer writes a
+// property only when ITS value changed since its last frame, so a held sign
+// pose (a clamped one-shot) would lose to the body clip under it. The player
+// below samples the sign clip's tracks with their own interpolants and writes
+// the bones every frame, after the body mixer.
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { Character, RigContractError, describeLoadedRig, type CharacterLoadOptions } from "./character";
+import type { Stage, ScreenPoint } from "./stage";
+import { checkRig, type ClipManifestEntry } from "./rig-contract";
+import {
+  checkFamilyRig,
+  describeFamilyProblem,
+  type FamilyProblem,
+  type FamilySidecar,
+  type SkeletonBone,
+} from "./family-contract";
+import { familyRigFromGlb } from "./family-rig-bytes";
+import { ScreenCard, type CardContent } from "./screen-card";
+import { SignProp, type Hand, type SignHost, type SignOptions, type SignPlayOptions } from "./sign-prop";
+
+/** The sidecar `assets/family/<id>/manifest.json` written by build_character.py (the fields the stage reads). */
+export interface FamilyManifest extends FamilySidecar {
+  readonly id: string;
+  readonly scale: number;
+  readonly glb: string;
+  readonly clips_json: string;
+  readonly bounds: { readonly min: readonly number[]; readonly max: readonly number[] };
+  readonly face: {
+    readonly hide_nodes: readonly string[];
+    readonly card: { readonly node: string; readonly material: string; readonly width: number; readonly height: number };
+  };
+  readonly telescope: { readonly stroke: number; readonly nodes: Readonly<Record<Hand, readonly string[]>> };
+  readonly sign: {
+    readonly default_hand: Hand;
+    readonly sockets: Readonly<Record<Hand, string>>;
+    readonly arm_bones: Readonly<Record<Hand, readonly string[]>>;
+    /** Amendment F3-a: per-character pole geometry, GLB units unscaled. */
+    readonly clear?: { readonly top?: number; readonly margin?: number; readonly tilt_deg?: number; readonly pole_length?: number };
+  };
+  /** Amendment F3-b: stowed props (e.g. the chick's lower eggshell), shown by their own clips. */
+  readonly props?: Readonly<
+    Record<string, { readonly node: string; readonly bone: string; readonly stowed_scale: number; readonly shown_scale: number; readonly clips: readonly string[] }>
+  >;
+  readonly clips: FamilySidecar["clips"] &
+    Readonly<Record<string, { readonly contact?: number; readonly sided?: string; readonly held?: boolean; readonly shows?: readonly string[] }>>;
+}
+
+export interface FamilyLoadOptions extends Omit<CharacterLoadOptions, "url" | "clipsUrl" | "pixelHeight"> {
+  /** The character's folder, ending in "/", e.g. "/assets/family/mannequin/". */
+  base: string;
+  /** The family skeleton (default: `${base}../skeleton.json`). */
+  skeletonUrl?: string;
+  /** Pixels per GLB unit of a scale-1 character (Hazbot's). Default DEFAULT_UNIT_PIXELS. */
+  unitPixels?: number;
+}
+
+/**
+ * Pixels per GLB unit of a scale-1 character when nothing better is known:
+ * Hazbot at the stage's default 160 px is 160 / 2.008 = 79.7 (2.008 is
+ * Hazbot's three.js bounding-box height, `Character.modelHeight`). Use
+ * `sizeLike(hazbot)` to match a Hazbot actually on the stage.
+ */
+export const DEFAULT_UNIT_PIXELS = 80;
+
+/** The materials of a family character's (and Hazbot's) visor glass. */
+export const VISOR_MATERIALS = ["screen", "screen_dk"] as const;
+
+export class FamilyContractError extends Error {
+  readonly problems: readonly FamilyProblem[];
+  constructor(url: string, problems: readonly FamilyProblem[]) {
+    super(`${url} breaks the family contract: ${problems.map(describeFamilyProblem).join("; ")}`);
+    this.name = "FamilyContractError";
+    this.problems = problems;
+  }
+}
+
+const bust = (url: string): string => `${url}${url.includes("?") ? "&" : "?"}v=${Date.now()}`;
+
+async function fetchOk(url: string): Promise<Response> {
+  const res = await fetch(bust(url));
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res;
+}
+
+/**
+ * World positions bounding the skinned meshes whose material is named in
+ * `materials`, as currently posed. Works on any character from a GLB (Hazbot's
+ * visor too); project them to get an on-screen rectangle.
+ *
+ * A mesh whose every vertex is bound rigidly to ONE bone (the visor glass is,
+ * to `head`) is reported as the 8 corners of its bind-pose bounding box moved
+ * by that bone: a box that contains the mesh, so a rectangle from it is never
+ * smaller than the mesh's. Skinning every vertex every frame cost too much
+ * under SwiftShader for a 180-frame check. Any other mesh is skinned vertex by
+ * vertex.
+ */
+export function posedVertices(root: THREE.Object3D, materials: readonly string[]): THREE.Vector3[] {
+  root.updateMatrixWorld(true);
+  const out: THREE.Vector3[] = [];
+  root.traverse((o) => {
+    const mesh = o as THREE.SkinnedMesh;
+    if (!mesh.isMesh) return;
+    const mat = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+    if (!mat || !materials.includes(mat.name)) return;
+    const pos = mesh.geometry.getAttribute("position");
+    if (mesh.isSkinnedMesh) {
+      const bone = rigidBone(mesh);
+      if (bone !== null) {
+        if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+        const box = mesh.geometry.boundingBox!;
+        const skin = new THREE.Matrix4().multiplyMatrices(mesh.skeleton.bones[bone]!.matrixWorld, mesh.skeleton.boneInverses[bone]!);
+        const m = new THREE.Matrix4().multiplyMatrices(mesh.matrixWorld, mesh.bindMatrixInverse).multiply(skin).multiply(mesh.bindMatrix);
+        for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+          out.push(new THREE.Vector3(x, y, z).applyMatrix4(m));
+        }
+        return;
+      }
+    }
+    for (let i = 0; i < pos.count; i++) {
+      const v = new THREE.Vector3().fromBufferAttribute(pos, i);
+      if (mesh.isSkinnedMesh) mesh.applyBoneTransform(i, v);
+      out.push(v.applyMatrix4(mesh.matrixWorld));
+    }
+  });
+  return out;
+}
+
+/** The one bone every vertex of a skinned mesh is bound to with weight 1, or null. Cached on the geometry. */
+function rigidBone(mesh: THREE.SkinnedMesh): number | null {
+  const cached = mesh.geometry.userData.rigidBone as number | null | undefined;
+  if (cached !== undefined) return cached;
+  const idx = mesh.geometry.getAttribute("skinIndex");
+  const wt = mesh.geometry.getAttribute("skinWeight");
+  let bone: number | null = null;
+  let rigid = !!idx && !!wt;
+  for (let i = 0; rigid && i < idx.count; i++) {
+    let top: number | null = null;
+    for (let k = 0; k < 4; k++) {
+      const w = wt.getComponent(i, k);
+      if (w >= 0.999) top = idx.getComponent(i, k);
+      else if (w > 0.001) rigid = false;
+    }
+    if (top === null || (bone !== null && top !== bone)) rigid = false;
+    bone = top;
+  }
+  const result = rigid ? bone : null;
+  mesh.geometry.userData.rigidBone = result;
+  return result;
+}
+
+// ---------------------------------------------------------------- sign player
+interface OverlayTrack {
+  readonly node: THREE.Object3D;
+  readonly prop: "quaternion" | "position" | "scale";
+  readonly interpolant: THREE.Interpolant;
+}
+interface OverlayClip {
+  readonly name: string;
+  readonly duration: number;
+  readonly tracks: readonly OverlayTrack[];
+}
+interface Snapshot {
+  readonly node: THREE.Object3D;
+  readonly prop: OverlayTrack["prop"];
+  readonly value: number[];
+}
+
+const getProp = (node: THREE.Object3D, prop: OverlayTrack["prop"]): THREE.Quaternion | THREE.Vector3 => node[prop];
+
+export class FamilyCharacter extends Character implements SignHost {
+  /**
+   * Fetch the sidecar (`manifest.json`), the GLB, `clips.json` and the family
+   * skeleton; check the stage's rig contract and the family contract; build.
+   * Rejects with RigContractError or FamilyContractError naming every problem.
+   * Takes `{ base }` (the character's folder), or Character's `{ url }`, whose
+   * folder is then the base.
+   */
+  static override async load(stage: Stage, opts: FamilyLoadOptions | CharacterLoadOptions): Promise<FamilyCharacter> {
+    const given = "base" in opts ? opts.base : opts.url.slice(0, opts.url.lastIndexOf("/") + 1);
+    const base = given.endsWith("/") ? given : `${given}/`;
+    const manifest = (await (await fetchOk(`${base}manifest.json`)).json()) as FamilyManifest;
+    const url = `${base}${manifest.glb}`;
+    const [glbRes, clipsRes, skelRes] = await Promise.all([
+      fetchOk(url),
+      fetchOk(`${base}${manifest.clips_json}`),
+      fetchOk(("skeletonUrl" in opts && opts.skeletonUrl) || `${base}../skeleton.json`),
+    ]);
+    const [buffer, clipMeta, skeleton] = await Promise.all([
+      glbRes.arrayBuffer(),
+      clipsRes.json() as Promise<ClipManifestEntry[]>,
+      skelRes.json() as Promise<{ bones: SkeletonBone[] }>,
+    ]);
+    const gltf = await new GLTFLoader().parseAsync(buffer, base);
+    const stageProblems = checkRig(describeLoadedRig(gltf, buffer.byteLength));
+    if (stageProblems.length) throw new RigContractError(url, stageProblems);
+    const familyProblems = checkFamilyRig({ rig: familyRigFromGlb(buffer), skeleton: skeleton.bones, manifest: clipMeta, sidecar: manifest });
+    if (familyProblems.length) throw new FamilyContractError(url, familyProblems);
+    return new FamilyCharacter(stage, gltf, clipMeta, manifest, opts as Partial<FamilyLoadOptions>);
+  }
+
+  readonly manifest: FamilyManifest;
+  /** The skeleton's size relative to Hazbot's (manifest `scale`). */
+  readonly scale: number;
+  readonly card: ScreenCard;
+  readonly defaultHand: Hand;
+  readonly signClear?: FamilyManifest["sign"]["clear"];
+  sign: SignProp | null = null;
+  /** Pixels per GLB unit of a scale-1 character. */
+  unitPixels: number;
+
+  private readonly sockets: Record<Hand, THREE.Object3D>;
+  private readonly tele: Record<Hand, { node: THREE.Object3D; rest: THREE.Vector3 }>;
+  private readonly restValues = new Map<string, number[]>();
+  private readonly overlayCache = new Map<string, OverlayClip>();
+  private overlay: OverlayClip | null = null;
+  private overlayTime = 0;
+  private overlayDir = 1;
+  private overlayLoop = false;
+  private overlayDone: ((finished: boolean) => void) | null = null;
+  private overlayFinished = false;
+  private fadeFrom: Snapshot[] = [];
+  private fadeLeft = 0;
+  private fadeTotal = 0;
+
+  constructor(
+    stage: Stage,
+    gltf: ConstructorParameters<typeof Character>[1],
+    clipMeta: readonly ClipManifestEntry[],
+    manifest: FamilyManifest,
+    opts: Partial<FamilyLoadOptions> = {},
+  ) {
+    super(stage, gltf, clipMeta, { home: opts.home, fontUrl: opts.fontUrl, handTip: opts.handTip });
+    this.manifest = manifest;
+    this.scale = manifest.scale;
+    this.defaultHand = manifest.sign.default_hand;
+    this.signClear = manifest.sign.clear;
+    // stowed props (Amendment F3-b): three.js computes a skinned mesh's bounds
+    // once, while the prop is stowed; never cull it when it is shown
+    for (const prop of Object.values(manifest.props ?? {})) {
+      this.model.getObjectByName(prop.node)?.traverse((o) => {
+        o.frustumCulled = false;
+      });
+    }
+    const node = (name: string): THREE.Object3D => {
+      const o = this.model.getObjectByName(name);
+      if (!o) throw new FamilyContractError("model", [{ check: "C-NODE-1", message: `no node "${name}"` }]);
+      return o;
+    };
+    this.sockets = { L: node(manifest.sign.sockets.L), R: node(manifest.sign.sockets.R) };
+    const teleOf = (h: Hand) => {
+      const n = node(manifest.telescope.nodes[h][0]!);
+      return { node: n, rest: n.position.clone() };
+    };
+    this.tele = { L: teleOf("L"), R: teleOf("R") };
+    // rest values of every node a sign clip moves (the bones are still at rest: no mixer update has run)
+    for (const [name, a] of Object.entries(this.actions)) {
+      if (manifest.clips[name]?.channel !== "sign") continue;
+      for (const t of a.getClip().tracks) {
+        const [nodeName, prop] = this.splitTrack(t.name);
+        const n = this.model.getObjectByName(nodeName);
+        if (n) this.restValues.set(`${n.uuid}.${prop}`, getProp(n, prop).toArray() as number[]);
+      }
+    }
+    const card = manifest.face.card;
+    this.card = new ScreenCard(this.model, {
+      hideNodes: manifest.face.hide_nodes,
+      node: card.node,
+      material: card.material,
+      aspect: card.width / card.height,
+    });
+    this.unitPixels = opts.unitPixels ?? DEFAULT_UNIT_PIXELS;
+    this.setUnitPixels(this.unitPixels);
+  }
+
+  // ------------------------------------------------------------ size
+  /** Size so that one GLB unit is `px` x scale pixels on screen (px: a scale-1 character's pixels per unit). */
+  setUnitPixels(px: number): void {
+    this.unitPixels = px;
+    this.setPixelHeight(px * this.scale * this.modelHeight);
+  }
+
+  /** Match a character on the stage (Hazbot): same pixels per GLB unit, times this character's scale. */
+  sizeLike(reference: Character): void {
+    this.setUnitPixels(reference.pixelHeight / reference.modelHeight);
+  }
+
+  // ------------------------------------------------------------ card
+  /** Show a pictogram on the visor: the card scales to 1, the eyes, brows and mouth to 0. Blinking stops. */
+  showCard(content: CardContent): void {
+    this.actions.blink?.stop();
+    this.card.show(content);
+  }
+
+  /** Hide the card and give the face back. */
+  hideCard(): void {
+    this.card.hide();
+  }
+
+  /**
+   * Blink is suspended while the card shows (Amendment F1-c). A clip that
+   * shows a stowed prop (sidecar `shows`, Amendment F3-b) starts with no
+   * cross-fade, or the prop is seen growing. Any clip can be started without a
+   * fade with `play(name, { fade: 0 })` or `setBase(name, 0)`.
+   */
+  override play(name: string, opts: Parameters<Character["play"]>[1] = {}): Promise<void> {
+    if (name === "blink" && this.card?.showing) return Promise.resolve();
+    return super.play(name, this.showsProp(name) ? { ...opts, fade: 0 } : opts);
+  }
+
+  override setBase(name: string, fade?: number): void {
+    super.setBase(name, this.showsProp(name) ? 0 : fade);
+  }
+
+  /** Does this clip show a stowed prop? */
+  showsProp(name: string): boolean {
+    return (this.manifest?.clips[name]?.shows?.length ?? 0) > 0;
+  }
+
+  // ------------------------------------------------------------ sign
+  /** Make a sign and take it out (produce-sign). Any sign already held is disposed. */
+  produceSign(opts: SignOptions & { hand?: Hand } = {}): { sign: SignProp; done: Promise<boolean> } {
+    this.sign?.dispose();
+    const sign = new SignProp(this, opts);
+    return { sign, done: sign.produce(opts.hand ?? this.defaultHand) };
+  }
+
+  grip(hand: Hand): THREE.Object3D {
+    return this.sockets[hand];
+  }
+
+  telescopeExtension(hand: Hand): number {
+    const t = this.tele[hand];
+    const stroke = this.manifest.telescope.stroke;
+    return stroke > 0 ? Math.min(1, t.node.position.distanceTo(t.rest) / stroke) : 0;
+  }
+
+  clipInfo(name: string): { seconds: number; contact?: number } | undefined {
+    const c = this.manifest.clips[name];
+    return c ? { seconds: c.seconds, contact: c.contact } : undefined;
+  }
+
+  adoptSign(sign: SignProp | null): void {
+    if (sign === null) {
+      this.sign = null;
+      return;
+    }
+    if (this.sign && this.sign !== sign) this.sign.dispose();
+    this.sign = sign;
+  }
+
+  /** Play a sign clip's tracks for one arm (or both) over the body clips. */
+  playSign(name: string, side: Hand | "both", { loop = false, reverse = false, fade = 0 }: SignPlayOptions = {}): Promise<boolean> {
+    const clip = this.overlayClip(name, side);
+    // snapshot the pose for a cross-fade, and release bones the new clip does not move
+    const moved = new Set(clip.tracks.map((t) => `${t.node.uuid}.${t.prop}`));
+    this.fadeFrom = [];
+    if (this.overlay) {
+      for (const t of this.overlay.tracks) {
+        const key = `${t.node.uuid}.${t.prop}`;
+        if (moved.has(key)) {
+          if (fade > 0) this.fadeFrom.push({ node: t.node, prop: t.prop, value: getProp(t.node, t.prop).toArray() as number[] });
+        } else {
+          this.restore(t);
+        }
+      }
+    }
+    this.fadeTotal = this.fadeLeft = this.fadeFrom.length ? fade : 0;
+    const previous = this.overlayDone;
+    this.overlayDone = null;
+    previous?.(false);
+    this.overlay = clip;
+    this.overlayLoop = loop;
+    this.overlayDir = reverse ? -1 : 1;
+    this.overlayTime = reverse ? clip.duration : 0;
+    this.overlayFinished = false;
+    this.applyOverlay();
+    return new Promise((resolve) => {
+      this.overlayDone = resolve;
+    });
+  }
+
+  signProgress(): number | null {
+    const o = this.overlay;
+    if (!o || o.duration <= 0) return null;
+    const p = this.overlayTime / o.duration;
+    return this.overlayDir > 0 ? p : 1 - p;
+  }
+
+  stopSign(): void {
+    if (this.overlay) for (const t of this.overlay.tracks) this.restore(t);
+    this.overlay = null;
+    this.fadeFrom = [];
+    const done = this.overlayDone;
+    this.overlayDone = null;
+    done?.(false);
+  }
+
+  /** The name of the sign clip playing, or null. */
+  get signClip(): string | null {
+    return this.overlay?.name ?? null;
+  }
+
+  private splitTrack(trackName: string): [string, OverlayTrack["prop"]] {
+    const dot = trackName.lastIndexOf(".");
+    return [trackName.slice(0, dot), trackName.slice(dot + 1) as OverlayTrack["prop"]];
+  }
+
+  private overlayClip(name: string, side: Hand | "both"): OverlayClip {
+    const key = `${name}:${side}`;
+    const cached = this.overlayCache.get(key);
+    if (cached) return cached;
+    const action = this.actions[name];
+    if (!action) throw new Error(`no clip "${name}"`);
+    const source = action.getClip();
+    const keep = side === "both" ? null : new Set(this.manifest.sign.arm_bones[side]);
+    const tracks: OverlayTrack[] = [];
+    for (const t of source.tracks) {
+      const [nodeName, prop] = this.splitTrack(t.name);
+      if (keep && !keep.has(nodeName)) continue;
+      const node = this.model.getObjectByName(nodeName);
+      if (!node || !["quaternion", "position", "scale"].includes(prop)) continue;
+      // set per track by three.js (setInterpolation); missing from its typings
+      const interpolant = (t as unknown as { createInterpolant(): THREE.Interpolant }).createInterpolant();
+      tracks.push({ node, prop, interpolant });
+    }
+    const clip = { name, duration: source.duration, tracks };
+    this.overlayCache.set(key, clip);
+    return clip;
+  }
+
+  private restore(t: { node: THREE.Object3D; prop: OverlayTrack["prop"] }): void {
+    const rest = this.restValues.get(`${t.node.uuid}.${t.prop}`);
+    if (rest) getProp(t.node, t.prop).fromArray(rest);
+  }
+
+  private stepOverlay(dt: number): void {
+    const o = this.overlay;
+    if (!o) return;
+    if (!this.overlayFinished) {
+      this.overlayTime += dt * this.overlayDir;
+      if (this.overlayLoop) {
+        this.overlayTime = ((this.overlayTime % o.duration) + o.duration) % o.duration;
+      } else if (this.overlayTime >= o.duration || this.overlayTime <= 0) {
+        this.overlayTime = Math.min(o.duration, Math.max(0, this.overlayTime));
+        this.overlayFinished = true;
+      }
+    }
+    if (this.fadeLeft > 0) this.fadeLeft = Math.max(0, this.fadeLeft - dt);
+    this.applyOverlay();
+    if (this.overlayFinished && this.overlayDone) {
+      const done = this.overlayDone;
+      this.overlayDone = null;
+      done(true); // a one-shot holds its last pose until the next sign op
+    }
+  }
+
+  private applyOverlay(): void {
+    const o = this.overlay;
+    if (!o) return;
+    const k = this.fadeTotal > 0 ? 1 - this.fadeLeft / this.fadeTotal : 1;
+    for (const t of o.tracks) {
+      const v = t.interpolant.evaluate(this.overlayTime) as ArrayLike<number>;
+      const target = getProp(t.node, t.prop);
+      if (t.prop === "quaternion") {
+        const q = target as THREE.Quaternion;
+        q.set(v[0]!, v[1]!, v[2]!, v[3]!);
+      } else {
+        (target as THREE.Vector3).set(v[0]!, v[1]!, v[2]!);
+      }
+      if (k < 1) {
+        const from = this.fadeFrom.find((s) => s.node === t.node && s.prop === t.prop);
+        if (!from) continue;
+        if (t.prop === "quaternion") {
+          const q = target as THREE.Quaternion;
+          const a = new THREE.Quaternion().fromArray(from.value);
+          q.copy(a.slerp(q.clone(), k));
+        } else {
+          const p = target as THREE.Vector3;
+          p.copy(new THREE.Vector3().fromArray(from.value).lerp(p.clone(), k));
+        }
+      }
+    }
+  }
+
+  // ------------------------------------------------------------ frame
+  override update(dt: number): void {
+    super.update(dt);
+    this.stepOverlay(dt);
+    this.sign?.update(dt);
+    this.card.enforce();
+  }
+
+  /** Stop everything, as Character.stop; a sign mid-op goes back to the hold (a thrust's telescope back to rest). */
+  override stop(fade?: number): void {
+    super.stop(fade);
+    if (this.sign && this.sign.state !== "stowed" && this.sign.state !== "hold" && this.sign.state !== "rest") this.sign.hold();
+  }
+
+  /** The visor glass's on-screen rectangle in viewport pixels (via Stage.screenFromWorld). */
+  visorRect(): { x: number; y: number; w: number; h: number } {
+    return rectOf(posedVertices(this.model, VISOR_MATERIALS).map((v) => this.stage.screenFromWorld(v)));
+  }
+
+  override dispose(): void {
+    this.sign?.dispose();
+    this.card.dispose();
+    super.dispose();
+  }
+}
+
+/** Axis-aligned bounds of screen points. */
+export function rectOf(points: readonly ScreenPoint[]): { x: number; y: number; w: number; h: number } {
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  for (const p of points) {
+    x0 = Math.min(x0, p.x);
+    y0 = Math.min(y0, p.y);
+    x1 = Math.max(x1, p.x);
+    y1 = Math.max(y1, p.y);
+  }
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
+
+/** Do two rectangles overlap (touching edges do not count)? */
+export function rectsIntersect(a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }): boolean {
+  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+}
