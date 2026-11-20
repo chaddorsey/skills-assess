@@ -18,6 +18,15 @@ Not catalogued anywhere yet: what each preset contains (zone defaults, town
 positions, preset spark positions). `upstream/wildfire-model/src/presets.ts` has not
 been read.
 
+**Correction, 2026-11-20** (from `12-presets.md`, read from upstream source, not run):
+the wind figures in the table below are the URL parameter values, which the
+simulation scales by 0.2. `windSpeed` 2, 4 and 6 display as 10, 20 and 30 MPH; they
+are not 2, 4 and 6 mph as the table says. Preset contents are now catalogued in
+`12-presets.md`, which also finds that on pages 1–5 and 7 the default zones are
+identical (running the defaults compares nothing), that "do not change the setup" on
+pages 8–10 is an instruction and not a lock, and that Forest with Suppression is
+offered only on mountain zones.
+
 ## Side by side
 
 | # | Page (Hazbot numbering) | Preset and switches (Hazbot module) | Experiment the student is told to run (Hazbot module) | Inquiry type per Hee-Sun Lee | What the original module did differently |

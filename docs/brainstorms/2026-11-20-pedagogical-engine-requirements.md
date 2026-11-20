@@ -368,23 +368,54 @@ in tension, so that "distinguish" has work to do.
 
 **Ties to the skills frameworks, practices and warrants**
 
-| Interaction | Critical thinking (owner's notes) | Problem solving (owner's notes) | NGSS practice | Kind of warrant (after Ault) |
-|---|---|---|---|---|
-| Adopt as hypothesis | logical warrant | frame; represent and predict | asking questions; developing and using models | — |
-| Adopt as explanation | evidence evaluation; logical warrant | adapt, evaluate and generalise | constructing explanations; arguing from evidence | controlled comparison, or converging lines |
-| Contradict | counterargument; evidence evaluation | explore and diagnose | arguing from evidence | controlled comparison |
-| Distinguish | counterargument; logical warrant | plan; execute and monitor | planning and carrying out investigations | controlled comparison |
-| Match | evidence evaluation | execute and monitor | analysing and interpreting data | reasoning back from an outcome |
-| Rank | evidence evaluation; uncertainty | adapt, evaluate and generalise | arguing from evidence | converging lines |
-| Repair, Combine | revision | adapt, evaluate and generalise | constructing explanations | linking dimensions |
-| Change my mind | uncertainty; revision | plan | arguing from evidence | — |
-| Not testable here | uncertainty | frame | developing and using models | analogy and its limits |
+The NGSS column was corrected on 2026-11-20 from the owner's "Science and Engineering
+Practices — Assessment Research" notes (`docs/research/pedagogy/11-science-practices.md`).
+The other columns are this session's first draft. Practice numbers: 1 asking
+questions; 2 using and evaluating models; 3 planning and carrying out investigations;
+4 analysing and interpreting data; 6 constructing explanations; 7 arguing from evidence.
 
-This mapping is this session's first draft. It uses the five critical-thinking and
-six problem-solving dimensions in `docs/research/pedagogy/6-durable-skills.md`; that
-catalog notes none of its level descriptors is calibrated for middle school. The
-owner's "Science and Engineering Practices — Assessment Research" Drive folder has
-not been read and should govern the NGSS column once it is.
+| Interaction | Critical thinking | Problem solving | NGSS practice | Kind of warrant (after Ault) |
+|---|---|---|---|---|
+| Adopt as hypothesis | logical warrant | frame; represent and predict | 3 (directional hypothesis); 2 (using a model to predict); 1 only for the student's own framing in "because" | — |
+| Adopt as explanation | evidence evaluation; logical warrant | adapt, evaluate and generalise | 7 and 4 first; 6 only for the student's own linking reasoning | controlled comparison, or converging lines |
+| Contradict | counterargument; evidence evaluation | explore and diagnose | 7; 4; 3 when a new run is made to get the counter-evidence | controlled comparison |
+| Distinguish | counterargument; logical warrant | plan; execute and monitor | 3, with planning and carrying out recorded separately; counts only if the student composes the plan | controlled comparison |
+| Match | evidence evaluation | execute and monitor | 4; 7 (identifying what is and is not evidence) | reasoning back from an outcome |
+| Rank | evidence evaluation; uncertainty | adapt, evaluate and generalise | 7; 4 | converging lines |
+| Repair | revision | adapt, evaluate and generalise | 6 (revising an explanation) | linking dimensions |
+| Combine | revision | adapt, evaluate and generalise | 6 (relationships between variables); 3 (multi-variable investigation) | linking dimensions |
+| Change my mind | uncertainty; revision | plan | 7; 3 (stating in advance what result would matter) | — |
+| Not testable here | uncertainty | frame | 2 (a model's limitations); 1 (whether a question is testable) | analogy and its limits |
+| Respond to a switch | evidence evaluation; revision | adapt, evaluate and generalise | 7 (evaluating given reasoning); 4 (impact of new data) | — |
+| Add a sign | logical warrant | frame | 1; 6 — the only student-generated idea in the set | — |
+| The "Right now, I think" box (7.2) | revision | represent and predict; adapt | 6 mainly; 2 and 3 when written before a run; 7 when a revision follows evidence | — |
+
+Rules the owner's practices notes impose on all of this:
+
+1. **No generic practice score.** A practice is reported only as use tied to a core
+   idea (here ESS3.B, natural hazards), a crosscutting concept and a grade band, with
+   the specific NGSS Appendix F element named. A practice name alone is not reportable.
+2. **Say "using and evaluating models", not "developing".** A fixed simulation
+   affords no model development.
+3. **Record where each idea came from:** a sibling's sign, the student, or a sign the
+   student edited. Responding to a supplied rival shows *evaluating* a rival, not
+   raising one; supplied alternatives count as assistance.
+4. **Claims about argument are about individual argument only.** Peer critique is not
+   established by a student working with an avatar.
+5. **Which practices are tractable:** 3 and 4 are rich in traces; 6 needs
+   elicitation; 7 only in selected individual aspects; 2 conditionally; 1 as support.
+6. **Help states:** the notes split "prompted" into neutral and content-cued, and
+   have no counterpart for `cued` or `revealed`. The assistance-state values of
+   section 4.1 therefore become: `unaided`, `cued`, `revealed`, `prompted-neutral`,
+   `prompted-content`, `told`, plus `unaided-after-support`.
+7. **Forecasting by repeated runs** touches elements of practices 3 and 4 (number of
+   trials; statistics) that no sign interaction reaches; it needs its own evidence.
+
+The notes hold no catalogue of teacher moves and no levels within a grade band; the
+only levelled rubrics in the collection are for modelling and for
+claim–evidence–reasoning. Their two worked teacher cards follow one pattern, adopted
+here: a local claim, what needed support, what is unresolved, one next evidence
+opportunity, and an explicit statement of what is not being claimed.
 
 **The ultimate purpose: evidence and next steps for the teacher**
 

@@ -30,6 +30,8 @@ Added on 2026-11-20 after Drive became reachable through `gws`:
 | `8-geoscience-reasoning-frame.md` | Amy Pallant's materials / time / space / geography / systems frame from "Hazbot v2 design" and the deck "V2. AI-wildfire.pptx"; how it differs from Hee-Sun Lee's inquiry map; a two-axis reconciliation to test | Sources read directly by the orchestrating session; sections 3–7 are analysis, corrected by its own section 8. |
 | `9-geoscience-reasoning-papers.md` | Pyle (2008) and Lacchia et al. (2020), read in full; the SERC "Geoscience Habits of Mind" page | Agent-written. Finds the five dimensions are Pyle's three plus SERC's habits; neither paper gives levels or rubrics. |
 | `10-ault-frodeman.md` | Ault (1998) and Frodeman (1995), read in full from owner-supplied PDFs; 16 candidate indicator-and-scaffold rows; 23 proposed changes to file 8 | Agent-written. Proposed changes summarised in file 8 section 9, not applied. |
+| `11-science-practices.md` | The owner's research notes on NGSS science and engineering practices; Appendix F elements for grades 6–8 and 9–12; corrections to the requirements' practice mapping | Agent-written. Notes read in full; four PDFs opened for verbatim text. Corrections applied to the requirements document section 7.1. |
+| `12-presets.md` | Every upstream preset and the resolved starting state of each of the eleven pages; what is locked; what is random | Agent-written from upstream source; nothing run in a browser; computed values are marked. |
 
 Where `2b-island-drive-additions.md` section (f) corrects `2-island-derivations.md`,
 the correction wins; file 2 has not been edited to match.
@@ -189,10 +191,8 @@ From `6-durable-skills.md`:
 1. Per-task analysis notebooks and `11--correlations.csv` files under
    `1UBHFwjMDVULLncb9LL__lFyk6f0W39C6` (pattern definitions, group sizes and ANOVAs
    for tasks 32–54; the correlation files are aggregate).
-2. "Science and Engineering Practices — Assessment Research", sibling of the two
-   skills folders under `1wexMYPhkMbZNBFrUi30gII-uA8W4K4s7`.
+2. (Done 2026-11-20: see `11-science-practices.md`.)
 3. ISLAND Team Meeting Notes; advisory-board slides; WestEd notes.
 4. Documents `1FSLlo_FIWd71qtl5exdEHDLxL5-Ub7rjJflbxq9h3k4` and
    `1SoSbdYwuJ5vVwpVv4aDBH2ZfVHCC8rLXpAi0J8RzKhk` (both return 404).
 5. Publisher-blocked full texts — reported present in the ISLAND drive as PDFs but unread.
-6. `upstream/wildfire-model/src/presets.ts` (preset contents).

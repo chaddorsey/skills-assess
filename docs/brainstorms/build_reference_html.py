@@ -30,6 +30,9 @@ DOCS = [
     ("prog", "7 · Simulation progression", P + "7-simulation-progression.md", "More of the catalog"),
     ("papers", "9 · Pyle, Lacchia", P + "9-geoscience-reasoning-papers.md", "More of the catalog"),
     ("ault", "10 · Ault, Frodeman", P + "10-ault-frodeman.md", "More of the catalog"),
+    ("sep", "11 · Science practices", P + "11-science-practices.md", "More of the catalog"),
+    ("presets", "12 · Presets", P + "12-presets.md", "More of the catalog"),
+    ("probe", "Graph probe", "docs/completion/graph-probe.md", "More of the catalog"),
 ]
 BY_PATH = {path: tid for tid, _, path, _ in DOCS}
 BY_NAME = {pathlib.PurePosixPath(path).name: tid for tid, _, path, _ in DOCS}
