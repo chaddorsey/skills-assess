@@ -1,6 +1,6 @@
 # Hazbot family — index
 
-Five animal-shaped robots, siblings of Hazbot, designed 2026-11-20 as wordless
+Five animal-shaped robots, siblings of Hazbot (crocodile, hedgehog, chick, rabbit, and a baby elephant replacing the first-drawn mole), designed 2026-11-20 as wordless
 actors who arrive as a group and hold up signs with their ideas. This folder is
 design only: 2D sheets and specifications. Nothing here is built in 3D yet.
 
@@ -20,7 +20,7 @@ design only: 2D sheets and specifications. Nothing here is built in 3D yet.
 | Piece | Where | State |
 |---|---|---|
 | Rabbit | `rabbit/` | Two rounds. Strongest. Has `turnaround-neutral` for 3D, and the only telescoping arm that reads (`pose-holding-sign.png`). Leg length accepted by the owner (long only in motion). |
-| Mole | `mole/` | **Rejected by the owner as creepy; an alternative is to be designed.** Two rounds. Sign pose solved; thumbless grip diagrammed. Part ids repeat across views in `turnaround.svg` — fix before a build reads it. |
+| Mole | `mole/` | **Rejected by the owner as creepy; replaced by a baby elephant, not yet drawn.** Two rounds. Sign pose solved; thumbless grip diagrammed. Part ids repeat across views in `turnaround.svg` — fix before a build reads it. |
 | Crocodile | `crocodile/` | Two rounds. Reads in colour; front/back fail in pure silhouette, accepted. |
 | Chick | `chick/` | One round. Sign pose already one-handed. Thin outlines on small parts. |
 | Hedgehog | `hedgehog/` | One round only; owner finds it cute, spikes a little imposing; **needs the redesign** (brief in `STYLE.md`, "State at the pause"). `round1/` is a copy of the same first-round files. |
@@ -95,15 +95,35 @@ difference, stop and discuss.
 ## Open
 
 - Owner: whether the rabbit stays.
-- **Mole: rejected as drawn — the owner finds it "creepy" (2026-11-20). Design an
-  alternative when usage allows.** The owner's words were "design an
-  alternative", which does not say whether that means a different take on the
-  mole or a different animal in its place; confirm before starting, or offer
-  both. Not diagnosed by the owner; the designer's guesses at the cause, to test
-  rather than assume: the pinched goggle visor, the pale muzzle reading as a
-  mask, long pink claws hanging to the ground, the forward lean. What the group
-  design needs from this slot regardless: a squat, heavy shape and an entrance up
-  through the bottom edge of the screen (`group/SCRAMBLE.md`).
+- **Mole → baby elephant (owner, 2026-11-20).** The mole is rejected as drawn
+  (the owner found it "creepy") and is replaced by a BABY ELEPHANT, chosen over a
+  bear cub, a sloth and a badger because it is "more distinctively different";
+  a badger "might not be recognizable and is less differentiated". To design,
+  when usage allows, to the same deliverables as the other four:
+  - Big ears either side of the head — the front-on silhouette three of the
+    current characters lack. Ears as two add-on parts that can flap and droop.
+  - The trunk is the species hardware below the visor: a short, chunky,
+    segmented chain (rig it like a tail) that can point, wave, curl round a
+    sign pole, and react. The screen stays the only face.
+  - Heavy and squat on the shared skeleton; sturdy little machine, not a plush
+    toy (ageless appeal).
+  - Palette: blue-grey is free — start from the mole's slate
+    (`#C9CFDA` / `#7C879B` / `#474F63`); keep clear of the visor's blue.
+  - Do NOT carry over what may have made the mole creepy: pinched goggle visor,
+    pale mask-like muzzle, long claws, forward lean. The mole's files stay in
+    `mole/` as the record; its thumbless-grip idea is not needed (the elephant
+    has mitten hands).
+  - Temperament and entrance are not yet decided. Suggested: careful with its
+    weight, remembers what happened last run, stomps in and makes the others
+    bounce.
+- **The scramble must be reworked for the elephant.** `group/SCRAMBLE.md`, the
+  storyboard, `group/SCENARIOS.md` and `group/RIG-NEEDS.md` are written for a
+  mole that pops up through the bottom edge; the gag "mole pops up under the
+  rolling hedgehog and launches it" (storyboard panel 6) no longer exists and
+  needs a replacement beat. Nothing now enters from the bottom edge unless a
+  new beat is invented for it. The sign sheet's line-up and every stand-in
+  figure also show the mole. `rig/FAMILY-RIG.md` specifies mole parts (spade
+  hands) that become elephant parts (ears, trunk chain).
 - **Hedgehog: the owner finds it cute but its spikes "a little imposing".** Keep
   the charm of the round 1 face and body; the redesign should soften the quills
   (fewer, shorter, rounder-tipped, lying back), not only reduce their number.

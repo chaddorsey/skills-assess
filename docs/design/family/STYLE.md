@@ -166,3 +166,6 @@ Hands must be able to hold a sign pole: a mitten that can close around a stick.
 - Hazbot's face does not change. Where Hazbot and the family differ, the family
   is changed to cohere with Hazbot.
 - The rabbit's legs may read as long only in motion; the shared skeleton is kept.
+- The mole is replaced by a baby elephant (not yet drawn); the scramble and the
+  other group documents must be reworked for it. Brief in `README.md`. Wherever
+  this file says "mole", read "elephant, to be designed".
