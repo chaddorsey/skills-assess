@@ -260,6 +260,55 @@ by the orchestrating session on the questions E5 left for E7:
     (`npm run upstream:sync && npm run build:sim`); `apps/activity/public/sim` now
     carries patch `0003`.
 
+**Amendments after E4 and E6 (2026-11-20; evidence in `docs/completion/E4.md`,
+`E6.md`; run by the orchestrator on merged code: `thinking.spec.ts` 2 passed and
+`sim-boots.spec.ts` 1 passed unedited; activity vitest 585 passed, 1 skipped, of
+which 45 are the ladder's).** Rulings by the orchestrating session for E7:
+
+33. A start the ladder refuses is recorded. E7 adds an evidence kind
+    `intent-refused { intent, target, reason }` and appends one per refusal.
+34. On the graph-tab target, after Hazbot opens the graph at rung 4 the same episode
+    continues to rung 5. It does not cost a second intervention.
+35. The line for rung 5 is the zone that burned more acres in the latest fair-test
+    run; zone 1 on a tie.
+36. Fade is the default from a target's second episode on.
+37. A rung-0 (watch only) episode does not count against the budget or the quiet
+    interval. E7 changes the ladder's budget accordingly, with a test.
+38. A Hazbot-caused echo outside any episode (for example a scripted `openGraph`) is
+    stamped `revealed` with a null support seq, not `unaided`.
+39. **Words.** Every sentence the engine can show is authored in
+    `apps/activity/src/engine/policy/words.ts`, keyed by intent and row: at most 140
+    characters, no verdict of correct or incorrect, never the answer, always pointing
+    back to the model. Rungs 6–7 are spoken by Hazbot (`say`, presenter `hazbot`), in
+    its bubble; the activity's prompt area is not used in this pass.
+40. An episode ends with Hazbot floating home unless another starts at once.
+41. Known limit, accepted: E5's `highestRungReached` counts a rung whose actions were
+    all refused, because a `support` entry is written before dispatch.
+42. **The thinking box as a target.** E7 passes `{kind:"surface", id:"thinking"}` to
+    the ladder as `places.thinkingBox`; `standingSpot` gets a stand-off so Hazbot
+    stands beside the box, not on it. Only a `think` version (changed or kept) counts
+    as uptake for `predict`. E7 adds the "I still think this" control of amendment 19.
+43. **Elicitation needs somewhere to answer.** E7 adds an elicitation card at the top
+    of the thinking region: the question, two to four statements as buttons, and a
+    free-entry line (owner decision 9). Asked and answered are two `elicitation`
+    entries sharing a `questionId`, assistance `prompted-neutral`. Free text is stored
+    and not interpreted. For row 2 ("What were you trying to find out?") the buttons
+    are "See what the fire does", "Compare the two zones", "Test what drought does".
+    The choice decides what follows: the first is exploring — `affirm` it and
+    `holdBack`; the other two get `nameGap` (the zones are set the same, so there is
+    nothing yet to compare). A free-text answer or no answer in 45 seconds gets
+    `orient` (Hazbot points to the instructions… there are none on our page yet, so:
+    Hazbot glances at Setup — the `notice` intent on the setup-button target).
+44. **Row 8, added because the same setup gives very different fires (amendment 30):**
+    a fair-test run in which no zone burned 6,000 acres → `seekEvidence`, target
+    burned-region, from rung 6: "Fires can turn out differently each time. Would
+    another run make you surer?" Row 4 and row 8 are mutually exclusive.
+45. E10's second step sets the wind to at least 10 MPH as well as raising zone 2's
+    drought. Wind applies to both zones, so the run is still a fair test of drought,
+    and the fire is reliably large enough for row 4. If a run still burns under 6,000
+    acres the spec restarts and runs again, up to three times, and `M2.md` records
+    how many tries it took.
+
 ### Wave 1 — parallel
 
 - [x] **Unit E1: The graph.** Opus. Patch
@@ -311,7 +360,7 @@ by the orchestrating session on the questions E5 left for E7:
     count is written up with examples by pseudonymous key and does not block E5.
   - facts functions import nothing from `realisers/`, `features/` or the DOM
     (asserted by the import-graph test).
-- [ ] **Unit E4: The thinking box.** Sonnet. `apps/activity/src/features/thinking.ts`
+- [x] **Unit E4: The thinking box.** Sonnet. `apps/activity/src/features/thinking.ts`
   and a `thinking` surface region: the three boxes, the fill-in frame, versioning,
   one `run` evidence slot. Appears only with `engine=causal`.
   Complete when: `apps/activity/e2e/thinking.spec.ts` passes — without `engine=causal`
@@ -333,7 +382,7 @@ by the orchestrating session on the questions E5 left for E7:
   and `revised-after-run`, each asserting the exact state; the state JSON-round-trips;
   no field of the state is a score or an average (asserted over the type by a test
   that lists every numeric field and its meaning).
-- [ ] **Unit E6: The support ladder.** Opus. `apps/activity/src/engine/ladder/`:
+- [x] **Unit E6: The support ladder.** Opus. `apps/activity/src/engine/ladder/`:
   rungs, uptake tests, climb on no uptake, fade, budget (KE9); targets for the graph
   tab, a graph line, the thinking box, the Setup button, the burned region.
   Complete when: `ladder/*.test.ts` pass with a fake clock and a fake dispatcher,
