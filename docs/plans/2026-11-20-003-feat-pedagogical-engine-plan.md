@@ -189,6 +189,31 @@ correct wording above and below; where they differ from a unit's text, they win.
 9. Parallel worktrees run e2e on their own port: `HAZBOT_PORT=<port>` (activity
    config). Port 5173 may be in use by the owner's own dev server; do not stop it.
 
+**Amendments after E3 (2026-11-20; evidence in `docs/completion/E3.md`; parity run by
+the orchestrator: 852 students, 3,776 runs, 0 mismatches).**
+
+10. Facts code completed runs only. A run restarted before it ended is listed in
+    `abandoned` and is not coded. (The researchers coded every Start because their
+    older logs had no end event.)
+11. The researchers' level 1–3 codes do not fit the terrain page: a perfect
+    investigation there never reaches a control-of-variables code. On rung 3,
+    fairness is read from `fairTest`, which follows Concord's top/bottom spark rule.
+12. E7 row 2 is keyed on "the run is not a fair test and is at the page's starting
+    state", not on "zones identical" — identical zones are the fair condition on the
+    terrain page.
+13. E7 row 4's "a line rises ≥ 15 px" is not a fact; it is read from the graph
+    geometry E1 exposes, at the time the policy runs.
+14. E7 row 7's "graph seen" means the graph was open after the fair run
+    (`graphAfter`), whoever opened it; who opened it is carried by the assistance state.
+15. "Camera moved" cannot be a fact: the simulation logs no camera event.
+16. E5 decides and documents: abandoned runs do not count as evidence generated; the
+    assistance state of a noticing is read from the entry the facts point to.
+17. No rung-3 event payload has been captured from a running simulation; the spark
+    position values in rung-3 tests are invented. E10 does not cover rung 3; a
+    captured payload is owed before any claim about the terrain page.
+18. In a worktree, `node_modules/@hazbot/*` must point at the worktree's own
+    packages, not the main checkout's.
+
 ### Wave 1 — parallel
 
 - [ ] **Unit E1: The graph.** Opus. Patch
@@ -226,7 +251,7 @@ correct wording above and below; where they differ from a unit's text, they win.
   for assertions that named the travel clip (none are expected; any edit is listed
   in `E2.md`); `hazbot.glb` bytes unchanged (`git diff --stat` shows no change under
   `assets/hazbot/`).
-- [ ] **Unit E3: Facts.** Opus. `apps/activity/src/engine/facts/`: per-run setup
+- [x] **Unit E3: Facts.** Opus. `apps/activity/src/engine/facts/`: per-run setup
   codes, within-run zone comparison, between-run comparison, repeat / tweak / streak
   markers, target-variable coverage, outcomes, what was seen and by whom, supports
   given. Fixtures in `fixtures/engine/`.
