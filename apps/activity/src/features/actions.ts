@@ -2,8 +2,8 @@
 // the simulation's event stream, and the ports the realisers act through — the
 // character on the stage, the prompt area, and where a target is on screen
 // right now (through the bridge). Nothing here realises an action itself.
-import type { Bridge } from "@hazbot/sim-host";
-import { ANCHOR_IDS, type AnyAnchorId, type EvidenceEntry, type Point, type Rect, type Target } from "@hazbot/contracts";
+import { drawnSeries, pointOnGraph, steepestStretch, type Bridge } from "@hazbot/sim-host";
+import { ANCHOR_IDS, GRAPH_SERIES, type AnyAnchorId, type GraphSeries, type EvidenceEntry, type Point, type Rect, type Target } from "@hazbot/contracts";
 import {
   createDispatcher,
   type CharacterPort,
@@ -21,6 +21,14 @@ import type { Hazbot } from "./hazbot";
 // (plan "Interaction defaults": keep-out).
 const STAND_OFF = 64;
 const PULSE_MS = 1600;
+// Controls in the simulation's bottom bar beyond Concord's ten (EXTRA_ANCHOR_IDS):
+// Hazbot stands by them as by any bar control.
+const EXTRA_BAR_CONTROLS = ["vegetation-key-switch"] as const;
+// Unit E1: how long `openGraph` waits for the panel to finish sliding in, and
+// how often it looks.
+const GRAPH_SETTLE_MAX_MS = 3000;
+const GRAPH_SETTLE_POLL_MS = 100;
+const zoneOf = (series: GraphSeries): number => GRAPH_SERIES.indexOf(series) + 1;
 
 export interface Actions {
   readonly record: EvidenceRecord;
@@ -86,21 +94,49 @@ export function mountActions(
     return null;
   };
 
+  // The simulation frame's box in viewport pixels.
+  const frameBox = (): Rect => {
+    const r = ctx.frame.getBoundingClientRect();
+    return { x: r.left, y: r.top, width: r.width, height: r.height };
+  };
+
   // The control a point falls on, if any.
   const controlAt = (point: Point): Rect | null => {
-    for (const id of ANCHOR_IDS) {
+    for (const id of [...ANCHOR_IDS, ...EXTRA_BAR_CONTROLS]) {
       const found = bridge.anchorRect(id);
       if (found.found && inside(point, found.rect)) return found.rect;
     }
     return null;
   };
 
+  // Unit E1: the graph panel and its tab, when a point falls on either: the
+  // rectangle spanning both (the tab sticks out of the panel's left edge).
+  const graphSideAt = (point: Point): Rect | null => {
+    const rects = (["right-panel", "right-panel-tab"] as const)
+      .map((id) => bridge.anchorRect(id))
+      .flatMap((a) => (a.found ? [a.rect] : []));
+    if (!rects.some((r) => inside(point, r))) return null;
+    const x = Math.min(...rects.map((r) => r.x));
+    const y = Math.min(...rects.map((r) => r.y));
+    return { x, y, width: Math.max(...rects.map((r) => r.x + r.width)) - x, height: Math.max(...rects.map((r) => r.y + r.height)) - y };
+  };
+
   // Where Hazbot's feet go to attend to `point`: beside it, never on it. For a
   // control, just above the simulation's bar and to the control's left, so no
-  // control is covered; for a point inside a burn, beside the whole burn.
+  // control is covered; for a point on the graph panel or its tab (Unit E1),
+  // left of the panel, feet a little below the point so Hazbot faces it and
+  // nothing of Hazbot is over the graph; for a point inside a burn, beside the
+  // whole burn.
   const standingSpot = (point: Point): Point => {
     const sim = surface.rectOf("sim");
     if (!inside(point, sim)) return point;
+    const graphSide = graphSideAt(point);
+    if (graphSide) {
+      return {
+        x: clamp(graphSide.x - STAND_OFF, 40, window.innerWidth - 40),
+        y: clamp(point.y + 60, 120, window.innerHeight - 8),
+      };
+    }
     const control = controlAt(point);
     if (control) return { x: clamp(control.x - 40, sim.x + 40, sim.x + sim.width - 40), y: control.y - 6 };
     const box = regionBoxAt(point);
@@ -191,10 +227,12 @@ export function mountActions(
         return p && p.visible ? { x: p.x, y: p.y } : null;
       }
       case "graph":
-        // A line on the simulation's graph. Unit E1 resolves it to a page
-        // point from the chart's own geometry (patch 0003); until then it
-        // "does not currently exist", and an action aimed at it is refused.
-        return null;
+        // A line on the simulation's graph, from the chart's own geometry
+        // (patch 0003): halfway along the line, or the middle of its steepest
+        // drawn stretch. Only a point the chart draws now, inside its plot
+        // area and inside the frame; otherwise it "does not currently exist"
+        // (panel closed, no data yet, or the line hidden).
+        return pointOnGraph(bridge.graph.read(), zoneOf(target.series), target.stretch, frameBox());
     }
   };
 
@@ -262,7 +300,41 @@ export function mountActions(
     },
   };
 
-  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10 };
+  // ---- Unit E1: the graph --------------------------------------------------------
+  // The panel slides in; it has settled when its plot area is inside the
+  // frame and has not moved since the last look.
+  const graphSettled = async (): Promise<void> => {
+    let last = "";
+    for (let waited = 0; waited < GRAPH_SETTLE_MAX_MS; waited += GRAPH_SETTLE_POLL_MS) {
+      const plot = bridge.graph.read()?.plot;
+      const frame = frameBox();
+      const key = plot ? `${plot.x},${plot.y},${plot.width},${plot.height}` : "";
+      if (plot && key === last && plot.x >= frame.x && plot.x + plot.width <= frame.x + frame.width) return;
+      last = key;
+      await new Promise((resolve) => window.setTimeout(resolve, GRAPH_SETTLE_POLL_MS));
+    }
+  };
+  const unitE1: RealiserPorts = {
+    simGraph: {
+      open: () => bridge.graph.open(),
+      close: () => bridge.graph.close(),
+      settled: graphSettled,
+      // From the graph as drawn now: the whole line, or the hours of its
+      // steepest drawn stretch (the same stretch `graph{steepest}` points at).
+      spec(series, stretch) {
+        const zone = zoneOf(series);
+        const line = drawnSeries(bridge.graph.read(), zone);
+        if (!line) return null;
+        if (stretch === "whole") return { zone };
+        const s = steepestStretch(line.points);
+        return s ? { zone, fromHour: s.fromHour, toHour: s.toHour } : null;
+      },
+      highlight: (spec) => bridge.graph.highlight(spec),
+    },
+    expectEcho: (name, causeSeq, ttlMs) => record.expectEcho(name, causeSeq, ttlMs),
+  };
+
+  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1 };
   const dispatcher = createDispatcher({ record, stream: host, context: ports });
 
   // For tests: issue a request and read the record, as plain data.
@@ -271,6 +343,11 @@ export function mountActions(
     return { accepted: await handle.accepted, completed: await handle.completed };
   };
   ctx.debug.record = (): readonly EvidenceEntry[] => record.entries();
+  // For tests (Unit E1): where a target is now, and where Hazbot would stand for it.
+  ctx.debug.resolveTarget = (target: Target): { point: Point | null; stand: Point | null } => {
+    const point = resolveTarget(target);
+    return { point, stand: point ? standingSpot(point) : null };
+  };
   ctx.debug.hazbot = () =>
     hazbot
       ? { ready: true, foot: hazbot.character.footPoint(), head: hazbot.character.headPoint(), ...hazbot.degraded() }

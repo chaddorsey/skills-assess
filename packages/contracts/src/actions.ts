@@ -32,11 +32,12 @@ export type AnchorId = (typeof ANCHOR_IDS)[number];
 
 // Controls of the simulation that are NOT among Concord's ten (plan KE3 of
 // docs/plans/2026-11-20-003-feat-pedagogical-engine-plan.md), kept apart so
-// ANCHOR_IDS stays verbatim Concord's list. Both are upstream test ids:
+// ANCHOR_IDS stays verbatim Concord's list. All three are upstream test ids:
 // "right-panel" is the panel holding the graph, "right-panel-tab" the tab
-// that opens and closes it. A third, for the vegetation key, is added by
-// Unit E1 once it has found that control's test id.
-export const EXTRA_ANCHOR_IDS = ["right-panel-tab", "right-panel"] as const;
+// that opens and closes it (upstream src/components/right-panel*.tsx), and
+// "vegetation-key-switch" the bottom bar's Vegetation Key switch (upstream
+// src/components/vegetation-key-switch.tsx; found by Unit E1).
+export const EXTRA_ANCHOR_IDS = ["right-panel-tab", "right-panel", "vegetation-key-switch"] as const;
 export type ExtraAnchorId = (typeof EXTRA_ANCHOR_IDS)[number];
 
 // Every anchor Hazbot may attend to: Concord's ten, then the extras.

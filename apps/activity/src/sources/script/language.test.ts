@@ -219,7 +219,7 @@ function samples(type: ActionType): Action[] {
         ];
       case "region": return [{ name: "burning" }, { name: "town", index: 3 }];
       case "anchor": return ["spark-button"];
-      case "anyAnchor": return ["spark-button", "right-panel-tab", "right-panel"];
+      case "anyAnchor": return ["spark-button", "right-panel-tab", "right-panel", "vegetation-key-switch"];
       case "text": return ['Say "this" \\ # that'];
       case "durationMs": return [1500, 30_000];
       case "enum": return [...spec.values];
@@ -275,7 +275,7 @@ describe("schema.json", () => {
   it("has the graph target, and keeps the gate anchors apart from the anchors a target or a pulse may name", () => {
     const d = (schema as unknown as { $defs: Record<string, any> }).$defs;
     expect(d.anchorId.enum).toHaveLength(10);
-    expect(d.anyAnchorId.enum).toEqual([...d.anchorId.enum, "right-panel-tab", "right-panel"]);
+    expect(d.anyAnchorId.enum).toEqual([...d.anchorId.enum, "right-panel-tab", "right-panel", "vegetation-key-switch"]);
     const kinds = d.target.oneOf.map((t: any) => t.properties.kind.const);
     expect(kinds).toEqual(["anchor", "surface", "region", "graph"]);
     const graph = d.target.oneOf[3];

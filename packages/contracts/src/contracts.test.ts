@@ -58,7 +58,7 @@ describe("vocabulary", () => {
 
   it("keeps the extra anchors apart from Concord's ten", () => {
     expect(ANCHOR_IDS).toHaveLength(10);
-    expect(EXTRA_ANCHOR_IDS).toEqual(["right-panel-tab", "right-panel"]);
+    expect(EXTRA_ANCHOR_IDS).toEqual(["right-panel-tab", "right-panel", "vegetation-key-switch"]);
     for (const id of EXTRA_ANCHOR_IDS) expect(ANCHOR_IDS as readonly string[]).not.toContain(id);
     expect(ANY_ANCHOR_IDS).toEqual([...ANCHOR_IDS, ...EXTRA_ANCHOR_IDS]);
   });

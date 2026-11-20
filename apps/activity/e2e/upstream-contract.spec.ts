@@ -1,7 +1,7 @@
 // The tripwire for a moved upstream pin (plan Unit 8). At rung 1's REAL URL on
 // the real surface, everything the bridge relies on in the simulation must be
-// there: the three globals of our two patches, the model fields the bridge
-// reads, and all ten anchor test ids. Each check names what it looked for, so
+// there: the globals of our three patches, the model fields the bridge
+// reads, all ten anchor test ids, and the three extra anchors (Unit E1). Each check names what it looked for, so
 // a failure says what is missing. One page load.
 //
 // The three Setup-panel ids exist only while the Setup panel is open at the
@@ -10,7 +10,7 @@
 // simulation's own Setup button, stepped with its own Next button, and closed
 // with its own cancel button.
 import type { Frame, Page } from "@playwright/test";
-import { ANCHOR_IDS, type AnchorId } from "@hazbot/contracts";
+import { ANCHOR_IDS, EXTRA_ANCHOR_IDS, type AnchorId } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
 
 const SIM = '[data-testid="sim-frame"]';
@@ -69,6 +69,10 @@ test("upstream contract: patch globals, model fields and all ten anchor test ids
       "window.hazbotHighlight.set": type(w.hazbotHighlight?.set),
       "window.hazbotHighlight.clear": type(w.hazbotHighlight?.clear),
       "window.hazbotHighlight.get": type(w.hazbotHighlight?.get),
+      // Patch 0003 (plan Unit E1).
+      "window.hazbotGraph": type(w.hazbotGraph),
+      "window.hazbotGraph.get": type(w.hazbotGraph?.get),
+      "window.hazbotGraph.highlight": type(w.hazbotGraph?.highlight),
       "window.debugCamera": type(w.debugCamera),
       "sim.dataReady": type(w.sim?.dataReady),
       "sim.simulationStarted": type(w.sim?.simulationStarted),
@@ -113,6 +117,9 @@ test("upstream contract: patch globals, model fields and all ten anchor test ids
     "window.hazbotHighlight.set": "function",
     "window.hazbotHighlight.clear": "function",
     "window.hazbotHighlight.get": "function",
+    "window.hazbotGraph": "object",
+    "window.hazbotGraph.get": "function",
+    "window.hazbotGraph.highlight": "function",
     // The debug camera must NOT be on: it would mean `cameraSettings` (a debug panel, panning).
     "window.debugCamera": "undefined",
     "sim.dataReady": "boolean",
@@ -217,6 +224,21 @@ test("upstream contract: patch globals, model fields and all ten anchor test ids
   // Close without applying, through the panel's own cancel button.
   await sim.locator('[data-testid="terrain-cancel"]').click();
   await expect(sim.locator('[data-testid="terrain-panel-container"]'), "Setup panel closes from terrain-cancel").toHaveCount(0);
+
+  // The extra anchors (plan KE3, Unit E1): the graph panel, its tab, and the
+  // vegetation key's switch, with Setup closed.
+  for (const id of EXTRA_ANCHOR_IDS) {
+    await expect.soft(sim.locator(`[data-testid="${id}"]`), `extra anchor test id "${id}" exists`).toHaveCount(1);
+    const found = await anchor(page, id);
+    expect.soft(found.found, `bridge.anchorRect("${id}") found`).toBe(true);
+    if (found.found) {
+      expect.soft(found.rect!.width, `bridge.anchorRect("${id}") width`).toBeGreaterThan(0);
+      expect.soft(found.rect!.height, `bridge.anchorRect("${id}") height`).toBeGreaterThan(0);
+    }
+  }
+  expect([...EXTRA_ANCHOR_IDS].sort(), "the three extra anchors").toEqual(["right-panel", "right-panel-tab", "vegetation-key-switch"]);
+  // The graph through the bridge: closed at start; reading it presses nothing.
+  expect.soft(await page.evaluate(() => (window as any).__hazbot.bridge.graph.read()?.open), "bridge.graph.read().open at start").toBe(false);
 
   // Every id in the contract was checked somewhere above.
   expect([...seen].sort(), "all ten ANCHOR_IDS were checked").toEqual([...ANCHOR_IDS].sort());

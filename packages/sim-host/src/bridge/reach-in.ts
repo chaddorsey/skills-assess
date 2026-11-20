@@ -9,7 +9,9 @@
 // - "Not ready" is a typed plain result, never a throw: `{ok:false, reason}`.
 //   A cross-origin frame is `"unreachable"`.
 // - Reads of the model are reads only (K3). The writes this file makes are:
-//   the `inert` attribute on an element (blocking), and nothing else. Camera
+//   the `inert` attribute on an element (blocking), one press of the graph
+//   panel's own tab (`pressGraphTab`, plan Unit E1: the one simulation control
+//   Hazbot may press), and nothing else. Camera
 //   pose and highlight writes go through the patch globals, in `camera.ts`
 //   and `highlight.ts`, which get the live objects from here per call.
 import type { CellRef, CellStateSnapshot, GridInfo, Rect } from "@hazbot/contracts";
@@ -23,10 +25,12 @@ export type NotReadyReason =
   | "no-sim"
   // `sim.dataReady` is false, or the cell array is not filled.
   | "data-not-ready"
-  // A patch global is missing (patch 0001: camera, controls; patch 0002: highlight).
+  // A patch global is missing (patch 0001: camera, controls; patch 0002:
+  // highlight; patch 0003: graph).
   | "no-camera"
   | "no-controls"
   | "no-highlight"
+  | "no-graph"
   // No `<canvas>` in the simulation's document.
   | "no-canvas";
 
@@ -77,6 +81,14 @@ export interface LiveHighlight {
   get(): { count: number; color: ArrayLike<number> | null };
 }
 
+// Patch 0003's `window.hazbotGraph`. `get()` returns the patch's own data, in
+// the CHART's pixels and the simulation's viewport; `graph.ts` checks it and
+// converts it.
+export interface LiveGraph {
+  get(): unknown;
+  highlight(spec: { zone: number; fromHour?: number; toHour?: number } | null): void;
+}
+
 export interface ReachIn {
   // Why the simulation cannot be read right now, or null when it can
   // (document, `sim`, data and the camera are all there).
@@ -101,6 +113,12 @@ export interface ReachIn {
   camera(): Reach<LiveCamera>;
   controls(): Reach<LiveControls>;
   highlight(): Reach<LiveHighlight>;
+  graph(): Reach<LiveGraph>;
+  // UNIT E1 ADDITION: clicks the graph panel's own tab (test id
+  // "right-panel-tab") exactly as a student's click would, which toggles the
+  // panel. The value is false when the tab is not in the document. This is
+  // the ONLY simulation control the host ever presses (plan Boundaries).
+  pressGraphTab(): Reach<boolean>;
   // Sets or removes `inert` on the element with the test id. The value is
   // false when no such element exists right now.
   setInert(testId: string, on: boolean): Reach<boolean>;
@@ -304,6 +322,17 @@ export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
     camera: () => global<LiveCamera>("hazbotCamera", "no-camera"),
     controls: () => global<LiveControls>("hazbotCameraControls", "no-controls"),
     highlight: () => global<LiveHighlight>("hazbotHighlight", "no-highlight"),
+    graph: () => global<LiveGraph>("hazbotGraph", "no-graph"),
+
+    pressGraphTab() {
+      const d = doc();
+      if (!d.ok) return d;
+      const tab = d.value.querySelector(selector("right-panel-tab")) as HTMLElement | null;
+      if (!tab || typeof tab.click !== "function") return ok(false);
+      // A real click event; it bubbles to upstream's handler on the tab's parent.
+      tab.click();
+      return ok(true);
+    },
 
     setInert(testId, on) {
       const d = doc();
