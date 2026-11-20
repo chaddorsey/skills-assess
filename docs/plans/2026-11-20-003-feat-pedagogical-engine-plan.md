@@ -347,6 +347,34 @@ run by the orchestrator: activity 801 passed, 1 skipped).**
     graph episode, Hazbot moving to the thinking box, going home. E10 covers the
     first four on the drought page. The terrain page remains unverified (amendment 17).
 
+**Amendments after E8 and E9 (2026-11-20; evidence in `docs/completion/E8.md`,
+`E9.md`, `E9-replay.json`; run by the orchestrator on merged code: activity vitest
+875 passed, 2 skipped; the replay rerun with the data present, 852 students read, no
+`R\d{4}` in its output).**
+
+53. **Row 3 is capped.** The replay shows row 3 (zones differ on the target variable
+    and another) firing for 245 of 852 students about 3.5 times each, at two
+    interventions a time, and accounting for most students who exhaust the budget.
+    Row 3 fires at most twice per page visit, and its question and the reason that
+    follows are one intervention.
+54. Accepted from E8: an outside proposal cannot make Hazbot or the prompt area
+    speak (`say` is rejected for any presenter); a list of actions is all or nothing;
+    the steering-word ban applies to an outside model's words only until the student
+    has set up a comparison.
+55. Known gap before any live model: a student's own name typed into the thinking
+    box is not detected; it would be in a snapshot, cut to 280 characters. No live
+    model is connected by this plan.
+56. Known limit of the replay output: a cell written "<5" can sometimes be recovered
+    by subtracting from a total beside it. The data is pseudonymous and the file is
+    in a private repository with no remote; stricter suppression is owed before the
+    file is shared anywhere.
+57. The first run of `m2.spec.ts` (20.1 min): pass B passed; pass A failed at the
+    spec's own expectation that the gap statement appears immediately after the
+    answer. The engine asks first ("Take a look at how each zone is set up. What do
+    you notice?", ladder rung 6) and states the gap at rung 7 only if the student
+    does nothing — which is the design. The spec was corrected to assert rungs 6
+    then 7; no threshold or plan metric was changed.
+
 ### Wave 1 — parallel
 
 - [x] **Unit E1: The graph.** Opus. Patch
@@ -452,7 +480,7 @@ run by the orchestrator: activity 801 passed, 1 skipped).**
 
 ### Wave 4 — parallel
 
-- [ ] **Unit E8: External source.** Sonnet. `engine/external/`: `snapshot()` (facts,
+- [x] **Unit E8: External source.** Sonnet. `engine/external/`: `snapshot()` (facts,
   state, budget remaining; contains no name, no free text longer than 280 characters
   per field) and `propose()` accepting an intent or a list of actions, checked against
   budget and permissions, dispatched as source `model`; a recorded-proposal mode
@@ -462,7 +490,7 @@ run by the orchestrator: activity 801 passed, 1 skipped).**
   `not-permitted` and recorded; an unknown intent is rejected naming it; the test
   suite makes no network request (the Playwright guard for e2e; a vitest check that
   `fetch` is never called).
-- [ ] **Unit E9: Offline replay.** Sonnet. A vitest file gated by `HAZBOT_ISLAND_REPLAY`
+- [x] **Unit E9: Offline replay.** Sonnet. A vitest file gated by `HAZBOT_ISLAND_REPLAY`
   that turns each student's runs into record entries, runs facts → state → policy, and
   writes `docs/completion/E9-replay.json`: for each policy row, how many students
   would trigger it, and at which run. Aggregates only; any cell under 5 is written as

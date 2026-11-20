@@ -7,7 +7,7 @@
 //     the run ends the PAGE asks what the student was trying to find out, and
 //     no support that names the gap comes before that question.
 //  2. The student answers "Find out what changes how a fire spreads"; the gap
-//     is then named. The student sets zone 2 to a higher drought and the wind
+//     is then named — itself as a question first, then a statement. The student sets zone 2 to a higher drought and the wind
 //     to 10 MPH (wind is global, so this is still a fair test of drought),
 //     and runs again. With no further student input Hazbot is taken up the
 //     ladder on the graph tab — rungs 1, 2, 3 — then opens the graph itself;
@@ -201,7 +201,13 @@ test("M2 pass A: asked before told; led up the ladder to the graph; Hazbot opens
   const answered = (await ofKind(page, "elicitation")).filter((e) => e.questionId === asked.questionId);
   expect(answered).toHaveLength(2);
   expect(answered[1].response, "the answer is recorded").not.toBeNull();
-  await expect(page.getByTestId("engine-card-text")).toContainText("set up exactly the same");
+  // Naming the gap is itself asked before told: first a question about the
+  // zones (ladder rung 6), then — the student doing nothing — the statement (rung 7).
+  await expect(page.getByTestId("engine-card-text")).toHaveText("Take a look at how each zone is set up. What do you notice?");
+  await shot(page, "a2-gap-asked");
+  await expect(page.getByTestId("engine-card-text")).toContainText("set up exactly the same", { timeout: 90_000 });
+  const gapRungs = (await ofKind(page, "support")).filter((e) => e.intent === "nameGap" && e.seq > asked.seq).map((e) => e.ladderRung);
+  expect(gapRungs, "asked at rung 6 before told at rung 7").toEqual([6, 7]);
   await shot(page, "a2-gap-named");
   await hazbotNeverSpoke(page);
   notes["A.budgetAfterQuestion"] = (await h<any>(page, "engine.ladder")).budget;
