@@ -529,6 +529,15 @@ real simulation, turns to the burn, and the burn lights up in the model itself.
 
 ### Wave 4 and later — outlined; detailed before they start, in light of what Units 0–11 found
 
+**Note added 2026-11-20.** A pedagogical engine is now being designed on top of
+Units 0–11: see `docs/brainstorms/2026-11-20-pedagogical-engine-requirements.md`
+(draft for owner review) and the source catalog it rests on,
+`docs/research/pedagogy/README.md`. Its section 10 says how Units 12–18 below would
+be re-cut. Until a governing plan replaces this outline, Units 12–18 stand as
+written and remain not started. Two owner rulings of 2026-11-20 change facts stated
+elsewhere in this plan: a third upstream patch (highlighting inside the simulation's
+graph) is approved, and opening the graph is a view-tier action, not operate.
+
 - [ ] **Unit 12: Rules source** (K6; R3, R14, R15, R21). Dependencies: 6, 9, and
   Unit 1's probe 5. One engine per rung; a lesson-owned category→actions mapping;
   on every recorded divergence between host selection and any upstream-reported
