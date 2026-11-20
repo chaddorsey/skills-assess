@@ -109,13 +109,17 @@ export function mountActions(
     return { x: clamp(left, 40, window.innerWidth - 40), y: clamp(y, 120, window.innerHeight - 8) };
   };
 
+  const go = async (point: Point, gait: "float" | "walk"): Promise<void> => {
+    const h = onStage();
+    h.character.release();
+    const spot = standingSpot(point);
+    await h.character.moveTo(spot.x, spot.y, { gait });
+  };
+
   const character: CharacterPort = {
-    async moveTo(point) {
-      const h = onStage();
-      h.character.release();
-      const spot = standingSpot(point);
-      await h.character.moveTo(spot.x, spot.y);
-    },
+    // larger moves across the page float; stepTo keeps the limb-cycle walk
+    moveTo: (point) => go(point, "float"),
+    stepTo: (point) => go(point, "walk"),
     lookAt(point) {
       onStage().character.lookAt(point.x, point.y);
     },
@@ -129,7 +133,7 @@ export function mountActions(
       const h = onStage();
       h.character.release();
       h.character.clearGaze();
-      await h.character.goHome();
+      await h.character.goHome({ gait: "float" });
     },
     say(text) {
       if (!onStage().speech.say({ presenter: "hazbot", text })) throw new Error("the line was not shown");

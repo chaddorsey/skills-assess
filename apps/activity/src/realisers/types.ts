@@ -35,7 +35,10 @@ export type PortResult = void | Promise<void>;
 
 // The character on the stage (packages/stage). Points are viewport pixels.
 export interface CharacterPort {
+  // Floats (no limb cycle) across the page.
   moveTo(point: Point): PortResult;
+  // Walks (the travel clip): the arm-and-leg gait, kept for select actions.
+  stepTo(point: Point): PortResult;
   lookAt(point: Point): PortResult;
   pointAt(point: Point): PortResult;
   play(emote: Emote): PortResult;

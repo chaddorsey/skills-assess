@@ -86,9 +86,24 @@ export interface MoveOptions {
   pixelsPerSecond?: number;
   // true: brake and settle on arrival; false: carry speed (waypoint chains).
   arrive?: boolean;
-  // Base clip while travelling (default "travel").
+  // "float" (default): no limb cycle; the idle clip stays the base while the
+  // root glides with a forward lean and a bob, built in code. "walk": the
+  // `travel` clip (or `base`) plays, exactly as before.
+  gait?: Gait;
+  // Base clip while walking (default "travel"). Ignored when floating.
   base?: ClipName;
 }
+
+export type Gait = "float" | "walk";
+
+// Float constants. Lean: forward tilt at full speed. Bob: peak lift of the
+// gentle vertical bob, in Dot-model units scaled by modelHeight / DOT_HEIGHT
+// (always >= 0, so it reads as hovering, and small enough to stay inside the
+// foot-point tolerance of the stage e2e).
+export const FLOAT_LEAN_RADIANS = 0.14; // ~8 degrees
+const FLOAT_BOB = 0.08;
+const FLOAT_BOB_RADIANS_PER_SECOND = 3.4;
+const FLOAT_SPEED_PX_PER_SECOND = 300;
 
 export interface PlayOptions {
   fade?: number;
@@ -102,6 +117,7 @@ type FlyMotion = {
   cruise: number;
   v: number;
   arrive: boolean;
+  gait: Gait;
   resolve: (arrived: boolean) => void;
   settle: number;
   dir: THREE.Vector3 | null;
@@ -167,6 +183,8 @@ export class Character implements Updatable {
   private clock = 0;
   private blinkAt = 2;
   private bobAmp = 0;
+  private floatAmt = 0; // 0..1: how much of the float bob is applied
+  private leanAmt = 0; // 0..1 of FLOAT_LEAN_RADIANS
   private opacity = 1;
   private covers: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[] = [];
   private readonly handTip: THREE.Vector3;
@@ -398,8 +416,8 @@ export class Character implements Updatable {
    * on arrival, `false` if a later command superseded it. Under reduced
    * motion it fades out, jumps, and fades in instead of flying.
    */
-  moveTo(px: number, py: number, { pixelsPerSecond, arrive = true, base = "travel" }: MoveOptions = {}): Promise<boolean> {
-    const speed = pixelsPerSecond ?? 260 * this.speedFactor;
+  moveTo(px: number, py: number, { pixelsPerSecond, arrive = true, base = "travel", gait = "float" }: MoveOptions = {}): Promise<boolean> {
+    const speed = pixelsPerSecond ?? (gait === "float" ? FLOAT_SPEED_PX_PER_SECOND : 260) * this.speedFactor;
     const target = this.stage.worldFromScreen(px, py);
     const carryV = this.motion?.kind === "fly" ? this.motion.v : 0; // chained legs keep their speed
     this.endMotion(false);
@@ -408,7 +426,11 @@ export class Character implements Updatable {
         this.motion = { kind: "fade", target, phase: "out", resolve };
         return;
       }
-      this.setBase(base);
+      // a float keeps the idle clip as its base: no limb cycle at all
+      // (a float that begins while a walk's limb cycle is still fading out
+      // cuts it over 0.2 s; from rest there is nothing to cut)
+      if (gait === "float") this.setBase("idle", 0.2);
+      else this.setBase(base);
       // Dot's motion profile: attack ramp -> uniform cruise -> sharp late
       // brake; arrive:true adds the overshoot-settle, arrive:false carries
       // speed through the corner for waypoint chains
@@ -418,6 +440,7 @@ export class Character implements Updatable {
         cruise: speed / this.stage.pixelsPerUnit,
         v: carryV,
         arrive,
+        gait,
         resolve,
         settle: -1,
         dir: null,
@@ -425,7 +448,8 @@ export class Character implements Updatable {
     });
   }
 
-  /** Go to the home point (rest position) with the go-home clip as travel. */
+  /** Go to the home point (rest position): floats by default; with
+   *  `gait: "walk"` the go-home clip is the travel clip. */
   goHome(opts: Omit<MoveOptions, "base"> = {}): Promise<boolean> {
     return this.moveTo(this.home.x, this.home.y, { ...opts, base: "go-home" });
   }
@@ -609,9 +633,11 @@ export class Character implements Updatable {
         const delta = m.target.clone().sub(this.root.position);
         const dist = delta.length();
         // attack fast, cruise uniform, brake sharply near the target
-        const brakeDist = m.arrive ? m.cruise * 0.24 : 0;
-        const want = dist < brakeDist ? Math.max(0.18 * m.cruise, m.cruise * (dist / brakeDist) ** 1.5) : m.cruise;
-        m.v += (want - m.v) * Math.min(1, dt * (want > m.v ? 10 : 16));
+        // a float eases in and out more softly than a walk
+        const floating = m.gait === "float";
+        const brakeDist = m.arrive ? m.cruise * (floating ? 0.5 : 0.24) : 0;
+        const want = dist < brakeDist ? Math.max((floating ? 0.12 : 0.18) * m.cruise, m.cruise * (dist / brakeDist) ** 1.5) : m.cruise;
+        m.v += (want - m.v) * Math.min(1, dt * (want > m.v ? (floating ? 4 : 10) : floating ? 9 : 16));
         const step = m.v * dt;
         this.faceToward(this.stage.screenFromWorld(m.target).x);
         if (dist <= Math.max(step, 0.02)) {
@@ -626,7 +652,7 @@ export class Character implements Updatable {
           delta.normalize();
           m.dir = delta;
           this.root.position.addScaledVector(delta, step);
-          this.root.position.y += Math.sin(this.clock * 5) * 0.012; // travel bob
+          if (!floating) this.root.position.y += Math.sin(this.clock * 5) * 0.012; // travel bob
         }
       }
     }
@@ -644,7 +670,19 @@ export class Character implements Updatable {
     // ambient bounce; none under reduced motion
     const bobTarget = this.reducedMotion ? 0 : 0.05 * (this.modelHeight / DOT_HEIGHT);
     this.bobAmp += (bobTarget - this.bobAmp) * Math.min(1, dt * 1.5);
-    this.model.position.y = Math.sin(this.clock * 2.1) * this.bobAmp;
+
+    // float: lean toward the direction of travel (the model faces +X in its
+    // own frame, which the yaw turns toward the destination) and a gentle
+    // bob; both ease in and out, and neither exists under reduced motion
+    const flying = m?.kind === "fly" && m.gait === "float" && m.settle < 0 && !this.reducedMotion;
+    const leanTarget = flying ? Math.min(1, m.v / m.cruise) : 0;
+    this.leanAmt += (leanTarget - this.leanAmt) * Math.min(1, dt * 6);
+    this.floatAmt += ((flying ? 1 : 0) - this.floatAmt) * Math.min(1, dt * 5);
+    this.model.rotation.z = -FLOAT_LEAN_RADIANS * this.leanAmt;
+    const unit = this.modelHeight / DOT_HEIGHT;
+    this.model.position.y =
+      Math.sin(this.clock * 2.1) * this.bobAmp * (1 - this.floatAmt) +
+      this.floatAmt * FLOAT_BOB * unit * (0.6 + 0.4 * Math.sin(this.clock * FLOAT_BOB_RADIANS_PER_SECOND));
 
     this.emotes.update(dt, this.facing);
     this.gazePass(dt);
