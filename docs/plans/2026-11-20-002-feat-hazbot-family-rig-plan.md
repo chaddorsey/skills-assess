@@ -149,7 +149,15 @@ at most 2 in every channel; the stage's Hazbot e2e specs still pass.
 **Bail-out:** any pixel differs by more than 2 — restore the old files and
 report. Do not adjust the camera, the tolerance or the model to pass.
 
-- [ ] **F1: Build library, mannequin, shared clips**
+- [x] **F1: Build library, mannequin, shared clips** — done 2026-11-20, commit `9e2d5c6` on branch `family`; tests re-run by the orchestrator (stage 119 passed, `tsc` exit 0; `mannequin.glb` 446,260 bytes). See `docs/completion/F1.md`.
+
+**Amendments after F1 (2026-11-20), binding on F2–F6. Each is a reading the plan's own text forces, with its evidence in `docs/completion/F1.md`; none lowers a threshold.**
+- **F1-a, height.** The mannequin's bounding box (1.742 units) is shorter than Hazbot's (about 2.008) because it has no helmet, so "on-screen height = manifest scale × Hazbot's" is measured on the SKELETON: the projected distance from the `root` origin to the `head` bone's origin, same measure on both characters, within 2 px.
+- **F1-b, thrust.** The `thrust-sign` clip alone raises the grip socket 0.4594 units. The runtime `SignProp.thrust` also slides the pole up through the fist (rig spec assigns this to the runtime). The 40 px and 2 px thresholds are unchanged.
+- **F1-c, blink.** `blink` keys eye scale; the runtime suspends it while the card shows.
+- **F1-d, shared clips.** A character's `manifest.json` lists the shared clips it replaces (`replaces_shared`). Only `eager-idle` may be replaced. "Shared clips byte-identical" means every shared clip NOT so listed, compared with `compareSharedClips` from `packages/stage/src/family-contract.ts`; the test also asserts the replaced list is a subset of `["eager-idle"]`.
+- **F1-e, open gap, not in this goal.** Shared `point`, `indicate-region` and `look-at-neighbour` are left-only, as Hazbot's are; the sided sign clips key both arms and the runtime plays one side's tracks. A right-arm point needs either mirroring at load or more clips. Owner's call later.
+- **F1-f, telescope stroke.** One stage on `tele_*`, 0.1545 units: modest beside the rig spec's. A longer stroke needs another bone pair. Owner's call later.
 
 **Dependencies:** F0 · **Model:** Fable 5.2
 **Files:** `assets/family/blender/{lib.py,build_character.py,clips_shared.py}`,
