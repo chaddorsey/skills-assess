@@ -1,0 +1,153 @@
+Source: https://docs.google.com/presentation/d/1na7GxUbYYpAYHLqWp1MZRM7SWeZEF741 (9 slides; text export taken 2026-11-19; images not captured)
+
+Amy
+Inquiry in Earth science
+
+Identifying factors: Descriptions of materials, space, time 
+Interpolations and extrapolations between locations
+Interactions of materials, space and time
+Observations
+Simulations
+Interpretations
+ 
+Defining Questions
+Method Selection
+Useful solutions
+Historical Representations
+
+Structured
+Guided
+Open
+Defining question
+What is the role of {windspeed/wind direction/drought/terrain/vegetation} in the spread of wildfires?
+How would you explore the role of {wind/drought/terrain/vegetation}  in the spread of wildfires?
+What conditions affect the spread of wildfires?
+Method Selection
+Observations
+Simulation
+Sim: tell users how to set up and compare spread with different wind speeds,Obs: spread of wildfire with diff wind speeds
+sim: Determine the ways to control variables and set up comparison  wind speeds. Collect acres burned for a given time.Obs: obs spread of wildfire, observe  acres burned
+sim: Use what you know about wildfire spread to set conditions to answer your questions about how environmental factors affects the spread of wildfires. Obs. Collect data on the different variables and combination of different variables. 
+Arriving at  Solutions
+Interpolations
+Interactions
+Description of how wind speed affects the spread of wildfires.
+determination that wind speed  affects wildfire spread but interpreting confounding factors (location of spark for example)
+Defining possible causal connections, estimating the multi factor environmental interactions on spread, recognizing that different portions of simulation behave differently and determine causality. 
+
+Opening phenomenon (e.g. fire suppression)
+Description/ video/ images, something to set the state. 
+
+Defining Question: What is the goal of the page? 
+∙      Tutor provide with a starting question 
+Methods: Where to start:
+∙      Tutor: Ask students about what they know, and what would be the best way to answer this question? (Help refine the scientific process --) (knowledge). (Gated…we want to know where the students are starting?) (is there something that needs to be understood)
+
+tutor: Look around the simulation…ask user how they might use it to answer the question. 
+∙      Tutor: Help students explore the simulation and use the simulation, “how would you set up an experiment.” 
+o   Prompts related to setting up zones the same or different. coachmarks like Hazbot but scaffolded.
+User asks how to use it. 
+Observations: After the simulation runs: 
+∙      Tutor: Describe what you observed in the simulation--Ideally have students “freeze simulation and in annotation mode point to or circle things that the Tutor can interpret and give feedback on.)
+∙      Tutor: Look at the graph and describe what you observed there. (similar “freeze mode annotation)”
+.      Tutor: prompts focus on time and space (over same amount of time how much area is burned)
+∙      Tutor: Help students make observations…by asking questions: When wind speed is lower what happens? 
+When wind speed is higher how does it affect the spread of wildfires? Etc. 
+∙      Tutor: suggestions (materials) —are there conditions in which the wind speed did not affect wildfire spread as you expected?  (suggest additional runs)
+∙      Tutor: What would you use as evidence to support your conclusions? How should you pull the evidence together?
+∙      Tutor: help user set up a Collection  data table….on wind speed and acres burned in a table across several runs.
+Interpretations and interpolations:
+∙      Tutor: Why do you think wind speed affects the spread of wildfires the way it does?
+∙      Tutor: Here is a fire triangle. Based on your observations and what you know….how does wind affect data table. 
+
+Opening Phenomenon
+In the early 1900s, the US Forest Service began putting out all wildfires as quickly as possible. As a result of this fire suppression, many forests, grasslands, and shrublands have become overgrown.
+After many years, the forest floors have accumulated tons of dead debris from fallen trees and other plants. The picture below shows a forest in which a fire has not burned through in many years
+
+
+
+
+
+Do you think putting out small wildfires change forests over time? How do you think  putting out small wildfires changes the spread of big wildfires over time? 
+Work with your sim partner to investigate wildfire phenomena. Click the button below to get started.
+
+Let’s get started. Do you need to learn more about wildfires and fire suppression or do you have an idea already you want to use the simulation to test? 
+Describe how you think putting out small fires will change the spread of wildfires over time. 
+
+Activity intro and background is open
+Need to introduce the “Sim Partner”  
+Simulation is gated until user gets through framing the opening phenomena.
+First thing is Sim partner needs to describe what it can and cannot do. (helps with understanding the problem but does not give any answers. ) Gives users option on how to get started. (a. learn more about the problem (Prompts user to ask questions about the problem) b. write a hypothesis to test  (User can be wrong, but at least come up with a hypothesis. )
+Once the user writes his/her ideas then the simulation is unlocked
+The activity TOC button (whatever it gets called) includes the Introductory information (so always available to user to reference and the final “product” the storyboard.  (So they know what is expected. (MOre about storyboard in slide 8).
+Meet your Sim partner
+1
+2
+3 +4
+5
+
+Ask questions about wildfire and wildfire suppression. 
+Act Stuff
+6
+
+1   Set-up the Wildfire Explore to answer this question: How does the spread of wildfire in a forest with wildfire suppression compare to a forest with small debris? 
+
+It looks like you didn’t change the vegetation to be able to answer the question.  Make sure one zone is a regular forest and the other zone is a forest with suppression. 
+When the activity is unlocked the Tutor will show the framing question. 
+Offer up help on how to get started an use the simulation and suggest, once you have run the simulation a few times click the “?”  when you are ready to get more ideas. .
+It will also follow student actions and after a run, and coach the user with both text 
+and coachmarks similar to the Hazbot idea.
+If time goes by, t coachmark Hazbot like thing he can ask “Do you need help?” or “Do you have any questions about the simulation?” something like that.
+Yes/No
+Your Sim partner
+Click here to help get started and learn how to use the simulation.
+2       
+3   
+4   
+ Click here to get help on setting up the simulation. 
+Act Stuff
+
+Observations/Annotations.
+Great. How does the simulation show how fast the fire spreads?  Use the annotation tool to show evidence. 
+Click the annotation tools
+Describe what you observed when running the simulation that supports or opposes your ideas about widlfire spread.
+2  
+1  
+1a  
+1 and 1a:  on the menu bar is an annotation tool.  It provides an ability for the user to mark over the simulation. 
+2.Sim partner will highlight the annotation tool and like coachmarks etc. help user learn how to use it.
+3. Give instructions on how to use annotation tool Analyze how user is interacting and annotating to help students notice important evidence. (And provide “save button). 
+3a.. Without telling exactly what to look for, prompt for features (compare size of burn, look at graph, is there something about zones)
+4. Provide prompts for students to answer. and gives ‘need help’ suggestions.  And when students are satisfied with answers they can save their answers as well so they don’t have scroll back. 
+
+3 + 3a  
+4  
+Questions: Can you save a (1) snapshot, or a whole model run, (3) annotate over either, (4) save multiple things, (5) refer back to these saved things, (edit/remove/add, is there a limit to the number you can have)?
+Build a notebook of things, pick final things, and write about them.
+ Click here to get help on setting up the simulation. 
+Act Stuff
+These two modes are important. We want users to both pay attention to the simulation and graph output and describe what they are observing. When clicking the annotation tool, a description of what tool can do, and guidance on what students should be annotating.  The description will include specific questions for students to answer. "Describe how the fires burned" Describe how the graph supports your ideas about wildfire spread in these scenarios" type of questions. 
+"What fire spread fastest?" "What evidence do you have that supports your ideas"
+
+Interpretations.
+Sim Partner: When you think you have the evidence to answer the question above  create a storyboard. 
+Click to create a storyboard. 
+
+ 
+1  
+2  
+1   Answer this question: How does the spread of wildfire in a forest with wildfire suppression compare to a forest with small debris? 
+
+1 SimPartner reminds user of goal of investigation. 
+2.User will click the “storyboard” icon and be guided to collect “snapshots of annotated simulation”
+“responses to Simpartner prompts that include evidence and explanations.
+
+3. When this is clicked there is instruction in the storyboard that has students include simulation w/ annotations, and answers already included in the text along the way. As well as a CER type prompt students need to fill out.
+
+
+
+
+Can use alligator to share (or something) storyboard with teacher.
+AI generates report for teacher to help them know how the kids did, summarizes, and give guiding questions.
+Act Stuff
+

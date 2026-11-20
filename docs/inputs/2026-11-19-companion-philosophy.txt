@@ -1,0 +1,81 @@
+Source: https://docs.google.com/document/d/15STC_PW7eUIt4bEjORUtas8mGiCbmPDdb-cEHVQacWQ (private; text export taken 2026-11-19)
+
+﻿Overall, our goal is to start students with an experience that brings them directly into the inquiry and, at all times, meets them where they are. 
+
+
+This primarily involves three perspectives and UX considerations:
+1. Full-screen experience from the get-go, evolving with the student. The student should enter an activity of this design, seeing the wildfire simulation directly and able to manipulate it from the beginning.
+ 
+Our goal is to engage students in exploring and inquiring about the interface and what it does from the first moment, but to increase the sophistication of their understanding and exploration over time. 
+
+
+To do this, we envision a process at the beginning of onboarding in which the student is given the opportunity to gradually and increasingly experience the capabilities and features of the simulation. We envision this starting as a student exploration of a very limited set of adjustable parameters in the form of a simulation frame that includes only one or very few buttons to be adjusted. 
+
+
+The student would be encouraged to explore that button through nonverbal means, such as highlighting or blinking of interface items, as the student successfully navigates the available affordance. For example, as the student makes a first run of a simulation with a spark placed down and sees a fire occur, they are rewarded with some type of positive UI indication and witness the transformation of the UI around the simulation (such that it now includes additional affordances). This notion of progressive disclosure is one that we intend to leverage to keep the student engaged and continue to meet them at their level. 
+We expect that this progressive disclosure will continue through several unfoldings of the main interface capability itself until the student is working with an interface that is relatively mature and full-featured. At each stage of the disclosure, it will be important for us to have a clear set of targets defined for what we expect sufficient exploration to entail. We note that this should not be sharply defined. That is, we are not trying to get the student to a very specific goal or get them to complete a quantitative target, but rather we are attempting to get the student to a new level of exploration and familiarity with the interface. 
+
+
+On initial levels, we expect that this goal and exploration are primarily situative and familiarizing. That is, we expect that the primary aim of early stages of this disclosure is simply for students to understand what the interface is capable of and make some moves and adjustments to explore the possibilities. We do expect to nudge the student to explore the full range of possibilities. For example, we have a student who has not explored different levels of drought. We want to make sure that the student is encouraged to recognize that those controls exist and begin to explore them. 
+
+
+This layer — of encouraging increasing exploration during progressive UI disclosure — is a balance between enabling and encouraging the student to simply explore the UI and its affordances, and encouraging the students to notice and wonder about the phenomena they are seeing. This balance is part of the next important onboarding aspect we want to underscore and encourage or reinforce. 
+
+
+1. Onboarding and relationship with feedback companion
+ 
+A second key aspect of these early stages of interaction within the environment concerns the student's connection to our Hazbot interactive feedback companion. We see the connection between the student and the feedback companion as critical for encouraging students' inquisitive exploration and capturing information about the state of their reasoning at various crucial points. However, we recognize that there is a tenuous balance to be struck in any case when a student is interacting with an uninvited third party in the course of their learning. 
+
+
+The goal of our onboarding experiment is to play with and investigate options for presenting and orchestrating early interactions with this feedback event companion. In such a way, we can engender trust between the student and the companion and lay the groundwork for the student's interaction with the companion in future stages of investigation. 
+
+
+As a result, this early-stage interaction with the feedback companion is both highly critical and highly experimental. We anticipate needing to try many, many different subtle interaction approaches and engage them at different and varying critical time points in the student's early introduction to the experience (such that we can foster a proper sense of engagement, delight, and trust between the student and the companion).
+
+
+This, at times, will feel trivial or perhaps too light touch, or may require the introduction of elements that seem "cute" or superficial. However, it is far from that. If we are to create a companion that has any opportunity to properly engage a student with deeper reasoning tasks, the companion must have established itself as a trusted colleague within the experience and have gained the student's willingness to engage.
+
+
+This likely involves many subtle factors that we will need to tease out over time, but a couple of the most critical ones involve:
+1. Delight: ensuring that the experience from the beginning with this companion is one of intrigue and delight for the student in a way that does not come across as heavy-handed, pedagogical, top-down, or even educative (perhaps in the first place), but rather appears to and involves fun, light-touch, student-engaging interactions from the beginning.
+ 1. Trust. At all times, the student must trust this feedback companion. This may be subtle at the beginning and, in many ways, will remain subtle throughout, but it will involve establishing and cueing to a series of principles that the agent companion does not violate with the student (so that, at all times, the student understands the role of the companion and sees it as consistent and reliable). Throughout the experience, this trust must be established early, reinforced often, and not violated. Examples of those principles, which are still very much under development, might include:- Recognizing that the companion does not submit information itself, but rather makes suggestions and allows the student to initiate actions.
+- Recognizing that the companion is present to play a thought partner role rather than an educative role, so that statements made with and to the companion become seen as inside baseball statements for personal growth (rather than overt statements that become something the student needs to worry about having brought back in the wrong contexts later).
+- Recognizing that the role of the agent companion is one of not teaching or presenting content, but one of friendly provoking and potentially accountability buddy status over time, so that the student does not see the agent as somebody additional to answer to, but rather sees its contributions as cooperative.
+
+
+ 
+1. Value. In order to establish the usefulness of the cooperative feedback agent over time, the student must see value in the information the agent is providing. That means that whatever information the agent supplies to the student must be things that the student recognizes as helpful. This, again, is subtle but especially crucial in the early stages. If early interactions seem trivial, instructive, or instructional, or seem to simply be wasting time or ancillary, the student will not see the feedback companion as something of utility. The opportunity for trust building will be lost from the get-go. In contrast, if the feedback companion is able to connect and cooperate at points and in ways that provide value for the student in exploring, engaging, and ideally understanding and reasoning, then we will be beginning to accomplish our purpose. This will start small, perhaps simply by having the companion be a note taker or a short provoker to identify elements that are important in what the student did. Over time, ideally, it will become something that is more sophisticated and rich in terms of interaction with the student and their exploration.
+
+
+
+
+assessment and student goals/orientation
+
+
+Within this frame, our overall goal is one of continuous assessment in the new paradigms that this project is beginning to adopt. This assessment looks different than traditional assessment and is vastly different from the pre-post paradigm or even a large-scale end-of-experience test.
+
+
+In general, the type of assessment we are aiming to engender is process-based, ongoing, evolving, and evocative of skills, principles, and cross-cutting concepts. Rather than stiff, specific pieces of content and understanding of facts, the aim of our assessment is to understand, at any given point, where the student is on a variety of metrics that we select as crucial to track over time.
+
+
+These metrics may form an evolving "learning card" for each student, in which the student's current state and progress on skills such as problem solving or critical thinking, as well as larger domain-focused skills such as scientific investigation, are tracked. This tracking has at least two layers:
+1. The learning card layer, which reports on and demonstrates the student's current state on a battery of tracked skills at any given time.
+2. The underlayer, which is composed of extensive evidence trains extracted from the student's overall experience. That overall experience evidence train includes things such as log files and processed meta log files of students' experiences interacting with simulation, as well as student responses and revisions to responses about text-based arguments, and student responses to other questions and investigations during the course of a module and their learning.
+ This overall evidence train is the critical component of our next-generation AI-based assessment frame that has an opportunity to hold up for the field examples of what this type of rich assessment could look like. A few of the important aspects of this include providing de facto learning card examples that show students' scores on durable skills frameworks with evidence that is provided from log file trains, among other things. It also is primarily an aggregate of multiple different indicators of students' experience and achievement toward that particular skill as an end. 
+
+
+The other layer of this that is important is helping people recognize the type of assessment approach we are adopting in this work and how it can inform the perspective on measurement of things like these durable skills. The state of supports that a student has accessed at any given time in achieving goals along the track of a particular skill is also encompassed as part of the overall assessment regime and noted.
+
+
+An assessment of a student's achievement on a durable skill comes with a variety of essential asterisks, where the asterisks themselves are almost as important as the score. Those asterisks include:
+- Notations of the types and richness of evidence contributing to that score
+- The number of times and differing scenarios in which the student has experienced opportunities to demonstrate their proclivity and ability toward that score
+- Notation, at all times, of the conditions and supports provided to the student in their achievement of goals contributing to that score
+
+
+
+
+In creating a learning card that contains the ability to drill down to see this richness, we are both holding up an example of a learning card that the field can follow in general and see in action. We are also providing a stake in the ground around the type of information that needs to underlie such a learning card and the overall potential for including the concept of conditions and supports as a key aspect of student ratings in any portable learning scenario.
+
+
+We see this as much more than metadata, but rather a critical aspect of providing a window into individual students' experiences and needs. It is a crucial opportunity for connecting this type of assessment to the very real needs of differentiation and support across today's complicated classroom environments.
