@@ -7,6 +7,7 @@ import { createSimFrame } from "./sim-frame";
 import { RUNGS, rungQuery } from "./rungs/rungs";
 import { mountHazbot } from "./features/hazbot";
 import { mountActions } from "./features/actions";
+import { mountScript } from "./features/script";
 
 export interface FeatureContext {
   readonly surface: Surface;
@@ -60,3 +61,6 @@ registerFeature((c) => {
 // Units 4, 5: Hazbot on the stage. Units 7, 9: the record and the single gate.
 const hazbot = mountHazbot(surface);
 export const actions = mountActions(ctx, bridge, hazbot, RUNGS[0]!.id);
+// Unit 11: an authored script, when the URL asks for one (?script=fixture-cross).
+const script = mountScript(actions.dispatcher, host);
+debug.script = () => ({ name: script.name, running: script.run !== null, errors: script.errors });

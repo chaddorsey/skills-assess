@@ -519,7 +519,7 @@ exists, and pressing it returns the camera pose to within 1e-3 and removes it.
 **M1 — first thing worth showing:** the character crosses the surface to the
 real simulation, turns to the burn, and the burn lights up in the model itself.
 
-- [ ] **Unit 11: Script source** — port `demo/demo-lang.js` and its schema, with
+- [x] **Unit 11: Script source** — port `demo/demo-lang.js` and its schema, with
   verbs retargeted to the vocabulary plus `wait for <predicate>` and `on <event>`.
   Files `apps/activity/src/sources/script/{language.ts,runner.ts,schema.json}`,
   `apps/activity/src/scripts/fixture-cross.hazbot`. Dependencies: 9. Tests: three
