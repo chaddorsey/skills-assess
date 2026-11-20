@@ -24,6 +24,7 @@
     "verb": {
       "enum": [
         "moveTo",
+        "stepTo",
         "lookAt",
         "pointAt",
         "emote",
@@ -32,8 +33,12 @@
         "say",
         "view",
         "restoreView",
+        "openGraph",
+        "closeGraph",
         "highlight",
         "clearHighlight",
+        "highlightGraph",
+        "clearGraphHighlight",
         "cover",
         "uncover",
         "hold",
@@ -64,6 +69,22 @@
         "terrain-panel-container",
         "terrain-next",
         "terrain-wind"
+      ]
+    },
+    "anyAnchorId": {
+      "enum": [
+        "restart-button",
+        "clear-all-button",
+        "terrain-button",
+        "spark-button",
+        "start-button",
+        "fireline-button",
+        "helitack-button",
+        "terrain-panel-container",
+        "terrain-next",
+        "terrain-wind",
+        "right-panel-tab",
+        "right-panel"
       ]
     },
     "surfaceId": {
@@ -109,7 +130,7 @@
               "const": "anchor"
             },
             "id": {
-              "$ref": "#/$defs/anchorId"
+              "$ref": "#/$defs/anyAnchorId"
             }
           }
         },
@@ -144,6 +165,33 @@
               "$ref": "#/$defs/regionRef"
             }
           }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "series",
+            "stretch"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "graph"
+            },
+            "series": {
+              "enum": [
+                "zone1",
+                "zone2",
+                "zone3"
+              ]
+            },
+            "stretch": {
+              "enum": [
+                "whole",
+                "steepest"
+              ]
+            }
+          }
         }
       ]
     },
@@ -159,6 +207,22 @@
           "properties": {
             "type": {
               "const": "moveTo"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "stepTo"
             },
             "target": {
               "$ref": "#/$defs/target"
@@ -241,7 +305,7 @@
               "const": "pulse"
             },
             "anchor": {
-              "$ref": "#/$defs/anchorId"
+              "$ref": "#/$defs/anyAnchorId"
             }
           }
         },
@@ -302,6 +366,30 @@
         {
           "type": "object",
           "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "openGraph"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "closeGraph"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
             "type",
             "region",
             "style"
@@ -332,6 +420,45 @@
           "properties": {
             "type": {
               "const": "clearHighlight"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "series",
+            "stretch"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "highlightGraph"
+            },
+            "series": {
+              "enum": [
+                "zone1",
+                "zone2",
+                "zone3"
+              ]
+            },
+            "stretch": {
+              "enum": [
+                "whole",
+                "steepest"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "clearGraphHighlight"
             }
           }
         },

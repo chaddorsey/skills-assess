@@ -18,8 +18,11 @@
 //   on       := "on" PREDICATE NEWLINE (INDENT (action | wait-for | wait))+
 //   arg      := target | region | anchor | enum | text | duration (by param kind)
 //   target   := "anchor:"ANCHOR | "surface:"SURFACE | "region:"region
+//             | "graph:"SERIES":"STRETCH                  e.g. graph:zone1:steepest
 //   region   := NAME | NAME":"INDEX | "region:"region      e.g. burned, zone:1
-//   anchor   := ANCHOR                    a bare test id
+//   anchor   := ANCHOR                    a bare test id (which anchors a verb
+//                                         accepts is the contracts' decision:
+//                                         see ANY_ANCHOR_IDS in actions.ts)
 //   enum     := VALUE                     a bare value
 //   text     := '"' chars '"'             \" and \\ are escapes
 //   duration := NUMBER("ms"|"s")          1500ms, 30s
@@ -28,6 +31,9 @@ import {
   ACTION_SPECS,
   ACTION_TYPES,
   ANCHOR_IDS,
+  ANY_ANCHOR_IDS,
+  GRAPH_SERIES,
+  GRAPH_STRETCHES,
   HOLD_MAX_MS_LIMIT,
   PREDICATE_NAMES,
   REGION_NAMES,
@@ -159,11 +165,29 @@ function parseTarget(s: string): Parsed<Target> {
     return r.ok ? good({ kind: "region", region: r.value }) : r;
   }
   if (kind === "anchor" || kind === "surface") {
-    const list: readonly string[] = kind === "anchor" ? ANCHOR_IDS : SURFACE_IDS;
+    const list: readonly string[] = kind === "anchor" ? ANY_ANCHOR_IDS : SURFACE_IDS;
     if (!list.includes(rest)) return bad(`no such ${kind} ${JSON.stringify(rest)} (known: ${list.join(", ")})`);
     return good({ kind, id: rest } as Target);
   }
-  return bad(`a target looks like anchor:ID, surface:ID or region:NAME, got ${JSON.stringify(s)}`);
+  if (kind === "graph") {
+    const parts = rest.split(":");
+    if (parts.length !== 2) return bad(`a graph target is graph:SERIES:STRETCH, got ${JSON.stringify(s)}`);
+    const [series, stretch] = parts as [string, string];
+    if (!(GRAPH_SERIES as readonly string[]).includes(series)) {
+      return bad(`no such graph series ${JSON.stringify(series)} (known: ${GRAPH_SERIES.join(", ")})`);
+    }
+    if (!(GRAPH_STRETCHES as readonly string[]).includes(stretch)) {
+      return bad(`no such graph stretch ${JSON.stringify(stretch)} (known: ${GRAPH_STRETCHES.join(", ")})`);
+    }
+    return good({ kind: "graph", series, stretch } as Target);
+  }
+  return bad(`a target looks like anchor:ID, surface:ID, region:NAME or graph:SERIES:STRETCH, got ${JSON.stringify(s)}`);
+}
+
+function parseAnchor(name: string, text: string, list: readonly string[]): Parsed<string> {
+  return list.includes(text)
+    ? good(text)
+    : bad(`${name} names no known anchor ${JSON.stringify(text)} (known: ${list.join(", ")})`);
 }
 
 function parseParam(spec: ParamSpec, name: string, tok: Token): Parsed<unknown> {
@@ -177,10 +201,8 @@ function parseParam(spec: ParamSpec, name: string, tok: Token): Parsed<unknown> 
   switch (spec.kind) {
     case "target": return parseTarget(tok.text);
     case "region": return parseRegion(tok.text);
-    case "anchor":
-      return (ANCHOR_IDS as readonly string[]).includes(tok.text)
-        ? good(tok.text)
-        : bad(`${name} names no known anchor ${JSON.stringify(tok.text)} (known: ${ANCHOR_IDS.join(", ")})`);
+    case "anchor": return parseAnchor(name, tok.text, ANCHOR_IDS);
+    case "anyAnchor": return parseAnchor(name, tok.text, ANY_ANCHOR_IDS);
     case "durationMs": return parseDuration(tok.text, name);
     case "enum":
       return spec.values.includes(tok.text)
@@ -321,7 +343,11 @@ const formatRegion = (r: RegionRef): string => (r.index === undefined ? r.name :
 const formatDuration = (ms: number): string => (ms % 1000 === 0 ? `${ms / 1000}s` : `${ms}ms`);
 
 function formatTarget(t: Target): string {
-  return t.kind === "region" ? `region:${formatRegion(t.region)}` : `${t.kind}:${t.id}`;
+  switch (t.kind) {
+    case "region": return `region:${formatRegion(t.region)}`;
+    case "graph": return `graph:${t.series}:${t.stretch}`;
+    default: return `${t.kind}:${t.id}`;
+  }
 }
 
 export function formatAction(action: Action): string {
@@ -456,6 +482,7 @@ function paramSchema(spec: ParamSpec): Json {
     case "target": return { $ref: "#/$defs/target" };
     case "region": return { $ref: "#/$defs/regionRef" };
     case "anchor": return { $ref: "#/$defs/anchorId" };
+    case "anyAnchor": return { $ref: "#/$defs/anyAnchorId" };
     case "text": return { type: "string", minLength: 1, maxLength: TEXT_MAX_LENGTH, pattern: "\\S" };
     case "durationMs": return { type: "number", exclusiveMinimum: 0, maximum: HOLD_MAX_MS_LIMIT };
     case "enum": return { enum: [...spec.values] };
@@ -493,6 +520,7 @@ export function buildScriptSchema(): Json {
       verb: { enum: [...ACTION_TYPES] },
       predicate: { enum: [...PREDICATE_NAMES] },
       anchorId: { enum: [...ANCHOR_IDS] },
+      anyAnchorId: { enum: [...ANY_ANCHOR_IDS] },
       surfaceId: { enum: [...SURFACE_IDS] },
       regionRef: {
         type: "object",
@@ -502,9 +530,10 @@ export function buildScriptSchema(): Json {
       },
       target: {
         oneOf: [
-          { type: "object", required: ["kind", "id"], additionalProperties: false, properties: { kind: { const: "anchor" }, id: { $ref: "#/$defs/anchorId" } } },
+          { type: "object", required: ["kind", "id"], additionalProperties: false, properties: { kind: { const: "anchor" }, id: { $ref: "#/$defs/anyAnchorId" } } },
           { type: "object", required: ["kind", "id"], additionalProperties: false, properties: { kind: { const: "surface" }, id: { $ref: "#/$defs/surfaceId" } } },
           { type: "object", required: ["kind", "region"], additionalProperties: false, properties: { kind: { const: "region" }, region: { $ref: "#/$defs/regionRef" } } },
+          { type: "object", required: ["kind", "series", "stretch"], additionalProperties: false, properties: { kind: { const: "graph" }, series: { enum: [...GRAPH_SERIES] }, stretch: { enum: [...GRAPH_STRETCHES] } } },
         ],
       },
       action: { oneOf: actionDefs },

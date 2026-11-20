@@ -63,6 +63,32 @@ describe("parseScript: the notation", () => {
     expect(actionsOf("hold activity start-button \"x\" sim.runEnded 1500ms")[0]).toMatchObject({ maxMs: 1500 });
   });
 
+  // Pedagogical engine plan, KE3.
+  it("parses the graph target, the new verbs and the extra anchors", () => {
+    expect(actionsOf("pointAt graph:zone1:steepest")).toEqual([
+      { type: "pointAt", target: { kind: "graph", series: "zone1", stretch: "steepest" } },
+    ]);
+    expect(actionsOf("openGraph\nhighlightGraph zone2 whole\nclearGraphHighlight\ncloseGraph\n")).toEqual([
+      { type: "openGraph" },
+      { type: "highlightGraph", series: "zone2", stretch: "whole" },
+      { type: "clearGraphHighlight" },
+      { type: "closeGraph" },
+    ]);
+    expect(actionsOf("stepTo anchor:right-panel-tab\nstepTo graph:zone3:whole\n")).toEqual([
+      { type: "stepTo", target: { kind: "anchor", id: "right-panel-tab" } },
+      { type: "stepTo", target: { kind: "graph", series: "zone3", stretch: "whole" } },
+    ]);
+    expect(actionsOf("pulse right-panel-tab\nlookAt anchor:right-panel\n")).toEqual([
+      { type: "pulse", anchor: "right-panel-tab" },
+      { type: "lookAt", target: { kind: "anchor", id: "right-panel" } },
+    ]);
+    expect(formatAction({ type: "moveTo", target: { kind: "graph", series: "zone1", stretch: "steepest" } })).toBe(
+      "moveTo graph:zone1:steepest",
+    );
+    expect(formatAction({ type: "highlightGraph", series: "zone1", stretch: "steepest" })).toBe("highlightGraph zone1 steepest");
+    expect(formatAction({ type: "openGraph" })).toBe("openGraph");
+  });
+
   it("parses wait for, wait and on blocks", () => {
     const r = parseScript("wait for sim.runEnded\nwait 2s\non sim.runStarted\n  pulse start-button\n  wait 500ms\ngoHome\n");
     expect(r).toEqual({
@@ -112,6 +138,15 @@ describe("parseScript: every error is reported at parse with its line", () => {
     ["bad region index", "view zone:x\n", 1, "bad-argument", /index/],
     ["bad anchor", "pulse start\n", 1, "bad-argument", /anchor/],
     ["bad enum", "highlight burned glow\n", 1, "bad-argument", /glow/],
+    ["bad graph series", "lookAt graph:zone4:whole\n", 1, "bad-argument", /zone4/],
+    ["bad graph stretch", "lookAt graph:zone1:flattest\n", 1, "bad-argument", /flattest/],
+    ["graph target without a stretch", "lookAt graph:zone1\n", 1, "bad-argument", /graph:SERIES:STRETCH/],
+    ["graph target with too many parts", "lookAt graph:zone1:whole:3\n", 1, "bad-argument", /graph:SERIES:STRETCH/],
+    ["bad highlightGraph series", "highlightGraph zone9 whole\n", 1, "bad-argument", /zone9/],
+    ["highlightGraph without a stretch", "highlightGraph zone1\n", 1, "wrong-argument-count", /highlightGraph takes 2/],
+    ["openGraph with an argument", "openGraph zone1\n", 1, "wrong-argument-count", /openGraph takes 0/],
+    ["cover of an extra anchor", "cover right-panel-tab\n", 1, "bad-argument", /right-panel-tab/],
+    ["hold of an extra anchor", 'hold activity right-panel "x" sim.runEnded 5s\n', 1, "bad-argument", /right-panel/],
     ["bad presenter", 'say robot "hi"\n', 1, "bad-argument", /robot/],
     ["unquoted text", "say hazbot hello\n", 1, "bad-argument", /double quotes/],
     ["quoted non-text", 'highlight "burned" tint\n', 1, "bad-argument", /quotes/],
@@ -178,9 +213,13 @@ function samples(type: ActionType): Action[] {
           { kind: "surface", id: "sim" },
           { kind: "region", region: { name: "burned" } },
           { kind: "region", region: { name: "zone", index: 1 } },
+          { kind: "anchor", id: "right-panel-tab" },
+          { kind: "graph", series: "zone1", stretch: "steepest" },
+          { kind: "graph", series: "zone3", stretch: "whole" },
         ];
       case "region": return [{ name: "burning" }, { name: "town", index: 3 }];
       case "anchor": return ["spark-button"];
+      case "anyAnchor": return ["spark-button", "right-panel-tab", "right-panel"];
       case "text": return ['Say "this" \\ # that'];
       case "durationMs": return [1500, 30_000];
       case "enum": return [...spec.values];
@@ -233,6 +272,25 @@ describe("schema.json", () => {
       expect(o.required).toEqual(["type", ...Object.keys(ACTION_SPECS[t].params)]);
     }
   });
+  it("has the graph target, and keeps the gate anchors apart from the anchors a target or a pulse may name", () => {
+    const d = (schema as unknown as { $defs: Record<string, any> }).$defs;
+    expect(d.anchorId.enum).toHaveLength(10);
+    expect(d.anyAnchorId.enum).toEqual([...d.anchorId.enum, "right-panel-tab", "right-panel"]);
+    const kinds = d.target.oneOf.map((t: any) => t.properties.kind.const);
+    expect(kinds).toEqual(["anchor", "surface", "region", "graph"]);
+    const graph = d.target.oneOf[3];
+    expect(graph.required).toEqual(["kind", "series", "stretch"]);
+    expect(graph.properties.series.enum).toEqual(["zone1", "zone2", "zone3"]);
+    expect(graph.properties.stretch.enum).toEqual(["whole", "steepest"]);
+    expect(d.target.oneOf[0].properties.id).toEqual({ $ref: "#/$defs/anyAnchorId" });
+    const paramsOf = (type: string) => d.action.oneOf.find((o: any) => o.properties.type.const === type).properties;
+    expect(paramsOf("pulse").anchor).toEqual({ $ref: "#/$defs/anyAnchorId" });
+    for (const type of ["cover", "uncover", "hold", "operate"]) {
+      expect(paramsOf(type).anchor, type).toEqual({ $ref: "#/$defs/anchorId" });
+    }
+    expect(paramsOf("highlightGraph").series).toEqual({ enum: ["zone1", "zone2", "zone3"] });
+  });
+
   it("is exactly what the contracts generate (so it cannot drift)", () => {
     expect(JSON.parse(JSON.stringify(buildScriptSchema()))).toEqual(schema);
   });
@@ -262,6 +320,11 @@ describe("validateScript", () => {
       "nested-handler",
     ],
     ["unknown step kind", { version: 1, steps: [{ kind: "dance", line: 7 }] }, "invalid-script"],
+    [
+      "bad graph target",
+      { version: 1, steps: [{ kind: "action", line: 7, action: { type: "lookAt", target: { kind: "graph", series: "zone1" } } }] },
+      "bad-argument",
+    ],
   ];
   for (const [name, json, kind] of bad) {
     it(`rejects: ${name}`, () => {

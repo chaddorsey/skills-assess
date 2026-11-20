@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
+import type { EvidenceEntry } from "@hazbot/contracts";
 import { exportJsonl, parseJsonl } from "./export";
 import { createRecord } from "./record";
+import type { CreateRecordOptions } from "./record";
 import { createBrowserStore, createMemoryStore, openStore } from "./store";
+import { upgradeEntry } from "./upgrade";
 
 class FakeStorage implements Storage {
   private m = new Map<string, string>();
@@ -124,5 +127,244 @@ describe("export and stamping", () => {
     off();
     r.setRung("s");
     expect(seen).toEqual([2]);
+  });
+});
+
+// ---- Pedagogical engine plan, KE4: who did it, and under what help ------------------
+
+type Entry = EvidenceEntry;
+const studentEvents = (r: { entries(): readonly Entry[] }) =>
+  r.entries().filter((e): e is Extract<Entry, { kind: "student-event" }> => e.kind === "student-event");
+
+function clocked(extra: Partial<CreateRecordOptions> = {}) {
+  const clock = { t: 10_000 };
+  const record = createRecord({ store: createMemoryStore(), now: () => clock.t, sessionId: "s", ...extra });
+  return { clock, record };
+}
+
+describe("attribution of stream events", () => {
+  it("a stream event is the student's, unaided, by default — with the fields in a fixed order", () => {
+    const { record } = clocked();
+    const e = record.appendStreamEvent({ name: "ChartTabShown", data: { a: 1 }, at: 0 });
+    expect(e).toEqual({
+      seq: 2, at: 10_000, rung: null, kind: "student-event", name: "ChartTabShown", data: { a: 1 },
+      actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null,
+    });
+    expect(Object.keys(e)).toEqual([
+      "seq", "at", "rung", "kind", "name", "data", "actor", "causeSeq", "assistance", "supportSeq",
+    ]);
+  });
+
+  it("an expected echo stamps the next matching event as Hazbot's, with its cause, once", () => {
+    const { clock, record } = clocked();
+    record.expectEcho("ChartTabShown", 7, 2_000);
+    clock.t += 500;
+    record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 });
+    record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 });
+    expect(studentEvents(record).map((e) => [e.name, e.actor, e.causeSeq])).toEqual([
+      ["ChartTabShown", "hazbot", 7],
+      ["ChartTabShown", "student", null],
+    ]);
+  });
+
+  it("an event with another name does not use the expectation up, and is the student's", () => {
+    const { record } = clocked();
+    record.expectEcho("ChartTabShown", 7, 2_000);
+    record.appendStreamEvent({ name: "ChartTabHidden", data: undefined, at: 0 });
+    record.appendStreamEvent({ name: "SparkPlaced", data: {}, at: 0 });
+    record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 });
+    expect(studentEvents(record).map((e) => [e.name, e.actor, e.causeSeq])).toEqual([
+      ["ChartTabHidden", "student", null],
+      ["SparkPlaced", "student", null],
+      ["ChartTabShown", "hazbot", 7],
+    ]);
+  });
+
+  it("the window closes: at the limit the echo is Hazbot's, one millisecond later the student's", () => {
+    const atLimit = clocked();
+    atLimit.record.expectEcho("ChartTabShown", 7, 2_000);
+    atLimit.clock.t += 2_000;
+    expect(atLimit.record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toMatchObject({
+      actor: "hazbot", causeSeq: 7,
+    });
+
+    const late = clocked();
+    late.record.expectEcho("ChartTabShown", 7, 2_000);
+    late.clock.t += 2_001;
+    expect(late.record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toMatchObject({
+      actor: "student", causeSeq: null,
+    });
+    // An expired expectation is gone for good, even if the clock is the same later.
+    expect(late.record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toMatchObject({
+      actor: "student", causeSeq: null,
+    });
+  });
+
+  it("expectations for one name are used oldest first, and an expired one is skipped", () => {
+    const { clock, record } = clocked();
+    record.expectEcho("ChartTabShown", 3, 1_000);
+    record.expectEcho("ChartTabHidden", 4, 5_000);
+    record.expectEcho("ChartTabShown", 5, 5_000);
+    record.expectEcho("ChartTabShown", 6, 5_000);
+    clock.t += 1_500; // the first has run out
+    for (const name of ["ChartTabShown", "ChartTabShown", "ChartTabHidden", "ChartTabShown"]) {
+      record.appendStreamEvent({ name, data: undefined, at: 0 });
+    }
+    expect(studentEvents(record).map((e) => [e.name, e.actor, e.causeSeq])).toEqual([
+      ["ChartTabShown", "hazbot", 5],
+      ["ChartTabShown", "hazbot", 6],
+      ["ChartTabHidden", "hazbot", 4],
+      ["ChartTabShown", "student", null],
+    ]);
+  });
+
+  it("a window that is not a positive finite number registers nothing", () => {
+    const { record } = clocked();
+    for (const ttl of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) record.expectEcho("ChartTabShown", 7, ttl);
+    expect(record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toMatchObject({ actor: "student" });
+  });
+
+  it("a Hazbot-caused start still opens a run for the tracker (attribution changes nothing else)", () => {
+    const { record } = clocked();
+    record.expectEcho("SimulationStarted", 9, 1_000);
+    record.appendStreamEvent({ name: "SimulationStarted", data: {}, at: 0 });
+    record.appendStreamEvent({ name: "SimulationRestarted", data: undefined, at: 0 });
+    expect(record.entries().filter((e) => e.kind === "abandoned")).toHaveLength(1);
+  });
+});
+
+describe("the assist hook", () => {
+  const thinking = {
+    kind: "thinking", box: "think", version: 1, previousSeq: null, text: "Dry burns faster", because: "it lit quicker",
+    frame: null, evidence: [{ kind: "run", run: 1 }], ideaSource: "student",
+  } as const;
+
+  it("is called for stream events and thinking entries only, and its stamp is written", () => {
+    const seen: unknown[] = [];
+    const { record } = clocked({
+      assist: (subject) => {
+        seen.push(subject);
+        return { assistance: "cued", supportSeq: 4 };
+      },
+    });
+    record.expectEcho("ChartTabShown", 7, 1_000);
+    const shown = record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 });
+    const thought = record.append(thinking);
+    record.setRung("rung-1");
+    record.append({ kind: "support", intent: "notice", target: "graph-tab", ladderRung: 2, source: "rules" });
+    record.append({ kind: "uptake", supportSeq: 5, outcome: "taken" });
+    record.append({
+      kind: "elicitation", questionId: "q1", format: "short-question", question: "What were you trying to find out?",
+      response: null, assistance: "prompted-neutral", supportSeq: 5,
+    });
+    expect(shown).toMatchObject({ actor: "hazbot", causeSeq: 7, assistance: "cued", supportSeq: 4 });
+    expect(thought).toMatchObject({ ...thinking, assistance: "cued", supportSeq: 4 });
+    // The hook saw exactly the two, complete but for their stamps, with the actor already decided.
+    expect(seen).toEqual([
+      { kind: "student-event", name: "ChartTabShown", data: undefined, actor: "hazbot", causeSeq: 7 },
+      thinking,
+    ]);
+    expect(record.entries().at(-1)).toMatchObject({ kind: "elicitation", assistance: "prompted-neutral", supportSeq: 5 });
+    expect(record.entries().find((e) => e.kind === "support")).toMatchObject({ rung: "rung-1", ladderRung: 2 });
+  });
+
+  it("defaults to unaided / null when absent, and when it throws", () => {
+    const plain = clocked();
+    expect(plain.record.append(thinking)).toMatchObject({ assistance: "unaided", supportSeq: null });
+    const broken = clocked({
+      assist: () => {
+        throw new Error("boom");
+      },
+    });
+    expect(broken.record.appendStreamEvent({ name: "A", data: undefined, at: 0 })).toMatchObject({
+      assistance: "unaided", supportSeq: null,
+    });
+    expect(broken.record.append(thinking)).toMatchObject({ assistance: "unaided", supportSeq: null });
+  });
+
+  it("a stamp given in the draft is kept, and the hook is not asked", () => {
+    let calls = 0;
+    const { record } = clocked({
+      assist: () => {
+        calls++;
+        return { assistance: "told", supportSeq: 99 };
+      },
+    });
+    const e = record.append({ ...thinking, assistance: "revealed", supportSeq: 3 });
+    expect(e).toMatchObject({ assistance: "revealed", supportSeq: 3 });
+    const activity = record.append({ kind: "student-event", name: "X", data: null, actor: "activity", assistance: "unaided", supportSeq: null });
+    expect(activity).toMatchObject({ actor: "activity", causeSeq: null, assistance: "unaided", supportSeq: null });
+    expect(calls).toBe(0);
+  });
+
+  it("the new entry kinds survive export and parse unchanged", () => {
+    const { record } = clocked();
+    record.append(thinking);
+    record.append({ kind: "support", intent: "elicit", target: "thinking-box", ladderRung: 0, source: "rules" });
+    record.append({
+      kind: "elicitation", questionId: "q1", format: "short-question", question: "Why?",
+      response: { choice: null, text: "to see" }, assistance: "prompted-neutral", supportSeq: 3,
+    });
+    record.append({ kind: "uptake", supportSeq: 3, outcome: "timed-out" });
+    const text = exportJsonl(record.entries());
+    expect(parseJsonl(text)).toEqual(record.entries());
+    expect(exportJsonl(parseJsonl(text))).toBe(text);
+  });
+});
+
+describe("records written before KE4 still load", () => {
+  // Exactly what the record wrote before the four fields existed.
+  const OLD = [
+    { seq: 1, at: 1, rung: null, kind: "session", sessionId: "old", persisted: true },
+    { seq: 2, at: 2, rung: "rung-1", kind: "rung", enteredRung: "rung-1" },
+    { seq: 3, at: 3, rung: "rung-1", kind: "student-event", name: "SparkButtonClicked" },
+    { seq: 4, at: 4, rung: "rung-1", kind: "student-event", name: "SimulationStarted", data: { zones: [] } },
+    { seq: 5, at: 5, rung: "rung-1", kind: "action-dispatched", source: "script", action: { type: "goHome" } },
+  ];
+  const NEW_FIELDS = { actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null };
+
+  it("from browser storage: missing fields read as student / unaided / null, storage not rewritten", () => {
+    const storage = new FakeStorage();
+    for (const e of OLD) storage.setItem(`hazbot.evidence.v1.${String(e.seq).padStart(10, "0")}`, JSON.stringify(e));
+    const before = JSON.stringify([...Array(storage.length).keys()].map((i) => storage.getItem(storage.key(i)!)));
+    const r = createRecord({ store: createBrowserStore(storage), sessionId: "new" });
+    expect(r.entries().slice(0, 5)).toEqual([
+      OLD[0],
+      OLD[1],
+      { ...OLD[2], ...NEW_FIELDS },
+      { ...OLD[3], ...NEW_FIELDS },
+      OLD[4],
+    ]);
+    // The sequence continues, the rung survives, and the open run is still known.
+    expect(r.entries()[5]).toMatchObject({ seq: 6, kind: "session", sessionId: "new" });
+    r.appendStreamEvent({ name: "SimulationRestarted", data: undefined, at: 0 });
+    expect(r.entries().at(-1)).toMatchObject({ seq: 8, kind: "abandoned", startedSeq: 4, rung: "rung-1" });
+    // The five old keys hold their old bytes.
+    const after = JSON.stringify(OLD.map((e) => storage.getItem(`hazbot.evidence.v1.${String(e.seq).padStart(10, "0")}`)));
+    expect(after).toBe(JSON.stringify(OLD.map((e) => JSON.stringify(e))));
+    expect(before).toBe(after);
+  });
+
+  it("from JSONL: parse upgrades, and the upgraded export is stable", () => {
+    const oldText = OLD.map((e) => JSON.stringify(e) + "\n").join("");
+    const parsed = parseJsonl(oldText);
+    expect(parsed[2]).toEqual({ ...OLD[2], ...NEW_FIELDS });
+    expect(parsed[0]).toEqual(OLD[0]);
+    const upgraded = exportJsonl(parsed);
+    expect(upgraded).not.toBe(oldText);
+    expect(exportJsonl(parseJsonl(upgraded))).toBe(upgraded);
+    // Only the stream events grew, and only by the four fields at the end.
+    const suffix = ',"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}';
+    expect(upgraded.split("\n")[2]).toBe(JSON.stringify(OLD[2]).slice(0, -1) + suffix);
+    expect(upgraded.split("\n")[4]).toBe(JSON.stringify(OLD[4]));
+  });
+
+  it("upgradeEntry keeps what is present and returns an up-to-date entry as the same object", () => {
+    const hazbot = { seq: 9, at: 9, rung: null, kind: "student-event", name: "ChartTabShown", data: null, actor: "hazbot", causeSeq: 8, assistance: "revealed", supportSeq: 7 } as const;
+    expect(upgradeEntry(hazbot)).toBe(hazbot);
+    const partial = { seq: 9, at: 9, rung: null, kind: "student-event", name: "X", data: null, actor: "hazbot", causeSeq: 8 };
+    expect(upgradeEntry(partial as never)).toEqual({ ...partial, assistance: "unaided", supportSeq: null });
+    const other = { seq: 1, at: 1, rung: null, kind: "abandoned", startedSeq: 1 } as const;
+    expect(upgradeEntry(other)).toBe(other);
   });
 });

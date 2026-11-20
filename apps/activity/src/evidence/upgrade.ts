@@ -1,0 +1,30 @@
+import type { EvidenceEntry } from "@hazbot/contracts";
+
+// Reading records written before the pedagogical engine plan's KE4.
+//
+// Until then a `student-event` entry was `{seq, at, rung, kind, name, data}`.
+// KE4 added `actor`, `causeSeq`, `assistance` and `supportSeq`. Nothing was
+// attributed and nothing was supported before KE4, so an entry lacking them
+// is read as: the student did it (`actor: "student"`, `causeSeq: null`),
+// without help (`assistance: "unaided"`, `supportSeq: null`).
+//
+// This is applied wherever stored entries are READ — by createRecord over
+// what the store loads, and by parseJsonl — so everything downstream may rely
+// on the fields being present. Storage is not rewritten: the record is
+// append-only, an old entry keeps its old bytes under its key, and the
+// storage prefix stays `hazbot.evidence.v1.`. A field that is present is kept
+// as it is; an entry needing nothing is returned as the same object.
+export function upgradeEntry(entry: EvidenceEntry): EvidenceEntry {
+  if (entry === null || typeof entry !== "object" || entry.kind !== "student-event") return entry;
+  const e = entry as Partial<typeof entry> & typeof entry;
+  if (e.actor !== undefined && e.causeSeq !== undefined && e.assistance !== undefined && e.supportSeq !== undefined) {
+    return entry;
+  }
+  return {
+    ...entry,
+    actor: e.actor ?? "student",
+    causeSeq: e.causeSeq ?? null,
+    assistance: e.assistance ?? "unaided",
+    supportSeq: e.supportSeq ?? null,
+  };
+}

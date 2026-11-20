@@ -1,0 +1,223 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import * as engine from "./engine";
+import {
+  ACTORS,
+  ASSISTANCE_STATES,
+  ELICITATION_FORMATS,
+  ENGINE_BUDGET,
+  ENGINE_TARGETS,
+  ENGINE_TARGET_IDS,
+  ENGINE_TARGET_KINDS,
+  EVIDENCE_KINDS,
+  EVIDENCE_REF_KINDS,
+  FRAME_DIRECTIONS,
+  FRAME_OUTCOMES,
+  FRAME_VARIABLES,
+  IDEA_SOURCES,
+  INQUIRY_TYPES,
+  INTENT_NAMES,
+  LADDER_RUNGS,
+  LADDER_TOP_RUNG,
+  THINKING_BOXES,
+  UPTAKE_OUTCOMES,
+  type EngineSnapshot,
+  type EvidenceDraft,
+  type EvidenceEntry,
+  type EvidenceRef,
+  type Intent,
+  type LadderRung,
+} from "./index";
+
+const text = readFileSync(fileURLToPath(new URL("./engine.ts", import.meta.url)), "utf8");
+
+describe("engine.ts is types and tables only", () => {
+  it("exports no function at runtime", () => {
+    expect(Object.keys(engine).length).toBeGreaterThan(0);
+    for (const [name, value] of Object.entries(engine)) {
+      expect(typeof value, name).not.toBe("function");
+    }
+  });
+
+  it("declares no exported function, class or arrow function", () => {
+    expect(text).not.toMatch(/export\s+(default\s+)?(async\s+)?(function|class)\b/);
+    expect(text).not.toMatch(/export\s+const\s+\w+\s*(:[^=]+)?=\s*(async\s*)?(\([^)]*\)|\w+)\s*=>/);
+    expect(text).not.toMatch(/=>\s*[{(]/);
+  });
+});
+
+describe("assistance states", () => {
+  it("are exactly seven, as REQ §7.1 rule 6 amends REQ §4.1", () => {
+    expect(ASSISTANCE_STATES).toEqual([
+      "unaided",
+      "cued",
+      "revealed",
+      "prompted-neutral",
+      "prompted-content",
+      "told",
+      "unaided-after-support",
+    ]);
+    expect(ASSISTANCE_STATES).toHaveLength(7);
+    expect(new Set(ASSISTANCE_STATES).size).toBe(7);
+  });
+
+  it("have no value meaning not observed", () => {
+    for (const s of ASSISTANCE_STATES) expect(s).not.toMatch(/observed|none|unknown/);
+  });
+});
+
+describe("the support ladder", () => {
+  it("has exactly eight rungs, 0–7, in order, each with the state it records", () => {
+    expect(LADDER_RUNGS.map((r) => [r.rung, r.name, r.records])).toEqual([
+      [0, "wait", "unaided"],
+      [1, "glance", "cued"],
+      [2, "indicate", "cued"],
+      [3, "emphasise", "cued"],
+      [4, "reveal", "revealed"],
+      [5, "focus", "revealed"],
+      [6, "ask", "prompted-content"],
+      [7, "tell", "told"],
+    ]);
+    expect(LADDER_RUNGS).toHaveLength(8);
+    LADDER_RUNGS.forEach((r, i) => expect(r.rung).toBe(i));
+    for (const r of LADDER_RUNGS) expect(ASSISTANCE_STATES).toContain(r.records);
+  });
+
+  it("has no rung 8: show is on hold and deliberately absent", () => {
+    expect(LADDER_TOP_RUNG).toBe(7);
+    expect(LADDER_RUNGS.map((r) => r.name as string)).not.toContain("show");
+    expect(LADDER_RUNGS.some((r) => (r.rung as number) > 7)).toBe(false);
+    // The absence is stated where the table is, not left to be inferred.
+    expect(text).toMatch(/Rung 8[^]*ON HOLD[^]*DELIBERATELY ABSENT/);
+  });
+
+  it("rungs 1–3 are wordless; ask and tell are not", () => {
+    expect(LADDER_RUNGS.filter((r) => !r.wordless).map((r) => r.rung)).toEqual([6, 7]);
+  });
+});
+
+describe("intents", () => {
+  it("are exactly the fifteen of REQ §4.4's table, in its order", () => {
+    expect(INTENT_NAMES).toEqual([
+      "elicit",
+      "predict",
+      "notice",
+      "orient",
+      "compare",
+      "nameGap",
+      "reason",
+      "returnToSim",
+      "seekEvidence",
+      "rival",
+      "backFromOutcome",
+      "limits",
+      "affirm",
+      "encourage",
+      "holdBack",
+    ]);
+    expect(INTENT_NAMES).toHaveLength(15);
+    expect(new Set(INTENT_NAMES).size).toBe(15);
+  });
+
+  it("equal the intent column of the requirements document itself", () => {
+    const req = readFileSync(
+      fileURLToPath(new URL("../../../docs/brainstorms/2026-11-20-pedagogical-engine-requirements.md", import.meta.url)),
+      "utf8",
+    );
+    const start = req.indexOf("| Intent | Purpose |");
+    expect(start).toBeGreaterThan(0);
+    const names: string[] = [];
+    for (const line of req.slice(start).split("\n").slice(2)) {
+      const m = /^\| `(\w+)` \|/.exec(line);
+      if (!m) break;
+      names.push(m[1]!);
+    }
+    expect(names).toEqual([...INTENT_NAMES]);
+  });
+});
+
+describe("the other closed lists", () => {
+  it("actors, idea sources, inquiry types", () => {
+    expect(ACTORS).toEqual(["student", "hazbot", "activity"]);
+    expect(IDEA_SOURCES).toEqual(["student", "sibling", "student-edited"]);
+    expect(INQUIRY_TYPES).toEqual(["causal", "forecasting", "mitigation"]);
+  });
+
+  it("engine target kinds and the first target ids, each with a kind", () => {
+    expect(ENGINE_TARGET_KINDS).toEqual(["control", "phenomenon", "representation", "page-element", "idea"]);
+    expect(ENGINE_TARGET_IDS).toEqual([
+      "graph-tab",
+      "graph-line",
+      "thinking-box",
+      "setup-button",
+      "burned-region",
+      "instructions",
+    ]);
+    expect(Object.keys(ENGINE_TARGETS).sort()).toEqual([...ENGINE_TARGET_IDS].sort());
+    for (const id of ENGINE_TARGET_IDS) expect(ENGINE_TARGET_KINDS).toContain(ENGINE_TARGETS[id].kind);
+  });
+
+  it("the budget of KE9", () => {
+    expect(ENGINE_BUDGET).toEqual({
+      maxInterventionsPerPageVisit: 6,
+      minQuietIntervalMs: 20_000,
+      maxRungDuringRun: 2,
+    });
+    // Whatever may run during a run is wordless.
+    for (const r of LADDER_RUNGS) if (r.rung <= ENGINE_BUDGET.maxRungDuringRun) expect(r.wordless).toBe(true);
+  });
+
+  it("the thinking box: boxes and the frame's three closed enums", () => {
+    expect(THINKING_BOXES).toEqual(["think", "maybe"]);
+    expect(FRAME_VARIABLES).toEqual(["drought", "wind-speed", "wind-direction", "terrain", "vegetation", "spark-position"]);
+    expect(FRAME_OUTCOMES).toEqual(["spread", "burned-area", "intensity"]);
+    expect(FRAME_DIRECTIONS).toEqual(["increase", "decrease", "stay-the-same"]);
+  });
+
+  it("evidence reference kinds, elicitation formats, uptake outcomes", () => {
+    expect(EVIDENCE_REF_KINDS).toEqual(["run", "runPoint", "graph", "snapshot"]);
+    expect(ELICITATION_FORMATS).toHaveLength(6);
+    expect(UPTAKE_OUTCOMES).toEqual(["taken", "timed-out", "superseded"]);
+  });
+
+  it("the four new evidence kinds are in EVIDENCE_KINDS", () => {
+    for (const kind of ["thinking", "elicitation", "support", "uptake"]) expect(EVIDENCE_KINDS).toContain(kind);
+    expect(new Set(EVIDENCE_KINDS).size).toBe(EVIDENCE_KINDS.length);
+  });
+});
+
+// Type-level: checked by `tsc --noEmit`, not at runtime.
+const _runRef: EvidenceRef = { kind: "run", run: 2 };
+// @ts-expect-error a run reference carries its run number
+const _runRefNoNumber: EvidenceRef = { kind: "run" };
+const _intent: Intent = { name: "notice", target: "graph-tab", rung: 1 };
+// @ts-expect-error rung 8 (show) is not a ladder rung
+const _rung8: LadderRung = 8;
+// @ts-expect-error an intent's target is one of the closed list
+const _badTarget: Intent = { name: "notice", target: "moon", rung: 1 };
+// A stream event may be drafted bare; the record fills in the rest.
+const _bareEvent: EvidenceDraft = { kind: "student-event", name: "ChartTabShown", data: undefined };
+// A thinking entry may be drafted without its assistance stamp.
+const _thinking: EvidenceDraft = {
+  kind: "thinking",
+  box: "think",
+  version: 1,
+  previousSeq: null,
+  text: "If I increase drought, then spread will increase",
+  because: "",
+  frame: { variable: "drought", outcome: "spread", direction: "increase" },
+  evidence: [_runRef],
+  ideaSource: "student",
+};
+// The ladder's rung on a support entry is `ladderRung`; `rung` is the page.
+const _support: EvidenceDraft = { kind: "support", intent: "notice", target: "graph-tab", ladderRung: 2, source: "rules" };
+// @ts-expect-error an elicitation's assistance is supplied by whoever appends it
+const _elicitationNoStamp: EvidenceDraft = { kind: "elicitation", questionId: "q", format: "short-question", question: "?", response: null };
+type StudentEvent = Extract<EvidenceEntry, { kind: "student-event" }>;
+// A stored stream event always carries who did it and under what help.
+const _stamped: StudentEvent extends { actor: string; causeSeq: number | null; assistance: string; supportSeq: number | null }
+  ? true
+  : false = true;
+const _snapshotBudget: EngineSnapshot["budget"]["interventionsRemaining"] = 6;
+void [_runRef, _runRefNoNumber, _intent, _rung8, _badTarget, _bareEvent, _thinking, _support, _elicitationNoStamp, _stamped, _snapshotBudget];

@@ -99,6 +99,7 @@ export interface Dispatcher {
 export function isCharacterAction(action: Action): boolean {
   switch (action.type) {
     case "moveTo":
+    case "stepTo":
     case "lookAt":
     case "pointAt":
     case "emote":

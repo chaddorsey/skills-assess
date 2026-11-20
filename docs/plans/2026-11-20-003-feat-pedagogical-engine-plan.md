@@ -149,7 +149,7 @@ passes in `packages/contracts`, `packages/stage`, `packages/sim-host`, `apps/act
 
 ### Wave 0 — sequential
 
-- [ ] **Unit E0: Contracts.** Fable. `packages/contracts/src/engine.ts` (assistance
+- [x] **Unit E0: Contracts.** Fable. `packages/contracts/src/engine.ts` (assistance
   states, ladder rungs, intent names, target kinds for the engine, budget constants,
   thinking-box and evidence-reference types, facts and learner-state shapes);
   additions to `actions.ts` and `evidence.ts` per KE3 and KE4; `DEFAULT_PERMISSIONS`
@@ -164,6 +164,30 @@ passes in `packages/contracts`, `packages/stage`, `packages/sim-host`, `apps/act
     default permissions still deny `operate` for every source;
   - all existing tests pass (dispatcher validation extended for the new actions and
     target kind; realisers for them may reject with `not-implemented` until E1/E2).
+
+**Amendments after E0 (2026-11-20; evidence in `docs/completion/E0.md`).** These
+correct wording above and below; where they differ from a unit's text, they win.
+
+1. A `support` entry's ladder rung is the field `ladderRung`. Every entry already
+   has `rung`, meaning the page. E6, E7 and E10 read `ladderRung`.
+2. KE4's echo is registered from the realiser's `recorded(seq)` callback, because the
+   `action-dispatched` entry — whose `seq` is the `causeSeq` — is written only after
+   the realiser accepts. E1 adds the port that lets a realiser call `record.expectEcho`.
+3. There is no `not-implemented` rejection code; an unrealised action is recorded as
+   `refused` with a reason naming the unit that will realise it.
+4. An elicitation is two entries sharing a `questionId`: asked, then answered. Its
+   assistance state is `prompted-neutral`, set by whoever appends it; no ladder rung
+   records that state.
+5. Thinking-box versions count per box. A save writes an entry only for a box whose
+   content changed.
+6. The engine target `graph-line` names no zone. E6 may extend `Intent` with a
+   series when it needs one, and says so in `E6.md`.
+7. `standingSpot` in `apps/activity/src/features/actions.ts` knows only Concord's ten
+   anchors; E1 extends it for the three extra ones.
+8. Echo expectations are held in memory only; a reload inside the window loses the
+   attribution. Accepted for this pass.
+9. Parallel worktrees run e2e on their own port: `HAZBOT_PORT=<port>` (activity
+   config). Port 5173 may be in use by the owner's own dev server; do not stop it.
 
 ### Wave 1 — parallel
 

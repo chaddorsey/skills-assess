@@ -6,6 +6,9 @@
 import {
   ACTION_SPECS,
   ANCHOR_IDS,
+  ANY_ANCHOR_IDS,
+  GRAPH_SERIES,
+  GRAPH_STRETCHES,
   HOLD_MAX_MS_LIMIT,
   REGION_NAMES,
   SOURCES,
@@ -72,11 +75,30 @@ function validateRegion(x: unknown, where: string): Validated<unknown> {
   return ok({ name: x.name, index: x.index });
 }
 
-function validateAnchor(x: unknown, where: string): Validated<unknown> {
+// `list` is ANCHOR_IDS (Concord's ten: cover, uncover, hold, operate) or
+// ANY_ANCHOR_IDS (the extras too: pulse, and a target of kind `anchor`).
+function validateAnchor(x: unknown, where: string, list: readonly string[]): Validated<unknown> {
   if (typeof x !== "string") return reject("invalid-parameter", `${where} must be an anchor id, got ${show(x)}`);
-  if (!oneOf(ANCHOR_IDS, x)) return reject("unknown-target", `${where} names no known anchor: ${show(x)}`);
+  if (!oneOf(list, x)) {
+    // An extra anchor where only Concord's ten will do is a known anchor in
+    // the wrong place, and the reason says so.
+    return oneOf(ANY_ANCHOR_IDS, x)
+      ? reject("unknown-target", `${where} must be one of Concord's ten anchors; ${show(x)} can only be looked at, gone to, pointed at or pulsed`)
+      : reject("unknown-target", `${where} names no known anchor: ${show(x)}`);
+  }
   return ok(x);
 }
+
+// The fields of each target kind besides `kind`: a closed list of ids, or
+// "region" for a nested RegionRef. Adding a target kind to the contracts
+// without a row here is a compile error.
+type TargetField = readonly string[] | "region";
+const TARGET_FIELDS: { readonly [K in (typeof TARGET_KINDS)[number]]: { readonly [field: string]: TargetField } } = {
+  anchor: { id: ANY_ANCHOR_IDS },
+  surface: { id: SURFACE_IDS },
+  region: { region: "region" },
+  graph: { series: GRAPH_SERIES, stretch: GRAPH_STRETCHES },
+};
 
 function validateTarget(x: unknown, where: string): Validated<unknown> {
   if (!isPlainObject(x)) {
@@ -88,19 +110,31 @@ function validateTarget(x: unknown, where: string): Validated<unknown> {
       `${where} has no known kind: ${show(x.kind)} (known: ${TARGET_KINDS.join(", ")})`,
     );
   }
-  const allowed = x.kind === "region" ? ["kind", "region"] : ["kind", "id"];
-  const extra = extraKeys(x, allowed);
+  const fields = Object.entries(TARGET_FIELDS[x.kind as keyof typeof TARGET_FIELDS]);
+  const extra = extraKeys(x, ["kind", ...fields.map(([name]) => name)]);
   if (extra.length > 0) return reject("invalid-parameter", `${where} has unknown key(s): ${extra.join(", ")}`);
-  if (x.kind === "region") {
-    if (x.region === undefined) return reject("missing-parameter", `${where} is missing region`);
-    const r = validateRegion(x.region, `${where}.region`);
-    return r.ok ? ok({ kind: "region", region: r.value }) : r;
+  const out: Record<string, unknown> = { kind: x.kind };
+  for (const [name, field] of fields) {
+    const v = x[name];
+    if (v === undefined) return reject("missing-parameter", `${where} is missing ${name}`);
+    if (field === "region") {
+      const r = validateRegion(v, `${where}.${name}`);
+      if (!r.ok) return r;
+      out[name] = r.value;
+      continue;
+    }
+    if (typeof v !== "string") return reject("invalid-parameter", `${where}.${name} must be a string, got ${show(v)}`);
+    if (!field.includes(v)) {
+      return reject(
+        "unknown-target",
+        name === "id"
+          ? `${where} names no known ${x.kind}: ${show(v)}`
+          : `${where}.${name} names no known ${x.kind} ${name}: ${show(v)} (known: ${field.join(", ")})`,
+      );
+    }
+    out[name] = v;
   }
-  if (x.id === undefined) return reject("missing-parameter", `${where} is missing id`);
-  if (typeof x.id !== "string") return reject("invalid-parameter", `${where}.id must be a string, got ${show(x.id)}`);
-  const list: readonly string[] = x.kind === "anchor" ? ANCHOR_IDS : SURFACE_IDS;
-  if (!list.includes(x.id)) return reject("unknown-target", `${where} names no known ${x.kind}: ${show(x.id)}`);
-  return ok({ kind: x.kind, id: x.id });
+  return ok(out);
 }
 
 function validateParam(spec: ParamSpec, x: unknown, where: string): Validated<unknown> {
@@ -110,7 +144,9 @@ function validateParam(spec: ParamSpec, x: unknown, where: string): Validated<un
     case "region":
       return validateRegion(x, where);
     case "anchor":
-      return validateAnchor(x, where);
+      return validateAnchor(x, where, ANCHOR_IDS);
+    case "anyAnchor":
+      return validateAnchor(x, where, ANY_ANCHOR_IDS);
     case "text":
       if (typeof x !== "string") return reject("invalid-parameter", `${where} must be text, got ${show(x)}`);
       if (x.trim().length === 0) return reject("invalid-parameter", `${where} must not be empty`);

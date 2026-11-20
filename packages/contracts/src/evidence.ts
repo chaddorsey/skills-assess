@@ -3,6 +3,20 @@
 // It is the dispatcher's only log.
 
 import type { Action, RejectionCode, Source } from "./actions";
+import type {
+  Actor,
+  AssistanceState,
+  ElicitationFormat,
+  ElicitationResponse,
+  EngineTargetId,
+  EvidenceRef,
+  IdeaSource,
+  IntentName,
+  LadderRung,
+  ThinkingBox,
+  ThinkingFrame,
+  UptakeOutcome,
+} from "./engine";
 
 export const EVIDENCE_KINDS = [
   "session",
@@ -14,6 +28,11 @@ export const EVIDENCE_KINDS = [
   "hold-expired",
   "rung",
   "abandoned",
+  // Added by the pedagogical engine plan (KE4).
+  "thinking",
+  "elicitation",
+  "support",
+  "uptake",
 ] as const;
 export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
 
@@ -40,10 +59,31 @@ export interface SessionEntry extends EntryBase {
   // False when browser storage was unavailable and the record is in memory only.
   readonly persisted: boolean;
 }
-export interface StudentEventEntry extends EntryBase {
+// The help a student-authored entry was produced under (plan KE4, REQ §4.1).
+// `supportSeq` is the `support` entry that set `assistance`; null when no
+// support did (always null for `unaided`). There is no "not observed" value:
+// that is the absence of an entry.
+export interface AssistanceStamp {
+  readonly assistance: AssistanceState;
+  readonly supportSeq: number | null;
+}
+
+// The kind is historical: the entry is one event of the simulation's stream,
+// and since KE4 `actor` says who caused it. The simulation logs a panel that
+// Hazbot opened exactly as if the student had opened it, so the record
+// attributes such an event from an expected echo (EvidenceRecord.expectEcho);
+// `causeSeq` is then the `action-dispatched` entry that caused it, and is
+// null for anything the student did.
+//
+// Entries written before KE4 lack `actor`, `causeSeq`, `assistance` and
+// `supportSeq`; they are read as student / null / unaided / null (see
+// upgradeEntry in apps/activity/src/evidence/upgrade.ts).
+export interface StudentEventEntry extends EntryBase, AssistanceStamp {
   readonly kind: "student-event";
   readonly name: string;
   readonly data: unknown;
+  readonly actor: Actor;
+  readonly causeSeq: number | null;
 }
 export interface ActionDispatchedEntry extends EntryBase {
   readonly kind: "action-dispatched";
@@ -86,6 +126,63 @@ export interface AbandonedEntry extends EntryBase {
   readonly startedSeq: number;
 }
 
+// One saved version of one box of the thinking box (plan KE6, REQ §7.2).
+// Versions count from 1 PER BOX; `previousSeq` is the entry holding the
+// version before this one of the same box, null for version 1. A save writes
+// an entry only for a box whose content changed. `because` belongs to the
+// `think` box and is "" for `maybe`, or when the student gave none. Free text
+// is stored, never interpreted.
+export interface ThinkingEntry extends EntryBase, AssistanceStamp {
+  readonly kind: "thinking";
+  readonly box: ThinkingBox;
+  readonly version: number;
+  readonly previousSeq: number | null;
+  readonly text: string;
+  readonly because: string;
+  // The fill-in frame, when the text was built with it; null for free text.
+  readonly frame: ThinkingFrame | null;
+  // The filled evidence slots, in slot order. In this pass only `run`.
+  readonly evidence: readonly EvidenceRef[];
+  readonly ideaSource: IdeaSource;
+}
+
+// A question put to the student and the answer given (REQ §4.4 "elicit
+// first"). The record is append-only, so one question is up to TWO entries
+// sharing `questionId`: the first, with `response: null`, when it is asked;
+// the second, with the response, when it is answered. A question never
+// answered has only the first (and the asking support's `uptake` says
+// `timed-out`). `supportSeq` is the `support` entry that asked. `assistance`
+// describes the response and is `prompted-neutral` for a question that names
+// no content; on the asking entry it is the same value and is evidence of
+// nothing. Supplied by whoever appends; the record does not stamp it.
+export interface ElicitationEntry extends EntryBase, AssistanceStamp {
+  readonly kind: "elicitation";
+  readonly questionId: string;
+  readonly format: ElicitationFormat;
+  // The words shown, frozen as asked.
+  readonly question: string;
+  readonly response: ElicitationResponse | null;
+}
+
+// An intent realised at one ladder rung on one target (REQ §5). A climb is
+// several of these, one per rung tried. NOTE: `rung` (EntryBase) is the
+// simulation rung — the page; the ladder's rung is `ladderRung`.
+export interface SupportEntry extends EntryBase {
+  readonly kind: "support";
+  readonly intent: IntentName;
+  readonly target: EngineTargetId;
+  readonly ladderRung: LadderRung;
+  // Who chose it: `rules` is the engine's policy, `model` an external proposer.
+  readonly source: Source;
+}
+
+// How a support ended (REQ §5 rule 2).
+export interface UptakeEntry extends EntryBase {
+  readonly kind: "uptake";
+  readonly supportSeq: number;
+  readonly outcome: UptakeOutcome;
+}
+
 export type EvidenceEntry =
   | SessionEntry
   | StudentEventEntry
@@ -95,12 +192,26 @@ export type EvidenceEntry =
   | HoldReleasedEntry
   | HoldExpiredEntry
   | RungEntry
-  | AbandonedEntry;
+  | AbandonedEntry
+  | ThinkingEntry
+  | ElicitationEntry
+  | SupportEntry
+  | UptakeEntry;
+
+// The fields the record fills in when a draft leaves them out: who caused a
+// stream event (default student / null), and the assistance stamp of a
+// `student-event` or `thinking` entry (from the record's `assist` hook;
+// default unaided / null). A value given in the draft is kept as given.
+type RecordFilled<E> = E extends StudentEventEntry
+  ? "actor" | "causeSeq" | "assistance" | "supportSeq"
+  : E extends ThinkingEntry
+    ? "assistance" | "supportSeq"
+    : never;
 
 // An entry before the record stamps it.
 export type EvidenceDraft = EvidenceEntry extends infer E
   ? E extends EvidenceEntry
-    ? Omit<E, "seq" | "at" | "rung">
+    ? Omit<E, "seq" | "at" | "rung" | RecordFilled<E>> & Partial<Pick<E, RecordFilled<E> & keyof E>>
     : never
   : never;
 

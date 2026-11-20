@@ -15,10 +15,23 @@ const refuse = (reason: string): RealiserResult => ({ ok: false, reason });
 const accept = (result: PortResult): RealiserResult =>
   result && typeof (result as Promise<void>).then === "function" ? { ok: true, done: result as Promise<void> } : { ok: true };
 
-const describeTarget = (t: Target): string =>
-  t.kind === "region"
-    ? `region ${t.region.name}${t.region.index === undefined ? "" : `[${t.region.index}]`}`
-    : `${t.kind} ${t.id}`;
+const describeTarget = (t: Target): string => {
+  switch (t.kind) {
+    case "region":
+      return `region ${t.region.name}${t.region.index === undefined ? "" : `[${t.region.index}]`}`;
+    case "graph":
+      return `graph ${t.series} (${t.stretch})`;
+    default:
+      return `${t.kind} ${t.id}`;
+  }
+};
+
+// The actions of the pedagogical engine plan (KE3) are in the vocabulary from
+// Unit E0, validated and permitted like any other, but realised by later
+// units. Until then each refuses, naming the unit, so the record says exactly
+// why nothing happened.
+const notYet = (type: string, unit: string) => (): RealiserResult =>
+  refuse(`${type} is not realised yet (Unit ${unit})`);
 
 const NO_CHARACTER = "no character is on the stage (character port not wired)";
 const NO_SURFACE = "the surface is not available (surface port not wired)";
@@ -82,6 +95,13 @@ export function createRealisers(context: RealiserContext): RealiserTable {
     restoreView: restoreViewRealiser(director),
     highlight: (action) => highlighter.highlight(action),
     clearHighlight: () => highlighter.clearHighlight(),
+
+    // Unit E1: the graph (patch 0003). Unit E2: walking as a gait.
+    openGraph: notYet("openGraph", "E1"),
+    closeGraph: notYet("closeGraph", "E1"),
+    highlightGraph: notYet("highlightGraph", "E1"),
+    clearGraphHighlight: notYet("clearGraphHighlight", "E1"),
+    stepTo: notYet("stepTo", "E2"),
 
     cover: (action, context) => (context.gate ? context.gate.cover(action.anchor) : refuse(NO_GATE)),
     uncover: (action, context) => (context.gate ? context.gate.uncover(action.anchor) : refuse(NO_GATE)),

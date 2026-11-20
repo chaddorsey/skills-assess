@@ -3,7 +3,7 @@
 // character on the stage, the prompt area, and where a target is on screen
 // right now (through the bridge). Nothing here realises an action itself.
 import type { Bridge } from "@hazbot/sim-host";
-import { ANCHOR_IDS, type AnchorId, type EvidenceEntry, type Point, type Rect, type Target } from "@hazbot/contracts";
+import { ANCHOR_IDS, type AnyAnchorId, type EvidenceEntry, type Point, type Rect, type Target } from "@hazbot/contracts";
 import {
   createDispatcher,
   type CharacterPort,
@@ -149,7 +149,7 @@ export function mountActions(
     },
     // A ring around a control, on our own surface. Controls sit in the
     // simulation's bar, never on the terrain.
-    pulse(anchor: AnchorId) {
+    pulse(anchor: AnyAnchorId) {
       const found = bridge.anchorRect(anchor);
       if (!found.found) throw new Error(`control ${anchor} is not on screen`);
       const ring = document.createElement("div");
@@ -186,6 +186,11 @@ export function mountActions(
         const p = bridge.projectCell(region.centroid);
         return p && p.visible ? { x: p.x, y: p.y } : null;
       }
+      case "graph":
+        // A line on the simulation's graph. Unit E1 resolves it to a page
+        // point from the chart's own geometry (patch 0003); until then it
+        // "does not currently exist", and an action aimed at it is refused.
+        return null;
     }
   };
 

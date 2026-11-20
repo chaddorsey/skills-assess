@@ -150,6 +150,13 @@ describe("rejected with a reason, nothing realised, and the record says so", () 
     ["a hold longer than the limit", script({ ...startHold, maxMs: 300_001 }), "invalid-parameter"],
     ["an unknown source", { source: "student", action: { type: "goHome" } }, "invalid-parameter"],
     ["a hold imposed by the model (OD2)", { source: "model", action: startHold }, "not-permitted"],
+    // Pedagogical engine plan, KE3.
+    ["a graph target with an unknown series", script({ type: "pointAt", target: { kind: "graph", series: "zone4", stretch: "whole" } }), "unknown-target"],
+    ["a graph target without a stretch", script({ type: "pointAt", target: { kind: "graph", series: "zone1" } }), "missing-parameter"],
+    ["a highlightGraph with an unknown stretch", script({ type: "highlightGraph", series: "zone1", stretch: "peak" }), "invalid-parameter"],
+    ["an openGraph with a parameter", script({ type: "openGraph", series: "zone1" }), "invalid-parameter"],
+    ["a cover on an extra anchor", script({ type: "cover", anchor: "right-panel-tab" }), "unknown-target"],
+    ["a hold on an extra anchor", script({ ...startHold, anchor: "right-panel" }), "unknown-target"],
   ];
   for (const [name, request, code] of cases) {
     it(name, () => {
@@ -427,7 +434,7 @@ describe("the queue", () => {
   it("knows which actions animate the character", () => {
     const character = ACTION_TYPES.filter((type) =>
       isCharacterAction({ type, presenter: "hazbot" } as never));
-    expect(character).toEqual(["moveTo", "lookAt", "pointAt", "emote", "goHome", "say", "setPrompt"]);
+    expect(character).toEqual(["moveTo", "stepTo", "lookAt", "pointAt", "emote", "goHome", "say", "setPrompt"]);
     expect(isCharacterAction({ type: "say", presenter: "activity", text: "x" })).toBe(false);
     expect(isCharacterAction({ type: "setPrompt", presenter: "activity", text: "x" })).toBe(false);
   });
@@ -659,6 +666,94 @@ describe("the default realisers, through the gate", () => {
         ok: false, code: "refused", reason: expect.stringContaining(port),
       });
     }
+  });
+
+  // Pedagogical engine plan, Unit E0: the five new actions are validated and
+  // permitted like any other, and their realisers refuse until E1 / E2.
+  it("the graph actions and stepTo refuse, naming the unit that will realise them", () => {
+    const w = world();
+    for (const [action, reason] of [
+      [{ type: "openGraph" }, "openGraph is not realised yet (Unit E1)"],
+      [{ type: "closeGraph" }, "closeGraph is not realised yet (Unit E1)"],
+      [{ type: "highlightGraph", series: "zone1", stretch: "whole" }, "highlightGraph is not realised yet (Unit E1)"],
+      [{ type: "clearGraphHighlight" }, "clearGraphHighlight is not realised yet (Unit E1)"],
+      [{ type: "stepTo", target: startAnchor }, "stepTo is not realised yet (Unit E2)"],
+    ] as const) {
+      for (const source of ["rules", "model"]) {
+        const out = w.dispatcher.dispatch({ source, action }).outcome();
+        expect(out, `${action.type} from ${source}`).toMatchObject({ ok: false, code: "refused", reason });
+        expect(w.entries().at(-1)).toMatchObject({ kind: "action-rejected", source, action, code: "refused", reason });
+      }
+    }
+    expect(w.calls).toEqual([]);
+    expect(w.ofKind("action-dispatched")).toEqual([]);
+    expect(w.dispatcher.queued()).toBe(0);
+  });
+
+  it("the new actions go through permission: each is denied when its tier is off, and only then", () => {
+    const tiers = { openGraph: "view", closeGraph: "view", highlightGraph: "annotate", clearGraphHighlight: "annotate", stepTo: "indicate" } as const;
+    const actions = {
+      openGraph: { type: "openGraph" },
+      closeGraph: { type: "closeGraph" },
+      highlightGraph: { type: "highlightGraph", series: "zone2", stretch: "steepest" },
+      clearGraphHighlight: { type: "clearGraphHighlight" },
+      stepTo: { type: "stepTo", target: { kind: "graph", series: "zone1", stretch: "steepest" } },
+    } as const;
+    for (const type of Object.keys(tiers) as (keyof typeof tiers)[]) {
+      const { realised, table } = countingTable();
+      const off: Permissions = { ...DEFAULT_PERMISSIONS, rules: { ...DEFAULT_PERMISSIONS.rules, [tiers[type]]: false } };
+      const denied = world({ realisers: table, permissions: off });
+      expect(denied.dispatcher.dispatch({ source: "rules", action: actions[type] }).outcome(), type).toMatchObject({
+        ok: false, code: "not-permitted", reason: expect.stringContaining(tiers[type]),
+      });
+      expect(realised).toEqual([]);
+      const allowed = world({ realisers: table });
+      expect(allowed.dispatcher.dispatch({ source: "rules", action: actions[type] }).outcome(), type).toMatchObject({ ok: true });
+      expect(realised).toEqual([type]);
+      expect(allowed.ofKind("action-dispatched").map((e) => e.action)).toEqual([actions[type]]);
+    }
+  });
+
+  it("a graph target is located like any other: refused while it cannot be resolved, realised once it can", async () => {
+    const graph = { kind: "graph", series: "zone1", stretch: "steepest" } as const;
+    const w = world();
+    // The test world resolves anchors and surface places only, as the real
+    // surface does until Unit E1 (features/actions.ts returns null for a graph).
+    const unresolved = world({
+      context: { character: { moveTo: () => {}, lookAt: () => {}, pointAt: () => {}, play: () => {}, goHome: () => {}, say: () => {} }, resolveTarget: () => null },
+    });
+    expect(unresolved.dispatcher.dispatch(script({ type: "pointAt", target: graph })).outcome()).toMatchObject({
+      ok: false, code: "refused", reason: "graph zone1 (steepest) does not currently exist",
+    });
+    w.dispatcher.dispatch(script({ type: "lookAt", target: graph }));
+    w.dispatcher.dispatch(script({ type: "pointAt", target: graph }));
+    await w.finishOne();
+    expect(w.calls).toEqual(["lookAt 10,20", "pointAt 10,20"]);
+    expect(w.ofKind("action-dispatched").map((e) => e.action)).toEqual([
+      { type: "lookAt", target: graph },
+      { type: "pointAt", target: graph },
+    ]);
+  });
+
+  it("an extra anchor may be looked at and pulsed through the gate", async () => {
+    const w = world();
+    w.dispatcher.dispatch(script({ type: "pulse", anchor: "right-panel-tab" }));
+    w.dispatcher.dispatch(script({ type: "lookAt", target: { kind: "anchor", id: "right-panel-tab" } }));
+    expect(w.calls).toEqual(["pulse right-panel-tab", "lookAt 10,20"]);
+    expect(w.ofKind("action-rejected")).toEqual([]);
+  });
+
+  it("stepTo waits its turn in the character queue", async () => {
+    const realised: string[] = [];
+    const w = world({ realisers: { stepTo: (action) => (realised.push(action.type), { ok: true }) } });
+    w.dispatcher.dispatch(script({ type: "moveTo", target: startAnchor }));
+    const step = w.dispatcher.dispatch(script({ type: "stepTo", target: startAnchor }));
+    expect(w.dispatcher.queued()).toBe(1);
+    expect(step.outcome()).toBeNull();
+    expect(realised).toEqual([]);
+    await w.finishOne();
+    expect(realised).toEqual(["stepTo"]);
+    expect(step.outcome()).toMatchObject({ ok: true });
   });
 
   it("operate refuses even when a lesson's permissions switch the tier on", () => {

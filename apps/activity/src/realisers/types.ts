@@ -14,6 +14,7 @@ import type {
   ActionOf,
   ActionType,
   AnchorId,
+  AnyAnchorId,
   CameraPose,
   CellBounds,
   Emote,
@@ -47,8 +48,8 @@ export interface CharacterPort {
 export interface SurfacePort {
   setPrompt(text: string): void;
   clearPrompt(): void;
-  // A nonverbal cue on a control (R24).
-  pulse(anchor: AnchorId): PortResult;
+  // A nonverbal cue on a control (R24). Any anchor, the extras included.
+  pulse(anchor: AnyAnchorId): PortResult;
 }
 
 // Covers and holds. The dispatcher supplies this itself from its hold manager

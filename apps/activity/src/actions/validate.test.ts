@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   ACTION_SPECS,
   ACTION_TYPES,
+  ANCHOR_IDS,
+  ANY_ANCHOR_IDS,
+  EXTRA_ANCHOR_IDS,
+  GRAPH_SERIES,
+  GRAPH_STRETCHES,
   HOLD_MAX_MS_LIMIT,
   REJECTION_CODES,
   TEXT_MAX_LENGTH,
@@ -21,6 +26,7 @@ const hold = {
 // One well-formed example per action type; the table must stay complete.
 const GOOD: Record<string, unknown> = {
   moveTo: { type: "moveTo", target: anchor("start-button") },
+  stepTo: { type: "stepTo", target: { kind: "graph", series: "zone2", stretch: "whole" } },
   lookAt: { type: "lookAt", target: { kind: "region", region: { name: "burned" } } },
   pointAt: { type: "pointAt", target: { kind: "surface", id: "prompt" } },
   emote: { type: "emote", name: "celebrate" },
@@ -29,6 +35,10 @@ const GOOD: Record<string, unknown> = {
   say: { type: "say", presenter: "hazbot", text: "Look at that." },
   view: { type: "view", region: { name: "zone", index: 1 } },
   restoreView: { type: "restoreView" },
+  openGraph: { type: "openGraph" },
+  closeGraph: { type: "closeGraph" },
+  highlightGraph: { type: "highlightGraph", series: "zone1", stretch: "steepest" },
+  clearGraphHighlight: { type: "clearGraphHighlight" },
   highlight: { type: "highlight", region: { name: "burned", index: 0 }, style: "tint" },
   clearHighlight: { type: "clearHighlight" },
   cover: { type: "cover", anchor: "terrain-button" },
@@ -160,6 +170,86 @@ describe("validateAction — rejections", () => {
     expect(rejected({ type: "pulse", anchor: 3 }).code).toBe("invalid-parameter");
     for (const index of [-1, 1.5, "0", Number.NaN]) {
       expect(rejected({ type: "view", region: { name: "zone", index } }).code).toBe("invalid-parameter");
+    }
+  });
+});
+
+// Pedagogical engine plan, KE3.
+describe("validateAction — the graph target and the extra anchors", () => {
+  const graph = (series: unknown, stretch: unknown) => ({ kind: "graph", series, stretch });
+
+  it("accepts every series and stretch as a target of every targeting action", () => {
+    for (const type of ["moveTo", "stepTo", "lookAt", "pointAt"]) {
+      for (const series of GRAPH_SERIES) {
+        for (const stretch of GRAPH_STRETCHES) {
+          const input = { type, target: graph(series, stretch) };
+          expect(validateAction(input)).toEqual({ ok: true, value: input });
+        }
+      }
+    }
+  });
+
+  it("rejects a malformed graph target with the right code and a reason naming the field", () => {
+    const missingStretch = rejected({ type: "lookAt", target: { kind: "graph", series: "zone1" } });
+    expect(missingStretch.code).toBe("missing-parameter");
+    expect(missingStretch.reason).toContain("stretch");
+    const missingSeries = rejected({ type: "lookAt", target: { kind: "graph", stretch: "whole" } });
+    expect(missingSeries.code).toBe("missing-parameter");
+    expect(missingSeries.reason).toContain("series");
+    const badSeries = rejected({ type: "lookAt", target: graph("zone4", "whole") });
+    expect(badSeries.code).toBe("unknown-target");
+    expect(badSeries.reason).toContain("zone4");
+    const badStretch = rejected({ type: "lookAt", target: graph("zone1", "flattest") });
+    expect(badStretch.code).toBe("unknown-target");
+    expect(badStretch.reason).toContain("flattest");
+    expect(rejected({ type: "lookAt", target: graph(1, "whole") }).code).toBe("invalid-parameter");
+    expect(rejected({ type: "lookAt", target: { ...graph("zone1", "whole"), hour: 3 } }).code).toBe("invalid-parameter");
+    // A graph target has no id, and the other kinds have no series.
+    expect(rejected({ type: "lookAt", target: { ...graph("zone1", "whole"), id: "start-button" } }).code).toBe("invalid-parameter");
+    expect(rejected({ type: "lookAt", target: { kind: "anchor", id: "start-button", series: "zone1" } }).code).toBe("invalid-parameter");
+  });
+
+  it("highlightGraph takes a series and a stretch from the closed lists, and nothing else", () => {
+    expect(rejected({ type: "highlightGraph", series: "zone9", stretch: "whole" }).code).toBe("invalid-parameter");
+    expect(rejected({ type: "highlightGraph", series: "zone1", stretch: "peak" }).code).toBe("invalid-parameter");
+    expect(rejected({ type: "highlightGraph", series: "zone1" }).code).toBe("missing-parameter");
+    expect(rejected({ type: "highlightGraph", series: "zone1", stretch: "whole", style: "tint" }).code).toBe("invalid-parameter");
+    for (const type of ["openGraph", "closeGraph", "clearGraphHighlight"]) {
+      expect(rejected({ type, series: "zone1" }).code, type).toBe("invalid-parameter");
+    }
+  });
+
+  it("an extra anchor may be a target and may be pulsed", () => {
+    expect(EXTRA_ANCHOR_IDS.length).toBeGreaterThan(0);
+    for (const id of EXTRA_ANCHOR_IDS) {
+      for (const type of ["moveTo", "stepTo", "lookAt", "pointAt"]) {
+        expect(validateAction({ type, target: anchor(id) }), `${type} ${id}`).toEqual({
+          ok: true,
+          value: { type, target: anchor(id) },
+        });
+      }
+      expect(validateAction({ type: "pulse", anchor: id })).toEqual({ ok: true, value: { type: "pulse", anchor: id } });
+    }
+    for (const id of ANY_ANCHOR_IDS) expect(validateAction({ type: "pulse", anchor: id }).ok, id).toBe(true);
+  });
+
+  it("an extra anchor may not be covered, uncovered, held or operated; Concord's ten still may", () => {
+    for (const id of EXTRA_ANCHOR_IDS) {
+      for (const input of [
+        { type: "cover", anchor: id },
+        { type: "uncover", anchor: id },
+        { type: "operate", anchor: id },
+        { ...hold, anchor: id },
+      ]) {
+        const v = rejected(input);
+        expect(v.code, `${input.type} ${id}`).toBe("unknown-target");
+        expect(v.reason).toContain(id);
+        expect(v.reason).toContain("Concord's ten");
+      }
+    }
+    for (const id of ANCHOR_IDS) {
+      expect(validateAction({ type: "cover", anchor: id }).ok, id).toBe(true);
+      expect(validateAction({ ...hold, anchor: id }).ok, id).toBe(true);
     }
   });
 });
