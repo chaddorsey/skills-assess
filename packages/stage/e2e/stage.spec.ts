@@ -155,6 +155,48 @@ test("a second character shares the stage and moves independently (R12)", async 
   expect(errors).toEqual([]);
 });
 
+test("a float plays no travel-clip track and leans and bobs; a walk plays the travel clip; both land within 2 px (Unit E2)", async ({ page }) => {
+  const errors = await open(page);
+  await page.setViewportSize({ width: 900, height: 640 });
+  await page.waitForFunction(() => (window as Handle).__stageTest.stage.width === 900);
+  const r = await page.evaluate(async () => {
+    const t = (window as Handle).__stageTest;
+    const { character } = await t.ready;
+    const sample = async (move: Promise<boolean>) => {
+      let done = false;
+      void move.then(() => (done = true));
+      const out = { travel: false, lean: 0, lift: 0 };
+      while (!done) {
+        await new Promise((res) => requestAnimationFrame(res));
+        out.travel ||= character.actions.travel.isRunning();
+        out.lean = Math.max(out.lean, Math.abs(character.model.rotation.z));
+        out.lift = Math.max(out.lift, character.model.position.y);
+      }
+      return out;
+    };
+    const floated = await sample(character.moveTo(700, 500));
+    const floatFoot = character.footPoint();
+    const walked = await sample(character.moveTo(200, 300, { gait: "walk", pixelsPerSecond: 900 }));
+    const walkFoot = character.footPoint();
+    // the walk's own limb cycle takes its fade-out after arrival; a float begun
+    // from rest has none of it playing
+    while (character.actions.travel.isRunning()) await new Promise((res) => requestAnimationFrame(res));
+    const homed = await sample(character.goHome());
+    return { floated, floatFoot, walked, walkFoot, homed, homeFoot: character.footPoint(), home: character.home };
+  });
+  console.log("float/walk:", JSON.stringify(r));
+  expect(r.floated.travel).toBe(false);
+  expect(r.floated.lean).toBeGreaterThan(0.05);
+  expect(r.floated.lift).toBeGreaterThan(0);
+  expect(Math.hypot(r.floatFoot.x - 700, r.floatFoot.y - 500)).toBeLessThanOrEqual(2);
+  expect(r.walked.travel).toBe(true);
+  expect(r.walked.lean).toBeLessThan(0.01);
+  expect(Math.hypot(r.walkFoot.x - 200, r.walkFoot.y - 300)).toBeLessThanOrEqual(2);
+  expect(r.homed.travel).toBe(false);
+  expect(Math.hypot(r.homeFoot.x - r.home.x, r.homeFoot.y - r.home.y)).toBeLessThanOrEqual(2);
+  expect(errors).toEqual([]);
+});
+
 test("a new moveTo supersedes the one in flight", async ({ page }) => {
   const errors = await open(page);
   const r = await page.evaluate(async () => {

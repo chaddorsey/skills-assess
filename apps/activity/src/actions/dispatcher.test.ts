@@ -64,6 +64,7 @@ function world(extra: Partial<DispatcherOptions> = {}) {
   const at = (p: Point) => `${p.x},${p.y}`;
   const character = {
     moveTo: (p: Point) => act(`moveTo ${at(p)}`),
+    stepTo: (p: Point) => act(`stepTo ${at(p)}`),
     lookAt: (p: Point) => act(`lookAt ${at(p)}`),
     pointAt: (p: Point) => act(`pointAt ${at(p)}`),
     play: (e: string) => act(`play ${e}`),
@@ -439,6 +440,23 @@ describe("the queue", () => {
     expect(isCharacterAction({ type: "setPrompt", presenter: "activity", text: "x" })).toBe(false);
   });
 
+  it("stepTo reaches the character as a walk and moveTo as a float (Unit E2)", async () => {
+    // CharacterPort.moveTo floats and CharacterPort.stepTo walks; the stage
+    // wiring (features/actions.ts) passes gait "float" and "walk" respectively.
+    const w = world();
+    const step = w.dispatcher.dispatch(script({ type: "stepTo", target: startAnchor }));
+    expect(step.outcome()).toMatchObject({ ok: true });
+    expect(w.calls).toEqual(["stepTo 10,20"]);
+    await w.finishOne();
+    const move = w.dispatcher.dispatch(script({ type: "moveTo", target: startAnchor }));
+    expect(move.outcome()).toMatchObject({ ok: true });
+    expect(w.calls).toEqual(["stepTo 10,20", "moveTo 10,20"]);
+    await w.finishOne();
+    // a target that does not exist refuses stepTo just as it refuses moveTo
+    const gone = w.dispatcher.dispatch(script({ type: "stepTo", target: { kind: "region", region: { name: "burned" } } }));
+    expect(gone.outcome()).toMatchObject({ ok: false, code: "refused" });
+  });
+
   it("character actions run serially while a highlight dispatched meanwhile is realised immediately", async () => {
     const realised: string[] = [];
     const w = world({ realisers: { highlight: () => (realised.push("highlight"), { ok: true }) } });
@@ -669,15 +687,14 @@ describe("the default realisers, through the gate", () => {
   });
 
   // Pedagogical engine plan, Unit E0: the five new actions are validated and
-  // permitted like any other, and their realisers refuse until E1 / E2.
-  it("the graph actions and stepTo refuse, naming the unit that will realise them", () => {
+  // permitted like any other, and their realisers refuse until E1 (stepTo is realised by E2, tested below).
+  it("the graph actions refuse, naming the unit that will realise them", () => {
     const w = world();
     for (const [action, reason] of [
       [{ type: "openGraph" }, "openGraph is not realised yet (Unit E1)"],
       [{ type: "closeGraph" }, "closeGraph is not realised yet (Unit E1)"],
       [{ type: "highlightGraph", series: "zone1", stretch: "whole" }, "highlightGraph is not realised yet (Unit E1)"],
       [{ type: "clearGraphHighlight" }, "clearGraphHighlight is not realised yet (Unit E1)"],
-      [{ type: "stepTo", target: startAnchor }, "stepTo is not realised yet (Unit E2)"],
     ] as const) {
       for (const source of ["rules", "model"]) {
         const out = w.dispatcher.dispatch({ source, action }).outcome();
@@ -720,7 +737,7 @@ describe("the default realisers, through the gate", () => {
     // The test world resolves anchors and surface places only, as the real
     // surface does until Unit E1 (features/actions.ts returns null for a graph).
     const unresolved = world({
-      context: { character: { moveTo: () => {}, lookAt: () => {}, pointAt: () => {}, play: () => {}, goHome: () => {}, say: () => {} }, resolveTarget: () => null },
+      context: { character: { moveTo: () => {}, stepTo: () => {}, lookAt: () => {}, pointAt: () => {}, play: () => {}, goHome: () => {}, say: () => {} }, resolveTarget: () => null },
     });
     expect(unresolved.dispatcher.dispatch(script({ type: "pointAt", target: graph })).outcome()).toMatchObject({
       ok: false, code: "refused", reason: "graph zone1 (steepest) does not currently exist",

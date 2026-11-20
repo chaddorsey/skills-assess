@@ -46,8 +46,8 @@ function locate(target: Target, context: RealiserContext): { point: Point } | { 
 }
 
 // moveTo / lookAt / pointAt share one shape: locate, then hand the point to the character.
-const toward = (verb: "moveTo" | "lookAt" | "pointAt") =>
-  (action: ActionOf<"moveTo" | "lookAt" | "pointAt">, context: RealiserContext): RealiserResult => {
+const toward = (verb: "moveTo" | "stepTo" | "lookAt" | "pointAt") =>
+  (action: ActionOf<"moveTo" | "stepTo" | "lookAt" | "pointAt">, context: RealiserContext): RealiserResult => {
     const character = context.character;
     if (!character) return refuse(NO_CHARACTER);
     const where = locate(action.target, context);
@@ -96,12 +96,12 @@ export function createRealisers(context: RealiserContext): RealiserTable {
     highlight: (action) => highlighter.highlight(action),
     clearHighlight: () => highlighter.clearHighlight(),
 
-    // Unit E1: the graph (patch 0003). Unit E2: walking as a gait.
+    // Unit E1: the graph (patch 0003).
     openGraph: notYet("openGraph", "E1"),
     closeGraph: notYet("closeGraph", "E1"),
     highlightGraph: notYet("highlightGraph", "E1"),
     clearGraphHighlight: notYet("clearGraphHighlight", "E1"),
-    stepTo: notYet("stepTo", "E2"),
+    stepTo: toward("stepTo"),
 
     cover: (action, context) => (context.gate ? context.gate.cover(action.anchor) : refuse(NO_GATE)),
     uncover: (action, context) => (context.gate ? context.gate.uncover(action.anchor) : refuse(NO_GATE)),
