@@ -1,0 +1,327 @@
+// The ONLY file that touches the simulation iframe's `contentWindow` or
+// `contentDocument` (plan Unit 8; `plain-data.test.ts` enforces it).
+//
+// Rules this file keeps:
+// - The window is resolved FRESH on every call. Nothing here caches the
+//   window, the document, `sim`, the camera, or anything hanging off them.
+//   (Dot's stale-document bug: `about:blank` is same-origin and scriptable
+//   before the simulation loads, so a cached document goes stale silently.)
+// - "Not ready" is a typed plain result, never a throw: `{ok:false, reason}`.
+//   A cross-origin frame is `"unreachable"`.
+// - Reads of the model are reads only (K3). The writes this file makes are:
+//   the `inert` attribute on an element (blocking), and nothing else. Camera
+//   pose and highlight writes go through the patch globals, in `camera.ts`
+//   and `highlight.ts`, which get the live objects from here per call.
+import type { CellRef, CellStateSnapshot, GridInfo, Rect } from "@hazbot/contracts";
+
+export type NotReadyReason =
+  // The frame is cross-origin, or detached from the document.
+  | "unreachable"
+  // Still `about:blank`: the simulation's document has not replaced it yet.
+  | "not-loaded"
+  // The simulation's document is there but `window.sim` is not (yet).
+  | "no-sim"
+  // `sim.dataReady` is false, or the cell array is not filled.
+  | "data-not-ready"
+  // A patch global is missing (patch 0001: camera, controls; patch 0002: highlight).
+  | "no-camera"
+  | "no-controls"
+  | "no-highlight"
+  // No `<canvas>` in the simulation's document.
+  | "no-canvas";
+
+export type Reach<T> =
+  | { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly reason: NotReadyReason };
+
+const ok = <T>(value: T): Reach<T> => ({ ok: true, value });
+const no = (reason: NotReadyReason): Reach<never> => ({ ok: false, reason });
+
+// Status flags of the simulation, as plain booleans and numbers.
+export interface SimStatus {
+  readonly dataReady: boolean;
+  readonly simulationStarted: boolean;
+  readonly simulationRunning: boolean;
+  readonly simulationEnded: boolean;
+  readonly cellsStateFlag: number;
+  readonly hasCamera: boolean;
+  readonly hasControls: boolean;
+  readonly hasHighlight: boolean;
+}
+
+// Minimal structural types of the live objects the two patches expose. They
+// never leave the bridge: `camera.ts` and `highlight.ts` turn them into plain
+// data before returning anything.
+interface LiveVec3 { x: number; y: number; z: number; set(x: number, y: number, z: number): unknown }
+interface LiveMat4 { elements: ArrayLike<number> }
+export interface LiveCamera {
+  position: LiveVec3;
+  up: LiveVec3;
+  projectionMatrix: LiveMat4;
+  matrixWorldInverse: LiveMat4;
+  updateMatrixWorld(force?: boolean): void;
+}
+export interface LiveControls {
+  target: LiveVec3;
+  update(): unknown;
+  minDistance?: number;
+  maxDistance?: number;
+  minPolarAngle?: number;
+  maxPolarAngle?: number;
+  minAzimuthAngle?: number;
+  maxAzimuthAngle?: number;
+}
+export interface LiveHighlight {
+  set(cells: { x: number; y: number }[], color: number[]): void;
+  clear(): void;
+  get(): { count: number; color: ArrayLike<number> | null };
+}
+
+export interface ReachIn {
+  // Why the simulation cannot be read right now, or null when it can
+  // (document, `sim`, data and the camera are all there).
+  notReady(): NotReadyReason | null;
+  // Top-left of the iframe's content box in host-page viewport pixels, and the
+  // content box's size. Add this to a rectangle measured inside the iframe.
+  frameRect(): Rect;
+  // The element carrying `data-testid`, or null. A live element: for
+  // `anchors.ts` and `blocking.ts` only, never returned from the bridge.
+  query(testId: string): Reach<Element | null>;
+  // The simulation's `<canvas>` rectangle, in the iframe's own viewport pixels.
+  canvasRect(): Reach<Rect>;
+  status(): Reach<SimStatus>;
+  readCellState(): Reach<CellStateSnapshot>;
+  // The grid and the elevation (feet) of each given cell, without copying the
+  // whole grid. A cell outside the grid has elevation 0.
+  readElevations(cells: readonly CellRef[]): Reach<{ grid: GridInfo; elevations: number[] }>;
+  // A cheap string that changes whenever what `regions` is derived from may
+  // have changed: `cellsStateFlag`, the grid size, the sparks and the towns.
+  regionsKey(): Reach<string>;
+  // The three patch globals, live. Do not keep them.
+  camera(): Reach<LiveCamera>;
+  controls(): Reach<LiveControls>;
+  highlight(): Reach<LiveHighlight>;
+  // Sets or removes `inert` on the element with the test id. The value is
+  // false when no such element exists right now.
+  setInert(testId: string, on: boolean): Reach<boolean>;
+  // Calls back after any DOM change in the simulation's CURRENT document
+  // (elements added or removed, an `inert` attribute changed). Returns the
+  // function that stops it. A reload makes a new document: observe again.
+  observe(callback: () => void): Reach<() => void>;
+  // Calls back each time the frame finishes loading a document.
+  onLoad(callback: () => void): () => void;
+}
+
+const selector = (testId: string): string => `[data-testid="${testId.replace(/["\\]/g, "\\$&")}"]`;
+
+const bool = (v: unknown): boolean => v === true;
+const num = (v: unknown): number => (typeof v === "number" ? v : Number(v));
+
+export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
+  // Fresh on every call; never stored.
+  const win = (): Reach<any> => {
+    try {
+      const w = iframe.contentWindow as any;
+      if (!w) return no("unreachable");
+      // Touching a property throws when the frame is cross-origin.
+      if (!w.document) return no("unreachable");
+      return ok(w);
+    } catch {
+      return no("unreachable");
+    }
+  };
+
+  const doc = (): Reach<Document> => {
+    const w = win();
+    return w.ok ? ok(w.value.document as Document) : w;
+  };
+
+  const sim = (): Reach<{ w: any; sim: any }> => {
+    const w = win();
+    if (!w.ok) return w;
+    try {
+      const s = w.value.sim;
+      if (!s) {
+        const href = w.value.location?.href;
+        return no(href === "about:blank" ? "not-loaded" : "no-sim");
+      }
+      return ok({ w: w.value, sim: s });
+    } catch {
+      return no("unreachable");
+    }
+  };
+
+  const readySim = (): Reach<{ w: any; sim: any; grid: GridInfo; cellSize: number }> => {
+    const s = sim();
+    if (!s.ok) return s;
+    const m = s.value.sim;
+    if (!m.dataReady || !m.config) return no("data-not-ready");
+    const gridWidth = num(m.gridWidth);
+    const gridHeight = num(m.gridHeight);
+    const modelWidth = num(m.config.modelWidth);
+    const modelHeight = num(m.config.modelHeight);
+    const cellSize = num(m.config.cellSize);
+    if (!(gridWidth > 0 && gridHeight > 0 && modelWidth > 0 && modelHeight > 0 && cellSize > 0)) return no("data-not-ready");
+    if (!m.cells || m.cells.length !== gridWidth * gridHeight) return no("data-not-ready");
+    // The mapping under the plan's "Verified upstream facts"
+    // (upstream `components/view-3d/helpers.ts`): PLANE_WIDTH is 1.
+    const planeWidth = 1;
+    const grid: GridInfo = {
+      gridWidth,
+      gridHeight,
+      planeWidth,
+      planeHeight: (modelHeight * planeWidth) / modelWidth,
+      ftToViewUnit: planeWidth / modelWidth,
+    };
+    return ok({ w: s.value.w, sim: m, grid, cellSize });
+  };
+
+  // Model feet -> cell, as upstream's `cellAt` does, kept inside the grid.
+  const feetToCell = (x: unknown, y: unknown, cellSize: number, grid: GridInfo): CellRef => ({
+    x: Math.min(grid.gridWidth - 1, Math.max(0, Math.floor(num(x) / cellSize))),
+    y: Math.min(grid.gridHeight - 1, Math.max(0, Math.floor(num(y) / cellSize))),
+  });
+
+  const global = <T>(name: string, missing: NotReadyReason): Reach<T> => {
+    const w = win();
+    if (!w.ok) return w;
+    try {
+      const v = w.value[name];
+      return v ? ok(v as T) : no(missing);
+    } catch {
+      return no("unreachable");
+    }
+  };
+
+  return {
+    notReady() {
+      const s = readySim();
+      if (!s.ok) return s.reason;
+      return s.value.w.hazbotCamera ? null : "no-camera";
+    },
+
+    frameRect() {
+      const r = iframe.getBoundingClientRect();
+      // clientLeft/clientTop: the iframe's own border, should it ever have one.
+      const left = r.left + (iframe.clientLeft || 0);
+      const top = r.top + (iframe.clientTop || 0);
+      return { x: left, y: top, width: iframe.clientWidth || r.width, height: iframe.clientHeight || r.height };
+    },
+
+    query(testId) {
+      const d = doc();
+      if (!d.ok) return d;
+      return ok(d.value.querySelector(selector(testId)));
+    },
+
+    canvasRect() {
+      const d = doc();
+      if (!d.ok) return d;
+      // The simulation's document holds more than one <canvas> (measured on
+      // rung 1: two). The terrain's is the one three.js marks `data-engine`.
+      const canvas = d.value.querySelector('canvas[data-engine^="three.js"]') ?? d.value.querySelector("canvas");
+      if (!canvas) return no("no-canvas");
+      const r = canvas.getBoundingClientRect();
+      if (!(r.width > 0 && r.height > 0)) return no("no-canvas");
+      return ok({ x: r.left, y: r.top, width: r.width, height: r.height });
+    },
+
+    status() {
+      const s = sim();
+      if (!s.ok) return s;
+      const { w, sim: m } = s.value;
+      return ok({
+        dataReady: bool(m.dataReady),
+        simulationStarted: bool(m.simulationStarted),
+        simulationRunning: bool(m.simulationRunning),
+        simulationEnded: bool(m.simulationEnded),
+        cellsStateFlag: num(m.cellsStateFlag),
+        hasCamera: !!w.hazbotCamera,
+        hasControls: !!w.hazbotCameraControls,
+        hasHighlight: !!w.hazbotHighlight,
+      });
+    },
+
+    readCellState() {
+      const s = readySim();
+      if (!s.ok) return s;
+      const { sim: m, grid, cellSize } = s.value;
+      const count = grid.gridWidth * grid.gridHeight;
+      const fireState = new Array<number>(count);
+      const zoneIndex = new Array<number>(count);
+      const elevation = new Array<number>(count);
+      // Cells are a flat array, index = y * gridWidth + x.
+      for (let i = 0; i < count; i++) {
+        const cell = m.cells[i];
+        fireState[i] = num(cell.fireState);
+        zoneIndex[i] = num(cell.zoneIdx ?? 0);
+        elevation[i] = num(cell.elevation);
+      }
+      const sparks: CellRef[] = [];
+      for (const spark of Array.from((m.sparks ?? []) as ArrayLike<{ x: number; y: number }>)) {
+        sparks.push(feetToCell(spark.x, spark.y, cellSize, grid));
+      }
+      const towns: { name: string; x: number; y: number }[] = [];
+      for (const town of Array.from((m.townMarkers ?? []) as ArrayLike<{ name: unknown; position: { x: number; y: number } }>)) {
+        const at = feetToCell(town.position.x, town.position.y, cellSize, grid);
+        towns.push({ name: String(town.name), x: at.x, y: at.y });
+      }
+      return ok({ grid, cellsStateFlag: num(m.cellsStateFlag), fireState, zoneIndex, elevation, sparks, towns });
+    },
+
+    readElevations(cells) {
+      const s = readySim();
+      if (!s.ok) return s;
+      const { sim: m, grid } = s.value;
+      const elevations = cells.map((c) => {
+        const x = Math.round(c.x);
+        const y = Math.round(c.y);
+        if (!(x >= 0 && y >= 0 && x < grid.gridWidth && y < grid.gridHeight)) return 0;
+        return num(m.cells[y * grid.gridWidth + x].elevation);
+      });
+      return ok({ grid, elevations });
+    },
+
+    regionsKey() {
+      const s = readySim();
+      if (!s.ok) return s;
+      const { sim: m, grid } = s.value;
+      const points: string[] = [];
+      for (const p of Array.from((m.sparks ?? []) as ArrayLike<{ x: number; y: number }>)) points.push(`${num(p.x)},${num(p.y)}`);
+      points.push("|");
+      for (const t of Array.from((m.townMarkers ?? []) as ArrayLike<{ position: { x: number; y: number } }>)) {
+        points.push(`${num(t.position.x)},${num(t.position.y)}`);
+      }
+      return ok(`${num(m.cellsStateFlag)}/${grid.gridWidth}x${grid.gridHeight}/${points.join(";")}`);
+    },
+
+    camera: () => global<LiveCamera>("hazbotCamera", "no-camera"),
+    controls: () => global<LiveControls>("hazbotCameraControls", "no-controls"),
+    highlight: () => global<LiveHighlight>("hazbotHighlight", "no-highlight"),
+
+    setInert(testId, on) {
+      const d = doc();
+      if (!d.ok) return d;
+      const el = d.value.querySelector(selector(testId));
+      if (!el) return ok(false);
+      // Only write when it changes, so the observer below does not feed itself.
+      if (el.hasAttribute("inert") !== on) el.toggleAttribute("inert", on);
+      return ok(true);
+    },
+
+    observe(callback) {
+      const w = win();
+      if (!w.ok) return w;
+      const Observer: typeof MutationObserver = w.value.MutationObserver ?? MutationObserver;
+      const observer = new Observer(() => callback());
+      observer.observe(w.value.document, { subtree: true, childList: true, attributes: true, attributeFilter: ["inert"] });
+      return ok(() => observer.disconnect());
+    },
+
+    onLoad(callback) {
+      const listener = (): void => callback();
+      iframe.addEventListener("load", listener);
+      return () => iframe.removeEventListener("load", listener);
+    },
+  };
+}

@@ -1,6 +1,6 @@
 // Entry point: the surface, the simulation's iframe, the LARA host, and the one
 // place features are registered (plan Unit 3). The orchestrator owns this file.
-import { createLaraHost, type LaraHost, type RecordedMessage } from "@hazbot/sim-host";
+import { createBridge, createLaraHost, type LaraHost, type RecordedMessage } from "@hazbot/sim-host";
 import type { Rect, StreamEvent, SurfaceId } from "@hazbot/contracts";
 import { createSurface, type Surface } from "./surface";
 import { createSimFrame } from "./sim-frame";
@@ -50,3 +50,4 @@ export function registerFeature(feature: Feature): void {
 }
 
 // Features: one registerFeature(...) line per unit, added at merge.
+registerFeature((ctx) => { ctx.debug.bridge = createBridge(ctx.frame); }); // Unit 8: window.__hazbot.bridge
