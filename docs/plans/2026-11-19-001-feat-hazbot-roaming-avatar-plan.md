@@ -411,7 +411,7 @@ is owner-judged and is **not** a completion gate.
 **Tests:** passes the rig contract with all ten clips; no body clip has tracks on
 eye bones; `hazbot.glb` is under 3,000,000 bytes.
 
-- [ ] **Unit 6: Rungs** (`apps/activity/src/rungs/`)
+- [x] **Unit 6: Rungs** (`apps/activity/src/rungs/`)
 
 **Requirements:** R21 · **Dependencies:** 2
 **Files:** `apps/activity/src/rungs/{rungs.json,rungs.ts}`; test `rungs.test.ts`
