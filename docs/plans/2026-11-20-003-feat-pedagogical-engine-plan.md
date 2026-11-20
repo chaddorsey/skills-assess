@@ -375,6 +375,29 @@ run by the orchestrator: activity 801 passed, 1 skipped).**
     does nothing — which is the design. The spec was corrected to assert rungs 6
     then 7; no threshold or plan metric was changed.
 
+**Owner ruling after M2 (Chad Dorsey, in session, 2026-11-20).**
+
+58. **Hazbot may press "Show All Data".** It is a view action like opening the
+    graph: it changes what is shown, not the experiment. This amends the boundary
+    "press any simulation control except the graph tab" to "except the graph tab and
+    the graph's Show All Data / Show Recent Data control". Follow-up unit E11 below.
+
+- [ ] **Unit E11: Show all the data** (follow-up to M2; evidence for the need in
+  `docs/completion/M2.md`, "What the screenshots show"). A view-tier action
+  `setGraphRange { range: "all" | "recent" }`, realised by pressing the simulation's
+  own control, idempotent, with the simulation's `GraphDataRangeToggled` echo
+  attributed to Hazbot as `ChartTabShown` is. On the graph-tab target the reveal rung
+  (4) opens the graph and then shows all data; when the student opened the graph
+  themselves, the focus rung (5) shows all data before lighting and pointing.
+  Hazbot's standing spot at the graph covers neither the plot nor that control.
+  Complete when: unit tests assert the new rung sequences exactly; `graph.spec.ts`
+  gains a check that `setGraphRange all` makes `bridge.graph.read().allData` true with
+  the echo recorded `actor: "hazbot"` and a student press recorded `actor: "student"`;
+  `m2.spec.ts` gains, in pass A, that when the line is lit all data is shown and the
+  lit line rises at least 15 px from its first drawn point to its last, and that
+  Hazbot's box does not intersect the control's box; `m2.spec.ts`, `graph.spec.ts`
+  and all unit tests pass; `docs/completion/E11.md` written.
+
 ### Wave 1 — parallel
 
 - [x] **Unit E1: The graph.** Opus. Patch
@@ -534,7 +557,8 @@ are not to be started as written.
 - Call any model API, or spend money.
 - Modify upstream beyond patches `0001`, `0002` and `0003`.
 - Enable the `operate` tier for any source, or have Hazbot press a simulation control
-  other than the graph tab.
+  other than the graph tab and the graph's Show All Data / Show Recent Data control
+  (amendment 58).
 - Draw anything of ours over the terrain or the graph.
 - Copy student data, pseudonymous or not, into this repository.
 - Change `packages/stage/src/rig-contract.ts`, `assets/hazbot/`, or anything under

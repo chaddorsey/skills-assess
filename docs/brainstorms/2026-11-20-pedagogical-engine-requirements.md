@@ -81,6 +81,8 @@ A governing plan with units and completion metrics comes after the owner reviews
 19. First questions are worded neutrally. Not "test" — that influences from the
     start. Verbs such as understand, explore, try, find out; the last option is
     "Something else" with an open response.
+20. After milestone M2: Hazbot may press the graph's "Show All Data" control. It is a
+    view action, like opening the graph.
 
 ## 3. What the inventory established
 
