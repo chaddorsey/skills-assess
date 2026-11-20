@@ -96,6 +96,10 @@ async function sparkCheck(page: Page, cell: Cell, label: string) {
   expect(hit, `${label}: the simulation's canvas is what sits at the projected pixel`).toBe("CANVAS");
 
   await sim.locator('[data-testid="spark-button"]').click();
+  // Spark-placement mode is on once the simulation disables its own Spark
+  // button (upstream bottom-bar.tsx: disabled while `ui.interaction` is
+  // PlaceSpark). Clicking the terrain before that render lands places nothing.
+  await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
   await page.mouse.click(pixel.x, pixel.y);
   await expect.poll(async () => (await sparkCells(page)).length, { timeout: 10_000, message: `${label}: a spark is placed` }).toBe(1);
   const spark = (await sparkCells(page))[0]!;
@@ -300,6 +304,10 @@ test("bridge geometry: anchors, projection before and after an orbit, pose resto
   // Start button put back above is React's own and is no longer inert.
   const pixel = (await bridge<Projected>(page, "projectCell", CELLS[0]));
   await sim.locator('[data-testid="spark-button"]').click();
+  // Spark-placement mode is on once the simulation disables its own Spark
+  // button (upstream bottom-bar.tsx: disabled while `ui.interaction` is
+  // PlaceSpark). Clicking the terrain before that render lands places nothing.
+  await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
   await page.mouse.click(pixel.x, pixel.y);
   await expect.poll(async () => (await sparkCells(page)).length, { timeout: 10_000 }).toBe(1);
   expect(await bridge<{ name: string; index: number; centroid: Cell } | null>(page, "region", { name: "spark" })).toMatchObject({ name: "spark", index: 0 });

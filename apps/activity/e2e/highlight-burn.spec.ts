@@ -64,6 +64,8 @@ test("highlight the burned region inside the simulation: tint, outline, blink, c
 
   // ---- Spark at (60,40), Start, and wait for the run to end by itself. ----
   await sim.locator('[data-testid="spark-button"]').click();
+  // Spark-placement mode is on once the simulation disables its own Spark button.
+  await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
   const sparkAt = await h<{ x: number; y: number; visible: boolean }>(page, "bridge.projectCell", SPARK);
   expect(sparkAt.visible).toBe(true);
   await page.mouse.click(sparkAt.x, sparkAt.y);

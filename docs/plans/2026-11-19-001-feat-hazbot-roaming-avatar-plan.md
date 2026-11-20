@@ -494,7 +494,7 @@ test fails if any realiser module is imported from anywhere but `dispatcher.ts`.
 
 ### Wave 3 — parallel. Ends at milestone M1.
 
-- [ ] **Unit 10: Highlight a region inside the simulation; direct the view**
+- [x] **Unit 10: Highlight a region inside the simulation; direct the view**
 
 **Requirements:** R17, R29 · **Dependencies:** 4, 8, 9
 **Files:** `apps/activity/src/realisers/{highlight.ts,view.ts,restore-view.ts}`;
