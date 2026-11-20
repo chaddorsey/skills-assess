@@ -60,7 +60,18 @@ Each character folder regenerates from its `build.py`.
 - NEW (later) — **The rabbit's legs may read as long only in motion.** The shared
   skeleton matters more (answers OQ-9). No raised hips.
 
-## The Hazbot rebuild (OQ-1): what it would do
+## The build plan
+
+`docs/plans/2026-11-20-002-feat-hazbot-family-rig-plan.md` governs the 3D build,
+with its goal in `docs/GOAL-FAMILY-F0-F6.md`. It overrules parts of
+`rig/FAMILY-RIG.md` — read its table "What this plan overrules".
+
+**The section below is SUPERSEDED by that plan.** It describes lowering Hazbot's
+hips to the STYLE.md plan. The plan instead makes the family skeleton Hazbot's
+AS BUILT, so Hazbot's joints do not move at all; Hazbot only gains four bones
+with no geometry, checked by a pixel comparison. Kept for the record.
+
+## The Hazbot rebuild (OQ-1): what it would do — superseded
 
 Measured by the rig agent from `assets/hazbot/hazbot.glb`; not re-measured since.
 

@@ -1,0 +1,298 @@
+---
+title: "feat: rig the Hazbot family — shared skeleton, mannequin, three characters, signs"
+type: feat
+status: active
+date: 2026-11-20
+origin: docs/design/family/README.md
+---
+
+# feat: rig the Hazbot family
+
+**This document governs.** A goal statement written from it is a pointer; where
+the two differ, this document wins.
+
+## Start here
+
+Paths are relative to `/Users/chaddorsey/Dropbox/dev/hazbot`. Read in order:
+
+1. `docs/design/family/README.md` — what the family is, every owner decision,
+   the state of each character.
+2. `docs/design/family/STYLE.md` — design language and body plan.
+3. This plan.
+4. `docs/design/family/rig/FAMILY-RIG.md` and `family-rig-contract.md` — the rig
+   specification. **Parts of it are overruled by this plan; see "What this plan
+   overrules".** Read it for everything else.
+5. `docs/completion/U4.md` and `U5.md`, `packages/stage/src/rig-contract.ts`,
+   `assets/hazbot/blender/01_build_model.py` and `02_build_clips.py` — the stage
+   and the Hazbot build this extends.
+
+Progress is read from the unit checkboxes, each unit's named tests, and
+`docs/completion/F<n>.md`.
+
+## Where things stand (2026-11-20)
+
+- The first goal (`docs/GOAL-HAZBOT-U0-U11.md`) is complete: Units 0–11 are
+  ticked in `docs/plans/2026-11-19-001-feat-hazbot-roaming-avatar-plan.md`.
+  Hazbot exists in 3D: `assets/hazbot/hazbot.glb` (728,244 bytes, 21 bones,
+  eleven clips), built by a deterministic, data-driven Blender script with no
+  `.blend` file. The stage loads it (`packages/stage/src/character.ts`).
+- The family exists only as 2D sheets and specifications under
+  `docs/design/family/`. Nothing is built in 3D.
+- Sheets fit to build from: **chick** (one round), **crocodile** and **rabbit**
+  (two rounds). Not fit: **hedgehog** (needs a redesign) and the **elephant**
+  (replaces the rejected mole; not drawn).
+
+## What remains in the family rigging work
+
+1. A skeleton file both Hazbot and the family are held to.
+2. A character build that takes one spec per character.
+3. A featureless mannequin carrying the shared clips, on which the rig
+   specification's unverified techniques are proved.
+4. Stage support: per-character scale, the sign held at the side, the
+   telescoping forearm, the pictogram card.
+5. Three characters built: chick, crocodile, rabbit.
+6. All of them on one stage beside Hazbot.
+7. Later, outside this plan's goal: hedgehog and elephant (2D first, owner
+   approval, then 3D); the rest of the clip library; springs; the group
+   conductor and the reworked scramble; longer-answer sign layout.
+
+## What this plan overrules in the rig specification, and why
+
+Owner decisions made after `FAMILY-RIG.md` was written (all in
+`docs/design/family/README.md`):
+
+| Rig spec says | This plan says | Owner decision behind it |
+|---|---|---|
+| §1.3: joints at the STYLE.md plan; Hazbot's hips are about 7% high and Hazbot should be rebuilt to the plan | **The family skeleton is Hazbot's as built**, measured from `hazbot.glb`. Hazbot's joints do not move. | "Where the two differ, the family is changed to cohere with Hazbot, never the reverse." |
+| OQ-1: rebuild Hazbot | Hazbot is rebuilt only to ADD bones that carry no geometry (`tele_L/R`, `grip_L/R`), with a pixel comparison proving nothing visible changed | "Rebuild if no noticeable visual issue; otherwise discuss." |
+| §3.1: faces are a canvas texture; §3.2 eye bones as a data channel | **Faces are modelled exactly as Hazbot's**: the same face-building code, eye discs on `eye_*` bones, brow tubes on `brow_*` bones, tube mouth. The family therefore has `brow_L/R`. | "Hazbot's face should not change; it's well known." Same code is the surest way to match it. |
+| §3.1: pictograms drawn on the canvas | A `screen_card` plane just in front of the glass, on its own bone, scale 0 at rest; the runtime textures it and scales the eye, brow and mouth bones to 0 while it shows | Follows from the row above; U5's note recommended a swappable screen. |
+| §7.1–7.2: unlit stepped-ramp shader, runtime hull, `_OUTLINE_NORMAL` attribute | **Hazbot's look as built**: baked inverted hull, one lit material per palette tone | "The family should adopt the lit look." |
+| §1.2: mirror sided clips at load | Bake both sides in the build, as Dot and Hazbot do | Removes an unverified premise at no cost. |
+| §5: 37 shared clips, additive `posture`/`breath`, springs | 25 shared clips now (list below); additive layers and springs deferred; add-on chains move by authored clips only | Scope. |
+| §8.5: shells built from two SVG silhouettes | Shells built from the build library's primitives, from a spec written by hand from the sheets | Scope; the sheets are reference, not machine input. |
+| Step 3+: mole sixth | Mole is rejected; elephant replaces it, later | Owner. |
+
+The rabbit's legs stay on the shared skeleton and read as long only in motion
+(owner). The body may react beyond the face (owner).
+
+## Scope boundaries
+
+- Hazbot's face, proportions, palette and look do not change.
+- No edit to the lists in `packages/stage/src/rig-contract.ts`.
+- No hedgehog or elephant in 3D. No group conductor, no scramble. No change to
+  `apps/activity` behaviour beyond a demo page.
+- Everything in the first plan's boundaries still holds: nothing pushed, no
+  Concord contact, no remote, no spend.
+- Likeness to the sheets is the owner's judgement and is never a completion gate.
+
+## Key technical decisions
+
+- **FK1. One skeleton file.** `assets/family/skeleton.json` is extracted from
+  `hazbot.glb`: every bone's name, parent and rest matrix. Family rigs must
+  match it to 1e-5 for every bone they share. Characters differ by ONE uniform
+  scale each, stored in a sidecar manifest (rig spec §1.5) — never by bone
+  length, because glTF translation tracks are absolute and the exporter bakes
+  every bone into every clip.
+- **FK2. One build, one spec per character.** `assets/family/blender/` holds a
+  library copied from the generic helpers in Hazbot's `01_build_model.py`
+  (capsule, dome, superellipsoid, lathe, tube, patch, the face, the hull, the
+  material maker, `strip_glb`) and a `build_character.py` driven by
+  `assets/family/<name>/spec.json`. Hazbot's own script is touched only to add
+  the bones in F0. Copying rather than importing keeps Hazbot's build
+  independent; the duplication is accepted and noted.
+- **FK3. Shared clips are embedded in every GLB**, byte-identical across
+  characters (rig spec §1.6), because the stage loads one file and rejects it if
+  a required clip is missing.
+- **FK4. The 25 shared clips for now.** Required ten: `idle`, `travel`, `point`,
+  `look-hold`, `speak`, `indicate-region`, `react-positive`, `react-concern`,
+  `celebrate`, `go-home`. Added fifteen: `scramble-run`, `skid-stop`,
+  `settle-shuffle`, `eager-idle`, `look-at-neighbour`, `react-surprise`,
+  `change-of-mind`, `produce-sign`, `sign-hold`, `raise-sign`, `rest-sign`,
+  `flip-sign`, `swap-hands`, `thrust-sign`, `blink`. Definitions in rig spec
+  §5.1. Only `thrust-sign` may key `tele_*`.
+- **FK5. Signs are a prop the stage owns.** A pole and a board built at runtime,
+  attached to `grip_L` or `grip_R`. The board takes a width and height in cells
+  and a texture, so a longer answer is a wider or taller board (owner: answers
+  "may be somewhat lengthy"). How long answers are LAID OUT among five
+  characters is group design and is not decided here.
+- **FK6. Family behaviour is a subclass.** `FamilyCharacter extends Character`
+  in a new file; `character.ts` is not edited unless a private member blocks it,
+  in which case the smallest change is made and recorded.
+
+## Implementation units
+
+Each unit ends by writing `docs/completion/F<n>.md`: what was built, test
+output, what failed and why, and every render looked at.
+
+- [ ] **F0: Skeleton file; sockets on Hazbot**
+
+**Dependencies:** none · **Model:** Opus 5.5 (four unweighted leaf bones and a file extraction; the pixel comparison is the safeguard, so the strongest model is not needed)
+**Files:** `tools/extract-skeleton.mjs`, `assets/family/skeleton.json`;
+modify `assets/hazbot/blender/01_build_model.py` (add `tele_L`, `tele_R`,
+`grip_L`, `grip_R` to `SPEC`; no geometry); rebuild `assets/hazbot/hazbot.glb`,
+`clips.json`; copy the current `assets/hazbot/renders/hazbot-{front,back}.png`
+and a new side render to `assets/hazbot/renders-before/` BEFORE changing
+anything; test `packages/stage/src/family-skeleton.test.ts`
+**Approach:** Extract first, from the unmodified file. Then add the four bones:
+`tele_*` between forearm and hand in the chain only if that leaves the hand's
+rest matrix unchanged — otherwise as a sibling the family build uses; `grip_*`
+as children of the hands at the palm. Re-render from the same cameras.
+**Tests:** every bone in `skeleton.json` exists in the rebuilt `hazbot.glb` with
+the same parent and a rest matrix equal within 1e-5; the four new nodes exist;
+`packages/stage/src/hazbot-glb.test.ts` passes unedited; all eleven clips still
+present with the same durations; no clip keys a new bone; for each of the three
+views, every pixel of the new render differs from the `renders-before` copy by
+at most 2 in every channel; the stage's Hazbot e2e specs still pass.
+**Bail-out:** any pixel differs by more than 2 — restore the old files and
+report. Do not adjust the camera, the tolerance or the model to pass.
+
+- [ ] **F1: Build library, mannequin, shared clips**
+
+**Dependencies:** F0 · **Model:** Fable 5.2
+**Files:** `assets/family/blender/{lib.py,build_character.py,clips_shared.py}`,
+`assets/family/mannequin/{spec.json,mannequin.glb,clips.json,manifest.json,renders/}`,
+`packages/stage/src/family-contract.ts` (pure, like `rig-contract.ts`),
+`packages/stage/src/family-mannequin.test.ts`, `docs/spikes/2026-family-mannequin.md`
+**Approach:** The mannequin is a neutral grey character on the skeleton: a
+capsule per limb bone, a plain head with Hazbot's visor and face, `screen_card`,
+sockets, telescope tubes hidden at rest. `clips_shared.py` starts from Hazbot's
+pose functions (`arm` by direction, `plant` leg IK, `stand`) and authors the 25
+clips of FK4, both sides baked for sided clips (`point` already exists both ways
+in Hazbot). `family-contract.ts` implements the checks of
+`family-rig-contract.md` that run in Node and still apply after "What this plan
+overrules". The spike document records, true or false with evidence: Hazbot's
+eleven clips replay on the mannequin without visible breakage (looked at in
+renders); the telescope tubes are invisible at rest; the card hides and shows.
+**Tests:** `checkRig` returns no problems; exactly the 25 clips of FK4 are
+present, each with the loop flag and duration (±0.05 s) of rig spec §5.1; nodes
+`brow_L`, `brow_R`, `grip_L`, `grip_R`, `tele_L`, `tele_R`, `screen_card` exist;
+shared bones match `skeleton.json` within 1e-5; no body clip keys an eye bone;
+`blink` keys only eye bones; `thrust-sign` is the only clip keying `tele_L` or
+`tele_R`; no clip keys `screen_card`; two builds give identical bytes;
+`mannequin.glb` is under 600,000 bytes.
+
+- [ ] **F2: Stage support — scale, sign, telescope, card**
+
+**Dependencies:** F1 · **Model:** Opus 5.5
+**Files:** `packages/stage/src/{family-character.ts,sign-prop.ts,screen-card.ts}`,
+`packages/stage/test-page/family.html`, `packages/stage/e2e/family.spec.ts`,
+unit tests alongside
+**Approach:** `FamilyCharacter.load` fetches the GLB, clip manifest and sidecar,
+runs `checkRig` and the family contract, sizes from the manifest's `scale`.
+`SignProp`: pole plus board, attached to a grip socket; `produce`, `raise`,
+`rest`, `flip`, `swapHands`, `thrust`; a stance sets how high on the pole the
+hand sits. Board size is cells wide × cells high with a canvas texture.
+`ScreenCard`: show a texture on `screen_card` and hide the face; hide it and
+restore.
+**Tests (e2e on the mannequin, 1280×800):** on-screen height equals manifest
+scale × Hazbot's on-screen height within 2 px; after `produce`, the pole's grip
+point is within 1 px of the socket's projection over 60 frames of `sign-hold`;
+in `sign-hold` the board's projected rectangle and the visor screen's projected
+rectangle do not intersect; `thrust` raises the board's top edge by at least
+40 px over its `sign-hold` position and returns within 2 px; `swapHands` ends
+with the pole at the other socket; a 3×1-cell board is 3 times the width of a
+1×1 board within 2 px; `showCard` sets the eye, brow and mouth nodes' scale to 0
+and the card's to 1, `hideCard` restores all of them; with reduced motion,
+`thrust` is skipped and the sign stays in `sign-hold`; no request leaves
+localhost.
+
+- [ ] **F3: The chick — pathfinder**
+
+**Dependencies:** F1 (F2 for its stage test) · **Model:** Fable 5.2
+**Files:** `assets/family/chick/{spec.json,chick.glb,clips.json,manifest.json,renders/}`,
+`assets/family/blender/clips_chick.py`, `packages/stage/src/chick-glb.test.ts`
+**Approach:** Spec written from `docs/design/family/chick/` (turnaround, notes,
+`build.py` numbers): scale 0.62, oversized head, eggshell cap with the lamp,
+tuft, beak with a hinged `jaw` below the visor, wing-arms, three-toed feet,
+lower eggshell as a separate object in the same file. Own clips: `eager-idle`
+(replaces the shared one), `enter-drop`, `egg-wobble`, `hatch`. Render front,
+side, back, three-quarter and the sign hold; look at each against the sheet and
+say in the completion note where they differ.
+**Tests:** the family contract passes; the 25 shared clips are byte-identical to
+the mannequin's; the four own clips exist; nodes `jaw`, `tuft`, `eggshell_cap`,
+`eggshell_lower` exist; under 1,300,000 bytes; two builds identical; on the
+stage, `sign-hold` board and visor rectangles do not intersect and `thrust`
+passes the F2 check.
+
+- [ ] **F4: The crocodile** · **F5: The rabbit** (parallel, after F3)
+
+**Dependencies:** F3 · **Model:** Fable 5.2 each
+**Files:** as F3 under `assets/family/crocodile/` and `assets/family/rabbit/`,
+with `clips_crocodile.py`, `clips_rabbit.py`, and a `*-glb.test.ts` each
+**Approach:** Crocodile from `docs/design/family/crocodile/` (scale 0.90):
+snout and hinged `jaw` below the visor, back plates, `tail_1`..`tail_5`; own
+clips `eager-idle`, `enter-slide`, `prone-to-stand`, `tail-thump`, `jaw-clack`.
+Rabbit from `docs/design/family/rabbit/turnaround-neutral.svg` (scale 1.0):
+`ear_L_1`, `ear_L_2`, `ear_R_1`, `ear_R_2`, tail, nose light and teeth below the
+visor, legs on the shared bones with longer shells; own clips `eager-idle`,
+`enter-hop`, `hop-back`, `ears-perk`, `ears-pinned`, `ears-fold`. If a shared
+clip must change for one character, change `clips_shared.py`, rebuild ALL
+characters, and re-run every character's tests.
+**Tests:** as F3 with each character's nodes and clips; the shared clips are
+byte-identical across mannequin, chick, crocodile and rabbit.
+
+- [ ] **F6: The line-up**
+
+**Dependencies:** F2, F4, F5 · **Model:** Sonnet 5.5
+**Files:** `packages/stage/test-page/lineup.html`,
+`packages/stage/e2e/lineup.spec.ts`, `docs/completion/F6-lineup.png`
+**Approach:** Hazbot at the left; chick, crocodile, rabbit in three slots on the
+right at their manifest scales, on one ground line. Each plays its `eager-idle`,
+produces a sign with a different pictogram at the side, and the chick thrusts
+once. No conductor: fixed slots, a fixed timeline.
+**Tests:** all four characters load and pass their contracts in the page; total
+bytes fetched for the four GLBs is under 4,500,000; at the settled frame no two
+boards' rectangles intersect, no board intersects any character's visor
+rectangle, and every character's feet are within 2 px of the ground line; the
+screenshot is written; no request leaves localhost.
+
+## Design units that are NOT in this plan's goal
+
+Independent of F0–F6 and owner-gated, so they belong to the design session:
+the hedgehog redesign and the elephant's first sheets (briefs in
+`docs/design/family/README.md`). Their 3D builds follow owner approval of the
+2D, as later units on this same pipeline.
+
+## Execution order
+
+| Wave | Units |
+|---|---|
+| 1 | F0 |
+| 2 | F1 |
+| 3 | F2 · F3 |
+| 4 | F4 · F5 |
+| 5 | F6 |
+
+Fable 5.2 orchestrates and does no unit work itself: every unit, serial or
+parallel, is delegated to one subagent on the model its unit names, so the
+orchestrator's context holds briefs, test output and renders only. Fable 5.2 is
+named only where the work is avatar creation or animation (F1, F3, F4, F5);
+F0 and F2 run on Opus 5.5 and F6 on Sonnet 5.5. Do not raise a unit's model. A
+unit that fails on its named model is diagnosed in its completion note, not
+re-run on a stronger one. Rejected: splitting each unit's test file out to a
+cheaper agent — the test is a small share of a unit's work and the handoff costs
+more than it saves. Parallel units get a git worktree each. Stage commits by
+path. A subagent's report is a claim: the orchestrator runs each unit's tests
+itself before ticking its box. Blender is at `/opt/homebrew/bin/blender`.
+
+## Risks
+
+- **Hazbot changes by accident in F0.** The pixel comparison is the guard, with
+  a bail-out.
+- **A modelled face at the chick's scale (0.62) loses its brows and highlights.**
+  Report it; do not thin or enlarge the face away from Hazbot's proportions
+  without the owner.
+- **Shared clips break on the chick's head or the crocodile's snout** (arms
+  through the head, sign through the jaw). The rig spec's remedy is a
+  per-character override clip; use it, record it, keep the shared one intact.
+- **The sheets were drawn at the STYLE.md plan's hip height, not Hazbot's.** The
+  3D characters will stand on slightly taller feet than their sheets. Expected.
+- **Blender renders may not be pixel-stable between runs** on this machine. If
+  two renders of the UNCHANGED Hazbot already differ by more than 2, F0's
+  comparison is unusable as written: bail out and report.
+
+## Sources
+
+`docs/design/family/` (README, STYLE, rig/, character folders);
+`docs/completion/U4.md`, `U5.md`; `packages/stage/src/`; `assets/hazbot/`.
