@@ -296,3 +296,96 @@ describe("engine/facts imports nothing from realisers/, features/, the bridge or
     }
   });
 });
+
+// ---- engine/state/ (plan Unit E5): the learner state is a pure fold over the
+// record and the facts, under the same rule as facts. The same walk and the
+// same forbidden list, started from engine/state/ (which reaches engine/facts/
+// through its imports, so both are checked again on the way).
+
+const STATE_DIR = "engine/state/";
+
+function closureFrom(dir: string, files: readonly SourceFile[]): { reached: Set<string>; imports: ResolvedImport[] } {
+  const byPath = new Map(files.map((f) => [f.path, f]));
+  const find = (p: string) => byPath.get(p) ?? byPath.get(`${p}.ts`) ?? byPath.get(`${p}/index.ts`);
+  const queue = files.filter((f) => f.path.startsWith(dir) && !isTest(f.path)).map((f) => f.path);
+  const reached = new Set(queue);
+  const imports: ResolvedImport[] = [];
+  while (queue.length > 0) {
+    const file = queue.shift()!;
+    for (const specifier of specifiersOf(byPath.get(file)!.source)) {
+      const relative = specifier.startsWith(".");
+      const resolved = relative
+        ? posix(path.posix.normalize(path.posix.join(path.posix.dirname(file), specifier)))
+        : specifier;
+      imports.push({ file, specifier, resolved });
+      const target = relative ? find(resolved) : undefined;
+      if (target && !reached.has(target.path)) {
+        reached.add(target.path);
+        queue.push(target.path);
+      }
+    }
+  }
+  return { reached, imports };
+}
+
+function offencesFrom(dir: string, files: readonly SourceFile[]): string[] {
+  const { reached, imports } = closureFrom(dir, files);
+  const offences = imports
+    .filter((i) => FORBIDDEN_FOR_FACTS.some((re) => re.test(i.resolved)))
+    .map((i) => `${i.file} imports ${i.specifier}`);
+  for (const p of reached) {
+    const source = files.find((f) => f.path === p)?.source ?? "";
+    const code = source.replace(/\/\*[^]*?\*\//g, "").replace(/(^|[^:"'])\/\/.*$/gm, "$1");
+    const m = DOM_OR_CLOCK.exec(code);
+    if (m) offences.push(`${p} uses ${m[0]}`);
+  }
+  return offences;
+}
+
+describe("engine/state imports nothing from realisers/, features/, the bridge or the DOM", () => {
+  const files = walk(SRC);
+
+  it("walked the state modules and what they import", () => {
+    const { reached } = closureFrom(STATE_DIR, files);
+    for (const p of ["index", "process", "reasoning", "claim", "noticing", "evidence", "merge", "pages", "seqs"]) {
+      expect(reached).toContain(`engine/state/${p}.ts`);
+    }
+    // It reads facts' bearing and the record's entry upgrade.
+    expect(reached).toContain("engine/facts/thinking.ts");
+    expect(reached).toContain("evidence/upgrade.ts");
+  });
+
+  it("no offence in the real tree", () => {
+    expect(offencesFrom(STATE_DIR, files)).toEqual([]);
+  });
+
+  describe("the check bites", () => {
+    const base: SourceFile[] = [
+      { path: "engine/state/index.ts", source: 'import { x } from "./helper";\n' },
+      { path: "engine/state/helper.ts", source: 'import { bearingOf } from "../facts/thinking";\n' },
+      { path: "engine/facts/thinking.ts", source: "export const bearingOf = 1; // document is mentioned in a comment\n" },
+    ];
+
+    it("a clean synthetic tree has no offence", () => {
+      expect(offencesFrom(STATE_DIR, base)).toEqual([]);
+    });
+
+    const bad: [string, string, string][] = [
+      ["a realiser", "engine/state/helper.ts", 'import { createRealisers } from "../../realisers/index";'],
+      ["a feature", "engine/state/helper.ts", 'import { mountThinking } from "../../features/thinking";'],
+      ["the sim-host package", "engine/state/helper.ts", 'import type { Bridge } from "@hazbot/sim-host";'],
+      ["the stage package", "engine/state/helper.ts", 'import { createStage } from "@hazbot/stage";'],
+      ["a bridge directory", "engine/state/helper.ts", 'import { graph } from "../../bridge/graph";'],
+      ["the DOM", "engine/state/helper.ts", "const w = window.innerWidth;"],
+      ["a clock", "engine/state/helper.ts", "const t = new Date();"],
+      ["a feature, one hop away in facts", "engine/facts/thinking.ts", 'export * from "../../features/actions";'],
+      ["a clock, one hop away in facts", "engine/facts/thinking.ts", "export const t = Date.now();"],
+    ];
+    for (const [name, p, source] of bad) {
+      it(`catches ${name}`, () => {
+        const tree = base.map((f) => (f.path === p ? { path: p, source: f.source + source + "\n" } : f));
+        expect(offencesFrom(STATE_DIR, tree)).toHaveLength(1);
+      });
+    }
+  });
+});

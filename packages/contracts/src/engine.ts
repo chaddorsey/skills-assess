@@ -5,6 +5,8 @@
 // Names and values come from
 // docs/brainstorms/2026-11-20-pedagogical-engine-requirements.md ("REQ §n").
 //
+import type { EvidenceKind } from "./evidence";
+
 // TWO THINGS ARE CALLED "RUNG" IN THIS REPOSITORY. `Rung` (rung.ts) and the
 // `rung` field stamped on every evidence entry mean one of Concord's eleven
 // simulation configurations — a page. A LADDER rung (`LadderRung`, below) is a
@@ -619,21 +621,196 @@ export interface Facts {
   readonly thinking: { readonly [B in ThinkingBox]: ThinkingFacts | null };
 }
 
-// ---- Learner state (REQ §4.3) ------------------------------------------------------------------
+// ---- Learner state (REQ §4.3; filled in by Unit E5) ---------------------------------------------
 //
-// PROVISIONAL, as above: Unit E5 (apps/activity/src/engine/state/) fills this
-// in and may extend it. Process and reasoning are reported separately and
-// never averaged; no field is a score.
+// What the record and the facts say about one student on one page, folded by
+// deriveState(entries, facts, rung) in apps/activity/src/engine/state/, and
+// what carries from page to page, folded by mergeAcrossPages(states). Field
+// reasons, every inference rule and what each rule deliberately does NOT
+// infer are in docs/completion/E5.md.
+//
+// Rules for every field below:
+//  - Plain JSON data; round-trips through JSON.stringify/parse unchanged.
+//  - NO field is a score, a level, a percentage or an average. Every number
+//    is a `seq` (an evidence entry), a run number (RunFacts.run), a version
+//    number of the thinking box, or a LADDER rung (a step of support given,
+//    not a reading of the student). The list of numeric fields and their
+//    meanings is asserted in apps/activity/src/engine/state/no-score.test.ts.
+//  - "Not observed" is the ABSENCE of evidence and is never written as a low
+//    value: an observation list that is empty, a status "not-observed", or a
+//    null. An observed negative (e.g. a confounded run) is written as a named
+//    gap with the entries that show it. A thing the record cannot show at all
+//    in this pass is status "not-observable" with a reason.
+//  - Process and reasoning are reported separately and never combined.
+//  - Free text is carried (the current claim's `text`) or reduced to presence
+//    (`textPresent`, `becausePresent`); it is never read.
+//  - Durable-skill and practice views are NOT computed (REQ §4.3 "views over
+//    the same evidence"); evidenceIndex(state) maps every element to its seqs,
+//    and `evidence` gives each seq's kind, actor and assistance, so a later
+//    unit can build narrow claims with linked evidence.
 
 // The process axis: generating evidence, transforming it, arguing from it.
 export const PROCESS_PHASES = ["generating", "transforming", "arguing"] as const;
 export type ProcessPhase = (typeof PROCESS_PHASES)[number];
 
-// The reasoning axis, part one: the dimensions a student links.
+// What can be OBSERVED in each phase, a closed list, in report order. Each
+// is listed in a state only when at least one entry shows it.
+//  generating:
+//   ran                         a completed run (abandoned runs never count)
+//   changed-setup               Terrain Setup saved
+//   predicted-before-run        a `think` version saved before the page's first completed run
+//   varied-target               a completed run whose zones differ on the page's target
+//   varied-target-between-runs  a completed run that differs from the previous one on the target
+//   fair-test                   a completed run that is a fair test of the target (facts' fairTest.fair)
+//   repeated-setup              a completed run with exactly the previous run's setting
+//  transforming:
+//   graph-seen-after-run        the graph was in view after a completed run (any actor; see `evidence`)
+//   graph-range-changed         the graph's all-data / recent-data toggle was used
+//  arguing:
+//   claim-stated                a version of the `think` box
+//   alternative-held            a version of the `maybe` box
+//   claim-revised-after-run     a `think` version saved after a run completed since the previous version
+//   run-cited                   a `think` version with a filled `run` evidence slot
+export const PROCESS_FACTS = {
+  generating: [
+    "ran",
+    "changed-setup",
+    "predicted-before-run",
+    "varied-target",
+    "varied-target-between-runs",
+    "fair-test",
+    "repeated-setup",
+  ],
+  transforming: ["graph-seen-after-run", "graph-range-changed"],
+  arguing: ["claim-stated", "alternative-held", "claim-revised-after-run", "run-cited"],
+} as const satisfies { readonly [P in ProcessPhase]: readonly string[] };
+export type ProcessFactName = (typeof PROCESS_FACTS)[ProcessPhase][number];
+
+// One observed process fact and the entries that show it (ascending seqs).
+export interface ProcessObservation {
+  readonly fact: ProcessFactName;
+  readonly seqs: readonly number[];
+}
+
+// What a CAUSAL investigation on the page is missing, a closed list, in
+// report order, each with the phase it belongs to. A gap is listed only when
+// the record shows it; its seqs are the entries that show it (for `not-run`
+// the abandoned runs' starts, if any; for `claim-not-stated`, none — it is an
+// absence by definition).
+//   not-run              no completed run on the page
+//   prediction-not-made  runs completed, and no `think` version was saved before the first
+//   at-starting-state    no fair test yet; runs at the page's starting state that were not fair
+//   target-not-varied    no fair test yet; no completed run varied the target between its zones
+//   single-condition     no fair test yet; every completed run used one and the same value of the target
+//   confounded           no fair test yet; runs that varied the target together with another variable
+//   sparks-missing       no fair test yet; runs that varied only the target without one spark per zone
+//   graph-not-seen       a fair test exists; the graph was not in view after any fair run
+//   claim-not-stated     no `think` version on the page
+//   claim-not-revisited  a fair test and a claim exist; no `think` version was saved after the first
+//                        fair run ended (a student who looked and kept their claim unchanged is
+//                        indistinguishable from one who did not look: an unchanged box writes no entry)
+// "no-outcome-compared" is deliberately absent: the map shows both zones' burn
+// at the end of every run and nothing logs whether the student compared them;
+// the only logged comparing representation is the graph (`graph-not-seen`).
+export const INVESTIGATION_GAPS = {
+  "not-run": "generating",
+  "prediction-not-made": "generating",
+  "at-starting-state": "generating",
+  "target-not-varied": "generating",
+  "single-condition": "generating",
+  confounded: "generating",
+  "sparks-missing": "generating",
+  "graph-not-seen": "transforming",
+  "claim-not-stated": "arguing",
+  "claim-not-revisited": "arguing",
+} as const satisfies { readonly [gap: string]: ProcessPhase };
+export type InvestigationGapName = keyof typeof INVESTIGATION_GAPS;
+
+export interface InvestigationGap {
+  readonly gap: InvestigationGapName;
+  readonly phase: ProcessPhase;
+  readonly seqs: readonly number[];
+}
+
+// The causal success definition (REQ §4.4) applied to the page.
+export interface CausalInvestigationState {
+  readonly inquiry: "causal";
+  // True: no gap. False: at least one gap. Null: no gap is shown but whether a
+  // run was a fair test could not be determined (see `undetermined`).
+  readonly wellFormed: boolean | null;
+  // Run numbers of the completed fair tests (facts' coverage.fairTestRuns).
+  readonly fairTestRuns: readonly number[];
+  readonly gaps: readonly InvestigationGap[];
+  readonly undetermined: string | null;
+}
+
+export interface ProcessState {
+  // Only facts that were observed; an empty list = nothing observed in the phase.
+  readonly phases: { readonly [P in ProcessPhase]: readonly ProcessObservation[] };
+  // Starts (`startedSeq`) of runs cut short. Kept for transparency; NOT
+  // evidence generated (plan amendment 16) and read by no other field.
+  readonly abandonedRuns: readonly number[];
+  // Null when the page's inquiry type is not known (only `causal` is built).
+  readonly investigation: CausalInvestigationState | null;
+}
+
+// The reasoning axis, part one: the dimensions a student links (Pyle 2008:
+// materials, space, time; systems thinking is the linking, not a fourth).
 export const REASONING_DIMENSIONS = ["materials", "space", "time"] as const;
 export type ReasoningDimension = (typeof REASONING_DIMENSIONS)[number];
 
-// The reasoning axis, part two: the kind of warrant.
+// How each frame choice maps to a dimension (docs/completion/E5.md, "Dimensions").
+// Null: no single dimension can be claimed without reading what the student
+// meant. Drought and vegetation are the fuel (materials); terrain, spark
+// position on the slope and wind direction are where (space); wind speed is
+// neither by itself. `spread` is read by facts as the steepest hourly burn
+// rate, a change over time; `burned-area` is an extent (space); `intensity`
+// is not in the simulation's outcome and is not mapped.
+export const FRAME_VARIABLE_DIMENSION = {
+  drought: "materials",
+  "wind-speed": null,
+  "wind-direction": "space",
+  terrain: "space",
+  vegetation: "materials",
+  "spark-position": "space",
+} as const satisfies { readonly [V in FrameVariable]: ReasoningDimension | null };
+
+export const FRAME_OUTCOME_DIMENSION = {
+  spread: "time",
+  "burned-area": "space",
+  intensity: null,
+} as const satisfies { readonly [O in FrameOutcome]: ReasoningDimension | null };
+
+// Where evidence of a dimension came from: the variable of a thinking-box
+// frame, its outcome, or a variable the student varied in a completed run
+// (between its zones or from the previous run).
+export const DIMENSION_SOURCES = ["frame-variable", "frame-outcome", "varied"] as const;
+export type DimensionSource = (typeof DIMENSION_SOURCES)[number];
+
+export interface DimensionEvidence {
+  readonly source: DimensionSource;
+  // The thinking entries (frame-*) or the runs' starts (varied).
+  readonly seqs: readonly number[];
+}
+
+export interface DimensionState {
+  // "observed": some evidence engages the dimension. "not-observed": none does
+  // (absence; never a low reading).
+  readonly status: "observed" | "not-observed";
+  readonly by: readonly DimensionEvidence[];
+}
+
+// One statement that links two different dimensions: a framed thinking-box
+// version whose variable and outcome map to different dimensions. Varying a
+// variable engages a dimension but links nothing.
+export interface DimensionLink {
+  readonly seq: number;
+  readonly box: ThinkingBox;
+  readonly version: number;
+  readonly dimensions: readonly ReasoningDimension[];
+}
+
+// The reasoning axis, part two: the kind of warrant (Ault 1998).
 export const WARRANT_KINDS = [
   "controlled-comparison",
   "converging-evidence",
@@ -642,37 +819,240 @@ export const WARRANT_KINDS = [
 ] as const;
 export type WarrantKind = (typeof WARRANT_KINDS)[number];
 
-// The student's current claim: the latest version of the `think` box.
-export interface CurrentClaim {
-  // The `thinking` entry it was read from.
-  readonly seq: number;
-  readonly version: number;
-  readonly text: string;
-  readonly because: string;
-  readonly frame: ThinkingFrame | null;
-  readonly ideaSource: IdeaSource;
+// A warrant the student's own evidence on the page can or cannot yet supply.
+// "available": the seqs show it. "not-available": determined, and their
+// evidence does not supply it yet.
+export interface ObservableWarrant {
+  readonly status: "available" | "not-available";
+  readonly seqs: readonly number[];
 }
 
-// What is known about one target: the help its latest evidence had, and the
-// highest ladder rung that was needed last time (fading starts one below it,
-// REQ §5 rule 5). A target with no evidence has no entry at all.
-export interface NoticingState {
+// Independent sources that can converge on the page's target, each from fair
+// runs only (a confounded run cannot warrant a claim about the target):
+//   fair-run-on-map      the first completed fair run (its end)
+//   graph-after-fair-run the graph in view after a fair run (the showing entry)
+//   another-fair-run     every later completed fair run (its end)
+export const CONVERGING_SOURCES = ["fair-run-on-map", "graph-after-fair-run", "another-fair-run"] as const;
+export type ConvergingSource = (typeof CONVERGING_SOURCES)[number];
+
+export interface ConvergingWarrant extends ObservableWarrant {
+  // "available" when two or more different sources are present.
+  readonly sources: readonly { readonly source: ConvergingSource; readonly seqs: readonly number[] }[];
+}
+
+// A warrant this pass cannot observe: it lives in the student's reasoning
+// (free text, or interactions not built), which no code here reads.
+export interface UnobservableWarrant {
+  readonly status: "not-observable";
+  readonly reason: string;
+}
+
+export interface ReasoningState {
+  readonly dimensions: { readonly [D in ReasoningDimension]: DimensionState };
+  readonly links: readonly DimensionLink[];
+  readonly warrants: {
+    readonly "controlled-comparison": ObservableWarrant;
+    readonly "converging-evidence": ConvergingWarrant;
+    readonly "back-from-outcome": UnobservableWarrant;
+    readonly "analogy-and-limits": UnobservableWarrant;
+  };
+}
+
+// What happened between two saves of the `think` box (or from the start of
+// the page to the first save, or from the latest save to now).
+export interface BetweenVersions {
+  // Run numbers of runs that completed in the interval.
+  readonly runsCompleted: readonly number[];
+  // Starts of runs cut short in the interval (not evidence; listed so the
+  // interval is fully described).
+  readonly runsAbandoned: readonly number[];
+  // `support` entries in the interval.
+  readonly supports: readonly number[];
+  // Answering `elicitation` entries in the interval.
+  readonly elicitationsAnswered: readonly number[];
+}
+
+// How one completed run bears on a frame, from facts (bearingOf in
+// apps/activity/src/engine/facts/thinking.ts). The within-run comparison is
+// preferred when the run has both.
+export interface RunBearing {
+  readonly run: number;
+  // That run's SimulationEnded entry.
+  readonly endedSeq: number;
+  // The run ended after the version in question was saved.
+  readonly endedAfterSave: boolean;
+  readonly comparison: "within" | "from-previous";
+  // Nothing else varied in the comparison.
+  readonly controlled: boolean;
+  readonly observed: ObservedDirection | null;
+  readonly agrees: boolean | null;
+  readonly undetermined: string | null;
+}
+
+// One saved version of the `think` box.
+export interface ClaimVersion {
+  readonly seq: number;
+  readonly version: number;
+  readonly previousSeq: number | null;
+  readonly textPresent: boolean;
+  readonly becausePresent: boolean;
+  readonly frame: ThinkingFrame | null;
+  readonly ideaSource: IdeaSource;
   readonly assistance: AssistanceState;
-  readonly evidenceSeq: number;
-  readonly lastRungNeeded: LadderRung;
+  readonly supportSeq: number | null;
+  // Run numbers in the filled `run` evidence slots.
+  readonly citedRuns: readonly number[];
+  // Saved before the page's first completed run (a prediction, REQ decision 6).
+  readonly prediction: boolean;
+  // The last run that completed before this save; null if none had.
+  readonly savedAfterRun: number | null;
+  // Since the previous version on this page (from the page's start for the first).
+  readonly between: BetweenVersions;
+  // The frame differs from the previous version's; null for the first on the page.
+  readonly frameChanged: boolean | null;
+  // The latest run, completed before this save, that bore on the PREVIOUS
+  // version's frame; null for the first version, or when none did.
+  readonly previousTestedBy: RunBearing | null;
+}
+
+// The student's current claim: the latest `think` version on the page.
+export interface ClaimState {
+  // The latest version, with its text carried verbatim (never read).
+  readonly current: ClaimVersion & { readonly text: string };
+  // The latest completed run that bears on the current frame (whether it
+  // ended before or after the save); null with no frame, or when none bears.
+  readonly latestRelevantRun: RunBearing | null;
+  // What has happened since the current version was saved.
+  readonly sinceCurrent: BetweenVersions;
+  // Every version on the page, in order; the last is `current`.
+  readonly history: readonly ClaimVersion[];
+}
+
+// Noticing and instrument fluency are tracked for the engine's targets plus
+// the vegetation key, which is a control the ladder cannot target yet
+// (KE3: Unit E1 finds its anchor).
+export const NOTICING_TARGET_IDS = [...ENGINE_TARGET_IDS, "vegetation-key"] as const;
+export type NoticingTargetId = (typeof NOTICING_TARGET_IDS)[number];
+
+// One entry that shows the target found or used, with the help it had (its
+// assistance stamp, as written in the record — plan amendment 16).
+export interface NoticingObservation {
+  readonly seq: number;
+  readonly actor: Actor;
+  readonly assistance: AssistanceState;
+  readonly supportSeq: number | null;
+}
+
+// The support ladder on one target. Null when no support was given on it.
+// An episode is a run of supports on the target with rising ladder rungs; a
+// new one starts after an uptake of `taken`, or when the rung does not rise.
+export interface TargetLadder {
+  // The highest ladder rung reached on the target in any episode.
+  readonly highestRungReached: LadderRung | null;
+  // The highest ladder rung reached in the most recent episode (fading
+  // starts one below it, REQ §5 rule 5).
+  readonly lastRungReached: LadderRung | null;
+}
+
+export type NoticingState =
+  | (TargetLadder & {
+      readonly status: "done";
+      // The first entry by anyone, the first by the student themselves (null
+      // if only Hazbot or the activity has done it), and the latest by anyone.
+      readonly first: NoticingObservation;
+      readonly firstByStudent: NoticingObservation | null;
+      readonly latest: NoticingObservation;
+    })
+  | (TargetLadder & { readonly status: "not-observed" })
+  | (TargetLadder & { readonly status: "not-observable"; readonly reason: string });
+
+// Supports received and questions put (facts' supports and elicitations).
+export interface HelpState {
+  readonly supports: readonly SupportFact[];
+  readonly elicitations: readonly ElicitationFact[];
+}
+
+// Every entry the state refers to, so its help and who caused it can be read
+// without the record.
+export interface EvidenceItem {
+  readonly seq: number;
+  readonly kind: EvidenceKind;
+  // The stream event's name; null for other kinds.
+  readonly name: string | null;
+  // Who caused it: a stream event's actor; "student" for a thinking entry
+  // and an answering elicitation entry; null for the engine's own entries
+  // (support, uptake, an asking elicitation entry).
+  readonly actor: Actor | null;
+  // The entry's assistance stamp; null for kinds that carry none and for an
+  // asking elicitation entry (its stamp describes the answer).
+  readonly assistance: AssistanceState | null;
+  readonly supportSeq: number | null;
 }
 
 export interface LearnerState {
-  readonly inquiry: InquiryType;
-  // Per phase, the entries that are evidence of it. Empty = not observed.
-  readonly process: { readonly [P in ProcessPhase]: readonly number[] };
-  readonly reasoning: {
-    readonly dimensionsLinked: readonly ReasoningDimension[];
-    readonly warrants: readonly WarrantKind[];
+  // The simulation rung (page) this state is about.
+  readonly rung: string | null;
+  // The page's inquiry type; null when the page is not in the table.
+  readonly inquiry: InquiryType | null;
+  readonly targetVariable: FrameVariable | null;
+  readonly process: ProcessState;
+  readonly reasoning: ReasoningState;
+  // Null until the student has saved the `think` box on this page.
+  readonly claim: ClaimState | null;
+  readonly noticing: { readonly [T in NoticingTargetId]: NoticingState };
+  readonly help: HelpState;
+  // Sorted by seq; one item per seq referred to anywhere above.
+  readonly evidence: readonly EvidenceItem[];
+}
+
+// The path of one element of a LearnerState, as evidenceIndex names it.
+export type StateElementPath =
+  | `process.${ProcessPhase}.${ProcessFactName}`
+  | `process.gap.${InvestigationGapName}`
+  | `reasoning.dimension.${ReasoningDimension}.${DimensionSource}`
+  | `reasoning.link.${number}`
+  | `reasoning.warrant.${WarrantKind}`
+  | `reasoning.warrant.converging-evidence.${ConvergingSource}`
+  | `claim.version.${number}`
+  | `claim.latestRelevantRun`
+  | `noticing.${NoticingTargetId}.${"first" | "firstByStudent" | "latest"}`
+  | `help.support.${number}`
+  | `help.elicitation.${string}`;
+
+// evidenceIndex(state): each element with the seqs behind it, in the order
+// above. The input to a later unit's narrow claims (6-durable-skills.md §5.3:
+// "store evidence items, not skill levels").
+export interface EvidenceIndexRow {
+  readonly element: StateElementPath;
+  readonly seqs: readonly number[];
+}
+
+// What carries from page to page (mergeAcrossPages). The PROCESS AXIS DOES
+// NOT CARRY: it resets with each page (8-geoscience-reasoning-frame.md §5
+// item 6). Noticing and the support history carry (fading depends on them);
+// the reasoning record accumulates, page by page.
+export interface CarriedState {
+  // The pages merged, in the order given.
+  readonly pages: readonly (string | null)[];
+  // Per target across pages: first and first-by-student are the earliest by
+  // seq, latest the latest; ladder rungs over all episodes on all pages.
+  readonly noticing: { readonly [T in NoticingTargetId]: NoticingState };
+  readonly help: {
+    readonly supports: readonly (SupportFact & { readonly rung: string | null })[];
+    readonly elicitations: readonly (ElicitationFact & { readonly rung: string | null })[];
   };
-  // Null until the student has saved the `think` box.
-  readonly claim: CurrentClaim | null;
-  readonly noticing: { readonly [T in EngineTargetId]?: NoticingState };
+  readonly reasoning: {
+    // Every dimension observed on any page, in REASONING_DIMENSIONS order.
+    readonly dimensionsObserved: readonly ReasoningDimension[];
+    readonly pages: readonly {
+      readonly rung: string | null;
+      readonly reasoning: ReasoningState;
+      // The page's `think` versions; empty when none.
+      readonly claims: readonly ClaimVersion[];
+    }[];
+  };
+  // The union of the pages' evidence items, sorted by seq.
+  readonly evidence: readonly EvidenceItem[];
 }
 
 // ---- The snapshot an external source reads (REQ §4.6, plan Unit E8) -----------------------------
