@@ -1,0 +1,78 @@
+// The record's `assist` hook (plan KE4; createRecord({ assist })): the help a
+// `student-event` or `thinking` entry was produced under, decided at append
+// time, before the entry has a seq.
+//
+// For an entry that the target's test says shows the thing done (graph tab
+// opened, Setup clicked, thinking box saved), in this order:
+//  1. An episode on that target is open and has realised a rung: the state
+//     its highest realised rung records (LADDER_RUNGS[r].records) and that
+//     rung's support seq — `cued` (1–3), `revealed` (4–5), `prompted-content`
+//     (6), `told` (7). This holds for the student's own act AND for a
+//     Hazbot-caused echo (the graph Hazbot opened at rung 4 is `revealed`),
+//     but only the student's act ends the episode as uptake.
+//  2. The last episode on that target ended no more than
+//     LADDER_TIMING.uptakeGraceMs ago and realised rung 1 or above: that
+//     episode's stamp, as in 1.
+//  3. The entry is the student's and the target has needed support before
+//     (a `support` at rung ≥ 1, in the history or this session):
+//     `unaided-after-support`, supportSeq = the latest such support.
+//  4. Otherwise `unaided`, supportSeq null.
+// A rung-0 episode records `unaided`: inside one, the student's act is
+// `unaided-after-support` (supportSeq = the rung-0 support) if the target
+// needed support before, else `unaided`.
+//
+// A Hazbot- or activity-caused entry outside 1–2 is `unaided` / null: the
+// ladder has no support to name, and the record's `actor` already says the
+// student did not do it.
+import { LADDER_RUNGS, type AssistanceStamp, type LadderRung } from "@hazbot/contracts";
+import type { Episode } from "./episode";
+import type { TargetMemory } from "./fade";
+import type { LadderSubject } from "./ports";
+import { LADDER_TARGETS, LADDER_TARGET_IDS, studentAuthored, type LadderTargetId } from "./targets";
+
+export const UNAIDED: AssistanceStamp = { assistance: "unaided", supportSeq: null };
+
+export interface AssistView {
+  readonly open: Episode | null;
+  // The most recently ended episode per target.
+  readonly lastEnded: ReadonlyMap<LadderTargetId, Episode>;
+  readonly memory: ReadonlyMap<LadderTargetId, TargetMemory>;
+  readonly now: number;
+  readonly graceMs: number;
+}
+
+function stampOf(
+  h: { readonly rung: LadderRung; readonly seq: number },
+  student: boolean,
+  memory: TargetMemory | undefined,
+): AssistanceStamp {
+  const records = LADDER_RUNGS[h.rung].records;
+  if (records !== "unaided") return { assistance: records, supportSeq: h.seq };
+  if (student && memory?.lastNeededSeq != null) return { assistance: "unaided-after-support", supportSeq: h.seq };
+  return UNAIDED;
+}
+
+export function assistFor(subject: LadderSubject, view: AssistView): AssistanceStamp {
+  const student = studentAuthored(subject);
+  const shown = LADDER_TARGET_IDS.filter((t) => LADDER_TARGETS[t].shows(subject));
+  if (shown.length === 0) return UNAIDED;
+  // The open episode's target first, then the table's order.
+  const openTarget = view.open && !view.open.ended ? view.open.target.id : null;
+  const order = openTarget && shown.includes(openTarget) ? [openTarget, ...shown.filter((t) => t !== openTarget)] : shown;
+
+  for (const t of order) {
+    const memory = view.memory.get(t);
+    if (t === openTarget) {
+      const h = view.open!.highest();
+      if (h) return stampOf(h, student, memory);
+    }
+    const last = view.lastEnded.get(t);
+    const lh = last?.highest();
+    const at = last?.endedAt();
+    if (lh && lh.rung >= 1 && at != null && view.now - at <= view.graceMs) return stampOf(lh, student, memory);
+    if (student && memory?.lastNeededSeq != null) {
+      return { assistance: "unaided-after-support", supportSeq: memory.lastNeededSeq };
+    }
+  }
+  return UNAIDED;
+}

@@ -5,6 +5,7 @@
 // Names and values come from
 // docs/brainstorms/2026-11-20-pedagogical-engine-requirements.md ("REQ §n").
 //
+import type { GraphSeries } from "./actions";
 import type { EvidenceKind } from "./evidence";
 
 // TWO THINGS ARE CALLED "RUNG" IN THIS REPOSITORY. `Rung` (rung.ts) and the
@@ -125,10 +126,14 @@ export const ENGINE_TARGETS: { readonly [T in EngineTargetId]: { readonly kind: 
 
 // What the policy chooses and the ladder realises (REQ §4.4: "every intent
 // takes a target and a starting rung"). `rung` here is a LADDER rung.
+// `series` (added by Unit E6, as plan amendment 6 allows) names the zone's
+// line for the targets that need one: `graph-line` at every rung, `graph-tab`
+// at rung 5 (focus). Absent, the ladder has no realisation at those rungs.
 export interface Intent {
   readonly name: IntentName;
   readonly target: EngineTargetId;
   readonly rung: LadderRung;
+  readonly series?: GraphSeries;
 }
 
 // ---- Budget (plan KE9) ------------------------------------------------------------
@@ -147,6 +152,54 @@ export const ENGINE_BUDGET = {
   readonly minQuietIntervalMs: number;
   readonly maxRungDuringRun: LadderRung;
 };
+
+// ---- The ladder's timing and refusals (Unit E6; docs/completion/E6.md) -------------
+//
+// How long the ladder waits for uptake after a rung's actions have finished
+// (the walk has arrived, the line has been spoken) before it climbs to the
+// next rung or, at the top available rung, ends the episode `timed-out`.
+// Indexed by LADDER rung. GUESSES: nothing has been measured with students.
+//  - 0 (wait): the watching period before anything is shown.
+//  - 1–3 (wordless cues): short; a cue that is not taken up soon is not seen.
+//  - 4–5 (reveal, focus): a little longer; the student has something new to look at.
+//  - 6–7 (ask, tell): longest; words must be read and an answer may be written.
+// Wordless rungs are shorter than worded ones (asserted in the ladder tests).
+export const LADDER_WAIT_MS = {
+  0: 15_000,
+  1: 8_000,
+  2: 10_000,
+  3: 10_000,
+  4: 12_000,
+  5: 12_000,
+  6: 30_000,
+  7: 30_000,
+} as const satisfies { readonly [R in LadderRung]: number };
+
+export const LADDER_TIMING = {
+  // A student act that satisfies a target's uptake test this soon after an
+  // episode on that target ended (timed out, superseded or cancelled) is
+  // stamped with that episode's assistance, not `unaided-after-support`: the
+  // support was plausibly still working. A guess.
+  uptakeGraceMs: 10_000,
+} as const;
+
+// Why the ladder refused to start an episode. The CALLER records a refusal
+// (the ladder writes nothing for one).
+//   budget          ENGINE_BUDGET.maxInterventionsPerPageVisit episodes already started on this page visit
+//   quiet-interval  less than ENGINE_BUDGET.minQuietIntervalMs since the last episode ended
+//   run-in-progress a run is in progress and the start rung is above ENGINE_BUDGET.maxRungDuringRun
+//   episode-open    an episode is open and the start did not ask to supersede it
+//   invalid-request not something the ladder can realise (unknown target, no
+//                   realisation at or above the start rung within the ceiling,
+//                   words missing or too long, an intent that is not a rung)
+export const LADDER_START_REFUSALS = [
+  "budget",
+  "quiet-interval",
+  "run-in-progress",
+  "episode-open",
+  "invalid-request",
+] as const;
+export type LadderStartRefusal = (typeof LADDER_START_REFUSALS)[number];
 
 // ---- Inquiry types (REQ §4.4, owner decision 8) -------------------------------------
 

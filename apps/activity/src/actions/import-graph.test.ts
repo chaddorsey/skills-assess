@@ -389,3 +389,76 @@ describe("engine/state imports nothing from realisers/, features/, the bridge or
     }
   });
 });
+
+// ---- engine/ladder/ (plan Unit E6): the ladder talks to the world only
+// through injected ports (dispatch, append, subscribe, now, schedule). The same
+// walk and forbidden list as facts and state, and in addition: no import from
+// actions/ (the dispatcher reaches the realisers; the ladder is handed
+// `dispatch`) and no timer of its own (setTimeout / setInterval — time is the
+// injected scheduler, so the ladder is deterministic under a fake clock).
+
+const LADDER_DIR = "engine/ladder/";
+const FORBIDDEN_FOR_LADDER = [...FORBIDDEN_FOR_FACTS, /(^|\/)actions(\/|$)/];
+const TIMERS = /\b(setTimeout|setInterval|clearTimeout|clearInterval|setImmediate|queueMicrotask)\b/;
+
+function ladderOffences(files: readonly SourceFile[]): string[] {
+  const { reached, imports } = closureFrom(LADDER_DIR, files);
+  const offences = imports
+    .filter((i) => FORBIDDEN_FOR_LADDER.some((re) => re.test(i.resolved)))
+    .map((i) => `${i.file} imports ${i.specifier}`);
+  for (const p of reached) {
+    const source = files.find((f) => f.path === p)?.source ?? "";
+    const code = source.replace(/\/\*[^]*?\*\//g, "").replace(/(^|[^:"'])\/\/.*$/gm, "$1");
+    const m = DOM_OR_CLOCK.exec(code) ?? TIMERS.exec(code);
+    if (m) offences.push(`${p} uses ${m[0]}`);
+  }
+  return offences;
+}
+
+describe("engine/ladder imports nothing from realisers/, features/, actions/, the bridge, the DOM or a clock", () => {
+  const files = walk(SRC);
+
+  it("walked the ladder modules and what they import", () => {
+    const { reached } = closureFrom(LADDER_DIR, files);
+    for (const p of ["index", "ports", "targets", "episode", "assist", "fade", "budget"]) {
+      expect(reached).toContain(`engine/ladder/${p}.ts`);
+    }
+    // It shares the record's run tracker.
+    expect(reached).toContain("evidence/runs.ts");
+  });
+
+  it("no offence in the real tree", () => {
+    expect(ladderOffences(files)).toEqual([]);
+  });
+
+  describe("the check bites", () => {
+    const base: SourceFile[] = [
+      { path: "engine/ladder/index.ts", source: 'import { x } from "./episode";\n' },
+      { path: "engine/ladder/episode.ts", source: 'import { createRunTracker } from "../../evidence/runs";\n' },
+      { path: "evidence/runs.ts", source: "export const createRunTracker = 1; // setTimeout is mentioned in a comment\n" },
+    ];
+
+    it("a clean synthetic tree has no offence", () => {
+      expect(ladderOffences(base)).toEqual([]);
+    });
+
+    const bad: [string, string, string][] = [
+      ["a realiser", "engine/ladder/episode.ts", 'import { createRealisers } from "../../realisers/index";'],
+      ["a feature", "engine/ladder/episode.ts", 'import { mountThinking } from "../../features/thinking";'],
+      ["the dispatcher", "engine/ladder/episode.ts", 'import type { DispatchHandle } from "../../actions/dispatcher";'],
+      ["the sim-host package", "engine/ladder/episode.ts", 'import type { Bridge } from "@hazbot/sim-host";'],
+      ["the stage package", "engine/ladder/episode.ts", 'import { createStage } from "@hazbot/stage";'],
+      ["a bridge directory", "engine/ladder/episode.ts", 'import { graph } from "../../bridge/graph";'],
+      ["the DOM", "engine/ladder/episode.ts", "const w = document.body;"],
+      ["a clock", "engine/ladder/episode.ts", "const t = Date.now();"],
+      ["a timer", "engine/ladder/episode.ts", "setTimeout(() => {}, 10);"],
+      ["a timer, one hop away", "evidence/runs.ts", "export const i = setInterval(() => {}, 10);"],
+    ];
+    for (const [name, p, source] of bad) {
+      it(`catches ${name}`, () => {
+        const tree = base.map((f) => (f.path === p ? { path: p, source: f.source + source + "\n" } : f));
+        expect(ladderOffences(tree)).toHaveLength(1);
+      });
+    }
+  });
+});
