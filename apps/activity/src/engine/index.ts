@@ -40,8 +40,10 @@ import {
   type EvidenceDraft,
   type EvidenceEntry,
   type Facts,
+  type Intent,
   type LadderRung,
   type LearnerState,
+  type Source,
   type Target,
 } from "@hazbot/contracts";
 import { deriveFacts } from "./facts/index";
@@ -53,6 +55,8 @@ import {
   type LadderOptions,
   type LadderState,
   type LadderSubject,
+  type LadderWords,
+  type StartResult,
 } from "./ladder/index";
 import { candidates, decide, firedFromRecord, nextLapseAt, policySignals, SOMETHING_ELSE, type Decision } from "./policy/causal";
 import type { QuestionOption } from "./policy/words";
@@ -80,6 +84,10 @@ export interface EngineOptions {
   schedule(fn: () => void, ms: number): Cancel;
   readonly ui: EngineUi;
   readonly places?: { readonly thinkingBox?: Target };
+  // Unit E8: false turns the built-in policy OFF (nothing is decided, asked or
+  // started by it); the ladder, the stamps and going home still work, so an
+  // external proposer's episodes are run exactly like the policy's. Default true.
+  readonly policy?: boolean;
   // Overrides, for tests.
   readonly timing?: Partial<{ debounceMs: number; elicitTimeoutMs: number }>;
   readonly ladder?: Pick<LadderOptions, "budget" | "waits" | "graceMs">;
@@ -102,6 +110,12 @@ export interface Engine {
   readonly assist: (subject: LadderSubject) => AssistanceStamp;
   // The student answered (or, with choice and text both null, dismissed) the open question.
   answer(questionId: string, response: ElicitationResponse): boolean;
+  // Unit E8: start an intent chosen by someone other than the policy (an
+  // external proposer), through the same ladder and the same page budget —
+  // questions the engine has asked count too. `holdBack` is recorded as a
+  // rung-0 support; `elicit` is refused (the ladder realises neither). The
+  // caller records a refusal (`intent-refused`). Never throws.
+  startIntent(intent: Intent, o: { source: Source; ask?: LadderWords; tell?: LadderWords }): StartResult;
   // Evaluate now (the loop normally does this itself).
   evaluate(): void;
   status(): EngineStatus;
@@ -329,11 +343,18 @@ export function createEngine(opts: EngineOptions): Engine {
     homedFor = last.id;
     const seqs = new Set(last.supportSeqs);
     const moved = record.entries().some((e) => e.kind === "support" && seqs.has(e.seq) && e.ladderRung >= 1 && e.ladderRung <= 5);
-    if (moved) opts.dispatch({ source: "rules", action: { type: "goHome" } });
+    // Whoever chose the episode sends Hazbot home (a model's episode: the model's source).
+    if (moved) opts.dispatch({ source: last.source, action: { type: "goHome" } });
   };
 
+  const policyOn = opts.policy !== false;
   function evaluate(): void {
-    if (disposed || !active()) return;
+    if (disposed) return;
+    if (!policyOn) {
+      goHomeIfDue();
+      return;
+    }
+    if (!active()) return;
     // Bounded: each pass either stops or marks one more decision as fired.
     for (let i = 0; i < 32 && step(); i++);
     goHomeIfDue();
@@ -390,6 +411,28 @@ export function createEngine(opts: EngineOptions): Engine {
         supportSeq: null,
       });
       return true;
+    },
+    startIntent(intent, o) {
+      try {
+        if (disposed) return { ok: false, reason: "invalid-request", detail: "the engine is disposed" };
+        if (intent.name === "holdBack") {
+          record.append({ kind: "support", intent: "holdBack", target: intent.target, ladderRung: 0, source: o.source });
+          return { ok: true, episode: 0, rung: 0 };
+        }
+        // Questions the engine asked count toward the page's interventions; the
+        // ladder counts only its own episodes (and refuses by itself with none asked).
+        if (questionsAsked > 0 && interventions() >= maxInterventions) {
+          return { ok: false, reason: "budget", detail: `${interventions()} interventions already on this page visit` };
+        }
+        return ladder.start(intent, {
+          fade: true,
+          source: o.source,
+          ...(o.ask ? { ask: o.ask } : {}),
+          ...(o.tell ? { tell: o.tell } : {}),
+        });
+      } catch (e) {
+        return { ok: false, reason: "invalid-request", detail: e instanceof Error ? e.message : "could not start" };
+      }
     },
     evaluate,
     status: () => ({

@@ -1,0 +1,7 @@
+[
+  {
+    "when": "run-ended",
+    "index": 1,
+    "proposal": { "intent": { "name": "notice", "target": "graph-tab", "rung": 1, "series": "zone2" } }
+  }
+]

@@ -5,7 +5,7 @@
 // Names and values come from
 // docs/brainstorms/2026-11-20-pedagogical-engine-requirements.md ("REQ §n").
 //
-import type { GraphSeries } from "./actions";
+import type { GraphSeries, Source } from "./actions";
 import type { EvidenceKind } from "./evidence";
 
 // TWO THINGS ARE CALLED "RUNG" IN THIS REPOSITORY. `Rung` (rung.ts) and the
@@ -1131,13 +1131,137 @@ export interface CarriedState {
 
 // ---- The snapshot an external source reads (REQ §4.6, plan Unit E8) -----------------------------
 
-// The same facts and state the policy reads, plus what is left of the budget.
-// Holds no name; Unit E8 enforces the limits on free text.
+// Bump when a field is removed or changes meaning. Adding a field does not.
+export const SNAPSHOT_VERSION = 1;
+// The longest a string may be anywhere in a snapshot (student text is cut to
+// this, with a `<key>Truncated: true` marker beside it).
+export const SNAPSHOT_TEXT_MAX = 280;
+// How many recent decisions a snapshot lists.
+export const SNAPSHOT_RECENT_MAX = 10;
+
+// One thing decided (by the policy or by an external proposer) on the current
+// page, newest last, read from the record. Plain data; holds no text.
+export interface RecentDecision {
+  readonly seq: number;
+  // A ladder rung realised, a refusal, or a question asked.
+  readonly kind: "support" | "refused" | "question";
+  readonly intent: string | null;
+  readonly target: string | null;
+  // The LADDER rung of a support; null otherwise.
+  readonly ladderRung: number | null;
+  // Who chose it (a support); null otherwise.
+  readonly source: Source | null;
+  // Why a refusal; null otherwise.
+  readonly reason: string | null;
+}
+
+// The learner state as a snapshot carries it: the same, except that each
+// `evidence` item's `name` (a stream event's name, e.g. "SimulationEnded") is
+// written as `event`, so that no key in a snapshot is called `name` (the
+// snapshot's promise is that it holds no name; a key of that name would be
+// indistinguishable, to a checker, from a person's).
+export type SnapshotState = Omit<LearnerState, "evidence"> & {
+  readonly evidence: readonly (Omit<EvidenceItem, "name"> & { readonly event: string | null })[];
+};
+
+// The same facts and state the policy reads, plus what is left of the budget
+// and the menu an outside model may answer from. Plain JSON, versioned, meant
+// to be sent to an outside model. Holds no name or account identifier (there
+// is none in the engine); no string in it is longer than SNAPSHOT_TEXT_MAX
+// (apps/activity/src/engine/external/snapshot.ts; the JSON Schema is
+// snapshot.schema.json beside it; field by field in docs/completion/E8.md).
 export interface EngineSnapshot {
-  readonly facts: Facts;
-  readonly state: LearnerState;
+  readonly schemaVersion: typeof SNAPSHOT_VERSION;
+  // The record's clock when the snapshot was taken (ms since the epoch).
+  readonly takenAt: number;
+  readonly page: {
+    // The simulation rung (page) id, e.g. "a2p3"; null before a page is entered.
+    readonly rung: string | null;
+    readonly inquiry: InquiryType | null;
+    // Whether the causal policy supports this page (facts and state are null when not).
+    readonly supported: boolean;
+  };
+  readonly facts: Facts | null;
+  readonly state: SnapshotState | null;
   readonly budget: {
     // Of ENGINE_BUDGET.maxInterventionsPerPageVisit, for the current page visit.
     readonly interventionsRemaining: number;
+    readonly interventionsStarted: number;
+    readonly maxInterventions: number;
+    readonly minQuietIntervalMs: number;
+    // The record's clock when the last episode ended, or null.
+    readonly lastEpisodeEndedAt: number | null;
+    readonly runInProgress: boolean;
   };
+  // The ladder episode that is open now, or null. At most one at a time.
+  readonly openEpisode: {
+    readonly id: number;
+    readonly intent: IntentName;
+    readonly target: string;
+    readonly source: Source;
+    readonly startRung: LadderRung;
+    readonly ceiling: LadderRung;
+    readonly rung: LadderRung | null;
+    readonly phase: "realising" | "waiting" | "ended";
+  } | null;
+  // The id of the question card that is open, or null.
+  readonly openQuestion: string | null;
+  readonly recentDecisions: readonly RecentDecision[];
+  // What a proposal may name; the closed menu.
+  readonly menu: {
+    readonly intents: readonly IntentName[];
+    readonly targets: readonly EngineTargetId[];
+    readonly rungs: readonly LadderRung[];
+    readonly series: readonly GraphSeries[];
+  };
+  // JSON paths of strings cut to SNAPSHOT_TEXT_MAX; empty when none was.
+  readonly truncatedPaths: readonly string[];
 }
+
+// ---- Proposals from an external source (REQ §4.4–4.6, plan Unit E8) ---------------------------------
+
+// An external proposer answers with ONE of these forms, never both.
+export const PROPOSAL_FORMS = ["intent", "actions"] as const;
+export type ProposalForm = (typeof PROPOSAL_FORMS)[number];
+
+// The most actions one proposal may carry.
+export const PROPOSAL_MAX_ACTIONS = 8;
+
+// Why a proposal is rejected BEFORE it reaches the ladder or the dispatcher,
+// and the dispatcher's rejection code each is recorded under (a rejected
+// proposal is one `action-rejected` entry, source `model`; the reason text
+// begins with the code). Everything after these is the ladder's refusal
+// (LADDER_START_REFUSALS, recorded as `intent-refused`) or the dispatcher's own
+// RejectionCode.
+export const PROPOSAL_REJECTIONS = {
+  "not-an-object": "invalid-parameter",
+  "unknown-key": "invalid-parameter",
+  "both-forms": "invalid-parameter",
+  "neither-form": "invalid-parameter",
+  "unknown-intent": "unknown-type",
+  "invalid-intent": "invalid-parameter",
+  "unknown-target": "unknown-target",
+  "invalid-words": "invalid-parameter",
+  "words-without-intent": "invalid-parameter",
+  "no-actions": "invalid-parameter",
+  "too-many-actions": "invalid-parameter",
+  // Hazbot does not speak (plan amendment 46): no `say` from a proposal.
+  "hazbot-speech": "refused",
+} as const;
+export type ProposalRejection = keyof typeof PROPOSAL_REJECTIONS;
+
+// The rules a proposal's words are checked against (the same rules as the
+// policy's own, apps/activity/src/engine/policy/words.test.ts).
+export const WORDS_RULES = ["empty", "length", "verdict", "steering", "answer"] as const;
+export type WordsRule = (typeof WORDS_RULES)[number];
+
+// The events a recorded proposal may wait for (`model=recorded:<name>`).
+export const PROPOSAL_TRIGGERS = [
+  "run-started",
+  "run-ended",
+  "spark-placed",
+  "thinking-saved",
+  "graph-shown",
+  "page-entered",
+] as const;
+export type ProposalTrigger = (typeof PROPOSAL_TRIGGERS)[number];
