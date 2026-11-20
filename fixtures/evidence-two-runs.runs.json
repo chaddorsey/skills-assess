@@ -1,0 +1,111 @@
+[
+  {
+    "run": 1,
+    "rung": "rung-1",
+    "startedSeq": 5,
+    "endedSeq": 8,
+    "setup": {
+      "zones": [
+        {
+          "vegetation": "Shrub",
+          "terrainType": "Plains",
+          "droughtLevel": "Mild Drought"
+        },
+        {
+          "vegetation": "Shrub",
+          "terrainType": "Plains",
+          "droughtLevel": "Mild Drought"
+        }
+      ],
+      "wind": {
+        "speed": 0,
+        "direction": 0
+      },
+      "sparks": [
+        {
+          "x": 0.25104603816118737,
+          "y": 0.25157233949748736
+        }
+      ]
+    },
+    "durationMinutes": 5447.53,
+    "burned": [
+      {
+        "zoneIndex": 0,
+        "burnPercentage": 10.0826,
+        "burnedAcres": 11202.9385
+      },
+      {
+        "zoneIndex": 1,
+        "burnPercentage": 0,
+        "burnedAcres": 0
+      }
+    ],
+    "supports": [
+      {
+        "seq": 6,
+        "source": "script",
+        "type": "highlight"
+      },
+      {
+        "seq": 7,
+        "source": "script",
+        "type": "say"
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "rung": "rung-1",
+    "startedSeq": 20,
+    "endedSeq": 22,
+    "setup": {
+      "zones": [
+        {
+          "vegetation": "Forest",
+          "terrainType": "Foothills",
+          "droughtLevel": "Severe Drought"
+        },
+        {
+          "vegetation": "Grassland",
+          "terrainType": "Plains",
+          "droughtLevel": "Mild Drought"
+        }
+      ],
+      "wind": {
+        "speed": 10,
+        "direction": 90
+      },
+      "sparks": [
+        {
+          "x": 0.2,
+          "y": 0.3
+        },
+        {
+          "x": 0.7,
+          "y": 0.6
+        }
+      ]
+    },
+    "durationMinutes": 2961.25,
+    "burned": [
+      {
+        "zoneIndex": 0,
+        "burnPercentage": 64.3125,
+        "burnedAcres": 71459.25
+      },
+      {
+        "zoneIndex": 1,
+        "burnPercentage": 22.5,
+        "burnedAcres": 24999.5
+      }
+    ],
+    "supports": [
+      {
+        "seq": 21,
+        "source": "rules",
+        "type": "say"
+      }
+    ]
+  }
+]
