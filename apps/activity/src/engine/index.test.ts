@@ -648,3 +648,39 @@ describe("follow-up after review (plan amendments 48–50)", () => {
     expect(b.engine.fired()).toEqual([`4:${end2.seq}`]);
   });
 });
+
+// ---- Follow-up 2: plan amendment 53 -----------------------------------------------------
+
+describe("row 3 (plan amendment 53)", () => {
+  const { GRASS_MEDIUM } = RESULTS;
+
+  it("the question and the telling that follows spend one unit, with no quiet interval between; twice per page, then silence", async () => {
+    const w = load();
+    // A different confounded setup each time, so the repeat question (row 6) stays out of it.
+    const others = [["Plains", "Grass"], ["Plains", "Forest"], ["Foothills", "Grass"], ["Foothills", "Forest"]] as const;
+    for (let i = 0; i < 4; i++) {
+      if (i > 0) w.ev("SimulationRestarted");
+      await runFor(w, { zones: [DEFAULT_ZONE, [others[i]![0], others[i]![1], "Medium Drought"]], sparks: [SPARK_A, SPARK_B] }, [FLAT_1, GRASS_MEDIUM], 30_000);
+      await w.clock.advance(DEBOUNCE);
+      if (i < 2) {
+        // The page asks (rung 6)…
+        expect(w.supports().at(-1)).toMatchObject({ intent: "compare", target: "setup-button", ladderRung: 6, words: WORDS.row3.compareAsk });
+        expect(w.engine.ladder().budget.started).toBe(i + 1);
+        // …nobody answers, and the telling follows at once: the same intervention.
+        await w.clock.advance(LADDER_WAIT_MS[6] + DEBOUNCE);
+        expect(w.supports().at(-1)).toMatchObject({ intent: "reason", target: "setup-button", ladderRung: 7, words: WORDS.row3.reasonTell });
+        expect(w.engine.ladder().budget.started).toBe(i + 1);
+      }
+      await w.clock.advance(LADDER_WAIT_MS[7] + QUIET + 1_000);
+    }
+    expect(w.supports().map((s) => s.intent)).toEqual(["compare", "reason", "compare", "reason"]);
+    expect(w.engine.ladder().budget).toMatchObject({ started: 2, remaining: 4 });
+    expect(w.of("intent-refused")).toEqual([]);
+    expect(w.engine.decisions()).toEqual([]);
+    // After a reload the row stays silent.
+    w.engine.dispose();
+    const b = load("a2p3", { store: w.store, clock: w.clock });
+    await b.clock.advance(5 * 60_000);
+    expect(b.supports()).toHaveLength(4);
+  });
+});

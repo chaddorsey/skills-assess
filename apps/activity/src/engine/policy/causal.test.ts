@@ -526,3 +526,71 @@ describe("fired keys after a reload match the support's decisionKey exactly (pla
     expect(firedFromRecord(t.entries(), RUNG_1, [d])).toEqual([d.key]);
   });
 });
+
+// ---- Follow-up 2: plan amendment 53 -----------------------------------------------------
+
+describe("row 3 fires at most twice per page, and its telling continues its question (plan amendment 53)", () => {
+  const CONFOUNDED = { zones: [DEFAULT_ZONE, ["Plains", "Grass", "Medium Drought"] as const], sparks: [SPARK_A, SPARK_B] };
+
+  it("a record with four confounded runs yields exactly two row-3 firings", () => {
+    const s = new Session("r3-cap", RUNG_1);
+    const seen: Short[] = [];
+    const fired = new Set<string>();
+    // After each run, act on whatever the policy decides until it is silent — as the engine
+    // does, with nobody taking anything up (each episode times out).
+    // A different confounded setup each time, so the repeat question (row 6) stays out of it.
+    const others = [["Plains", "Grass"], ["Plains", "Forest"], ["Foothills", "Grass"], ["Foothills", "Forest"]] as const;
+    for (let n = 0; n < 4; n++) {
+      if (n > 0) s.restart([FLAT_1, GRASS_MEDIUM]);
+      s.run({ zones: [DEFAULT_ZONE, [others[n]![0], others[n]![1], "Medium Drought"]], sparks: [SPARK_A, SPARK_B] }, [FLAT_1, GRASS_MEDIUM]);
+      for (let i = 0; i < 8; i++) {
+        const d = run(s.entries(), RUNG_1, 0, fired)[0];
+        if (!d) break;
+        fired.add(d.key);
+        seen.push(...short([d]));
+        const sup = s.record.append({ kind: "support", intent: d.intent, target: d.target, ladderRung: d.startRung as 6 | 7, source: "rules", decisionKey: d.key });
+        s.uptake(sup.seq, "timed-out");
+      }
+    }
+    expect(deriveFacts(s.entries(), RUNG_1).coverage.confoundedRuns).toEqual([1, 2, 3, 4]);
+    expect(seen).toEqual([
+      [3, "compare", "setup-button", 6],
+      [3, "reason", "setup-button", 7],
+      [3, "compare", "setup-button", 6],
+      [3, "reason", "setup-button", 7],
+    ]);
+    // Silent for the rest of the page, with or without the fired keys (a reload).
+    expect(run(s.entries(), RUNG_1)).toEqual([]);
+    s.restart([FLAT_1, GRASS_MEDIUM]);
+    s.run({ zones: [DEFAULT_ZONE, ["Mountains", "Grass", "Medium Drought"]], sparks: [SPARK_A, SPARK_B] }, [FLAT_1, GRASS_MEDIUM]);
+    expect(run(s.entries(), RUNG_1, 3_600_000)).toEqual([]);
+  });
+
+  it("the second firing's telling is still given after the cap is reached; the telling continues the question's uptake", () => {
+    const s = new Session("r3-second", RUNG_1);
+    s.run(CONFOUNDED, [FLAT_1, GRASS_MEDIUM]);
+    const first = s.record.append({ kind: "support", intent: "compare", target: "setup-button", ladderRung: 6, source: "rules" });
+    s.uptake(first.seq, "taken"); // answered by opening Setup: no telling
+    s.restart([FLAT_1, GRASS_MEDIUM]);
+    s.run(CONFOUNDED, [FLAT_1, GRASS_MEDIUM]);
+    expect(short(run(s.entries(), RUNG_1))).toEqual([[3, "compare", "setup-button", 6]]);
+    const second = s.record.append({ kind: "support", intent: "compare", target: "setup-button", ladderRung: 6, source: "rules" });
+    const up = s.uptake(second.seq, "timed-out");
+    const ds = run(s.entries(), RUNG_1);
+    expect(short(ds)).toEqual([[3, "reason", "setup-button", 7]]);
+    expect(ds[0]).toMatchObject({ continues: true, triggerSeq: up.seq, key: `3:${up.seq}` });
+  });
+
+  it("other rows are untouched by the cap: after two firings a fair test still brings the graph", () => {
+    const s = new Session("r3-then-fair", RUNG_1);
+    for (let n = 0; n < 2; n++) {
+      if (n > 0) s.restart([FLAT_1, GRASS_MEDIUM]);
+      s.run(CONFOUNDED, [FLAT_1, GRASS_MEDIUM]);
+      const sup = s.record.append({ kind: "support", intent: "compare", target: "setup-button", ladderRung: 6, source: "rules" });
+      s.uptake(sup.seq, "taken");
+    }
+    s.restart([FLAT_1, GRASS_MEDIUM]);
+    s.run(FAIR, [FLAT_1, MEDIUM]);
+    expect(short(run(s.entries(), RUNG_1))).toEqual([[4, "notice", "graph-tab", 1]]);
+  });
+});

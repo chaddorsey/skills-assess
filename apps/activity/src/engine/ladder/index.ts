@@ -59,7 +59,10 @@ export interface StartOptions {
   readonly decisionKey?: string;
   // Plan amendment 48: this episode is the routed reply to a question. The
   // value is the seq of that question's answering `elicitation` entry (or its
-  // asking entry, when it lapsed unanswered). Accepted only when the ladder
+  // asking entry, when it lapsed unanswered). Plan amendment 53 adds a second
+  // kind of anchor: the `uptake` entry (outcome `timed-out`) that closed an
+  // earlier episode, for a telling that follows its own unanswered question
+  // (row 3: `compare`, then `reason`). Accepted only when the ladder
   // has seen that entry on this page visit, no earlier start has continued
   // the same question, and the entry is no older than
   // LADDER_TIMING.continuationWindowMs. An accepted continuation is the same
@@ -128,6 +131,11 @@ export function createLadder(opts: LadderOptions): Ladder {
   const questions = new Map<string, { seqs: Map<number, number>; continued: boolean }>();
   const noteQuestion = (e: EvidenceEntry) => {
     if (e.kind === "rung") questions.clear();
+    if (e.kind === "uptake" && e.outcome === "timed-out") {
+      // An episode that ended unanswered may be continued once (amendment 53).
+      questions.set(`uptake:${e.seq}`, { seqs: new Map([[e.seq, e.at]]), continued: false });
+      return;
+    }
     if (e.kind !== "elicitation") return;
     const q = questions.get(e.questionId) ?? { seqs: new Map<number, number>(), continued: false };
     q.seqs.set(e.seq, e.at);

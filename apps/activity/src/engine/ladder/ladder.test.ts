@@ -937,3 +937,45 @@ describe("decisionKey (plan amendment 50)", () => {
     expect("decisionKey" in h.supports().at(-1)!).toBe(false);
   });
 });
+
+// ---- Follow-up 2: plan amendment 53 -----------------------------------------------------
+
+describe("a telling that continues its own unanswered question (plan amendment 53)", () => {
+  const COMPARE: Intent = { name: "compare", target: "setup-button", rung: 6 };
+  const REASON: Intent = { name: "reason", target: "setup-button", rung: 7 };
+  const ASK = { presenter: "activity", text: "Which difference changed the fire?" } as const;
+  const TELL = { presenter: "activity", text: "When only one thing differs you can tell." } as const;
+
+  it("is one intervention with it: not counted, not held by the quiet interval; once only", async () => {
+    const h = harness();
+    expect(h.ladder.start(COMPARE, { ask: ASK, ceiling: 6 })).toMatchObject({ ok: true, rung: 6 });
+    await h.clock.advance(LADDER_WAIT_MS[6]);
+    const closed = h.uptakes().at(-1)!;
+    expect(closed.outcome).toBe("timed-out");
+    expect(h.ladder.start(REASON, { tell: TELL })).toMatchObject({ ok: false, reason: "quiet-interval" });
+    expect(h.ladder.start(REASON, { tell: TELL, ceiling: 7, continues: closed.seq })).toMatchObject({ ok: true, rung: 7 });
+    expect(h.ladder.state().budget.started).toBe(1);
+    await h.clock.advance(LADDER_WAIT_MS[7]);
+    // The same uptake cannot be continued twice.
+    expect(h.ladder.start(REASON, { tell: TELL, continues: closed.seq })).toMatchObject({ ok: false, reason: "quiet-interval" });
+  });
+
+  it("an episode that was taken up, or one that ended too long ago, cannot be continued", async () => {
+    const h = harness();
+    h.ladder.start(COMPARE, { ask: ASK, ceiling: 6 });
+    await h.clock.advance(1_000);
+    h.student("TerrainPanelButtonClicked");
+    const taken = h.uptakes().at(-1)!;
+    expect(taken.outcome).toBe("taken");
+    expect(h.ladder.start(REASON, { tell: TELL, continues: taken.seq })).toMatchObject({ ok: false, reason: "quiet-interval" });
+    await h.clock.advance(ENGINE_BUDGET.minQuietIntervalMs);
+
+    h.ladder.start(COMPARE, { ask: ASK, ceiling: 6 });
+    await h.clock.advance(LADDER_WAIT_MS[6]);
+    const old = h.uptakes().at(-1)!;
+    await h.clock.advance(LADDER_TIMING.continuationWindowMs + 1);
+    const before = h.ladder.state().budget.started;
+    expect(h.ladder.start(REASON, { tell: TELL, ceiling: 7, continues: old.seq }).ok).toBe(true);
+    expect(h.ladder.state().budget.started).toBe(before + 1);
+  });
+});

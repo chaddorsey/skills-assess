@@ -126,8 +126,10 @@ export interface Decision {
   // next step is itself a decision the row produces once this one is done).
   readonly followUp?: string;
   // True when this decision continues an exchange the engine already opened
-  // (the reply to an answer): the engine does not make it wait out its own
-  // quiet interval.
+  // (the reply to an answer or to a lapse, amendment 48; row 3's telling after
+  // its own unanswered question, amendment 53): it is the same intervention —
+  // no second unit of the budget, no quiet interval. `triggerSeq` is then the
+  // entry the ladder checks the continuation against.
   readonly continues?: boolean;
   // The entry that triggered it, and the firing key `<row>:<triggerSeq>`.
   readonly triggerSeq: number;
@@ -185,6 +187,9 @@ const lapsed = (v: View, q: QuestionSignal): boolean => q.answeredSeq === null &
 
 const seriesOf = (run: RunFacts): GraphSeries => GRAPH_SERIES[run.outcome.mostBurnedZone ?? 0] ?? "zone1";
 const bigEnough = (run: RunFacts): boolean => run.outcome.zones.some((z) => z.burnedAcres >= GRAPH_WORTH_SHOWING_ACRES);
+
+// Plan amendment 53 (from the offline replay, docs/completion/E9.md).
+export const ROW_3_MAX_FIRINGS = 2;
 
 export const ROWS: readonly PolicyRow[] = [
   {
@@ -281,6 +286,8 @@ export const ROWS: readonly PolicyRow[] = [
       if (!run || run.fairTest.targetVaried !== true || run.fairTest.alsoVaried.length === 0) return [];
       const compared = supportAfter(v.facts, "compare", "setup-button", run.endedSeq);
       if (compared === null) {
+        // Plan amendment 53: at most twice on the page; after that the row is silent.
+        if (v.facts.supports.filter((s) => s.intent === "compare").length >= ROW_3_MAX_FIRINGS) return [];
         return [
           decision(3, "compare", "setup-button", 6, run.endedSeq, {
             ceiling: 6,
@@ -290,7 +297,10 @@ export const ROWS: readonly PolicyRow[] = [
         ];
       }
       if (compared.outcome !== "timed-out" || compared.uptakeSeq === null) return [];
-      return [decision(3, "reason", "setup-button", 7, compared.uptakeSeq, { ceiling: 7, words: { tell: WORDS.row3.reasonTell } })];
+      // The telling is part of the question's intervention (amendment 53): `continues`.
+      return [
+        decision(3, "reason", "setup-button", 7, compared.uptakeSeq, { ceiling: 7, words: { tell: WORDS.row3.reasonTell }, continues: true }),
+      ];
     },
   },
   {

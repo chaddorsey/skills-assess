@@ -39,20 +39,20 @@
       "rows": {
         "2": {
           "evaluable": true,
-          "studentsFiringAtLeastOnce": 524,
+          "studentsFiringAtLeastOnce": 529,
           "firstFiringRun": {
             "1": 499,
             "2": 13,
             "3": 5,
             "4": "<5",
-            "5+": 6
+            "5+": 11
           },
-          "totalFirings": 836,
+          "totalFirings": 843,
           "firingsByIntent": {
-            "elicit": 524,
-            "notice": 312
+            "elicit": 529,
+            "notice": 314
           },
-          "studentsRefusedForBudget": 5
+          "studentsRefusedForBudget": 0
         },
         "3": {
           "evaluable": true,
@@ -64,50 +64,50 @@
             "4": 21,
             "5+": 37
           },
-          "totalFirings": 852,
+          "totalFirings": 744,
           "firingsByIntent": {
-            "compare": 440,
-            "reason": 412
+            "compare": 372,
+            "reason": 372
           },
-          "studentsRefusedForBudget": 63
+          "studentsRefusedForBudget": 0
         },
         "6": {
           "evaluable": true,
-          "studentsFiringAtLeastOnce": 220,
+          "studentsFiringAtLeastOnce": 256,
           "firstFiringRun": {
             "1": 0,
             "2": 0,
-            "3": 120,
-            "4": 36,
-            "5+": 64
+            "3": 130,
+            "4": 44,
+            "5+": 82
           },
-          "totalFirings": 297,
+          "totalFirings": 345,
           "firingsByIntent": {
-            "elicit": 220,
-            "holdBack": 77
+            "elicit": 256,
+            "holdBack": 89
           },
-          "studentsRefusedForBudget": 36
+          "studentsRefusedForBudget": 0
         }
       },
       "budget": {
         "maxInterventionsPerPageVisit": "6",
-        "studentsExhaustingBudget": 85,
+        "studentsExhaustingBudget": 0,
         "runAtWhichBudgetExhausted": {
           "1": 0,
           "2": 0,
-          "3": 24,
-          "4": 16,
-          "5+": 45
+          "3": 0,
+          "4": 0,
+          "5+": 0
         },
         "interventionsPerStudent": {
           "0": 202,
-          "1": 249,
-          "2": 199,
-          "3": 51,
-          "4": 44,
-          "5": 22,
-          "6": 16,
-          "refused-beyond-6": 69
+          "1": 292,
+          "2": 242,
+          "3": 83,
+          "4": 33,
+          "5": 0,
+          "6": 0,
+          "refused-beyond-6": 0
         }
       },
       "studentsWhoNeverTriggerAnything": 202,
@@ -137,8 +137,8 @@
             "share": "14.0%"
           },
           "row6": {
-            "students": 104,
-            "share": "33.9%"
+            "students": 112,
+            "share": "36.5%"
           },
           "studentsInGroup": 307
         },
@@ -152,38 +152,38 @@
             "share": "90.9%"
           },
           "row6": {
-            "students": 16,
-            "share": "18.2%"
+            "students": 26,
+            "share": "29.5%"
           },
           "studentsInGroup": 88
         },
         "3": {
           "row2": {
-            "students": 23,
-            "share": "65.7%"
+            "students": 24,
+            "share": "68.6%"
           },
           "row3": {
             "students": 21,
             "share": "60.0%"
           },
           "row6": {
-            "students": 12,
-            "share": "34.3%"
+            "students": 15,
+            "share": "42.9%"
           },
           "studentsInGroup": 35
         },
         "4": {
           "row2": {
-            "students": 200,
-            "share": "65.4%"
+            "students": 204,
+            "share": "66.7%"
           },
           "row3": {
             "students": 101,
             "share": "33.0%"
           },
           "row6": {
-            "students": 88,
-            "share": "28.8%"
+            "students": 103,
+            "share": "33.7%"
           },
           "studentsInGroup": 306
         }
@@ -194,20 +194,20 @@
       "rows": {
         "2": {
           "evaluable": true,
-          "studentsFiringAtLeastOnce": 524,
+          "studentsFiringAtLeastOnce": 529,
           "firstFiringRun": {
             "1": 499,
             "2": 13,
             "3": 5,
             "4": "<5",
-            "5+": 6
+            "5+": 11
           },
-          "totalFirings": 1048,
+          "totalFirings": 1058,
           "firingsByIntent": {
-            "elicit": 524,
-            "nameGap": 524
+            "elicit": 529,
+            "nameGap": 529
           },
-          "studentsRefusedForBudget": 5
+          "studentsRefusedForBudget": 0
         },
         "3": {
           "evaluable": true,
@@ -219,50 +219,50 @@
             "4": 22,
             "5+": 36
           },
-          "totalFirings": 854,
+          "totalFirings": 746,
           "firingsByIntent": {
-            "compare": 441,
-            "reason": 413
+            "compare": 373,
+            "reason": 373
           },
-          "studentsRefusedForBudget": 63
+          "studentsRefusedForBudget": 0
         },
         "6": {
           "evaluable": true,
-          "studentsFiringAtLeastOnce": 226,
+          "studentsFiringAtLeastOnce": 262,
           "firstFiringRun": {
             "1": 0,
             "2": 0,
-            "3": 153,
-            "4": 24,
-            "5+": 49
+            "3": 163,
+            "4": 32,
+            "5+": 67
           },
-          "totalFirings": 452,
+          "totalFirings": 524,
           "firingsByIntent": {
-            "elicit": 226,
-            "notice": 226
+            "elicit": 262,
+            "notice": 262
           },
-          "studentsRefusedForBudget": 36
+          "studentsRefusedForBudget": 0
         }
       },
       "budget": {
         "maxInterventionsPerPageVisit": "6",
-        "studentsExhaustingBudget": 86,
+        "studentsExhaustingBudget": 0,
         "runAtWhichBudgetExhausted": {
           "1": 0,
           "2": 0,
-          "3": 24,
-          "4": 16,
-          "5+": 46
+          "3": 0,
+          "4": 0,
+          "5+": 0
         },
         "interventionsPerStudent": {
           "0": 202,
-          "1": 244,
-          "2": 204,
-          "3": 50,
-          "4": 44,
-          "5": 22,
-          "6": 17,
-          "refused-beyond-6": 69
+          "1": 287,
+          "2": 246,
+          "3": 83,
+          "4": 34,
+          "5": 0,
+          "6": 0,
+          "refused-beyond-6": 0
         }
       },
       "studentsWhoNeverTriggerAnything": 202,
@@ -292,8 +292,8 @@
             "share": "14.0%"
           },
           "row6": {
-            "students": 108,
-            "share": "35.2%"
+            "students": 116,
+            "share": "37.8%"
           },
           "studentsInGroup": 307
         },
@@ -307,38 +307,38 @@
             "share": "90.9%"
           },
           "row6": {
-            "students": 16,
-            "share": "18.2%"
+            "students": 26,
+            "share": "29.5%"
           },
           "studentsInGroup": 88
         },
         "3": {
           "row2": {
-            "students": 23,
-            "share": "65.7%"
+            "students": 24,
+            "share": "68.6%"
           },
           "row3": {
             "students": 21,
             "share": "60.0%"
           },
           "row6": {
-            "students": 13,
-            "share": "37.1%"
+            "students": 16,
+            "share": "45.7%"
           },
           "studentsInGroup": 35
         },
         "4": {
           "row2": {
-            "students": 200,
-            "share": "65.4%"
+            "students": 204,
+            "share": "66.7%"
           },
           "row3": {
             "students": 101,
             "share": "33.0%"
           },
           "row6": {
-            "students": 89,
-            "share": "29.1%"
+            "students": 104,
+            "share": "34.0%"
           },
           "studentsInGroup": 306
         }
