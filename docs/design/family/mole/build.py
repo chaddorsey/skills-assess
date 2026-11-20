@@ -201,3 +201,82 @@ def lamp_front(x=100, y=62, r=10.5):
     o = shape(rr(x - 15, y - 14, 30, 28, 7), SL_S, None)
     o += shape(ell(x, y, r), WH_S, None, inner='<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (f(x - 1.6), f(y - 2), f(r - 3.2), c(WH)))
     return o
+
+def hardhat_front(back=False):
+    o = shape(rr(91, 36, 18, 14, 6), SL_L, SL_B, dy=-4)                        # crown ridge, seen end-on
+    dome = 'M 47,82 C 47,56 70,42 100,42 C 130,42 153,56 153,82 Z'
+    strap = '<rect x="40" y="57" width="120" height="10" fill="%s" stroke="%s" stroke-width="4"/>' % (c(PK), c(OUT))
+    hl = line('M 57,66 C 60,56 68,51 77,49', WH, 3.5) if not back else line('M 57,66 C 60,56 68,51 77,49', WH, 3.5)
+    o += shape(dome, SL_L, SL_B, dy=-5, inner=strap + hl)
+    if back:
+        o += shape(rr(88, 54, 24, 16, 5), SL_S, None)                           # strap buckle at the back
+    else:
+        o += shape(rr(45, 75, 110, 12, 6), SL_L, SL_B, dy=-4)                    # peak, seen edge-on
+    return o
+
+HEAD_D = 'M 100,68 C 140,68 164,88 164,116 C 164,146 140,178 100,180 C 60,178 36,146 36,116 C 36,88 60,68 100,68 Z'
+def head_front():
+    return shape(HEAD_D, SL_B, SL_S, dy=-6, inner=line('M 44,112 C 45,98 50,90 56,86', SL_L, 4))
+SNOUT_D = 'M 75,142 C 75,131 125,131 125,142 C 125,164 117,188 100,188 C 83,188 75,164 75,142 Z'
+def snout_front():
+    dots = ''.join('<circle cx="%s" cy="%s" r="2.1" fill="%s"/>' % (f(x), f(y), c(SL_S)) for (x, y) in ((85, 152), (115, 152), (89, 160), (111, 160)))
+    o = shape(SNOUT_D, SL_L, SL_B, dy=-5, inner=dots)
+    o += shape(ell(100, 173, 14.5, 11.5), PK, PK_S, dy=-4, inner='<ellipse cx="95" cy="168" rx="4.6" ry="3.2" fill="%s"/>' % c(WH))
+    return o
+
+TORSO_D = ('M 100,172 C 122,172 134,180 138,196 C 144,212 160,222 160,238 C 160,252 140,258 100,258 '
+           'C 60,258 40,252 40,238 C 40,222 56,212 62,196 C 66,180 78,172 100,172 Z')
+def chest(cx=100, sx=1.0, y=203):
+    o = shape(rr(cx - 13 * sx, y, 26 * sx, 18, 5), WH_S, None, inner=line('M %s,%s h %s' % (f(cx - 5 * sx), f(y + 8), f(10 * sx)), OUT, 3.5))
+    return o
+def light(x, y, col, r=5.6):
+    return '<circle cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="4"/>' % (f(x), f(y), f(r), c(col), c(OUT))
+def torso_front():
+    inner = P(ell(100, 236, 36, 26), SL_L, 'none') + line('M 52,232 C 53,222 60,215 65,206', SL_L, 4)
+    o = shape(TORSO_D, SL_B, SL_S, dy=-6, inner=inner)
+    o += chest() + light(76, 213, GREEN) + light(124, 213, YELLOW)
+    return o
+def tail_stub(x, y, a):
+    d = 'M -8,0 C -8,-14 -4,-22 0,-22 C 4,-22 8,-14 8,0 Z'
+    tip = '<path d="M -10,-13 h 20 v -14 h -20 Z" fill="%s"/>' % c(PK)
+    return G('tail_1', shape(d, SL_S, None, inner=tip), at(x, y, a))
+
+# ---------------------------------------------------------------- VIEWS
+def assemble(order, parts):
+    return ''.join(parts[k] for k in order if not k.startswith('_'))
+
+def view_front(expr='neutral', arms=None, extra_back='', extra_front=''):
+    p = {}
+    p['tail_1'] = tail_stub(TAILROOT[0], TAILROOT[1] + 6, 180)
+    p.update(leg_parts('R', HIP_IL, 4, -2, foot_front(), -1))
+    p.update(leg_parts('L', HIP_IR, -4, 2, foot_front(), 1))
+    p['torso'] = G('torso', torso_front())
+    a = arms or {'R': (55, 30, 8), 'L': (-55, -30, -8)}
+    p.update(arm_parts('R', SH_IL, *a['R'], thumb=1))
+    p.update(arm_parts('L', SH_IR, *a['L'], thumb=-1))
+    p['head'] = G('head', head_front())
+    p['face'] = G('face', face_front(expr))
+    p['snout'] = G('snout', snout_front())
+    p['hardhat'] = G('hardhat', hardhat_front())
+    p['lamp'] = G('lamp', lamp_front())
+    order = ['tail_1', 'leg_upper_R', 'leg_upper_L', 'leg_lower_R', 'leg_lower_L', 'foot_R', 'foot_L', 'torso',
+             'arm_upper_R', 'arm_upper_L', 'arm_lower_R', 'arm_lower_L', 'claws_R', 'claws_L', 'hand_R', 'hand_L',
+             'head', 'face', 'snout', 'hardhat', 'lamp']
+    return extra_back + assemble(order, p) + extra_front
+
+# ---------------------------------------------------------------- SHEETS
+BG = '#F4F6F7'
+def label(x, y, t, size=13, weight='700', col='#16323f'):
+    return '<text x="%s" y="%s" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="%s" font-weight="%s" fill="%s">%s</text>' % (f(x), f(y), size, weight, col, t)
+def svg(W, H, body):
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d"><rect width="%d" height="%d" fill="%s"/>%s</svg>\n' % (W, H, W, H, W, H, BG, body)
+def write(name, content, zoom=2):
+    path = os.path.join(HERE, name)
+    open(path, 'w').write(content)
+    if zoom:
+        subprocess.run(['rsvg-convert', '-z', str(zoom), path, '-o', path[:-4] + '.png'], check=True)
+
+if __name__ == '__main__':
+    import sys
+    if 'front' in sys.argv:
+        write('_wip_front.svg', svg(240, 320, G('view_front', view_front(), at(20, 10))), 3)
