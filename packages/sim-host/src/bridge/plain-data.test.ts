@@ -126,7 +126,13 @@ function fakeWindow(options: { startAt?: [number, number] } = {}): FakeWindow & 
   const hidden = doc.createElement("div");
   hidden.setAttribute("data-testid", "zero-size");
   doc.body.appendChild(hidden); // jsdom's own rectangle: all zeros
+  // A decoy first: the real document has a second canvas, and the bridge must
+  // pick the three.js one.
+  const decoy = doc.createElement("canvas");
+  stubRect(decoy, 900, 0, 50, 50);
+  doc.body.appendChild(decoy);
   const canvas = doc.createElement("canvas");
+  canvas.setAttribute("data-engine", "three.js r150");
   stubRect(canvas, 0, 40, 1000, 600);
   doc.body.appendChild(canvas);
   const camera = new Camera();

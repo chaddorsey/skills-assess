@@ -217,7 +217,9 @@ export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
     canvasRect() {
       const d = doc();
       if (!d.ok) return d;
-      const canvas = d.value.querySelector("canvas");
+      // The simulation's document holds more than one <canvas> (measured on
+      // rung 1: two). The terrain's is the one three.js marks `data-engine`.
+      const canvas = d.value.querySelector('canvas[data-engine^="three.js"]') ?? d.value.querySelector("canvas");
       if (!canvas) return no("no-canvas");
       const r = canvas.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return no("no-canvas");

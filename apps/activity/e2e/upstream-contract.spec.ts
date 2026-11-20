@@ -89,7 +89,10 @@ test("upstream contract: patch globals, model fields and all ten anchor test ids
       "sim.cells[0].elevation": type(cell?.elevation),
       "sim.cells[0].x": type(cell?.x),
       "sim.cells[0].y": type(cell?.y),
-      "canvas count": document.querySelectorAll("canvas").length,
+      // The document holds other canvases too; the terrain's is the one three.js marks.
+      "three.js canvas count (canvas[data-engine^=three.js])": document.querySelectorAll('canvas[data-engine^="three.js"]').length,
+      "canvases (informational)": Array.from(document.querySelectorAll("canvas"), (c) =>
+        `${c.getAttribute("data-engine") ?? "no data-engine"} ${c.width}x${c.height} in .${(c.parentElement?.className ?? "").toString().slice(0, 40)}`).join(" | "),
     };
   });
   const EXPECTED: Record<string, unknown> = {
@@ -131,8 +134,9 @@ test("upstream contract: patch globals, model fields and all ten anchor test ids
     "sim.cells[0].elevation": "number",
     "sim.cells[0].x": "number",
     "sim.cells[0].y": "number",
-    "canvas count": 1,
+    "three.js canvas count (canvas[data-engine^=three.js])": 1,
   };
+  console.log("canvases", facts["canvases (informational)"]);
   // One assertion per fact, so the failure message names the missing thing.
   for (const [name, expected] of Object.entries(EXPECTED)) {
     expect.soft(facts[name as keyof typeof facts], `upstream contract: ${name}`).toBe(expected);
