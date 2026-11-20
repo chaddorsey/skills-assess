@@ -1,0 +1,238 @@
+// The support ladder (plan Unit E6, KE7, KE9; REQ §5). The model, every
+// constant and every decision are in docs/completion/E6.md; read that, not
+// this, to use the ladder.
+//
+//   const ladder = createLadder({ dispatch, append, subscribe, now, schedule, history });
+//   ladder.start({ name: "notice", target: "graph-tab", rung: 1, series: "zone2" });
+//
+// ONE EPISODE AT A TIME. A start while an episode is open is refused
+// (`episode-open`) unless it asks to supersede (`{ supersede: true }`), in
+// which case the open episode ends `superseded` and the new one starts —
+// still subject to the budget, but exempt from the quiet interval.
+//
+// No DOM, no clock, no realiser: time is `now()` and `schedule()`, the world
+// is `dispatch()` and `append()`. Deterministic under a fake clock.
+import {
+  ENGINE_BUDGET,
+  LADDER_TIMING,
+  LADDER_TOP_RUNG,
+  LADDER_WAIT_MS,
+  type AssistanceStamp,
+  type EvidenceEntry,
+  type Intent,
+  type LadderRung,
+  type LadderStartRefusal,
+  type Source,
+  type SupportEntry,
+} from "@hazbot/contracts";
+import { createRunTracker } from "../../evidence/runs";
+import { assistFor, UNAIDED } from "./assist";
+import { createBudget, type BudgetLimits, type BudgetSnapshot } from "./budget";
+import { createEpisode, firstAvailable, type Episode, type EpisodeSnapshot } from "./episode";
+import { fadeStart, memoryFromHistory, NO_MEMORY, type TargetMemory } from "./fade";
+import type { LadderPorts, LadderSubject } from "./ports";
+import { isLadderTarget, LADDER_TARGETS, LADDER_TARGET_IDS, wordsProblem, type LadderTargetId, type LadderWords } from "./targets";
+
+export type { LadderPorts, LadderSubject, LadderDispatchHandle, LadderDispatchOutcome, Cancel } from "./ports";
+export type { LadderWords, LadderTargetId } from "./targets";
+export type { EpisodeSnapshot, EpisodeEndReason } from "./episode";
+export type { BudgetLimits, BudgetSnapshot } from "./budget";
+export { LADDER_TARGETS, LADDER_TARGET_IDS, isUptake, uptakeIn, realisation } from "./targets";
+export { fadeStart } from "./fade";
+
+export interface StartOptions {
+  // Start one rung below the highest rung reached in the last episode on this
+  // target (floor 0), but never above `ceiling`. With no earlier episode on
+  // the target, `intent.rung`.
+  readonly fade?: boolean;
+  // The highest rung this episode may climb to. Default 7 (rung 8 does not exist).
+  readonly ceiling?: LadderRung;
+  // End an open episode `superseded` and start this one. Default false.
+  readonly supersede?: boolean;
+  // Who chose it; recorded on every support and used for every action. Default `rules`.
+  readonly source?: Source;
+  // Words for rung 6 (ask) and rung 7 (tell), supplied by the policy. Without
+  // them those rungs do not exist for this episode.
+  readonly ask?: LadderWords;
+  readonly tell?: LadderWords;
+}
+
+export type StartResult =
+  | { readonly ok: true; readonly episode: number; readonly rung: LadderRung }
+  | { readonly ok: false; readonly reason: LadderStartRefusal; readonly detail: string };
+
+export interface LadderOptions extends LadderPorts {
+  readonly budget?: Partial<BudgetLimits>;
+  readonly waits?: Partial<{ readonly [R in LadderRung]: number }>;
+  readonly graceMs?: number;
+}
+
+export interface LadderState {
+  readonly open: EpisodeSnapshot | null;
+  // The most recently ended episode (any target).
+  readonly last: EpisodeSnapshot | null;
+  readonly runInProgress: boolean;
+  readonly budget: BudgetSnapshot;
+  readonly targets: {
+    readonly [T in LadderTargetId]: TargetMemory & { readonly fadeStart: LadderRung | null };
+  };
+}
+
+export interface Ladder {
+  start(intent: Intent, opts?: StartOptions): StartResult;
+  // Ends the open episode (`uptake` outcome `superseded`); false if none was open.
+  cancel(reason: string): boolean;
+  // Every new record entry. Called by the ladder itself when `subscribe` is given.
+  onEntry(entry: EvidenceEntry): void;
+  // For createRecord({ assist }). Never throws.
+  readonly assist: (subject: LadderSubject) => AssistanceStamp;
+  state(): LadderState;
+  // Unsubscribes, and ends an open episode as cancelled ("disposed").
+  dispose(): void;
+}
+
+// Intents that are not rungs: elicitation is diagnosis, before a rung is
+// chosen (REQ §5 rule 1); holding back does nothing by definition.
+const NOT_A_RUNG = new Set(["elicit", "holdBack"]);
+
+const isRung = (r: unknown): r is LadderRung =>
+  typeof r === "number" && Number.isInteger(r) && r >= 0 && r <= LADDER_TOP_RUNG;
+
+export function createLadder(opts: LadderOptions): Ladder {
+  const ports = opts;
+  const budget = createBudget({ ...ENGINE_BUDGET, ...opts.budget });
+  const waits = { ...LADDER_WAIT_MS, ...opts.waits };
+  const graceMs = opts.graceMs ?? LADDER_TIMING.uptakeGraceMs;
+
+  const history = opts.history ?? [];
+  const memory = memoryFromHistory(history);
+  const tracker = createRunTracker();
+  for (const e of history) if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+  const runInProgress = () => tracker.openSeq !== null;
+
+  let open: Episode | null = null;
+  let last: Episode | null = null;
+  const lastEnded = new Map<LadderTargetId, Episode>();
+  let nextId = 1;
+
+  const refuse = (reason: LadderStartRefusal, detail: string): StartResult => ({ ok: false, reason, detail });
+
+  const onSupport = (s: SupportEntry) => {
+    if (!isLadderTarget(s.target)) return;
+    const prev = memory.get(s.target) ?? NO_MEMORY;
+    memory.set(s.target, { lastRung: s.ladderRung, lastNeededSeq: s.ladderRung >= 1 ? s.seq : prev.lastNeededSeq });
+  };
+  const onEnded = (ep: Episode) => {
+    budget.ended(ep.endedAt() ?? ports.now());
+    lastEnded.set(ep.target.id, ep);
+    last = ep;
+    if (open === ep) open = null;
+  };
+
+  const ladder: Ladder = {
+    start(intent, o = {}) {
+      if (!intent || !isLadderTarget(intent.target)) {
+        return refuse("invalid-request", `not a ladder target: ${String(intent?.target)}`);
+      }
+      if (NOT_A_RUNG.has(intent.name)) return refuse("invalid-request", `${intent.name} is not realised on the ladder`);
+      for (const [rung, w] of [
+        [6, o.ask],
+        [7, o.tell],
+      ] as const) {
+        const problem = wordsProblem(w);
+        if (problem) return refuse("invalid-request", `rung ${rung}: ${problem}`);
+      }
+      const ceiling = o.ceiling ?? LADDER_TOP_RUNG;
+      if (!isRung(ceiling)) return refuse("invalid-request", `ceiling ${String(ceiling)} is not a ladder rung`);
+      if (!isRung(intent.rung)) return refuse("invalid-request", `rung ${String(intent.rung)} is not a ladder rung`);
+
+      const target = LADDER_TARGETS[intent.target];
+      const mem = memory.get(target.id) ?? NO_MEMORY;
+      const faded = o.fade ? fadeStart(mem) : null;
+      // A faded start above the caller's ceiling starts AT the ceiling.
+      const requested = faded === null ? intent.rung : (Math.min(faded, ceiling) as LadderRung);
+      const options = {
+        series: intent.series,
+        thinkingBox: ports.places?.thinkingBox,
+        ask: o.ask,
+        tell: o.tell,
+      };
+      const rung = firstAvailable(target, requested, ceiling, options);
+      if (rung === null) {
+        return refuse("invalid-request", `${target.id} has no realisation from rung ${requested} to rung ${ceiling}`);
+      }
+
+      if (open && !o.supersede) return refuse("episode-open", `episode ${open.id} on ${open.target.id} is open`);
+      const why = budget.check(rung, ports.now(), runInProgress(), open !== null);
+      if (why) return refuse(why, `start at rung ${rung} refused: ${why}`);
+      if (open) open.end("superseded", "superseded");
+
+      budget.started();
+      const ep = createEpisode(
+        { id: nextId++, intent: intent.name, target, source: o.source ?? "rules", startRung: rung, ceiling, options },
+        { ports, waits, cap: () => budget.cap(runInProgress()), onSupport, onEnded },
+      );
+      open = ep;
+      ep.begin();
+      return { ok: true, episode: ep.id, rung };
+    },
+
+    cancel(reason) {
+      if (!open) return false;
+      open.end("superseded", "cancelled", reason);
+      return true;
+    },
+
+    onEntry(e) {
+      switch (e.kind) {
+        case "rung":
+          open?.end("superseded", "page-changed");
+          budget.newPageVisit();
+          return;
+        case "student-event":
+          tracker.observe(e.name, e.data, e.seq);
+          open?.observe(e);
+          return;
+        case "thinking":
+          open?.observe(e);
+          return;
+        default:
+          // The ladder's own support / uptake entries and the dispatcher's
+          // entries change nothing here.
+          return;
+      }
+    },
+
+    assist(subject) {
+      try {
+        return assistFor(subject, { open, lastEnded, memory, now: ports.now(), graceMs });
+      } catch {
+        return UNAIDED;
+      }
+    },
+
+    state() {
+      const targets = {} as { [T in LadderTargetId]: TargetMemory & { fadeStart: LadderRung | null } };
+      for (const t of LADDER_TARGET_IDS) {
+        const m = memory.get(t) ?? NO_MEMORY;
+        targets[t] = { ...m, fadeStart: fadeStart(m) };
+      }
+      return {
+        open: open?.snapshot() ?? null,
+        last: last?.snapshot() ?? null,
+        runInProgress: runInProgress(),
+        budget: budget.snapshot(),
+        targets,
+      };
+    },
+
+    dispose() {
+      unsubscribe?.();
+      unsubscribe = null;
+      open?.end("superseded", "cancelled", "disposed");
+    },
+  };
+
+  let unsubscribe: (() => void) | null = opts.subscribe ? opts.subscribe((e) => ladder.onEntry(e)) : null;
+  return ladder;
+}
