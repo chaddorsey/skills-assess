@@ -102,3 +102,12 @@ side and three-quarter it reads clearly as a robot crocodile (long toothed
 snout, scutes, tail). From straight front the snout foreshortens into a
 toothy collar under the face — agree with item 2; that is the view the
 line-up uses most.
+
+## Line-up observations (F6, orchestrator's look at `F6-lineup.png`)
+
+All four read as themselves on one ground line, signs at the side. For a later
+pass, not gates: boards are small at stage size (chick 29 px, crocodile 42 px,
+rabbit 47 px; the chick's bar chart is barely legible); the chick's eyes are
+caught mid-blink in the still; the crocodile from the front reads as a toothy
+collar under the face (F4 item 2); the rabbit's board rides high (F5 item 2).
+Open measure question: F2-a (3×1 width on tilted boards).
