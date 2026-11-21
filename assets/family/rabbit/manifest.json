@@ -1,0 +1,474 @@
+{
+  "id": "rabbit",
+  "scale": 1.0,
+  "glb": "rabbit.glb",
+  "clips_json": "clips.json",
+  "units": "GLB units; glTF axes: +X front, +Y up, -Z the character's left. 1 au = 0.03030303",
+  "bounds": {
+    "min": [
+      -0.58394,
+      -0.01667,
+      -0.61667
+    ],
+    "max": [
+      0.4367,
+      2.65303,
+      0.61667
+    ]
+  },
+  "skeleton": {
+    "source": "assets/family/skeleton.json",
+    "shared_bones": [
+      "root",
+      "hips",
+      "torso",
+      "head",
+      "helmet",
+      "eye_L",
+      "brow_L",
+      "eye_R",
+      "brow_R",
+      "arm_upper_L",
+      "arm_lower_L",
+      "hand_L",
+      "arm_upper_R",
+      "arm_lower_R",
+      "hand_R",
+      "leg_upper_L",
+      "leg_lower_L",
+      "foot_L",
+      "leg_upper_R",
+      "leg_lower_R",
+      "foot_R"
+    ],
+    "family_bones": [
+      "tele_L",
+      "tele_R",
+      "grip_L",
+      "grip_R",
+      "mouth",
+      "screen_card"
+    ],
+    "addon_bones": [
+      "ear_L_1",
+      "ear_L_2",
+      "ear_R_1",
+      "ear_R_2",
+      "tail_1"
+    ]
+  },
+  "face": {
+    "hide_nodes": [
+      "eye_L",
+      "eye_R",
+      "brow_L",
+      "brow_R",
+      "mouth"
+    ],
+    "card": {
+      "node": "screen_card",
+      "material": "screen_card",
+      "rest_scale": 0,
+      "centre": [
+        0.41666,
+        1.23485,
+        0.0
+      ],
+      "width": 0.79394,
+      "height": 0.60303,
+      "uv": "u 0..1 = the viewer's left..right; v 0..1 = top..bottom (glTF); texture.flipY = false"
+    }
+  },
+  "props": {},
+  "telescope": {
+    "stroke": 0.15455,
+    "nodes": {
+      "L": [
+        "tele_L",
+        "hand_L"
+      ],
+      "R": [
+        "tele_R",
+        "hand_R"
+      ]
+    },
+    "axis": "local +Y (the forearm's axis); a translation track holds rest translation + the slide",
+    "note": "tele_* is a sibling of hand_* (Amendment F0-a): thrust-sign slides both by the same amount"
+  },
+  "sign": {
+    "default_hand": "R",
+    "sockets": {
+      "L": "grip_L",
+      "R": "grip_R"
+    },
+    "pole_axis": "+Y of the socket; world up in sign-hold, rest-sign and thrust-sign",
+    "arm_bones": {
+      "L": [
+        "arm_upper_L",
+        "arm_lower_L",
+        "hand_L",
+        "tele_L"
+      ],
+      "R": [
+        "arm_upper_R",
+        "arm_lower_R",
+        "hand_R",
+        "tele_R"
+      ]
+    },
+    "hold_L": [
+      0.12121,
+      0.65152,
+      -0.69697
+    ],
+    "rest_L": [
+      0.10421,
+      0.47874,
+      -0.5983
+    ],
+    "thrust_peak_L": [
+      0.07019,
+      1.11092,
+      -0.67823
+    ],
+    "hold_R": [
+      0.12121,
+      0.65152,
+      0.69697
+    ],
+    "rest_R": [
+      0.10421,
+      0.47874,
+      0.5983
+    ],
+    "thrust_peak_R": [
+      0.07019,
+      1.11092,
+      0.67823
+    ],
+    "thrust_rise": 0.4594,
+    "clear": {
+      "top": 2.65303,
+      "margin": 0.21212,
+      "tilt_deg": 13.0,
+      "pole_length": 2.27186,
+      "note": "GLB units, unscaled: top = the mesh's highest point at rest; tilt_deg = how far the runtime leans the pole outward (about the front axis, at the grip) to clear the head; pole_length = grip socket to the board's bottom edge, along the pole, for that edge to sit `margin` above `top` in sign-hold at that tilt"
+    }
+  },
+  "shared_clips": [
+    "idle",
+    "travel",
+    "point",
+    "look-hold",
+    "speak",
+    "indicate-region",
+    "react-positive",
+    "react-concern",
+    "celebrate",
+    "go-home",
+    "scramble-run",
+    "skid-stop",
+    "settle-shuffle",
+    "eager-idle",
+    "look-at-neighbour",
+    "react-surprise",
+    "change-of-mind",
+    "produce-sign",
+    "sign-hold",
+    "raise-sign",
+    "rest-sign",
+    "flip-sign",
+    "swap-hands",
+    "thrust-sign",
+    "blink"
+  ],
+  "replaces_shared": [
+    "eager-idle"
+  ],
+  "own_clips": [
+    "enter-hop",
+    "hop-back",
+    "ears-perk",
+    "ears-pinned",
+    "ears-fold"
+  ],
+  "clips": {
+    "idle": {
+      "channel": "body",
+      "loop": true,
+      "shared": true,
+      "frames": 96,
+      "seconds": 4.0,
+      "digest": "9c129ba6eacf35c396f727e7eba79dd3fd3eda8ca42d7522f1eb26cf60e1450a"
+    },
+    "travel": {
+      "channel": "body",
+      "loop": true,
+      "shared": true,
+      "frames": 19,
+      "seconds": 0.7916666666666666,
+      "digest": "11c169b50afb35c7cfa3fd8b7f0d25c2c8116bed90310d3c81103a88c1667103"
+    },
+    "point": {
+      "channel": "body",
+      "held": true,
+      "sided": "left",
+      "loop": false,
+      "shared": true,
+      "frames": 6,
+      "seconds": 0.25,
+      "digest": "69b1a7da3beac702d8ff96c9861e47a2c407db2c1f7f8e344bae40658b461b28"
+    },
+    "look-hold": {
+      "channel": "body",
+      "held": true,
+      "loop": false,
+      "shared": true,
+      "frames": 5,
+      "seconds": 0.20833333333333334,
+      "digest": "aa8b387afa918de59fa798e0ce6f9a2b5b6fd4c588066923e3bae24fec3547fd"
+    },
+    "speak": {
+      "channel": "body",
+      "loop": true,
+      "shared": true,
+      "frames": 60,
+      "seconds": 2.5,
+      "digest": "3fed3c022177b38543bcbc851e00fc956c98fac0bcc8b1a714751494cc1a121f"
+    },
+    "indicate-region": {
+      "channel": "body",
+      "held": true,
+      "sided": "left",
+      "loop": false,
+      "shared": true,
+      "frames": 38,
+      "seconds": 1.5833333333333333,
+      "digest": "8c5280e6318ca08e3697e3546441e4f3f3b5aa451f255a7dfe6cec44928e0f98"
+    },
+    "react-positive": {
+      "channel": "body",
+      "loop": false,
+      "shared": true,
+      "frames": 24,
+      "seconds": 1.0,
+      "digest": "9d0bb1ff0d0aa7e2eb4d291610b4c8dffdb14c80831f8b6f646bd0eb0101cdc5"
+    },
+    "react-concern": {
+      "channel": "body",
+      "loop": false,
+      "shared": true,
+      "frames": 29,
+      "seconds": 1.2083333333333333,
+      "digest": "73d858c1f2ce48d6c542a475f02cc0821cbb3246b63acac9160f7fdfa3e6ba7a"
+    },
+    "celebrate": {
+      "channel": "body",
+      "loop": false,
+      "shared": true,
+      "frames": 38,
+      "seconds": 1.5833333333333333,
+      "digest": "556b99a37c4c013b3285e12865eeed15a13278a602aa051e9d75fce395316a67"
+    },
+    "go-home": {
+      "channel": "body",
+      "loop": false,
+      "shared": true,
+      "frames": 19,
+      "seconds": 0.7916666666666666,
+      "digest": "39cac16a205c905c84770bd50dbc16fa90be4a2495d31065dfe4fe144d52003a"
+    },
+    "scramble-run": {
+      "channel": "body",
+      "loop": true,
+      "shared": true,
+      "frames": 12,
+      "seconds": 0.5,
+      "digest": "b5d14c3dc8abf083d36ea5b341ec2f8ea862efe816e3e21452b02e66dd9d307e"
+    },
+    "skid-stop": {
+      "channel": "body",
+      "loop": false,
+      "shared": true,
+      "frames": 6,
+      "seconds": 0.25,
+      "digest": "89328c452420f8a1e5f2732330de6d0263887ad8d0d8bd25be504d496730e931"
+    },
+    "settle-shuffle": {
+      "channel": "body",
+      "loop": false,
+      "shared": true,
+      "frames": 8,
+      "seconds": 0.3333333333333333,
+      "digest": "64a67d585f81a6a0508ba9b2bdf578362ddec396e238af594aa91fb3ef22e602"
+    },
+    "eager-idle": {
+      "channel": "signature",
+      "loop": true,
+      "shared": false,
+      "replaces_shared": true,
+      "frames": 72,
+      "seconds": 3.0,
+      "digest": "e1d091dd7627beccf0b755343f6dbbe4d0104229357a5785574bf394f88b379b"
+    },
+    "look-at-neighbour": {
+      "channel": "body",
+      "held": true,
+      "sided": "left",
+      "loop": false,
+      "shared": true,
+      "frames": 6,
+      "seconds": 0.25,
+      "digest": "ddedbe2df68a83751857bca33b7ad71730f20ea9c1791f9975cd0cb3660cc665"
+    },
+    "react-surprise": {
+      "channel": "body",
+      "loop": false,
+      "shared": true,
+      "frames": 7,
+      "seconds": 0.2916666666666667,
+      "digest": "abdfbb5cbb3ff9d035a4d26aea4153e521c0f9ec9568f1678f77bfa0e8d3772e"
+    },
+    "change-of-mind": {
+      "channel": "body",
+      "loop": false,
+      "shared": true,
+      "frames": 17,
+      "seconds": 0.7083333333333334,
+      "digest": "29e764060c8e7c9a61a1c9dbedf4fa2919b9188e60dc223cc85be125a4088bc1"
+    },
+    "produce-sign": {
+      "channel": "sign",
+      "sided": "both-arms",
+      "held": true,
+      "to": "sign-hold",
+      "loop": false,
+      "shared": true,
+      "frames": 7,
+      "seconds": 0.2916666666666667,
+      "digest": "4adc25b2754db07d73cdb7b39a133dd971dc71ad830b6baaba02dac2ea2fb975"
+    },
+    "sign-hold": {
+      "channel": "sign",
+      "sided": "both-arms",
+      "from": "sign-hold",
+      "loop": true,
+      "shared": true,
+      "frames": 72,
+      "seconds": 3.0,
+      "digest": "165756cac8ecf6877bd305ca85cb5fe2bbd38855d28a366db995cee4c926a58f"
+    },
+    "raise-sign": {
+      "channel": "sign",
+      "sided": "both-arms",
+      "held": true,
+      "from": "rest-sign",
+      "to": "sign-hold",
+      "loop": false,
+      "shared": true,
+      "frames": 6,
+      "seconds": 0.25,
+      "digest": "3f2cd94aa21bb1af7dc44ac98bd72c0bfe1805d9873a9b642612237a962e1086"
+    },
+    "rest-sign": {
+      "channel": "sign",
+      "sided": "both-arms",
+      "held": true,
+      "from": "sign-hold",
+      "to": "rest-sign",
+      "loop": false,
+      "shared": true,
+      "frames": 5,
+      "seconds": 0.20833333333333334,
+      "digest": "1e0ad43a9daa6c3cb20e22b1e62c9523df528233a1352c3531e176e6548047a6"
+    },
+    "flip-sign": {
+      "channel": "sign",
+      "sided": "both-arms",
+      "from": "sign-hold",
+      "to": "sign-hold",
+      "loop": false,
+      "shared": true,
+      "frames": 7,
+      "seconds": 0.2916666666666667,
+      "digest": "6f88f61edd75c394b7b24c43d7dae03632254c6013fad507b64d77aff6580b91"
+    },
+    "swap-hands": {
+      "channel": "sign",
+      "sided": "right-to-left",
+      "from": "sign-hold",
+      "to": "sign-hold",
+      "contact": 0.5,
+      "loop": false,
+      "shared": true,
+      "frames": 14,
+      "seconds": 0.5833333333333334,
+      "digest": "c6d2f12d3e7ef1cde4b100d53bcb3c639cc2e682c89ae37e961a10592867a81e"
+    },
+    "thrust-sign": {
+      "channel": "sign",
+      "sided": "both-arms",
+      "telescope": true,
+      "from": "sign-hold",
+      "to": "sign-hold",
+      "loop": false,
+      "shared": true,
+      "frames": 22,
+      "seconds": 0.9166666666666666,
+      "digest": "a4c272feac27355644396fb7979441fa363d523353d07a60c0143b6b061c66b7"
+    },
+    "blink": {
+      "channel": "eye",
+      "loop": false,
+      "shared": true,
+      "frames": 8,
+      "seconds": 0.3333333333333333,
+      "digest": "1a8a07c9218734e2324620577fb623a30f8e67c4f495645a72995f7c4d1078ad"
+    },
+    "enter-hop": {
+      "channel": "signature",
+      "moves": "the runtime carries the character forward, about 1.4 body widths per loop, during t 0.12-0.74",
+      "loop": true,
+      "shared": false,
+      "frames": 12,
+      "seconds": 0.5,
+      "digest": "26e49b0715d9ad128a29028ee2b8b16ec8fa72187a4aaf806ee0c85404b847e5"
+    },
+    "hop-back": {
+      "channel": "signature",
+      "moves": "the runtime carries the character back about half a body width during t 0.24-0.56",
+      "loop": false,
+      "shared": false,
+      "frames": 22,
+      "seconds": 0.9166666666666666,
+      "digest": "9fdad346941517f53d13265ad92fe97af3fe8ee79492d957fdbf8a2781e04edc"
+    },
+    "ears-perk": {
+      "channel": "addon",
+      "held": true,
+      "loop": false,
+      "shared": false,
+      "frames": 10,
+      "seconds": 0.4166666666666667,
+      "digest": "4a14a3e1642998328e0afd6b053a346a4850089a48a2389fe3a9f7151503d37d"
+    },
+    "ears-pinned": {
+      "channel": "addon",
+      "held": true,
+      "loop": false,
+      "shared": false,
+      "frames": 7,
+      "seconds": 0.2916666666666667,
+      "digest": "1240db8a62b565851bff7e4bc9b23add822f3953060e9a8e4cfa569478537ba3"
+    },
+    "ears-fold": {
+      "channel": "addon",
+      "held": true,
+      "loop": false,
+      "shared": false,
+      "frames": 13,
+      "seconds": 0.5416666666666666,
+      "digest": "45d700bf783ed6e6cdbc410f1893ce0f4b502ff42a121086994180fb2133bfb5"
+    }
+  }
+}

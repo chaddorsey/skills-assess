@@ -29,6 +29,52 @@ Paths are relative to `/Users/chaddorsey/Dropbox/dev/hazbot`. Read in order:
 Progress is read from the unit checkboxes, each unit's named tests, and
 `docs/completion/F<n>.md`.
 
+## Paused 2026-11-20 — resume here
+
+The goal `docs/GOAL-FAMILY-F0-F6.md` was paused by the owner when the Fable 5.2
+usage limit was hit (resets 2026-11-26 20:00 America/New_York). All work is in
+git worktrees OUTSIDE the main checkout, because another session commits on
+`main` in `/Users/chaddorsey/Dropbox/dev/hazbot`. Nothing has been merged to
+`main` yet.
+
+| Branch | Worktree | State |
+|---|---|---|
+| `family` | `/Users/chaddorsey/.hazbot-worktrees/family` | Integration branch. F0 and F1 done and ticked; F3's GLB merged (`baabc7c`); amendments recorded (`8bdaee8`). |
+| `family-f2` | `/Users/chaddorsey/.hazbot-worktrees/f2` | F2 stage support, WIP commit `2ba2a20`. Agent (Opus 5.5) stopped before reporting: UNVERIFIED, no `docs/completion/F2.md`. Already contains `family` (merged in), so the chick is available to it. |
+| `family-f3` | `/Users/chaddorsey/.hazbot-worktrees/f3` | Chick, `669ecd0`, merged into `family`. Worktree can be removed. |
+| `family-f4` | `/Users/chaddorsey/.hazbot-worktrees/f4` | Crocodile: nothing saved; the agent stopped before writing files. Start over. |
+| `family-f5` | `/Users/chaddorsey/.hazbot-worktrees/f5` | Rabbit, WIP commit `091fbdb`: only `assets/family/rabbit/spec.json` (unbuilt, untested). |
+
+To resume, in order:
+1. **F2** (Opus 5.5, no Fable needed): in the `f2` worktree, finish and verify
+   unit F2 against its metrics, including the orchestrator's addition: SignProp
+   reads `sign.clear` (Amendment F3-a), clips that un-stow a prop start without
+   a cross-fade (F3-b), and the same e2e checks also pass with
+   `?character=chick`. Write `docs/completion/F2.md`. Re-run
+   `packages/stage` vitest, `tsc --noEmit` and Playwright yourself; restore
+   `docs/completion/E2-shots/` if the e2e rewrites it. Merge into `family`;
+   tick F2, and tick F3 once the chick's on-stage checks pass.
+2. **F4 and F5** (Fable 5.2 per this plan, in parallel): crocodile in `f4`
+   from scratch; rabbit in `f5` from its saved `spec.json`. Each follows the
+   recipe in `docs/completion/F3.md` and amendments F0-a, F1-a..f, F3-a..d.
+   Merge both into `family`, reconcile any library changes, rebuild every
+   character, confirm shared clips byte-identical across all four.
+   Running F4/F5 on Opus 5.5 instead would lower their model, which the plan
+   permits only by the owner's decision (it was offered and not taken).
+3. **F6** (Sonnet 5.5): line-up page and test on `family`.
+4. Merge `family` into `main` by path-staged merge only when the owner asks,
+   coordinating with the session working on `main`.
+
+**Owner decision, 2026-11-20 (after the pause): continue on Opus 5.5.** The
+remaining units — F2, F4 crocodile, F5 rabbit, F6 — and the orchestration are
+run on Opus 5.5 instead of waiting for the Fable limit. This supersedes the
+Fable 5.2 assignment for F4, F5 and the orchestrator. Everything built this way
+is listed in `docs/completion/FABLE-REVISIT.md` as a candidate for a later Fable
+refinement pass, which revises a character's `spec.json` and `clips_<name>.py`,
+rebuilds, and re-runs that character's tests and the F6 line-up. Shared bones,
+the required node names and the 24 shared clips are fixed and are not revisited
+that way.
+
 ## Where things stand (2026-11-20)
 
 - The first goal (`docs/GOAL-HAZBOT-U0-U11.md`) is complete: Units 0–11 are
@@ -231,7 +277,7 @@ the mannequin's; the four own clips exist; nodes `jaw`, `tuft`, `eggshell_cap`,
 stage, `sign-hold` board and visor rectangles do not intersect and `thrust`
 passes the F2 check.
 
-- [ ] **F4: The crocodile** · **F5: The rabbit** (parallel, after F3)
+- [ ] **F4: The crocodile** · **F5: The rabbit** (parallel, after F3) — GLB halves done on Opus 5.5 (owner decision): crocodile `c11a9db`, rabbit `e80b53f`, both merged to `family`; orchestrator re-ran the stage suite with all four characters (182 passed, `tsc` exit 0); shared clips byte-identical to mannequin and chick in both tests. On-stage checks wait on F2. See `docs/completion/F4.md`, `F5.md`, `FABLE-REVISIT.md`.
 
 **Dependencies:** F3 · **Model:** Fable 5.2 each
 **Files:** as F3 under `assets/family/crocodile/` and `assets/family/rabbit/`,
