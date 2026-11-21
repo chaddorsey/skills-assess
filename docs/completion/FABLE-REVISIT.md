@@ -29,7 +29,7 @@ what a Fable pass should look at first.
 |---|---|---|
 | F2 stage support | Opus 5.5 (as planned) | Runtime code, not avatar craft; listed only for completeness. |
 | F4 crocodile | Opus 5.5 (owner decision; plan named Fable) | pending |
-| F5 rabbit | Opus 5.5 (owner decision; plan named Fable) | pending |
+| F5 rabbit | Opus 5.5 (owner decision; plan named Fable) | See below. Commit `e80b53f`, merged; 863,000 bytes; tests re-run by orchestrator (stage 158 passed). |
 | F6 line-up | Sonnet 5.5 (as planned) | Not avatar craft. |
 | Orchestration after the pause | Opus 5.5 (owner decision) | Verification and merges; no revision needed. |
 
@@ -38,3 +38,32 @@ what a Fable pass should look at first.
 From amendment F3-d and F1-e/F1-f: chick brows about 1 px at 0.62 scale; chick
 wings sink into its head in shared `celebrate` / `react-positive`; beak overlaps
 the pictogram card's bottom centre; no right-arm point; modest telescope stroke.
+
+## F5 rabbit — for a Fable revision pass
+
+From `docs/completion/F5.md`, priority order (renders under
+`assets/family/rabbit/renders/`). No library changes were made.
+
+1. **Head proportions around the visor.** The lilac frame round Hazbot's visor
+   is thin and the head is boxier and deeper than the sheet's. Renders
+   `rabbit-three-quarter.png`, `rabbit-side.png`. Governed by the head shape and
+   cheek-pod parts in `spec.json`.
+2. **Sign held high over the ears.** `sign.clear_margin` 7 au puts the board
+   well above the face to clear the ear tips; the sheet sweeps the ears away
+   instead, which needs an ear clip not yet built. Renders `sheet-sign.jpg`,
+   `rabbit-sign-hold-front.png`. `spec.json` `sign`.
+3. **Ear shape and acting.** Ears narrower than drawn; `eager-idle` ear ticks
+   subtle at stage size; no thinking or pictogram ear states. `sheet-rest.jpg`,
+   `sheet-own-clips-1.jpg`. Ear parts in `spec.json`; `_eager_idle`, `PERK`,
+   `PINNED`, `FOLD` in `clips_rabbit.py`.
+4. **Legs and the hop.** Gentle leg fold, short foot, head pitches far forward
+   in the `enter-hop` crouch. `frames/enter-hop-*.png`. Leg parts in
+   `spec.json`; `LEG_AIR`, `HOP`, torso pitch in `clips_rabbit.py`.
+5. **Raised fists sink into the head** in shared `celebrate` and
+   `react-positive` (same as the chick, F3-d). `frames/celebrate-11.png`. Only
+   head width can change it, which works against item 1.
+
+Orchestrator's own look at `sheet-rest.jpg` and `sheet-sign.jpg`: reads at once
+as a robot rabbit and as Hazbot's sibling (purple body, pink-lined ears, nose
+light, teeth below the visor). Agree with items 1 and 2: the head reads as a box
+with ears attached, and the high board leaves a long bare pole.
