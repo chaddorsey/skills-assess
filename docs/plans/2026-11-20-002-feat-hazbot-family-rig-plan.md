@@ -65,6 +65,16 @@ To resume, in order:
 4. Merge `family` into `main` by path-staged merge only when the owner asks,
    coordinating with the session working on `main`.
 
+**Owner decision, 2026-11-20 (after the pause): continue on Opus 5.5.** The
+remaining units — F2, F4 crocodile, F5 rabbit, F6 — and the orchestration are
+run on Opus 5.5 instead of waiting for the Fable limit. This supersedes the
+Fable 5.2 assignment for F4, F5 and the orchestrator. Everything built this way
+is listed in `docs/completion/FABLE-REVISIT.md` as a candidate for a later Fable
+refinement pass, which revises a character's `spec.json` and `clips_<name>.py`,
+rebuilds, and re-runs that character's tests and the F6 line-up. Shared bones,
+the required node names and the 24 shared clips are fixed and are not revisited
+that way.
+
 ## Where things stand (2026-11-20)
 
 - The first goal (`docs/GOAL-HAZBOT-U0-U11.md`) is complete: Units 0–11 are
