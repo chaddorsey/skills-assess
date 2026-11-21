@@ -168,6 +168,7 @@ export class SignProp {
           background: "#fffdf6",
           ink: "#1d2433",
           border: 10,
+          flipY: true, // BoxGeometry UVs: v 0 = bottom
         }),
       });
     this.faces = { front: face(opts.front), back: face(opts.back), edge };
@@ -210,6 +211,7 @@ export class SignProp {
       background: "#fffdf6",
       ink: "#1d2433",
       border: 10,
+          flipY: true, // BoxGeometry UVs: v 0 = bottom
     });
     m.needsUpdate = true;
   }

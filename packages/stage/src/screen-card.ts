@@ -35,8 +35,17 @@ export interface ScreenCardSpec {
 
 const CARD_TEXTURE_HEIGHT = 192;
 
-/** Draw `content` into a fresh canvas texture of the given pixel size (sRGB, flipY false). */
-export function contentTexture(content: CardContent, width: number, height: number, style: { background: string; ink: string; border?: number }): THREE.Texture {
+/**
+ * Draw `content` into a fresh canvas texture of the given pixel size (sRGB).
+ * `flipY` false suits the card's glTF UVs (v 0 = top); three.js's own
+ * geometries (the sign's board) want true.
+ */
+export function contentTexture(
+  content: CardContent,
+  width: number,
+  height: number,
+  style: { background: string; ink: string; border?: number; flipY?: boolean },
+): THREE.Texture {
   if (content instanceof THREE.Texture) return content;
   let canvas: HTMLCanvasElement;
   if (typeof HTMLCanvasElement !== "undefined" && content instanceof HTMLCanvasElement) {
@@ -73,7 +82,7 @@ export function contentTexture(content: CardContent, width: number, height: numb
     }
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.flipY = false;
+  tex.flipY = style.flipY ?? false;
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   tex.needsUpdate = true;
