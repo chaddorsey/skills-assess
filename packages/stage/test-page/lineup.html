@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hazbot family line-up</title>
+    <style>
+      body { margin: 0; overflow: hidden; background: #eef2f5; }
+      /* the ground line the characters stand on (viewport y = GROUND_Y in lineup.ts) */
+      #ground { position: absolute; left: 0; right: 0; top: 660px; height: 1px; background: #c3ccd6; }
+      #status { position: absolute; left: 12px; bottom: 8px; font: 13px system-ui, sans-serif; color: #4c566a; }
+    </style>
+  </head>
+  <body>
+    <div id="ground"></div>
+    <div id="status" data-testid="status">loading</div>
+    <script type="module" src="./lineup.ts"></script>
+  </body>
+</html>
