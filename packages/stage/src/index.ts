@@ -15,3 +15,11 @@ export { EmoteBubble, ZzzPuffs, preloadEmoteFont, DEFAULT_FONT_URL } from "./emo
 export { PointDouble, parsePointColor } from "./props";
 export type { PointDoubleOptions } from "./props";
 export * from "./rig-contract";
+// The Hazbot family on the stage (plan Unit F2).
+export { FamilyCharacter, FamilyContractError, DEFAULT_UNIT_PIXELS, VISOR_MATERIALS, posedVertices, rectOf, rectsIntersect } from "./family-character";
+export type { FamilyManifest, FamilyLoadOptions } from "./family-character";
+export { SignProp, SIGN_DEFAULTS } from "./sign-prop";
+export type { Hand, SignOptions, SignState, SignHost, SignPlayOptions } from "./sign-prop";
+export { ScreenCard, contentTexture } from "./screen-card";
+export type { CardContent, ScreenCardSpec } from "./screen-card";
+export { familyRigFromGlb } from "./family-rig-bytes";
