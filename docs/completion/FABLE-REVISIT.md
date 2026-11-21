@@ -28,7 +28,7 @@ what a Fable pass should look at first.
 | Unit | Built by | Entry |
 |---|---|---|
 | F2 stage support | Opus 5.5 (as planned) | Runtime code, not avatar craft; listed only for completeness. |
-| F4 crocodile | Opus 5.5 (owner decision; plan named Fable) | pending |
+| F4 crocodile | Opus 5.5 (owner decision; plan named Fable) | See below. Commit `c11a9db`, merged; 1,011,456 bytes; tests re-run by orchestrator with all four characters (stage 182 passed). |
 | F5 rabbit | Opus 5.5 (owner decision; plan named Fable) | See below. Commit `e80b53f`, merged; 863,000 bytes; tests re-run by orchestrator (stage 158 passed). |
 | F6 line-up | Sonnet 5.5 (as planned) | Not avatar craft. |
 | Orchestration after the pause | Opus 5.5 (owner decision) | Verification and merges; no revision needed. |
@@ -67,3 +67,38 @@ Orchestrator's own look at `sheet-rest.jpg` and `sheet-sign.jpg`: reads at once
 as a robot rabbit and as Hazbot's sibling (purple body, pink-lined ears, nose
 light, teeth below the visor). Agree with items 1 and 2: the head reads as a box
 with ears attached, and the high board leaves a long bare pole.
+
+## F4 crocodile — for a Fable revision pass
+
+From `docs/completion/F4.md`, priority order (renders under
+`assets/family/crocodile/renders/`). No library changes were made.
+
+1. **The slide entrance reads as a head skimming the ground.** The head is
+   lifted 52° to look ahead, hiding the pitched body and leading snout.
+   `frames/enter-slide-*.png`. `SLIDE_PITCH`, `SLIDE_DROP`, `SLIDE_HEAD`,
+   `SLIDE_ARM`, `slide_body`, `_enter_slide`, start of `_prone_to_stand` in
+   `clips_crocodile.py`.
+2. **Front and back silhouettes are not unmistakably crocodile; the back is
+   plain** (straight tail end-on — the contract's C-REST-5 puts tail bones on
+   the centre line at rest, so the sheet's curl is only a pose in
+   `eager-idle`). `crocodile-front.png`, `crocodile-back.png`,
+   `sheet-rest.jpg`. Snout, teeth, scute and tail parts in `spec.json`;
+   `CURL`, `CURL_PITCH` in `clips_crocodile.py`.
+3. **Snout crowds the mouth and card.** Nostrils just under the smile; nose cap
+   covers about 8% of the card's bottom. `sheet-card.jpg`. Nose-cap ellipsoid
+   and nostril domes in `spec.json`.
+4. **Big box head with a broad blue band round the screen.**
+   `crocodile-three-quarter.png`, `crocodile-side.png`. The green skull
+   ellipsoid (first part) in `spec.json`.
+5. **Clip timing seen only as stills.** `sheet-own-clips.jpg`. `_eager_idle`,
+   `_tail_thump`, `_jaw_clack`.
+
+Known defect (not revisable per-character under F1-d): shared `point` and
+`indicate-region` push the arm through the jaw; `celebrate` /
+`react-positive` bring the hands beside the snout ends.
+
+Orchestrator's own look at `sheet-rest.jpg` and `sheet-sign.jpg`: from the
+side and three-quarter it reads clearly as a robot crocodile (long toothed
+snout, scutes, tail). From straight front the snout foreshortens into a
+toothy collar under the face — agree with item 2; that is the view the
+line-up uses most.

@@ -277,7 +277,7 @@ the mannequin's; the four own clips exist; nodes `jaw`, `tuft`, `eggshell_cap`,
 stage, `sign-hold` board and visor rectangles do not intersect and `thrust`
 passes the F2 check.
 
-- [ ] **F4: The crocodile** · **F5: The rabbit** (parallel, after F3)
+- [ ] **F4: The crocodile** · **F5: The rabbit** (parallel, after F3) — GLB halves done on Opus 5.5 (owner decision): crocodile `c11a9db`, rabbit `e80b53f`, both merged to `family`; orchestrator re-ran the stage suite with all four characters (182 passed, `tsc` exit 0); shared clips byte-identical to mannequin and chick in both tests. On-stage checks wait on F2. See `docs/completion/F4.md`, `F5.md`, `FABLE-REVISIT.md`.
 
 **Dependencies:** F3 · **Model:** Fable 5.2 each
 **Files:** as F3 under `assets/family/crocodile/` and `assets/family/rabbit/`,
