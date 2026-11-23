@@ -1,0 +1,476 @@
+// The inspector's pure part (docs/completion/inspector.md): everything the
+// panels show, computed from a list of record entries — the live record or a
+// loaded JSONL file alike. No DOM, no clock (time is passed in).
+//
+// Facts, learner state and the policy's explanation come from the engine's
+// own pure folds (deriveFacts, deriveState, policySignals, explain), so what
+// the inspector shows is what the engine reads, not a second opinion.
+import {
+  ENGINE_BUDGET,
+  ENGINE_TIMING,
+  LADDER_RUNGS,
+  type AssistanceState,
+  type EvidenceEntry,
+  type Facts,
+  type LadderRung,
+  type LearnerState,
+  type RunFacts,
+  type SupportEntry,
+  type Target,
+  type UptakeOutcome,
+} from "@hazbot/contracts";
+import { parseJsonl } from "../../evidence/export";
+import { deriveFacts } from "../../engine/facts/index";
+import { deriveState } from "../../engine/state/index";
+import { candidates, explain, firedFromRecord, policySignals, type PolicyExplanation, type PolicySignals } from "../../engine/policy/causal";
+import { inquiryOf } from "../../engine/state/pages";
+import type { LadderState } from "../../engine/ladder/index";
+
+// What the inspector reads from the live engine (engine/index.ts Engine,
+// structurally: only features/engine.ts imports that module).
+export interface InspectedEngine {
+  ladder(): LadderState;
+  status(): { readonly page: string | null; readonly active: boolean; readonly note: string; readonly openQuestion: string | null; readonly questionsAsked: number };
+  fired(): readonly string[];
+}
+
+// ---- One record entry as a timeline row -------------------------------------------
+
+export type RowActor = "student" | "hazbot" | "activity";
+
+// Actions the activity (our page) performs in its own name; every other
+// dispatched action is done on Hazbot's behalf. A `presenter` field, where an
+// action has one, decides instead.
+const ACTIVITY_ACTIONS = new Set(["setPrompt", "clearPrompt", "cover", "uncover", "hold"]);
+
+const actionActor = (action: unknown): RowActor => {
+  if (!action || typeof action !== "object") return "activity";
+  const a = action as { type?: unknown; presenter?: unknown };
+  if (a.presenter === "hazbot") return "hazbot";
+  if (a.presenter === "activity") return "activity";
+  return typeof a.type === "string" && ACTIVITY_ACTIONS.has(a.type) ? "activity" : "hazbot";
+};
+
+// Who the row is about. Students: their stream events, thinking-box saves and
+// answers. Hazbot: Hazbot-caused stream events (echoes), actions dispatched on
+// its behalf, and ladder rungs 1–5 (glance … focus: Hazbot acts). The
+// activity: everything else — the page's own card (rungs 0, 6, 7 and the
+// questions, plan amendment 46), prompts, holds, and the record's bookkeeping.
+export function actorOf(e: EvidenceEntry): RowActor {
+  switch (e.kind) {
+    case "student-event":
+      return e.actor;
+    case "thinking":
+      return "student";
+    case "elicitation":
+      return e.response === null ? "activity" : "student";
+    case "support":
+      return e.ladderRung >= 1 && e.ladderRung <= 5 ? "hazbot" : "activity";
+    case "action-dispatched":
+    case "action-expired":
+    case "action-rejected":
+      return actionActor(e.action);
+    default:
+      return "activity";
+  }
+}
+
+// The entry's `source` (script / rules / model), where it has one.
+export function sourceOf(e: EvidenceEntry): string | null {
+  switch (e.kind) {
+    case "action-dispatched":
+    case "action-expired":
+    case "action-rejected":
+    case "support":
+      return e.source;
+    default:
+      return null;
+  }
+}
+
+// The assistance stamp; for a question being asked, null (its stamp describes the answer).
+export function assistanceOf(e: EvidenceEntry): AssistanceState | null {
+  if (e.kind === "student-event" || e.kind === "thinking") return e.assistance;
+  if (e.kind === "elicitation") return e.response === null ? null : e.assistance;
+  return null;
+}
+
+// Colour plus a text label (never colour alone). Warm = more help given.
+export const ASSISTANCE_STYLE: { readonly [A in AssistanceState]: { readonly label: string; readonly colour: string } } = {
+  unaided: { label: "unaided", colour: "#d9e7d4" },
+  "unaided-after-support": { label: "unaided after support", colour: "#b9dcc7" },
+  "prompted-neutral": { label: "prompted (neutral)", colour: "#d6e2f3" },
+  cued: { label: "cued", colour: "#fbefc4" },
+  revealed: { label: "revealed", colour: "#f9dca8" },
+  "prompted-content": { label: "prompted (content)", colour: "#f6c9a4" },
+  told: { label: "told", colour: "#efb2a8" },
+};
+
+const clip = (s: string, n = 60): string => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+
+export function targetText(t: unknown): string {
+  if (!t || typeof t !== "object") return "";
+  const x = t as Target;
+  switch (x.kind) {
+    case "anchor":
+    case "surface":
+      return x.id;
+    case "region":
+      return `region ${x.region.name}${x.region.index !== undefined ? ` ${x.region.index}` : ""}`;
+    case "graph":
+      return `graph ${x.series} (${x.stretch})`;
+    default:
+      return "";
+  }
+}
+
+export function actionText(action: unknown): string {
+  if (!action || typeof action !== "object") return String(action);
+  const a = action as Record<string, unknown>;
+  const type = typeof a.type === "string" ? a.type : "?";
+  const bits: string[] = [];
+  if (a.target) bits.push(targetText(a.target));
+  if (typeof a.anchor === "string") bits.push(a.anchor);
+  if (a.region && typeof a.region === "object") bits.push(targetText({ kind: "region", region: a.region }));
+  if (typeof a.series === "string") bits.push(String(a.series));
+  if (typeof a.name === "string") bits.push(a.name);
+  if (typeof a.text === "string") bits.push(`"${clip(a.text, 50)}"`);
+  if (typeof a.until === "string") bits.push(`until ${a.until}`);
+  return [type, ...bits.filter((b) => b !== "")].join(" ");
+}
+
+const rungName = (r: number): string => LADDER_RUNGS[r]?.name ?? String(r);
+
+// What happened, in one line.
+export function summaryOf(e: EvidenceEntry): string {
+  switch (e.kind) {
+    case "session":
+      return `session ${e.sessionId.slice(0, 8)} (${e.persisted ? "kept in this browser" : "memory only"})`;
+    case "student-event":
+      return `${e.name}${e.causeSeq !== null ? ` (echo of #${e.causeSeq})` : ""}`;
+    case "action-dispatched":
+      return actionText(e.action);
+    case "action-rejected":
+      return `${actionText(e.action)} rejected: ${e.code}`;
+    case "action-expired":
+      return `${actionText(e.action)} expired (#${e.dispatchedSeq})`;
+    case "hold-released":
+      return `hold #${e.holdSeq} on ${e.anchor} released (${e.until})`;
+    case "hold-expired":
+      return `hold #${e.holdSeq} on ${e.anchor} expired`;
+    case "rung":
+      return `page ${e.enteredRung}`;
+    case "abandoned":
+      return `run started at #${e.startedSeq} cut short`;
+    case "thinking":
+      return `${e.box} v${e.version}${e.kept ? " kept" : ""}: "${clip(e.text, 50)}"`;
+    case "elicitation":
+      if (e.response === null) return `asked: "${clip(e.question, 50)}"`;
+      return `answered: ${e.response.choice ?? (e.response.text ? "free text" : "dismissed")}`;
+    case "support":
+      return `${e.intent} → ${e.target} @ rung ${e.ladderRung} ${rungName(e.ladderRung)}${e.words ? `: "${clip(e.words, 40)}"` : ""}`;
+    case "uptake":
+      return `${e.outcome} (support #${e.supportSeq})`;
+    case "intent-refused":
+      return `${e.intent} → ${e.target} refused: ${e.reason}`;
+  }
+}
+
+// "m:ss.s" since the first entry; negative never.
+export function elapsed(ms: number): string {
+  const t = Math.max(0, ms) / 1000;
+  const m = Math.floor(t / 60);
+  const s = t - m * 60;
+  return `${m}:${s.toFixed(1).padStart(4, "0")}`;
+}
+
+export interface RecordRow {
+  readonly seq: number;
+  readonly t: string;
+  readonly kind: EvidenceEntry["kind"];
+  readonly what: string;
+  readonly actor: RowActor;
+  readonly assistance: AssistanceState | null;
+  readonly source: string | null;
+}
+
+export function recordRow(e: EvidenceEntry, startAt: number): RecordRow {
+  return { seq: e.seq, t: elapsed(e.at - startAt), kind: e.kind, what: summaryOf(e), actor: actorOf(e), assistance: assistanceOf(e), source: sourceOf(e) };
+}
+
+// ---- Runs ------------------------------------------------------------------------------
+
+export interface RunRow {
+  readonly run: number;
+  readonly seqs: string;
+  readonly zones: readonly string[];
+  readonly sparks: string;
+  readonly wind: string;
+  readonly differBetweenZones: string;
+  readonly differFromPrevious: string;
+  readonly test: string;
+  readonly testKind: "fair" | "confounded" | "starting-state" | "other";
+  readonly burned: readonly string[];
+  readonly code: string;
+  readonly graphAfter: string;
+}
+
+const list = (xs: readonly string[] | null, none: string): string => (xs === null ? none : xs.length === 0 ? "nothing" : xs.join(", "));
+
+export function runRow(r: RunFacts): RunRow {
+  const ft = r.fairTest;
+  const confounded = ft.targetVaried === true && ft.alsoVaried.length > 0;
+  const testKind = ft.fair === true ? "fair" : confounded ? "confounded" : r.atStartingState === true ? "starting-state" : "other";
+  const test =
+    testKind === "fair"
+      ? `fair test of ${ft.target}`
+      : testKind === "confounded"
+        ? `confounded: ${ft.target} varied with ${ft.alsoVaried.join(", ")}`
+        : testKind === "starting-state"
+          ? "at the page's starting state (not a test)"
+          : ft.fair === null
+            ? `fairness undetermined${ft.undetermined ? ` (${ft.undetermined})` : ""}`
+            : ft.targetVaried === true
+              ? `not fair: ${ft.target} varied, but not one spark per zone`
+              : `not fair: ${ft.target ?? "the page's variable"} not varied`;
+  return {
+    run: r.run,
+    seqs: `#${r.startedSeq}–#${r.endedSeq}`,
+    zones: r.setup.zones.map((z) => `zone ${z.zoneIndex + 1}: ${[z.terrain, z.vegetation, z.drought].map((x) => x ?? "?").join(" · ")} (${z.code}, ${z.sparks} spark${z.sparks === 1 ? "" : "s"})`),
+    sparks: r.setup.oneSparkPerZone ? "one spark per zone" : `${r.setup.sparks.length} spark(s), not one per zone`,
+    wind: r.setup.wind.mph === null ? `wind ${r.setup.wind.speed} (model units)` : `wind ${r.setup.wind.mph} mph from ${r.setup.wind.direction}°`,
+    differBetweenZones: list(r.zonesDifferOn, ""),
+    differFromPrevious: r.differsFromPreviousOn === null ? "first run" : list(r.differsFromPreviousOn, ""),
+    test,
+    testKind,
+    burned: r.outcome.zones.map((z) => `zone ${z.zoneIndex + 1}: ${Math.round(z.burnedAcres).toLocaleString("en-US")} ac`),
+    code: `${r.level2.symbol}${r.level2.marker ? ` (letter ${r.level2.letter})` : ""}`,
+    graphAfter: r.graphAfter.seen ? `seen, first by ${r.graphAfter.firstBy} (#${r.graphAfter.firstSeq})` : "not seen",
+  };
+}
+
+// ---- Ladder episodes, from the record ---------------------------------------------------
+
+export interface RecordEpisode {
+  readonly intent: string;
+  readonly target: string;
+  readonly source: string;
+  readonly decisionKey: string | null;
+  readonly page: string | null;
+  readonly supportSeqs: readonly number[];
+  readonly rungs: readonly LadderRung[];
+  readonly startedAt: number;
+  // The last support's uptake; null while the episode is open.
+  readonly outcome: UptakeOutcome | null;
+  readonly endedAt: number | null;
+  // An engine hold-back: recorded, nothing shown, no episode on the ladder.
+  readonly holdBack: boolean;
+}
+
+// Groups `support` entries into episodes: supports of one intent, target,
+// source and decision key with rising ladder rungs, each climb following the
+// previous support's `uptake`. A `holdBack` support (the engine's, rung 0, no
+// uptake) is its own one-entry item.
+export function episodesFromRecord(entries: readonly EvidenceEntry[]): RecordEpisode[] {
+  type Mutable = { -readonly [K in keyof RecordEpisode]: RecordEpisode[K] } & { lastSupportUptake: UptakeOutcome | null };
+  const out: Mutable[] = [];
+  const bySupport = new Map<number, Mutable>();
+  let open: Mutable | null = null;
+  for (const e of entries) {
+    if (e.kind === "rung") open = null;
+    if (e.kind === "support") {
+      const s: SupportEntry = e;
+      if (s.intent === "holdBack") {
+        out.push({ intent: s.intent, target: s.target, source: s.source, decisionKey: s.decisionKey ?? null, page: s.rung, supportSeqs: [s.seq], rungs: [s.ladderRung], startedAt: s.at, outcome: null, endedAt: s.at, holdBack: true, lastSupportUptake: null });
+        continue;
+      }
+      const climb: boolean =
+        open !== null &&
+        open.lastSupportUptake !== null &&
+        open.lastSupportUptake !== "taken" &&
+        open.intent === s.intent &&
+        open.target === s.target &&
+        open.source === s.source &&
+        open.decisionKey === (s.decisionKey ?? null) &&
+        s.ladderRung > open.rungs.at(-1)!;
+      if (climb && open) {
+        open.supportSeqs = [...open.supportSeqs, s.seq];
+        open.rungs = [...open.rungs, s.ladderRung];
+        open.outcome = null;
+        open.endedAt = null;
+        open.lastSupportUptake = null;
+      } else {
+        open = { intent: s.intent, target: s.target, source: s.source, decisionKey: s.decisionKey ?? null, page: s.rung, supportSeqs: [s.seq], rungs: [s.ladderRung], startedAt: s.at, outcome: null, endedAt: null, holdBack: false, lastSupportUptake: null };
+        out.push(open);
+      }
+      bySupport.set(s.seq, open);
+    } else if (e.kind === "uptake") {
+      const ep = bySupport.get(e.supportSeq);
+      if (ep && ep.supportSeqs.at(-1) === e.supportSeq) {
+        ep.lastSupportUptake = e.outcome;
+        ep.outcome = e.outcome;
+        ep.endedAt = e.at;
+      }
+    }
+  }
+  return out.map(({ lastSupportUptake: _, ...rest }) => rest);
+}
+
+// ---- Policy evaluation points ------------------------------------------------------------
+
+// A moment the engine acted, and so a moment it evaluated: the entry it wrote
+// (the first support of an episode, a hold-back, a question asked, a refusal).
+// The evaluation is recomputed over the record BEFORE that entry, at its time.
+export interface EvaluationPoint {
+  readonly seq: number;
+  readonly at: number;
+  readonly label: string;
+}
+
+export function evaluationPoints(entries: readonly EvidenceEntry[]): EvaluationPoint[] {
+  const firstSupports = new Set(episodesFromRecord(entries).map((ep) => ep.supportSeqs[0]!));
+  const out: EvaluationPoint[] = [];
+  for (const e of entries) {
+    if (e.kind === "support" && e.source === "rules" && firstSupports.has(e.seq)) out.push({ seq: e.seq, at: e.at, label: `#${e.seq} ${e.intent} → ${e.target}${e.decisionKey ? ` [${e.decisionKey}]` : ""}` });
+    else if (e.kind === "elicitation" && e.response === null) out.push({ seq: e.seq, at: e.at, label: `#${e.seq} asked ${e.questionId}` });
+    else if (e.kind === "intent-refused") out.push({ seq: e.seq, at: e.at, label: `#${e.seq} refused ${e.intent} (${e.reason})` });
+  }
+  return out;
+}
+
+// The engine's own re-evaluation triggers (engine/index.ts RELEVANT_EVENTS and the subscribe switch).
+const RELEVANT_EVENTS = new Set(["SimulationStarted", "SimulationEnded", "SimulationRestarted", "SimulationReloaded", "SparkPlaced", "ChartTabShown"]);
+export function isTrigger(e: EvidenceEntry): boolean {
+  return (
+    e.kind === "rung" ||
+    e.kind === "thinking" ||
+    e.kind === "uptake" ||
+    (e.kind === "elicitation" && e.response !== null) ||
+    (e.kind === "student-event" && RELEVANT_EVENTS.has(e.name))
+  );
+}
+
+// The evaluation the Policy view opens on: the latest engine action if no
+// trigger has come after it (that action IS the latest evaluation's result),
+// else "now".
+export function defaultEvaluation(entries: readonly EvidenceEntry[]): number | "now" {
+  const points = evaluationPoints(entries);
+  const last = points.at(-1);
+  if (!last) return "now";
+  const triggerAfter = entries.some((e) => e.seq > last.seq && isTrigger(e));
+  return triggerAfter ? "now" : last.seq;
+}
+
+// ---- Everything derived, at once ---------------------------------------------------------
+
+export function pageOf(entries: readonly EvidenceEntry[]): string | null {
+  let page: string | null = null;
+  for (const e of entries) if (e.kind === "rung") page = e.enteredRung;
+  return page;
+}
+
+export interface Derived {
+  readonly page: string | null;
+  readonly causal: boolean;
+  readonly facts: Facts;
+  readonly state: LearnerState;
+  readonly signals: PolicySignals;
+}
+
+export function derive(entries: readonly EvidenceEntry[]): Derived {
+  const page = pageOf(entries);
+  const facts = deriveFacts(entries, page);
+  const state = deriveState(entries, facts, page);
+  return { page, causal: inquiryOf(page) === "causal", facts, state, signals: policySignals(entries, page) };
+}
+
+export interface Explained {
+  readonly explanation: PolicyExplanation;
+  readonly fired: readonly string[];
+  // "live": the engine's own fired set; "record": rebuilt from the record as after a reload.
+  readonly firedFrom: "live" | "record";
+  readonly at: number;
+}
+
+// The explanation at `now` over `entries`; `fired` the engine's live set when
+// known, else rebuilt from the record (firedFromRecord, as after a reload).
+export function explainAt(entries: readonly EvidenceEntry[], now: number, liveFired: readonly string[] | null): Explained {
+  const d = derive(entries);
+  const base = { now, signals: d.signals, elicitTimeoutMs: ENGINE_TIMING.elicitTimeoutMs };
+  const fired = liveFired ?? (d.causal ? firedFromRecord(entries, d.page, candidates(d.facts, d.state, base)) : []);
+  return { explanation: explain(d.facts, d.state, { ...base, fired: new Set(fired) }), fired: [...fired], firedFrom: liveFired ? "live" : "record", at: now };
+}
+
+// The evaluation the engine made just before it wrote entry `seq`.
+export function explainBefore(entries: readonly EvidenceEntry[], seq: number): Explained | null {
+  const i = entries.findIndex((e) => e.seq === seq);
+  if (i <= 0) return null;
+  return explainAt(entries.slice(0, i), entries[i]!.at, null);
+}
+
+// ---- The ladder, from the record (a loaded file has no live ladder) --------------------------
+
+export interface RecordBudget {
+  readonly page: string | null;
+  // Episodes on this page visit that showed something (reached rung 1 or above).
+  readonly episodesShown: number;
+  readonly questionsAsked: number;
+  readonly max: number;
+  readonly lastEndedAt: number | null;
+  readonly runInProgress: boolean;
+}
+
+export function budgetFromRecord(entries: readonly EvidenceEntry[], facts: Facts): RecordBudget {
+  let from = 0;
+  entries.forEach((e, i) => {
+    if (e.kind === "rung") from = i;
+  });
+  const visit = entries.slice(from);
+  const eps = episodesFromRecord(visit).filter((ep) => !ep.holdBack);
+  return {
+    page: pageOf(entries),
+    episodesShown: eps.filter((ep) => ep.rungs.some((r) => r >= 1)).length,
+    questionsAsked: visit.filter((e) => e.kind === "elicitation" && e.response === null).length,
+    max: ENGINE_BUDGET.maxInterventionsPerPageVisit,
+    lastEndedAt: eps.filter((ep) => ep.rungs.some((r) => r >= 1) && ep.endedAt !== null).reduce<number | null>((m, ep) => Math.max(m ?? 0, ep.endedAt!), null),
+    runInProgress: facts.inProgress !== null,
+  };
+}
+
+// When a question on this page last closed (answered, or lapsed unanswered): a
+// new exchange waits the quiet interval after it (engine/index.ts quietUntil).
+export function questionClosedAt(signals: PolicySignals, entries: readonly EvidenceEntry[], now: number): number | null {
+  let last: number | null = null;
+  for (const q of signals.questions) {
+    let closed: number | null = null;
+    if (q.answeredSeq !== null) closed = entries.find((e) => e.seq === q.answeredSeq)?.at ?? null;
+    else if (now - q.askedAt >= ENGINE_TIMING.elicitTimeoutMs) closed = q.askedAt + ENGINE_TIMING.elicitTimeoutMs;
+    if (closed !== null && (last === null || closed > last)) last = closed;
+  }
+  return last;
+}
+
+export function seconds(ms: number): string {
+  return `${Math.max(0, Math.ceil(ms / 1000))} s`;
+}
+
+// A JSONL file as record entries, or the first line that is not one.
+export function parseFile(text: string): { ok: true; entries: EvidenceEntry[] } | { ok: false; error: string } {
+  const lines = text.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]!;
+    if (line.trim() === "") continue;
+    let v: unknown;
+    try {
+      v = JSON.parse(line);
+    } catch {
+      return { ok: false, error: `line ${i + 1} is not JSON` };
+    }
+    const o = v as { seq?: unknown; kind?: unknown; at?: unknown };
+    if (!o || typeof o !== "object" || typeof o.seq !== "number" || typeof o.kind !== "string" || typeof o.at !== "number")
+      return { ok: false, error: `line ${i + 1} is not a record entry (needs seq, at and kind)` };
+  }
+  const entries = parseJsonl(text);
+  if (entries.length === 0) return { ok: false, error: "the file has no entries" };
+  return { ok: true, entries };
+}
