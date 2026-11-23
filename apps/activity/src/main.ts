@@ -69,7 +69,13 @@ debug.script = () => ({ name: script.name, running: script.run !== null, errors:
 // Unit E4: the thinking box, only when the URL carries engine=causal (plan KE1).
 // Unit E7: the pedagogical engine, under the same switch. Without it nothing
 // of the engine is created and the surface behaves exactly as at M1.
+let engine: ReturnType<typeof mountEngine> | null = null;
 if (isCausalEngine(window.location.search)) {
   mountThinking(ctx, actions.record);
-  mountEngine(ctx, actions);
+  engine = mountEngine(ctx, actions);
+}
+// The inspector (docs/completion/inspector.md), only when the URL carries
+// inspect=1; loaded on demand, so without the switch none of it exists.
+if (new URLSearchParams(window.location.search).get("inspect") === "1") {
+  void import("./features/inspector/mount").then((m) => m.mountInspector({ record: actions.record, engine, debug }));
 }

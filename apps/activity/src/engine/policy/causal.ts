@@ -424,17 +424,19 @@ export const ROWS: readonly PolicyRow[] = [
 export const pageHeld = (facts: Facts): boolean =>
   facts.supports.some((s) => s.intent === "holdBack" && s.target === "thinking-box");
 
+const viewOf = (facts: Facts, state: LearnerState, ctx: PolicyContext): View => ({
+  facts,
+  state,
+  signals: ctx.signals,
+  now: ctx.now,
+  timeoutMs: ctx.elicitTimeoutMs ?? ENGINE_TIMING.elicitTimeoutMs,
+  latest: facts.inProgress === null ? (facts.runs.at(-1) ?? null) : null,
+});
+
 // Every decision the rows produce now, in row order, whether or not acted on.
 export function candidates(facts: Facts, state: LearnerState, ctx: PolicyContext): Decision[] {
   if (state.inquiry !== "causal" || pageHeld(facts)) return [];
-  const v: View = {
-    facts,
-    state,
-    signals: ctx.signals,
-    now: ctx.now,
-    timeoutMs: ctx.elicitTimeoutMs ?? ENGINE_TIMING.elicitTimeoutMs,
-    latest: facts.inProgress === null ? (facts.runs.at(-1) ?? null) : null,
-  };
+  const v = viewOf(facts, state, ctx);
   return ROWS.flatMap((r) => r.when(v));
 }
 
@@ -475,5 +477,176 @@ export function nextLapseAt(signals: PolicySignals, now: number, timeoutMs: numb
   const times = signals.questions.filter((q) => q.answeredSeq === null && q.askedAt + timeoutMs > now).map((q) => q.askedAt + timeoutMs);
   return times.length === 0 ? null : Math.min(...times);
 }
+
+// ---- Explanation (the inspector, docs/completion/inspector.md) -------------------------
+//
+//   explain(facts, state, ctx) -> PolicyExplanation      pure; decide() is untouched
+//
+// For every row: `fired` when the row has a decision in decide()'s output now
+// (the engine acts on the first such decision of the whole table); `would-fire`
+// when the row's condition holds but its decision is held back (its key is in
+// ctx.fired, or the page is held by row 7); `not-applicable` otherwise, with
+// the first condition that fails. The status comes from the row's own `when`;
+// only the plain-English reason comes from WHY_NOT below, which mirrors each
+// `when` clause by clause (a test checks the two agree on every fixture).
+
+export type RowStatus = "fired" | "would-fire" | "not-applicable";
+
+export interface RowExplanation {
+  readonly row: RowNumber;
+  readonly name: string;
+  readonly status: RowStatus;
+  readonly reason: string;
+  // The row's decisions in decide()'s output (for `fired`), else empty.
+  readonly decisions: readonly Decision[];
+  // The row's decisions whose keys are already in ctx.fired.
+  readonly alreadyFired: readonly string[];
+}
+
+export interface PolicyExplanation {
+  // Why no row can act on this page at all; null when the table is read.
+  readonly gate: string | null;
+  readonly latestRun: number | null;
+  readonly runInProgress: boolean;
+  readonly rows: readonly RowExplanation[];
+}
+
+const acres = (n: number): string => Math.round(n).toLocaleString("en-US");
+const ago = (v: View, q: QuestionSignal): string => `${Math.round((v.now - q.askedAt) / 1000)} s`;
+
+// Why the row produces nothing now; null when it produces something.
+const LATEST = (v: View): string | null =>
+  v.latest ? null : v.facts.inProgress !== null ? "a run is in progress (rows 2–8 read only the latest completed run)" : "no run has completed on this page yet";
+const NOT_FAIR = (run: RunFacts): string | null =>
+  run.fairTest.fair === true ? null : `run ${run.run} is not a fair test${run.fairTest.undetermined ? ` (${run.fairTest.undetermined})` : ""}`;
+const questionWhy = (v: View, text: string, run: RunFacts): string | null => {
+  const q = questionAbout(v, text, run);
+  if (q === null) {
+    const before = v.signals.questions.find((x) => x.question === text);
+    if (before) return `its question was already asked on this page (seq ${before.askedSeq}); it is asked once per page`;
+    const since = v.signals.questions.find((x) => x.askedSeq > run.endedSeq);
+    if (since) return `a question was already asked since run ${run.run} ended (seq ${since.askedSeq}); one question per run`;
+    return null;
+  }
+  if (q.answeredSeq === null && !lapsed(v, q)) return `waiting for an answer to its question (asked seq ${q.askedSeq}, ${ago(v, q)} ago; lapses at ${Math.round(v.timeoutMs / 1000)} s)`;
+  return null;
+};
+
+const WHY_NOT: { readonly [R in RowNumber]: (v: View) => string | null } = {
+  1(v) {
+    if (v.signals.sparkPlacedSeq === null) return "no spark placed since the last run started, ended, restarted or reloaded";
+    if (v.facts.inProgress !== null) return "a run is in progress";
+    const think = v.facts.thinking.think;
+    if (think !== null) return `the think box already has version ${think.version} (seq ${think.seq})`;
+    if (v.facts.runs.length > 0) return `${v.facts.runs.length} run(s) already completed; row 1 is only before the first run (amendment 49)`;
+    const p = v.facts.supports.find((s) => s.intent === "predict");
+    if (p) return `already invited to predict on this page (support seq ${p.supportSeq}); never repeated`;
+    return null;
+  },
+  2(v) {
+    const run = v.latest;
+    if (!run) return LATEST(v);
+    if (run.atStartingState !== true) return run.atStartingState === null ? "the page has no starting state to compare with" : `run ${run.run} is not at the page's starting state`;
+    if (run.fairTest.fair !== false) return run.fairTest.fair === null ? `whether run ${run.run} is fair is undetermined` : `run ${run.run} is a fair test`;
+    return questionWhy(v, WORDS.row2.question.text, run);
+  },
+  3(v) {
+    const run = v.latest;
+    if (!run) return LATEST(v);
+    if (run.fairTest.targetVaried !== true) return `run ${run.run}'s zones do not differ on the page's variable (${run.fairTest.target ?? "none"})`;
+    if (run.fairTest.alsoVaried.length === 0) return `run ${run.run} varied the page's variable and nothing else`;
+    const compared = supportAfter(v.facts, "compare", "setup-button", run.endedSeq);
+    if (compared === null) {
+      const n = v.facts.supports.filter((s) => s.intent === "compare").length;
+      return n >= ROW_3_MAX_FIRINGS ? `already asked to compare ${n} times on this page (at most ${ROW_3_MAX_FIRINGS}, amendment 53)` : null;
+    }
+    if (compared.outcome !== "timed-out" || compared.uptakeSeq === null)
+      return `the compare question about run ${run.run} (support seq ${compared.supportSeq}) ${compared.outcome === null ? "is still open" : `ended ${compared.outcome}`}; the reason is told only after it times out`;
+    return null;
+  },
+  4(v) {
+    const run = v.latest;
+    if (!run) return LATEST(v);
+    const unfair = NOT_FAIR(run);
+    if (unfair) return unfair;
+    if (!bigEnough(run)) return `no zone burned ${acres(GRAPH_WORTH_SHOWING_ACRES)} acres in run ${run.run} (most: ${acres(Math.max(0, ...run.outcome.zones.map((z) => z.burnedAcres)))})`;
+    const by = v.facts.view.graph.firstByStudentSeq;
+    if (by !== null) return `the student opened the graph themselves (seq ${by})`;
+    return null;
+  },
+  5(v) {
+    const run = v.latest;
+    if (!run) return LATEST(v);
+    const unfair = NOT_FAIR(run);
+    if (unfair) return unfair;
+    const claim = v.state.claim;
+    if (claim === null) return "no claim yet (the think box has not been saved on this page)";
+    if (!claim.sinceCurrent.runsCompleted.includes(run.run)) return `the claim (version ${claim.current.version}, seq ${claim.current.seq}) was saved or kept after run ${run.run} ended`;
+    if (claim.current.frame !== null && claim.latestRelevantRun?.endedAfterSave !== true) return "no run since the claim was saved varied the claim's own variable";
+    return null;
+  },
+  6(v) {
+    const run = v.latest;
+    if (!run) return LATEST(v);
+    if (run.identicalInARow < 3) return `run ${run.run} is ${run.identicalInARow} in a row with the same setup (needs 3)`;
+    return questionWhy(v, WORDS.row6.question.text, run);
+  },
+  7(v) {
+    const run = v.latest;
+    if (!run) return LATEST(v);
+    const unfair = NOT_FAIR(run);
+    if (unfair) return unfair;
+    if (!run.graphAfter.seen) return `the graph was not in view after run ${run.run}`;
+    const claim = v.state.claim;
+    if (claim === null) return "no claim yet (the think box has not been saved on this page)";
+    if (claim.current.seq <= run.endedSeq) return `the claim was not written or kept after run ${run.run} ended`;
+    return null;
+  },
+  8(v) {
+    const run = v.latest;
+    if (!run) return LATEST(v);
+    const unfair = NOT_FAIR(run);
+    if (unfair) return unfair;
+    if (bigEnough(run)) return `a zone burned at least ${acres(GRAPH_WORTH_SHOWING_ACRES)} acres in run ${run.run} (the graph has something to show)`;
+    const s = v.facts.supports.find((x) => x.intent === "seekEvidence");
+    if (s) return `already asked for more evidence on this page (support seq ${s.supportSeq})`;
+    return null;
+  },
+};
+
+// What a decision is, in words.
+export function describeDecision(d: Decision): string {
+  const rung = d.startRung === null ? (d.intent === "elicit" ? "a question card" : "nothing shown (recorded)") : `from ladder rung ${d.startRung}${d.ceiling !== undefined ? ` up to ${d.ceiling}` : ""}`;
+  return `${d.intent} → ${d.target}, ${rung}; triggered by seq ${d.triggerSeq} (key ${d.key})${d.continues ? "; continues the open exchange" : ""}${d.followUp ? `; then: ${d.followUp}` : ""}`;
+}
+
+export function explain(facts: Facts, state: LearnerState, ctx: PolicyContext): PolicyExplanation {
+  const v = viewOf(facts, state, ctx);
+  const fired = ctx.fired ?? new Set<string>();
+  const causal = state.inquiry === "causal";
+  const held = causal ? facts.supports.find((s) => s.intent === "holdBack" && s.target === "thinking-box") : undefined;
+  const gate = !causal
+    ? `the page (${facts.rung ?? "none"}) is not a causal page; the policy reads only a2p3 and a2p5`
+    : held
+      ? `row 7 recorded a page-level hold-back (support seq ${held.supportSeq}); the policy is silent for the rest of the page`
+      : null;
+  const rows = ROWS.map((r): RowExplanation => {
+    const base = { row: r.row, name: r.name };
+    if (!causal) return { ...base, status: "not-applicable", reason: gate!, decisions: [], alreadyFired: [] };
+    const all = r.when(v);
+    const done = all.filter((d) => fired.has(d.key)).map((d) => d.key);
+    if (all.length === 0) return { ...base, status: "not-applicable", reason: WHY_NOT[r.row](v) ?? "its condition does not hold", decisions: [], alreadyFired: [] };
+    if (held) return { ...base, status: "would-fire", reason: `would decide ${all.map(describeDecision).join("; ")}, but ${gate}`, decisions: [], alreadyFired: done };
+    const fresh = all.filter((d) => !fired.has(d.key));
+    if (fresh.length === 0) return { ...base, status: "would-fire", reason: `its condition holds, but ${done.join(", ")} was already acted on for this evidence`, decisions: [], alreadyFired: done };
+    return { ...base, status: "fired", reason: fresh.map(describeDecision).join("; "), decisions: fresh, alreadyFired: done };
+  });
+  return { gate, latestRun: v.latest?.run ?? null, runInProgress: facts.inProgress !== null, rows };
+}
+
+// For tests: the reason text a row gives when it produces nothing (null when it produces something).
+export const whyNot = (row: RowNumber, facts: Facts, state: LearnerState, ctx: PolicyContext): string | null => WHY_NOT[row](viewOf(facts, state, ctx));
+export const rowProduces = (row: RowNumber, facts: Facts, state: LearnerState, ctx: PolicyContext): boolean =>
+  ROWS[row - 1]!.when(viewOf(facts, state, ctx)).length > 0;
 
 export { SOMETHING_ELSE };

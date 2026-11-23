@@ -22,7 +22,8 @@ export function createMemoryStore(initial: readonly EvidenceEntry[] = []): Evide
 
 // One localStorage key per entry (`<prefix><seq>`): an append writes one small
 // value and never rewrites earlier data. Load scans the prefix and sorts by seq.
-const PREFIX = "hazbot.evidence.v1.";
+export const EVIDENCE_STORAGE_PREFIX = "hazbot.evidence.v1.";
+const PREFIX = EVIDENCE_STORAGE_PREFIX;
 
 export function createBrowserStore(storage: Storage, prefix: string = PREFIX): EvidenceStore {
   let degraded = false;
