@@ -16,6 +16,7 @@
 // download (a blob: URL), load reads a local file.
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { exportJsonl } from "../../evidence/export";
+import { EVIDENCE_STORAGE_PREFIX } from "../../evidence/store";
 import { h } from "./dom";
 import { defaultEvaluation, derive, evaluationPoints, explainAt, explainBefore, parseFile, type Derived, type InspectedEngine, type RowActor } from "./model";
 import { INSPECTOR_CSS } from "./style";
@@ -91,6 +92,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
   const exportBtn = h("button", { type: "button", class: "hi-btn", "data-testid": "inspector-export" }, "Export JSONL");
   const loadBtn = h("button", { type: "button", class: "hi-btn", "data-testid": "inspector-load" }, "Load JSONL…");
   const fileInput = h("input", { type: "file", accept: ".jsonl,.ndjson,.txt,application/x-ndjson,application/json", hidden: true, "data-testid": "inspector-load-input", "aria-label": "Load a JSONL record file" });
+  const resetBtn = h("button", { type: "button", class: "hi-btn", "data-testid": "inspector-start-over", title: "Erase this browser's record and reload the page" }, "Start over");
   const collapseBtn = h("button", { type: "button", class: "hi-btn", "data-testid": "inspector-collapse", "aria-expanded": "true", "aria-controls": "hi-body", title: "Collapse the inspector" }, "Hide ›");
   const msg = h("p", { class: "hi-msg", role: "status", "aria-live": "polite", "data-testid": "inspector-msg" });
   const banner = h("div", { class: "hi-banner", role: "status", "data-testid": "inspector-loaded-banner", hidden: true });
@@ -99,7 +101,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
   const body = h(
     "div",
     { class: "hi-body", id: "hi-body" },
-    h("header", { class: "hi-head" }, title, src, h("div", { class: "hi-tools" }, exportBtn, loadBtn, collapseBtn), fileInput, msg),
+    h("header", { class: "hi-head" }, title, src, h("div", { class: "hi-tools" }, exportBtn, loadBtn, resetBtn, collapseBtn), fileInput, msg),
     banner,
     tablist,
     panel,
@@ -196,6 +198,28 @@ export function mountInspector(deps: InspectorDeps): Inspector {
     window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
     exported = es.length;
     say(`Exported the live record: ${es.length} entries, one per line.`);
+  });
+  // Start over: erases the record (every key under the evidence prefix) and
+  // reloads, so the engine starts with no memory. Two clicks, no browser dialog.
+  let resetArmed: number | null = null;
+  resetBtn.addEventListener("click", () => {
+    if (resetArmed === null) {
+      resetBtn.textContent = "Click again to erase";
+      say("Start over erases this browser's record and reloads. Click again within 4 s to confirm.");
+      resetArmed = window.setTimeout(() => {
+        resetArmed = null;
+        resetBtn.textContent = "Start over";
+      }, 4000);
+      return;
+    }
+    window.clearTimeout(resetArmed);
+    const keys: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k !== null && k.startsWith(EVIDENCE_STORAGE_PREFIX)) keys.push(k);
+    }
+    for (const k of keys) localStorage.removeItem(k);
+    location.reload();
   });
   loadBtn.addEventListener("click", () => fileInput.click());
   fileInput.addEventListener("change", async () => {

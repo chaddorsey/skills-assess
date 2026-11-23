@@ -203,3 +203,19 @@ test("screenshots of each view mid-session (INSPECTOR_SHOTS=1)", async ({ page }
   await page.waitForTimeout(800);
   await shot("11-collapsed");
 });
+
+test("Start over erases only the record's keys, after a second click, and reloads", async ({ page }) => {
+  await boot(page, "/?engine=causal&inspect=1");
+  await page.evaluate(() => {
+    localStorage.setItem("hazbot.evidence.v1.999999", "{}");
+    localStorage.setItem("not-ours.keep", "1");
+  });
+  const btn = page.getByTestId("inspector-start-over");
+  await btn.click();
+  await expect(btn).toHaveText("Click again to erase");
+  expect(await page.evaluate(() => localStorage.getItem("hazbot.evidence.v1.999999"))).toBe("{}");
+  await Promise.all([page.waitForEvent("framenavigated", { predicate: (f) => f === page.mainFrame() }), btn.click()]);
+  await page.waitForLoadState("domcontentloaded");
+  expect(await page.evaluate(() => localStorage.getItem("hazbot.evidence.v1.999999"))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem("not-ours.keep"))).toBe("1");
+});
