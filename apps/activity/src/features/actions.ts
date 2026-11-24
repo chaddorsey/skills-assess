@@ -152,6 +152,18 @@ export function mountActions(
     return null;
   };
 
+  // The top of the simulation's bottom bar: the highest bar control's top edge,
+  // or null when none is found. Hazbot's feet stay above it beside the graph,
+  // so Hazbot never stands over Restart or Start (owner report after M2).
+  const barTop = (): number | null => {
+    const bar = ["restart-button", "clear-all-button", "terrain-button", "spark-button", "start-button"] as const;
+    const tops = bar.flatMap((id) => {
+      const a = bridge.anchorRect(id);
+      return a.found && a.rect.height > 0 ? [a.rect.y] : [];
+    });
+    return tops.length > 0 ? Math.min(...tops) : null;
+  };
+
   // Unit E1: the graph panel and its tab, when a point falls on either: the
   // rectangle spanning both (the tab sticks out of the panel's left edge).
   //
@@ -194,9 +206,11 @@ export function mountActions(
     if (!inside(point, sim)) return point;
     const graphSide = graphSideAt(point);
     if (graphSide) {
+      const top = barTop();
+      const below = top === null ? window.innerHeight - 8 : top - 6;
       return {
         x: clamp(graphSide.x - STAND_OFF, 40, window.innerWidth - 40),
-        y: clamp(point.y + 60, 120, window.innerHeight - 8),
+        y: clamp(point.y + 60, 120, Math.max(120, below)),
       };
     }
     const control = controlAt(point);

@@ -174,6 +174,14 @@ test("the graph: Hazbot opens it (attributed), points at a line, and lights it i
   // A graph target does not exist while the panel is closed.
   expect((await h<any>(page, "resolveTarget", { kind: "graph", series: "zone1", stretch: "steepest" })).point).toBeNull();
 
+  // Hazbot's feet beside the closed graph tab stay above the simulation's bottom
+  // bar, so it never stands over Restart (owner report after M2).
+  const tabStand = (await h<any>(page, "resolveTarget", { kind: "anchor", id: "right-panel-tab" })).stand;
+  const restart = await h<any>(page, "bridge.anchorRect", "restart-button");
+  expect(tabStand, "a standing spot for the graph tab").not.toBeNull();
+  expect(restart.found).toBe(true);
+  expect(tabStand.y).toBeLessThan(restart.rect.y);
+
   // ---- openGraph: pressed once, the echo is Hazbot's ----
   const shownBefore = (await chartTabShown(page)).length;
   const opened = await dispatch(page, { type: "openGraph" });
