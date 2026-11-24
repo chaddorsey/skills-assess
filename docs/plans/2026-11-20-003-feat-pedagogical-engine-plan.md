@@ -382,7 +382,21 @@ run by the orchestrator: activity 801 passed, 1 skipped).**
     "press any simulation control except the graph tab" to "except the graph tab and
     the graph's Show All Data / Show Recent Data control". Follow-up unit E11 below.
 
-- [ ] **Unit E11: Show all the data** (follow-up to M2; evidence for the need in
+**Correction during E11 (2026-11-23), evidence in `docs/completion/E11.md`,
+"Attribution race".**
+
+59. **Echo expectations are registered before the press, not from `recorded(seq)`.**
+    This amends amendment 2. A fixed echo window (3 s, then 10 s) failed: under load,
+    18 probe presses saw dispatch-to-echo gaps up to 6,446 ms, with main-thread tasks up
+    to 20.9 s. That blocking, not an ordering race, is the cause. Graph realisers now call
+    `record.pendEcho(name, ttl)` before pressing and bind the ticket's `causeSeq` in
+    `recorded(seq)`. The record holds an early echo until the bind, so nothing is
+    rewritten. A same-window fence message (`echoFence`, `features/actions.ts`) posted
+    after the bind closes the expectation. `GRAPH_ECHO_TTL_MS` = 60 s is only a backstop.
+    Rejected: widening the window again, because no fixed window bounds a blocked
+    thread.
+
+- [x] **Unit E11: Show all the data** (follow-up to M2; evidence for the need in
   `docs/completion/M2.md`, "What the screenshots show"). A view-tier action
   `setGraphRange { range: "all" | "recent" }`, realised by pressing the simulation's
   own control, idempotent, with the simulation's `GraphDataRangeToggled` echo

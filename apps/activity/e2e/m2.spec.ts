@@ -13,7 +13,11 @@
 //     ladder on the graph tab — rungs 1, 2, 3 — then opens the graph itself;
 //     the simulation's ChartTabShown is recorded as Hazbot's, assistance
 //     "revealed".
-//  3. The zone's line is then lit inside the simulation's own graph.
+//  3. The zone's line is then lit inside the simulation's own graph. Unit E11
+//     (plan amendment 58): at that moment all the data is shown, the lit line
+//     rises at least 15 px from its first drawn point to its last, and Hazbot's
+//     on-screen box (measured from the stage's own pixels) intersects neither
+//     the graph's Show All Data control nor the plot area.
 // Pass B, a fresh session: the same fair test, but the student clicks the graph
 // tab after rung 2. Hazbot never opens it, and the student's ChartTabShown is
 // recorded as the student's, assistance "cued".
@@ -155,6 +159,35 @@ const shot = async (page: Page, name: string): Promise<{ png: PNG; scale: number
   const png = PNG.sync.read(await page.screenshot(OUT ? { path: `${OUT}/${name}.png` } : undefined));
   return { png, scale: png.width / page.viewportSize()!.width };
 };
+// Unit E11: Hazbot's on-screen box, from the stage's own pixels. The stage
+// canvas draws only Hazbot; hiding it and comparing two screenshots leaves
+// exactly what Hazbot covers. Null when nothing differs.
+const hazbotBox = async (page: Page): Promise<Rect | null> => {
+  const stage = page.locator('[data-testid="hazbot-stage"]');
+  const withHazbot = PNG.sync.read(await page.screenshot());
+  await stage.evaluate((el) => ((el as HTMLElement).style.visibility = "hidden"));
+  const without = PNG.sync.read(await page.screenshot());
+  await stage.evaluate((el) => ((el as HTMLElement).style.visibility = ""));
+  const scale = withHazbot.width / page.viewportSize()!.width;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let y = 0; y < withHazbot.height; y++) {
+    for (let x = 0; x < withHazbot.width; x++) {
+      const i = (y * withHazbot.width + x) * 4;
+      const d = Math.max(
+        Math.abs(withHazbot.data[i]! - without.data[i]!),
+        Math.abs(withHazbot.data[i + 1]! - without.data[i + 1]!),
+        Math.abs(withHazbot.data[i + 2]! - without.data[i + 2]!),
+      );
+      if (d < 40) continue;
+      x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+    }
+  }
+  if (x0 === Infinity) return null;
+  return { x: x0 / scale, y: y0 / scale, width: (x1 + 1 - x0) / scale, height: (y1 + 1 - y0) / scale };
+};
+const intersects = (a: Rect, b: Rect): boolean =>
+  a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+
 const hazbotNeverSpoke = async (page: Page): Promise<void> => {
   const said = (await ofKind(page, "action-dispatched")).filter((e) => e.action.type === "say" || e.action.type === "setPrompt");
   expect(said, "the page asks; Hazbot and the prompt area say nothing").toEqual([]);
@@ -249,6 +282,34 @@ test("M2 pass A: asked before told; led up the ladder to the graph; Hazbot opens
   expect(graph.open).toBe(true);
   const plot: Rect = graph.plot; // page pixels, as e2e/graph.spec.ts uses it
   notes["A.plot"] = plot;
+  // Unit E11: all the data is shown, so the lit line shows the whole run.
+  expect(graph.allData, "all the data is shown when the line is lit").toBe(true);
+  const litAction = (await ofKind(page, "action-dispatched")).find((e) => e.action.type === "highlightGraph" && e.seq > shown.seq).action;
+  const litLine = graph.series.find((x: any) => x.zone === Number(String(litAction.series).replace("zone", "")));
+  const rise = litLine.points[0].y - litLine.points.at(-1).y;
+  notes["A.litLine"] = {
+    series: litAction.series,
+    points: litLine.points.length,
+    first: litLine.points[0],
+    last: litLine.points.at(-1),
+    risePx: rise,
+    hours: graph.hours,
+    acres: graph.acres,
+  };
+  expect(rise, "the lit line rises at least 15 px from its first drawn point to its last").toBeGreaterThanOrEqual(15);
+  const rangeSet = (await record(page)).filter((e) => e.kind === "student-event" && e.name === "GraphDataRangeToggled" && e.seq > opened.seq);
+  notes["A.rangeToggled"] = rangeSet.map((e) => ({ actor: e.actor, causeSeq: e.causeSeq, assistance: e.assistance, data: e.data }));
+  // Hazbot stands clear of the graph's Show All Data control and of the plot.
+  const control = await h<any>(page, "bridge.graph.range");
+  expect(control, "the range control is on the page").not.toBeNull();
+  const box = await hazbotBox(page);
+  notes["A.hazbotBox"] = box;
+  notes["A.rangeControl"] = control;
+  notes["A.hazbotFoot"] = (await h<any>(page, "hazbot")).foot;
+  expect(box, "Hazbot is drawn").not.toBeNull();
+  expect(box!.height, "the measured box is Hazbot-sized").toBeGreaterThanOrEqual(100);
+  expect(intersects(box!, control.rect), "Hazbot's box does not intersect the Show All Data control").toBe(false);
+  expect(intersects(box!, plot), "Hazbot's box does not intersect the plot area").toBe(false);
   const litHalo = haloPixels(lit.png, lit.scale, plot);
   // The ladder clears the highlight when the episode ends (amendment 31).
   await expect

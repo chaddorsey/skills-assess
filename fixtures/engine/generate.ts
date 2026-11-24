@@ -123,7 +123,8 @@ export class Session {
   // the record's hook will give it.
   ev(name: string, data?: unknown, stamp?: AssistanceStamp): EvidenceEntry {
     this.stamp = stamp ?? null;
-    const e = this.record.appendStreamEvent({ name, data, at: 0 });
+    // Never held: nothing here registers an echo before its cause (pendEcho).
+    const e = this.record.appendStreamEvent({ name, data, at: 0 })!;
     this.stamp = null;
     return e;
   }

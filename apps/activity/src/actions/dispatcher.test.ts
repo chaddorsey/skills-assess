@@ -435,7 +435,8 @@ describe("the queue", () => {
   it("knows which actions animate the character", () => {
     const character = ACTION_TYPES.filter((type) =>
       isCharacterAction({ type, presenter: "hazbot" } as never));
-    expect(character).toEqual(["moveTo", "stepTo", "lookAt", "pointAt", "emote", "goHome", "say", "setPrompt"]);
+    // Unit E11 added setGraphRange (queued so what follows sees the redrawn graph).
+    expect(character).toEqual(["moveTo", "stepTo", "lookAt", "pointAt", "emote", "goHome", "say", "setGraphRange", "setPrompt"]);
     expect(isCharacterAction({ type: "say", presenter: "activity", text: "x" })).toBe(false);
     expect(isCharacterAction({ type: "setPrompt", presenter: "activity", text: "x" })).toBe(false);
   });
@@ -718,7 +719,7 @@ describe("the default realisers, through the gate", () => {
     const w = world({
       context: {
         simGraph,
-        expectEcho: (name: string, causeSeq: number, ttlMs: number) => record.current!.expectEcho(name, causeSeq, ttlMs),
+        pendEcho: (name: string, ttlMs: number) => record.current!.pendEcho(name, ttlMs),
       },
     });
     record.current = w.record;
@@ -747,10 +748,106 @@ describe("the default realisers, through the gate", () => {
     expect(presses).toEqual(["open", "close"]);
   });
 
+  // Unit E11 (plan amendment 58): the range control, through the gate.
+  it("setGraphRange presses the range control once; its echo is Hazbot's, a student's own press is the student's", () => {
+    const presses: string[] = [];
+    let range: "all" | "recent" = "recent";
+    const record: { current: ReturnType<typeof world>["record"] | null } = { current: null };
+    const simGraph = {
+      open: () => "already" as const,
+      close: () => "already" as const,
+      spec: () => null,
+      highlight: () => true,
+      setRange: (want: "all" | "recent") => (range === want ? "already" as const : (presses.push(want), (range = want), "pressed" as const)),
+    };
+    const w = world({
+      context: {
+        simGraph,
+        pendEcho: (name: string, ttlMs: number) => record.current!.pendEcho(name, ttlMs),
+      },
+    });
+    record.current = w.record;
+    expect(w.dispatcher.dispatch({ source: "rules", action: { type: "setGraphRange", range: "all" } }).outcome()).toMatchObject({ ok: true });
+    const dispatched = w.ofKind("action-dispatched").at(-1)!;
+    w.emit("GraphDataRangeToggled", { showAll: true });
+    expect(w.ofKind("student-event").at(-1)).toMatchObject({ name: "GraphDataRangeToggled", actor: "hazbot", causeSeq: dispatched.seq });
+    // Already all: accepted, nothing pressed; the student's own press is theirs.
+    expect(w.dispatcher.dispatch({ source: "rules", action: { type: "setGraphRange", range: "all" } }).outcome()).toMatchObject({ ok: true });
+    expect(presses).toEqual(["all"]);
+    w.emit("GraphDataRangeToggled", { showAll: false });
+    expect(w.ofKind("student-event").at(-1)).toMatchObject({ name: "GraphDataRangeToggled", actor: "student", causeSeq: null });
+  });
+
+  // The attribution-race fix (docs/completion/E11.md, "Attribution race"). In
+  // the browser the echo cannot arrive inside the press (it comes by
+  // postMessage), but attribution must not depend on that: here the
+  // simulation's event is delivered synchronously INSIDE the press, before
+  // the dispatcher has written action-dispatched or called recorded(seq).
+  it("an echo delivered inside the press, before recorded(seq), is still Hazbot's with the dispatch's seq", () => {
+    let open = false;
+    let range: "all" | "recent" = "recent";
+    const ref: { w: ReturnType<typeof world> | null } = { w: null };
+    const simGraph = {
+      open: () => (open ? "already" as const : ((open = true), ref.w!.emit("ChartTabShown"), "pressed" as const)),
+      close: () => (!open ? "already" as const : ((open = false), ref.w!.emit("ChartTabHidden"), "pressed" as const)),
+      spec: () => null,
+      highlight: () => true,
+      setRange: (want: "all" | "recent") =>
+        range === want ? "already" as const : ((range = want), ref.w!.emit("GraphDataRangeToggled", { showAll: want === "all" }), "pressed" as const),
+    };
+    const w = world({ context: { simGraph, pendEcho: (name: string, ttlMs: number) => ref.w!.record.pendEcho(name, ttlMs) } });
+    ref.w = w;
+    expect(w.dispatcher.dispatch({ source: "rules", action: { type: "openGraph" } }).outcome()).toMatchObject({ ok: true });
+    expect(w.dispatcher.dispatch({ source: "rules", action: { type: "setGraphRange", range: "all" } }).outcome()).toMatchObject({ ok: true });
+    const kinds = w.entries().filter((e) => e.kind === "action-dispatched" || e.kind === "student-event");
+    expect(kinds.map((e) => (e.kind === "student-event" ? [e.seq, e.name, e.actor, e.causeSeq] : [e.seq, e.kind]))).toEqual([
+      [kinds[0]!.seq, "action-dispatched"],
+      [kinds[0]!.seq + 1, "ChartTabShown", "hazbot", kinds[0]!.seq],
+      [kinds[2]!.seq, "action-dispatched"],
+      [kinds[2]!.seq + 1, "GraphDataRangeToggled", "hazbot", kinds[2]!.seq],
+    ]);
+    // Nothing is left pending: the student's own presses are the student's.
+    w.emit("GraphDataRangeToggled", { showAll: false });
+    w.emit("ChartTabHidden");
+    expect(w.ofKind("student-event").slice(-2).map((e) => [e.name, e.actor, e.causeSeq])).toEqual([
+      ["GraphDataRangeToggled", "student", null],
+      ["ChartTabHidden", "student", null],
+    ]);
+  });
+
+  it("a pointAt dispatched after setGraphRange waits for the graph to redraw (setGraphRange is queued)", async () => {
+    let redrawn!: () => void;
+    const pointed: string[] = [];
+    let drawnTo = "recent";
+    const simGraph = {
+      open: () => "already" as const,
+      close: () => "already" as const,
+      spec: () => null,
+      highlight: () => true,
+      setRange: () => "pressed" as const,
+      rangeSettled: () => new Promise<void>((resolve) => (redrawn = () => ((drawnTo = "all"), resolve()))),
+    };
+    const character = {
+      moveTo: async () => {}, stepTo: async () => {}, lookAt: async () => {}, play: async () => {}, goHome: async () => {}, say: async () => {},
+      pointAt: async () => void pointed.push(drawnTo),
+    };
+    const w = world({ context: { simGraph, character, resolveTarget: () => ({ x: 1, y: 2 }) } });
+    const ranged = w.dispatcher.dispatch({ source: "rules", action: { type: "setGraphRange", range: "all" } });
+    const point = w.dispatcher.dispatch({ source: "rules", action: { type: "pointAt", target: { kind: "graph", series: "zone1", stretch: "steepest" } } });
+    expect(await ranged.accepted).toMatchObject({ ok: true });
+    await flush();
+    expect(pointed, "nothing points before the redraw has settled").toEqual([]);
+    expect(w.dispatcher.queued()).toBe(1);
+    redrawn();
+    await point.completed;
+    expect(pointed, "the point is resolved on the redrawn graph").toEqual(["all"]);
+  });
+
   it("the new actions go through permission: each is denied when its tier is off, and only then", () => {
-    const tiers = { openGraph: "view", closeGraph: "view", highlightGraph: "annotate", clearGraphHighlight: "annotate", stepTo: "indicate" } as const;
+    const tiers = { openGraph: "view", closeGraph: "view", setGraphRange: "view", highlightGraph: "annotate", clearGraphHighlight: "annotate", stepTo: "indicate" } as const;
     const actions = {
       openGraph: { type: "openGraph" },
+      setGraphRange: { type: "setGraphRange", range: "all" },
       closeGraph: { type: "closeGraph" },
       highlightGraph: { type: "highlightGraph", series: "zone2", stretch: "steepest" },
       clearGraphHighlight: { type: "clearGraphHighlight" },

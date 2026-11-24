@@ -89,6 +89,18 @@ describe("parseScript: the notation", () => {
     expect(formatAction({ type: "openGraph" })).toBe("openGraph");
   });
 
+  // Unit E11 (plan amendment 58).
+  it("parses and formats setGraphRange, and refuses a range not in the list", () => {
+    expect(actionsOf("setGraphRange all\nsetGraphRange recent\n")).toEqual([
+      { type: "setGraphRange", range: "all" },
+      { type: "setGraphRange", range: "recent" },
+    ]);
+    expect(formatAction({ type: "setGraphRange", range: "all" })).toBe("setGraphRange all");
+    const bad = parseScript("setGraphRange everything\n");
+    expect(bad.ok).toBe(false);
+    expect(parseScript("setGraphRange\n").ok).toBe(false);
+  });
+
   it("parses wait for, wait and on blocks", () => {
     const r = parseScript("wait for sim.runEnded\nwait 2s\non sim.runStarted\n  pulse start-button\n  wait 500ms\ngoHome\n");
     expect(r).toEqual({
@@ -289,6 +301,7 @@ describe("schema.json", () => {
       expect(paramsOf(type).anchor, type).toEqual({ $ref: "#/$defs/anchorId" });
     }
     expect(paramsOf("highlightGraph").series).toEqual({ enum: ["zone1", "zone2", "zone3"] });
+    expect(paramsOf("setGraphRange").range).toEqual({ enum: ["all", "recent"] });
   });
 
   it("is exactly what the contracts generate (so it cannot drift)", () => {

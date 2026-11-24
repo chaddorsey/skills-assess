@@ -19,6 +19,7 @@ import type {
   CellBounds,
   Emote,
   GraphHighlightSpec,
+  GraphRange,
   GraphSeries,
   GraphStretch,
   HighlightRequest,
@@ -173,7 +174,18 @@ export interface SimGraphPort {
   // Marks the spec in the chart's own drawing; null clears. False when the
   // graph's hook is not there.
   highlight(spec: GraphHighlightSpec | null): boolean;
+  // Unit E11 (plan amendment 58): presses the graph's own "Show All Data" /
+  // "Show Recent Data" control, only when the panel is open and not already
+  // showing that range. Absent: the realiser refuses, naming the port.
+  setRange?(range: GraphRange): GraphRangeOutcome;
+  // Settles once the graph shows `range` and has redrawn, or after a bound.
+  // Absent: done at once.
+  rangeSettled?(range: GraphRange): Promise<void>;
 }
+
+// What asking for a range did: "pressed"; "already" (nothing pressed);
+// "closed" (the panel is closed, nothing pressed); null (no control).
+export type GraphRangeOutcome = "pressed" | "already" | "closed" | null;
 
 // What the orchestrator wires. Every port is optional: a realiser whose port
 // is absent refuses with a reason naming it, so a partly-wired surface still
@@ -205,13 +217,28 @@ export interface RealiserPorts {
 
   // Unit E1.
   readonly simGraph?: SimGraphPort;
-  // The record's `expectEcho` (plan KE4, amendment 2): a realiser that makes
-  // the simulation log something as if the student did it calls this from its
-  // `recorded(seq)` callback, so the echo is stamped `actor: "hazbot"`,
-  // `causeSeq: seq`. Safe there because the simulation's log reaches the host
-  // by postMessage, i.e. after the synchronous `recorded` call.
-  readonly expectEcho?: (name: string, causeSeq: number, ttlMs: number) => void;
+  // The record's `pendEcho` (plan KE4, amendment 2): a realiser that makes the
+  // simulation log something as if the student did it calls this BEFORE it
+  // presses, binds the ticket to the dispatch from its `recorded(seq)`
+  // callback, and cancels it if nothing was pressed. The echo is then stamped
+  // `actor: "hazbot"`, `causeSeq: seq` whichever of the two — the echo or the
+  // bind — reaches the record first (record.ts, pendEcho).
+  //
+  // Before the E11 fix this was `expectEcho(name, seq, ttl)`, called only from
+  // `recorded`; that relied on the echo arriving after the synchronous
+  // `recorded` call (it does: the simulation's log comes by postMessage), and
+  // is kept on the record for causes already written.
+  readonly pendEcho?: (name: string, ttlMs: number) => EchoTicketPort;
 }
+
+// What `pendEcho` returns (record.ts EchoTicket). Both calls are idempotent;
+// the first wins.
+export interface EchoTicketPort {
+  bind(causeSeq: number): void;
+  cancel(): void;
+}
+// (The record's ticket also has `close()`; the wiring in features/actions.ts
+// calls it when its fence arrives after the bind. Realisers never close.)
 
 export interface RealiserContext extends RealiserPorts {
   readonly gate?: GatePort;

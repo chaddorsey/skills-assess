@@ -35,6 +35,7 @@
         "restoreView",
         "openGraph",
         "closeGraph",
+        "setGraphRange",
         "highlight",
         "clearHighlight",
         "highlightGraph",
@@ -386,6 +387,25 @@
           "properties": {
             "type": {
               "const": "closeGraph"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "range"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setGraphRange"
+            },
+            "range": {
+              "enum": [
+                "all",
+                "recent"
+              ]
             }
           }
         },

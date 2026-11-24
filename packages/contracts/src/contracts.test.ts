@@ -10,6 +10,7 @@ import {
   ANY_ANCHOR_IDS,
   DEFAULT_PERMISSIONS,
   EXTRA_ANCHOR_IDS,
+  GRAPH_RANGES,
   TARGET_KINDS,
   SOURCES,
   TIERS,
@@ -52,7 +53,26 @@ describe("vocabulary", () => {
     });
     expect(ACTION_SPECS.clearGraphHighlight).toEqual({ tier: "annotate", words: false, params: {} });
     expect(ACTION_SPECS.stepTo).toEqual({ tier: "indicate", words: false, params: { target: { kind: "target" } } });
-    expect(ACTION_TYPES).toHaveLength(22);
+    // Unit E11 added setGraphRange: was 22.
+    expect(ACTION_TYPES).toHaveLength(23);
+  });
+
+  // Unit E11 (plan amendment 58): showing all the data is a view action, like
+  // opening the graph; it takes one of two ranges and no other parameter.
+  it("puts setGraphRange in the view tier, with a range of all or recent", () => {
+    expect(ACTION_SPECS.setGraphRange).toEqual({
+      tier: "view",
+      words: false,
+      params: { range: { kind: "enum", values: ["all", "recent"] } },
+    });
+    expect(GRAPH_RANGES).toEqual(["all", "recent"]);
+    expect(ACTION_TYPES).toContain("setGraphRange");
+    // The view tier is permitted to every source, operate to none (D7): the
+    // range control is reachable without enabling operate.
+    for (const source of SOURCES) {
+      expect(DEFAULT_PERMISSIONS[source].view, source).toBe(true);
+      expect(DEFAULT_PERMISSIONS[source].operate, source).toBe(false);
+    }
   });
 
   it("has a fourth target kind, graph", () => {
@@ -100,7 +120,13 @@ const _operateExtra: Action = { type: "operate", anchor: "right-panel-tab" };
 // @ts-expect-error openGraph has no parameters
 const _openGraphParam: Action = { type: "openGraph", series: "zone1" };
 void [_say, _prompt, _hold, _holdActivityOnly, _wordless, _noPresenter, _hazbotHold];
+// @ts-expect-error setGraphRange takes "all" or "recent" only
+const _rangeBad: Action = { type: "setGraphRange", range: "some" };
+// @ts-expect-error setGraphRange needs its range
+const _rangeMissing: Action = { type: "setGraphRange" };
+const _rangeAll: Action = { type: "setGraphRange", range: "all" };
 void [_pulseExtra, _targetExtra, _graphTarget, _coverExtra, _operateExtra, _openGraphParam];
+void [_rangeBad, _rangeMissing, _rangeAll];
 
 describe("default permissions", () => {
   it("deny operate for script, rules and model", () => {

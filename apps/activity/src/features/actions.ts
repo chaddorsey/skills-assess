@@ -3,7 +3,7 @@
 // character on the stage, the prompt area, and where a target is on screen
 // right now (through the bridge). Nothing here realises an action itself.
 import { drawnSeries, pointOnGraph, steepestStretch, type Bridge } from "@hazbot/sim-host";
-import { ANCHOR_IDS, GRAPH_SERIES, type AnyAnchorId, type GraphSeries, type EvidenceEntry, type Point, type Rect, type Target } from "@hazbot/contracts";
+import { ANCHOR_IDS, GRAPH_SERIES, type AnyAnchorId, type GraphRange, type GraphSeries, type EvidenceEntry, type Point, type Rect, type Target } from "@hazbot/contracts";
 import {
   createDispatcher,
   type CharacterPort,
@@ -51,6 +51,35 @@ const centre = (r: Rect): Point => ({ x: r.x + r.width / 2, y: r.y + r.height / 
 const inside = (p: Point, r: Rect): boolean =>
   p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height;
 const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
+
+// The echo fence (docs/completion/E11.md, "Attribution race"). The simulation
+// logs a press by posting a message to this window DURING the press. A message
+// this window posts to itself afterwards joins the same posted-message queue
+// of the same event loop (the simulation frame is same-origin, so in-process)
+// behind it, and is delivered after it — however long the main thread is
+// blocked in between. When the fence arrives, the press's echo has either
+// been delivered already or will never come, so the expectation can end
+// there instead of at a wall-clock limit (measured: delivery 6.4 s after the
+// press, main-thread tasks up to 20.9 s long; no fixed window is safe).
+let fenceId = 0;
+const fenceWaiters = new Map<number, () => void>();
+const FENCE = "hazbotEchoFence";
+function echoFence(then: () => void): void {
+  if (typeof window === "undefined" || typeof window.postMessage !== "function") return;
+  if (fenceWaiters.size === 0) window.addEventListener("message", onFence);
+  const id = ++fenceId;
+  fenceWaiters.set(id, then);
+  window.postMessage({ [FENCE]: id }, window.location.origin);
+}
+function onFence(event: MessageEvent): void {
+  if (event.source !== window) return;
+  const id = (event.data as Record<string, unknown> | null)?.[FENCE];
+  if (typeof id !== "number") return;
+  const then = fenceWaiters.get(id);
+  fenceWaiters.delete(id);
+  if (fenceWaiters.size === 0) window.removeEventListener("message", onFence);
+  then?.();
+}
 
 export function mountActions(
   ctx: FeatureContext,
@@ -125,21 +154,31 @@ export function mountActions(
 
   // Unit E1: the graph panel and its tab, when a point falls on either: the
   // rectangle spanning both (the tab sticks out of the panel's left edge).
+  //
+  // Unit E11: that rectangle as it WILL be once the panel is fully open. The
+  // panel slides in by its own width until its right edge meets the frame's
+  // (upstream right-panel.scss: `right: -width` closed, `right: 0` open), and
+  // the tab moves with it. So a Hazbot sent to the CLOSED tab stands where
+  // the panel, opening later in the same episode, will not cover it — and so
+  // never stands over the plot or the Show All Data control (docs/completion/
+  // M2.md, "What the screenshots show": it stood over that control).
   const graphSideAt = (point: Point): Rect | null => {
-    const rects = (["right-panel", "right-panel-tab"] as const)
-      .map((id) => bridge.anchorRect(id))
-      .flatMap((a) => (a.found ? [a.rect] : []));
+    const panel = bridge.anchorRect("right-panel");
+    const rects = [panel, bridge.anchorRect("right-panel-tab")].flatMap((a) => (a.found ? [a.rect] : []));
     if (!rects.some((r) => inside(point, r))) return null;
-    const x = Math.min(...rects.map((r) => r.x));
+    const frame = frameBox();
+    const slide = panel.found ? Math.max(0, panel.rect.x + panel.rect.width - (frame.x + frame.width)) : 0;
+    const x = Math.min(...rects.map((r) => r.x)) - slide;
     const y = Math.min(...rects.map((r) => r.y));
-    return { x, y, width: Math.max(...rects.map((r) => r.x + r.width)) - x, height: Math.max(...rects.map((r) => r.y + r.height)) - y };
+    return { x, y, width: Math.max(...rects.map((r) => r.x + r.width)) - slide - x, height: Math.max(...rects.map((r) => r.y + r.height)) - y };
   };
 
   // Where Hazbot's feet go to attend to `point`: beside it, never on it. For a
   // control, just above the simulation's bar and to the control's left, so no
   // control is covered; for a point on the graph panel or its tab (Unit E1),
   // left of the panel, feet a little below the point so Hazbot faces it and
-  // nothing of Hazbot is over the graph; for a point inside a burn, beside the
+  // nothing of Hazbot is over the graph — the panel as it is when open (Unit
+  // E11), so not over its plot or its Show All Data control either; for a point inside a burn, beside the
   // whole burn.
   const standingSpot = (point: Point): Point => {
     const sim = surface.rectOf("sim");
@@ -337,6 +376,19 @@ export function mountActions(
       await new Promise((resolve) => window.setTimeout(resolve, GRAPH_SETTLE_POLL_MS));
     }
   };
+  // Unit E11: after the range control is pressed, the chart redraws with
+  // more (or fewer) hours. Settled when the control says `range` and the drawn
+  // lines have not moved since the last look.
+  const graphRangeSettled = async (range: GraphRange): Promise<void> => {
+    let last = "";
+    for (let waited = 0; waited < GRAPH_SETTLE_MAX_MS; waited += GRAPH_SETTLE_POLL_MS) {
+      const g = bridge.graph.read();
+      const key = g ? JSON.stringify([g.hours, g.series.map((x) => [x.points.length, x.points[0], x.points.at(-1)])]) : "";
+      if (bridge.graph.range()?.range === range && key !== "" && key === last) return;
+      last = key;
+      await new Promise((resolve) => window.setTimeout(resolve, GRAPH_SETTLE_POLL_MS));
+    }
+  };
   const unitE1: RealiserPorts = {
     simGraph: {
       open: () => bridge.graph.open(),
@@ -353,8 +405,22 @@ export function mountActions(
         return s ? { zone, fromHour: s.fromHour, toHour: s.toHour } : null;
       },
       highlight: (spec) => bridge.graph.highlight(spec),
+      // Unit E11 (plan amendment 58): the graph's own range control.
+      setRange: (range) => bridge.graph.setRange(range),
+      rangeSettled: graphRangeSettled,
     },
-    expectEcho: (name, causeSeq, ttlMs) => record.expectEcho(name, causeSeq, ttlMs),
+    pendEcho: (name, ttlMs) => {
+      const ticket = record.pendEcho(name, ttlMs);
+      return {
+        bind(seq) {
+          ticket.bind(seq);
+          // Posted AFTER the press, so it is delivered after every message the
+          // press made the simulation post (see echoFence).
+          echoFence(() => ticket.close());
+        },
+        cancel: () => ticket.cancel(),
+      };
+    },
   };
 
   const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1 };

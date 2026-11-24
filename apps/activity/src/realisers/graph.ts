@@ -9,19 +9,50 @@
 // registers the echo from `recorded(seq)` (amendment 2 of the plan) so the
 // record stamps that event `actor: "hazbot"`, `causeSeq: seq`.
 //
+// Unit E11 (plan amendment 58): setGraphRange presses the graph's own "Show
+// All Data" / "Show Recent Data" control, the one other simulation control
+// Hazbot may press, by the same rules: refused while the panel is closed,
+// idempotent, and the simulation's GraphDataRangeToggled echo attributed to
+// Hazbot from `recorded(seq)`.
+//
 // The highlight is drawn by the chart itself (a halo under the line), never by
 // anything of ours over the graph.
 
 import type { ActionOf } from "@hazbot/contracts";
-import type { RealiserContext, RealiserResult } from "./types";
+import type { EchoTicketPort, RealiserContext, RealiserResult } from "./types";
 
-// How long after the press the simulation's echo may arrive. It comes by
-// postMessage within milliseconds; the margin covers a busy main thread.
-export const GRAPH_ECHO_TTL_MS = 3000;
+// The backstop for an echo expectation; normally it ends sooner.
+//
+// History. E1: 3000. E11 widened it to 10_000 after an echo arrived 5.0 s
+// after its press; the orchestrator's run then saw one arrive later still
+// (stamped "student"). The attribution-race fix (docs/completion/E11.md,
+// "Attribution race") measured why: delivery waits behind main-thread tasks,
+// which were up to 20.9 s long under load (6.4 s press-to-echo measured), so
+// no wall-clock window is safe. The expectation now ends when the host's echo
+// fence arrives (features/actions.ts, echoFence): the first moment at which
+// everything the press posted has been delivered. This limit only applies if
+// no fence ever comes (no window to post to); 60 s is about three times the
+// longest main-thread task measured.
+export const GRAPH_ECHO_TTL_MS = 60_000;
 
 const NO_GRAPH = "the graph is not available (simGraph port not wired)";
 
 const refuse = (reason: string): RealiserResult => ({ ok: false, reason });
+
+// Runs a press with its echo ticket already registered: anything but
+// "pressed" (and a press that throws) cancels the ticket, so no expectation is
+// left for an echo that will not come.
+function pressing<T>(ticket: EchoTicketPort | undefined, press: () => T): T {
+  let outcome: T;
+  try {
+    outcome = press();
+  } catch (e) {
+    ticket?.cancel();
+    throw e;
+  }
+  if (outcome !== "pressed") ticket?.cancel();
+  return outcome;
+}
 
 function press(
   context: RealiserContext,
@@ -29,15 +60,17 @@ function press(
 ): RealiserResult {
   const graph = context.simGraph;
   if (!graph) return refuse(NO_GRAPH);
-  const outcome = want === "open" ? graph.open() : graph.close();
+  // The expectation exists before the press, so attribution does not depend on
+  // whether the echo or the dispatch's `recorded(seq)` reaches the record first.
+  const ticket = context.pendEcho?.(want === "open" ? "ChartTabShown" : "ChartTabHidden", GRAPH_ECHO_TTL_MS);
+  const outcome = pressing(ticket, () => (want === "open" ? graph.open() : graph.close()));
   if (outcome === null) return refuse("the graph's tab is not there (simulation not loaded)");
   if (outcome === "already") return { ok: true };
   context.announce?.(want === "open" ? "The graph is open." : "The graph is closed.");
-  const echo = want === "open" ? "ChartTabShown" : "ChartTabHidden";
   return {
     ok: true,
     done: want === "open" && graph.settled ? graph.settled() : undefined,
-    recorded: (seq) => context.expectEcho?.(echo, seq, GRAPH_ECHO_TTL_MS),
+    recorded: (seq) => ticket?.bind(seq),
   };
 }
 
@@ -63,4 +96,21 @@ export function clearGraphHighlightRealiser(_action: ActionOf<"clearGraphHighlig
   if (!graph.highlight(null)) return refuse("the graph's highlight hook is not there (simulation not loaded)");
   context.announce?.("The graph highlight is cleared.");
   return { ok: true };
+}
+
+export function setGraphRangeRealiser(action: ActionOf<"setGraphRange">, context: RealiserContext): RealiserResult {
+  const graph = context.simGraph;
+  if (!graph) return refuse(NO_GRAPH);
+  if (!graph.setRange) return refuse("the graph's range control is not available (simGraph port has no setRange)");
+  const ticket = context.pendEcho?.("GraphDataRangeToggled", GRAPH_ECHO_TTL_MS);
+  const outcome = pressing(ticket, () => graph.setRange!(action.range));
+  if (outcome === "closed") return refuse("the graph is closed: its Show All Data control is not on screen");
+  if (outcome === null) return refuse("the graph's Show All Data control is not there (simulation not loaded)");
+  if (outcome === "already") return { ok: true };
+  context.announce?.(action.range === "all" ? "The graph shows all the data." : "The graph shows the recent data.");
+  return {
+    ok: true,
+    done: graph.rangeSettled ? graph.rangeSettled(action.range) : undefined,
+    recorded: (seq) => ticket?.bind(seq),
+  };
 }

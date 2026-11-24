@@ -74,6 +74,11 @@ export const GRAPH_SERIES = ["zone1", "zone2", "zone3"] as const;
 export type GraphSeries = (typeof GRAPH_SERIES)[number];
 export const GRAPH_STRETCHES = ["whole", "steepest"] as const;
 export type GraphStretch = (typeof GRAPH_STRETCHES)[number];
+// How much of the run the graph shows (Unit E11, plan amendment 58): every
+// hour ("all") or the simulation's default, the most recent twenty points
+// ("recent").
+export const GRAPH_RANGES = ["all", "recent"] as const;
+export type GraphRange = (typeof GRAPH_RANGES)[number];
 
 export type Target =
   | { readonly kind: "anchor"; readonly id: AnyAnchorId }
@@ -144,6 +149,11 @@ export interface RestoreViewAction { readonly type: "restoreView" }
 // The record attributes the resulting ChartTabShown / ChartTabHidden to Hazbot.
 export interface OpenGraphAction { readonly type: "openGraph" }
 export interface CloseGraphAction { readonly type: "closeGraph" }
+// Show all the run's hours on the graph, or only the recent ones, by pressing
+// the graph's own "Show All Data" / "Show Recent Data" control (Unit E11, plan
+// amendment 58: a view action — it changes what is shown, not the experiment).
+// The record attributes the resulting GraphDataRangeToggled to Hazbot.
+export interface SetGraphRangeAction { readonly type: "setGraphRange"; readonly range: GraphRange }
 
 // annotate — highlight a region inside the simulation's own rendering (K12).
 export interface HighlightAction {
@@ -196,6 +206,7 @@ export type Action =
   | RestoreViewAction
   | OpenGraphAction
   | CloseGraphAction
+  | SetGraphRangeAction
   | HighlightAction
   | ClearHighlightAction
   | HighlightGraphAction
@@ -223,6 +234,7 @@ export const ACTION_TYPES = [
   "restoreView",
   "openGraph",
   "closeGraph",
+  "setGraphRange",
   "highlight",
   "clearHighlight",
   "highlightGraph",
@@ -274,6 +286,7 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   restoreView: { tier: "view", words: false, params: {} },
   openGraph: { tier: "view", words: false, params: {} },
   closeGraph: { tier: "view", words: false, params: {} },
+  setGraphRange: { tier: "view", words: false, params: { range: { kind: "enum", values: GRAPH_RANGES } } },
   highlight: {
     tier: "annotate",
     words: false,

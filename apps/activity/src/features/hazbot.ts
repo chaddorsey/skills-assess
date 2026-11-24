@@ -32,6 +32,9 @@ function homeOf(surface: Surface): Point {
 export async function mountHazbot(surface: Surface): Promise<Hazbot> {
   const stage = new Stage({ zIndex: 20 });
   stage.start();
+  // For tests (Unit E11): the stage canvas draws only Hazbot, so a test can
+  // measure Hazbot's on-screen box by hiding it and comparing screenshots.
+  stage.canvas.dataset.testid = "hazbot-stage";
   const home = homeOf(surface);
   const character = await Character.load(stage, {
     url: glbUrl,

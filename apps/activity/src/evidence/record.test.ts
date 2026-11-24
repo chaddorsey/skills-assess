@@ -107,11 +107,11 @@ describe("export and stamping", () => {
   it("entries are stamped with the current rung, and the clock", () => {
     let t = 100;
     const r = createRecord({ store: createMemoryStore(), now: () => t++ });
-    const e1 = r.appendStreamEvent({ name: "A", data: undefined, at: 0 });
+    const e1 = r.appendStreamEvent({ name: "A", data: undefined, at: 0 })!;
     expect(e1.rung).toBeNull();
     const rungEntry = r.setRung("rung-1");
     expect(rungEntry.rung).toBe("rung-1");
-    const e2 = r.appendStreamEvent({ name: "B", data: undefined, at: 0 });
+    const e2 = r.appendStreamEvent({ name: "B", data: undefined, at: 0 })!;
     expect(e2.rung).toBe("rung-1");
     r.setRung("rung-2");
     const e3 = r.append({ kind: "abandoned", startedSeq: 1 });
@@ -145,7 +145,7 @@ function clocked(extra: Partial<CreateRecordOptions> = {}) {
 describe("attribution of stream events", () => {
   it("a stream event is the student's, unaided, by default — with the fields in a fixed order", () => {
     const { record } = clocked();
-    const e = record.appendStreamEvent({ name: "ChartTabShown", data: { a: 1 }, at: 0 });
+    const e = record.appendStreamEvent({ name: "ChartTabShown", data: { a: 1 }, at: 0 })!;
     expect(e).toEqual({
       seq: 2, at: 10_000, rung: null, kind: "student-event", name: "ChartTabShown", data: { a: 1 },
       actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null,
@@ -230,6 +230,170 @@ describe("attribution of stream events", () => {
     record.appendStreamEvent({ name: "SimulationStarted", data: {}, at: 0 });
     record.appendStreamEvent({ name: "SimulationRestarted", data: undefined, at: 0 });
     expect(record.entries().filter((e) => e.kind === "abandoned")).toHaveLength(1);
+  });
+});
+
+// The attribution-race fix (docs/completion/E11.md, "Attribution race"): the
+// expectation is registered BEFORE the press (pendEcho) and bound to the
+// dispatch's seq once it is written, whichever of the two comes first.
+describe("pending echoes (pendEcho): attribution does not depend on arrival order", () => {
+  // A clock-driven `schedule`: due callbacks run when the test says so.
+  function timed() {
+    const timers: { at: number; fn: () => void }[] = [];
+    const c = clocked({ schedule: (fn, ms) => void timers.push({ at: c.clock.t + ms, fn }) });
+    const advance = (ms: number) => {
+      c.clock.t += ms;
+      for (const x of timers.splice(0).sort((a, b) => a.at - b.at)) {
+        if (x.at <= c.clock.t) x.fn();
+        else timers.push(x);
+      }
+    };
+    return { ...c, advance, timers };
+  }
+  const dispatched = (record: ReturnType<typeof clocked>["record"]) =>
+    record.append({ kind: "action-dispatched", source: "rules", action: { type: "openGraph" } });
+
+  it("echo AFTER the bind (the browser's order): Hazbot's, causeSeq = the dispatch, appended at once", () => {
+    const { clock, record } = timed();
+    const ticket = record.pendEcho("ChartTabShown", 2_000);
+    const d = dispatched(record);
+    ticket.bind(d.seq);
+    clock.t += 500;
+    const e = record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 });
+    expect(e).toMatchObject({ seq: d.seq + 1, actor: "hazbot", causeSeq: d.seq });
+  });
+
+  it("echo BEFORE the bind: held, then appended at the bind as Hazbot's, after its cause, with later events kept in order", () => {
+    const { clock, record } = timed();
+    const ticket = record.pendEcho("ChartTabShown", 2_000);
+    clock.t += 5;
+    expect(record.appendStreamEvent({ name: "ChartTabShown", data: { n: 1 }, at: 0 })).toBeNull();
+    // Anything after it waits too, so the record keeps the arrival order.
+    expect(record.appendStreamEvent({ name: "SparkPlaced", data: {}, at: 0 })).toBeNull();
+    expect(studentEvents(record)).toEqual([]);
+    const d = dispatched(record);
+    ticket.bind(d.seq);
+    expect(studentEvents(record).map((e) => [e.seq, e.name, e.actor, e.causeSeq])).toEqual([
+      [d.seq + 1, "ChartTabShown", "hazbot", d.seq],
+      [d.seq + 2, "SparkPlaced", "student", null],
+    ]);
+    // The cause's entry precedes its echo; nothing was written twice.
+    expect(seqs(record)).toEqual([1, 2, 3, 4]);
+    // Once released, events are appended at once again.
+    expect(record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toMatchObject({ actor: "student", causeSeq: null });
+  });
+
+  it("a bind that comes after the window, for an echo that arrived inside it, is still Hazbot's", () => {
+    const { clock, record } = timed();
+    const ticket = record.pendEcho("ChartTabShown", 2_000);
+    clock.t += 1_999;
+    record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 });
+    clock.t += 500; // past the window, but no timer has fired yet
+    ticket.bind(dispatched(record).seq);
+    expect(studentEvents(record).map((e) => [e.actor, e.causeSeq])).toEqual([["hazbot", 2]]);
+  });
+
+  it("expiry: an unbound expectation that runs out releases its held event as the student's", () => {
+    const { record, advance } = timed();
+    const ticket = record.pendEcho("ChartTabShown", 2_000);
+    expect(record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toBeNull();
+    advance(2_000);
+    expect(studentEvents(record)).toEqual([]); // at the limit it still waits
+    advance(1);
+    expect(studentEvents(record).map((e) => [e.name, e.actor, e.causeSeq])).toEqual([["ChartTabShown", "student", null]]);
+    // A bind that comes later changes nothing and stamps nothing later.
+    ticket.bind(99);
+    expect(record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toMatchObject({ actor: "student", causeSeq: null });
+  });
+
+  it("expiry: a bound expectation whose echo never comes is gone after the window", () => {
+    const { clock, record } = timed();
+    record.pendEcho("ChartTabShown", 2_000).bind(dispatched(record).seq);
+    clock.t += 2_001;
+    expect(record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toMatchObject({ actor: "student", causeSeq: null });
+  });
+
+  it("a non-matching event name neither uses the expectation up nor waits for it", () => {
+    const { record } = timed();
+    const ticket = record.pendEcho("ChartTabShown", 2_000);
+    expect(record.appendStreamEvent({ name: "ChartTabHidden", data: undefined, at: 0 })).toMatchObject({ actor: "student", causeSeq: null });
+    expect(record.appendStreamEvent({ name: "GraphDataRangeToggled", data: { showAll: true }, at: 0 })).toMatchObject({ actor: "student" });
+    const d = dispatched(record);
+    ticket.bind(d.seq);
+    expect(record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toMatchObject({ actor: "hazbot", causeSeq: d.seq });
+  });
+
+  it("a student press after the window is the student's; inside the window, before the echo, it would be taken as the echo", () => {
+    const after = timed();
+    after.record.pendEcho("GraphDataRangeToggled", 2_000).bind(dispatched(after.record).seq);
+    after.clock.t += 300;
+    expect(after.record.appendStreamEvent({ name: "GraphDataRangeToggled", data: { showAll: true }, at: 0 })).toMatchObject({ actor: "hazbot" });
+    after.clock.t += 2_500;
+    expect(after.record.appendStreamEvent({ name: "GraphDataRangeToggled", data: { showAll: false }, at: 0 })).toMatchObject({ actor: "student", causeSeq: null });
+
+    // The documented limit: one echo is expected, and the FIRST event of that
+    // name inside the window takes it. The simulation's log is in order and
+    // its echo was posted during the press, so a student's press can only come
+    // after the echo — unless the echo never comes, when a student press
+    // inside the window is (wrongly) taken as Hazbot's.
+    const lost = timed();
+    lost.record.pendEcho("GraphDataRangeToggled", 2_000).bind(dispatched(lost.record).seq);
+    lost.clock.t += 1_000;
+    expect(lost.record.appendStreamEvent({ name: "GraphDataRangeToggled", data: { showAll: false }, at: 0 })).toMatchObject({ actor: "hazbot" });
+  });
+
+  it("close (the fence) after bind ends the expectation: a press after it, inside the backstop, is the student's", () => {
+    const { clock, record } = timed();
+    // The echo arrived before the fence: Hazbot's; the fence then changes nothing.
+    const a = record.pendEcho("ChartTabShown", 60_000);
+    const d = dispatched(record);
+    a.bind(d.seq);
+    expect(record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toMatchObject({ actor: "hazbot", causeSeq: d.seq });
+    a.close();
+    // The echo never came: once the fence has arrived, the next event of that
+    // name — a student's press 1 s later, well inside the 60 s backstop — is the student's.
+    const b = record.pendEcho("GraphDataRangeToggled", 60_000);
+    b.bind(dispatched(record).seq);
+    b.close();
+    clock.t += 1_000;
+    expect(record.appendStreamEvent({ name: "GraphDataRangeToggled", data: { showAll: false }, at: 0 })).toMatchObject({ actor: "student", causeSeq: null });
+  });
+
+  it("close before bind does nothing (the fence is posted only after the bind)", () => {
+    const { record } = timed();
+    const t = record.pendEcho("ChartTabShown", 60_000);
+    t.close();
+    const d = dispatched(record);
+    t.bind(d.seq);
+    expect(record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toMatchObject({ actor: "hazbot", causeSeq: d.seq });
+  });
+
+  it("cancel withdraws the expectation and releases a held event as if it had never existed", () => {
+    const { record } = timed();
+    const first = record.pendEcho("ChartTabShown", 2_000);
+    const second = record.pendEcho("ChartTabShown", 2_000);
+    expect(record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toBeNull();
+    first.cancel(); // nothing was pressed for the first; the event now waits on the second
+    expect(studentEvents(record)).toEqual([]);
+    second.cancel();
+    expect(studentEvents(record).map((e) => [e.actor, e.causeSeq])).toEqual([["student", null]]);
+  });
+
+  it("a ticket bound from inside a record listener (as the dispatcher does) releases correctly", () => {
+    const { record } = timed();
+    const ticket = record.pendEcho("ChartTabShown", 2_000);
+    record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 });
+    record.subscribe((e) => {
+      if (e.kind === "action-dispatched") ticket.bind(e.seq);
+    });
+    const d = dispatched(record);
+    expect(studentEvents(record).map((e) => [e.seq, e.actor, e.causeSeq])).toEqual([[d.seq + 1, "hazbot", d.seq]]);
+  });
+
+  it("a window that is not a positive finite number registers nothing, and nothing is held", () => {
+    const { record } = timed();
+    for (const ttl of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) record.pendEcho("ChartTabShown", ttl);
+    expect(record.appendStreamEvent({ name: "ChartTabShown", data: undefined, at: 0 })).toMatchObject({ actor: "student" });
   });
 });
 

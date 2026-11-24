@@ -5,7 +5,13 @@
 // by Unit 10 are imported HERE, never from anywhere else.
 
 import type { ActionOf, Point, Target } from "@hazbot/contracts";
-import { clearGraphHighlightRealiser, closeGraphRealiser, highlightGraphRealiser, openGraphRealiser } from "./graph";
+import {
+  clearGraphHighlightRealiser,
+  closeGraphRealiser,
+  highlightGraphRealiser,
+  openGraphRealiser,
+  setGraphRangeRealiser,
+} from "./graph";
 import { createHighlighter } from "./highlight";
 import { restoreViewRealiser } from "./restore-view";
 import { createViewDirector } from "./view";
@@ -102,6 +108,8 @@ export function createRealisers(context: RealiserContext): RealiserTable {
     closeGraph: closeGraphRealiser,
     highlightGraph: highlightGraphRealiser,
     clearGraphHighlight: clearGraphHighlightRealiser,
+    // Unit E11: show all the data (plan amendment 58).
+    setGraphRange: setGraphRangeRealiser,
     stepTo: toward("stepTo"),
 
     cover: (action, context) => (context.gate ? context.gate.cover(action.anchor) : refuse(NO_GATE)),
