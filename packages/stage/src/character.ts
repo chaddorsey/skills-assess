@@ -132,6 +132,36 @@ type Motion = FlyMotion | FadeMotion;
 
 const FADE_SECONDS = 0.2;
 
+// Gaze. Eye slide caps are fractions of the distance between the eyes (on
+// Hazbot that is 14.9 art units, eye radius 3.37: hazbot/blender/01). Side
+// 1.8 art units keeps the outer eye's edge inside the screen glass; up 0.7
+// keeps it clear of the brows; down 1.2 is about as far as reads as "a little"
+// below. LIFT moves the eyes toward the viewer as they slide, so an eye moving
+// toward the face's centre (where the face bulges) is never cut by the glass;
+// the camera looks straight down that axis, so it does not show.
+const EYE_MAX_SIDE = 1.8 / 14.9;
+const EYE_MAX_UP = 0.7 / 14.9;
+const EYE_MAX_DOWN = 1.2 / 14.9;
+const EYE_LIFT = 0.6 / 14.9;
+// Head turn caps (radians).
+const HEAD_MAX_YAW = THREE.MathUtils.degToRad(15);
+const HEAD_MAX_PITCH_UP = THREE.MathUtils.degToRad(8);
+const HEAD_MAX_PITCH_DOWN = THREE.MathUtils.degToRad(6);
+// Critically damped springs (rad/s): the eyes settle (95%) in ~0.14 s, the head in ~0.43 s.
+const EYE_OMEGA = 34;
+const HEAD_OMEGA = 11;
+// The gaze is at full deflection once the target is this many body heights
+// from the head, and proportionally less nearer.
+const GAZE_FULL_AT_BODY_HEIGHTS = 0.75;
+
+/** One exact step of a critically damped spring toward `target`. */
+function springStep(x: number, v: number, target: number, omega: number, dt: number): [number, number] {
+  const y = x - target;
+  const e = Math.exp(-omega * dt);
+  const c = v + omega * y;
+  return [target + (y + c * dt) * e, (v - omega * c * dt) * e];
+}
+
 function withCacheBust(url: string): string {
   // stale cached GLBs after asset rebuilds have repeatedly masqueraded as
   // animation bugs (Dot)
@@ -176,7 +206,12 @@ export class Character implements Updatable {
   private holdingOneShot = false;
   private oneShotDone: (() => void) | null = null;
   private gaze: ScreenPoint | null = null;
-  private readonly gazeSmoothed = new THREE.Vector3();
+  // eased gaze, in units of the caps: e* = eyes, h* = head; x right, y up
+  private readonly gazeState = { ex: 0, vex: 0, ey: 0, vey: 0, hx: 0, vhx: 0, hy: 0, vhy: 0 };
+  private eyeSlide = { right: new THREE.Vector3(), up: new THREE.Vector3(), front: new THREE.Vector3() };
+  private readonly eyeOffset = new THREE.Vector3();
+  private readonly headBase = new THREE.Quaternion();
+  private headApplied = false;
   private motion: Motion | null = null;
   private facing = 0;
   private targetFacing = 0;
@@ -271,13 +306,31 @@ export class Character implements Updatable {
       bones[n] = b;
     }
     this.bones = bones as Record<(typeof REQUIRED_NODES)[number], THREE.Object3D>;
-    // bind-pose bookkeeping for the gaze pass
+    // bind-pose bookkeeping for the gaze pass: each eye's rest position, and
+    // the slide directions (screen-right, up, front at rest) as vectors in the
+    // eyes' parent frame, each as long as the distance between the eyes
     this.model.updateMatrixWorld(true);
-    for (const n of ["eye_L", "eye_R"] as const) {
-      const b = this.bones[n];
-      const qWorld = b.getWorldQuaternion(new THREE.Quaternion());
-      b.userData.restLocal = b.quaternion.clone();
-      b.userData.fBone = FRONT.clone().applyQuaternion(qWorld.clone().invert());
+    for (const n of ["eye_L", "eye_R"] as const) this.bones[n].userData.restPosition = this.bones[n].position.clone();
+    {
+      const eyeL = this.bones.eye_L;
+      const parent = eyeL.parent ?? this.model;
+      const pL = eyeL.getWorldPosition(new THREE.Vector3());
+      const spacing = Math.max(1e-6, pL.distanceTo(this.bones.eye_R.getWorldPosition(new THREE.Vector3())));
+      // model-frame directions in world (the model is not yet yawed or scaled
+      // by the root, but the GLB's own node transforms are honoured)
+      const qModel = this.model.getWorldQuaternion(new THREE.Quaternion());
+      const local = (dir: THREE.Vector3) => {
+        const w = dir.applyQuaternion(qModel).multiplyScalar(spacing).add(pL);
+        return parent.worldToLocal(w).sub(parent.worldToLocal(pL.clone()));
+      };
+      this.eyeSlide = {
+        right: local(new THREE.Vector3(0, 0, -1)),
+        up: local(new THREE.Vector3(0, 1, 0)),
+        front: local(FRONT.clone()),
+      };
+      // (both shipped rigs parent both eyes to the head, so this one vector
+      // means the same on both; a rig that split them would still get
+      // parallel eyes as long as the two parents share an orientation)
     }
 
     this.model.traverse((o) => {
@@ -541,6 +594,10 @@ export class Character implements Updatable {
   }
 
   // ------------------------------------------------------------ gaze
+  // The eyes are flat buttons on the face. Rotating their bones (Dot's way)
+  // swings them about a pivot deep inside the head and shears them off the
+  // face, so gaze instead SLIDES both eyes, by one shared offset, across the
+  // face toward the target, and turns the head a little after them.
   lookAt(px: number, py: number): void {
     this.gaze = { x: px, y: py };
   }
@@ -549,33 +606,83 @@ export class Character implements Updatable {
     this.gaze = null;
   }
 
+  /** Undo last frame's head turn, so the mixer (or nothing, when no playing
+   *  clip keys the head) starts from the un-offset pose: the offset can never
+   *  accumulate. Called before mixer.update. */
+  private unGazeHead(): void {
+    if (this.headApplied) this.bones.head.quaternion.copy(this.headBase);
+    this.headApplied = false;
+  }
+
   private gazePass(dt: number): void {
-    const k = Math.min(1, dt * 8);
-    if (!this.gaze) {
-      // rest: exactly the authored bind orientation
-      for (const n of ["eye_L", "eye_R"] as const) {
-        const b = this.bones[n];
-        b.quaternion.slerp(b.userData.restLocal as THREE.Quaternion, k);
-      }
-      return;
-    }
-    // one shared, parallel rotation for both eyes (from the head centre, not
-    // per eye) so the pupils always stay aligned with each other
+    // where the character wants to look, in its own model frame (front +X,
+    // up +Y, screen-right at rest -Z), as a direction whose length (0..1)
+    // saturates once the target is about a body height from the head
+    let ex = 0;
+    let ey = 0;
     this.root.updateMatrixWorld(true);
-    const want = this.stage.worldFromScreen(this.gaze.x, this.gaze.y).setX(10);
-    this.gazeSmoothed.lerp(want, k);
-    const headPos = this.bones.head.getWorldPosition(new THREE.Vector3());
-    const dir = this.gazeSmoothed.clone().sub(headPos).normalize();
-    const q = new THREE.Quaternion();
+    if (this.gaze) {
+      const head = this.stage.screenFromWorld(this.bones.head.getWorldPosition(new THREE.Vector3()));
+      const sx = this.gaze.x - head.x;
+      const sy = this.gaze.y - head.y;
+      const dist = Math.hypot(sx, sy);
+      if (dist > 1e-6) {
+        const amount = Math.min(1, dist / (GAZE_FULL_AT_BODY_HEIGHTS * this.pixelHeight));
+        const a = this.stage.worldFromScreen(head.x, head.y);
+        const dirWorld = this.stage
+          .worldFromScreen(head.x + (sx / dist) * 100, head.y + (sy / dist) * 100)
+          .sub(a)
+          .normalize();
+        const qModel = this.model.getWorldQuaternion(new THREE.Quaternion());
+        const d = dirWorld.applyQuaternion(qModel.invert()).multiplyScalar(amount);
+        // a target straight ahead of a side-on character projects to ~0 here:
+        // it is already looking that way
+        ex = Math.max(-1, Math.min(1, -d.z));
+        ey = Math.max(-1, Math.min(1, d.y));
+      }
+    }
+
+    const g = this.gazeState;
+    // eyes: a quick, saccade-like critically damped ease
+    [g.ex, g.vex] = springStep(g.ex, g.vex, ex, EYE_OMEGA, dt);
+    [g.ey, g.vey] = springStep(g.ey, g.vey, ey, EYE_OMEGA, dt);
+    // head: follows more slowly; none under reduced motion
+    const headScale = this.reducedMotion ? 0 : 1;
+    [g.hx, g.vhx] = springStep(g.hx, g.vhx, ex * headScale, HEAD_OMEGA, dt);
+    [g.hy, g.vhy] = springStep(g.hy, g.vhy, ey * headScale, HEAD_OMEGA, dt);
+
+    // eye slide, in the eyes' parent (head) frame: one offset for both eyes
+    const s = this.eyeSlide;
+    const up = g.ey >= 0 ? EYE_MAX_UP : EYE_MAX_DOWN;
+    const lift = EYE_LIFT * Math.min(1, Math.max(Math.abs(g.ex), Math.abs(g.ey)));
+    this.eyeOffset
+      .copy(s.right)
+      .multiplyScalar(g.ex * EYE_MAX_SIDE)
+      .addScaledVector(s.up, g.ey * up)
+      .addScaledVector(s.front, lift);
     for (const n of ["eye_L", "eye_R"] as const) {
       const b = this.bones[n];
-      if (!b.parent) continue;
-      b.parent.getWorldQuaternion(q);
-      const base = q.clone().multiply(b.userData.restLocal as THREE.Quaternion);
-      const fw = (b.userData.fBone as THREE.Vector3).clone().applyQuaternion(base);
-      const delta = new THREE.Quaternion().setFromUnitVectors(fw, dir);
-      const clamped = new THREE.Quaternion().rotateTowards(delta, 0.45);
-      b.quaternion.copy(q.clone().invert().multiply(clamped).multiply(base));
+      b.position.copy(b.userData.restPosition as THREE.Vector3).add(this.eyeOffset);
+    }
+
+    // head turn: an offset on top of whatever the mixer produced this frame,
+    // about the character's own up (yaw) and sideways (pitch) axes
+    const head = this.bones.head;
+    this.headBase.copy(head.quaternion);
+    const yaw = g.hx * HEAD_MAX_YAW;
+    const pitch = g.hy * (g.hy >= 0 ? HEAD_MAX_PITCH_UP : HEAD_MAX_PITCH_DOWN);
+    if (Math.abs(yaw) > 1e-6 || Math.abs(pitch) > 1e-6) {
+      // model-frame axes, expressed in the head's parent frame
+      const toParent = head.parent ? head.parent.getWorldQuaternion(new THREE.Quaternion()).invert() : new THREE.Quaternion();
+      toParent.multiply(this.model.getWorldQuaternion(new THREE.Quaternion()));
+      const yawAxis = new THREE.Vector3(0, 1, 0).applyQuaternion(toParent);
+      const pitchAxis = new THREE.Vector3(0, 0, 1).applyQuaternion(toParent);
+      // +X (front) toward -Z (screen right) is +yaw about +Y; toward +Y (up) is +pitch about +Z
+      const offset = new THREE.Quaternion()
+        .setFromAxisAngle(yawAxis, yaw)
+        .multiply(new THREE.Quaternion().setFromAxisAngle(pitchAxis, pitch));
+      head.quaternion.premultiply(offset);
+      this.headApplied = true;
     }
   }
 
@@ -597,6 +704,7 @@ export class Character implements Updatable {
   update(dt: number): void {
     if (this.disposed) return;
     this.clock += dt;
+    this.unGazeHead();
     this.mixer.update(dt);
 
     const m = this.motion;
