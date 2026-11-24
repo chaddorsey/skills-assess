@@ -40,6 +40,7 @@ import {
   type SupportEntry,
   type UptakeOutcome,
 } from "@hazbot/contracts";
+import { presenterOf } from "./assist";
 import type { Cancel, LadderPorts, Observed } from "./ports";
 import {
   cardWords,
@@ -205,6 +206,7 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
       intent: spec.intent,
       target: spec.target.id,
       ladderRung: rung,
+      presenter: presenterOf(rung),
       source: spec.source,
       ...(words !== null ? { words } : {}),
       ...(spec.decisionKey !== undefined ? { decisionKey: spec.decisionKey } : {}),

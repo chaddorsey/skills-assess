@@ -182,6 +182,10 @@ export interface SupportEntry extends EntryBase {
   readonly ladderRung: LadderRung;
   // Who chose it: `rules` is the engine's policy, `model` an external proposer.
   readonly source: Source;
+  // Who the student saw giving it (LADDER_RUNGS[rung].presenter), written at
+  // the time. Absent on supports written before 2026-11-23; readers then fall
+  // back to the same table.
+  readonly presenter?: "hazbot" | "activity";
   // The sentence the PAGE showed in its card for a worded rung (6 ask, 7 tell;
   // plan amendment 46: the activity asks, not Hazbot). Present only when the
   // ladder put words in the card; such words pass through no dispatcher

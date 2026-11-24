@@ -51,24 +51,27 @@ export type AssistanceState = (typeof ASSISTANCE_STATES)[number];
 // rung reached for the target in the episode (REQ §5 rule 4). `wordless` is
 // true where the rung shows the student no words (REQ §5 rule 3 names 1–3;
 // rung 0 does nothing at all, and 4–5 act through the view and the avatar).
+// `presenter` is who the student sees giving the support: Hazbot for 1–5, the
+// page for 0 (nothing shown), 6 and 7 (plan amendment 46: the page asks).
 //
 // Rung 8, "show" (Hazbot does it, operate tier), is ON HOLD by owner decision
 // 4 and is DELIBERATELY ABSENT from this table: the `operate` tier is off for
 // every source. Do not add it without a new owner decision.
 export const LADDER_RUNGS = [
-  { rung: 0, name: "wait", records: "unaided", wordless: true },
-  { rung: 1, name: "glance", records: "cued", wordless: true },
-  { rung: 2, name: "indicate", records: "cued", wordless: true },
-  { rung: 3, name: "emphasise", records: "cued", wordless: true },
-  { rung: 4, name: "reveal", records: "revealed", wordless: true },
-  { rung: 5, name: "focus", records: "revealed", wordless: true },
-  { rung: 6, name: "ask", records: "prompted-content", wordless: false },
-  { rung: 7, name: "tell", records: "told", wordless: false },
+  { rung: 0, name: "wait", records: "unaided", wordless: true, presenter: "activity" },
+  { rung: 1, name: "glance", records: "cued", wordless: true, presenter: "hazbot" },
+  { rung: 2, name: "indicate", records: "cued", wordless: true, presenter: "hazbot" },
+  { rung: 3, name: "emphasise", records: "cued", wordless: true, presenter: "hazbot" },
+  { rung: 4, name: "reveal", records: "revealed", wordless: true, presenter: "hazbot" },
+  { rung: 5, name: "focus", records: "revealed", wordless: true, presenter: "hazbot" },
+  { rung: 6, name: "ask", records: "prompted-content", wordless: false, presenter: "activity" },
+  { rung: 7, name: "tell", records: "told", wordless: false, presenter: "activity" },
 ] as const satisfies readonly {
   readonly rung: number;
   readonly name: string;
   readonly records: AssistanceState;
   readonly wordless: boolean;
+  readonly presenter: "hazbot" | "activity";
 }[];
 export type LadderRung = (typeof LADDER_RUNGS)[number]["rung"];
 export type LadderRungName = (typeof LADDER_RUNGS)[number]["name"];

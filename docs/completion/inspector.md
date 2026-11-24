@@ -285,3 +285,24 @@ Runs, the loaded-file banner, and the docked layout (no overlap anywhere).
   no animation or smooth scroll; the media query is a guard only.
 - **The second-window option** was not built (see "Where it sits").
 - The width is kept in `sessionStorage` only.
+
+## Owner answers to the open questions (2026-11-23), and what changed
+
+1. **Narrower default:** yes. `DEFAULT_W` 440 → 360 px (`features/inspector/mount.ts`).
+   The drag-resize and the stored width are unchanged.
+2. **Policy when `model=` is set:** a warning, not hiding. The Policy view of a live
+   session with `model=` in the URL opens with "The built-in policy is OFF: model=…
+   is driving Hazbot…" (`data-testid="inspector-policy-off"`). The rows are still shown
+   as what the built-in policy would do.
+3. **Support's actor as a field:** yes. `LADDER_RUNGS` (contracts `engine.ts`) gains a
+   `presenter` column (1–5 `hazbot`; 0, 6, 7 `activity`), and every `support` entry now
+   carries `presenter` (contracts `evidence.ts`; written by `engine/ladder/episode.ts`,
+   `engine/index.ts`, `engine/replay/simulate.ts` through `presenterOf` in
+   `engine/ladder/assist.ts`). The field is optional: entries written before it fall
+   back to the same table. The inspector's `actorOf` reads the field first.
+4. **Mouse enter/leave hidden by default:** yes. A "mouse enter/leave N" chip in the
+   Record view's actor row shows them again.
+
+Also added after the first report: **Start over** (two clicks within 4 s, no browser
+dialog) removes every `hazbot.evidence.v1.` key and reloads; other localStorage keys
+are kept. Tested in `e2e/inspector.spec.ts`.

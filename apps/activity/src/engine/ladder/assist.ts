@@ -35,6 +35,10 @@ import type { TargetMemory } from "./fade";
 import type { LadderSubject } from "./ports";
 import { LADDER_TARGETS, LADDER_TARGET_IDS, studentAuthored, type LadderTargetId } from "./targets";
 
+// Who the student sees giving support at a rung (LADDER_RUNGS' presenter column).
+export const presenterOf = (rung: LadderRung): "hazbot" | "activity" =>
+  LADDER_RUNGS.find((r) => r.rung === rung)?.presenter ?? "activity";
+
 export const UNAIDED: AssistanceStamp = { assistance: "unaided", supportSeq: null };
 export const REVEALED_UNSUPPORTED: AssistanceStamp = { assistance: "revealed", supportSeq: null };
 

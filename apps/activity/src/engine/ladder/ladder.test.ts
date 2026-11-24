@@ -210,6 +210,15 @@ describe("graph-tab: the exact action sequence at rungs 1–5", () => {
     expect(h.actions().some((a) => a.type === "operate")).toBe(false);
   });
 
+  it("every support entry carries the presenter its rung has in LADDER_RUNGS", async () => {
+    const h = harness();
+    h.ladder.start(GRAPH_TAB, { ceiling: 7 });
+    for (let r = 1; r <= 7; r++) await h.clock.advance(LADDER_WAIT_MS[r as 1]);
+    const seen = h.supports().map((s) => [s.ladderRung, s.presenter]);
+    expect(seen.length).toBeGreaterThan(0);
+    for (const [rung, presenter] of seen) expect(presenter).toBe((rung as number) >= 1 && (rung as number) <= 5 ? "hazbot" : "activity");
+  });
+
   it("each support entry precedes its rung's actions in the record", async () => {
     const h = harness();
     h.ladder.start(GRAPH_TAB, { ceiling: 2 });

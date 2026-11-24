@@ -25,6 +25,7 @@ import { deriveState } from "../../engine/state/index";
 import { candidates, explain, firedFromRecord, policySignals, type PolicyExplanation, type PolicySignals } from "../../engine/policy/causal";
 import { inquiryOf } from "../../engine/state/pages";
 import type { LadderState } from "../../engine/ladder/index";
+import { presenterOf } from "../../engine/ladder/assist";
 
 // What the inspector reads from the live engine (engine/index.ts Engine,
 // structurally: only features/engine.ts imports that module).
@@ -65,7 +66,7 @@ export function actorOf(e: EvidenceEntry): RowActor {
     case "elicitation":
       return e.response === null ? "activity" : "student";
     case "support":
-      return e.ladderRung >= 1 && e.ladderRung <= 5 ? "hazbot" : "activity";
+      return e.presenter ?? presenterOf(e.ladderRung);
     case "action-dispatched":
     case "action-expired":
     case "action-rejected":

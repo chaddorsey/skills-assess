@@ -76,6 +76,8 @@ export interface RecordUi {
   readonly hiddenKinds: ReadonlySet<string>;
   readonly hiddenActors: ReadonlySet<RowActor>;
   readonly expanded: ReadonlySet<number>;
+  readonly hideMouse: boolean;
+  toggleMouse(): void;
   toggleKind(kind: string): void;
   toggleActor(actor: RowActor): void;
   toggleRow(seq: number): void;
@@ -98,9 +100,15 @@ export function renderRecord(panel: HTMLElement, ctx: ViewCtx, ui: RecordUi): vo
     b.addEventListener("click", () => ui.toggleActor(a));
     actors.append(b);
   }
+  const isMouse = (e: EvidenceEntry): boolean => e.kind === "student-event" && /^SimulationMouse(Enter|Leave)$/.test(e.name);
+  const mouseCount = entries.filter(isMouse).length;
+  const mouse = h("button", { type: "button", class: "hi-chip", "aria-pressed": String(!ui.hideMouse), "data-testid": "inspector-filter-mouse" }, `mouse enter/leave ${mouseCount}`);
+  mouse.addEventListener("click", () => ui.toggleMouse());
+  actors.append(mouse);
   const body = h("tbody");
   let shown = 0;
   for (const e of entries) {
+    if (ui.hideMouse && isMouse(e)) continue;
     const r = recordRow(e, start);
     if (ui.hiddenKinds.has(r.kind) || ui.hiddenActors.has(r.actor)) continue;
     shown++;
@@ -320,6 +328,8 @@ export interface PolicyUi {
   readonly selected: number | "now";
   readonly automatic: boolean;
   readonly explained: Explained | null;
+  // The live session's `model=` value, or null: then the built-in policy is off.
+  readonly externalModel: string | null;
   select(value: string): void;
 }
 
@@ -333,6 +343,13 @@ export function renderPolicy(panel: HTMLElement, ctx: ViewCtx, ui: PolicyUi): vo
   select.addEventListener("change", () => ui.select(select.value));
   const ex = ui.explained;
   const out: Child[] = [
+    ui.externalModel !== null
+      ? h(
+          "p",
+          { class: "hi-warn", role: "note", "data-testid": "inspector-policy-off" },
+          `The built-in policy is OFF: model=${ui.externalModel} is driving Hazbot. The rows below say what the built-in policy WOULD do; none of them acts.`,
+        )
+      : null,
     h("p", {}, h("label", { for: "hi-eval" }, "Evaluation: "), select),
     h(
       "p",

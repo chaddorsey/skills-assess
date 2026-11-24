@@ -49,6 +49,8 @@ describe("record rows", () => {
     expect(actorOf(ev({ kind: "support", intent: "notice", target: "graph-tab", ladderRung: 2, source: "rules" }))).toBe("hazbot");
     expect(actorOf(ev({ kind: "support", intent: "predict", target: "thinking-box", ladderRung: 6, source: "rules", words: "w" }))).toBe("activity");
     expect(actorOf(ev({ kind: "support", intent: "holdBack", target: "thinking-box", ladderRung: 0, source: "rules" }))).toBe("activity");
+    // A presenter written on the entry wins over the rung's table value.
+    expect(actorOf(ev({ kind: "support", intent: "notice", target: "graph-tab", ladderRung: 2, presenter: "activity", source: "rules" }))).toBe("activity");
     expect(actorOf(ev({ kind: "action-dispatched", source: "rules", action: { type: "lookAt", target: { kind: "surface", id: "thinking" } } }))).toBe("hazbot");
     expect(actorOf(ev({ kind: "action-dispatched", source: "rules", action: { type: "setPrompt", presenter: "activity", text: "hi" } }))).toBe("activity");
     expect(actorOf(ev({ kind: "action-rejected", source: "model", action: 42, code: "unknown-type", reason: "x" }))).toBe("activity");

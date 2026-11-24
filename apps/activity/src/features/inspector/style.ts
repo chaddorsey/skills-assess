@@ -35,6 +35,7 @@ body.hi-docked.hi-collapsed #app { width: calc(100vw - var(--hi-strip)); }
 .hi-msg:empty { display: none; }
 .hi-msg { margin: 0; width: 100%; color: #5a5147; font-size: 11.5px; }
 .hi-msg[data-error="true"] { color: #a1260d; }
+.hi-warn { margin: 0 0 8px; padding: 6px 8px; background: #fff3cd; border: 1px solid #b58900; color: #5c4400; font-weight: 600; }
 .hi-banner { margin: 0; padding: 6px 10px; background: #1d3f73; color: #fff; font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .hi-banner[hidden] { display: none; }
 .hi-banner .hi-btn { background: #fff; color: #1d3f73; border-color: #fff; }

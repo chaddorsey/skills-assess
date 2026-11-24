@@ -93,6 +93,9 @@ test("with the switch: live record, policy row 1 fired, export and load", async 
   // Its JSON on click.
   await supportRow.click();
   await expect(page.getByTestId("inspector-json")).toContainText('"kind": "support"');
+  await expect(page.getByTestId("inspector-json")).toContainText('"presenter": "hazbot"');
+  // Mouse enter/leave rows are hidden by default (owner, 2026-11-23).
+  expect(await page.locator('[data-testid="inspector-record-row"]', { hasText: /SimulationMouse(Enter|Leave)/ }).count()).toBe(0);
 
   // ---- the Policy view: the evaluation that produced that support shows row 1 fired
   await page.getByTestId("inspector-tab-policy").click();
@@ -133,6 +136,9 @@ test("with the switch: live record, policy row 1 fired, export and load", async 
   await expect(banner).toContainText(`${lines} entries`);
   await expect(page.getByTestId("inspector-source")).toContainText("Loaded file");
   await page.getByTestId("inspector-tab-record").click();
+  // Show the mouse enter/leave rows (hidden by default) so every line has a row.
+  const mouseChip = page.getByTestId("inspector-filter-mouse");
+  if ((await mouseChip.getAttribute("aria-pressed")) === "false") await mouseChip.click();
   await expect(page.locator('[data-testid="inspector-record-row"]')).toHaveCount(lines);
   expect(await h<any>(page, "inspector")).toMatchObject({ mode: "loaded", entries: lines, rows: lines });
   // The live record goes on underneath; the loaded view does not move with it.
@@ -218,4 +224,10 @@ test("Start over erases only the record's keys, after a second click, and reload
   await page.waitForLoadState("domcontentloaded");
   expect(await page.evaluate(() => localStorage.getItem("hazbot.evidence.v1.999999"))).toBeNull();
   expect(await page.evaluate(() => localStorage.getItem("not-ours.keep"))).toBe("1");
+});
+
+test("with model= in the URL the Policy view warns that the built-in policy is off", async ({ page }) => {
+  await boot(page, "/?engine=causal&inspect=1&model=recorded:none-such");
+  await page.getByTestId("inspector-tab-policy").click();
+  await expect(page.getByTestId("inspector-policy-off")).toContainText("model=recorded:none-such");
 });

@@ -44,7 +44,7 @@ const TABS: readonly { id: Tab; label: string; needsEngine: boolean }[] = [
 ];
 const RENDER_THROTTLE_MS = 300;
 const MIN_W = 320;
-const DEFAULT_W = 440;
+const DEFAULT_W = 360; // owner, 2026-11-23: narrower than the first 440
 const WIDTH_KEY = "hazbot.inspector.width";
 
 export interface Inspector {
@@ -63,6 +63,10 @@ export function mountInspector(deps: InspectorDeps): Inspector {
   let loaded: { name: string; entries: EvidenceEntry[] } | null = null;
   const hiddenKinds = new Set<string>();
   const hiddenActors = new Set<RowActor>();
+  // Owner, 2026-11-23: mouse enter/leave events are hidden until asked for.
+  let hideMouse = true;
+  // With `model=` in the URL the built-in policy does not act (Unit E8).
+  const externalModel = new URLSearchParams(window.location.search).get("model");
   const expanded = new Set<number>();
   let evalChoice: "auto" | "now" | number = "auto";
   const waits = new Map<string, number>();
@@ -321,6 +325,8 @@ export function mountInspector(deps: InspectorDeps): Inspector {
           hiddenKinds,
           hiddenActors,
           expanded,
+          hideMouse,
+          toggleMouse: () => ((hideMouse = !hideMouse), render()),
           toggleKind: (k) => (toggle(hiddenKinds, k), render()),
           toggleActor: (a) => (toggle(hiddenActors, a), render()),
           toggleRow: (s) => {
@@ -347,6 +353,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
           selected,
           automatic: auto,
           explained,
+          externalModel: ctx.live ? externalModel : null,
           select: (v) => {
             evalChoice = v === "auto" || v === "now" ? v : Number(v);
             render();
