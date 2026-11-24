@@ -396,6 +396,34 @@ run by the orchestrator: activity 801 passed, 1 skipped).**
     Rejected: widening the window again, because no fixed window bounds a blocked
     thread.
 
+**Owner direction on animation (Chad Dorsey, in session, 2026-11-23).**
+
+60. **Pointing reaches the thing, and the cue stays on.**
+    - Hazbot stands so its pointing hand ends `HAND_GAP` (12 px) short of what it
+      points at, using the measured point-pose reach scaled by Hazbot's height on
+      screen. The pose is a fixed clip, not IK. Measured at 1440×900: hand 63 px
+      right or 47 px left of the feet, 68 px above them.
+    - For the closed graph tab, Hazbot stands just left of the tab. Its feet stay
+      above the bottom bar only if Hazbot would overlap a bar control, which keeps
+      the Restart fix.
+    - Rung 4 is now `openGraph, moveTo graph-tab, setGraphRange all`: Hazbot steps
+      back beside the opened panel.
+    - Rung 5 is now `setGraphRange all, moveTo graph{series, steepest},
+      highlightGraph, pointAt`: Hazbot goes right next to the line, then lights it
+      and points at the same moment.
+    - Beside the line, Hazbot stands to the point's lower right, pointing left, or
+      to its lower left when there is no room. Its feet stay above the Show All
+      Data control.
+    - **This reverses E11's "Hazbot's box does not intersect the plot".** The new
+      checks: the hand is within 40 px of the steepest point, which Hazbot's body
+      does not cover. Not covering the control is unchanged.
+    - `pulse` no longer flashes for 1.6 s and vanishes. The ring stays on, bolder
+      and pulsing, following its control, until the new action `clearPulse` (the
+      ladder's cleanup for `pulse`) or until the control leaves the screen. The
+      action itself still completes after 1.6 s.
+    - Gaze: the eyes slide together and the head turns slightly, instead of the
+      eye bones rotating. See `docs/completion/gaze.md`.
+
 - [x] **Unit E11: Show all the data** (follow-up to M2; evidence for the need in
   `docs/completion/M2.md`, "What the screenshots show"). A view-tier action
   `setGraphRange { range: "all" | "recent" }`, realised by pressing the simulation's

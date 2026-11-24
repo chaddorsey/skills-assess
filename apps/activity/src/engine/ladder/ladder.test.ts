@@ -183,11 +183,12 @@ describe("graph-tab: the exact action sequence at rungs 1–5", () => {
         { type: "pointAt", target: TAB },
       ],
       [{ type: "pulse", anchor: "right-panel-tab" }],
-      [{ type: "openGraph" }, { type: "setGraphRange", range: "all" }],
+      [{ type: "openGraph" }, { type: "moveTo", target: TAB }, { type: "setGraphRange", range: "all" }],
       // DEVIATION (docs/completion/E6.md): the plan names rung 5 "pointAt
       // graph"; the line is also lit in the graph's own drawing first.
       [
         { type: "setGraphRange", range: "all" },
+        { type: "moveTo", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
         { type: "highlightGraph", series: "zone2", stretch: "whole" },
         { type: "pointAt", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       ],
@@ -199,9 +200,10 @@ describe("graph-tab: the exact action sequence at rungs 1–5", () => {
     // Wait out rung 5: ceiling reached, the episode ends timed-out, and the
     // graph highlight it put up is cleared (plan amendment 31).
     await h.clock.advance(LADDER_WAIT_MS[5]);
-    // Only the highlight is undone: the graph stays open and showing all the
-    // data (Unit E11: the range is not set back to recent).
-    expect(h.actions().slice(seen)).toEqual([{ type: "clearGraphHighlight" }]);
+    // The rung-3 pulse ring and the highlight are undone: the graph stays open
+    // and showing all the data (Unit E11: the range is not set back to recent).
+    expect(h.actions().slice(seen)).toEqual(expect.arrayContaining([{ type: "clearPulse" }, { type: "clearGraphHighlight" }]));
+    expect(h.actions().slice(seen)).toHaveLength(2);
     expect(h.uptakes().map((u) => [u.supportSeq, u.outcome])).toEqual(
       h.supports().map((s) => [s.seq, "timed-out"]),
     );
@@ -337,7 +339,7 @@ describe("a Hazbot-opened graph", () => {
     const h = harness();
     h.ladder.start({ ...GRAPH_TAB, rung: 4 });
     await h.clock.advance(0);
-    expect(h.actions()).toEqual([{ type: "openGraph" }, { type: "setGraphRange", range: "all" }]);
+    expect(h.actions()).toEqual([{ type: "openGraph" }, { type: "moveTo", target: TAB }, { type: "setGraphRange", range: "all" }]);
     const rung4 = h.supports().at(-1)!;
     const dispatched = h.record.entries().find((e) => e.kind === "action-dispatched")!;
 
@@ -446,6 +448,7 @@ describe("a dispatcher refusal", () => {
     expect(h.actions()).toEqual([
       { type: "pulse", anchor: "right-panel-tab" },
       { type: "openGraph" },
+      { type: "moveTo", target: TAB },
       { type: "setGraphRange", range: "all" },
     ]);
     // The refused rung lends no assistance: the highest REALISED rung is 4.
@@ -479,6 +482,7 @@ describe("a dispatcher refusal", () => {
     await h.clock.advance(LADDER_WAIT_MS[5]);
     expect(h.actions()).toEqual([
       { type: "setGraphRange", range: "all" },
+      { type: "moveTo", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       { type: "highlightGraph", series: "zone2", stretch: "whole" },
       { type: "pointAt", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       { type: "clearGraphHighlight" },
@@ -508,6 +512,7 @@ describe("a Hazbot-shown range", () => {
     await h.clock.advance(0);
     expect(h.actions()).toEqual([
       { type: "setGraphRange", range: "all" },
+      { type: "moveTo", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       { type: "highlightGraph", series: "zone2", stretch: "whole" },
       { type: "pointAt", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
     ]);
@@ -599,6 +604,7 @@ describe("rungs 6–7: words from the caller; rung 8 unreachable", () => {
     expect(h.supports().map((s) => s.ladderRung)).toEqual([5, 6, 7]);
     expect(h.actions()).toEqual([
       { type: "setGraphRange", range: "all" },
+      { type: "moveTo", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       { type: "highlightGraph", series: "zone2", stretch: "whole" },
       { type: "pointAt", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       { type: "say", presenter: "hazbot", text: ask.text },

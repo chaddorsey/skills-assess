@@ -42,6 +42,7 @@ const GOOD: Record<string, unknown> = {
   clearGraphHighlight: { type: "clearGraphHighlight" },
   highlight: { type: "highlight", region: { name: "burned", index: 0 }, style: "tint" },
   clearHighlight: { type: "clearHighlight" },
+  clearPulse: { type: "clearPulse" },
   cover: { type: "cover", anchor: "terrain-button" },
   uncover: { type: "uncover", anchor: "terrain-button" },
   hold,

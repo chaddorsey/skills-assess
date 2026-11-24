@@ -123,7 +123,9 @@ export const LADDER_TARGETS: { readonly [T in LadderTargetId]: LadderTarget } = 
           // plan amendment 58). By default the graph shows only the last
           // twenty points, by which time a fire is often over and both lines
           // are flat (docs/completion/M2.md, "What the screenshots show").
-          return [{ type: "openGraph" }, { type: "setGraphRange", range: "all" }];
+          // Hazbot steps back beside the opened panel (it stood by the closed
+          // tab, where the panel now is) before the range is pressed.
+          return [{ type: "openGraph" }, { type: "moveTo", target: TAB }, { type: "setGraphRange", range: "all" }];
         case 5:
           // Focus: all the data shown first (Unit E11; nothing is pressed when
           // it already is — after rung 4, or a student's own press), so a
@@ -134,6 +136,9 @@ export const LADDER_TARGETS: { readonly [T in LadderTargetId]: LadderTarget } = 
           return o.series
             ? [
                 { type: "setGraphRange", range: "all" },
+                // Owner, 2026-11-23: Hazbot goes right next to the line first,
+                // then the line lights and Hazbot points at the same moment.
+                { type: "moveTo", target: graph(o.series, "steepest") },
                 { type: "highlightGraph", series: o.series, stretch: "whole" },
                 { type: "pointAt", target: graph(o.series, "steepest") },
               ]
@@ -286,6 +291,8 @@ export function cleanupFor(action: Action): Action | null {
       return { type: "clearHighlight" };
     case "setPrompt":
       return { type: "clearPrompt" };
+    case "pulse":
+      return { type: "clearPulse" };
     default:
       return null;
   }

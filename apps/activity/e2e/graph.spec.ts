@@ -174,13 +174,24 @@ test("the graph: Hazbot opens it (attributed), points at a line, and lights it i
   // A graph target does not exist while the panel is closed.
   expect((await h<any>(page, "resolveTarget", { kind: "graph", series: "zone1", stretch: "steepest" })).point).toBeNull();
 
-  // Hazbot's feet beside the closed graph tab stay above the simulation's bottom
-  // bar, so it never stands over Restart (owner report after M2).
+  // Beside the CLOSED graph tab: within arm's reach of its near edge (owner,
+  // 2026-11-23), and never over Restart (owner report after M2): either the
+  // feet are above the bar or Hazbot is clear of Restart sideways.
   const tabStand = (await h<any>(page, "resolveTarget", { kind: "anchor", id: "right-panel-tab" })).stand;
+  const tabRect = (await h<any>(page, "bridge.anchorRect", "right-panel-tab")).rect;
   const restart = await h<any>(page, "bridge.anchorRect", "restart-button");
   expect(tabStand, "a standing spot for the graph tab").not.toBeNull();
   expect(restart.found).toBe(true);
-  expect(tabStand.y).toBeLessThan(restart.rect.y);
+  expect(tabRect.x - tabStand.x, "feet 40-110 px left of the tab: the hand reaches it").toBeGreaterThanOrEqual(40);
+  expect(tabRect.x - tabStand.x).toBeLessThanOrEqual(110);
+  expect(tabStand.y < restart.rect.y || tabStand.x - 50 > restart.rect.x + restart.rect.width).toBe(true);
+
+  // A pulse stays on, pulsing, until cleared (owner, 2026-11-23).
+  await dispatch(page, { type: "pulse", anchor: "right-panel-tab" });
+  await page.waitForTimeout(3000);
+  expect(await page.locator(".pulse-ring").count(), "the ring is still there after 3 s").toBe(1);
+  await dispatch(page, { type: "clearPulse" });
+  expect(await page.locator(".pulse-ring").count(), "clearPulse removes it").toBe(0);
 
   // ---- openGraph: pressed once, the echo is Hazbot's ----
   const shownBefore = (await chartTabShown(page)).length;
@@ -219,10 +230,12 @@ test("the graph: Hazbot opens it (attributed), points at a line, and lights it i
   measure.zone1SteepestNearestLinePixelPx = near;
   expect(near, "a pixel of zone 1's line colour within 3 px of the point").not.toBeNull();
   expect(near!).toBeLessThanOrEqual(3);
-  // Hazbot would stand left of the panel, not over the graph.
-  const panel = await h<any>(page, "bridge.anchorRect", "right-panel");
-  expect(panel.found).toBe(true);
-  expect(target.stand.x).toBeLessThan(panel.rect.x);
+  // Owner, 2026-11-23 (plan amendment 60): Hazbot stands right next to the
+  // line, within an arm's reach of the point (hand about 47-63 px from the
+  // feet), and not on the point itself.
+  const dx = Math.abs(target.stand.x - p.x);
+  expect(dx, "feet within arm's reach of the point, horizontally").toBeGreaterThanOrEqual(30);
+  expect(dx).toBeLessThanOrEqual(95);
 
   // ---- highlightGraph{zone1, whole}: drawn by the chart itself ----
   const lit = await dispatch(page, { type: "highlightGraph", series: "zone1", stretch: "whole" });
@@ -301,7 +314,8 @@ test("the graph: Hazbot opens it (attributed), points at a line, and lights it i
   await page.waitForTimeout(1500);
   expect((await rangeToggles()).length, "a second setGraphRange all presses nothing").toBe(togglesBefore + 1);
   expect((await h<any>(page, "bridge.graph.read")).allData).toBe(true);
-  // The control lies inside the open panel, where a standing Hazbot must not be.
+  // The control lies inside the open panel.
+  const panel = await h<any>(page, "bridge.anchorRect", "right-panel");
   const control = await h<any>(page, "bridge.graph.range");
   measure.rangeControlRect = control.rect;
   expect(control.rect.x).toBeGreaterThanOrEqual(panel.rect.x);

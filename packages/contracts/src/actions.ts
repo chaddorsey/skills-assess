@@ -134,6 +134,9 @@ export interface EmoteAction { readonly type: "emote"; readonly name: Emote }
 export interface GoHomeAction { readonly type: "goHome" }
 // A nonverbal cue on a control (R24). Any anchor, extras included.
 export interface PulseAction { readonly type: "pulse"; readonly anchor: AnyAnchorId }
+// End every pulse ring (owner, 2026-11-23: a pulse stays on, pulsing, until
+// cleared — the ladder clears it when its episode ends).
+export interface ClearPulseAction { readonly type: "clearPulse" }
 // Words. `presenter` says whether Hazbot (a bubble at its head) or the
 // activity (the prompt area) is speaking.
 export interface SayAction {
@@ -201,6 +204,7 @@ export type Action =
   | EmoteAction
   | GoHomeAction
   | PulseAction
+  | ClearPulseAction
   | SayAction
   | ViewAction
   | RestoreViewAction
@@ -229,6 +233,7 @@ export const ACTION_TYPES = [
   "emote",
   "goHome",
   "pulse",
+  "clearPulse",
   "say",
   "view",
   "restoreView",
@@ -277,6 +282,7 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   emote: { tier: "indicate", words: false, params: { name: { kind: "enum", values: EMOTES } } },
   goHome: { tier: "indicate", words: false, params: {} },
   pulse: { tier: "indicate", words: false, params: { anchor: { kind: "anyAnchor" } } },
+  clearPulse: { tier: "indicate", words: false, params: {} },
   say: {
     tier: "indicate",
     words: true,

@@ -89,6 +89,7 @@ export function createRealisers(context: RealiserContext): RealiserTable {
       context.character ? accept(context.character.play(action.name)) : refuse(NO_CHARACTER),
     goHome: (_action, context) => (context.character ? accept(context.character.goHome()) : refuse(NO_CHARACTER)),
     pulse: (action, context) => (context.surface ? accept(context.surface.pulse(action.anchor)) : refuse(NO_SURFACE)),
+    clearPulse: (_action, context) => (context.surface ? accept(context.surface.clearPulse()) : refuse(NO_SURFACE)),
     say: words,
     setPrompt: words,
     clearPrompt: (_action, context) => {

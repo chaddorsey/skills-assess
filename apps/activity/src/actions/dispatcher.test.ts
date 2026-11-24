@@ -75,6 +75,7 @@ function world(extra: Partial<DispatcherOptions> = {}) {
     setPrompt: (text: string) => void calls.push(`setPrompt ${text}`),
     clearPrompt: () => void calls.push("clearPrompt"),
     pulse: (a: AnchorId) => void calls.push(`pulse ${a}`),
+    clearPulse: () => void calls.push("clearPulse"),
   };
   // Anchors and surface places exist; regions exist only once the test adds them.
   const regions = new Map<string, Point>();

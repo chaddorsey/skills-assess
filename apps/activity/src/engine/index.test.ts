@@ -296,7 +296,7 @@ describe("the M2 story at the level of the record", () => {
 
     await w.clock.advance(LADDER_WAIT_MS[3]);
     expect(rung()).toEqual([1, 2, 3, 4]);
-    expect(w.actions().slice(-2)).toEqual([{ type: "openGraph" }, { type: "setGraphRange", range: "all" }]);
+    expect(w.actions().slice(-3)).toEqual([{ type: "openGraph" }, { type: "moveTo", target: TAB }, { type: "setGraphRange", range: "all" }]);
     await w.clock.advance(100);
     const shown = w.of("student-event").filter((e) => e.name === "ChartTabShown");
     expect(shown).toHaveLength(1);
@@ -324,8 +324,10 @@ describe("the M2 story at the level of the record", () => {
       { type: "pointAt", target: TAB },
       { type: "pulse", anchor: "right-panel-tab" },
       { type: "openGraph" },
+      { type: "moveTo", target: TAB },
       { type: "setGraphRange", range: "all" },
       { type: "setGraphRange", range: "all" },
+      { type: "moveTo", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       { type: "highlightGraph", series: "zone2", stretch: "whole" },
       { type: "pointAt", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
     ]);
@@ -353,7 +355,7 @@ describe("the M2 story at the level of the record", () => {
     // control but the graph tab and (Unit E11, amendment 58) its range control.
     expect(w.actions().some((a) => a.type === "say" || a.type === "setPrompt")).toBe(false);
     expect(new Set(w.actions().map((a) => a.type))).toEqual(
-      new Set(["lookAt", "moveTo", "pointAt", "pulse", "openGraph", "setGraphRange", "highlightGraph", "clearGraphHighlight", "goHome"]),
+      new Set(["lookAt", "moveTo", "pointAt", "pulse", "clearPulse", "openGraph", "setGraphRange", "highlightGraph", "clearGraphHighlight", "goHome"]),
     );
     // Nothing further is decided: the same evidence does not fire the row again.
     await w.clock.advance(5 * 60_000);

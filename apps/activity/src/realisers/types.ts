@@ -57,6 +57,8 @@ export interface SurfacePort {
   clearPrompt(): void;
   // A nonverbal cue on a control (R24). Any anchor, the extras included.
   pulse(anchor: AnyAnchorId): PortResult;
+  // End every pulse ring now.
+  clearPulse(): void;
 }
 
 // Covers and holds. The dispatcher supplies this itself from its hold manager

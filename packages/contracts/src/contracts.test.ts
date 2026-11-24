@@ -53,8 +53,9 @@ describe("vocabulary", () => {
     });
     expect(ACTION_SPECS.clearGraphHighlight).toEqual({ tier: "annotate", words: false, params: {} });
     expect(ACTION_SPECS.stepTo).toEqual({ tier: "indicate", words: false, params: { target: { kind: "target" } } });
-    // Unit E11 added setGraphRange: was 22.
-    expect(ACTION_TYPES).toHaveLength(23);
+    // Unit E11 added setGraphRange: was 22. clearPulse (2026-11-23): was 23.
+    expect(ACTION_TYPES).toHaveLength(24);
+    expect(ACTION_SPECS.clearPulse).toEqual({ tier: "indicate", words: false, params: {} });
   });
 
   // Unit E11 (plan amendment 58): showing all the data is a view action, like

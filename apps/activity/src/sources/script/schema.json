@@ -30,6 +30,7 @@
         "emote",
         "goHome",
         "pulse",
+        "clearPulse",
         "say",
         "view",
         "restoreView",
@@ -309,6 +310,18 @@
             },
             "anchor": {
               "$ref": "#/$defs/anyAnchorId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "clearPulse"
             }
           }
         },

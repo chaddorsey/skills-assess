@@ -185,6 +185,7 @@ const hazbotBox = async (page: Page): Promise<Rect | null> => {
   if (x0 === Infinity) return null;
   return { x: x0 / scale, y: y0 / scale, width: (x1 + 1 - x0) / scale, height: (y1 + 1 - y0) / scale };
 };
+const inside = (p: { x: number; y: number }, r: Rect): boolean => p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height;
 const intersects = (a: Rect, b: Rect): boolean =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
@@ -299,7 +300,7 @@ test("M2 pass A: asked before told; led up the ladder to the graph; Hazbot opens
   expect(rise, "the lit line rises at least 15 px from its first drawn point to its last").toBeGreaterThanOrEqual(15);
   const rangeSet = (await record(page)).filter((e) => e.kind === "student-event" && e.name === "GraphDataRangeToggled" && e.seq > opened.seq);
   notes["A.rangeToggled"] = rangeSet.map((e) => ({ actor: e.actor, causeSeq: e.causeSeq, assistance: e.assistance, data: e.data }));
-  // Hazbot stands clear of the graph's Show All Data control and of the plot.
+  // Hazbot stands clear of the graph's Show All Data control.
   const control = await h<any>(page, "bridge.graph.range");
   expect(control, "the range control is on the page").not.toBeNull();
   const box = await hazbotBox(page);
@@ -309,7 +310,16 @@ test("M2 pass A: asked before told; led up the ladder to the graph; Hazbot opens
   expect(box, "Hazbot is drawn").not.toBeNull();
   expect(box!.height, "the measured box is Hazbot-sized").toBeGreaterThanOrEqual(100);
   expect(intersects(box!, control.rect), "Hazbot's box does not intersect the Show All Data control").toBe(false);
-  expect(intersects(box!, plot), "Hazbot's box does not intersect the plot area").toBe(false);
+  // Owner, 2026-11-23 (plan amendment 60): Hazbot stands right next to the lit
+  // line and points at it: its hand within 40 px of the steepest point, which
+  // its body does not cover.
+  const pointed = (await h<any>(page, "resolveTarget", { kind: "graph", series: litAction.series, stretch: "steepest" })).point;
+  const hz = await h<any>(page, "hazbot");
+  const handGap = Math.min(...[hz.handL, hz.handR].map((q: any) => Math.hypot(q.x - pointed.x, q.y - pointed.y)));
+  notes["A.pointed"] = pointed;
+  notes["A.handGap"] = handGap;
+  expect(handGap, "Hazbot's hand within 40 px of the line's steepest point").toBeLessThanOrEqual(40);
+  expect(inside(pointed, box!), "Hazbot's body does not cover the point it points at").toBe(false);
   const litHalo = haloPixels(lit.png, lit.scale, plot);
   // The ladder clears the highlight when the episode ends (amendment 31).
   await expect
