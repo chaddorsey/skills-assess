@@ -419,8 +419,11 @@ run by the orchestrator: activity 801 passed, 1 skipped).**
       does not cover. Not covering the control is unchanged.
     - `pulse` no longer flashes for 1.6 s and vanishes. The ring stays on, bolder
       and pulsing, following its control, until the new action `clearPulse` (the
-      ladder's cleanup for `pulse`) or until the control leaves the screen. The
-      action itself still completes after 1.6 s.
+      ladder's cleanup for `pulse`), until the control leaves the screen, or until
+      it moves more than 24 px. The graph tab slides when the panel opens, so the
+      ring ends then; while it stayed on, its animation also inflated M2's
+      screenshot-diff measurement of Hazbot's box (a 340×378 px "box"). The action
+      itself still completes after 1.6 s.
     - Gaze: the eyes slide together and the head turns slightly, instead of the
       eye bones rotating. See `docs/completion/gaze.md`.
 

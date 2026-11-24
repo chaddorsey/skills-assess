@@ -29,6 +29,8 @@ const HAND_GAP = 12;
 const THINKING_STAND_BELOW = 170;
 const PULSE_MS = 1600;
 const PULSE_PAD = 6;
+// A pulsed control that moves this far has changed state; its ring ends.
+const PULSE_MOVED_PX = 24;
 // Controls in the simulation's bottom bar beyond Concord's ten (EXTRA_ANCHOR_IDS):
 // Hazbot stands by them as by any bar control.
 const EXTRA_BAR_CONTROLS = ["vegetation-key-switch"] as const;
@@ -325,9 +327,8 @@ export function mountActions(
     // A ring around a control, on our own surface. Controls sit in the
     // simulation's bar, never on the terrain. Owner, 2026-11-23: the ring
     // STAYS, pulsing, until `clearPulse` (the ladder's cleanup when the
-    // episode ends) or until its control leaves the screen; it follows the
-    // control if the control moves (the graph tab slides when the panel
-    // opens). The action itself completes after PULSE_MS, so a rung's later
+    // episode ends), until its control leaves the screen, or until the
+    // control moves to a new place (the graph tab slides when the panel opens). The action itself completes after PULSE_MS, so a rung's later
     // actions are not held up.
     pulse(anchor: AnyAnchorId) {
       const found = bridge.anchorRect(anchor);
@@ -346,9 +347,12 @@ export function mountActions(
         });
       place(found.rect);
       document.body.appendChild(ring);
+      // Ends when the control leaves the screen or moves to a new place (the
+      // graph tab slides left when the panel opens: the cue has done its job).
+      const start = found.rect;
       const follow = window.setInterval(() => {
         const now = bridge.anchorRect(anchor);
-        if (!now.found || now.rect.width === 0) end();
+        if (!now.found || now.rect.width === 0 || Math.hypot(now.rect.x - start.x, now.rect.y - start.y) > PULSE_MOVED_PX) end();
         else place(now.rect);
       }, 100);
       const end = () => {
