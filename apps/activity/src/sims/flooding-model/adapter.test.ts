@@ -1,0 +1,146 @@
+// Plan 004, unit S3: the flood adapter, its nine curriculum pages, and the
+// registry entry. The page table is checked against
+// `docs/sims/flooding-model/CURRICULUM.md`, read here, never copied.
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { FLOOD_KEY, FLOOD_PAGE_IDS } from "@hazbot/contracts";
+import { simByKey, SIM_KEYS } from "../index";
+import { resolveFrame } from "../../sim-frame";
+import { floodAdapter, floodQuery } from "./adapter";
+
+const CURRICULUM = readFileSync(new URL("../../../../../docs/sims/flooding-model/CURRICULUM.md", import.meta.url), "utf8");
+
+// Section 1a of CURRICULUM.md: one row per embed, the URL character for
+// character, with literal newlines written as `\n`.
+const exactUrls: Map<string, string> = new Map(
+  [...CURRICULUM.matchAll(/^\| (A\dP\d+) \((?:ref )?(\d+)\) \| `(.*)` \|$/gm)].map((m) => [
+    m[1]!.toLowerCase(),
+    m[3]!.replace(/\\n/g, "\n"),
+  ]),
+);
+
+// Section 1: the sim pages are the bold rows.
+const simPageTitles: Map<string, string> = new Map(
+  [...CURRICULUM.matchAll(/^\| \*\*(A\dP\d+)\*\* \| \*\*(.+?)\*\* \| \*\*yes\*\* \|/gm)].map((m) => [m[1]!.toLowerCase(), m[2]!]),
+);
+
+// The simulation's own reader (upstream/flooding-model/src/config.ts,
+// getURLParam at 083868b), applied to the URL as a browser holds it.
+function simReads(href: string, name: string): string | true | null {
+  const results = new RegExp(`[?&]${name.replace(/[[\]]/g, "\\$&")}(=([^&#]*)|&|#|$)`).exec(href);
+  if (!results) return null;
+  if (!results[2]) return true;
+  return decodeURIComponent(results[2].replace(/\+/g, " "));
+}
+
+// Every key the URL carries: the query split on `&`, with a leading `?` on a
+// key dropped (the sim's `[?&]name=` matches `&?name=` too).
+function keysOf(href: string): string[] {
+  const q = new URL(href).search.slice(1);
+  return q
+    .split("&")
+    .map((seg) => seg.replace(/^\?+/, "").split("=")[0]!)
+    .filter((k) => k !== "");
+}
+
+describe("the flood pages", () => {
+  const list = floodAdapter.pages.list;
+
+  it("are the nine embedding pages of sequence 678, in the curriculum's order", () => {
+    expect(simPageTitles.size).toBe(9);
+    expect(exactUrls.size).toBe(9);
+    expect(list.map((p) => p.id)).toEqual([...simPageTitles.keys()]);
+    expect(list.map((p) => p.id)).toEqual([...FLOOD_PAGE_IDS]);
+    for (const p of list) expect(p.title).toBe(simPageTitles.get(p.id));
+  });
+
+  it("each page id yields exactly CURRICULUM.md's key and value pairs", () => {
+    for (const p of list) {
+      const raw = exactUrls.get(p.id)!;
+      // A browser's URL parser strips surrounding spaces and drops newlines.
+      const href = new URL(raw.trim()).href;
+      expect(Object.keys(p.params), p.id).toEqual(keysOf(href));
+      for (const [key, value] of Object.entries(p.params)) expect(value, `${p.id} ${key}`).toBe(simReads(href, key));
+    }
+  });
+
+  it("matches the curriculum's per-page table on the values that switch things on", () => {
+    const by = (id: string) => list.find((p) => p.id === id)!.params;
+    expect(by("a1p7")).toMatchObject({ preset: "past", maxLevees: "0", tabs: "[maps,graph]", mapType: "topo", view3d: "true", extremeRain: "false", veryLongStorm: "false", activeTab: "graph" });
+    expect(by("a2p6").rainStrength).toBe(" [0.0025, 0.005, 0.009, 0.02]");
+    expect(by("a3p4")).toMatchObject({ preset: "present", tabs: "[maps,graph,gauge1,gauge2,gauge3]", mapType: "permeability", view3d: "true" });
+    expect(by("a4p5").maxLevees).toBe("10");
+    expect(by("a5p2")).not.toHaveProperty("view3d");
+    expect(by("a5p2")).not.toHaveProperty("extremeRain");
+    expect(by("a5p4")).toMatchObject({ preset: "future", mapType: "perm", rainStrength: "[0.0025,0.005,0.0125,0.01]" });
+    // Eight of the nine set view3d=true; A5P2 leaves it unset.
+    expect(list.filter((p) => p.params.view3d === "true").map((p) => p.id)).toEqual(FLOOD_PAGE_IDS.filter((id) => id !== "a5p2"));
+  });
+
+  it("builds a query the simulation reads back to the same values, with no newline or bare space", () => {
+    for (const p of list) {
+      const q = floodQuery(p);
+      expect(q).not.toMatch(/[\s?#]/);
+      const href = new URL(`http://localhost/sim/flooding-model/index.html?${q}`).href;
+      expect(keysOf(href)).toEqual(Object.keys(p.params));
+      for (const [key, value] of Object.entries(p.params)) expect(simReads(href, key), `${p.id} ${key}`).toBe(value);
+    }
+    expect(floodQuery(list.find((p) => p.id === "a2p1")!)).toBe(
+      "permeabilityValues=[0.001,0.002,0.0008]&maxLevees=0&tabs=[maps,graph]&mapType=topo&activeTab=graph&extremeRain=false&view3d=true&preset=past&veryLongStorm=false",
+    );
+  });
+});
+
+describe("the flood adapter", () => {
+  it("is registered under its key, after wildfire", () => {
+    expect(FLOOD_KEY).toBe("flooding-model");
+    expect(floodAdapter.key).toBe(FLOOD_KEY);
+    expect(SIM_KEYS).toEqual(["wildfire-model", "flooding-model"]);
+    expect(simByKey("flooding-model")).toEqual({ ok: true, key: "flooding-model", adapter: floodAdapter });
+  });
+
+  it("resolves ?sim=flooding-model&page=<id> to that page's query, and defaults to the first page", () => {
+    const r = resolveFrame("?sim=flooding-model&page=a3p4", simByKey);
+    expect(r.ok && r.page.id).toBe("a3p4");
+    expect(r.ok && r.params).toBe(floodQuery(floodAdapter.pages.list[3]!));
+    const d = resolveFrame("?sim=flooding-model", simByKey);
+    expect(d.ok && d.page.id).toBe("a1p7");
+    const bad = resolveFrame("?sim=flooding-model&page=a2p3", simByKey);
+    expect(bad).toEqual({ ok: false, message: `Unknown page "a2p3" for the simulation "flooding-model". Known pages: ${FLOOD_PAGE_IDS.join(", ")}.` });
+  });
+
+  it("supplies none of the capabilities S3 does not build (K7: absent, not stubbed)", () => {
+    for (const member of ["runLifecycle", "runData", "graphRead", "graphControl", "regions", "highlight", "camera", "predicates", "scripts", "engine"] as const) {
+      expect(floodAdapter, member).not.toHaveProperty(member);
+    }
+  });
+
+  it("has an empty layout and vocabulary until S9 fills them, and every layout id is in the vocabulary (K3)", () => {
+    expect(floodAdapter.layout).toEqual({ barControls: [], panel: null });
+    expect(floodAdapter.vocabulary).toEqual({ anchors: {}, regions: [], graphSeries: [] });
+    const ids = [...floodAdapter.layout.barControls];
+    for (const id of ids) expect(Object.keys(floodAdapter.vocabulary.anchors)).toContain(id);
+  });
+});
+
+describe("fixtures/flooding-model/log-stream-a2p1.jsonl", () => {
+  it("is a stream of {name, data?, at} events with SimulationStarted and a natural SimulationEnded", () => {
+    const stream = readFileSync(new URL("../../../../../fixtures/flooding-model/log-stream-a2p1.jsonl", import.meta.url), "utf8");
+    const events = stream
+      .split("\n")
+      .filter((l) => l.trim() !== "")
+      .map((l) => JSON.parse(l) as { name: string; data?: any; at: number });
+    for (const e of events) {
+      expect(Object.keys(e).filter((k) => k !== "data").sort()).toEqual(["at", "name"]);
+      expect(typeof e.at).toBe("number");
+    }
+    const names = events.map((e) => e.name);
+    expect(names).toContain("SimulationStarted");
+    const started = events.find((e) => e.name === "SimulationStarted")!;
+    expect(started.data).toMatchObject({ rainIntensity: "heavy", stormDuration: 3, startingWaterLevel: "medium", presetName: "past" });
+    const ended = events.find((e) => e.name === "SimulationEnded")!;
+    expect(ended.data.reason).toBe("ByItself");
+    expect(ended.data.outcome.timeInDays).toBe(14);
+    expect(names.indexOf("SimulationStarted")).toBeLessThan(names.indexOf("SimulationEnded"));
+  });
+});

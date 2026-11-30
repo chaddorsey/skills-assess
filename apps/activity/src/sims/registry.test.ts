@@ -28,8 +28,8 @@ describe("the simulation registry", () => {
     expect(found).toEqual({
       ok: false,
       key: "nope",
-      known: ["wildfire-model"],
-      message: 'Unknown simulation "nope". Known simulations: wildfire-model.',
+      known: ["wildfire-model", "flooding-model"],
+      message: 'Unknown simulation "nope". Known simulations: wildfire-model, flooding-model.',
     });
   });
 

@@ -4,11 +4,13 @@
 
 import type { SimAdapter } from "@hazbot/contracts";
 import { WILDFIRE_KEY, wildfireAdapter } from "./wildfire-model/adapter";
+import { FLOOD_KEY, floodAdapter } from "./flooding-model/adapter";
 
 export const DEFAULT_SIM_KEY = WILDFIRE_KEY;
 
 export const SIMS: { readonly [key: string]: SimAdapter } = {
   [WILDFIRE_KEY]: wildfireAdapter,
+  [FLOOD_KEY]: floodAdapter,
 };
 
 export const SIM_KEYS: readonly string[] = Object.keys(SIMS);
