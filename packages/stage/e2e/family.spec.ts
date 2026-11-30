@@ -313,7 +313,7 @@ for (const id of CHARACTERS) {
       expect(errors).toEqual([]);
     });
 
-    test("showCard zeroes the eye, brow and mouth nodes and shows the card; hideCard restores them; no blink while shown", async ({ page }) => {
+    test("showCard zeroes the eye, brow and mouth nodes and shows the card; hideCard restores them (not a hidden screen mouth, FR-13); no blink while shown", async ({ page }) => {
       const { errors } = await openFamily(page, id);
       const r = await page.evaluate(async () => {
         const t = (window as Handle).__familyTest;
@@ -344,7 +344,10 @@ for (const id of CHARACTERS) {
         character.hideCard();
         t.tick(1);
         const names = [...character.manifest.face.hide_nodes, character.manifest.face.card.node];
-        return Object.fromEntries(names.map((n: string) => [n, character.model.getObjectByName(n).scale.toArray()]));
+        return {
+          scales: Object.fromEntries(names.map((n: string) => [n, character.model.getObjectByName(n).scale.toArray()])),
+          screenMouth: character.manifest.face.screen_mouth !== false,
+        };
       });
       console.log(`[${id}] card hidden:`, JSON.stringify(hidden));
       const card = r.names[r.names.length - 1]!;
@@ -354,9 +357,10 @@ for (const id of CHARACTERS) {
       }
       expect(r.worstHiddenScale).toBe(0);
       expect(r.blinkRan).toBe(false);
+      // FR-13: a sibling with face.screen_mouth false keeps its mouth at 0 with the card hidden too
       for (const n of r.names) {
-        const want = n === card ? 0 : 1;
-        for (const v of hidden[n]) expect(Math.abs(v - want)).toBeLessThan(1e-6);
+        const want = n === card || (n === "mouth" && !hidden.screenMouth) ? 0 : 1;
+        for (const v of hidden.scales[n]) expect(Math.abs(v - want)).toBeLessThan(1e-6);
       }
       expect(r.before[card]).toEqual([0, 0, 0]);
       expect(errors).toEqual([]);

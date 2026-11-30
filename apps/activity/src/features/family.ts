@@ -1,0 +1,409 @@
+// The family on the surface (task D1, plan
+// docs/plans/2026-11-20-002-feat-hazbot-family-rig-plan.md, "Family-ready
+// pass"). Loaded on demand, only when the URL carries `family=` (see main.ts);
+// without the switch none of this exists and the surface is unchanged.
+//
+// Owner decisions this follows:
+// - FR-9: the family may take centre stage over the simulation, more than
+//   three at a time. Slots are spread across the middle of the simulation's
+//   frame, not beside it (at 1280 x 800 there is no room beside it, D4).
+// - FR-9a: the simulation stays live and keeps running. The family is drawn on
+//   Hazbot's stage canvas, which takes no pointer events, so nothing blocks
+//   the simulation's controls; collisions are logged (docs/completion/FR-D4.md).
+// - FR-11: only chick, crocodile and rabbit are built. A layout with more
+//   slots repeats ids as stand-ins, e.g. `family=chick,crocodile,rabbit,chick,rabbit`.
+//
+// `family=1` means the three built characters.
+import { FamilyCharacter, SIGN_DEFAULTS, type FamilyAssetUrls, type Hand } from "@hazbot/stage";
+import type { Point } from "@hazbot/contracts";
+import type { FeatureContext } from "../main";
+import type { Hazbot } from "./hazbot";
+import type { Surface } from "../surface";
+import skeleton from "../../../../assets/family/skeleton.json?url";
+import chickManifest from "../../../../assets/family/chick/manifest.json?url";
+import chickGlb from "../../../../assets/family/chick/chick.glb?url";
+import chickClips from "../../../../assets/family/chick/clips.json?url";
+import crocodileManifest from "../../../../assets/family/crocodile/manifest.json?url";
+import crocodileGlb from "../../../../assets/family/crocodile/crocodile.glb?url";
+import crocodileClips from "../../../../assets/family/crocodile/clips.json?url";
+import rabbitManifest from "../../../../assets/family/rabbit/manifest.json?url";
+import rabbitGlb from "../../../../assets/family/rabbit/rabbit.glb?url";
+import rabbitClips from "../../../../assets/family/rabbit/clips.json?url";
+
+export const SIBLINGS = ["chick", "crocodile", "rabbit"] as const;
+export type SiblingId = (typeof SIBLINGS)[number];
+
+const ASSETS: Record<SiblingId, FamilyAssetUrls> = {
+  chick: { manifest: chickManifest, glb: chickGlb, clips: chickClips, skeleton },
+  crocodile: { manifest: crocodileManifest, glb: crocodileGlb, clips: crocodileClips, skeleton },
+  rabbit: { manifest: rabbitManifest, glb: rabbitGlb, clips: rabbitClips, skeleton },
+};
+
+/** The siblings a `family=` value asks for, in slot order; unknown ids are dropped. */
+export function parseFamily(value: string): SiblingId[] {
+  if (value === "1" || value === "true") return [...SIBLINGS];
+  return value
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s): s is SiblingId => (SIBLINGS as readonly string[]).includes(s));
+}
+
+/**
+ * Foot points of `n` slots, centre stage over the simulation frame (FR-9):
+ * spread evenly across its middle, at most `maxGap` px apart, feet on one
+ * ground line `ground` of the way down the frame.
+ */
+export function slotsOver(sim: { x: number; y: number; width: number; height: number }, n: number, { span = 0.8, maxGap = 240, ground = 0.82 } = {}): Point[] {
+  const gap = n > 1 ? Math.min(maxGap, (sim.width * span) / (n - 1)) : 0;
+  const cx = sim.x + sim.width / 2;
+  const y = sim.y + sim.height * ground;
+  return Array.from({ length: n }, (_, i) => ({ x: cx + (i - (n - 1) / 2) * gap, y }));
+}
+
+export interface Family {
+  readonly ids: readonly SiblingId[];
+  readonly members: readonly FamilyCharacter[];
+  slots(): Point[];
+}
+
+type Rect = { x: number; y: number; w: number; h: number };
+/** C2 prototypes (task C2); see the comment at "C2" in mountFamily. */
+export const SIGN_LAYOUTS = ["plain", "stagger", "focus"] as const;
+export type SignLayout = (typeof SIGN_LAYOUTS)[number];
+type LayoutReport = { cols: number; rows: number; px: number; overflow: boolean } | null;
+
+export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazbot>, value: string): Promise<Family> {
+  const ids = parseFamily(value);
+  const hazbot = await hazbotReady;
+  const surface: Surface = ctx.surface;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const members = await Promise.all(
+    ids.map(async (id) => {
+      const c = await FamilyCharacter.load(hazbot.stage, { urls: ASSETS[id], home: { x: -1000, y: -1000 } });
+      c.sizeLike(hazbot.character);
+      c.setReducedMotion(reduced);
+      c.setBase("eager-idle", 0);
+      return c;
+    }),
+  );
+  const slots = () => slotsOver(surface.rectOf("sim"), members.length);
+  // Off-stage until entered: placed at their slots but hidden.
+  slots().forEach((p, i) => {
+    const c = members[i]!;
+    c.setPosition(p.x, p.y);
+    void c.leave({ instant: true });
+  });
+
+  const project = (pts: { x: number; y: number; z: number }[]): Rect => {
+    const s = pts.map((v) => hazbot.stage.screenFromWorld(v as never));
+    const xs = s.map((p) => p.x);
+    const ys = s.map((p) => p.y);
+    return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+  };
+
+  // ---------------------------------------------------------------- C2
+  // Sign layouts for several long answers (task C2), prototypes for the owner
+  // to judge with 3, 4 and 5 boards (FR-9, FR-11 stand-ins):
+  // - "plain": every board as C1 lays it out (up to 9 x 4 cells), in the
+  //   default hand. Boards overlap (FR-D4.md, 2026-11-30).
+  // - "stagger": boards at most 1.8 slot gaps wide; every other sibling holds
+  //   its board higher (the pole lengthened by the lower row's tallest board
+  //   plus 12 px), so neighbours at the same height are two gaps apart; each
+  //   holds its sign in the hand on the outer side.
+  // - "focus": every board compact (at most one slot gap wide and two rows; a
+  //   longer answer ends in an ellipsis); `address(i)` grows one to its full
+  //   text, lifted above the others' row, and lowers the others.
+  // Either way an edge sibling holds its board inward if the outer side would
+  // run off the screen.
+  let shown: { texts: (string | null)[]; layout: SignLayout; addressed: number | null; px?: number } | null = null;
+  const gap = () => {
+    const s = slots();
+    return s.length > 1 ? s[1]!.x - s[0]!.x : surface.rectOf("sim").width * 0.4;
+  };
+  const outerHand = (i: number): Hand => {
+    const s = slots();
+    const cx = surface.rectOf("sim").x + surface.rectOf("sim").width / 2;
+    return s[i]!.x > cx + 1 ? "L" : "R"; // a character faces the viewer: its right hand is on screen left
+  };
+  const cellPx = (c: FamilyCharacter) => SIGN_DEFAULTS.cellSize * c.screenUnitPixels;
+  const signFor = (i: number, text: string, layout: SignLayout, addressed: boolean) => {
+    const c = members[i]!;
+    let hand: Hand = layout === "plain" && !addressed ? c.defaultHand : outerHand(i);
+    if (layout === "plain" && !addressed) {
+      const r = c.produceSign({ text, hand });
+      return { done: r.done, layout: r.layout ?? null };
+    }
+    const g = gap();
+    const px = cellPx(c);
+    const maxCols = Math.max(1, Math.min(9, Math.floor(((layout === "stagger" ? 1.8 : 0.95) * g) / px)));
+    const textOptions = layout === "stagger" ? staggerOptions(i) : compactOptions(i);
+    let pole = {};
+    if (layout === "stagger" && i % 2 === 1) {
+      // the lower row's tallest board, from its text layout, plus 12 px
+      const lowRows = Math.max(
+        1,
+        ...shown!.texts.map((t, k) => (k % 2 === 0 && t != null ? members[k]!.signTextLayout(t, staggerOptions(k)).rows * cellPx(members[k]!) : 0)),
+      );
+      pole = lengthened(c, lowRows + 12);
+    }
+    if (addressed) {
+      // "focus": the grown board rises above the row of compact boards (the
+      // tallest of the others, plus 12 px), so it is not hidden behind them
+      const others = Math.max(
+        1,
+        ...shown!.texts.map((t, k) => (k !== i && t != null ? members[k]!.signTextLayout(t, compactOptions(k)).rows * cellPx(members[k]!) : 0)),
+      );
+      pole = lengthened(c, others + 12);
+    }
+    // an edge sibling holds its board inward when the outer side would run
+    // off the screen (2026-11-30, 5-stagger.png: the right-hand board was cut)
+    const w = c.signTextLayout(text, addressed ? {} : textOptions).cols * px;
+    const x = slots()[i]!.x;
+    const reach = w + 0.45 * c.pixelHeight; // board width plus the arm's reach beside the body
+    if (hand === "R" && x - reach < 0) hand = "L";
+    else if (hand === "L" && x + reach > window.innerWidth) hand = "R";
+    const r = c.produceSign({ text, hand, textOptions: addressed ? undefined : textOptions, ...pole });
+    return { done: r.done, layout: r.layout ?? null };
+  };
+  // Owner, 2026-11-30: boards wrap their text and keep roughly a 3:2 landscape
+  // shape (sign-text.ts `aspect`), and the signs shown together share one text
+  // size (`px`): the largest size, 18 down to 14, at which every answer fits.
+  const SIGN_ASPECT = 1.5;
+  const staggerOptions = (k: number, px = shown?.px) => ({
+    maxCols: Math.max(1, Math.min(9, Math.floor((1.8 * gap()) / cellPx(members[k]!)))),
+    aspect: SIGN_ASPECT,
+    px,
+  });
+  const sharedPx = (texts: (string | null)[]): number => {
+    for (let px = 18; px > 14; px -= 0.5)
+      if (texts.every((t, k) => t == null || !members[k]!.signTextLayout(t, staggerOptions(k, px)).overflow)) return px;
+    return 14;
+  };
+  const compactOptions = (k: number) => ({ maxCols: Math.max(1, Math.min(9, Math.floor((0.95 * gap()) / cellPx(members[k]!)))), maxRows: 2 });
+  /** Pole options that lift the board `px` screen pixels above where it would be. */
+  const lengthened = (c: FamilyCharacter, px: number) => {
+    const extra = px / c.screenUnitPixels; // GLB units of this character
+    const below = SIGN_DEFAULTS.stance * SIGN_DEFAULTS.poleLength;
+    const above = c.signClear?.pole_length ?? SIGN_DEFAULTS.poleLength - below;
+    const poleLength = above + extra + below;
+    return { poleLength, stance: below / poleLength };
+  };
+  const produceAll = async (jobs: ({ done: Promise<unknown>; layout: { cols: number; rows: number; px: number; overflow: boolean } | null } | null)[]): Promise<LayoutReport[]> => {
+    await Promise.all(jobs.map((j) => j?.done));
+    return jobs.map((j) => (j?.layout ? { cols: j.layout.cols, rows: j.layout.rows, px: j.layout.px, overflow: j.layout.overflow } : null));
+  };
+  const boardRects = () => members.map((c) => (c.sign && c.sign.state !== "stowed" ? project(c.sign.boardCorners()) : null));
+  const overlaps = () => {
+    const b = boardRects();
+    const out: { a: number; b: number; area: number }[] = [];
+    for (let i = 0; i < b.length; i++)
+      for (let j = i + 1; j < b.length; j++) {
+        const p = b[i];
+        const q = b[j];
+        if (!p || !q) continue;
+        const w = Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x);
+        const h = Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y);
+        if (w > 0 && h > 0) out.push({ a: i, b: j, area: Math.round(w * h) });
+      }
+    return out;
+  };
+
+  // ---------------------------------------------------------------- C4
+  // Picking a sign (task C4; docs/completion/FR-C4-proposal.md; owner
+  // decision FR-14). The stage canvas takes no pointer events (so the
+  // simulation stays live, FR-9a), so while a pick is open a transparent
+  // <button> lies over each shown board, and only there: it tracks the
+  // board's on-screen rectangle every frame, padded 6 px. Tab moves through
+  // the boards in slot order; Enter/Space or a click picks. The pick is
+  // CHANGEABLE (FR-14): picking another sign makes that sibling react and
+  // lowers and fades the rest (see "Looks" below). Hazbot does not comment (FR-14). Each pick is announced
+  // as a `family:signpicked` window event { sibling, slot, text } and kept in
+  // `picks()`; the stream event `family.signPicked` of FR-D2-proposal.md is
+  // the engine plan's to add.
+  const PICK_PAD = 6;
+  let pickLayer: HTMLDivElement | null = null;
+  let pickRaf = 0;
+  let picked: number | null = null;
+  const pickHistory: { sibling: SiblingId; slot: number; text: string }[] = [];
+  const pickStyle = document.createElement("style");
+  pickStyle.textContent = `
+    .family-pick { position: fixed; inset: 0; z-index: 22; pointer-events: none; }
+    .family-pick button { position: fixed; pointer-events: auto; background: transparent; border: 0; padding: 0;
+      border-radius: 6px; cursor: pointer; }
+    .family-pick button:hover, .family-pick button:focus-visible { outline: 3px solid #1f6feb; outline-offset: 0; }
+    .family-pick button[aria-pressed="true"] { outline: 3px solid #1a7f37; }
+  `;
+  document.head.append(pickStyle);
+
+  // Looks (owner, 2026-11-30): after a pick the unpicked signs "lower a bit
+  // and fade slightly"; hovering (or focusing) an unpicked sign brightens it
+  // and raises it a little, inviting the click; hovering any sign makes that
+  // sibling hold still (no bob) until the pointer leaves. Lifts are in screen
+  // px, converted to each character's GLB units.
+  const UNPICKED = { lift: -14, opacity: 0.55, bright: 0.92 };
+  const INVITE = { lift: 8, opacity: 1, bright: 1.15 };
+  let hovered: number | null = null;
+  const lookIn = (c: FamilyCharacter, l: { lift: number; opacity: number; bright: number } | null) =>
+    c.sign?.setLook(l ? { ...l, lift: l.lift / c.screenUnitPixels } : {});
+  const restyle = () =>
+    members.forEach((c, k) => lookIn(c, picked === null || k === picked ? null : k === hovered ? INVITE : UNPICKED));
+  const hover = (k: number, on: boolean) => {
+    if (on) hovered = k;
+    else if (hovered === k) hovered = null;
+    members[k]!.holdStill(on && reacting !== k);
+    restyle();
+  };
+  let reacting: number | null = null;
+
+  const pickSign = async (i: number): Promise<void> => {
+    const text = shown?.texts[i];
+    if (text == null || !members[i]?.sign) return;
+    picked = i;
+    pickHistory.push({ sibling: ids[i]!, slot: i, text });
+    pickLayer?.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    window.dispatchEvent(new CustomEvent("family:signpicked", { detail: { sibling: ids[i], slot: i, text } }));
+    restyle();
+    // the picked sibling reacts even under the pointer, then holds still again if still hovered
+    const c = members[i]!;
+    reacting = i;
+    c.holdStill(false);
+    await c.play("react-positive");
+    if (reacting === i) reacting = null;
+    if (hovered === i && pickLayer) c.holdStill(true);
+  };
+
+  const placeHitAreas = () => {
+    if (!pickLayer) return;
+    const rects = boardRects();
+    pickLayer.querySelectorAll("button").forEach((b, k) => {
+      const r = rects[k];
+      b.hidden = !r;
+      if (!r) return;
+      b.style.left = `${r.x - PICK_PAD}px`;
+      b.style.top = `${r.y - PICK_PAD}px`;
+      b.style.width = `${r.w + 2 * PICK_PAD}px`;
+      b.style.height = `${r.h + 2 * PICK_PAD}px`;
+    });
+    pickRaf = requestAnimationFrame(placeHitAreas);
+  };
+
+  const openPick = (): number => {
+    closePick();
+    if (!shown) return 0;
+    picked = null;
+    pickLayer = document.createElement("div");
+    pickLayer.className = "family-pick";
+    pickLayer.dataset.testid = "family-pick";
+    pickLayer.setAttribute("role", "group");
+    pickLayer.setAttribute("aria-label", "Pick the idea you agree with");
+    members.forEach((_, k) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const t = shown!.texts[k];
+      b.setAttribute("aria-label", `${ids[k]}'s idea: ${t ?? ""}`);
+      b.setAttribute("aria-pressed", "false");
+      b.dataset.slot = String(k);
+      b.hidden = t == null;
+      b.addEventListener("click", () => void pickSign(k));
+      b.addEventListener("pointerenter", () => hover(k, true));
+      b.addEventListener("pointerleave", () => hover(k, false));
+      b.addEventListener("focus", () => hover(k, true));
+      b.addEventListener("blur", () => hover(k, false));
+      pickLayer!.append(b);
+    });
+    document.body.append(pickLayer);
+    placeHitAreas();
+    return pickLayer.querySelectorAll("button:not([hidden])").length;
+  };
+
+  function closePick(): void {
+    cancelAnimationFrame(pickRaf);
+    pickLayer?.remove();
+    pickLayer = null;
+    hovered = null;
+    for (const c of members) {
+      c.holdStill(false);
+      lookIn(c, null);
+    }
+  }
+
+  // Debug handle (window.__hazbot.family), for tests and for looking: every
+  // call returns plain data.
+  ctx.debug.family = {
+    ids: () => [...ids],
+    slots: () => slots(),
+    feet: () => members.map((c) => c.footPoint()),
+    offstage: () => members.map((c) => c.offstage),
+    visors: () => members.map((c) => c.visorRect()),
+    boards: () => boardRects(),
+    signText: () => members.map((c) => (c.sign ? c.sign.state : null)),
+    /** Every sibling enters onto its slot, 250 ms apart; resolves with each result. */
+    enter: async (): Promise<boolean[]> =>
+      Promise.all(
+        slots().map(async (p, i) => {
+          await new Promise((r) => setTimeout(r, reduced ? 0 : i * 250));
+          return members[i]!.enter(p.x, p.y);
+        }),
+      ),
+    leave: async (): Promise<boolean[]> => Promise.all(members.map((c) => c.leave())),
+    /**
+     * Each sibling produces a sign with its text (task C1 layout); null for
+     * none. `layout` picks a C2 prototype (see SIGN_LAYOUTS above).
+     */
+    showSigns: async (texts: (string | null)[], layout: SignLayout = "plain"): Promise<LayoutReport[]> => {
+      shown = { texts, layout, addressed: null };
+      if (layout === "stagger") shown.px = sharedPx(texts);
+      return produceAll(texts.map((t, i) => (t == null ? null : signFor(i, t, layout, false))));
+    },
+    /**
+     * C2 prototype "focus": the addressed sibling's board grows to its full
+     * text (produced afresh, so it grows from nothing) and the others lower
+     * theirs; null puts every board back to its compact form, held.
+     */
+    address: async (i: number | null): Promise<LayoutReport[]> => {
+      if (!shown) return [];
+      const prev = shown.addressed;
+      shown.addressed = i;
+      const jobs = members.map((c, k) => {
+        const t = shown!.texts[k];
+        if (t == null || !c.sign) return null;
+        if (k === i) return signFor(k, t, shown!.layout, true);
+        if (k === prev) return signFor(k, t, shown!.layout, false);
+        return i === null ? { done: c.sign.state === "rest" ? c.sign.raise() : Promise.resolve(true), layout: null } : { done: c.sign.rest(), layout: null };
+      });
+      return produceAll(jobs);
+    },
+    /** C4: open a pick over the shown boards; returns how many boards can be picked. */
+    openPick: () => openPick(),
+    closePick: () => closePick(),
+    /** C4: pick slot i programmatically (as a click would); resolves when the reactions end. */
+    pick: (i: number) => pickSign(i),
+    picked: () => picked,
+    picks: () => pickHistory.map((p) => ({ ...p })),
+    /** C4: the hit areas' rectangles (null where hidden), or null when no pick is open. */
+    hitAreas: () =>
+      pickLayer
+        ? [...pickLayer.querySelectorAll("button")].map((b) => (b.hidden ? null : (({ x, y, width, height }) => ({ x, y, w: width, h: height }))(b.getBoundingClientRect())))
+        : null,
+    signStates: () => members.map((c) => c.sign?.state ?? null),
+    /** C4: each sign's emphasis target in screen px (lift), opacity and brightness; null without a sign. */
+    signLooks: () =>
+      members.map((c) => {
+        const t = c.sign?.getLook().target;
+        return t ? { lift: Math.round(t.lift * c.screenUnitPixels * 10) / 10, opacity: t.opacity, bright: t.bright } : null;
+      }),
+    stillness: () => members.map((c) => c.holdingStill),
+    /** Pairs of shown boards that overlap on screen, with the overlap in px^2. */
+    overlaps: () => overlaps(),
+  };
+
+  // Slots follow the layout.
+  window.addEventListener("resize", () => {
+    slots().forEach((p, i) => {
+      const c = members[i]!;
+      if (!c.offstage) c.setPosition(p.x, p.y);
+    });
+  });
+
+  return { ids, members, slots };
+}

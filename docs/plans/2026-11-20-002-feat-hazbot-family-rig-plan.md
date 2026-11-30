@@ -453,17 +453,105 @@ started; neither exists in 3D, so neither has clips or exits. Work proceeds
 with chick, crocodile, rabbit. C2's 4- and 5-board layouts use stand-ins
 (a second instance of a built animal, or the mannequin) in the extra slots.
 
-**Progress (read from disk).** Branch `family-fr-a` integrates everything of
-this pass; `family` itself has only the `main` merge and these amendments
-until `family-fr-a` is merged into it.
+**FR-12, 2026-11-30 (owner):** "Staggered is good." C2's layout is
+"stagger" (`FR-C.md` C2; `apps/activity/src/features/family.ts`). "focus" is
+not pursued as a layout; whether one sibling may lift its board to draw
+attention (the orchestrator's suggested combination) is not decided.
+The owner also raised the screen mouth on characters that have a physical
+mouth (crocodile jaw, chick beak, rabbit teeth); open, see the question of
+the same date in the session and `docs/completion/F3.md` "A mouth".
+
+**FR-13, 2026-11-30 (owner):** "This is good, yes -- let's go with it. If
+there are good ways in the Fable pass to add appropriate tweaks for additional
+mouth expressiveness without significant additional effort, we should explore
+them, yes, including giving them the speaking and reaction movements the
+screen mouth used to carry." Decided from side-by-side stills
+(`docs/completion/FR-shots/mouth/`, page `packages/stage/test-page/mouth.html`).
+- The siblings (chick, crocodile, rabbit) show **no screen mouth**: spec key
+  `screen_mouth: false` -> manifest `face.screen_mouth: false` -> the runtime
+  keeps the `mouth` node at scale 0 (`ScreenCard` `alwaysHidden`). GLBs
+  unchanged (byte-identical on rebuild). The costume piece is the mouth.
+- **An exception to the README rule** that the family's "eyes, brows, mouth
+  and blink must match Hazbot's": eyes, brows and blink still match; the
+  mouth does not apply to a sibling with a costume mouth. Hazbot's face is
+  unchanged (its smile stays). The mannequin keeps its screen mouth.
+- Rejected: keeping the smile above the jaw/beak (reads as two mouths — the
+  owner's own observation); dropping it only on crocodile and chick (the
+  rabbit's nose and teeth read as its mouth just as well in the stills).
+- Finding: no shared clip ever keyed the screen mouth (the family's shared
+  `speak` is a wordless "offer"), so hiding it removes no motion. Jaws
+  already move in own clips (crocodile `jaw-clack` and its reactions, the
+  chick's beak in its own clips); the rabbit's nose and teeth are rigid on
+  `head`.
+- `speak` joins `FAMILY_REPLACEABLE_CLIPS` (sibling bubbles, FR-10e). The
+  Fable pass (with FR-10b's four clips) gives each sibling a `speak` that
+  works its jaw/beak/muzzle and moves the costume mouth in its reactions,
+  with cheap extra mouth expressiveness where the character allows (e.g. a
+  rabbit muzzle add-on bone for a nose twitch and teeth).
+
+**FR-14, 2026-11-30 (owner), on C4 (`docs/completion/FR-C4-proposal.md`):**
+"Changeable and no for now." A sign pick is CHANGEABLE: while the pick is
+open the student may pick another sign; the newly picked sibling reacts, the
+previous one lowers. Hazbot does NOT comment on a pick for now; what follows
+a pick is the engine's next action (engine plan's next pass). Rejected: a
+single final pick; a Hazbot bubble on each pick (premature before the
+engine's §7.1 interactions exist).
+
+**FR-15, 2026-11-30 (owner).** (a) On the mouth pass's five points (speak
+pace and size; the chick's cap popping in surprise; the crocodile's 0.3 s
+gasp; the concern poses — crocodile teeth chatter, rabbit fists at chest;
+small open mouths, no dark inside the chick's beak): "Fine on all five
+questions -- these all look good for now." (b) Picking (C4): "Make the
+unpicked react/change a bit more strongly, yes -- lower a bit and fade
+slightly. When one sign is picked and the user hovers over a different one,
+react to the hover by brightening and slightly raising to acknowledge and
+invite a potential click. On hover over a given sign, freeze the bobbing of
+that sign; resume the bob on hover departure." Built as `SignProp.setLook`
+(lift along the pole through the fist, opacity, brightness) and
+`FamilyCharacter.holdStill` (the whole character pauses, since the sign rides
+the hand); values in `apps/activity/src/features/family.ts` "Looks":
+unpicked lift -14 px, opacity 0.55, brightness 0.92; invite lift +8 px,
+brightness 1.15. (c) "Go with the nose twitch": `FamilyCharacter.accent()`
+layers any sidecar channel "addon" clip over the body; `IDLE_ACCENTS =
+["nose-twitch"]` plays on its own every 3-8 s while idle. (d) "signs should
+be able to wrap text and attempt to keep roughly a 2:3 landscape aspect ratio
+but text should stay readable and relatively similar in size across the
+different displayed signs": `layoutSignText` options `aspect` (1.5,
+tolerance x1.2, largest board 9 x 6 with a shape) and `px` (fixed); the
+stagger layout lays all shown signs out at one shared size, the largest of
+18..14 px at which every answer fits.
+
+**Progress (read from disk).** `family-fr-a` was merged into `family` on
+2026-11-30 (`b245fec`) after the full stage e2e: 54 passed, 3 timed out under
+machine load (load ~28) and passed when re-run alone. Work continues on
+`family-fr-a`.
 - Done: A1/FR-1, A2, A3, A4, A5/FR-2, FR-3/3a, FR-4/4a, sign companions,
   B5 viewer (`FR-B5.md`), C1, C3 — see `docs/completion/FR-A.md`, `FR-C.md`.
-- Fable passes merged into `family-fr-a`: chick (`FR-E-chick.md`), crocodile
+- Fable passes merged: chick (`FR-E-chick.md`), crocodile
   (`FR-E-crocodile.md`), rabbit (`FR-E-rabbit.md`).
-- D2 written as a proposal (`FR-D2-proposal.md`), owner to decide.
-- Open: C2 prototypes (centre stage, 3–5 boards), C4 picking, D1 loading in
-  the activity (needs `FamilyCharacter.load` to take explicit URLs for Vite's
-  hashed assets), D4 collisions log, A6 performance on a real GPU, E11–E14.
+- FR-10b/FR-13: `FAMILY_REPLACEABLE_CLIPS` widened (four clips, then
+  `speak`). FR-13 (no screen mouth on the siblings) built, `1cfb559`.
+- Fable mouth pass (FR-13) done and merged into `family-fr-a` 2026-11-30:
+  chick `635c9e6` (`FR-E2-chick.md`), crocodile `898fb7a`
+  (`FR-E2-crocodile.md`), rabbit `8b6ed1f` (`FR-E2-rabbit.md`; new add-on
+  bones `muzzle` and `teeth`; own one-shots `nose-twitch`, `teeth-chatter`).
+  Each sibling now has its own `speak`, `react-surprise`, `react-concern`,
+  `change-of-mind`, `scramble-run`. Unit tests after the merges: 304 passed.
+  The rabbit-vs-chick shared-clip floor in `rabbit-glb.test.ts` now follows
+  the contract (15 clips outside FAMILY_REPLACEABLE_CLIPS), not FR-3's 20.
+  Open: a runtime layer to play the rabbit's `nose-twitch`/`teeth-chatter`
+  over a body clip (not built); owner judgements listed in each FR-E2 note.
+- D1 (done, `5e39307`): `FamilyCharacter.load({ urls })`; the activity mounts the
+  family under `?family=1` (or ids, repeats allowed as stand-ins) from
+  `apps/activity/src/features/family.ts`, on Hazbot's stage, centre stage
+  over the simulation; debug `__hazbot.family`; e2e
+  `apps/activity/e2e/family.spec.ts`, shots `docs/completion/FR-shots/D1/`.
+- D2: proposal amended by FR-10e/f; built in the engine plan's next pass.
+- C2: prototypes "stagger" and "focus" built and shot at 3/4/5 boards
+  (`FR-C.md` C2, `FR-shots/C2/`); owner chose stagger (FR-12).
+- C4: changeable sign pick built (FR-14; `FR-C4-proposal.md` "Built").
+- Open: D4 collisions log, A6
+  performance on a real GPU, E11–E14, sibling speech bubbles (FR-10e).
 - Owner questions of 2026-11-30 closed by FR-10.
 
 ## Design units that are NOT in this plan's goal

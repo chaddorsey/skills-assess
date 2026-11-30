@@ -42,8 +42,11 @@ import { readFamilyGlb, type FamilyGlb } from "./family-glb";
 
 const ID = "crocodile";
 // its own clips: the five of F4, and (family-ready pass, owner decision FR-3) its own
-// point, indicate-region, react-positive and celebrate in place of the shared ones
-const OWN_CLIPS = ["eager-idle", "enter-slide", "prone-to-stand", "tail-thump", "jaw-clack", "point", "indicate-region", "react-positive", "celebrate"] as const;
+// point, indicate-region, react-positive and celebrate in place of the shared ones;
+// and (owner decisions FR-10b and FR-13: no screen mouth, the jaw is the mouth) its own
+// speak, react-surprise, react-concern, change-of-mind and scramble-run
+const OWN_CLIPS = ["eager-idle", "enter-slide", "prone-to-stand", "tail-thump", "jaw-clack", "point", "indicate-region", "react-positive", "celebrate", "speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run"] as const;
+const REPLACED = ["celebrate", "change-of-mind", "eager-idle", "indicate-region", "point", "react-concern", "react-positive", "react-surprise", "scramble-run", "speak"];
 const ADDON_NODES = ["jaw", "tail_1", "tail_2", "tail_3", "tail_4", "tail_5"] as const;
 const MAX_BYTES = 1_300_000;
 const REPLACEABLE = FAMILY_REPLACEABLE_CLIPS; // Amendment F1-d as widened by FR-3
@@ -92,12 +95,14 @@ describe(`${ID}.glb: the plan's F4 metrics`, () => {
       .filter(([, c]) => c.replaces_shared)
       .map(([name]) => name);
     expect([...sidecar.replaces_shared].sort()).toEqual(flagged.sort());
+    // FR-E2 (docs/completion/FR-E2-crocodile.md): it replaces all ten replaceable clips, so 15 stay shared
+    expect([...sidecar.replaces_shared].sort()).toEqual(REPLACED);
   });
 
   it("holds every shared clip it does not replace byte-identical to the mannequin's", () => {
     const shared = FAMILY_SHARED_CLIP_NAMES.filter((n) => !sidecar.replaces_shared.includes(n));
     expect(shared.length).toBe(25 - sidecar.replaces_shared.length);
-    // FR-3: only FAMILY_REPLACEABLE_CLIPS may be replaced, so the other 20 are always shared
+    // FR-3: only FAMILY_REPLACEABLE_CLIPS may be replaced, so the others (15 since FR-10b and FR-13) are always shared
     expect(shared.length).toBeGreaterThanOrEqual(25 - FAMILY_REPLACEABLE_CLIPS.length);
     expect(compareSharedClips(mannequin, rig, shared)).toEqual([]);
     for (const name of shared) expect(sidecar.clips[name]!.shared).toBe(true);
@@ -107,7 +112,7 @@ describe(`${ID}.glb: the plan's F4 metrics`, () => {
     const shared = FAMILY_SHARED_CLIP_NAMES.filter(
       (n) => !sidecar.replaces_shared.includes(n) && !chickSidecar.replaces_shared.includes(n),
     );
-    // FR-3: whatever either replaces is one of FAMILY_REPLACEABLE_CLIPS; the other 20 are common to both
+    // FR-3: whatever either replaces is one of FAMILY_REPLACEABLE_CLIPS; the others (15 since FR-10b and FR-13) are common to both
     for (const n of FAMILY_SHARED_CLIP_NAMES) if (!FAMILY_REPLACEABLE_CLIPS.includes(n)) expect(shared).toContain(n);
     expect(compareSharedClips(chick, rig, shared)).toEqual([]);
   });
@@ -200,6 +205,40 @@ describe("crocodile.glb: what the manifest promises", () => {
     for (const name of ["eager-idle", "enter-slide", "prone-to-stand", "tail-thump"]) {
       for (const bone of TAIL) expect(keys(name, bone), `${name} ${bone}`).toBe(true);
     }
+  });
+
+  // FR-13: no screen mouth, so the jaw speaks and reacts
+  it("keys the jaw in speak and in every reaction it owns, and keeps their shared lengths and loop flags", () => {
+    for (const name of ["speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run", "react-positive", "celebrate", "point", "indicate-region"]) {
+      expect(keys(name, "jaw"), name).toBe(true);
+    }
+    const end = (c: { tracks: readonly { times: ArrayLike<number> }[] }) => Math.max(...c.tracks.map((t) => t.times[t.times.length - 1]!));
+    const mann = (name: string) => mannequin.clips.find((c) => c.name === name)!;
+    for (const name of REPLACED) {
+      expect(end(clip(name)), name).toBeCloseTo(end(mann(name)), 5);
+      expect(manifest.find((m) => m.name === name)!.loop, name).toBe(sidecar.clips[name]!.loop);
+    }
+    expect(manifest.find((m) => m.name === "speak")!.loop).toBe(true);
+    expect(manifest.find((m) => m.name === "scramble-run")!.loop).toBe(true);
+  });
+
+  it("speaks smaller than it clacks, and ends the speak loop with the jaw shut", () => {
+    // the jaw's rotation angle (degrees) from the quaternion keys; rest is the first key of jaw-clack
+    const angles = (name: string) => {
+      const t = clip(name).tracks.find((u) => u.node === "jaw" && u.path === "rotation")!;
+      const rest = clip("jaw-clack").tracks.find((u) => u.node === "jaw" && u.path === "rotation")!.values;
+      const out: number[] = [];
+      for (let i = 0; i < t.values.length; i += 4) {
+        const dot = Math.abs(t.values[i]! * rest[0]! + t.values[i + 1]! * rest[1]! + t.values[i + 2]! * rest[2]! + t.values[i + 3]! * rest[3]!);
+        out.push((2 * Math.acos(Math.min(1, dot)) * 180) / Math.PI);
+      }
+      return out;
+    };
+    const speak = angles("speak");
+    expect(Math.max(...speak)).toBeGreaterThan(12);
+    expect(Math.max(...speak)).toBeLessThan(Math.max(...angles("jaw-clack")) * 0.7);
+    expect(speak[0]!).toBeLessThan(0.01);
+    expect(speak[speak.length - 1]!).toBeLessThan(0.01);
   });
 
   it("starts prone-to-stand from the slide pose and ends it at rest", () => {

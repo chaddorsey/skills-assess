@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Stage } from "./stage";
 import type { ClipManifestEntry } from "./rig-contract";
-import { FamilyCharacter, type FamilyManifest } from "./family-character";
+import { FamilyCharacter, LEAVE_FADE_SECONDS, type FamilyManifest } from "./family-character";
 import { SignProp } from "./sign-prop";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -423,5 +423,207 @@ describe("Sign companions: the rabbit's ears sweep clear of a held sign (FR-E-ra
     const s = new SignProp(c, { front: new THREE.Texture(), back: new THREE.Texture() });
     await run(c, s.produce("R"));
     expect(c.companionLayers).toEqual([]);
+  });
+});
+
+describe("FR-10f: exits reuse the entrance where it travels forward, else fade", () => {
+  for (const k of [
+    { id: "rabbit", clip: "enter-hop", down: null },
+    { id: "crocodile", clip: "enter-slide", down: "prone-to-stand" },
+  ] as const) {
+    it(`${k.id}: leave() ${k.down ? `plays ${k.down} backwards, then ` : ""}${k.clip}s off the nearer edge and hides`, async () => {
+      const c = await load(k.id);
+      c.setPosition(900, 600);
+      tick(c, 30);
+      void c.produceSign({ front: new THREE.Texture(), back: new THREE.Texture() }).done;
+      tick(c, 30);
+      const seen = new Set<string>();
+      const reversed = new Set<string>();
+      const xs: number[] = [];
+      const p = c.leave();
+      expect(c.sign).toBeNull(); // the sign is put away first
+      let settled = false;
+      let value: boolean | undefined;
+      void p.then((v) => ((settled = true), (value = v)));
+      for (let i = 0; i < 2400 && !settled; i++) {
+        c.update(1 / 60);
+        await Promise.resolve();
+        for (const [n, a] of Object.entries(c.actions))
+          if (a.enabled && a.isRunning() && a.getEffectiveWeight() > 0.5) {
+            seen.add(n);
+            if (a.timeScale < 0) reversed.add(n);
+          }
+        xs.push(c.footPoint().x);
+      }
+      expect(settled).toBe(true);
+      expect(value).toBe(true);
+      expect(seen).toContain(k.clip);
+      if (k.down) expect(reversed).toContain(k.down);
+      // 900 > 640: the nearer edge is the right; it ends past it, never stepping back
+      expect(c.footPoint().x).toBeGreaterThan(1280);
+      for (let i = 1; i < xs.length; i++) expect(xs[i]!).toBeGreaterThanOrEqual(xs[i - 1]! - 1e-6);
+      expect(Math.abs(c.footPoint().y - 600)).toBeLessThan(1e-6);
+      expect(c.offstage).toBe(true);
+      if (k.down) expect(c.actions[k.down]!.timeScale).toBe(1);
+      // enter() brings it back, visible, on its mark
+      const back = await run(c, c.enter(700, 600), 2400);
+      expect(back.value).toBe(true);
+      expect(c.offstage).toBe(false);
+      expect(Math.hypot(c.footPoint().x - 700, c.footPoint().y - 600)).toBeLessThan(1e-3);
+    }, 60_000);
+  }
+
+  it("rabbit: leave({ to: 'left' }) goes off the left edge", async () => {
+    const c = await load("rabbit");
+    c.setPosition(900, 600);
+    const r = await run(c, c.leave({ to: "left" }), 2400);
+    expect(r.value).toBe(true);
+    expect(c.footPoint().x).toBeLessThan(0);
+    expect(c.offstage).toBe(true);
+  }, 60_000);
+
+  it("chick (entrance is a fall): leave() fades out in place in LEAVE_FADE_SECONDS", async () => {
+    const c = await load("chick");
+    c.setPosition(500, 600);
+    tick(c, 10);
+    const r = await run(c, c.leave(), 600);
+    expect(r.value).toBe(true);
+    expect(r.frames).toBeGreaterThanOrEqual(Math.floor(LEAVE_FADE_SECONDS * 60) - 1);
+    expect(r.frames).toBeLessThanOrEqual(Math.ceil(LEAVE_FADE_SECONDS * 60) + 2);
+    expect(Math.abs(c.footPoint().x - 500)).toBeLessThan(1e-6);
+    expect(c.offstage).toBe(true);
+  });
+
+  it("reduced motion: gone at once; stop() during a fade brings it back", async () => {
+    const c = await load("rabbit");
+    c.setPosition(900, 600);
+    c.setReducedMotion(true);
+    expect(await c.leave()).toBe(true);
+    expect(c.offstage).toBe(true);
+    const k = await load("chick");
+    const p = k.leave();
+    tick(k, 5);
+    k.stop();
+    expect(await p).toBe(false);
+    expect(k.offstage).toBe(false);
+  });
+});
+
+describe("FR-13: no screen mouth on a sibling whose costume has a mouth", () => {
+  for (const id of ANIMALS) {
+    it(`${id}: manifest face.screen_mouth is false; the mouth node stays at scale 0 through clips and the card`, async () => {
+      const c = await load(id);
+      expect(c.manifest.face.screen_mouth).toBe(false);
+      const mouth = c.model.getObjectByName("mouth")!;
+      expect(mouth.scale.length()).toBe(0); // from construction
+      let worst = 0;
+      for (const clip of ["speak", "react-surprise", "react-positive", "blink"]) {
+        if (!c.actions[clip]) continue;
+        void c.play(clip, { fade: 0 });
+        for (let i = 0; i < 90; i++) {
+          c.update(1 / 60);
+          worst = Math.max(worst, mouth.scale.length());
+        }
+      }
+      expect(worst).toBe(0);
+      c.showCard(new THREE.Texture());
+      tick(c, 5);
+      c.hideCard();
+      tick(c, 1);
+      expect(mouth.scale.length()).toBe(0);
+      // the rest of the face comes back with the card hidden
+      for (const n of ["eye_L", "eye_R", "brow_L", "brow_R"]) expect(c.model.getObjectByName(n)!.scale.length()).toBeGreaterThan(0.5);
+    });
+  }
+  it("mannequin (no costume mouth): screen_mouth true, the mouth shows", async () => {
+    const c = await load("mannequin");
+    expect(c.manifest.face.screen_mouth).toBe(true);
+    tick(c, 10);
+    expect(c.model.getObjectByName("mouth")!.scale.length()).toBeGreaterThan(0.5);
+  });
+});
+
+describe("C4 emphasis, hold still, accents (owner, 2026-11-30)", () => {
+  const corners = (s: SignProp) => s.boardCorners().map((v) => v.clone());
+  const maxMove = (a: THREE.Vector3[], b: THREE.Vector3[]) => Math.max(...a.map((v, i) => v.distanceTo(b[i]!)));
+
+  it("setLook: lift slides the board along the pole, the fist does not move; opacity and brightness reach their targets", async () => {
+    const c = await load("rabbit");
+    const s = new SignProp(c, { front: new THREE.Texture(), back: new THREE.Texture() });
+    await run(c, s.produce("R"), 600);
+    c.holdStill(true); // so only the look moves
+    tick(c, 2);
+    const before = corners(s);
+    const grip = c.grip("R").getWorldPosition(new THREE.Vector3());
+    s.setLook({ lift: -0.3, opacity: 0.55, bright: 0.9 });
+    tick(c, 60);
+    const l = s.getLook().now;
+    expect(l.lift).toBeCloseTo(-0.3, 3);
+    expect(l.opacity).toBeCloseTo(0.55, 3);
+    const after = corners(s);
+    // every corner moved down the pole by the same amount; the grip did not move
+    const d = after.map((v, i) => v.clone().sub(before[i]!));
+    for (const v of d) expect(v.distanceTo(d[0]!)).toBeLessThan(1e-6);
+    expect(d[0]!.y).toBeLessThan(0);
+    expect(c.grip("R").getWorldPosition(new THREE.Vector3()).distanceTo(grip)).toBeLessThan(1e-9);
+    expect((s.board.material[4] as THREE.MeshBasicMaterial).opacity).toBeCloseTo(0.55, 3);
+    expect((s.board.material[4] as THREE.MeshBasicMaterial).transparent).toBe(true);
+    s.setLook();
+    tick(c, 90);
+    expect(maxMove(corners(s), before)).toBeLessThan(1e-3);
+    expect((s.board.material[4] as THREE.MeshBasicMaterial).transparent).toBe(false);
+  });
+
+  it("holdStill: the board does not move while held; it moves again after", async () => {
+    const c = await load("crocodile");
+    const s = new SignProp(c, { front: new THREE.Texture(), back: new THREE.Texture() });
+    await run(c, s.produce("R"), 600);
+    c.holdStill(true);
+    const a = corners(s);
+    tick(c, 120);
+    // float noise only (the sign's own easing settles): < 1e-6 GLB units is far below a pixel
+    expect(maxMove(corners(s), a)).toBeLessThan(1e-6);
+    c.holdStill(false);
+    const b = corners(s);
+    tick(c, 60);
+    expect(maxMove(corners(s), b)).toBeGreaterThan(1e-4);
+  });
+
+  it("accents: the rabbit's nose-twitch plays over the body and hands the muzzle back; idle twitches come on their own", async () => {
+    const c = await load("rabbit");
+    // every clip on the "addon" channel can be layered: the two muzzle accents, and the ear clips too
+    expect(c.accentClips).toEqual(expect.arrayContaining(["nose-twitch", "teeth-chatter"]));
+    const twin = await load("rabbit");
+    const muzzle = c.model.getObjectByName("muzzle")!;
+    const twinMuzzle = twin.model.getObjectByName("muzzle")!;
+    // align the twin's idle-accent timer far away so it never twitches
+    (twin as unknown as { accentIn: number }).accentIn = 1e9;
+    (c as unknown as { accentIn: number }).accentIn = 1e9;
+    let differed = 0;
+    const p = c.accent("nose-twitch");
+    let done = false;
+    void p.then(() => (done = true));
+    for (let i = 0; i < 60 && !done; i++) {
+      c.update(1 / 60);
+      twin.update(1 / 60);
+      await Promise.resolve();
+      differed = Math.max(differed, muzzle.quaternion.angleTo(twinMuzzle.quaternion), muzzle.position.distanceTo(twinMuzzle.position));
+    }
+    expect(done).toBe(true);
+    expect(differed).toBeGreaterThan(1e-3);
+    c.update(1 / 60);
+    twin.update(1 / 60);
+    expect(muzzle.quaternion.angleTo(twinMuzzle.quaternion)).toBeLessThan(1e-5);
+    expect(muzzle.position.distanceTo(twinMuzzle.position)).toBeLessThan(1e-6);
+    // on its own: within 9 s of idling, a nose-twitch starts
+    const k = await load("rabbit");
+    let seen = false;
+    for (let i = 0; i < 9 * 60 && !seen; i++) {
+      k.update(1 / 60);
+      seen = k.accentPlaying === "nose-twitch";
+    }
+    expect(seen).toBe(true);
+    // not on a character without accents
+    expect((await load("chick")).accentClips).toEqual([]);
   });
 });

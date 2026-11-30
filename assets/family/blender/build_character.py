@@ -88,7 +88,7 @@ if REST_ONLY:
     raise SystemExit(0)
 
 # ----------------------------------------------------------------- clip table
-REPLACEABLE = ("eager-idle", "celebrate", "react-positive", "point", "indicate-region")  # F1-d, widened by FR-3; = FAMILY_REPLACEABLE_CLIPS in family-contract.ts
+REPLACEABLE = ("eager-idle", "celebrate", "react-positive", "point", "indicate-region", "react-concern", "change-of-mind", "react-surprise", "scramble-run", "speak")  # F1-d, widened by FR-3, FR-10b, FR-13; = FAMILY_REPLACEABLE_CLIPS in family-contract.ts
 rows = [dict(extra, name=n, seconds=s, loop=l, fn=fn, shared=True) for n, s, l, fn, extra in clips_shared.SHARED]
 SHARED_NAMES = [r["name"] for r in rows]
 if spec.get("clips"):
@@ -229,6 +229,10 @@ manifest = {
                  "family_bones": list(lib.FAMILY_BONES), "addon_bones": ADDONS},
     "face": {
         "hide_nodes": ["eye_L", "eye_R", "brow_L", "brow_R", "mouth"],
+        # owner decision FR-13 (plan "Family-ready pass"): a sibling whose
+        # costume has a mouth (jaw, beak, teeth) shows no screen mouth; the
+        # runtime keeps the `mouth` node at scale 0. Hazbot is not built here.
+        "screen_mouth": bool(spec.get("screen_mouth", True)),
         "card": {"node": "screen_card", "material": lib.CARD_MATERIAL, "rest_scale": 0,
                  "centre": gl(card_c), "width": round(2 * glass[0] * S, 5), "height": round(2 * glass[1] * S, 5),
                  "uv": "u 0..1 = the viewer's left..right; v 0..1 = top..bottom (glTF); texture.flipY = false"},

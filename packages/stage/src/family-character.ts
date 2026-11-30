@@ -55,6 +55,8 @@ export interface FamilyManifest extends FamilySidecar {
   readonly bounds: { readonly min: readonly number[]; readonly max: readonly number[] };
   readonly face: {
     readonly hide_nodes: readonly string[];
+    /** FR-13: false on a sibling whose costume has a mouth; the `mouth` node is kept at scale 0. Absent = true. */
+    readonly screen_mouth?: boolean;
     readonly card: { readonly node: string; readonly material: string; readonly width: number; readonly height: number };
   };
   readonly telescope: { readonly stroke: number; readonly nodes: Readonly<Record<Hand, readonly string[]>> };
@@ -73,9 +75,23 @@ export interface FamilyManifest extends FamilySidecar {
     Readonly<Record<string, { readonly contact?: number; readonly sided?: string; readonly held?: boolean; readonly shows?: readonly string[]; readonly to?: string; readonly travel?: ClipTravel; readonly sign_hand?: Hand }>>;
 }
 
+/**
+ * Every file of a family character by its own URL (task D1): for a bundler that
+ * renames assets (Vite's `?url` imports add a content hash), where the files
+ * no longer share a folder under their manifest names.
+ */
+export interface FamilyAssetUrls {
+  manifest: string;
+  glb: string;
+  clips: string;
+  skeleton: string;
+}
+
 export interface FamilyLoadOptions extends Omit<CharacterLoadOptions, "url" | "clipsUrl" | "pixelHeight"> {
-  /** The character's folder, ending in "/", e.g. "/assets/family/mannequin/". */
-  base: string;
+  /** The character's folder, ending in "/", e.g. "/assets/family/mannequin/". Ignored with `urls`. */
+  base?: string;
+  /** Each file's URL; when given, `base`, `skeletonUrl` and the manifest's file names are not used. */
+  urls?: FamilyAssetUrls;
   /** The family skeleton (default: `${base}../skeleton.json`). */
   skeletonUrl?: string;
   /** Pixels per GLB unit of a scale-1 character (Hazbot's). Default DEFAULT_UNIT_PIXELS. */
@@ -89,6 +105,12 @@ export interface FamilyLoadOptions extends Omit<CharacterLoadOptions, "url" | "c
  * `sizeLike(hazbot)` to match a Hazbot actually on the stage.
  */
 export const DEFAULT_UNIT_PIXELS = 80;
+
+/** Accent clips that also play on their own while idle (owner, 2026-11-30). */
+export const IDLE_ACCENTS: readonly string[] = ["nose-twitch"];
+
+/** How long a fading exit takes (FR-10f), seconds. */
+export const LEAVE_FADE_SECONDS = 0.4;
 
 /** The materials of a family character's (and Hazbot's) visor glass. */
 export const VISOR_MATERIALS = ["screen", "screen_dk"] as const;
@@ -200,18 +222,23 @@ export class FamilyCharacter extends Character implements SignHost {
    * Fetch the sidecar (`manifest.json`), the GLB, `clips.json` and the family
    * skeleton; check the stage's rig contract and the family contract; build.
    * Rejects with RigContractError or FamilyContractError naming every problem.
-   * Takes `{ base }` (the character's folder), or Character's `{ url }`, whose
-   * folder is then the base.
+   * Takes `{ base }` (the character's folder), `{ urls }` (each file by its own
+   * URL, task D1), or Character's `{ url }`, whose folder is then the base.
    */
   static override async load(stage: Stage, opts: FamilyLoadOptions | CharacterLoadOptions): Promise<FamilyCharacter> {
-    const given = "base" in opts ? opts.base : opts.url.slice(0, opts.url.lastIndexOf("/") + 1);
-    const base = given.endsWith("/") ? given : `${given}/`;
-    const manifest = (await (await fetchOk(`${base}manifest.json`)).json()) as FamilyManifest;
-    const url = `${base}${manifest.glb}`;
+    const fo = opts as Partial<FamilyLoadOptions>;
+    const urls = fo.urls;
+    let base = "";
+    if (!urls) {
+      const given = fo.base ?? (opts as CharacterLoadOptions).url.slice(0, (opts as CharacterLoadOptions).url.lastIndexOf("/") + 1);
+      base = given.endsWith("/") ? given : `${given}/`;
+    }
+    const manifest = (await (await fetchOk(urls?.manifest ?? `${base}manifest.json`)).json()) as FamilyManifest;
+    const url = urls?.glb ?? `${base}${manifest.glb}`;
     const [glbRes, clipsRes, skelRes] = await Promise.all([
       fetchOk(url),
-      fetchOk(`${base}${manifest.clips_json}`),
-      fetchOk(("skeletonUrl" in opts && opts.skeletonUrl) || `${base}../skeleton.json`),
+      fetchOk(urls?.clips ?? `${base}${manifest.clips_json}`),
+      fetchOk(urls?.skeleton ?? (fo.skeletonUrl || `${base}../skeleton.json`)),
     ]);
     const [buffer, clipMeta, skeleton] = await Promise.all([
       glbRes.arrayBuffer(),
@@ -284,9 +311,10 @@ export class FamilyCharacter extends Character implements SignHost {
       return { node: n, rest: n.position.clone() };
     };
     this.tele = { L: teleOf("L"), R: teleOf("R") };
-    // rest values of every node a sign clip moves (the bones are still at rest: no mixer update has run)
+    // rest values of every node a sign, companion or accent clip moves (the bones are still at rest: no mixer update has run)
     for (const [name, a] of Object.entries(this.actions)) {
-      if (manifest.clips[name]?.channel !== "sign" && !manifest.clips[name]?.sign_hand) continue;
+      const ch = (manifest.clips[name] as { channel?: string } | undefined)?.channel;
+      if (ch !== "sign" && ch !== "addon" && !manifest.clips[name]?.sign_hand) continue;
       for (const t of a.getClip().tracks) {
         const [nodeName, prop] = this.splitTrack(t.name);
         const n = this.model.getObjectByName(nodeName);
@@ -311,7 +339,10 @@ export class FamilyCharacter extends Character implements SignHost {
       node: card.node,
       material: card.material,
       aspect: card.width / card.height,
+      // FR-13: no screen mouth on a sibling whose costume has one
+      alwaysHidden: manifest.face.screen_mouth === false ? ["mouth"] : [],
     });
+    this.card.enforce();
     this.unitPixels = opts.unitPixels ?? DEFAULT_UNIT_PIXELS;
     this.setUnitPixels(this.unitPixels);
   }
@@ -735,6 +766,8 @@ export class FamilyCharacter extends Character implements SignHost {
    */
   async enter(px: number, py: number, opts: { clip?: string; from?: ScreenPoint; then?: string | null } = {}): Promise<boolean> {
     this.endPath(false);
+    this.endLeaveFade(false);
+    this.setFamilyOpacity(1);
     const clip = opts.clip ?? this.entranceClip();
     const tr = clip ? this.travelOf(clip) : undefined;
     if (!clip || !tr || this.reducedMotion) {
@@ -766,6 +799,97 @@ export class FamilyCharacter extends Character implements SignHost {
     this.setBase(prevBase, then ? 0 : 0.2);
     if (then) await this.play(then, { fade: 0 });
     return token === this.moveToken;
+  }
+
+  /**
+   * Leave the stage (owner decision FR-10f, plan "Family-ready pass"). Any
+   * sign is put away first. A character whose entrance travels forward
+   * (rabbit `enter-hop`, crocodile `enter-slide`) turns toward the nearer side
+   * edge (or `to`) and plays that loop off-stage, a whole number of cycles as in
+   * `enter`; if its entrance has a follow-up (the crocodile's `prone-to-stand`)
+   * that follow-up is first played backwards, so it goes down before it
+   * slides. Any other character (the chick's entrance is a fall) fades out.
+   * Under reduced motion, or with `instant`, it disappears at once. Off-stage the root is hidden
+   * (`offstage` true); `enter` brings it back. Resolves true when gone, false
+   * if superseded (stop, moveTo, enter, another leave).
+   */
+  async leave(opts: { to?: "left" | "right"; instant?: boolean } = {}): Promise<boolean> {
+    this.endPath(false);
+    this.endLeaveFade(false);
+    const token = ++this.moveToken;
+    if (this.sign) {
+      this.sign.dispose();
+      this.sign = null;
+    }
+    const clip = this.entranceClip();
+    const tr = clip ? this.travelOf(clip) : undefined;
+    if (this.reducedMotion || opts.instant) {
+      this.setFamilyOpacity(0);
+      return true;
+    }
+    if (!clip || !tr || tr.forward <= 0) {
+      const gone = await new Promise<boolean>((resolve) => {
+        this.leaveFade = { left: LEAVE_FADE_SECONDS, resolve };
+      });
+      return gone && token === this.moveToken;
+    }
+    this.moving = true;
+    const here = this.footPoint();
+    const right = opts.to ? opts.to === "right" : here.x > this.stage.width / 2;
+    const margin = this.pixelHeight + 40;
+    const exitX = right ? this.stage.width + margin : -margin;
+    this.faceToward(exitX);
+    const down = this.followUpOf(clip);
+    if (down) {
+      this.setBase(clip, 0);
+      const a = this.actions[down]!;
+      const played = this.play(down, { fade: 0.15 });
+      a.timeScale = -1;
+      a.time = a.getClip().duration;
+      await played;
+      a.timeScale = 1;
+      if (token !== this.moveToken) return false;
+    }
+    const from = this.root.position.clone();
+    const to = this.stage.worldFromScreen(exitX, here.y);
+    this.model.updateMatrixWorld(true);
+    const unit = this.model.getWorldScale(new THREE.Vector3()).x;
+    const cycles = Math.max(1, Math.round(from.distanceTo(to) / (Math.hypot(tr.forward, tr.up) * unit)));
+    this.setBase(clip, down ? 0 : 0.2);
+    this.travelLast.set(clip, 0);
+    const out = await new Promise<boolean>((resolve) => {
+      this.path = { clip, from, to, cycles, progress: 0, wraps: 0, resolve };
+    });
+    if (token === this.moveToken) this.moving = false;
+    if (!out) return false;
+    this.setFamilyOpacity(0);
+    this.setBase("idle", 0);
+    return true;
+  }
+
+  /** True after `leave` has taken the character off the stage. */
+  get offstage(): boolean {
+    return !this.root.visible;
+  }
+
+  private leaveFade: { left: number; resolve: (gone: boolean) => void } | null = null;
+
+  private setFamilyOpacity(o: number): void {
+    (this as unknown as { setOpacity(o: number): void }).setOpacity(o);
+  }
+
+  private endLeaveFade(gone: boolean): void {
+    const f = this.leaveFade;
+    this.leaveFade = null;
+    f?.resolve(gone);
+  }
+
+  private stepLeaveFade(dt: number): void {
+    const f = this.leaveFade;
+    if (!f) return;
+    f.left -= dt;
+    this.setFamilyOpacity(Math.max(0, f.left / LEAVE_FADE_SECONDS));
+    if (f.left <= 0) this.endLeaveFade(true);
   }
 
   private path: { clip: string; from: THREE.Vector3; to: THREE.Vector3; cycles: number; progress: number; wraps: number; resolve: (landed: boolean) => void } | null = null;
@@ -825,13 +949,101 @@ export class FamilyCharacter extends Character implements SignHost {
     torso.position.sub(this.torsoBob);
     this.torsoBob.set(0, 0, 0);
     this.resetCompanionBones();
-    super.update(dt);
+    this.resetAccentBones();
+    // holdStill (task C4): the body's clock stops; the sign's emphasis still eases
+    const body = this.still ? 0 : dt;
+    super.update(body);
     this.stepTravel();
-    this.stepOverlay(dt);
+    this.stepLeaveFade(dt);
+    this.stepOverlay(body);
     this.bobUpperBodyOnly();
-    this.stepCompanions(dt);
+    this.stepCompanions(body);
+    this.stepAccents(body);
     this.sign?.update(dt);
     this.card.enforce();
+  }
+
+  // ------------------------------------------------------------ hold still (task C4)
+  // Owner, 2026-11-30: while the pointer is over a sign, that sign stops
+  // bobbing, and resumes when it leaves. The sign rides the hand, so the whole
+  // character holds still: every clip, the ambient bob and the accents pause
+  // (their clock gets 0 s a frame); the sign's own emphasis (setLook) keeps
+  // easing. A travel or exit in progress is paused too.
+  private still = false;
+
+  /** Pause (true) or resume (false) the character's motion; see above. */
+  holdStill(on: boolean): void {
+    this.still = on;
+  }
+
+  get holdingStill(): boolean {
+    return this.still;
+  }
+
+  // ------------------------------------------------------------ accents
+  // A clip whose sidecar channel is "addon" (the rabbit's `nose-twitch` and
+  // `teeth-chatter`, docs/completion/FR-E2-rabbit.md) keys only a character's
+  // add-on bones; `accent(name)` plays it once as the top layer, over whatever
+  // the body is doing (fade in 0.06 s, out over its last 0.1 s), the same way
+  // the sign companions are layered. IDLE_ACCENTS also play on their own now
+  // and then (every 3-8 s, like a blink) while the character is not moving or
+  // holding still and motion is not reduced (owner, 2026-11-30: "Go with the
+  // nose twitch").
+  private accents: { name: string; clip: OverlayClip; time: number; resolve: (done: boolean) => void }[] = [];
+  private accentIn = 3 + Math.random() * 5;
+
+  /** Clip names with sidecar channel "addon" (accents). */
+  get accentClips(): string[] {
+    return Object.entries(this.manifest?.clips ?? {})
+      .filter(([n, c]) => (c as { channel?: string }).channel === "addon" && this.actions[n])
+      .map(([n]) => n);
+  }
+
+  /** Play an accent clip once over the body (see above). Resolves true when it ends, false if replaced or not an accent. */
+  accent(name: string): Promise<boolean> {
+    if (!this.accentClips.includes(name) || this.reducedMotion) return Promise.resolve(false);
+    for (const a of this.accents) a.resolve(false);
+    for (const a of this.accents) for (const t of a.clip.tracks) this.restore(t);
+    return new Promise((resolve) => {
+      this.accents = [{ name, clip: this.overlayClip(name, "both"), time: 0, resolve }];
+    });
+  }
+
+  /** The accent playing, or null (for tests). */
+  get accentPlaying(): string | null {
+    return this.accents[0]?.name ?? null;
+  }
+
+  private resetAccentBones(): void {
+    for (const a of this.accents) for (const t of a.clip.tracks) this.restore(t);
+  }
+
+  private stepAccents(dt: number): void {
+    if (dt > 0 && !this.moving && !this.reducedMotion && this.accents.length === 0) {
+      this.accentIn -= dt;
+      if (this.accentIn <= 0) {
+        this.accentIn = 3 + Math.random() * 5;
+        const idle = IDLE_ACCENTS.find((n) => this.accentClips.includes(n));
+        if (idle) void this.accent(idle);
+      }
+    }
+    const a = this.accents[0];
+    if (!a) return;
+    a.time += dt;
+    const d = a.clip.duration;
+    if (a.time >= d) {
+      this.accents = [];
+      for (const t of a.clip.tracks) this.restore(t);
+      a.resolve(true);
+      return;
+    }
+    const w = Math.min(1, a.time / 0.06, (d - a.time) / 0.1);
+    for (const t of a.clip.tracks) {
+      const v = t.interpolant.evaluate(a.time) as ArrayLike<number>;
+      const target = getProp(t.node, t.prop);
+      if (t.prop === "quaternion") (target as THREE.Quaternion).slerp(new THREE.Quaternion(v[0]!, v[1]!, v[2]!, v[3]!), w);
+      else (target as THREE.Vector3).lerp(new THREE.Vector3(v[0]!, v[1]!, v[2]!), w);
+    }
   }
 
   /**
@@ -885,6 +1097,7 @@ export class FamilyCharacter extends Character implements SignHost {
   /** Stop everything, as Character.stop; a sign mid-op goes back to the hold (a thrust's telescope back to rest). */
   override stop(fade?: number): void {
     this.endPath(false);
+    this.endLeaveFade(false);
     this.moveToken++; // an enter() waiting on its follow-up resolves false
     this.moving = false;
     super.stop(fade);

@@ -31,6 +31,8 @@ export interface ScreenCardSpec {
   readonly material: string;
   /** width / height of the card in the model (manifest face.card.width / height). */
   readonly aspect: number;
+  /** Node names kept at scale 0 always, card or not (FR-13: `mouth` when manifest face.screen_mouth is false). */
+  readonly alwaysHidden?: readonly string[];
 }
 
 const CARD_TEXTURE_HEIGHT = 192;
@@ -92,6 +94,8 @@ export function contentTexture(
 export class ScreenCard {
   readonly node: THREE.Object3D;
   readonly hidden: readonly THREE.Object3D[];
+  /** Nodes kept at scale 0 always (spec.alwaysHidden). */
+  readonly always: readonly THREE.Object3D[];
   readonly material: THREE.MeshStandardMaterial;
   private readonly restScales = new Map<THREE.Object3D, THREE.Vector3>();
   private readonly spec: ScreenCardSpec;
@@ -107,6 +111,11 @@ export class ScreenCard {
     this.hidden = spec.hideNodes.map((n) => {
       const o = model.getObjectByName(n);
       if (!o) throw new Error(`screen card: no node "${n}" to hide`);
+      return o;
+    });
+    this.always = (spec.alwaysHidden ?? []).map((n) => {
+      const o = model.getObjectByName(n);
+      if (!o) throw new Error(`screen card: no node "${n}" to keep hidden`);
       return o;
     });
     // rest scales: the face parts' (1) and the card's (0 in the GLB)
@@ -148,6 +157,7 @@ export class ScreenCard {
     if (!this.shown) return;
     this.shown = false;
     for (const [o, s] of this.restScales) o.scale.copy(s);
+    for (const o of this.always) o.scale.setScalar(0);
     this.material.map = null;
     this.material.emissiveMap = null;
     this.material.emissive = new THREE.Color(0x000000);
@@ -157,6 +167,7 @@ export class ScreenCard {
 
   /** Re-apply the shown state's scales; the character calls this after its mixers each frame. */
   enforce(): void {
+    for (const o of this.always) o.scale.setScalar(0);
     if (!this.shown) return;
     this.node.scale.setScalar(1);
     for (const o of this.hidden) o.scale.setScalar(0);

@@ -2,6 +2,7 @@
   "id": "chick",
   "about": "Unit F3, the pathfinder character: a hatchling robot that never took its eggshell off. Written by hand from docs/design/family/chick/ (turnaround, NOTES.md, build.py numbers), on assets/family/skeleton.json. Sheet units convert as au = sheet x 0.3435 (0.213 / 0.62), heights measured up from the ground line, plus about 1.5 au because the skeleton's joints sit higher than the STYLE.md plan's. Points are [front, left, up] in au (1 au = 2/66 GLB units) or bone-relative; see assets/family/blender/lib.py and docs/completion/F3.md.",
   "scale": 0.62,
+  "screen_mouth": false,
   "outline": 0.55,
   "palette": {
     "outline": "#070D28",
@@ -39,7 +40,7 @@
     "rest": {"ortho": 3.4, "look": [0, 0, 1.2]},
     "wide": {"ortho": 5.8, "look": [0, -0.5, 2.1]},
     "frame_view": {"size": 360, "ortho": 4.6, "look": [0, 0, 1.55]},
-    "frames": {"eager-idle": [0.0, 0.07, 0.36, 0.43, 0.64], "enter-drop": [0.0, 0.25, 0.5, 0.75], "egg-wobble": [0.0, 0.11, 0.26, 0.47, 0.63, 0.84], "hatch": [0.0, 0.17, 0.33, 0.46, 0.54, 0.58, 0.63, 0.75, 0.88, 1.0], "celebrate": [0.3, 0.42, 0.68], "react-positive": [0.3, 0.4], "point": [1.0], "indicate-region": [0.5, 1.0]}
+    "frames": {"eager-idle": [0.0, 0.07, 0.36, 0.43, 0.64], "enter-drop": [0.0, 0.25, 0.5, 0.75], "egg-wobble": [0.0, 0.11, 0.26, 0.47, 0.63, 0.84], "hatch": [0.0, 0.17, 0.33, 0.46, 0.54, 0.58, 0.63, 0.75, 0.88, 1.0], "celebrate": [0.3, 0.42, 0.68], "react-positive": [0.3, 0.4], "point": [1.0], "indicate-region": [0.5, 1.0], "speak": [0.07, 0.2, 0.33, 0.43, 0.585, 0.91], "react-surprise": [0.5], "react-concern": [0.5], "change-of-mind": [0.4, 0.86], "scramble-run": [0.0, 0.25]}
   },
   "parts": [
     {"shape": "ellipsoid", "bone": "head", "center": [-5.5, 0, 44.0], "r": [16.0, 21.0, 17.0], "n": 2.6, "segs": 36, "rows": 20, "tone": {"by": "up", "steps": [[33.6, "yellow_dk"]], "else": "yellow"}},
