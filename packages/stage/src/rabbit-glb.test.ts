@@ -38,7 +38,25 @@ import {
 import { readFamilyGlb, type FamilyGlb } from "./family-glb";
 
 const ID = "rabbit";
-const OWN_CLIPS = ["eager-idle", "enter-hop", "hop-back", "ears-perk", "ears-pinned", "ears-fold"] as const;
+// the family-ready pass (FR-3, FR-E) added: its own celebrate and
+// react-positive, and the held ear clips ears-think, ears-compare, ears-sweep
+// (sign in the right hand) and ears-sweep-left (sign in the left)
+const OWN_CLIPS = [
+  "eager-idle",
+  "celebrate",
+  "react-positive",
+  "enter-hop",
+  "hop-back",
+  "ears-perk",
+  "ears-pinned",
+  "ears-fold",
+  "ears-think",
+  "ears-compare",
+  "ears-sweep",
+  "ears-sweep-left",
+] as const;
+const EAR_CLIPS = ["ears-perk", "ears-pinned", "ears-fold", "ears-think", "ears-compare", "ears-sweep", "ears-sweep-left"] as const;
+const REPLACED = ["celebrate", "eager-idle", "react-positive"] as const;
 const ADDON_NODES = ["ear_L_1", "ear_L_2", "ear_R_1", "ear_R_2"] as const;
 const MAX_BYTES = 1_300_000;
 const REPLACEABLE = FAMILY_REPLACEABLE_CLIPS; // Amendment F1-d as widened by FR-3
@@ -58,6 +76,8 @@ type Sidecar = FamilySidecar & {
   props: Record<string, { node: string; bone: string; shown_scale: number; clips: string[] }>;
   sign: { hold_R: number[]; rest_R: number[]; thrust_peak_R: number[]; clear: { top: number; pole_length: number; tilt_deg: number; margin: number } };
   bounds: { max: number[] };
+  face: { card: { centre: number[]; height: number } };
+  clips: Record<string, { shared: boolean; replaces_shared?: boolean; channel: string; held?: boolean; sign_hand?: string }>;
 };
 const sidecar = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")) as Sidecar;
 
@@ -77,8 +97,9 @@ describe(`${ID}.glb: the plan's F5 metrics`, () => {
     expect(checkFamilyRig({ rig, skeleton: skeleton.bones, manifest, sidecar }).map(describeFamilyProblem)).toEqual([]);
   });
 
-  it("replaces no shared clip but eager-idle", () => {
+  it("replaces only eager-idle, celebrate and react-positive, all replaceable (FR-3)", () => {
     expect(Array.isArray(sidecar.replaces_shared)).toBe(true);
+    expect([...sidecar.replaces_shared].sort()).toEqual([...REPLACED]);
     for (const name of sidecar.replaces_shared) expect(REPLACEABLE).toContain(name);
     // the list is the truth: it names exactly the clips the sidecar flags as replaced
     const flagged = Object.entries(sidecar.clips)
@@ -90,9 +111,18 @@ describe(`${ID}.glb: the plan's F5 metrics`, () => {
   it("holds every shared clip it does not replace byte-identical to the mannequin's and the chick's", () => {
     const shared = FAMILY_SHARED_CLIP_NAMES.filter((n) => !sidecar.replaces_shared.includes(n));
     expect(shared.length).toBe(25 - sidecar.replaces_shared.length);
-    expect(shared.length).toBeGreaterThanOrEqual(24);
+    // the floor (FR-3): the 20 clips outside FAMILY_REPLACEABLE_CLIPS are always shared
+    const always = FAMILY_SHARED_CLIP_NAMES.filter((n) => !(REPLACEABLE as readonly string[]).includes(n));
+    expect(always.length).toBe(20);
+    for (const name of always) expect(shared).toContain(name);
     expect(compareSharedClips(mannequin, rig, shared)).toEqual([]);
-    expect(compareSharedClips(chick, rig, shared)).toEqual([]);
+    // against the chick: leave out what EITHER character replaces
+    const chickReplaces = (
+      JSON.parse(readFileSync(join(repo, "assets", "family", "chick", "manifest.json"), "utf8")) as { replaces_shared: string[] }
+    ).replaces_shared;
+    const both = shared.filter((n) => !chickReplaces.includes(n));
+    expect(both.length).toBeGreaterThanOrEqual(20);
+    expect(compareSharedClips(chick, rig, both)).toEqual([]);
     for (const name of shared) expect(sidecar.clips[name]!.shared).toBe(true);
   });
 
@@ -164,21 +194,48 @@ describe("rabbit.glb: what the manifest promises", () => {
     }
   });
 
-  it("puts the sign board above the ear tips in sign-hold, rest-sign and the thrust peak", () => {
+  // Family-ready pass, task E8: the board no longer rides above the upright
+  // ear tips. sign.clear is set for the ears held in `ears-sweep` (sign in the
+  // right hand) or `ears-sweep-left` (left hand): the board's bottom edge is
+  // 68 au up in sign-hold -- above the screen in all three poses, and below
+  // the upright ear tips, which is why the runtime must hold the sweep.
+  it("puts the sign board beside the swept ears: above the screen in sign-hold, rest-sign and the thrust peak, below the upright ear tips in sign-hold", () => {
     const { clear, hold_R, rest_R, thrust_peak_R } = sidecar.sign;
     expect(clear.top).toBeCloseTo(sidecar.bounds.max[1]!, 5);
     const rise = clear.pole_length * Math.cos((clear.tilt_deg * Math.PI) / 180);
-    for (const grip of [hold_R, rest_R, thrust_peak_R]) expect(grip[1]! + rise).toBeGreaterThan(clear.top);
+    const screenTop = sidecar.face.card.centre[1]! + sidecar.face.card.height / 2;
+    for (const grip of [hold_R, rest_R, thrust_peak_R]) expect(grip[1]! + rise).toBeGreaterThan(screenTop);
+    expect(hold_R[1]! + rise).toBeCloseTo((68 * 2) / 66, 3);
+    expect(hold_R[1]! + rise).toBeLessThan(clear.top);
     expect(clear.tilt_deg).toBe(13);
   });
 
-  it("keys only ear bones in the three ear clips, and the ears in eager-idle, enter-hop and hop-back", () => {
+  it("has a held ear sweep for a sign in each hand, mirror images of each other", () => {
+    expect(sidecar.clips["ears-sweep"]).toMatchObject({ channel: "addon", held: true, sign_hand: "R" });
+    expect(sidecar.clips["ears-sweep-left"]).toMatchObject({ channel: "addon", held: true, sign_hand: "L" });
+    const last = (clip: string, node: string): number[] => {
+      const t = rig.clips.find((c) => c.name === clip)!.tracks.find((k) => k.node === node && k.path === "rotation")!;
+      return Array.from(t.values).slice(-4);
+    };
+    // all four ear bones rest with the same local axes, local X across the
+    // character; mirroring a rotation left-for-right keeps its x and negates y and z
+    for (const [a, b] of [["ear_R_1", "ear_L_1"], ["ear_R_2", "ear_L_2"], ["ear_L_1", "ear_R_1"], ["ear_L_2", "ear_R_2"]] as const) {
+      const p = last("ears-sweep", a);
+      const q = last("ears-sweep-left", b);
+      const sign = Math.sign(p[3]! * q[3]!) || 1;
+      expect(q[0]! * sign).toBeCloseTo(p[0]!, 4);
+      expect(q[1]! * sign).toBeCloseTo(-p[1]!, 4);
+      expect(q[2]! * sign).toBeCloseTo(-p[2]!, 4);
+    }
+  });
+
+  it("keys only ear bones in the ear clips, and the ears in its own body clips", () => {
     const ears = ["ear_L_1", "ear_L_2", "ear_R_1", "ear_R_2"];
-    for (const name of ["ears-perk", "ears-pinned", "ears-fold"]) {
+    for (const name of EAR_CLIPS) {
       const nodes = new Set(rig.clips.find((c) => c.name === name)!.tracks.map((t) => t.node));
       expect([...nodes].sort(), name).toEqual(ears);
     }
-    for (const name of ["eager-idle", "enter-hop", "hop-back"]) {
+    for (const name of ["eager-idle", "enter-hop", "hop-back", "celebrate", "react-positive"]) {
       const nodes = new Set(rig.clips.find((c) => c.name === name)!.tracks.map((t) => t.node));
       for (const e of ears) expect(nodes.has(e), `${name} keys ${e}`).toBe(true);
     }
