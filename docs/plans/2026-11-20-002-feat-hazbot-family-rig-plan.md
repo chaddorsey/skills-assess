@@ -497,6 +497,30 @@ a pick is the engine's next action (engine plan's next pass). Rejected: a
 single final pick; a Hazbot bubble on each pick (premature before the
 engine's §7.1 interactions exist).
 
+**FR-15, 2026-11-30 (owner).** (a) On the mouth pass's five points (speak
+pace and size; the chick's cap popping in surprise; the crocodile's 0.3 s
+gasp; the concern poses — crocodile teeth chatter, rabbit fists at chest;
+small open mouths, no dark inside the chick's beak): "Fine on all five
+questions -- these all look good for now." (b) Picking (C4): "Make the
+unpicked react/change a bit more strongly, yes -- lower a bit and fade
+slightly. When one sign is picked and the user hovers over a different one,
+react to the hover by brightening and slightly raising to acknowledge and
+invite a potential click. On hover over a given sign, freeze the bobbing of
+that sign; resume the bob on hover departure." Built as `SignProp.setLook`
+(lift along the pole through the fist, opacity, brightness) and
+`FamilyCharacter.holdStill` (the whole character pauses, since the sign rides
+the hand); values in `apps/activity/src/features/family.ts` "Looks":
+unpicked lift -14 px, opacity 0.55, brightness 0.92; invite lift +8 px,
+brightness 1.15. (c) "Go with the nose twitch": `FamilyCharacter.accent()`
+layers any sidecar channel "addon" clip over the body; `IDLE_ACCENTS =
+["nose-twitch"]` plays on its own every 3-8 s while idle. (d) "signs should
+be able to wrap text and attempt to keep roughly a 2:3 landscape aspect ratio
+but text should stay readable and relatively similar in size across the
+different displayed signs": `layoutSignText` options `aspect` (1.5,
+tolerance x1.2, largest board 9 x 6 with a shape) and `px` (fixed); the
+stagger layout lays all shown signs out at one shared size, the largest of
+18..14 px at which every answer fits.
+
 **Progress (read from disk).** `family-fr-a` was merged into `family` on
 2026-11-30 (`b245fec`) after the full stage e2e: 54 passed, 3 timed out under
 machine load (load ~28) and passed when re-run alone. Work continues on

@@ -115,7 +115,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   //   text, lifted above the others' row, and lowers the others.
   // Either way an edge sibling holds its board inward if the outer side would
   // run off the screen.
-  let shown: { texts: (string | null)[]; layout: SignLayout; addressed: number | null } | null = null;
+  let shown: { texts: (string | null)[]; layout: SignLayout; addressed: number | null; px?: number } | null = null;
   const gap = () => {
     const s = slots();
     return s.length > 1 ? s[1]!.x - s[0]!.x : surface.rectOf("sim").width * 0.4;
@@ -136,13 +136,13 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     const g = gap();
     const px = cellPx(c);
     const maxCols = Math.max(1, Math.min(9, Math.floor(((layout === "stagger" ? 1.8 : 0.95) * g) / px)));
-    const textOptions = layout === "stagger" ? { maxCols } : compactOptions(i);
+    const textOptions = layout === "stagger" ? staggerOptions(i) : compactOptions(i);
     let pole = {};
     if (layout === "stagger" && i % 2 === 1) {
       // the lower row's tallest board, from its text layout, plus 12 px
       const lowRows = Math.max(
         1,
-        ...shown!.texts.map((t, k) => (k % 2 === 0 && t != null ? members[k]!.signTextLayout(t, { maxCols: Math.max(1, Math.min(9, Math.floor((1.8 * g) / cellPx(members[k]!)))) }).rows * cellPx(members[k]!) : 0)),
+        ...shown!.texts.map((t, k) => (k % 2 === 0 && t != null ? members[k]!.signTextLayout(t, staggerOptions(k)).rows * cellPx(members[k]!) : 0)),
       );
       pole = lengthened(c, lowRows + 12);
     }
@@ -164,6 +164,20 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     else if (hand === "L" && x + reach > window.innerWidth) hand = "R";
     const r = c.produceSign({ text, hand, textOptions: addressed ? undefined : textOptions, ...pole });
     return { done: r.done, layout: r.layout ?? null };
+  };
+  // Owner, 2026-11-30: boards wrap their text and keep roughly a 3:2 landscape
+  // shape (sign-text.ts `aspect`), and the signs shown together share one text
+  // size (`px`): the largest size, 18 down to 14, at which every answer fits.
+  const SIGN_ASPECT = 1.5;
+  const staggerOptions = (k: number, px = shown?.px) => ({
+    maxCols: Math.max(1, Math.min(9, Math.floor((1.8 * gap()) / cellPx(members[k]!)))),
+    aspect: SIGN_ASPECT,
+    px,
+  });
+  const sharedPx = (texts: (string | null)[]): number => {
+    for (let px = 18; px > 14; px -= 0.5)
+      if (texts.every((t, k) => t == null || !members[k]!.signTextLayout(t, staggerOptions(k, px)).overflow)) return px;
+    return 14;
   };
   const compactOptions = (k: number) => ({ maxCols: Math.max(1, Math.min(9, Math.floor((0.95 * gap()) / cellPx(members[k]!)))), maxRows: 2 });
   /** Pole options that lift the board `px` screen pixels above where it would be. */
@@ -202,7 +216,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   // board's on-screen rectangle every frame, padded 6 px. Tab moves through
   // the boards in slot order; Enter/Space or a click picks. The pick is
   // CHANGEABLE (FR-14): picking another sign makes that sibling react and
-  // lowers the rest. Hazbot does not comment (FR-14). Each pick is announced
+  // lowers and fades the rest (see "Looks" below). Hazbot does not comment (FR-14). Each pick is announced
   // as a `family:signpicked` window event { sibling, slot, text } and kept in
   // `picks()`; the stream event `family.signPicked` of FR-D2-proposal.md is
   // the engine plan's to add.
@@ -221,6 +235,26 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   `;
   document.head.append(pickStyle);
 
+  // Looks (owner, 2026-11-30): after a pick the unpicked signs "lower a bit
+  // and fade slightly"; hovering (or focusing) an unpicked sign brightens it
+  // and raises it a little, inviting the click; hovering any sign makes that
+  // sibling hold still (no bob) until the pointer leaves. Lifts are in screen
+  // px, converted to each character's GLB units.
+  const UNPICKED = { lift: -14, opacity: 0.55, bright: 0.92 };
+  const INVITE = { lift: 8, opacity: 1, bright: 1.15 };
+  let hovered: number | null = null;
+  const lookIn = (c: FamilyCharacter, l: { lift: number; opacity: number; bright: number } | null) =>
+    c.sign?.setLook(l ? { ...l, lift: l.lift / c.screenUnitPixels } : {});
+  const restyle = () =>
+    members.forEach((c, k) => lookIn(c, picked === null || k === picked ? null : k === hovered ? INVITE : UNPICKED));
+  const hover = (k: number, on: boolean) => {
+    if (on) hovered = k;
+    else if (hovered === k) hovered = null;
+    members[k]!.holdStill(on && reacting !== k);
+    restyle();
+  };
+  let reacting: number | null = null;
+
   const pickSign = async (i: number): Promise<void> => {
     const text = shown?.texts[i];
     if (text == null || !members[i]?.sign) return;
@@ -228,18 +262,14 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     pickHistory.push({ sibling: ids[i]!, slot: i, text });
     pickLayer?.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
     window.dispatchEvent(new CustomEvent("family:signpicked", { detail: { sibling: ids[i], slot: i, text } }));
-    await Promise.all(
-      members.map(async (c, k) => {
-        const s = c.sign;
-        if (!s) return;
-        if (k === i) {
-          if (s.state === "rest") await s.raise();
-          await c.play("react-positive");
-        } else if (s.state !== "rest" && s.state !== "stowed") {
-          await s.rest();
-        }
-      }),
-    );
+    restyle();
+    // the picked sibling reacts even under the pointer, then holds still again if still hovered
+    const c = members[i]!;
+    reacting = i;
+    c.holdStill(false);
+    await c.play("react-positive");
+    if (reacting === i) reacting = null;
+    if (hovered === i && pickLayer) c.holdStill(true);
   };
 
   const placeHitAreas = () => {
@@ -275,6 +305,10 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
       b.dataset.slot = String(k);
       b.hidden = t == null;
       b.addEventListener("click", () => void pickSign(k));
+      b.addEventListener("pointerenter", () => hover(k, true));
+      b.addEventListener("pointerleave", () => hover(k, false));
+      b.addEventListener("focus", () => hover(k, true));
+      b.addEventListener("blur", () => hover(k, false));
       pickLayer!.append(b);
     });
     document.body.append(pickLayer);
@@ -286,6 +320,11 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     cancelAnimationFrame(pickRaf);
     pickLayer?.remove();
     pickLayer = null;
+    hovered = null;
+    for (const c of members) {
+      c.holdStill(false);
+      lookIn(c, null);
+    }
   }
 
   // Debug handle (window.__hazbot.family), for tests and for looking: every
@@ -313,6 +352,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
      */
     showSigns: async (texts: (string | null)[], layout: SignLayout = "plain"): Promise<LayoutReport[]> => {
       shown = { texts, layout, addressed: null };
+      if (layout === "stagger") shown.px = sharedPx(texts);
       return produceAll(texts.map((t, i) => (t == null ? null : signFor(i, t, layout, false))));
     },
     /**
@@ -346,6 +386,13 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
         ? [...pickLayer.querySelectorAll("button")].map((b) => (b.hidden ? null : (({ x, y, width, height }) => ({ x, y, w: width, h: height }))(b.getBoundingClientRect())))
         : null,
     signStates: () => members.map((c) => c.sign?.state ?? null),
+    /** C4: each sign's emphasis target in screen px (lift), opacity and brightness; null without a sign. */
+    signLooks: () =>
+      members.map((c) => {
+        const t = c.sign?.getLook().target;
+        return t ? { lift: Math.round(t.lift * c.screenUnitPixels * 10) / 10, opacity: t.opacity, bright: t.bright } : null;
+      }),
+    stillness: () => members.map((c) => c.holdingStill),
     /** Pairs of shown boards that overlap on screen, with the overlap in px^2. */
     overlaps: () => overlaps(),
   };

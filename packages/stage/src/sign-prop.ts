@@ -103,6 +103,7 @@ const THRUST_FADE = 0.08;
 // upright, follows the pole beyond LEVEL_NONE, and blends between.
 const LEVEL_FULL = THREE.MathUtils.degToRad(25);
 const LEVEL_NONE = THREE.MathUtils.degToRad(50);
+const LOOK_RATE = 14; // 1/s: emphasis easing (about 0.2 s to settle)
 const REATTACH_RATE = 12; // 1/s: how fast the pole settles into the new fist after a hand-over
 
 const smooth = (t: number): number => {
@@ -137,6 +138,9 @@ export class SignProp {
   private flipAngle = 0;
   private tiltSide = 1; // eased: +1 leaning to the right hand's side, -1 to the left's, 0 upright
   private slide = 0;
+  /** Emphasis (task C4, owner 2026-11-30): eased toward `lookTarget`; see setLook. */
+  private look = { lift: 0, opacity: 1, bright: 1 };
+  private lookTarget = { lift: 0, opacity: 1, bright: 1 };
   private growth = 1;
   private op = 0; // the current op's token: a later op supersedes an earlier one
   private contactDone = false;
@@ -309,6 +313,40 @@ export class SignProp {
     return true;
   }
 
+  /**
+   * Emphasis without a clip (task C4; owner, 2026-11-30: unpicked signs "lower
+   * a bit and fade slightly"; a hovered unpicked sign brightens and rises a
+   * little). `lift` slides the pole through the fist along its axis, in GLB
+   * units of the holder (negative lowers; the fist does not move, so the grip
+   * stays exact); `opacity` fades board, edge and pole; `bright` multiplies
+   * the faces' colour (> 1 brightens). Eased over about 0.2 s; at once under
+   * reduced motion. Omitted fields return to neutral (0, 1, 1).
+   */
+  setLook(look: { lift?: number; opacity?: number; bright?: number } = {}): void {
+    this.lookTarget = { lift: look.lift ?? 0, opacity: look.opacity ?? 1, bright: look.bright ?? 1 };
+    if (this.host.reducedMotion) this.applyLook(this.lookTarget);
+  }
+
+  /** The emphasis now applied (eased) and its target. */
+  getLook(): { now: { lift: number; opacity: number; bright: number }; target: { lift: number; opacity: number; bright: number } } {
+    return { now: { ...this.look }, target: { ...this.lookTarget } };
+  }
+
+  private applyLook(l: { lift: number; opacity: number; bright: number }): void {
+    this.look = { ...l };
+    const mats = [this.faces.front, this.faces.back, this.faces.edge, this.pole.material as THREE.Material];
+    for (const m of mats) {
+      const transparent = l.opacity < 0.999;
+      if (m.transparent !== transparent) {
+        m.transparent = transparent;
+        m.needsUpdate = true;
+      }
+      m.opacity = l.opacity;
+    }
+    this.faces.front.color.setScalar(l.bright);
+    this.faces.back.color.setScalar(l.bright);
+  }
+
   /** Put the sign away at once: the prop hides and the arms return to the body clips. */
   stow(): void {
     this.begin("stowed");
@@ -369,7 +407,16 @@ export class SignProp {
     // lean toward the holding hand's side; upright while the hands pass the pole
     const side = this.state === "swapping" ? 0 : this.hand === "R" ? 1 : -1;
     this.tiltSide += (side - this.tiltSide) * Math.min(1, dt * 10);
-    this.setSlide(this.state === "thrusting" ? this.thrustSlide * this.host.telescopeExtension(this.hand) : 0);
+    const lk = Math.min(1, dt * LOOK_RATE);
+    const t = this.lookTarget;
+    if (this.host.reducedMotion) this.applyLook(t);
+    else
+      this.applyLook({
+        lift: this.look.lift + (t.lift - this.look.lift) * lk,
+        opacity: this.look.opacity + (t.opacity - this.look.opacity) * lk,
+        bright: this.look.bright + (t.bright - this.look.bright) * lk,
+      });
+    this.setSlide((this.state === "thrusting" ? this.thrustSlide * this.host.telescopeExtension(this.hand) : 0) + this.look.lift);
     this.holder.scale.setScalar(Math.max(1e-3, this.growth));
     // settle into the fist after a hand-over
     const k = Math.min(1, dt * REATTACH_RATE);

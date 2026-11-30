@@ -25,12 +25,25 @@ export interface SignTextOptions {
   cellPx: number;
   /** Minimum on-screen text size, px (default SIGN_TEXT_MIN_PX). */
   minPx?: number;
-  /** Largest board considered (default 9 x 4 cells). */
+  /** Largest board considered (default 9 x 4 cells; 9 x round(9 / aspect) with `aspect`). */
   maxCols?: number;
   maxRows?: number;
   /** Preferred text size when there is room, px (default 18). */
   preferPx?: number;
+  /**
+   * Target board shape, width / height (owner, 2026-11-30: "roughly a 2:3
+   * landscape aspect ratio", so 1.5). When set, the smallest board whose shape
+   * is within ASPECT_TOLERANCE of it is chosen (text wraps to more lines rather
+   * than stretching into a strip); if none fits, the fitting board nearest the
+   * shape. Unset: the smallest board, as C1.
+   */
+  aspect?: number;
+  /** Lay out at exactly this size (>= minPx): signs shown together share one size. */
+  px?: number;
 }
+
+/** How far a board's width / height may stray from `aspect`, as a ratio (1.2: 1.25..1.8 for 1.5). */
+export const ASPECT_TOLERANCE = 1.2;
 
 export interface SignTextLayout {
   cols: number;
@@ -86,14 +99,24 @@ function fits(text: string, cols: number, rows: number, px: number, o: Required<
  * at minPx with the text cut and an ellipsis, `overflow: true`.
  */
 export function layoutSignText(text: string, measure: Measure, opts: SignTextOptions): SignTextLayout {
-  const minPx = opts.minPx ?? SIGN_TEXT_MIN_PX;
-  const preferPx = Math.max(minPx, opts.preferPx ?? 18);
+  const fixed = opts.px !== undefined ? Math.max(opts.minPx ?? SIGN_TEXT_MIN_PX, opts.px) : undefined;
+  const minPx = fixed ?? opts.minPx ?? SIGN_TEXT_MIN_PX;
+  const preferPx = fixed ?? Math.max(minPx, opts.preferPx ?? 18);
   const maxCols = opts.maxCols ?? 9;
-  const maxRows = opts.maxRows ?? 4;
+  // with a target shape the largest board is maxCols wide at that shape (9 x 6 for 1.5), so a
+  // character with small cells (the chick) still has a near-shape board for a long answer
+  const maxRows = opts.maxRows ?? (opts.aspect ? Math.max(4, Math.round(maxCols / opts.aspect)) : 4);
   const boards: [number, number][] = [];
   for (let r = 1; r <= maxRows; r++) for (let c = r; c <= maxCols; c++) boards.push([c, r]);
   boards.sort((a, b) => a[0] * a[1] - b[0] * b[1] || a[1] - b[1]);
-  for (const target of [preferPx, minPx]) {
+  if (opts.aspect) {
+    // near-shape boards first (smallest area among them), then the rest by nearness to the shape
+    const off = ([c, r]: [number, number]) => Math.abs(Math.log(c / r / opts.aspect!));
+    const near = (b: [number, number]) => off(b) <= Math.log(ASPECT_TOLERANCE);
+    boards.sort((a, b) => Number(near(b)) - Number(near(a)) || (near(a) ? a[0] * a[1] - b[0] * b[1] || off(a) - off(b) : off(a) - off(b) || a[0] * a[1] - b[0] * b[1]));
+  }
+  // with a target shape, every board is tried at any size >= minPx before a worse-shaped one
+  for (const target of opts.aspect ? [minPx] : [preferPx, minPx]) {
     for (const [c, r] of boards) {
       // largest px in [target, preferPx] that fits this board
       if (!fits(text, c, r, target, opts, measure)) continue;

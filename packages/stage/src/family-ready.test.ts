@@ -542,3 +542,88 @@ describe("FR-13: no screen mouth on a sibling whose costume has a mouth", () => 
     expect(c.model.getObjectByName("mouth")!.scale.length()).toBeGreaterThan(0.5);
   });
 });
+
+describe("C4 emphasis, hold still, accents (owner, 2026-11-30)", () => {
+  const corners = (s: SignProp) => s.boardCorners().map((v) => v.clone());
+  const maxMove = (a: THREE.Vector3[], b: THREE.Vector3[]) => Math.max(...a.map((v, i) => v.distanceTo(b[i]!)));
+
+  it("setLook: lift slides the board along the pole, the fist does not move; opacity and brightness reach their targets", async () => {
+    const c = await load("rabbit");
+    const s = new SignProp(c, { front: new THREE.Texture(), back: new THREE.Texture() });
+    await run(c, s.produce("R"), 600);
+    c.holdStill(true); // so only the look moves
+    tick(c, 2);
+    const before = corners(s);
+    const grip = c.grip("R").getWorldPosition(new THREE.Vector3());
+    s.setLook({ lift: -0.3, opacity: 0.55, bright: 0.9 });
+    tick(c, 60);
+    const l = s.getLook().now;
+    expect(l.lift).toBeCloseTo(-0.3, 3);
+    expect(l.opacity).toBeCloseTo(0.55, 3);
+    const after = corners(s);
+    // every corner moved down the pole by the same amount; the grip did not move
+    const d = after.map((v, i) => v.clone().sub(before[i]!));
+    for (const v of d) expect(v.distanceTo(d[0]!)).toBeLessThan(1e-6);
+    expect(d[0]!.y).toBeLessThan(0);
+    expect(c.grip("R").getWorldPosition(new THREE.Vector3()).distanceTo(grip)).toBeLessThan(1e-9);
+    expect((s.board.material[4] as THREE.MeshBasicMaterial).opacity).toBeCloseTo(0.55, 3);
+    expect((s.board.material[4] as THREE.MeshBasicMaterial).transparent).toBe(true);
+    s.setLook();
+    tick(c, 90);
+    expect(maxMove(corners(s), before)).toBeLessThan(1e-3);
+    expect((s.board.material[4] as THREE.MeshBasicMaterial).transparent).toBe(false);
+  });
+
+  it("holdStill: the board does not move while held; it moves again after", async () => {
+    const c = await load("crocodile");
+    const s = new SignProp(c, { front: new THREE.Texture(), back: new THREE.Texture() });
+    await run(c, s.produce("R"), 600);
+    c.holdStill(true);
+    const a = corners(s);
+    tick(c, 120);
+    // float noise only (the sign's own easing settles): < 1e-6 GLB units is far below a pixel
+    expect(maxMove(corners(s), a)).toBeLessThan(1e-6);
+    c.holdStill(false);
+    const b = corners(s);
+    tick(c, 60);
+    expect(maxMove(corners(s), b)).toBeGreaterThan(1e-4);
+  });
+
+  it("accents: the rabbit's nose-twitch plays over the body and hands the muzzle back; idle twitches come on their own", async () => {
+    const c = await load("rabbit");
+    // every clip on the "addon" channel can be layered: the two muzzle accents, and the ear clips too
+    expect(c.accentClips).toEqual(expect.arrayContaining(["nose-twitch", "teeth-chatter"]));
+    const twin = await load("rabbit");
+    const muzzle = c.model.getObjectByName("muzzle")!;
+    const twinMuzzle = twin.model.getObjectByName("muzzle")!;
+    // align the twin's idle-accent timer far away so it never twitches
+    (twin as unknown as { accentIn: number }).accentIn = 1e9;
+    (c as unknown as { accentIn: number }).accentIn = 1e9;
+    let differed = 0;
+    const p = c.accent("nose-twitch");
+    let done = false;
+    void p.then(() => (done = true));
+    for (let i = 0; i < 60 && !done; i++) {
+      c.update(1 / 60);
+      twin.update(1 / 60);
+      await Promise.resolve();
+      differed = Math.max(differed, muzzle.quaternion.angleTo(twinMuzzle.quaternion), muzzle.position.distanceTo(twinMuzzle.position));
+    }
+    expect(done).toBe(true);
+    expect(differed).toBeGreaterThan(1e-3);
+    c.update(1 / 60);
+    twin.update(1 / 60);
+    expect(muzzle.quaternion.angleTo(twinMuzzle.quaternion)).toBeLessThan(1e-5);
+    expect(muzzle.position.distanceTo(twinMuzzle.position)).toBeLessThan(1e-6);
+    // on its own: within 9 s of idling, a nose-twitch starts
+    const k = await load("rabbit");
+    let seen = false;
+    for (let i = 0; i < 9 * 60 && !seen; i++) {
+      k.update(1 / 60);
+      seen = k.accentPlaying === "nose-twitch";
+    }
+    expect(seen).toBe(true);
+    // not on a character without accents
+    expect((await load("chick")).accentClips).toEqual([]);
+  });
+});

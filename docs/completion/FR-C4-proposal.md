@@ -87,3 +87,19 @@ Seen and not yet solved:
   click-stability check never passes; the e2e clicks at the live centre after
   checking the button is under it. A person is unaffected (6 px padding); if
   it ever feels fiddly, freeze the hit areas while a pick is open.
+
+## Revised 2026-11-30 (plan FR-15)
+
+- "Lower barely lowers" is resolved: unpicked signs now slide 14 px down
+  through the fist and fade (opacity 0.55, brightness 0.92) via
+  `SignProp.setLook`; sign state stays `hold`.
+- Hovering or focusing an unpicked sign after a pick brightens it (1.15) and
+  raises it 8 px; hovering any sign makes that sibling hold still
+  (`FamilyCharacter.holdStill`), which also makes its hit area stable. A
+  picked sibling still plays its reaction under the pointer, then holds
+  still again.
+- Boards are near 3:2 with one shared text size (FR-15d).
+- e2e `family-c4.spec.ts`: 1 passed (looks after the pick, invite on hover,
+  board moves < 0.5 px over 0.6 s while hovered, back on leave, keyboard
+  re-pick). Shots `FR-shots/C4/picked.png`, `hover-invite.png`,
+  `picked-changed.png`.

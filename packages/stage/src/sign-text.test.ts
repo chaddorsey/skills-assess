@@ -2,7 +2,7 @@
 // stand-in measurer (0.55 em per character, about system-ui's average) keeps
 // this in Node; the on-stage check is in e2e/family-ready.spec.ts.
 import { describe, expect, it } from "vitest";
-import { SIGN_TEXT_MIN_PX, layoutSignText, wrap, type Measure } from "./sign-text";
+import { ASPECT_TOLERANCE, SIGN_TEXT_MIN_PX, layoutSignText, wrap, type Measure } from "./sign-text";
 
 const measure: Measure = (t, px) => t.length * 0.55 * px;
 // on-screen px per 0.5-unit cell at Hazbot's 160 px (~79.7 px per GLB unit): rabbit 1.0, crocodile 0.9, chick 0.62
@@ -39,5 +39,23 @@ describe("C1: sign text layout", () => {
     expect(r.px).toBe(SIGN_TEXT_MIN_PX);
     expect(r.lines.at(-1)!.endsWith("…")).toBe(true);
     expect([r.cols, r.rows]).toEqual([9, 4]);
+  });
+});
+
+describe("roughly 3:2 landscape boards with one shared text size (owner, 2026-11-30)", () => {
+  const ANSWERS = [LONG, "Both land together: without air, the pull per kilogram is the same.", "The light one wins, it has less to carry.", "It depends on the wind."];
+  for (const [id, cellPx] of Object.entries(CELL)) {
+    it(`${id}: aspect 1.5 at a fixed 16 px: every answer on a board within ASPECT_TOLERANCE of 3:2 where one fits, text exactly 16 px`, () => {
+      for (const t of ANSWERS) {
+        const l = layoutSignText(t, measure, { cellPx, aspect: 1.5, px: 16 });
+        expect(l.px).toBe(16);
+        const ratio = l.cols / l.rows;
+        if (!l.overflow) expect(Math.abs(Math.log(ratio / 1.5))).toBeLessThanOrEqual(Math.log(ASPECT_TOLERANCE) + 1e-9);
+        expect(l.overflow).toBe(false); // every one of these fits a near-3:2 board at 16 px
+      }
+    });
+  }
+  it("a fixed px below the minimum is raised to the minimum", () => {
+    expect(layoutSignText("Hi", measure, { cellPx: CELL.rabbit, px: 10 }).px).toBe(SIGN_TEXT_MIN_PX);
   });
 });

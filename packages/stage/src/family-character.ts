@@ -106,6 +106,9 @@ export interface FamilyLoadOptions extends Omit<CharacterLoadOptions, "url" | "c
  */
 export const DEFAULT_UNIT_PIXELS = 80;
 
+/** Accent clips that also play on their own while idle (owner, 2026-11-30). */
+export const IDLE_ACCENTS: readonly string[] = ["nose-twitch"];
+
 /** How long a fading exit takes (FR-10f), seconds. */
 export const LEAVE_FADE_SECONDS = 0.4;
 
@@ -308,9 +311,10 @@ export class FamilyCharacter extends Character implements SignHost {
       return { node: n, rest: n.position.clone() };
     };
     this.tele = { L: teleOf("L"), R: teleOf("R") };
-    // rest values of every node a sign clip moves (the bones are still at rest: no mixer update has run)
+    // rest values of every node a sign, companion or accent clip moves (the bones are still at rest: no mixer update has run)
     for (const [name, a] of Object.entries(this.actions)) {
-      if (manifest.clips[name]?.channel !== "sign" && !manifest.clips[name]?.sign_hand) continue;
+      const ch = (manifest.clips[name] as { channel?: string } | undefined)?.channel;
+      if (ch !== "sign" && ch !== "addon" && !manifest.clips[name]?.sign_hand) continue;
       for (const t of a.getClip().tracks) {
         const [nodeName, prop] = this.splitTrack(t.name);
         const n = this.model.getObjectByName(nodeName);
@@ -945,14 +949,101 @@ export class FamilyCharacter extends Character implements SignHost {
     torso.position.sub(this.torsoBob);
     this.torsoBob.set(0, 0, 0);
     this.resetCompanionBones();
-    super.update(dt);
+    this.resetAccentBones();
+    // holdStill (task C4): the body's clock stops; the sign's emphasis still eases
+    const body = this.still ? 0 : dt;
+    super.update(body);
     this.stepTravel();
     this.stepLeaveFade(dt);
-    this.stepOverlay(dt);
+    this.stepOverlay(body);
     this.bobUpperBodyOnly();
-    this.stepCompanions(dt);
+    this.stepCompanions(body);
+    this.stepAccents(body);
     this.sign?.update(dt);
     this.card.enforce();
+  }
+
+  // ------------------------------------------------------------ hold still (task C4)
+  // Owner, 2026-11-30: while the pointer is over a sign, that sign stops
+  // bobbing, and resumes when it leaves. The sign rides the hand, so the whole
+  // character holds still: every clip, the ambient bob and the accents pause
+  // (their clock gets 0 s a frame); the sign's own emphasis (setLook) keeps
+  // easing. A travel or exit in progress is paused too.
+  private still = false;
+
+  /** Pause (true) or resume (false) the character's motion; see above. */
+  holdStill(on: boolean): void {
+    this.still = on;
+  }
+
+  get holdingStill(): boolean {
+    return this.still;
+  }
+
+  // ------------------------------------------------------------ accents
+  // A clip whose sidecar channel is "addon" (the rabbit's `nose-twitch` and
+  // `teeth-chatter`, docs/completion/FR-E2-rabbit.md) keys only a character's
+  // add-on bones; `accent(name)` plays it once as the top layer, over whatever
+  // the body is doing (fade in 0.06 s, out over its last 0.1 s), the same way
+  // the sign companions are layered. IDLE_ACCENTS also play on their own now
+  // and then (every 3-8 s, like a blink) while the character is not moving or
+  // holding still and motion is not reduced (owner, 2026-11-30: "Go with the
+  // nose twitch").
+  private accents: { name: string; clip: OverlayClip; time: number; resolve: (done: boolean) => void }[] = [];
+  private accentIn = 3 + Math.random() * 5;
+
+  /** Clip names with sidecar channel "addon" (accents). */
+  get accentClips(): string[] {
+    return Object.entries(this.manifest?.clips ?? {})
+      .filter(([n, c]) => (c as { channel?: string }).channel === "addon" && this.actions[n])
+      .map(([n]) => n);
+  }
+
+  /** Play an accent clip once over the body (see above). Resolves true when it ends, false if replaced or not an accent. */
+  accent(name: string): Promise<boolean> {
+    if (!this.accentClips.includes(name) || this.reducedMotion) return Promise.resolve(false);
+    for (const a of this.accents) a.resolve(false);
+    for (const a of this.accents) for (const t of a.clip.tracks) this.restore(t);
+    return new Promise((resolve) => {
+      this.accents = [{ name, clip: this.overlayClip(name, "both"), time: 0, resolve }];
+    });
+  }
+
+  /** The accent playing, or null (for tests). */
+  get accentPlaying(): string | null {
+    return this.accents[0]?.name ?? null;
+  }
+
+  private resetAccentBones(): void {
+    for (const a of this.accents) for (const t of a.clip.tracks) this.restore(t);
+  }
+
+  private stepAccents(dt: number): void {
+    if (dt > 0 && !this.moving && !this.reducedMotion && this.accents.length === 0) {
+      this.accentIn -= dt;
+      if (this.accentIn <= 0) {
+        this.accentIn = 3 + Math.random() * 5;
+        const idle = IDLE_ACCENTS.find((n) => this.accentClips.includes(n));
+        if (idle) void this.accent(idle);
+      }
+    }
+    const a = this.accents[0];
+    if (!a) return;
+    a.time += dt;
+    const d = a.clip.duration;
+    if (a.time >= d) {
+      this.accents = [];
+      for (const t of a.clip.tracks) this.restore(t);
+      a.resolve(true);
+      return;
+    }
+    const w = Math.min(1, a.time / 0.06, (d - a.time) / 0.1);
+    for (const t of a.clip.tracks) {
+      const v = t.interpolant.evaluate(a.time) as ArrayLike<number>;
+      const target = getProp(t.node, t.prop);
+      if (t.prop === "quaternion") (target as THREE.Quaternion).slerp(new THREE.Quaternion(v[0]!, v[1]!, v[2]!, v[3]!), w);
+      else (target as THREE.Vector3).lerp(new THREE.Vector3(v[0]!, v[1]!, v[2]!), w);
+    }
   }
 
   /**
