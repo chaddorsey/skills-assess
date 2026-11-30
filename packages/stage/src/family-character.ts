@@ -43,7 +43,8 @@ import {
 } from "./family-contract";
 import { familyRigFromGlb } from "./family-rig-bytes";
 import { ScreenCard, type CardContent } from "./screen-card";
-import { SignProp, type Hand, type SignHost, type SignOptions, type SignPlayOptions } from "./sign-prop";
+import { SIGN_DEFAULTS, SignProp, type Hand, type SignHost, type SignOptions, type SignPlayOptions } from "./sign-prop";
+import { canvasMeasure, drawSignText, layoutSignText, type Measure, type SignTextLayout, type SignTextOptions } from "./sign-text";
 
 /** The sidecar `assets/family/<id>/manifest.json` written by build_character.py (the fields the stage reads). */
 export interface FamilyManifest extends FamilySidecar {
@@ -361,10 +362,33 @@ export class FamilyCharacter extends Character implements SignHost {
 
   // ------------------------------------------------------------ sign
   /** Make a sign and take it out (produce-sign). Any sign already held is disposed. */
-  produceSign(opts: SignOptions & { hand?: Hand } = {}): { sign: SignProp; done: Promise<boolean> } {
+  produceSign(opts: SignOptions & { hand?: Hand; text?: string; textOptions?: Partial<SignTextOptions>; measure?: Measure } = {}): {
+    sign: SignProp;
+    done: Promise<boolean>;
+    layout?: SignTextLayout;
+  } {
     this.sign?.dispose();
-    const sign = new SignProp(this, opts);
-    return { sign, done: sign.produce(opts.hand ?? this.defaultHand) };
+    let layout: SignTextLayout | undefined;
+    let o: SignOptions = opts;
+    if (opts.text !== undefined) {
+      // task C1: the board grows in cells to hold the text at >= 14 px on screen
+      layout = this.signTextLayout(opts.text, { ...opts.textOptions, cellSize: opts.cellSize }, opts.measure);
+      o = { ...opts, cols: layout.cols, rows: layout.rows, front: drawSignText(layout) };
+    }
+    const sign = new SignProp(this, o);
+    return { sign, done: sign.produce(opts.hand ?? this.defaultHand), layout };
+  }
+
+  /** On-screen pixels per GLB unit of this character (its scale times a scale-1 character's). */
+  get screenUnitPixels(): number {
+    return this.unitPixels * this.scale;
+  }
+
+  /** Lay out answer text for this character's board at its on-screen size (task C1; see sign-text.ts). */
+  signTextLayout(text: string, opts: Partial<SignTextOptions> & { cellSize?: number } = {}, measure?: Measure): SignTextLayout {
+    const cellPx = (opts.cellSize ?? SIGN_DEFAULTS.cellSize) * this.screenUnitPixels;
+    const m = measure ?? canvasMeasure(document.createElement("canvas").getContext("2d")!);
+    return layoutSignText(text, m, { ...opts, cellPx });
   }
 
   grip(hand: Hand): THREE.Object3D {

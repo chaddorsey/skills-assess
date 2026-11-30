@@ -180,6 +180,35 @@ for (const id of CHARACTERS) {
       expect(errors).toEqual([]);
     });
 
+    test("C1: a long answer on the board, laid out at >= 14 px on screen; the board clears the visor", async ({ page }) => {
+      const { errors } = await open(page, id);
+      const LONG = "The heavier ball falls faster because gravity pulls harder on things that weigh more.";
+      const r = await page.evaluate(async (text) => {
+        const t = (window as Handle).__familyTest;
+        const { character } = await t.ready;
+        const { done, layout } = character.produceSign({ text });
+        const produced = await t.run(done);
+        t.tick(40);
+        let hits = 0;
+        for (let i = 0; i < 120; i++) {
+          t.tick(1);
+          const m = t.measure();
+          if (t.hit(m.board, m.visor)) hits++;
+        }
+        const m = t.measure();
+        return { produced, layout, board: m.board, visor: m.visor, hits, edgeDeg: m.edgeDeg, cellPx: layout.cellPx };
+      }, LONG);
+      await shot(page, id, "c1-long-answer", { x: r.board.x + r.board.w / 2, y: r.board.y + 400 });
+      console.log(`[${id}] C1:`, JSON.stringify(r));
+      expect(r.produced).toEqual({ settled: true, value: true });
+      expect(r.layout.overflow).toBe(false);
+      expect(r.layout.px).toBeGreaterThanOrEqual(14);
+      // the board on screen is the size the layout assumed (cols x cellPx), within 2 px
+      expect(Math.abs(r.board.w - r.layout.cols * r.cellPx)).toBeLessThanOrEqual(2);
+      expect(r.hits).toBe(0);
+      expect(errors).toEqual([]);
+    });
+
     test("A2: gaze at stage size — eyes slide inside the visor, left/right/up/down, card shown and hidden (shots)", async ({ page }) => {
       const { errors } = await open(page, id);
       const dirs: [string, number, number][] = [["rest", 0, 0], ["left", -2000, 0], ["right", 2000, 0], ["up", 0, -2000], ["down", 0, 2000]];
