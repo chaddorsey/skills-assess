@@ -359,6 +359,16 @@ recorded here and accepted as stated):
   stays put. No new authored clips. Rejected: authoring right-hand clips —
   Fable cost for what is a symmetry; and mirroring the whole pose — it would
   swap the sign hand.
+  **FR-4a (2026-11-30, orchestrator's reading while building it).** The
+  whole pose is mirrored, not only the arm and head tracks: torso lean and
+  weight shift belong to the gesture, and mirroring only some bones would
+  break the pose. The sign arm is protected differently, and more simply: a
+  gesture never uses the arm holding a sign (`FamilyCharacter.gestureSide`
+  picks the free arm; the sign player owns the holding arm anyway). Without a
+  sign the arm on the target's side gestures. Clips `point-mirror`,
+  `indicate-region-mirror`, `look-at-neighbour-mirror` are built in model
+  space with a per-bone rest correction; `family-ready.test.ts` checks every
+  bone lands within 1e-4 GLB units of its opposite's reflection.
 - **FR-5 (B3), telescope.** Deferred until C1 fixes board sizes; the current
   one-stage stroke (F1-f) stands.
 - **FR-6 (C2), several long answers.** No Fable proposal. Opus builds two

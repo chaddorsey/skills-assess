@@ -292,6 +292,17 @@ export class FamilyCharacter extends Character implements SignHost {
         if (n) this.restValues.set(`${n.uuid}.${prop}`, getProp(n, prop).toArray() as number[]);
       }
     }
+    // FR-4: right-hand forms of the left-only clips, mirrored at load
+    for (const name of MIRRORED_CLIPS) {
+      const a = this.actions[name];
+      if (!a) continue;
+      const mirrored = mirrorClip(this.model, a.getClip(), mirrorName(name));
+      this.actions[mirrorName(name)] = this.mixer.clipAction(mirrored);
+      this.actions[mirrorName(name)]!.setLoop(a.loop, a.repetitions);
+      this.actions[mirrorName(name)]!.clampWhenFinished = a.clampWhenFinished;
+      const meta = this.meta[name];
+      if (meta) this.meta[mirrorName(name)] = { ...meta, name: mirrorName(name) };
+    }
     const card = manifest.face.card;
     this.card = new ScreenCard(this.model, {
       hideNodes: manifest.face.hide_nodes,
@@ -538,6 +549,54 @@ export class FamilyCharacter extends Character implements SignHost {
     }
   }
 
+  // ------------------------------------------------------------ sides (FR-4)
+  /**
+   * Which arm gestures toward a screen x: the arm on the target's side; but
+   * never the arm holding a sign (the sign player owns that arm), so with a
+   * sign up the free arm gestures. "L" plays the authored clip, "R" its mirror.
+   */
+  gestureSide(px: number): Hand {
+    const held = this.sign && this.sign.state !== "stowed" ? this.sign.hand : null;
+    if (held) return held === "L" ? "R" : "L";
+    // the character's left is screen right (model -Z = world -Z = screen +x)
+    return px >= this.footPoint().x ? "L" : "R";
+  }
+
+  /** As Character.pointAt, with the arm from gestureSide (FR-4). */
+  override pointAt(px: number, py: number): Promise<void> {
+    if (this.gestureSide(px) === "L") return super.pointAt(px, py);
+    const right = px > this.footPoint().x;
+    this.faceTurn(right);
+    this.lookAt(px, py);
+    return this.play(mirrorName("point"), { hold: true });
+  }
+
+  /** As Character.indicateAt, with the arm from gestureSide (FR-4). */
+  override indicateAt(px: number, py: number): Promise<void> {
+    if (this.gestureSide(px) === "L") return super.indicateAt(px, py);
+    const right = px > this.footPoint().x;
+    this.faceTurn(right);
+    this.lookAt(px, py);
+    return this.play(mirrorName("indicate-region"));
+  }
+
+  /** Look at the neighbour on one side of the screen: "left" or "right" as the viewer sees it. */
+  lookAtNeighbour(side: "left" | "right"): Promise<void> {
+    // the authored clip turns to the character's left, which is screen right
+    return this.play(side === "right" ? "look-at-neighbour" : mirrorName("look-at-neighbour"));
+  }
+
+  /**
+   * Character.pointAt's three-quarter turn toward the target. Its facing field
+   * is private to character.ts, which this file does not edit (shared with
+   * Hazbot and the session on main), so it is set through a cast; the same
+   * 0.38 turn as Character.pointAt and indicateAt.
+   */
+  private faceTurn(right: boolean): void {
+    if (this.facingOverride) return;
+    (this as unknown as { targetFacing: number }).targetFacing = (right ? 1 : -1) * Math.PI * 0.38;
+  }
+
   // ------------------------------------------------------------ travel (task A4)
   // A clip's sidecar `travel` (contract key C-TRAVEL-1) says how far the
   // runtime carries the character per play of the clip, spread evenly over a
@@ -770,4 +829,106 @@ export function rectOf(points: readonly ScreenPoint[]): { x: number; y: number; 
 /** Do two rectangles overlap (touching edges do not count)? */
 export function rectsIntersect(a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }): boolean {
   return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+}
+
+// ---------------------------------------------------------------- mirroring (FR-4)
+/** Left-only shared clips that get a right-hand form at load (F1-e, owner decision FR-4). */
+export const MIRRORED_CLIPS = ["point", "indicate-region", "look-at-neighbour"] as const;
+export const mirrorName = (name: string): string => `${name}-mirror`;
+const SIDE = /_([LR])(?=_|$)/;
+const swapSide = (n: string): string => n.replace(SIDE, (_m, s: string) => (s === "L" ? "_R" : "_L"));
+
+/**
+ * Mirror a clip across the character's sagittal plane (model Z -> -Z: glTF
+ * +X front, +Y up, -Z the character's left): every keyed bone's MODEL-space
+ * transform is reflected and given to the opposite-side bone, then turned back
+ * into that bone's local transform. A per-bone rest correction makes this
+ * exact even when the left and right bones' local axes are not mirror images
+ * of each other: at rest the mirrored clip reproduces the rest pose. Sampled at
+ * every key time of the source; the bones are restored afterwards.
+ */
+export function mirrorClip(model: THREE.Object3D, clip: THREE.AnimationClip, name: string): THREE.AnimationClip {
+  const bones = new Map<string, THREE.Object3D>();
+  model.traverse((o) => {
+    if ((o as THREE.Bone).isBone) bones.set(o.name, o);
+  });
+  const saved = new Map<THREE.Object3D, [THREE.Vector3, THREE.Quaternion, THREE.Vector3]>();
+  for (const b of bones.values()) saved.set(b, [b.position.clone(), b.quaternion.clone(), b.scale.clone()]);
+  const M = new THREE.Matrix4().makeScale(1, 1, -1);
+  const modelInv = new THREE.Matrix4();
+  const rel = (b: THREE.Object3D) => modelInv.clone().multiply(b.matrixWorld);
+  const keyed = new Set<string>();
+  for (const t of clip.tracks) keyed.add(t.name.slice(0, t.name.lastIndexOf(".")));
+  const targets = [...new Set([...keyed].flatMap((n) => [n, swapSide(n)]))].filter((n) => bones.has(n) && bones.has(swapSide(n)));
+  // rest correction: F = (M R(src) M)^-1 R(dst), model space, so mirroring the rest pose gives the rest pose
+  model.updateMatrixWorld(true);
+  modelInv.copy(model.matrixWorld).invert();
+  const fix = new Map<string, THREE.Matrix4>();
+  for (const dst of targets) {
+    const src = swapSide(dst);
+    const mrm = M.clone().multiply(rel(bones.get(src)!)).multiply(M);
+    fix.set(dst, mrm.invert().multiply(rel(bones.get(dst)!)));
+  }
+  const times = [...new Set(clip.tracks.flatMap((t) => Array.from(t.times)))].sort((a, b) => a - b);
+  const interps = clip.tracks.map((t) => {
+    const dot = t.name.lastIndexOf(".");
+    return {
+      node: bones.get(t.name.slice(0, dot)),
+      prop: t.name.slice(dot + 1),
+      interp: (t as unknown as { createInterpolant(): THREE.Interpolant }).createInterpolant(),
+    };
+  });
+  const out = new Map<string, { q: number[]; p: number[]; s: number[] }>();
+  for (const n of targets) out.set(n, { q: [], p: [], s: [] });
+  const dstModel = new Map<string, THREE.Matrix4>();
+  for (const t of times) {
+    for (const [b, [p, q, sc]] of saved) {
+      b.position.copy(p);
+      b.quaternion.copy(q);
+      b.scale.copy(sc);
+    }
+    for (const it of interps) {
+      if (!it.node) continue;
+      const v = it.interp.evaluate(t) as ArrayLike<number>;
+      if (it.prop === "quaternion") it.node.quaternion.set(v[0]!, v[1]!, v[2]!, v[3]!);
+      else if (it.prop === "position") it.node.position.set(v[0]!, v[1]!, v[2]!);
+      else if (it.prop === "scale") it.node.scale.set(v[0]!, v[1]!, v[2]!);
+    }
+    model.updateMatrixWorld(true);
+    dstModel.clear();
+    for (const dst of targets) {
+      const src = bones.get(swapSide(dst))!;
+      dstModel.set(dst, M.clone().multiply(rel(src)).multiply(M).multiply(fix.get(dst)!));
+    }
+    for (const dst of targets) {
+      const b = bones.get(dst)!;
+      // parent's mirrored model matrix if the parent is mirrored too, else its current one
+      const parent = b.parent!;
+      const parentModel = dstModel.get(parent.name) ?? (parent === model ? new THREE.Matrix4() : rel(parent));
+      const local = parentModel.clone().invert().multiply(dstModel.get(dst)!);
+      const p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+      local.decompose(p, q, sc);
+      const o = out.get(dst)!;
+      // keep quaternion sign continuous between keys
+      const n = o.q.length;
+      if (n >= 4 && q.x * o.q[n - 4]! + q.y * o.q[n - 3]! + q.z * o.q[n - 2]! + q.w * o.q[n - 1]! < 0) q.set(-q.x, -q.y, -q.z, -q.w);
+      o.q.push(q.x, q.y, q.z, q.w);
+      o.p.push(p.x, p.y, p.z);
+      o.s.push(sc.x, sc.y, sc.z);
+    }
+  }
+  for (const [b, [p, q, sc]] of saved) {
+    b.position.copy(p);
+    b.quaternion.copy(q);
+    b.scale.copy(sc);
+  }
+  model.updateMatrixWorld(true);
+  const tracks: THREE.KeyframeTrack[] = [];
+  for (const [n, o] of out) {
+    tracks.push(new THREE.QuaternionKeyframeTrack(`${n}.quaternion`, times, o.q));
+    tracks.push(new THREE.VectorKeyframeTrack(`${n}.position`, times, o.p));
+    // only key scale where the source keyed it (the card and blink own scale elsewhere)
+    if (keyed.has(swapSide(n)) && clip.tracks.some((t) => t.name === `${swapSide(n)}.scale`)) tracks.push(new THREE.VectorKeyframeTrack(`${n}.scale`, times, o.s));
+  }
+  return new THREE.AnimationClip(name, clip.duration, tracks);
 }

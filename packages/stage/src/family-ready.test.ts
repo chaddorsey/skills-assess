@@ -281,3 +281,63 @@ describe("A3: stowing a sign while a held body pose plays (F2.md: inferred, neve
     });
   }
 });
+
+describe("FR-4: right-hand forms of the left-only clips, mirrored at load", () => {
+  const M = new THREE.Matrix4().makeScale(1, 1, -1);
+  const modelPos = (c: FamilyCharacter, n: string) => {
+    c.model.updateMatrixWorld(true);
+    const inv = c.model.matrixWorld.clone().invert();
+    return new THREE.Vector3().setFromMatrixPosition(inv.multiply(c.model.getObjectByName(n)!.matrixWorld));
+  };
+  // pose a character at one time of one clip, nothing else playing
+  const poseAt = (c: FamilyCharacter, clip: string, t: number) => {
+    c.mixer.stopAllAction();
+    const a = c.actions[clip]!;
+    a.reset().play();
+    a.time = t;
+    a.paused = true;
+    c.mixer.update(0);
+    c.model.updateMatrixWorld(true);
+  };
+  for (const id of [...ANIMALS, "mannequin"]) {
+    it(`${id}: point-mirror, indicate-region-mirror, look-at-neighbour-mirror put every bone at the mirror image of its opposite`, async () => {
+      const c = await load(id);
+      const names: string[] = [];
+      c.model.traverse((o) => {
+        if ((o as THREE.Bone).isBone) names.push(o.name);
+      });
+      const swap = (n: string) => n.replace(/_([LR])(?=_|$)/, (_m, s: string) => (s === "L" ? "_R" : "_L"));
+      let worst = 0;
+      for (const clip of ["point", "indicate-region", "look-at-neighbour"]) {
+        expect(c.actions[`${clip}-mirror`], clip).toBeTruthy();
+        const d = c.actions[clip]!.getClip().duration;
+        for (const t of [0, d * 0.3, d * 0.6, d]) {
+          poseAt(c, clip, t);
+          const src = new Map(names.map((n) => [n, modelPos(c, n).applyMatrix4(M)]));
+          poseAt(c, `${clip}-mirror`, t);
+          for (const n of names) worst = Math.max(worst, modelPos(c, n).distanceTo(src.get(swap(n))!));
+        }
+      }
+      expect(worst).toBeLessThan(1e-4); // GLB units
+      // and the mirrored point really uses the right arm: the right hand moves away from rest
+      poseAt(c, "point", c.actions.point!.getClip().duration);
+      const leftUp = modelPos(c, "hand_L").y;
+      poseAt(c, "point-mirror", c.actions.point!.getClip().duration);
+      expect(Math.abs(modelPos(c, "hand_R").y - leftUp)).toBeLessThan(1e-4);
+    });
+  }
+
+  it("gestureSide: the arm on the target's side, but never the arm holding a sign", async () => {
+    const c = await load("rabbit");
+    const x = c.footPoint().x;
+    expect(c.gestureSide(x + 300)).toBe("L"); // the character's left is screen right
+    expect(c.gestureSide(x - 300)).toBe("R");
+    const s = new SignProp(c, { front: new THREE.Texture(), back: new THREE.Texture() });
+    await run(c, s.produce("L"));
+    expect(c.gestureSide(x + 300)).toBe("R");
+    expect(c.gestureSide(x - 300)).toBe("R");
+    void c.pointAt(x - 300, 300);
+    tick(c, 60);
+    expect(c.actions["point-mirror"]!.enabled && c.actions["point-mirror"]!.getEffectiveWeight()).toBeGreaterThan(0.9);
+  });
+});
