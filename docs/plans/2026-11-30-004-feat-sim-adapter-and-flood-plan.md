@@ -179,8 +179,8 @@ below; later amendments to this plan start at **78**.
     unchanged. Rejected: a second, hidden registry for flood (the registration would not
     be real). Later amendments start at **84**.
 84. **S4 may add one property to the `createRecord` call in
-    `apps/activity/src/features/actions.ts`** (recorded 2026-11-30 by the orchestrator,
-    not an owner ruling; flagged for the owner). The file is not in S4's Files list. The
+    `apps/activity/src/features/actions.ts`** (recorded 2026-11-30 by the orchestrator;
+    **confirmed by the owner on 2026-11-30**). The file is not in S4's Files list. The
     permitted edit is one added line in the existing call at lines 100–103:
     `runLifecycle: ctx.sim.runLifecycle ?? null,`. Nothing else in the file may change.
     Reason: `apps/activity/src/evidence/record.ts:105` hard-codes wildfire's run tracker,
@@ -198,7 +198,7 @@ below; later amendments to this plan start at **78**.
 85. **A unit that attaches a member to the wildfire adapter may remove that member's name
     from the "not supplied yet" list in
     `apps/activity/src/sims/wildfire-model/adapter.test.ts`** (recorded 2026-11-30 by the
-    orchestrator, not an owner ruling; flagged for the owner). S1 wrote the test at lines
+    orchestrator; **confirmed by the owner on 2026-11-30**). S1 wrote the test at lines
     110–114, titled "leaves absent, not stubbed, what S1 does not supply yet (K7)". It
     asserts that `runData`, `graphRead`, `graphControl`, `regions`, `highlight` and
     `camera` are absent from `wildfireAdapter`. K5 and amendment 78 have S4 attach
