@@ -22,7 +22,12 @@ defines CLIPS, rows shaped like clips_shared.SHARED: (name, seconds, loop, fn, e
     tail-thump      from rest: the tail lifts out to the left, slams the ground once, the body pops.
     jaw-clack       from rest: two snaps of the jaw, the head tossing back on each.
 
-All nine are `signature` clips: shared bones (never eyes, sockets, mouth, card,
+    speak, react-surprise, react-concern, change-of-mind, scramble-run
+                    REPLACE the shared clips (owner decisions FR-10b and FR-13,
+                    2026-11-30): the crocodile shows no screen mouth, so the jaw
+                    is its mouth. See "the jaw is the mouth".
+
+All fourteen are `signature` clips: shared bones (never eyes, sockets, mouth, card,
 root, tele_*) plus the crocodile's add-on bones
     jaw (child of head; positive pitch opens it),
     tail_1 (child of torso) .. tail_5, a chain, each the child of the one before.
@@ -42,7 +47,7 @@ import math
 from mathutils import Quaternion, Vector
 
 from lib import D, S, X, Y, Z, arm, brows, bump, clamp, ease, out3, plant, stand
-from clips_shared import _hop_legs
+from clips_shared import _gait, _hop_legs
 
 sin, cos, pi = math.sin, math.cos, math.pi
 
@@ -82,7 +87,8 @@ def _eager_idle(t, P):
     P.turn("torso", pitch=D(8) + D(1.2) * sin(2 * w), roll=D(1.2) * sin(w), yaw=D(3) * sin(w - 0.5))
     P.turn("head", pitch=D(-7) + D(1.5) * sin(2 * w + 0.7) - D(4) * (c1 + c2), yaw=D(12) * look, roll=D(3.5) * look)
     brows(P, up=0.25 + 0.3 * bump((t - 0.48) / 0.22))
-    P.turn("jaw", pitch=D(16) * c1 + D(13) * c2)
+    watch = ease((t - 0.08) / 0.10) * (1 - ease((t - 0.34) / 0.10))   # the mouth hangs a little open while it watches to its left (FR-13)
+    P.turn("jaw", pitch=D(16) * c1 + D(13) * c2 + D(4) * watch)
     # hands held ready in front, fingers drumming
     for side, ph in (("L", 0.0), ("R", 1.6)):
         k = sin(6 * w + ph)
@@ -360,7 +366,131 @@ def _indicate_region(t, P):
            roll=POINT_HEAD["roll"] * e * (1 - el) + D(4) * sw)   # level again for the open arms
     stand(P, drop=0.4 * e)
     brows(P, up=0.4 * e)
+    P.turn("jaw", pitch=D(9) * bump((t - 0.24) / 0.5))   # "all of thiiis": open round the circle, shut before the open arms (FR-13)
     chain(P, yaw=[D(5) * a * sin(th - 0.6 * i) for i in range(5)])
+
+
+# ------------------------------------- the jaw is the mouth (FR-13, FR-10b)
+# Since owner decision FR-13 the crocodile shows no screen mouth: what a mouth
+# says, the JAW says (with the brows, and the tail for mood). These replace the
+# shared speak, react-surprise, react-concern, change-of-mind and scramble-run:
+# the shared rows' length, loop flag and intent; arms kept out of the head.
+
+# speak: (start, length, degrees) of each syllable, t in 0..1 of the 2.5 s loop
+# (60 frames). Three phrases of uneven syllables with breaths between; a stress
+# in each. Nothing straddles t = 0, so the loop closes with the jaw shut.
+SYLLABLES = (
+    (0.035, 0.085, 10), (0.105, 0.070, 7), (0.165, 0.110, 17), (0.265, 0.075, 8), (0.325, 0.085, 11),
+    (0.490, 0.075, 9), (0.550, 0.115, 18), (0.655, 0.070, 7), (0.715, 0.090, 12),
+    (0.860, 0.080, 10), (0.925, 0.060, 7),
+)
+PHRASES = ((0.03, 0.42), (0.48, 0.81), (0.85, 0.99))    # the jaw hangs a little open inside a phrase
+STRESS = (0.220, 0.607)                                  # the two strong syllables' peaks
+
+
+def _speak(t, P):
+    # talking: the shared "offer" (lean in, chest forward, a bob, the hands
+    # turning over) with the jaw chattering in syllables, the head lifting off
+    # the jaw on each one (the mouth opens both ways), a nod and the brows on
+    # the stresses, the tail keeping slow time and its tip flicking at each breath
+    w = 2 * pi * t
+    beat = (1 - cos(2 * w)) / 2
+    syl = sum(d * bump((t - a) / n) for a, n, d in SYLLABLES)                  # degrees
+    ajar = sum(ease((t - a) / 0.04) * (1 - ease((t - b + 0.04) / 0.04)) for a, b in PHRASES)
+    stress = sum(bump((t - c + 0.07) / 0.14) for c in STRESS)
+    stand(P, drop=0.25 * beat + 0.3 * stress, front=0.6)
+    P.turn("torso", pitch=D(6) + D(1.5) * beat + D(1.5) * stress, yaw=D(2.5) * sin(w))
+    P.turn("head", pitch=D(-5) + D(1.5) * sin(2 * w) - D(0.28 * syl) + D(2.0) * stress,
+           roll=D(3) * sin(w), yaw=D(4) * sin(w + 0.6))
+    P.turn("jaw", pitch=D(syl + 2.0 * ajar))
+    brows(P, up=0.3 + 0.15 * beat + 0.35 * stress)
+    for side in ("L", "R"):
+        k = sin(2 * w + (0 if side == "L" else pi))
+        arm(P, side, (0.25, 0.5, -0.83), (0.75, 0.38, -0.38 + 0.13 * k))     # lower than the shared offer: the jaw opens onto the hands
+    flick = bump((t - 0.40) / 0.08) + bump((t - 0.80) / 0.08)
+    chain(P, pitch=[D(5), D(2), 0, D(2) + D(6) * flick, D(6) + D(16) * flick],
+          yaw=[D(6 + i) * sin(w - 0.7 * i) for i in range(5)])
+
+
+STARTLE = ((-0.15, 0.90, -0.40), (0.05, 0.97, 0.22), (0.10, 0.85, 0.50))   # arms thrown out wide past the bar ends
+STIFF = (D(22), D(12), D(10), D(8), D(-6))               # the tail shot up, rigid, in a line
+
+
+def _react_surprise(t, P):
+    # the shared pop and freeze; the jaw DROPS (a gasp held open, shut as it lets
+    # go), the head thrown back off it, the tail shot up stiff, the arms out wide
+    a = out3(t / 0.3) * (1 - ease((t - 0.72) / 0.28))
+    hop = bump(t / 0.55)
+    _hop_legs(P, 0.9 * hop, hop)
+    P.turn("torso", pitch=D(-5) * a)
+    P.turn("head", pitch=D(-9) * a)
+    P.turn("jaw", pitch=D(26) * a)
+    arm(P, "L", *STARTLE, blend=a)
+    arm(P, "R", *STARTLE, blend=a)
+    brows(P, up=0.9 * a)
+    chain(P, pitch=[p * a for p in STIFF])
+
+
+TUCK = (D(16), D(34), D(34), D(30), D(26))               # the tail wrapped round to the left, close to the leg
+WRING = ((0.22, 0.36, -0.90), (0.62, -0.36, -0.66), (0.55, -0.70, -0.40))   # the hands brought together low, under the chin
+
+
+def _react_concern(t, P):
+    # the shared shrink back, brows worried. The hands cannot reach the chin
+    # (they go into the jaw), so they wring low in front; the jaw hangs a little
+    # open and the teeth CHATTER (small, fast, even -- not speech); the tail
+    # tucks round beside the left leg, its tip trembling. Returns to rest.
+    c = ease(t / 0.22) * (1 - ease((t - 0.72) / 0.26))
+    hold = ease((t - 0.18) / 0.08) * (1 - ease((t - 0.70) / 0.08))
+    chat = hold * (1 - cos(2 * pi * 9.67 * t)) / 2      # 29 frames: 3 frames a chatter
+    stand(P, drop=0.5 * c, front=-0.4 * c)
+    P.turn("torso", pitch=D(-5) * c)
+    P.turn("head", pitch=D(7) * c, roll=D(6) * c)
+    P.turn("jaw", pitch=D(5) * c + D(6) * chat)
+    brows(P, up=0.35 * c, worry=D(16) * c)
+    for side, ph in (("L", 0.0), ("R", pi)):
+        k = 0.06 * hold * sin(2 * pi * 4 * t + ph)       # wringing
+        u, l, hd = WRING
+        arm(P, side, u, (l[0], l[1], l[2] + k), (hd[0], hd[1], hd[2] + k), blend=c)
+    chain(P, pitch=[D(-2) * c, 0, 0, D(4) * c, D(14) * c + D(7) * chat],
+          yaw=[TUCK[i] * c + (D(6) * chat if i == 4 else 0) for i in range(5)])
+
+
+def _change_of_mind(t, P):
+    # the shared tilt up and to the left, then a small pop. Thinking: the jaw
+    # slides ajar and to it comes the free fist, raised beside the jowl (it
+    # cannot reach the chin); the tail tip curls up like a question mark.
+    # Decided: the jaw CLACKS on the pop, the tail flicks.
+    tilt = ease(t / 0.22) * (1 - ease((t - 0.6) / 0.18))
+    pop = bump((t - 0.72) / 0.28)
+    _hop_legs(P, 0.7 * pop - 0.25 * tilt, pop)
+    P.turn("head", pitch=D(-9) * tilt - D(4) * pop, yaw=D(14) * tilt, roll=D(6) * tilt)
+    P.turn("torso", pitch=D(-2) * tilt + D(3) * pop)
+    P.turn("jaw", pitch=D(8) * tilt + D(15) * bump((t - 0.70) / 0.22))
+    brows(P, up=0.5 * tilt + 0.6 * pop)
+    arm(P, "L", *CHEER, blend=tilt)
+    chain(P, pitch=[D(4) * tilt, D(4) * tilt, D(8) * tilt, D(16) * tilt + D(8) * pop, D(30) * tilt + D(14) * pop],
+          yaw=[D(3 * i) * tilt + D(6) * pop * sin(2 * pi * t * 3 - 0.8 * i) * (i > 1) for i in range(5)])
+
+
+def _scramble_run(t, P):
+    # the shared flat-out run (its legs, pitch and bounce), as a crocodile runs:
+    # the tail streaming out behind as the counterweight, whipping against each
+    # stride; the jaw flapping open as the feet hit; the fists pumping LOW and
+    # wide of the bar (the shared pump brushes the bar end and its teeth)
+    w = 2 * pi * t
+    P.mv("hips", 0.6, 0, 0.2 + 0.7 * (1 - cos(2 * w)) / 2)
+    P.turn("torso", pitch=D(27) + D(3) * sin(2 * w), roll=D(3) * sin(w))
+    P.turn("head", pitch=D(-21) + D(2) * sin(2 * w + 0.6))
+    _gait(P, w, 0.95, 22, 0.8, 0.8)
+    for side in ("L", "R"):
+        a = -sin(w + (0 if side == "L" else pi))
+        arm(P, side, (0.7 * a, 0.50, -0.75), (0.62 + 0.2 * a, 0.42, -0.50 + 0.22 * a))
+    brows(P, up=0.4)
+    P.turn("jaw", pitch=D(9) + D(6) * cos(2 * w))
+    # the body's 27 degrees lift the tail root; the chain levels out and trails
+    chain(P, pitch=[D(-6), D(4), D(8), D(8), D(6) + D(8) * sin(2 * w)],
+          yaw=[D(9 + 2 * i) * sin(w + pi - 0.8 * i) for i in range(5)])
 
 
 SIG = {"channel": "signature"}
@@ -374,6 +504,12 @@ CLIPS = [
     ("indicate-region", 1.6,  False, _indicate_region, dict(SIG, held=True, sided="left")),
     ("react-positive",  1.0,  False, _react_positive,  SIG),
     ("celebrate",       1.6,  False, _celebrate,       SIG),
+    # replacements since FR-10b / FR-13: the jaw carries what a mouth would
+    ("speak",           2.5,  True,  _speak,           SIG),
+    ("react-concern",   1.2,  False, _react_concern,   SIG),
+    ("react-surprise",  0.30, False, _react_surprise,  SIG),
+    ("change-of-mind",  0.70, False, _change_of_mind,  SIG),
+    ("scramble-run",    0.48, True,  _scramble_run,    SIG),
     # travel (contract key; task A4, plan "Family-ready pass"): GLB units the
     # runtime carries the character per play, forward along its facing,
     # during the clip-time window. A belly slide glides the whole loop.
