@@ -20,6 +20,11 @@ const CHARACTERS: Record<string, string> = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handle = any;
 
+// Loading a family character and mirroring its clips under SwiftShader takes
+// close to the 60 s default on a busy machine (2026-11-30: crocodile and rabbit
+// timed out at load ~28, passed alone in ~60 s); same allowance as family.spec.ts.
+test.describe.configure({ timeout: 180_000 });
+
 for (const [id, clipsPath] of Object.entries(CHARACTERS)) {
   test(`viewer: ${id}`, async ({ page }) => {
     const errors: string[] = [];
