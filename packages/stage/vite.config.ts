@@ -47,7 +47,7 @@ function repoAssets(): Plugin {
 export default defineConfig({
   root: fileURLToPath(new URL("./test-page", import.meta.url)),
   publicDir: fileURLToPath(new URL("./public", import.meta.url)),
-  server: { port: 5174, strictPort: true, host: "localhost" },
+  server: { port: Number(process.env.STAGE_PORT ?? 5174), strictPort: true, host: "localhost" },
   logLevel: "warn",
   plugins: [repoAssets()],
 });
