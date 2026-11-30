@@ -6,6 +6,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { MIRRORED_CLIPS, mirrorName } from "../src/family-character";
 
 const ASSETS = fileURLToPath(new URL("../../../assets/", import.meta.url));
 const CHARACTERS: Record<string, string> = {
@@ -28,8 +29,12 @@ for (const [id, clipsPath] of Object.entries(CHARACTERS)) {
     await page.goto(`/viewer.html?character=${id}`);
     await page.waitForFunction(() => (window as Handle).__viewer?.ready === true);
 
-    // the clip list is the character's clip manifest, exactly
-    const expected = (JSON.parse(readFileSync(clipsPath, "utf8")) as { name: string }[]).map((c) => c.name);
+    // the clip list is the character's clip manifest, exactly, plus for a family
+    // character the right-hand forms FamilyCharacter mirrors at load (owner
+    // decision FR-4, plan "Family-ready pass")
+    const manifestClips = (JSON.parse(readFileSync(clipsPath, "utf8")) as { name: string }[]).map((c) => c.name);
+    const mirrors = id === "hazbot" ? [] : MIRRORED_CLIPS.filter((n) => manifestClips.includes(n)).map(mirrorName);
+    const expected = [...manifestClips, ...mirrors];
     expect(await page.evaluate(() => (window as Handle).__viewer.character)).toBe(id);
     expect(await page.evaluate(() => (window as Handle).__viewer.clips)).toEqual(expected);
     expect(await page.locator("#clips button").count()).toBe(expected.length);
