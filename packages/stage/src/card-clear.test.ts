@@ -123,7 +123,7 @@ describe("C3: the pictogram card is not covered by face hardware (front view, 24
   // Acceptance check for the Fable crocodile pass: C3 for the crocodile is
   // folded into E1/E2 (the upper snout, spec parts 10-12, sits in front of the
   // card's lower band; 14.1% covered on 2026-11-30). Un-skip when it lands.
-  it.skip("crocodile: no sample of the card is covered", { timeout: 60_000 }, async () => {
+  it("crocodile: no sample of the card is covered", { timeout: 60_000 }, async () => {
     const r = await cardCoverage("crocodile");
     expect(r.samples).toBeGreaterThan(250);
     expect(r.covered).toBe(0);

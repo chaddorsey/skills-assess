@@ -8,12 +8,12 @@
     "min": [
       -0.96226,
       -0.01667,
-      -0.59251
+      -0.65909
     ],
     "max": [
-      1.01667,
-      1.87887,
-      0.59251
+      1.09371,
+      1.93479,
+      0.65909
     ]
   },
   "skeleton": {
@@ -149,10 +149,10 @@
     ],
     "thrust_rise": 0.4594,
     "clear": {
-      "top": 1.87887,
+      "top": 1.93479,
       "margin": 0.0303,
       "tilt_deg": 10.0,
-      "pole_length": 1.27705,
+      "pole_length": 1.33384,
       "note": "GLB units, unscaled: top = the mesh's highest point at rest; tilt_deg = how far the runtime leans the pole outward (about the front axis, at the grip) to clear the head; pole_length = grip socket to the board's bottom edge, along the pole, for that edge to sit `margin` above `top` in sign-hold at that tilt"
     }
   },
@@ -184,6 +184,10 @@
     "blink"
   ],
   "replaces_shared": [
+    "point",
+    "indicate-region",
+    "react-positive",
+    "celebrate",
     "eager-idle"
   ],
   "own_clips": [
@@ -210,14 +214,15 @@
       "digest": "11c169b50afb35c7cfa3fd8b7f0d25c2c8116bed90310d3c81103a88c1667103"
     },
     "point": {
-      "channel": "body",
+      "channel": "signature",
       "held": true,
       "sided": "left",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 6,
       "seconds": 0.25,
-      "digest": "69b1a7da3beac702d8ff96c9861e47a2c407db2c1f7f8e344bae40658b461b28"
+      "digest": "a63fc8247e27b3e0b8fbe34a78394b1bc7d3480706a77224d45483a83d6e4a71"
     },
     "look-hold": {
       "channel": "body",
@@ -237,22 +242,24 @@
       "digest": "3fed3c022177b38543bcbc851e00fc956c98fac0bcc8b1a714751494cc1a121f"
     },
     "indicate-region": {
-      "channel": "body",
+      "channel": "signature",
       "held": true,
       "sided": "left",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 38,
       "seconds": 1.5833333333333333,
-      "digest": "8c5280e6318ca08e3697e3546441e4f3f3b5aa451f255a7dfe6cec44928e0f98"
+      "digest": "edef5361db4c30f1489548d6372fa0f45cbac292ff4ca94d01bb81ca5bbb4d80"
     },
     "react-positive": {
-      "channel": "body",
+      "channel": "signature",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 24,
       "seconds": 1.0,
-      "digest": "9d0bb1ff0d0aa7e2eb4d291610b4c8dffdb14c80831f8b6f646bd0eb0101cdc5"
+      "digest": "a703b4289e699af4a9401a6b892c2981c7f565334026ad7121987d09c2a6a356"
     },
     "react-concern": {
       "channel": "body",
@@ -263,12 +270,13 @@
       "digest": "73d858c1f2ce48d6c542a475f02cc0821cbb3246b63acac9160f7fdfa3e6ba7a"
     },
     "celebrate": {
-      "channel": "body",
+      "channel": "signature",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 38,
       "seconds": 1.5833333333333333,
-      "digest": "556b99a37c4c013b3285e12865eeed15a13278a602aa051e9d75fce395316a67"
+      "digest": "726c10f594bcc69d22843465c1fd169e31db4ad33ea20b711d02360bda4107b2"
     },
     "go-home": {
       "channel": "body",
@@ -309,7 +317,7 @@
       "replaces_shared": true,
       "frames": 72,
       "seconds": 3.0,
-      "digest": "722d35a287717b14ecedb1e35642a34b794f1670d91171e7e1ea90d47c3d773c"
+      "digest": "7dabdda74ae2e83444b22dda5198586ce13fd68a6ffa965ec9b897c2cd6fa022"
     },
     "look-at-neighbour": {
       "channel": "body",
@@ -439,7 +447,7 @@
       "shared": false,
       "frames": 12,
       "seconds": 0.5,
-      "digest": "8efa90886d966d2b1b5d7a72eb2bbbac138fe09e04b8d4cf31c1ffed19d976d6"
+      "digest": "e53dba82c04df8d315763c63b0c2477301ee2eb9cbff919f4e81d3d440a7ec7a"
     },
     "prone-to-stand": {
       "channel": "signature",
@@ -449,7 +457,7 @@
       "shared": false,
       "frames": 24,
       "seconds": 1.0,
-      "digest": "5f0a3f43e459d7bcdfe18ef65c6b171e45597feb80eadd6dc5b2d99f35b55ec9"
+      "digest": "c5fd03606f774595020e1f18e828c0c01dd680a23b9984a9a027fb8a4d0e175a"
     },
     "tail-thump": {
       "channel": "signature",
@@ -457,7 +465,7 @@
       "shared": false,
       "frames": 24,
       "seconds": 1.0,
-      "digest": "02463ef675e5623d89f0e0c9585b4fdf062b9d9ee870ddd679b01edc101f5b81"
+      "digest": "5f3c1c160467bbc9738198c75fc9dfda375d2f5440dc891630a4411e9e11750f"
     },
     "jaw-clack": {
       "channel": "signature",
@@ -465,7 +473,7 @@
       "shared": false,
       "frames": 18,
       "seconds": 0.75,
-      "digest": "2512a07ddb506f94740983db70c882d19e87977a43c0d3bcf853e903ff7e5546"
+      "digest": "83c1bcb17c3f434f7941925eae02cc1051e38a13c7c4d1fa6e39afae6edcfacb"
     }
   }
 }

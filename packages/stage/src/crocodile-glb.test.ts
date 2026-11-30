@@ -41,7 +41,9 @@ import {
 import { readFamilyGlb, type FamilyGlb } from "./family-glb";
 
 const ID = "crocodile";
-const OWN_CLIPS = ["eager-idle", "enter-slide", "prone-to-stand", "tail-thump", "jaw-clack"] as const;
+// its own clips: the five of F4, and (family-ready pass, owner decision FR-3) its own
+// point, indicate-region, react-positive and celebrate in place of the shared ones
+const OWN_CLIPS = ["eager-idle", "enter-slide", "prone-to-stand", "tail-thump", "jaw-clack", "point", "indicate-region", "react-positive", "celebrate"] as const;
 const ADDON_NODES = ["jaw", "tail_1", "tail_2", "tail_3", "tail_4", "tail_5"] as const;
 const MAX_BYTES = 1_300_000;
 const REPLACEABLE = FAMILY_REPLACEABLE_CLIPS; // Amendment F1-d as widened by FR-3
