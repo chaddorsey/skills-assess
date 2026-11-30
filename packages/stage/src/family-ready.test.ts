@@ -315,7 +315,11 @@ describe("FR-4: right-hand forms of the left-only clips, mirrored at load", () =
           poseAt(c, clip, t);
           const src = new Map(names.map((n) => [n, modelPos(c, n).applyMatrix4(M)]));
           poseAt(c, `${clip}-mirror`, t);
-          for (const n of names) worst = Math.max(worst, modelPos(c, n).distanceTo(src.get(swap(n))!));
+          for (const n of names) {
+            const e = modelPos(c, n).distanceTo(src.get(swap(n))!);
+            if (e > 1e-3 && process.env.MIRROR_DEBUG) console.log(id, clip, t.toFixed(2), n, e.toFixed(4));
+            worst = Math.max(worst, e);
+          }
         }
       }
       expect(worst).toBeLessThan(1e-4); // GLB units

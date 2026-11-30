@@ -297,7 +297,8 @@ export class FamilyCharacter extends Character implements SignHost {
     for (const name of MIRRORED_CLIPS) {
       const a = this.actions[name];
       if (!a) continue;
-      const mirrored = mirrorClip(this.model, a.getClip(), mirrorName(name));
+      const face = new Set([...manifest.face.hide_nodes, manifest.face.card.node]);
+      const mirrored = mirrorClip(this.model, a.getClip(), mirrorName(name), face);
       this.actions[mirrorName(name)] = this.mixer.clipAction(mirrored);
       this.actions[mirrorName(name)]!.setLoop(a.loop, a.repetitions);
       this.actions[mirrorName(name)]!.clampWhenFinished = a.clampWhenFinished;
@@ -871,7 +872,7 @@ const swapSide = (n: string): string => n.replace(SIDE, (_m, s: string) => (s ==
  * of each other: at rest the mirrored clip reproduces the rest pose. Sampled at
  * every key time of the source; the bones are restored afterwards.
  */
-export function mirrorClip(model: THREE.Object3D, clip: THREE.AnimationClip, name: string): THREE.AnimationClip {
+export function mirrorClip(model: THREE.Object3D, clip: THREE.AnimationClip, name: string, exclude: ReadonlySet<string> = new Set()): THREE.AnimationClip {
   const bones = new Map<string, THREE.Object3D>();
   model.traverse((o) => {
     if ((o as THREE.Bone).isBone) bones.set(o.name, o);
@@ -883,7 +884,21 @@ export function mirrorClip(model: THREE.Object3D, clip: THREE.AnimationClip, nam
   const rel = (b: THREE.Object3D) => modelInv.clone().multiply(b.matrixWorld);
   const keyed = new Set<string>();
   for (const t of clip.tracks) keyed.add(t.name.slice(0, t.name.lastIndexOf(".")));
-  const targets = [...new Set([...keyed].flatMap((n) => [n, swapSide(n)]))].filter((n) => bones.has(n) && bones.has(swapSide(n)));
+  // keyed bones, their opposites, and every bone below them: a bone that is not
+  // keyed but hangs from a mirrored one would otherwise follow its parent's
+  // mirrored frame with its own unmirrored rest offset, which is exact only when
+  // the parent's left/right frames needed no rest correction (the crocodile's
+  // tail tip under its own point: 0.25 GLB units off before this). Face nodes
+  // (eyes, brows, mouth, card) that the clip does not key are left out: gaze,
+  // blink and the card own them.
+  const seed = new Set([...keyed].flatMap((n) => [n, swapSide(n)]).filter((n) => bones.has(n)));
+  const below = new Set<string>(seed);
+  for (const n of seed) bones.get(n)!.traverse((o) => {
+    if ((o as THREE.Bone).isBone) below.add(o.name);
+  });
+  // (the exclusion applies only to bones added as descendants: a face node the
+  // clip itself keys, such as a brow, is mirrored like any other keyed bone)
+  const targets = [...below].filter((n) => bones.has(swapSide(n)) && (seed.has(n) || (!exclude.has(n) && !exclude.has(swapSide(n)))));
   // rest correction: F = (M R(src) M)^-1 R(dst), model space, so mirroring the rest pose gives the rest pose
   model.updateMatrixWorld(true);
   modelInv.copy(model.matrixWorld).invert();
