@@ -2,14 +2,17 @@
 assets/family/chick/spec.json says `"clips": "clips_chick.py"`; it defines
 CLIPS, rows shaped like clips_shared.SHARED: (name, seconds, loop, fn, extras).
 
-    eager-idle   REPLACES the shared clip of that name (the only one a character
-                 may replace: plan, Amendment F1-d). Same loop flag and length.
+    eager-idle   REPLACES the shared clip of that name (plan, Amendment F1-d,
+                 widened by owner decision FR-3). Same loop flag and length.
+    celebrate, react-positive
+                 REPLACE the shared clips (FR-3): the shared V of the arms lies
+                 inside the chick's wide head. Same hops; the wings go out, not up.
     enter-drop   the closed egg, falling. A loop; the runtime moves the character.
     egg-wobble   the egg lands, squashes, bounces and rocks; ends as it began.
     hatch        from the closed egg to the rest pose: a peek over the rim, the
                  pop, the landing; the lower shell is knocked away and stowed.
 
-All four are `signature` clips: shared bones (never eyes, sockets, mouth,
+All six are `signature` clips: shared bones (never eyes, sockets, mouth,
 card, root, tele_*) plus the chick's add-on bones
     beak, jaw (child of beak), eggshell_cap, tuft (child of the cap), tail_1,
     eggshell_lower (child of root).
@@ -225,10 +228,12 @@ def _hatch(t, P):
     h = up - 1.7 * land
     fwd = 1.2 * land
     P.mv("hips", fwd, 0, h)
-    if t < LAND and k < 0.4:
-        legs(P, LEG_FOLD, LEG_HANG, ease(k / 0.4))
+    # The legs stay folded until the lower shell has gone (it leaves at 0.52,
+    # k = 0.22): unfolding inside it put a toe through its wall at frame 13.
+    if t < LAND and k < 0.6:
+        legs(P, LEG_FOLD, LEG_HANG, ease((k - 0.3) / 0.3))
     elif t < LAND:
-        legs(P, LEG_HANG, LEG_REST, ((k - 0.4) / 0.6) ** 2)
+        legs(P, LEG_HANG, LEG_REST, ((k - 0.6) / 0.4) ** 2)
     else:
         for side in ("L", "R"):
             plant(P, side, (fwd, 0, h), toe=D(12) * land)
@@ -261,12 +266,98 @@ def _hatch(t, P):
         stow_shell(P, at, q, max(STOW * (1 - e) ** 1.5, 0.02))
 
 
+# ------------------------------------------------- celebrate, react-positive
+# Owner decision FR-3 (plan, "Family-ready pass"): the chick replaces the shared
+# `celebrate` and `react-positive`. The shared clips raise the arms in a V
+# (lower arm up to (0.1, 0.45, 1.0)); the chick's head is 42 au wide and starts
+# 2 au above the shoulders, so that V lies inside the skull. Here the wings go
+# OUT and a little FORWARD, turning up only beyond the head's side: the wrist
+# ends about 20 au out and 4 au in front of the shoulder line, where the head
+# (skull and visor block) is at most 14 au wide. The joy is carried by flapping
+# between WING_UP and WING_OUT, the open beak, tuft and tail. Hips and legs move
+# exactly as the shared clips move them (same hop heights and timings).
+WING_UP = ((0.25, 0.95, 0.15), (0.34, 0.73, 0.59), (0.20, 0.50, 0.85))    # the highest V that clears the head
+WING_OUT = ((0.10, 0.99, -0.12), (0.12, 0.98, 0.10), (0.10, 0.93, 0.35))  # the down-stroke: straight out
+
+
+def hop_legs(P, h, tuck):
+    """As clips_shared._hop_legs: planted at or below rest, hanging with a tuck in the air."""
+    P.mv("hips", 0, 0, h)
+    for side in ("L", "R"):
+        if h <= 0:
+            plant(P, side, (0, 0, h))
+        else:
+            P.aim(f"leg_upper_{side}", (0.35 * tuck, 0, -1))
+            P.aim(f"leg_lower_{side}", (-0.45 * tuck, 0, -1))
+            P.aim(f"foot_{side}", Quaternion(Y, D(20) * tuck) @ P.FOOT_DIR)
+
+
+def wing_mix(P, up, blend):
+    """Both wings at WING_OUT..WING_UP (up 0..1), blended in from rest by `blend`."""
+    for side in ("L", "R"):
+        arm(P, side, *(lerp3(WING_OUT[i], WING_UP[i], up) for i in range(3)), blend=blend)
+
+
+def _celebrate(t, P):
+    # two jumps, the second higher with a kick (the shared clip's), wings flapping in a wide V, cheeping
+    kick = 0.0
+    if t < 0.1:
+        h, tuck = -1.0 * ease(t / 0.1), 0.0
+    elif t < 0.48:
+        k = (t - 0.1) / 0.38
+        h, tuck = -1.0 * (1 - k) - 0.8 * k + 2.6 * sin(pi * k), sin(pi * k)
+    elif t < 0.86:
+        k = (t - 0.48) / 0.38
+        h, tuck = -0.8 * (1 - k) + 3.4 * sin(pi * k), sin(pi * k)
+        kick = sin(pi * k)
+    else:
+        h, tuck = -0.7 * bump((t - 0.86) / 0.14), 0.0
+    hop_legs(P, h, tuck)
+    if h > 0 and kick:
+        P.aim("leg_upper_L", (0.35 * tuck + 0.5 * kick, 0.35 * kick, -1))
+        P.aim("leg_upper_R", (0.35 * tuck - 0.3 * kick, -0.35 * kick, -1))
+    a = ease((t - 0.05) / 0.1) * (1 - ease((t - 0.84) / 0.14))
+    air = max(h, 0.0) / 3.4
+    wing_mix(P, 0.5 + 0.5 * cos(8 * pi * (t - 0.29)), a)     # four flaps; up at the top of each jump (t = 0.29, 0.67)
+    P.turn("torso", roll=D(5) * a * sin(4 * pi * t))
+    P.turn("head", pitch=D(-8) * a, roll=D(-4) * a * sin(4 * pi * t))
+    brows(P, up=0.9 * a)
+    P.turn("jaw", pitch=D(26) * a * (0.35 + 0.65 * air))
+    P.turn("tuft", pitch=D(-14) * a * (air - 0.4), roll=D(12) * a * sin(8 * pi * t))
+    P.turn("tail_1", yaw=D(16) * a * sin(8 * pi * t), pitch=D(-12) * a * air)
+    P.mv("eggshell_cap", 0, 0, 0.9 * bump((t - 0.33) / 0.2) + 1.3 * bump((t - 0.71) / 0.2))   # the cap lags each jump
+
+
+def _react_positive(t, P):
+    # crouch, one happy hop (the shared clip's) with the wings flung out and up, a cheep, land, settle
+    if t < 0.18:
+        h, tuck = -0.9 * ease(t / 0.18), 0.0
+    elif t < 0.6:
+        k = (t - 0.18) / 0.42
+        h, tuck = -0.9 * (1 - k) + 2.2 * sin(pi * k), sin(pi * k)
+    elif t < 0.84:
+        h, tuck = -0.6 * bump((t - 0.6) / 0.24), 0.0
+    else:
+        h, tuck = 0.0, 0.0
+    hop_legs(P, h, tuck)
+    a = ease((t - 0.12) / 0.18) * (1 - ease((t - 0.58) / 0.3))
+    wing_mix(P, 1.0 - 0.45 * bump((t - 0.40) / 0.2), a)       # up, one small beat at the top, up again
+    P.turn("head", pitch=D(-6) * a)
+    brows(P, up=0.6 * a)
+    P.turn("jaw", pitch=D(24) * bump((t - 0.22) / 0.3))
+    P.turn("tuft", pitch=D(12) * bump((t - 0.2) / 0.3) - D(10) * bump((t - 0.6) / 0.24))
+    P.turn("tail_1", yaw=D(14) * a * sin(6 * pi * t))
+    P.mv("eggshell_cap", 0, 0, 0.8 * bump((t - 0.42) / 0.26))
+
+
 SIG = {"channel": "signature"}
 EGG = "enter-drop"              # the name the manifest gives the egg pose: enter-drop's first frame
 
 # name, seconds, loop, pose function, extras for the sidecar (see clips_shared.SHARED)
 CLIPS = [
     ("eager-idle", 3.0, True,  _eager_idle, SIG),
+    ("celebrate",      1.6, False, _celebrate,      SIG),
+    ("react-positive", 1.0, False, _react_positive, SIG),
     # travel (contract key; task A4, plan "Family-ready pass"): GLB units the
     # runtime carries the character per play; the egg falls the whole loop.
     ("enter-drop", 0.5, True,  _enter_drop, dict(SIG, shows=["eggshell_lower_mesh"], travel={"forward": 0.0, "up": -5.0, "window": [0.0, 1.0]})),
