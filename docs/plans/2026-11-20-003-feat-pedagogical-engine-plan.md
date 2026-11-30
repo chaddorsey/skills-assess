@@ -427,6 +427,101 @@ run by the orchestrator: activity 801 passed, 1 skipped).**
     - Gaze: the eyes slide together and the head turns slightly, instead of the
       eye bones rotating. See `docs/completion/gaze.md`.
 
+**Owner rulings opening the generalisation work (Chad Dorsey, in session, 2026-11-30).**
+The owner asked for two extensions: saving, recalling and replaying simulation runs, and
+generalising Hazbot to two more simulations, `concord-consortium/flooding-model` and
+`concord-consortium/connected-bio-spaces`. Asked for rulings where that collides with
+"Boundaries — do not", the owner wrote: "we should do what is needed for curriculum
+inventory and patches, and are authorized to develop infrastructure for saved runs,
+including seeded random reproduction to guarantee reproduced wildfire runs." Amendments
+61–64 record that. They amend the boundaries in this plan and in
+`docs/HANDOFF-2026-11-29.md` §6; every boundary they do not name stands. This plan does
+not govern the new work: plans `004` onward will, and are not yet written. Layout for the
+new simulations is in `docs/sims/README.md`.
+
+61. **Reading Concord's public pages for curriculum inventory is allowed.** Anonymous,
+    read-only requests to Concord hosts (`learn.concord.org`, `authoring.concord.org`,
+    `activity-player.concord.org`, `connectedbio.org`, the simulations' own hosts) and
+    anonymous read-only clones of public `concord-consortium` repositories are allowed
+    where an inventory needs them. Still forbidden: logging in, any write, `gh` or other
+    authenticated GitHub tools, forks, issues, comments, pull requests, pushes, contact
+    with Concord staff, and anything that submits student or session data. Fetched
+    inputs are saved under `docs/sims/<key>/inputs/` with the URL and date.
+62. **Patches are allowed where needed, for all three simulations.** This lifts "a
+    fourth patch is a bail-out" (patches README; "Bail out and report"). Each simulation
+    has its own series in `patches/<key>/`, applied by
+    `npm run upstream:sync -- <key>`. Every patch is still private, minimal, written as
+    a plausible upstream pull request, never sent upstream, and named in the governing
+    plan before it is written.
+63. **Saved runs are in scope.** This lifts "saved runs" from the handoff's
+    out-of-scope list and takes up REQ §9 ("Saved and replayable runs"). Authorised:
+    infrastructure to save, recall and replay runs. Notebook, storyboard and teacher
+    view remain out of scope.
+64. **Wildfire replay is to be exact, by seeded randomness.** The upstream fire engine
+    calls `Math.random` (`src/models/engine/fire-engine.ts:155,183`,
+    `src/models/simulation.ts:586-587`, `src/models/utils/data-loaders.ts:64`, read at
+    pin `10193cc` on 2026-11-30), so the same setup can burn differently. The owner
+    authorised a seeded-random patch so a saved wildfire run reproduces. Rejected by
+    this ruling: treating a re-run from the same setup as a replay.
+
+The owner also named where the saved-run patterns to borrow are: "the implementations of
+'history systems' or similar in `concord-consortium/collaborative-learning` and other
+places in `concord-consortium` repos."
+
+65. **Owner direction: for highlighting and focusing page elements, consider extending
+    coach-marks patterns and code first.** The owner (in session, 2026-11-30): "When
+    we're highlighting and focusing elements of the page, we should consider extending
+    coachmarks patterns and code unless that ends up not making sense." This is a
+    default to argue against, not a requirement: the plan that generalises pointing,
+    rings and highlights must either build on coach marks or record why not. Nothing is
+    decided. Facts read on 2026-11-30 from `upstream/coachmarks` (pinned in
+    `upstream.lock.json` at `ace70bc`, `0.0.1-pre.13`, MIT, about 2,600 source lines;
+    `npm run upstream:sync -- coachmarks`):
+    - It is a React library: peer dependencies `react >=18` and `@floating-ui/react`
+      (`package.json`). Our page has no React (`apps/activity/package.json`).
+    - Its focus ring is `src/outline-ring.tsx`: a portal element kept on its target by
+      floating-ui `autoUpdate`, copying the target's corner radii, with a themed stroke
+      width (there is a `hazbot` theme). `src/use-target-watcher.ts` ends a mark when
+      its target is removed or hidden; `src/wait-for-target.ts` waits for a selector.
+    - Targets are selectors or elements in its own `document`. A search of `src/`
+      found no code that targets an element inside another frame. Hazbot's anchors are
+      inside the simulation's iframe.
+    - Wildfire uses it at `0.0.1-pre.11` inside its own React tree
+      (`src/components/hazbot-button.tsx`, `src/hazbot/wildfire/build-tour.ts`). Flood
+      and Connected Bio do not depend on it; Connected Bio is on React 16, below its
+      peer range.
+    - What Hazbot has instead: its own ring, a `div.pulse-ring` appended to our page
+      (`apps/activity/src/features/actions.ts`, `pulse`), ended when the control moves
+      more than 24 px (amendment 60).
+    The options the plan has to choose between: depend on the package in our page (adds
+    React); mount it inside each simulation's iframe by patch (not possible as-is for
+    Connected Bio); or keep our own code and adopt its patterns (`autoUpdate`-style
+    tracking, radius copying, the target watcher, wait-for-target, its theme variables).
+
+66. **Owner ruling on amendment 65: keep our own code and adopt coach-marks patterns.**
+    The owner (in session, 2026-11-30): "We don't need its popovers -- option 3."
+    Hazbot's rings and highlights stay in our own code on our page and take over the
+    patterns listed at the end of amendment 65. Rejected: depending on the
+    `@concord-consortium/coachmarks` package in our page (it would add React, and its
+    popovers and tours are not wanted); mounting it inside the simulations' iframes by
+    patch (not wanted, and not possible as-is for Connected Bio). The MIT licence allows
+    copying code from it; copied code keeps its notice.
+67. **Owner ruling on exact wildfire replay: record every tick's step.** This completes
+    amendment 64. A seed alone does not reproduce a wildfire run: model time advances
+    once per animation frame by a step computed from real elapsed time
+    (`upstream/wildfire-model/src/models/simulation.ts`, `rafCallback`, lines 546-568 at
+    pin `10193cc`), and spread depends on how time is cut into steps. Evidence and the
+    full analysis are in `docs/research/saved-runs/history-systems-and-capabilities.md`.
+    The owner chose (in session, 2026-11-30, "to stay as consistent as possible"): the
+    live simulation keeps upstream's variable timestep; a patch records each tick's
+    step with the run, and replay re-simulates from setup, seed, timed inputs and that
+    recorded step sequence. Rejected: a fixed model timestep in our build, because it
+    would change how Concord's fire model is paced and discretised on our page.
+    Consequences the plan must carry: replay is bit-exact only on the same browser
+    engine, so each replay is checked against the saved end state and a saved run
+    states whether it reproduced exactly; the per-tick record adds to each run's size,
+    which has not been measured.
+
 - [x] **Unit E11: Show all the data** (follow-up to M2; evidence for the need in
   `docs/completion/M2.md`, "What the screenshots show"). A view-tier action
   `setGraphRange { range: "all" | "recent" }`, realised by pressing the simulation's

@@ -2,5 +2,17 @@
   "wildfire-model": {
     "url": "https://github.com/concord-consortium/wildfire-model.git",
     "commit": "10193cced970a09c0703daa53daf5f82bee72a61"
+  },
+  "flooding-model": {
+    "url": "https://github.com/concord-consortium/flooding-model.git",
+    "commit": "083868bb416cecada72e7ca829cf8085a10b8b98"
+  },
+  "connected-bio-spaces": {
+    "url": "https://github.com/concord-consortium/connected-bio-spaces.git",
+    "commit": "236cd95224fef5a2f94852d3b91e371c246c4459"
+  },
+  "coachmarks": {
+    "url": "https://github.com/concord-consortium/coachmarks.git",
+    "commit": "ace70bc11f84333f3737286bc87400755a524bb3"
   }
 }

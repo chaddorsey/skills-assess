@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const DISABLED_PUSH_URL = 'DISABLED-no-push';
+export const DEFAULT_SIM = 'wildfire-model';
 
 // Fixed identity and dates make the series' commit shas reproducible.
 const FIXED_IDENTITY = {
@@ -34,7 +35,7 @@ const tryGit = (cloneDir, args) => {
   catch (e) { return { ok: false, out: String(e.stderr || e.message) }; }
 };
 
-export const readLock = (lockPath, name = 'wildfire-model') => {
+export const readLock = (lockPath, name = DEFAULT_SIM) => {
   const lock = JSON.parse(readFileSync(lockPath, 'utf8'));
   const entry = lock[name];
   if (!entry || !/^[0-9a-f]{40}$/.test(entry.commit) || !entry.url) {
@@ -110,16 +111,24 @@ export const syncUpstream = ({ cloneDir, patchesDir, url, commit, log = () => {}
   return { head: git(cloneDir, ['rev-parse', 'HEAD']), applied, fetched, cloned };
 };
 
-export const defaultPaths = (repoRoot) => ({
-  cloneDir: process.env.HAZBOT_UPSTREAM || path.join(repoRoot, 'upstream', 'wildfire-model'),
-  patchesDir: path.join(repoRoot, 'patches', 'wildfire-model'),
+// One clone and one patch series per simulation, both named by its lock entry.
+// HAZBOT_UPSTREAM overrides the clone path for the default simulation only.
+export const defaultPaths = (repoRoot, name = DEFAULT_SIM) => ({
+  cloneDir: (name === DEFAULT_SIM && process.env.HAZBOT_UPSTREAM) || path.join(repoRoot, 'upstream', name),
+  patchesDir: path.join(repoRoot, 'patches', name),
   lockPath: path.join(repoRoot, 'upstream.lock.json')
 });
 
 const main = () => {
   const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const { cloneDir, patchesDir, lockPath } = defaultPaths(repoRoot);
-  const { url, commit } = readLock(lockPath);
+  // Usage: upstream-sync.mjs [lock-entry-name]; defaults to wildfire-model.
+  const name = process.argv[2] || DEFAULT_SIM;
+  if (!/^[a-z0-9-]+$/.test(name)) {
+    console.error(`[upstream-sync] FAILED: bad simulation name "${name}"`);
+    process.exit(1);
+  }
+  const { cloneDir, patchesDir, lockPath } = defaultPaths(repoRoot, name);
+  const { url, commit } = readLock(lockPath, name);
   try {
     const r = syncUpstream({ cloneDir, patchesDir, url, commit, log: (s) => console.log(`[upstream-sync] ${s}`) });
     console.log(`[upstream-sync] HEAD ${r.head} (pin ${commit} + ${r.applied.length} patch(es))`);
