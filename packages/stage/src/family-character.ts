@@ -70,7 +70,7 @@ export interface FamilyManifest extends FamilySidecar {
     Record<string, { readonly node: string; readonly bone: string; readonly stowed_scale: number; readonly shown_scale: number; readonly clips: readonly string[] }>
   >;
   readonly clips: FamilySidecar["clips"] &
-    Readonly<Record<string, { readonly contact?: number; readonly sided?: string; readonly held?: boolean; readonly shows?: readonly string[]; readonly to?: string; readonly travel?: ClipTravel }>>;
+    Readonly<Record<string, { readonly contact?: number; readonly sided?: string; readonly held?: boolean; readonly shows?: readonly string[]; readonly to?: string; readonly travel?: ClipTravel; readonly sign_hand?: Hand }>>;
 }
 
 export interface FamilyLoadOptions extends Omit<CharacterLoadOptions, "url" | "clipsUrl" | "pixelHeight"> {
@@ -286,7 +286,7 @@ export class FamilyCharacter extends Character implements SignHost {
     this.tele = { L: teleOf("L"), R: teleOf("R") };
     // rest values of every node a sign clip moves (the bones are still at rest: no mixer update has run)
     for (const [name, a] of Object.entries(this.actions)) {
-      if (manifest.clips[name]?.channel !== "sign") continue;
+      if (manifest.clips[name]?.channel !== "sign" && !manifest.clips[name]?.sign_hand) continue;
       for (const t of a.getClip().tracks) {
         const [nodeName, prop] = this.splitTrack(t.name);
         const n = this.model.getObjectByName(nodeName);
@@ -622,6 +622,71 @@ export class FamilyCharacter extends Character implements SignHost {
     (this as unknown as { targetFacing: number }).targetFacing = (right ? 1 : -1) * Math.PI * 0.38;
   }
 
+  // ------------------------------------------------------------ sign companions
+  // A clip whose sidecar has `sign_hand` (the rabbit's `ears-sweep` /
+  // `ears-sweep-left`, docs/completion/FR-E-rabbit.md "For the orchestrator")
+  // is held while a sign is up in that hand: it starts when the sign does,
+  // plays once and holds its last frame in every sign state, and is applied
+  // LAST, over the body clips and the sign player, so nothing swings the ears
+  // back under the board. When the sign changes hands (swap-hands, at its
+  // contact point) the old one fades out and the new one in over 0.25 s; when
+  // the sign is stowed it fades out over 0.3 s. Under reduced motion it jumps
+  // to its end pose and is removed at once. Each frame starts its bones from
+  // rest and lets the body mixer write them first (remixNext), so the layer
+  // blends over whatever the body clips do and nothing accumulates.
+  private companions: { name: string; clip: OverlayClip; time: number; weight: number; target: 0 | 1; rate: number }[] = [];
+
+  /** The companion clip for a sign in `hand`, or null. */
+  companionFor(hand: Hand): string | null {
+    for (const [name, c] of Object.entries(this.manifest.clips)) if (c.sign_hand === hand && this.actions[name]) return name;
+    return null;
+  }
+
+  /** Names and weights of the companion layers now applied (for tests). */
+  get companionLayers(): { name: string; weight: number; time: number }[] {
+    return this.companions.map((c) => ({ name: c.name, weight: c.weight, time: c.time }));
+  }
+
+  private resetCompanionBones(): void {
+    for (const c of this.companions) for (const t of c.clip.tracks) this.restore(t);
+  }
+
+  private stepCompanions(dt: number): void {
+    const sign = this.sign && this.sign.state !== "stowed" ? this.sign : null;
+    const want = sign ? this.companionFor(sign.hand) : null;
+    const reduced = this.reducedMotion;
+    const swapping = sign?.state === "swapping";
+    for (const c of this.companions) if (c.name !== want && c.target === 1) {
+      c.target = 0;
+      c.rate = 1 / (swapping ? 0.25 : 0.3);
+    }
+    if (want && !this.companions.some((c) => c.name === want && c.target === 1)) {
+      const clip = this.overlayClip(want, "both");
+      const fresh = this.companions.length === 0 || !swapping;
+      this.companions.push({ name: want, clip, time: reduced ? clip.duration : 0, weight: fresh || reduced ? 1 : 0, target: 1, rate: 1 / 0.25 });
+    }
+    for (const c of this.companions) {
+      c.time = reduced ? c.clip.duration : Math.min(c.clip.duration, c.time + dt);
+      c.weight = reduced ? c.target : c.target > c.weight ? Math.min(1, c.weight + dt * c.rate) : Math.max(0, c.weight - dt * c.rate);
+    }
+    // drop finished layers, handing their bones back to the body clips
+    const gone = this.companions.filter((c) => c.target === 0 && c.weight <= 0);
+    this.companions = this.companions.filter((c) => !gone.includes(c));
+    for (const c of gone) for (const t of c.clip.tracks) this.restore(t);
+    for (const c of this.companions) {
+      for (const t of c.clip.tracks) {
+        const v = t.interpolant.evaluate(c.time) as ArrayLike<number>;
+        const target = getProp(t.node, t.prop);
+        if (t.prop === "quaternion") {
+          const q = target as THREE.Quaternion;
+          q.slerp(new THREE.Quaternion(v[0]!, v[1]!, v[2]!, v[3]!), c.weight);
+        } else {
+          (target as THREE.Vector3).lerp(new THREE.Vector3(v[0]!, v[1]!, v[2]!), c.weight);
+        }
+      }
+    }
+  }
+
   // ------------------------------------------------------------ travel (task A4)
   // A clip's sidecar `travel` (contract key C-TRAVEL-1) says how far the
   // runtime carries the character per play of the clip, spread evenly over a
@@ -759,10 +824,12 @@ export class FamilyCharacter extends Character implements SignHost {
     const torso = this.bone("torso");
     torso.position.sub(this.torsoBob);
     this.torsoBob.set(0, 0, 0);
+    this.resetCompanionBones();
     super.update(dt);
     this.stepTravel();
     this.stepOverlay(dt);
     this.bobUpperBodyOnly();
+    this.stepCompanions(dt);
     this.sign?.update(dt);
     this.card.enforce();
   }

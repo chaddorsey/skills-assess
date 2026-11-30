@@ -345,3 +345,83 @@ describe("FR-4: right-hand forms of the left-only clips, mirrored at load", () =
     expect(c.actions["point-mirror"]!.enabled && c.actions["point-mirror"]!.getEffectiveWeight()).toBeGreaterThan(0.9);
   });
 });
+
+describe("Sign companions: the rabbit's ears sweep clear of a held sign (FR-E-rabbit.md, 'For the orchestrator')", () => {
+  const EARS = ["ear_L_1", "ear_L_2", "ear_R_1", "ear_R_2"];
+  const earQ = (c: FamilyCharacter) => EARS.map((n) => c.model.getObjectByName(n)!.quaternion.clone().normalize());
+  const angle = (a: THREE.Quaternion[], b: THREE.Quaternion[]) => Math.max(...a.map((q, i) => 2 * Math.acos(Math.min(1, Math.abs(q.dot(b[i]!))))));
+  const endPose = (c: FamilyCharacter, clip: string) => {
+    const tr = c.actions[clip]!.getClip().tracks;
+    const d = c.actions[clip]!.getClip().duration;
+    return EARS.map((n) => {
+      const t = tr.find((x) => x.name === `${n}.quaternion`);
+      if (!t) return null;
+      const v = (t as unknown as { createInterpolant(): THREE.Interpolant }).createInterpolant().evaluate(d) as ArrayLike<number>;
+      return new THREE.Quaternion(v[0]!, v[1]!, v[2]!, v[3]!).normalize();
+    });
+  };
+
+  it("produce (right hand) -> ears-sweep held over eager-idle; swap -> ears-sweep-left; stow -> ears back to eager-idle exactly", async () => {
+    const c = await load("rabbit");
+    const ref = await load("rabbit"); // same clock, never holds a sign
+    expect(c.companionFor("R")).toBe("ears-sweep");
+    expect(c.companionFor("L")).toBe("ears-sweep-left");
+    const s = new SignProp(c, { front: new THREE.Texture(), back: new THREE.Texture() });
+    const p = s.produce("R");
+    for (let i = 0; i < 60; i++) {
+      c.update(1 / 60);
+      ref.update(1 / 60);
+      await Promise.resolve();
+    }
+    await p;
+    c.model.updateMatrixWorld(true);
+    expect(c.companionLayers.map((l) => [l.name, l.weight])).toEqual([["ears-sweep", 1]]);
+    const want = endPose(c, "ears-sweep");
+    const got = earQ(c);
+    let worst = 0;
+    want.forEach((q, i) => {
+      if (q) worst = Math.max(worst, 2 * Math.acos(Math.min(1, Math.abs(q.dot(got[i]!)))));
+    });
+    expect(THREE.MathUtils.radToDeg(worst)).toBeLessThan(0.01); // eager-idle's ear ticks do not show through
+    // swap hands: at the contact point the other sweep takes over
+    const sw = s.swapHands();
+    for (let i = 0; i < 120; i++) {
+      c.update(1 / 60);
+      ref.update(1 / 60);
+      await Promise.resolve();
+    }
+    await sw;
+    expect(s.hand).toBe("L");
+    expect(c.companionLayers.map((l) => [l.name, l.weight])).toEqual([["ears-sweep-left", 1]]);
+    // stow: the layer fades out (0.3 s) and the ears are the body clip's again
+    s.stow();
+    for (let i = 0; i < 40; i++) {
+      c.update(1 / 60);
+      ref.update(1 / 60);
+    }
+    c.model.updateMatrixWorld(true);
+    ref.model.updateMatrixWorld(true);
+    expect(c.companionLayers).toEqual([]);
+    expect(THREE.MathUtils.radToDeg(angle(earQ(c), earQ(ref)))).toBeLessThan(0.01);
+  });
+
+  it("reduced motion: the end pose at once, removed at once", async () => {
+    const c = await load("rabbit");
+    c.setReducedMotion(true);
+    const s = new SignProp(c, { front: new THREE.Texture(), back: new THREE.Texture() });
+    void s.produce("R");
+    tick(c, 1);
+    expect(c.companionLayers).toEqual([{ name: "ears-sweep", weight: 1, time: c.actions["ears-sweep"]!.getClip().duration }]);
+    s.stow();
+    tick(c, 1);
+    expect(c.companionLayers).toEqual([]);
+  });
+
+  it("characters without companion clips are untouched", async () => {
+    const c = await load("crocodile");
+    expect(c.companionFor("R")).toBeNull();
+    const s = new SignProp(c, { front: new THREE.Texture(), back: new THREE.Texture() });
+    await run(c, s.produce("R"));
+    expect(c.companionLayers).toEqual([]);
+  });
+});
