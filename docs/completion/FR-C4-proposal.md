@@ -1,4 +1,4 @@
-# FR-C4 — picking a sign (PROPOSAL; orchestrator recommends, owner may overrule)
+# FR-C4 — picking a sign (proposal accepted with owner decision FR-14)
 
 Written 2026-11-30 by the Opus 5.5 orchestrator, task C4 of the family-ready
 pass (plan `docs/plans/2026-11-20-002-feat-hazbot-family-rig-plan.md`,
@@ -58,3 +58,32 @@ the family (FR-9a). So picking cannot be a click on the canvas.
    mind (pick another; the previous one lowers)?
 2. Should Hazbot comment on a pick (bubble), or only the engine's next
    action?
+
+## Decided 2026-11-30 (plan FR-14)
+
+1. Changeable: the student may pick another sign while the pick is open.
+2. Hazbot does not comment on a pick for now.
+The DOM-hit-area design above was accepted as proposed.
+
+## Built 2026-11-30
+
+`apps/activity/src/features/family.ts` ("C4" block): `openPick`, `closePick`,
+`pick(i)`, `picked`, `picks`, `hitAreas` on `__hazbot.family`; window event
+`family:signpicked` { sibling, slot, text }. e2e
+`apps/activity/e2e/family-c4.spec.ts`: 1 passed (hit areas contain their
+boards; aria-labels carry the text; a click away from the boards reaches the
+simulation; mouse pick of slot 2 then keyboard pick of slot 0 -> sign states
+`rest,rest,hold` then `hold,rest,rest`; events in order; no Hazbot bubble;
+closePick removes the layer). Shots `FR-shots/C4/picked.png`,
+`picked-changed.png`.
+
+Seen and not yet solved:
+- **"Lower" barely lowers.** `SignProp.rest()` drops a board only ~10 px on
+  the stagger layout's poles, so the unpicked siblings' boards look nearly
+  unchanged; the picked board's green outline carries the choice. A stronger
+  "lower" (rest pose that brings the board to waist height, or dimming the
+  unpicked boards) is a follow-up.
+- Hit areas follow the boards as the characters bob, so Playwright's
+  click-stability check never passes; the e2e clicks at the live centre after
+  checking the button is under it. A person is unaffected (6 px padding); if
+  it ever feels fiddly, freeze the hit areas while a pick is open.

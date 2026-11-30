@@ -194,6 +194,100 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     return out;
   };
 
+  // ---------------------------------------------------------------- C4
+  // Picking a sign (task C4; docs/completion/FR-C4-proposal.md; owner
+  // decision FR-14). The stage canvas takes no pointer events (so the
+  // simulation stays live, FR-9a), so while a pick is open a transparent
+  // <button> lies over each shown board, and only there: it tracks the
+  // board's on-screen rectangle every frame, padded 6 px. Tab moves through
+  // the boards in slot order; Enter/Space or a click picks. The pick is
+  // CHANGEABLE (FR-14): picking another sign makes that sibling react and
+  // lowers the rest. Hazbot does not comment (FR-14). Each pick is announced
+  // as a `family:signpicked` window event { sibling, slot, text } and kept in
+  // `picks()`; the stream event `family.signPicked` of FR-D2-proposal.md is
+  // the engine plan's to add.
+  const PICK_PAD = 6;
+  let pickLayer: HTMLDivElement | null = null;
+  let pickRaf = 0;
+  let picked: number | null = null;
+  const pickHistory: { sibling: SiblingId; slot: number; text: string }[] = [];
+  const pickStyle = document.createElement("style");
+  pickStyle.textContent = `
+    .family-pick { position: fixed; inset: 0; z-index: 22; pointer-events: none; }
+    .family-pick button { position: fixed; pointer-events: auto; background: transparent; border: 0; padding: 0;
+      border-radius: 6px; cursor: pointer; }
+    .family-pick button:hover, .family-pick button:focus-visible { outline: 3px solid #1f6feb; outline-offset: 0; }
+    .family-pick button[aria-pressed="true"] { outline: 3px solid #1a7f37; }
+  `;
+  document.head.append(pickStyle);
+
+  const pickSign = async (i: number): Promise<void> => {
+    const text = shown?.texts[i];
+    if (text == null || !members[i]?.sign) return;
+    picked = i;
+    pickHistory.push({ sibling: ids[i]!, slot: i, text });
+    pickLayer?.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    window.dispatchEvent(new CustomEvent("family:signpicked", { detail: { sibling: ids[i], slot: i, text } }));
+    await Promise.all(
+      members.map(async (c, k) => {
+        const s = c.sign;
+        if (!s) return;
+        if (k === i) {
+          if (s.state === "rest") await s.raise();
+          await c.play("react-positive");
+        } else if (s.state !== "rest" && s.state !== "stowed") {
+          await s.rest();
+        }
+      }),
+    );
+  };
+
+  const placeHitAreas = () => {
+    if (!pickLayer) return;
+    const rects = boardRects();
+    pickLayer.querySelectorAll("button").forEach((b, k) => {
+      const r = rects[k];
+      b.hidden = !r;
+      if (!r) return;
+      b.style.left = `${r.x - PICK_PAD}px`;
+      b.style.top = `${r.y - PICK_PAD}px`;
+      b.style.width = `${r.w + 2 * PICK_PAD}px`;
+      b.style.height = `${r.h + 2 * PICK_PAD}px`;
+    });
+    pickRaf = requestAnimationFrame(placeHitAreas);
+  };
+
+  const openPick = (): number => {
+    closePick();
+    if (!shown) return 0;
+    picked = null;
+    pickLayer = document.createElement("div");
+    pickLayer.className = "family-pick";
+    pickLayer.dataset.testid = "family-pick";
+    pickLayer.setAttribute("role", "group");
+    pickLayer.setAttribute("aria-label", "Pick the idea you agree with");
+    members.forEach((_, k) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const t = shown!.texts[k];
+      b.setAttribute("aria-label", `${ids[k]}'s idea: ${t ?? ""}`);
+      b.setAttribute("aria-pressed", "false");
+      b.dataset.slot = String(k);
+      b.hidden = t == null;
+      b.addEventListener("click", () => void pickSign(k));
+      pickLayer!.append(b);
+    });
+    document.body.append(pickLayer);
+    placeHitAreas();
+    return pickLayer.querySelectorAll("button:not([hidden])").length;
+  };
+
+  function closePick(): void {
+    cancelAnimationFrame(pickRaf);
+    pickLayer?.remove();
+    pickLayer = null;
+  }
+
   // Debug handle (window.__hazbot.family), for tests and for looking: every
   // call returns plain data.
   ctx.debug.family = {
@@ -239,6 +333,19 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
       });
       return produceAll(jobs);
     },
+    /** C4: open a pick over the shown boards; returns how many boards can be picked. */
+    openPick: () => openPick(),
+    closePick: () => closePick(),
+    /** C4: pick slot i programmatically (as a click would); resolves when the reactions end. */
+    pick: (i: number) => pickSign(i),
+    picked: () => picked,
+    picks: () => pickHistory.map((p) => ({ ...p })),
+    /** C4: the hit areas' rectangles (null where hidden), or null when no pick is open. */
+    hitAreas: () =>
+      pickLayer
+        ? [...pickLayer.querySelectorAll("button")].map((b) => (b.hidden ? null : (({ x, y, width, height }) => ({ x, y, w: width, h: height }))(b.getBoundingClientRect())))
+        : null,
+    signStates: () => members.map((c) => c.sign?.state ?? null),
     /** Pairs of shown boards that overlap on screen, with the overlap in px^2. */
     overlaps: () => overlaps(),
   };

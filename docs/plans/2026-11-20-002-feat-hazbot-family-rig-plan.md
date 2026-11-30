@@ -489,6 +489,14 @@ screen mouth used to carry." Decided from side-by-side stills
   with cheap extra mouth expressiveness where the character allows (e.g. a
   rabbit muzzle add-on bone for a nose twitch and teeth).
 
+**FR-14, 2026-11-30 (owner), on C4 (`docs/completion/FR-C4-proposal.md`):**
+"Changeable and no for now." A sign pick is CHANGEABLE: while the pick is
+open the student may pick another sign; the newly picked sibling reacts, the
+previous one lowers. Hazbot does NOT comment on a pick for now; what follows
+a pick is the engine's next action (engine plan's next pass). Rejected: a
+single final pick; a Hazbot bubble on each pick (premature before the
+engine's §7.1 interactions exist).
+
 **Progress (read from disk).** `family-fr-a` was merged into `family` on
 2026-11-30 (`b245fec`) after the full stage e2e: 54 passed, 3 timed out under
 machine load (load ~28) and passed when re-run alone. Work continues on
@@ -517,7 +525,8 @@ machine load (load ~28) and passed when re-run alone. Work continues on
 - D2: proposal amended by FR-10e/f; built in the engine plan's next pass.
 - C2: prototypes "stagger" and "focus" built and shot at 3/4/5 boards
   (`FR-C.md` C2, `FR-shots/C2/`); owner chose stagger (FR-12).
-- Open: C4 picking, D4 collisions log, A6
+- C4: changeable sign pick built (FR-14; `FR-C4-proposal.md` "Built").
+- Open: D4 collisions log, A6
   performance on a real GPU, E11–E14, sibling speech bubbles (FR-10e).
 - Owner questions of 2026-11-30 closed by FR-10.
 
