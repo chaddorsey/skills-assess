@@ -46,8 +46,19 @@ CLIPS, rows shaped like clips_shared.SHARED: (name, seconds, loop, fn, extras).
                  over any body clip (a sniff in the shared `idle`; a word said
                  while a sign is held). Start and end at rest.
 
+    squabble-talk, squabble-listen, squabble-interject
+                 the huddle (owner decision FR-16, docs/completion/
+                 FR-H-rabbit.md): a heated, SILENT argument. talk and listen
+                 are 2 s loops the runtime cross-fades between; interject is a
+                 one-shot "but--!" from rest to rest, played over listen. The
+                 runtime turns the character about 68 degrees toward the
+                 sibling it argues with, so everything that matters moves in
+                 the fore-and-aft plane: lunges, jabs under the chin, ears
+                 chopping forward, the long foot thumping.
+
 eager-idle, celebrate, react-positive, speak, react-surprise, react-concern,
-change-of-mind, scramble-run, enter-hop and hop-back are `signature` clips
+change-of-mind, scramble-run, enter-hop, hop-back and the three squabble-*
+clips are `signature` clips
 (shared bones other than eyes, sockets, mouth, card, root, tele_*, plus the
 add-ons); the ear and muzzle clips are `addon` clips (add-on bones only), so
 the runtime can layer them over any body clip.
@@ -608,6 +619,228 @@ def _scramble_run(t, P):
     teeth(P, drop=0.4 * (1 + sin(2 * w - 0.6)) / 2)
 
 
+# ------------------------------------------------------------------ the huddle
+# FR-16: the siblings argue, silently, for 3-5 s before the signs come up. The
+# runtime turns each one 0.38 pi (68 deg) toward its opponent, so these clips
+# are seen in near-profile: they are built from moves in the fore-and-aft
+# plane. The rabbit's arms are short (a straight arm ends 17 au ahead of the
+# shoulder line, 4 au past the visor) and its head is 41 au wide, so a fist
+# can only work UNDER the chin or WIDE of the cheeks; the EARS are its real
+# arguing hands. One ear is the pointing finger (it jabs at the opponent with
+# the fist), both splay for "come ON!", and one ear's tip ratchets down a notch
+# with each point counted on the fists.
+# The three share a stance (hips 0.5 au down, feet on their rest marks) so the
+# runtime's 0.2 s cross-fades between them do not bob.
+ARM_JAB = ((0.85, 0.25, -0.45), (1.0, 0.05, -0.05), (1.0, 0.0, 0.05))        # straight at the opponent, under the teeth
+ARM_COMEON = ((0.35, 0.85, -0.40), (0.55, 0.75, 0.35), (0.4, 0.9, 0.25))     # flung wide, forearms turned up
+ARM_PALM = ((0.55, 0.30, -0.78), (0.78, -0.60, -0.18), (0.5, -0.85, 0.0))    # the fist that is counted ON, low in front
+ARM_COUNT = ((0.50, 0.38, -0.78), (0.70, -0.45, 0.50), (0.5, -0.8, 0.3))     # the counting fist, raised over it
+ARM_TAP = ((0.52, 0.34, -0.79), (0.78, -0.60, 0.06), (0.5, -0.85, 0.0))      # ... and brought down on it
+ARM_HIP = ((-0.25, 0.80, -0.55), (0.35, -0.55, -0.75), (0.3, -0.7, -0.6))    # fist on the hip, elbow out
+ARM_BUT = ((0.70, 0.50, -0.25), (0.75, 0.30, 0.55), (0.3, 0.1, 0.95))        # "but--!": the fist up beside the chin
+ARM_FLUNG = ((-0.55, 0.40, -0.73), (-0.70, 0.30, -0.65), (-0.7, 0.3, -0.65))  # the other arm thrown back
+LISTEN_PIN = dict(fwd1=-40, out1=6, fwd2=-16, out2=4)           # ears laid half back: cross, not afraid
+
+# (start, length, size) in fractions of the 2 s loop; 0.0625 = 3 frames. Ten
+# syllables in three bursts, none the same length as its neighbour.
+TALK = ((0.03, 0.065, 0.7), (0.105, 0.06, 0.5), (0.175, 0.10, 1.0), (0.285, 0.06, 0.6),
+        (0.36, 0.17, 1.0), (0.535, 0.06, 0.55),
+        (0.615, 0.075, 0.9), (0.70, 0.065, 0.75), (0.80, 0.09, 1.0), (0.895, 0.055, 0.5))
+COUNTS = (0.635, 0.715, 0.825)                 # when the counting fist lands: one, two ... three
+GRIND = ((0.05, 0.06, 0.3), (0.12, 0.065, 0.4), (0.215, 0.06, 0.3), (0.29, 0.06, 0.25), (0.93, 0.055, 0.3))
+THUMPS = ((0.335, 0.40, 1.0), (0.405, 0.47, 0.7), (0.50, 0.585, 1.0))   # (foot leaves, foot hits, size)
+
+
+def hit(u, a=0.3, b=0.65):
+    """A struck pose over u in 0..1: 0 -> 1 fast with an overshoot (by u = a),
+    held (to u = b), eased back to 0. Exactly 0 outside 0..1."""
+    if u <= 0 or u >= 1:
+        return 0.0
+    if u < a:
+        return flick(u / a)
+    if u < b:
+        return 1.0
+    return 1 - ease((u - b) / (1 - b))
+
+
+def pose3(*steps):
+    """Blend arm poses in order: pose3(base, (pose, k), (pose, k), ...)."""
+    cur = steps[0]
+    for pose, k in steps[1:]:
+        cur = tuple(lerp3(cur[i], pose[i], k) for i in range(3))
+    return cur
+
+
+ARM_COCK3 = (ARM_COCK[0], ARM_COCK[1], ARM_COCK[1])
+ARM_REST3 = (ARM_REST, ARM_REST, ARM_REST)
+
+
+def _squabble_talk(t, P):
+    # 0.03-0.33  "you, you -- YOU!": a feint, then a jab at the opponent with
+    #            the left fist, the body lunging and the LEFT EAR jabbing with it
+    # 0.34-0.60  "oh come ON!": rocks back, both arms flung wide with the
+    #            forearms up and shaken, ears splayed in a wide V, one long vowel
+    # 0.58-0.90  "one, two ... THREE": the left fist counts on the right, the
+    #            head nods each one home and the right ear's tip drops a notch a count
+    # 0.90-1.00  everything snaps back to the forward stance; the loop closes
+    w = 2 * pi * t
+    m = said(t, TALK)
+    late = said(t - 0.02, TALK)
+    feint = 0.45 * hit((t - 0.045) / 0.10, 0.4, 0.6)
+    jab = hit((t - 0.165) / 0.16, 0.25, 0.7)
+    jab_late = hit((t - 0.185) / 0.16, 0.25, 0.7)
+    come = ease((t - 0.34) / 0.06) * (1 - ease((t - 0.535) / 0.06))
+    come_late = ease((t - 0.36) / 0.07) * (1 - ease((t - 0.55) / 0.06))
+    count = ease((t - 0.575) / 0.05) * (1 - ease((t - 0.90) / 0.07))
+    tap = sum(hit((t - b + 0.034) / 0.075, 0.45, 0.6) for b in COUNTS)       # the fist is down AT each count
+    notch = sum(flick((t - b) / 0.05) for b in COUNTS) * (1 - ease((t - 0.90) / 0.06))
+    shake = come * sin(2 * pi * (t - 0.34) / 0.085)                          # three shakes of the open arms
+
+    front = 1.8 + 1.6 * jab + 0.6 * feint - 2.3 * come + 0.3 * count
+    drop = 0.5 + 0.3 * jab - 0.35 * come + 0.3 * tap * count + 0.1 * m
+    stand(P, drop=drop, front=front, left=0.3 * sin(w))
+    lean = 14 + 8 * jab + 3 * feint - 18 * come + 3 * tap * count + 2 * count
+    P.turn("torso", pitch=D(lean), yaw=D(-14) * jab - D(6) * feint, roll=D(1.5) * sin(w))
+    P.turn("head", pitch=D(-0.6 * lean - 2.5 * m - 7 * come + 6 * tap * count),
+           yaw=D(11) * jab + D(4) * feint + D(4) * shake, roll=D(7) * come - D(3) * count)
+    brows(P, up=0.1 + 0.2 * m + 0.7 * come, worry=D(-13) * (1 - come) + D(7) * come)
+
+    wide = (ARM_COMEON[0], lerp3(ARM_COMEON[1], (0.55, 0.75, 0.55), 0.5 + 0.5 * shake), ARM_COMEON[2])
+    k = sin(4 * w)
+    cock = (ARM_COCK[0], (0.75, 0.25, -0.15 + 0.10 * k + 0.08 * m), (0.75, 0.25, -0.05 + 0.10 * k))
+    back = (ARM_COCK[0], (0.55, 0.30, 0.10), (0.55, 0.3, 0.2))                # the right fist cocked back while the left jabs
+    beat = clamp(tap)
+    arm(P, "L", *pose3(cock, (ARM_JAB, max(feint, jab)), (wide, come),
+                       (tuple(lerp3(ARM_COUNT[i], ARM_TAP[i], beat) for i in range(3)), count)))
+    arm(P, "R", *pose3(cock, (back, jab), (wide, come), (ARM_PALM, count)))
+
+    # the mouth: fast and uneven; the nose shoves forward with every syllable
+    teeth(P, drop=m)
+    muzzle(P, push=0.45 * m, flare=0.5 * m + 0.4 * come, wiggle=5 * shake)
+    # the ears. LEFT = the pointing finger: it chops forward with each syllable
+    # and jabs (root 34 deg forward, the tip 30 more and stretched) with the
+    # fist. RIGHT holds back, tip cocked in, during the jab, and keeps the
+    # count afterwards. Both splay wide for "come ON!".
+    ear(P, "L",
+        fwd1=14 + 6 * m + 20 * jab + 9 * feint - 34 * come - 10 * count,
+        out1=5 + 30 * come - 2 * jab,
+        fwd2=8 + 14 * late * (1 - count) + 22 * jab_late + 8 * feint - 18 * come_late + 10 * tap * count,
+        out2=4 + 9 * come_late - 12 * count,
+        stretch=1.0 + 0.08 * jab + 0.06 * come + 0.05 * count)
+    ear(P, "R",
+        fwd1=10 + 5 * m - 16 * jab - 28 * come + 6 * count,
+        out1=7 + 36 * come - 3 * jab,
+        fwd2=12 + 12 * late * (1 - count) - 6 * jab_late - 20 * come_late + 24 * notch,
+        out2=3 + 5 * come_late - 13 * jab,
+        stretch=1.0 + 0.06 * come)
+    P.turn("tail_1", yaw=D(12) * sin(3 * w), pitch=D(-9) * jab + D(6) * come)
+
+
+def _squabble_listen(t, P):
+    # fists on the hips, ears laid half back, scowling. Not calm:
+    # 0.03-0.30  shakes its head, twice ("no. NO."), grinding its teeth, the
+    #            ears swinging a beat behind the head
+    # 0.33-0.62  THUMPS the long right foot, three times, uneven (da-da ... DUM):
+    #            the foot comes up toe-high and is slapped down flat; each hit
+    #            jolts the body, the ear tips and the teeth
+    # 0.65-0.90  cannot stand it: lunges, ears shoot up, the left fist comes off
+    #            the hip, the mouth opens on a "bu--" ... and it is talked over
+    # 0.88-1.00  huffs (nose flared), fist back on the hip, ears pinned again
+    w = 2 * pi * t
+    shake = bump((t - 0.03) / 0.27) * sin(4 * pi * (t - 0.03) / 0.27)
+    lag = bump((t - 0.055) / 0.27) * sin(4 * pi * (t - 0.055) / 0.27)
+    lift = jolt = 0.0
+    for s, h, a in THUMPS:
+        k = (t - s) / (h - s)
+        if 0 < k < 1:
+            lift += a * (ease(k / 0.6) if k < 0.6 else 1 - ((k - 0.6) / 0.4) ** 2)
+        k = (t - h) / 0.085
+        if 0 <= k < 1:
+            jolt += a * (1 - k) ** 2
+    stamp = ease((t - 0.31) / 0.05) * (1 - ease((t - 0.62) / 0.06))        # while the foot is at it
+    up_l = hit((t - 0.645) / 0.27, 0.3, 0.62)                             # the left ear leads the burst
+    up = hit((t - 0.655) / 0.27, 0.3, 0.62)
+    up_r = hit((t - 0.675) / 0.27, 0.3, 0.62)
+    said_it = hit((t - 0.68) / 0.19, 0.3, 0.6)                            # the mouth: open, then cut off first
+    huff = bump((t - 0.88) / 0.11)
+
+    toss = bump((t - 0.03) / 0.27)                                        # the head shake leans away, chin up
+    hips = (0.4 - 0.5 * toss - 0.6 * stamp + 2.0 * up, 0.5 * stamp, -(0.5 + 0.35 * jolt - 0.35 * up + 0.3 * huff))
+    P.mv("hips", *hips)
+    plant(P, "L", hips)
+    plant(P, "R", hips, foot=(0.8 * lift, 0, 2.2 * lift), toe=-D(34) * lift)
+    lean = 2 - 5 * toss - 5 * stamp + 3 * jolt + 13 * up - 2 * huff
+    P.turn("torso", pitch=D(lean), yaw=D(-3) * shake, roll=D(2.5) * stamp)
+    P.turn("head", pitch=D(-2 - 4 * toss - 3 * stamp + 3 * jolt - 8 * up + 5 * huff),
+           yaw=D(14) * shake, roll=D(5) * stamp - D(3) * up)
+    brows(P, up=0.1 + 0.6 * up, worry=D(-14) + D(8) * up)
+    hip = (ARM_HIP[0], lerp3(ARM_HIP[1], (0.35, -0.55, -0.6), jolt), ARM_HIP[2])
+    arm(P, "L", *pose3(hip, (ARM_BUT, up)))
+    arm(P, "R", *hip)
+
+    # the muzzle: the nose works through the head shake and again as the foot
+    # starts; the teeth grind small, jolt with the foot and open for the "bu--"
+    s = sniff((t - 0.04) / 0.22) + sniff((t - 0.30) / 0.11, 1)
+    teeth(P, drop=said(t, GRIND) + 0.5 * jolt + 0.95 * said_it)
+    muzzle(P, down=0.35 * s, wiggle=8 * s * (1 if t < 0.15 else -1), push=0.45 * said_it,
+           flare=0.8 * s + 0.5 * said_it + 0.9 * huff)
+    # the ears: half pinned; each twitches on its own (a quick flick up and
+    # back); they swing behind the head shake; the tips jolt with the foot;
+    # both shoot bolt upright for the burst (left first) and are slapped back
+    # down, past the pin, when it fails
+    for side, u, twitches, d in (("L", up_l, (0.325, 0.60), 0.0), ("R", up_r, (0.44, 0.905), 1.0)):
+        tw = sum(bump((t - at) / 0.075) for at in twitches)
+        tw_late = sum(bump((t - at - 0.02) / 0.075) for at in twitches)
+        pin = 1 - u + 0.22 * huff
+        swing = side_sign(side) * lag
+        ear(P, side,
+            fwd1=(LISTEN_PIN["fwd1"] + 7 * d) * pin + 9 * u + 16 * tw + 8 * jolt,
+            out1=(LISTEN_PIN["out1"] + 3 * d) * pin + PERK["out1"] * u + 10 * swing,
+            fwd2=(LISTEN_PIN["fwd2"] - 4 * d) * pin + 5 * u + 24 * tw_late + 16 * jolt,
+            out2=LISTEN_PIN["out2"] * pin + PERK["out2"] * u + 7 * swing,
+            stretch=1.0 + 0.10 * u)
+    P.turn("tail_1", yaw=D(14) * shake + D(9) * sin(4 * w) * stamp, pitch=D(-10) * jolt - D(12) * up)
+
+
+def _squabble_interject(t, P):
+    # "but--!" in 14 frames, rest to rest: a dip (frames 0-2), then a start off
+    # the ground and INTO the opponent: the left fist up beside the chin, the
+    # right arm thrown back, ears shot bolt upright and stretched (left first),
+    # teeth bared, nose shoved forward. Held 4 frames; lands; back to rest.
+    a = out3((t - 0.08) / 0.2) * (1 - ease((t - 0.62) / 0.34))
+    a_r = out3((t - 0.13) / 0.2) * (1 - ease((t - 0.62) / 0.34))
+    dip = bump(t / 0.2)
+    air = clamp((t - 0.14) / 0.42)
+    hop = 2.4 * sin(pi * air) if 0.14 < t < 0.56 else 0.0
+    land = bump((t - 0.56) / 0.3)
+    h = hop - 0.9 * dip * (1 - ease((t - 0.12) / 0.06)) - 0.6 * land
+    fwd = 2.2 * a
+    P.mv("hips", fwd, 0, h)
+    up = max(hop - 0.2, 0.0)
+    for side in ("L", "R"):
+        # the toes hang as far as the height under them allows (legs_air would
+        # snap the foot on the first airborne frame of so small a hop)
+        plant(P, side, (fwd, 0, h), foot=(0.5 * fwd * sin(pi * air) if up else 0.0, 0, up),
+              toe=math.asin(clamp(0.8 * up / FOOT_LEN)))
+    lean = 5 * dip + 16 * a + 3 * land
+    P.turn("torso", pitch=D(lean), yaw=D(-6) * a)
+    P.turn("head", pitch=D(-0.6 * lean - 3 * a), yaw=D(5) * a)
+    brows(P, up=0.5 * a, worry=D(-11) * a)
+    arm(P, "L", *pose3(ARM_REST3, (ARM_BUT, a)))
+    arm(P, "R", *pose3(ARM_REST3, (ARM_FLUNG, a)))
+    said_it = out3((t - 0.10) / 0.15) * (1 - ease((t - 0.52) / 0.26))
+    teeth(P, drop=said_it)
+    muzzle(P, push=0.5 * said_it, flare=said_it)
+    for side, u in (("L", a), ("R", a_r)):
+        d = 0.0 if side == "L" else 1.0
+        ear(P, side, fwd1=-16 * dip * (1 - u) + (9 - 3 * d) * u + 8 * land,
+            out1=(PERK["out1"] + 2 * d) * u,
+            fwd2=-8 * dip * (1 - u) + 4 * u + 20 * land,
+            out2=(PERK["out2"] + 4 * d) * u,
+            stretch=1.0 + 0.13 * u)
+    P.turn("tail_1", pitch=D(-14) * a)
+
+
 # ---- the muzzle one-shots (addon: muzzle bones only; rest at both ends)
 def _nose_twitch(t, P):
     # two quick twitches, the second smaller; the teeth swing under the nose
@@ -745,6 +978,10 @@ CLIPS = [
     ("react-concern",  1.2,  False, _react_concern,  SIG),
     ("change-of-mind", 0.70, False, _change_of_mind, SIG),
     ("scramble-run",   0.48, True,  _scramble_run,   SIG),
+    # the huddle (FR-16): two 2 s loops the runtime cross-fades between, and a 14-frame one-shot
+    ("squabble-talk",      2.0, True,  _squabble_talk,      SIG),
+    ("squabble-listen",    2.0, True,  _squabble_listen,    SIG),
+    ("squabble-interject", 0.6, False, _squabble_interject, SIG),
     ("ears-perk",   0.4,  False, _ears_perk,   EARS),
     ("ears-pinned", 0.3,  False, _ears_pinned, EARS),
     ("ears-fold",   0.55, False, _ears_fold,   EARS),
