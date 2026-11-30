@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Stage } from "./stage";
 import type { ClipManifestEntry } from "./rig-contract";
-import { FamilyCharacter, type FamilyManifest } from "./family-character";
+import { FamilyCharacter, LEAVE_FADE_SECONDS, type FamilyManifest } from "./family-character";
 import { SignProp } from "./sign-prop";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -423,5 +423,88 @@ describe("Sign companions: the rabbit's ears sweep clear of a held sign (FR-E-ra
     const s = new SignProp(c, { front: new THREE.Texture(), back: new THREE.Texture() });
     await run(c, s.produce("R"));
     expect(c.companionLayers).toEqual([]);
+  });
+});
+
+describe("FR-10f: exits reuse the entrance where it travels forward, else fade", () => {
+  for (const k of [
+    { id: "rabbit", clip: "enter-hop", down: null },
+    { id: "crocodile", clip: "enter-slide", down: "prone-to-stand" },
+  ] as const) {
+    it(`${k.id}: leave() ${k.down ? `plays ${k.down} backwards, then ` : ""}${k.clip}s off the nearer edge and hides`, async () => {
+      const c = await load(k.id);
+      c.setPosition(900, 600);
+      tick(c, 30);
+      void c.produceSign({ front: new THREE.Texture(), back: new THREE.Texture() }).done;
+      tick(c, 30);
+      const seen = new Set<string>();
+      const reversed = new Set<string>();
+      const xs: number[] = [];
+      const p = c.leave();
+      expect(c.sign).toBeNull(); // the sign is put away first
+      let settled = false;
+      let value: boolean | undefined;
+      void p.then((v) => ((settled = true), (value = v)));
+      for (let i = 0; i < 2400 && !settled; i++) {
+        c.update(1 / 60);
+        await Promise.resolve();
+        for (const [n, a] of Object.entries(c.actions))
+          if (a.enabled && a.isRunning() && a.getEffectiveWeight() > 0.5) {
+            seen.add(n);
+            if (a.timeScale < 0) reversed.add(n);
+          }
+        xs.push(c.footPoint().x);
+      }
+      expect(settled).toBe(true);
+      expect(value).toBe(true);
+      expect(seen).toContain(k.clip);
+      if (k.down) expect(reversed).toContain(k.down);
+      // 900 > 640: the nearer edge is the right; it ends past it, never stepping back
+      expect(c.footPoint().x).toBeGreaterThan(1280);
+      for (let i = 1; i < xs.length; i++) expect(xs[i]!).toBeGreaterThanOrEqual(xs[i - 1]! - 1e-6);
+      expect(Math.abs(c.footPoint().y - 600)).toBeLessThan(1e-6);
+      expect(c.offstage).toBe(true);
+      if (k.down) expect(c.actions[k.down]!.timeScale).toBe(1);
+      // enter() brings it back, visible, on its mark
+      const back = await run(c, c.enter(700, 600), 2400);
+      expect(back.value).toBe(true);
+      expect(c.offstage).toBe(false);
+      expect(Math.hypot(c.footPoint().x - 700, c.footPoint().y - 600)).toBeLessThan(1e-3);
+    }, 60_000);
+  }
+
+  it("rabbit: leave({ to: 'left' }) goes off the left edge", async () => {
+    const c = await load("rabbit");
+    c.setPosition(900, 600);
+    const r = await run(c, c.leave({ to: "left" }), 2400);
+    expect(r.value).toBe(true);
+    expect(c.footPoint().x).toBeLessThan(0);
+    expect(c.offstage).toBe(true);
+  }, 60_000);
+
+  it("chick (entrance is a fall): leave() fades out in place in LEAVE_FADE_SECONDS", async () => {
+    const c = await load("chick");
+    c.setPosition(500, 600);
+    tick(c, 10);
+    const r = await run(c, c.leave(), 600);
+    expect(r.value).toBe(true);
+    expect(r.frames).toBeGreaterThanOrEqual(Math.floor(LEAVE_FADE_SECONDS * 60) - 1);
+    expect(r.frames).toBeLessThanOrEqual(Math.ceil(LEAVE_FADE_SECONDS * 60) + 2);
+    expect(Math.abs(c.footPoint().x - 500)).toBeLessThan(1e-6);
+    expect(c.offstage).toBe(true);
+  });
+
+  it("reduced motion: gone at once; stop() during a fade brings it back", async () => {
+    const c = await load("rabbit");
+    c.setPosition(900, 600);
+    c.setReducedMotion(true);
+    expect(await c.leave()).toBe(true);
+    expect(c.offstage).toBe(true);
+    const k = await load("chick");
+    const p = k.leave();
+    tick(k, 5);
+    k.stop();
+    expect(await p).toBe(false);
+    expect(k.offstage).toBe(false);
   });
 });

@@ -90,6 +90,9 @@ export interface FamilyLoadOptions extends Omit<CharacterLoadOptions, "url" | "c
  */
 export const DEFAULT_UNIT_PIXELS = 80;
 
+/** How long a fading exit takes (FR-10f), seconds. */
+export const LEAVE_FADE_SECONDS = 0.4;
+
 /** The materials of a family character's (and Hazbot's) visor glass. */
 export const VISOR_MATERIALS = ["screen", "screen_dk"] as const;
 
@@ -735,6 +738,8 @@ export class FamilyCharacter extends Character implements SignHost {
    */
   async enter(px: number, py: number, opts: { clip?: string; from?: ScreenPoint; then?: string | null } = {}): Promise<boolean> {
     this.endPath(false);
+    this.endLeaveFade(false);
+    this.setFamilyOpacity(1);
     const clip = opts.clip ?? this.entranceClip();
     const tr = clip ? this.travelOf(clip) : undefined;
     if (!clip || !tr || this.reducedMotion) {
@@ -766,6 +771,97 @@ export class FamilyCharacter extends Character implements SignHost {
     this.setBase(prevBase, then ? 0 : 0.2);
     if (then) await this.play(then, { fade: 0 });
     return token === this.moveToken;
+  }
+
+  /**
+   * Leave the stage (owner decision FR-10f, plan "Family-ready pass"). Any
+   * sign is put away first. A character whose entrance travels forward
+   * (rabbit `enter-hop`, crocodile `enter-slide`) turns toward the nearer side
+   * edge (or `to`) and plays that loop off-stage, a whole number of cycles as in
+   * `enter`; if its entrance has a follow-up (the crocodile's `prone-to-stand`)
+   * that follow-up is first played backwards, so it goes down before it
+   * slides. Any other character (the chick's entrance is a fall) fades out.
+   * Under reduced motion it disappears at once. Off-stage the root is hidden
+   * (`offstage` true); `enter` brings it back. Resolves true when gone, false
+   * if superseded (stop, moveTo, enter, another leave).
+   */
+  async leave(opts: { to?: "left" | "right" } = {}): Promise<boolean> {
+    this.endPath(false);
+    this.endLeaveFade(false);
+    const token = ++this.moveToken;
+    if (this.sign) {
+      this.sign.dispose();
+      this.sign = null;
+    }
+    const clip = this.entranceClip();
+    const tr = clip ? this.travelOf(clip) : undefined;
+    if (this.reducedMotion) {
+      this.setFamilyOpacity(0);
+      return true;
+    }
+    if (!clip || !tr || tr.forward <= 0) {
+      const gone = await new Promise<boolean>((resolve) => {
+        this.leaveFade = { left: LEAVE_FADE_SECONDS, resolve };
+      });
+      return gone && token === this.moveToken;
+    }
+    this.moving = true;
+    const here = this.footPoint();
+    const right = opts.to ? opts.to === "right" : here.x > this.stage.width / 2;
+    const margin = this.pixelHeight + 40;
+    const exitX = right ? this.stage.width + margin : -margin;
+    this.faceToward(exitX);
+    const down = this.followUpOf(clip);
+    if (down) {
+      this.setBase(clip, 0);
+      const a = this.actions[down]!;
+      const played = this.play(down, { fade: 0.15 });
+      a.timeScale = -1;
+      a.time = a.getClip().duration;
+      await played;
+      a.timeScale = 1;
+      if (token !== this.moveToken) return false;
+    }
+    const from = this.root.position.clone();
+    const to = this.stage.worldFromScreen(exitX, here.y);
+    this.model.updateMatrixWorld(true);
+    const unit = this.model.getWorldScale(new THREE.Vector3()).x;
+    const cycles = Math.max(1, Math.round(from.distanceTo(to) / (Math.hypot(tr.forward, tr.up) * unit)));
+    this.setBase(clip, down ? 0 : 0.2);
+    this.travelLast.set(clip, 0);
+    const out = await new Promise<boolean>((resolve) => {
+      this.path = { clip, from, to, cycles, progress: 0, wraps: 0, resolve };
+    });
+    if (token === this.moveToken) this.moving = false;
+    if (!out) return false;
+    this.setFamilyOpacity(0);
+    this.setBase("idle", 0);
+    return true;
+  }
+
+  /** True after `leave` has taken the character off the stage. */
+  get offstage(): boolean {
+    return !this.root.visible;
+  }
+
+  private leaveFade: { left: number; resolve: (gone: boolean) => void } | null = null;
+
+  private setFamilyOpacity(o: number): void {
+    (this as unknown as { setOpacity(o: number): void }).setOpacity(o);
+  }
+
+  private endLeaveFade(gone: boolean): void {
+    const f = this.leaveFade;
+    this.leaveFade = null;
+    f?.resolve(gone);
+  }
+
+  private stepLeaveFade(dt: number): void {
+    const f = this.leaveFade;
+    if (!f) return;
+    f.left -= dt;
+    this.setFamilyOpacity(Math.max(0, f.left / LEAVE_FADE_SECONDS));
+    if (f.left <= 0) this.endLeaveFade(true);
   }
 
   private path: { clip: string; from: THREE.Vector3; to: THREE.Vector3; cycles: number; progress: number; wraps: number; resolve: (landed: boolean) => void } | null = null;
@@ -827,6 +923,7 @@ export class FamilyCharacter extends Character implements SignHost {
     this.resetCompanionBones();
     super.update(dt);
     this.stepTravel();
+    this.stepLeaveFade(dt);
     this.stepOverlay(dt);
     this.bobUpperBodyOnly();
     this.stepCompanions(dt);
@@ -885,6 +982,7 @@ export class FamilyCharacter extends Character implements SignHost {
   /** Stop everything, as Character.stop; a sign mid-op goes back to the hold (a thrust's telescope back to rest). */
   override stop(fade?: number): void {
     this.endPath(false);
+    this.endLeaveFade(false);
     this.moveToken++; // an enter() waiting on its follow-up resolves false
     this.moving = false;
     super.stop(fade);
