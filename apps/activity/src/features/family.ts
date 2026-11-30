@@ -14,7 +14,7 @@
 //   slots repeats ids as stand-ins, e.g. `family=chick,crocodile,rabbit,chick,rabbit`.
 //
 // `family=1` means the three built characters.
-import { FamilyCharacter, type FamilyAssetUrls } from "@hazbot/stage";
+import { FamilyCharacter, SIGN_DEFAULTS, type FamilyAssetUrls, type Hand } from "@hazbot/stage";
 import type { Point } from "@hazbot/contracts";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
@@ -67,6 +67,10 @@ export interface Family {
 }
 
 type Rect = { x: number; y: number; w: number; h: number };
+/** C2 prototypes (task C2); see the comment at "C2" in mountFamily. */
+export const SIGN_LAYOUTS = ["plain", "stagger", "focus"] as const;
+export type SignLayout = (typeof SIGN_LAYOUTS)[number];
+type LayoutReport = { cols: number; rows: number; px: number; overflow: boolean } | null;
 
 export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazbot>, value: string): Promise<Family> {
   const ids = parseFamily(value);
@@ -97,6 +101,99 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
   };
 
+  // ---------------------------------------------------------------- C2
+  // Sign layouts for several long answers (task C2), prototypes for the owner
+  // to judge with 3, 4 and 5 boards (FR-9, FR-11 stand-ins):
+  // - "plain": every board as C1 lays it out (up to 9 x 4 cells), in the
+  //   default hand. Boards overlap (FR-D4.md, 2026-11-30).
+  // - "stagger": boards at most 1.8 slot gaps wide; every other sibling holds
+  //   its board higher (the pole lengthened by the lower row's tallest board
+  //   plus 12 px), so neighbours at the same height are two gaps apart; each
+  //   holds its sign in the hand on the outer side.
+  // - "focus": every board compact (at most one slot gap wide and two rows; a
+  //   longer answer ends in an ellipsis); `address(i)` grows one to its full
+  //   text, lifted above the others' row, and lowers the others.
+  // Either way an edge sibling holds its board inward if the outer side would
+  // run off the screen.
+  let shown: { texts: (string | null)[]; layout: SignLayout; addressed: number | null } | null = null;
+  const gap = () => {
+    const s = slots();
+    return s.length > 1 ? s[1]!.x - s[0]!.x : surface.rectOf("sim").width * 0.4;
+  };
+  const outerHand = (i: number): Hand => {
+    const s = slots();
+    const cx = surface.rectOf("sim").x + surface.rectOf("sim").width / 2;
+    return s[i]!.x > cx + 1 ? "L" : "R"; // a character faces the viewer: its right hand is on screen left
+  };
+  const cellPx = (c: FamilyCharacter) => SIGN_DEFAULTS.cellSize * c.screenUnitPixels;
+  const signFor = (i: number, text: string, layout: SignLayout, addressed: boolean) => {
+    const c = members[i]!;
+    let hand: Hand = layout === "plain" && !addressed ? c.defaultHand : outerHand(i);
+    if (layout === "plain" && !addressed) {
+      const r = c.produceSign({ text, hand });
+      return { done: r.done, layout: r.layout ?? null };
+    }
+    const g = gap();
+    const px = cellPx(c);
+    const maxCols = Math.max(1, Math.min(9, Math.floor(((layout === "stagger" ? 1.8 : 0.95) * g) / px)));
+    const textOptions = layout === "stagger" ? { maxCols } : compactOptions(i);
+    let pole = {};
+    if (layout === "stagger" && i % 2 === 1) {
+      // the lower row's tallest board, from its text layout, plus 12 px
+      const lowRows = Math.max(
+        1,
+        ...shown!.texts.map((t, k) => (k % 2 === 0 && t != null ? members[k]!.signTextLayout(t, { maxCols: Math.max(1, Math.min(9, Math.floor((1.8 * g) / cellPx(members[k]!)))) }).rows * cellPx(members[k]!) : 0)),
+      );
+      pole = lengthened(c, lowRows + 12);
+    }
+    if (addressed) {
+      // "focus": the grown board rises above the row of compact boards (the
+      // tallest of the others, plus 12 px), so it is not hidden behind them
+      const others = Math.max(
+        1,
+        ...shown!.texts.map((t, k) => (k !== i && t != null ? members[k]!.signTextLayout(t, compactOptions(k)).rows * cellPx(members[k]!) : 0)),
+      );
+      pole = lengthened(c, others + 12);
+    }
+    // an edge sibling holds its board inward when the outer side would run
+    // off the screen (2026-11-30, 5-stagger.png: the right-hand board was cut)
+    const w = c.signTextLayout(text, addressed ? {} : textOptions).cols * px;
+    const x = slots()[i]!.x;
+    const reach = w + 0.45 * c.pixelHeight; // board width plus the arm's reach beside the body
+    if (hand === "R" && x - reach < 0) hand = "L";
+    else if (hand === "L" && x + reach > window.innerWidth) hand = "R";
+    const r = c.produceSign({ text, hand, textOptions: addressed ? undefined : textOptions, ...pole });
+    return { done: r.done, layout: r.layout ?? null };
+  };
+  const compactOptions = (k: number) => ({ maxCols: Math.max(1, Math.min(9, Math.floor((0.95 * gap()) / cellPx(members[k]!)))), maxRows: 2 });
+  /** Pole options that lift the board `px` screen pixels above where it would be. */
+  const lengthened = (c: FamilyCharacter, px: number) => {
+    const extra = px / c.screenUnitPixels; // GLB units of this character
+    const below = SIGN_DEFAULTS.stance * SIGN_DEFAULTS.poleLength;
+    const above = c.signClear?.pole_length ?? SIGN_DEFAULTS.poleLength - below;
+    const poleLength = above + extra + below;
+    return { poleLength, stance: below / poleLength };
+  };
+  const produceAll = async (jobs: ({ done: Promise<unknown>; layout: { cols: number; rows: number; px: number; overflow: boolean } | null } | null)[]): Promise<LayoutReport[]> => {
+    await Promise.all(jobs.map((j) => j?.done));
+    return jobs.map((j) => (j?.layout ? { cols: j.layout.cols, rows: j.layout.rows, px: j.layout.px, overflow: j.layout.overflow } : null));
+  };
+  const boardRects = () => members.map((c) => (c.sign && c.sign.state !== "stowed" ? project(c.sign.boardCorners()) : null));
+  const overlaps = () => {
+    const b = boardRects();
+    const out: { a: number; b: number; area: number }[] = [];
+    for (let i = 0; i < b.length; i++)
+      for (let j = i + 1; j < b.length; j++) {
+        const p = b[i];
+        const q = b[j];
+        if (!p || !q) continue;
+        const w = Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x);
+        const h = Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y);
+        if (w > 0 && h > 0) out.push({ a: i, b: j, area: Math.round(w * h) });
+      }
+    return out;
+  };
+
   // Debug handle (window.__hazbot.family), for tests and for looking: every
   // call returns plain data.
   ctx.debug.family = {
@@ -105,7 +202,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     feet: () => members.map((c) => c.footPoint()),
     offstage: () => members.map((c) => c.offstage),
     visors: () => members.map((c) => c.visorRect()),
-    boards: () => members.map((c) => (c.sign && c.sign.state !== "stowed" ? project(c.sign.boardCorners()) : null)),
+    boards: () => boardRects(),
     signText: () => members.map((c) => (c.sign ? c.sign.state : null)),
     /** Every sibling enters onto its slot, 250 ms apart; resolves with each result. */
     enter: async (): Promise<boolean[]> =>
@@ -116,17 +213,34 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
         }),
       ),
     leave: async (): Promise<boolean[]> => Promise.all(members.map((c) => c.leave())),
-    /** Each sibling produces a sign with its text (task C1 layout); null for none. */
-    showSigns: async (texts: (string | null)[]): Promise<{ cols: number; rows: number; px: number; overflow: boolean }[]> => {
-      const out = members.map((c, i) => {
-        const t = texts[i];
-        if (t == null) return null;
-        const r = c.produceSign({ text: t });
-        return { done: r.done, layout: r.layout! };
-      });
-      await Promise.all(out.map((o) => o?.done));
-      return out.filter((o) => o !== null).map((o) => ({ cols: o!.layout.cols, rows: o!.layout.rows, px: o!.layout.px, overflow: o!.layout.overflow }));
+    /**
+     * Each sibling produces a sign with its text (task C1 layout); null for
+     * none. `layout` picks a C2 prototype (see SIGN_LAYOUTS above).
+     */
+    showSigns: async (texts: (string | null)[], layout: SignLayout = "plain"): Promise<LayoutReport[]> => {
+      shown = { texts, layout, addressed: null };
+      return produceAll(texts.map((t, i) => (t == null ? null : signFor(i, t, layout, false))));
     },
+    /**
+     * C2 prototype "focus": the addressed sibling's board grows to its full
+     * text (produced afresh, so it grows from nothing) and the others lower
+     * theirs; null puts every board back to its compact form, held.
+     */
+    address: async (i: number | null): Promise<LayoutReport[]> => {
+      if (!shown) return [];
+      const prev = shown.addressed;
+      shown.addressed = i;
+      const jobs = members.map((c, k) => {
+        const t = shown!.texts[k];
+        if (t == null || !c.sign) return null;
+        if (k === i) return signFor(k, t, shown!.layout, true);
+        if (k === prev) return signFor(k, t, shown!.layout, false);
+        return i === null ? { done: c.sign.state === "rest" ? c.sign.raise() : Promise.resolve(true), layout: null } : { done: c.sign.rest(), layout: null };
+      });
+      return produceAll(jobs);
+    },
+    /** Pairs of shown boards that overlap on screen, with the overlap in px^2. */
+    overlaps: () => overlaps(),
   };
 
   // Slots follow the layout.

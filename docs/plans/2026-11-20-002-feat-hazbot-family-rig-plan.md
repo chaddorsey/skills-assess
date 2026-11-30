@@ -466,13 +466,15 @@ machine load (load ~28) and passed when re-run alone. Work continues on
   the owner has seen the family in the activity).
 - FR-10f: `FamilyCharacter.leave()`; Node tests "FR-10f" in
   `family-ready.test.ts`.
-- D1 (in progress): `FamilyCharacter.load({ urls })`; the activity mounts the
+- D1 (done, `5e39307`): `FamilyCharacter.load({ urls })`; the activity mounts the
   family under `?family=1` (or ids, repeats allowed as stand-ins) from
   `apps/activity/src/features/family.ts`, on Hazbot's stage, centre stage
   over the simulation; debug `__hazbot.family`; e2e
   `apps/activity/e2e/family.spec.ts`, shots `docs/completion/FR-shots/D1/`.
 - D2: proposal amended by FR-10e/f; built in the engine plan's next pass.
-- Open: C2 prototypes (3–5 boards), C4 picking, D4 collisions log, A6
+- C2: prototypes "stagger" and "focus" built and shot at 3/4/5 boards
+  (`FR-C.md` C2, `FR-shots/C2/`); owner to choose.
+- Open: C4 picking, D4 collisions log, A6
   performance on a real GPU, E11–E14, sibling speech bubbles (FR-10e).
 - Owner questions of 2026-11-30 closed by FR-10.
 
