@@ -148,5 +148,25 @@
     "name": "ears-fold",
     "seconds": 0.5416666666666666,
     "loop": false
+  },
+  {
+    "name": "ears-think",
+    "seconds": 0.5,
+    "loop": false
+  },
+  {
+    "name": "ears-compare",
+    "seconds": 0.5,
+    "loop": false
+  },
+  {
+    "name": "ears-sweep",
+    "seconds": 0.4583333333333333,
+    "loop": false
+  },
+  {
+    "name": "ears-sweep-left",
+    "seconds": 0.4583333333333333,
+    "loop": false
   }
 ]
