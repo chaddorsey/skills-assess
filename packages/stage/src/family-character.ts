@@ -33,6 +33,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { Character, RigContractError, describeLoadedRig, type CharacterLoadOptions } from "./character";
 import type { Stage, ScreenPoint } from "./stage";
 import { checkRig, type ClipManifestEntry } from "./rig-contract";
+import type { ClipTravel } from "./family-contract";
 import {
   checkFamilyRig,
   describeFamilyProblem,
@@ -42,7 +43,8 @@ import {
 } from "./family-contract";
 import { familyRigFromGlb } from "./family-rig-bytes";
 import { ScreenCard, type CardContent } from "./screen-card";
-import { SignProp, type Hand, type SignHost, type SignOptions, type SignPlayOptions } from "./sign-prop";
+import { SIGN_DEFAULTS, SignProp, type Hand, type SignHost, type SignOptions, type SignPlayOptions } from "./sign-prop";
+import { canvasMeasure, drawSignText, layoutSignText, type Measure, type SignTextLayout, type SignTextOptions } from "./sign-text";
 
 /** The sidecar `assets/family/<id>/manifest.json` written by build_character.py (the fields the stage reads). */
 export interface FamilyManifest extends FamilySidecar {
@@ -68,7 +70,7 @@ export interface FamilyManifest extends FamilySidecar {
     Record<string, { readonly node: string; readonly bone: string; readonly stowed_scale: number; readonly shown_scale: number; readonly clips: readonly string[] }>
   >;
   readonly clips: FamilySidecar["clips"] &
-    Readonly<Record<string, { readonly contact?: number; readonly sided?: string; readonly held?: boolean; readonly shows?: readonly string[] }>>;
+    Readonly<Record<string, { readonly contact?: number; readonly sided?: string; readonly held?: boolean; readonly shows?: readonly string[]; readonly to?: string; readonly travel?: ClipTravel; readonly sign_hand?: Hand }>>;
 }
 
 export interface FamilyLoadOptions extends Omit<CharacterLoadOptions, "url" | "clipsUrl" | "pixelHeight"> {
@@ -234,6 +236,10 @@ export class FamilyCharacter extends Character implements SignHost {
   /** Pixels per GLB unit of a scale-1 character. */
   unitPixels: number;
 
+  /** The bob given to the torso this frame (FR-2), taken off at the next. */
+  private readonly torsoBob = new THREE.Vector3();
+  private moving = false;
+  private moveToken = 0;
   private readonly sockets: Record<Hand, THREE.Object3D>;
   private readonly tele: Record<Hand, { node: THREE.Object3D; rest: THREE.Vector3 }>;
   private readonly restValues = new Map<string, number[]>();
@@ -280,12 +286,24 @@ export class FamilyCharacter extends Character implements SignHost {
     this.tele = { L: teleOf("L"), R: teleOf("R") };
     // rest values of every node a sign clip moves (the bones are still at rest: no mixer update has run)
     for (const [name, a] of Object.entries(this.actions)) {
-      if (manifest.clips[name]?.channel !== "sign") continue;
+      if (manifest.clips[name]?.channel !== "sign" && !manifest.clips[name]?.sign_hand) continue;
       for (const t of a.getClip().tracks) {
         const [nodeName, prop] = this.splitTrack(t.name);
         const n = this.model.getObjectByName(nodeName);
         if (n) this.restValues.set(`${n.uuid}.${prop}`, getProp(n, prop).toArray() as number[]);
       }
+    }
+    // FR-4: right-hand forms of the left-only clips, mirrored at load
+    for (const name of MIRRORED_CLIPS) {
+      const a = this.actions[name];
+      if (!a) continue;
+      const face = new Set([...manifest.face.hide_nodes, manifest.face.card.node]);
+      const mirrored = mirrorClip(this.model, a.getClip(), mirrorName(name), face);
+      this.actions[mirrorName(name)] = this.mixer.clipAction(mirrored);
+      this.actions[mirrorName(name)]!.setLoop(a.loop, a.repetitions);
+      this.actions[mirrorName(name)]!.clampWhenFinished = a.clampWhenFinished;
+      const meta = this.meta[name];
+      if (meta) this.meta[mirrorName(name)] = { ...meta, name: mirrorName(name) };
     }
     const card = manifest.face.card;
     this.card = new ScreenCard(this.model, {
@@ -334,6 +352,7 @@ export class FamilyCharacter extends Character implements SignHost {
   }
 
   override setBase(name: string, fade?: number): void {
+    if (this.actions[name]) this.baseName = name;
     super.setBase(name, this.showsProp(name) ? 0 : fade);
   }
 
@@ -344,10 +363,33 @@ export class FamilyCharacter extends Character implements SignHost {
 
   // ------------------------------------------------------------ sign
   /** Make a sign and take it out (produce-sign). Any sign already held is disposed. */
-  produceSign(opts: SignOptions & { hand?: Hand } = {}): { sign: SignProp; done: Promise<boolean> } {
+  produceSign(opts: SignOptions & { hand?: Hand; text?: string; textOptions?: Partial<SignTextOptions>; measure?: Measure } = {}): {
+    sign: SignProp;
+    done: Promise<boolean>;
+    layout?: SignTextLayout;
+  } {
     this.sign?.dispose();
-    const sign = new SignProp(this, opts);
-    return { sign, done: sign.produce(opts.hand ?? this.defaultHand) };
+    let layout: SignTextLayout | undefined;
+    let o: SignOptions = opts;
+    if (opts.text !== undefined) {
+      // task C1: the board grows in cells to hold the text at >= 14 px on screen
+      layout = this.signTextLayout(opts.text, { ...opts.textOptions, cellSize: opts.cellSize }, opts.measure);
+      o = { ...opts, cols: layout.cols, rows: layout.rows, front: drawSignText(layout) };
+    }
+    const sign = new SignProp(this, o);
+    return { sign, done: sign.produce(opts.hand ?? this.defaultHand), layout };
+  }
+
+  /** On-screen pixels per GLB unit of this character (its scale times a scale-1 character's). */
+  get screenUnitPixels(): number {
+    return this.unitPixels * this.scale;
+  }
+
+  /** Lay out answer text for this character's board at its on-screen size (task C1; see sign-text.ts). */
+  signTextLayout(text: string, opts: Partial<SignTextOptions> & { cellSize?: number } = {}, measure?: Measure): SignTextLayout {
+    const cellPx = (opts.cellSize ?? SIGN_DEFAULTS.cellSize) * this.screenUnitPixels;
+    const m = measure ?? canvasMeasure(document.createElement("canvas").getContext("2d")!);
+    return layoutSignText(text, m, { ...opts, cellPx });
   }
 
   grip(hand: Hand): THREE.Object3D {
@@ -457,6 +499,30 @@ export class FamilyCharacter extends Character implements SignHost {
   private restore(t: { node: THREE.Object3D; prop: OverlayTrack["prop"] }): void {
     const rest = this.restValues.get(`${t.node.uuid}.${t.prop}`);
     if (rest) getProp(t.node, t.prop).fromArray(rest);
+    this.remixNext(t.node, t.prop);
+  }
+
+  /**
+   * Make the body mixer write this property on its next update even if its
+   * value has not changed. three.js's PropertyMixer.apply writes a bone only
+   * when the mixed value differs from the previous frame's, so under a HELD
+   * body pose (e.g. `play("point", { hold: true })`) a bone the sign player
+   * hands back would otherwise stay wherever the sign player left it (task A3:
+   * stowing a sign during a held point left the arm up to 98 deg off).
+   * Both accumulator regions of the binding's buffer get a finite sentinel:
+   * the one written next frame is overwritten, the other then differs, so the
+   * value is written. (Finite, not NaN: with no weight on the binding three.js
+   * computes accu * 0 + original, and NaN * 0 is NaN.) Reads three.js's
+   * private `_bindings`; family-ready.test.ts fails if that ever changes.
+   */
+  private remixNext(node: THREE.Object3D, prop: string): void {
+    const bindings = (this.mixer as unknown as { _bindings?: { binding: { node?: THREE.Object3D; parsedPath?: { propertyName?: string } }; buffer: Float64Array | number[]; valueSize: number }[] })._bindings;
+    if (!bindings) return;
+    for (const pm of bindings) {
+      if (pm.binding.node !== node || pm.binding.parsedPath?.propertyName !== prop) continue;
+      const n = pm.valueSize;
+      for (let i = n; i < 3 * n; i++) pm.buffer[i] = 1e30; // accu0 and accu1
+    }
   }
 
   private stepOverlay(dt: number): void {
@@ -508,16 +574,319 @@ export class FamilyCharacter extends Character implements SignHost {
     }
   }
 
+  // ------------------------------------------------------------ sides (FR-4)
+  /**
+   * Which arm gestures toward a screen x: the arm on the target's side; but
+   * never the arm holding a sign (the sign player owns that arm), so with a
+   * sign up the free arm gestures. "L" plays the authored clip, "R" its mirror.
+   */
+  gestureSide(px: number): Hand {
+    const held = this.sign && this.sign.state !== "stowed" ? this.sign.hand : null;
+    if (held) return held === "L" ? "R" : "L";
+    // the character's left is screen right (model -Z = world -Z = screen +x)
+    return px >= this.footPoint().x ? "L" : "R";
+  }
+
+  /** As Character.pointAt, with the arm from gestureSide (FR-4). */
+  override pointAt(px: number, py: number): Promise<void> {
+    if (this.gestureSide(px) === "L") return super.pointAt(px, py);
+    const right = px > this.footPoint().x;
+    this.faceTurn(right);
+    this.lookAt(px, py);
+    return this.play(mirrorName("point"), { hold: true });
+  }
+
+  /** As Character.indicateAt, with the arm from gestureSide (FR-4). */
+  override indicateAt(px: number, py: number): Promise<void> {
+    if (this.gestureSide(px) === "L") return super.indicateAt(px, py);
+    const right = px > this.footPoint().x;
+    this.faceTurn(right);
+    this.lookAt(px, py);
+    return this.play(mirrorName("indicate-region"));
+  }
+
+  /** Look at the neighbour on one side of the screen: "left" or "right" as the viewer sees it. */
+  lookAtNeighbour(side: "left" | "right"): Promise<void> {
+    // the authored clip turns to the character's left, which is screen right
+    return this.play(side === "right" ? "look-at-neighbour" : mirrorName("look-at-neighbour"));
+  }
+
+  /**
+   * Character.pointAt's three-quarter turn toward the target. Its facing field
+   * is private to character.ts, which this file does not edit (shared with
+   * Hazbot and the session on main), so it is set through a cast; the same
+   * 0.38 turn as Character.pointAt and indicateAt.
+   */
+  private faceTurn(right: boolean): void {
+    if (this.facingOverride) return;
+    (this as unknown as { targetFacing: number }).targetFacing = (right ? 1 : -1) * Math.PI * 0.38;
+  }
+
+  // ------------------------------------------------------------ sign companions
+  // A clip whose sidecar has `sign_hand` (the rabbit's `ears-sweep` /
+  // `ears-sweep-left`, docs/completion/FR-E-rabbit.md "For the orchestrator")
+  // is held while a sign is up in that hand: it starts when the sign does,
+  // plays once and holds its last frame in every sign state, and is applied
+  // LAST, over the body clips and the sign player, so nothing swings the ears
+  // back under the board. When the sign changes hands (swap-hands, at its
+  // contact point) the old one fades out and the new one in over 0.25 s; when
+  // the sign is stowed it fades out over 0.3 s. Under reduced motion it jumps
+  // to its end pose and is removed at once. Each frame starts its bones from
+  // rest and lets the body mixer write them first (remixNext), so the layer
+  // blends over whatever the body clips do and nothing accumulates.
+  private companions: { name: string; clip: OverlayClip; time: number; weight: number; target: 0 | 1; rate: number }[] = [];
+
+  /** The companion clip for a sign in `hand`, or null. */
+  companionFor(hand: Hand): string | null {
+    for (const [name, c] of Object.entries(this.manifest.clips)) if (c.sign_hand === hand && this.actions[name]) return name;
+    return null;
+  }
+
+  /** Names and weights of the companion layers now applied (for tests). */
+  get companionLayers(): { name: string; weight: number; time: number }[] {
+    return this.companions.map((c) => ({ name: c.name, weight: c.weight, time: c.time }));
+  }
+
+  private resetCompanionBones(): void {
+    for (const c of this.companions) for (const t of c.clip.tracks) this.restore(t);
+  }
+
+  private stepCompanions(dt: number): void {
+    const sign = this.sign && this.sign.state !== "stowed" ? this.sign : null;
+    const want = sign ? this.companionFor(sign.hand) : null;
+    const reduced = this.reducedMotion;
+    const swapping = sign?.state === "swapping";
+    for (const c of this.companions) if (c.name !== want && c.target === 1) {
+      c.target = 0;
+      c.rate = 1 / (swapping ? 0.25 : 0.3);
+    }
+    if (want && !this.companions.some((c) => c.name === want && c.target === 1)) {
+      const clip = this.overlayClip(want, "both");
+      const fresh = this.companions.length === 0 || !swapping;
+      this.companions.push({ name: want, clip, time: reduced ? clip.duration : 0, weight: fresh || reduced ? 1 : 0, target: 1, rate: 1 / 0.25 });
+    }
+    for (const c of this.companions) {
+      c.time = reduced ? c.clip.duration : Math.min(c.clip.duration, c.time + dt);
+      c.weight = reduced ? c.target : c.target > c.weight ? Math.min(1, c.weight + dt * c.rate) : Math.max(0, c.weight - dt * c.rate);
+    }
+    // drop finished layers, handing their bones back to the body clips
+    const gone = this.companions.filter((c) => c.target === 0 && c.weight <= 0);
+    this.companions = this.companions.filter((c) => !gone.includes(c));
+    for (const c of gone) for (const t of c.clip.tracks) this.restore(t);
+    for (const c of this.companions) {
+      for (const t of c.clip.tracks) {
+        const v = t.interpolant.evaluate(c.time) as ArrayLike<number>;
+        const target = getProp(t.node, t.prop);
+        if (t.prop === "quaternion") {
+          const q = target as THREE.Quaternion;
+          q.slerp(new THREE.Quaternion(v[0]!, v[1]!, v[2]!, v[3]!), c.weight);
+        } else {
+          (target as THREE.Vector3).lerp(new THREE.Vector3(v[0]!, v[1]!, v[2]!), c.weight);
+        }
+      }
+    }
+  }
+
+  // ------------------------------------------------------------ travel (task A4)
+  // A clip's sidecar `travel` (contract key C-TRAVEL-1) says how far the
+  // runtime carries the character per play of the clip, spread evenly over a
+  // window of clip time: a hop advances while airborne, a slide all the loop.
+  // Two ways it applies:
+  // - FREE: whenever a travel clip plays (e.g. `play("hop-back")`), the root
+  //   moves by the clip's own vector — forward along the facing, up in the
+  //   world — scaled by the clip's weight.
+  // - PATH: `enter()` plays an entrance loop a whole number of times so the
+  //   character lands exactly on its mark at the end of a cycle: the cycle
+  //   count is the distance over the clip's stride, rounded, and the stride is
+  //   stretched to fit. Then the clip's follow-up (sidecar `from` = the
+  //   entrance, `to` = "rest") plays, e.g. `prone-to-stand`, `hatch`.
+
+  /** A clip's travel (sidecar), or undefined. */
+  travelOf(name: string): ClipTravel | undefined {
+    return this.manifest?.clips[name]?.travel;
+  }
+
+  /** The character's entrance: its own looping clip with travel (enter-hop, enter-slide, enter-drop), or null. */
+  entranceClip(): string | null {
+    for (const name of this.manifest.own_clips) {
+      const c = this.manifest.clips[name];
+      if (c?.loop && c.travel && c.travel.forward >= 0) return name;
+    }
+    return null;
+  }
+
+  /** The clip that takes an entrance back to rest (sidecar from = entrance, to = "rest"), or null. */
+  followUpOf(entrance: string): string | null {
+    for (const name of this.manifest.own_clips) {
+      const c = this.manifest.clips[name];
+      if (c?.from === entrance && c.to === "rest") return name;
+    }
+    return null;
+  }
+
+  /**
+   * Enter the stage and land with the foot point at (px, py): the entrance
+   * loop carries the character from `from` (default: off the nearer side edge
+   * for a forward entrance, above the top for a vertical one), then its
+   * follow-up plays (`then`, default followUpOf; null for none) and the base
+   * clip from before resumes. Resolves true when it has landed and the
+   * follow-up has ended; false if superseded (stop, moveTo, another enter).
+   * Under reduced motion, or with no entrance clip, it is placed at once.
+   */
+  async enter(px: number, py: number, opts: { clip?: string; from?: ScreenPoint; then?: string | null } = {}): Promise<boolean> {
+    this.endPath(false);
+    const clip = opts.clip ?? this.entranceClip();
+    const tr = clip ? this.travelOf(clip) : undefined;
+    if (!clip || !tr || this.reducedMotion) {
+      this.setPosition(px, py);
+      return true;
+    }
+    const margin = this.pixelHeight + 40;
+    const start = opts.from ?? (tr.forward !== 0 ? { x: px > this.stage.width / 2 ? this.stage.width + margin : -margin, y: py } : { x: px, y: -margin });
+    const from = this.stage.worldFromScreen(start.x, start.y);
+    const to = this.stage.worldFromScreen(px, py);
+    this.root.position.copy(from);
+    if (tr.forward !== 0) this.faceToward(px);
+    this.model.updateMatrixWorld(true);
+    const unit = this.model.getWorldScale(new THREE.Vector3()).x; // world units per GLB unit
+    const stride = Math.hypot(tr.forward, tr.up) * unit;
+    const cycles = Math.max(1, Math.round(from.distanceTo(to) / stride));
+    const prevBase = this.baseName ?? "idle";
+    const token = ++this.moveToken;
+    this.moving = true;
+    this.setBase(clip, 0);
+    this.travelLast.set(clip, 0);
+    const landed = await new Promise<boolean>((resolve) => {
+      this.path = { clip, from, to, cycles, progress: 0, wraps: 0, resolve };
+    });
+    if (token === this.moveToken) this.moving = false;
+    if (!landed) return false;
+    this.faceToward(this.footPoint().x); // face the viewer
+    const then = opts.then === undefined ? this.followUpOf(clip) : opts.then;
+    this.setBase(prevBase, then ? 0 : 0.2);
+    if (then) await this.play(then, { fade: 0 });
+    return token === this.moveToken;
+  }
+
+  private path: { clip: string; from: THREE.Vector3; to: THREE.Vector3; cycles: number; progress: number; wraps: number; resolve: (landed: boolean) => void } | null = null;
+  private readonly travelLast = new Map<string, number>();
+  private baseName: string | null = null;
+
+  private endPath(landed: boolean): void {
+    const p = this.path;
+    this.path = null;
+    p?.resolve(landed);
+  }
+
+  /** Move the root by every travel clip playing this frame (after the mixer has advanced). */
+  private stepTravel(): void {
+    const clips = this.manifest?.clips;
+    if (!clips) return;
+    const W = (t: number, w: readonly [number, number]) => Math.min(1, Math.max(0, (t - w[0]) / (w[1] - w[0])));
+    for (const name of this.manifest.own_clips) {
+      const tr = clips[name]?.travel;
+      const a = this.actions[name];
+      if (!tr || !a) continue;
+      const running = a.enabled && a.isRunning();
+      const t = a.time / a.getClip().duration;
+      const last = this.travelLast.get(name);
+      this.travelLast.set(name, running ? t : NaN);
+      if (!running || last === undefined || Number.isNaN(last)) continue;
+      const loop = a.loop === THREE.LoopRepeat;
+      const wrapped = loop && t < last - 1e-9;
+      const restarted = !loop && t < last - 1e-9; // a one-shot played again
+      const dW = wrapped ? W(1, tr.window) - W(last, tr.window) + W(t, tr.window) : W(t, tr.window) - W(restarted ? 0 : last, tr.window);
+      const p = this.path;
+      if (p && p.clip === name) {
+        p.progress += dW;
+        if (wrapped) p.wraps++;
+        this.root.position.lerpVectors(p.from, p.to, Math.min(1, p.progress / p.cycles));
+        if (p.wraps >= p.cycles) {
+          this.root.position.copy(p.to);
+          this.endPath(true);
+        }
+        continue;
+      }
+      if (dW === 0) continue;
+      this.model.updateMatrixWorld(true);
+      const unit = this.model.getWorldScale(new THREE.Vector3()).x;
+      const k = dW * a.getEffectiveWeight() * unit;
+      const fwd = new THREE.Vector3(1, 0, 0).applyQuaternion(this.root.quaternion);
+      this.root.position.addScaledVector(fwd, tr.forward * k);
+      this.root.position.y += tr.up * k;
+    }
+  }
+
   // ------------------------------------------------------------ frame
   override update(dt: number): void {
+    // take off last frame's bob before the clips pose the bones (a clip that
+    // keys the torso overwrites it anyway; one that does not leaves it at rest)
+    const torso = this.bone("torso");
+    torso.position.sub(this.torsoBob);
+    this.torsoBob.set(0, 0, 0);
+    this.resetCompanionBones();
     super.update(dt);
+    this.stepTravel();
     this.stepOverlay(dt);
+    this.bobUpperBodyOnly();
+    this.stepCompanions(dt);
     this.sign?.update(dt);
     this.card.enforce();
   }
 
+  /**
+   * Owner decision FR-2 (plan "Family-ready pass"): a family character's
+   * ambient bob moves the upper body only, so its feet stay on the ground line.
+   * Character's update lifts the whole model by the bob (Hazbot keeps that);
+   * here the lift is taken off the model and given to the `torso` bone, in the
+   * hips' frame, so everything above the hips rises and the legs do not.
+   * During a moveTo the model's lift is left alone (travel and float bobs move
+   * the whole body by design).
+   */
+  private bobUpperBodyOnly(): void {
+    const lift = this.model.position.y;
+    if (this.moving || lift === 0) return;
+    const torso = this.bone("torso");
+    const parent = this.model.parent;
+    if (!parent) return;
+    this.model.position.y = 0;
+    this.model.updateMatrixWorld(true);
+    const hips = this.bone("hips");
+    const a = parent.localToWorld(this.model.position.clone());
+    const b = parent.localToWorld(this.model.position.clone().setY(lift));
+    const delta = hips.worldToLocal(b).sub(hips.worldToLocal(a));
+    torso.position.add(delta);
+    this.torsoBob.copy(delta);
+    this.model.updateMatrixWorld(true);
+  }
+
+  private readonly boneCache = new Map<string, THREE.Object3D>();
+  /** A shared skeleton bone by name (checked present by the family contract at load). */
+  private bone(name: string): THREE.Object3D {
+    let b = this.boneCache.get(name);
+    if (!b) {
+      b = this.model.getObjectByName(name);
+      if (!b) throw new Error(`family character has no bone "${name}"`);
+      this.boneCache.set(name, b);
+    }
+    return b;
+  }
+
+  /** As Character.moveTo; while it runs the bob stays on the whole model (FR-2). */
+  override moveTo(px: number, py: number, opts?: Parameters<Character["moveTo"]>[2]): Promise<boolean> {
+    this.endPath(false);
+    const token = ++this.moveToken;
+    this.moving = true;
+    return super.moveTo(px, py, opts).finally(() => {
+      if (token === this.moveToken) this.moving = false;
+    });
+  }
+
   /** Stop everything, as Character.stop; a sign mid-op goes back to the hold (a thrust's telescope back to rest). */
   override stop(fade?: number): void {
+    this.endPath(false);
+    this.moveToken++; // an enter() waiting on its follow-up resolves false
+    this.moving = false;
     super.stop(fade);
     if (this.sign && this.sign.state !== "stowed" && this.sign.state !== "hold" && this.sign.state !== "rest") this.sign.hold();
   }
@@ -552,4 +921,120 @@ export function rectOf(points: readonly ScreenPoint[]): { x: number; y: number; 
 /** Do two rectangles overlap (touching edges do not count)? */
 export function rectsIntersect(a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }): boolean {
   return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+}
+
+// ---------------------------------------------------------------- mirroring (FR-4)
+/** Left-only shared clips that get a right-hand form at load (F1-e, owner decision FR-4). */
+export const MIRRORED_CLIPS = ["point", "indicate-region", "look-at-neighbour"] as const;
+export const mirrorName = (name: string): string => `${name}-mirror`;
+const SIDE = /_([LR])(?=_|$)/;
+const swapSide = (n: string): string => n.replace(SIDE, (_m, s: string) => (s === "L" ? "_R" : "_L"));
+
+/**
+ * Mirror a clip across the character's sagittal plane (model Z -> -Z: glTF
+ * +X front, +Y up, -Z the character's left): every keyed bone's MODEL-space
+ * transform is reflected and given to the opposite-side bone, then turned back
+ * into that bone's local transform. A per-bone rest correction makes this
+ * exact even when the left and right bones' local axes are not mirror images
+ * of each other: at rest the mirrored clip reproduces the rest pose. Sampled at
+ * every key time of the source; the bones are restored afterwards.
+ */
+export function mirrorClip(model: THREE.Object3D, clip: THREE.AnimationClip, name: string, exclude: ReadonlySet<string> = new Set()): THREE.AnimationClip {
+  const bones = new Map<string, THREE.Object3D>();
+  model.traverse((o) => {
+    if ((o as THREE.Bone).isBone) bones.set(o.name, o);
+  });
+  const saved = new Map<THREE.Object3D, [THREE.Vector3, THREE.Quaternion, THREE.Vector3]>();
+  for (const b of bones.values()) saved.set(b, [b.position.clone(), b.quaternion.clone(), b.scale.clone()]);
+  const M = new THREE.Matrix4().makeScale(1, 1, -1);
+  const modelInv = new THREE.Matrix4();
+  const rel = (b: THREE.Object3D) => modelInv.clone().multiply(b.matrixWorld);
+  const keyed = new Set<string>();
+  for (const t of clip.tracks) keyed.add(t.name.slice(0, t.name.lastIndexOf(".")));
+  // keyed bones, their opposites, and every bone below them: a bone that is not
+  // keyed but hangs from a mirrored one would otherwise follow its parent's
+  // mirrored frame with its own unmirrored rest offset, which is exact only when
+  // the parent's left/right frames needed no rest correction (the crocodile's
+  // tail tip under its own point: 0.25 GLB units off before this). Face nodes
+  // (eyes, brows, mouth, card) that the clip does not key are left out: gaze,
+  // blink and the card own them.
+  const seed = new Set([...keyed].flatMap((n) => [n, swapSide(n)]).filter((n) => bones.has(n)));
+  const below = new Set<string>(seed);
+  for (const n of seed) bones.get(n)!.traverse((o) => {
+    if ((o as THREE.Bone).isBone) below.add(o.name);
+  });
+  // (the exclusion applies only to bones added as descendants: a face node the
+  // clip itself keys, such as a brow, is mirrored like any other keyed bone)
+  const targets = [...below].filter((n) => bones.has(swapSide(n)) && (seed.has(n) || (!exclude.has(n) && !exclude.has(swapSide(n)))));
+  // rest correction: F = (M R(src) M)^-1 R(dst), model space, so mirroring the rest pose gives the rest pose
+  model.updateMatrixWorld(true);
+  modelInv.copy(model.matrixWorld).invert();
+  const fix = new Map<string, THREE.Matrix4>();
+  for (const dst of targets) {
+    const src = swapSide(dst);
+    const mrm = M.clone().multiply(rel(bones.get(src)!)).multiply(M);
+    fix.set(dst, mrm.invert().multiply(rel(bones.get(dst)!)));
+  }
+  const times = [...new Set(clip.tracks.flatMap((t) => Array.from(t.times)))].sort((a, b) => a - b);
+  const interps = clip.tracks.map((t) => {
+    const dot = t.name.lastIndexOf(".");
+    return {
+      node: bones.get(t.name.slice(0, dot)),
+      prop: t.name.slice(dot + 1),
+      interp: (t as unknown as { createInterpolant(): THREE.Interpolant }).createInterpolant(),
+    };
+  });
+  const out = new Map<string, { q: number[]; p: number[]; s: number[] }>();
+  for (const n of targets) out.set(n, { q: [], p: [], s: [] });
+  const dstModel = new Map<string, THREE.Matrix4>();
+  for (const t of times) {
+    for (const [b, [p, q, sc]] of saved) {
+      b.position.copy(p);
+      b.quaternion.copy(q);
+      b.scale.copy(sc);
+    }
+    for (const it of interps) {
+      if (!it.node) continue;
+      const v = it.interp.evaluate(t) as ArrayLike<number>;
+      if (it.prop === "quaternion") it.node.quaternion.set(v[0]!, v[1]!, v[2]!, v[3]!);
+      else if (it.prop === "position") it.node.position.set(v[0]!, v[1]!, v[2]!);
+      else if (it.prop === "scale") it.node.scale.set(v[0]!, v[1]!, v[2]!);
+    }
+    model.updateMatrixWorld(true);
+    dstModel.clear();
+    for (const dst of targets) {
+      const src = bones.get(swapSide(dst))!;
+      dstModel.set(dst, M.clone().multiply(rel(src)).multiply(M).multiply(fix.get(dst)!));
+    }
+    for (const dst of targets) {
+      const b = bones.get(dst)!;
+      // parent's mirrored model matrix if the parent is mirrored too, else its current one
+      const parent = b.parent!;
+      const parentModel = dstModel.get(parent.name) ?? (parent === model ? new THREE.Matrix4() : rel(parent));
+      const local = parentModel.clone().invert().multiply(dstModel.get(dst)!);
+      const p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+      local.decompose(p, q, sc);
+      const o = out.get(dst)!;
+      // keep quaternion sign continuous between keys
+      const n = o.q.length;
+      if (n >= 4 && q.x * o.q[n - 4]! + q.y * o.q[n - 3]! + q.z * o.q[n - 2]! + q.w * o.q[n - 1]! < 0) q.set(-q.x, -q.y, -q.z, -q.w);
+      o.q.push(q.x, q.y, q.z, q.w);
+      o.p.push(p.x, p.y, p.z);
+      o.s.push(sc.x, sc.y, sc.z);
+    }
+  }
+  for (const [b, [p, q, sc]] of saved) {
+    b.position.copy(p);
+    b.quaternion.copy(q);
+    b.scale.copy(sc);
+  }
+  model.updateMatrixWorld(true);
+  const tracks: THREE.KeyframeTrack[] = [];
+  for (const [n, o] of out) {
+    tracks.push(new THREE.QuaternionKeyframeTrack(`${n}.quaternion`, times, o.q));
+    tracks.push(new THREE.VectorKeyframeTrack(`${n}.position`, times, o.p));
+    // only key scale where the source keyed it (the card and blink own scale elsewhere)
+    if (keyed.has(swapSide(n)) && clip.tracks.some((t) => t.name === `${swapSide(n)}.scale`)) tracks.push(new THREE.VectorKeyframeTrack(`${n}.scale`, times, o.s));
+  }
+  return new THREE.AnimationClip(name, clip.duration, tracks);
 }

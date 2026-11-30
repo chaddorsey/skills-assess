@@ -351,6 +351,13 @@ recorded here and accepted as stated):
   Rejected: one wider arm arc in the shared clips for every head — it would
   compromise all of them, and chick wings, rabbit fists and crocodile jaw
   need different arcs.
+  **FR-3a (2026-11-30, orchestrator's reading).** The GLB tests' floors of
+  "at least 24 shared clips in common" were written for F1-d (only
+  `eager-idle` replaceable) and fail as soon as a character uses FR-3. The
+  invariant is unchanged and still asserted: every shared clip that neither
+  character replaces is byte-identical. The floor becomes the contract's own:
+  the 20 shared clips outside FAMILY_REPLACEABLE_CLIPS are always in common.
+  Cross-character comparisons exclude both characters' replacements.
 - **FR-4 (B2), right-hand point and look-right by mirroring at load.**
   `FamilyCharacter` builds right-side versions of `point`,
   `indicate-region` and `look-at-neighbour` by mirroring the arm and head
@@ -359,6 +366,16 @@ recorded here and accepted as stated):
   stays put. No new authored clips. Rejected: authoring right-hand clips —
   Fable cost for what is a symmetry; and mirroring the whole pose — it would
   swap the sign hand.
+  **FR-4a (2026-11-30, orchestrator's reading while building it).** The
+  whole pose is mirrored, not only the arm and head tracks: torso lean and
+  weight shift belong to the gesture, and mirroring only some bones would
+  break the pose. The sign arm is protected differently, and more simply: a
+  gesture never uses the arm holding a sign (`FamilyCharacter.gestureSide`
+  picks the free arm; the sign player owns the holding arm anyway). Without a
+  sign the arm on the target's side gestures. Clips `point-mirror`,
+  `indicate-region-mirror`, `look-at-neighbour-mirror` are built in model
+  space with a per-bone rest correction; `family-ready.test.ts` checks every
+  bone lands within 1e-4 GLB units of its opposite's reflection.
 - **FR-5 (B3), telescope.** Deferred until C1 fixes board sizes; the current
   one-stage stroke (F1-f) stands.
 - **FR-6 (C2), several long answers.** No Fable proposal. Opus builds two
@@ -369,6 +386,85 @@ recorded here and accepted as stated):
   decides; nothing is built until then.
 - **FR-8 (D3), conductor and scramble.** Deferred until D1 (family loads in
   the activity app) and A4 (entrances move the character) are done.
+- **FR-9 (D4, C2), 2026-11-30: the family may take centre stage.** Owner, in
+  answer to the finding that at 1280 x 800 the simulation fills everything
+  right of Hazbot's gutter (no room "beside" it): "We actually want more than
+  three siblings at times even -- they may need to overrun the simulation and
+  take center stage." So: (a) during a family moment the siblings may stand
+  over the simulation, centre stage; (b) layouts must work for MORE than three
+  siblings (design for up to five: chick, crocodile, rabbit, and later
+  hedgehog and elephant). Consequences: C2's prototypes are judged with 3, 4
+  and 5 boards over the simulation; D4 becomes "the family's stage area over
+  the simulation, and what happens to the simulation and its controls
+  meanwhile". This relaxes, for family moments only, the roaming plan's rule
+  that nothing is drawn over the terrain (plan K12 in
+  `docs/plans/2026-11-19-001-feat-hazbot-roaming-avatar-plan.md`); that plan
+  belongs to the session on `main`, so the relaxation must be raised when
+  `family` is merged.
+  **FR-9a, 2026-11-30 (owner):** "For now, let's leave it live. And let the
+  simulation keep running -- we'll deal with the collisions as they arise and
+  modify that ruling as soon as it is apparent it's silly (which may be
+  immediately)." So the simulation is NOT paused or dimmed during a family
+  moment, it keeps running, and nothing blocks its controls. Collisions
+  (boards over a control, over the fire, over the graph tab) are recorded as
+  they are seen, with a screenshot, in `docs/completion/FR-D4.md`, and brought
+  to the owner; they are not designed away in advance. Provisional by the
+  owner's own words: expect this to be revisited.
+
+**Owner reactions, 2026-11-30.** Chick pass (Fable, `FR-E-chick.md`): "These
+chick animations are all great" — taken as accepting the chick's wide low-V
+`celebrate` (wings cannot go overhead with its head). Rabbit test reading
+accepted by the orchestrator: `rabbit-glb.test.ts` now checks the board sits
+above the screen and below the rest ear tips, replacing "above the ear tips",
+which contradicted lowering the board with `ears-sweep` (E8/E6).
+
+**Owner decisions FR-10, 2026-11-30** (owner: "Go with your recommendations
+on all five; siblings may speak in a bubble at times, but mostly through
+signs; exits can start as a fade unless we can extend the existing entrance
+clips easily to make exit clips"):
+- FR-10a: the crocodile's `point` ending with the hand at chest height is
+  accepted (its short arms; FR-E-crocodile.md).
+- FR-10b: FR-3 widens. `react-concern`, `change-of-mind`, `react-surprise`,
+  `scramble-run` join `FAMILY_REPLACEABLE_CLIPS` (contract C-OVR-4 and
+  `REPLACEABLE` in `build_character.py`). Replacing is allowed, not
+  required; per-character versions are authored by Fable passes. `swap-hands`
+  stays shared (E14).
+- FR-10c: the rabbit's 3x1 board hiding a sliver of the near ear's root is
+  accepted.
+- FR-10d: the chick cap's front tooth tip touching the card's top edge
+  (2 samples, 0.5%) is left as is; `card-clear.test.ts` keeps asserting the
+  chick's lower half only, for that reason.
+- FR-10e: D2 presenter is `"sibling"` (third value of `PRESENTERS`). Unlike
+  the proposal's first draft, a sibling MAY speak in a bubble at times, but
+  mostly speaks through signs: `say` accepts `presenter: "sibling"` with a
+  `sibling: SiblingId`; `setPrompt` does not. Recorded as an amendment in
+  `docs/completion/FR-D2-proposal.md`. The actions are still built in the
+  engine plan's next pass, not here.
+- FR-10f: exits. First choice: reuse the entrance clips — the character turns
+  toward the nearer edge and plays its travelling entrance loop off-stage
+  (rabbit `enter-hop`, crocodile `enter-slide`), using the same travel data
+  as `enter` (A4). Where an entrance does not run backwards sensibly (the
+  chick's `enter-drop` is a fall), the exit is a fade. Authored exit clips
+  are not commissioned unless these look wrong to the owner.
+
+**FR-11, 2026-11-30 (owner):** "Let's wait for now and see what happens with
+three first." The hedgehog redesign and the elephant's first 2D sheets are NOT
+started; neither exists in 3D, so neither has clips or exits. Work proceeds
+with chick, crocodile, rabbit. C2's 4- and 5-board layouts use stand-ins
+(a second instance of a built animal, or the mannequin) in the extra slots.
+
+**Progress (read from disk).** Branch `family-fr-a` integrates everything of
+this pass; `family` itself has only the `main` merge and these amendments
+until `family-fr-a` is merged into it.
+- Done: A1/FR-1, A2, A3, A4, A5/FR-2, FR-3/3a, FR-4/4a, sign companions,
+  B5 viewer (`FR-B5.md`), C1, C3 — see `docs/completion/FR-A.md`, `FR-C.md`.
+- Fable passes merged into `family-fr-a`: chick (`FR-E-chick.md`), crocodile
+  (`FR-E-crocodile.md`), rabbit (`FR-E-rabbit.md`).
+- D2 written as a proposal (`FR-D2-proposal.md`), owner to decide.
+- Open: C2 prototypes (centre stage, 3–5 boards), C4 picking, D1 loading in
+  the activity (needs `FamilyCharacter.load` to take explicit URLs for Vite's
+  hashed assets), D4 collisions log, A6 performance on a real GPU, E11–E14.
+- Owner questions of 2026-11-30 closed by FR-10.
 
 ## Design units that are NOT in this plan's goal
 
