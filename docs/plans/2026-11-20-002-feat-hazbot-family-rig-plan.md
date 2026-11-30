@@ -411,6 +411,29 @@ recorded here and accepted as stated):
   to the owner; they are not designed away in advance. Provisional by the
   owner's own words: expect this to be revisited.
 
+**Owner reactions, 2026-11-30.** Chick pass (Fable, `FR-E-chick.md`): "These
+chick animations are all great" — taken as accepting the chick's wide low-V
+`celebrate` (wings cannot go overhead with its head). Rabbit test reading
+accepted by the orchestrator: `rabbit-glb.test.ts` now checks the board sits
+above the screen and below the rest ear tips, replacing "above the ear tips",
+which contradicted lowering the board with `ears-sweep` (E8/E6).
+
+**Progress (read from disk).** Branch `family-fr-a` integrates everything of
+this pass; `family` itself has only the `main` merge and these amendments
+until `family-fr-a` is merged into it.
+- Done: A1/FR-1, A2, A3, A4, A5/FR-2, FR-3/3a, FR-4/4a, sign companions,
+  B5 viewer (`FR-B5.md`), C1, C3 — see `docs/completion/FR-A.md`, `FR-C.md`.
+- Fable passes merged into `family-fr-a`: chick (`FR-E-chick.md`), crocodile
+  (`FR-E-crocodile.md`), rabbit (`FR-E-rabbit.md`).
+- D2 written as a proposal (`FR-D2-proposal.md`), owner to decide.
+- Open: C2 prototypes (centre stage, 3–5 boards), C4 picking, D1 loading in
+  the activity (needs `FamilyCharacter.load` to take explicit URLs for Vite's
+  hashed assets), D4 collisions log, A6 performance on a real GPU, E11–E14.
+- Owner questions open: crocodile `point` hand at chest height; widen FR-3 to
+  `react-concern`, `change-of-mind`, `react-surprise`, `scramble-run`; rabbit
+  3x1 board over a sliver of the near ear's root; chick cap tooth on the card;
+  D2 presenter.
+
 ## Design units that are NOT in this plan's goal
 
 Independent of F0–F6 and owner-gated, so they belong to the design session:
