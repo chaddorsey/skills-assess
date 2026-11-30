@@ -215,7 +215,10 @@ SLIDE = "enter-slide"           # the name the manifest gives the slide pose: en
 # name, seconds, loop, pose function, extras for the sidecar (see clips_shared.SHARED)
 CLIPS = [
     ("eager-idle",     3.0,  True,  _eager_idle,     SIG),
-    ("enter-slide",    0.5,  True,  _enter_slide,    SIG),
+    # travel (contract key; task A4, plan "Family-ready pass"): GLB units the
+    # runtime carries the character per play, forward along its facing,
+    # during the clip-time window. A belly slide glides the whole loop.
+    ("enter-slide",    0.5,  True,  _enter_slide,    dict(SIG, travel={"forward": 1.6, "up": 0.0, "window": [0.0, 1.0]})),
     ("prone-to-stand", 1.0,  False, _prone_to_stand, dict(SIG, **{"from": SLIDE, "to": "rest"})),
     ("tail-thump",     1.0,  False, _tail_thump,     SIG),
     ("jaw-clack",      0.75, False, _jaw_clack,      SIG),

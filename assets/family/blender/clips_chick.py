@@ -267,7 +267,9 @@ EGG = "enter-drop"              # the name the manifest gives the egg pose: ente
 # name, seconds, loop, pose function, extras for the sidecar (see clips_shared.SHARED)
 CLIPS = [
     ("eager-idle", 3.0, True,  _eager_idle, SIG),
-    ("enter-drop", 0.5, True,  _enter_drop, dict(SIG, shows=["eggshell_lower_mesh"])),
+    # travel (contract key; task A4, plan "Family-ready pass"): GLB units the
+    # runtime carries the character per play; the egg falls the whole loop.
+    ("enter-drop", 0.5, True,  _enter_drop, dict(SIG, shows=["eggshell_lower_mesh"], travel={"forward": 0.0, "up": -5.0, "window": [0.0, 1.0]})),
     ("egg-wobble", 0.8, False, _egg_wobble, dict(SIG, shows=["eggshell_lower_mesh"], **{"from": EGG, "to": EGG})),
     ("hatch",      1.0, False, _hatch,      dict(SIG, shows=["eggshell_lower_mesh"], **{"from": EGG, "to": "rest"})),
 ]

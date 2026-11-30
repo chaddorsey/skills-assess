@@ -33,6 +33,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { Character, RigContractError, describeLoadedRig, type CharacterLoadOptions } from "./character";
 import type { Stage, ScreenPoint } from "./stage";
 import { checkRig, type ClipManifestEntry } from "./rig-contract";
+import type { ClipTravel } from "./family-contract";
 import {
   checkFamilyRig,
   describeFamilyProblem,
@@ -68,7 +69,7 @@ export interface FamilyManifest extends FamilySidecar {
     Record<string, { readonly node: string; readonly bone: string; readonly stowed_scale: number; readonly shown_scale: number; readonly clips: readonly string[] }>
   >;
   readonly clips: FamilySidecar["clips"] &
-    Readonly<Record<string, { readonly contact?: number; readonly sided?: string; readonly held?: boolean; readonly shows?: readonly string[] }>>;
+    Readonly<Record<string, { readonly contact?: number; readonly sided?: string; readonly held?: boolean; readonly shows?: readonly string[]; readonly to?: string; readonly travel?: ClipTravel }>>;
 }
 
 export interface FamilyLoadOptions extends Omit<CharacterLoadOptions, "url" | "clipsUrl" | "pixelHeight"> {
@@ -234,6 +235,10 @@ export class FamilyCharacter extends Character implements SignHost {
   /** Pixels per GLB unit of a scale-1 character. */
   unitPixels: number;
 
+  /** The bob given to the torso this frame (FR-2), taken off at the next. */
+  private readonly torsoBob = new THREE.Vector3();
+  private moving = false;
+  private moveToken = 0;
   private readonly sockets: Record<Hand, THREE.Object3D>;
   private readonly tele: Record<Hand, { node: THREE.Object3D; rest: THREE.Vector3 }>;
   private readonly restValues = new Map<string, number[]>();
@@ -334,6 +339,7 @@ export class FamilyCharacter extends Character implements SignHost {
   }
 
   override setBase(name: string, fade?: number): void {
+    if (this.actions[name]) this.baseName = name;
     super.setBase(name, this.showsProp(name) ? 0 : fade);
   }
 
@@ -508,16 +514,204 @@ export class FamilyCharacter extends Character implements SignHost {
     }
   }
 
+  // ------------------------------------------------------------ travel (task A4)
+  // A clip's sidecar `travel` (contract key C-TRAVEL-1) says how far the
+  // runtime carries the character per play of the clip, spread evenly over a
+  // window of clip time: a hop advances while airborne, a slide all the loop.
+  // Two ways it applies:
+  // - FREE: whenever a travel clip plays (e.g. `play("hop-back")`), the root
+  //   moves by the clip's own vector — forward along the facing, up in the
+  //   world — scaled by the clip's weight.
+  // - PATH: `enter()` plays an entrance loop a whole number of times so the
+  //   character lands exactly on its mark at the end of a cycle: the cycle
+  //   count is the distance over the clip's stride, rounded, and the stride is
+  //   stretched to fit. Then the clip's follow-up (sidecar `from` = the
+  //   entrance, `to` = "rest") plays, e.g. `prone-to-stand`, `hatch`.
+
+  /** A clip's travel (sidecar), or undefined. */
+  travelOf(name: string): ClipTravel | undefined {
+    return this.manifest?.clips[name]?.travel;
+  }
+
+  /** The character's entrance: its own looping clip with travel (enter-hop, enter-slide, enter-drop), or null. */
+  entranceClip(): string | null {
+    for (const name of this.manifest.own_clips) {
+      const c = this.manifest.clips[name];
+      if (c?.loop && c.travel && c.travel.forward >= 0) return name;
+    }
+    return null;
+  }
+
+  /** The clip that takes an entrance back to rest (sidecar from = entrance, to = "rest"), or null. */
+  followUpOf(entrance: string): string | null {
+    for (const name of this.manifest.own_clips) {
+      const c = this.manifest.clips[name];
+      if (c?.from === entrance && c.to === "rest") return name;
+    }
+    return null;
+  }
+
+  /**
+   * Enter the stage and land with the foot point at (px, py): the entrance
+   * loop carries the character from `from` (default: off the nearer side edge
+   * for a forward entrance, above the top for a vertical one), then its
+   * follow-up plays (`then`, default followUpOf; null for none) and the base
+   * clip from before resumes. Resolves true when it has landed and the
+   * follow-up has ended; false if superseded (stop, moveTo, another enter).
+   * Under reduced motion, or with no entrance clip, it is placed at once.
+   */
+  async enter(px: number, py: number, opts: { clip?: string; from?: ScreenPoint; then?: string | null } = {}): Promise<boolean> {
+    this.endPath(false);
+    const clip = opts.clip ?? this.entranceClip();
+    const tr = clip ? this.travelOf(clip) : undefined;
+    if (!clip || !tr || this.reducedMotion) {
+      this.setPosition(px, py);
+      return true;
+    }
+    const margin = this.pixelHeight + 40;
+    const start = opts.from ?? (tr.forward !== 0 ? { x: px > this.stage.width / 2 ? this.stage.width + margin : -margin, y: py } : { x: px, y: -margin });
+    const from = this.stage.worldFromScreen(start.x, start.y);
+    const to = this.stage.worldFromScreen(px, py);
+    this.root.position.copy(from);
+    if (tr.forward !== 0) this.faceToward(px);
+    this.model.updateMatrixWorld(true);
+    const unit = this.model.getWorldScale(new THREE.Vector3()).x; // world units per GLB unit
+    const stride = Math.hypot(tr.forward, tr.up) * unit;
+    const cycles = Math.max(1, Math.round(from.distanceTo(to) / stride));
+    const prevBase = this.baseName ?? "idle";
+    const token = ++this.moveToken;
+    this.moving = true;
+    this.setBase(clip, 0);
+    this.travelLast.set(clip, 0);
+    const landed = await new Promise<boolean>((resolve) => {
+      this.path = { clip, from, to, cycles, progress: 0, wraps: 0, resolve };
+    });
+    if (token === this.moveToken) this.moving = false;
+    if (!landed) return false;
+    this.faceToward(this.footPoint().x); // face the viewer
+    const then = opts.then === undefined ? this.followUpOf(clip) : opts.then;
+    this.setBase(prevBase, then ? 0 : 0.2);
+    if (then) await this.play(then, { fade: 0 });
+    return token === this.moveToken;
+  }
+
+  private path: { clip: string; from: THREE.Vector3; to: THREE.Vector3; cycles: number; progress: number; wraps: number; resolve: (landed: boolean) => void } | null = null;
+  private readonly travelLast = new Map<string, number>();
+  private baseName: string | null = null;
+
+  private endPath(landed: boolean): void {
+    const p = this.path;
+    this.path = null;
+    p?.resolve(landed);
+  }
+
+  /** Move the root by every travel clip playing this frame (after the mixer has advanced). */
+  private stepTravel(): void {
+    const clips = this.manifest?.clips;
+    if (!clips) return;
+    const W = (t: number, w: readonly [number, number]) => Math.min(1, Math.max(0, (t - w[0]) / (w[1] - w[0])));
+    for (const name of this.manifest.own_clips) {
+      const tr = clips[name]?.travel;
+      const a = this.actions[name];
+      if (!tr || !a) continue;
+      const running = a.enabled && a.isRunning();
+      const t = a.time / a.getClip().duration;
+      const last = this.travelLast.get(name);
+      this.travelLast.set(name, running ? t : NaN);
+      if (!running || last === undefined || Number.isNaN(last)) continue;
+      const loop = a.loop === THREE.LoopRepeat;
+      const wrapped = loop && t < last - 1e-9;
+      const restarted = !loop && t < last - 1e-9; // a one-shot played again
+      const dW = wrapped ? W(1, tr.window) - W(last, tr.window) + W(t, tr.window) : W(t, tr.window) - W(restarted ? 0 : last, tr.window);
+      const p = this.path;
+      if (p && p.clip === name) {
+        p.progress += dW;
+        if (wrapped) p.wraps++;
+        this.root.position.lerpVectors(p.from, p.to, Math.min(1, p.progress / p.cycles));
+        if (p.wraps >= p.cycles) {
+          this.root.position.copy(p.to);
+          this.endPath(true);
+        }
+        continue;
+      }
+      if (dW === 0) continue;
+      this.model.updateMatrixWorld(true);
+      const unit = this.model.getWorldScale(new THREE.Vector3()).x;
+      const k = dW * a.getEffectiveWeight() * unit;
+      const fwd = new THREE.Vector3(1, 0, 0).applyQuaternion(this.root.quaternion);
+      this.root.position.addScaledVector(fwd, tr.forward * k);
+      this.root.position.y += tr.up * k;
+    }
+  }
+
   // ------------------------------------------------------------ frame
   override update(dt: number): void {
+    // take off last frame's bob before the clips pose the bones (a clip that
+    // keys the torso overwrites it anyway; one that does not leaves it at rest)
+    const torso = this.bone("torso");
+    torso.position.sub(this.torsoBob);
+    this.torsoBob.set(0, 0, 0);
     super.update(dt);
+    this.stepTravel();
     this.stepOverlay(dt);
+    this.bobUpperBodyOnly();
     this.sign?.update(dt);
     this.card.enforce();
   }
 
+  /**
+   * Owner decision FR-2 (plan "Family-ready pass"): a family character's
+   * ambient bob moves the upper body only, so its feet stay on the ground line.
+   * Character's update lifts the whole model by the bob (Hazbot keeps that);
+   * here the lift is taken off the model and given to the `torso` bone, in the
+   * hips' frame, so everything above the hips rises and the legs do not.
+   * During a moveTo the model's lift is left alone (travel and float bobs move
+   * the whole body by design).
+   */
+  private bobUpperBodyOnly(): void {
+    const lift = this.model.position.y;
+    if (this.moving || lift === 0) return;
+    const torso = this.bone("torso");
+    const parent = this.model.parent;
+    if (!parent) return;
+    this.model.position.y = 0;
+    this.model.updateMatrixWorld(true);
+    const hips = this.bone("hips");
+    const a = parent.localToWorld(this.model.position.clone());
+    const b = parent.localToWorld(this.model.position.clone().setY(lift));
+    const delta = hips.worldToLocal(b).sub(hips.worldToLocal(a));
+    torso.position.add(delta);
+    this.torsoBob.copy(delta);
+    this.model.updateMatrixWorld(true);
+  }
+
+  private readonly boneCache = new Map<string, THREE.Object3D>();
+  /** A shared skeleton bone by name (checked present by the family contract at load). */
+  private bone(name: string): THREE.Object3D {
+    let b = this.boneCache.get(name);
+    if (!b) {
+      b = this.model.getObjectByName(name);
+      if (!b) throw new Error(`family character has no bone "${name}"`);
+      this.boneCache.set(name, b);
+    }
+    return b;
+  }
+
+  /** As Character.moveTo; while it runs the bob stays on the whole model (FR-2). */
+  override moveTo(px: number, py: number, opts?: Parameters<Character["moveTo"]>[2]): Promise<boolean> {
+    this.endPath(false);
+    const token = ++this.moveToken;
+    this.moving = true;
+    return super.moveTo(px, py, opts).finally(() => {
+      if (token === this.moveToken) this.moving = false;
+    });
+  }
+
   /** Stop everything, as Character.stop; a sign mid-op goes back to the hold (a thrust's telescope back to rest). */
   override stop(fade?: number): void {
+    this.endPath(false);
+    this.moveToken++; // an enter() waiting on its follow-up resolves false
+    this.moving = false;
     super.stop(fade);
     if (this.sign && this.sign.state !== "stowed" && this.sign.state !== "hold" && this.sign.state !== "rest") this.sign.hold();
   }

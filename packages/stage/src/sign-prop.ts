@@ -11,6 +11,8 @@
 // - The board turns about the pole to face the character's front, so the face
 //   reads to the camera whatever the socket's roll; `flip` turns it half a
 //   turn, showing the back face.
+// - The pole may lean (sign.clear.tilt_deg) but the board stays level: it
+//   turns in its own plane against the lean (owner decision FR-1).
 // - `thrust` plays `thrust-sign` (which slides the hand up the telescope) and
 //   ALSO slides the pole up through the fist (rig spec: "the pole shoots up
 //   through the fist"; Amendment F1-b). The slide follows the telescope's own
@@ -97,6 +99,10 @@ const POLE_RADIUS = 0.022;
 const BOARD_THICKNESS = 0.03;
 const TEXTURE_PX_PER_CELL = 128;
 const THRUST_FADE = 0.08;
+// FR-1: the board is fully levelled while the pole is within LEVEL_FULL of
+// upright, follows the pole beyond LEVEL_NONE, and blends between.
+const LEVEL_FULL = THREE.MathUtils.degToRad(25);
+const LEVEL_NONE = THREE.MathUtils.degToRad(50);
 const REATTACH_RATE = 12; // 1/s: how fast the pole settles into the new fist after a hand-over
 
 const smooth = (t: number): number => {
@@ -394,6 +400,22 @@ export class SignProp {
     const qWorld = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
     if (this.flipAngle) qWorld.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.flipAngle));
     this.holder.quaternion.copy(qSocket.invert().multiply(qWorld));
+    this.level(qWorld);
+  }
+
+  /**
+   * Keep the board level while the pole leans (owner decision FR-1, plan
+   * "Family-ready pass"): turn the board about its centre, in the board's own
+   * plane, so its top edge is horizontal in the world. Only while the pole is
+   * near upright; when it is far from upright (the start of produce-sign) the
+   * board fades back to following the pole, so it never spins about the fist.
+   */
+  private level(qHolderWorld: THREE.Quaternion): void {
+    const up = new THREE.Vector3(0, 1, 0).applyQuaternion(qHolderWorld.clone().invert());
+    const phi = Math.atan2(-up.x, up.y); // board +Y rotated by phi about local Z lands on the world up's projection
+    const a = Math.abs(phi);
+    const weight = a <= LEVEL_FULL ? 1 : a >= LEVEL_NONE ? 0 : 1 - smooth((a - LEVEL_FULL) / (LEVEL_NONE - LEVEL_FULL));
+    this.board.rotation.set(0, 0, phi * weight);
   }
 
   // ------------------------------------------------------------ measures

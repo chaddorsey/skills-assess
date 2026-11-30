@@ -248,10 +248,12 @@ EARS = {"channel": "addon", "held": True}
 # name, seconds, loop, pose function, extras for the sidecar (see clips_shared.SHARED)
 CLIPS = [
     ("eager-idle",  3.0,  True,  _eager_idle,  SIG),
-    ("enter-hop",   0.5,  True,  _enter_hop,   dict(SIG, moves="the runtime carries the character forward, "
-                                                          "about 1.4 body widths per loop, during t 0.12-0.74")),
-    ("hop-back",    0.9,  False, _hop_back,    dict(SIG, moves="the runtime carries the character back about half "
-                                                          "a body width during t 0.24-0.56")),
+    # travel (contract key; task A4, plan "Family-ready pass"): GLB units the
+    # runtime carries the character per play of the clip, forward along its
+    # facing (negative = back), during the clip-time window. Body width is
+    # the bounds' Z extent, 1.2333 units.
+    ("enter-hop",   0.5,  True,  _enter_hop,   dict(SIG, travel={"forward": 1.7267, "up": 0.0, "window": [0.12, 0.74]})),  # 1.4 body widths
+    ("hop-back",    0.9,  False, _hop_back,    dict(SIG, travel={"forward": -0.6167, "up": 0.0, "window": [0.24, 0.56]})),  # half a body width
     ("ears-perk",   0.4,  False, _ears_perk,   EARS),
     ("ears-pinned", 0.3,  False, _ears_pinned, EARS),
     ("ears-fold",   0.55, False, _ears_fold,   EARS),

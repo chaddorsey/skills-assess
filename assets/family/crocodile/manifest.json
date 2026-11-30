@@ -427,6 +427,14 @@
     },
     "enter-slide": {
       "channel": "signature",
+      "travel": {
+        "forward": 1.6,
+        "up": 0.0,
+        "window": [
+          0.0,
+          1.0
+        ]
+      },
       "loop": true,
       "shared": false,
       "frames": 12,

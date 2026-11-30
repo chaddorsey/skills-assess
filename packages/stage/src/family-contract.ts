@@ -153,9 +153,24 @@ export interface FamilySidecar {
         readonly telescope?: boolean;
         readonly from?: string;
         readonly replaces_shared?: boolean;
+        /** Task A4 (plan "Family-ready pass"): GLB units the runtime carries the character per play, in a window of clip time 0..1. */
+        readonly travel?: ClipTravel;
+        /** Retired free-text note; replaced by `travel` (C-TRAVEL-2). */
+        readonly moves?: unknown;
       }
     >
   >;
+}
+/**
+ * How far the runtime carries a character while a clip plays (task A4): per
+ * play of the clip (per loop for a loop), `forward` GLB units along its facing
+ * (negative = back) and `up` GLB units, spread evenly over the clip-time
+ * window [start, end] (0..1).
+ */
+export interface ClipTravel {
+  readonly forward: number;
+  readonly up: number;
+  readonly window: readonly [number, number];
 }
 export interface FamilyCheckInput {
   readonly rig: FamilyRig;
@@ -336,6 +351,16 @@ export function checkFamilyRig(input: FamilyCheckInput): FamilyProblem[] {
         bad("C-OVR-3", `"${name}" may not be replaced`);
       }
       if (side && side.shared !== !side.replaces_shared) bad("C-OVR-1", `"${name}": shared and replaces_shared disagree`);
+    }
+    if (side?.moves !== undefined) bad("C-TRAVEL-2", `"${name}" has a free-text "moves" note; use "travel"`);
+    if (side?.travel !== undefined) {
+      const tr = side.travel;
+      const w = tr.window;
+      const ok =
+        Number.isFinite(tr.forward) && Number.isFinite(tr.up) && (tr.forward !== 0 || tr.up !== 0) &&
+        Array.isArray(w) && w.length === 2 && w[0] >= 0 && w[1] <= 1 && w[0] < w[1];
+      if (!ok) bad("C-TRAVEL-1", `"${name}" travel is not {forward, up, window: [start < end in 0..1]} with some distance`);
+      if (spec) bad("C-TRAVEL-1", `shared clip "${name}" may not carry travel`);
     }
     const loop = entry?.loop ?? spec?.loop ?? false;
     const fromPose = side?.from !== undefined || FROM_POSE_CLIPS.includes(name);

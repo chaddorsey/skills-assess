@@ -442,6 +442,14 @@
       "shows": [
         "eggshell_lower_mesh"
       ],
+      "travel": {
+        "forward": 0.0,
+        "up": -5.0,
+        "window": [
+          0.0,
+          1.0
+        ]
+      },
       "loop": true,
       "shared": false,
       "frames": 12,

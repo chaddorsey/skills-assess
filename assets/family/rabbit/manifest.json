@@ -427,7 +427,14 @@
     },
     "enter-hop": {
       "channel": "signature",
-      "moves": "the runtime carries the character forward, about 1.4 body widths per loop, during t 0.12-0.74",
+      "travel": {
+        "forward": 1.7267,
+        "up": 0.0,
+        "window": [
+          0.12,
+          0.74
+        ]
+      },
       "loop": true,
       "shared": false,
       "frames": 12,
@@ -436,7 +443,14 @@
     },
     "hop-back": {
       "channel": "signature",
-      "moves": "the runtime carries the character back about half a body width during t 0.24-0.56",
+      "travel": {
+        "forward": -0.6167,
+        "up": 0.0,
+        "window": [
+          0.24,
+          0.56
+        ]
+      },
       "loop": false,
       "shared": false,
       "frames": 22,
