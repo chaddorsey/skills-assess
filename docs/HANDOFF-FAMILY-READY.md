@@ -7,9 +7,10 @@ the governing plan, the plan wins and this document is out of date — say so.
 ## Paste this to start
 
 > Read `/Users/chaddorsey/.hazbot-worktrees/family/docs/HANDOFF-FAMILY-READY.md`
-> in full and follow it. Work on branch `family` in that worktree. Begin with
-> "First hour", then propose the work order for the owner's open decisions before
-> building anything that depends on them.
+> in full and follow it. Work on branch `family` in that worktree. Use the models
+> its "Which model does what" section names: orchestrate yourself, and launch
+> Fable 5.2 subagents only for the tasks marked Fable. Begin with "First hour",
+> then bring the owner decisions and the render sheets before spending any Fable.
 
 ## What exists
 
