@@ -200,3 +200,84 @@ describe("A4: entrances carry the character (sidecar travel)", () => {
     expect((await run(c, p, 5)).value).toBe(false);
   });
 });
+
+describe("A2: gaze (main's e294127, eyes slide and head follows) on every family character", () => {
+  // Hazbot's caps in art units (docs/completion/gaze.md), over its eye spacing of 14.9
+  const SPACING_AU = 14.9;
+  const AU = 1 / 33; // GLB units per art unit (manifest units: 1 au = 0.0303 GLB units)
+  const EYE_R = 3.37 * AU;
+  const CAPS = { side: 1.8 / SPACING_AU, up: 0.7 / SPACING_AU, down: 1.2 / SPACING_AU };
+  const local = (c: FamilyCharacter, v: THREE.Vector3) => c.model.getObjectByName("head")!.worldToLocal(v.clone());
+  const eyeWorld = (c: FamilyCharacter, side: "L" | "R") => c.model.getObjectByName(`eye_${side}`)!.getWorldPosition(new THREE.Vector3());
+  for (const id of [...ANIMALS, "mannequin"]) {
+    it(`${id}: full gaze slides both eyes by the same vector, to the caps as fractions of the eye spacing, inside the screen glass; card shown keeps the face hidden`, async () => {
+      const c = await load(id);
+      tick(c, 30);
+      const restL = local(c, eyeWorld(c, "L"));
+      const restR = local(c, eyeWorld(c, "R"));
+      const spacing = restL.distanceTo(restR);
+      expect(Math.abs(spacing / AU - SPACING_AU)).toBeLessThan(0.2); // the family face is Hazbot's face
+      const { posedVertices } = await import("./family-character");
+      const head = c.model.getObjectByName("head")!;
+      const glass = posedVertices(c.model, ["screen"]).map((v) => head.worldToLocal(v.clone()));
+      // the head bone's frame: x sideways, y up, z toward the viewer
+      const xs = glass.map((v) => v.x), ys = glass.map((v) => v.y);
+      const box = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+      const hp = c.headPoint();
+      const results: Record<string, { side: number; up: number; parallel: number; inside: boolean }> = {};
+      for (const [name, dx, dy] of [["left", -2000, 0], ["right", 2000, 0], ["up", 0, -2000], ["down", 0, 2000]] as const) {
+        c.lookAt(hp.x + dx, hp.y + dy);
+        tick(c, 90);
+        const L = local(c, eyeWorld(c, "L")), R = local(c, eyeWorld(c, "R"));
+        const dL = L.clone().sub(restL), dR = R.clone().sub(restR);
+        const inside = [L, R].every((e) => e.x - EYE_R >= box.x0 && e.x + EYE_R <= box.x1 && e.y - EYE_R >= box.y0 && e.y + EYE_R <= box.y1);
+        results[name] = { side: Math.abs(dL.x) / spacing, up: dL.y / spacing, parallel: dL.distanceTo(dR), inside };
+        c.clearGaze();
+        tick(c, 90);
+      }
+      for (const r of Object.values(results)) {
+        expect(r.parallel).toBeLessThan(1e-6);
+        expect(r.inside).toBe(true);
+      }
+      expect(Math.abs(results.left!.side - CAPS.side)).toBeLessThan(0.02 * CAPS.side);
+      expect(Math.abs(results.right!.side - CAPS.side)).toBeLessThan(0.02 * CAPS.side);
+      expect(Math.abs(results.up!.up - CAPS.up)).toBeLessThan(0.02 * CAPS.up);
+      expect(Math.abs(-results.down!.up - CAPS.down)).toBeLessThan(0.02 * CAPS.down);
+      // card shown: a gaze keeps the face hidden (eyes, brows, mouth at scale 0); hiding it brings the slid eyes back
+      c.showCard(new THREE.Texture());
+      c.lookAt(hp.x - 2000, hp.y);
+      tick(c, 90);
+      for (const n of ["eye_L", "eye_R", "brow_L", "brow_R", "mouth"]) expect(c.model.getObjectByName(n)!.scale.length()).toBe(0);
+      c.hideCard();
+      tick(c, 2);
+      expect(c.model.getObjectByName("eye_L")!.scale.length()).toBeGreaterThan(0.5);
+      expect(Math.abs(restL.x - local(c, eyeWorld(c, "L")).x) / spacing).toBeGreaterThan(CAPS.side * 0.9);
+    });
+  }
+});
+
+describe("A3: stowing a sign while a held body pose plays (F2.md: inferred, never seen)", () => {
+  const ARM = ["arm_upper_L", "arm_lower_L", "hand_L", "arm_upper_R", "arm_lower_R", "hand_R"];
+  for (const hand of ["L", "R"] as const) {
+    it(`sign in ${hand}: after stow() during a held 'point', every arm bone matches the same held point with no sign`, async () => {
+      const c = await load("rabbit");
+      const ref = await load("rabbit");
+      const s = new SignProp(c, { front: new THREE.Texture(), back: new THREE.Texture() });
+      expect((await run(c, s.produce(hand))).value).toBe(true);
+      tick(c, 30);
+      void c.play("point", { hold: true });
+      void ref.play("point", { hold: true });
+      tick(c, 60);
+      tick(ref, 60);
+      s.stow();
+      tick(c, 30);
+      tick(ref, 30);
+      let worst = 0;
+      for (const n of ARM) {
+        const a = c.model.getObjectByName(n)!.quaternion, b = ref.model.getObjectByName(n)!.quaternion;
+        worst = Math.max(worst, 2 * Math.acos(Math.min(1, Math.abs(a.dot(b)))));
+      }
+      expect(THREE.MathUtils.radToDeg(worst)).toBeLessThan(0.5);
+    });
+  }
+});

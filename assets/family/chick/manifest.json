@@ -321,7 +321,7 @@
       "replaces_shared": true,
       "frames": 72,
       "seconds": 3.0,
-      "digest": "add9dedf476b7b2daab84becd485f364035bd9cdea276cb4322e9d9fe553d228"
+      "digest": "f9f3493d22e365deb810daf56705af696c5f3a3d453f4cd6c9d35ca8359211a4"
     },
     "look-at-neighbour": {
       "channel": "body",
@@ -454,7 +454,7 @@
       "shared": false,
       "frames": 12,
       "seconds": 0.5,
-      "digest": "c633a80e207d0341ec46dfb196043b8712bab7aac0f5ccd274d744e7eb408f11"
+      "digest": "78bc3cbf3bb9ea9cb903bb37b72f01e9d6dcaba4d850494731ba66780e47d063"
     },
     "egg-wobble": {
       "channel": "signature",
@@ -467,7 +467,7 @@
       "shared": false,
       "frames": 19,
       "seconds": 0.7916666666666666,
-      "digest": "25a1f9db9699fad5006bf8a1f36c410b9e8224f96f4b2a952023484418dc2fbf"
+      "digest": "31effe00ad238c8085bff37e67dbaa7786f68596676224bbe0f01985cbb33372"
     },
     "hatch": {
       "channel": "signature",
@@ -480,7 +480,7 @@
       "shared": false,
       "frames": 24,
       "seconds": 1.0,
-      "digest": "d2e6d843ea64b67571c37bfd92ba128f8332cfae4e3b1b4374eb895b1a1e74b5"
+      "digest": "ba403c085ec4a38bb677e949b810ad579fa5894b68d9bdb6f20962c193149f73"
     }
   }
 }

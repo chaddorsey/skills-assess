@@ -463,6 +463,30 @@ export class FamilyCharacter extends Character implements SignHost {
   private restore(t: { node: THREE.Object3D; prop: OverlayTrack["prop"] }): void {
     const rest = this.restValues.get(`${t.node.uuid}.${t.prop}`);
     if (rest) getProp(t.node, t.prop).fromArray(rest);
+    this.remixNext(t.node, t.prop);
+  }
+
+  /**
+   * Make the body mixer write this property on its next update even if its
+   * value has not changed. three.js's PropertyMixer.apply writes a bone only
+   * when the mixed value differs from the previous frame's, so under a HELD
+   * body pose (e.g. `play("point", { hold: true })`) a bone the sign player
+   * hands back would otherwise stay wherever the sign player left it (task A3:
+   * stowing a sign during a held point left the arm up to 98 deg off).
+   * Both accumulator regions of the binding's buffer get a finite sentinel:
+   * the one written next frame is overwritten, the other then differs, so the
+   * value is written. (Finite, not NaN: with no weight on the binding three.js
+   * computes accu * 0 + original, and NaN * 0 is NaN.) Reads three.js's
+   * private `_bindings`; family-ready.test.ts fails if that ever changes.
+   */
+  private remixNext(node: THREE.Object3D, prop: string): void {
+    const bindings = (this.mixer as unknown as { _bindings?: { binding: { node?: THREE.Object3D; parsedPath?: { propertyName?: string } }; buffer: Float64Array | number[]; valueSize: number }[] })._bindings;
+    if (!bindings) return;
+    for (const pm of bindings) {
+      if (pm.binding.node !== node || pm.binding.parsedPath?.propertyName !== prop) continue;
+      const n = pm.valueSize;
+      for (let i = n; i < 3 * n; i++) pm.buffer[i] = 1e30; // accu0 and accu1
+    }
   }
 
   private stepOverlay(dt: number): void {
