@@ -311,10 +311,13 @@ symlinks both from the main checkout, except for a unit that writes a patch or b
 bundle (S3, S9, S11), which syncs and builds its own. After merging such a unit the
 orchestrator re-syncs and rebuilds in the main checkout.
 
-**Baseline.** The baseline commit is the commit S0 makes as its first step. Its sha is
-recorded in `docs/completion/S0.md`, and every "at the baseline" below means that commit.
-`b55eb9d` is the last commit before this work; the baseline differs from it only by
-documents, `upstream.lock.json` and `scripts/upstream-sync.mjs`.
+**Baseline.** The baseline commit is **`b6df0f4`** ("docs: plans 004 and 005, inventories
+and rulings…", made 2026-11-30 by the planning session). Every "at the baseline" below means
+that commit. It differs from `b55eb9d`, the last commit before this work, only by
+documents, `upstream.lock.json` and `scripts/upstream-sync.mjs`. Document edits committed
+after it (such as this paragraph) do not move the baseline. The first draft of this plan
+had S0 make the baseline commit; the planning session made it instead, at the owner's
+request.
 
 **Gate A ("all existing tests")**, as plan 003 defines it: `tsc --noEmit` exits 0 in every
 package; `vitest run` passes in `packages/contracts`, `packages/stage`, `packages/sim-host`,
@@ -336,17 +339,15 @@ the schema byte test that S0 adds passes.
 
 - [ ] **S0: A committed baseline and a suite that can be trusted** — Model: Opus 5.5
 
-**Goal:** Commit what this plan depends on, record the gates' baseline, add the missing
+**Goal:** Confirm the committed baseline, record the gates' results at it, add the missing
 schema byte test, and diagnose the intermittent `m1.spec.ts` failure (handoff §8, item 3).
 
 **Requirements:** Q2. **Dependencies:** none.
 
 **Files:**
-- Commit as found (uncommitted at the time of writing): `upstream.lock.json`,
-  `scripts/upstream-sync.mjs`, `docs/sims/`, `docs/research/generalisation/`,
-  `docs/research/saved-runs/`, `docs/brainstorms/2026-11-30-saved-runs-requirements.md`,
-  `docs/plans/2026-11-20-003-feat-pedagogical-engine-plan.md`, this plan,
-  `docs/GOAL-SIMS-S0-S13.md`, `docs/HANDOFF-2026-11-29.md`
+- Nothing to commit for the baseline: it is `b6df0f4`. If `git status` shows uncommitted
+  edits to documents under `docs/` when this unit starts, commit them first, path-scoped,
+  as a documents-only commit; uncommitted changes to anything else are a bail-out.
 - Create: `apps/activity/src/sources/script/schema-bytes.test.ts`, `docs/completion/S0.md`
 - Modify only if the diagnosis calls for it: `apps/activity/e2e/m1.spec.ts`
 
@@ -364,7 +365,8 @@ changing anything. A fix may change how the test waits, never what it asserts.
 - Edge case: ten solo `m1` runs; each result and load average recorded.
 - Error path: for each failing run, the failing step, the trace evidence and the cause.
 
-**Verification:** `docs/completion/S0.md` holds the baseline sha, the per-spec results, the
+**Verification:** `docs/completion/S0.md` confirms that `b6df0f4` is an ancestor of `HEAD`
+and that `git diff --stat b6df0f4 HEAD` lists only files under `docs/`; it holds the per-spec results, the
 ten `m1` results, and exactly one of: "10 of 10 with no change"; "cause X, fix Y, 10 of 10
 after"; or "not fixed: cause X, failing step and trace signature Z". In the third case gate
 B's rule for `m1` is: run it alone up to three times; it passes if one attempt passes
@@ -934,7 +936,7 @@ the code; the evidence is the path cited.
 
 | First draft said | What is true | Evidence | Fixed in |
 |---|---|---|---|
-| Worktrees could start from `b55eb9d` | The lock entries, the key-aware sync script, the inventories and this plan were uncommitted | `git status` on 2026-11-30 | S0, "Baseline" |
+| Worktrees could start from `b55eb9d` | The lock entries, the key-aware sync script, the inventories and this plan were uncommitted | `git status` on 2026-11-30 | Committed as `b6df0f4`; "Baseline" |
 | S2 edits one spec's path | Six specs find the frame by `"/sim/index.html"` (seven lines) | `apps/activity/e2e/*.spec.ts` | S2, gate B |
 | "Changing the engine" is a bail-out | Three engine files import the run tracker; one globs a fixture path | `engine/facts/index.ts`, `engine/ladder/index.ts`, `engine/external/library.ts` | K1, K5 |
 | The inspector's Runs tab is shared | It is built from engine facts (`deriveFacts`), not from run records | `features/inspector/model.ts`, `views.ts` | K9, S4 |

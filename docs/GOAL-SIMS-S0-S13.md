@@ -9,7 +9,7 @@ Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, branch `main`, no remote. Pins: `up
 **Discipline:** Fable 5.2 orchestrates. Parenthesised units run in parallel, one worktree each, on the model the plan names. A subagent's report is a claim: run its tests yourself before ticking the box. Each unit writes `docs/completion/S<n>.md`. Path-scoped `git add`. E2E on `HAZBOT_PORT=<free port>`, one worktree at a time; never stop port 5173's server. M3a (S0–S10) completes even if S11–S13 fail.
 
 **Completion metrics** (every unit also passes gates A and C)
-- **S0:** baseline commit made; `S0.md` holds its sha, gate B results per spec, ten solo `m1.spec.ts` results and the `m1` rule; `schema-bytes.test.ts` passes.
+- **S0:** baseline is commit `b6df0f4`; `S0.md` holds gate B results per spec, ten solo `m1.spec.ts` results and the `m1` rule; `schema-bytes.test.ts` passes.
 - **S1:** registry gives the wildfire adapter for no key; contracts no-function test recurses.
 - **S2:** fixtures renamed under `fixtures/wildfire-model/`; `sim=nope` creates no iframe; two stores in one Storage stay separate; full gate B.
 - **S3:** `flood-boots.spec.ts` passes; nine page ids give `CURRICULUM.md`'s parameter pairs; `S3.md` holds six measurements for A1P7 and A3P4.
