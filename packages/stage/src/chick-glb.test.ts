@@ -41,7 +41,10 @@ import {
 import { readFamilyGlb, type FamilyGlb } from "./family-glb";
 
 const ID = "chick";
-const OWN_CLIPS = ["eager-idle", "enter-drop", "egg-wobble", "hatch"] as const;
+const OWN_CLIPS = ["eager-idle", "celebrate", "react-positive", "enter-drop", "egg-wobble", "hatch"] as const;
+// The shared clips the chick replaces with its own (owner decision FR-3: the
+// shared arm V of celebrate and react-positive lies inside the chick's head).
+const REPLACED = ["celebrate", "eager-idle", "react-positive"];
 const ADDON_NODES = ["jaw", "tuft", "eggshell_cap", "eggshell_lower"] as const;
 const MAX_BYTES = 1_300_000;
 const REPLACEABLE = FAMILY_REPLACEABLE_CLIPS; // Amendment F1-d as widened by FR-3
@@ -78,8 +81,9 @@ describe(`${ID}.glb: the plan's F3 metrics`, () => {
     expect(checkFamilyRig({ rig, skeleton: skeleton.bones, manifest, sidecar }).map(describeFamilyProblem)).toEqual([]);
   });
 
-  it("replaces no shared clip but eager-idle", () => {
+  it("replaces eager-idle, celebrate and react-positive and no other shared clip", () => {
     expect(Array.isArray(sidecar.replaces_shared)).toBe(true);
+    expect([...sidecar.replaces_shared].sort()).toEqual(REPLACED);
     for (const name of sidecar.replaces_shared) expect(REPLACEABLE).toContain(name);
     // the list is the truth: it names exactly the clips the sidecar flags as replaced
     const flagged = Object.entries(sidecar.clips)
@@ -90,8 +94,7 @@ describe(`${ID}.glb: the plan's F3 metrics`, () => {
 
   it("holds every shared clip it does not replace byte-identical to the mannequin's", () => {
     const shared = FAMILY_SHARED_CLIP_NAMES.filter((n) => !sidecar.replaces_shared.includes(n));
-    expect(shared.length).toBe(25 - sidecar.replaces_shared.length);
-    expect(shared.length).toBeGreaterThanOrEqual(24);
+    expect(shared.length).toBe(25 - REPLACED.length); // 22; was ">= 24" while eager-idle was the only replaceable clip
     expect(compareSharedClips(mannequin, rig, shared)).toEqual([]);
     for (const name of shared) expect(sidecar.clips[name]!.shared).toBe(true);
   });

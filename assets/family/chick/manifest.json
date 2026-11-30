@@ -197,6 +197,8 @@
     "blink"
   ],
   "replaces_shared": [
+    "react-positive",
+    "celebrate",
     "eager-idle"
   ],
   "own_clips": [
@@ -259,12 +261,13 @@
       "digest": "8c5280e6318ca08e3697e3546441e4f3f3b5aa451f255a7dfe6cec44928e0f98"
     },
     "react-positive": {
-      "channel": "body",
+      "channel": "signature",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 24,
       "seconds": 1.0,
-      "digest": "9d0bb1ff0d0aa7e2eb4d291610b4c8dffdb14c80831f8b6f646bd0eb0101cdc5"
+      "digest": "73ba9d51835db7673093905cf1d00fa82fccaf4ab93a66d821b25622182119a6"
     },
     "react-concern": {
       "channel": "body",
@@ -275,12 +278,13 @@
       "digest": "73d858c1f2ce48d6c542a475f02cc0821cbb3246b63acac9160f7fdfa3e6ba7a"
     },
     "celebrate": {
-      "channel": "body",
+      "channel": "signature",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 38,
       "seconds": 1.5833333333333333,
-      "digest": "556b99a37c4c013b3285e12865eeed15a13278a602aa051e9d75fce395316a67"
+      "digest": "0a6981b66e8d5531764f91793eee4c4aceaecb1111acfe98d1fbb7536f7a4091"
     },
     "go-home": {
       "channel": "body",
@@ -480,7 +484,7 @@
       "shared": false,
       "frames": 24,
       "seconds": 1.0,
-      "digest": "ba403c085ec4a38bb677e949b810ad579fa5894b68d9bdb6f20962c193149f73"
+      "digest": "cfc46cc08509dc7aa7adab1bc43275a8866ea2e8f81e75dd568dffdf6902bc57"
     }
   }
 }
