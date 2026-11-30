@@ -198,9 +198,14 @@
     "blink"
   ],
   "replaces_shared": [
+    "speak",
     "react-positive",
+    "react-concern",
     "celebrate",
-    "eager-idle"
+    "scramble-run",
+    "eager-idle",
+    "react-surprise",
+    "change-of-mind"
   ],
   "own_clips": [
     "enter-drop",
@@ -244,12 +249,13 @@
       "digest": "aa8b387afa918de59fa798e0ce6f9a2b5b6fd4c588066923e3bae24fec3547fd"
     },
     "speak": {
-      "channel": "body",
+      "channel": "signature",
       "loop": true,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 60,
       "seconds": 2.5,
-      "digest": "3fed3c022177b38543bcbc851e00fc956c98fac0bcc8b1a714751494cc1a121f"
+      "digest": "4ff5cf551d59c476e7c3b5b4799807a3cb9fd259d127be74d434acff5604b86e"
     },
     "indicate-region": {
       "channel": "body",
@@ -268,15 +274,16 @@
       "replaces_shared": true,
       "frames": 24,
       "seconds": 1.0,
-      "digest": "73ba9d51835db7673093905cf1d00fa82fccaf4ab93a66d821b25622182119a6"
+      "digest": "205d53ae11426e6049ce12b01b350652e5edfd810498b8738b522551eab45684"
     },
     "react-concern": {
-      "channel": "body",
+      "channel": "signature",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 29,
       "seconds": 1.2083333333333333,
-      "digest": "73d858c1f2ce48d6c542a475f02cc0821cbb3246b63acac9160f7fdfa3e6ba7a"
+      "digest": "25d926aecaad8609f1772483be54bf7b3556745424957f304b23798349a9018e"
     },
     "celebrate": {
       "channel": "signature",
@@ -285,7 +292,7 @@
       "replaces_shared": true,
       "frames": 38,
       "seconds": 1.5833333333333333,
-      "digest": "0a6981b66e8d5531764f91793eee4c4aceaecb1111acfe98d1fbb7536f7a4091"
+      "digest": "eefb38dc253561878055df6fcf32291cbe3ce8d645ff925d60a62acaf325e60b"
     },
     "go-home": {
       "channel": "body",
@@ -296,12 +303,13 @@
       "digest": "39cac16a205c905c84770bd50dbc16fa90be4a2495d31065dfe4fe144d52003a"
     },
     "scramble-run": {
-      "channel": "body",
+      "channel": "signature",
       "loop": true,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 12,
       "seconds": 0.5,
-      "digest": "b5d14c3dc8abf083d36ea5b341ec2f8ea862efe816e3e21452b02e66dd9d307e"
+      "digest": "a3207b5456586e118a486a23ff8d5340e75f51a38dca1a83b0374e1898b3cf18"
     },
     "skid-stop": {
       "channel": "body",
@@ -326,7 +334,7 @@
       "replaces_shared": true,
       "frames": 72,
       "seconds": 3.0,
-      "digest": "f9f3493d22e365deb810daf56705af696c5f3a3d453f4cd6c9d35ca8359211a4"
+      "digest": "1aea4d0fe1a24c3e4c8197e0b8fd13fd19db6a4be6fb4e5d31ddc9923b2aacbb"
     },
     "look-at-neighbour": {
       "channel": "body",
@@ -339,20 +347,22 @@
       "digest": "ddedbe2df68a83751857bca33b7ad71730f20ea9c1791f9975cd0cb3660cc665"
     },
     "react-surprise": {
-      "channel": "body",
+      "channel": "signature",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 7,
       "seconds": 0.2916666666666667,
-      "digest": "abdfbb5cbb3ff9d035a4d26aea4153e521c0f9ec9568f1678f77bfa0e8d3772e"
+      "digest": "be6a6b78624a96d134ee2c179060cefad3646b426b5b6c38a1b2228a79785026"
     },
     "change-of-mind": {
-      "channel": "body",
+      "channel": "signature",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 17,
       "seconds": 0.7083333333333334,
-      "digest": "29e764060c8e7c9a61a1c9dbedf4fa2919b9188e60dc223cc85be125a4088bc1"
+      "digest": "f45939891625418e74cb087b874f66392c024122f77beb90de61dedeebe7c83e"
     },
     "produce-sign": {
       "channel": "sign",
@@ -485,7 +495,7 @@
       "shared": false,
       "frames": 24,
       "seconds": 1.0,
-      "digest": "cfc46cc08509dc7aa7adab1bc43275a8866ea2e8f81e75dd568dffdf6902bc57"
+      "digest": "bf149536f75b340447a58a0856b7abc0c6427b08021809e62c066f079cdabd09"
     }
   }
 }
