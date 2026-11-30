@@ -566,7 +566,7 @@ finds out.
 **Verification:** `flood-boots.spec.ts` passes; gates A and C pass; gate B subset
 `sim-boots`. `docs/completion/S3.md` holds the six measurements for both pages.
 
-- [ ] **S11: Connected Bio builds from the pin** — Model: Sonnet 5.5
+- [x] **S11: Connected Bio builds from the pin** — Model: Sonnet 5.5
 
 **Goal:** Write the two Connected Bio patches (K10) and produce its bundle.
 
