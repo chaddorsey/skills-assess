@@ -210,7 +210,10 @@
   "own_clips": [
     "enter-drop",
     "egg-wobble",
-    "hatch"
+    "hatch",
+    "squabble-talk",
+    "squabble-listen",
+    "squabble-interject"
   ],
   "clips": {
     "idle": {
@@ -496,6 +499,30 @@
       "frames": 24,
       "seconds": 1.0,
       "digest": "bf149536f75b340447a58a0856b7abc0c6427b08021809e62c066f079cdabd09"
+    },
+    "squabble-talk": {
+      "channel": "signature",
+      "loop": true,
+      "shared": false,
+      "frames": 48,
+      "seconds": 2.0,
+      "digest": "7077d88f44bf68fe10bace86cfbbf762ea947257ff2c78b05335bbae3afa7883"
+    },
+    "squabble-listen": {
+      "channel": "signature",
+      "loop": true,
+      "shared": false,
+      "frames": 48,
+      "seconds": 2.0,
+      "digest": "236ba031f076550d49316257c6a9292ce0417a2279df60a4d3d5f4bf7eab260e"
+    },
+    "squabble-interject": {
+      "channel": "signature",
+      "loop": false,
+      "shared": false,
+      "frames": 15,
+      "seconds": 0.625,
+      "digest": "ac9299cafd00c9a6e8c9fc6dab952ee868d372da65eaff5a6ceaffdc8d33d04c"
     }
   }
 }
