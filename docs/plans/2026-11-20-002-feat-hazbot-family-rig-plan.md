@@ -554,6 +554,18 @@ activity's family (`apps/activity/src/features/family.ts`, debug
 Reduced motion: no walking or squabble; the family appears and the signs come
 up after a short pause.
 
+FR-16 addendum, same day (owner): "One or another should occasionally
+gesture or look toward the elements on the screen as they argue, making clear
+that they're taking the evidence from the simulation and student artifacts
+into consideration." Built into the plan as EVIDENCE moments: about one per
+1.6 s of squabble (never fewer than one; none in the last 0.6 s), each by a
+sibling that is talking at that moment, who points (`pointAt`, held 0.9 s) or
+sweeps a hand (`indicateAt`) at a point of the simulation or of the thinking
+box; for those 0.9 s the others look at the same point. When the thinking box
+is on screen the FIRST evidence moment always goes to it. These use the
+shared `point` / `indicate-region` clips and their mirrors (FR-4), so the
+Fable clip briefs did not change.
+
 Clips: three per sibling, authored by Fable as each character's OWN clips
 (sidecar `own_clips`, rows in `assets/family/blender/clips_<id>.py`), body
 channel, authored facing front (+X) as every clip is; the stage turns the
