@@ -453,17 +453,27 @@ started; neither exists in 3D, so neither has clips or exits. Work proceeds
 with chick, crocodile, rabbit. C2's 4- and 5-board layouts use stand-ins
 (a second instance of a built animal, or the mannequin) in the extra slots.
 
-**Progress (read from disk).** Branch `family-fr-a` integrates everything of
-this pass; `family` itself has only the `main` merge and these amendments
-until `family-fr-a` is merged into it.
+**Progress (read from disk).** `family-fr-a` was merged into `family` on
+2026-11-30 (`b245fec`) after the full stage e2e: 54 passed, 3 timed out under
+machine load (load ~28) and passed when re-run alone. Work continues on
+`family-fr-a`.
 - Done: A1/FR-1, A2, A3, A4, A5/FR-2, FR-3/3a, FR-4/4a, sign companions,
   B5 viewer (`FR-B5.md`), C1, C3 — see `docs/completion/FR-A.md`, `FR-C.md`.
-- Fable passes merged into `family-fr-a`: chick (`FR-E-chick.md`), crocodile
+- Fable passes merged: chick (`FR-E-chick.md`), crocodile
   (`FR-E-crocodile.md`), rabbit (`FR-E-rabbit.md`).
-- D2 written as a proposal (`FR-D2-proposal.md`), owner to decide.
-- Open: C2 prototypes (centre stage, 3–5 boards), C4 picking, D1 loading in
-  the activity (needs `FamilyCharacter.load` to take explicit URLs for Vite's
-  hashed assets), D4 collisions log, A6 performance on a real GPU, E11–E14.
+- FR-10b: `FAMILY_REPLACEABLE_CLIPS` widened (no character replaces the four
+  new ones yet; per-character versions are a later Fable pass, started after
+  the owner has seen the family in the activity).
+- FR-10f: `FamilyCharacter.leave()`; Node tests "FR-10f" in
+  `family-ready.test.ts`.
+- D1 (in progress): `FamilyCharacter.load({ urls })`; the activity mounts the
+  family under `?family=1` (or ids, repeats allowed as stand-ins) from
+  `apps/activity/src/features/family.ts`, on Hazbot's stage, centre stage
+  over the simulation; debug `__hazbot.family`; e2e
+  `apps/activity/e2e/family.spec.ts`, shots `docs/completion/FR-shots/D1/`.
+- D2: proposal amended by FR-10e/f; built in the engine plan's next pass.
+- Open: C2 prototypes (3–5 boards), C4 picking, D4 collisions log, A6
+  performance on a real GPU, E11–E14, sibling speech bubbles (FR-10e).
 - Owner questions of 2026-11-30 closed by FR-10.
 
 ## Design units that are NOT in this plan's goal

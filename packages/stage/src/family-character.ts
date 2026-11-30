@@ -73,9 +73,23 @@ export interface FamilyManifest extends FamilySidecar {
     Readonly<Record<string, { readonly contact?: number; readonly sided?: string; readonly held?: boolean; readonly shows?: readonly string[]; readonly to?: string; readonly travel?: ClipTravel; readonly sign_hand?: Hand }>>;
 }
 
+/**
+ * Every file of a family character by its own URL (task D1): for a bundler that
+ * renames assets (Vite's `?url` imports add a content hash), where the files
+ * no longer share a folder under their manifest names.
+ */
+export interface FamilyAssetUrls {
+  manifest: string;
+  glb: string;
+  clips: string;
+  skeleton: string;
+}
+
 export interface FamilyLoadOptions extends Omit<CharacterLoadOptions, "url" | "clipsUrl" | "pixelHeight"> {
-  /** The character's folder, ending in "/", e.g. "/assets/family/mannequin/". */
-  base: string;
+  /** The character's folder, ending in "/", e.g. "/assets/family/mannequin/". Ignored with `urls`. */
+  base?: string;
+  /** Each file's URL; when given, `base`, `skeletonUrl` and the manifest's file names are not used. */
+  urls?: FamilyAssetUrls;
   /** The family skeleton (default: `${base}../skeleton.json`). */
   skeletonUrl?: string;
   /** Pixels per GLB unit of a scale-1 character (Hazbot's). Default DEFAULT_UNIT_PIXELS. */
@@ -203,18 +217,23 @@ export class FamilyCharacter extends Character implements SignHost {
    * Fetch the sidecar (`manifest.json`), the GLB, `clips.json` and the family
    * skeleton; check the stage's rig contract and the family contract; build.
    * Rejects with RigContractError or FamilyContractError naming every problem.
-   * Takes `{ base }` (the character's folder), or Character's `{ url }`, whose
-   * folder is then the base.
+   * Takes `{ base }` (the character's folder), `{ urls }` (each file by its own
+   * URL, task D1), or Character's `{ url }`, whose folder is then the base.
    */
   static override async load(stage: Stage, opts: FamilyLoadOptions | CharacterLoadOptions): Promise<FamilyCharacter> {
-    const given = "base" in opts ? opts.base : opts.url.slice(0, opts.url.lastIndexOf("/") + 1);
-    const base = given.endsWith("/") ? given : `${given}/`;
-    const manifest = (await (await fetchOk(`${base}manifest.json`)).json()) as FamilyManifest;
-    const url = `${base}${manifest.glb}`;
+    const fo = opts as Partial<FamilyLoadOptions>;
+    const urls = fo.urls;
+    let base = "";
+    if (!urls) {
+      const given = fo.base ?? (opts as CharacterLoadOptions).url.slice(0, (opts as CharacterLoadOptions).url.lastIndexOf("/") + 1);
+      base = given.endsWith("/") ? given : `${given}/`;
+    }
+    const manifest = (await (await fetchOk(urls?.manifest ?? `${base}manifest.json`)).json()) as FamilyManifest;
+    const url = urls?.glb ?? `${base}${manifest.glb}`;
     const [glbRes, clipsRes, skelRes] = await Promise.all([
       fetchOk(url),
-      fetchOk(`${base}${manifest.clips_json}`),
-      fetchOk(("skeletonUrl" in opts && opts.skeletonUrl) || `${base}../skeleton.json`),
+      fetchOk(urls?.clips ?? `${base}${manifest.clips_json}`),
+      fetchOk(urls?.skeleton ?? (fo.skeletonUrl || `${base}../skeleton.json`)),
     ]);
     const [buffer, clipMeta, skeleton] = await Promise.all([
       glbRes.arrayBuffer(),
@@ -781,11 +800,11 @@ export class FamilyCharacter extends Character implements SignHost {
    * `enter`; if its entrance has a follow-up (the crocodile's `prone-to-stand`)
    * that follow-up is first played backwards, so it goes down before it
    * slides. Any other character (the chick's entrance is a fall) fades out.
-   * Under reduced motion it disappears at once. Off-stage the root is hidden
+   * Under reduced motion, or with `instant`, it disappears at once. Off-stage the root is hidden
    * (`offstage` true); `enter` brings it back. Resolves true when gone, false
    * if superseded (stop, moveTo, enter, another leave).
    */
-  async leave(opts: { to?: "left" | "right" } = {}): Promise<boolean> {
+  async leave(opts: { to?: "left" | "right"; instant?: boolean } = {}): Promise<boolean> {
     this.endPath(false);
     this.endLeaveFade(false);
     const token = ++this.moveToken;
@@ -795,7 +814,7 @@ export class FamilyCharacter extends Character implements SignHost {
     }
     const clip = this.entranceClip();
     const tr = clip ? this.travelOf(clip) : undefined;
-    if (this.reducedMotion) {
+    if (this.reducedMotion || opts.instant) {
       this.setFamilyOpacity(0);
       return true;
     }
