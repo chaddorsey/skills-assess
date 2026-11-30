@@ -230,6 +230,22 @@ below; later amendments to this plan start at **78**.
     is in the vocabulary). Nothing else in the file may change, and each unit asserts the
     member's presence in a test file of its own. Not a bail-out condition, for amendment
     83's reasons: the file does not exist at baseline `b6df0f4` and is not a gate B spec.
+87. **S5 may replace `floodAdapter` with a lifecycle-less stand-in in three tests S4
+    wrote** (recorded 2026-12-01 by the orchestrator, not an owner ruling; flagged for the
+    owner). S4 used `floodAdapter` as its example of "an adapter with no run lifecycle",
+    because at S4 flood had none. S5's listed work gives flood a lifecycle, so three S4
+    tests fail (measured in the S5 worktree: `npx vitest run` in `apps/activity` gives 3
+    failed, 1007 passed): `apps/activity/src/evidence/runs.test.ts:108–119` ("an adapter
+    with no runLifecycle: zero runs, and no abandoned entry on a restart mid-run"), and
+    `apps/activity/src/features/inspector/model.test.ts:221–224` and `:245–246` (the
+    no-lifecycle empty state). Permitted edit, in those three tests only: declare in the
+    test file an adapter that is `floodAdapter` without `runLifecycle` and `runData`, and
+    use it where `floodAdapter` stood. No expected value changes and each test keeps its
+    meaning. Not a bail-out condition: both files were written or extended by S4 for
+    these tests, the tests do not exist at baseline `b6df0f4`, and neither is a gate B
+    spec. The S5 agent stopped and reported before editing. Rejected: rewriting the tests
+    to expect flood's lifecycle (they would then test something else, and the
+    no-lifecycle case would lose its tests until S12 adds Connected Bio).
 
 ## Problem frame
 
