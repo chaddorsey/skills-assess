@@ -96,8 +96,16 @@ export interface Dispatcher {
 
 // Actions that animate the character run one at a time, in order, so a script
 // reads as choreography. Everything else is realised at once.
+//
+// Unit E11: `setGraphRange` joins the queue. Pressing the graph's range control
+// updates the data at once but the chart redraws a moment later (measured in
+// e2e/graph.spec.ts: in the same task as the press `allData` already reads
+// true while the drawn points are still the old 20-hour window). Queued, its
+// `done` (the redraw settled) holds back whatever Hazbot does next — pointing
+// at a line resolves the line as it is then drawn, not as it was.
 export function isCharacterAction(action: Action): boolean {
   switch (action.type) {
+    case "setGraphRange":
     case "moveTo":
     case "stepTo":
     case "lookAt":

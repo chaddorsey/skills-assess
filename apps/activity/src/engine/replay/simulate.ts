@@ -36,6 +36,7 @@
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { ENGINE_BUDGET, ENGINE_TIMING, LADDER_WAIT_MS } from "@hazbot/contracts";
 import { deriveFacts } from "../facts/index";
+import { presenterOf } from "../ladder/assist";
 import { replayEntries, type ReplayRun } from "../facts/replay";
 import { decide, policySignals, type Decision, type RowNumber } from "../policy/causal";
 import { deriveState } from "../state/index";
@@ -120,7 +121,7 @@ export function simulate(runs: readonly ReplayRun[], scenario: Scenario): Studen
       fired.add(d.key);
 
       if (d.intent === "holdBack") {
-        push({ kind: "support", at: now, intent: "holdBack", target: d.target, ladderRung: 0, source: "rules", decisionKey: d.key });
+        push({ kind: "support", at: now, intent: "holdBack", target: d.target, ladderRung: 0, presenter: "activity", source: "rules", decisionKey: d.key });
         log.push({ row: d.row, intent: d.intent, run: runNo, counted: false, refused: false });
         continue;
       }
@@ -159,6 +160,7 @@ export function simulate(runs: readonly ReplayRun[], scenario: Scenario): Studen
         intent: d.intent,
         target: d.target,
         ladderRung: d.startRung ?? 1,
+        presenter: presenterOf(d.startRung ?? 1),
         source: "rules",
         decisionKey: d.key,
       });

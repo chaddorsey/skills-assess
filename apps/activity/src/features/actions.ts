@@ -3,7 +3,7 @@
 // character on the stage, the prompt area, and where a target is on screen
 // right now (through the bridge). Nothing here realises an action itself.
 import { drawnSeries, pointOnGraph, steepestStretch, type Bridge } from "@hazbot/sim-host";
-import { ANCHOR_IDS, GRAPH_SERIES, type AnyAnchorId, type GraphSeries, type EvidenceEntry, type Point, type Rect, type Target } from "@hazbot/contracts";
+import { ANCHOR_IDS, GRAPH_SERIES, type AnyAnchorId, type GraphRange, type GraphSeries, type EvidenceEntry, type Point, type Rect, type Target } from "@hazbot/contracts";
 import {
   createDispatcher,
   type CharacterPort,
@@ -20,12 +20,17 @@ import type { Hazbot } from "./hazbot";
 // How far Hazbot stands from what it attends to, so it is never on top of it
 // (plan "Interaction defaults": keep-out).
 const STAND_OFF = 64;
+// How far short of a pointed-at thing the hand stops (owner, 2026-11-23).
+const HAND_GAP = 12;
 // Unit E7 (plan amendment 42): for the thinking box Hazbot stands BELOW it, in
 // the gutter above its resting place — feet this far under the box's lower
 // edge, so that all of Hazbot (150 px tall) is under the box, not on it, and
 // not on the simulation either.
 const THINKING_STAND_BELOW = 170;
 const PULSE_MS = 1600;
+const PULSE_PAD = 6;
+// A pulsed control that moves this far has changed state; its ring ends.
+const PULSE_MOVED_PX = 24;
 // Controls in the simulation's bottom bar beyond Concord's ten (EXTRA_ANCHOR_IDS):
 // Hazbot stands by them as by any bar control.
 const EXTRA_BAR_CONTROLS = ["vegetation-key-switch"] as const;
@@ -51,6 +56,35 @@ const centre = (r: Rect): Point => ({ x: r.x + r.width / 2, y: r.y + r.height / 
 const inside = (p: Point, r: Rect): boolean =>
   p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height;
 const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
+
+// The echo fence (docs/completion/E11.md, "Attribution race"). The simulation
+// logs a press by posting a message to this window DURING the press. A message
+// this window posts to itself afterwards joins the same posted-message queue
+// of the same event loop (the simulation frame is same-origin, so in-process)
+// behind it, and is delivered after it — however long the main thread is
+// blocked in between. When the fence arrives, the press's echo has either
+// been delivered already or will never come, so the expectation can end
+// there instead of at a wall-clock limit (measured: delivery 6.4 s after the
+// press, main-thread tasks up to 20.9 s long; no fixed window is safe).
+let fenceId = 0;
+const fenceWaiters = new Map<number, () => void>();
+const FENCE = "hazbotEchoFence";
+function echoFence(then: () => void): void {
+  if (typeof window === "undefined" || typeof window.postMessage !== "function") return;
+  if (fenceWaiters.size === 0) window.addEventListener("message", onFence);
+  const id = ++fenceId;
+  fenceWaiters.set(id, then);
+  window.postMessage({ [FENCE]: id }, window.location.origin);
+}
+function onFence(event: MessageEvent): void {
+  if (event.source !== window) return;
+  const id = (event.data as Record<string, unknown> | null)?.[FENCE];
+  if (typeof id !== "number") return;
+  const then = fenceWaiters.get(id);
+  fenceWaiters.delete(id);
+  if (fenceWaiters.size === 0) window.removeEventListener("message", onFence);
+  then?.();
+}
 
 export function mountActions(
   ctx: FeatureContext,
@@ -123,23 +157,65 @@ export function mountActions(
     return null;
   };
 
+  // The top of the simulation's bottom bar: the highest bar control's top edge,
+  // or null when none is found. Hazbot's feet stay above it beside the graph,
+  // so Hazbot never stands over Restart or Start (owner report after M2).
+  const barTop = (): number | null => {
+    const bar = ["restart-button", "clear-all-button", "terrain-button", "spark-button", "start-button"] as const;
+    const tops = bar.flatMap((id) => {
+      const a = bridge.anchorRect(id);
+      return a.found && a.rect.height > 0 ? [a.rect.y] : [];
+    });
+    return tops.length > 0 ? Math.min(...tops) : null;
+  };
+
+  // Whether any bar control lies between x0 and x1.
+  const barOverlaps = (x0: number, x1: number): boolean =>
+    (["restart-button", "clear-all-button", "terrain-button", "spark-button", "start-button", "fireline-button", "helitack-button"] as const).some((id) => {
+      const a = bridge.anchorRect(id);
+      return a.found && a.rect.width > 0 && a.rect.x < x1 && a.rect.x + a.rect.width > x0;
+    });
+
+  // Hazbot's pointing reach in pixels, scaled from its current size on screen
+  // (feet to head). Ratios measured 2026-11-23 at 1440x900 with the point
+  // pose held: head 65 px above the feet; hand 63 px right / 47 px left of
+  // the feet and 68 px above them; body about 45 px either side of the feet.
+  const reach = (): { right: number; left: number; up: number; half: number } => {
+    let body = 65;
+    if (hazbot) {
+      const d = hazbot.character.footPoint().y - hazbot.character.headPoint().y;
+      if (d > 20 && d < 400) body = d;
+    }
+    return { right: body * 0.97, left: body * 0.72, up: body * 1.05, half: body * 0.7 };
+  };
+
   // Unit E1: the graph panel and its tab, when a point falls on either: the
   // rectangle spanning both (the tab sticks out of the panel's left edge).
+  //
+  // Unit E11: that rectangle as it WILL be once the panel is fully open. The
+  // panel slides in by its own width until its right edge meets the frame's
+  // (upstream right-panel.scss: `right: -width` closed, `right: 0` open), and
+  // the tab moves with it. So a Hazbot sent to the CLOSED tab stands where
+  // the panel, opening later in the same episode, will not cover it — and so
+  // never stands over the plot or the Show All Data control (docs/completion/
+  // M2.md, "What the screenshots show": it stood over that control).
   const graphSideAt = (point: Point): Rect | null => {
-    const rects = (["right-panel", "right-panel-tab"] as const)
-      .map((id) => bridge.anchorRect(id))
-      .flatMap((a) => (a.found ? [a.rect] : []));
+    const panel = bridge.anchorRect("right-panel");
+    const rects = [panel, bridge.anchorRect("right-panel-tab")].flatMap((a) => (a.found ? [a.rect] : []));
     if (!rects.some((r) => inside(point, r))) return null;
-    const x = Math.min(...rects.map((r) => r.x));
+    const frame = frameBox();
+    const slide = panel.found ? Math.max(0, panel.rect.x + panel.rect.width - (frame.x + frame.width)) : 0;
+    const x = Math.min(...rects.map((r) => r.x)) - slide;
     const y = Math.min(...rects.map((r) => r.y));
-    return { x, y, width: Math.max(...rects.map((r) => r.x + r.width)) - x, height: Math.max(...rects.map((r) => r.y + r.height)) - y };
+    return { x, y, width: Math.max(...rects.map((r) => r.x + r.width)) - slide - x, height: Math.max(...rects.map((r) => r.y + r.height)) - y };
   };
 
   // Where Hazbot's feet go to attend to `point`: beside it, never on it. For a
   // control, just above the simulation's bar and to the control's left, so no
   // control is covered; for a point on the graph panel or its tab (Unit E1),
   // left of the panel, feet a little below the point so Hazbot faces it and
-  // nothing of Hazbot is over the graph; for a point inside a burn, beside the
+  // nothing of Hazbot is over the graph — the panel as it is when open (Unit
+  // E11), so not over its plot or its Show All Data control either; for a point inside a burn, beside the
   // whole burn.
   const standingSpot = (point: Point): Point => {
     const sim = surface.rectOf("sim");
@@ -153,11 +229,47 @@ export function mountActions(
       };
     }
     if (!inside(point, sim)) return point;
+    // Owner, 2026-11-23 (plan amendment 60): pointing reaches the thing. The
+    // point pose is a fixed clip, so the hand lands at a fixed offset from
+    // the feet; Hazbot stands so the hand ends HAND_GAP short of the point.
+    const r = reach();
+    // A point on the graph's plot (the open graph's lines): beside the line.
+    // Preferably to its lower right, pointing left — the lines rise to the
+    // right, so that space is under the later line and Hazbot covers neither
+    // the point nor the stretch before it; to the lower left when there is no
+    // room on the right. Feet stay above the Show All Data control.
+    const plot = bridge.graph.read()?.plot;
+    if (plot && plot.width > 0 && inside(point, plot)) {
+      const frame = frameBox();
+      const roomRight = point.x + HAND_GAP + r.left + r.half <= Math.min(window.innerWidth, frame.x + frame.width) - 4;
+      const x = roomRight ? point.x + HAND_GAP + r.left : point.x - HAND_GAP - r.right;
+      let y = point.y + r.up;
+      const control = bridge.graph.range()?.rect;
+      if (control && x + r.half > control.x && x - r.half < control.x + control.width) y = Math.min(y, control.y - 6);
+      return { x: clamp(x, 40, window.innerWidth - 40), y: clamp(y, 120, window.innerHeight - 8) };
+    }
+    // The graph tab while the panel is CLOSED: right beside the tab, hand just
+    // short of its near edge. Once the panel opens the tab moves with it, and
+    // the graph-side spot below applies (rung 4 steps back there after
+    // opening).
+    const tab = bridge.anchorRect("right-panel-tab");
+    const panel = bridge.anchorRect("right-panel");
+    const frameNow = frameBox();
+    const panelClosed = panel.found && panel.rect.x + panel.rect.width > frameNow.x + frameNow.width + 1;
+    if (tab.found && panelClosed && inside(point, tab.rect)) {
+      const x = tab.rect.x - HAND_GAP - r.right;
+      let y = point.y + r.up;
+      const top = barTop();
+      if (top !== null && barOverlaps(x - r.half, x + r.half)) y = Math.min(y, top - 6);
+      return { x: clamp(x, 40, window.innerWidth - 40), y: clamp(y, 120, window.innerHeight - 8) };
+    }
     const graphSide = graphSideAt(point);
     if (graphSide) {
+      const top = barTop();
+      const below = top === null ? window.innerHeight - 8 : top - 6;
       return {
         x: clamp(graphSide.x - STAND_OFF, 40, window.innerWidth - 40),
-        y: clamp(point.y + 60, 120, window.innerHeight - 8),
+        y: clamp(point.y + 60, 120, Math.max(120, below)),
       };
     }
     const control = controlAt(point);
@@ -199,6 +311,8 @@ export function mountActions(
     },
   };
 
+  // Live pulse rings by anchor: each entry ends its ring.
+  const pulses = new Map<AnyAnchorId, () => void>();
   const surfacePort: SurfacePort = {
     setPrompt(text) {
       const p = document.createElement("p");
@@ -211,27 +325,46 @@ export function mountActions(
       surface.promptArea.replaceChildren();
     },
     // A ring around a control, on our own surface. Controls sit in the
-    // simulation's bar, never on the terrain.
+    // simulation's bar, never on the terrain. Owner, 2026-11-23: the ring
+    // STAYS, pulsing, until `clearPulse` (the ladder's cleanup when the
+    // episode ends), until its control leaves the screen, or until the
+    // control moves to a new place (the graph tab slides when the panel opens). The action itself completes after PULSE_MS, so a rung's later
+    // actions are not held up.
     pulse(anchor: AnyAnchorId) {
       const found = bridge.anchorRect(anchor);
       if (!found.found) throw new Error(`control ${anchor} is not on screen`);
+      pulses.get(anchor)?.();
       const ring = document.createElement("div");
       ring.className = "pulse-ring";
+      ring.dataset.anchor = anchor;
       ring.setAttribute("aria-hidden", "true");
-      const r = found.rect;
-      Object.assign(ring.style, {
-        left: `${r.x - 4}px`,
-        top: `${r.y - 4}px`,
-        width: `${r.width + 8}px`,
-        height: `${r.height + 8}px`,
-      });
+      const place = (r: Rect) =>
+        Object.assign(ring.style, {
+          left: `${r.x - PULSE_PAD}px`,
+          top: `${r.y - PULSE_PAD}px`,
+          width: `${r.width + 2 * PULSE_PAD}px`,
+          height: `${r.height + 2 * PULSE_PAD}px`,
+        });
+      place(found.rect);
       document.body.appendChild(ring);
-      return new Promise<void>((resolve) => {
-        window.setTimeout(() => {
-          ring.remove();
-          resolve();
-        }, PULSE_MS);
-      });
+      // Ends when the control leaves the screen or moves to a new place (the
+      // graph tab slides left when the panel opens: the cue has done its job).
+      const start = found.rect;
+      const follow = window.setInterval(() => {
+        const now = bridge.anchorRect(anchor);
+        if (!now.found || now.rect.width === 0 || Math.hypot(now.rect.x - start.x, now.rect.y - start.y) > PULSE_MOVED_PX) end();
+        else place(now.rect);
+      }, 100);
+      const end = () => {
+        window.clearInterval(follow);
+        ring.remove();
+        if (pulses.get(anchor) === end) pulses.delete(anchor);
+      };
+      pulses.set(anchor, end);
+      return new Promise<void>((resolve) => window.setTimeout(resolve, PULSE_MS));
+    },
+    clearPulse() {
+      for (const end of [...pulses.values()]) end();
     },
   };
 
@@ -337,6 +470,19 @@ export function mountActions(
       await new Promise((resolve) => window.setTimeout(resolve, GRAPH_SETTLE_POLL_MS));
     }
   };
+  // Unit E11: after the range control is pressed, the chart redraws with
+  // more (or fewer) hours. Settled when the control says `range` and the drawn
+  // lines have not moved since the last look.
+  const graphRangeSettled = async (range: GraphRange): Promise<void> => {
+    let last = "";
+    for (let waited = 0; waited < GRAPH_SETTLE_MAX_MS; waited += GRAPH_SETTLE_POLL_MS) {
+      const g = bridge.graph.read();
+      const key = g ? JSON.stringify([g.hours, g.series.map((x) => [x.points.length, x.points[0], x.points.at(-1)])]) : "";
+      if (bridge.graph.range()?.range === range && key !== "" && key === last) return;
+      last = key;
+      await new Promise((resolve) => window.setTimeout(resolve, GRAPH_SETTLE_POLL_MS));
+    }
+  };
   const unitE1: RealiserPorts = {
     simGraph: {
       open: () => bridge.graph.open(),
@@ -353,8 +499,22 @@ export function mountActions(
         return s ? { zone, fromHour: s.fromHour, toHour: s.toHour } : null;
       },
       highlight: (spec) => bridge.graph.highlight(spec),
+      // Unit E11 (plan amendment 58): the graph's own range control.
+      setRange: (range) => bridge.graph.setRange(range),
+      rangeSettled: graphRangeSettled,
     },
-    expectEcho: (name, causeSeq, ttlMs) => record.expectEcho(name, causeSeq, ttlMs),
+    pendEcho: (name, ttlMs) => {
+      const ticket = record.pendEcho(name, ttlMs);
+      return {
+        bind(seq) {
+          ticket.bind(seq);
+          // Posted AFTER the press, so it is delivered after every message the
+          // press made the simulation post (see echoFence).
+          echoFence(() => ticket.close());
+        },
+        cancel: () => ticket.cancel(),
+      };
+    },
   };
 
   const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1 };
@@ -373,7 +533,7 @@ export function mountActions(
   };
   ctx.debug.hazbot = () =>
     hazbot
-      ? { ready: true, foot: hazbot.character.footPoint(), head: hazbot.character.headPoint(), ...hazbot.degraded() }
+      ? { ready: true, foot: hazbot.character.footPoint(), head: hazbot.character.headPoint(), handL: hazbot.character.handPoint("L"), handR: hazbot.character.handPoint("R"), ...hazbot.degraded() }
       : { ready: false };
   ctx.debug.hazbotReady = () => hazbotReady;
 

@@ -119,13 +119,26 @@ export const LADDER_TARGETS: { readonly [T in LadderTargetId]: LadderTarget } = 
         case 3:
           return [{ type: "pulse", anchor: "right-panel-tab" }];
         case 4:
-          return [{ type: "openGraph" }];
+          // Reveal: open the graph, then show all the run's hours (Unit E11,
+          // plan amendment 58). By default the graph shows only the last
+          // twenty points, by which time a fire is often over and both lines
+          // are flat (docs/completion/M2.md, "What the screenshots show").
+          // Hazbot steps back beside the opened panel (it stood by the closed
+          // tab, where the panel now is) before the range is pressed.
+          return [{ type: "openGraph" }, { type: "moveTo", target: TAB }, { type: "setGraphRange", range: "all" }];
         case 5:
-          // Focus: the zone's line lights up in the graph's own drawing, and
+          // Focus: all the data shown first (Unit E11; nothing is pressed when
+          // it already is — after rung 4, or a student's own press), so a
+          // student who opened the graph themselves sees the whole run too;
+          // then the zone's line lights up in the graph's own drawing, and
           // Hazbot points at its steepest stretch. The highlight is cleared
           // when the episode ends (plan amendment 31).
           return o.series
             ? [
+                { type: "setGraphRange", range: "all" },
+                // Owner, 2026-11-23: Hazbot goes right next to the line first,
+                // then the line lights and Hazbot points at the same moment.
+                { type: "moveTo", target: graph(o.series, "steepest") },
                 { type: "highlightGraph", series: o.series, stretch: "whole" },
                 { type: "pointAt", target: graph(o.series, "steepest") },
               ]
@@ -179,8 +192,8 @@ export const LADDER_TARGETS: { readonly [T in LadderTargetId]: LadderTarget } = 
   },
   // The button labelled Setup (Concord anchor `terrain-button`). Uptake: the
   // student clicks it (TerrainPanelButtonClicked). No reveal: opening Setup is
-  // pressing a simulation control, which only the graph tab may be (plan
-  // Boundaries).
+  // pressing a simulation control, which only the graph tab and the graph's
+  // range control may be (plan Boundaries, amendment 58).
   "setup-button": {
     id: "setup-button",
     observable: true,
@@ -268,7 +281,8 @@ export function uptakeIn(target: LadderTarget, entries: readonly EvidenceEntry[]
 
 // What an episode must undo when it ends: the graph highlight (plan amendment
 // 31), a map highlight, words put in the prompt area. An opened graph is NOT
-// closed and a directed camera is NOT restored: the student may be looking.
+// closed, a graph showing all the data is NOT set back to recent (Unit E11),
+// and a directed camera is NOT restored: the student may be looking.
 export function cleanupFor(action: Action): Action | null {
   switch (action.type) {
     case "highlightGraph":
@@ -277,6 +291,8 @@ export function cleanupFor(action: Action): Action | null {
       return { type: "clearHighlight" };
     case "setPrompt":
       return { type: "clearPrompt" };
+    case "pulse":
+      return { type: "clearPulse" };
     default:
       return null;
   }

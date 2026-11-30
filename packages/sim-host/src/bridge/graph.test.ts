@@ -6,7 +6,11 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { GraphPoint, GraphSnapshot } from "@hazbot/contracts";
 import { createBridge, type Bridge } from "./index";
+import { readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { largestRisePx, pointOnGraph, steepestStretch, wholeLinePoint } from "./graph";
+import { createReachIn } from "./reach-in";
 
 const stubRect = (el: Element, left: number, top: number, width: number, height: number): void => {
   el.getBoundingClientRect = () =>
@@ -24,17 +28,37 @@ function fakeGraphWindow() {
   const tab = doc.createElement("div");
   tab.setAttribute("data-testid", "right-panel-tab");
   doc.body.appendChild(tab);
-  const state = { open: false, highlight: null as unknown, clicks: 0, throwOnGet: false };
+  const state = { open: false, highlight: null as unknown, clicks: 0, throwOnGet: false, rangeClicks: 0, showAll: false };
   tab.addEventListener("click", () => {
     state.clicks++;
     state.open = !state.open;
   });
+  // Unit E11: the graph's range control, as upstream renders it — a bare div
+  // under #line-chart-controls inside the panel, no test id, no role.
+  const panel = doc.createElement("div");
+  panel.setAttribute("data-testid", "right-panel");
+  const controls = doc.createElement("div");
+  controls.id = "line-chart-controls";
+  const slider = doc.createElement("div");
+  const toggle = doc.createElement("div");
+  toggle.className = "toggleDataSubset--hashed";
+  toggle.textContent = "Show All Data";
+  toggle.getBoundingClientRect = () =>
+    ({ left: 790, top: 470, width: 136, height: 28, right: 926, bottom: 498, x: 790, y: 470, toJSON: () => ({}) }) as DOMRect;
+  toggle.addEventListener("click", () => {
+    state.rangeClicks++;
+    state.showAll = !state.showAll;
+    toggle.textContent = state.showAll ? "Show Recent Data" : "Show All Data";
+  });
+  controls.append(slider, toggle);
+  panel.appendChild(controls);
+  doc.body.appendChild(panel);
   const hazbotGraph = {
     get() {
       if (state.throwOnGet) throw new Error("boom");
       return {
         open: state.open,
-        allData: false,
+        allData: state.showAll,
         // The canvas at (700,100) in the sim's viewport; chart pixels at half
         // its CSS size (a scaled box), so the bridge must scale by 2.
         canvas: { left: 700, top: 100, width: 300, height: 400, chartWidth: 150, chartHeight: 200 },
@@ -141,6 +165,91 @@ describe("bridge.graph.open / close press the simulation's own tab, only when ne
     delete bare.win.hazbotGraph;
     expect(bridgeFor(bare.win).graph.open()).toBeNull();
     expect(bare.state.clicks).toBe(0);
+  });
+});
+
+// Unit E11 (plan amendment 58).
+describe("bridge.graph.range / setRange press the graph's own range control, only when needed", () => {
+  it("reads the range from the control's label and its box in host-page pixels", () => {
+    const { win } = fakeGraphWindow();
+    const b = bridgeFor(win);
+    const r = b.graph.range()!;
+    assertPlain(r);
+    // Frame at (168,16) + the control at (790,470) in the sim's viewport.
+    expect(r).toStrictEqual({ range: "recent", rect: { x: 958, y: 486, width: 136, height: 28 } });
+  });
+
+  it("refuses while the panel is closed, presses once to show all, then presses nothing", () => {
+    const { win, state } = fakeGraphWindow();
+    const b = bridgeFor(win);
+    expect(b.graph.setRange("all")).toBe("closed");
+    expect(state.rangeClicks).toBe(0);
+    b.graph.open();
+    expect(b.graph.setRange("recent")).toBe("already");
+    expect(b.graph.setRange("all")).toBe("pressed");
+    expect(state).toMatchObject({ rangeClicks: 1, showAll: true });
+    expect(b.graph.range()!.range).toBe("all");
+    expect(b.graph.read()!.allData).toBe(true);
+    expect(b.graph.setRange("all")).toBe("already");
+    expect(state.rangeClicks).toBe(1);
+    expect(b.graph.setRange("recent")).toBe("pressed");
+    expect(state).toMatchObject({ rangeClicks: 2, showAll: false });
+    // Anything else is not a range: nothing pressed.
+    expect(b.graph.setRange("some" as never)).toBeNull();
+    expect(state.rangeClicks).toBe(2);
+  });
+
+  it("is null without the control, and presses nothing when the label is ambiguous", () => {
+    const { win, state } = fakeGraphWindow();
+    state.open = true;
+    const controls = win.document.querySelector("#line-chart-controls");
+    const twin = win.document.createElement("span");
+    twin.textContent = "Show Recent Data";
+    controls.appendChild(twin);
+    const b = bridgeFor(win);
+    expect(b.graph.range()).toBeNull();
+    expect(b.graph.setRange("all")).toBeNull();
+    expect(state.rangeClicks).toBe(0);
+    twin.remove();
+    controls.remove();
+    expect(b.graph.range()).toBeNull();
+    expect(b.graph.setRange("all")).toBeNull();
+  });
+});
+
+// The plan's Boundaries (amendment 58): the graph tab and the range control
+// are the ONLY simulation controls any code may press. Both press functions
+// take no argument, so no caller can aim them elsewhere; a same-labelled
+// element outside the graph panel, and every other control, is never clicked.
+describe("the host can press only the graph tab and the graph's range control", () => {
+  it("each press function takes no argument and clicks only its own control", () => {
+    const { win, state } = fakeGraphWindow();
+    const reach = createReachIn(fakeFrame(win));
+    expect(reach.pressGraphTab.length).toBe(0);
+    expect(reach.pressGraphRangeControl.length).toBe(0);
+    // Decoys: a Start button, and a "Show All Data" outside the graph panel.
+    const clicked: string[] = [];
+    const start = win.document.createElement("button");
+    start.setAttribute("data-testid", "start-button");
+    const outside = win.document.createElement("div");
+    outside.textContent = "Show All Data";
+    for (const [el, name] of [[start, "start"], [outside, "outside"]] as const) {
+      el.addEventListener("click", () => clicked.push(name));
+      win.document.body.prepend(el);
+    }
+    expect((reach.pressGraphTab as (...a: unknown[]) => unknown)("start-button")).toStrictEqual({ ok: true, value: true });
+    expect((reach.pressGraphRangeControl as (...a: unknown[]) => unknown)("start-button")).toStrictEqual({ ok: true, value: true });
+    expect(clicked).toEqual([]);
+    expect(state).toMatchObject({ clicks: 1, rangeClicks: 1 });
+  });
+
+  it("no other source file of the bridge clicks anything, and reach-in clicks exactly twice", () => {
+    const here = dirname(fileURLToPath(import.meta.url));
+    const sources = readdirSync(here).filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts"));
+    const clicks = Object.fromEntries(
+      sources.map((f) => [f, (readFileSync(join(here, f), "utf8").match(/\.click\(|dispatchEvent\(/g) ?? []).length]),
+    );
+    expect(Object.entries(clicks).filter(([, n]) => n > 0)).toEqual([["reach-in.ts", 2]]);
   });
 });
 

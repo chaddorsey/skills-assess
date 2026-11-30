@@ -37,10 +37,12 @@ const GOOD: Record<string, unknown> = {
   restoreView: { type: "restoreView" },
   openGraph: { type: "openGraph" },
   closeGraph: { type: "closeGraph" },
+  setGraphRange: { type: "setGraphRange", range: "all" },
   highlightGraph: { type: "highlightGraph", series: "zone1", stretch: "steepest" },
   clearGraphHighlight: { type: "clearGraphHighlight" },
   highlight: { type: "highlight", region: { name: "burned", index: 0 }, style: "tint" },
   clearHighlight: { type: "clearHighlight" },
+  clearPulse: { type: "clearPulse" },
   cover: { type: "cover", anchor: "terrain-button" },
   uncover: { type: "uncover", anchor: "terrain-button" },
   hold,
@@ -220,6 +222,17 @@ describe("validateAction — the graph target and the extra anchors", () => {
     for (const type of ["openGraph", "closeGraph", "clearGraphHighlight"]) {
       expect(rejected({ type, series: "zone1" }).code, type).toBe("invalid-parameter");
     }
+  });
+
+  // Unit E11 (plan amendment 58).
+  it("setGraphRange takes a range of all or recent, and nothing else", () => {
+    for (const range of ["all", "recent"]) {
+      expect(validateAction({ type: "setGraphRange", range })).toEqual({ ok: true, value: { type: "setGraphRange", range } });
+    }
+    expect(rejected({ type: "setGraphRange", range: "everything" }).code).toBe("invalid-parameter");
+    expect(rejected({ type: "setGraphRange", range: true }).code).toBe("invalid-parameter");
+    expect(rejected({ type: "setGraphRange" }).code).toBe("missing-parameter");
+    expect(rejected({ type: "setGraphRange", range: "all", anchor: "start-button" }).code).toBe("invalid-parameter");
   });
 
   it("an extra anchor may be a target and may be pulsed", () => {

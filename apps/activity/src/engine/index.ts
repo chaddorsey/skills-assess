@@ -260,7 +260,7 @@ export function createEngine(opts: EngineOptions): Engine {
 
     if (d.intent === "holdBack") {
       fired.add(d.key);
-      record.append({ kind: "support", intent: "holdBack", target: d.target, ladderRung: 0, source: "rules", decisionKey: d.key });
+      record.append({ kind: "support", intent: "holdBack", target: d.target, ladderRung: 0, presenter: "activity", source: "rules", decisionKey: d.key });
       return true;
     }
 
@@ -416,7 +416,7 @@ export function createEngine(opts: EngineOptions): Engine {
       try {
         if (disposed) return { ok: false, reason: "invalid-request", detail: "the engine is disposed" };
         if (intent.name === "holdBack") {
-          record.append({ kind: "support", intent: "holdBack", target: intent.target, ladderRung: 0, source: o.source });
+          record.append({ kind: "support", intent: "holdBack", target: intent.target, ladderRung: 0, presenter: "activity", source: o.source });
           return { ok: true, episode: 0, rung: 0 };
         }
         // Questions the engine asked count toward the page's interventions; the

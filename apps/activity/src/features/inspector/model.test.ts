@@ -1,0 +1,173 @@
+// The inspector's pure part: row formatting, runs, episodes from the record,
+// evaluation points, and loading a file. The policy explanation itself is
+// tested beside `decide` (engine/policy/explain.test.ts).
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import type { EvidenceEntry } from "@hazbot/contracts";
+import { FIXTURE_NAMES, STATE_FIXTURE_NAMES } from "../../../../../fixtures/engine/generate";
+import { exportJsonl, parseJsonl } from "../../evidence/export";
+import {
+  ASSISTANCE_STYLE,
+  actorOf,
+  assistanceOf,
+  budgetFromRecord,
+  defaultEvaluation,
+  derive,
+  elapsed,
+  episodesFromRecord,
+  evaluationPoints,
+  explainAt,
+  explainBefore,
+  parseFile,
+  recordRow,
+  runRow,
+  sourceOf,
+  summaryOf,
+} from "./model";
+
+const DIR = new URL("../../../../../fixtures/engine/", import.meta.url);
+const fixture = (name: string): EvidenceEntry[] => parseJsonl(readFileSync(new URL(`${name}.jsonl`, DIR), "utf8"));
+const ALL = [...FIXTURE_NAMES, ...STATE_FIXTURE_NAMES];
+
+const base = { seq: 1, at: 1_000, rung: "a2p3" } as const;
+const ev = (e: object): EvidenceEntry => ({ ...base, ...e }) as EvidenceEntry;
+
+describe("record rows", () => {
+  it("formats time since the first entry", () => {
+    expect(elapsed(0)).toBe("0:00.0");
+    expect(elapsed(1_250)).toBe("0:01.3");
+    expect(elapsed(61_000)).toBe("1:01.0");
+    expect(elapsed(-5)).toBe("0:00.0");
+  });
+
+  it("names the actor of every kind", () => {
+    expect(actorOf(ev({ kind: "student-event", name: "SparkPlaced", data: {}, actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null }))).toBe("student");
+    expect(actorOf(ev({ kind: "student-event", name: "ChartTabShown", data: {}, actor: "hazbot", causeSeq: 4, assistance: "revealed", supportSeq: 3 }))).toBe("hazbot");
+    expect(actorOf(ev({ kind: "thinking", box: "think", version: 1, previousSeq: null, text: "x", because: "", frame: null, evidence: [], ideaSource: "student", kept: false, assistance: "unaided", supportSeq: null }))).toBe("student");
+    expect(actorOf(ev({ kind: "elicitation", questionId: "q", format: "statements", question: "?", response: null, assistance: "prompted-neutral", supportSeq: null }))).toBe("activity");
+    expect(actorOf(ev({ kind: "elicitation", questionId: "q", format: "statements", question: "?", response: { choice: "a", text: null }, assistance: "prompted-neutral", supportSeq: null }))).toBe("student");
+    expect(actorOf(ev({ kind: "support", intent: "notice", target: "graph-tab", ladderRung: 2, source: "rules" }))).toBe("hazbot");
+    expect(actorOf(ev({ kind: "support", intent: "predict", target: "thinking-box", ladderRung: 6, source: "rules", words: "w" }))).toBe("activity");
+    expect(actorOf(ev({ kind: "support", intent: "holdBack", target: "thinking-box", ladderRung: 0, source: "rules" }))).toBe("activity");
+    // A presenter written on the entry wins over the rung's table value.
+    expect(actorOf(ev({ kind: "support", intent: "notice", target: "graph-tab", ladderRung: 2, presenter: "activity", source: "rules" }))).toBe("activity");
+    expect(actorOf(ev({ kind: "action-dispatched", source: "rules", action: { type: "lookAt", target: { kind: "surface", id: "thinking" } } }))).toBe("hazbot");
+    expect(actorOf(ev({ kind: "action-dispatched", source: "rules", action: { type: "setPrompt", presenter: "activity", text: "hi" } }))).toBe("activity");
+    expect(actorOf(ev({ kind: "action-rejected", source: "model", action: 42, code: "unknown-type", reason: "x" }))).toBe("activity");
+    expect(actorOf(ev({ kind: "uptake", supportSeq: 1, outcome: "taken" }))).toBe("activity");
+    expect(actorOf(ev({ kind: "rung", enteredRung: "a2p3" }))).toBe("activity");
+  });
+
+  it("summarises, sources and stamps entries", () => {
+    const s = ev({ kind: "support", intent: "notice", target: "graph-tab", ladderRung: 4, source: "rules", decisionKey: "4:12" });
+    expect(summaryOf(s)).toBe("notice → graph-tab @ rung 4 reveal");
+    expect(sourceOf(s)).toBe("rules");
+    expect(assistanceOf(s)).toBeNull();
+    const a = ev({ kind: "action-dispatched", source: "rules", action: { type: "highlightGraph", series: "zone2", stretch: "whole" } });
+    expect(summaryOf(a)).toBe("highlightGraph zone2");
+    const asked = ev({ kind: "elicitation", questionId: "q", format: "statements", question: "What were you trying to find out?", response: null, assistance: "prompted-neutral", supportSeq: null });
+    expect(assistanceOf(asked)).toBeNull();
+    expect(summaryOf(asked)).toBe('asked: "What were you trying to find out?"');
+    const dismissed = ev({ kind: "elicitation", questionId: "q", format: "statements", question: "?", response: { choice: null, text: null }, assistance: "prompted-neutral", supportSeq: null });
+    expect(summaryOf(dismissed)).toBe("answered: dismissed");
+    expect(recordRow(ev({ kind: "rung", enteredRung: "a2p5", seq: 7, at: 3_500 }), 1_000)).toEqual({ seq: 7, t: "0:02.5", kind: "rung", what: "page a2p5", actor: "activity", assistance: null, source: null });
+  });
+
+  it("every fixture entry gets a non-empty row, and every assistance state has a text label", () => {
+    for (const name of ALL) for (const e of fixture(name)) expect(recordRow(e, 0).what.length, `${name} #${e.seq}`).toBeGreaterThan(2);
+    for (const s of Object.values(ASSISTANCE_STYLE)) expect(s.label.length).toBeGreaterThan(3);
+  });
+});
+
+describe("runs", () => {
+  it("confounded: the run is confounded, with both zones' setups and acres", () => {
+    const d = derive(fixture("confounded"));
+    const r = runRow(d.facts.runs.at(-1)!);
+    expect(r.testKind).toBe("confounded");
+    expect(r.test).toMatch(/^confounded: drought varied with /);
+    expect(r.zones).toHaveLength(2);
+    expect(r.burned).toHaveLength(2);
+    expect(r.burned[0]).toMatch(/^zone 1: [\d,]+ ac$/);
+  });
+  it("fair-test-drought has a fair run with the graph seen after it", () => {
+    const d = derive(fixture("fair-test-drought"));
+    const fair = d.facts.runs.map(runRow).find((r) => r.testKind === "fair")!;
+    expect(fair.test).toBe("fair test of drought");
+    expect(fair.graphAfter).toMatch(/^seen, first by (hazbot|student) \(#\d+\)$/);
+  });
+  it("ran-defaults: the run is at the starting state", () => {
+    const r = runRow(derive(fixture("ran-defaults")).facts.runs[0]!);
+    expect(r.testKind).toBe("starting-state");
+    expect(r.differBetweenZones).toBe("nothing");
+    expect(r.differFromPrevious).toBe("first run");
+  });
+});
+
+describe("episodes from the record", () => {
+  it("groups a climb 1 → 4 into one episode ending taken", () => {
+    const eps = episodesFromRecord(fixture("fair-test-drought"));
+    expect(eps).toHaveLength(1);
+    expect(eps[0]).toMatchObject({ intent: "notice", target: "graph-tab", rungs: [1, 2, 3, 4], supportSeqs: [15, 17, 19, 21], outcome: "taken", holdBack: false });
+  });
+  it("a new support after a taken uptake is a new episode; a holdBack stands alone; an unanswered support is open", () => {
+    const es: EvidenceEntry[] = [
+      ev({ seq: 1, kind: "support", intent: "notice", target: "graph-tab", ladderRung: 1, source: "rules", decisionKey: "4:1" }),
+      ev({ seq: 2, kind: "uptake", supportSeq: 1, outcome: "taken" }),
+      ev({ seq: 3, kind: "support", intent: "notice", target: "graph-tab", ladderRung: 2, source: "rules", decisionKey: "4:1" }),
+      ev({ seq: 4, kind: "support", intent: "holdBack", target: "thinking-box", ladderRung: 0, source: "rules" }),
+    ];
+    const eps = episodesFromRecord(es);
+    expect(eps.map((e) => [e.rungs, e.outcome, e.holdBack])).toEqual([
+      [[1], "taken", false],
+      [[2], null, false],
+      [[0], null, true],
+    ]);
+    expect(evaluationPoints(es).map((p) => p.seq)).toEqual([1, 3, 4]);
+  });
+  it("budget from the record counts episodes that showed something and questions on the last page visit", () => {
+    const es = fixture("fair-test-drought");
+    const b = budgetFromRecord(es, derive(es).facts);
+    expect(b).toMatchObject({ page: "a2p3", episodesShown: 1, questionsAsked: 0, max: 6 });
+  });
+});
+
+describe("policy evaluation points", () => {
+  it("the evaluation before the engine's first support shows its row fired", () => {
+    const es = fixture("fair-test-drought");
+    const points = evaluationPoints(es);
+    expect(points.map((p) => p.seq)).toEqual([15]);
+    const ex = explainBefore(es, 15)!;
+    const row4 = ex.explanation.rows[3]!;
+    expect(row4.status).toBe("fired");
+    expect(row4.decisions[0]).toMatchObject({ intent: "notice", target: "graph-tab" });
+    expect(ex.firedFrom).toBe("record");
+  });
+  it("defaults to 'now' when a trigger came after the latest action; to the action otherwise", () => {
+    const es = fixture("fair-test-drought");
+    expect(defaultEvaluation(es)).toBe("now");
+    expect(defaultEvaluation(es.slice(0, 15))).toBe(15);
+    expect(defaultEvaluation(fixture("confounded"))).toBe("now");
+  });
+  it("explainAt uses the live fired set when given", () => {
+    const es = fixture("confounded");
+    const live = explainAt(es, es.at(-1)!.at, ["3:" + derive(es).facts.runs.at(-1)!.endedSeq]);
+    expect(live.firedFrom).toBe("live");
+    expect(live.explanation.rows[2]!.status).toBe("would-fire");
+    expect(explainAt(es, es.at(-1)!.at, null).explanation.rows[2]!.status).toBe("fired");
+  });
+});
+
+describe("loading a file", () => {
+  it("round-trips an exported record", () => {
+    for (const name of ALL) {
+      const es = fixture(name);
+      const r = parseFile(exportJsonl(es));
+      expect(r.ok && r.entries.length).toBe(es.length);
+    }
+  });
+  it("names the first bad line", () => {
+    expect(parseFile('{"seq":1,"at":1,"kind":"session"}\nnot json\n')).toEqual({ ok: false, error: "line 2 is not JSON" });
+    expect(parseFile('{"a":1}\n')).toEqual({ ok: false, error: "line 1 is not a record entry (needs seq, at and kind)" });
+    expect(parseFile("\n\n")).toEqual({ ok: false, error: "the file has no entries" });
+  });
+});

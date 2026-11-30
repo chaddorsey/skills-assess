@@ -26,15 +26,34 @@ export interface EvidenceRecord {
   append(draft: EvidenceDraft): EvidenceEntry;
   // Appends one event of the simulation's stream as a `student-event`,
   // attributed to the student unless an expected echo claims it.
-  appendStreamEvent(e: StreamEvent): EvidenceEntry;
+  // Returns the entry, or null while the event is HELD (see pendEcho): it is
+  // then appended, in arrival order, as soon as the expectation it waits on
+  // is bound, cancelled or runs out.
+  appendStreamEvent(e: StreamEvent): EvidenceEntry | null;
   // The simulation logs what Hazbot does to it exactly as if the student had
-  // done it (plan KE4). Whoever causes such an event registers it here: the
-  // NEXT stream event named `name` that arrives no later than `ttlMs` after
-  // this call is stamped `actor: "hazbot"` and `causeSeq`, and uses the
-  // expectation up. Expectations for one name are used oldest first; one
-  // that runs out is dropped and the event is the student's. A `ttlMs` that
-  // is not a positive finite number registers nothing. Expectations are held
-  // in memory only: they do not survive a reload.
+  // done it (plan KE4). Whoever causes such an event registers it BEFORE
+  // causing it, with this call, and gets a ticket:
+  //  - the NEXT stream event named `name` that arrives no later than `ttlMs`
+  //    after this call is stamped `actor: "hazbot"` and uses the expectation
+  //    up; expectations for one name are used oldest first;
+  //  - `ticket.bind(seq)` names its cause: the `action-dispatched` entry. The
+  //    event's `causeSeq` is that seq. If the event arrives BEFORE bind, the
+  //    record holds it (and every stream event after it, so the order is
+  //    kept) and appends it when bind is called, with `causeSeq` = the bound
+  //    seq. So the echo's entry always comes after its cause's entry and its
+  //    `causeSeq` is never provisional: no entry is ever rewritten.
+  //  - `ticket.cancel()` withdraws it (nothing was pressed); a held event is
+  //    then attributed as if the expectation had never existed.
+  //  - `ticket.close()`, after bind, ends it: its echo, if any, has already
+  //    arrived (the fence; see EchoTicket.close).
+  //  - one that runs out (unbound or not) is dropped and the event is the
+  //    student's; a held event whose expectation runs out unbound is appended
+  //    as the student's, with `causeSeq: null`.
+  // A `ttlMs` that is not a positive finite number registers nothing (the
+  // ticket does nothing). Expectations are held in memory only: they do not
+  // survive a reload.
+  pendEcho(name: string, ttlMs: number): EchoTicket;
+  // pendEcho(name, ttlMs).bind(causeSeq): for a cause already in the record.
   expectEcho(name: string, causeSeq: number, ttlMs: number): void;
   // Sets the current rung, then appends a `rung` entry (stamped with the new rung).
   setRung(id: string): EvidenceEntry;
@@ -43,6 +62,17 @@ export interface EvidenceRecord {
   // Live: turns false if the store degrades to memory mid-session.
   readonly persisted: boolean;
   readonly sessionId: string;
+}
+
+// See EvidenceRecord.pendEcho. Both calls are idempotent and the first wins.
+export interface EchoTicket {
+  bind(causeSeq: number): void;
+  cancel(): void;
+  // After bind: everything the press made the simulation post has now been
+  // delivered (the host's fence, features/actions.ts), so an echo that has not
+  // come will not come. The expectation is dropped; a later event of that
+  // name is the student's. Before bind it does nothing.
+  close(): void;
 }
 
 export interface CreateRecordOptions {
@@ -55,6 +85,9 @@ export interface CreateRecordOptions {
   // it. Absent — or if it throws — the stamp is unaided / null. A stamp given
   // in the draft itself is kept and the hook's value for that field unused.
   assist?: AssistHook;
+  // Schedules the release of an event held for an unbound expectation that
+  // runs out (pendEcho). Defaults to setTimeout.
+  schedule?: (fn: () => void, ms: number) => unknown;
 }
 
 const newSessionId = (): string =>
@@ -119,14 +152,35 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
     return draft;
   };
 
-  // Echoes expected from the simulation, oldest first (see expectEcho).
-  const echoes: { name: string; causeSeq: number; until: number }[] = [];
-  const claimEcho = (name: string): number | null => {
-    const t = now();
-    for (let i = echoes.length - 1; i >= 0; i--) if (echoes[i]!.until < t) echoes.splice(i, 1);
+  // Echoes expected from the simulation, oldest first (see pendEcho). An
+  // unbound one has `causeSeq: null`.
+  interface Echo {
+    readonly name: string;
+    causeSeq: number | null;
+    readonly until: number;
+  }
+  const echoes: Echo[] = [];
+  // The expectation a stream event that arrived at `t` uses: its cause seq,
+  // null (none: the student's), or "hold" (the first one for that name is not
+  // bound yet). One that ran out before `t` is dropped, and so is an unbound
+  // one that has run out by now (a held event is claimed after it arrived).
+  const claimEcho = (name: string, t: number): number | null | "hold" => {
+    // The clock is read only when an unbound expectation needs it: the replay
+    // fixtures' clock advances on every read, and their bytes must not change.
+    let n: number | null = null;
+    for (let i = echoes.length - 1; i >= 0; i--) {
+      const x = echoes[i]!;
+      if (x.until < t || (x.causeSeq === null && x.until < (n ??= now()))) echoes.splice(i, 1);
+    }
     const i = echoes.findIndex((x) => x.name === name);
-    return i < 0 ? null : echoes.splice(i, 1)[0]!.causeSeq;
+    if (i < 0) return null;
+    if (echoes[i]!.causeSeq === null) return "hold";
+    return echoes.splice(i, 1)[0]!.causeSeq;
   };
+  // Stream events waiting, in arrival order, for the head one's expectation
+  // to be bound, cancelled or run out. While any wait, every new one waits too.
+  const held: { e: StreamEvent; t: number }[] = [];
+  const schedule = opts.schedule ?? ((fn: () => void, ms: number) => setTimeout(fn, ms));
 
   const append = (draft: EvidenceDraft): EvidenceEntry => {
     const body = complete(draft);
@@ -143,24 +197,104 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
     return entry;
   };
 
+  // Appends one stream event that arrived at `t`, unless it must wait.
+  const settleStreamEvent = (e: StreamEvent, t: number): EvidenceEntry | null => {
+    const causeSeq = claimEcho(e.name, t);
+    if (causeSeq === "hold") return null;
+    const entry = append({
+      kind: "student-event",
+      name: e.name,
+      data: e.data,
+      actor: causeSeq === null ? "student" : "hazbot",
+      causeSeq,
+    });
+    const r = tracker.observe(e.name, e.data, entry.seq);
+    if (r.kind === "abandoned") append({ kind: "abandoned", startedSeq: r.startedSeq });
+    return entry;
+  };
+
+  // Appends held events, in order, until one must still wait.
+  let releasing = false;
+  const released = new Map<StreamEvent, EvidenceEntry>();
+  const release = (): void => {
+    if (releasing) return;
+    releasing = true;
+    try {
+      while (held.length > 0) {
+        const { e, t } = held[0]!;
+        const entry = settleStreamEvent(e, t);
+        if (entry === null) {
+          waitFor(e.name);
+          return;
+        }
+        released.set(e, entry);
+        held.shift();
+      }
+    } finally {
+      releasing = false;
+    }
+  };
+  // A release no appendStreamEvent call is waiting on (bind, cancel, timer).
+  // (Called from inside a release — a listener binding a ticket — the outer
+  // loop picks the change up itself.)
+  const releaseLater = (): void => {
+    if (releasing) return;
+    release();
+    released.clear();
+  };
+  // The head held event waits for the first expectation named `name`; if it
+  // is never bound or cancelled, release once it has run out.
+  const waitFor = (name: string): void => {
+    const x = echoes.find((y) => y.name === name);
+    if (x) schedule(releaseLater, Math.max(0, x.until - now()) + 1);
+  };
+
   const self: EvidenceRecord = {
     append,
     appendStreamEvent(e) {
-      const causeSeq = claimEcho(e.name);
-      const entry = append({
-        kind: "student-event",
-        name: e.name,
-        data: e.data,
-        actor: causeSeq === null ? "student" : "hazbot",
-        causeSeq,
-      });
-      const t = tracker.observe(e.name, e.data, entry.seq);
-      if (t.kind === "abandoned") append({ kind: "abandoned", startedSeq: t.startedSeq });
+      const t = now();
+      if (held.length > 0) {
+        held.push({ e, t });
+        release();
+        const entry = released.get(e) ?? null;
+        released.clear();
+        return entry;
+      }
+      const entry = settleStreamEvent(e, t);
+      if (entry === null) {
+        held.push({ e, t });
+        waitFor(e.name);
+      }
       return entry;
     },
+    pendEcho(name, ttlMs) {
+      if (!(Number.isFinite(ttlMs) && ttlMs > 0)) return { bind() {}, cancel() {}, close() {} };
+      const x: Echo = { name, causeSeq: null, until: now() + ttlMs };
+      echoes.push(x);
+      let done = false;
+      return {
+        bind(causeSeq) {
+          if (done) return;
+          done = true;
+          if (x.causeSeq === null) x.causeSeq = causeSeq;
+          releaseLater();
+        },
+        cancel() {
+          if (done) return;
+          done = true;
+          const i = echoes.indexOf(x);
+          if (i >= 0) echoes.splice(i, 1);
+          releaseLater();
+        },
+        close() {
+          if (x.causeSeq === null) return;
+          const i = echoes.indexOf(x);
+          if (i >= 0) echoes.splice(i, 1);
+        },
+      };
+    },
     expectEcho(name, causeSeq, ttlMs) {
-      if (!(Number.isFinite(ttlMs) && ttlMs > 0)) return;
-      echoes.push({ name, causeSeq, until: now() + ttlMs });
+      self.pendEcho(name, ttlMs).bind(causeSeq);
     },
     setRung(id) {
       rung = id;

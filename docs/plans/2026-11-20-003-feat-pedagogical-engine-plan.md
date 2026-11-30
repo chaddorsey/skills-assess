@@ -382,7 +382,52 @@ run by the orchestrator: activity 801 passed, 1 skipped).**
     "press any simulation control except the graph tab" to "except the graph tab and
     the graph's Show All Data / Show Recent Data control". Follow-up unit E11 below.
 
-- [ ] **Unit E11: Show all the data** (follow-up to M2; evidence for the need in
+**Correction during E11 (2026-11-23), evidence in `docs/completion/E11.md`,
+"Attribution race".**
+
+59. **Echo expectations are registered before the press, not from `recorded(seq)`.**
+    This amends amendment 2. A fixed echo window (3 s, then 10 s) failed: under load,
+    18 probe presses saw dispatch-to-echo gaps up to 6,446 ms, with main-thread tasks up
+    to 20.9 s. That blocking, not an ordering race, is the cause. Graph realisers now call
+    `record.pendEcho(name, ttl)` before pressing and bind the ticket's `causeSeq` in
+    `recorded(seq)`. The record holds an early echo until the bind, so nothing is
+    rewritten. A same-window fence message (`echoFence`, `features/actions.ts`) posted
+    after the bind closes the expectation. `GRAPH_ECHO_TTL_MS` = 60 s is only a backstop.
+    Rejected: widening the window again, because no fixed window bounds a blocked
+    thread.
+
+**Owner direction on animation (Chad Dorsey, in session, 2026-11-23).**
+
+60. **Pointing reaches the thing, and the cue stays on.**
+    - Hazbot stands so its pointing hand ends `HAND_GAP` (12 px) short of what it
+      points at, using the measured point-pose reach scaled by Hazbot's height on
+      screen. The pose is a fixed clip, not IK. Measured at 1440×900: hand 63 px
+      right or 47 px left of the feet, 68 px above them.
+    - For the closed graph tab, Hazbot stands just left of the tab. Its feet stay
+      above the bottom bar only if Hazbot would overlap a bar control, which keeps
+      the Restart fix.
+    - Rung 4 is now `openGraph, moveTo graph-tab, setGraphRange all`: Hazbot steps
+      back beside the opened panel.
+    - Rung 5 is now `setGraphRange all, moveTo graph{series, steepest},
+      highlightGraph, pointAt`: Hazbot goes right next to the line, then lights it
+      and points at the same moment.
+    - Beside the line, Hazbot stands to the point's lower right, pointing left, or
+      to its lower left when there is no room. Its feet stay above the Show All
+      Data control.
+    - **This reverses E11's "Hazbot's box does not intersect the plot".** The new
+      checks: the hand is within 40 px of the steepest point, which Hazbot's body
+      does not cover. Not covering the control is unchanged.
+    - `pulse` no longer flashes for 1.6 s and vanishes. The ring stays on, bolder
+      and pulsing, following its control, until the new action `clearPulse` (the
+      ladder's cleanup for `pulse`), until the control leaves the screen, or until
+      it moves more than 24 px. The graph tab slides when the panel opens, so the
+      ring ends then; while it stayed on, its animation also inflated M2's
+      screenshot-diff measurement of Hazbot's box (a 340×378 px "box"). The action
+      itself still completes after 1.6 s.
+    - Gaze: the eyes slide together and the head turns slightly, instead of the
+      eye bones rotating. See `docs/completion/gaze.md`.
+
+- [x] **Unit E11: Show all the data** (follow-up to M2; evidence for the need in
   `docs/completion/M2.md`, "What the screenshots show"). A view-tier action
   `setGraphRange { range: "all" | "recent" }`, realised by pressing the simulation's
   own control, idempotent, with the simulation's `GraphDataRangeToggled` echo

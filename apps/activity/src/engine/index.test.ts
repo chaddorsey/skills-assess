@@ -106,13 +106,31 @@ function load(
   // The dispatcher's contract, faked: one record entry per request, at once.
   // `openGraph` behaves as realisers/graph.ts and the simulation do: the echo
   // is expected, and ChartTabShown arrives a moment later — unless the graph
-  // is already open, in which case nothing is pressed.
+  // is already open, in which case nothing is pressed. The panel itself is
+  // open from the press on (upstream flips `ui.showChart` at once).
+  // `setGraphRange` (Unit E11) likewise: refused while the panel is closed,
+  // nothing pressed when the range is already shown, else the echo is
+  // expected and GraphDataRangeToggled arrives a moment later.
+  let range: "all" | "recent" = "recent";
   const dispatch = (request: ActionRequest): LadderDispatchHandle => {
     requests.push(request);
-    const e = record.append({ kind: "action-dispatched", source: request.source, action: request.action });
-    if (request.action.type === "openGraph" && !graphOpen) {
+    const a = request.action;
+    if (a.type === "setGraphRange" && !graphOpen) {
+      const reason = "the graph is closed: its Show All Data control is not on screen";
+      const r = record.append({ kind: "action-rejected", source: request.source, action: a, code: "refused", reason });
+      const p = Promise.resolve<LadderDispatchOutcome>({ ok: false, code: "refused", reason, seq: r.seq });
+      return { accepted: p, completed: p };
+    }
+    const e = record.append({ kind: "action-dispatched", source: request.source, action: a });
+    if (a.type === "openGraph" && !graphOpen) {
+      graphOpen = true;
       record.expectEcho("ChartTabShown", e.seq, 3000);
       clock.schedule(() => void ev("ChartTabShown"), 50);
+    }
+    if (a.type === "setGraphRange" && a.range !== range) {
+      range = a.range;
+      record.expectEcho("GraphDataRangeToggled", e.seq, 3000);
+      clock.schedule(() => void ev("GraphDataRangeToggled", { showAll: a.range === "all" }), 50);
     }
     const p = Promise.resolve<LadderDispatchOutcome>({ ok: true, seq: e.seq });
     return { accepted: p, completed: p };
@@ -259,7 +277,8 @@ describe("the M2 story at the level of the record", () => {
     expect(w.of("uptake").at(-1)).toMatchObject({ supportSeq: w.supports().at(-1)!.seq, outcome: "taken" });
   });
 
-  it("a fair test with a large fire and no student graph use: graph-tab rungs 1, 2, 3, then openGraph, then highlightGraph", async () => {
+  // Unit E11 added setGraphRange at rungs 4 and 5 (the second presses nothing).
+  it("a fair test with a large fire and no student graph use: graph-tab rungs 1, 2, 3, then openGraph and all the data, then highlightGraph", async () => {
     const w = load();
     await toFairTest(w);
     // The episode's first action (the glance at the tab) has just been dispatched.
@@ -277,7 +296,7 @@ describe("the M2 story at the level of the record", () => {
 
     await w.clock.advance(LADDER_WAIT_MS[3]);
     expect(rung()).toEqual([1, 2, 3, 4]);
-    expect(w.actions().at(-1)).toEqual({ type: "openGraph" });
+    expect(w.actions().slice(-3)).toEqual([{ type: "openGraph" }, { type: "moveTo", target: TAB }, { type: "setGraphRange", range: "all" }]);
     await w.clock.advance(100);
     const shown = w.of("student-event").filter((e) => e.name === "ChartTabShown");
     expect(shown).toHaveLength(1);
@@ -288,6 +307,11 @@ describe("the M2 story at the level of the record", () => {
       assistance: "revealed",
       supportSeq: w.supports("graph-tab")[3]!.seq,
     });
+    // Unit E11: all the data shown, by Hazbot, revealed with rung 4's support.
+    const ranged = w.of("action-dispatched").find((e) => e.action.type === "setGraphRange")!;
+    expect(w.of("student-event").filter((e) => e.name === "GraphDataRangeToggled")).toEqual([
+      expect.objectContaining({ actor: "hazbot", causeSeq: ranged.seq, assistance: "revealed", supportSeq: w.supports("graph-tab")[3]!.seq }),
+    ]);
     // Hazbot's own opening is not the student's uptake: the same episode goes on (plan amendment 34).
     expect(w.engine.ladder().open).toMatchObject({ target: "graph-tab", rung: 4 });
 
@@ -300,9 +324,15 @@ describe("the M2 story at the level of the record", () => {
       { type: "pointAt", target: TAB },
       { type: "pulse", anchor: "right-panel-tab" },
       { type: "openGraph" },
+      { type: "moveTo", target: TAB },
+      { type: "setGraphRange", range: "all" },
+      { type: "setGraphRange", range: "all" },
+      { type: "moveTo", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       { type: "highlightGraph", series: "zone2", stretch: "whole" },
       { type: "pointAt", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
     ]);
+    // The second asked for what was already shown: nothing more was toggled.
+    expect(w.of("student-event").filter((e) => e.name === "GraphDataRangeToggled")).toHaveLength(1);
     // In the record: the three cues, then the opening, then the highlight.
     const seqOf = (type: string) => w.of("action-dispatched").find((e) => e.seq > w.supports("graph-tab")[0]!.seq && e.action.type === type)!.seq;
     expect(w.supports("graph-tab")[2]!.seq).toBeLessThan(seqOf("openGraph"));
@@ -321,10 +351,11 @@ describe("the M2 story at the level of the record", () => {
     expect(w.supports("graph-tab")).toHaveLength(6);
     expect(w.of("uptake").at(-1)).toMatchObject({ supportSeq: w.supports("graph-tab").at(-1)!.seq, outcome: "timed-out" });
     expect(w.of("intent-refused")).toEqual([]);
-    // Hazbot never spoke, the prompt area was never used, and nothing pressed a control but the graph tab.
+    // Hazbot never spoke, the prompt area was never used, and nothing pressed a
+    // control but the graph tab and (Unit E11, amendment 58) its range control.
     expect(w.actions().some((a) => a.type === "say" || a.type === "setPrompt")).toBe(false);
     expect(new Set(w.actions().map((a) => a.type))).toEqual(
-      new Set(["lookAt", "moveTo", "pointAt", "pulse", "openGraph", "highlightGraph", "clearGraphHighlight", "goHome"]),
+      new Set(["lookAt", "moveTo", "pointAt", "pulse", "clearPulse", "openGraph", "setGraphRange", "highlightGraph", "clearGraphHighlight", "goHome"]),
     );
     // Nothing further is decided: the same evidence does not fire the row again.
     await w.clock.advance(5 * 60_000);

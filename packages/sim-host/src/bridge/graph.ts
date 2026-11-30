@@ -8,10 +8,15 @@
 // `ChartTabHidden` exactly as for a student, which is why the realiser
 // registers an expected echo (plan KE4).
 //
+// Unit E11 (plan amendment 58): the graph's own "Show All Data" / "Show Recent
+// Data" control is the one other control the host may press
+// (`reach.pressGraphRangeControl`); the simulation then logs
+// `GraphDataRangeToggled` exactly as for a student.
+//
 // Pure helpers below (`steepestStretch`, `wholeLinePoint`, `pointOnGraph`)
 // choose a page point on a drawn line; they read only a `GraphSnapshot`.
-import type { AxisRange, GraphHighlightSpec, GraphPoint, GraphLine, GraphSnapshot, Point, Rect } from "@hazbot/contracts";
-import type { ReachIn } from "./reach-in";
+import type { AxisRange, GraphRange, GraphRangeControl, GraphHighlightSpec, GraphPoint, GraphLine, GraphSnapshot, Point, Rect } from "@hazbot/contracts";
+import { GRAPH_RANGE_LABELS, type ReachIn } from "./reach-in";
 
 const num = (v: unknown): number => (typeof v === "number" ? v : Number(v));
 const finite = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
@@ -118,6 +123,37 @@ export function setGraphOpen(reach: ReachIn, open: boolean): GraphTabOutcome {
   if (!now) return null;
   if (now.open === open) return "already";
   const pressed = reach.pressGraphTab();
+  return pressed.ok && pressed.value ? "pressed" : null;
+}
+
+// The range control now, in host-page pixels; null when it is not in the
+// document (simulation not loaded, no chart).
+export function readGraphRange(reach: ReachIn): GraphRangeControl | null {
+  const found = reach.graphRangeControl();
+  if (!found.ok || !found.value) return null;
+  const frame = reach.frameRect();
+  const r = found.value.rect;
+  return {
+    range: GRAPH_RANGE_LABELS[found.value.label],
+    rect: { x: frame.x + r.x, y: frame.y + r.y, width: r.width, height: r.height },
+  };
+}
+
+// What asking for a range did: "pressed"; "already" (the graph already shows
+// that range; nothing pressed); "closed" (the panel is closed; nothing
+// pressed — a student cannot see the control then either); or null (no hook
+// or no control: not pressed).
+export type GraphRangeOutcome = "pressed" | "already" | "closed" | null;
+
+export function setGraphRange(reach: ReachIn, range: GraphRange): GraphRangeOutcome {
+  if (range !== "all" && range !== "recent") return null;
+  const now = readGraph(reach);
+  if (!now) return null;
+  if (!now.open) return "closed";
+  const control = readGraphRange(reach);
+  if (!control) return null;
+  if (control.range === range) return "already";
+  const pressed = reach.pressGraphRangeControl();
   return pressed.ok && pressed.value ? "pressed" : null;
 }
 

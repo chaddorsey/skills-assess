@@ -12,6 +12,10 @@
 //  - `highlightGraph{zone1, whole}` changes >= 40 plot-area pixels by >= 40 in
 //    some channel; after `clearGraphHighlight` at most 10 differ;
 //  - a student's click on the tab is stamped actor "student";
+//  - Unit E11: a student's press on "Show All Data" / "Show Recent Data" is
+//    stamped actor "student"; `setGraphRange all` then shows all the data
+//    (`bridge.graph.read().allData`), its GraphDataRangeToggled stamped actor
+//    "hazbot" with causeSeq = the dispatch; a second one presses nothing;
 //  - measurements for docs/completion/E1.md, printed as `E1-MEASURE {json}`
 //    (and written to $HAZBOT_E1_OUT/graph-measure.json when set).
 // One page load; the run takes several minutes.
@@ -170,6 +174,25 @@ test("the graph: Hazbot opens it (attributed), points at a line, and lights it i
   // A graph target does not exist while the panel is closed.
   expect((await h<any>(page, "resolveTarget", { kind: "graph", series: "zone1", stretch: "steepest" })).point).toBeNull();
 
+  // Beside the CLOSED graph tab: within arm's reach of its near edge (owner,
+  // 2026-11-23), and never over Restart (owner report after M2): either the
+  // feet are above the bar or Hazbot is clear of Restart sideways.
+  const tabStand = (await h<any>(page, "resolveTarget", { kind: "anchor", id: "right-panel-tab" })).stand;
+  const tabRect = (await h<any>(page, "bridge.anchorRect", "right-panel-tab")).rect;
+  const restart = await h<any>(page, "bridge.anchorRect", "restart-button");
+  expect(tabStand, "a standing spot for the graph tab").not.toBeNull();
+  expect(restart.found).toBe(true);
+  expect(tabRect.x - tabStand.x, "feet 40-110 px left of the tab: the hand reaches it").toBeGreaterThanOrEqual(40);
+  expect(tabRect.x - tabStand.x).toBeLessThanOrEqual(110);
+  expect(tabStand.y < restart.rect.y || tabStand.x - 50 > restart.rect.x + restart.rect.width).toBe(true);
+
+  // A pulse stays on, pulsing, until cleared (owner, 2026-11-23).
+  await dispatch(page, { type: "pulse", anchor: "right-panel-tab" });
+  await page.waitForTimeout(3000);
+  expect(await page.locator(".pulse-ring").count(), "the ring is still there after 3 s").toBe(1);
+  await dispatch(page, { type: "clearPulse" });
+  expect(await page.locator(".pulse-ring").count(), "clearPulse removes it").toBe(0);
+
   // ---- openGraph: pressed once, the echo is Hazbot's ----
   const shownBefore = (await chartTabShown(page)).length;
   const opened = await dispatch(page, { type: "openGraph" });
@@ -207,10 +230,12 @@ test("the graph: Hazbot opens it (attributed), points at a line, and lights it i
   measure.zone1SteepestNearestLinePixelPx = near;
   expect(near, "a pixel of zone 1's line colour within 3 px of the point").not.toBeNull();
   expect(near!).toBeLessThanOrEqual(3);
-  // Hazbot would stand left of the panel, not over the graph.
-  const panel = await h<any>(page, "bridge.anchorRect", "right-panel");
-  expect(panel.found).toBe(true);
-  expect(target.stand.x).toBeLessThan(panel.rect.x);
+  // Owner, 2026-11-23 (plan amendment 60): Hazbot stands right next to the
+  // line, within an arm's reach of the point (hand about 47-63 px from the
+  // feet), and not on the point itself.
+  const dx = Math.abs(target.stand.x - p.x);
+  expect(dx, "feet within arm's reach of the point, horizontally").toBeGreaterThanOrEqual(30);
+  expect(dx).toBeLessThanOrEqual(95);
 
   // ---- highlightGraph{zone1, whole}: drawn by the chart itself ----
   const lit = await dispatch(page, { type: "highlightGraph", series: "zone1", stretch: "whole" });
@@ -250,6 +275,51 @@ test("the graph: Hazbot opens it (attributed), points at a line, and lights it i
   await page.mouse.move(40, 40);
   await frames(page);
   measure.all = summarise(await h<any>(page, "bridge.graph.read"));
+
+  // The student's own press on the range control is the student's.
+  const rangeToggles = async (): Promise<any[]> =>
+    (await h<any[]>(page, "record")).filter((e) => e.kind === "student-event" && e.name === "GraphDataRangeToggled");
+  expect((await rangeToggles()).at(-1), "GraphDataRangeToggled after a student press").toMatchObject({ actor: "student", causeSeq: null });
+
+  // ---- Unit E11 (plan amendment 58): setGraphRange presses the range control ----
+  // Back to the recent view, as a student; then Hazbot shows all the data.
+  await sim.getByText("Show Recent Data", { exact: true }).click();
+  await expect.poll(async () => (await h<any>(page, "bridge.graph.range")).range).toBe("recent");
+  await expect.poll(async () => (await h<any>(page, "bridge.graph.read")).allData).toBe(false);
+  expect((await rangeToggles()).at(-1), "the student's second press is the student's too").toMatchObject({ actor: "student", causeSeq: null });
+  const togglesBefore = (await rangeToggles()).length;
+  // Dispatch, and read the graph in the same task as the press (for E11.md:
+  // whether the chart has redrawn before anything queued after it could look).
+  const ranged = await page.evaluate(async () => {
+    const hz = (window as any).__hazbot;
+    const pending = hz.dispatch({ source: "rules", action: { type: "setGraphRange", range: "all" } });
+    const g = hz.bridge.graph.read();
+    const sameTask = { allData: g.allData, hours: g.hours, points: g.series.map((x: any) => x.points.length) };
+    return { ...(await pending), sameTask };
+  });
+  measure.rangeSameTask = ranged.sameTask;
+  expect(ranged.accepted, "setGraphRange all accepted").toMatchObject({ ok: true });
+  expect(ranged.completed).toMatchObject({ ok: true });
+  expect((await h<any>(page, "bridge.graph.read")).allData, "all the data is shown").toBe(true);
+  expect((await h<any>(page, "bridge.graph.range")).range).toBe("all");
+  await expect.poll(async () => (await rangeToggles()).length).toBe(togglesBefore + 1);
+  expect((await rangeToggles()).at(-1), "GraphDataRangeToggled after setGraphRange").toMatchObject({
+    actor: "hazbot",
+    causeSeq: ranged.accepted.seq,
+    data: { showAll: true },
+  });
+  // Idempotent: already all, nothing pressed, no new GraphDataRangeToggled.
+  const rangedAgain = await dispatch(page, { type: "setGraphRange", range: "all" });
+  expect(rangedAgain.accepted).toMatchObject({ ok: true });
+  await page.waitForTimeout(1500);
+  expect((await rangeToggles()).length, "a second setGraphRange all presses nothing").toBe(togglesBefore + 1);
+  expect((await h<any>(page, "bridge.graph.read")).allData).toBe(true);
+  // The control lies inside the open panel.
+  const panel = await h<any>(page, "bridge.anchorRect", "right-panel");
+  const control = await h<any>(page, "bridge.graph.range");
+  measure.rangeControlRect = control.rect;
+  expect(control.rect.x).toBeGreaterThanOrEqual(panel.rect.x);
+  expect(control.rect.x + control.rect.width).toBeLessThanOrEqual(panel.rect.x + panel.rect.width + 1);
 
   const all = measure.all as any;
   const recentM = measure.recent as any;

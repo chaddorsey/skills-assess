@@ -4,7 +4,7 @@
 // survive `structuredClone` unchanged, which is what keeps a later
 // message-based (cross-origin) bridge possible.
 
-import type { RegionName } from "./actions";
+import type { GraphRange, RegionName } from "./actions";
 
 // A rectangle in host-page viewport pixels.
 export interface Rect {
@@ -157,4 +157,14 @@ export interface GraphSnapshot {
   readonly acres: AxisRange | null;
   readonly series: readonly GraphLine[];
   readonly highlight: GraphHighlightSpec | null;
+}
+
+// The graph's own "Show All Data" / "Show Recent Data" control (Unit E11, plan
+// amendment 58). `range` is what the graph shows NOW, read from the control's
+// label: "Show All Data" is up while the recent hours are shown. `rect` is the
+// control's box in host-page pixels (off to the right of the frame while the
+// panel is closed).
+export interface GraphRangeControl {
+  readonly range: GraphRange;
+  readonly rect: Rect;
 }

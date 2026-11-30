@@ -10,8 +10,12 @@
 //   A cross-origin frame is `"unreachable"`.
 // - Reads of the model are reads only (K3). The writes this file makes are:
 //   the `inert` attribute on an element (blocking), one press of the graph
-//   panel's own tab (`pressGraphTab`, plan Unit E1: the one simulation control
-//   Hazbot may press), and nothing else. Camera
+//   panel's own tab (`pressGraphTab`, plan Unit E1), one press of the graph's
+//   own "Show All Data" / "Show Recent Data" control (`pressGraphRangeControl`,
+//   Unit E11, plan amendment 58), and nothing else. Those two are the ONLY
+//   simulation controls the host can press: each press function takes NO
+//   argument and finds its one control by a fixed selector, so no caller can
+//   point it at anything else (graph.test.ts asserts it). Camera
 //   pose and highlight writes go through the patch globals, in `camera.ts`
 //   and `highlight.ts`, which get the live objects from here per call.
 import type { CellRef, CellStateSnapshot, GridInfo, Rect } from "@hazbot/contracts";
@@ -116,9 +120,20 @@ export interface ReachIn {
   graph(): Reach<LiveGraph>;
   // UNIT E1 ADDITION: clicks the graph panel's own tab (test id
   // "right-panel-tab") exactly as a student's click would, which toggles the
-  // panel. The value is false when the tab is not in the document. This is
-  // the ONLY simulation control the host ever presses (plan Boundaries).
+  // panel. The value is false when the tab is not in the document. With
+  // pressGraphRangeControl below, the ONLY simulation controls the host ever
+  // presses (plan Boundaries, amendment 58).
   pressGraphTab(): Reach<boolean>;
+  // UNIT E11 ADDITION (plan amendment 58): the graph's own range control —
+  // the one element inside the graph panel whose whole text is "Show All
+  // Data" or "Show Recent Data" (upstream line-chart-controls.tsx; it has no
+  // test id). Read: its label and rectangle in the iframe's viewport pixels,
+  // or null when it is not in the document (or the label matches more than
+  // one element). Press: a real click on it, exactly as a student's; false
+  // when it is not there. Takes no argument: it can press nothing else. With
+  // pressGraphTab, the ONLY simulation controls the host ever presses.
+  graphRangeControl(): Reach<{ readonly label: GraphRangeLabel; readonly rect: Rect } | null>;
+  pressGraphRangeControl(): Reach<boolean>;
   // Sets or removes `inert` on the element with the test id. The value is
   // false when no such element exists right now.
   setInert(testId: string, on: boolean): Reach<boolean>;
@@ -134,6 +149,27 @@ export interface ReachIn {
   // handlers. Only listens; never prevents or stops anything. Returns the
   // function that stops listening. A reload makes a new document: listen again.
   onPointer(callback: (phase: "down" | "up") => void): Reach<() => void>;
+}
+
+// The range control's two labels (upstream line-chart-controls.tsx,
+// `toggleButtonText`), and the range the graph shows while each is up: the
+// button names what pressing it WILL show.
+export const GRAPH_RANGE_LABELS = { "Show All Data": "recent", "Show Recent Data": "all" } as const;
+export type GraphRangeLabel = keyof typeof GRAPH_RANGE_LABELS;
+const isRangeLabel = (t: string): t is GraphRangeLabel => Object.prototype.hasOwnProperty.call(GRAPH_RANGE_LABELS, t);
+
+// The range control inside the graph panel: the single leaf element, under the
+// chart's controls, whose whole text is one of the two labels. The panel is
+// found by its test id ("right-panel", an extra anchor) and the controls by
+// upstream's own element id ("line-chart-controls"); the CSS-module class is
+// hashed, so it is not used.
+function findRangeControl(d: Document): HTMLElement | null {
+  const box = d.querySelector('[data-testid="right-panel"] #line-chart-controls');
+  if (!box) return null;
+  const found = Array.from(box.querySelectorAll("*")).filter(
+    (el) => el.childElementCount === 0 && isRangeLabel((el.textContent ?? "").trim()),
+  );
+  return found.length === 1 ? (found[0] as HTMLElement) : null;
 }
 
 const selector = (testId: string): string => `[data-testid="${testId.replace(/["\\]/g, "\\$&")}"]`;
@@ -331,6 +367,26 @@ export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
       if (!tab || typeof tab.click !== "function") return ok(false);
       // A real click event; it bubbles to upstream's handler on the tab's parent.
       tab.click();
+      return ok(true);
+    },
+
+    graphRangeControl() {
+      const d = doc();
+      if (!d.ok) return d;
+      const el = findRangeControl(d.value);
+      if (!el) return ok(null);
+      const r = el.getBoundingClientRect();
+      const label = (el.textContent ?? "").trim() as GraphRangeLabel;
+      return ok({ label, rect: { x: num(r.left), y: num(r.top), width: num(r.width), height: num(r.height) } });
+    },
+
+    pressGraphRangeControl() {
+      const d = doc();
+      if (!d.ok) return d;
+      const el = findRangeControl(d.value);
+      if (!el || typeof el.click !== "function") return ok(false);
+      // A real click event; React hears it as a student's click.
+      el.click();
       return ok(true);
     },
 

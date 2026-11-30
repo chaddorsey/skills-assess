@@ -21,6 +21,8 @@ import type {
   CellRef,
   CellStateSnapshot,
   GraphHighlightSpec,
+  GraphRange,
+  GraphRangeControl,
   GraphSnapshot,
   HighlightRequest,
   Projected,
@@ -31,7 +33,15 @@ import { anchorRect } from "./anchors";
 import { createBlocking } from "./blocking";
 import { framePose, readLimits, snapshotCamera, writePose, type CameraLimits } from "./camera";
 import { clearHighlight, getHighlight, setHighlight, type HighlightState } from "./highlight";
-import { readGraph, setGraphHighlight, setGraphOpen, type GraphTabOutcome } from "./graph";
+import {
+  readGraph,
+  readGraphRange,
+  setGraphHighlight,
+  setGraphOpen,
+  setGraphRange,
+  type GraphRangeOutcome,
+  type GraphTabOutcome,
+} from "./graph";
 import { createPointerWatch } from "./pointer";
 import { projectCell, projectCells } from "./projection";
 import { createReachIn, type NotReadyReason, type SimStatus } from "./reach-in";
@@ -107,6 +117,12 @@ export interface Bridge {
     // it is not already in that state. See GraphTabOutcome.
     open(): GraphTabOutcome;
     close(): GraphTabOutcome;
+    // UNIT E11 ADDITION (plan amendment 58): the graph's own "Show All Data"
+    // / "Show Recent Data" control — what range it says is shown and where it
+    // is (null when not in the document), and pressing it, only when the
+    // panel is open and not already showing that range. See GraphRangeOutcome.
+    range(): GraphRangeControl | null;
+    setRange(range: GraphRange): GraphRangeOutcome;
   };
 
   // True while blocking has an observer or load listener installed.
@@ -180,6 +196,8 @@ export function createBridge(iframe: HTMLIFrameElement): Bridge {
       highlight: (spec) => setGraphHighlight(reach, spec),
       open: () => setGraphOpen(reach, true),
       close: () => setGraphOpen(reach, false),
+      range: () => readGraphRange(reach),
+      setRange: (range) => setGraphRange(reach, range),
     },
     watching: () => blocking.watching(),
     dispose() {
@@ -196,7 +214,7 @@ export { createReachIn } from "./reach-in";
 export type { CameraLimits, WorldBox } from "./camera";
 export { framePoseForBox } from "./camera";
 export type { HighlightState } from "./highlight";
-export type { GraphTabOutcome, Stretch } from "./graph";
+export type { GraphRangeOutcome, GraphTabOutcome, Stretch } from "./graph";
 export { drawnSeries, largestRisePx, pointOnGraph, steepestStretch, wholeLinePoint } from "./graph";
 export { cellToWorld, projectWorld } from "./projection";
 export { deriveRegions, findRegion, FIRE_STATE } from "./regions";

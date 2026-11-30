@@ -239,6 +239,18 @@ test("upstream contract: patch globals, model fields and all ten anchor test ids
   expect([...EXTRA_ANCHOR_IDS].sort(), "the three extra anchors").toEqual(["right-panel", "right-panel-tab", "vegetation-key-switch"]);
   // The graph through the bridge: closed at start; reading it presses nothing.
   expect.soft(await page.evaluate(() => (window as any).__hazbot.bridge.graph.read()?.open), "bridge.graph.read().open at start").toBe(false);
+  // Unit E11 (plan amendment 58): the graph's range control. Upstream gives it
+  // no test id and no role (a bare div, src/charts/components/line-chart-controls.tsx);
+  // the bridge finds it as the one element inside the graph panel, under
+  // upstream's #line-chart-controls, whose whole text is "Show All Data" or
+  // "Show Recent Data". At start it offers to show all (the recent view is on).
+  await expect.soft(
+    sim.locator('[data-testid="right-panel"] #line-chart-controls').getByText("Show All Data", { exact: true }),
+    "the graph's Show All Data control exists inside the graph panel",
+  ).toHaveCount(1);
+  const rangeControl = await page.evaluate(() => (window as any).__hazbot.bridge.graph.range());
+  expect.soft(rangeControl?.range, "bridge.graph.range().range at start").toBe("recent");
+  expect.soft(rangeControl?.rect?.width ?? 0, "bridge.graph.range() has a box").toBeGreaterThan(0);
 
   // Every id in the contract was checked somewhere above.
   expect([...seen].sort(), "all ten ANCHOR_IDS were checked").toEqual([...ANCHOR_IDS].sort());

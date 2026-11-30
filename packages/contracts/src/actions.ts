@@ -74,6 +74,11 @@ export const GRAPH_SERIES = ["zone1", "zone2", "zone3"] as const;
 export type GraphSeries = (typeof GRAPH_SERIES)[number];
 export const GRAPH_STRETCHES = ["whole", "steepest"] as const;
 export type GraphStretch = (typeof GRAPH_STRETCHES)[number];
+// How much of the run the graph shows (Unit E11, plan amendment 58): every
+// hour ("all") or the simulation's default, the most recent twenty points
+// ("recent").
+export const GRAPH_RANGES = ["all", "recent"] as const;
+export type GraphRange = (typeof GRAPH_RANGES)[number];
 
 export type Target =
   | { readonly kind: "anchor"; readonly id: AnyAnchorId }
@@ -129,6 +134,9 @@ export interface EmoteAction { readonly type: "emote"; readonly name: Emote }
 export interface GoHomeAction { readonly type: "goHome" }
 // A nonverbal cue on a control (R24). Any anchor, extras included.
 export interface PulseAction { readonly type: "pulse"; readonly anchor: AnyAnchorId }
+// End every pulse ring (owner, 2026-11-23: a pulse stays on, pulsing, until
+// cleared — the ladder clears it when its episode ends).
+export interface ClearPulseAction { readonly type: "clearPulse" }
 // Words. `presenter` says whether Hazbot (a bubble at its head) or the
 // activity (the prompt area) is speaking.
 export interface SayAction {
@@ -144,6 +152,11 @@ export interface RestoreViewAction { readonly type: "restoreView" }
 // The record attributes the resulting ChartTabShown / ChartTabHidden to Hazbot.
 export interface OpenGraphAction { readonly type: "openGraph" }
 export interface CloseGraphAction { readonly type: "closeGraph" }
+// Show all the run's hours on the graph, or only the recent ones, by pressing
+// the graph's own "Show All Data" / "Show Recent Data" control (Unit E11, plan
+// amendment 58: a view action — it changes what is shown, not the experiment).
+// The record attributes the resulting GraphDataRangeToggled to Hazbot.
+export interface SetGraphRangeAction { readonly type: "setGraphRange"; readonly range: GraphRange }
 
 // annotate — highlight a region inside the simulation's own rendering (K12).
 export interface HighlightAction {
@@ -191,11 +204,13 @@ export type Action =
   | EmoteAction
   | GoHomeAction
   | PulseAction
+  | ClearPulseAction
   | SayAction
   | ViewAction
   | RestoreViewAction
   | OpenGraphAction
   | CloseGraphAction
+  | SetGraphRangeAction
   | HighlightAction
   | ClearHighlightAction
   | HighlightGraphAction
@@ -218,11 +233,13 @@ export const ACTION_TYPES = [
   "emote",
   "goHome",
   "pulse",
+  "clearPulse",
   "say",
   "view",
   "restoreView",
   "openGraph",
   "closeGraph",
+  "setGraphRange",
   "highlight",
   "clearHighlight",
   "highlightGraph",
@@ -265,6 +282,7 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   emote: { tier: "indicate", words: false, params: { name: { kind: "enum", values: EMOTES } } },
   goHome: { tier: "indicate", words: false, params: {} },
   pulse: { tier: "indicate", words: false, params: { anchor: { kind: "anyAnchor" } } },
+  clearPulse: { tier: "indicate", words: false, params: {} },
   say: {
     tier: "indicate",
     words: true,
@@ -274,6 +292,7 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   restoreView: { tier: "view", words: false, params: {} },
   openGraph: { tier: "view", words: false, params: {} },
   closeGraph: { tier: "view", words: false, params: {} },
+  setGraphRange: { tier: "view", words: false, params: { range: { kind: "enum", values: GRAPH_RANGES } } },
   highlight: {
     tier: "annotate",
     words: false,

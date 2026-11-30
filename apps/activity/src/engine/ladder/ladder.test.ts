@@ -85,7 +85,10 @@ function harness(extra: Partial<LadderOptions> = {}, initial: readonly EvidenceE
 
   // The dispatcher's contract, faked: validate nothing, write one record entry
   // per request at once, settle both promises at once. An accepted openGraph
-  // registers the echo exactly as realisers/graph.ts does.
+  // registers the echo exactly as realisers/graph.ts does; so does an accepted
+  // setGraphRange (Unit E11) — only when it would press, i.e. the graph does
+  // not already show that range.
+  let range: "all" | "recent" = "recent";
   const dispatch = (request: ActionRequest): LadderDispatchHandle => {
     requests.push(request);
     let outcome: LadderDispatchOutcome;
@@ -101,6 +104,10 @@ function harness(extra: Partial<LadderOptions> = {}, initial: readonly EvidenceE
     } else {
       const e = record.append({ kind: "action-dispatched", source: request.source, action: request.action });
       if (request.action.type === "openGraph") record.expectEcho("ChartTabShown", e.seq, 3000);
+      if (request.action.type === "setGraphRange" && request.action.range !== range) {
+        range = request.action.range;
+        record.expectEcho("GraphDataRangeToggled", e.seq, 3000);
+      }
       outcome = { ok: true, seq: e.seq };
     }
     const p = Promise.resolve(outcome);
@@ -155,7 +162,10 @@ async function quiet(h: Harness) {
 // ---- the plan's "Complete when" ---------------------------------------------
 
 describe("graph-tab: the exact action sequence at rungs 1–5", () => {
-  it("lookAt; moveTo+pointAt; pulse; openGraph; highlightGraph+pointAt graph — then the highlight is cleared", async () => {
+  // Unit E11 changed rungs 4 and 5: was `openGraph` and `highlightGraph,
+  // pointAt graph`. All the data is shown at the reveal, and again (a no-op if
+  // it already is) before the line is lit.
+  it("lookAt; moveTo+pointAt; pulse; openGraph+setGraphRange all; setGraphRange all+highlightGraph+pointAt graph — then the highlight is cleared", async () => {
     const h = harness();
     expect(h.ladder.start(GRAPH_TAB, { ceiling: 5 })).toEqual({ ok: true, episode: 1, rung: 1 });
     await h.clock.advance(0);
@@ -173,10 +183,12 @@ describe("graph-tab: the exact action sequence at rungs 1–5", () => {
         { type: "pointAt", target: TAB },
       ],
       [{ type: "pulse", anchor: "right-panel-tab" }],
-      [{ type: "openGraph" }],
+      [{ type: "openGraph" }, { type: "moveTo", target: TAB }, { type: "setGraphRange", range: "all" }],
       // DEVIATION (docs/completion/E6.md): the plan names rung 5 "pointAt
       // graph"; the line is also lit in the graph's own drawing first.
       [
+        { type: "setGraphRange", range: "all" },
+        { type: "moveTo", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
         { type: "highlightGraph", series: "zone2", stretch: "whole" },
         { type: "pointAt", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       ],
@@ -188,13 +200,25 @@ describe("graph-tab: the exact action sequence at rungs 1–5", () => {
     // Wait out rung 5: ceiling reached, the episode ends timed-out, and the
     // graph highlight it put up is cleared (plan amendment 31).
     await h.clock.advance(LADDER_WAIT_MS[5]);
-    expect(h.actions().slice(seen)).toEqual([{ type: "clearGraphHighlight" }]);
+    // The rung-3 pulse ring and the highlight are undone: the graph stays open
+    // and showing all the data (Unit E11: the range is not set back to recent).
+    expect(h.actions().slice(seen)).toEqual(expect.arrayContaining([{ type: "clearPulse" }, { type: "clearGraphHighlight" }]));
+    expect(h.actions().slice(seen)).toHaveLength(2);
     expect(h.uptakes().map((u) => [u.supportSeq, u.outcome])).toEqual(
       h.supports().map((s) => [s.seq, "timed-out"]),
     );
     expect(h.ladder.state().open).toBeNull();
     expect(h.ladder.state().last).toMatchObject({ outcome: "timed-out", endReason: "exhausted", highestRealised: 5 });
     expect(h.actions().some((a) => a.type === "operate")).toBe(false);
+  });
+
+  it("every support entry carries the presenter its rung has in LADDER_RUNGS", async () => {
+    const h = harness();
+    h.ladder.start(GRAPH_TAB, { ceiling: 7 });
+    for (let r = 1; r <= 7; r++) await h.clock.advance(LADDER_WAIT_MS[r as 1]);
+    const seen = h.supports().map((s) => [s.ladderRung, s.presenter]);
+    expect(seen.length).toBeGreaterThan(0);
+    for (const [rung, presenter] of seen) expect(presenter).toBe((rung as number) >= 1 && (rung as number) <= 5 ? "hazbot" : "activity");
   });
 
   it("each support entry precedes its rung's actions in the record", async () => {
@@ -315,7 +339,7 @@ describe("a Hazbot-opened graph", () => {
     const h = harness();
     h.ladder.start({ ...GRAPH_TAB, rung: 4 });
     await h.clock.advance(0);
-    expect(h.actions()).toEqual([{ type: "openGraph" }]);
+    expect(h.actions()).toEqual([{ type: "openGraph" }, { type: "moveTo", target: TAB }, { type: "setGraphRange", range: "all" }]);
     const rung4 = h.supports().at(-1)!;
     const dispatched = h.record.entries().find((e) => e.kind === "action-dispatched")!;
 
@@ -421,7 +445,12 @@ describe("a dispatcher refusal", () => {
     expect(rejected).toHaveLength(1);
     expect(h.supports().map((s) => s.ladderRung)).toEqual([3, 4]);
     expect(h.uptakes()).toEqual([expect.objectContaining({ supportSeq: h.supports()[0]!.seq, outcome: "superseded" })]);
-    expect(h.actions()).toEqual([{ type: "pulse", anchor: "right-panel-tab" }, { type: "openGraph" }]);
+    expect(h.actions()).toEqual([
+      { type: "pulse", anchor: "right-panel-tab" },
+      { type: "openGraph" },
+      { type: "moveTo", target: TAB },
+      { type: "setGraphRange", range: "all" },
+    ]);
     // The refused rung lends no assistance: the highest REALISED rung is 4.
     expect(h.ladder.state().open).toMatchObject({ rung: 4, highestRealised: 4 });
   });
@@ -452,10 +481,57 @@ describe("a dispatcher refusal", () => {
     h.ladder.start({ ...GRAPH_TAB, rung: 5 });
     await h.clock.advance(LADDER_WAIT_MS[5]);
     expect(h.actions()).toEqual([
+      { type: "setGraphRange", range: "all" },
+      { type: "moveTo", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       { type: "highlightGraph", series: "zone2", stretch: "whole" },
       { type: "pointAt", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       { type: "clearGraphHighlight" },
     ]);
+  });
+});
+
+// Unit E11 (plan amendment 58): Hazbot shows all the graph's data.
+describe("a Hazbot-shown range", () => {
+  it("at rung 4 the GraphDataRangeToggled echo is actor hazbot, revealed with rung 4's support, and ends nothing", async () => {
+    const h = harness();
+    h.ladder.start({ ...GRAPH_TAB, rung: 4 });
+    await h.clock.advance(0);
+    const rung4 = h.supports().at(-1)!;
+    const pressed = h.record.entries().find((e) => e.kind === "action-dispatched" && e.action.type === "setGraphRange")!;
+    h.student("ChartTabShown");
+    const echo = h.student("GraphDataRangeToggled", { showAll: true });
+    expect(echo).toMatchObject({ actor: "hazbot", causeSeq: pressed.seq, assistance: "revealed", supportSeq: rung4.seq });
+    expect(h.uptakes()).toEqual([]);
+    expect(h.ladder.state().open).toMatchObject({ rung: 4, phase: "waiting" });
+  });
+
+  it("a student who opened the graph themselves still gets all the data shown at rung 5, before the line is lit", async () => {
+    const h = harness();
+    h.student("ChartTabShown"); // the student's own, no episode: unaided
+    h.ladder.start({ ...GRAPH_TAB, rung: 5 });
+    await h.clock.advance(0);
+    expect(h.actions()).toEqual([
+      { type: "setGraphRange", range: "all" },
+      { type: "moveTo", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
+      { type: "highlightGraph", series: "zone2", stretch: "whole" },
+      { type: "pointAt", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
+    ]);
+    const rung5 = h.supports().at(-1)!;
+    expect(h.student("GraphDataRangeToggled", { showAll: true })).toMatchObject({
+      actor: "hazbot", assistance: "revealed", supportSeq: rung5.seq,
+    });
+  });
+
+  it("outside any episode a Hazbot-shown range is revealed with a null support; the student's own press is unaided", () => {
+    const h = harness();
+    const d = h.record.append({ kind: "action-dispatched", source: "script", action: { type: "setGraphRange", range: "all" } });
+    h.record.expectEcho("GraphDataRangeToggled", d.seq, 3000);
+    expect(h.student("GraphDataRangeToggled", { showAll: true })).toMatchObject({ actor: "hazbot", assistance: "revealed", supportSeq: null });
+    // Hazbot showing only the recent data again hides, like a closed graph: unaided.
+    const back = h.record.append({ kind: "action-dispatched", source: "script", action: { type: "setGraphRange", range: "recent" } });
+    h.record.expectEcho("GraphDataRangeToggled", back.seq, 3000);
+    expect(h.student("GraphDataRangeToggled", { showAll: false })).toMatchObject({ actor: "hazbot", assistance: "unaided", supportSeq: null });
+    expect(h.student("GraphDataRangeToggled", { showAll: true })).toMatchObject({ actor: "student", assistance: "unaided", supportSeq: null });
   });
 });
 
@@ -527,6 +603,8 @@ describe("rungs 6–7: words from the caller; rung 8 unreachable", () => {
     await h.clock.advance(600_000);
     expect(h.supports().map((s) => s.ladderRung)).toEqual([5, 6, 7]);
     expect(h.actions()).toEqual([
+      { type: "setGraphRange", range: "all" },
+      { type: "moveTo", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       { type: "highlightGraph", series: "zone2", stretch: "whole" },
       { type: "pointAt", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
       { type: "say", presenter: "hazbot", text: ask.text },

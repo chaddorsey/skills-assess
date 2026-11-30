@@ -23,12 +23,21 @@
 //
 // A Hazbot-caused entry that a target shows, outside 1–2, is `revealed` / null
 // (plan amendment 38); one that no target shows, and any activity-caused
-// entry, is `unaided` / null.
+// entry, is `unaided` / null — with one exception (Unit E11): Hazbot showing
+// all the graph's data (GraphDataRangeToggled, showAll true) brought more of
+// the run into view, so it is `revealed`, naming the open episode's highest
+// realised support (rung 4 or 5 on the graph tab) or null outside any
+// episode. No target shows it (it is not the uptake of anything), and
+// Hazbot showing only the recent data again hides, so that stays `unaided`.
 import { LADDER_RUNGS, type AssistanceStamp, type LadderRung } from "@hazbot/contracts";
 import type { Episode } from "./episode";
 import type { TargetMemory } from "./fade";
 import type { LadderSubject } from "./ports";
 import { LADDER_TARGETS, LADDER_TARGET_IDS, studentAuthored, type LadderTargetId } from "./targets";
+
+// Who the student sees giving support at a rung (LADDER_RUNGS' presenter column).
+export const presenterOf = (rung: LadderRung): "hazbot" | "activity" =>
+  LADDER_RUNGS.find((r) => r.rung === rung)?.presenter ?? "activity";
 
 export const UNAIDED: AssistanceStamp = { assistance: "unaided", supportSeq: null };
 export const REVEALED_UNSUPPORTED: AssistanceStamp = { assistance: "revealed", supportSeq: null };
@@ -53,10 +62,23 @@ function stampOf(
   return UNAIDED;
 }
 
+// Unit E11: Hazbot pressed the graph's Show All Data control.
+const hazbotShowedAllData = (subject: LadderSubject): boolean =>
+  subject.kind === "student-event" &&
+  subject.actor === "hazbot" &&
+  subject.name === "GraphDataRangeToggled" &&
+  (subject.data as { showAll?: unknown } | null | undefined)?.showAll === true;
+
 export function assistFor(subject: LadderSubject, view: AssistView): AssistanceStamp {
   const student = studentAuthored(subject);
   const shown = LADDER_TARGET_IDS.filter((t) => LADDER_TARGETS[t].shows(subject));
-  if (shown.length === 0) return UNAIDED;
+  if (shown.length === 0) {
+    if (hazbotShowedAllData(subject)) {
+      const h = view.open && !view.open.ended ? view.open.highest() : null;
+      return { assistance: "revealed", supportSeq: h?.seq ?? null };
+    }
+    return UNAIDED;
+  }
   // The open episode's target first, then the table's order.
   const openTarget = view.open && !view.open.ended ? view.open.target.id : null;
   const order = openTarget && shown.includes(openTarget) ? [openTarget, ...shown.filter((t) => t !== openTarget)] : shown;

@@ -30,11 +30,13 @@
         "emote",
         "goHome",
         "pulse",
+        "clearPulse",
         "say",
         "view",
         "restoreView",
         "openGraph",
         "closeGraph",
+        "setGraphRange",
         "highlight",
         "clearHighlight",
         "highlightGraph",
@@ -314,6 +316,18 @@
         {
           "type": "object",
           "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "clearPulse"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
             "type",
             "presenter",
             "text"
@@ -386,6 +400,25 @@
           "properties": {
             "type": {
               "const": "closeGraph"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "range"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "setGraphRange"
+            },
+            "range": {
+              "enum": [
+                "all",
+                "recent"
+              ]
             }
           }
         },
