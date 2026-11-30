@@ -480,7 +480,8 @@ in this unit. Later units may amend `sim.ts` and record why (amendment 68).
 
 **Verification:** Gates A and C pass.
 
-- [ ] **S2: Per-simulation builds, iframe, parameters and storage** — Model: Opus 5.5
+- [x] **S2: Per-simulation builds, iframe, parameters and storage** — Model: Opus 5.5
+  *(Ticked 2026-11-30 with one recorded failure: gate B passes 12 of 13 specs; `m1` fails 3 of 3 at `m1.spec.ts:83`, as it did 10 of 10 at baseline `b6df0f4`. Evidence: `docs/completion/S2.md`, "Orchestrator verification". The owner's decision on `m1` is open.)*
 
 **Goal:** Move wildfire's fixtures and bundle under its key; add the `sim` and `page`
 parameters with their error paths; namespace evidence storage (K8).
