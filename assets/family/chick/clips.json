@@ -138,5 +138,20 @@
     "name": "hatch",
     "seconds": 1.0,
     "loop": false
+  },
+  {
+    "name": "squabble-talk",
+    "seconds": 2.0,
+    "loop": true
+  },
+  {
+    "name": "squabble-listen",
+    "seconds": 2.0,
+    "loop": true
+  },
+  {
+    "name": "squabble-interject",
+    "seconds": 0.625,
+    "loop": false
   }
 ]

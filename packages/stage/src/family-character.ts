@@ -991,6 +991,14 @@ export class FamilyCharacter extends Character implements SignHost {
   // nose twitch").
   private accents: { name: string; clip: OverlayClip; time: number; resolve: (done: boolean) => void }[] = [];
   private accentIn = 3 + Math.random() * 5;
+  /**
+   * False pauses the IDLE_ACCENTS (an explicit `accent()` still plays). The
+   * activity's huddle (FR-16) turns them off while the siblings argue: the
+   * rabbit's squabble clips key its muzzle and teeth every frame, and a nose
+   * twitch layered on top would put the mouth out of step
+   * (docs/completion/FR-H-rabbit.md, judgement point 5).
+   */
+  idleAccents = true;
 
   /** Clip names with sidecar channel "addon" (accents). */
   get accentClips(): string[] {
@@ -1019,7 +1027,7 @@ export class FamilyCharacter extends Character implements SignHost {
   }
 
   private stepAccents(dt: number): void {
-    if (dt > 0 && !this.moving && !this.reducedMotion && this.accents.length === 0) {
+    if (dt > 0 && this.idleAccents && !this.moving && !this.reducedMotion && this.accents.length === 0) {
       this.accentIn -= dt;
       if (this.accentIn <= 0) {
         this.accentIn = 3 + Math.random() * 5;

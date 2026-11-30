@@ -45,6 +45,9 @@ const ID = "rabbit";
 // own speak, react-surprise, react-concern, change-of-mind and scramble-run,
 // the add-on bones muzzle and teeth, and the one-shots nose-twitch and
 // teeth-chatter on those two bones.
+// The huddle (FR-16; docs/completion/FR-H-rabbit.md) added squabble-talk,
+// squabble-listen and squabble-interject.
+const SQUABBLE_CLIPS = ["squabble-talk", "squabble-listen", "squabble-interject"] as const;
 const OWN_CLIPS = [
   "eager-idle",
   "celebrate",
@@ -58,6 +61,7 @@ const OWN_CLIPS = [
   "teeth-chatter",
   "enter-hop",
   "hop-back",
+  ...SQUABBLE_CLIPS,
   "ears-perk",
   "ears-pinned",
   "ears-fold",
@@ -251,7 +255,7 @@ describe("rabbit.glb: what the manifest promises", () => {
       const nodes = new Set(rig.clips.find((c) => c.name === name)!.tracks.map((t) => t.node));
       expect([...nodes].sort(), name).toEqual(ears);
     }
-    for (const name of ["eager-idle", "enter-hop", "hop-back", "celebrate", "react-positive", "speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run"]) {
+    for (const name of ["eager-idle", "enter-hop", "hop-back", "celebrate", "react-positive", "speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run", ...SQUABBLE_CLIPS]) {
       const nodes = new Set(rig.clips.find((c) => c.name === name)!.tracks.map((t) => t.node));
       for (const e of ears) expect(nodes.has(e), `${name} keys ${e}`).toBe(true);
     }
@@ -268,16 +272,54 @@ describe("rabbit.glb: what the manifest promises", () => {
 
   it("moves the teeth in every own body clip but eager-idle (nose only), and keys only muzzle and teeth in the muzzle one-shots", () => {
     const nodesOf = (name: string) => new Set(rig.clips.find((c) => c.name === name)!.tracks.map((t) => t.node));
-    for (const name of ["speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run", "celebrate", "react-positive", "enter-hop", "hop-back"]) {
+    for (const name of ["speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run", "celebrate", "react-positive", "enter-hop", "hop-back", ...SQUABBLE_CLIPS]) {
       expect(nodesOf(name).has("teeth"), `${name} keys teeth`).toBe(true);
     }
-    for (const name of ["speak", "react-surprise", "react-concern", "change-of-mind", "eager-idle", "hop-back"]) {
+    for (const name of ["speak", "react-surprise", "react-concern", "change-of-mind", "eager-idle", "hop-back", ...SQUABBLE_CLIPS]) {
       expect(nodesOf(name).has("muzzle"), `${name} keys muzzle`).toBe(true);
     }
     for (const name of MUZZLE_CLIPS) {
       for (const n of nodesOf(name)) expect(["muzzle", "teeth"], name).toContain(n);
       expect(sidecar.clips[name]).toMatchObject({ channel: "addon", shared: false });
       expect(sidecar.clips[name]!.held).toBeUndefined();
+    }
+  });
+
+  // FR-16, the huddle: two 2 s loops the runtime cross-fades between and a
+  // 14-frame one-shot it plays over the listening loop. Own body clips
+  // (sidecar channel "signature", as every body clip of the rabbit's that
+  // keys the ears and the muzzle); loops close; the one-shot is at rest at
+  // both ends; the hips stay near their rest place so a cross-fade from one
+  // to another, or a random start offset, does not shove the character.
+  it("has the three huddle clips: lengths, loop flags, closed loops, rest-to-rest interject, small hips offsets", () => {
+    const FRAMES = { "squabble-talk": 48, "squabble-listen": 48, "squabble-interject": 14 } as const;
+    const rest = new Map(rig.nodes.map((n) => [n.name, n]));
+    for (const name of SQUABBLE_CLIPS) {
+      const row = sidecar.clips[name] as unknown as { channel: string; shared: boolean; loop: boolean; frames: number; seconds: number };
+      expect(row, name).toMatchObject({ channel: "signature", shared: false, loop: name !== "squabble-interject", frames: FRAMES[name] });
+      expect(row.seconds).toBeCloseTo(FRAMES[name] / 24, 9);
+      expect(sidecar.own_clips).toContain(name);
+      const clip = rig.clips.find((c) => c.name === name)!;
+      for (const t of clip.tracks) {
+        const w = t.path === "rotation" ? 4 : 3;
+        const all = Array.from(t.values);
+        const first = all.slice(0, w);
+        const last = all.slice(all.length - w);
+        // every clip ends on the pose it starts on (a loop closes; the one-shot returns)
+        for (let i = 0; i < w; i++) expect(last[i]!, `${name} ${t.node} ${t.path} closes`).toBeCloseTo(first[i]!, 5);
+        if (name === "squabble-interject") {
+          const r = rest.get(t.node)![t.path as "rotation" | "translation" | "scale"];
+          for (let i = 0; i < w; i++) expect(first[i]!, `${name} ${t.node} ${t.path} starts at rest`).toBeCloseTo(r[i]!, 5);
+        }
+        if (t.node === "hips" && t.path === "translation") {
+          const r = rest.get("hips")!.translation;
+          for (let i = 0; i < t.values.length; i++) {
+            // 0.12 units = 4 au; the largest authored offset is the talk loop's 3.4 au lunge
+            expect(Math.abs(t.values[i]! - r[i % 3]!), `${name} hips offset`).toBeLessThan(0.12);
+          }
+        }
+      }
+      expect(clip.tracks.some((t) => t.node === "hips" && t.path === "rotation"), `${name} never turns the hips`).toBe(false);
     }
   });
 

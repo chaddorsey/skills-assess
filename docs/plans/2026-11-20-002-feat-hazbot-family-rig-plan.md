@@ -521,6 +521,71 @@ tolerance x1.2, largest board 9 x 6 with a shape) and `px` (fixed); the
 stagger layout lays all shown signs out at one shared size, the largest of
 18..14 px at which every answer fits.
 
+**FR-16, 2026-11-30 (owner), the huddle before the signs.** Owner's words:
+"the family should come onto the stage with no signs, look at the simulation
+and/or student documentation, eagerly and actively engage in a heated group
+conversation among themselves (that we don't hear but see occurring) for 3-5
+seconds, then emerge, face forward and extend their signs as expressions of
+their individual thinking outcomes after the mini-squabble. Add this, using
+Fable where appropriate to make it happen effectively."
+
+Design (orchestrator, Opus 5.5), one call `deliberate(texts, opts)` on the
+activity's family (`apps/activity/src/features/family.ts`, debug
+`__hazbot.family.deliberate`), in five phases:
+1. **Enter** with no signs (`FamilyCharacter.enter`, staggered starts).
+2. **Look** (about 1.5 s): each sibling gazes at points of the simulation
+   region (`surface.rectOf("sim")`); when the thinking box (the student's
+   documentation, surface `thinking`, shown with `engine=causal`) is on
+   screen, at least one sibling glances at it.
+3. **Huddle in**: the siblings walk toward their common centre (gaps shrink to
+   about 0.6 of a body height) and turn toward each other (the three-quarter
+   turn, 0.38 pi, that `pointAt` uses; `facingOverride` holds it).
+4. **Squabble**, 3-5 s (default 4 s; `opts.seconds`, clamped to [3, 5]):
+   silent, no bubbles, no sound. A turn-taking plan (pure, seeded, Node-tested,
+   `apps/activity/src/features/squabble.ts`) changes the speaker every
+   0.6-1.3 s, sometimes two talk at once (heated); the speaker faces the one it
+   argues with and plays `squabble-talk`; the others play `squabble-listen`,
+   gaze at the speaker, and now and then cut in with `squabble-interject`.
+   Characters' own accents (rabbit `teeth-chatter`, crocodile `jaw-clack`) may
+   ride on top.
+5. **Emerge**: back to their slots, face forward, gaze cleared, then the signs
+   come up in the stagger layout (FR-12), one after another (about 0.15 s
+   apart).
+Reduced motion: no walking or squabble; the family appears and the signs come
+up after a short pause.
+
+FR-16 addendum, same day (owner): "One or another should occasionally
+gesture or look toward the elements on the screen as they argue, making clear
+that they're taking the evidence from the simulation and student artifacts
+into consideration." Built into the plan as EVIDENCE moments: about one per
+1.6 s of squabble (never fewer than one; none in the last 0.6 s), each by a
+sibling that is talking at that moment, who points (`pointAt`, held 0.9 s) or
+sweeps a hand (`indicateAt`) at a point of the simulation or of the thinking
+box; for those 0.9 s the others look at the same point. When the thinking box
+is on screen the FIRST evidence moment always goes to it. These use the
+shared `point` / `indicate-region` clips and their mirrors (FR-4), so the
+Fable clip briefs did not change.
+
+Clips: three per sibling, authored by Fable as each character's OWN clips
+(sidecar `own_clips`, rows in `assets/family/blender/clips_<id>.py`), body
+channel, authored facing front (+X) as every clip is; the stage turns the
+character 0.38 pi toward its opponent, so a forward gesture lands on the other
+sibling and must read in that near-profile view:
+- `squabble-talk`, loop, about 2 s: heated, wordless arguing; the costume mouth
+  (beak, jaw, muzzle and teeth) flaps fast; arms gesticulate (jabs, palms up,
+  a counting hand); weight forward.
+- `squabble-listen`, loop, about 2 s: impatient, about to burst in (head
+  shakes, arms folded or hands on hips, a foot tap, the mouth working), not
+  calm.
+- `squabble-interject`, one-shot, about 0.6 s, from and back to rest: a sharp
+  "but-!" (finger up or a jab, mouth wide, a small hop or lean).
+Rejected: adding them to the shared library (`FAMILY_SHARED_CLIPS`), because
+the plan fixes that library at 25 clips (FK4) and the mannequin needs none;
+the runtime falls back to `speak` / `eager-idle` / `react-surprise` when a
+character lacks them (the mannequin, stand-ins). Rejected: speech bubbles or
+emote glyphs in the squabble: the owner asked for a conversation "we don't
+hear but see".
+
 **Progress (read from disk).** `family-fr-a` was merged into `family` on
 2026-11-30 (`b245fec`) after the full stage e2e: 54 passed, 3 timed out under
 machine load (load ~28) and passed when re-run alone. Work continues on
@@ -550,6 +615,10 @@ machine load (load ~28) and passed when re-run alone. Work continues on
 - C2: prototypes "stagger" and "focus" built and shot at 3/4/5 boards
   (`FR-C.md` C2, `FR-shots/C2/`); owner chose stagger (FR-12).
 - C4: changeable sign pick built (FR-14; `FR-C4-proposal.md` "Built").
+- `family-fr-a` merged into `family` again as `54bc4b4` (2026-11-30):
+  311 unit tests and the full stage e2e (57 passed, 49 min) green.
+- FR-16 (the huddle) built on `family-fr-b`: runtime `deliberate()`, Fable
+  squabble clips for chick, crocodile, rabbit; see `docs/completion/FR-H.md`.
 - Open: D4 collisions log, A6
   performance on a real GPU, E11–E14, sibling speech bubbles (FR-10e).
 - Owner questions of 2026-11-30 closed by FR-10.

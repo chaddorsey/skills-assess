@@ -198,6 +198,9 @@
   "own_clips": [
     "enter-hop",
     "hop-back",
+    "squabble-talk",
+    "squabble-listen",
+    "squabble-interject",
     "ears-perk",
     "ears-pinned",
     "ears-fold",
@@ -479,6 +482,30 @@
       "frames": 22,
       "seconds": 0.9166666666666666,
       "digest": "9679134b0c657224f1e9c30416fe96024c2e1a4c6e8703d8c869085ee80b490d"
+    },
+    "squabble-talk": {
+      "channel": "signature",
+      "loop": true,
+      "shared": false,
+      "frames": 48,
+      "seconds": 2.0,
+      "digest": "744550b50527666103ab2436334ab96eebe0ad372417b36ee89730f0ca1d3dd2"
+    },
+    "squabble-listen": {
+      "channel": "signature",
+      "loop": true,
+      "shared": false,
+      "frames": 48,
+      "seconds": 2.0,
+      "digest": "0cc1db635e8d9fcd72cb309137cd80b67a1a0f838fb8088e31633514c6159ba2"
+    },
+    "squabble-interject": {
+      "channel": "signature",
+      "loop": false,
+      "shared": false,
+      "frames": 14,
+      "seconds": 0.5833333333333334,
+      "digest": "d4717d2d92e4de094a3b045980d12a05460956a88fd08404724d84f847b6f6b6"
     },
     "ears-perk": {
       "channel": "addon",

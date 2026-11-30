@@ -19,6 +19,7 @@ import type { Point } from "@hazbot/contracts";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import type { Surface } from "../surface";
+import { clampSeconds, planSquabble, seeded, talkersAt, type SquabblePlan } from "./squabble";
 import skeleton from "../../../../assets/family/skeleton.json?url";
 import chickManifest from "../../../../assets/family/chick/manifest.json?url";
 import chickGlb from "../../../../assets/family/chick/chick.glb?url";
@@ -64,6 +65,25 @@ export interface Family {
   readonly ids: readonly SiblingId[];
   readonly members: readonly FamilyCharacter[];
   slots(): Point[];
+  /** FR-16: enter without signs, look, huddle, squabble silently, emerge, show the signs. */
+  deliberate(texts: (string | null)[], opts?: DeliberateOptions): Promise<DeliberateReport>;
+}
+
+export interface DeliberateOptions {
+  /** Length of the squabble, clamped to 3-5 s (default 4). */
+  seconds?: number;
+  /** Seed for the turn-taking plan (default: random). */
+  seed?: number;
+  /** Sign layout once they emerge (default "stagger", owner decision FR-12). */
+  layout?: SignLayout;
+}
+export type DeliberatePhase = "idle" | "enter" | "look" | "huddle" | "squabble" | "emerge" | "signs" | "done" | "cancelled";
+export interface DeliberateReport {
+  completed: boolean;
+  /** Seconds from the call at which each phase began. */
+  phases: { phase: DeliberatePhase; t: number }[];
+  plan: SquabblePlan | null;
+  layouts: LayoutReport[];
 }
 
 type Rect = { x: number; y: number; w: number; h: number };
@@ -327,6 +347,242 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     }
   }
 
+  // ---------------------------------------------------------------- FR-16
+  // The huddle before the signs (owner decision FR-16, plan "Family-ready
+  // pass"): the family comes on with no signs, looks at the simulation (and at
+  // the student's thinking box when it is on screen), walks into a huddle,
+  // turns toward each other and argues silently for 3-5 s, following a seeded
+  // turn-taking plan (squabble.ts), now and then pointing at or sweeping a hand
+  // over the simulation or the thinking box while the others look there
+  // (owner, 2026-11-30); then they go back to their slots, face forward and
+  // the signs come up one after another. No bubbles, no sound. Each sibling's
+  // own clips squabble-talk / squabble-listen / squabble-interject (Fable,
+  // FR-16) are used when its GLB has them; otherwise speak / eager-idle /
+  // react-surprise. Under reduced motion: no walking and no squabble.
+  const TURN = Math.PI * 0.38; // the three-quarter turn of pointAt
+  const HUDDLE_GAP = 0.6; // of the tallest body height
+  const SIGN_STAGGER_MS = 150;
+  const LOOK_MS = 1500;
+  const clipOr = (c: FamilyCharacter, name: string, fallback: string) => (c.clipInfo(name) ? name : fallback);
+  const talkClip = (c: FamilyCharacter) => clipOr(c, "squabble-talk", "speak");
+  const listenClip = (c: FamilyCharacter) => clipOr(c, "squabble-listen", "eager-idle");
+  const interjectClip = (c: FamilyCharacter) => clipOr(c, "squabble-interject", "react-surprise");
+  const setFacing = (c: FamilyCharacter, yaw: number) => {
+    (c as unknown as { targetFacing: number }).targetFacing = yaw;
+  };
+  const faceAt = (c: FamilyCharacter, x: number) => setFacing(c, x > c.footPoint().x ? TURN : -TURN);
+  const headOf = (c: FamilyCharacter) => {
+    const f = c.footPoint();
+    return { x: f.x, y: f.y - 0.75 * c.pixelHeight };
+  };
+  const thinkingRect = () => {
+    const r = surface.rectOf("thinking");
+    return r.width > 40 && r.height > 40 ? r : null;
+  };
+  const evidencePoint = (target: "sim" | "thinking", rng: () => number) => {
+    const t = target === "thinking" ? thinkingRect() : null;
+    const r = t ?? surface.rectOf("sim");
+    // the simulation: somewhere in its upper middle (above the family's heads)
+    const fy = t ? 0.3 + 0.4 * rng() : 0.15 + 0.35 * rng();
+    return { x: r.x + r.width * (0.2 + 0.6 * rng()), y: r.y + r.height * fy };
+  };
+  const huddleSpots = (): Point[] => {
+    const s = slots();
+    const cx = s.reduce((a, p) => a + p.x, 0) / s.length;
+    const hg = Math.min(gap(), HUDDLE_GAP * Math.max(...members.map((c) => c.pixelHeight)));
+    return s.map((p, i) => ({ x: cx + (i - (s.length - 1) / 2) * hg, y: p.y }));
+  };
+
+  let deliberation = 0;
+  let timers: ReturnType<typeof setTimeout>[] = [];
+  const live: { phase: DeliberatePhase; plan: SquabblePlan | null; started: number; squabbleAt: number; gestures: { who: number; target: string; t: number }[] } = {
+    phase: "idle",
+    plan: null,
+    started: 0,
+    squabbleAt: 0,
+    gestures: [],
+  };
+  const cancelDeliberation = () => {
+    deliberation++;
+    timers.forEach(clearTimeout);
+    timers = [];
+    for (const c of members) {
+      c.facingOverride = false;
+      c.idleAccents = true;
+    }
+    if (live.phase !== "idle" && live.phase !== "done") live.phase = "cancelled";
+  };
+  const later = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
+  const sleep = (ms: number, tok: number) => new Promise<boolean>((r) => later(ms, () => r(tok === deliberation)));
+
+  const deliberate = async (texts: (string | null)[], opts: DeliberateOptions = {}): Promise<DeliberateReport> => {
+    cancelDeliberation();
+    const tok = deliberation;
+    const t0 = performance.now();
+    const phases: DeliberateReport["phases"] = [];
+    const report = (completed: boolean, layouts: LayoutReport[] = []): DeliberateReport => ({ completed, phases, plan: live.plan, layouts });
+    const enterPhase = (phase: DeliberatePhase) => {
+      live.phase = phase;
+      phases.push({ phase, t: Math.round(performance.now() - t0) / 1000 });
+    };
+    const rng = seeded(opts.seed ?? Math.floor(Math.random() * 2 ** 31));
+    live.plan = null;
+    live.gestures = [];
+    live.started = t0;
+    closePick();
+    shown = null;
+    for (const c of members) {
+      c.sign?.stow();
+      c.clearGaze();
+    }
+
+    // 1. enter, no signs
+    enterPhase("enter");
+    const home = slots();
+    await Promise.all(
+      members.map(async (c, i) => {
+        if (!c.offstage) return c.moveTo(home[i]!.x, home[i]!.y, { gait: "walk" });
+        await new Promise((r) => setTimeout(r, reduced ? 0 : i * 250));
+        return c.enter(home[i]!.x, home[i]!.y);
+      }),
+    );
+    if (tok !== deliberation) return report(false);
+
+    if (reduced) {
+      if (!(await sleep(400, tok))) return report(false);
+    } else {
+      // 2. look: two glances each at the simulation, staggered; one sibling
+      // looks at the thinking box when it is on screen
+      enterPhase("look");
+      const watcher = thinkingRect() ? Math.floor(rng() * members.length) : -1;
+      members.forEach((c, i) => {
+        for (let k = 0; k < 2; k++) {
+          const p = evidencePoint(i === watcher && k === 1 ? "thinking" : "sim", rng);
+          later(i * 120 + k * (LOOK_MS / 2), () => tok === deliberation && c.lookAt(p.x, p.y));
+        }
+      });
+      if (!(await sleep(LOOK_MS, tok))) return report(false);
+
+      // 3. huddle in, then turn toward each other
+      enterPhase("huddle");
+      const spots = huddleSpots();
+      for (const c of members) c.clearGaze();
+      await Promise.all(members.map((c, i) => c.moveTo(spots[i]!.x, spots[i]!.y, { gait: "walk" })));
+      if (tok !== deliberation) return report(false);
+      for (const c of members) {
+        c.facingOverride = true;
+        c.idleAccents = false; // nothing layered over the argument mouths (FR-H-rabbit.md point 5)
+      }
+
+      // 4. squabble
+      const plan = planSquabble(members.length, clampSeconds(opts.seconds), rng, { thinking: thinkingRect() !== null });
+      live.plan = plan;
+      enterPhase("squabble");
+      live.squabbleAt = performance.now();
+      const gesturing = new Set<number>();
+      const lookingAtEvidence = new Map<number, { x: number; y: number }>();
+      const listenTo = (k: number, who: number) => {
+        const c = members[k]!;
+        if (gesturing.has(k)) return;
+        c.setBase(listenClip(c), 0.2);
+        faceAt(c, members[who]!.footPoint().x);
+        const ev = lookingAtEvidence.get(k);
+        const h = ev ?? headOf(members[who]!);
+        c.lookAt(h.x, h.y);
+      };
+      const startSegment = (g: SquabblePlan["segments"][number]) => {
+        const talking = new Map(g.talk.map((x) => [x.who, x.at]));
+        members.forEach((c, k) => {
+          if (gesturing.has(k)) return;
+          const at = talking.get(k);
+          if (at !== undefined && at !== k) {
+            c.setBase(talkClip(c), 0.2);
+            faceAt(c, members[at]!.footPoint().x);
+            const ev = lookingAtEvidence.get(k);
+            const h = ev ?? headOf(members[at]!);
+            c.lookAt(h.x, h.y);
+          } else if (at !== undefined) {
+            c.setBase(talkClip(c), 0.2); // alone: it argues at the evidence
+          } else listenTo(k, g.talk[0]!.who);
+        });
+      };
+      for (const g of plan.segments) later(g.start * 1000, () => tok === deliberation && startSegment(g));
+      for (const m of plan.moments) {
+        later(m.t * 1000, () => {
+          if (tok !== deliberation) return;
+          const c = members[m.who]!;
+          if (m.kind === "interject") {
+            if (gesturing.has(m.who)) return;
+            faceAt(c, members[m.at!]!.footPoint().x);
+            void c.play(interjectClip(c), { fade: 0.1 });
+            return;
+          }
+          // evidence: the gesturer turns to it and points or sweeps; the
+          // others look where it gestures
+          const p = evidencePoint(m.target!, rng);
+          gesturing.add(m.who);
+          live.gestures.push({ who: m.who, target: m.target!, t: Math.round((performance.now() - live.squabbleAt) / 10) / 100 });
+          c.facingOverride = false;
+          if (m.gesture === "point") void c.pointAt(p.x, p.y);
+          else void c.indicateAt(p.x, p.y);
+          c.facingOverride = true;
+          members.forEach((o, k) => {
+            if (k === m.who) return;
+            lookingAtEvidence.set(k, p);
+            o.lookAt(p.x, p.y);
+          });
+          later(EVIDENCE_LOOK_MS, () => {
+            if (tok !== deliberation) return;
+            if (m.gesture === "point") c.release(0.25);
+            gesturing.delete(m.who);
+            members.forEach((_, k) => lookingAtEvidence.delete(k));
+            const now = (performance.now() - live.squabbleAt) / 1000;
+            const seg = plan.segments.find((g) => now >= g.start && now < g.end) ?? plan.segments[plan.segments.length - 1]!;
+            startSegment(seg);
+          });
+        });
+      }
+      if (!(await sleep(plan.seconds * 1000, tok))) return report(false);
+
+      // 5. emerge: back to the slots, face forward
+      enterPhase("emerge");
+      for (const c of members) {
+        c.idleAccents = true;
+        c.release(0.2);
+        c.clearGaze();
+        c.facingOverride = false;
+        setFacing(c, 0);
+        c.setBase("eager-idle", 0.25);
+      }
+      const back = slots();
+      await Promise.all(members.map((c, i) => c.moveTo(back[i]!.x, back[i]!.y, { gait: "walk" })));
+      if (tok !== deliberation) return report(false);
+      for (const c of members) {
+        setFacing(c, 0);
+        c.setBase("eager-idle", 0.25);
+      }
+    }
+
+    // 6. the signs, one after another
+    enterPhase("signs");
+    const layout = opts.layout ?? "stagger";
+    shown = { texts, layout, addressed: null };
+    if (layout === "stagger") shown.px = sharedPx(texts);
+    const jobs = await Promise.all(
+      texts.map(async (t, i) => {
+        if (t == null || i >= members.length) return null;
+        await new Promise((r) => setTimeout(r, reduced ? 0 : i * SIGN_STAGGER_MS));
+        if (tok !== deliberation) return null;
+        return signFor(i, t, layout, false);
+      }),
+    );
+    const layouts = await produceAll(jobs);
+    if (tok !== deliberation) return report(false, layouts);
+    enterPhase("done");
+    return report(true, layouts);
+  };
+  const EVIDENCE_LOOK_MS = 900;
+
   // Debug handle (window.__hazbot.family), for tests and for looking: every
   // call returns plain data.
   ctx.debug.family = {
@@ -345,7 +601,10 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
           return members[i]!.enter(p.x, p.y);
         }),
       ),
-    leave: async (): Promise<boolean[]> => Promise.all(members.map((c) => c.leave())),
+    leave: async (): Promise<boolean[]> => {
+      cancelDeliberation();
+      return Promise.all(members.map((c) => c.leave()));
+    },
     /**
      * Each sibling produces a sign with its text (task C1 layout); null for
      * none. `layout` picks a C2 prototype (see SIGN_LAYOUTS above).
@@ -395,6 +654,21 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     stillness: () => members.map((c) => c.holdingStill),
     /** Pairs of shown boards that overlap on screen, with the overlap in px^2. */
     overlaps: () => overlaps(),
+    /** FR-16: the huddle, squabble and signs; resolves with the phases' start times and the plan. */
+    deliberate: (texts: (string | null)[], opts?: DeliberateOptions) => deliberate(texts, opts),
+    /** FR-16: what the deliberation is doing now. */
+    deliberation: () => {
+      const now = live.phase === "squabble" && live.plan ? (performance.now() - live.squabbleAt) / 1000 : null;
+      return {
+        phase: live.phase,
+        squabbleT: now,
+        talking: now !== null && live.plan ? talkersAt(live.plan, now) : [],
+        facing: members.map((c) => Math.round(c.root.rotation.y * 1000) / 1000),
+        bases: members.map((c) => (c as unknown as { baseName: string | null }).baseName ?? null),
+        gestures: live.gestures.map((g) => ({ ...g })),
+        huddle: huddleSpots(),
+      };
+    },
   };
 
   // Slots follow the layout.
@@ -405,5 +679,5 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     });
   });
 
-  return { ids, members, slots };
+  return { ids, members, slots, deliberate };
 }

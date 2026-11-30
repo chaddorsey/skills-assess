@@ -135,6 +135,21 @@
     "loop": false
   },
   {
+    "name": "squabble-talk",
+    "seconds": 2.0,
+    "loop": true
+  },
+  {
+    "name": "squabble-listen",
+    "seconds": 2.0,
+    "loop": true
+  },
+  {
+    "name": "squabble-interject",
+    "seconds": 0.5833333333333334,
+    "loop": false
+  },
+  {
     "name": "ears-perk",
     "seconds": 0.4166666666666667,
     "loop": false
