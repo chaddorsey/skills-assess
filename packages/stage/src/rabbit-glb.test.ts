@@ -40,11 +40,22 @@ import { readFamilyGlb, type FamilyGlb } from "./family-glb";
 const ID = "rabbit";
 // the family-ready pass (FR-3, FR-E) added: its own celebrate and
 // react-positive, and the held ear clips ears-think, ears-compare, ears-sweep
-// (sign in the right hand) and ears-sweep-left (sign in the left)
+// (sign in the right hand) and ears-sweep-left (sign in the left).
+// The mouth pass (FR-10b, FR-13; docs/completion/FR-E2-rabbit.md) added: its
+// own speak, react-surprise, react-concern, change-of-mind and scramble-run,
+// the add-on bones muzzle and teeth, and the one-shots nose-twitch and
+// teeth-chatter on those two bones.
 const OWN_CLIPS = [
   "eager-idle",
   "celebrate",
   "react-positive",
+  "speak",
+  "react-surprise",
+  "react-concern",
+  "change-of-mind",
+  "scramble-run",
+  "nose-twitch",
+  "teeth-chatter",
   "enter-hop",
   "hop-back",
   "ears-perk",
@@ -56,8 +67,9 @@ const OWN_CLIPS = [
   "ears-sweep-left",
 ] as const;
 const EAR_CLIPS = ["ears-perk", "ears-pinned", "ears-fold", "ears-think", "ears-compare", "ears-sweep", "ears-sweep-left"] as const;
-const REPLACED = ["celebrate", "eager-idle", "react-positive"] as const;
-const ADDON_NODES = ["ear_L_1", "ear_L_2", "ear_R_1", "ear_R_2"] as const;
+const MUZZLE_CLIPS = ["nose-twitch", "teeth-chatter"] as const;
+const REPLACED = ["celebrate", "change-of-mind", "eager-idle", "react-concern", "react-positive", "react-surprise", "scramble-run", "speak"] as const;
+const ADDON_NODES = ["ear_L_1", "ear_L_2", "ear_R_1", "ear_R_2", "muzzle", "teeth"] as const;
 const MAX_BYTES = 1_300_000;
 const REPLACEABLE = FAMILY_REPLACEABLE_CLIPS; // Amendment F1-d as widened by FR-3
 
@@ -97,7 +109,7 @@ describe(`${ID}.glb: the plan's F5 metrics`, () => {
     expect(checkFamilyRig({ rig, skeleton: skeleton.bones, manifest, sidecar }).map(describeFamilyProblem)).toEqual([]);
   });
 
-  it("replaces only eager-idle, celebrate and react-positive, all replaceable (FR-3)", () => {
+  it("replaces only eager-idle, celebrate, react-positive (FR-3) and speak, react-surprise, react-concern, change-of-mind, scramble-run (FR-10b, FR-13), all replaceable", () => {
     expect(Array.isArray(sidecar.replaces_shared)).toBe(true);
     expect([...sidecar.replaces_shared].sort()).toEqual([...REPLACED]);
     for (const name of sidecar.replaces_shared) expect(REPLACEABLE).toContain(name);
@@ -121,7 +133,11 @@ describe(`${ID}.glb: the plan's F5 metrics`, () => {
       JSON.parse(readFileSync(join(repo, "assets", "family", "chick", "manifest.json"), "utf8")) as { replaces_shared: string[] }
     ).replaces_shared;
     const both = shared.filter((n) => !chickReplaces.includes(n));
-    expect(both.length).toBeGreaterThanOrEqual(20);
+    // the floor is the contract's own (FR-3a): the 15 always-shared clips. It
+    // read 20 while the rabbit replaced three clips; the rabbit now replaces
+    // eight of the ten replaceable ones, so 17 are left before the chick's.
+    expect(both.length).toBeGreaterThanOrEqual(always.length);
+    for (const name of always) expect(both).toContain(name);
     expect(compareSharedClips(chick, rig, both)).toEqual([]);
     for (const name of shared) expect(sidecar.clips[name]!.shared).toBe(true);
   });
@@ -183,7 +199,7 @@ describe(`${ID}.glb: the plan's F5 metrics`, () => {
 describe("rabbit.glb: what the manifest promises", () => {
   it("has scale 1.0 and the add-on bones the spec declares", () => {
     expect(sidecar.scale).toBe(1);
-    expect([...sidecar.skeleton.addon_bones].sort()).toEqual(["ear_L_1", "ear_L_2", "ear_R_1", "ear_R_2", "tail_1"]);
+    expect([...sidecar.skeleton.addon_bones].sort()).toEqual(["ear_L_1", "ear_L_2", "ear_R_1", "ear_R_2", "muzzle", "tail_1", "teeth"]);
   });
 
   it("chains each ear: segment 2 is a child of segment 1, segment 1 of the head", () => {
@@ -235,9 +251,62 @@ describe("rabbit.glb: what the manifest promises", () => {
       const nodes = new Set(rig.clips.find((c) => c.name === name)!.tracks.map((t) => t.node));
       expect([...nodes].sort(), name).toEqual(ears);
     }
-    for (const name of ["eager-idle", "enter-hop", "hop-back", "celebrate", "react-positive"]) {
+    for (const name of ["eager-idle", "enter-hop", "hop-back", "celebrate", "react-positive", "speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run"]) {
       const nodes = new Set(rig.clips.find((c) => c.name === name)!.tracks.map((t) => t.node));
       for (const e of ears) expect(nodes.has(e), `${name} keys ${e}`).toBe(true);
     }
+  });
+
+  // FR-13: the nose light and the teeth are the rabbit's mouth. They hang on
+  // two add-on bones; every own body clip works the teeth, and the two muzzle
+  // one-shots key nothing else.
+  it("chains the muzzle: teeth is a child of muzzle, muzzle of the head", () => {
+    const byName = new Map(rig.nodes.map((n) => [n.name, n]));
+    expect(byName.get("teeth")!.parent).toBe("muzzle");
+    expect(byName.get("muzzle")!.parent).toBe("head");
+  });
+
+  it("moves the teeth in every own body clip but eager-idle (nose only), and keys only muzzle and teeth in the muzzle one-shots", () => {
+    const nodesOf = (name: string) => new Set(rig.clips.find((c) => c.name === name)!.tracks.map((t) => t.node));
+    for (const name of ["speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run", "celebrate", "react-positive", "enter-hop", "hop-back"]) {
+      expect(nodesOf(name).has("teeth"), `${name} keys teeth`).toBe(true);
+    }
+    for (const name of ["speak", "react-surprise", "react-concern", "change-of-mind", "eager-idle", "hop-back"]) {
+      expect(nodesOf(name).has("muzzle"), `${name} keys muzzle`).toBe(true);
+    }
+    for (const name of MUZZLE_CLIPS) {
+      for (const n of nodesOf(name)) expect(["muzzle", "teeth"], name).toContain(n);
+      expect(sidecar.clips[name]).toMatchObject({ channel: "addon", shared: false });
+      expect(sidecar.clips[name]!.held).toBeUndefined();
+    }
+  });
+
+  // The nose's top edge is 0.25 au above the card's bottom edge at rest (and
+  // under card-clear.test.ts's lowest row of rays), so no clip may lift it:
+  // the muzzle is never translated up or scaled taller, and the teeth never
+  // rise. A translation is in the PARENT bone's axes: `head` has local +Y up
+  // (the muzzle's up is index 1); `muzzle` points to the front with local +Z
+  // up (the teeth's up is index 2, and the muzzle's own height is scale z).
+  it("never lifts the nose or the teeth above their rest place (the card stays clear in motion)", () => {
+    const rest = new Map(rig.nodes.map((n) => [n.name, n]));
+    const UP = { muzzle: 1, teeth: 2 } as const;
+    let lowest = 0;
+    for (const clip of rig.clips) {
+      for (const t of clip.tracks) {
+        if (t.node !== "muzzle" && t.node !== "teeth") continue;
+        const up = UP[t.node];
+        if (t.path === "translation") {
+          const r = rest.get(t.node)!.translation[up]!;
+          for (let i = up; i < t.values.length; i += 3) {
+            expect(t.values[i]! - r, `${clip.name} ${t.node} up`).toBeLessThan(1e-6);
+            lowest = Math.min(lowest, t.values[i]! - r);
+          }
+        }
+        if (t.path === "scale" && t.node === "muzzle") {
+          for (let i = 2; i < t.values.length; i += 3) expect(t.values[i]!, `${clip.name} muzzle height`).toBeLessThan(1 + 1e-6);
+        }
+      }
+    }
+    expect(lowest).toBeLessThan(-0.02); // not vacuous: the teeth do come down (0.9 au = 0.027 units)
   });
 });

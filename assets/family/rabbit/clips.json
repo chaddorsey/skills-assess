@@ -168,5 +168,15 @@
     "name": "ears-sweep-left",
     "seconds": 0.4583333333333333,
     "loop": false
+  },
+  {
+    "name": "nose-twitch",
+    "seconds": 0.5,
+    "loop": false
+  },
+  {
+    "name": "teeth-chatter",
+    "seconds": 0.5833333333333334,
+    "loop": false
   }
 ]
