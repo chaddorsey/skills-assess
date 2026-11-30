@@ -178,6 +178,23 @@ below; later amendments to this plan start at **78**.
     `connected-bio-spaces` the same way. Wildfire stays first, so the default is
     unchanged. Rejected: a second, hidden registry for flood (the registration would not
     be real). Later amendments start at **84**.
+84. **S4 may add one property to the `createRecord` call in
+    `apps/activity/src/features/actions.ts`** (recorded 2026-11-30 by the orchestrator,
+    not an owner ruling; flagged for the owner). The file is not in S4's Files list. The
+    permitted edit is one added line in the existing call at lines 100–103:
+    `runLifecycle: ctx.sim.runLifecycle ?? null,`. Nothing else in the file may change.
+    Reason: `apps/activity/src/evidence/record.ts:105` hard-codes wildfire's run tracker,
+    and the record uses it to emit `abandoned`. K6 gives the lifecycle to the adapter, and
+    S4's scenario "an adapter with no `runLifecycle` yields zero runs and no `abandoned`
+    entry" needs `record.ts` to take the lifecycle as an option; the only live call site
+    is this one. This is not a bail-out condition: the file is not under `engine/`, not
+    `packages/stage`, and not a gate B spec. The S4 agent stopped and reported before
+    editing anything. Rejected: (a) default to wildfire's tracker when the option is
+    absent — a live flood page would then record `abandoned` by wildfire's rules, which K6
+    contradicts for a start after a natural end; (b) have `record.ts` look the adapter up
+    from the registry — a hidden default-to-wildfire lookup of the kind K3 rejects, and it
+    pulls the registry into the engine test kit's imports; (c) pass the lifecycle through
+    `evidence/store.ts` — also outside S4's list, and a larger change.
 
 ## Problem frame
 
