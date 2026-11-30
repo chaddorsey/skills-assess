@@ -195,6 +195,24 @@ below; later amendments to this plan start at **78**.
     from the registry — a hidden default-to-wildfire lookup of the kind K3 rejects, and it
     pulls the registry into the engine test kit's imports; (c) pass the lifecycle through
     `evidence/store.ts` — also outside S4's list, and a larger change.
+85. **A unit that attaches a member to the wildfire adapter may remove that member's name
+    from the "not supplied yet" list in
+    `apps/activity/src/sims/wildfire-model/adapter.test.ts`** (recorded 2026-11-30 by the
+    orchestrator, not an owner ruling; flagged for the owner). S1 wrote the test at lines
+    110–114, titled "leaves absent, not stubbed, what S1 does not supply yet (K7)". It
+    asserts that `runData`, `graphRead`, `graphControl`, `regions`, `highlight` and
+    `camera` are absent from `wildfireAdapter`. K5 and amendment 78 have S4 attach
+    `runData`, so the assertion fails for `"runData"` and gate A fails. Permitted edit:
+    on line 111, remove the name of each member the unit attaches (S4: `"runData"`), and
+    on line 110 replace "S1" in the title with the unit's own name. Nothing else in the
+    file may change. The unit must add, in a test file of its own, an assertion that the
+    member is present. The same permission applies to later units that attach
+    `graphRead`, `graphControl`, `regions`, `highlight` or `camera` to wildfire. This is
+    not a bail-out condition, for the reasons amendment 83 gives: the file does not exist
+    at baseline `b6df0f4`, and it is a unit test, not a gate B spec. The S4 agent stopped
+    and reported before editing. Rejected: leaving wildfire's `runData` off the adapter so
+    the test keeps passing — it contradicts K5 ("each simulation supplies `runData`") and
+    leaves the adapter not describing wildfire.
 
 ## Problem frame
 
