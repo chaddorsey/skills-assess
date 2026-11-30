@@ -493,6 +493,204 @@ def _scramble_run(t, P):
           yaw=[D(9 + 2 * i) * sin(w + pi - 0.8 * i) for i in range(5)])
 
 
+# ------------------------------------------------ the huddle (FR-16, 2026-11-30)
+# Three own clips for the silent squabble before the signs: squabble-talk and
+# squabble-listen (2.0 s loops) and squabble-interject (a one-shot from rest to
+# rest). The stage turns the character 0.38 pi (about 68 degrees) toward the
+# sibling it argues with, to either side, so they are seen in NEAR-PROFILE:
+# what reads there is the long snout and the jaw under it (opening, nodding,
+# sweeping in a head shake), the body's lean, the tail lifting and slapping
+# (its side-to-side swing points at the camera in profile, so emphasis is in
+# its PITCH), a foot tapping, and hands that come out in FRONT of the belly or
+# out past the bar ends. The arms keep to the free space the arm clips above
+# found: under the snout bar and wide of the jaw. The loops are cross-faded
+# into each other at random offsets, so both stand on planted feet at nearly
+# the same height (hips within 1 au of rest, never off the ground).
+def pulse(t, c, w):
+    """0 -> 1 -> 0, centred on c, w wide; wraps round the loop (t in 0..1)."""
+    d = (t - c + 0.5) % 1.0 - 0.5
+    return cos(pi * d / w) ** 2 if abs(d) < w / 2 else 0.0
+
+
+def snap(t, a, b, c):
+    """A jaw snap: eases open from a to b, hangs, and is shut by c (c - b is a frame or two)."""
+    return ease((t - a) / (b - a)) * (1 - clamp((t - b) / (c - b)))
+
+
+# Arm poses, (upper, lower, hand) as `arm` takes them. The arm is 17 au long and
+# the snout 33, so in near-profile a hand reads in three places only: forward
+# and DOWN (under the shut jaw), up beside the jowl, and back behind the body.
+COCK = ((-0.30, 0.52, -0.80), (0.55, 0.40, -0.73), (0.80, 0.30, -0.52))   # elbow back, fist by the ribs
+JAB = ((0.60, 0.42, -0.68), (0.90, 0.20, -0.38), (0.92, 0.10, -0.38))     # the fist driven forward and down under the jaw, at the other one's chest
+FISTS = ((-0.05, 0.92, -0.40), (0.15, 0.95, 0.28), (0.15, 0.85, 0.50))     # both fists up and out past the bar ends, shaken: "oh, come ON"
+TALLY = ((0.30, 0.42, -0.86), (0.80, 0.15, -0.58), (0.85, 0.05, -0.50))   # the right hand held out low in front, to be counted on
+HAMMER = ((0.00, 0.92, -0.40), (0.25, 0.93, 0.28), (0.25, 0.83, 0.50))    # the left fist lifted out past the bar end ...
+SWING = ((0.30, 0.80, -0.52), (0.55, 0.80, -0.20), (0.55, 0.80, -0.15))    # ... swung round the outside of it (a straight line would cut through the jaw) ...
+STRIKE = ((0.50, 0.40, -0.77), (0.72, 0.22, -0.66), (0.76, 0.12, -0.64))  # ... and hammered down in front
+AKIMBO = ((-0.34, 0.80, -0.50), (0.38, -0.55, -0.74), (0.45, -0.60, -0.66))  # hands on hips, elbows out and back
+PFF = ((0.05, 0.86, -0.51), (0.50, 0.80, 0.33), (0.30, 0.80, 0.52))      # one hand flapped out and up: "pff, listen to this"
+FLUNG = ((-0.60, 0.45, -0.66), (-0.75, 0.40, -0.53), (-0.75, 0.40, -0.53))   # an arm thrown straight back, for balance
+
+
+def mix3(a, b, k):
+    k = clamp(k)
+    return tuple(tuple(a[i][j] + (b[i][j] - a[i][j]) * k for j in range(3)) for i in range(3))
+
+
+def arm_layers(P, side, base, *layers):
+    """Aim one arm at `base` moved toward each (pose, k) in turn. (`arm`'s own
+    `blend` mixes from REST, so layering calls of it does not do this.)"""
+    for pose, k in layers:
+        base = mix3(base, pose, k)
+    arm(P, side, *base)
+
+
+# squabble-talk: (open from, wide at, shut by, degrees), t in 0..1 of the 2 s
+# loop (48 frames, so 0.0208 is one frame). Uneven on purpose: two hard snaps
+# with the jabs, a patter, a long held "whaaat" with a wobble, then three
+# clipped counts and a last word. Nothing straddles t = 0: the loop closes shut.
+TALK_SNAPS = (
+    (0.015, 0.060, 0.100, 27), (0.135, 0.180, 0.215, 24),            # with the two jabs
+    (0.250, 0.280, 0.310, 10), (0.320, 0.345, 0.375, 13),            # patter
+    (0.400, 0.470, 0.640, 30),                                       # "oh come ON" (held wide; see TALK_WOBBLE)
+    (0.690, 0.725, 0.750, 16), (0.770, 0.805, 0.830, 18), (0.850, 0.890, 0.915, 22),   # one, two, THREE
+    (0.925, 0.950, 0.985, 9),                                        # "...so there"
+)
+TALK_JABS = (0.105, 0.220)      # t the fist lands, as the jaw clacks shut
+TALK_COUNTS = (0.740, 0.820, 0.905)
+
+
+def _squabble_talk(t, P):
+    # A 0.00-0.38 two jabs of the left fist at the other one's chest, the whole
+    #   body lunging behind each, the jaw snapping wide and shut on each, the
+    #   tail lifted and slapped down with them; a quick patter after.
+    # B 0.40-0.66 "oh come ON": both hands thrown out and up past the bar ends,
+    #   the body rocked back, the head thrown up off a jaw held wide (it wobbles),
+    #   the tail swung out wide and whipped back.
+    # C 0.68-0.93 counting: the right hand held out low, the left chopping onto it
+    #   three times (the third the hardest), a nod, a jaw snap and a tick of the
+    #   tail tip on each; then a last word and the arms fall back toward the cock
+    #   for the first jab.
+    jaw = sum(d * snap(t, a, b, c) for a, b, c, d in TALK_SNAPS)                 # degrees
+    wob = 5 * sin(2 * pi * (t - 0.47) / 0.085) * ease((t - 0.47) / 0.03) * (1 - ease((t - 0.60) / 0.04))
+    jaw += wob
+    jab = sum(pulse(t, c, 0.11) for c in TALK_JABS)
+    hit = sum(pulse(t, c + 0.012, 0.07) for c in TALK_JABS)          # the stop at the end of each jab
+    come = ease((t - 0.385) / 0.07) * (1 - ease((t - 0.60) / 0.08))
+    shrug = pulse(t, 0.475, 0.16)
+    cnt = ease((t - 0.655) / 0.06) * (1 - ease((t - 0.925) / 0.06))
+    chop = sum((1.0, 1.0, 1.3)[i] * pulse(t, c, 0.065) for i, c in enumerate(TALK_COUNTS))
+    lifted = sum(pulse(t, c - 0.042, 0.06) for c in TALK_COUNTS)
+    front = 0.9 + 1.1 * jab - 1.0 * come + 0.3 * cnt                  # weight forward; rocked back for the shrug
+    stand(P, drop=0.55 + 0.45 * hit + 0.35 * chop - 0.30 * shrug, front=front, left=0.25 * sin(2 * pi * t))
+    P.turn("torso", pitch=D(9) + D(7) * jab - D(11) * come + D(2) * cnt + D(4.5) * chop,
+           yaw=D(-9) * jab + D(3) * cnt, roll=D(2.5) * sin(2 * pi * t) + D(3) * come * sin(2 * pi * (t - 0.40) / 0.25))
+    P.turn("head", pitch=D(-7) - D(0.26 * jaw) + D(5) * hit - D(5) * come + D(4) * chop,
+           yaw=D(6) * jab - D(4) * cnt + D(5) * come * sin(2 * pi * (t - 0.42) / 0.20),
+           roll=D(5) * jab - D(5) * shrug + D(3.5) * cnt)
+    P.turn("jaw", pitch=D(max(jaw, 0.0)))
+    brows(P, up=0.25 + 0.3 * hit + 0.6 * come + 0.3 * chop, worry=D(-7) + D(7) * come)    # brows down and in: cross (up and open for "come ON")
+    # the left arm: cocked, jab, cocked, jab; a fist shaken for "come ON"; the hammer for the count.
+    # the right arm: a fist by the ribs, pumping against the jabs; shaken; held out to be counted on
+    shake = 0.10 * sin(2 * pi * (t - 0.40) / 0.085) * come
+    fists = (FISTS[0], (FISTS[1][0], FISTS[1][1], FISTS[1][2] + shake), (FISTS[2][0], FISTS[2][1], FISTS[2][2] + shake))
+    arm_layers(P, "L", COCK, (JAB, jab), (fists, come), (mix3(mix3(STRIKE, SWING, 2 * lifted), HAMMER, 2 * lifted - 1), cnt))
+    arm_layers(P, "R", mix3(COCK, FLUNG, 0.5 * jab), (fists, come),
+               ((TALLY[0], (TALLY[1][0], TALLY[1][1], TALLY[1][2] - 0.10 * chop), (TALLY[2][0], TALLY[2][1], TALLY[2][2] - 0.14 * chop)), cnt))
+    # the tail: cocked up behind each jab and slapped down as it lands; swung wide
+    # to the left and whipped across for the shrug; the tip ticking the counts
+    up = sum(pulse(t, c - 0.035, 0.09) for c in TALK_JABS)
+    slap = sum(pulse(t, c + 0.02, 0.06) for c in TALK_JABS)
+    swing = come * sin(2 * pi * (t - 0.385) / 0.30)
+    tick = sum(pulse(t, c + 0.012, 0.06) for c in TALK_COUNTS)
+    sway = [D(5 + i) * sin(2 * pi * t - 0.7 * i) for i in range(5)]
+    chain(P, pitch=[D(6) + D(20) * up - D(7) * slap + D(8) * come, D(2) + D(10) * up - D(3) * slap, D(8) * up, D(4) + D(8) * up + D(7) * tick,
+                    D(8) + D(12) * up - D(6) * slap + D(20) * tick],
+          yaw=[sway[i] + D(13 + 3 * i) * swing for i in range(5)])
+
+
+# squabble-listen: the head shake, t of each extreme (alternating sides) --
+# uneven, and it dies away: "no. no-no. No."
+LISTEN_TAPS = (0.06, 0.16, 0.26, 0.40, 0.50, 0.60, 0.86, 0.95)     # the right toes hit the ground (none while it lunges to cut in)
+LISTEN_TAIL = (0.11, 0.33, 0.45, 0.80, 0.91)                       # the tail tip slaps the ground, off the foot's beat
+LISTEN_MUTTER = ((0.035, 0.07, 0.10, 6), (0.115, 0.145, 0.175, 8), (0.19, 0.215, 0.24, 5),
+                 (0.345, 0.375, 0.41, 9), (0.425, 0.45, 0.475, 6),
+                 (0.60, 0.66, 0.70, 25),                           # "but--" : cut off
+                 (0.80, 0.83, 0.86, 7), (0.875, 0.90, 0.93, 10), (0.94, 0.96, 0.985, 5))
+
+
+def _squabble_listen(t, P):
+    # Not listening so much as waiting to talk. Hands on hips, weight back on
+    # the heels, the right foot tapping and the tail tip slapping the ground
+    # off its beat, the jaw muttering under its breath.
+    # 0.02-0.30 a head shake, three sweeps of the snout, dying away;
+    # 0.30-0.52 the head rolls up and away ("unbelievable") and the left hand
+    #   flaps out past the bar end: "pff";
+    # 0.56-0.74 it lunges in to cut in -- the jaw wide, the left hand off the
+    #   hip, a finger coming up -- and is talked over: the jaw clacks shut and it
+    #   rocks back onto the heels;
+    # 0.76-1.00 seething: muttering, the tapping faster, the tail lashing.
+    jaw = sum(d * snap(t, a, b, c) for a, b, c, d in LISTEN_MUTTER)
+    shake = (D(15) * pulse(t, 0.07, 0.10) - D(14) * pulse(t, 0.145, 0.09) + D(11) * pulse(t, 0.215, 0.09)
+             - D(6) * pulse(t, 0.275, 0.08))
+    away = ease((t - 0.30) / 0.08) * (1 - ease((t - 0.47) / 0.08))
+    cut = ease((t - 0.555) / 0.08) * (1 - ease((t - 0.685) / 0.06))
+    rock = pulse(t, 0.76, 0.14)                                     # thrown back after being talked over
+    seethe = ease((t - 0.78) / 0.06) * (1 - ease((t - 0.96) / 0.04))
+    tap = sum(pulse(t, c - 0.035, 0.06) for c in LISTEN_TAPS)       # toes lifted before each tap
+    huff = pulse(t, 0.36, 0.12)
+    front = -0.35 + 1.5 * cut - 0.5 * rock
+    drop = 0.40 + 0.20 * (1 - cos(4 * pi * t)) / 2 + 0.4 * pulse(t, 0.70, 0.08) - 0.25 * huff
+    P.mv("hips", front, 0.3, -drop)
+    plant(P, "L", (front, 0.3, -drop))
+    plant(P, "R", (front, 0.3, -drop), foot=(0.7, -0.4, 0.0), toe=D(-24) * tap)     # the tapping foot set a little forward and out
+    P.turn("torso", pitch=D(-3) + D(11) * cut - D(4) * rock - D(2) * huff, roll=D(-2.5) + D(1.5) * sin(4 * pi * t),
+           yaw=D(-4) * away + D(4) * cut)
+    P.turn("head", pitch=D(-3) - D(0.26 * jaw) - D(9) * away + D(3) * cut - D(5) * rock + D(3) * seethe,
+           yaw=shake - D(12) * away + D(4) * seethe * sin(2 * pi * (t - 0.78) / 0.09),
+           roll=D(2) * away + D(4) * rock + D(2) * sin(2 * pi * t))
+    P.turn("jaw", pitch=D(jaw + 1.5 * seethe))
+    brows(P, up=0.15 + 0.5 * away + 0.6 * cut, worry=D(-8) + D(5) * away)
+    # arms: on the hips, the elbows jerking with the shake; the left flaps out
+    # ("pff"), drops back, then comes up for the cut-in and is slapped back on the hip
+    el = 0.07 * sin(2 * pi * 6 * t) * seethe
+    hips = ((AKIMBO[0][0], AKIMBO[0][1] + el, AKIMBO[0][2] + 0.5 * el), AKIMBO[1], AKIMBO[2])
+    arm_layers(P, "L", hips, (PFF, 0.9 * away), (CHEER, cut))
+    arm_layers(P, "R", hips)
+    # tail: lashing slowly side to side, wider while it seethes; the tip half
+    # raised and slapping the ground; shot up stiff when it lunges to cut in
+    lash = [D(8 + 2 * i) * (1 + 0.9 * seethe) * sin(2 * pi * t - 0.8 * i) for i in range(5)]
+    slap_up = sum(pulse(t, c - 0.04, 0.07) for c in LISTEN_TAIL)
+    slap_dn = sum(pulse(t, c + 0.012, 0.05) for c in LISTEN_TAIL)
+    chain(P, pitch=[D(3) + D(16) * cut, D(9) * cut, D(4) * slap_up + D(7) * cut, D(6) + D(12) * slap_up - D(4) * slap_dn,
+                    D(10) + D(22) * slap_up - D(8) * slap_dn - D(8) * cut],
+          yaw=lash)
+
+
+def _squabble_interject(t, P):
+    # "but--!" in 0.625 s (15 frames), rest to rest.
+    # 0.00-0.20 the wind-up: a dip, the head pulled back, the tail lifted; 0.20-0.40 the lunge: up on the toes and forward, the
+    #   jaw thrown wide, the right fist up beside the jowl (the raised finger)
+    #   and the left arm thrown back; 0.47 the tail slams
+    #   down and the jaw clacks shut; 0.55-1.00 back onto the heels and to rest.
+    ant = bump(t / 0.26)
+    go = ease((t - 0.14) / 0.16) * (1 - ease((t - 0.52) / 0.36))
+    land = bump((t - 0.50) / 0.30)
+    front = -0.6 * ant + 2.6 * go
+    stand(P, drop=0.7 * ant + 0.45 * go + 0.5 * land, front=front)      # (the drop under `go` keeps the planted feet in reach)
+    P.turn("torso", pitch=D(-4) * ant + D(17) * go + D(2) * land)
+    P.turn("head", pitch=D(4) * ant - D(15) * go + D(8) * bump((t - 0.44) / 0.22), roll=D(5) * go)
+    P.turn("jaw", pitch=D(33) * snap(t, 0.13, 0.36, 0.47) + D(9) * bump((t - 0.56) / 0.22))
+    brows(P, up=0.8 * go, worry=D(-6) * go)
+    arm(P, "R", *CHEER, blend=go)                                   # the raised finger
+    arm(P, "L", *FLUNG, blend=go)                                   # the other arm thrown back
+    up = ease(t / 0.22) * (1 - clamp((t - 0.40) / 0.07) ** 2)
+    press = bump((t - 0.44) / 0.14)
+    reb = 0.3 * bump((t - 0.54) / 0.26)
+    chain(P, pitch=[D(26) * (up + reb) - D(8) * press, D(12) * (up + reb) - D(3) * press, D(10) * (up + reb), D(10) * (up + reb),
+                    D(18) * (up + reb) - D(6) * press])
+
+
 SIG = {"channel": "signature"}
 SLIDE = "enter-slide"           # the name the manifest gives the slide pose: enter-slide's first frame
 
@@ -517,4 +715,8 @@ CLIPS = [
     ("prone-to-stand", 1.0,  False, _prone_to_stand, dict(SIG, **{"from": SLIDE, "to": "rest"})),
     ("tail-thump",     1.0,  False, _tail_thump,     SIG),
     ("jaw-clack",      0.75, False, _jaw_clack,      SIG),
+    # the huddle (FR-16): the silent squabble before the signs
+    ("squabble-talk",      2.0,   True,  _squabble_talk,      SIG),
+    ("squabble-listen",    2.0,   True,  _squabble_listen,    SIG),
+    ("squabble-interject", 0.625, False, _squabble_interject, SIG),
 ]

@@ -200,7 +200,10 @@
     "enter-slide",
     "prone-to-stand",
     "tail-thump",
-    "jaw-clack"
+    "jaw-clack",
+    "squabble-talk",
+    "squabble-listen",
+    "squabble-interject"
   ],
   "clips": {
     "idle": {
@@ -485,6 +488,30 @@
       "frames": 18,
       "seconds": 0.75,
       "digest": "83c1bcb17c3f434f7941925eae02cc1051e38a13c7c4d1fa6e39afae6edcfacb"
+    },
+    "squabble-talk": {
+      "channel": "signature",
+      "loop": true,
+      "shared": false,
+      "frames": 48,
+      "seconds": 2.0,
+      "digest": "02c1b33d58fa163c04bcb89d74dccb7325d28f95313691d923bc91f6d127e246"
+    },
+    "squabble-listen": {
+      "channel": "signature",
+      "loop": true,
+      "shared": false,
+      "frames": 48,
+      "seconds": 2.0,
+      "digest": "0ba00de28671ecdc86e03ebe766c1e5272b995ef03299a6b83fd41ffb853eef4"
+    },
+    "squabble-interject": {
+      "channel": "signature",
+      "loop": false,
+      "shared": false,
+      "frames": 15,
+      "seconds": 0.625,
+      "digest": "33571eca1805d74305e6326d31bad4d8f4cab82780b6c5e74134be2d33051374"
     }
   }
 }

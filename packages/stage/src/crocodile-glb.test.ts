@@ -44,8 +44,9 @@ const ID = "crocodile";
 // its own clips: the five of F4, and (family-ready pass, owner decision FR-3) its own
 // point, indicate-region, react-positive and celebrate in place of the shared ones;
 // and (owner decisions FR-10b and FR-13: no screen mouth, the jaw is the mouth) its own
-// speak, react-surprise, react-concern, change-of-mind and scramble-run
-const OWN_CLIPS = ["eager-idle", "enter-slide", "prone-to-stand", "tail-thump", "jaw-clack", "point", "indicate-region", "react-positive", "celebrate", "speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run"] as const;
+// speak, react-surprise, react-concern, change-of-mind and scramble-run;
+// and (owner decision FR-16, the huddle) squabble-talk, squabble-listen and squabble-interject
+const OWN_CLIPS = ["eager-idle", "enter-slide", "prone-to-stand", "tail-thump", "jaw-clack", "point", "indicate-region", "react-positive", "celebrate", "speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run", "squabble-talk", "squabble-listen", "squabble-interject"] as const;
 const REPLACED = ["celebrate", "change-of-mind", "eager-idle", "indicate-region", "point", "react-concern", "react-positive", "react-surprise", "scramble-run", "speak"];
 const ADDON_NODES = ["jaw", "tail_1", "tail_2", "tail_3", "tail_4", "tail_5"] as const;
 const MAX_BYTES = 1_300_000;
@@ -239,6 +240,24 @@ describe("crocodile.glb: what the manifest promises", () => {
     expect(Math.max(...speak)).toBeLessThan(Math.max(...angles("jaw-clack")) * 0.7);
     expect(speak[0]!).toBeLessThan(0.01);
     expect(speak[speak.length - 1]!).toBeLessThan(0.01);
+  });
+
+  // FR-16 (docs/completion/FR-H-crocodile.md): the huddle's silent squabble
+  it("has the three squabble clips: two 2 s loops that close and a 0.625 s one-shot back to its first pose, jaw and tail keyed", () => {
+    const end = (c: { tracks: readonly { times: ArrayLike<number> }[] }) => Math.max(...c.tracks.map((t) => t.times[t.times.length - 1]!));
+    for (const [name, seconds, loop] of [["squabble-talk", 2.0, true], ["squabble-listen", 2.0, true], ["squabble-interject", 0.625, false]] as const) {
+      expect(end(clip(name)), name).toBeCloseTo(seconds, 5);
+      expect(manifest.find((m) => m.name === name)!.loop, name).toBe(loop);
+      expect(keys(name, "jaw"), name).toBe(true);
+      for (const bone of TAIL) expect(keys(name, bone), `${name} ${bone}`).toBe(true);
+      // the last key of every track is its first: the loops close, and the one-shot (which starts at rest) returns
+      for (const t of clip(name).tracks) {
+        const width = t.values.length / t.times.length;
+        for (let i = 0; i < width; i++) {
+          expect(Math.abs(t.values[t.values.length - width + i]! - t.values[i]!), `${name} ${t.node} ${t.path}`).toBeLessThan(1e-4);
+        }
+      }
+    }
   });
 
   it("starts prone-to-stand from the slide pose and ends it at rest", () => {
