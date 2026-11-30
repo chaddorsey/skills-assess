@@ -35,10 +35,39 @@ CLIPS, rows shaped like clips_shared.SHARED: (name, seconds, loop, fn, extras).
                  would be in its way (docs/completion/FR-E-rabbit.md says when
                  the runtime plays and releases them).
 
-eager-idle, celebrate, react-positive, enter-hop and hop-back are `signature`
-clips (shared bones other than eyes, sockets, mouth, card, root, tele_*, plus
-the add-ons); the ear clips are `addon` clips (ear bones only), so the runtime can layer them over
-any body clip.
+    speak, react-surprise, react-concern, change-of-mind, scramble-run
+                 REPLACE the shared clips (owner decisions FR-10b and FR-13,
+                 docs/completion/FR-E2-rabbit.md). Since FR-13 the rabbit has
+                 no screen mouth: its nose light and teeth are its mouth, and
+                 these clips work them. Same lengths, loop flags and beats as
+                 the shared clips.
+    nose-twitch, teeth-chatter
+                 one-shots on the muzzle bones alone, for the runtime to layer
+                 over any body clip (a sniff in the shared `idle`; a word said
+                 while a sign is held). Start and end at rest.
+
+eager-idle, celebrate, react-positive, speak, react-surprise, react-concern,
+change-of-mind, scramble-run, enter-hop and hop-back are `signature` clips
+(shared bones other than eyes, sockets, mouth, card, root, tele_*, plus the
+add-ons); the ear and muzzle clips are `addon` clips (add-on bones only), so
+the runtime can layer them over any body clip.
+
+THE MUZZLE (FR-13). Two add-on bones, spec.json `bones`: `muzzle` (child of
+`head`; carries the pink nose light and its glint) and `teeth` (child of
+`muzzle`; carries the two tooth tabs, its head at their top edge under the
+visor block, its axis pointing down). `muzzle()` and `teeth()` below are the
+only code that poses them. Two rules they keep:
+- the nose never moves UP relative to the head: its top edge at rest is 0.25 au
+  above the pictogram card's bottom edge and just under the lowest row of
+  card-clear.test.ts's rays, so a twitch is a dip, a sideways rock and a flare
+  (wider and further forward), never a lift;
+- the teeth only go DOWN and get longer (they hang from under the visor block;
+  lifted, they would poke through it beside the nose). `drop` = 1 lowers them
+  TEETH_DROP au and stretches them by TEETH_LONG, so their top stays tucked
+  under the visor and they stay attached.
+A helper touches a channel only when its value is not the rest value: the
+build keys every channel a clip ever touches, and the contract rejects a track
+that never leaves rest (C-TRACK-0).
 
 THE EARS. ear_<S>_1 hinges in the mount on the head top; ear_<S>_2 hinges at
 the pin halfway up. `ear()` takes, per segment, `fwd` (tip toward the face)
@@ -52,7 +81,8 @@ long foot; it shows when the ankle opens (enter-hop), never at rest.
 """
 import math
 
-from lib import D, arm, brows, bump, clamp, ease, out3, plant, side_sign
+import clips_shared
+from lib import D, arm, brows, bump, clamp, ease, out3, plant, side_sign, stand
 
 sin, cos, pi = math.sin, math.cos, math.pi
 
@@ -70,6 +100,44 @@ def flick(x):
     """0 -> 1 fast, overshoot, settle; exact 0 at x<=0 and 1 at x>=1."""
     x = clamp(x)
     return out3(x) + 0.22 * sin(pi * x) * (1 - x) * 2
+
+
+# ---- the muzzle: the rabbit's mouth since FR-13 (see THE MUZZLE above)
+TEETH_DROP = 0.9                 # au the teeth come down at drop = 1
+TEETH_LONG = 0.6                 # and how much longer they get (1.6 x)
+
+
+def muzzle(P, down=0.0, wiggle=0.0, push=0.0, flare=0.0):
+    """Nose light, with the teeth hanging from it. down (au, >= 0): the nose
+    dips; wiggle (degrees): it rocks about the front axis, + = its left side
+    up, and the teeth swing under it like a pendulum; push (au, >= 0): it comes
+    forward; flare (0..1): it widens by 22% and deepens by 15% (never taller)."""
+    down, push, flare = max(down, 0.0), max(push, 0.0), clamp(flare)
+    if wiggle:
+        P.turn("muzzle", roll=D(wiggle))
+    if down or push:
+        P.mv("muzzle", push, 0, -down)
+    if flare:
+        P.scale("muzzle", 1.0 + 0.22 * flare, 1.0 + 0.15 * flare, 1.0)   # bone axes: X across, Y front, Z up
+
+
+def teeth(P, drop=0.0):
+    """The tooth tabs: drop 0..1 lowers and lengthens them (the mouth opens)."""
+    drop = clamp(drop)
+    if drop:
+        P.mv("teeth", 0, 0, -TEETH_DROP * drop)
+        P.scale("teeth", 1.0, 1.0 + TEETH_LONG * drop, 1.0)              # bone axes: Y runs down the tooth
+
+
+def sniff(u, n=2):
+    """n nose twitches over u in 0..1: 0 -> 1 -> 0, n times. 0 outside."""
+    return sin(n * pi * u) ** 2 if 0 < u < 1 else 0.0
+
+
+def said(t, syllables):
+    """How far the mouth is open at t for a list of (start, length, size)
+    syllables (fractions of the clip): each is one open-and-shut."""
+    return sum(a * bump((t - s) / d) for s, d, a in syllables if s < t < s + d)
 
 
 # limb directions, written for the LEFT side (front, out, up)
@@ -176,6 +244,13 @@ def _eager_idle(t, P):
             fwd2=16 * tip + 0.8 * quiver, out2=5 + 16 * tip - 17 * hold,
             stretch=1.0 + 0.05 * hold)
     P.turn("tail_1", yaw=D(12) * sin(6 * w), pitch=D(-6) * bob)
+    # the nose tests too: two quick twitches with each snap of the testing ear,
+    # rocking toward that ear (FR-13: small touch, docs/completion/FR-E2-rabbit.md)
+    for side, at in (("L", 0.10), ("R", 0.58)):
+        u = (t - at) / 0.36
+        s = sniff(u / 0.28) + sniff((u - 0.44) / 0.28)
+        if s:
+            muzzle(P, down=0.35 * s, wiggle=side_sign(side) * 8 * s, flare=0.8 * s)
 
 
 # ------------------------------------------------------------------ enter-hop
@@ -239,6 +314,7 @@ def _enter_hop(t, P):
         ear(P, side, fwd1=-(66 + d) * back + 30 * whip - 16 * load, out1=5 + (4 + d) * back + 3 * whip,
             fwd2=-(22 - d) * back + 38 * whip2 - 12 * load, out2=4 + 4 * back)
     P.turn("tail_1", pitch=D(-18) * back + D(14) * whip)
+    teeth(P, drop=0.6 * whip)                                   # the landing jolts the teeth down
 
 
 # ------------------------------------------------------------------ hop-back
@@ -277,6 +353,10 @@ def _hop_back(t, P):
         ear(P, side, fwd1=-40 * back + 14 * land + 5 * perk, out1=7 * back - 9 * perk,
             fwd2=-22 * back + 24 * land + 6 * bump((t - at - 0.03) / 0.16), out2=4 * back - 18 * perk,
             stretch=1.0 + 0.09 * bump((t - at) / 0.2))
+    # the muzzle: the teeth jolt on the landing; the nose twitches twice with the tail wag
+    s = sniff((t - 0.62) / 0.28)
+    teeth(P, drop=0.5 * land)
+    muzzle(P, down=0.3 * s, wiggle=7 * s, flare=0.8 * s)
 
 
 # ------------------------------------------------- celebrate, react-positive
@@ -352,6 +432,9 @@ def _celebrate(t, P):
     brows(P, up=0.75 * a)
     _cheer_ears(P, a, air * a, land * a, t, beat=8 * pi * t)
     P.turn("tail_1", yaw=D(20) * a * sin(8 * pi * t), pitch=D(-12) * air)
+    # the mouth: open in the air (teeth down), the nose flared and rocking with the cheer
+    teeth(P, drop=0.85 * air * a)
+    muzzle(P, wiggle=6 * a * sin(8 * pi * t), flare=0.7 * a)
 
 
 def _react_positive(t, P):
@@ -383,6 +466,163 @@ def _react_positive(t, P):
             fwd2=PERK["fwd2"] * p - 16 * air + 26 * land, out2=PERK["out2"] * p,
             stretch=1.0 + 0.07 * bump((t - at) / 0.3))
     P.turn("tail_1", yaw=D(18) * sin(2 * pi * clamp((t - 0.6) / 0.25)), pitch=D(-10) * air)
+    teeth(P, drop=0.75 * air)                                   # the mouth opens in the air
+    muzzle(P, flare=0.7 * a)
+
+
+# ------------------------------------------------------------------ speak
+# The rabbit's own (FR-13; siblings may speak in a bubble, FR-10e). The shared
+# clip is a wordless "offer": lean in, chest forward, a bob. This keeps that
+# body and adds the talking: the teeth open and shut on SYLLABLES, two phrases
+# of four in an uneven rhythm with a breath between and a longer pause at the
+# loop point; the nose comes forward with each syllable and twitches in the
+# pauses; the head kicks up a little on each syllable; and one ear "talks"
+# (leans toward the listener and ticks with the syllables) while the other
+# holds, swapping between the phrases. While a sign is up the runtime's
+# ears-sweep overrides the ear tracks, and the muzzle and head carry it alone.
+# (start, length, size) in fractions of the 2.5 s loop; 0.07 = 4.2 frames.
+SYLLABLES = ((0.04, 0.085, 1.0), (0.135, 0.065, 0.55), (0.21, 0.075, 0.8), (0.295, 0.115, 1.0),
+             (0.52, 0.07, 0.7), (0.60, 0.105, 1.0), (0.715, 0.06, 0.5), (0.785, 0.10, 0.9))
+PHRASES = ((0.02, 0.41), (0.50, 0.89))       # when each phrase runs; the ears swap between them
+
+
+def _speak(t, P):
+    w = 2 * pi * t
+    beat = (1 - cos(2 * w)) / 2
+    m = said(t, SYLLABLES)                            # mouth open, 0..1
+    late = said(t - 0.015, SYLLABLES)                 # what trails it (ear tips)
+    p1, p2 = (ease((t - a) / 0.06) * (1 - ease((t - b) / 0.08)) for a, b in PHRASES)
+    stand(P, drop=0.25 * beat + 0.12 * m, front=0.6)
+    P.turn("torso", pitch=D(6) + D(1.5) * beat, yaw=D(2.5) * sin(w))
+    P.turn("head", pitch=D(-5) + D(3) * sin(2 * w) - D(2.5) * m, roll=D(2.5) * sin(w), yaw=D(4) * (p1 - p2))
+    brows(P, up=0.3 + 0.2 * beat + 0.25 * m)
+    for side in ("L", "R"):
+        k = sin(2 * w + (0 if side == "L" else pi))
+        arm(P, side, (0.25, 0.5, -0.83), (0.75, 0.3, -0.25 + 0.15 * k + 0.07 * m))
+    # the mouth: teeth down on each syllable, nose forward and flared with it;
+    # one twitch in the breath (t 0.41-0.50) and one in the pause (0.89-1.0)
+    s = sniff((t - 0.415) / 0.085, 1) + sniff((t - 0.905) / 0.085, 1)
+    teeth(P, drop=m)
+    muzzle(P, down=0.3 * s, wiggle=7 * s * (1 if t < 0.7 else -1), push=0.4 * m, flare=0.45 * m + 0.8 * s)
+    # the ears: the left talks through the first phrase, the right through the second
+    for side, talk, hold in (("L", p1, p2), ("R", p2, p1)):
+        d = 0.0 if side == "L" else 2.0
+        ear(P, side,
+            fwd1=(9 + d) * talk - 4 * hold + 5 * m * talk, out1=3 + (10 - d) * talk - 3 * hold,
+            fwd2=6 * talk + 16 * late * talk, out2=5 + 6 * talk - 13 * hold,
+            stretch=1.0 + 0.04 * hold)
+    P.turn("tail_1", yaw=D(8) * sin(2 * w))
+
+
+# ------------------------------------------------------------------ the reactions
+# The rabbit's own (FR-10b, FR-13). Same lengths, loop flags and beats as the
+# shared clips; rest at both ends. What the screen mouth would have said, the
+# ears, the nose and the teeth say.
+ARM_START = ((0.15, 0.95, -0.2), (0.3, 0.9, 0.2))               # thrown out to the sides, below the cheek pods
+ARM_WRING = ((0.5, 0.3, -0.8), (0.8, -0.45, 0.12))              # fists together in front of the chest, UNDER the teeth
+ARM_CHIN = ((0.3, 0.4, -0.86), (0.75, -0.15, 0.2))              # the free fist up toward the chest, under the teeth
+DROOP = dict(fwd1=-12, out1=40, fwd2=6, out2=58)                # worried: ears out and back, the tips hanging
+
+
+def _react_surprise(t, P):
+    # pop and freeze (7 frames): a start off the ground, the ears shot up into a
+    # stiff wide V and stretched, the mouth dropped open, held, let go
+    a = out3(t / 0.3) * (1 - ease((t - 0.72) / 0.28))
+    hop = bump(t / 0.55)
+    _jump(P, 1.4 * hop, hop)
+    P.turn("torso", pitch=D(-5) * a)
+    P.turn("head", pitch=D(-7) * a)
+    arms(P, (ARM_REST, ARM_REST), ARM_START, a)
+    brows(P, up=0.9 * a)
+    for side, d in (("L", 0.0), ("R", 1.0)):
+        ear(P, side, fwd1=-5 * a, out1=(31 + 6 * d) * a, fwd2=3 * a, out2=(8 - 5 * d) * a, stretch=1.0 + 0.10 * a)
+    teeth(P, drop=a)
+    muzzle(P, push=0.5 * a, flare=a)
+    P.turn("tail_1", pitch=D(-16) * a)
+
+
+CHATTER = ((0.25, 0.10, 0.5), (0.36, 0.09, 0.4), (0.46, 0.10, 0.55), (0.585, 0.09, 0.4))
+
+
+def _react_concern(t, P):
+    # shrink back, fists wrung under the chin, brows worried; the ears droop out
+    # and back with their tips hanging (the right a beat behind), the nose dips
+    # and rocks, and the teeth chatter four times; returns to rest
+    c = ease(t / 0.22) * (1 - ease((t - 0.72) / 0.26))
+    stand(P, drop=0.9 * c, front=-0.5 * c)
+    P.turn("torso", pitch=D(-5) * c)
+    P.turn("head", pitch=D(7) * c, roll=D(6) * c)
+    brows(P, up=0.35 * c, worry=D(16) * c)
+    arms(P, (ARM_REST, ARM_REST), ARM_WRING, c)
+    for side, late in (("L", 0.0), ("R", 0.05)):
+        root = ease((t - late) / 0.22) * (1 - ease((t - 0.72) / 0.26))
+        tip = ease((t - late - 0.05) / 0.25) * (1 - ease((t - 0.74) / 0.26))
+        sag = bump((t - late - 0.2) / 0.3) * (1 - t)            # the tip overshoots down once, then hangs
+        d = 0.0 if side == "L" else 1.0
+        ear(P, side, fwd1=DROOP["fwd1"] * root, out1=(DROOP["out1"] + 7 * d) * root,
+            fwd2=DROOP["fwd2"] * tip, out2=(DROOP["out2"] - 9 * d) * tip + 14 * sag)
+    teeth(P, drop=said(t, CHATTER) * c)
+    muzzle(P, down=0.45 * c, wiggle=7 * c * sin(6 * pi * t))
+    P.turn("tail_1", pitch=D(9) * c)
+
+
+def _change_of_mind(t, P):
+    # stillness, the head tilts up and to the left while the board's back is
+    # out: the nose sniffs twice at the idea, one ear stands and the other tips
+    # forward and folds its top half across (the "thinking" ears); then a small
+    # pop as the new face comes round: both ears snap upright and the teeth flash
+    tilt = ease(t / 0.22) * (1 - ease((t - 0.6) / 0.18))
+    pop = bump((t - 0.72) / 0.28)
+    h = 1.1 * pop - 0.25 * tilt
+    _jump(P, h, pop)
+    P.turn("head", pitch=D(-9) * tilt - D(4) * pop, yaw=D(14) * tilt, roll=D(6) * tilt)
+    P.turn("torso", pitch=D(-2) * tilt + D(3) * pop)
+    brows(P, up=0.5 * tilt + 0.6 * pop)
+    arm(P, "L", *ARM_CHIN, blend=tilt)                          # free hand toward the chin
+    fold = ease((t - 0.05) / 0.25) * (1 - ease((t - 0.58) / 0.16))   # the tip trails the root
+    ear(P, "R", fwd1=THINK_UP["fwd1"] * tilt + PERK["fwd1"] * pop, out1=THINK_UP["out1"] * tilt + PERK["out1"] * pop,
+        fwd2=THINK_UP["fwd2"] * tilt + PERK["fwd2"] * pop, out2=THINK_UP["out2"] * tilt + PERK["out2"] * pop,
+        stretch=1.0 + 0.10 * pop)
+    ear(P, "L", fwd1=THINK_FOLD["fwd1"] * tilt + PERK["fwd1"] * pop, out1=THINK_FOLD["out1"] * tilt + PERK["out1"] * pop,
+        fwd2=PERK["fwd2"] * pop, out2=0.75 * THINK_FOLD["out2"] * fold + PERK["out2"] * pop,
+        stretch=1.0 + 0.10 * pop)
+    s = sniff((t - 0.14) / 0.46)
+    teeth(P, drop=0.8 * pop)
+    muzzle(P, down=0.3 * s, wiggle=9 * s * (1 if t < 0.37 else -1), flare=0.9 * s + 0.6 * pop)
+    P.turn("tail_1", yaw=D(16) * sin(2 * pi * clamp((t - 0.72) / 0.28)))
+
+
+# ------------------------------------------------------------------ scramble-run
+def _scramble_run(t, P):
+    # the shared flat-out run, body unchanged (clips_shared._scramble_run is
+    # called, so the two cannot drift apart), with what the rabbit adds: ears
+    # streaming flat back and fluttering at the stride's pace (tips trailing
+    # the roots, the two out of step), the tail up and bobbing, the teeth
+    # jolting with each footfall
+    clips_shared._scramble_run(t, P)
+    w = 2 * pi * t
+    for side, ph in (("L", 0.0), ("R", 1.1)):
+        ear(P, side, fwd1=-60 + 7 * sin(2 * w + ph), out1=5 + 3 * sin(w + ph),
+            fwd2=-20 + 12 * sin(2 * w + ph - 1.0), out2=3 + 4 * sin(w + ph - 1.0))
+    P.turn("tail_1", pitch=D(-14) + D(6) * sin(2 * w), yaw=D(8) * sin(w))
+    teeth(P, drop=0.4 * (1 + sin(2 * w - 0.6)) / 2)
+
+
+# ---- the muzzle one-shots (addon: muzzle bones only; rest at both ends)
+def _nose_twitch(t, P):
+    # two quick twitches, the second smaller; the teeth swing under the nose
+    s = sniff(t / 0.55, 1) + 0.7 * sniff((t - 0.45) / 0.5, 1)
+    muzzle(P, down=0.4 * s, wiggle=9 * s * (1 if t < 0.5 else -1), flare=s)
+
+
+WORD = ((0.03, 0.2, 1.0), (0.25, 0.15, 0.55), (0.42, 0.17, 0.8), (0.64, 0.28, 1.0))
+
+
+def _teeth_chatter(t, P):
+    # four syllables, uneven: a word said without changing the body clip
+    m = said(t, WORD)
+    teeth(P, drop=m)
+    muzzle(P, push=0.4 * m, flare=0.45 * m)
 
 
 # ------------------------------------------------------------------ the ear states
@@ -482,6 +722,7 @@ def _ears_sweep(hand):
 
 SIG = {"channel": "signature"}
 EARS = {"channel": "addon", "held": True}
+MUZZLE = {"channel": "addon"}
 
 # name, seconds, loop, pose function, extras for the sidecar (see clips_shared.SHARED)
 CLIPS = [
@@ -498,6 +739,12 @@ CLIPS = [
     # replace the shared clips of these names (FR-3): same seconds, same loop flag
     ("react-positive", 1.0, False, _react_positive, SIG),
     ("celebrate",   1.6,  False, _celebrate,   SIG),
+    # replace the shared clips of these names (FR-10b, FR-13): same seconds, same loop flag
+    ("speak",          2.5,  True,  _speak,          SIG),
+    ("react-surprise", 0.30, False, _react_surprise, SIG),
+    ("react-concern",  1.2,  False, _react_concern,  SIG),
+    ("change-of-mind", 0.70, False, _change_of_mind, SIG),
+    ("scramble-run",   0.48, True,  _scramble_run,   SIG),
     ("ears-perk",   0.4,  False, _ears_perk,   EARS),
     ("ears-pinned", 0.3,  False, _ears_pinned, EARS),
     ("ears-fold",   0.55, False, _ears_fold,   EARS),
@@ -506,4 +753,7 @@ CLIPS = [
     # held while a sign is out: `sign_hand` is the hand the sign is in
     ("ears-sweep",       0.45, False, _ears_sweep("R"), dict(EARS, sign_hand="R")),
     ("ears-sweep-left",  0.45, False, _ears_sweep("L"), dict(EARS, sign_hand="L")),
+    # muzzle one-shots (FR-13): add-on bones `muzzle` and `teeth` only, not held
+    ("nose-twitch",      0.5,  False, _nose_twitch,     MUZZLE),
+    ("teeth-chatter",    0.6,  False, _teeth_chatter,   MUZZLE),
 ]

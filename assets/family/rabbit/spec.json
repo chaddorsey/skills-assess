@@ -1,6 +1,6 @@
 {
   "id": "rabbit",
-  "about": "Unit F5: the rabbit, a lilac robot of Hazbot's make whose two jointed, pink-lined ears do most of its talking. Written by hand from docs/design/family/rabbit/ (turnaround-neutral, NOTES.md, build.py numbers), on assets/family/skeleton.json. Sheet units convert as au = sheet x 0.213 (scale 1.0), heights measured up from the ground line. Points are [front, left, up] in au (1 au = 2/66 GLB units) or bone-relative; see assets/family/blender/lib.py and docs/completion/F5.md. The face is Hazbot's, unaltered (`face` is not set): it lies on the blue block that is the mannequin's head, and the lilac skull is built round and behind that block. Revised in the family-ready pass (docs/completion/FR-E-rabbit.md): a rounder, wider skull so the lilac frame shows all round the fixed visor block; ears 27% wider and set wider apart; a deeper Z-fold in the legs and a longer foot. The legs are on the shared bones; the length is stored in the long foot and shows when the ankle opens (clips_rabbit.py).",
+  "about": "Unit F5: the rabbit, a lilac robot of Hazbot's make whose two jointed, pink-lined ears do most of its talking. Written by hand from docs/design/family/rabbit/ (turnaround-neutral, NOTES.md, build.py numbers), on assets/family/skeleton.json. Sheet units convert as au = sheet x 0.213 (scale 1.0), heights measured up from the ground line. Points are [front, left, up] in au (1 au = 2/66 GLB units) or bone-relative; see assets/family/blender/lib.py and docs/completion/F5.md. The face is Hazbot's, unaltered (`face` is not set): it lies on the blue block that is the mannequin's head, and the lilac skull is built round and behind that block. Revised in the family-ready pass (docs/completion/FR-E-rabbit.md): a rounder, wider skull so the lilac frame shows all round the fixed visor block; ears 27% wider and set wider apart; a deeper Z-fold in the legs and a longer foot. The legs are on the shared bones; the length is stored in the long foot and shows when the ankle opens (clips_rabbit.py). Since owner decision FR-13 the rabbit shows no screen mouth, and its nose light and tooth tabs are on two add-on bones of their own, `muzzle` (child of head) and `teeth` (child of muzzle), so clips can twitch the nose and drop the teeth; the rest pose and the mesh are unchanged (docs/completion/FR-E2-rabbit.md).",
   "scale": 1.0,
   "screen_mouth": false,
   "outline": 0.55,
@@ -27,7 +27,9 @@
     {"name": "ear_L_2", "parent": "ear_L_1", "head": [-4.5, 11.0, 74.7], "tail": [-4.5, 11.0, 87.2]},
     {"name": "ear_R_1", "parent": "head", "head": [-4.5, -11.0, 61.2], "tail": [-4.5, -11.0, 74.7]},
     {"name": "ear_R_2", "parent": "ear_R_1", "head": [-4.5, -11.0, 74.7], "tail": [-4.5, -11.0, 87.2]},
-    {"name": "tail_1", "parent": "torso", "head": [-7.4, 0, 14.4], "tail": [-10.8, 0, 14.8]}
+    {"name": "tail_1", "parent": "torso", "head": [-7.4, 0, 14.4], "tail": [-10.8, 0, 14.8]},
+    {"name": "muzzle", "parent": "head", "head": [9.0, 0, 29.7], "tail": [12.6, 0, 29.7]},
+    {"name": "teeth", "parent": "muzzle", "head": [9.9, 0, 28.8], "tail": [9.9, 0, 24.4]}
   ],
   "clips": "clips_rabbit.py",
   "renders": {
@@ -35,7 +37,7 @@
     "rest": {"ortho": 3.7, "look": [0, 0, 1.36]},
     "wide": {"ortho": 4.9, "look": [0, -0.3, 2.05]},
     "frame_view": {"size": 360, "ortho": 4.3, "look": [0, 0, 1.6]},
-    "frames": {"eager-idle": [0.0, 0.11, 0.3, 0.52, 0.8], "enter-hop": [0.0, 0.12, 0.28, 0.45, 0.6, 0.72, 0.84, 1.0], "hop-back": [0.0, 0.17, 0.42, 0.67, 0.83, 1.0], "ears-perk": [0.22, 0.56, 1.0], "ears-pinned": [0.5, 1.0], "ears-fold": [0.33, 0.67, 1.0], "celebrate": [0.18, 0.3, 0.52, 0.68, 0.9], "react-positive": [0.12, 0.4, 0.66], "react-surprise": [0.5], "point": [1.0], "indicate-region": [0.5, 1.0], "ears-sweep": [0.3, 0.6, 1.0], "ears-sweep-left": [1.0], "ears-think": [0.5, 1.0], "ears-compare": [0.5, 1.0]}
+    "frames": {"eager-idle": [0.0, 0.11, 0.3, 0.52, 0.8], "enter-hop": [0.0, 0.12, 0.28, 0.45, 0.6, 0.72, 0.84, 1.0], "hop-back": [0.0, 0.17, 0.42, 0.67, 0.83, 1.0], "ears-perk": [0.22, 0.56, 1.0], "ears-pinned": [0.5, 1.0], "ears-fold": [0.33, 0.67, 1.0], "celebrate": [0.18, 0.3, 0.52, 0.68, 0.9], "react-positive": [0.12, 0.4, 0.66], "react-surprise": [0.43], "speak": [0.083, 0.35, 0.45, 0.65], "react-concern": [0.3, 0.5], "change-of-mind": [0.35, 0.86], "scramble-run": [0.25, 0.75], "nose-twitch": [0.27], "teeth-chatter": [0.13], "point": [1.0], "indicate-region": [0.5, 1.0], "ears-sweep": [0.3, 0.6, 1.0], "ears-sweep-left": [1.0], "ears-think": [0.5, 1.0], "ears-compare": [0.5, 1.0]}
   },
   "parts": [
     {"shape": "ellipsoid", "bone": "head", "center": [-3.0, 0, 42.0], "r": [14.0, 20.6, 18.2], "n": 2.9, "segs": 36, "rows": 20, "tone": {"by": "up", "steps": [[27.6, "lilac_dk"], [57.6, "lilac"]], "else": "lilac_lt"}},
@@ -52,9 +54,9 @@
     {"shape": "dome", "bone": "head", "center": [-0.9, 14.77, 59.9], "axis": [1, 0, 0], "r": 0.5, "bulge": 0.3, "segs": 8, "rows": 2, "tone": "outline", "hull": false, "mirror": true},
     {"shape": "dome", "bone": "head", "center": [3.5, 0, 59.3], "axis": [0, 0, 1], "r": 3.1, "bulge": 0.9, "rim": 0.6, "segs": 18, "rows": 2, "tone": "metal"},
     {"shape": "ellipsoid", "bone": "head", "center": [3.5, 0, 61.9], "r": [2.4, 2.4, 2.4], "n": 2.0, "segs": 18, "rows": 10, "tone": {"by": "up", "steps": [[60.9, "metal"]], "else": "white"}},
-    {"shape": "ellipsoid", "bone": "head", "center": [11.3, 0, 29.7], "r": [1.3, 1.9, 1.35], "n": 2.4, "segs": 16, "rows": 8, "tone": "pink"},
-    {"shape": "dome", "bone": "head", "center": [12.35, -0.7, 30.25], "axis": [1, 0, 0.3], "r": 0.42, "bulge": 0.25, "segs": 8, "rows": 2, "tone": "white", "hull": false},
-    {"shape": "ellipsoid", "bone": "head", "center": [9.9, 1.6, 26.6], "r": [0.9, 1.45, 2.2], "n": 4.0, "segs": 16, "rows": 8, "tone": "white", "mirror": true},
+    {"shape": "ellipsoid", "bone": "muzzle", "center": [11.3, 0, 29.7], "r": [1.3, 1.9, 1.35], "n": 2.4, "segs": 16, "rows": 8, "tone": "pink"},
+    {"shape": "dome", "bone": "muzzle", "center": [12.35, -0.7, 30.25], "axis": [1, 0, 0.3], "r": 0.42, "bulge": 0.25, "segs": 8, "rows": 2, "tone": "white", "hull": false},
+    {"shape": "ellipsoid", "bone": "teeth", "center": [9.9, 1.6, 26.6], "r": [0.9, 1.45, 2.2], "n": 4.0, "segs": 16, "rows": 8, "tone": "white", "mirror": true},
     {"shape": "lathe", "bone": "ear_L_1", "origin": [-4.5, 11.0, 61.2], "axis": [0, 0, 1], "squash": [0.499, 1.0], "segs": 20, "profile": [[0.0, -1.2], [3.81, -0.9], [4.191, 2.0], [4.699, 7.0], [5.08, 11.0], [5.207, 13.5], [5.029, 14.56], [4.508, 15.55], [3.683, 16.4], [2.603, 17.05], [1.346, 17.46], [0.0, 17.6]], "tone": {"by": "up", "steps": [[63.4, "lilac_dk"]], "else": "lilac"}, "mirror": true},
     {"shape": "lathe", "bone": "ear_L_2", "origin": [-4.5, 11.0, 74.7], "axis": [0, 0, 1], "squash": [0.475, 1.0], "segs": 20, "profile": [[0.0, -3.95], [1.295, -3.82], [2.515, -3.42], [3.543, -2.79], [4.343, -1.98], [4.851, -1.02], [5.017, 0.0], [5.08, 3.0], [4.763, 6.3], [3.937, 9.2], [2.667, 11.4], [1.27, 12.5], [0.0, 12.9]], "tone": {"by": "up", "steps": [[84.2, "lilac"]], "else": "lilac_lt"}, "mirror": true},
     {"shape": "lathe", "bone": "ear_L_1", "origin": [-2.65, 11.0, 61.2], "axis": [0, 0, 1], "squash": [0.236, 1.0], "segs": 14, "profile": [[0.0, 1.5], [2.54, 2.6], [3.112, 6.0], [3.429, 9.2], [2.667, 10.9], [0.0, 11.6]], "tone": "outline", "hull": false, "mirror": true},

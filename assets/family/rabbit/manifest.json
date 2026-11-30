@@ -54,7 +54,9 @@
       "ear_L_2",
       "ear_R_1",
       "ear_R_2",
-      "tail_1"
+      "tail_1",
+      "muzzle",
+      "teeth"
     ]
   },
   "face": {
@@ -184,9 +186,14 @@
     "blink"
   ],
   "replaces_shared": [
+    "speak",
     "react-positive",
+    "react-concern",
     "celebrate",
-    "eager-idle"
+    "scramble-run",
+    "eager-idle",
+    "react-surprise",
+    "change-of-mind"
   ],
   "own_clips": [
     "enter-hop",
@@ -197,7 +204,9 @@
     "ears-think",
     "ears-compare",
     "ears-sweep",
-    "ears-sweep-left"
+    "ears-sweep-left",
+    "nose-twitch",
+    "teeth-chatter"
   ],
   "clips": {
     "idle": {
@@ -236,12 +245,13 @@
       "digest": "aa8b387afa918de59fa798e0ce6f9a2b5b6fd4c588066923e3bae24fec3547fd"
     },
     "speak": {
-      "channel": "body",
+      "channel": "signature",
       "loop": true,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 60,
       "seconds": 2.5,
-      "digest": "3fed3c022177b38543bcbc851e00fc956c98fac0bcc8b1a714751494cc1a121f"
+      "digest": "2737a341b204d1b22fc727bae6fbd723a6c4637fd4889c137a9cc069094b1a81"
     },
     "indicate-region": {
       "channel": "body",
@@ -260,15 +270,16 @@
       "replaces_shared": true,
       "frames": 24,
       "seconds": 1.0,
-      "digest": "c570a27769e75f1b8a7a29bfeea0adfb49eb4f281d5aad1e8cf0ecc6137bca33"
+      "digest": "d45d1cfacc5358e75885b78ec4e7899b1e3032b651ecb966b080337f02a24854"
     },
     "react-concern": {
-      "channel": "body",
+      "channel": "signature",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 29,
       "seconds": 1.2083333333333333,
-      "digest": "73d858c1f2ce48d6c542a475f02cc0821cbb3246b63acac9160f7fdfa3e6ba7a"
+      "digest": "0bf056616dfaff437f8c0ced3c93f1d363a57e1b01594c752b0e400c41d9d78e"
     },
     "celebrate": {
       "channel": "signature",
@@ -277,7 +288,7 @@
       "replaces_shared": true,
       "frames": 38,
       "seconds": 1.5833333333333333,
-      "digest": "38fbc266af9046b50716044ae61cd6c9718325530868dd66284e798ef7401a10"
+      "digest": "61604081a4c75973abb0c0a8dc3dd5ab16afd85ba03b7348c004e02b2db85b93"
     },
     "go-home": {
       "channel": "body",
@@ -288,12 +299,13 @@
       "digest": "39cac16a205c905c84770bd50dbc16fa90be4a2495d31065dfe4fe144d52003a"
     },
     "scramble-run": {
-      "channel": "body",
+      "channel": "signature",
       "loop": true,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 12,
       "seconds": 0.5,
-      "digest": "b5d14c3dc8abf083d36ea5b341ec2f8ea862efe816e3e21452b02e66dd9d307e"
+      "digest": "7475d9b6510e495e1b87b6c043827f29caa8df6575ac90cf498eb36b6d80e780"
     },
     "skid-stop": {
       "channel": "body",
@@ -318,7 +330,7 @@
       "replaces_shared": true,
       "frames": 72,
       "seconds": 3.0,
-      "digest": "1cfef44184240af8fb8fac9ce281680446cb328f266e006c3776d98b654dc7c8"
+      "digest": "d818caccba841cc5f2267952f811a50d1377f2f42cdb0de9c81adb5778a8a9e8"
     },
     "look-at-neighbour": {
       "channel": "body",
@@ -331,20 +343,22 @@
       "digest": "ddedbe2df68a83751857bca33b7ad71730f20ea9c1791f9975cd0cb3660cc665"
     },
     "react-surprise": {
-      "channel": "body",
+      "channel": "signature",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 7,
       "seconds": 0.2916666666666667,
-      "digest": "abdfbb5cbb3ff9d035a4d26aea4153e521c0f9ec9568f1678f77bfa0e8d3772e"
+      "digest": "1a7cbc4edf77eb1709861051339652a81c0446c622e63547e6360a4abed7a713"
     },
     "change-of-mind": {
-      "channel": "body",
+      "channel": "signature",
       "loop": false,
-      "shared": true,
+      "shared": false,
+      "replaces_shared": true,
       "frames": 17,
       "seconds": 0.7083333333333334,
-      "digest": "29e764060c8e7c9a61a1c9dbedf4fa2919b9188e60dc223cc85be125a4088bc1"
+      "digest": "3f44b28ad6337f993224c6ea86599a27ad4b0e8ab506c6f98f1654357c680315"
     },
     "produce-sign": {
       "channel": "sign",
@@ -448,7 +462,7 @@
       "shared": false,
       "frames": 12,
       "seconds": 0.5,
-      "digest": "2ec7f7badf9d958bfbaf9acc7c0fb791b46498d9f860d0f08b1accced56608cf"
+      "digest": "2f94658f7ee6b326e951652c6e9370482a48caab3042c0337f4894319fa5ed72"
     },
     "hop-back": {
       "channel": "signature",
@@ -464,7 +478,7 @@
       "shared": false,
       "frames": 22,
       "seconds": 0.9166666666666666,
-      "digest": "5349439e15a64f3d2d2fab64c264e6dbc6efded3c9a33c1814aeb912341bb1d4"
+      "digest": "9679134b0c657224f1e9c30416fe96024c2e1a4c6e8703d8c869085ee80b490d"
     },
     "ears-perk": {
       "channel": "addon",
@@ -530,6 +544,22 @@
       "frames": 11,
       "seconds": 0.4583333333333333,
       "digest": "ac37e2010c187af433f8fd29c454ab645120d11777eb790cbee23eb3cc82b883"
+    },
+    "nose-twitch": {
+      "channel": "addon",
+      "loop": false,
+      "shared": false,
+      "frames": 12,
+      "seconds": 0.5,
+      "digest": "77179b6d4da74d45931d9315d10f701fb6ef8e2de930dfd525f92e36c424b56d"
+    },
+    "teeth-chatter": {
+      "channel": "addon",
+      "loop": false,
+      "shared": false,
+      "frames": 14,
+      "seconds": 0.5833333333333334,
+      "digest": "62ed166cd357d1c04b6511beeeff1ffba4e452f8861f438f4d2e1ec0d71df22e"
     }
   }
 }
