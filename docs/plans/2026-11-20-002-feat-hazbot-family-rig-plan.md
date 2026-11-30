@@ -29,6 +29,9 @@ Paths are relative to `/Users/chaddorsey/Dropbox/dev/hazbot`. Read in order:
 Progress is read from the unit checkboxes, each unit's named tests, and
 `docs/completion/F<n>.md`.
 
+**Current work (2026-11-29): "Family-ready pass" below** — owner decisions
+FR-1..FR-8 and the follow-on task list `docs/HANDOFF-FAMILY-READY.md`.
+
 ## Paused 2026-11-20 — resumed and COMPLETED 2026-11-20 (historical; see the unit checkboxes)
 
 The goal `docs/GOAL-FAMILY-F0-F6.md` was paused by the owner when the Fable 5.2
@@ -315,6 +318,57 @@ bytes fetched for the four GLBs is under 4,500,000; at the settled frame no two
 boards' rectangles intersect, no board intersects any character's visor
 rectangle, and every character's feet are within 2 px of the ground line; the
 screenshot is written; no request leaves localhost.
+
+## Family-ready pass (started 2026-11-29)
+
+The task list is `docs/HANDOFF-FAMILY-READY.md` (task IDs A1–A6, B1–B5,
+C1–C4, D1–D4, E1–E15). This plan governs where they differ. Orchestrator:
+Opus 5.5; Fable 5.2 subagents only for the tasks the handoff marks Fable.
+Commit trailers name the model that did the work. Completion notes are
+`docs/completion/FR-<task id>.md` — NOT `E<n>.md`, because `main`'s
+pedagogical-engine work already uses `docs/completion/E0.md`…`E11.md`.
+
+**Merge, 2026-11-29.** `main` (`812ee9f`, 10 commits, including `e294127`
+gaze) merged INTO `family` as `377fa04`, no conflicts. `family` is still
+not merged into `main`.
+
+**Owner decisions, 2026-11-29** (each was brought with the recommendation
+recorded here and accepted as stated):
+- **FR-1 (A1), level board.** The pole leans by `sign.clear.tilt_deg` as now;
+  the board counter-rotates so it stays level on screen. The F2 3×1 width
+  check stays exactly as written and must pass on every character. Rejected:
+  measuring along the board's tilted edge — it would pass the check without
+  making boards easier to read (C1).
+- **FR-2 (A5), bob.** On family characters the idle bob moves the upper body
+  only; feet stay on the ground line. Hazbot's bob does not change. Once it
+  holds, the line-up's reduced-motion workaround (F6-a) should be unnecessary;
+  the line-up keeps its threshold.
+- **FR-3 (B1), per-character arm clips.** Amends F1-d. A character may
+  replace `celebrate`, `react-positive`, `point` and `indicate-region` (and
+  their mirrored right-hand forms, FR-4) as well as `eager-idle`, listing them
+  in `replaces_shared`. The test's allowed subset becomes exactly those five
+  names. Every shared clip NOT listed stays byte-identical across characters.
+  Rejected: one wider arm arc in the shared clips for every head — it would
+  compromise all of them, and chick wings, rabbit fists and crocodile jaw
+  need different arcs.
+- **FR-4 (B2), right-hand point and look-right by mirroring at load.**
+  `FamilyCharacter` builds right-side versions of `point`,
+  `indicate-region` and `look-at-neighbour` by mirroring the arm and head
+  tracks only (L↔R bones, mirrored across the character's sagittal plane).
+  Tracks of the arm holding a sign are not mirrored onto it — the sign hand
+  stays put. No new authored clips. Rejected: authoring right-hand clips —
+  Fable cost for what is a symmetry; and mirroring the whole pose — it would
+  swap the sign hand.
+- **FR-5 (B3), telescope.** Deferred until C1 fixes board sizes; the current
+  one-stage stroke (F1-f) stands.
+- **FR-6 (C2), several long answers.** No Fable proposal. Opus builds two
+  prototypes — staggered board heights, and a board that grows when its
+  sibling is addressed — and shows the owner, who picks.
+- **FR-7 (D2), presenter.** Opus writes a proposal for the action shapes and
+  for who presents them, after reading the roaming and engine plans. Owner
+  decides; nothing is built until then.
+- **FR-8 (D3), conductor and scramble.** Deferred until D1 (family loads in
+  the activity app) and A4 (entrances move the character) are done.
 
 ## Design units that are NOT in this plan's goal
 
