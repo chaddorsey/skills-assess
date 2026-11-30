@@ -14,17 +14,34 @@ import { DEFAULT_SIM, defaultPaths } from './upstream-sync.mjs';
 
 const KEY_SHAPE = /^[a-z0-9-]+$/;
 
+// Lock entries that are pinned upstream code but not simulations: nothing to build.
+export const NOT_A_SIMULATION = ['coachmarks'];
+
+// Install and build commands (arguments to npm, run in the clone) when a key needs more than
+// the default. The default is wildfire's, unchanged. Connected Bio installs with scripts
+// disabled: its native modules (canvas, cypress) do not build on current Node and are not
+// needed for the browser build (CBIO inventory section A.2, rows 1 and 2).
+// Its `build:webpack` does not empty dist/ (upstream's full `build` does, with lint), so
+// hashed bundles from an earlier build would be copied too; it asks for dist/ to be removed first.
+const DEFAULT_BUILD = { installArgs: ['ci'], buildArgs: ['run', 'build:webpack'], cleanDist: false };
+const BUILD_OPTIONS = {
+  'connected-bio-spaces': { installArgs: ['ci', '--ignore-scripts'], cleanDist: true }
+};
+
 // The clone to build and the folder to write, for `key` (null or undefined: the default).
 // Returns {ok:false, message} for a key that is malformed or not in the lock file.
 export const resolveBuild = (repoRoot, key) => {
   const name = key ?? DEFAULT_SIM;
   const { cloneDir, lockPath } = defaultPaths(repoRoot, name);
   if (!KEY_SHAPE.test(name)) return { ok: false, message: `bad simulation key "${name}"` };
+  if (NOT_A_SIMULATION.includes(name)) {
+    return { ok: false, message: `"${name}" is a lock entry but not a simulation; there is nothing to build` };
+  }
   const lock = JSON.parse(readFileSync(lockPath, 'utf8'));
   if (!Object.hasOwn(lock, name)) {
     return { ok: false, message: `"${name}" is not an entry of upstream.lock.json (entries: ${Object.keys(lock).join(', ')})` };
   }
-  return { ok: true, key: name, cloneDir, outDir: path.join(repoRoot, 'apps', 'activity', 'public', 'sim', name) };
+  return { ok: true, key: name, cloneDir, ...DEFAULT_BUILD, ...BUILD_OPTIONS[name], outDir: path.join(repoRoot, 'apps', 'activity', 'public', 'sim', name) };
 };
 
 // Replaces `outDir` with a copy of `dist`, touching nothing beside it.
@@ -41,7 +58,7 @@ const main = () => {
     console.error(`[build-sim] FAILED: ${target.message}`);
     process.exit(1);
   }
-  const { cloneDir, outDir } = target;
+  const { cloneDir, outDir, installArgs, buildArgs, cleanDist } = target;
 
   const run = (cmd, args, env = {}) => {
     console.log(`[build-sim] ${cmd} ${args.join(' ')}`);
@@ -62,20 +79,21 @@ const main = () => {
     process.exit(1);
   }
 
-  // Skip `npm ci` when node_modules was installed from the current package-lock.json.
+  // Skip the install when node_modules was installed from the current package-lock.json.
   const lockHash = createHash('sha256').update(readFileSync(path.join(cloneDir, 'package-lock.json'))).digest('hex');
   const stamp = path.join(cloneDir, 'node_modules', '.hazbot-lock-hash');
   const installed = existsSync(stamp) && readFileSync(stamp, 'utf8') === lockHash;
   if (!installed) {
-    run('npm', ['ci'], env);
+    run('npm', installArgs, env);
     writeFileSync(stamp, lockHash);
   } else {
-    console.log('[build-sim] node_modules matches package-lock.json; skipping npm ci');
+    console.log('[build-sim] node_modules matches package-lock.json; skipping install');
   }
 
-  run('npm', ['run', 'build:webpack'], env);
-
   const dist = path.join(cloneDir, 'dist');
+  if (cleanDist) rmSync(dist, { recursive: true, force: true });
+  run('npm', buildArgs, env);
+
   if (!existsSync(path.join(dist, 'index.html'))) {
     console.error(`[build-sim] build produced no ${dist}/index.html`);
     process.exit(1);
