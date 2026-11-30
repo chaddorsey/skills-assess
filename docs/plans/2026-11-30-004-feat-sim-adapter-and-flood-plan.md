@@ -160,7 +160,24 @@ below; later amendments to this plan start at **78**.
     `scripts/index.js`.** On Node 24, gate A's `node --test scripts/` resolves to
     `scripts/index.js`, which imports each test file by name; without
     `import './build-sim.test.mjs';` S2's new script test is not part of gate A (it does
-    run under `npm run test:scripts`). Later amendments start at **83**.
+    run under `npm run test:scripts`).
+83. **S3 and S12 may update the list of known simulations in two unit tests this plan
+    itself created** (recorded 2026-11-30 by the orchestrator, not an owner ruling;
+    flagged for the owner). Registering a simulation in `apps/activity/src/sims/index.ts`
+    (which S3's and S12's Files lists require) changes `simByKey("nope")`'s `known` list
+    and message. Five assertions pin the one-simulation list:
+    `apps/activity/src/sims/registry.test.ts:31` and `:32` (written by S1) and
+    `apps/activity/src/sim-frame.test.ts:89`, `:100`, `:101` (written by S2). Neither file
+    exists at the baseline `b6df0f4`, so they are not among the tests Q2 protects ("every
+    test that exists at the baseline"), and they are unit tests, not gate B specs, so the
+    bail-out "a gate B spec can only pass by changing an assertion's expected value" does
+    not apply. The S3 agent stopped and reported instead of editing. Permitted edit, on
+    those lines only: S3 changes `["wildfire-model"]` to
+    `["wildfire-model", "flooding-model"]` and `Known simulations: wildfire-model.` to
+    `Known simulations: wildfire-model, flooding-model.`; S12 appends
+    `connected-bio-spaces` the same way. Wildfire stays first, so the default is
+    unchanged. Rejected: a second, hidden registry for flood (the registration would not
+    be real). Later amendments start at **84**.
 
 ## Problem frame
 
