@@ -379,6 +379,22 @@ recorded here and accepted as stated):
   decides; nothing is built until then.
 - **FR-8 (D3), conductor and scramble.** Deferred until D1 (family loads in
   the activity app) and A4 (entrances move the character) are done.
+- **FR-9 (D4, C2), 2026-11-30: the family may take centre stage.** Owner, in
+  answer to the finding that at 1280 x 800 the simulation fills everything
+  right of Hazbot's gutter (no room "beside" it): "We actually want more than
+  three siblings at times even -- they may need to overrun the simulation and
+  take center stage." So: (a) during a family moment the siblings may stand
+  over the simulation, centre stage; (b) layouts must work for MORE than three
+  siblings (design for up to five: chick, crocodile, rabbit, and later
+  hedgehog and elephant). Consequences: C2's prototypes are judged with 3, 4
+  and 5 boards over the simulation; D4 becomes "the family's stage area over
+  the simulation, and what happens to the simulation and its controls
+  meanwhile". This relaxes, for family moments only, the roaming plan's rule
+  that nothing is drawn over the terrain (plan K12 in
+  `docs/plans/2026-11-19-001-feat-hazbot-roaming-avatar-plan.md`); that plan
+  belongs to the session on `main`, so the relaxation must be raised when
+  `family` is merged. Still open (owner): whether the simulation pauses,
+  dims or stays live underneath, and whether its controls stay reachable.
 
 ## Design units that are NOT in this plan's goal
 
