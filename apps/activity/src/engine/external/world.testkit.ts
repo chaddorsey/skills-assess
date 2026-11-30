@@ -6,7 +6,7 @@
 // entry per request (`action-dispatched` or `action-rejected`).
 import { afterAll, beforeAll, expect } from "vitest";
 import { DEFAULT_PERMISSIONS, type Action, type ActionRequest, type EvidenceEntry, type StudentEventEntry, type SupportEntry } from "@hazbot/contracts";
-import { DEFAULT_ZONE, RESULTS, SPARK_A, SPARK_B, endPayload, startPayload, type ZoneResult } from "../../../../../fixtures/engine/generate";
+import { DEFAULT_ZONE, RESULTS, SPARK_A, SPARK_B, endPayload, startPayload, type ZoneResult } from "../../../../../fixtures/wildfire-model/engine/generate";
 import { checkPermission } from "../../actions/permissions";
 import { validateAction } from "../../actions/validate";
 import { createRecord, type AssistHook, type EvidenceRecord } from "../../evidence/record";

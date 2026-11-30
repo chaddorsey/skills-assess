@@ -3,9 +3,9 @@
 
 import { readFileSync } from "node:fs";
 import type { Facts, LearnerState } from "@hazbot/contracts";
-import { parseJsonl } from "../../apps/activity/src/evidence/export";
-import { deriveFacts } from "../../apps/activity/src/engine/facts/index";
-import { deriveState } from "../../apps/activity/src/engine/state/index";
+import { parseJsonl } from "../../../apps/activity/src/evidence/export";
+import { deriveFacts } from "../../../apps/activity/src/engine/facts/index";
+import { deriveState } from "../../../apps/activity/src/engine/state/index";
 import { RUNG_1 } from "./generate";
 
 export const FIXTURE_DIR = new URL("./", import.meta.url);

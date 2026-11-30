@@ -5,7 +5,7 @@ import { createRecord } from "./record";
 import { deriveRuns, runsToJson } from "./runs";
 import { createMemoryStore } from "./store";
 
-const FIX = new URL("../../../../fixtures/", import.meta.url);
+const FIX = new URL("../../../../fixtures/wildfire-model/", import.meta.url);
 const fixtureText = readFileSync(new URL("evidence-two-runs.jsonl", FIX), "utf8");
 const expectedJson = readFileSync(new URL("evidence-two-runs.runs.json", FIX), "utf8");
 

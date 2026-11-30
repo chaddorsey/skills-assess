@@ -12,7 +12,7 @@ import {
   type StudentEventEntry,
   type SupportEntry,
 } from "@hazbot/contracts";
-import { DEFAULT_ZONE, RESULTS, SPARK_A, SPARK_B, endPayload, startPayload, type ZoneResult } from "../../../../fixtures/engine/generate";
+import { DEFAULT_ZONE, RESULTS, SPARK_A, SPARK_B, endPayload, startPayload, type ZoneResult } from "../../../../fixtures/wildfire-model/engine/generate";
 import { createRecord, type AssistHook, type EvidenceRecord } from "../evidence/record";
 import { createMemoryStore } from "../evidence/store";
 import type { EvidenceStore } from "../evidence/store";

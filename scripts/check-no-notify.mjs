@@ -51,7 +51,8 @@ const checkRepo = (repo) => {
 
 const looksBinary = (buf) => buf.subarray(0, 8000).includes(0);
 
-// Walk host dirs. `sim` directly under `public` or `dist` is Concord's built simulation.
+// Walk host dirs. `sim` directly under `public` or `dist` holds Concord's built simulations,
+// one folder per lock key (`public/sim/<key>/`, plan 004 unit S2); none of it is scanned.
 const walkHost = (dir, offenders) => {
   let entries = [];
   try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return; }

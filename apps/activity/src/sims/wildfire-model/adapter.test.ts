@@ -9,7 +9,7 @@ import { RUNG1_PARAMS, SIM_TITLE } from "../../sim-frame";
 import fixtureCross from "../../scripts/fixture-cross.hazbot?raw";
 import { wildfireAdapter } from "./adapter";
 
-const FIX = new URL("../../../../../fixtures/", import.meta.url);
+const FIX = new URL("../../../../../fixtures/wildfire-model/", import.meta.url);
 const readFixture = (name: string): string => readFileSync(new URL(name, FIX), "utf8");
 
 interface Observed {

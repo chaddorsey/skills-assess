@@ -10,13 +10,13 @@ import {
   SPARK_B,
   Session,
   startPayload,
-} from "../../../../../fixtures/engine/generate";
+} from "../../../../../fixtures/wildfire-model/engine/generate";
 import { deriveFacts } from "../facts/index";
 import { claimState, isPrediction } from "./claim";
 import { evidenceIndex, deriveState, mergeAcrossPages } from "./index";
 import { targetLadder } from "./noticing";
 import { inquiryOf } from "./pages";
-import { loadFixture } from "../../../../../fixtures/engine/load";
+import { loadFixture } from "../../../../../fixtures/wildfire-model/engine/load";
 
 // Focused tests, one block per function of engine/state. Records are built
 // with the fixture generator's Session, which drives the real record.

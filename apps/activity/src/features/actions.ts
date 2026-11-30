@@ -98,7 +98,7 @@ export function mountActions(
   // release is written after the event that caused it (docs/completion/U9.md).
   let assistHook: AssistHook | null = null;
   const record = createRecord({
-    store: openStore(),
+    store: openStore(undefined, ctx.sim.key),
     assist: (subject) => assistHook?.(subject) ?? { assistance: "unaided", supportSeq: null },
   });
   record.setRung(rungId);

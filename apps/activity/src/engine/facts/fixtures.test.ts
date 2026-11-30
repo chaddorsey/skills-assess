@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import type { Facts } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
-import { FIXTURE_NAMES, FIXTURES, RUNG_1 } from "../../../../../fixtures/engine/generate";
+import { FIXTURE_NAMES, FIXTURES, RUNG_1 } from "../../../../../fixtures/wildfire-model/engine/generate";
 import { exportJsonl, parseJsonl } from "../../evidence/export";
 import { deriveFacts } from "./index";
 
@@ -12,7 +12,7 @@ import { deriveFacts } from "./index";
 //     hand so the expected JSON is not only a snapshot of itself.
 // HAZBOT_WRITE_FIXTURES=1 rewrites (1) and (2) instead of checking them.
 
-const DIR = new URL("../../../../../fixtures/engine/", import.meta.url);
+const DIR = new URL("../../../../../fixtures/wildfire-model/engine/", import.meta.url);
 const WRITE = process.env.HAZBOT_WRITE_FIXTURES === "1";
 
 const jsonlOf = (name: string) => new URL(`${name}.jsonl`, DIR);

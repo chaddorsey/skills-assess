@@ -51,7 +51,8 @@ test('a host file containing a Concord logging host fails the guard and is named
 test('the same string inside the built simulation, upstream, docs, or node_modules is ignored', () => {
   const root = tmp();
   for (const d of [
-    'apps/activity/public/sim', 'apps/activity/dist/sim', 'upstream/wildfire-model/src', 'docs',
+    'apps/activity/public/sim', 'apps/activity/public/sim/wildfire-model', 'apps/activity/public/sim/flooding-model/js',
+    'apps/activity/dist/sim', 'apps/activity/dist/sim/wildfire-model', 'upstream/wildfire-model/src', 'docs',
     'packages/p/node_modules/q'
   ]) {
     mkdirSync(path.join(root, d), { recursive: true });
@@ -66,4 +67,15 @@ test('binary files are not scanned', () => {
   mkdirSync(path.join(root, 'assets'), { recursive: true });
   writeFileSync(path.join(root, 'assets', 'b.bin'), Buffer.concat([Buffer.from([0, 1, 2]), Buffer.from(HOST_BAD)]));
   assert.equal(run(root).status, 0);
+});
+
+test('a folder named sim that is not directly under public or dist is still scanned', () => {
+  const root = tmp();
+  const dir = path.join(root, 'apps', 'activity', 'src', 'sims', 'sim');
+  mkdirSync(dir, { recursive: true });
+  const bad = path.join(dir, 'x.ts');
+  writeFileSync(bad, `fetch("https://${HOST_BAD}/log");\n`);
+  const r = run(root);
+  assert.notEqual(r.status, 0);
+  assert.ok(r.stderr.includes(bad), r.stderr);
 });

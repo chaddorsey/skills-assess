@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MOUNTAIN_ZONE, SPARK_A, SPARK_B, startPayload } from "../../../../../fixtures/engine/generate";
+import { MOUNTAIN_ZONE, SPARK_A, SPARK_B, startPayload } from "../../../../../fixtures/wildfire-model/engine/generate";
 import { atStart, differsBetween, fairTest, zonesDifferOn } from "./compare";
 import { PAGES } from "./pages";
 import { readSetup, sameSetting, sparkPosition, zoneCode } from "./setup";

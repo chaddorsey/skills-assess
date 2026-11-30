@@ -4,7 +4,7 @@ import type { CellStateSnapshot } from "@hazbot/contracts";
 import { deriveRegions, FIRE_STATE, findRegion } from "./regions";
 
 const fixture = JSON.parse(
-  readFileSync(new URL("../../../../fixtures/grid-burnt-block.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../../../../fixtures/wildfire-model/grid-burnt-block.json", import.meta.url), "utf8"),
 ) as CellStateSnapshot;
 
 interface Rect { x0: number; y0: number; x1: number; y1: number }

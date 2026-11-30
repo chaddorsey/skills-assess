@@ -313,6 +313,8 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
     sessionId,
   };
 
-  append({ kind: "session", sessionId, persisted: store.persisted });
+  // `sim` only for a simulation other than the default (plan 004, K8), last,
+  // so wildfire's session entry keeps its keys and bytes.
+  append({ kind: "session", sessionId, persisted: store.persisted, ...(store.sim !== undefined ? { sim: store.sim } : {}) });
   return self;
 }

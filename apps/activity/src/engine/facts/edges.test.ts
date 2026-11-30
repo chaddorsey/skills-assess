@@ -12,7 +12,7 @@ import {
   SPARK_A,
   SPARK_B,
   startPayload,
-} from "../../../../../fixtures/engine/generate";
+} from "../../../../../fixtures/wildfire-model/engine/generate";
 import { deriveFacts } from "./index";
 
 const { FLAT_1, FLAT_2, MEDIUM, NONE, WINDY, DRY_0, DRY_2 } = RESULTS;

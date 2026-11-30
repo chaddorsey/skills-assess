@@ -5,8 +5,8 @@ import {
   RUNG_1,
   STATE_FIXTURE_NAMES,
   STATE_FIXTURES,
-} from "../../../../../fixtures/engine/generate";
-import { loadFixture } from "../../../../../fixtures/engine/load";
+} from "../../../../../fixtures/wildfire-model/engine/generate";
+import { loadFixture } from "../../../../../fixtures/wildfire-model/engine/load";
 import { exportJsonl, parseJsonl } from "../../evidence/export";
 import { deriveFacts } from "../facts/index";
 import { deriveState, evidenceIndex } from "./index";
@@ -16,7 +16,7 @@ import { deriveState, evidenceIndex } from "./index";
 // exact facts are also checked here (the E3 test names exactly six).
 // HAZBOT_WRITE_FIXTURES=1 rewrites the files instead of checking them.
 
-const DIR = new URL("../../../../../fixtures/engine/", import.meta.url);
+const DIR = new URL("../../../../../fixtures/wildfire-model/engine/", import.meta.url);
 const WRITE = process.env.HAZBOT_WRITE_FIXTURES === "1";
 const ALL = [...FIXTURE_NAMES, ...STATE_FIXTURE_NAMES];
 

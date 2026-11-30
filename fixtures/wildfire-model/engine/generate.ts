@@ -16,8 +16,8 @@
 
 import { readFileSync } from "node:fs";
 import type { AssistanceStamp, EvidenceEntry, EvidenceRef, ThinkingFrame } from "@hazbot/contracts";
-import { createRecord, type EvidenceRecord } from "../../apps/activity/src/evidence/record";
-import { createMemoryStore } from "../../apps/activity/src/evidence/store";
+import { createRecord, type EvidenceRecord } from "../../../apps/activity/src/evidence/record";
+import { createMemoryStore } from "../../../apps/activity/src/evidence/store";
 
 const CAPTURE = new URL("../log-stream-rung1.jsonl", import.meta.url);
 const capturedStart = (): Record<string, unknown> => {

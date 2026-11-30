@@ -11,7 +11,7 @@ const hazbot = <T>(page: Page, fn: "events" | "messages" | "state"): Promise<T> 
   page.evaluate((f) => (window as any).__hazbot[f](), fn) as Promise<T>;
 
 const simFrame = (page: Page): Frame => {
-  const frame = page.frames().find((f) => f.url().includes("/sim/index.html"));
+  const frame = page.frames().find((f) => f.url().includes("/sim/wildfire-model/index.html"));
   if (!frame) throw new Error("simulation frame not found");
   return frame;
 };
@@ -33,7 +33,7 @@ test("the real simulation boots on the surface and a run reaches the host's stre
   expect(await iframe.getAttribute("allowfullscreen")).toBeNull();
   expect(await iframe.getAttribute("allow")).toBe("fullscreen 'none'");
   expect(await iframe.getAttribute("title")).toBeTruthy();
-  expect(await iframe.getAttribute("src")).toMatch(/^\/sim\/index\.html\?preset=plainsTwoZone&/);
+  expect(await iframe.getAttribute("src")).toMatch(/^\/sim\/wildfire-model\/index\.html\?preset=plainsTwoZone&/);
   expect(await iframe.getAttribute("src")).not.toContain("hazbotRules");
 
   // The real simulation boots.

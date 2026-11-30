@@ -11,8 +11,8 @@ import {
   STATE_FIXTURE_NAMES,
   Session,
   startPayload,
-} from "../../../../../fixtures/engine/generate";
-import { loadFixture } from "../../../../../fixtures/engine/load";
+} from "../../../../../fixtures/wildfire-model/engine/generate";
+import { loadFixture } from "../../../../../fixtures/wildfire-model/engine/load";
 import { deriveFacts } from "../facts/index";
 import { deriveState, mergeAcrossPages } from "./index";
 

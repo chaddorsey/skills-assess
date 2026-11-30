@@ -22,7 +22,7 @@ interface Projected { x: number; y: number; visible: boolean }
 interface Pose { position: number[]; target: number[]; up: number[] }
 
 const simFrame = (page: Page): Frame => {
-  const frame = page.frames().find((f) => f.url().includes("/sim/index.html"));
+  const frame = page.frames().find((f) => f.url().includes("/sim/wildfire-model/index.html"));
   if (!frame) throw new Error("simulation frame not found");
   return frame;
 };

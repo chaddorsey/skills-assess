@@ -198,7 +198,7 @@ test("screenshots of each view mid-session (INSPECTOR_SHOTS=1)", async ({ page }
   await page.waitForTimeout(600);
   await shot("8-ladder");
   // A past session, loaded: the fair-test fixture.
-  await page.getByTestId("inspector-load-input").setInputFiles(new URL("../../../fixtures/engine/fair-test-drought.jsonl", import.meta.url).pathname);
+  await page.getByTestId("inspector-load-input").setInputFiles(new URL("../../../fixtures/wildfire-model/engine/fair-test-drought.jsonl", import.meta.url).pathname);
   await page.getByTestId("inspector-tab-learner").click();
   await page.waitForTimeout(600);
   await shot("9-loaded-learner");

@@ -16,7 +16,7 @@ import { expect, test } from "../../../tools/e2e/fixtures";
 const SIM = '[data-testid="sim-frame"]';
 
 const simFrame = (page: Page): Frame => {
-  const frame = page.frames().find((f) => f.url().includes("/sim/index.html"));
+  const frame = page.frames().find((f) => f.url().includes("/sim/wildfire-model/index.html"));
   if (!frame) throw new Error("simulation frame not found");
   return frame;
 };
@@ -38,7 +38,7 @@ test("upstream contract: patch globals, model fields and all ten anchor test ids
 
   // Rung 1's real URL (no hazbotRules, K5).
   const src = (await page.locator(SIM).getAttribute("src"))!;
-  expect(src, "iframe src is rung 1's URL").toMatch(/^\/sim\/index\.html\?preset=plainsTwoZone&/);
+  expect(src, "iframe src is rung 1's URL").toMatch(/^\/sim\/wildfire-model\/index\.html\?preset=plainsTwoZone&/);
   expect(src, "iframe src carries no hazbotRules").not.toContain("hazbotRules");
 
   await expect(sim.locator('[data-testid="start-button"]'), "simulation booted (start-button visible)").toBeVisible({ timeout: 120_000 });

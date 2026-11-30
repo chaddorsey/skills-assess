@@ -3,3 +3,4 @@
 // command run every test file in this directory.
 import './check-no-notify.test.mjs';
 import './upstream-sync.test.mjs';
+import './build-sim.test.mjs';

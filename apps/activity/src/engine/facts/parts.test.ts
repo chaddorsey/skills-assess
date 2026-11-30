@@ -1,6 +1,6 @@
 import type { ElicitationEntry, StudentEventEntry, SupportEntry, UptakeEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
-import { endPayload, RESULTS } from "../../../../../fixtures/engine/generate";
+import { endPayload, RESULTS } from "../../../../../fixtures/wildfire-model/engine/generate";
 import { readOutcome } from "./outcome";
 import { elicitationFacts, supportFacts } from "./supports";
 import { foldView, graphAfter } from "./view";

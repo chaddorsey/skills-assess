@@ -7,13 +7,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { EvidenceEntry } from "@hazbot/contracts";
-import { FIXTURE_NAMES, RUNG_1, STATE_FIXTURE_NAMES } from "../../../../../fixtures/engine/generate";
+import { FIXTURE_NAMES, RUNG_1, STATE_FIXTURE_NAMES } from "../../../../../fixtures/wildfire-model/engine/generate";
 import { parseJsonl } from "../../evidence/export";
 import { deriveFacts } from "../facts/index";
 import { deriveState } from "../state/index";
 import { candidates, decide, explain, firedFromRecord, policySignals, rowProduces, whyNot, type PolicyContext, type RowNumber } from "./causal";
 
-const DIR = new URL("../../../../../fixtures/engine/", import.meta.url);
+const DIR = new URL("../../../../../fixtures/wildfire-model/engine/", import.meta.url);
 const ALL = [...FIXTURE_NAMES, ...STATE_FIXTURE_NAMES];
 const fixture = (name: string): EvidenceEntry[] => parseJsonl(readFileSync(new URL(`${name}.jsonl`, DIR), "utf8"));
 const LATER = [0, 1_000, 46_000, 3_600_000];

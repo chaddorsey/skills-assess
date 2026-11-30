@@ -60,6 +60,10 @@ export interface SessionEntry extends EntryBase {
   readonly sessionId: string;
   // False when browser storage was unavailable and the record is in memory only.
   readonly persisted: boolean;
+  // The simulation's key (`upstream.lock.json`), present only for a simulation
+  // other than the default (plan 004, K8): absence means wildfire-model, so
+  // wildfire's session entries keep their bytes.
+  readonly sim?: string;
 }
 // The help a student-authored entry was produced under (plan KE4, REQ §4.1).
 // `supportSeq` is the `support` entry that set `assistance`; null when no

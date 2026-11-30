@@ -51,7 +51,7 @@ const chartTabShown = async (page: Page): Promise<any[]> =>
 
 // Two animation frames inside the simulation, then a little more.
 const frames = async (page: Page): Promise<void> => {
-  const sim = page.frames().find((f) => f.url().includes("/sim/index.html"))!;
+  const sim = page.frames().find((f) => f.url().includes("/sim/wildfire-model/index.html"))!;
   await sim.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))));
   await page.waitForTimeout(300);
 };
@@ -139,7 +139,7 @@ test("the graph: Hazbot opens it (attributed), points at a line, and lights it i
   await expect(sim.locator('[data-testid="terrain-wind"]')).toHaveCount(1);
   await sim.locator('[data-testid="terrain-panel-container"]').getByText("OK!", { exact: true }).click();
   await expect(sim.locator('[data-testid="terrain-panel-container"]')).toHaveCount(0);
-  const simFrame = page.frames().find((f) => f.url().includes("/sim/index.html"))!;
+  const simFrame = page.frames().find((f) => f.url().includes("/sim/wildfire-model/index.html"))!;
   const droughts = await simFrame.evaluate(() => (window as any).sim.zones.map((z: any) => z.droughtLevel));
   measure.droughtLevels = droughts;
   expect(droughts[1], "zone 2's drought is higher than zone 1's").toBeGreaterThan(droughts[0]);

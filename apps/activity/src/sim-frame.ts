@@ -1,7 +1,19 @@
-// The simulation's iframe: same origin, at /sim/index.html?<rung parameters>.
+// The simulation's iframe: same origin, at /sim/<key>/index.html?<page parameters>
+// (plan 004, K8: every bundle, wildfire's included, lives in public/sim/<key>/).
 // No `allowfullscreen`, and fullscreen denied by Permissions Policy (plan K1:
 // Concord's fullscreen button must not render, so it cannot fullscreen the
 // simulation out from under our overlays).
+//
+// Which simulation and page: the URL's `sim` (default wildfire-model) and `page`
+// (default the adapter's first page). An unknown value of either is a stated
+// error, and nothing is started: no iframe, no LARA host, no feature (bootSim).
+//
+// This module does not import the registry (`sims/index.ts`): the wildfire
+// adapter imports SIM_TITLE from here, so a runtime import would be a cycle.
+// The lookup is passed in; only its type is imported.
+
+import type { SimAdapter, SimPage } from "@hazbot/contracts";
+import type { SimLookup } from "./sims/index";
 
 // Rung 1: Concord's Activity 2 page 3 parameters with `hazbotRules` removed
 // (plan K5). A placeholder until Unit 6's rung table is swapped in at merge.
@@ -11,21 +23,92 @@ export const RUNG1_PARAMS =
 
 export const SIM_TITLE = "Wildfire simulation";
 
-export const simUrl = (params: string): string => `/sim/index.html?${params}`;
+// The default simulation's key. The registry's DEFAULT_SIM_KEY is the same
+// value (sim-frame.test.ts checks); repeated here for the cycle noted above.
+const DEFAULT_FRAME_SIM = "wildfire-model";
+
+export const simUrl = (params: string, key: string = DEFAULT_FRAME_SIM): string => `/sim/${key}/index.html?${params}`;
 
 // Creates the iframe inside `slot` with its `src` already set, which the LARA
 // host needs (it takes the target origin from `src`). Create the host in the
 // same task, before the simulation can say hello.
-export function createSimFrame(slot: HTMLElement, params: string = RUNG1_PARAMS): HTMLIFrameElement {
+export function createSimFrame(
+  slot: HTMLElement,
+  params: string = RUNG1_PARAMS,
+  key: string = DEFAULT_FRAME_SIM,
+  title: string = SIM_TITLE,
+): HTMLIFrameElement {
   const iframe = document.createElement("iframe");
   iframe.className = "sim-frame";
   iframe.dataset.testid = "sim-frame";
-  iframe.title = SIM_TITLE;
+  iframe.title = title;
   // Leaving out `allowfullscreen` is not enough for a same-origin frame: the
   // Permissions Policy default for `fullscreen` is 'self', so the frame could
   // still go fullscreen and Concord's button would render. Deny it outright.
   iframe.allow = "fullscreen 'none'";
-  iframe.src = simUrl(params);
+  iframe.src = simUrl(params, key);
   slot.appendChild(iframe);
   return iframe;
+}
+
+// What the page will load, resolved from its URL before anything is created.
+export type FrameResolution =
+  | {
+      readonly ok: true;
+      readonly key: string;
+      readonly adapter: SimAdapter;
+      readonly page: SimPage;
+      // The page's query string, without "?".
+      readonly params: string;
+    }
+  | { readonly ok: false; readonly message: string };
+
+// `search` is `location.search`. `lookup` is the registry's `simByKey`.
+// An empty `page=` is a page that was given, and is unknown.
+export function resolveFrame(search: string, lookup: (key?: string | null) => SimLookup): FrameResolution {
+  const q = new URLSearchParams(search);
+  const sim = lookup(q.get("sim"));
+  if (!sim.ok) return { ok: false, message: sim.message };
+  const { adapter } = sim;
+  const list = adapter.pages.list;
+  const wanted = q.get("page");
+  const page = wanted === null ? list[0] : list.find((p) => p.id === wanted);
+  if (page === undefined) {
+    const known = list.map((p) => p.id).join(", ");
+    return {
+      ok: false,
+      message:
+        wanted === null
+          ? `The simulation "${sim.key}" has no pages.`
+          : `Unknown page "${wanted}" for the simulation "${sim.key}". Known pages: ${known}.`,
+    };
+  }
+  return { ok: true, key: sim.key, adapter, page, params: adapter.pages.query(page) };
+}
+
+// The stated error that replaces the page when `sim` or `page` is unknown.
+export function showStartError(root: HTMLElement, message: string): HTMLElement {
+  const el = document.createElement("p");
+  el.className = "start-error";
+  el.dataset.testid = "start-error";
+  el.setAttribute("role", "alert");
+  el.textContent = message;
+  root.replaceChildren(el);
+  return el;
+}
+
+// Resolves the URL and either calls `start` (which creates the iframe, the
+// host and the features) or shows the stated error and calls nothing.
+export function bootSim<T>(
+  root: HTMLElement,
+  search: string,
+  lookup: (key?: string | null) => SimLookup,
+  start: (frame: Extract<FrameResolution, { ok: true }>) => T,
+): T | null {
+  const resolved = resolveFrame(search, lookup);
+  if (!resolved.ok) {
+    showStartError(root, resolved.message);
+    return null;
+  }
+  return start(resolved);
 }

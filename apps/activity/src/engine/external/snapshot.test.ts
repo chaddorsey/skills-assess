@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SNAPSHOT_RECENT_MAX, SNAPSHOT_TEXT_MAX, SNAPSHOT_VERSION, type EngineSnapshot } from "@hazbot/contracts";
-import { FIXTURE_NAMES } from "../../../../../fixtures/engine/generate";
+import { FIXTURE_NAMES } from "../../../../../fixtures/wildfire-model/engine/generate";
 import { parseJsonl } from "../../evidence/export";
 import { createLadder } from "../ladder/index";
 import { deriveFacts } from "../facts/index";
@@ -105,7 +105,7 @@ describe("a snapshot", () => {
     expect(identifyingKeys(w.external.snapshot())).toEqual([]);
     // And over every engine fixture's facts and state, the whole shape.
     for (const name of FIXTURE_NAMES) {
-      const entries = parseJsonl(readFileSync(new URL(`../../../../../fixtures/engine/${name}.jsonl`, import.meta.url), "utf8"));
+      const entries = parseJsonl(readFileSync(new URL(`../../../../../fixtures/wildfire-model/engine/${name}.jsonl`, import.meta.url), "utf8"));
       const facts = deriveFacts(entries, "a2p3");
       const state = deriveState(entries, facts, "a2p3");
       const ladder = createLadder({ dispatch: () => { throw new Error("no"); }, append: () => { throw new Error("no"); }, now: () => 0, schedule: () => () => undefined, history: entries });

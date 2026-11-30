@@ -141,7 +141,26 @@ below; later amendments to this plan start at **78**.
     `load.ts` import the app by relative path and so change by one `../` each; S2's
     verification "only renames for fixture files" therefore means: every fixture **data**
     file is a 100% rename, and those two code files are renames whose only edits are
-    import paths. Gate C guards the bytes either way. Later amendments start at **81**.
+    import paths. Gate C guards the bytes either way. **Confirmed by the owner (Chad
+    Dorsey, in session, 2026-11-30).**
+81. **Owner ruling (Chad Dorsey, in session, 2026-11-30): S2 edits the frame URL path in
+    two assertions.** `apps/activity/e2e/sim-boots.spec.ts:36` and
+    `upstream-contract.spec.ts:41` assert the iframe `src` with
+    `toMatch(/^\/sim\/index\.html\?preset=plainsTwoZone&/)`. Measured at S2: `sim-boots`
+    failed there at load 11.9 with Received
+    `"/sim/wildfire-model/index.html?preset=plainsTwoZone&…"`. The review's count ("six
+    specs, seven lines") found only the `includes("/sim/index.html")` frame-finder lines.
+    The S2 agent stopped on this as the bail-out "a gate B spec can only pass by changing
+    an assertion's expected value", and the orchestrator reported it without deciding. The
+    approved edit on those two lines is exactly `^\/sim\/index\.html\?` →
+    `^\/sim\/wildfire-model\/index\.html\?`; the rest of each regex, including the
+    parameters it pins, stays. No other assertion's expected value may change under this
+    ruling.
+82. **Owner ruling (Chad Dorsey, in session, 2026-11-30): S2 may add one import line to
+    `scripts/index.js`.** On Node 24, gate A's `node --test scripts/` resolves to
+    `scripts/index.js`, which imports each test file by name; without
+    `import './build-sim.test.mjs';` S2's new script test is not part of gate A (it does
+    run under `npm run test:scripts`). Later amendments start at **83**.
 
 ## Problem frame
 
@@ -1015,6 +1034,12 @@ Paths cited by plans 001 or 003 that this plan moves. Each unit that moves one a
 |---|---|---|
 | `fixtures/…` | `fixtures/wildfire-model/…` | S2 |
 | `apps/activity/public/sim/` (wildfire bundle) | `apps/activity/public/sim/wildfire-model/` | S2 |
+| `fixtures/evidence-two-runs.jsonl`, `fixtures/evidence-two-runs.runs.json` (plan 001) | `fixtures/wildfire-model/evidence-two-runs.jsonl`, `….runs.json` | S2 |
+| `fixtures/grid-burnt-block.json` (plan 001) | `fixtures/wildfire-model/grid-burnt-block.json` | S2 |
+| `fixtures/log-stream-rung1.jsonl` (plan 001) | `fixtures/wildfire-model/log-stream-rung1.jsonl` | S2 |
+| `fixtures/skeleton-results.json` (plan 001) | `fixtures/wildfire-model/skeleton-results.json` | S2 |
+| `fixtures/engine/`, `fixtures/engine/proposals/<name>.json` (plan 003) | `fixtures/wildfire-model/engine/`, `fixtures/wildfire-model/engine/proposals/<name>.json` | S2 |
+| `apps/activity/public/sim/index.html` (plan 001); served as `/sim/index.html` | `apps/activity/public/sim/wildfire-model/index.html`; served as `/sim/wildfire-model/index.html` | S2 |
 
 ## Sources
 

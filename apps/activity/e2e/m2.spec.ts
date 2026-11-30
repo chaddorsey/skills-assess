@@ -102,7 +102,7 @@ async function setUpFairTest(page: Page, sim: FrameLocator): Promise<void> {
   await expect(slider).toHaveValue("10");
   await sim.locator('[data-testid="terrain-panel-container"]').getByText("OK!", { exact: true }).click();
   await expect(sim.locator('[data-testid="terrain-panel-container"]')).toHaveCount(0);
-  const simFrame = page.frames().find((f) => f.url().includes("/sim/index.html"))!;
+  const simFrame = page.frames().find((f) => f.url().includes("/sim/wildfire-model/index.html"))!;
   const set = await simFrame.evaluate(() => ({
     droughts: (window as any).sim.zones.map((z: any) => z.droughtLevel),
     wind: (window as any).sim.wind.speed,

@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { EvidenceEntry } from "@hazbot/contracts";
-import { FIXTURE_NAMES, STATE_FIXTURE_NAMES } from "../../../../../fixtures/engine/generate";
+import { FIXTURE_NAMES, STATE_FIXTURE_NAMES } from "../../../../../fixtures/wildfire-model/engine/generate";
 import { exportJsonl, parseJsonl } from "../../evidence/export";
 import {
   ASSISTANCE_STYLE,
@@ -25,7 +25,7 @@ import {
   summaryOf,
 } from "./model";
 
-const DIR = new URL("../../../../../fixtures/engine/", import.meta.url);
+const DIR = new URL("../../../../../fixtures/wildfire-model/engine/", import.meta.url);
 const fixture = (name: string): EvidenceEntry[] => parseJsonl(readFileSync(new URL(`${name}.jsonl`, DIR), "utf8"));
 const ALL = [...FIXTURE_NAMES, ...STATE_FIXTURE_NAMES];
 

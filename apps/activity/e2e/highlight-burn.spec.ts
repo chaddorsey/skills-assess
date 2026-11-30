@@ -29,7 +29,7 @@ const dispatch = (page: Page, action: unknown) =>
 // Two animation frames inside the simulation, then a little more, so the
 // recoloured terrain is on screen before the screenshot.
 const frames = async (page: Page): Promise<void> => {
-  const sim = page.frames().find((f) => f.url().includes("/sim/index.html"))!;
+  const sim = page.frames().find((f) => f.url().includes("/sim/wildfire-model/index.html"))!;
   await sim.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))));
   await page.waitForTimeout(250);
 };

@@ -143,7 +143,7 @@ describe("each predicate against the simulation's real events", () => {
 });
 
 describe("the captured stream (fixtures/log-stream-rung1.jsonl)", () => {
-  const path = fileURLToPath(new URL("../../../../fixtures/log-stream-rung1.jsonl", import.meta.url));
+  const path = fileURLToPath(new URL("../../../../fixtures/wildfire-model/log-stream-rung1.jsonl", import.meta.url));
   const events = readFileSync(path, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as StreamEvent);
   // The 1-based line at which each predicate first becomes true; null = never.
   const firstTrue = (name: PredicateName): string | null => {

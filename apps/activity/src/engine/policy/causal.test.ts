@@ -17,14 +17,14 @@ import {
   SPARK_B,
   STATE_FIXTURE_NAMES,
   type ZoneResult,
-} from "../../../../../fixtures/engine/generate";
+} from "../../../../../fixtures/wildfire-model/engine/generate";
 import { parseJsonl } from "../../evidence/export";
 import { deriveFacts } from "../facts/index";
 import { deriveState } from "../state/index";
 import { candidates, decide, firedFromRecord, nextLapseAt, policySignals, ROWS, type Decision } from "./causal";
 import { WORDS } from "./words";
 
-const DIR = new URL("../../../../../fixtures/engine/", import.meta.url);
+const DIR = new URL("../../../../../fixtures/wildfire-model/engine/", import.meta.url);
 const ALL = [...FIXTURE_NAMES, ...STATE_FIXTURE_NAMES];
 const { FLAT_1, FLAT_2, MEDIUM, GRASS_MEDIUM } = RESULTS;
 const MEDIUM_ZONE: readonly [string, string, string] = ["Plains", "Shrub", "Medium Drought"];

@@ -16,7 +16,7 @@
 // download (a blob: URL), load reads a local file.
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { exportJsonl } from "../../evidence/export";
-import { EVIDENCE_STORAGE_PREFIX } from "../../evidence/store";
+import { clearEvidence, DEFAULT_STORE_SIM, refuseOtherSim } from "../../evidence/store";
 import { h } from "./dom";
 import { defaultEvaluation, derive, evaluationPoints, explainAt, explainBefore, parseFile, type Derived, type InspectedEngine, type RowActor } from "./model";
 import { INSPECTOR_CSS } from "./style";
@@ -32,6 +32,9 @@ export interface InspectorDeps {
   readonly engine: InspectedEngine | null;
   readonly debug?: Record<string, unknown>;
   readonly now?: () => number;
+  // The page's simulation key (plan 004, K8); absent means wildfire-model.
+  // "Start over" erases only its record; Load refuses another simulation's file.
+  readonly sim?: string;
 }
 
 type Tab = "record" | "runs" | "learner" | "policy" | "ladder";
@@ -203,8 +206,9 @@ export function mountInspector(deps: InspectorDeps): Inspector {
     exported = es.length;
     say(`Exported the live record: ${es.length} entries, one per line.`);
   });
-  // Start over: erases the record (every key under the evidence prefix) and
-  // reloads, so the engine starts with no memory. Two clicks, no browser dialog.
+  // Start over: erases this simulation's record (every key under its evidence
+  // prefix; another simulation's record stays) and reloads, so the engine
+  // starts with no memory. Two clicks, no browser dialog.
   let resetArmed: number | null = null;
   resetBtn.addEventListener("click", () => {
     if (resetArmed === null) {
@@ -217,12 +221,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
       return;
     }
     window.clearTimeout(resetArmed);
-    const keys: string[] = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k !== null && k.startsWith(EVIDENCE_STORAGE_PREFIX)) keys.push(k);
-    }
-    for (const k of keys) localStorage.removeItem(k);
+    clearEvidence(localStorage, deps.sim ?? DEFAULT_STORE_SIM);
     location.reload();
   });
   loadBtn.addEventListener("click", () => fileInput.click());
@@ -234,6 +233,11 @@ export function mountInspector(deps: InspectorDeps): Inspector {
     const parsed = parseFile(text);
     if (!parsed.ok) {
       say(`Could not load ${file.name}: ${parsed.error}`, true);
+      return;
+    }
+    const refused = refuseOtherSim(parsed.entries, deps.sim ?? DEFAULT_STORE_SIM);
+    if (refused !== null) {
+      say(`Could not load ${file.name}: ${refused}`, true);
       return;
     }
     loaded = { name: file.name, entries: parsed.entries };
