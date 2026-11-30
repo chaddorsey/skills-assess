@@ -499,13 +499,16 @@ machine load (load ~28) and passed when re-run alone. Work continues on
   (`FR-E-crocodile.md`), rabbit (`FR-E-rabbit.md`).
 - FR-10b/FR-13: `FAMILY_REPLACEABLE_CLIPS` widened (four clips, then
   `speak`). FR-13 (no screen mouth on the siblings) built, `1cfb559`.
-- Fable mouth pass started 2026-11-30, one agent per sibling, branches
-  `family-fr-m-chick`, `family-fr-m-croc`, `family-fr-m-rabbit` (worktrees
-  `/Users/chaddorsey/.hazbot-worktrees/fr-m-*`, from `1cfb559`): own
-  `speak` and reaction clips moving the costume mouth; completion notes will
-  be `docs/completion/FR-E2-<id>.md`; to merge into `family-fr-a` after.
-- FR-10f: `FamilyCharacter.leave()`; Node tests "FR-10f" in
-  `family-ready.test.ts`.
+- Fable mouth pass (FR-13) done and merged into `family-fr-a` 2026-11-30:
+  chick `635c9e6` (`FR-E2-chick.md`), crocodile `898fb7a`
+  (`FR-E2-crocodile.md`), rabbit `8b6ed1f` (`FR-E2-rabbit.md`; new add-on
+  bones `muzzle` and `teeth`; own one-shots `nose-twitch`, `teeth-chatter`).
+  Each sibling now has its own `speak`, `react-surprise`, `react-concern`,
+  `change-of-mind`, `scramble-run`. Unit tests after the merges: 304 passed.
+  The rabbit-vs-chick shared-clip floor in `rabbit-glb.test.ts` now follows
+  the contract (15 clips outside FAMILY_REPLACEABLE_CLIPS), not FR-3's 20.
+  Open: a runtime layer to play the rabbit's `nose-twitch`/`teeth-chatter`
+  over a body clip (not built); owner judgements listed in each FR-E2 note.
 - D1 (done, `5e39307`): `FamilyCharacter.load({ urls })`; the activity mounts the
   family under `?family=1` (or ids, repeats allowed as stand-ins) from
   `apps/activity/src/features/family.ts`, on Hazbot's stage, centre stage
