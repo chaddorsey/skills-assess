@@ -213,6 +213,23 @@ below; later amendments to this plan start at **78**.
     and reported before editing. Rejected: leaving wildfire's `runData` off the adapter so
     the test keeps passing — it contradicts K5 ("each simulation supplies `runData`") and
     leaves the adapter not describing wildfire.
+86. **S5 and S9 may make the amendment-85 edit in flood's adapter test** (recorded
+    2026-11-30 by the orchestrator, not an owner ruling; flagged for the owner; the owner
+    confirmed amendments 83 and 85, which are the same kind of edit). S3 wrote two
+    "not yet" tests in `apps/activity/src/sims/flooding-model/adapter.test.ts`: at line
+    112, "supplies none of the capabilities S3 does not build (K7: absent, not stubbed)",
+    whose list on line 113 names `runLifecycle`, `runData`, `graphRead`, `graphControl`,
+    `regions`, `highlight`, `camera`, `predicates`, `scripts` and `engine`; and the test
+    after it, "has an empty layout and vocabulary until S9 fills them…". S5 fills
+    `run-lifecycle.ts` and `run-data.ts`, and S9 fills `layout.ts` and the vocabulary
+    tables, so those assertions fail when the units do their listed work. Permitted
+    edits: S5 removes `"runLifecycle"` and `"runData"` from the list on line 113 and
+    replaces "S3" in that test's title with "S5"; S9 removes from the same list each
+    member it attaches, and replaces the two `toEqual` assertions of the empty layout and
+    vocabulary with assertions of what S9 fills (keeping the K3 check that every layout id
+    is in the vocabulary). Nothing else in the file may change, and each unit asserts the
+    member's presence in a test file of its own. Not a bail-out condition, for amendment
+    83's reasons: the file does not exist at baseline `b6df0f4` and is not a gate B spec.
 
 ## Problem frame
 
