@@ -76,3 +76,14 @@ copied into this box", requirements §8). How picking works on screen is C4.
 2. Should a sibling ever *speak* (a bubble), or are signs their only words?
    This proposal assumes signs only, per the design README.
 3. Exits: first version as a fade, or wait for authored exit clips (Fable)?
+
+## Amendment 2026-11-30 — owner decisions (plan FR-10e, FR-10f)
+
+1. Presenter `"sibling"`: adopted.
+2. Siblings mostly speak through signs, but MAY speak in a bubble at times.
+   So `say` also accepts `presenter: "sibling"` (with `sibling: SiblingId`,
+   which bubble); `setPrompt` still does not. This supersedes "siblings are
+   wordless" above.
+3. Exits: `familyLeave` first reuses the entrance clips played off-stage
+   toward the nearer edge (rabbit, crocodile); a fade where the entrance does
+   not run backwards sensibly (chick's drop). No authored exit clips for now.

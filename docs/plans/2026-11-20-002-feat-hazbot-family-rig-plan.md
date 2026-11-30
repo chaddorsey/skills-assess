@@ -418,6 +418,35 @@ accepted by the orchestrator: `rabbit-glb.test.ts` now checks the board sits
 above the screen and below the rest ear tips, replacing "above the ear tips",
 which contradicted lowering the board with `ears-sweep` (E8/E6).
 
+**Owner decisions FR-10, 2026-11-30** (owner: "Go with your recommendations
+on all five; siblings may speak in a bubble at times, but mostly through
+signs; exits can start as a fade unless we can extend the existing entrance
+clips easily to make exit clips"):
+- FR-10a: the crocodile's `point` ending with the hand at chest height is
+  accepted (its short arms; FR-E-crocodile.md).
+- FR-10b: FR-3 widens. `react-concern`, `change-of-mind`, `react-surprise`,
+  `scramble-run` join `FAMILY_REPLACEABLE_CLIPS` (contract C-OVR-4 and
+  `REPLACEABLE` in `build_character.py`). Replacing is allowed, not
+  required; per-character versions are authored by Fable passes. `swap-hands`
+  stays shared (E14).
+- FR-10c: the rabbit's 3x1 board hiding a sliver of the near ear's root is
+  accepted.
+- FR-10d: the chick cap's front tooth tip touching the card's top edge
+  (2 samples, 0.5%) is left as is; `card-clear.test.ts` keeps asserting the
+  chick's lower half only, for that reason.
+- FR-10e: D2 presenter is `"sibling"` (third value of `PRESENTERS`). Unlike
+  the proposal's first draft, a sibling MAY speak in a bubble at times, but
+  mostly speaks through signs: `say` accepts `presenter: "sibling"` with a
+  `sibling: SiblingId`; `setPrompt` does not. Recorded as an amendment in
+  `docs/completion/FR-D2-proposal.md`. The actions are still built in the
+  engine plan's next pass, not here.
+- FR-10f: exits. First choice: reuse the entrance clips — the character turns
+  toward the nearer edge and plays its travelling entrance loop off-stage
+  (rabbit `enter-hop`, crocodile `enter-slide`), using the same travel data
+  as `enter` (A4). Where an entrance does not run backwards sensibly (the
+  chick's `enter-drop` is a fall), the exit is a fade. Authored exit clips
+  are not commissioned unless these look wrong to the owner.
+
 **Progress (read from disk).** Branch `family-fr-a` integrates everything of
 this pass; `family` itself has only the `main` merge and these amendments
 until `family-fr-a` is merged into it.
@@ -429,10 +458,7 @@ until `family-fr-a` is merged into it.
 - Open: C2 prototypes (centre stage, 3–5 boards), C4 picking, D1 loading in
   the activity (needs `FamilyCharacter.load` to take explicit URLs for Vite's
   hashed assets), D4 collisions log, A6 performance on a real GPU, E11–E14.
-- Owner questions open: crocodile `point` hand at chest height; widen FR-3 to
-  `react-concern`, `change-of-mind`, `react-surprise`, `scramble-run`; rabbit
-  3x1 board over a sliver of the near ear's root; chick cap tooth on the card;
-  D2 presenter.
+- Owner questions of 2026-11-30 closed by FR-10.
 
 ## Design units that are NOT in this plan's goal
 
