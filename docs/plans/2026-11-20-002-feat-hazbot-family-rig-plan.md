@@ -447,6 +447,12 @@ clips easily to make exit clips"):
   chick's `enter-drop` is a fall), the exit is a fade. Authored exit clips
   are not commissioned unless these look wrong to the owner.
 
+**FR-11, 2026-11-30 (owner):** "Let's wait for now and see what happens with
+three first." The hedgehog redesign and the elephant's first 2D sheets are NOT
+started; neither exists in 3D, so neither has clips or exits. Work proceeds
+with chick, crocodile, rabbit. C2's 4- and 5-board layouts use stand-ins
+(a second instance of a built animal, or the mannequin) in the extra slots.
+
 **Progress (read from disk).** Branch `family-fr-a` integrates everything of
 this pass; `family` itself has only the `main` merge and these amendments
 until `family-fr-a` is merged into it.
