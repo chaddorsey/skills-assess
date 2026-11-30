@@ -7,12 +7,17 @@ CLIPS, rows shaped like clips_shared.SHARED: (name, seconds, loop, fn, extras).
     celebrate, react-positive
                  REPLACE the shared clips (FR-3): the shared V of the arms lies
                  inside the chick's wide head. Same hops; the wings go out, not up.
+    speak, react-surprise, react-concern, change-of-mind, scramble-run
+                 REPLACE the shared clips (FR-10b, FR-13): the siblings show no
+                 screen mouth, the beak is the chick's mouth, and these clips
+                 move it. Same lengths and loop flags; see "the beak talks" below
+                 and docs/completion/FR-E2-chick.md.
     enter-drop   the closed egg, falling. A loop; the runtime moves the character.
     egg-wobble   the egg lands, squashes, bounces and rocks; ends as it began.
     hatch        from the closed egg to the rest pose: a peek over the rim, the
                  pop, the landing; the lower shell is knocked away and stowed.
 
-All six are `signature` clips: shared bones (never eyes, sockets, mouth,
+All eleven are `signature` clips: shared bones (never eyes, sockets, mouth,
 card, root, tele_*) plus the chick's add-on bones
     beak, jaw (child of beak), eggshell_cap, tuft (child of the cap), tail_1,
     eggshell_lower (child of root).
@@ -38,7 +43,7 @@ them faster (time scale 2 gives the scramble's timing); it cannot add keys.
 import math
 from mathutils import Quaternion, Vector
 
-from lib import D, S, X, Y, Z, arm, brows, bump, clamp, ease, out3, plant
+from lib import D, S, X, Y, Z, arm, brows, bump, clamp, ease, out3, plant, stand
 
 sin, cos, pi = math.sin, math.cos, math.pi
 
@@ -173,7 +178,9 @@ def _eager_idle(t, P):
     flap = sin(pi * clamp((t - 0.30) / 0.11)) ** 2 + sin(pi * clamp((t - 0.41) / 0.11)) ** 2
     flutter = 0.10 * hop
     wings(P, ARM_READY, ARM_FLAP, flap + flutter)
-    P.turn("jaw", pitch=D(24) * (bump((t - 0.29) / 0.10) + bump((t - 0.41) / 0.10)) + D(3) * hop)
+    # two cheeps with the double flap, and two quieter peeps later in the loop (FR-13: more from the beak)
+    peep = bump((t - 0.29) / 0.10) + bump((t - 0.41) / 0.10) + 0.55 * (bump((t - 0.71) / 0.07) + bump((t - 0.79) / 0.07))
+    gape(P, D(24) * peep + D(3) * hop)
     P.turn("tuft", roll=D(12) * sin(2 * ph), pitch=D(-7) * (hop - 0.5))
     P.turn("tail_1", yaw=D(16) * sin(2 * ph + 1.0), pitch=D(-6) * hop)
     P.mv("eggshell_cap", 0, 0, 0.5 * max(0.0, sin(2 * ph - 0.9)))    # the cap lags each hop
@@ -243,7 +250,7 @@ def _hatch(t, P):
     else:
         wings(P, ARM_FLING, ARM_REST, fold)
     P.mv("beak", -BEAK_IN * (1 - out), 0, 0)
-    P.turn("jaw", pitch=D(30) * out * (1 - ease((t - 0.74) / 0.18)))
+    gape(P, D(30) * out * (1 - ease((t - 0.74) / 0.18)))
     P.turn("torso", pitch=D(-6) * sin(pi * clamp(k)) * (t < LAND) + D(11) * land)
     P.turn("head", pitch=D(-8) * sin(pi * clamp(k)) * (t < LAND) - D(7) * land, roll=D(7) * (1 - out))
     brows(P, up=0.8 * (1 - settle))
@@ -322,7 +329,7 @@ def _celebrate(t, P):
     P.turn("torso", roll=D(5) * a * sin(4 * pi * t))
     P.turn("head", pitch=D(-8) * a, roll=D(-4) * a * sin(4 * pi * t))
     brows(P, up=0.9 * a)
-    P.turn("jaw", pitch=D(26) * a * (0.35 + 0.65 * air))
+    gape(P, D(26) * a * (0.35 + 0.65 * air))
     P.turn("tuft", pitch=D(-14) * a * (air - 0.4), roll=D(12) * a * sin(8 * pi * t))
     P.turn("tail_1", yaw=D(16) * a * sin(8 * pi * t), pitch=D(-12) * a * air)
     P.mv("eggshell_cap", 0, 0, 0.9 * bump((t - 0.33) / 0.2) + 1.3 * bump((t - 0.71) / 0.2))   # the cap lags each jump
@@ -344,10 +351,140 @@ def _react_positive(t, P):
     wing_mix(P, 1.0 - 0.45 * bump((t - 0.40) / 0.2), a)       # up, one small beat at the top, up again
     P.turn("head", pitch=D(-6) * a)
     brows(P, up=0.6 * a)
-    P.turn("jaw", pitch=D(24) * bump((t - 0.22) / 0.3))
+    gape(P, D(24) * bump((t - 0.22) / 0.3))
     P.turn("tuft", pitch=D(12) * bump((t - 0.2) / 0.3) - D(10) * bump((t - 0.6) / 0.24))
     P.turn("tail_1", yaw=D(14) * a * sin(6 * pi * t))
     P.mv("eggshell_cap", 0, 0, 0.8 * bump((t - 0.42) / 0.26))
+
+
+# ------------------------------------------------------------- the beak talks
+# Owner decision FR-13 (plan, "Family-ready pass"): the siblings show no screen
+# mouth; the chick's beak is its mouth. The clips below give the beak the
+# speaking and reaction movements, and replace the shared clips of the same
+# names (FR-10b, FR-13). Each keeps the shared clip's length and loop flag, and
+# its hips, legs and arms unless said otherwise.
+BEAK_LIFT = 0.22                # the upper beak rises by this share of the jaw's opening
+
+
+def gape(P, angle):
+    """Open the beak by `angle` (radians): the jaw drops, the upper beak lifts a
+    little, so the gape shows from the front as well as from the side. `jaw` is
+    a child of `beak`, so it is turned by the lift as well as the opening."""
+    P.turn("beak", pitch=-BEAK_LIFT * angle)
+    P.turn("jaw", pitch=(1 + BEAK_LIFT) * angle)
+
+
+# speak: three phrases of 5, 3 and 3 syllables with rests between, the last
+# rest closing the loop. (start, length, openness), start and length in
+# fractions of the 2.5 s clip: 0.05 is 3 frames at 24 fps, the shortest that
+# still shows open and shut. STRESS marks the syllables the head and brows hit.
+SYLLABLES = (
+    (0.030, 0.070, 0.80), (0.100, 0.050, 0.50), (0.150, 0.100, 1.00), (0.250, 0.050, 0.55), (0.300, 0.085, 0.85),
+    (0.470, 0.060, 0.60), (0.530, 0.110, 1.00), (0.640, 0.055, 0.45),
+    (0.760, 0.050, 0.60), (0.810, 0.050, 0.50), (0.860, 0.100, 0.90),
+)
+PHRASES = ((0.030, 0.385), (0.470, 0.695), (0.760, 0.960))    # (start, end) of each phrase
+STRESS = ((0.200, 0.16), (0.585, 0.18), (0.910, 0.16))        # (centre, width) of each stressed syllable
+SPEAK_OPEN = 22.0               # degrees of gape on the loudest syllable
+ARM_TALK = ((0.20, 0.75, -0.62), (0.70, 0.62, -0.05), (0.65, 0.50, 0.45))   # a wing held out, palm up: "you see?"
+
+
+def _speak(t, P):
+    # talking: the shared "offer" (lean in, chest forward, a bob) under a chattering beak;
+    # the head and brows hit one syllable in each phrase and a wing gestures with it
+    w = 2 * pi * t
+    beat = (1 - cos(2 * w)) / 2
+    talk = max(a * bump((t - s) / n) for s, n, a in SYLLABLES)
+    ajar = max(ease((t - s) / 0.03) * (1 - ease((t - e + 0.03) / 0.03)) for s, e in PHRASES)   # never quite shut mid-phrase
+    hit = [bump((t - c) / n + 0.5) for c, n in STRESS]
+    stress = max(hit)
+    stand(P, drop=0.25 * beat, front=0.6)
+    P.turn("torso", pitch=D(6) + D(1.5) * beat, yaw=D(2.5) * sin(w))
+    P.turn("head", pitch=D(-5) + D(2) * sin(2 * w) + D(4) * stress, roll=D(2.5) * sin(w), yaw=D(4) * (hit[0] - hit[1]))
+    brows(P, up=0.3 + 0.15 * beat + 0.4 * stress)
+    gape(P, D(SPEAK_OPEN) * max(talk, 0.16 * ajar))
+    # phrase 1: the left wing; phrase 2: the right; phrase 3: both
+    for side, k in (("L", max(hit[0], hit[2])), ("R", max(hit[1], hit[2]))):
+        sway = 0.04 * sin(2 * w + (0 if side == "L" else pi))
+        for i, bone in enumerate(("arm_upper", "arm_lower", "hand")):
+            d = lerp3(ARM_READY[i], ARM_TALK[i], 0.1 + 0.9 * ease(k))
+            P.aim(f"{bone}_{side}", (d[0], (1 if side == "L" else -1) * d[1], d[2] + sway))
+    P.turn("tuft", pitch=D(-5) * talk + D(8) * stress, roll=D(5) * sin(2 * w))
+    P.turn("tail_1", yaw=D(8) * sin(2 * w), pitch=D(-5) * stress)
+
+
+def _react_surprise(t, P):
+    # pop and freeze (the shared clip's start and hop): the beak drops open, the cap jumps off the head,
+    # the tuft stands on end, wings straight out
+    a = out3(t / 0.3) * (1 - ease((t - 0.72) / 0.28))
+    hop = bump(t / 0.55)
+    hop_legs(P, 0.9 * hop, hop)
+    P.turn("torso", pitch=D(-5) * a)
+    P.turn("head", pitch=D(-7) * a)
+    wing_mix(P, 0.3, a)
+    brows(P, up=0.9 * a)
+    gape(P, D(30) * a)
+    P.mv("eggshell_cap", 0, 0, 3.0 * a)
+    P.turn("tuft", pitch=D(-10) * a, roll=D(9) * a * sin(6 * pi * t))
+    P.turn("tail_1", pitch=D(-22) * a)
+
+
+def _react_concern(t, P):
+    # shrink back, wings to the beak, brows worried (the shared clip's); the beak hangs a little open and
+    # quivers, tuft and tail droop, the cap sinks over the brow; returns to rest
+    c = ease(t / 0.22) * (1 - ease((t - 0.72) / 0.26))
+    stand(P, drop=0.8 * c, front=-0.4 * c)
+    P.turn("torso", pitch=D(-5) * c)
+    P.turn("head", pitch=D(7) * c, roll=D(6) * c)
+    brows(P, up=0.35 * c, worry=D(16) * c)
+    for side in ("L", "R"):
+        arm(P, side, (0.45, 0.35, -0.8), (0.75, -0.4, 0.55), blend=c)
+    gape(P, D(9) * c + D(5) * c * sin(10 * pi * t))            # five quivers in 1.2 s
+    P.turn("tuft", pitch=D(48) * c, roll=D(14) * c)
+    P.turn("tail_1", pitch=D(26) * c)
+    P.mv("eggshell_cap", 0, 0, -0.7 * c)
+
+
+def _change_of_mind(t, P):
+    # the shared clip's stillness, tilt and pop; the beak is shut tight while it thinks ("hm"),
+    # then one cheep as the new face comes round; the tuft tips over with the thought and flicks back
+    tilt = ease(t / 0.22) * (1 - ease((t - 0.6) / 0.18))
+    pop = bump((t - 0.72) / 0.28)
+    hop_legs(P, 0.7 * pop - 0.25 * tilt, pop)
+    P.turn("head", pitch=D(-9) * tilt - D(4) * pop, yaw=D(14) * tilt, roll=D(6) * tilt)
+    P.turn("torso", pitch=D(-2) * tilt + D(3) * pop)
+    brows(P, up=0.5 * tilt + 0.6 * pop)
+    arm(P, "L", (0.3, 0.4, -0.86), (0.7, -0.1, 0.35), blend=tilt)     # free wing toward the beak
+    gape(P, D(5) * bump((t - 0.18) / 0.2) + D(26) * pop)
+    P.turn("tuft", roll=D(-20) * tilt + D(14) * pop, pitch=D(-12) * pop)
+    P.turn("tail_1", yaw=D(-12) * tilt, pitch=D(-14) * pop)
+    P.mv("eggshell_cap", 0, 0, 0.9 * pop)
+
+
+WING_BACK = ((-0.30, 0.90, -0.25), (-0.55, 0.80, 0.05), (-0.65, 0.70, 0.25))   # swept back, for the run
+
+
+def _scramble_run(t, P):
+    # flat out (the shared clip's body and legs); the wings do not pump: they are held out and back and
+    # flap for balance, the beak is open, the tuft streams back and the cap bounces
+    w = 2 * pi * t
+    P.mv("hips", 0.6, 0, 0.2 + 0.7 * (1 - cos(2 * w)) / 2)
+    P.turn("torso", pitch=D(27) + D(3) * sin(2 * w), roll=D(3) * sin(w))
+    P.turn("head", pitch=D(-21) + D(2) * sin(2 * w + 0.6))
+    for side in ("L", "R"):                                    # clips_shared._gait(P, w, 0.95, 22, 0.8, ...): the legs
+        ph = w + (0 if side == "L" else pi)
+        up = Vector((0.95 * sin(ph), 0, -1)).normalized()
+        P.aim(f"leg_upper_{side}", up)
+        P.aim(f"leg_lower_{side}", up + Vector((-0.25 - 0.8 * (1 + cos(ph)) / 2, 0, 0)))
+        P.aim(f"foot_{side}", Quaternion(Y, D(22) * (1 + cos(ph)) / 2) @ P.FOOT_DIR)
+    flap = (1 - cos(2 * w)) / 2                                # two beats a stride, both wings together
+    for side in ("L", "R"):
+        arm(P, side, *(lerp3(WING_BACK[i], WING_OUT[i], 0.75 * flap) for i in range(3)))
+    brows(P, up=0.4)
+    gape(P, D(15) + D(6) * sin(2 * w))
+    P.turn("tuft", pitch=D(-30) + D(8) * sin(2 * w + 1.0), roll=D(8) * sin(w))
+    P.turn("tail_1", pitch=D(-16), yaw=D(14) * sin(2 * w))
+    P.mv("eggshell_cap", 0, 0, 0.5 * (1 - cos(2 * w - 0.9)) / 2)
 
 
 SIG = {"channel": "signature"}
@@ -358,6 +495,11 @@ CLIPS = [
     ("eager-idle", 3.0, True,  _eager_idle, SIG),
     ("celebrate",      1.6, False, _celebrate,      SIG),
     ("react-positive", 1.0, False, _react_positive, SIG),
+    ("speak",          2.5, True,  _speak,          SIG),
+    ("react-surprise", 0.30, False, _react_surprise, SIG),
+    ("react-concern",  1.2, False, _react_concern,  SIG),
+    ("change-of-mind", 0.70, False, _change_of_mind, SIG),
+    ("scramble-run",   0.48, True,  _scramble_run,  SIG),
     # travel (contract key; task A4, plan "Family-ready pass"): GLB units the
     # runtime carries the character per play; the egg falls the whole loop.
     ("enter-drop", 0.5, True,  _enter_drop, dict(SIG, shows=["eggshell_lower_mesh"], travel={"forward": 0.0, "up": -5.0, "window": [0.0, 1.0]})),

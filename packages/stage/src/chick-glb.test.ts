@@ -41,10 +41,19 @@ import {
 import { readFamilyGlb, type FamilyGlb } from "./family-glb";
 
 const ID = "chick";
-const OWN_CLIPS = ["eager-idle", "celebrate", "react-positive", "enter-drop", "egg-wobble", "hatch"] as const;
+const OWN_CLIPS = [
+  "eager-idle", "celebrate", "react-positive",
+  "speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run",
+  "enter-drop", "egg-wobble", "hatch",
+] as const;
 // The shared clips the chick replaces with its own (owner decision FR-3: the
-// shared arm V of celebrate and react-positive lies inside the chick's head).
-const REPLACED = ["celebrate", "eager-idle", "react-positive"];
+// shared arm V of celebrate and react-positive lies inside the chick's head;
+// FR-10b and FR-13, pass FR-E2: the beak is the chick's mouth, so the chick has
+// its own speak, react-surprise, react-concern, change-of-mind and
+// scramble-run, which move it -- docs/completion/FR-E2-chick.md). Sorted.
+const REPLACED = [
+  "celebrate", "change-of-mind", "eager-idle", "react-concern", "react-positive", "react-surprise", "scramble-run", "speak",
+];
 const ADDON_NODES = ["jaw", "tuft", "eggshell_cap", "eggshell_lower"] as const;
 const MAX_BYTES = 1_300_000;
 const REPLACEABLE = FAMILY_REPLACEABLE_CLIPS; // Amendment F1-d as widened by FR-3
@@ -81,7 +90,7 @@ describe(`${ID}.glb: the plan's F3 metrics`, () => {
     expect(checkFamilyRig({ rig, skeleton: skeleton.bones, manifest, sidecar }).map(describeFamilyProblem)).toEqual([]);
   });
 
-  it("replaces eager-idle, celebrate and react-positive and no other shared clip", () => {
+  it("replaces exactly the eight shared clips in REPLACED and no other", () => {
     expect(Array.isArray(sidecar.replaces_shared)).toBe(true);
     expect([...sidecar.replaces_shared].sort()).toEqual(REPLACED);
     for (const name of sidecar.replaces_shared) expect(REPLACEABLE).toContain(name);
@@ -94,7 +103,8 @@ describe(`${ID}.glb: the plan's F3 metrics`, () => {
 
   it("holds every shared clip it does not replace byte-identical to the mannequin's", () => {
     const shared = FAMILY_SHARED_CLIP_NAMES.filter((n) => !sidecar.replaces_shared.includes(n));
-    expect(shared.length).toBe(25 - REPLACED.length); // 22; was ">= 24" while eager-idle was the only replaceable clip
+    expect(shared.length).toBe(25 - REPLACED.length); // 17 (was 22 before FR-E2); never below the 15 clips outside FAMILY_REPLACEABLE_CLIPS
+    expect(shared.length).toBeGreaterThanOrEqual(FAMILY_SHARED_CLIP_NAMES.length - FAMILY_REPLACEABLE_CLIPS.length);
     expect(compareSharedClips(mannequin, rig, shared)).toEqual([]);
     for (const name of shared) expect(sidecar.clips[name]!.shared).toBe(true);
   });
@@ -203,5 +213,34 @@ describe("chick.glb: what the manifest promises", () => {
     for (const name of ["eager-idle", "hatch"]) {
       expect(rig.clips.find((c) => c.name === name)!.tracks.some((t) => t.node === "jaw" && t.path === "rotation")).toBe(true);
     }
+  });
+
+  // FR-13: the beak is the chick's mouth. Every clip that carries expression
+  // opens it (jaw AND upper beak are keyed), and each returns it shut.
+  it.each(["speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run", "celebrate", "react-positive", "eager-idle"])(
+    "moves the beak in %s",
+    (name) => {
+      const clip = rig.clips.find((c) => c.name === name)!;
+      for (const node of ["jaw", "beak"]) {
+        const track = clip.tracks.find((t) => t.node === node && t.path === "rotation");
+        expect(track, `${name}: ${node}`).toBeDefined();
+        // quaternion keys (x, y, z, w): some key is turned by more than 1 degree from rest...
+        const ws = Array.from(track!.values).filter((_, i) => i % 4 === 3).map((w) => Math.abs(w));
+        expect(Math.min(...ws)).toBeLessThan(Math.cos((0.5 * Math.PI) / 180));
+        // ...and a one-shot ends with the beak shut; a loop's last key equals its first
+        const all = Array.from(track!.values);
+        const first = all.slice(0, 4);
+        const last = all.slice(-4);
+        for (let i = 0; i < 4; i++) expect(last[i]!).toBeCloseTo(first[i]!, 5);
+      }
+    },
+  );
+
+  it("chatters in speak: at least nine separate openings of the jaw in the 2.5 s loop", () => {
+    const track = rig.clips.find((c) => c.name === "speak")!.tracks.find((t) => t.node === "jaw" && t.path === "rotation")!;
+    const angle = Array.from(track.values).filter((_, i) => i % 4 === 3).map((w) => (2 * Math.acos(Math.min(1, Math.abs(w))) * 180) / Math.PI);
+    let peaks = 0;
+    for (let i = 1; i < angle.length - 1; i++) if (angle[i]! > 8 && angle[i]! >= angle[i - 1]! && angle[i]! > angle[i + 1]!) peaks++;
+    expect(peaks).toBeGreaterThanOrEqual(9);
   });
 });
