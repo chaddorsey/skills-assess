@@ -1,6 +1,6 @@
 # Handoff — get the Hazbot family ready for use and integration
 
-Written 2026-11-29 for a fresh Fable 5.2 session with no conversation history.
+Written 2026-11-29 for a fresh session with no conversation history — best run as an Opus 5.5 orchestrator that launches Fable 5.2 subagents only where "Which model does what" says so.
 This document, and the files it names, are the only inputs. Where it differs from
 the governing plan, the plan wins and this document is out of date — say so.
 
@@ -74,11 +74,9 @@ shows each, and the file and parameter that govern it.
   owner-gated.
 - Stage commits by path (`git add -- <paths>`), never `git add -A`. Commit only
   what you built. Trailer: `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`.
-- **Orchestration:** Fable orchestrates; each unit goes to one subagent on the
-  least powerful model that can do it well. Use Fable itself for avatar craft
-  (shape, appeal, animation), intricate runtime code and architecture; Opus or
-  Sonnet for mechanical work, tests and pages. A subagent's report is a claim:
-  re-run its tests yourself before you call it done.
+- **Models:** see "Which model does what" below. Each unit goes to one subagent
+  on the model named there. A subagent's report is a claim: re-run its tests
+  yourself before you call it done.
 - **Usage is limited.** The owner conserves it. Don't launch parallel agents
   without saying what they cost.
 - Never loosen a metric to pass. An honest failure is a written reason with
@@ -86,6 +84,47 @@ shows each, and the file and parameter that govern it.
   the plan.
 - Blender: `/opt/homebrew/bin/blender` (5.1.2). Builds are deterministic; there
   is no `.blend` file.
+
+## Which model does what — conserve Fable, keep the quality
+
+The owner wants tokens conserved **and** the result good. Fable is spent only
+where its judgement shows in what a student sees: avatar shape, appeal and
+motion, and a few design calls. Everything else runs on Opus 5.5 or Sonnet 5.5.
+Never raise a task's model. A task that fails on its model gets a diagnosis
+first; moving it to a stronger model is the owner's call.
+
+**The orchestrator need not be Fable.** Orchestrating means verifying, merging,
+running tests, writing amendments and briefing agents. Opus 5.5 does all of it
+well. The cheapest good setup is an **Opus session as orchestrator, launching
+Fable subagents only for the tasks marked Fable below.** If this handoff is
+opened in a Fable session, keep that session's own work to orchestration. Read
+summaries and completion notes, not whole files, and delegate everything else.
+
+| Model | Tasks (IDs from the sections below) | Why |
+|---|---|---|
+| **Fable 5.2** | **E1–E10**: per-character modelling and animation. **E11–E14**: shared clips and rig, after the owner decides B1–B3. **D3**: the scramble's motion (timing, stagger, overshoot, settle), but not the conductor code. **C2**: one written proposal for laying out several long answers, two options with sketches; Opus builds them. | Appeal, silhouette and motion. Weak craft here is exactly what the owner is paying to fix. |
+| **Opus 5.5** | **A1–A6**: measure fix, merge and gaze check, e2e coverage, entrance movement, bob, performance. **C1**: text on boards. **C3**: moving hardware off the card, which is a position change in `spec.json` and not a redesign. **C4**: picking a sign. **D1, D2, D4**: loading in the activity, action shapes (written as a proposal for the owner), fit to the screen. **D3**: the conductor code that plays Fable's scramble. Building C2's prototypes. All merging, verification and amendments. | Runtime code, tests, integration. Opus has built every runtime piece so far, and done it well. |
+| **Sonnet 5.5** | Pages and tools: a **clip viewer / turntable page** on the stage (B5, E10 need it), contact-sheet renders, before/after render pairs for the owner, re-running suites and summarising results, completion-note bookkeeping, cleaning up spent worktrees (once the owner agrees). | Mechanical. It built the line-up page well. |
+
+**Getting the most from each Fable token**
+
+- **Build the Sonnet clip viewer first.** Fable can then judge motion in a
+  browser rather than inventing render scripts, and the owner can watch the
+  clips too.
+- **One Fable agent per character.** Batch E1–E10 by character, so one agent
+  loads the crocodile's sheets, spec and clips once and does all the crocodile
+  items, rather than several agents each re-reading the same context.
+- **Get the owner's reaction before refining.** Put the current render sheets in
+  front of the owner and ask which E items matter. Spend Fable only on the ones
+  chosen, in the owner's order.
+- **Give each brief a stopping rule.** Tell each Fable agent to stop when further
+  iterations stop clearly improving the result, and to report what remains.
+  Craft can absorb unlimited tokens.
+- **Decide before you author.** Don't let a Fable agent author shared clips
+  (E11–E14) until the owner has decided B1–B3. Undecided rules mean throwaway
+  animation.
+- **Keep Fable out of verification.** Every Fable unit's tests are re-run by the
+  Opus orchestrator, or by a Sonnet agent the orchestrator checks.
 
 ## How to check the state (first hour)
 
@@ -285,15 +324,19 @@ deferred.
 
 ## Suggested order
 
-1. A2: merge `main` into `family` and re-verify. Everything else builds on the
-   current `character.ts`.
+1. A2 (Opus): merge `main` into `family` and re-verify. Everything else builds on
+   the current `character.ts`.
 2. Bring the owner decisions as one short list with recommendations: A1, A5, B1,
-   B2, B3, C2, D2, D3.
-3. While the owner decides: A3, A4, A6, C1, C3 (Opus-level work, Fable orchestrating).
-4. E, the Fable craft pass, once B1 and B2 are decided, because they may change
-   how arms meet heads.
-5. C4 and D, integration, last. Then the owner decides whether to merge `family`
-   into `main`, coordinating with the session working there.
+   B2, B3, C2, D2, D3. In the same message, show the render sheets and ask which
+   E items matter most. No Fable spent yet.
+3. While the owner decides: the clip viewer (Sonnet), then A3, A4, A6, C1, C3
+   (Opus).
+4. The E craft pass (Fable), one agent per character, only on the items the
+   owner chose. E11–E14 wait until B1–B3 are decided, because those decisions
+   may change how arms meet heads.
+5. C4 and D, integration (Opus; Fable only for the scramble's motion). Then
+   the owner decides whether to merge `family` into `main`, coordinating with
+   the session working there.
 
 Write a completion note for each unit you finish under `docs/completion/`, and
 record each owner decision as a dated amendment in the family plan. Anyone
