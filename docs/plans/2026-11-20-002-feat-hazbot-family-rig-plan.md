@@ -351,6 +351,13 @@ recorded here and accepted as stated):
   Rejected: one wider arm arc in the shared clips for every head — it would
   compromise all of them, and chick wings, rabbit fists and crocodile jaw
   need different arcs.
+  **FR-3a (2026-11-30, orchestrator's reading).** The GLB tests' floors of
+  "at least 24 shared clips in common" were written for F1-d (only
+  `eager-idle` replaceable) and fail as soon as a character uses FR-3. The
+  invariant is unchanged and still asserted: every shared clip that neither
+  character replaces is byte-identical. The floor becomes the contract's own:
+  the 20 shared clips outside FAMILY_REPLACEABLE_CLIPS are always in common.
+  Cross-character comparisons exclude both characters' replacements.
 - **FR-4 (B2), right-hand point and look-right by mirroring at load.**
   `FamilyCharacter` builds right-side versions of `point`,
   `indicate-region` and `look-at-neighbour` by mirroring the arm and head

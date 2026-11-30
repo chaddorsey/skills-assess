@@ -60,6 +60,7 @@ type Sidecar = FamilySidecar & {
   bounds: { max: number[] };
 };
 const sidecar = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")) as Sidecar;
+const chickReplaces = (JSON.parse(readFileSync(join(repo, "assets", "family", "chick", "manifest.json"), "utf8")) as Sidecar).replaces_shared;
 
 let glb: FamilyGlb;
 let rig: FamilyRig;
@@ -90,9 +91,11 @@ describe(`${ID}.glb: the plan's F5 metrics`, () => {
   it("holds every shared clip it does not replace byte-identical to the mannequin's and the chick's", () => {
     const shared = FAMILY_SHARED_CLIP_NAMES.filter((n) => !sidecar.replaces_shared.includes(n));
     expect(shared.length).toBe(25 - sidecar.replaces_shared.length);
-    expect(shared.length).toBeGreaterThanOrEqual(24);
+    // FR-3: only FAMILY_REPLACEABLE_CLIPS may be replaced, so the other 20 are always shared
+    expect(shared.length).toBeGreaterThanOrEqual(25 - FAMILY_REPLACEABLE_CLIPS.length);
     expect(compareSharedClips(mannequin, rig, shared)).toEqual([]);
-    expect(compareSharedClips(chick, rig, shared)).toEqual([]);
+    // against the chick: only the clips NEITHER replaces (FR-3 lets the chick replace some too)
+    expect(compareSharedClips(chick, rig, shared.filter((n) => !chickReplaces.includes(n)))).toEqual([]);
     for (const name of shared) expect(sidecar.clips[name]!.shared).toBe(true);
   });
 
