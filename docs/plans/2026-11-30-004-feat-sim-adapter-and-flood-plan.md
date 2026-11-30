@@ -162,8 +162,8 @@ below; later amendments to this plan start at **78**.
     `import './build-sim.test.mjs';` S2's new script test is not part of gate A (it does
     run under `npm run test:scripts`).
 83. **S3 and S12 may update the list of known simulations in two unit tests this plan
-    itself created** (recorded 2026-11-30 by the orchestrator, not an owner ruling;
-    flagged for the owner). Registering a simulation in `apps/activity/src/sims/index.ts`
+    itself created** (recorded 2026-11-30 by the orchestrator; **confirmed by the owner
+    on 2026-11-30**). Registering a simulation in `apps/activity/src/sims/index.ts`
     (which S3's and S12's Files lists require) changes `simByKey("nope")`'s `known` list
     and message. Five assertions pin the one-simulation list:
     `apps/activity/src/sims/registry.test.ts:31` and `:32` (written by S1) and
