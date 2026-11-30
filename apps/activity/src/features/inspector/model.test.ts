@@ -13,17 +13,27 @@ import {
   budgetFromRecord,
   defaultEvaluation,
   derive,
+  deriveFor,
   elapsed,
   episodesFromRecord,
   evaluationPoints,
   explainAt,
   explainBefore,
+  genericRuns,
+  hasEngine,
   parseFile,
   recordRow,
   runRow,
   sourceOf,
   summaryOf,
+  RUNS_EMPTY_NO_LIFECYCLE,
+  RUNS_EMPTY_NONE_YET,
+  tabAvailable,
 } from "./model";
+import { createRequire } from "node:module";
+import { floodAdapter } from "../../sims/flooding-model/adapter";
+import { wildfireAdapter } from "../../sims/wildfire-model/adapter";
+import { renderGenericRuns } from "./views";
 
 const DIR = new URL("../../../../../fixtures/wildfire-model/engine/", import.meta.url);
 const fixture = (name: string): EvidenceEntry[] => parseJsonl(readFileSync(new URL(`${name}.jsonl`, DIR), "utf8"));
@@ -169,5 +179,79 @@ describe("loading a file", () => {
     expect(parseFile('{"seq":1,"at":1,"kind":"session"}\nnot json\n')).toEqual({ ok: false, error: "line 2 is not JSON" });
     expect(parseFile('{"a":1}\n')).toEqual({ ok: false, error: "line 1 is not a record entry (needs seq, at and kind)" });
     expect(parseFile("\n\n")).toEqual({ ok: false, error: "the file has no entries" });
+  });
+});
+
+// Plan 004, unit S4 (K5, K9): runs without the engine, and the engine forked
+// by whether the adapter has one.
+describe("the inspector with and without an engine on the adapter", () => {
+  const twoRuns = parseJsonl(readFileSync(new URL("../../../../../fixtures/wildfire-model/evidence-two-runs.jsonl", import.meta.url), "utf8"));
+  const loaded = (es: readonly EvidenceEntry[]): EvidenceEntry[] => {
+    const r = parseFile(exportJsonl(es));
+    if (!r.ok) throw new Error(r.error);
+    return r.entries;
+  };
+  const engineTabs = ["learner", "policy", "ladder"] as const;
+
+  it("an engine-less adapter derives no facts or state, for a live record and for a loaded file", () => {
+    expect(deriveFor(twoRuns, floodAdapter)).toBeNull();
+    expect(deriveFor(loaded(twoRuns), floodAdapter)).toBeNull();
+    expect(deriveFor(twoRuns, null)).toBeNull();
+    expect(deriveFor(twoRuns, wildfireAdapter)).toEqual(derive(twoRuns));
+  });
+
+  it("an engine-less adapter offers no Learner, Policy or Ladder tab, live or loaded", () => {
+    for (const t of engineTabs) {
+      for (const live of [true, false]) for (const liveEngine of [true, false]) expect(tabAvailable(t, floodAdapter, live, liveEngine), `${t} ${live} ${liveEngine}`).toBe(false);
+    }
+    expect(tabAvailable("record", floodAdapter, true, false)).toBe(true);
+    expect(tabAvailable("runs", floodAdapter, false, false)).toBe(true);
+  });
+
+  it("wildfire keeps the rule it had: engine tabs live only with engine=causal, always for a loaded file", () => {
+    for (const t of engineTabs) {
+      expect(tabAvailable(t, wildfireAdapter, true, true)).toBe(true);
+      expect(tabAvailable(t, wildfireAdapter, true, false)).toBe(false);
+      expect(tabAvailable(t, wildfireAdapter, false, false)).toBe(true);
+    }
+    expect(hasEngine(wildfireAdapter)).toBe(true);
+    expect(hasEngine(floodAdapter)).toBe(false);
+  });
+
+  it("no lifecycle: zero runs and the no-lifecycle empty state", () => {
+    const v = genericRuns(twoRuns, floodAdapter);
+    expect(v).toEqual({ lifecycle: false, runs: [], inProgress: null, abandoned: [] });
+  });
+
+  it("with a lifecycle and run data: the core fields and the formatter's lines", () => {
+    const v = genericRuns(twoRuns, wildfireAdapter);
+    expect(v.lifecycle).toBe(true);
+    expect(v.runs.map((r) => r.core.run)).toEqual([1, 2]);
+    expect(v.runs.flatMap((r) => r.core.supports.map((s) => s.seq))).toEqual([6, 7, 21]);
+    expect(v.runs[0]!.lines.length).toBeGreaterThan(0);
+    expect(genericRuns(twoRuns.slice(0, 1), wildfireAdapter).runs).toEqual([]);
+  });
+
+  it("the generic Runs view for zero runs shows the empty-state line", () => {
+    // jsdom ships no types; only its window is used here.
+    const { JSDOM } = createRequire(import.meta.url)("jsdom") as { JSDOM: new (html: string) => { window: Window & typeof globalThis } };
+    const { window } = new JSDOM("<!doctype html><body></body>");
+    const g = globalThis as { document?: Document };
+    const before = g.document;
+    g.document = window.document;
+    try {
+      const ctx = { entries: [], derived: () => { throw new Error("no derive"); }, now: 0, live: true, engine: null, seqLink: (s: number) => window.document.createElement("span").appendChild(window.document.createTextNode(`#${s}`)).parentElement!, waitSince: () => null };
+      const panel = window.document.createElement("div");
+      renderGenericRuns(panel, ctx, genericRuns([], floodAdapter));
+      expect(panel.querySelector('[data-testid="inspector-runs-empty"]')?.textContent).toBe(RUNS_EMPTY_NO_LIFECYCLE);
+      expect(panel.querySelectorAll('[data-testid="inspector-run"]')).toHaveLength(0);
+      renderGenericRuns(panel, ctx, genericRuns(twoRuns.slice(0, 1), wildfireAdapter));
+      expect(panel.querySelector('[data-testid="inspector-runs-empty"]')?.textContent).toBe(RUNS_EMPTY_NONE_YET);
+      renderGenericRuns(panel, ctx, genericRuns(twoRuns, wildfireAdapter));
+      expect(panel.querySelector('[data-testid="inspector-runs-empty"]')).toBeNull();
+      expect(panel.querySelectorAll('[data-testid="inspector-run"]')).toHaveLength(2);
+    } finally {
+      g.document = before;
+    }
   });
 });

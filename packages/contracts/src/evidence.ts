@@ -17,6 +17,7 @@ import type {
   ThinkingFrame,
   UptakeOutcome,
 } from "./engine";
+import type { SimRunCore } from "./sim";
 
 export const EVIDENCE_KINDS = [
   "session",
@@ -254,14 +255,13 @@ export type EvidenceDraft = EvidenceEntry extends infer E
     : never
   : never;
 
-// One record per completed run, derived from the entries (the stand-in for a
-// notebook of experimental runs, origin D4).
-export interface RunRecord {
-  // 1-based, in order of completion.
-  readonly run: number;
-  readonly rung: string | null;
-  readonly startedSeq: number;
-  readonly endedSeq: number;
+// One record per completed WILDFIRE run, derived from the entries (the
+// stand-in for a notebook of experimental runs, origin D4). Its generic core
+// (plan 004, K5) is `SimRunCore` (sim.ts): ordinal (`run`, 1-based, in order
+// of completion), page id (`rung`), start and end seqs, and `supports`. The
+// rest is wildfire's; its serialiser is `sims/wildfire-model/run-data.ts`,
+// which keeps the key order of `fixtures/wildfire-model/evidence-two-runs.runs.json`.
+export interface RunRecord extends SimRunCore {
   readonly setup: {
     readonly zones: readonly { readonly vegetation: unknown; readonly terrainType: unknown; readonly droughtLevel: unknown }[];
     readonly wind: { readonly speed: number; readonly direction: number };
@@ -274,6 +274,4 @@ export interface RunRecord {
     readonly burnPercentage: number;
     readonly burnedAcres: number;
   }[];
-  // Actions dispatched toward the student while the run was in progress.
-  readonly supports: readonly { readonly seq: number; readonly source: Source; readonly type: string }[];
 }

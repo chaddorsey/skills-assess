@@ -1,13 +1,16 @@
 // Wildfire behind the simulation adapter (plan 004, unit S1). It wraps the
-// existing modules and changes none of them; no consumer reads it yet. Later
-// units route consumers through it one group at a time (K2).
+// existing modules and changes none of them. Later units route consumers
+// through it one group at a time (K2); since S4 the live record reads
+// `runLifecycle` and the inspector reads `runLifecycle`, `runData` and
+// whether `engine` is present.
 //
 // Present: pages (the rungs), layout, the run lifecycle (the existing run
-// tracker), predicates, scripts and the engine. Not yet supplied, though
-// wildfire has them: runData (S4), and graphRead, graphControl, regions,
-// highlight and camera, whose per-simulation code S7 moves into
-// `packages/sim-host/src/sims/wildfire-model/`. Until then consumers do not
-// read the adapter, so nothing is refused for their absence.
+// tracker, `run-lifecycle.ts`), run data (`run-data.ts`, S4), predicates,
+// scripts and the engine. Not yet supplied, though wildfire has them:
+// graphRead, graphControl, regions, highlight and camera, whose
+// per-simulation code S7 moves into `packages/sim-host/src/sims/wildfire-model/`.
+// Until then no consumer reads those members, so nothing is refused for their
+// absence.
 //
 // Nothing here realises an action (`actions/import-graph.test.ts`).
 
@@ -23,10 +26,11 @@ import {
   type SimVocabulary,
 } from "@hazbot/contracts";
 import { PREDICATES } from "../../actions/predicates";
-import { createRunTracker } from "../../evidence/runs";
 import { RUNGS, rungQuery } from "../../rungs/rungs";
 import { SIM_TITLE } from "../../sim-frame";
 import fixtureCross from "../../scripts/fixture-cross.hazbot?raw";
+import { wildfireRunData } from "./run-data";
+import { wildfireRunLifecycle } from "./run-lifecycle";
 
 export const WILDFIRE_KEY = "wildfire-model";
 
@@ -69,6 +73,7 @@ export interface WildfireEngine {
 export interface WildfireParts extends SimParts {
   readonly page: Rung;
   readonly layout: SimLayout;
+  readonly runData: typeof wildfireRunData;
   readonly predicates: typeof PREDICATES;
   readonly engine: WildfireEngine;
 }
@@ -81,7 +86,8 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   vocabulary,
   pages: { list: RUNGS, query: rungQuery },
   layout,
-  runLifecycle: { create: createRunTracker },
+  runLifecycle: wildfireRunLifecycle,
+  runData: wildfireRunData,
   predicates: PREDICATES,
   scripts: { "fixture-cross": fixtureCross },
   engine: { name: "causal" },

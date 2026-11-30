@@ -18,9 +18,27 @@ import type { EvidenceEntry } from "@hazbot/contracts";
 import { exportJsonl } from "../../evidence/export";
 import { clearEvidence, DEFAULT_STORE_SIM, refuseOtherSim } from "../../evidence/store";
 import { h } from "./dom";
-import { defaultEvaluation, derive, evaluationPoints, explainAt, explainBefore, parseFile, type Derived, type InspectedEngine, type RowActor } from "./model";
+import { simByKey } from "../../sims/index";
+import {
+  defaultEvaluation,
+  deriveFor,
+  evaluationPoints,
+  explainAt,
+  explainBefore,
+  genericRuns,
+  hasEngine,
+  INSPECTOR_TABS,
+  pageOf,
+  parseFile,
+  tabAvailable as tabOffered,
+  type Derived,
+  type InspectedEngine,
+  type InspectedSim,
+  type InspectorTab,
+  type RowActor,
+} from "./model";
 import { INSPECTOR_CSS } from "./style";
-import { renderLadder, renderLearner, renderPolicy, renderRecord, renderRuns, type ViewCtx } from "./views";
+import { renderGenericRuns, renderLadder, renderLearner, renderPolicy, renderRecord, renderRuns, type ViewCtx } from "./views";
 
 export interface InspectorDeps {
   readonly record: {
@@ -37,14 +55,8 @@ export interface InspectorDeps {
   readonly sim?: string;
 }
 
-type Tab = "record" | "runs" | "learner" | "policy" | "ladder";
-const TABS: readonly { id: Tab; label: string; needsEngine: boolean }[] = [
-  { id: "record", label: "Record", needsEngine: false },
-  { id: "runs", label: "Runs", needsEngine: false },
-  { id: "learner", label: "Learner", needsEngine: true },
-  { id: "policy", label: "Policy", needsEngine: true },
-  { id: "ladder", label: "Ladder", needsEngine: true },
-];
+type Tab = InspectorTab;
+const TABS = INSPECTOR_TABS;
 const RENDER_THROTTLE_MS = 300;
 const MIN_W = 320;
 const DEFAULT_W = 360; // owner, 2026-11-23: narrower than the first 440
@@ -56,6 +68,13 @@ export interface Inspector {
 
 export function mountInspector(deps: InspectorDeps): Inspector {
   const now = deps.now ?? Date.now;
+  // The page's adapter (plan 004, K9): whether it has an engine decides the
+  // engine's tabs and whether facts and state are derived at all; its run
+  // lifecycle and run data feed the generic Runs view. main.ts mounts the
+  // inspector only after the key resolved, so null is defensive.
+  const lookup = simByKey(deps.sim ?? null);
+  const sim: InspectedSim = lookup.ok ? lookup.adapter : null;
+  const simHasEngine = hasEngine(sim);
   const style = h("style", { "data-inspector": "" }, INSPECTOR_CSS);
   document.head.append(style);
 
@@ -78,15 +97,21 @@ export function mountInspector(deps: InspectorDeps): Inspector {
   const entries = (): readonly EvidenceEntry[] => (loaded ? loaded.entries : deps.record.entries());
   const isLive = () => loaded === null;
   const engineOn = () => isLive() && deps.engine !== null;
-  const tabAvailable = (t: Tab) => !TABS.find((x) => x.id === t)!.needsEngine || !isLive() || deps.engine !== null;
+  const tabAvailable = (t: Tab) => tabOffered(t, sim, isLive(), deps.engine !== null);
   const clockNow = () => (isLive() ? now() : (entries().at(-1)?.at ?? 0));
 
   // Derived facts and state, cached per record length (entries are append-only).
+  // Only with an engine on the adapter (K9); the engine's views, the only
+  // callers, are not offered without one.
   let cache: { key: string; d: Derived } | null = null;
   const derived = (): Derived => {
     const es = entries();
     const key = `${loaded ? `file:${loaded.name}` : "live"}:${es.length}`;
-    if (!cache || cache.key !== key) cache = { key, d: derive(es) };
+    if (!cache || cache.key !== key) {
+      const d = deriveFor(es, sim);
+      if (d === null) throw new Error("the inspector derives no facts or state without an engine on the adapter");
+      cache = { key, d };
+    }
     return cache.d;
   };
 
@@ -300,13 +325,13 @@ export function mountInspector(deps: InspectorDeps): Inspector {
     const es = entries();
     // header
     src.textContent = isLive()
-      ? `Live session · page ${derived().page ?? "none"} · ${es.length} entries${deps.engine ? "" : " · engine off (no engine=causal)"}`
+      ? `Live session · page ${pageOf(es) ?? "none"} · ${es.length} entries${deps.engine ? "" : simHasEngine ? " · engine off (no engine=causal)" : " · no engine for this simulation"}`
       : `Loaded file · ${es.length} entries`;
     banner.hidden = isLive();
     if (loaded) {
       const back = h("button", { type: "button", class: "hi-btn", "data-testid": "inspector-back-live" }, "Back to live");
       back.addEventListener("click", backToLive);
-      banner.replaceChildren(`LOADED FILE: ${loaded.name} (${loaded.entries.length} entries) — not the live session. Facts, state and the policy are recomputed from the file.`, back);
+      banner.replaceChildren(`LOADED FILE: ${loaded.name} (${loaded.entries.length} entries) — not the live session. ${simHasEngine ? "Facts, state and the policy are recomputed from the file." : "Runs are recomputed from the file."}`, back);
     }
     for (const t of TABS) {
       const b = tabButtons.get(t.id)!;
@@ -341,7 +366,8 @@ export function mountInspector(deps: InspectorDeps): Inspector {
         });
         break;
       case "runs":
-        renderRuns(panel, ctx);
+        if (simHasEngine) renderRuns(panel, ctx);
+        else renderGenericRuns(panel, ctx, genericRuns(es, sim));
         break;
       case "learner":
         renderLearner(panel, ctx);

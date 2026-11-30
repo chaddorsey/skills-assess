@@ -1,7 +1,16 @@
-import type { EvidenceEntry, RunRecord } from "@hazbot/contracts";
+import type { EvidenceEntry, SimRunCore, SimRunData, SimRunLifecycle, SimRunTracker } from "@hazbot/contracts";
 
-// Run bookkeeping shared by the record (to emit `abandoned`) and by deriveRuns.
-// Grounded in LOGGED-EVENTS.md:
+// Runs (plan 004, K5, K6). Two parts:
+//  - WILDFIRE's run tracker, `createRunTracker`, which stays here because the
+//    engine imports it (engine/facts/index.ts, engine/ladder/index.ts) and
+//    K1 lets only import lines change there. Wildfire's adapter wraps it as
+//    its `runLifecycle` (sims/wildfire-model/run-lifecycle.ts).
+//  - The GENERIC derivation: completed runs from any adapter's lifecycle,
+//    each built into a record by that adapter's `runData`. No lifecycle
+//    means zero runs. Nothing here knows a simulation's setup or outcome;
+//    wildfire's are in sims/wildfire-model/run-data.ts.
+//
+// Wildfire's tracker, grounded in LOGGED-EVENTS.md:
 //  - SimulationStarted opens a run (a repeat while open is a resume after a
 //    pause, not a new run).
 //  - SimulationEnded{reason:"ByItself"} completes it.
@@ -62,100 +71,66 @@ export function createRunTracker(): RunTracker {
 
 type StudentEntry = Extract<EvidenceEntry, { kind: "student-event" }>;
 
-const num = (v: unknown): number => (typeof v === "number" ? v : 0);
-const obj = (v: unknown): Record<string, unknown> =>
-  typeof v === "object" && v !== null ? (v as Record<string, unknown>) : {};
-const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+// A tracker that never opens a run: the record's and the derivation's
+// behaviour for an adapter with no `runLifecycle` (K7: zero runs, and so no
+// `abandoned` entry).
+const NO_RUNS: SimRunTracker = {
+  observe: () => ({ kind: "none" }),
+  openSeq: null,
+};
 
-function buildRun(
-  run: number,
-  startEntry: StudentEntry,
-  endEntry: StudentEntry,
-  entries: readonly EvidenceEntry[],
-): RunRecord {
-  const sd = obj(startEntry.data);
-  const outcome = obj(obj(endEntry.data).outcome);
-  const wind = obj(sd.wind);
-  const supports: RunRecord["supports"][number][] = [];
-  for (const e of entries) {
-    if (e.kind === "action-dispatched" && e.seq > startEntry.seq && e.seq < endEntry.seq) {
-      supports.push({ seq: e.seq, source: e.source, type: e.action.type });
-    }
-  }
-  return {
-    run,
-    rung: startEntry.rung,
-    startedSeq: startEntry.seq,
-    endedSeq: endEntry.seq,
-    setup: {
-      zones: arr(sd.zones).map((z) => {
-        const zo = obj(z);
-        return {
-          vegetation: zo.vegetation ?? null,
-          terrainType: zo.terrainType ?? null,
-          droughtLevel: zo.droughtLevel ?? null,
-        };
-      }),
-      wind: {
-        speed: num(wind.speed ?? sd.windSpeed),
-        direction: num(wind.direction ?? sd.windDirection),
-      },
-      sparks: arr(sd.sparks).map((s) => ({ x: num(obj(s).x), y: num(obj(s).y) })),
-    },
-    durationMinutes: num(outcome.durationMinutes),
-    burned: arr(outcome.zones).map((z) => {
-      const zo = obj(z);
-      return {
-        zoneIndex: num(zo.zoneIndex),
-        burnPercentage: num(zo.burnPercentage),
-        burnedAcres: num(zo.burnedAcres),
-      };
-    }),
-    supports,
-  };
+// A fresh tracker from a lifecycle, or the one that never opens a run.
+export function trackerOf(lifecycle: SimRunLifecycle | null | undefined): SimRunTracker {
+  return lifecycle ? lifecycle.create() : NO_RUNS;
 }
 
-// Pure: one record per COMPLETED run, in order of completion.
-export function deriveRuns(entries: readonly EvidenceEntry[]): RunRecord[] {
-  const tracker = createRunTracker();
+// One completed run: its generic core and the entries that opened and closed it.
+export interface CompletedRun {
+  readonly core: SimRunCore;
+  readonly start: StudentEntry;
+  readonly end: StudentEntry;
+}
+
+// Pure: one per COMPLETED run, in order of completion. `supports` are the
+// actions dispatched strictly between the start and end entries.
+export function deriveRunCores(
+  entries: readonly EvidenceEntry[],
+  lifecycle: SimRunLifecycle | null | undefined,
+): CompletedRun[] {
+  if (!lifecycle) return [];
+  const tracker = lifecycle.create();
   const starts = new Map<number, StudentEntry>();
-  const runs: RunRecord[] = [];
+  const runs: CompletedRun[] = [];
   for (const e of entries) {
     if (e.kind !== "student-event") continue;
     const t = tracker.observe(e.name, e.data, e.seq);
     if (t.kind === "started") starts.set(t.startedSeq, e);
     else if (t.kind === "completed") {
       const start = starts.get(t.startedSeq);
-      if (start) runs.push(buildRun(runs.length + 1, start, e, entries));
+      if (!start) continue;
+      const supports: SimRunCore["supports"][number][] = [];
+      for (const x of entries) {
+        if (x.kind === "action-dispatched" && x.seq > start.seq && x.seq < e.seq) {
+          supports.push({ seq: x.seq, source: x.source, type: x.action.type });
+        }
+      }
+      runs.push({
+        core: { run: runs.length + 1, rung: start.rung, startedSeq: start.seq, endedSeq: e.seq, supports },
+        start,
+        end: e,
+      });
     }
   }
   return runs;
 }
 
-// Fixed, deterministic format: 2-space indent, trailing newline, key order
-// stated explicitly here so it cannot drift with construction order.
-export function runsToJson(runs: readonly RunRecord[]): string {
-  const ordered = runs.map((r) => ({
-    run: r.run,
-    rung: r.rung,
-    startedSeq: r.startedSeq,
-    endedSeq: r.endedSeq,
-    setup: {
-      zones: r.setup.zones.map((z) => ({
-        vegetation: z.vegetation,
-        terrainType: z.terrainType,
-        droughtLevel: z.droughtLevel,
-      })),
-      wind: { speed: r.setup.wind.speed, direction: r.setup.wind.direction },
-      sparks: r.setup.sparks.map((s) => ({ x: s.x, y: s.y })),
-    },
-    durationMinutes: r.durationMinutes,
-    burned: r.burned.map((b) => ({
-      zoneIndex: b.zoneIndex,
-      burnPercentage: b.burnPercentage,
-      burnedAcres: b.burnedAcres,
-    })),
-    supports: r.supports.map((s) => ({ seq: s.seq, source: s.source, type: s.type })),
-  }));
-  return JSON.stringify(ordered, null, 2) + "\n";
+// Pure: each completed run built into the adapter's own record.
+export function deriveRunsWith<Setup, Outcome, Run>(
+  entries: readonly EvidenceEntry[],
+  lifecycle: SimRunLifecycle | null | undefined,
+  runData: SimRunData<Setup, Outcome, Run>,
+): Run[] {
+  return deriveRunCores(entries, lifecycle).map(({ core, start, end }) =>
+    runData.record(core, runData.readSetup(start.data), runData.readOutcome(end.data)),
+  );
 }

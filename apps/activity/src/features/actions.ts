@@ -100,6 +100,7 @@ export function mountActions(
   const record = createRecord({
     store: openStore(undefined, ctx.sim.key),
     assist: (subject) => assistHook?.(subject) ?? { assistance: "unaided", supportSeq: null },
+    runLifecycle: ctx.sim.runLifecycle ?? null,
   });
   record.setRung(rungId);
   host.subscribe((event) => void record.appendStreamEvent(event));

@@ -5,8 +5,9 @@ import type {
   StreamEvent,
   StudentEventEntry,
   ThinkingEntry,
+  SimRunLifecycle,
 } from "@hazbot/contracts";
-import { createRunTracker } from "./runs";
+import { createRunTracker, trackerOf } from "./runs";
 import type { EvidenceStore } from "./store";
 import { upgradeEntry } from "./upgrade";
 
@@ -88,6 +89,15 @@ export interface CreateRecordOptions {
   // Schedules the release of an event held for an unbound expectation that
   // runs out (pendEcho). Defaults to setTimeout.
   schedule?: (fn: () => void, ms: number) => unknown;
+  // The simulation's run lifecycle (plan 004, K6), which decides when the
+  // record appends an `abandoned` entry. The page passes its adapter's
+  // (`features/actions.ts`, amendment 84): `null` when the adapter has none,
+  // and then the record tracks no run and never appends `abandoned`.
+  // Absent (undefined) means wildfire's tracker: callers written before the
+  // adapter existed, chiefly the engine's test kit
+  // (`engine/external/world.testkit.ts`, which K1 forbids editing), are
+  // wildfire's and keep exactly their behaviour.
+  runLifecycle?: SimRunLifecycle | null;
 }
 
 const newSessionId = (): string =>
@@ -102,7 +112,7 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
   // they are read as student / unaided (upgrade.ts). Storage is not rewritten.
   const log: EvidenceEntry[] = store.load().map(upgradeEntry);
   const listeners = new Set<(e: EvidenceEntry) => void>();
-  const tracker = createRunTracker();
+  const tracker = opts.runLifecycle === undefined ? createRunTracker() : trackerOf(opts.runLifecycle);
 
   let seq = 0;
   let rung: string | null = null;

@@ -21,8 +21,11 @@ import {
   questionClosedAt,
   recordRow,
   runRow,
+  RUNS_EMPTY_NO_LIFECYCLE,
+  RUNS_EMPTY_NONE_YET,
   seconds,
   type Derived,
+  type GenericRuns,
   type EvaluationPoint,
   type Explained,
   type InspectedEngine,
@@ -195,6 +198,38 @@ export function renderRuns(panel: HTMLElement, ctx: ViewCtx): void {
       ["target values used", `${f.coverage.targetValuesUsed.join(", ") || "none"}${f.coverage.targetValuesAvailable ? ` (the page offers ${f.coverage.targetValuesAvailable.join(", ")})` : ""}`],
     ),
   );
+  panel.replaceChildren(...(out.filter(Boolean) as Node[]));
+}
+
+// The generic Runs view (plan 004, K5, K9): for a simulation whose adapter has
+// no engine. The core fields of each completed run and whatever the adapter's
+// formatter returns; an empty-state line when there is none.
+export function renderGenericRuns(panel: HTMLElement, ctx: ViewCtx, view: GenericRuns): void {
+  const out: Child[] = [h("p", { class: "hi-note" }, "From the simulation's own run lifecycle and run data (no engine on this simulation).")];
+  if (view.inProgress !== null) out.push(h("p", { class: "hi-big" }, "A run is in progress (started at ", ctx.seqLink(view.inProgress), ")."));
+  if (view.runs.length === 0) {
+    out.push(h("p", { "data-testid": "inspector-runs-empty" }, view.lifecycle ? RUNS_EMPTY_NONE_YET : RUNS_EMPTY_NO_LIFECYCLE));
+  }
+  for (const r of [...view.runs].reverse()) {
+    const c = r.core;
+    out.push(
+      h(
+        "section",
+        { class: "hi-card", "data-testid": "inspector-run", "aria-label": `Run ${c.run}` },
+        h("h4", {}, `Run ${c.run}`),
+        kv(
+          ["entries", h("span", {}, ctx.seqLink(c.startedSeq), " to ", ctx.seqLink(c.endedSeq))],
+          ["page", c.rung ?? "none"],
+          ["supports", seqs(ctx, c.supports.map((s) => s.seq))],
+          ...r.lines.map((l): [string, Child] => [l.label, l.value]),
+        ),
+      ),
+    );
+  }
+  if (view.abandoned.length) {
+    out.push(h("h3", {}, "Runs cut short"));
+    out.push(h("ul", { class: "hi-list" }, ...view.abandoned.map((a) => h("li", {}, "started ", ctx.seqLink(a.startedSeq), ", recorded at ", ctx.seqLink(a.seq)))));
+  }
   panel.replaceChildren(...(out.filter(Boolean) as Node[]));
 }
 

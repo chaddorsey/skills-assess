@@ -30,7 +30,7 @@ import {
   type ThinkingEntry,
   type ThinkingFrame,
 } from "@hazbot/contracts";
-import { deriveRuns } from "../evidence/runs";
+import { deriveRuns } from "../sims/wildfire-model/run-data";
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 

@@ -15,11 +15,15 @@ import {
   type LadderRung,
   type LearnerState,
   type RunFacts,
+  type SimAdapter,
+  type SimRunCore,
+  type SimRunLine,
   type SupportEntry,
   type Target,
   type UptakeOutcome,
 } from "@hazbot/contracts";
 import { parseJsonl } from "../../evidence/export";
+import { deriveRunCores, trackerOf } from "../../evidence/runs";
 import { deriveFacts } from "../../engine/facts/index";
 import { deriveState } from "../../engine/state/index";
 import { candidates, explain, firedFromRecord, policySignals, type PolicyExplanation, type PolicySignals } from "../../engine/policy/causal";
@@ -250,6 +254,68 @@ export function runRow(r: RunFacts): RunRow {
   };
 }
 
+// ---- Runs without the engine: the generic view (plan 004, K5, K9) -----------------------
+
+// What the inspector needs of the page's simulation. Absent (null): an
+// unknown key, which has no engine, no lifecycle and no run data.
+export type InspectedSim = Pick<SimAdapter, "key" | "runLifecycle" | "runData" | "engine"> | null;
+
+// The engine's views (Learner, Policy, Ladder, and the facts-based Runs
+// content) exist only when the adapter has an engine, for the live record and
+// for a loaded file alike (K9).
+export const hasEngine = (sim: InspectedSim): boolean => sim !== null && sim.engine !== undefined;
+
+export type InspectorTab = "record" | "runs" | "learner" | "policy" | "ladder";
+export const INSPECTOR_TABS: readonly { readonly id: InspectorTab; readonly label: string; readonly needsEngine: boolean }[] = [
+  { id: "record", label: "Record", needsEngine: false },
+  { id: "runs", label: "Runs", needsEngine: false },
+  { id: "learner", label: "Learner", needsEngine: true },
+  { id: "policy", label: "Policy", needsEngine: true },
+  { id: "ladder", label: "Ladder", needsEngine: true },
+];
+
+// Whether a tab is offered. An engine tab needs the adapter's engine and,
+// live, the engine actually constructed (`engine=causal`); a loaded file is
+// recomputed from the file, so it needs only the adapter's engine.
+export function tabAvailable(tab: InspectorTab, sim: InspectedSim, live: boolean, liveEngine: boolean): boolean {
+  if (!INSPECTOR_TABS.find((t) => t.id === tab)!.needsEngine) return true;
+  return hasEngine(sim) && (!live || liveEngine);
+}
+
+export interface GenericRun {
+  readonly core: SimRunCore;
+  // The adapter's formatter's lines; empty when the adapter has no run data.
+  readonly lines: readonly SimRunLine[];
+}
+
+export interface GenericRuns {
+  // False when the adapter has no run lifecycle: no run is ever derived.
+  readonly lifecycle: boolean;
+  readonly runs: readonly GenericRun[];
+  // The seq that opened the run still open at the end of the entries.
+  readonly inProgress: number | null;
+  // `abandoned` entries in the record (start seq, and the entry's own seq).
+  readonly abandoned: readonly { readonly seq: number; readonly startedSeq: number }[];
+}
+
+export const RUNS_EMPTY_NO_LIFECYCLE = "This simulation has no run lifecycle, so no runs are derived.";
+export const RUNS_EMPTY_NONE_YET = "No completed run yet.";
+
+// Pure: the runs of any simulation, from its own lifecycle and run data.
+export function genericRuns(entries: readonly EvidenceEntry[], sim: InspectedSim): GenericRuns {
+  const lifecycle = sim?.runLifecycle ?? null;
+  const runData = sim?.runData;
+  const runs = deriveRunCores(entries, lifecycle).map(({ core, start, end }) => ({
+    core,
+    lines: runData ? runData.format(runData.record(core, runData.readSetup(start.data), runData.readOutcome(end.data))) : [],
+  }));
+  const tracker = trackerOf(lifecycle);
+  for (const e of entries) if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+  const abandoned: { seq: number; startedSeq: number }[] = [];
+  for (const e of entries) if (e.kind === "abandoned") abandoned.push({ seq: e.seq, startedSeq: e.startedSeq });
+  return { lifecycle: lifecycle !== null, runs, inProgress: tracker.openSeq, abandoned };
+}
+
 // ---- Ladder episodes, from the record ---------------------------------------------------
 
 export interface RecordEpisode {
@@ -376,6 +442,12 @@ export interface Derived {
   readonly facts: Facts;
   readonly state: LearnerState;
   readonly signals: PolicySignals;
+}
+
+// Facts and state only when the adapter has an engine (K9); without one,
+// nothing of the engine is run over the entries, live or loaded.
+export function deriveFor(entries: readonly EvidenceEntry[], sim: InspectedSim): Derived | null {
+  return hasEngine(sim) ? derive(entries) : null;
 }
 
 export function derive(entries: readonly EvidenceEntry[]): Derived {

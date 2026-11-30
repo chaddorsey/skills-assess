@@ -2,8 +2,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { exportJsonl, parseJsonl } from "./export";
 import { createRecord } from "./record";
-import { deriveRuns, runsToJson } from "./runs";
+import { deriveRuns, runsToJson } from "../sims/wildfire-model/run-data";
 import { createMemoryStore } from "./store";
+import type { SimRunLifecycle } from "@hazbot/contracts";
+import { deriveRunCores } from "./runs";
+import { floodAdapter } from "../sims/flooding-model/adapter";
+import { wildfireAdapter } from "../sims/wildfire-model/adapter";
 
 const FIX = new URL("../../../../fixtures/wildfire-model/", import.meta.url);
 const fixtureText = readFileSync(new URL("evidence-two-runs.jsonl", FIX), "utf8");
@@ -91,5 +95,58 @@ describe("abandonment", () => {
     const b = createRecord({ store, sessionId: "b" });
     send(b, "SimulationRestarted");
     expect(b.entries().filter((e) => e.kind === "abandoned")).toHaveLength(1);
+  });
+});
+
+// Plan 004, unit S4 (K5, K6): the run lifecycle is the adapter's.
+describe("runs from an adapter's lifecycle", () => {
+  const withLifecycle = (runLifecycle: SimRunLifecycle | null) => {
+    let t = 1000;
+    return createRecord({ store: createMemoryStore(), now: () => ++t, sessionId: "s", runLifecycle });
+  };
+
+  it("an adapter with no runLifecycle: zero runs, and no abandoned entry on a restart mid-run", () => {
+    expect(floodAdapter.runLifecycle).toBeUndefined();
+    const r = withLifecycle(floodAdapter.runLifecycle ?? null);
+    send(r, "SimulationStarted", startPayload);
+    send(r, "SimulationEnded", { reason: "SimulationRestarted", outcome });
+    send(r, "SimulationRestarted");
+    send(r, "SimulationStarted", startPayload);
+    send(r, "SimulationEnded", { reason: "ByItself", outcome });
+    expect(r.entries().filter((e) => e.kind === "abandoned")).toHaveLength(0);
+    expect(deriveRunCores(r.entries(), floodAdapter.runLifecycle)).toEqual([]);
+    expect(deriveRunCores(parseJsonl(fixtureText), null)).toEqual([]);
+  });
+
+  it("a start while a run is open is a resume, not a second run", () => {
+    const r = withLifecycle(wildfireAdapter.runLifecycle!);
+    send(r, "SimulationStarted", startPayload);
+    const startedSeq = r.entries().at(-1)!.seq;
+    send(r, "SimulationStopped");
+    send(r, "SimulationStarted", startPayload);
+    send(r, "SimulationEnded", { reason: "ByItself", outcome });
+    const cores = deriveRunCores(r.entries(), wildfireAdapter.runLifecycle);
+    expect(cores).toHaveLength(1);
+    expect(cores[0]!.core).toMatchObject({ run: 1, startedSeq });
+  });
+
+  it("the record still emits abandoned on restart of an open wildfire run, given wildfire's lifecycle", () => {
+    const r = withLifecycle(wildfireAdapter.runLifecycle!);
+    send(r, "SimulationStarted", startPayload);
+    const startedSeq = r.entries().at(-1)!.seq;
+    send(r, "SimulationEnded", { reason: "SimulationRestarted", outcome });
+    send(r, "SimulationRestarted");
+    const abandoned = r.entries().filter((e) => e.kind === "abandoned");
+    expect(abandoned).toHaveLength(1);
+    expect(abandoned[0]).toMatchObject({ kind: "abandoned", startedSeq });
+  });
+
+  it("a reload mid-run with an engine-less adapter abandons nothing (the rebuilt tracker opens no run)", () => {
+    const store = createMemoryStore();
+    const a = createRecord({ store, sessionId: "a", runLifecycle: null });
+    send(a, "SimulationStarted", startPayload);
+    const b = createRecord({ store, sessionId: "b", runLifecycle: null });
+    send(b, "SimulationRestarted");
+    expect(b.entries().filter((e) => e.kind === "abandoned")).toHaveLength(0);
   });
 });
