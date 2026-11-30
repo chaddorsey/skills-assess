@@ -497,9 +497,13 @@ machine load (load ~28) and passed when re-run alone. Work continues on
   B5 viewer (`FR-B5.md`), C1, C3 — see `docs/completion/FR-A.md`, `FR-C.md`.
 - Fable passes merged: chick (`FR-E-chick.md`), crocodile
   (`FR-E-crocodile.md`), rabbit (`FR-E-rabbit.md`).
-- FR-10b: `FAMILY_REPLACEABLE_CLIPS` widened (no character replaces the four
-  new ones yet; per-character versions are a later Fable pass, started after
-  the owner has seen the family in the activity).
+- FR-10b/FR-13: `FAMILY_REPLACEABLE_CLIPS` widened (four clips, then
+  `speak`). FR-13 (no screen mouth on the siblings) built, `1cfb559`.
+- Fable mouth pass started 2026-11-30, one agent per sibling, branches
+  `family-fr-m-chick`, `family-fr-m-croc`, `family-fr-m-rabbit` (worktrees
+  `/Users/chaddorsey/.hazbot-worktrees/fr-m-*`, from `1cfb559`): own
+  `speak` and reaction clips moving the costume mouth; completion notes will
+  be `docs/completion/FR-E2-<id>.md`; to merge into `family-fr-a` after.
 - FR-10f: `FamilyCharacter.leave()`; Node tests "FR-10f" in
   `family-ready.test.ts`.
 - D1 (done, `5e39307`): `FamilyCharacter.load({ urls })`; the activity mounts the
