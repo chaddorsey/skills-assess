@@ -529,7 +529,7 @@ moved paths that plans 001 or 003 cite in "Path changes".
 
 ### Wave 2 — parallel
 
-- [ ] **S3: Flood builds, loads, is measured and is recorded** — Model: Opus 5.5
+- [x] **S3: Flood builds, loads, is measured and is recorded** — Model: Opus 5.5
 
 **Goal:** Build flood from the pin, load it by key and page, measure the real curriculum
 configurations, and get its log events into the evidence record.
