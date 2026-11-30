@@ -393,8 +393,16 @@ recorded here and accepted as stated):
   that nothing is drawn over the terrain (plan K12 in
   `docs/plans/2026-11-19-001-feat-hazbot-roaming-avatar-plan.md`); that plan
   belongs to the session on `main`, so the relaxation must be raised when
-  `family` is merged. Still open (owner): whether the simulation pauses,
-  dims or stays live underneath, and whether its controls stay reachable.
+  `family` is merged.
+  **FR-9a, 2026-11-30 (owner):** "For now, let's leave it live. And let the
+  simulation keep running -- we'll deal with the collisions as they arise and
+  modify that ruling as soon as it is apparent it's silly (which may be
+  immediately)." So the simulation is NOT paused or dimmed during a family
+  moment, it keeps running, and nothing blocks its controls. Collisions
+  (boards over a control, over the fire, over the graph tab) are recorded as
+  they are seen, with a screenshot, in `docs/completion/FR-D4.md`, and brought
+  to the owner; they are not designed away in advance. Provisional by the
+  owner's own words: expect this to be revisited.
 
 ## Design units that are NOT in this plan's goal
 
