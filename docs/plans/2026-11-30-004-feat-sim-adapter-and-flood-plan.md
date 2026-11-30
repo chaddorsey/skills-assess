@@ -115,7 +115,33 @@ below; later amendments to this plan start at **78**.
     made no slot files for them, so the new files could not be wired in. Evidence:
     `docs/completion/S1.md`. This adds the file to both lists under the rule in
     "Implementation units" ("a file a unit must touch that its list omits is added to the
-    list in this plan, by amendment, before it is edited"). Later amendments start at **79**.
+    list in this plan, by amendment, before it is edited").
+79. **S2 may modify `apps/activity/src/sims/wildfire-model/adapter.test.ts`, its fixture
+    path line only** (recorded 2026-11-30 by the orchestrator, not an owner ruling). S1
+    created the file after the audit, so AUDIT §5.2 does not list it; line 12 reads
+    `new URL("../../../../../fixtures/", import.meta.url)` and gate A fails after the move
+    unless it names `fixtures/wildfire-model/`. Rejected: a symlink at the old path or a
+    vitest alias (both would make the move unreal).
+80. **How K1's "import lines" is read for S2's fixture move** (recorded 2026-11-30 by the
+    orchestrator, not an owner ruling; **flagged for the owner to confirm**). Under
+    `apps/activity/src/engine/`, a line whose only change is the path of a module or of a
+    fixture directory or file — an `import`, an `import.meta.glob`, or a `new URL(...)` /
+    `readFileSync` of a fixture path — counts as an import line. Basis: S2's own Files list
+    already says of `engine/external/library.ts` that its "glob path is an import line
+    under K1", AUDIT §5.2 lists the `fixtures/engine/` reads among what the move must fix,
+    and gate B lets a spec change a fixture path. The five lines found at `9195f89`:
+    `engine/external/snapshot.test.ts:108`, `engine/facts/fixtures.test.ts:15`,
+    `engine/policy/causal.test.ts:27`, `engine/policy/explain.test.ts:16`,
+    `engine/state/fixtures.test.ts:19`. Also changing import lines only:
+    `engine/external/world.testkit.ts`, `engine/facts/edges.test.ts`, `parts.test.ts`,
+    `setup.test.ts`, `engine/state/no-score.test.ts`, `state.test.ts`,
+    `engine/index.test.ts` (13 engine files in all, not the audit's "about 18"). No
+    token other than the path may change on such a line; comments under `engine/` that
+    name old paths stay as they are. The moved helpers `fixtures/engine/generate.ts` and
+    `load.ts` import the app by relative path and so change by one `../` each; S2's
+    verification "only renames for fixture files" therefore means: every fixture **data**
+    file is a 100% rename, and those two code files are renames whose only edits are
+    import paths. Gate C guards the bytes either way. Later amendments start at **81**.
 
 ## Problem frame
 
