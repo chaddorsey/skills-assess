@@ -2,23 +2,27 @@
 assets/family/crocodile/spec.json says `"clips": "clips_crocodile.py"`; it
 defines CLIPS, rows shaped like clips_shared.SHARED: (name, seconds, loop, fn, extras).
 
-    eager-idle      REPLACES the shared clip (the only one a character may replace:
-                    plan, Amendment F1-d). Same loop flag and length. The patient
-                    watcher: a forward hunch, the head slowly scanning, the tail
-                    curled round to the character's LEFT (so its tip shows beside
-                    the left leg from the front, as the sheet draws it) with a
-                    travelling sway and a twitching tip, one small eager jaw clack.
-    enter-slide     the belly slide (NOTES.md "Signature entrance" 2-3): pitched
-                    nearly flat, snout leading, arms swept back, legs trailing,
+    eager-idle      REPLACES the shared clip (plan, Amendment F1-d). Same loop flag
+                    and length. The patient watcher: a forward hunch, a look held
+                    one way and then the other, the tail curled round to the
+                    character's LEFT (so its tip shows beside the left leg from the
+                    front, as the sheet draws it) with a travelling sway and a
+                    twitching tip, one eager double clack of the jaw.
+    point, indicate-region, react-positive, celebrate
+                    REPLACE the shared clips (owner decision FR-3; family-ready
+                    pass, 2026-11-30): same length, loop flag and intent, the arms
+                    routed where the head leaves room. See "its own arm clips".
+    enter-slide     the belly slide (NOTES.md "Signature entrance" 2-3): the body
+                    flat, the snout level and leading, arms swept back, legs trailing,
                     the tail whipping as a travelling wave. A loop; the runtime
                     moves the character. Frame 0 is "the slide pose".
     prone-to-stand  from the slide pose to rest (NOTES.md 4-5): the feet plant, the
                     body brakes and rocks upright past vertical, the tail overshoots
                     round to one side, the head settles last with a nod, one thump.
-    tail-thump      from rest: the tail lifts, slams the ground once, the body jolts.
+    tail-thump      from rest: the tail lifts out to the left, slams the ground once, the body pops.
     jaw-clack       from rest: two snaps of the jaw, the head tossing back on each.
 
-All five are `signature` clips: shared bones (never eyes, sockets, mouth, card,
+All nine are `signature` clips: shared bones (never eyes, sockets, mouth, card,
 root, tele_*) plus the crocodile's add-on bones
     jaw (child of head; positive pitch opens it),
     tail_1 (child of torso) .. tail_5, a chain, each the child of the one before.
@@ -38,6 +42,7 @@ import math
 from mathutils import Quaternion, Vector
 
 from lib import D, S, X, Y, Z, arm, brows, bump, clamp, ease, out3, plant, stand
+from clips_shared import _hop_legs
 
 sin, cos, pi = math.sin, math.cos, math.pi
 
@@ -61,56 +66,75 @@ def chain(P, pitch=(0, 0, 0, 0, 0), yaw=(0, 0, 0, 0, 0)):
 
 
 # ------------------------------------------------------------------ eager-idle
-CURL = (D(-4), D(26), D(30), D(32), D(28))       # yaw toward the left, root to tip: ~120 degrees
+CURL = (D(10), D(30), D(30), D(28), D(24))       # yaw toward the left, root to tip: ~120 degrees, out past the left leg
 CURL_PITCH = (D(2), D(0), D(-2), D(6), D(34))    # the tip turned up
 
 
 def _eager_idle(t, P):
-    # patient but ready: hunched forward, watching, the tail curled and alive
+    # patient but ready: hunched forward, WATCHING -- a look held one way, then
+    # the other (not a pendulum) -- the tail curled and alive, and once a loop
+    # an eager double clack of the jaw with a bounce on the toes
     w = 2 * pi * t
     breathe = (1 - cos(2 * w)) / 2               # two slow breaths
-    stand(P, drop=0.5 + 0.25 * breathe, front=0.4)
-    P.turn("torso", pitch=D(8) + D(1.2) * sin(2 * w), roll=D(1.2) * sin(w))
-    # the head scans slowly (one look each way), a small cock of the head on the turn
-    look = sin(w)
-    P.turn("head", pitch=D(-7) + D(1.5) * sin(2 * w + 0.7), yaw=D(11) * look, roll=D(3) * sin(2 * w))
-    brows(P, up=0.25 + 0.2 * bump((t - 0.52) / 0.16))
-    # one small eager clack at t ~ 0.55
-    P.turn("jaw", pitch=D(16) * bump((t - 0.50) / 0.08) + D(7) * bump((t - 0.58) / 0.07))
+    look = math.tanh(2.4 * sin(w)) / math.tanh(2.4)   # held left, a quick cross, held right
+    c1, c2 = bump((t - 0.50) / 0.08), bump((t - 0.60) / 0.08)   # the clacks (while it looks right)
+    stand(P, drop=0.5 + 0.25 * breathe + 0.6 * (bump((t - 0.53) / 0.07) + bump((t - 0.63) / 0.07)), front=0.4)
+    P.turn("torso", pitch=D(8) + D(1.2) * sin(2 * w), roll=D(1.2) * sin(w), yaw=D(3) * sin(w - 0.5))
+    P.turn("head", pitch=D(-7) + D(1.5) * sin(2 * w + 0.7) - D(4) * (c1 + c2), yaw=D(12) * look, roll=D(3.5) * look)
+    brows(P, up=0.25 + 0.3 * bump((t - 0.48) / 0.22))
+    P.turn("jaw", pitch=D(16) * c1 + D(13) * c2)
     # hands held ready in front, fingers drumming
     for side, ph in (("L", 0.0), ("R", 1.6)):
         k = sin(6 * w + ph)
         arm(P, side, (0.25, 0.48, -0.84), (0.72, 0.3, -0.42 + 0.08 * k))
-    # tail: curled left, a slow wave running down it, and the tip twitching twice
+    # tail: curled left, a slow wave running down it, and the tip twitching
     sway = [D(5) * sin(w - 0.7 * i) for i in range(5)]
-    twitch = bump((t - 0.18) / 0.06) - bump((t - 0.24) / 0.06) + bump((t - 0.80) / 0.06)
+    twitch = bump((t - 0.18) / 0.06) - bump((t - 0.24) / 0.06) + bump((t - 0.52) / 0.06) + bump((t - 0.62) / 0.06) + bump((t - 0.84) / 0.06)
     chain(P, pitch=[CURL_PITCH[i] + (D(-14) * twitch if i == 4 else 0) for i in range(5)],
-          yaw=[CURL[i] + sway[i] + (D(16) * twitch if i == 4 else 0) for i in range(5)])
+          yaw=[CURL[i] + sway[i] + (D(16) * twitch if i == 4 else D(5) * twitch if i == 3 else 0) for i in range(5)])
 
 
 # ------------------------------------------------------------------ the slide
-SLIDE_PITCH = D(68)            # the body, pitched toward the ground about the hips
-SLIDE_DROP = 3.3               # au the hips come down: belly just off the ground
-SLIDE_HEAD = D(-52)            # the head lifted back so the face still looks ahead
-SLIDE_FOOT = (-8.2, 0.0, 3.2)  # au: each ankle trailing behind the hip joint
+# A belly slide the way a crocodile does it: the body flat, belly a hair off the
+# ground, and the head lifted all the way back so the SNOUT is level and leads,
+# chin skimming the ground. (Before the family-ready pass the body was at 68
+# degrees and the head lifted only 52: the snout pointed 16 degrees into the
+# ground -- with the lowered snout it went through it -- and the picture was a
+# head rolling along. A head lifted less cannot work: the snout tip is 33 au in
+# front of the neck, so any forward pitch of the head buries it.)
+SLIDE_PITCH = D(80)            # the body, pitched toward the ground about the hips
+SLIDE_DROP = 2.4               # au the hips come down: belly just off the ground
+SLIDE_HEAD = D(-81)            # the head lifted back: snout level, the jaw's tip about 2 au up
+SLIDE_FOOT = (-7.6, 0.0, 4.6)  # au: each ankle trailing behind the hip joint
+SLIDE_KICK = 1.0               # au: the trailing feet flutter up and down, alternately
 SLIDE_TOE = D(105)             # the foot pitched so the toes trail
-SLIDE_ARM = ((-0.55, 0.55, -0.62), (-0.95, 0.25, -0.05), (-0.95, 0.15, 0.2))     # swept back along the body
-# The body's pitch carries the tail root up over the back (to ~15 au) and lifts
-# the chain by SLIDE_PITCH; these bring it down to the ground behind, segment
-# directions -60, -30, -10, 0, +15 degrees from level (measured with a probe).
-SLIDE_TAIL_PITCH = (D(-98), D(27), D(9), D(-2), D(-18))
+SLIDE_ARM = ((-0.60, 0.78, -0.30), (-0.88, 0.50, -0.10), (-0.90, 0.40, 0.05))     # swept back like fins, low and wide (the shoulders themselves are under the tipped-back head)
+# The tail. The body's pitch stands the tail root on top of the back and lifts
+# every segment by SLIDE_PITCH. Rest directions of the five segments, degrees
+# below level (from the spec's tail bones): 30, 27.5, 17.6, 4.3, -28.5. Wanted,
+# degrees above level, root to tip: it streams back off the top of the back, rising to a kicked-up tip, clear of the legs.
+_TAIL_REST = (30.0, 27.5, 17.6, 4.3, -28.5)
+_TAIL_WANT = (-8.0, 8.0, 20.0, 30.0, 46.0)
+_cum = [w - (math.degrees(SLIDE_PITCH) - r) for w, r in zip(_TAIL_WANT, _TAIL_REST)]
+SLIDE_TAIL_PITCH = tuple(D(c - (_cum[i - 1] if i else 0.0)) for i, c in enumerate(_cum))
 
 
-def slide_body(P, bob=0.0, roll=0.0):
+def slide_kick(t):
+    k = SLIDE_KICK * sin(4 * pi * t)
+    return {"L": k, "R": -k}
+
+
+def slide_body(P, bob=0.0, roll=0.0, kick=None):
     P._set("hips", Quaternion(X, roll) @ Quaternion(Y, SLIDE_PITCH))
     P.mv("hips", 0, 0, -SLIDE_DROP + bob)
     for side in ("L", "R"):
-        plant(P, side, (0, 0, -SLIDE_DROP + bob), foot=SLIDE_FOOT, toe=SLIDE_TOE)
+        f = (SLIDE_FOOT[0], SLIDE_FOOT[1], SLIDE_FOOT[2] + (kick[side] if kick else 0.0))
+        plant(P, side, (0, 0, -SLIDE_DROP + bob), foot=f, toe=SLIDE_TOE)
 
 
 def slide_whip(t):
     # the tail's travelling wave, per segment (it compounds down the chain): two whips per loop
-    return [D(13 + 3 * i) * sin(4 * pi * t - 0.95 * i) for i in range(5)]
+    return [D(14 + 4 * i) * sin(4 * pi * t - 0.95 * i) for i in range(5)]
 
 
 def slide_roll(t):
@@ -118,23 +142,24 @@ def slide_roll(t):
 
 
 def slide_head_yaw(t):
-    return D(5) * sin(4 * pi * t + 0.4)
+    return D(4) * sin(4 * pi * t + 0.4)
 
 
-SLIDE_JAW = D(4)               # the jaw a little open on the slide (at its first frame)
+SLIDE_JAW = D(3)               # the jaw a little open on the slide (at its first frame)
 
 
 def _enter_slide(t, P):
-    # shooting in belly-low: a skim and a shimmy, the tail whipping as a wave
+    # shooting in on its belly: snout level and leading, a skim and a shimmy,
+    # fins of arms swept back, feet fluttering, the tail whipping as a wave
     w = 2 * pi * t
-    slide_body(P, bob=0.35 * sin(2 * w) ** 2, roll=slide_roll(t))
+    slide_body(P, bob=0.3 * sin(2 * w) ** 2, roll=slide_roll(t), kick=slide_kick(t))
     P.turn("torso", yaw=D(-4) * sin(2 * w))
-    P.turn("head", pitch=SLIDE_HEAD + D(2) * sin(4 * w), yaw=slide_head_yaw(t))
+    P.turn("head", pitch=SLIDE_HEAD - D(2.5) * sin(2 * w) ** 2, yaw=slide_head_yaw(t), roll=-slide_roll(t))
     brows(P, up=0.5)
-    P.turn("jaw", pitch=SLIDE_JAW + D(3) * sin(4 * w))
+    P.turn("jaw", pitch=SLIDE_JAW * (1 + sin(4 * w)) / 1.0)
     for side, ph in (("L", 0.0), ("R", pi)):
-        f = 0.08 * sin(4 * w + ph)                   # a flutter of the swept-back arms
-        arm(P, side, SLIDE_ARM[0], (SLIDE_ARM[1][0], SLIDE_ARM[1][1] + f, SLIDE_ARM[1][2]), SLIDE_ARM[2])
+        f = 0.10 * sin(4 * w + ph)                   # a flutter of the swept-back arms
+        arm(P, side, SLIDE_ARM[0], (SLIDE_ARM[1][0], SLIDE_ARM[1][1] + f, SLIDE_ARM[1][2] + f), SLIDE_ARM[2])
     chain(P, pitch=SLIDE_TAIL_PITCH, yaw=slide_whip(t))
 
 
@@ -152,11 +177,12 @@ def _prone_to_stand(t, P):
     P._set("hips", Quaternion(X, slide_roll(0) * fade) @ Quaternion(Y, pitch))
     P.mv("hips", 0, 0, -drop)
     for side in ("L", "R"):
-        plant(P, side, (0, 0, -drop), foot=lerp3(SLIDE_FOOT, (0, 0, 0), plant_k), toe=SLIDE_TOE * (1 - plant_k))
+        f0 = (SLIDE_FOOT[0], SLIDE_FOOT[1], SLIDE_FOOT[2] + slide_kick(0)[side])
+        plant(P, side, (0, 0, -drop), foot=lerp3(f0, (0, 0, 0), plant_k), toe=SLIDE_TOE * (1 - plant_k))
     head_settle = ease((t - 0.55) / 0.35)
     nod = D(9) * bump((t - 0.66) / 0.2)
     P.turn("head", pitch=SLIDE_HEAD * (1 - ease((t - 0.10) / 0.45)) + D(6) * bump((t - 0.4) / 0.3) * (1 - head_settle) + nod,
-           yaw=slide_head_yaw(0) * fade)
+           yaw=slide_head_yaw(0) * fade, roll=-slide_roll(0) * fade)
     P.turn("jaw", pitch=SLIDE_JAW * fade + D(12) * bump((t - 0.40) / 0.16))     # a snap as it comes upright
     brows(P, up=0.5 * (1 - ease((t - 0.6) / 0.3)) + 0.3 * bump((t - 0.66) / 0.2))
     back = 1 - ease(t / 0.35)                         # the swept-back arms come forward
@@ -178,35 +204,163 @@ def _prone_to_stand(t, P):
 
 
 # ------------------------------------------------------------------ tail-thump
+THUMP_YAW = (D(34), D(26), D(18), D(12), D(8))    # the wind-up swings the tail out to the LEFT, where the front can see it
+THUMP_LIFT = (D(26), D(12), D(10), D(12), D(20))
+
+
 def _tail_thump(t, P):
-    # wind up (the tail lifts and curls up behind), slam, a jolt through the body, settle
-    up = ease(t / 0.38)
-    slam = clamp((t - 0.38) / 0.08)
-    hit = bump((t - 0.44) / 0.16)
-    recover = ease((t - 0.55) / 0.40)
+    # 0.00-0.34 wind-up: the tail lifts and swings out to the left, the body leans
+    # away and the head turns to look at it; 0.34-0.40 held; 0.40-0.47 the slam;
+    # 0.47 the jolt: the whole body pops off the ground, the jaw clacks from the
+    # shock; 0.62-0.80 landing squash; settled by 0.95. (Before, the tail went up
+    # and down on the centre line, behind the body: nothing to see from the front.)
+    up = ease(t / 0.34)
+    slam = clamp((t - 0.40) / 0.07) ** 2
+    recover = ease((t - 0.60) / 0.35)
     lift = up * (1 - slam)
-    press = (slam * (1 - recover))
-    chain(P, pitch=[D(28) * lift - D(9) * press, D(14) * lift - D(3) * press, D(12) * lift, D(14) * lift, D(22) * lift],
-          yaw=[D(4) * sin(pi * t * 2) * (1 - recover)] * 5)
-    stand(P, drop=0.3 * up * (1 - slam) + 0.9 * hit)
-    P.turn("torso", pitch=D(3) * up * (1 - slam) - D(3) * hit)
-    P.turn("head", pitch=D(-5) * up * (1 - slam) + D(7) * hit, roll=D(3) * hit)
-    brows(P, up=0.4 * up * (1 - recover) + 0.4 * hit)
-    P.turn("jaw", pitch=D(10) * hit)
+    press = slam * (1 - ease((t - 0.47) / 0.12))
+    rebound = bump((t - 0.50) / 0.2) * 0.25
+    out = up * (1 - recover)                          # how far it is swung to the side
+    chain(P, pitch=[THUMP_LIFT[i] * (lift + rebound) - (D(8), D(3), 0, 0, D(6))[i] * press for i in range(5)],
+          yaw=[THUMP_YAW[i] * out for i in range(5)])
+    pop = bump((t - 0.46) / 0.16)                     # off the ground
+    land = bump((t - 0.62) / 0.2)
+    _hop_legs(P, 0.9 * pop - 0.35 * lift - 0.8 * land, 0.4 * pop)
+    P.turn("torso", pitch=D(4) * lift - D(4) * pop + D(3) * land, roll=D(-4) * out * (1 - pop), yaw=D(5) * lift)
+    P.turn("head", pitch=D(-4) * lift - D(6) * pop + D(6) * land, yaw=D(14) * out * (1 - 0.6 * slam), roll=D(4) * pop)
+    brows(P, up=0.4 * up * (1 - recover) + 0.5 * pop)
+    P.turn("jaw", pitch=D(14) * bump((t - 0.46) / 0.12))
+    for side in ("L", "R"):                           # the arms fly out a little with the jolt
+        arm(P, side, (0.0, 0.47 + 0.3 * pop, -0.88 + 0.25 * pop), blend=clamp(pop * 2))
 
 
 # ------------------------------------------------------------------ jaw-clack
 def _jaw_clack(t, P):
-    # two snaps: open wide with the head tossed back, clack shut with a forward nod
-    o1 = ease(t / 0.2) * (1 - clamp((t - 0.22) / 0.06))
-    o2 = ease((t - 0.36) / 0.14) * (1 - clamp((t - 0.52) / 0.06))
-    c1, c2 = bump((t - 0.26) / 0.14), bump((t - 0.56) / 0.14)
-    P.turn("jaw", pitch=D(30) * o1 + D(20) * o2)
-    P.turn("head", pitch=D(-9) * o1 - D(6) * o2 + D(5) * c1 + D(4) * c2)
-    P.turn("torso", pitch=D(-3) * o1 + D(2) * c1)
-    stand(P, drop=0.4 * (c1 + c2))
-    brows(P, up=0.6 * o1 + 0.4 * o2)
-    chain(P, pitch=[0, 0, 0, D(10) * c1, D(18) * c1 + D(12) * c2])
+    # clack-clack: a small dip first, then two wide snaps -- the head tossed back
+    # as the jaw drops (the mouth opens both ways), shut in one frame with a nod
+    # and a bounce of the body. 0.75 s: open 0.08-0.26, shut 0.30; open 0.38-0.54, shut 0.59.
+    ant = bump(t / 0.14)
+    o1 = ease((t - 0.08) / 0.18) * (1 - clamp((t - 0.26) / 0.05))
+    o2 = ease((t - 0.38) / 0.16) * (1 - clamp((t - 0.54) / 0.05))
+    c1, c2 = bump((t - 0.29) / 0.14), bump((t - 0.57) / 0.18)
+    P.turn("jaw", pitch=D(32) * o1 + D(28) * o2)
+    P.turn("head", pitch=D(3) * ant - D(10) * o1 - D(8) * o2 + D(6) * c1 + D(5) * c2)
+    P.turn("torso", pitch=D(-3) * o1 - D(2) * o2 + D(2.5) * (c1 + c2))
+    stand(P, drop=0.3 * ant + 0.6 * (c1 + c2))
+    brows(P, up=0.6 * o1 + 0.5 * o2)
+    chain(P, pitch=[0, 0, 0, D(10) * (c1 + c2), D(18) * (c1 + c2)])
+
+
+# ------------------------------------------------- its own arm clips (FR-3)
+# The crocodile's head is wider than its arms are long, and the snout bar and
+# jowls sit right over the shoulders: the shared point / indicate-region push
+# the left arm through the bar, and the shared celebrate / react-positive bury
+# both arms in the head. These keep the shared clips' timing, legs and intent,
+# and route the arms through the free space there is: UNDER the bar (below
+# about 23 au) and OUT past its ends.
+CHEER = ((-0.25, 0.86, -0.45), (-0.32, 0.86, 0.40), (-0.15, 0.50, 0.85))   # elbows out and down, fists up beside the jowls
+
+
+def cheer(P, a, pump=0.0):
+    for side in ("L", "R"):
+        arm(P, side, CHEER[0], (CHEER[1][0], CHEER[1][1] - 0.2 * pump, CHEER[1][2] + pump),
+            (CHEER[2][0], CHEER[2][1] - 0.4 * pump, CHEER[2][2]), blend=a)
+
+
+def _celebrate(t, P):
+    # the shared celebrate's two jumps (the second higher, with the kick), but the
+    # joy is in what a crocodile has: the jaw thrown open on each jump and clacked
+    # shut on each landing, the tail wagging hard, the fists pumping beside the jowls
+    kick = 0.0
+    if t < 0.1:
+        h, tuck, air = -1.0 * ease(t / 0.1), 0.0, 0.0
+    elif t < 0.48:
+        k = (t - 0.1) / 0.38
+        h, tuck, air = -1.0 * (1 - k) - 0.8 * k + 2.6 * sin(pi * k), sin(pi * k), sin(pi * k)
+    elif t < 0.86:
+        k = (t - 0.48) / 0.38
+        h, tuck, air = -0.8 * (1 - k) + 3.4 * sin(pi * k), sin(pi * k), sin(pi * k)
+        kick = sin(pi * k)
+    else:
+        h, tuck, air = -0.7 * bump((t - 0.86) / 0.14), 0.0, 0.0
+    _hop_legs(P, h, tuck)
+    if h > 0 and kick:
+        P.aim("leg_upper_L", (0.35 * tuck + 0.5 * kick, 0.35 * kick, -1))
+        P.aim("leg_upper_R", (0.35 * tuck - 0.3 * kick, -0.35 * kick, -1))
+    a = ease((t - 0.05) / 0.1) * (1 - ease((t - 0.84) / 0.14))
+    cheer(P, a, pump=0.16 * sin(8 * pi * t) * a)
+    P.turn("torso", roll=D(5) * a * sin(4 * pi * t))
+    P.turn("head", pitch=D(-9) * a - D(5) * air, roll=D(-4) * a * sin(4 * pi * t))
+    P.turn("jaw", pitch=D(30) * air ** 0.7 + D(8) * bump((t - 0.88) / 0.08))
+    brows(P, up=0.7 * a)
+    wag = [D(10 + 3 * i) * a * sin(8 * pi * t - 0.8 * i) for i in range(5)]
+    chain(P, pitch=[D(16) * a, D(6) * a, D(4) * a, D(6) * a, D(10) * a], yaw=wag)
+
+
+def _react_positive(t, P):
+    # the shared react-positive's one happy hop; the jaw pops open at the top, the tail flicks up
+    if t < 0.18:
+        h, tuck = -0.9 * ease(t / 0.18), 0.0
+    elif t < 0.6:
+        k = (t - 0.18) / 0.42
+        h, tuck = -0.9 * (1 - k) + 2.2 * sin(pi * k), sin(pi * k)
+    elif t < 0.84:
+        h, tuck = -0.6 * bump((t - 0.6) / 0.24), 0.0
+    else:
+        h, tuck = 0.0, 0.0
+    _hop_legs(P, h, tuck)
+    a = ease((t - 0.12) / 0.18) * (1 - ease((t - 0.58) / 0.3))
+    cheer(P, a)
+    P.turn("head", pitch=D(-8) * a)
+    P.turn("jaw", pitch=D(24) * tuck ** 0.7 + D(7) * bump((t - 0.62) / 0.1))
+    brows(P, up=0.6 * a)
+    flick = bump((t - 0.2) / 0.5)
+    chain(P, pitch=[D(18) * flick, D(8) * flick, D(6) * flick, D(8) * flick, D(14) * flick],
+          yaw=[D(8) * flick * sin(4 * pi * t - 0.8 * i) for i in range(5)])
+
+
+# The pointing arm goes under the bar: upper arm forward and down, forearm level,
+# and the head tips up and away (left side up) to open the gap it points through.
+POINT_ARM = ((0.62, 0.44, -0.65), (0.94, 0.30, 0.22), (0.90, 0.18, 0.44))
+POINT_HEAD = dict(pitch=D(-10), roll=D(8))
+
+
+def _point(t, P):
+    # the free (left) arm snaps out toward a target; holdable (0.25 s, as the shared clip)
+    e = out3(t / 0.75)
+    over = 0.10 * bump((t - 0.4) / 0.6)
+    P.turn("torso", pitch=D(5) * e, yaw=D(-9) * e)
+    P.turn("head", yaw=D(7) * e, pitch=POINT_HEAD["pitch"] * e, roll=POINT_HEAD["roll"] * e)
+    u, l, hd = POINT_ARM
+    arm(P, "L", u, (l[0], l[1], l[2] + over), (hd[0], hd[1], hd[2] + over), blend=e)
+    arm(P, "R", (-0.28, 0.5, -0.82), blend=e)        # counterbalance
+    stand(P, drop=0.35 * e)
+    brows(P, up=0.3 * e)
+    P.turn("jaw", pitch=D(6) * bump(t / 0.8))        # a small "there!"
+    chain(P, pitch=[D(6) * e, 0, 0, 0, D(8) * e])
+
+
+def _indicate_region(t, P):
+    # reach out under the bar, draw one wide circle round the area (the head
+    # follows the hand round), finish open-armed; holdable (1.6 s, as the shared clip)
+    e = out3(t / 0.22)
+    c = clamp((t - 0.18) / 0.6)
+    th = 2 * pi * ease(c)
+    a = bump(c)
+    sw, up = a * sin(th), a * (1 - cos(th)) / 2      # the circle: out and back, up and down
+    sw = sw if sw > 0 else 0.25 * sw                 # wide to the outside only: inside is the jaw
+    u, l, hd = POINT_ARM
+    out = 0.3 * a                                    # the whole circle sits outside the snout
+    arm(P, "L", (u[0], u[1] + 0.35 * sw + 0.5 * out, u[2] + 0.10 * up),
+        (l[0], l[1] + 0.55 * sw + out, l[2] + 0.30 * up), (hd[0], hd[1] + 0.6 * sw + out, hd[2] + 0.35 * up), blend=e)
+    el = ease((t - 0.5) / 0.35)
+    arm(P, "R", (0.45, 0.66, -0.62), (0.85, 0.55, -0.08), (0.8, 0.6, 0.05), blend=el)
+    P.turn("torso", pitch=D(6) * e, yaw=-(D(6) * e - D(4) * el))
+    P.turn("head", yaw=D(5) * e + D(6) * sw, pitch=POINT_HEAD["pitch"] * e - D(5) * up,
+           roll=POINT_HEAD["roll"] * e * (1 - el) + D(4) * sw)   # level again for the open arms
+    stand(P, drop=0.4 * e)
+    brows(P, up=0.4 * e)
+    chain(P, yaw=[D(5) * a * sin(th - 0.6 * i) for i in range(5)])
 
 
 SIG = {"channel": "signature"}
@@ -215,6 +369,11 @@ SLIDE = "enter-slide"           # the name the manifest gives the slide pose: en
 # name, seconds, loop, pose function, extras for the sidecar (see clips_shared.SHARED)
 CLIPS = [
     ("eager-idle",     3.0,  True,  _eager_idle,     SIG),
+    # replacements of shared clips (FR-3): the shared rows' length, loop flag and extras
+    ("point",           0.25, False, _point,           dict(SIG, held=True, sided="left")),
+    ("indicate-region", 1.6,  False, _indicate_region, dict(SIG, held=True, sided="left")),
+    ("react-positive",  1.0,  False, _react_positive,  SIG),
+    ("celebrate",       1.6,  False, _celebrate,       SIG),
     # travel (contract key; task A4, plan "Family-ready pass"): GLB units the
     # runtime carries the character per play, forward along its facing,
     # during the clip-time window. A belly slide glides the whole loop.

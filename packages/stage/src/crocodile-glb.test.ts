@@ -41,7 +41,9 @@ import {
 import { readFamilyGlb, type FamilyGlb } from "./family-glb";
 
 const ID = "crocodile";
-const OWN_CLIPS = ["eager-idle", "enter-slide", "prone-to-stand", "tail-thump", "jaw-clack"] as const;
+// its own clips: the five of F4, and (family-ready pass, owner decision FR-3) its own
+// point, indicate-region, react-positive and celebrate in place of the shared ones
+const OWN_CLIPS = ["eager-idle", "enter-slide", "prone-to-stand", "tail-thump", "jaw-clack", "point", "indicate-region", "react-positive", "celebrate"] as const;
 const ADDON_NODES = ["jaw", "tail_1", "tail_2", "tail_3", "tail_4", "tail_5"] as const;
 const MAX_BYTES = 1_300_000;
 const REPLACEABLE = FAMILY_REPLACEABLE_CLIPS; // Amendment F1-d as widened by FR-3
@@ -95,7 +97,7 @@ describe(`${ID}.glb: the plan's F4 metrics`, () => {
   it("holds every shared clip it does not replace byte-identical to the mannequin's", () => {
     const shared = FAMILY_SHARED_CLIP_NAMES.filter((n) => !sidecar.replaces_shared.includes(n));
     expect(shared.length).toBe(25 - sidecar.replaces_shared.length);
-    expect(shared.length).toBeGreaterThanOrEqual(24);
+    expect(shared.length).toBeGreaterThanOrEqual(25 - REPLACEABLE.length); // FR-3: five may be replaced; the crocodile replaces all five
     expect(compareSharedClips(mannequin, rig, shared)).toEqual([]);
     for (const name of shared) expect(sidecar.clips[name]!.shared).toBe(true);
   });
@@ -104,7 +106,7 @@ describe(`${ID}.glb: the plan's F4 metrics`, () => {
     const shared = FAMILY_SHARED_CLIP_NAMES.filter(
       (n) => !sidecar.replaces_shared.includes(n) && !chickSidecar.replaces_shared.includes(n),
     );
-    expect(shared.length).toBeGreaterThanOrEqual(24);
+    expect(shared.length).toBeGreaterThanOrEqual(25 - REPLACEABLE.length);
     expect(compareSharedClips(chick, rig, shared)).toEqual([]);
   });
 
