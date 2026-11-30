@@ -1,0 +1,63 @@
+From cde8b844006f79465fe33a22198a852152868a65 Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Log the student's moves over the iframe-phone channel
+
+The app posts interactiveState snapshots but nothing says what the student
+did, and a snapshot never changes for a population run. Attach MST onAction
+listeners to the stores and post an allow-listed set of actions as `log`
+messages {action: "<store>.<name>", data: {path, args}}. An allow-list, not
+every action: addDataPoint, setViewHeight, the hover actions, setPaused and
+deselectMouse are not student moves and would flood the host. Additive; no
+behaviour change in the app.
+
+diff --git a/src/index.tsx b/src/index.tsx
+index cd20fa6..406594b 100644
+--- a/src/index.tsx
++++ b/src/index.tsx
+@@ -12,7 +12,7 @@ import { urlParams } from "./utilities/url-params";
+ import { AuthoringComponent } from "./components/authoring";
+ 
+ import "./index.sass";
+-import { onSnapshot } from "mobx-state-tree";
++import { onAction, onSnapshot } from "mobx-state-tree";
+ import scaleToFit from "./components/hoc/scaleToFit";
+ import { MiceAuthoringComponent } from "./components/authoring-mice";
+ import { PeasAuthoringComponent } from "./components/authoring-peas";
+@@ -97,6 +97,36 @@ function initializeModel(studentData: UserSaveDataType) {
+     }
+     onSnapshot(stores.breeding, saveUserData);
+ 
++    // Forward the student's moves to the host as `log` messages. An allow-list, not every action:
++    // the population chart alone dispatches addDataPoint dozens of times a second, and view heights,
++    // hovers and consequence actions (setPaused, deselectMouse) are not moves the student made.
++    const loggedActions: {[store: string]: string[]} = {
++      ui: ["setInvestigationPanelSpace"],
++      backpack: ["addCollectedMouse", "removeCollectedMouse", "selectMouse"],
++      populations: ["togglePlay", "play", "pause", "reset", "setHawksAdded", "addSettingsAnnotation",
++        "setEnvironmentColor", "setBreedWithMutations", "setBreedWithInheritance", "toggleInteractionMode",
++        "setInspectedMouse", "setChartType", "toggleShowMaxPoints", "toggleShowPieChart", "setRightPanel",
++        "setShowSexStack", "setShowHeteroStack"],
++      organisms: ["setRowBackpackMouse", "clearRowBackpackMouse", "setZoomLevel", "setMode", "setActiveAssay",
++        "addSubstance", "setSelectedSubstance", "setSelectedOrganelle", "toggleNucleusCondense",
++        "toggleNucleusPair", "toggleNucleusColor", "setSelectedChromosome",
++        "setProteinSliderSelectedAminoAcidIndex", "setShowInfoBox", "setShowProteinDNA",
++        "setShowProteinAminoAcidsOnProtein"],
++      breeding: ["setNestPairCurrentBreeding", "clearNestPairActiveBreeding", "breedLitter", "clearLitters",
++        "setInspectedNest", "setInspectedMouse", "showGametes", "hideGametes", "toggleInteractionMode",
++        "setBreedWithMutations", "setShowSexStack", "setShowHeteroStack", "setChartType", "setRightPanel"]
++    };
++    Object.keys(loggedActions).forEach(storeName => {
++      const store = (stores as any)[storeName];
++      if (!store) return;
++      onAction(store, call => {
++        if (loggedActions[storeName].indexOf(call.name) === -1) return;
++        // populations.reset schedules a second reset on its model (a timeout); only the first is the click
++        if (storeName === "populations" && call.name === "reset" && call.path !== "") return;
++        phone.post("log", {action: `${storeName}.${call.name}`, data: {path: call.path, args: call.args}});
++      }, true);
++    });
++
+     const outerWrapperStyle = { className: "outer-scale-wrapper" };
+     const aspectRatio = initialStore.topBar ? ASPECT_RATIO_TOP_BAR : ASPECT_RATIO;
+     const width = initialStore.leftPanel ? DEFAULT_WIDTH : NARROW_WIDTH;

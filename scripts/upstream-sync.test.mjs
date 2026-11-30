@@ -2,9 +2,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, copyFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, copyFileSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { syncUpstream, DISABLED_PUSH_URL } from './upstream-sync.mjs';
 
 const ID = {
@@ -110,4 +111,43 @@ test('a patch that does not apply fails sync, names the file, and leaves the clo
   // A fixed series syncs cleanly afterwards.
   rmSync(bad);
   assert.equal(syncUpstream(opts(w)).applied.length, 2);
+});
+
+// Plan 004, unit S11 (K10): the Connected Bio series is exactly two patches, and each stays
+// inside the files K10 names. Read from disk, so no clone and no network is needed.
+const CBIO_PATCHES = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'patches', 'connected-bio-spaces');
+const patchFiles = (name) =>
+  readFileSync(path.join(CBIO_PATCHES, name), 'utf8').split('\n')
+    .filter((l) => l.startsWith('diff --git ')).map((l) => l.split(' b/')[1]);
+const addedLines = (name) =>
+  readFileSync(path.join(CBIO_PATCHES, name), 'utf8').split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++'));
+
+test('connected-bio-spaces has exactly the two patches K10 names', () => {
+  assert.deepEqual(readdirSync(CBIO_PATCHES).sort(), ['0001-build-on-current-node.patch', '0002-log-student-actions.patch']);
+});
+
+test('patch 0001 touches only package.json, package-lock.json and three Sass files, and swaps node-sass for dart-sass', () => {
+  assert.deepEqual(patchFiles('0001-build-on-current-node.patch').sort(), [
+    'package-lock.json', 'package.json',
+    'src/components/spaces/breeding/breeding-view.pea.sass',
+    'src/components/spaces/organisms/chromosome-viewer.sass',
+    'src/components/spaces/organisms/organisms-container.sass'
+  ]);
+  assert.ok(addedLines('0001-build-on-current-node.patch').includes('+    "node-sass": "npm:sass@^1.108.2",'));
+});
+
+test('patch 0002 touches only src/index.tsx, forwards the allow-list, and exposes nothing on window', () => {
+  const name = '0002-log-student-actions.patch';
+  assert.deepEqual(patchFiles(name), ['src/index.tsx']);
+  const added = addedLines(name).join('\n');
+  assert.match(added, /phone\.post\("log", \{action: `\$\{storeName\}\.\$\{call\.name\}`, data: \{path: call\.path, args: call\.args\}\}\)/);
+  // Dropped by omission: chart ticks, view heights, hovers, mode side effects.
+  for (const noise of ['addDataPoint', 'setViewHeight', 'setHoveredOrganelle', 'setHoveredZoomTarget', 'setPaused', 'deselectMouse']) {
+    assert.equal(added.includes(`"${noise}"`), false, noise);
+  }
+  // The population model's play, pause and reset, and a student move from each of the other stores, are kept.
+  for (const kept of ['"togglePlay"', '"play"', '"pause"', '"reset"', '"setInvestigationPanelSpace"', '"addCollectedMouse"', '"breedLitter"', '"addSubstance"']) {
+    assert.ok(added.includes(kept), kept);
+  }
+  assert.equal(/window/.test(added), false, 'the stores are not exposed on window');
 });

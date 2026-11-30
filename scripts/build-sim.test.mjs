@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -104,4 +104,74 @@ test('installBundle replaces only the target folder', () => {
   installBundle(dist, path.join(root, 'sim', 'mine'));
   assert.equal(readFileSync(path.join(root, 'sim', 'mine', 'index.html'), 'utf8'), 'new');
   assert.equal(readFileSync(path.join(other, 'index.html'), 'utf8'), 'other');
+});
+
+// Plan 004, unit S11: per-key install and build options, and the non-simulation lock entry.
+
+test('wildfire keeps its install and build; Connected Bio installs without scripts', () => {
+  const w = resolveBuild(REPO, undefined);
+  assert.deepEqual([w.installArgs, w.buildArgs, w.cleanDist], [['ci'], ['run', 'build:webpack'], false]);
+  const c = resolveBuild(REPO, 'connected-bio-spaces');
+  assert.equal(c.ok, true);
+  assert.equal(c.cloneDir, path.join(REPO, 'upstream', 'connected-bio-spaces'));
+  assert.equal(c.outDir, path.join(REPO, 'apps', 'activity', 'public', 'sim', 'connected-bio-spaces'));
+  assert.deepEqual([c.installArgs, c.buildArgs, c.cleanDist], [['ci', '--ignore-scripts'], ['run', 'build:webpack'], true]);
+  // A key with no entry in the options table gets the default (flood is built that way).
+  const f = resolveBuild(REPO, 'flooding-model');
+  assert.deepEqual([f.installArgs, f.buildArgs], [['ci'], ['run', 'build:webpack']]);
+});
+
+test('coachmarks is a lock entry but not a simulation: refused, nothing written', () => {
+  const r = resolveBuild(REPO, 'coachmarks');
+  assert.equal(r.ok, false);
+  assert.match(r.message, /"coachmarks" is a lock entry but not a simulation/);
+  const root = makeRoot();
+  const lock = JSON.parse(readFileSync(path.join(root, 'upstream.lock.json'), 'utf8'));
+  lock.coachmarks = { url: 'https://example.invalid/coachmarks.git', commit: SHA };
+  writeFileSync(path.join(root, 'upstream.lock.json'), JSON.stringify(lock));
+  mkdirSync(path.join(root, 'upstream', 'coachmarks'), { recursive: true });
+  const b = build(root, 'coachmarks');
+  assert.notEqual(b.status, 0);
+  assert.match(b.stderr, /not a simulation/);
+  assert.equal(existsSync(path.join(root, 'apps')), false);
+});
+
+// A root whose `npm` is a stand-in that records its arguments, so the install step
+// runs (no node_modules stamp) without touching the network.
+test('the script runs each key\'s own npm commands, and Connected Bio starts from an empty dist', () => {
+  const root = makeRoot();
+  const bin = path.join(root, 'bin');
+  mkdirSync(bin);
+  const npmLog = path.join(root, 'npm.log');
+  writeFileSync(path.join(bin, 'npm'), [
+    '#!/usr/bin/env node',
+    "const fs = require('fs');",
+    `fs.appendFileSync(${JSON.stringify(npmLog)}, process.cwd().split('/').pop() + ': ' + process.argv.slice(2).join(' ') + '\\n');`,
+    "if (process.argv[2] === 'run') { fs.mkdirSync('dist', { recursive: true }); fs.writeFileSync('dist/index.html', 'x'); fs.writeFileSync('dist/fresh.js', 'x'); }",
+    ''
+  ].join('\n'));
+  chmodSync(path.join(bin, 'npm'), 0o755);
+  const lock = JSON.parse(readFileSync(path.join(root, 'upstream.lock.json'), 'utf8'));
+  for (const key of ['wildfire-model', 'connected-bio-spaces']) {
+    lock[key] = { url: `https://example.invalid/${key}.git`, commit: SHA };
+    const clone = path.join(root, 'upstream', key);
+    mkdirSync(path.join(clone, 'dist'), { recursive: true });
+    mkdirSync(path.join(clone, 'node_modules'), { recursive: true });
+    writeFileSync(path.join(clone, 'package.json'), '{}');
+    writeFileSync(path.join(clone, 'package-lock.json'), '{}');
+    writeFileSync(path.join(clone, 'dist', 'stale.js'), 'old');
+  }
+  writeFileSync(path.join(root, 'upstream.lock.json'), JSON.stringify(lock));
+  const env = { ...process.env, HAZBOT_UPSTREAM: '', PATH: `${bin}${path.delimiter}${process.env.PATH}` };
+  for (const key of ['wildfire-model', 'connected-bio-spaces']) {
+    const r = spawnSync('node', [path.join(root, 'scripts', 'build-sim.mjs'), key], { encoding: 'utf8', env });
+    assert.equal(r.status, 0, r.stderr + r.stdout);
+  }
+  assert.equal(readFileSync(npmLog, 'utf8'), [
+    'wildfire-model: ci', 'wildfire-model: run build:webpack',
+    'connected-bio-spaces: ci --ignore-scripts', 'connected-bio-spaces: run build:webpack', ''
+  ].join('\n'));
+  // Wildfire's dist is not emptied (behaviour unchanged); Connected Bio's is.
+  assert.deepEqual(readdirSync(path.join(simDir(root), 'wildfire-model')).sort(), ['fresh.js', 'index.html', 'stale.js']);
+  assert.deepEqual(readdirSync(path.join(simDir(root), 'connected-bio-spaces')).sort(), ['fresh.js', 'index.html']);
 });
