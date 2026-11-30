@@ -1,0 +1,177 @@
+// The simulation adapter (plan 004, unit S1; K3, K4, K5, K6, K7). One adapter
+// per simulation, keyed by its entry name in `upstream.lock.json`; the
+// registry is `apps/activity/src/sims/index.ts`, and each implementation is
+// `apps/activity/src/sims/<key>/adapter.ts`.
+//
+// Contracts holds types and constant tables only (K4): this file declares the
+// shape and nothing that runs. A member whose type lives in the app or in
+// `@hazbot/sim-host` is left open here, through the `SimParts` parameter, so
+// that contracts imports neither.
+//
+// Optional capabilities are absent, not stubbed (K7): where an optional member
+// is missing, a consumer refuses the action that needs it with a reason.
+//
+// Later units may amend this file and must record why (plan 004, amendment 68).
+
+import type { Source } from "./actions";
+
+// ---- Vocabulary (K3) --------------------------------------------------------
+
+// How an anchor is found inside the simulation's frame. Flood's tabs carry no
+// test id (FLOOD §5), so an anchor may also be a CSS selector, or a role plus
+// visible text.
+export type AnchorLocator =
+  | { readonly by: "testId"; readonly testId: string }
+  | { readonly by: "css"; readonly selector: string }
+  | { readonly by: "role"; readonly role: string; readonly text: string };
+
+// One simulation's closed lists: its anchors (id -> locator), its region names
+// and its graph series. Plain strings here; the shared unions are S7's (K3).
+export interface SimVocabulary {
+  readonly anchors: { readonly [id: string]: AnchorLocator };
+  readonly regions: readonly string[];
+  readonly graphSeries: readonly string[];
+}
+
+// ---- Pages ------------------------------------------------------------------
+
+// One curriculum page that embeds the simulation. Wildfire's pages are its
+// rungs (`Rung` satisfies this). `params` are the embed's parameters as parsed
+// key and value pairs; a value need not be a string (Connected Bio's page
+// parameter is JSON).
+export interface SimPage {
+  readonly id: string;
+  readonly title: string;
+  readonly params: { readonly [key: string]: unknown };
+}
+
+export interface SimPages<P extends SimPage = SimPage> {
+  // In the curriculum's order. The first is the default page (K8).
+  readonly list: readonly P[];
+  // The simulation's query string for a page, without the leading "?".
+  query(page: P): string;
+}
+
+// ---- Layout -----------------------------------------------------------------
+
+// The side panel, where the simulation has one: wildfire's graph panel slides
+// in from the right; flood's tabbed panel does not slide.
+export interface SimPanel {
+  readonly slides: boolean;
+  // Anchor ids, each one in the simulation's own vocabulary (K3).
+  readonly panelAnchor: string;
+  readonly tabAnchor: string | null;
+}
+
+// What the page surface needs to know about where the simulation's controls
+// sit. Standing rules are behaviour and live in the app, which may extend this
+// type through `SimParts["layout"]`.
+export interface SimLayout {
+  // Anchor ids of the controls in the simulation's bottom bar.
+  readonly barControls: readonly string[];
+  readonly panel: SimPanel | null;
+}
+
+// ---- Runs (K5, K6) ----------------------------------------------------------
+
+// What one observed event did to the run in progress. `startedSeq` is the seq
+// of the entry that opened the run.
+export type SimRunTransition =
+  | { readonly kind: "none" }
+  | { readonly kind: "started"; readonly startedSeq: number }
+  | { readonly kind: "completed"; readonly startedSeq: number }
+  | { readonly kind: "abandoned"; readonly startedSeq: number };
+
+export interface SimRunTracker {
+  // `seq` is the seq of the evidence entry that carries the event.
+  observe(name: string, data: unknown, seq: number): SimRunTransition;
+  // The seq that opened the run in progress, or null when none is open.
+  readonly openSeq: number | null;
+}
+
+// A tracker holds state, so the adapter hands out a fresh one per derivation.
+export interface SimRunLifecycle {
+  create(): SimRunTracker;
+}
+
+// The generic core of a completed run (K5): ordinal, page id, start and end
+// seqs, and the actions dispatched toward the student while it was open.
+export interface SimRunCore {
+  readonly run: number;
+  readonly rung: string | null;
+  readonly startedSeq: number;
+  readonly endedSeq: number;
+  readonly supports: readonly { readonly seq: number; readonly source: Source; readonly type: string }[];
+}
+
+// One line of a run as the inspector shows it.
+export interface SimRunLine {
+  readonly label: string;
+  readonly value: string;
+}
+
+// Per-simulation run data (K5). Wildfire's serialiser keeps its current key
+// order, so `evidence-two-runs.runs.json` keeps its bytes.
+export interface SimRunData<Setup = unknown, Outcome = unknown, Run = unknown> {
+  readSetup(startData: unknown): Setup;
+  readOutcome(endData: unknown): Outcome;
+  record(core: SimRunCore, setup: Setup, outcome: Outcome): Run;
+  serialise(runs: readonly Run[]): string;
+  format(run: Run): readonly SimRunLine[];
+}
+
+// ---- Scripts ----------------------------------------------------------------
+
+// Authored scripts, by name: each value is a script's source text.
+export interface SimScripts {
+  readonly [name: string]: string;
+}
+
+// ---- The adapter ------------------------------------------------------------
+
+// The types of the members that live outside contracts. A simulation's adapter
+// narrows them; the defaults leave them open.
+export interface SimParts {
+  readonly page: SimPage;
+  readonly layout: SimLayout;
+  readonly runData: SimRunData<unknown, unknown, unknown>;
+  // Series geometry on screen (sim-host). Separate from graphControl (K7).
+  readonly graphRead: unknown;
+  // Open, range, halo and echo events (wildfire only).
+  readonly graphControl: unknown;
+  // Locate a region by name (wildfire cells; flood gauges).
+  readonly regions: unknown;
+  readonly highlight: unknown;
+  readonly camera: unknown;
+  // Implementations of the hold and wait predicates.
+  readonly predicates: unknown;
+  // Wildfire only: the existing pedagogical engine, unchanged (K1).
+  readonly engine: unknown;
+}
+
+// Members, by name, are those of K7 and the design sketch. Not members (S1):
+// frame vocabulary and thinking words, observables and noticing, ladder
+// targets, policy and words, and the engine's inquiry type, rule-set id,
+// comparisons, fair test and run coding (AUDIT §2 rows 6, 7, 13, and the
+// engine parts of rows 2, 3 and 5). Those stay inside `engine`.
+export interface SimAdapter<T extends SimParts = SimParts> {
+  // The entry name in `upstream.lock.json`.
+  readonly key: string;
+  // The iframe's title.
+  readonly title: string;
+  // The interactive's name in the LARA `initInteractive` message.
+  readonly interactiveName: string;
+  readonly vocabulary: SimVocabulary;
+  readonly pages: SimPages<T["page"]>;
+  readonly layout: T["layout"];
+  readonly runLifecycle?: SimRunLifecycle;
+  readonly runData?: T["runData"];
+  readonly graphRead?: T["graphRead"];
+  readonly graphControl?: T["graphControl"];
+  readonly regions?: T["regions"];
+  readonly highlight?: T["highlight"];
+  readonly camera?: T["camera"];
+  readonly predicates?: T["predicates"];
+  readonly scripts?: SimScripts;
+  readonly engine?: T["engine"];
+}

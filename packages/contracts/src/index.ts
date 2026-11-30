@@ -4,3 +4,4 @@ export * from "./engine";
 export * from "./bridge";
 export * from "./shield";
 export * from "./rung";
+export * from "./sim";

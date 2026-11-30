@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
+import { afterAll, describe, expect, it } from "vitest";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as contracts from "./index";
@@ -159,12 +160,65 @@ describe("the package", () => {
 
   it("declares no exported function or class in any source file", () => {
     const dir = dirname(fileURLToPath(import.meta.url));
-    const files = readdirSync(dir).filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts"));
+    const files = sourceFiles(dir);
     expect(files.length).toBeGreaterThan(0);
+    expect(files).toContain("sim.ts");
     for (const file of files) {
       const text = readFileSync(join(dir, file), "utf8");
-      expect(text, file).not.toMatch(/export\s+(default\s+)?(async\s+)?(function|class)\b/);
-      expect(text, file).not.toMatch(/export\s+const\s+\w+\s*(:[^=]+)?=\s*(async\s*)?(\([^)]*\)|\w+)\s*=>/);
+      expect(text, file).not.toMatch(EXPORTED_FUNCTION_OR_CLASS);
+      expect(text, file).not.toMatch(EXPORTED_ARROW);
     }
+    expect(functionOffenders(dir)).toEqual([]);
+  });
+
+  // Plan 004, unit S1 (K4): per-simulation tables go in subfolders
+  // (`src/sims/<key>.ts`), so the check walks every subfolder. Shown with a
+  // temporary tree written by the test: the offender sits in a subfolder, where
+  // a top-level-only listing would not see it.
+  describe("the no-function check reaches subfolders", () => {
+    const tmp = mkdtempSync(join(tmpdir(), "hazbot-contracts-"));
+    afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+
+    it("finds an exported function in a subfolder, and only there", () => {
+      const write = (rel: string, text: string) => {
+        mkdirSync(dirname(join(tmp, rel)), { recursive: true });
+        writeFileSync(join(tmp, rel), text);
+      };
+      write("index.ts", 'export * from "./sims/flood";\n');
+      write("sims/flood.ts", "export const FLOOD_TABS = [\"Graph\"] as const;\n");
+      write("sims/flood.test.ts", "export function helper() {}\n");
+      expect(functionOffenders(tmp)).toEqual([]);
+
+      write("sims/deep/bad.ts", "export function locate(name: string) { return name; }\n");
+      write("sims/arrow.ts", "export const read = (x: number) => x;\n");
+      expect(functionOffenders(tmp).sort()).toEqual(["sims/arrow.ts", "sims/deep/bad.ts"]);
+      // The listing this test used before S1 read the top level only.
+      expect(readdirSync(tmp).filter((f) => f.endsWith(".ts"))).toEqual(["index.ts"]);
+    });
   });
 });
+
+const EXPORTED_FUNCTION_OR_CLASS = /export\s+(default\s+)?(async\s+)?(function|class)\b/;
+const EXPORTED_ARROW = /export\s+const\s+\w+\s*(:[^=]+)?=\s*(async\s*)?(\([^)]*\)|\w+)\s*=>/;
+
+// Every non-test `.ts` file under `dir`, in every subfolder, relative to `dir`
+// with forward slashes.
+function sourceFiles(dir: string, rel = ""): string[] {
+  const out: string[] = [];
+  for (const entry of readdirSync(join(dir, rel), { withFileTypes: true })) {
+    const path = rel === "" ? entry.name : `${rel}/${entry.name}`;
+    if (entry.isDirectory()) {
+      if (entry.name !== "node_modules") out.push(...sourceFiles(dir, path));
+    } else if (entry.name.endsWith(".ts") && !entry.name.endsWith(".test.ts")) {
+      out.push(path);
+    }
+  }
+  return out;
+}
+
+function functionOffenders(dir: string): string[] {
+  return sourceFiles(dir).filter((file) => {
+    const text = readFileSync(join(dir, file), "utf8");
+    return EXPORTED_FUNCTION_OR_CLASS.test(text) || EXPORTED_ARROW.test(text);
+  });
+}

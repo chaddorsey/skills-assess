@@ -1,0 +1,115 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { ANY_ANCHOR_IDS, GRAPH_SERIES, REGION_NAMES, type SimRunTransition } from "@hazbot/contracts";
+import { PREDICATES } from "../../actions/predicates";
+import { parseJsonl } from "../../evidence/export";
+import { createRunTracker } from "../../evidence/runs";
+import { RUNGS, rungQuery } from "../../rungs/rungs";
+import { RUNG1_PARAMS, SIM_TITLE } from "../../sim-frame";
+import fixtureCross from "../../scripts/fixture-cross.hazbot?raw";
+import { wildfireAdapter } from "./adapter";
+
+const FIX = new URL("../../../../../fixtures/", import.meta.url);
+const readFixture = (name: string): string => readFileSync(new URL(name, FIX), "utf8");
+
+interface Observed {
+  readonly name: string;
+  readonly data: unknown;
+  readonly seq: number;
+}
+
+// The captured stream: one event per line, numbered from 1 as the record would.
+const logStream: Observed[] = readFixture("log-stream-rung1.jsonl")
+  .split("\n")
+  .filter((line) => line.trim() !== "")
+  .map((line, i) => {
+    const e = JSON.parse(line) as { name: string; data?: unknown };
+    return { name: e.name, data: e.data, seq: i + 1 };
+  });
+
+// The student events of the two-run evidence fixture, at their own seqs.
+const twoRuns: Observed[] = parseJsonl(readFixture("evidence-two-runs.jsonl")).flatMap((e) =>
+  e.kind === "student-event" ? [{ name: e.name, data: e.data, seq: e.seq }] : [],
+);
+
+function transitions(tracker: { observe(name: string, data: unknown, seq: number): SimRunTransition; readonly openSeq: number | null }, events: readonly Observed[]) {
+  return events.map((e) => ({ t: tracker.observe(e.name, e.data, e.seq), open: tracker.openSeq }));
+}
+
+describe("the wildfire adapter's run lifecycle", () => {
+  const lifecycle = wildfireAdapter.runLifecycle!;
+
+  it("is present", () => {
+    expect(lifecycle).toBeDefined();
+  });
+
+  it("fed fixtures/log-stream-rung1.jsonl, gives the same transitions as createRunTracker", () => {
+    const viaAdapter = transitions(lifecycle.create(), logStream);
+    const direct = transitions(createRunTracker(), logStream);
+    expect(viaAdapter).toEqual(direct);
+    // Not vacuous: the stream opens one run and completes it.
+    const start = logStream.find((e) => e.name === "SimulationStarted")!.seq;
+    expect(viaAdapter.map((x) => x.t).filter((t) => t.kind !== "none")).toEqual([
+      { kind: "started", startedSeq: start },
+      { kind: "completed", startedSeq: start },
+    ]);
+  });
+
+  it("gives the same transitions as createRunTracker over the two-run fixture's student events", () => {
+    const viaAdapter = transitions(lifecycle.create(), twoRuns);
+    expect(viaAdapter).toEqual(transitions(createRunTracker(), twoRuns));
+    expect(viaAdapter.filter((x) => x.t.kind === "completed")).toHaveLength(2);
+  });
+
+  it("hands out a fresh tracker each time", () => {
+    const a = lifecycle.create();
+    a.observe("SimulationStarted", {}, 1);
+    expect(a.openSeq).toBe(1);
+    expect(lifecycle.create().openSeq).toBeNull();
+  });
+});
+
+describe("the wildfire adapter wraps the existing modules", () => {
+  it("names the simulation as the page and the LARA host do today", () => {
+    expect(wildfireAdapter.key).toBe("wildfire-model");
+    expect(wildfireAdapter.title).toBe(SIM_TITLE);
+    expect(wildfireAdapter.interactiveName).toBe("Wildfire");
+  });
+
+  it("has the rungs as its pages, the first rung first, with the page's query string", () => {
+    expect(wildfireAdapter.pages.list).toBe(RUNGS);
+    for (const rung of RUNGS) expect(wildfireAdapter.pages.query(rung)).toBe(rungQuery(rung));
+    // The page loads the first rung today (main.ts); its query is sim-frame's.
+    expect(wildfireAdapter.pages.query(wildfireAdapter.pages.list[0]!)).toBe(RUNG1_PARAMS);
+  });
+
+  it("has wildfire's vocabulary: every anchor by its test id, the region names and the graph series", () => {
+    const { anchors, regions, graphSeries } = wildfireAdapter.vocabulary;
+    expect(Object.keys(anchors)).toEqual([...ANY_ANCHOR_IDS]);
+    for (const id of ANY_ANCHOR_IDS) expect(anchors[id]).toEqual({ by: "testId", testId: id });
+    expect(regions).toEqual([...REGION_NAMES]);
+    expect(graphSeries).toEqual([...GRAPH_SERIES]);
+  });
+
+  it("names only anchors of its own vocabulary in its layout (K3)", () => {
+    const { layout, vocabulary } = wildfireAdapter;
+    const named = [...layout.barControls, layout.panel?.panelAnchor, layout.panel?.tabAnchor].filter(
+      (id): id is string => typeof id === "string",
+    );
+    expect(named.length).toBeGreaterThan(0);
+    for (const id of named) expect(Object.keys(vocabulary.anchors), id).toContain(id);
+    expect(layout.panel?.slides).toBe(true);
+  });
+
+  it("carries the existing predicates, the authored script and the engine", () => {
+    expect(wildfireAdapter.predicates).toBe(PREDICATES);
+    expect(wildfireAdapter.scripts).toEqual({ "fixture-cross": fixtureCross });
+    expect(wildfireAdapter.engine).toEqual({ name: "causal" });
+  });
+
+  it("leaves absent, not stubbed, what S1 does not supply yet (K7)", () => {
+    for (const member of ["runData", "graphRead", "graphControl", "regions", "highlight", "camera"] as const) {
+      expect(member in wildfireAdapter, member).toBe(false);
+    }
+  });
+});

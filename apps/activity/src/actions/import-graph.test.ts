@@ -693,3 +693,69 @@ describe("engine/external imports no realiser, feature, bridge or dispatcher, an
     }
   });
 });
+
+// ---- sims/ (plan 004, unit S1): nothing under sims/ realises an action. An
+// adapter is tables and readers that consumers are handed; it must not reach
+// the code that acts toward the student. So every module reachable from a
+// non-test file under sims/ by relative imports imports nothing from
+// realisers/ (the realisers), actions/dispatcher (which calls them),
+// features/ (where realiser ports are built and the DOM is mounted), or the
+// stage package (the character itself).
+
+const SIMS_DIR = "sims/";
+const FORBIDDEN_FOR_SIMS = [
+  /(^|\/)realisers(\/|$)/,
+  /(^|\/)actions\/dispatcher$/,
+  /(^|\/)features(\/|$)/,
+  /^@hazbot\/stage(\/|$)/,
+];
+
+const simsOffences = (files: readonly SourceFile[]): string[] =>
+  closureOf((p) => p.startsWith(SIMS_DIR), files)
+    .imports.filter((i) => FORBIDDEN_FOR_SIMS.some((re) => re.test(i.resolved)))
+    .map((i) => `${i.file} imports ${i.specifier}`);
+
+describe("nothing under sims/ realises an action", () => {
+  const files = walk(SRC);
+
+  it("walked the sims modules and what they import", () => {
+    const { reached } = closureOf((p) => p.startsWith(SIMS_DIR), files);
+    expect(reached).toContain("sims/index.ts");
+    expect(reached).toContain("sims/wildfire-model/adapter.ts");
+    expect(reached).toContain("evidence/runs.ts");
+    expect(reached).toContain("actions/predicates.ts");
+  });
+
+  it("no offence in the real tree", () => {
+    expect(simsOffences(files)).toEqual([]);
+  });
+
+  describe("the check bites", () => {
+    const base: SourceFile[] = [
+      { path: "sims/index.ts", source: 'import { wildfireAdapter } from "./wildfire-model/adapter";\n' },
+      { path: "sims/wildfire-model/adapter.ts", source: 'import { createRunTracker } from "../../evidence/runs";\n' },
+      { path: "evidence/runs.ts", source: 'import type { RunRecord } from "@hazbot/contracts";\n' },
+    ];
+    it("a clean synthetic tree has no offence", () => {
+      expect(simsOffences(base)).toEqual([]);
+    });
+    const bad: [string, string, string][] = [
+      ["a realiser", "sims/wildfire-model/adapter.ts", 'import { createRealisers } from "../../realisers/index";'],
+      ["the dispatcher", "sims/wildfire-model/adapter.ts", 'import type { Dispatcher } from "../../actions/dispatcher";'],
+      ["a feature", "sims/wildfire-model/adapter.ts", 'import { mountActions } from "../../features/actions";'],
+      ["the stage package", "sims/index.ts", 'import { createStage } from "@hazbot/stage";'],
+      ["a dynamic import of a feature", "sims/index.ts", 'const m = await import("../features/engine");'],
+      ["a realiser, one hop away", "evidence/runs.ts", 'export * from "../realisers/index";'],
+    ];
+    for (const [name, p, source] of bad) {
+      it(`catches ${name}`, () => {
+        const tree = base.map((f) => (f.path === p ? { path: p, source: f.source + source + "\n" } : f));
+        expect(simsOffences(tree)).toHaveLength(1);
+      });
+    }
+    it("does not walk test files under sims/", () => {
+      const tree = [...base, { path: "sims/wildfire-model/adapter.test.ts", source: 'import { mountActions } from "../../features/actions";\n' }];
+      expect(simsOffences(tree)).toEqual([]);
+    });
+  });
+});
