@@ -487,6 +487,177 @@ def _scramble_run(t, P):
     P.mv("eggshell_cap", 0, 0, 0.5 * (1 - cos(2 * w - 0.9)) / 2)
 
 
+# ---------------------------------------------------------------- the squabble
+# Owner decision FR-16 (plan, "Family-ready pass"): before the signs come up the
+# siblings huddle and have a heated, SILENT argument. Three own clips; the
+# runtime (apps/activity/src/features/squabble.ts) gives the speaker
+# `squabble-talk`, the others `squabble-listen`, and now and then plays
+# `squabble-interject` over the listen. All three are authored facing front
+# (+X); the stage turns the character 0.38 pi toward its opponent, so every
+# gesture that matters goes FORWARD (it lands on the other sibling) and is made
+# to read from the side: beak, pecking head, wings in front of the chest, the
+# big feet. The loops start at random offsets and are cross-faded (about
+# 0.2 s), so both stand on planted feet at nearly the same height and neither
+# moves the hips more than 2 au from rest. See docs/completion/FR-H-chick.md.
+#
+# The chick is the smallest sibling: it argues UP at the others (chin up, on
+# its toes for the big points), fists up like a bantam, and it pecks.
+ARM_DUKES = ((-0.25, 0.55, -0.80), (0.80, 0.42, 0.42), (0.55, 0.25, 0.80))    # wings up at the chest, elbows back
+ARM_WIND = ((-0.65, 0.50, -0.55), (0.55, 0.55, 0.62), (0.30, 0.40, 0.86))     # drawn back before a jab
+ARM_JAB = ((0.80, 0.42, -0.42), (1.00, 0.22, 0.04), (1.00, 0.12, 0.16))       # thrust at the opponent, under the beak
+ARM_COME_ON = ((0.30, 0.80, -0.52), (0.62, 0.72, 0.30), (0.45, 0.62, 0.64))   # both wings out, tips up: "come ON!"
+ARM_LIST = ((0.62, 0.42, -0.66), (0.78, -0.60, 0.16), (0.70, -0.68, 0.22))    # held across the chest: the list being counted
+ARM_TAP_UP = ((0.35, 0.75, -0.55), (0.62, 0.50, 0.58), (0.45, 0.40, 0.78))    # the counting wing, raised out to the side
+ARM_TAP = ((0.62, 0.45, -0.64), (0.80, -0.58, 0.14), (0.62, -0.62, -0.48))    # ... and brought down on the list
+ARM_HIPS = ((-0.30, 0.86, -0.42), (0.34, -0.62, -0.70), (0.30, -0.90, -0.30)) # wings on hips, elbows out
+ARM_RUFFLE = ((-0.30, 0.94, 0.10), (0.36, -0.40, -0.85), (0.30, -0.80, -0.50)) # elbows flapped up: a huffy ruffle
+ARM_BUT = ((0.70, 0.60, -0.38), (0.90, 0.38, 0.22), (0.80, 0.28, 0.52))       # "but-!": the wing shot forward, tip up
+
+
+def hit(t, at, up=0.045, down=0.10):
+    """A struck accent: 0 until at - up, snaps to 1 at `at`, eases back by at + down."""
+    return out3((t - at + up) / up) if t <= at else 1 - ease((t - at) / down)
+
+
+def held(t, a, b, up=0.06, down=0.07):
+    """0 -> 1 over `up` from a, held, 1 -> 0 over `down` ending at b."""
+    return ease((t - a) / up) * (1 - ease((t - b + down) / down))
+
+
+def said(t, syllables):
+    return max(a * bump((t - s) / n) for s, n, a in syllables)
+
+
+def tiptoe(P, hips, tip=0.0, toe_L=0.0, toe_R=0.0):
+    """Hips displaced by `hips` (au; front, left, up) over feet that stay where
+    they are: the ankles rise `tip` au with the toe tips kept on the ground;
+    toe_L / toe_R (radians) lift that foot's toes off it (the heel stays)."""
+    P.mv("hips", *hips)
+    base = math.asin(clamp(tip / TOE))
+    for side, lift in (("L", toe_L), ("R", toe_R)):
+        plant(P, side, hips, foot=(0, 0, tip), toe=base - lift)
+
+
+def wing(P, side, *steps):
+    """One wing: the first pose, then mixed toward each (pose, k) in turn."""
+    d = steps[0]
+    for pose, k in steps[1:]:
+        d = tuple(lerp3(d[i], pose[i], k) for i in range(3))
+    arm(P, side, *d)
+
+
+# squabble-talk, 2.0 s = 48 frames. Three bursts, none like the last:
+#   0.00-0.36  "and ANOTHER thing": a left jab (frame 6) and a right jab (frame 12), a peck with each
+#   0.39-0.66  "oh come ON!": both wings out, tips up, up on its toes, chin up, one long squawk
+#   0.67-0.97  counting it off: the left wing held across the chest, the right brought down on it three times
+# (start, length, openness) in fractions of the clip; 0.06 = 3 frames, the shortest that shows open and shut.
+TALK_SYL = (
+    (0.015, 0.065, 0.55), (0.080, 0.085, 1.00), (0.165, 0.060, 0.45), (0.215, 0.080, 0.95), (0.295, 0.065, 0.60),
+    (0.390, 0.065, 0.55), (0.445, 0.190, 1.00),
+    (0.700, 0.075, 0.80), (0.785, 0.070, 0.85), (0.850, 0.075, 1.00), (0.925, 0.060, 0.45),
+)
+TALK_PHRASES = ((0.015, 0.360), (0.390, 0.635), (0.700, 0.985))
+TALK_OPEN = 27.0                # degrees of gape on the loudest syllable (speak: 22)
+TALK_COUNTS = (0.740, 0.820, 0.885)
+
+
+def _squabble_talk(t, P):
+    w = 2 * pi * t
+    talk = said(t, TALK_SYL)
+    ajar = max(ease((t - s) / 0.03) * (1 - ease((t - e + 0.03) / 0.03)) for s, e in TALK_PHRASES)
+    jab = {"L": hit(t, 0.125), "R": hit(t, 0.25)}
+    wind = {"L": bump((t - 0.025) / 0.10), "R": bump((t - 0.155) / 0.09)}
+    come_on = held(t, 0.39, 0.67)
+    thrust = hit(t, 0.47, 0.05, 0.14)                 # the head goes in on "ON"
+    count = held(t, 0.665, 0.985, 0.055, 0.06)
+    tap = max(hit(t, c, 0.035, 0.05) for c in TALK_COUNTS)
+    peck = max(jab["L"], jab["R"], 0.5 * tap)
+    tip = 0.7 * max(jab["L"], jab["R"]) + 1.3 * come_on
+    tiptoe(P, (1.0 + 0.9 * peck + 0.5 * thrust - 0.3 * come_on, 0.3 * sin(w), -0.35 + tip - 0.35 * tap), tip)
+    P.turn("torso", pitch=D(9) + D(9) * peck - D(11) * come_on + D(7) * thrust + D(2) * tap,
+           yaw=D(15) * (jab["R"] - jab["L"]) + D(3) * count, roll=D(2.5) * sin(w))
+    P.turn("head", pitch=D(-7) + D(6) * peck - D(8) * come_on + D(9) * thrust + D(4) * tap,
+           yaw=D(9) * (jab["L"] - jab["R"]) - D(4) * count, roll=D(7) * come_on * sin(2 * pi * (t - 0.39) / 0.56) - D(3) * count)
+    brows(P, up=0.15 + 0.65 * come_on + 0.2 * peck, worry=D(-16) * (1 - come_on) + D(9) * come_on)
+    squawk = 1 + 0.12 * sin(2 * pi * (t - 0.445) / 0.0625) * held(t, 0.47, 0.61, 0.02, 0.02)
+    gape(P, D(TALK_OPEN) * max(talk * squawk, 0.16 * ajar))
+    flutter = 0.06 * sin(4 * w)
+    for side in ("L", "R"):
+        other = ARM_LIST if side == "L" else ARM_TAP_UP
+        steps = [ARM_DUKES, (ARM_WIND, wind[side]), (ARM_JAB, jab[side]), (ARM_COME_ON, come_on), (other, count)]
+        if side == "R":
+            steps.append((ARM_TAP, tap * count))
+        d = steps[0]
+        for pose, k in steps[1:]:
+            d = tuple(lerp3(d[i], pose[i], k) for i in range(3))
+        f = flutter * (1 if side == "L" else -1) * (1 - count)
+        arm(P, side, *((v[0], v[1], v[2] + f) for v in d))
+    late = max(hit(t, 0.125 + 0.03), hit(t, 0.25 + 0.03), 0.5 * max(hit(t, c + 0.03, 0.035, 0.05) for c in TALK_COUNTS))
+    P.turn("tuft", pitch=D(-8) + D(22) * late - D(10) * come_on, roll=D(7) * sin(4 * w))
+    P.turn("tail_1", pitch=D(-14) - D(8) * come_on, yaw=D(15) * sin(3 * w))
+    P.mv("eggshell_cap", 0, 0, 0.7 * late + 1.1 * bump((t - 0.41) / 0.14))
+
+
+# squabble-listen, 2.0 s = 48 frames. Wings on hips, weight on the right leg, the left foot slapping:
+#   0.02-0.27  three foot taps, muttering
+#   0.28-0.54  "no, no, no": the head shakes twice, beak clamped; two huffy ruffles of the elbows
+#   0.50-0.75  three more taps, muttering
+#   0.74-0.97  draws breath to cut in: up on its toes, beak open, a wing off the hip ... and is cut off
+LISTEN_TAPS = ((0.035, 0.10), (0.130, 0.09), (0.215, 0.11), (0.500, 0.09), (0.585, 0.085), (0.665, 0.10))
+LISTEN_SYL = ((0.040, 0.070, 0.50), (0.115, 0.065, 0.30), (0.190, 0.085, 0.60), (0.560, 0.065, 0.40), (0.640, 0.075, 0.55))
+LISTEN_OPEN = 13.0              # degrees: a mutter, not a shout
+
+
+def _squabble_listen(t, P):
+    w = 2 * pi * t
+    burst = held(t, 0.74, 0.97, 0.09, 0.07)
+    cut = bump((t - 0.90) / 0.10)                      # the slump as it is talked over
+    env = bump((t - 0.28) / 0.26)
+    shake = env * sin(4 * pi * (t - 0.28) / 0.26)
+    toe = max(bump((t - s) / n) for s, n in LISTEN_TAPS) * (1 - burst)
+    slap = max(bump((t - s - n) / 0.05) for s, n in LISTEN_TAPS[:5])    # the body takes each slap
+    ruffle = max(bump((t - 0.30) / 0.10), bump((t - 0.41) / 0.10))
+    tip = 1.4 * burst
+    tiptoe(P, (0.25 + 1.0 * burst, -0.7 + 0.5 * burst, -0.35 + tip - 0.15 * slap - 0.4 * cut), tip, toe_L=D(26) * toe)
+    P.turn("torso", pitch=D(-3) + D(12) * burst + D(1.5) * ruffle, roll=D(-2.5) * (1 - burst), yaw=D(3) * shake)
+    P.turn("head", pitch=D(-4) - D(5) * burst + D(6) * cut, yaw=D(14) * shake, roll=D(5) * (1 - burst) * (1 - env))
+    brows(P, up=0.1 + 0.7 * burst, worry=D(-16) * (1 - burst))
+    gape(P, D(LISTEN_OPEN) * said(t, LISTEN_SYL) + D(19) * held(t, 0.77, 0.915, 0.06, 0.025))
+    wing(P, "L", ARM_HIPS, (ARM_RUFFLE, ruffle), (ARM_BUT, held(t, 0.78, 0.95, 0.07, 0.07)))
+    wing(P, "R", ARM_HIPS, (ARM_RUFFLE, ruffle))
+    P.turn("tuft", pitch=D(9) - D(24) * burst + D(16) * cut, roll=D(-14) * env * sin(4 * pi * (t - 0.31) / 0.26) + D(5) * sin(4 * w))
+    P.turn("tail_1", pitch=D(-6) - D(12) * burst, yaw=D(17) * sin(4 * w))
+    P.mv("eggshell_cap", 0, 0, 0.8 * burst * bump((t - 0.76) / 0.16) - 0.4 * cut)
+
+
+# squabble-interject, 0.625 s = 15 frames, rest to rest. "But-!":
+#   0.00-0.14  a dip, the left wing drawn back, beak shut
+#   0.14-0.30  up and in: a hop, the beak thrown wide, the left wing shot forward, the right flung back, the cap jumps
+#   0.30-0.58  held in the air and on landing, quivering
+#   0.58-1.00  beak snaps shut (cut off), a small rock back, rest
+def _squabble_interject(t, P):
+    dip = bump(t / 0.2)
+    go = out3((t - 0.12) / 0.16) * (1 - ease((t - 0.58) / 0.34))
+    air = bump((t - 0.14) / 0.42)
+    back = bump((t - 0.66) / 0.34)
+    h = -0.7 * dip + 2.0 * air - 0.45 * bump((t - 0.56) / 0.2)
+    lift = 2.3 * air
+    hips = (1.6 * go - 0.4 * dip - 0.3 * back, 0, h)
+    P.mv("hips", *hips)
+    for side in ("L", "R"):
+        plant(P, side, hips, foot=(0, 0, lift), toe=D(24) * air)
+    P.turn("torso", pitch=D(-4) * dip + D(14) * go - D(3) * back, yaw=D(-8) * go)
+    P.turn("head", pitch=D(5) * dip - D(8) * go, yaw=D(5) * go)
+    brows(P, up=0.9 * go, worry=D(-8) * go)
+    open_ = out3((t - 0.14) / 0.10) * (1 - ease((t - 0.56) / 0.10))
+    gape(P, D(31) * open_ * (1 + 0.08 * sin(2 * pi * t / 0.13)))
+    wing(P, "L", ARM_REST, (ARM_WIND, dip * (1 - go)), (ARM_BUT, go))
+    wing(P, "R", ARM_REST, (WING_BACK, 0.85 * go))
+    P.turn("tuft", pitch=D(10) * dip - D(18) * go + D(12) * back, roll=D(8) * go * sin(2 * pi * t / 0.13))
+    P.turn("tail_1", pitch=D(-22) * go, yaw=D(10) * go * sin(2 * pi * t / 0.13))
+    P.mv("eggshell_cap", 0, 0, 2.0 * bump((t - 0.16) / 0.40) + 0.5 * back)
+
+
 SIG = {"channel": "signature"}
 EGG = "enter-drop"              # the name the manifest gives the egg pose: enter-drop's first frame
 
@@ -505,4 +676,8 @@ CLIPS = [
     ("enter-drop", 0.5, True,  _enter_drop, dict(SIG, shows=["eggshell_lower_mesh"], travel={"forward": 0.0, "up": -5.0, "window": [0.0, 1.0]})),
     ("egg-wobble", 0.8, False, _egg_wobble, dict(SIG, shows=["eggshell_lower_mesh"], **{"from": EGG, "to": EGG})),
     ("hatch",      1.0, False, _hatch,      dict(SIG, shows=["eggshell_lower_mesh"], **{"from": EGG, "to": "rest"})),
+    # the huddle (FR-16): the silent argument before the signs
+    ("squabble-talk",      2.0,   True,  _squabble_talk,      SIG),
+    ("squabble-listen",    2.0,   True,  _squabble_listen,    SIG),
+    ("squabble-interject", 0.625, False, _squabble_interject, SIG),
 ]

@@ -45,6 +45,7 @@ const OWN_CLIPS = [
   "eager-idle", "celebrate", "react-positive",
   "speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run",
   "enter-drop", "egg-wobble", "hatch",
+  "squabble-talk", "squabble-listen", "squabble-interject", // FR-16, pass FR-H: docs/completion/FR-H-chick.md
 ] as const;
 // The shared clips the chick replaces with its own (owner decision FR-3: the
 // shared arm V of celebrate and react-positive lies inside the chick's head;
@@ -217,7 +218,7 @@ describe("chick.glb: what the manifest promises", () => {
 
   // FR-13: the beak is the chick's mouth. Every clip that carries expression
   // opens it (jaw AND upper beak are keyed), and each returns it shut.
-  it.each(["speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run", "celebrate", "react-positive", "eager-idle"])(
+  it.each(["speak", "react-surprise", "react-concern", "change-of-mind", "scramble-run", "celebrate", "react-positive", "eager-idle", "squabble-talk", "squabble-listen", "squabble-interject"])(
     "moves the beak in %s",
     (name) => {
       const clip = rig.clips.find((c) => c.name === name)!;
@@ -242,5 +243,75 @@ describe("chick.glb: what the manifest promises", () => {
     let peaks = 0;
     for (let i = 1; i < angle.length - 1; i++) if (angle[i]! > 8 && angle[i]! >= angle[i - 1]! && angle[i]! > angle[i + 1]!) peaks++;
     expect(peaks).toBeGreaterThanOrEqual(9);
+  });
+
+  // FR-16 (the huddle), pass FR-H: the three squabble clips.
+  const jawAngles = (name: string): number[] => {
+    const track = rig.clips.find((c) => c.name === name)!.tracks.find((t) => t.node === "jaw" && t.path === "rotation")!;
+    return Array.from(track.values).filter((_, i) => i % 4 === 3).map((w) => (2 * Math.acos(Math.min(1, Math.abs(w))) * 180) / Math.PI);
+  };
+  const openings = (angle: number[], above: number): number[] => {
+    const at: number[] = [];
+    for (let i = 1; i < angle.length - 1; i++) if (angle[i]! > above && angle[i]! >= angle[i - 1]! && angle[i]! > angle[i + 1]!) at.push(i);
+    return at;
+  };
+
+  it("has the squabble clips at their lengths and loop flags, as own clips", () => {
+    for (const [name, seconds, loop] of [["squabble-talk", 2.0, true], ["squabble-listen", 2.0, true], ["squabble-interject", 0.625, false]] as const) {
+      const row = manifest.find((m) => m.name === name)!;
+      expect(row.seconds, name).toBeCloseTo(seconds, 6);
+      expect(row.loop, name).toBe(loop);
+      expect(sidecar.own_clips, name).toContain(name);
+      expect(sidecar.replaces_shared, name).not.toContain(name);
+    }
+  });
+
+  it.each(["squabble-talk", "squabble-listen", "squabble-interject"])("ends %s where it began on every track (a loop closes; the one-shot returns)", (name) => {
+    for (const track of rig.clips.find((c) => c.name === name)!.tracks) {
+      const size = track.path === "rotation" ? 4 : 3;
+      const all = Array.from(track.values);
+      for (let i = 0; i < size; i++) expect(all[all.length - size + i]!, `${name} ${track.node}.${track.path}`).toBeCloseTo(all[i]!, 5);
+    }
+  });
+
+  it("starts and ends squabble-interject at the rest pose", () => {
+    for (const track of rig.clips.find((c) => c.name === "squabble-interject")!.tracks) {
+      const node = rig.nodes.find((n) => n.name === track.node)!;
+      const rest = track.path === "rotation" ? node.rotation : track.path === "translation" ? node.translation : node.scale;
+      const size = rest.length;
+      const all = Array.from(track.values);
+      for (let i = 0; i < size; i++) {
+        expect(all[i]!, `${track.node}.${track.path} first`).toBeCloseTo(rest[i]!, 5);
+        expect(all[all.length - size + i]!, `${track.node}.${track.path} last`).toBeCloseTo(rest[i]!, 5);
+      }
+    }
+  });
+
+  it("argues in squabble-talk: at least nine jaw openings in 2 s, not evenly spaced, and wider than speak's", () => {
+    const angle = jawAngles("squabble-talk");
+    const at = openings(angle, 8);
+    expect(at.length).toBeGreaterThanOrEqual(9);
+    const gaps = at.slice(1).map((v, i) => v - at[i]!);
+    expect(Math.max(...gaps) - Math.min(...gaps)).toBeGreaterThanOrEqual(2); // frames: not a metronome
+    expect(Math.max(...angle)).toBeGreaterThan(Math.max(...jawAngles("speak")));
+  });
+
+  it("mutters in squabble-listen (smaller than the talk) and throws the beak widest in squabble-interject", () => {
+    const listen = jawAngles("squabble-listen");
+    expect(openings(listen, 3).length).toBeGreaterThanOrEqual(5);
+    expect(Math.max(...jawAngles("squabble-interject"))).toBeGreaterThan(Math.max(...jawAngles("squabble-talk")));
+  });
+
+  it("keeps the squabble on the spot: the hips never move more than 0.1 GLB units from rest", () => {
+    // 0.1 GLB units = 3.3 au; the clips are cross-faded at random offsets (FR-16)
+    for (const name of ["squabble-talk", "squabble-listen", "squabble-interject"]) {
+      const track = rig.clips.find((c) => c.name === name)!.tracks.find((t) => t.node === "hips" && t.path === "translation")!;
+      const rest = rig.nodes.find((n) => n.name === "hips")!.translation;
+      const all = Array.from(track.values);
+      for (let i = 0; i < all.length; i += 3) {
+        const d = Math.hypot(all[i]! - rest[0]!, all[i + 1]! - rest[1]!, all[i + 2]! - rest[2]!);
+        expect(d, `${name} key ${i / 3}`).toBeLessThan(0.1);
+      }
+    }
   });
 });
