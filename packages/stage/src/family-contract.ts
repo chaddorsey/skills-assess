@@ -162,6 +162,15 @@ export interface FamilySidecar {
   >;
 }
 /**
+ * Shared clips a character may replace with its own (sidecar
+ * `replaces_shared`). Amendment F1-d allowed only `eager-idle`; owner decision
+ * FR-3 (plan "Family-ready pass", 2026-11-29) adds the four arm clips whose
+ * shared arcs meet wide heads. Every other shared clip stays byte-identical
+ * across characters. Mirror this list in assets/family/blender/build_character.py.
+ */
+export const FAMILY_REPLACEABLE_CLIPS: readonly string[] = ["eager-idle", "celebrate", "react-positive", "point", "indicate-region"];
+
+/**
  * How far the runtime carries a character while a clip plays (task A4): per
  * play of the clip (per loop for a loop), `forward` GLB units along its facing
  * (negative = back) and `up` GLB units, spread evenly over the clip-time
@@ -351,6 +360,7 @@ export function checkFamilyRig(input: FamilyCheckInput): FamilyProblem[] {
         bad("C-OVR-3", `"${name}" may not be replaced`);
       }
       if (side && side.shared !== !side.replaces_shared) bad("C-OVR-1", `"${name}": shared and replaces_shared disagree`);
+      if (side && side.replaces_shared && !FAMILY_REPLACEABLE_CLIPS.includes(name)) bad("C-OVR-4", `"${name}" is not one of the replaceable shared clips (FR-3)`);
     }
     if (side?.moves !== undefined) bad("C-TRAVEL-2", `"${name}" has a free-text "moves" note; use "travel"`);
     if (side?.travel !== undefined) {

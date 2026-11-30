@@ -88,7 +88,7 @@ if REST_ONLY:
     raise SystemExit(0)
 
 # ----------------------------------------------------------------- clip table
-REPLACEABLE = ("eager-idle",)                          # plan, Amendment F1-d
+REPLACEABLE = ("eager-idle", "celebrate", "react-positive", "point", "indicate-region")  # F1-d, widened by FR-3; = FAMILY_REPLACEABLE_CLIPS in family-contract.ts
 rows = [dict(extra, name=n, seconds=s, loop=l, fn=fn, shared=True) for n, s, l, fn, extra in clips_shared.SHARED]
 SHARED_NAMES = [r["name"] for r in rows]
 if spec.get("clips"):

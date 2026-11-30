@@ -13,7 +13,7 @@
 // - "the shared clips are byte-identical to the mannequin's" = every shared
 //   clip NOT listed in the manifest's `replaces_shared`, compared with
 //   compareSharedClips (channel sets, key times and key values bit for bit),
-//   and `replaces_shared` is a subset of ["eager-idle"] (Amendment F1-d).
+//   and `replaces_shared` is a subset of FAMILY_REPLACEABLE_CLIPS (Amendment F1-d, widened by FR-3).
 // - "two builds give identical bytes" = Blender runs twice into temporary
 //   folders; the GLB and both JSON files are compared with each other and
 //   with the committed files. Needs Blender ($BLENDER, default
@@ -36,6 +36,7 @@ import {
   type FamilyRig,
   type FamilySidecar,
   type SkeletonBone,
+  FAMILY_REPLACEABLE_CLIPS,
 } from "./family-contract";
 import { readFamilyGlb, type FamilyGlb } from "./family-glb";
 
@@ -43,7 +44,7 @@ const ID = "chick";
 const OWN_CLIPS = ["eager-idle", "enter-drop", "egg-wobble", "hatch"] as const;
 const ADDON_NODES = ["jaw", "tuft", "eggshell_cap", "eggshell_lower"] as const;
 const MAX_BYTES = 1_300_000;
-const REPLACEABLE: readonly string[] = ["eager-idle"]; // Amendment F1-d
+const REPLACEABLE = FAMILY_REPLACEABLE_CLIPS; // Amendment F1-d as widened by FR-3
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "..", "..", "..");

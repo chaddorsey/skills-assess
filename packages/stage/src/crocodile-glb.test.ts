@@ -36,6 +36,7 @@ import {
   type FamilyRig,
   type FamilySidecar,
   type SkeletonBone,
+  FAMILY_REPLACEABLE_CLIPS,
 } from "./family-contract";
 import { readFamilyGlb, type FamilyGlb } from "./family-glb";
 
@@ -43,7 +44,7 @@ const ID = "crocodile";
 const OWN_CLIPS = ["eager-idle", "enter-slide", "prone-to-stand", "tail-thump", "jaw-clack"] as const;
 const ADDON_NODES = ["jaw", "tail_1", "tail_2", "tail_3", "tail_4", "tail_5"] as const;
 const MAX_BYTES = 1_300_000;
-const REPLACEABLE: readonly string[] = ["eager-idle"]; // Amendment F1-d
+const REPLACEABLE = FAMILY_REPLACEABLE_CLIPS; // Amendment F1-d as widened by FR-3
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "..", "..", "..");
