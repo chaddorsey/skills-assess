@@ -453,6 +453,14 @@ started; neither exists in 3D, so neither has clips or exits. Work proceeds
 with chick, crocodile, rabbit. C2's 4- and 5-board layouts use stand-ins
 (a second instance of a built animal, or the mannequin) in the extra slots.
 
+**FR-12, 2026-11-30 (owner):** "Staggered is good." C2's layout is
+"stagger" (`FR-C.md` C2; `apps/activity/src/features/family.ts`). "focus" is
+not pursued as a layout; whether one sibling may lift its board to draw
+attention (the orchestrator's suggested combination) is not decided.
+The owner also raised the screen mouth on characters that have a physical
+mouth (crocodile jaw, chick beak, rabbit teeth); open, see the question of
+the same date in the session and `docs/completion/F3.md` "A mouth".
+
 **Progress (read from disk).** `family-fr-a` was merged into `family` on
 2026-11-30 (`b245fec`) after the full stage e2e: 54 passed, 3 timed out under
 machine load (load ~28) and passed when re-run alone. Work continues on
@@ -473,7 +481,7 @@ machine load (load ~28) and passed when re-run alone. Work continues on
   `apps/activity/e2e/family.spec.ts`, shots `docs/completion/FR-shots/D1/`.
 - D2: proposal amended by FR-10e/f; built in the engine plan's next pass.
 - C2: prototypes "stagger" and "focus" built and shot at 3/4/5 boards
-  (`FR-C.md` C2, `FR-shots/C2/`); owner to choose.
+  (`FR-C.md` C2, `FR-shots/C2/`); owner chose stagger (FR-12).
 - Open: C4 picking, D4 collisions log, A6
   performance on a real GPU, E11–E14, sibling speech bubbles (FR-10e).
 - Owner questions of 2026-11-30 closed by FR-10.
