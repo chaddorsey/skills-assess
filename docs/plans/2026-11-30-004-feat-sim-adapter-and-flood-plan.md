@@ -337,7 +337,7 @@ the schema byte test that S0 adds passes.
 
 ### Wave 0
 
-- [ ] **S0: A committed baseline and a suite that can be trusted** — Model: Opus 5.5
+- [x] **S0: A committed baseline and a suite that can be trusted** — Model: Opus 5.5
 
 **Goal:** Confirm the committed baseline, record the gates' results at it, add the missing
 schema byte test, and diagnose the intermittent `m1.spec.ts` failure (handoff §8, item 3).
