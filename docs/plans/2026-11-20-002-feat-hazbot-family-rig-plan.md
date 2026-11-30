@@ -617,7 +617,8 @@ machine load (load ~28) and passed when re-run alone. Work continues on
 - C4: changeable sign pick built (FR-14; `FR-C4-proposal.md` "Built").
 - `family-fr-a` merged into `family` again as `54bc4b4` (2026-11-30):
   311 unit tests and the full stage e2e (57 passed, 49 min) green.
-- FR-16 (the huddle): in progress on `family-fr-b`.
+- FR-16 (the huddle) built on `family-fr-b`: runtime `deliberate()`, Fable
+  squabble clips for chick, crocodile, rabbit; see `docs/completion/FR-H.md`.
 - Open: D4 collisions log, A6
   performance on a real GPU, E11–E14, sibling speech bubbles (FR-10e).
 - Owner questions of 2026-11-30 closed by FR-10.
