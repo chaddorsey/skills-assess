@@ -2,6 +2,7 @@
   "id": "chick",
   "about": "Unit F3, the pathfinder character: a hatchling robot that never took its eggshell off. Written by hand from docs/design/family/chick/ (turnaround, NOTES.md, build.py numbers), on assets/family/skeleton.json. Sheet units convert as au = sheet x 0.3435 (0.213 / 0.62), heights measured up from the ground line, plus about 1.5 au because the skeleton's joints sit higher than the STYLE.md plan's. Points are [front, left, up] in au (1 au = 2/66 GLB units) or bone-relative; see assets/family/blender/lib.py and docs/completion/F3.md.",
   "scale": 0.62,
+  "screen_mouth": false,
   "outline": 0.55,
   "palette": {
     "outline": "#070D28",

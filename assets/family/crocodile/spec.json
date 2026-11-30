@@ -2,6 +2,7 @@
   "id": "crocodile",
   "about": "Unit F4: the crocodile -- patient, watches before committing. Written from docs/design/family/crocodile/ (turnaround, NOTES.md, build.py numbers) on assets/family/skeleton.json; head, snout, jaw and scutes REVISED in the family-ready pass (2026-11-30, docs/completion/FR-E-crocodile.md; numbers derived by docs/completion/FR-E-crocodile-gen.py). Plan units convert as au = plan x 0.213, heights up from the ground plus about 1.5 au. Hazbot's face block is kept exactly (centre [0,0,41.85]). Round it: a rounder green skull, a green hood rim (tube) on the block's front edge that leaves a thin blue frame, jowls that widen the head toward the snout, a nape. THE SNOUT (rigid, on `head`) HANGS BELOW THE PICTOGRAM CARD: the card's bottom edge is 30.8 au up and every snout part tops out at or under 30.4, so nothing covers the card from the front (packages/stage/src/card-clear.test.ts). The long snout is one lathe tilted 10 degrees down, so the front view sees its top, its nostril bumps and its teeth as a snout pointing at the viewer; the hinged lower `jaw` is a lathe tilted 5 degrees under it. Back scutes are wide plates raked upward so they show from behind. The tail chain tail_1..tail_5 rests straight back on the centre plane (contract C-REST-5); its curl to the character's left is a pose of eager-idle. Points are [front, left, up] in au (1 au = 2/66 GLB units); see assets/family/blender/lib.py and docs/completion/F4.md.",
   "scale": 0.9,
+  "screen_mouth": false,
   "outline": 0.55,
   "palette": {
     "outline": "#070D28",

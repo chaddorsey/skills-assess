@@ -172,6 +172,9 @@ export const FAMILY_REPLACEABLE_CLIPS: readonly string[] = [
   "eager-idle", "celebrate", "react-positive", "point", "indicate-region",
   // FR-10b (owner, 2026-11-30): widened; replacing is allowed, not required
   "react-concern", "change-of-mind", "react-surprise", "scramble-run",
+  // FR-13 (owner, 2026-11-30): no screen mouth on the siblings; a character's
+  // own `speak` moves its jaw, beak or muzzle (siblings may speak, FR-10e)
+  "speak",
 ];
 
 /**

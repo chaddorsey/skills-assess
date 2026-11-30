@@ -59,6 +59,7 @@
       "brow_R",
       "mouth"
     ],
+    "screen_mouth": true,
     "card": {
       "node": "screen_card",
       "material": "screen_card",

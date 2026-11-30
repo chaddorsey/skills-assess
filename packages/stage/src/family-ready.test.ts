@@ -508,3 +508,37 @@ describe("FR-10f: exits reuse the entrance where it travels forward, else fade",
     expect(k.offstage).toBe(false);
   });
 });
+
+describe("FR-13: no screen mouth on a sibling whose costume has a mouth", () => {
+  for (const id of ANIMALS) {
+    it(`${id}: manifest face.screen_mouth is false; the mouth node stays at scale 0 through clips and the card`, async () => {
+      const c = await load(id);
+      expect(c.manifest.face.screen_mouth).toBe(false);
+      const mouth = c.model.getObjectByName("mouth")!;
+      expect(mouth.scale.length()).toBe(0); // from construction
+      let worst = 0;
+      for (const clip of ["speak", "react-surprise", "react-positive", "blink"]) {
+        if (!c.actions[clip]) continue;
+        void c.play(clip, { fade: 0 });
+        for (let i = 0; i < 90; i++) {
+          c.update(1 / 60);
+          worst = Math.max(worst, mouth.scale.length());
+        }
+      }
+      expect(worst).toBe(0);
+      c.showCard(new THREE.Texture());
+      tick(c, 5);
+      c.hideCard();
+      tick(c, 1);
+      expect(mouth.scale.length()).toBe(0);
+      // the rest of the face comes back with the card hidden
+      for (const n of ["eye_L", "eye_R", "brow_L", "brow_R"]) expect(c.model.getObjectByName(n)!.scale.length()).toBeGreaterThan(0.5);
+    });
+  }
+  it("mannequin (no costume mouth): screen_mouth true, the mouth shows", async () => {
+    const c = await load("mannequin");
+    expect(c.manifest.face.screen_mouth).toBe(true);
+    tick(c, 10);
+    expect(c.model.getObjectByName("mouth")!.scale.length()).toBeGreaterThan(0.5);
+  });
+});

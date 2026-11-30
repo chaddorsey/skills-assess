@@ -97,7 +97,7 @@ describe(`${ID}.glb: the plan's F4 metrics`, () => {
   it("holds every shared clip it does not replace byte-identical to the mannequin's", () => {
     const shared = FAMILY_SHARED_CLIP_NAMES.filter((n) => !sidecar.replaces_shared.includes(n));
     expect(shared.length).toBe(25 - sidecar.replaces_shared.length);
-    // FR-3: only FAMILY_REPLACEABLE_CLIPS may be replaced, so the others (16 since FR-10b) are always shared
+    // FR-3: only FAMILY_REPLACEABLE_CLIPS may be replaced, so the others (15 since FR-10b and FR-13) are always shared
     expect(shared.length).toBeGreaterThanOrEqual(25 - FAMILY_REPLACEABLE_CLIPS.length);
     expect(compareSharedClips(mannequin, rig, shared)).toEqual([]);
     for (const name of shared) expect(sidecar.clips[name]!.shared).toBe(true);
@@ -107,7 +107,7 @@ describe(`${ID}.glb: the plan's F4 metrics`, () => {
     const shared = FAMILY_SHARED_CLIP_NAMES.filter(
       (n) => !sidecar.replaces_shared.includes(n) && !chickSidecar.replaces_shared.includes(n),
     );
-    // FR-3: whatever either replaces is one of FAMILY_REPLACEABLE_CLIPS; the others (16 since FR-10b) are common to both
+    // FR-3: whatever either replaces is one of FAMILY_REPLACEABLE_CLIPS; the others (15 since FR-10b and FR-13) are common to both
     for (const n of FAMILY_SHARED_CLIP_NAMES) if (!FAMILY_REPLACEABLE_CLIPS.includes(n)) expect(shared).toContain(n);
     expect(compareSharedClips(chick, rig, shared)).toEqual([]);
   });

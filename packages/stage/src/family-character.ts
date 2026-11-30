@@ -55,6 +55,8 @@ export interface FamilyManifest extends FamilySidecar {
   readonly bounds: { readonly min: readonly number[]; readonly max: readonly number[] };
   readonly face: {
     readonly hide_nodes: readonly string[];
+    /** FR-13: false on a sibling whose costume has a mouth; the `mouth` node is kept at scale 0. Absent = true. */
+    readonly screen_mouth?: boolean;
     readonly card: { readonly node: string; readonly material: string; readonly width: number; readonly height: number };
   };
   readonly telescope: { readonly stroke: number; readonly nodes: Readonly<Record<Hand, readonly string[]>> };
@@ -333,7 +335,10 @@ export class FamilyCharacter extends Character implements SignHost {
       node: card.node,
       material: card.material,
       aspect: card.width / card.height,
+      // FR-13: no screen mouth on a sibling whose costume has one
+      alwaysHidden: manifest.face.screen_mouth === false ? ["mouth"] : [],
     });
+    this.card.enforce();
     this.unitPixels = opts.unitPixels ?? DEFAULT_UNIT_PIXELS;
     this.setUnitPixels(this.unitPixels);
   }

@@ -461,6 +461,34 @@ The owner also raised the screen mouth on characters that have a physical
 mouth (crocodile jaw, chick beak, rabbit teeth); open, see the question of
 the same date in the session and `docs/completion/F3.md` "A mouth".
 
+**FR-13, 2026-11-30 (owner):** "This is good, yes -- let's go with it. If
+there are good ways in the Fable pass to add appropriate tweaks for additional
+mouth expressiveness without significant additional effort, we should explore
+them, yes, including giving them the speaking and reaction movements the
+screen mouth used to carry." Decided from side-by-side stills
+(`docs/completion/FR-shots/mouth/`, page `packages/stage/test-page/mouth.html`).
+- The siblings (chick, crocodile, rabbit) show **no screen mouth**: spec key
+  `screen_mouth: false` -> manifest `face.screen_mouth: false` -> the runtime
+  keeps the `mouth` node at scale 0 (`ScreenCard` `alwaysHidden`). GLBs
+  unchanged (byte-identical on rebuild). The costume piece is the mouth.
+- **An exception to the README rule** that the family's "eyes, brows, mouth
+  and blink must match Hazbot's": eyes, brows and blink still match; the
+  mouth does not apply to a sibling with a costume mouth. Hazbot's face is
+  unchanged (its smile stays). The mannequin keeps its screen mouth.
+- Rejected: keeping the smile above the jaw/beak (reads as two mouths — the
+  owner's own observation); dropping it only on crocodile and chick (the
+  rabbit's nose and teeth read as its mouth just as well in the stills).
+- Finding: no shared clip ever keyed the screen mouth (the family's shared
+  `speak` is a wordless "offer"), so hiding it removes no motion. Jaws
+  already move in own clips (crocodile `jaw-clack` and its reactions, the
+  chick's beak in its own clips); the rabbit's nose and teeth are rigid on
+  `head`.
+- `speak` joins `FAMILY_REPLACEABLE_CLIPS` (sibling bubbles, FR-10e). The
+  Fable pass (with FR-10b's four clips) gives each sibling a `speak` that
+  works its jaw/beak/muzzle and moves the costume mouth in its reactions,
+  with cheap extra mouth expressiveness where the character allows (e.g. a
+  rabbit muzzle add-on bone for a nose twitch and teeth).
+
 **Progress (read from disk).** `family-fr-a` was merged into `family` on
 2026-11-30 (`b245fec`) after the full stage e2e: 54 passed, 3 timed out under
 machine load (load ~28) and passed when re-run alone. Work continues on

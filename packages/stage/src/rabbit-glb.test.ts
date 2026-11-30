@@ -111,9 +111,9 @@ describe(`${ID}.glb: the plan's F5 metrics`, () => {
   it("holds every shared clip it does not replace byte-identical to the mannequin's and the chick's", () => {
     const shared = FAMILY_SHARED_CLIP_NAMES.filter((n) => !sidecar.replaces_shared.includes(n));
     expect(shared.length).toBe(25 - sidecar.replaces_shared.length);
-    // the floor (FR-3, FR-10b): the 16 clips outside FAMILY_REPLACEABLE_CLIPS are always shared
+    // the floor (FR-3, FR-10b): the 15 clips outside FAMILY_REPLACEABLE_CLIPS are always shared
     const always = FAMILY_SHARED_CLIP_NAMES.filter((n) => !(REPLACEABLE as readonly string[]).includes(n));
-    expect(always.length).toBe(16); // 20 until FR-10b (2026-11-30) added four clips to FAMILY_REPLACEABLE_CLIPS
+    expect(always.length).toBe(15); // 20 until FR-10b added four clips, 16 until FR-13 added speak (both 2026-11-30)
     for (const name of always) expect(shared).toContain(name);
     expect(compareSharedClips(mannequin, rig, shared)).toEqual([]);
     // against the chick: leave out what EITHER character replaces

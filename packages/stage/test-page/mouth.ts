@@ -1,7 +1,7 @@
-// Screen-mouth comparison page (owner question 2026-11-30, plan
-// "Family-ready pass" FR-12 note): the siblings as built (Hazbot's screen
-// smile above a jaw, beak or teeth) in the top row, and the same siblings with
-// the screen mouth hidden in the bottom row. Hazbot, whose face never changes,
+// Screen-mouth comparison page (owner question 2026-11-30; decided as FR-13,
+// plan "Family-ready pass"): the siblings as first built (Hazbot's screen
+// smile above a jaw, beak or teeth) in the top row, and as built since FR-13
+// (no screen mouth) in the bottom row. Hazbot, whose face never changes,
 // stands at the left of both rows for reference. `?clip=<name>` holds every
 // character in that clip at `?t=` (0..1, default 0.5) instead of idle.
 // Dev page only; nothing here changes a character.
@@ -55,14 +55,16 @@ const ready = (async () => {
       c.setPosition(COLS[id], y);
       pose(c);
       label(id, COLS[id], y);
-      if (row === 1) {
-        // hide the screen mouth: the card's per-frame enforce runs last in
-        // FamilyCharacter.update, so the mouth is scaled to 0 after it
+      if (row === 0) {
+        // since FR-13 the siblings are built without a screen mouth; the top
+        // row shows it back, as built before, for the comparison: the card's
+        // per-frame enforce runs last in FamilyCharacter.update, so the mouth
+        // is restored to scale 1 after it
         const mouth = c.model.getObjectByName("mouth")!;
         const enforce = c.card.enforce.bind(c.card);
         c.card.enforce = () => {
           enforce();
-          mouth.scale.setScalar(0);
+          mouth.scale.setScalar(1);
         };
       }
       all.push(c);

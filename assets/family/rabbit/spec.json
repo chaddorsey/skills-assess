@@ -2,6 +2,7 @@
   "id": "rabbit",
   "about": "Unit F5: the rabbit, a lilac robot of Hazbot's make whose two jointed, pink-lined ears do most of its talking. Written by hand from docs/design/family/rabbit/ (turnaround-neutral, NOTES.md, build.py numbers), on assets/family/skeleton.json. Sheet units convert as au = sheet x 0.213 (scale 1.0), heights measured up from the ground line. Points are [front, left, up] in au (1 au = 2/66 GLB units) or bone-relative; see assets/family/blender/lib.py and docs/completion/F5.md. The face is Hazbot's, unaltered (`face` is not set): it lies on the blue block that is the mannequin's head, and the lilac skull is built round and behind that block. Revised in the family-ready pass (docs/completion/FR-E-rabbit.md): a rounder, wider skull so the lilac frame shows all round the fixed visor block; ears 27% wider and set wider apart; a deeper Z-fold in the legs and a longer foot. The legs are on the shared bones; the length is stored in the long foot and shows when the ankle opens (clips_rabbit.py).",
   "scale": 1.0,
+  "screen_mouth": false,
   "outline": 0.55,
   "palette": {
     "outline": "#070D28",
