@@ -106,6 +106,17 @@ below; later amendments to this plan start at **78**.
     ruling; the owner's rulings behind it are plan 005's amendments 72–76. Later
     amendments to this plan start at **78**, shared with plan 005's sequence.
 
+## Amendments made during execution
+
+78. **S4 and S6 may modify `apps/activity/src/sims/wildfire-model/adapter.ts`** (recorded
+    2026-11-30 by the orchestrator, not an owner ruling). S4 creates wildfire's
+    `run-lifecycle.ts` and `run-data.ts` and S6 creates its `layout.ts`, `predicates.ts` and
+    `scripts.ts`; neither unit's Files list named `adapter.ts`, and S1 (commit `13be426`)
+    made no slot files for them, so the new files could not be wired in. Evidence:
+    `docs/completion/S1.md`. This adds the file to both lists under the rule in
+    "Implementation units" ("a file a unit must touch that its list omits is added to the
+    list in this plan, by amendment, before it is edited"). Later amendments start at **79**.
+
 ## Problem frame
 
 Hazbot was built against one simulation. Of 107 non-test source files, 50 are generic, 4
@@ -375,7 +386,7 @@ failure anywhere else fails the gate.
 
 ### Wave 1 — sequential
 
-- [ ] **S1: The adapter interface, the registry, and wildfire behind it** — Model: Opus 5.5
+- [x] **S1: The adapter interface, the registry, and wildfire behind it** — Model: Opus 5.5
 
 **Goal:** Declare `SimAdapter`, create the registry, and make a wildfire adapter that wraps
 the existing modules without changing them.
