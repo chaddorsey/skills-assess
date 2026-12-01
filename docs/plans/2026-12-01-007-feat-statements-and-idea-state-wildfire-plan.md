@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendment 8 added by the orchestrator and amendments 9 and 10 ruled by the owner (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendment 8 added by the orchestrator and amendments 9, 10 and 11 ruled by the owner (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -155,6 +155,21 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
     the defect, and does not touch `packages/stage`. Amendment 5 is read as: once `f660855` is on `main`
     and merged into `statements`, T6 may assert a held pose; before that it does not. This session has
     not read the fix or run `hold.test.ts`.
+11. **No statement is posed before the session's first completed run** (the owner, 2026-12-01). The
+    orchestrator's report `docs/REPORT-2026-12-01-plan-001-units-12-18-and-plan-007.md` (section 2.4)
+    found that plan 001's unit 15 requires no words in the prompt area before the first run ends, while
+    T3 allows a statement card with no completed run, and suggested this rule. Owner: "We may
+    ultimately put words/cards up, but if useful for this run, then do the plan 007 amendment." So the
+    rule holds for this plan and may be lifted later; it is not a standing product decision.
+    The orchestrator's reading of what it changes:
+    - **T5:** the policy row never poses a statement while the record holds no completed run in this
+      session (any page). Add to T5's "Done when": a test shows no statement is posed before the first
+      completed run.
+    - **T3:** its e2e completes one run first, then has the statement posed, then answers Wonder, runs
+      base and top, and answers Disagree with that run cited. The card's "no completed run" state
+      (says so, offers Wonder) stays in the card and is covered by a unit test of the card, since a
+      script could still pose one early; the e2e does not reach it.
+    - Nothing else changes.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test

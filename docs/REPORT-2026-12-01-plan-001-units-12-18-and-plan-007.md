@@ -148,6 +148,13 @@ Left out: unit 12, unit 16, covers, weighted coverage, and a live model.
 - Whether a model may choose among approved statements (recorded mode now; live later, with spending).
 - Whether question capture is in the MVP or a plan of its own.
 
+## Owner's answers, 2026-12-01
+
+- On the first-run rule: "We may ultimately put words/cards up, but if useful for this run, then do
+  the plan 007 amendment." Recorded as PLAN007 amendment 11.
+- On units 16 and 17: "Agree that 16 and 17 are their own plan either apart or together." So student
+  marking and question capture are out of the MVP in section 3 (item 5 is dropped from it).
+
 ## Not verified
 
 - Nothing was run; every statement about the code is from reading it at `8ec7162`.
