@@ -65,6 +65,10 @@ export const describeRegion = (ref: RegionRef): string => {
       return "spark";
     case "town":
       return "town";
+    // Plan 004 amendment 94(a): another simulation's region (flood's
+    // `gauge-1`..`gauge-3`), named as it is, with spaces for hyphens.
+    default:
+      return ref.name.replace(/-/g, " ");
   }
 };
 const refText = (ref: RegionRef): string => `region ${ref.name}${ref.index === undefined ? "" : `[${ref.index}]`}`;

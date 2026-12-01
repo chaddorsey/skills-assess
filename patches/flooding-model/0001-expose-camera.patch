@@ -1,0 +1,53 @@
+From ceaccef3efcd94e59aa8c60f3862a78b830b0fb1 Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Expose the live camera and camera controls on window
+
+The camera is drei's PerspectiveCamera and the CameraControls instance is held
+in a local ref; the store's ui.cameraPos is copied from it only when a drag
+ends, and ui.cameraTarget is never updated by an orbit or truck. Publish the
+live camera as window.hazbotCamera and the CameraControls as
+window.hazbotCameraControls, refreshed every frame, so a same-origin host page
+can read the projection to place overlays over the map. Additive; no
+behaviour change.
+
+diff --git a/src/components/view-3d/view-3d.tsx b/src/components/view-3d/view-3d.tsx
+index cc3781e..2243d4d 100644
+--- a/src/components/view-3d/view-3d.tsx
++++ b/src/components/view-3d/view-3d.tsx
+@@ -1,5 +1,5 @@
+ import React, { useEffect, useLayoutEffect, useRef } from "react";
+-import { Canvas, useThree } from "@react-three/fiber";
++import { Canvas, useFrame, useThree } from "@react-three/fiber";
+ import { useStores } from "../../use-stores";
+ import { DEFAULT_UP } from "./helpers";
+ import { CameraControls, PerspectiveCamera } from "@react-three/drei";
+@@ -28,6 +28,20 @@ const ShutterbugSupport = () => {
+   return null;
+ };
+ 
++// Publishes the live three.js camera and the drei CameraControls on window, so a host page that embeds the
++// model in a same-origin iframe can read the projection (camera.projectionMatrix, camera.matrixWorldInverse) and
++// the controls' target and limits, to place its own overlays over the map. The store's ui.cameraPos is copied only
++// when a drag ends and ui.cameraTarget is never updated, so neither can stand in for the live camera. Additive.
++const CameraExposer = ({ controlsRef }: { controlsRef: React.RefObject<CameraControls> }) => {
++  const camera = useThree((state) => state.camera);
++  useFrame(() => {
++    const w = window as unknown as { hazbotCamera?: unknown; hazbotCameraControls?: unknown };
++    w.hazbotCamera = camera;
++    w.hazbotCameraControls = controlsRef.current ?? undefined;
++  });
++  return null;
++};
++
+ export const View3d = observer(() => {
+   const { simulation, ui } = useStores();
+   const config = simulation.config;
+@@ -97,6 +111,7 @@ export const View3d = observer(() => {
+       { ui.placesLayerEnabled && config.placeLabelsImg && <Terrain textureImg={config.placeLabelsImg} /> }
+       { ui.poiLayerEnabled && config.pointsOfInterestImg && <Terrain textureImg={config.pointsOfInterestImg} /> }
+       <ShutterbugSupport/>
++      <CameraExposer controlsRef={controlsRef}/>
+     </Canvas>
+     /* eslint-enable react/no-unknown-property */
+   );

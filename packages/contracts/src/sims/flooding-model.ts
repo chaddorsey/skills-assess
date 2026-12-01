@@ -2,9 +2,10 @@
 // ids, and its vocabulary (plan 004, unit S3; K3, K4). Types and constant
 // tables only.
 //
-// The vocabulary tables are empty in S3: S9 fills the anchors (FLOOD §5's
-// test ids for the bar controls; role and text for the tabs), the regions
-// (`gauge-1..3`) and the graph series, in this file.
+// The vocabulary tables were empty in S3; S9 filled them (anchors, regions and
+// graph series, below). They are literal (`as const`) so that the shared
+// unions in `actions.ts` (`AnyAnchorId`, `RegionName`, `GraphSeries`) include
+// them (S7, K3).
 
 import type { AnchorLocator, SimPage } from "../sim";
 
@@ -31,6 +32,51 @@ export interface FloodPage extends SimPage {
   readonly params: { readonly [key: string]: string };
 }
 
-export const FLOOD_ANCHORS: { readonly [id: string]: AnchorLocator } = {};
-export const FLOOD_REGION_NAMES: readonly string[] = [];
-export const FLOOD_GRAPH_SERIES: readonly string[] = [];
+// ---- Vocabulary (plan 004, unit S9; K3) ---------------------------------------
+
+// The controls in flood's bottom bar, left to right (FLOOD §5; S3's
+// measurements in docs/completion/S3.md). Each has a test id. `levees-button`
+// is drawn only on pages with `maxLevees > 0` (A4P5, A4P7, A5P5). Hazbot
+// presses none of them (plan 004, Boundaries).
+export const FLOOD_BAR_ANCHORS = {
+  "rain-intensity": { by: "testId", testId: "rain-intensity" },
+  "rain-duration": { by: "testId", testId: "rain-duration" },
+  "starting-water-level": { by: "testId", testId: "starting-water-level" },
+  "levees-button": { by: "testId", testId: "levees-button" },
+  "reload-button": { by: "testId", testId: "reload-button" },
+  "restart-button": { by: "testId", testId: "restart-button" },
+  "start-stop-button": { by: "testId", testId: "start-stop-button" },
+  "time-slider": { by: "testId", testId: "time-slider" },
+} as const satisfies { readonly [id: string]: AnchorLocator };
+
+// Every anchor, in the order the page walks its controls (an enclosing
+// container before what it contains):
+//  - the side panel, a fixed right half that does not slide (CSS-module class,
+//    unhashed: `[name]--[local]--__flooding-v1__`, FLOOD §1);
+//  - its tabs. Maps and Graph by role and visible text. The three gauge tabs
+//    all read "Gauge" (the number is an SVG icon; S3 measured), so each is
+//    found by its own border class instead; the tab panels carry the same
+//    class, hence `[role="tab"]`. Gauge tabs exist only on pages whose `tabs`
+//    list them (A3P4 and others; not A1P7 or A2P1);
+//  - the camera buttons over the top left of the map;
+//  - the bottom bar (FLOOD_BAR_ANCHORS).
+export const FLOOD_ANCHORS = {
+  "side-panel": { by: "css", selector: '[class*="app--sideContainer--"]' },
+  "maps-tab": { by: "role", role: "tab", text: "Maps" },
+  "graph-tab": { by: "role", role: "tab", text: "Graph" },
+  "gauge-1-tab": { by: "css", selector: '[role="tab"][class*="side-container--gauge1Border--"]' },
+  "gauge-2-tab": { by: "css", selector: '[role="tab"][class*="side-container--gauge2Border--"]' },
+  "gauge-3-tab": { by: "css", selector: '[role="tab"][class*="side-container--gauge3Border--"]' },
+  "zoom-in": { by: "testId", testId: "zoom-in" },
+  "zoom-out": { by: "testId", testId: "zoom-out" },
+  "reset-camera": { by: "testId", testId: "reset-camera" },
+  ...FLOOD_BAR_ANCHORS,
+} as const satisfies { readonly [id: string]: AnchorLocator };
+
+// The map's gauge markers, as regions (one each; drawn only when the page has
+// that gauge's tab). Located by `packages/sim-host/src/sims/flooding-model/`.
+export const FLOOD_REGION_NAMES = ["gauge-1", "gauge-2", "gauge-3"] as const;
+
+// The Graph tab's one line, "Total Flood Area vs. Time" (FLOOD §5). Its zone
+// is its position here, from 1.
+export const FLOOD_GRAPH_SERIES = ["flood-area"] as const;
