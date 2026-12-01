@@ -39,6 +39,7 @@ import { createRecord, type AssistHook, type EvidenceRecord } from "../evidence/
 import { openStore } from "../evidence/store";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
+import { placeRingWhenPresent } from "./ring";
 
 // How far Hazbot stands from what it attends to, so it is never on top of it
 // (plan "Interaction defaults": keep-out).
@@ -51,9 +52,6 @@ const HAND_GAP = 12;
 // not on the simulation either.
 const THINKING_STAND_BELOW = 170;
 const PULSE_MS = 1600;
-const PULSE_PAD = 6;
-// A pulsed control that moves this far has changed state; its ring ends.
-const PULSE_MOVED_PX = 24;
 // Unit E1: how long `openGraph` waits for the panel to finish sliding in, and
 // how often it looks.
 const GRAPH_SETTLE_MAX_MS = 3000;
@@ -138,7 +136,7 @@ export function surfaceTables(sim: SimAdapter): SurfaceCheck {
 // action whose simulation lacks one is refused with a reason naming it, and
 // its realiser never runs, so nothing is pressed or drawn. `view` needs a
 // region to frame; its camera is S7's capability and is not checked here.
-export type SurfaceCapability = "graphControl" | "regions" | "highlight" | "predicates";
+export type SurfaceCapability = "graphControl" | "regions" | "highlight" | "predicates" | "camera" | "graphRead";
 export const CAPABILITY_NEEDS: { readonly [T in ActionType]?: readonly SurfaceCapability[] } = {
   openGraph: ["graphControl"],
   closeGraph: ["graphControl"],
@@ -147,7 +145,11 @@ export const CAPABILITY_NEEDS: { readonly [T in ActionType]?: readonly SurfaceCa
   setGraphRange: ["graphControl"],
   highlight: ["regions", "highlight"],
   clearHighlight: ["highlight"],
-  view: ["regions"],
+  // Plan 004 amendment 88(b): framing a region moves the simulation's camera.
+  // `camera` is listed first so that the reason for a simulation with neither
+  // still ends "… and no regions capability", as S6's tests expect.
+  view: ["camera", "regions"],
+  restoreView: ["camera"],
   // A hold always waits on a predicate (`until` is required).
   hold: ["predicates"],
 };
@@ -478,38 +480,25 @@ export function mountActions(
     // episode ends), until its control leaves the screen, or until the
     // control moves to a new place (the graph tab slides when the panel opens). The action itself completes after PULSE_MS, so a rung's later
     // actions are not held up.
-    pulse(anchor: AnyAnchorId) {
-      const found = bridge.anchorRect(anchor);
-      if (!found.found) throw new Error(`control ${anchor} is not on screen`);
-      pulses.get(anchor)?.();
-      const ring = document.createElement("div");
-      ring.className = "pulse-ring";
-      ring.dataset.anchor = anchor;
-      ring.setAttribute("aria-hidden", "true");
-      const place = (r: Rect) =>
-        Object.assign(ring.style, {
-          left: `${r.x - PULSE_PAD}px`,
-          top: `${r.y - PULSE_PAD}px`,
-          width: `${r.width + 2 * PULSE_PAD}px`,
-          height: `${r.height + 2 * PULSE_PAD}px`,
-        });
-      place(found.rect);
-      document.body.appendChild(ring);
-      // Ends when the control leaves the screen or moves to a new place (the
-      // graph tab slides left when the panel opens: the cue has done its job).
-      const start = found.rect;
-      const follow = window.setInterval(() => {
-        const now = bridge.anchorRect(anchor);
-        if (!now.found || now.rect.width === 0 || Math.hypot(now.rect.x - start.x, now.rect.y - start.y) > PULSE_MOVED_PX) end();
-        else place(now.rect);
-      }, 100);
-      const end = () => {
-        window.clearInterval(follow);
-        ring.remove();
-        if (pulses.get(anchor) === end) pulses.delete(anchor);
-      };
-      pulses.set(anchor, end);
-      return new Promise<void>((resolve) => window.setTimeout(resolve, PULSE_MS));
+    //
+    // `opts.waitMs` is opt-in per call (plan 004 S8): when set, an absent
+    // control is waited for that long (the action rejects "never appeared"
+    // after). Absent, an absent control rejects at once, as for wildfire.
+    pulse(anchor: AnyAnchorId, opts?: { readonly waitMs?: number }) {
+      const show = placeRingWhenPresent({
+        anchor,
+        lookup: (id) => bridge.anchorRect(id),
+        waitMs: opts?.waitMs,
+      });
+      return show.then((ring) => {
+        pulses.get(anchor)?.();
+        const end = () => {
+          ring.end();
+          if (pulses.get(anchor) === end) pulses.delete(anchor);
+        };
+        pulses.set(anchor, end);
+        return new Promise<void>((resolve) => window.setTimeout(resolve, PULSE_MS));
+      });
     },
     clearPulse() {
       for (const end of [...pulses.values()]) end();
@@ -536,6 +525,12 @@ export function mountActions(
         return p && p.visible ? { x: p.x, y: p.y } : null;
       }
       case "graph":
+        // Plan 004 amendment 88(b): a graph target is read from the simulation's
+        // own graph reader; without one it is refused with a reason, like a
+        // region target without `regions`.
+        if (!hasCapability(sim, "graphRead")) {
+          throw new Error(`graph targets cannot be located: the simulation "${sim.key}" has no graphRead capability`);
+        }
         // A line on the simulation's graph, from the chart's own geometry
         // (patch 0003): halfway along the line, or the middle of its steepest
         // drawn stretch. Only a point the chart draws now, inside its plot
@@ -679,7 +674,7 @@ export function mountActions(
   };
 
   const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1 };
-  const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim) });
+  const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim), vocabulary: sim.vocabulary });
 
   // For tests: issue a request and read the record, as plain data.
   ctx.debug.dispatch = async (request: unknown): Promise<{ accepted: DispatchOutcome; completed: DispatchOutcome }> => {

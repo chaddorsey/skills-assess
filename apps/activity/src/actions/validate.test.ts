@@ -10,8 +10,13 @@ import {
   HOLD_MAX_MS_LIMIT,
   REJECTION_CODES,
   TEXT_MAX_LENGTH,
+  WILDFIRE_VOCABULARY,
+  type SimVocabulary,
 } from "@hazbot/contracts";
-import { validateAction, validateRequest, validateSource } from "./validate";
+import { createRecord } from "../evidence/record";
+import { createMemoryStore } from "../evidence/store";
+import { createDispatcher } from "./dispatcher";
+import { createValidator, validateAction, validateRequest, validateSource } from "./validate";
 
 const anchor = (id: string) => ({ kind: "anchor", id });
 const hold = {
@@ -322,5 +327,117 @@ describe("validateSource / validateRequest", () => {
       expect(() => validateAction(input)).not.toThrow();
       expect(validateRequest(input).ok).toBe(false);
     }
+  });
+});
+
+// ---- Plan 004, unit S7 (K3): a validator per simulation's vocabulary ----------
+
+// A vocabulary shaped like flood's will be once S9 fills it (FLOOD §5): bar
+// controls by test id, tabs by role and text, gauges as regions, one series,
+// no gate anchors and no predicates. Flood's own contracts table is empty
+// until S9 (packages/contracts/src/sims/flooding-model.ts); S9 should re-point
+// the first test below at it.
+const FLOOD_LIKE: SimVocabulary = {
+  anchors: {
+    "start-stop-button": { by: "testId", testId: "start-stop-button" },
+    "graph-tab": { by: "role", role: "tab", text: "Graph" },
+  },
+  regions: ["gauge"],
+  graphSeries: ["flood-area"],
+};
+
+describe("createValidator (plan 004, S7; K3)", () => {
+  it("wildfire's validator rejects an anchor that is in flood's table and not wildfire's, with the existing rejection code", () => {
+    // `start-stop-button` is flood's Start/Stop test id (FLOOD §5); wildfire's is `start-button`.
+    expect(Object.keys(WILDFIRE_VOCABULARY.anchors)).not.toContain("start-stop-button");
+    expect(Object.keys(FLOOD_LIKE.anchors)).toContain("start-stop-button");
+    const wildfire = createValidator(WILDFIRE_VOCABULARY);
+    for (const input of [
+      { type: "pulse", anchor: "start-stop-button" },
+      { type: "pointAt", target: anchor("start-stop-button") },
+    ]) {
+      for (const v of [wildfire.validateAction(input), validateAction(input)]) {
+        expect(v.ok, input.type).toBe(false);
+        if (!v.ok) {
+          expect(v.code).toBe("unknown-target");
+          expect(v.reason).toContain("start-stop-button");
+        }
+      }
+    }
+    // And the flood-like validator accepts it.
+    expect(createValidator(FLOOD_LIKE).validateAction({ type: "pulse", anchor: "start-stop-button" }).ok).toBe(true);
+  });
+
+  it("a validator made for wildfire's vocabulary decides every GOOD example as the module's exports do", () => {
+    const wildfire = createValidator(WILDFIRE_VOCABULARY);
+    for (const [type, input] of Object.entries(GOOD)) {
+      expect(wildfire.validateAction(input), type).toEqual(validateAction(input));
+    }
+    for (const input of [
+      { type: "highlightGraph", series: "zone4", stretch: "whole" },
+      { ...hold, until: "sim.nope" },
+      { ...hold, anchor: "right-panel" },
+      { type: "view", region: { name: "gauge" } },
+    ]) {
+      expect(wildfire.validateAction(input), JSON.stringify(input)).toEqual(validateAction(input));
+    }
+  });
+
+  it("a flood-like validator accepts its own anchors, regions and series, and none of wildfire's", () => {
+    const flood = createValidator(FLOOD_LIKE);
+    expect(flood.validateAction({ type: "lookAt", target: anchor("graph-tab") }).ok).toBe(true);
+    expect(flood.validateAction({ type: "pointAt", target: { kind: "region", region: { name: "gauge", index: 1 } } }).ok).toBe(true);
+    expect(flood.validateAction({ type: "pointAt", target: { kind: "graph", series: "flood-area", stretch: "whole" } }).ok).toBe(true);
+    expect(flood.validateAction({ type: "highlightGraph", series: "flood-area", stretch: "whole" }).ok).toBe(true);
+    // Wildfire's names are not flood's.
+    const no = (input: unknown) => {
+      const v = flood.validateAction(input);
+      if (v.ok) throw new Error(`accepted ${JSON.stringify(input)}`);
+      return v;
+    };
+    expect(no({ type: "lookAt", target: anchor("start-button") }).code).toBe("unknown-target");
+    expect(no({ type: "view", region: { name: "burned" } })).toMatchObject({ code: "unknown-target", reason: expect.stringContaining("(known: gauge)") });
+    expect(no({ type: "lookAt", target: { kind: "graph", series: "zone1", stretch: "whole" } }).code).toBe("unknown-target");
+    expect(no({ type: "highlightGraph", series: "zone1", stretch: "whole" }).code).toBe("invalid-parameter");
+    // No gate anchors: a known anchor may not be covered, and the reason says why.
+    const cover = no({ type: "cover", anchor: "start-stop-button" });
+    expect(cover.code).toBe("unknown-target");
+    expect(cover.reason).toContain("can only be looked at");
+    // No predicates: a hold's until names none.
+    expect(no({ ...hold, anchor: "start-stop-button", until: "sim.runStarted" }).code).toBe("unknown-target");
+  });
+
+  it("an empty list is reported as none, not as an empty enumeration", () => {
+    const empty = createValidator({ anchors: {}, regions: [], graphSeries: [] });
+    const v = empty.validateAction({ type: "view", region: { name: "burned" } });
+    expect(v).toMatchObject({ ok: false, code: "unknown-target", reason: expect.stringContaining("(known: none)") });
+    const g = empty.validateAction({ type: "highlightGraph", series: "zone1", stretch: "whole" });
+    expect(g).toMatchObject({ ok: false, code: "invalid-parameter", reason: expect.stringContaining("has none to name") });
+  });
+});
+
+describe("the dispatcher validates with the vocabulary it is given (plan 004, S7)", () => {
+  const dispatcherFor = (vocabulary?: SimVocabulary) => {
+    const record = createRecord({ store: createMemoryStore(), now: () => 1, sessionId: "test", runLifecycle: null });
+    const surface = { setPrompt: () => {}, clearPrompt: () => {}, pulse: () => {}, clearPulse: () => {} };
+    const dispatcher = createDispatcher({
+      record,
+      stream: { subscribe: () => () => {} },
+      context: { surface } as never,
+      ...(vocabulary ? { vocabulary } : {}),
+    });
+    return (action: unknown) => dispatcher.dispatch({ source: "script", action }).outcome();
+  };
+
+  it("with flood's vocabulary a flood anchor is dispatched and a wildfire anchor rejected; without one, wildfire's rules hold", () => {
+    const flood = dispatcherFor(FLOOD_LIKE);
+    expect(flood({ type: "pulse", anchor: "start-stop-button" })).toMatchObject({ ok: true });
+    expect(flood({ type: "pulse", anchor: "start-button" })).toMatchObject({ ok: false, code: "unknown-target" });
+    const wildfire = dispatcherFor(WILDFIRE_VOCABULARY);
+    expect(wildfire({ type: "pulse", anchor: "start-stop-button" })).toMatchObject({ ok: false, code: "unknown-target" });
+    expect(wildfire({ type: "pulse", anchor: "start-button" })).toMatchObject({ ok: true });
+    const none = dispatcherFor();
+    expect(none({ type: "pulse", anchor: "start-stop-button" })).toMatchObject({ ok: false, code: "unknown-target" });
+    expect(none({ type: "pulse", anchor: "start-button" })).toMatchObject({ ok: true });
   });
 });

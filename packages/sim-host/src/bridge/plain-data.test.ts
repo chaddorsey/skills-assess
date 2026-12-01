@@ -9,8 +9,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
-import { ANCHOR_IDS } from "@hazbot/contracts";
+import { ANCHOR_IDS, WILDFIRE_VOCABULARY } from "@hazbot/contracts";
 import { createBridge, type Bridge } from "./index";
+import { wildfireCamera, wildfireGraphRead, wildfireRegionLocator } from "../sims/wildfire-model/index";
+// Plan 004, S7: the bridge is made for one simulation; these tests use wildfire's parts.
+const WILDFIRE = { key: "wildfire-model", vocabulary: WILDFIRE_VOCABULARY, graphRead: wildfireGraphRead, regions: wildfireRegionLocator, camera: wildfireCamera };
 
 // ---- fakes -----------------------------------------------------------------
 
@@ -193,7 +196,7 @@ const tick = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0
 
 const bridges: Bridge[] = [];
 const bridgeFor = (iframe: HTMLIFrameElement): Bridge => {
-  const bridge = createBridge(iframe);
+  const bridge = createBridge(iframe, WILDFIRE);
   bridges.push(bridge);
   return bridge;
 };

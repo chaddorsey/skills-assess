@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ACTION_SPECS, ACTION_TYPES, PREDICATE_NAMES } from "@hazbot/contracts";
+import { ACTION_SPECS, ACTION_TYPES, GRAPH_SERIES, PREDICATE_NAMES, WILDFIRE_VOCABULARY, type SimVocabulary } from "@hazbot/contracts";
 import type { Action, ActionType, ParamSpec } from "@hazbot/contracts";
 import { validateRequest } from "../../actions/validate";
 import {
@@ -232,6 +232,9 @@ function samples(type: ActionType): Action[] {
       case "region": return [{ name: "burning" }, { name: "town", index: 3 }];
       case "anchor": return ["spark-button"];
       case "anyAnchor": return ["spark-button", "right-panel-tab", "right-panel", "vegetation-key-switch"];
+      // Plan 004, S7: the kinds that were enums of wildfire's tables, with the same values.
+      case "graphSeries": return [...GRAPH_SERIES];
+      case "predicate": return [...PREDICATE_NAMES];
       case "text": return ['Say "this" \\ # that'];
       case "durationMs": return [1500, 30_000];
       case "enum": return [...spec.values];
@@ -400,5 +403,52 @@ describe("fixture-cross.hazbot", () => {
   it("is valid canonical JSON and matches the schema's step shapes", () => {
     if (!r.ok) throw new Error("parse");
     expect(validateScript(JSON.parse(JSON.stringify(r.script)))).toEqual(r);
+  });
+});
+
+// ---- Plan 004, unit S7 (K3): the parser and the schema take a vocabulary -----------
+
+describe("a simulation's vocabulary", () => {
+  const FLOOD_LIKE: SimVocabulary = {
+    anchors: { "start-stop-button": { by: "testId", testId: "start-stop-button" }, "graph-tab": { by: "role", role: "tab", text: "Graph" } },
+    regions: ["gauge"],
+    graphSeries: ["flood-area"],
+  };
+
+  it("wildfire's, given explicitly, parses and builds exactly as the default", () => {
+    const text = "pulse start-button\nlookAt graph:zone2:whole\nhold activity start-button \"Run it.\" sim.runStarted 5s\nwait for sim.runEnded\n";
+    expect(parseScript(text, WILDFIRE_VOCABULARY)).toEqual(parseScript(text));
+    expect(JSON.stringify(buildScriptSchema(WILDFIRE_VOCABULARY))).toBe(JSON.stringify(buildScriptSchema()));
+    expect(JSON.parse(JSON.stringify(buildScriptSchema(WILDFIRE_VOCABULARY)))).toEqual(schema);
+  });
+
+  it("a flood-like one parses its own anchors, regions and series and refuses wildfire's", () => {
+    const ok = parseScript("pulse start-stop-button\nlookAt anchor:graph-tab\npointAt region:gauge:1\npointAt graph:flood-area:whole\n", FLOOD_LIKE);
+    expect(ok.ok).toBe(true);
+    const bad = parseScript("pulse start-button\nview burned\nwait for sim.runEnded\n", FLOOD_LIKE);
+    expect(bad.ok).toBe(false);
+    if (!bad.ok) {
+      expect(bad.errors.map((e) => [e.line, e.kind])).toEqual([[1, "bad-argument"], [2, "bad-argument"], [3, "unknown-predicate"]]);
+      expect(bad.errors[2]!.message).toContain("(known: none)");
+    }
+    // And the same script is wildfire's.
+    expect(parseScript("pulse start-button\nview burned\nwait for sim.runEnded\n").ok).toBe(true);
+  });
+
+  it("the schema for it holds its lists, inline where wildfire's were inline", () => {
+    const d = (buildScriptSchema(FLOOD_LIKE) as { $defs: Record<string, any> }).$defs;
+    expect(d.anyAnchorId.enum).toEqual(["start-stop-button", "graph-tab"]);
+    expect(d.anchorId.enum).toEqual([]);
+    expect(d.predicate.enum).toEqual([]);
+    expect(d.regionRef.properties.name.enum).toEqual(["gauge"]);
+    const paramsOf = (type: string) => d.action.oneOf.find((o: any) => o.properties.type.const === type).properties;
+    expect(paramsOf("highlightGraph").series).toEqual({ enum: ["flood-area"] });
+    expect(paramsOf("hold").until).toEqual({ enum: [] });
+  });
+
+  it("validateScript checks canonical JSON against it", () => {
+    const step = { version: 1, steps: [{ kind: "action", line: 1, action: { type: "pulse", anchor: "start-stop-button" } }] };
+    expect(validateScript(step, FLOOD_LIKE).ok).toBe(true);
+    expect(validateScript(step).ok).toBe(false);
   });
 });
