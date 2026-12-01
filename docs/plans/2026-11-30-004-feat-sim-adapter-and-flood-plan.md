@@ -1208,7 +1208,8 @@ machine load (CBIO, "Timings are unreliable").
 
 ### Wave 7
 
-- [ ] **S10: M3a end to end** — Model: Fable 5.2 (the orchestrator)
+- [x] **S10: M3a end to end** — Model: Fable 5.2 (the orchestrator)
+  *(Ticked 2026-12-01 with one recorded failure, under amendments 96 and 98: `m3a.spec.ts`, `flood-boots` and `flood-runs` pass; gates A and C and gate B's twelve specs pass on `ab35400`; `flood-actions` passes 8 of 9. Evidence: `docs/completion/M3a.md`.)*
 
 **Goal:** Prove milestone M3a.
 
@@ -1229,7 +1230,8 @@ machine load (CBIO, "Timings are unreliable").
 `m3a.spec.ts`, `flood-boots`, `flood-runs` and `flood-actions` pass; `docs/completion/M3a.md`
 lists what was verified and what was not.
 
-- [ ] **S13: M3b end to end, and handoff** — Model: Fable 5.2 (the orchestrator)
+- [x] **S13: M3b end to end, and handoff** — Model: Fable 5.2 (the orchestrator)
+  *(Ticked 2026-12-01: `m3b.spec.ts`, `cbio-boots` and `cbio-actions` pass; gates as for S10. Evidence: `docs/completion/M3b.md`; handoff `docs/HANDOFF-2026-12-01.md`.)*
 
 **Goal:** Prove milestone M3b and leave the documents true.
 
