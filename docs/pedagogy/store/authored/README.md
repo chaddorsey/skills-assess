@@ -152,3 +152,16 @@ statements from the stores. The authored file adds, per page id (`a2p1`, …):
   `family`, not on `main`). Statement words go on the family's signs (owner decision D6).
 - `wording` is ours (marked inferred by the card's source); `withdraw` says what ends the support.
 - `statements`: ids from `statements.json` that may be posed here, by whom, and what each response leads to.
+
+## `statement-kinds.json` (plan 007, amendment 18) — read by `node scripts/pedagogy-statement-nodes-table.mjs`
+
+```json
+{ "_about": "…", "date": "2026-12-01", "basis": "inferred", "source": "docs/plans/…", "locator": "…",
+  "inferred_from": "…", "procedure": ["K-LP-W-R1", "MC-X-single-run"] }
+```
+
+- `procedure`: node ids (from `knowledge.json` or `misconceptions.json`) whose statements are about
+  procedure (how to compare, how many runs are enough). The generator writes `procedure: true` for them
+  in `packages/contracts/src/statements/wildfire-nodes.ts` and fails on an id the stores do not have.
+  The statement policy poses such a statement only after the student has signalled a wish to test.
+- Plan 010 will extend the file with a claim kind per statement.

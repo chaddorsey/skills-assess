@@ -1,0 +1,9 @@
+{
+  "_about": "Which statement nodes are about PROCEDURE (how to compare, how many runs are enough). Authored by hand (plan 007, amendment 18: the owner's ruling S7, 2026-12-01); read by scripts/pedagogy-statement-nodes-table.mjs into packages/contracts/src/statements/wildfire-nodes.ts (`procedure`). A statement on a procedure node is posed only after the student has signalled a wish to test, and is never raised by a shown-by item. Plan 010 will extend this file with a claim kind per statement.",
+  "date": "2026-12-01",
+  "basis": "inferred",
+  "source": "docs/plans/2026-12-01-007-feat-statements-and-idea-state-wildfire-plan.md",
+  "locator": "Approval and amendments, amendment 18",
+  "inferred_from": "the orchestrator's reading of the owner's ruling S7, which names these four nodes",
+  "procedure": ["K-LP-F-R3", "K-LP-W-R1", "MC-X-confounded-comparison", "MC-X-single-run"]
+}

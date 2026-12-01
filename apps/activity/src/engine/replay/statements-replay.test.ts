@@ -44,9 +44,11 @@ describe("the offline replay with the statement table (plan 007, T5)", () => {
       "defaults/third-option": [["ST-W-003", "rival", 1, 7, 8, false]],
       "fair/unanswered": [["ST-W-003", "rival", 1, 3, 4, false]],
       "fair/third-option": [["ST-W-003", "rival", 1, 3, 4, false]],
-      // Zones differing on terrain, vegetation and drought: the confounded-comparison statement is raised.
-      "confounded/unanswered": [["ST-W-005", "rival", 1, 7, 8, true]],
-      "confounded/third-option": [["ST-W-005", "rival", 1, 7, 8, true]],
+      // Zones differing on terrain, vegetation and drought. Changed by plan 007 amendment 18: this was
+      // ST-W-005 (raised by the confounded-comparison shown-by item); ST-W-005 is a procedure statement, and
+      // the replay holds no wish to test (no thinking box, no answers), so the non-procedure ST-W-003 is posed.
+      "confounded/unanswered": [["ST-W-003", "rival", 1, 7, 8, false]],
+      "confounded/third-option": [["ST-W-003", "rival", 1, 7, 8, false]],
       // Two sparks in zone 1: the spark-location statement, raised.
       "twoSparks/unanswered": [["ST-W-003", "rival", 1, 3, 4, true]],
       "twoSparks/third-option": [["ST-W-003", "rival", 1, 3, 4, true]],

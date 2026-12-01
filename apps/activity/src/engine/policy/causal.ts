@@ -692,6 +692,11 @@ export { SOMETHING_ELSE };
 //  3. a statement whose node has a `shown-by` item on this page (part 6: a
 //     shown-by match "raises the matching statement to be posed");
 //  4. the lowest statement id.
+// Plan 007 amendment 18 (the owner's ruling S7): a statement on a PROCEDURE node
+// (the generated node table's `procedure`, from the authored
+// statement-kinds.json) is eligible only when the student has signalled a wish
+// to test (`StatementSignals.wishToTestSeq`), and a shown-by item never raises
+// it. With no signal it is not posed, even when nothing else is left.
 // Intent: `rival` for a misconception statement, `compare` for a knowledge one.
 // The decision starts the ladder at the ask rung (6) with ceiling 6 (owner
 // decision E6: statements stop at `ask`).
@@ -786,9 +791,14 @@ function choose(facts: Facts, state: LearnerState, ctx: StatementContext): State
   if (page === null) return null;
   const posed = new Set(ctx.signals.posed);
   const all = poseableOn(ctx.table, page);
-  const open = all.filter((p) => !posed.has(p.statementId));
+  // Amendment 18: a procedure statement only after a signalled wish to test.
+  const procedure = new Set(ctx.table.nodes.filter((n) => n.procedure).map((n) => n.nodeId));
+  const wish = ctx.signals.wishToTestSeq !== null;
+  const open = all.filter((p) => !posed.has(p.statementId) && (wish || !procedure.has(p.nodeId)));
   const ideas = state.ideas ?? {};
+  // Amendment 18: a shown-by item never raises a procedure statement.
   const raisedNode = (nodeId: string): boolean => {
+    if (procedure.has(nodeId)) return false;
     const s = ideas[nodeId];
     return s !== undefined && s.status === "observed" && s.items.some((i) => i.kind === "shown-by" && i.page === page);
   };
@@ -849,4 +859,9 @@ export interface StatementSignals {
   readonly posedThisVisitSeq: number | null;
   // Every statement id posed in the record, in order, once each.
   readonly posed: readonly string[];
+  // Plan 007 amendment 18: the latest entry showing the student wishes to test
+  // (a standing Wonder answer to a statement posed on this page, or a framed
+  // thinking-box prediction saved on this visit), or null. Procedure
+  // statements need it.
+  readonly wishToTestSeq: number | null;
 }

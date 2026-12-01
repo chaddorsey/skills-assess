@@ -34,6 +34,32 @@ function writer(page: string) {
     end: () => ev("SimulationEnded", endPayload([FLAT_1, FLAT_2])),
     restart: () => ev("SimulationRestarted"),
     pose: (statementId: string) => add({ kind: "statement", statementId, presenter: "activity", words: "w", response: null, supportSeq: null }),
+    answer: (posing: EvidenceEntry, response: "agree" | "disagree" | "wonder") =>
+      add({
+        kind: "statement",
+        statementId: (posing as { statementId: string }).statementId,
+        posedSeq: posing.seq,
+        response,
+        evidence: response === "wonder" ? [] : [{ kind: "run", run: 1 }],
+        prediction: response === "wonder" ? { text: "If I …", frame: null } : null,
+        assistance: "prompted-content",
+        supportSeq: null,
+      }),
+    think: (framed: boolean) =>
+      add({
+        kind: "thinking",
+        box: "think",
+        version: 1,
+        previousSeq: null,
+        text: "If I increase drought, then spread will increase",
+        because: "",
+        frame: framed ? { variable: "drought", outcome: "spread", direction: "increase" } : null,
+        evidence: [],
+        ideaSource: "student",
+        kept: false,
+        assistance: "unaided",
+        supportSeq: null,
+      }),
     support: (intent: string, target: string, ladderRung: number) => add({ kind: "support", intent, target, ladderRung, source: "rules" }),
   };
 }
@@ -98,12 +124,19 @@ const row = (id: string, nodeId: string, nodeKind: "knowledge" | "misconception"
   pages: ["a2p5"],
   responses: ["agree", "disagree", "wonder"],
 });
-const node = (nodeId: string, nodeKind: "knowledge" | "misconception", test: IdeaNodeRow["test"], competesWith: string[] = []): IdeaNodeRow => ({
+const node = (
+  nodeId: string,
+  nodeKind: "knowledge" | "misconception",
+  test: IdeaNodeRow["test"],
+  competesWith: string[] = [],
+  extra: Partial<Pick<IdeaNodeRow, "procedure" | "shownBy">> = {},
+): IdeaNodeRow => ({
   nodeId,
   nodeKind,
   test,
   competesWith,
-  shownBy: [],
+  procedure: extra.procedure ?? false,
+  shownBy: extra.shownBy ?? [],
 });
 
 describe("the statement row's rules (decideStatement)", () => {
@@ -211,12 +244,23 @@ describe("the statement row's rules (decideStatement)", () => {
     expect(decideOn(afterOneRun().entries, "a2p5", table).decision).toMatchObject({ statementId: "ST-T-9", intent: "rival" });
   });
 
-  it("a shown-by item raises its statement among equals (part 6); ties are broken by id", () => {
-    // On a2p3: ST-W-003 (spark location) and ST-W-005 / ST-X-001 (confounded comparison) are all paired rivals.
+  // Changed by plan 007 amendment 18: this test expected the confounded set-up to raise ST-W-005, a
+  // procedure statement; now a shown-by item raises only non-procedure statements (shown here with a
+  // test table), and the confounded set-up's case is in the amendment 18 tests below.
+  it("a shown-by item raises its (non-procedure) statement among equals (part 6); ties are broken by id", () => {
     const plain = afterOneRun("a2p3", { sparks: [SPARK_A, SPARK_B] });
     expect(decideOn(plain.entries, "a2p3").decision).toMatchObject({ statementId: "ST-W-003", raised: false });
-    const confounded = afterOneRun("a2p3", { zones: [["Plains", "Shrub", "Mild Drought"], ["Foothills", "Shrub", "Medium Drought"]], sparks: [SPARK_A, SPARK_B] });
-    expect(decideOn(confounded.entries, "a2p3").decision).toMatchObject({ statementId: "ST-W-005", raised: true, paired: true });
+    const twoSparks = afterOneRun("a2p3", { sparks: [SPARK_A, { ...SPARK_B, x: 0.3, zoneIdx: 0 }] });
+    expect(decideOn(twoSparks.entries, "a2p3").decision).toMatchObject({ statementId: "ST-W-003", raised: true });
+    const edge = { page: "a2p3", observable: "setup pattern: test", predicate: "two-sparks-in-one-zone", skipped: null };
+    const table = (procedure: boolean): StatementPolicyTable => ({
+      statements: [{ ...row("ST-T-1", "MC-T-a", "misconception"), pages: ["a2p3"] }, { ...row("ST-T-2", "MC-T-b", "misconception"), pages: ["a2p3"] }],
+      nodes: [node("MC-T-a", "misconception", "usable"), node("MC-T-b", "misconception", "usable", [], { procedure, shownBy: [edge] })],
+    });
+    expect(decideOn(twoSparks.entries, "a2p3", table(false)).decision).toMatchObject({ statementId: "ST-T-2", raised: true });
+    // The same node marked procedure, with a wish to test signalled: eligible, but never raised.
+    twoSparks.think(true);
+    expect(decideOn(twoSparks.entries, "a2p3", table(true)).decision).toMatchObject({ statementId: "ST-T-1", raised: false });
   });
 
   it("is deterministic: the same record gives the same decision", () => {
@@ -224,5 +268,128 @@ describe("the statement row's rules (decideStatement)", () => {
     const a = decideOn(w.entries, "a2p3");
     const b = decideOn(JSON.parse(JSON.stringify(w.entries)) as EvidenceEntry[], "a2p3");
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
+  });
+});
+
+// Plan 007 amendment 18 (the owner's ruling S7): a statement about procedure only after a wish to test.
+describe("procedure statements (plan 007, amendment 18)", () => {
+  const CONFOUNDED: StartOptions = { zones: [["Plains", "Shrub", "Mild Drought"], ["Foothills", "Shrub", "Medium Drought"]], sparks: [SPARK_A, SPARK_B] };
+  // One completed run on a2p3 whose zones differ on terrain and drought (a shown-by item for
+  // MC-X-confounded-comparison). On a2p3 the procedure statements are ST-W-002 (K-LP-W-R1), ST-W-005 and
+  // ST-X-001 (MC-X-confounded-comparison); ST-W-003 and ST-W-001 are not procedure.
+  const confounded = () => afterOneRun("a2p3", CONFOUNDED);
+
+  it("a confounded set-up with no signal poses no procedure statement, but the non-procedure statement the ranking gives", () => {
+    const w = confounded();
+    const r = decideOn(w.entries, "a2p3");
+    expect(r.decision).toMatchObject({ statementId: "ST-W-003", intent: "rival", raised: false });
+    // The shown-by item is still recorded as evidence.
+    const facts = deriveFacts(w.entries, "a2p3");
+    const ideas = deriveState(w.entries, facts, "a2p3", WILDFIRE_STATEMENTS).ideas!;
+    expect(ideas["MC-X-confounded-comparison"]).toMatchObject({ status: "observed", items: [{ kind: "shown-by", polarity: "neither" }] });
+  });
+
+  it("the same record with a prediction saved in the thinking box (a frame) on this visit makes the procedure statement eligible", () => {
+    const w = confounded();
+    w.think(false);
+    expect(decideOn(w.entries, "a2p3").decision?.statementId).toBe("ST-W-003");
+    w.think(true);
+    // Eligible now, but not raised: ST-W-003 (paired, lowest id) still comes first. Each later visit,
+    // with a framed prediction saved on it, walks on to the procedure statements.
+    expect(decideOn(w.entries, "a2p3").decision).toMatchObject({ statementId: "ST-W-003", raised: false });
+    w.pose("ST-W-003");
+    w.enter("a2p3");
+    w.think(true);
+    const next = decideOn(w.entries, "a2p3").decision!;
+    expect([next.statementId, next.intent]).toEqual(["ST-W-001", "compare"]);
+    w.pose("ST-W-001");
+    w.enter("a2p3");
+    w.think(true);
+    expect(decideOn(w.entries, "a2p3").decision).toMatchObject({ statementId: "ST-W-002", intent: "compare", raised: false });
+    w.pose("ST-W-002");
+    w.enter("a2p3");
+    expect(decideOn(w.entries, "a2p3").decision).toBeNull();
+    w.think(true);
+    expect(decideOn(w.entries, "a2p3").decision).toMatchObject({ statementId: "ST-W-005", intent: "rival", raised: false });
+  });
+
+  it("with no signal and only procedure statements left, nothing is posed", () => {
+    const w = confounded();
+    for (const id of ["ST-W-003", "ST-W-001"]) {
+      w.pose(id);
+      w.enter("a2p3");
+    }
+    // Left on a2p3: ST-W-002 (K-LP-W-R1), ST-W-005 and ST-X-001 (MC-X-confounded-comparison), all procedure.
+    expect(decideOn(w.entries, "a2p3")).toEqual({ decision: null, why: "no statement on this page is poseable now" });
+    // A framed prediction saved on an EARLIER visit does not count on this one.
+    w.think(true);
+    w.enter("a2p3");
+    expect(decideOn(w.entries, "a2p3").decision).toBeNull();
+  });
+
+  it("a standing Wonder to a statement posed on this page is a signal; a Wonder later followed by a disagree on the same posing is not", () => {
+    const base = () => {
+      const w = confounded();
+      w.pose("ST-W-003");
+      const posing = w.pose("ST-W-001");
+      return { w, posing };
+    };
+    // Procedure statements left; a wonder answer to ST-W-001's posing on this page, not followed by agree or disagree.
+    const a = base();
+    a.w.answer(a.posing, "wonder");
+    a.w.enter("a2p3");
+    expect(decideOn(a.w.entries, "a2p3").decision).toMatchObject({ statementId: "ST-W-002", intent: "compare" });
+    // The same wonder, then a disagree to the same posing: no signal, nothing posed.
+    const b = base();
+    b.w.answer(b.posing, "wonder");
+    b.w.answer(b.posing, "disagree");
+    b.w.enter("a2p3");
+    expect(decideOn(b.w.entries, "a2p3").decision).toBeNull();
+    // A wonder to a statement posed on ANOTHER page is no signal here.
+    const c = base();
+    c.w.enter("a2p5");
+    const elsewhere = c.w.pose("ST-W-012");
+    c.w.answer(elsewhere, "wonder");
+    c.w.enter("a2p3");
+    expect(decideOn(c.w.entries, "a2p3").decision).toBeNull();
+  });
+
+  it("per page, the statements poseable with no wish to test signalled (procedure ones left out)", () => {
+    const procedure = new Set(WILDFIRE_STATEMENT_POLICY.nodes.filter((n) => n.procedure).map((n) => n.nodeId));
+    const rows: readonly StatementRow[] = WILDFIRE_STATEMENTS;
+    expect(rows.filter((r) => procedure.has(r.nodeId)).map((r) => `${r.id} ${r.nodeId} ${r.pages.join(",")}`)).toEqual([
+      "ST-W-002 K-LP-W-R1 a2p3",
+      "ST-W-005 MC-X-confounded-comparison a2p3",
+      "ST-W-009 K-LP-W-R1 a2p4",
+      "ST-W-017 K-LP-W-R1 a3p2",
+      "ST-W-030 K-LP-W-R1 a3p5",
+      "ST-W-032 MC-X-single-run a4p1",
+      "ST-X-001 MC-X-confounded-comparison a2p3",
+      "ST-X-002 MC-X-single-run a4p1",
+      "ST-X-005 K-LP-F-R3 ",
+    ]);
+    const pages = [...new Set(rows.flatMap((s) => s.pages))].sort();
+    const without = Object.fromEntries(pages.map((p) => [p, poseableOn(WILDFIRE_STATEMENT_POLICY, p).filter((x) => !procedure.has(x.nodeId)).map((x) => x.statementId)]));
+    expect(without).toEqual({
+      a2p3: ["ST-W-001", "ST-W-003"],
+      a2p4: ["ST-W-006", "ST-W-008", "ST-W-010"],
+      a2p5: ["ST-W-011", "ST-W-012", "ST-W-013", "ST-W-014", "ST-W-015", "ST-X-003"],
+      a3p2: ["ST-W-016", "ST-W-018", "ST-W-019", "ST-W-020"],
+      a3p3: ["ST-W-021", "ST-W-022"],
+      a3p4: ["ST-W-024", "ST-W-025", "ST-W-026", "ST-W-027"],
+      a3p5: [],
+      a4p1: ["ST-W-031", "ST-W-033", "ST-W-034", "ST-W-035"],
+      a4p4: ["ST-W-036", "ST-W-037", "ST-W-039", "ST-W-040"],
+      a4p6: [],
+      a5p5: ["ST-W-045"],
+    });
+  });
+
+  it("the signal fold: the latest standing signal's seq, or null", () => {
+    const w = confounded();
+    expect(statementSignals(w.entries, "a2p3").wishToTestSeq).toBeNull();
+    const t = w.think(true);
+    expect(statementSignals(w.entries, "a2p3").wishToTestSeq).toBe(t.seq);
+    expect(statementSignals(w.entries, "a2p5").wishToTestSeq).toBeNull();
   });
 });

@@ -343,8 +343,9 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
     - **Shown-by items are still recorded** as evidence, exactly as built. Nothing about them changes.
     - **A procedure statement** is one whose node is about how to compare or how many runs are enough.
       On 2026-12-01 these nodes are `K-LP-W-R1`, `K-LP-F-R3`, `MC-X-confounded-comparison` and
-      `MC-X-single-run` (seven approved statements: `ST-W-002`, `ST-W-005`, `ST-W-009`, `ST-W-030`,
-      `ST-X-005` and the statements on the other two nodes). The list is authored data
+      `MC-X-single-run`. (Corrected the same day after T5 built it from the generated table: nine
+      approved statements are on these nodes, not the seven first written here: `ST-W-002`, `ST-W-005`,
+      `ST-W-009`, `ST-W-017`, `ST-W-030`, `ST-W-032`, `ST-X-001`, `ST-X-002` and `ST-X-005`.) The list is authored data
       (`docs/pedagogy/store/authored/statement-kinds.json`) and reaches the code through the
       generated node table, not by retyping.
     - **A shown-by item never raises a procedure statement** in the policy's ranking.
@@ -547,7 +548,10 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
   (2) A ruling is pending from the owner on whether the engine may raise a control-of-variables
   statement in response to a set-up pattern (the review page "Systems Reasoning Rulings", ruling S7,
   published 2026-12-01): as built, the predicate `zones-differ-on-two-or-more` raises `ST-W-005`
-  ahead of other statements on a2p3 after a confounded set-up. Findings for the owner are in
+  ahead of other statements on a2p3 after a confounded set-up. **That ruling came the same day and is
+  amendment 18; T5 was changed to it and the orchestrator reran the checks: activity 1217 tests with 2
+  skipped, script tests 47, fixture, schema and e2e-spec diffs exit 0. Point (2) is closed; point (1)
+  remains.** Findings for the owner are in
   `docs/completion/T5.md`: only a2p3 and a2p5 can pose at all (the causal engine is inactive on the
   other nine pages); 3 of 34 wildfire shown-by edges could be built from facts, 25 need the
   curriculum's questions captured; a first visit always gets a misconception statement, and a

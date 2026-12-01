@@ -386,6 +386,10 @@ export interface IdeaNodeRow {
   readonly test: IdeaTestStatus;
   // The nodes joined to this one by `competes-with` (either direction), sorted.
   readonly competesWith: readonly string[];
+  // A node about procedure (how to compare, how many runs are enough): plan 007
+  // amendment 18, from docs/pedagogy/store/authored/statement-kinds.json. Its
+  // statements are posed only after the student has signalled a wish to test.
+  readonly procedure: boolean;
   readonly shownBy: readonly ShownByEdgeRow[];
 }
 
