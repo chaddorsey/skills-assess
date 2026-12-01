@@ -152,3 +152,50 @@ statements from the stores. The authored file adds, per page id (`a2p1`, …):
   `family`, not on `main`). Statement words go on the family's signs (owner decision D6).
 - `wording` is ours (marked inferred by the card's source); `withdraw` says what ends the support.
 - `statements`: ids from `statements.json` that may be posed here, by whom, and what each response leads to.
+
+## `claim-kinds.json` (plan 010, C1) — read by `node scripts/pedagogy-ct-evidence.mjs`
+
+The claim kind of every statement in `docs/pedagogy/store/statements.json` (plan 010 design rule 2:
+evidence is credible when it bears on the kind of claim made). Authored, basis `inferred`, to be
+reviewed by the owner (`reviewed_by_owner: false` until then).
+
+```json
+{ "kinds": { "effect": { "name": "An effect", "example": "…", "evidence": "…" }, "…": {} },
+  "conventions": ["…"],
+  "unclassified_about": { "procedure": "what it means", "…": "…" },
+  "classified":   { "ST-W-006": { "kind": "effect", "reason": "one line" } },
+  "unclassified": { "ST-W-002": { "about": "procedure", "reason": "one line" } } }
+```
+
+- `kind` is one of `effect`, `condition`, `interaction`, `mechanism`, `whole`; the definitions are
+  copied from `docs/pedagogy/SYSTEMS-REASONING-AND-PLAN-010.md` section 5, Move 1. Do not reword them.
+- A statement that fits none of the five is **not forced**: it goes under `unclassified` with an
+  `about` key defined in `unclassified_about`. Every statement id appears exactly once across the two
+  maps; `node scripts/pedagogy-check.mjs` fails otherwise.
+- The file is named `claim-kinds.json`, not `statement-kinds.json` (that name is plan 007's, on branch
+  `statements`).
+
+## `ct-evidence.json` (plan 010, C1) — read by `node scripts/pedagogy-ct-evidence.mjs`
+
+What each simulation's record can evidence, against two frameworks, written to
+`docs/pedagogy/CT-EVIDENCE-MATRIX.md` (generated; do not edit it). Authored, basis `inferred`, to be
+reviewed by the owner.
+
+- `frameworks`: `critical-thinking` (9 indicators, ids `1.1`…`4.2`, names as headed in
+  `docs/pedagogy/CRITICAL-THINKING-EVIDENCE.md` section 4; has levels) and `systems-reasoning`
+  (`S1`…`S6`; no levels). The progression's descriptors are not copied or reworded here.
+- `evidence_kinds`: E1–E9 from `CRITICAL-THINKING-EVIDENCE.md` section 3, E10–E15 added by C1.
+- `needs`: a catalogue, id → exactly what is missing. Cells and evidence kinds cite ids from it; every
+  id must be cited, and each appears once in the generated file's closing list.
+- `event_sources`: per simulation, files in which every event name used must occur.
+- `sims.<sim>.evidence.<E id>`: `what`, `entry_kinds` (from `EVIDENCE_KINDS` in
+  `packages/contracts/src/evidence.ts`), `events`, `status` (`exists`, `plan-007`, `missing`,
+  `not-applicable`), `needs`, `note`.
+- `sims.<sim>.matrix.<framework>.<entry id>`: `fit` (`strong`, `partial`, `weak`, `none`: what the
+  record can evidence today), `example` (from that simulation's own pages and statements),
+  `evidence_kinds`, `entry_kinds`, `events`, `obtained` (one or more of `automatic`, `needs-text`,
+  `needs`), `needs` (non-empty exactly when `obtained` has `needs`), `note`. A cell with no entry kinds
+  must be marked `needs`.
+- Design rule 2: describe a pair or set of runs by what differs between them and the claim kind it
+  bears on, never as a verdict on the set-up. Design rule 4: no string in the file or the generated
+  matrix may contain `correct`, `incorrect`, `wrong`, `failed`, `mistake` or `properly` (checked).

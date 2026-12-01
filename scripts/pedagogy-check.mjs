@@ -8,6 +8,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, PED, STORE, scanAll, ALL_STATES, tableRows, unticks, readJson } from './pedagogy/lib.mjs';
+import {
+  FORBIDDEN as CT_FORBIDDEN, SIMS as CT_SIMS, KINDS as CT_KINDS, FITS as CT_FITS, OBTAINED as CT_OBTAINED,
+  STATUSES as CT_STATUSES, FRAMEWORK_ORDER as CT_FRAMEWORKS, closingNeeds as ctClosingNeeds, render as ctRender,
+} from './pedagogy-ct-evidence.mjs';
 
 const REG_BEGIN = '<!-- BEGIN URL REGISTER';
 const REG_END = '<!-- END URL REGISTER -->';
@@ -307,6 +311,106 @@ export function checkGaps(md, markers) {
   return errs;
 }
 
+// ---- Plan 010 C1: claim kinds and the evidence matrix ----------------------------
+// The record's entry kinds, read from the EVIDENCE_KINDS list in packages/contracts/src/evidence.ts.
+export function evidenceKindsOf(evidenceTs) {
+  const m = /EVIDENCE_KINDS\s*=\s*\[([\s\S]*?)\]\s*as const/.exec(evidenceTs);
+  if (!m) return null;
+  return [...m[1].replace(/\/\/.*$/gm, '').matchAll(/"([^"]+)"/g)].map((x) => x[1]);
+}
+
+// claim-kinds.json covers statements.json exactly: every statement once, in `classified` (one of the
+// five kinds, with a reason) or in `unclassified` (with what it is about, and a reason).
+export function checkClaimKinds(ck, st) {
+  const errs = [];
+  const ids = st.statements.map((s) => s.id), known = new Set(ids);
+  const c = Object.keys(ck.classified || {}), u = Object.keys(ck.unclassified || {});
+  const seen = new Map();
+  for (const id of [...c, ...u]) seen.set(id, (seen.get(id) || 0) + 1);
+  for (const id of ids) if (!seen.has(id)) errs.push(`C1: ${id} is in statements.json but not in claim-kinds.json`);
+  for (const [id, n] of seen) {
+    if (!known.has(id)) errs.push(`C1: claim-kinds.json names ${id}, which is not in statements.json`);
+    if (n > 1) errs.push(`C1: ${id} is both classified and unclassified`);
+  }
+  for (const [id, v] of Object.entries(ck.classified || {})) {
+    if (!CT_KINDS.includes(v.kind)) errs.push(`C1: ${id} kind "${v.kind}" is not one of ${CT_KINDS.join(', ')}`);
+    if (!v.reason || !String(v.reason).trim()) errs.push(`C1: ${id} has no reason`);
+  }
+  const abouts = new Set(Object.keys(ck.unclassified_about || {}));
+  for (const [id, v] of Object.entries(ck.unclassified || {})) {
+    if (!abouts.has(v.about)) errs.push(`C1: unclassified ${id} is about "${v.about}", which unclassified_about does not define`);
+    if (!v.reason || !String(v.reason).trim()) errs.push(`C1: unclassified ${id} has no reason`);
+  }
+  for (const k of CT_KINDS) if (!ck.kinds?.[k]?.evidence) errs.push(`C1: claim-kinds.json does not define the kind ${k}`);
+  return errs;
+}
+
+// ct-evidence.json: three simulations; a cell for each indicator and profile entry, none empty; every cell
+// names record entry kinds found in EVIDENCE_KINDS or is marked `needs`; every needs is described, used,
+// and listed exactly once in the closing list of the generated matrix; the generated file is current;
+// no forbidden word anywhere in the authored file or the generated one.
+export function checkCtEvidence(ev, entryKinds, md, rendered, readFile) {
+  const errs = [];
+  const kinds = new Set(entryKinds || []);
+  if (!entryKinds || !entryKinds.length) errs.push('C1: EVIDENCE_KINDS not found in packages/contracts/src/evidence.ts');
+  const eIds = new Set((ev.evidence_kinds || []).map((k) => k.id));
+  const catalogue = new Set(Object.keys(ev.needs || {}));
+  const used = new Set();
+  const needsOk = (w, list) => { for (const n of list || []) { used.add(n); if (!catalogue.has(n)) errs.push(`${w}: needs "${n}" is not described under "needs"`); } };
+  const eventText = Object.fromEntries(Object.entries(ev.event_sources || {}).map(([sim, files]) => [sim, files.map((f) => { try { return readFile(f); } catch { errs.push(`C1: ${sim} event source not found: ${f}`); return ''; } }).join('\n')]));
+  const eventsOk = (w, sim, list) => { for (const name of list || []) { const bare = name.split('.').pop(); if (!eventText[sim]?.includes(bare)) errs.push(`${w}: event "${name}" is not in ${sim}'s event sources`); } };
+  const kindsOk = (w, list) => { for (const k of list || []) if (!kinds.has(k)) errs.push(`${w}: entry kind "${k}" is not in EVIDENCE_KINDS (packages/contracts/src/evidence.ts); mark the cell needs`); };
+  for (const fw of CT_FRAMEWORKS) if (!ev.frameworks?.[fw]?.entries?.length) errs.push(`C1: framework ${fw} has no entries`);
+  if ((ev.frameworks?.['critical-thinking']?.entries || []).length !== 9) errs.push('C1: critical-thinking must have 9 indicators');
+  const sims = Object.keys(ev.sims || {});
+  if (sims.length !== 3 || !CT_SIMS.every((s) => sims.includes(s))) errs.push(`C1: ct-evidence.json must cover exactly ${CT_SIMS.join(', ')} (has ${sims.join(', ')})`);
+  for (const sim of CT_SIMS) {
+    const s = ev.sims?.[sim]; if (!s) continue;
+    for (const k of ev.evidence_kinds || []) {
+      const e = s.evidence?.[k.id], w = `C1: ${sim} ${k.id}`;
+      if (!e) { errs.push(`${w}: missing`); continue; }
+      if (!CT_STATUSES.includes(e.status)) errs.push(`${w}: status "${e.status}"`);
+      if (!e.what || !String(e.what).trim()) errs.push(`${w}: empty "what"`);
+      kindsOk(w, e.entry_kinds); eventsOk(w, sim, e.events); needsOk(w, e.needs);
+      if (e.status === 'missing' && !(e.needs || []).length) errs.push(`${w}: does not exist but names no needs`);
+      if (!(e.entry_kinds || []).length && !['missing', 'not-applicable'].includes(e.status)) errs.push(`${w}: names no entry kind`);
+    }
+    for (const fw of CT_FRAMEWORKS) {
+      const entries = ev.frameworks?.[fw]?.entries || [];
+      const cells = s.matrix?.[fw] || {};
+      for (const id of Object.keys(cells)) if (!entries.some((e) => e.id === id)) errs.push(`C1: ${sim} ${fw} has a cell for unknown entry ${id}`);
+      for (const { id } of entries) {
+        const c = cells[id], w = `C1: ${sim} ${id}`;
+        if (!c) { errs.push(`${w}: no cell`); continue; }
+        if (!CT_FITS.includes(c.fit)) errs.push(`${w}: fit "${c.fit}"`);
+        if (!c.example || !String(c.example).trim()) errs.push(`${w}: empty example`);
+        if (!(c.evidence_kinds || []).length) errs.push(`${w}: no evidence kind`);
+        for (const k of c.evidence_kinds || []) if (!eIds.has(k)) errs.push(`${w}: evidence kind ${k} is not defined`);
+        const ob = c.obtained || [];
+        if (!ob.length || !ob.every((o) => CT_OBTAINED.includes(o))) errs.push(`${w}: obtained must be one or more of ${CT_OBTAINED.join(', ')}`);
+        kindsOk(w, c.entry_kinds); eventsOk(w, sim, c.events); needsOk(w, c.needs);
+        if (ob.includes('needs') !== ((c.needs || []).length > 0)) errs.push(`${w}: obtained "needs" and a non-empty needs list go together`);
+        if (!(c.entry_kinds || []).length && !ob.includes('needs')) errs.push(`${w}: names no record entry kind and is not marked needs`);
+      }
+    }
+  }
+  for (const n of catalogue) if (!used.has(n)) errs.push(`C1: needs "${n}" is described but no cell or evidence kind cites it`);
+  const bad = (text) => CT_FORBIDDEN.filter((w) => text.toLowerCase().includes(w));
+  for (const w of bad(JSON.stringify(ev))) errs.push(`C1: ct-evidence.json contains the forbidden word "${w}"`);
+  if (md == null) errs.push('C1: docs/pedagogy/CT-EVIDENCE-MATRIX.md is missing (run node scripts/pedagogy-ct-evidence.mjs)');
+  else {
+    for (const w of bad(md)) errs.push(`C1: CT-EVIDENCE-MATRIX.md contains the forbidden word "${w}"`);
+    if (rendered != null && md !== rendered) errs.push('C1: CT-EVIDENCE-MATRIX.md is not current (run node scripts/pedagogy-ct-evidence.mjs)');
+    const listed = ctClosingNeeds(md);
+    if (listed == null) errs.push('C1: CT-EVIDENCE-MATRIX.md has no closing needs list');
+    else {
+      for (const n of used) { const k = listed.filter((x) => x === n).length; if (k !== 1) errs.push(`C1: needs "${n}" is in the closing list ${k} times (want once)`); }
+      for (const n of new Set(listed)) if (!used.has(n)) errs.push(`C1: the closing list names "${n}", which no cell or evidence kind cites`);
+    }
+  }
+  return errs;
+}
+
 // ---- Runner -------------------------------------------------------------------
 const CHECKS = [];
 const add = (name, applies, run) => CHECKS.push({ name, applies, run });
@@ -382,6 +486,19 @@ add('P11 FRAMEWORK.md has the eight parts; every move cites its entry count per 
   if (!rows.length) errs.push('P11: no move table');
   for (const r of rows) { const c = r.split('|').map((x) => x.trim()); if (![c[3], c[4], c[5]].every((x) => /^\d+$/.test(x))) errs.push(`P11: move ${c[1]} lacks a count per module`); }
   return errs;
+});
+
+add('C1 claim-kinds.json covers statements.json exactly', () => has(STORE, 'authored', 'claim-kinds.json'), () =>
+  checkClaimKinds(readJson(path.join(STORE, 'authored', 'claim-kinds.json')), readJson(path.join(STORE, 'statements.json'))));
+
+add('C1 ct-evidence.json: every cell names entry kinds in evidence.ts or is marked needs; every needs once in the closing list', () => has(STORE, 'authored', 'ct-evidence.json'), () => {
+  const readFile = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+  const ev = readJson(path.join(STORE, 'authored', 'ct-evidence.json'));
+  const mdPath = path.join(PED, 'CT-EVIDENCE-MATRIX.md');
+  const md = existsSync(mdPath) ? readFileSync(mdPath, 'utf8') : null;
+  const ck = path.join(STORE, 'authored', 'claim-kinds.json');
+  const rendered = existsSync(ck) ? ctRender({ ev, claimKinds: readJson(ck), statements: readJson(path.join(STORE, 'statements.json')) }) : null;
+  return checkCtEvidence(ev, evidenceKindsOf(readFile('packages/contracts/src/evidence.ts')), md, rendered, readFile);
 });
 
 export function runAll() {

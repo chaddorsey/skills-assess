@@ -72,6 +72,48 @@ test('P10: an operate action or an unknown target fails the scaffold check', asy
   assert.ok(errs.some((e) => /operates the simulation/.test(e)), errs.join('\n'));
 });
 
+test('C1: claim-kinds.json must cover statements.json exactly, each id once, with one of five kinds', async () => {
+  const { checkClaimKinds } = await import('./pedagogy-check.mjs');
+  const st = { statements: [{ id: 'ST-1' }, { id: 'ST-2' }, { id: 'ST-3' }] };
+  const ck = {
+    kinds: Object.fromEntries(['effect', 'condition', 'interaction', 'mechanism', 'whole'].map((k) => [k, { evidence: 'x' }])),
+    unclassified_about: { procedure: 'x' },
+    classified: { 'ST-1': { kind: 'effect', reason: 'r' }, 'ST-2': { kind: 'cause', reason: 'r' }, 'ST-9': { kind: 'whole', reason: 'r' } },
+    unclassified: { 'ST-1': { about: 'procedure', reason: 'r' } },
+  };
+  const errs = checkClaimKinds(ck, st);
+  assert.ok(errs.some((e) => /ST-3 is in statements.json but not/.test(e)), errs.join('\n'));
+  assert.ok(errs.some((e) => /ST-9, which is not in statements.json/.test(e)), errs.join('\n'));
+  assert.ok(errs.some((e) => /ST-1 is both/.test(e)), errs.join('\n'));
+  assert.ok(errs.some((e) => /ST-2 kind "cause"/.test(e)), errs.join('\n'));
+});
+
+test('C1: a cell naming an unknown entry kind, or a needs missing from the closing list, fails', async () => {
+  const { checkCtEvidence, evidenceKindsOf } = await import('./pedagogy-check.mjs');
+  const { readFileSync } = await import('node:fs');
+  const { render } = await import('./pedagogy-ct-evidence.mjs');
+  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const readFile = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+  const j = (f) => JSON.parse(readFile(f));
+  const ev = j('docs/pedagogy/store/authored/ct-evidence.json');
+  const inputs = { ev, claimKinds: j('docs/pedagogy/store/authored/claim-kinds.json'), statements: j('docs/pedagogy/store/statements.json') };
+  const kinds = evidenceKindsOf(readFile('packages/contracts/src/evidence.ts'));
+  assert.ok(kinds.includes('statement') && kinds.includes('student-event'));
+  const md = render(inputs);
+  assert.deepEqual(checkCtEvidence(ev, kinds, md, md, readFile), []);
+  const bad = structuredClone(ev);
+  const cell = bad.sims['flooding-model'].matrix['critical-thinking']['1.2'];
+  cell.entry_kinds = ['no-such-kind'];
+  bad.sims['flooding-model'].matrix['systems-reasoning'].S1.example = 'a run that was set up wrong';
+  const errs = checkCtEvidence(bad, kinds, md, md, readFile);
+  assert.ok(errs.some((e) => /entry kind "no-such-kind"/.test(e)), errs.join('\n'));
+  assert.ok(errs.some((e) => /forbidden word "wrong"/.test(e)), errs.join('\n'));
+  const cut = md.replace(/^- `needs:flood-words`.*$/m, '');
+  const errs2 = checkCtEvidence(ev, kinds, cut, md, readFile);
+  assert.ok(errs2.some((e) => /needs "flood-words" is in the closing list 0 times/.test(e)), errs2.join('\n'));
+  assert.ok(errs2.some((e) => /not current/.test(e)), errs2.join('\n'));
+});
+
 test('P12: a needs marker listed twice, or not at all, fails', async () => {
   const { checkGaps, collectNeeds } = await import('./pedagogy-check.mjs');
   const markers = collectNeeds([{ a: 'needs:x', b: { needs: 'y' } }]);

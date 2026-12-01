@@ -366,6 +366,17 @@ amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not
     30 descriptor rows' worth of cells (12 parts with four levels, 6 with three: 66 cells); the
     completion note lists each of the 66 cells as checked against its page image; depends on K2.
 - [ ] **C1: What flood and Connected Bio can evidence, and one matrix for all three.**
+  *(Built and committed 2026-12-01, NOT ticked: two bail-outs are with the owner. The orchestrator
+  reran `npm run test:scripts` (65 pass), `node scripts/pedagogy-check.mjs` (13 checks pass) and the
+  generator (`b24d75ce…`, the same on a rerun). (1) **48 of the 135 statements fit none of the five
+  claim kinds:** 15 about procedure, 8 about variation between runs, 7 definitions, 6 about risk and
+  consequence, 5 about a representation, 4 about the model's limits, 2 about certainty and decisions,
+  1 outside the model. The other 87 are classified. (2) **Flood and Connected Bio each evidence one of
+  the nine critical thinking indicators today** (1.2), which meets the draft's bail-out "cannot
+  evidence more than two indicators without new derivation": flood's route to more is a statement
+  card and a place for words (units C12 and C13, not derivation); Connected Bio's is recording its
+  model state and outcomes, plus a card. Details and the agent's findings: `docs/completion/C1.md`
+  and `docs/pedagogy/CT-EVIDENCE-MATRIX.md`.)*
   - **What:** from plan 006's stores and each simulation's adapter and record, an inventory of evidence
     kinds per simulation, in the form of `CRITICAL-THINKING-EVIDENCE.md` section 3, and a matrix of
     simulation by indicator: fit, the record entries that would evidence it, whether it is automatic,
