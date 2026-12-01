@@ -248,7 +248,7 @@ below; later amendments to this plan start at **78**.
 
 88. **S7 may modify `apps/activity/src/sims/wildfire-model/adapter.ts`, and the capability
     gating S6 left for S7 is applied by the orchestrator after wave 5 merges** (recorded
-    2026-11-30 by the orchestrator; **not yet confirmed by the owner**). Two gaps in S7's
+    2026-11-30 by the orchestrator; **confirmed by the owner on 2026-11-30**). Two gaps in S7's
     Files list, found by reading `docs/completion/S6.md` ("For S7") before S7 started.
     (a) S7 makes graph reading and camera access come from the adapter, which means
     attaching `graphRead` and `camera` (and the vocabulary object K3 names) to
@@ -268,7 +268,7 @@ below; later amendments to this plan start at **78**.
     refused with a reason).
 
 89. **S8 may add corner radii to the bridge's anchor lookup** (recorded 2026-11-30 by the
-    orchestrator; **not yet confirmed by the owner**). S8 must copy the target's four
+    orchestrator; **confirmed by the owner on 2026-11-30**). S8 must copy the target's four
     corner radii, and its Files list holds only `features/ring.ts`, `ring.test.ts` and the
     `pulse` path of `features/actions.ts`. The page cannot read them: `AnchorLookup`
     (`packages/contracts/src/bridge.ts:29-31`) carries a rectangle only, `anchorRect`
