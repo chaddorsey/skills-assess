@@ -6,3 +6,4 @@ export * from "./shield";
 export * from "./rung";
 export * from "./sim";
 export * from "./sims/flooding-model";
+export * from "./sims/connected-bio-spaces";

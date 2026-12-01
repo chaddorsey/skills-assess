@@ -1,0 +1,1390 @@
+[
+  {
+    "id": "a2p1",
+    "title": "Fields and beaches",
+    "sourceActivity": 2,
+    "sourcePage": 1,
+    "embedRef": "92381",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": false,
+        "showDNASpace": false,
+        "investigationPanelSpace": "populations"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "##Welcome to the ConnectedBio Multi-Level Simulation! \n_Use this simulation to explore a population of mice, their environment, and fur colors._\n\n##You are at the Population Level. \nThe population starts with mice of three different colors: light brown, medium brown, and dark brown.\n\n##Experiment with the buttons. \nGet familiar with the controls. You can press the “Reset” button to start the simulation over.\n\n##Click the graph button. \nIt's above these instructions. Use it to see the data on the numbers of mice of different colors over time. \n",
+        "environment": "brown",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": false,
+        "initialPopulation": {
+          "white": 33.33,
+          "tan": 33.33
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": false,
+        "enableAllelesChart": false
+      },
+      "organisms": {
+        "instructions": "",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      },
+      "organism": {
+        "instructions": ""
+      }
+    }
+  },
+  {
+    "id": "a2p2",
+    "title": "Collecting data",
+    "sourceActivity": 2,
+    "sourcePage": 2,
+    "embedRef": "92382",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": false,
+        "showDNASpace": false,
+        "investigationPanelSpace": "populations"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "###Run the simulation with hawks added, as follows:\n\n* Use each environment three times, recording the number light, medium and dark brown mice at the end of 60 months (5 years). \n\n* In your Deer Mouse Field Notebook, fill in Lesson 1.2 Table 1. \n\n> #####To get exact values at particular times, place your cursor over the data point on the graph. \n\n* Take the average of each set of trials.\n\n* Then answer the questions on the left side of the page.\n\n\n\n",
+        "environment": "brown",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": false,
+        "initialPopulation": {
+          "white": 33,
+          "tan": 34
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 50,
+            "tan": 0
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": false,
+        "enableAllelesChart": false
+      },
+      "organisms": {
+        "instructions": "",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      },
+      "organism": {
+        "instructions": ""
+      }
+    }
+  },
+  {
+    "id": "a2p3",
+    "title": "What happens when there are no predators?",
+    "sourceActivity": 2,
+    "sourcePage": 3,
+    "embedRef": "92383",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": false,
+        "showDNASpace": false,
+        "investigationPanelSpace": "populations"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "####1. Before you start the simulation, write down your prediction as directed in the top question at left. \n\n####2. Repeat your experiments on the different environments, but this time _do not add_ any hawks.\n\n_Use Lesson 1.2 Table 2 to collect the data._",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": false,
+        "showInspectGenotype": true,
+        "initialPopulation": {
+          "white": 33,
+          "tan": 34
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 50,
+            "tan": 50
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": false,
+        "enableAllelesChart": false,
+        "enablePieChart": true
+      },
+      "organisms": {
+        "instructions": "",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": true
+      },
+      "breeding": {
+        "instructions": "",
+        "enableStudentControlOfMutations": false,
+        "breedWithMutations": false,
+        "chanceOfMutations": 2,
+        "enableInspectGametes": true,
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableSexChart": true,
+        "breedingType": "litter"
+      },
+      "organism": {}
+    }
+  },
+  {
+    "id": "a4p3",
+    "title": "Melanocytes: A specialized hair cell",
+    "sourceActivity": 4,
+    "sourcePage": 3,
+    "embedRef": "92385",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "populations"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "####You are at the population level.\n1. Collect a dark brown mouse. \n\n2. Click on “Organism” in the top left Explore column to begin exploring your mouse. \n",
+        "environment": "brown",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 0,
+          "tan": 0
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": true,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": false,
+        "enableAllelesChart": false
+      },
+      "organisms": {
+        "instructions": "####You have reached the organism level.\n1. Click your collected mouse to place it in an Explore pane.\n\n2. Zoom in to the mouse's skin.\n\n3. Explore the melanocyte cell. \n\n4. Return to the activity and answer the questions.\n",
+        "useMysteryOrganelles": true,
+        "useMysterySubstances": true,
+        "showZoomToReceptor": false,
+        "showZoomToNucleus": false
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a4p4",
+    "title": "Investigate dark brown fur color",
+    "sourceActivity": 4,
+    "sourcePage": 4,
+    "embedRef": "92386",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "organism"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "####You are at the population level.\n\n1. Collect a dark brown mouse. \n\n2. Click “Organism” in the top left to see a space to explore your mouse. \n",
+        "environment": "brown",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 0,
+          "tan": 0
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": true,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": false,
+        "enableAllelesChart": false
+      },
+      "organisms": {
+        "instructions": "####Investigation 1: What substances are present?\n\n1. Measure the three locations in the melanocyte cell of the dark brown mouse to see and graph the substances present in each area. \n\n2. In your _Field Notebook: Lesson 2.1 - Table 1,_ write yes (Y) if the substance is present and no (N) if it is not. \n\n####Investigation 2: How do the substances affect the color of the cell?\n\n1. Add substances to the three locations in the melanocyte.\n\n2. Record when the cell gets darker (D), lighter (L), or if nothing changes (--) in your _Field Notebook: Lesson 2.1 - Table 2_.\n\n_Tip: Add one substance and watch what happens. Pay attention to both the cell AND the graph._\n\n3. Repeat the process several times in each location to be sure that you know exactly what is happening.",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": true,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": false
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a4p5",
+    "title": "Diving deeper",
+    "sourceActivity": 4,
+    "sourcePage": 5,
+    "embedRef": "92387",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "organism"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "brown",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 0,
+          "tan": 0
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": true,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": false,
+        "enableAllelesChart": false
+      },
+      "organisms": {
+        "instructions": "### Multi-level Investigation\n1. Click the **_same mouse_** in your Sample collection to add it the lower Explore pane.\n\n2. In the lower Explore pane, zoom in to the cell, and then zoom again to reach the cell membrane.\n\n3. Spend some time watching the simulation to understand what is happening. Be sure to watch carefully!\n\n4. Answer the questions.\n\n",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": false
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a5p1",
+    "title": "Investigate light brown fur color",
+    "sourceActivity": 5,
+    "sourcePage": 1,
+    "embedRef": "92389",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "populations"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "###You are at the population level.\n\n1. Collect a light brown mouse.\n\n2. Click on “Organism” in the top left Explore column to begin exploring your mouse.\n",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 100,
+          "tan": 0
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "###You are at the organism level.\n\n1. Click your collected mouse to place it in an Explore pane.\n\n2. Zoom in to the mouse's skin.\n\n####Next, investigate: what substances are present?\n\n1. Measure substances in 3 locations in the melanocyte cell.\n\n2. In your Field Notebook: Lesson 2.2 - Table 1, write yes (Y) if the substance is present and no (N) if it is not.",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": false
+      },
+      "breeding": {
+        "instructions": "",
+        "enableInspectGametes": true,
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableSexChart": true,
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a5p3",
+    "title": "Test your predictions",
+    "sourceActivity": 5,
+    "sourcePage": 3,
+    "embedRef": "92390",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "organism"
+      },
+      "backpack": {
+        "collectedMice": [
+          {
+            "sex": "male",
+            "genotype": "CC"
+          }
+        ]
+      },
+      "populations": {
+        "instructions": "###You are at the population level.\n\n1. Collect a light brown mouse.\n\n2. Click on “Organism” in the top left Explore column to begin exploring your mouse.",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 100,
+          "tan": 0
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": true,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "####Investigation: Test your predictions of changes in cell color when adding substances.\n\n1. Add substances to the 3 locations in the melanocyte.\n\n2. Record when the cell gets darker (D), lighter (L), or if nothing changes (--) in your _Field Notebook: Lesson 2.2 - Table 2_.\n\n3. Repeat the process several times in each location to be sure that you know exactly what is happening.\n\n_Tip: Add one substance and watch what happens. Pay attention to both the cell AND the graph._",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": false
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a5p4",
+    "title": "Comparing light and dark cells",
+    "sourceActivity": 5,
+    "sourcePage": 4,
+    "embedRef": "92392",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "organism"
+      },
+      "backpack": {
+        "collectedMice": [
+          {
+            "sex": "male",
+            "genotype": "CC"
+          },
+          {
+            "sex": "female",
+            "genotype": "RR"
+          }
+        ]
+      },
+      "populations": {
+        "instructions": "###1. Collect a light brown mouse AND a dark brown mouse from this population.\n###2. Click \"Organism\" to go to the organism level.",
+        "environment": "brown",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 50,
+          "tan": 0
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": true,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "####Investigation 1: Compare the cells\n\n1. Zoom in to the cell level for both mice. \n\n2. Measure the three locations in both mice.\n\n3. Add substances to the locations in each mouse cell and directly compare how the two cells respond.  \n\n4. Record your observations in question #5 before doing Investigation 2. \n\n\n####Investigation 2: Compare the events at the membrane\n\n1. Zoom in to the cell membrane level for both mice. \n\n2. Add substances to the locations in each mouse cell to investigate the difference in response and what might cause the difference. You may want to use your data tables to determine the best places to investigate.\n\n3. Record your observations in question #6 below.\n",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": false
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a8p1",
+    "title": "Introduction",
+    "sourceActivity": 8,
+    "sourcePage": 1,
+    "embedRef": "92395",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "organism"
+      },
+      "backpack": {
+        "collectedMice": [
+          {
+            "sex": "female",
+            "genotype": "RR"
+          },
+          {
+            "sex": "male",
+            "genotype": "CC"
+          }
+        ]
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 50,
+          "tan": 0
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": false
+      },
+      "organisms": {
+        "instructions": "####1. Place each mouse into an Explore pane.\n####2. Zoom in to the membrane level. \n####3. Compare and contrast the overall structure and function of the receptor proteins in the mice.",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": false
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a8p3",
+    "title": "How does this difference influence receptor protein function?",
+    "sourceActivity": 8,
+    "sourcePage": 3,
+    "embedRef": "92397",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "organism"
+      },
+      "backpack": {
+        "collectedMice": [
+          {
+            "sex": "female",
+            "genotype": "RR"
+          },
+          {
+            "sex": "male",
+            "genotype": "CC"
+          }
+        ]
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 50,
+          "tan": 0
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": false
+      },
+      "organisms": {
+        "instructions": "1. Click Inspect and then click on a receptor protein in each mouse.\n\n2. In the Information panel, investigate the amino acid sequence by clicking on the folded protein, or using the slider under the sequence.\n\n3. Examine amino acids 60–79. You can use the right and left arrows on your keyboard to move one amino acid at a time.\n\n4. Identify the amino acid that is different between the two receptors.",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": false
+      },
+      "breeding": {
+        "instructions": "",
+        "enableInspectGametes": true,
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableSexChart": true,
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a10p3",
+    "title": "The medium brown mouse",
+    "sourceActivity": 10,
+    "sourcePage": 3,
+    "embedRef": "92399",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "organism"
+      },
+      "backpack": {
+        "collectedMice": [
+          {
+            "sex": "female",
+            "genotype": "RC"
+          }
+        ]
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 33.33,
+          "tan": 33.33
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 25,
+            "tan": 25
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "Zoom in to explore the receptor proteins in the medium brown mouse.\n",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": true
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a10p4",
+    "title": "Into the nucleus",
+    "sourceActivity": 10,
+    "sourcePage": 4,
+    "embedRef": "92400",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "organism"
+      },
+      "backpack": {
+        "collectedMice": [
+          {
+            "sex": "female",
+            "genotype": "RR"
+          },
+          {
+            "sex": "male",
+            "genotype": "CC"
+          }
+        ]
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 33.33,
+          "tan": 33.33
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 50,
+            "tan": 50
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "Zoom in to the cells of each mouse, and then into the nucleus of the cell. \n\nExplore the DNA in the nucleus using the controls.\n",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": false,
+        "showZoomToNucleus": true
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a10p5",
+    "title": "Chromosomes and alleles",
+    "sourceActivity": 10,
+    "sourcePage": 5,
+    "embedRef": "92401",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "organism"
+      },
+      "backpack": {
+        "collectedMice": [
+          {
+            "sex": "female",
+            "genotype": "RR"
+          },
+          {
+            "sex": "male",
+            "genotype": "CC"
+          }
+        ]
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 33.33,
+          "tan": 33.33
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 50,
+            "tan": 50
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "Use the simulation to Inspect the chromosomes and find the MC1R gene.\n",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": false,
+        "showZoomToNucleus": true
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a11p1",
+    "title": "Fur color of offspring",
+    "sourceActivity": 11,
+    "sourcePage": 1,
+    "embedRef": "92403",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": false,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "organism"
+      },
+      "backpack": {
+        "collectedMice": [
+          {
+            "sex": "female",
+            "genotype": "RR"
+          },
+          {
+            "sex": "male",
+            "genotype": "CC"
+          }
+        ]
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 33.33,
+          "tan": 33.33
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "If you would like to compare the chromosomes of a male and female mouse, zoom in to the nucleus of each mouse. ",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": false,
+        "showZoomToNucleus": true
+      },
+      "breeding": {
+        "instructions": "",
+        "breedingType": "litter"
+      }
+    }
+  },
+  {
+    "id": "a11p2",
+    "title": "Breeding mice",
+    "sourceActivity": 11,
+    "sourcePage": 2,
+    "embedRef": "92405",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": true,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "breeding"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 33.33,
+          "tan": 33.33
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": true
+      },
+      "breeding": {
+        "instructions": "### Welcome to the Heredity Level\nUse the simulation to test your predictions by breeding the six pairs of mice.\n\n- Choose a pair to breed by clicking on them.\n\n- Each time you click the Breed button, a litter of mice is produced.\n\n- Pie charts will appear and update to track the offspring as you breed the parents.\n\n- To choose another pair of parents, click the “Nesting” button.\n\n- The Reset Button will undo all the breeding for the current nest.",
+        "enableInspectGametes": false,
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableSexChart": true
+      }
+    }
+  },
+  {
+    "id": "a11p3",
+    "title": "Typical offspring",
+    "sourceActivity": 11,
+    "sourcePage": 3,
+    "embedRef": "92406",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": true,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "breeding"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 33.33,
+          "tan": 33.33
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": true
+      },
+      "breeding": {
+        "instructions": "#### Your teacher will assign your group to a particular pair or pairs of mice.\n\nReset the simulation for each pair and work with your group to study the results of breeding as the number of offspring increases.\n\nAs you work, record the results in _Lesson 4.2 - Table 3_ of your field notebook:\n\na) Breed your assigned  pair once and record the percentage of each fur color in the first litter.\n\nb) Breed 10 times and record the percentage of fur colors.\n\nc) Breed more than 10 times (the number is up to you - write it in the column title) and record the percentage of fur colors. \n\nd) Once you have completed your assignment, be ready to share your findings with the class. \n\ne) During the class discussion, you will be able to complete the final column for each row. ",
+        "enableInspectGametes": false,
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableSexChart": true
+      }
+    }
+  },
+  {
+    "id": "a11p4",
+    "title": "Your questions",
+    "sourceActivity": 11,
+    "sourcePage": 4,
+    "embedRef": "92407",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": true,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "breeding"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 33.33,
+          "tan": 33.33
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": true
+      },
+      "breeding": {
+        "instructions": "### Once you start breeding a pair of mice: \n- Notice that the \"Inspect Gametes\" button will be enabled. It will help you dig in to some questions. Make sure to turn it on when breeding a pair of mice.\n\n- What are some things that the results of your simulated experiments make you wonder about? **_Brainstorm and record at least 2 questions that you think would make for a good discussion and/or investigation._**\n\nBe prepared to explain at least one of your questions to the class.",
+        "enableInspectGametes": true,
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableSexChart": true
+      }
+    }
+  },
+  {
+    "id": "a11p5",
+    "title": "Explore your questions",
+    "sourceActivity": 11,
+    "sourcePage": 5,
+    "embedRef": "92408",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": true,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "breeding"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 33.33,
+          "tan": 33.33
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": true
+      },
+      "breeding": {
+        "instructions": "####Experiment with the simulation to answer questions.\n\nThe simulation has been reset so that you can explore the questions your class has chosen, plus any other questions you may have.\n\na) Record the question you are answering.\n\nb) Use the simulation to figure out an answer.\n\nc) Write the answer to your question. \n\nd) Explain how you used the simulation to figure it out.\n",
+        "enableInspectGametes": true,
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableSexChart": true
+      }
+    }
+  },
+  {
+    "id": "a11p6",
+    "title": "Overarching questions",
+    "sourceActivity": 11,
+    "sourcePage": 6,
+    "embedRef": "92409",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": true,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "breeding"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "showInspectGenotype": true,
+        "initialPopulation": {
+          "white": 33.33,
+          "tan": 33.33
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": false,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": false,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true,
+        "enablePieChart": true
+      },
+      "organisms": {
+        "instructions": "",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": true
+      },
+      "breeding": {
+        "instructions": "####Feel free to use the simulation to help you answer the questions on this page.",
+        "enableStudentControlOfMutations": false,
+        "breedWithMutations": false,
+        "chanceOfMutations": 2,
+        "enableInspectGametes": true,
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableSexChart": true
+      }
+    }
+  },
+  {
+    "id": "a13p3",
+    "title": "Exploring how and why relative frequencies of alleles change in a population over time",
+    "sourceActivity": 13,
+    "sourcePage": 3,
+    "embedRef": "92410",
+    "params": {
+      "curriculum": "mouse",
+      "topBar": false,
+      "ui": {
+        "showPopulationSpace": true,
+        "showBreedingSpace": false,
+        "showOrganismSpace": true,
+        "showDNASpace": false,
+        "investigationPanelSpace": "populations"
+      },
+      "backpack": {
+        "collectedMice": []
+      },
+      "populations": {
+        "instructions": "#### Briefly explore these controls and graphs:\n\n1. Control **inheritance** of the MC1R gene. \n\n  * With inheritance turned off, each mouse gets a random fur color at birth.\n\n2. Control whether a **mutation** can occur in the MC1R gene.\n\n  * With mutation turned on, a mutation can occur in the sperm or egg, changing an R<sup>L</sup> allele to an R<sup>D</sup> allele, or vice versa. \n\n3. Use the **graph** to track the genotypes and relative frequencies of MC1R alleles.\n\nThen answer the questions in the left-hand column. \n\n\n",
+        "environment": "white",
+        "showSwitchEnvironmentsButton": true,
+        "includeNeutralEnvironment": true,
+        "initialPopulation": {
+          "white": 33.33,
+          "tan": 33.33
+        },
+        "numHawks": 2,
+        "inheritance": {
+          "showStudentControlOfMutations": true,
+          "breedWithMutations": false,
+          "chanceOfMutations": 2,
+          "showStudentControlOfInheritance": true,
+          "breedWithInheritance": true,
+          "randomOffspring": {
+            "white": 33.33,
+            "tan": 33.33
+          }
+        },
+        "deadMice": {
+          "chanceOfShowingBody": 50,
+          "timeToShowBody": 50
+        },
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableAllelesChart": true
+      },
+      "organisms": {
+        "instructions": "",
+        "useMysteryOrganelles": false,
+        "useMysterySubstances": false,
+        "showZoomToReceptor": true,
+        "showZoomToNucleus": true
+      },
+      "breeding": {
+        "instructions": "",
+        "enableInspectGametes": true,
+        "enableColorChart": true,
+        "enableGenotypeChart": true,
+        "enableSexChart": true
+      }
+    }
+  }
+]
