@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendment 8 added by the orchestrator and amendment 9 ruled by the owner (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendment 8 added by the orchestrator and amendments 9 and 10 ruled by the owner (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -144,6 +144,17 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
    Also found by the T2 agent and binding on T2: contracts may export no function
    (`packages/contracts/src/contracts.test.ts`, K4), so the runtime validator for `statement` entries
    lives in `apps/activity/src/evidence/`, and contracts holds types and type-level tests only.
+10. **The point-hold diagnosis is not this session's** (the owner's ruling, 2026-12-01, later the same
+    day). While this session worked, another session committed
+    `f660855` on branch `family-into-main` ("fix(stage): a held point survives a move that was still
+    flying (the lost point hold)"), changing `packages/stage/src/character.ts`, adding
+    `packages/stage/src/hold.test.ts`, and citing plan 004 amendment 100 for the cause and the owner's
+    leave. The orchestrator reported the overlap with the "Diagnose first" ruling above and asked which
+    held. Owner: "I gave them leave; the fix is theirs, drop yours." So the "Diagnose first" ruling in
+    "Approval and amendments" is superseded: this session adds no debug entry, does not diagnose or fix
+    the defect, and does not touch `packages/stage`. Amendment 5 is read as: once `f660855` is on `main`
+    and merged into `statements`, T6 may assert a held pose; before that it does not. This session has
+    not read the fix or run `hold.test.ts`.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test
@@ -252,7 +263,14 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
     - the table regenerates byte-identically;
     - `npx tsc --noEmit` exits 0 in `packages/contracts`;
     - a test fails if a statement in the table is not `approve` or `edit` in `approved-statements.json`.
-- [ ] **T2: The statement entry in the record.**
+- [x] **T2: The statement entry in the record.**
+  *(Ticked 2026-12-01 under amendment 9. The orchestrator read the whole diff and reran the checks on
+  the working tree, load average 15: `tsc --noEmit` exits 0 in four packages; Vitest passes contracts
+  34, stage 29, sim-host 109, activity 1142 with 2 skipped; the fixture
+  `fixtures/wildfire-model/evidence-statement.jsonl` is `5764f4e48f2e657fdd5b1e33e295936498ccb11f` on
+  two writes; gate C and `schema.json` diffs exit 0; `ST-TEST-1` is in three `*.test.ts` files only. The
+  only existing expected values changed are amendment 9's two. Goal A's three end-to-end specs are
+  recorded separately in `docs/completion/T2.md`. Evidence: `docs/completion/T2.md`.)*
   - **What:** a new entry kind `statement`, modelled on `ElicitationEntry`: one entry when posed
     (`statementId`, presenter, `supportSeq`) and one when answered. The answer has `response` (`agree`,
     `disagree` or `wonder`), `evidence: EvidenceRef[]` (required for agree and disagree), `prediction` (text

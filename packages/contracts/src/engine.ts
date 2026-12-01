@@ -302,6 +302,24 @@ export interface ElicitationResponse {
   readonly text: string | null;
 }
 
+// ---- Statements (plan 007, unit T2) -------------------------------------------------------
+
+// The three responses a student may give to a posed statement (plan 006,
+// FRAMEWORK part 5): agree and support it, disagree and refute it, or wonder
+// and test it. A response is evidence of what the student said, never a
+// verdict on it: no response is "correct" and nothing here scores one.
+export const STATEMENT_RESPONSES = ["agree", "disagree", "wonder"] as const;
+export type StatementResponse = (typeof STATEMENT_RESPONSES)[number];
+
+// What a student who wonders expects to happen, written before testing it.
+// `text` is what they wrote (stored, never interpreted; never empty); `frame`
+// is the fill-in frame when the prediction was built with it, null for free
+// text (as ThinkingEntry.frame).
+export interface StatementPrediction {
+  readonly text: string;
+  readonly frame: ThinkingFrame | null;
+}
+
 // ---- Uptake (REQ §5 rule 2) --------------------------------------------------------------
 
 // How a support ended: the target's uptake test came true; the wait ran out;

@@ -178,6 +178,10 @@ export function summaryOf(e: EvidenceEntry): string {
       return `${e.outcome} (support #${e.supportSeq})`;
     case "intent-refused":
       return `${e.intent} → ${e.target} refused: ${e.reason}`;
+    // Plan 007, T2: a plain label only (the id, never the words); the
+    // inspector's statement view is unit T7's.
+    case "statement":
+      return e.response === null ? `statement ${e.statementId} posed` : `statement ${e.statementId} answered (#${e.posedSeq})`;
   }
 }
 

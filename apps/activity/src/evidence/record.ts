@@ -8,6 +8,7 @@ import type {
   SimRunLifecycle,
 } from "@hazbot/contracts";
 import { createRunTracker, trackerOf } from "./runs";
+import { orderedStatement, statementLinkProblem, statementProblem } from "./statement";
 import type { EvidenceStore } from "./store";
 import { upgradeEntry } from "./upgrade";
 
@@ -158,6 +159,14 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
         assistance: assistance ?? stamp.assistance,
         supportSeq: supportSeq !== undefined ? supportSeq : stamp.supportSeq,
       };
+    }
+    if (draft.kind === "statement") {
+      // Plan 007, T2: a malformed statement, or an answer to no posing of the
+      // same statement, is refused before it takes a seq (statement.ts). The
+      // appender supplies the assistance stamp; the record does not.
+      const problem = statementProblem(draft) ?? statementLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`statement entry refused: ${problem}`);
+      return orderedStatement(draft);
     }
     return draft;
   };

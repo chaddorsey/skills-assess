@@ -2,7 +2,7 @@
 // what the student did, every action taken toward the student, and the rung.
 // It is the dispatcher's only log.
 
-import type { Action, RejectionCode, Source } from "./actions";
+import type { Action, Presenter, RejectionCode, Source } from "./actions";
 import type {
   Actor,
   AssistanceState,
@@ -13,6 +13,8 @@ import type {
   IdeaSource,
   IntentName,
   LadderRung,
+  StatementPrediction,
+  StatementResponse,
   ThinkingBox,
   ThinkingFrame,
   UptakeOutcome,
@@ -36,6 +38,8 @@ export const EVIDENCE_KINDS = [
   "uptake",
   // Added by Unit E7 (plan amendment 33).
   "intent-refused",
+  // Added by plan 007, unit T2 (amendment 9).
+  "statement",
 ] as const;
 export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
 
@@ -221,6 +225,54 @@ export interface IntentRefusedEntry extends EntryBase {
   readonly reason: string;
 }
 
+// A short statement put to the student, and each answer given (plan 007, unit
+// T2; modelled on ElicitationEntry). The record is append-only, so one posing
+// is one entry with `response: null`, and every answer to it is a further
+// entry with the same `statementId` and `posedSeq` = the posing entry's seq.
+// `posedSeq` is what ties an answer to its posing: the same statement may be
+// posed again (another page, another visit), and one posing may be answered
+// more than once (wonder, then after a run disagree). The latest answer for a
+// posing is the one with the highest seq; earlier ones are not withdrawn.
+//
+// No field here, or anywhere on these entries, is a score, a verdict, a
+// correctness flag or a rating: a response is what the student said.
+//
+// The posing. `words` are the words shown, frozen as posed (as
+// ElicitationEntry.question). `supportSeq` is the `support` entry that posed
+// it, null when none did. It carries no assistance stamp: a posing is
+// evidence of nothing the student did.
+export interface StatementPosedEntry extends EntryBase {
+  readonly kind: "statement";
+  readonly statementId: string;
+  readonly presenter: Presenter;
+  readonly words: string;
+  readonly response: null;
+  readonly supportSeq: number | null;
+}
+interface StatementAnswerBase extends EntryBase {
+  readonly kind: "statement";
+  readonly statementId: string;
+  readonly posedSeq: number;
+}
+// Agree or disagree must cite at least one piece of evidence (in this pass,
+// a completed run: EvidenceRef `run`), and carries no prediction.
+export interface StatementCitedEntry extends StatementAnswerBase, AssistanceStamp {
+  readonly response: Extract<StatementResponse, "agree" | "disagree">;
+  readonly evidence: readonly [EvidenceRef, ...EvidenceRef[]];
+  readonly prediction: null;
+}
+// Wonder must carry a prediction (written before the run that tests it); it
+// may cite evidence, and usually cites none.
+export interface StatementWonderEntry extends StatementAnswerBase, AssistanceStamp {
+  readonly response: Extract<StatementResponse, "wonder">;
+  readonly evidence: readonly EvidenceRef[];
+  readonly prediction: StatementPrediction;
+}
+// An answer's `assistance` is supplied by whoever appends it, as for
+// ElicitationEntry; the record does not stamp it.
+export type StatementAnsweredEntry = StatementCitedEntry | StatementWonderEntry;
+export type StatementEntry = StatementPosedEntry | StatementAnsweredEntry;
+
 export type EvidenceEntry =
   | SessionEntry
   | StudentEventEntry
@@ -235,7 +287,8 @@ export type EvidenceEntry =
   | ElicitationEntry
   | SupportEntry
   | UptakeEntry
-  | IntentRefusedEntry;
+  | IntentRefusedEntry
+  | StatementEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a
 // stream event (default student / null), and the assistance stamp of a
