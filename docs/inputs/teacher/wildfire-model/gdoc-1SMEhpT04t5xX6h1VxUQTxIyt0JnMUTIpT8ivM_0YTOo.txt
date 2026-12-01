@@ -1,0 +1,934 @@
+﻿Teacher Guide
+
+Introduction
+
+
+The Concord Consortium’s vast library of online resources is located at learn.concord.org. Teachers and students can access hundreds of curriculum materials, interactives, and simulations. These scientifically accurate models and activities have been funded by the National Science Foundation, the Department of Education, and other private and federal granting agencies, and developed by curriculum experts—so you know you can trust them in your classroom! Our cutting-edge tools and resources have brought STEM practices to life for over a million learners worldwide.
+
+
+How to Use this Guide
+
+
+Expand the menu on the left of this Google document to see the different sections of this guide. This guide will help you search for resources, assign them to your students, manage classes, and track progress. Use this guide to help you get started with engaging your students with scientifically accurate virtual labs and hands-on digital tools. Make the invisible visible and explorable in a way that brings out the inner scientist in everyone! You will begin by creating an account on learn.concord.org. 
+
+
+  
+
+We look forward to hearing your feedback on learn.concord.org and this Teacher Guide. Please email help@concord.org with questions or comments or answer this brief survey! 
+Account Registration and Setup
+
+
+Overview
+
+
+While you can preview many resources on learn.concord.org without an account, to access all resources, teacher support materials, and classroom management tools, you must register for a teacher account. There is no charge for teachers or students to create an account or use the resources in our library.
+
+
+There are two types of accounts on learn.concord.org: teacher accounts and student accounts. 
+* Teacher accounts enable teachers to manage classes, access and assign all resources, view student work, and provide students with feedback. 
+* Student accounts allow students to run resources and receive feedback from their teachers. 
+
+
+This guide is intended for teachers to facilitate their use of the resources on learn.concord.org.
+
+
+
+
+Register for a Teacher Account
+
+
+1. Go to learn.concord.org
+2. Click Register in the upper right-hand corner of the page.
+
+                    
+  
+
+   3. Select “I am a Teacher” and then complete the registration form with your first and last name and a password. Click Next.
+   * If you have a Google or Schoology account, you can click
+   or     
+at the top of the form to register with either of those accounts.
+
+      4. Create a unique username, provide an email address that you can access easily, and enter information about your location and school. Then click Create Account! to complete your registration.
+      * If you don’t find your school listed or you are a homeschool, click “I can’t find my school in the list” to enter the name of your school. Note: If you plan to co-teach, both teachers must enter exactly the same school name.
+
+         5. After registering, you will receive a confirmation email from help@concord.org unless you registered via Google or Schoology. If you receive a confirmation email, click the Confirm Account button in the body of the email. This will activate your account and complete the registration process. Note: If you registered via Google or Schoology, your account will be activated automatically.
+         * If you do not receive the activation email in your Inbox, please check your Junk or Spam mailbox, or any quarantine set up by your email provider.
+         * If you cannot access the email in your Junk or Spam mailboxes or quarantined email, please contact help@concord.org for assistance.
+
+Example confirmation email:
+  
+
+
+
+  
+
+            6. By confirming your account in the activation email, you will be automatically logged in and directed to the learn.concord.org homepage. Click the My Classes button in the upper right-hand corner to be directed to your teacher homepage.
+
+
+
+
+Homepage (My Classes)
+
+
+Once you complete your registration and click the link in the registration email, you will be directed to the learn.concord.org homepage. You can click the My Classes button from anywhere in the site to go to your homepage. The My Classes button is located in the upper right-hand corner. 
+
+
+Your My Classes page is where you manage your classes, students, and assignments.
+
+
+The first time you log in, you will see instructions for “Getting Started.”
+  
+
+
+
+On the left side of your homepage, you will see a menu of options. 
+            * Help contains answers to frequently asked questions.
+            * Settings displays your User Preferences. Here you can update your First Name, Last Name, and Email. You can also change your password. Finally, you can subscribe to the Concord Consortium’s free electronic newsletter.
+            * Find Resources takes you to the main menu where you can search for resources by keyword, subject, or grade level.
+            * Favorites displays your favorite resources.
+            * To add a resource to your Favorites, simply click on the star on the resource card when searching for resources.
+            * Getting Started displays any Notices and also details how to add classes (described below in this guide).
+            * Once you have created classes, Getting Started will change to Recent Updates and display student progress.
+            * Recently Visited Collections displays any collections you have recently visited. (Collections are groups of resources. Learn more about Collections later in this guide.)
+
+
+
+
+After you have added classes and students, your home page (My Classes) will display “Recent Updates” when you log in.
+
+
+  
+
+
+
+Create a Class
+
+
+            1. To create a new class, click Add Class at the bottom of the orange menu on the left. You may have to open the Classes section by clicking the triangle carrot.
+            2. Name your class.
+            3. Optionally, give the class a short Description.
+            4. The class word is a unique access code that you create. It allows students to join the class. Our system is designed to prevent the occurrence of identical class words. 
+Note: Similar class words might lead to confusion among students. To avoid this, we recommend adopting a more specific format for class words, such as {your_lastname}-{your_room_number}-{class_period}-{school_year}. For example, smith-102-PeriodA-2023. Do not include any special characters (e.g., *&@%!) in the class word. Class words can be more than one word. They are not case sensitive. 
+            5. Remember to write down your class word. Your students will use it to register themselves.
+            6. Select the appropriate Grade Level(s) for your class.
+            7. Click Save Changes.
+  
+
+
+
+
+
+Student Registration
+
+
+Your students must register themselves and join your class using the class word you created. We have found that upper middle and high school students can easily register themselves. If you teach younger students, they may need more guidance.
+            1. Students click the Register button on learn.concord.org.
+
+            2. Students select “I am a Student” and then complete the form and click Next.
+               * If students have a Google or Schoology account, they can click   or    at the top of the form to register with either of those accounts.
+
+                  3. Students then enter the unique class word for your class and click Create Account!
+  
+                  4. Students will be automatically assigned a unique username consisting of their first initial followed by their last name. Note: A number is appended if there is more than one student with the same first initial and last name in the system.
+
+                  5. Have your students write down their username and password. If they forget either their username and/or password, you can use the Student Roster under the class name to see their username and change their password, if necessary.
+
+                  6. Students will receive a success message once they have completed all of the required fields. Students can then log in to learn.concord.org by entering their username and password and clicking Log In!
+
+
+IMPORTANT: Students should avoid creating multiple accounts. If a student forgets their username and/or password, use the Student Roster to look up the username and/or change the student’s password. Remind your students not to create additional accounts.
+
+
+Changing Passwords
+For security purposes, we do not ask for or save student emails. Because learn.concord.org uses secure, encrypted passwords, no one can retrieve a password — neither a teacher nor an account administrator. However, you may always enter a new password for a student using the Change Password function in the Student Roster.
+
+
+If students are using Google or Schoology, we do not store their password. If students forget their password in those systems, they must use those systems to recover their account.
+
+
+Removing Students 
+If you need to remove a student from your class, go to the Student Roster and click the Remove Student link to the right of the name of the student you wish to remove. A pop-up box will appear, asking if you’re sure you want to do this. Click OK. 
+
+
+
+
+
+
+
+
+Add a Co-teacher (Optional)
+ 
+If you are working with a co-teacher or classroom aide, you can add them to your class. Note that the co-teacher must be a registered user in the same school as the teacher who created the class. All teachers listed will have access to the class and student work.
+
+
+                     1. Go to the Class Setup section for a class. 
+                     2. Use the pull-down menu under Teachers to select a teacher. Click Add.
+                     3. Click the “Save Changes” button at the bottom of the screen.
+
+
+
+
+  
+
+
+
+
+
+🐞 Note: There is a bug in the order in which the teachers are listed. It may appear that you are not the teacher of the class and that your co-teacher is. Do not worry, you can still delete the co-teacher. You will then become the primary teacher. If you have multiple teachers, you may still see another teacher listed at the top of the screen. 
+	
+
+
+
+
+
+Remove a Co-teacher
+ 
+If you are no longer working with a co-teacher, you can remove them from your class. 
+
+
+                     1. Go to the Class Setup section for a class. 
+                     2. Click the orange X next to the teacher you would like to remove.
+                     3. Then, click the Save Changes button at the bottom of the screen.
+
+  
+Notices
+
+
+The Concord Consortium will occasionally add notices to the top of learn.concord.org in order to share information with teachers, including announcing new tools or features. Once you read a notice, you can click the X button to remove it from your view.
+
+
+Notices are not visible to students.
+
+
+  
+
+Resources on learn.concord.org
+
+
+Overview
+
+
+Most of the resources on learn.concord.org were developed as part of grant-funded research and have been tested and vetted in classrooms across the country. Many of our resources, including simulations, activities, and multi-activity units, have associated teacher support materials as well as student pre- and post-assessments. You are welcome to use any of these resources—from stand-alone simulations to multi-week curriculum sequences—in whatever capacity you see fit! 
+
+
+Use the instructions in this guide to register for an account on learn.concord.org and take some time to explore our library of resources. You can preview all of the resources, running them just as a student would. 
+
+
+To learn more about the Concord Consortium’s current and past  projects and initiatives, please visit concord.org. 
+
+
+Find Resources
+
+
+You can search for resources from the large library of curriculum materials, interactives, simulations, and other activities available on learn.concord.org. 
+
+
+From your teacher homepage, there are several ways to find resources. Use the Find Resources link in the left-hand menu, which takes you to the learn.concord.org homepage. From here, you can search using keywords (e.g., “Rocks” below) or filters (by subject or grade level).
+
+
+  
+
+
+
+To find resources to assign to your class(es), there are several ways to browse:
+
+                        1. Filter by Subject. You can choose more than one selection at a time.
+                        2. Filter by Grade Level. You can choose more than one selection at a time.
+                        3. Search by Keywords (or name of activity).
+
+
+You may filter by using any combination of any of the methods described above. Once you have found resources you want to use, you can do the following:
+
+                        * If you would like to preview or demo the resource, click the Preview button to the right of each resource listing. A new browser tab will open and allow you to explore the resource before assigning it to your class.
+                        * If you are already familiar with the resource and/or have already previewed it, click the Assign or Share button. 
+                        * Assign. Assigning a resource to a class gives you the ability to track student progress and see their work. Select the class(es) in which you would like to assign the resource and click Save.
+                        * Share. Copy the shareable URL only if you want to share the URL with a colleague or assign the resource through your own LMS. Note: Student work will not be saved if you use this option.  
+ Collections
+
+
+In many cases, we have grouped similar or complementary resources. These Collections include student-facing resources (online activities, modules, interactives, simulations, assessments. etc.) and teacher-facing resources (teacher edition, teacher guides, standards alignments, etc.). 
+
+
+To access all resources associated with a Collection, such as the Teacher Edition and assessments, you must be logged into learn.concord.org as a teacher. For example, if you go to the Wildfire Risks & Impacts page located at  https://learn.concord.org/geo-wildfire without having logged in, you will see the introduction to the page as shown in the screenshot below but not see the assessments or related teacher materials as shown in the screenshots that follow.
+
+
+Example Collection Page
+
+  
+
+
+
+Additional Teacher Resources
+
+
+Each Collection contains a set of materials to help guide teachers in how to use the resources in the way that they were originally developed. You are encouraged to read through the guides that are included in each collection.  
+  
+
+
+
+Assignable Student Resources
+ 
+The Wildfire Risks & Impacts module contains  five online activities for students. You can assign it to your classes, use the share link to get a URL to share with a colleague, use the Teacher Edition, or display the module as a student using the Preview button.
+
+
+The assessments can be administered as pre- and post-tests. Many of the assessments on learn.concord.org were developed for research but may also be helpful in the classroom. You can preview them to see if they meet your needs.
+
+
+Finally, the interactive included in this Collection is the Wildfire Explorer, which is embedded in the module but also can be used as a standalone simulation. Instructions on how to use the interactives are often included in the Teacher Edition or other teacher guides.
+
+
+  
+
+Class Set Up
+
+
+Overview
+
+
+Teachers can create classes and assign resources to these classes. Students who are in the class have access to the resources. 
+
+
+Tip for Class Setup
+
+
+Create a new class each year. While classes can be duplicated from year to year, we suggest making new classes and reassigning resources. We often update our curriculum modules, activities, interactives, teacher support materials, etc. If you duplicate a class, you will be using the previous version of the resource rather than any updated version.
+
+
+Keep class sizes limited. Some teachers use the same class year after year and assign additional students to it. Class sizes of more than 50 can make the Class Dashboard, which teachers can use to track their students’ progress, unwieldy and difficult to use. We suggest starting with a fresh class each time you want to run a set of resources.
+
+
+
+
+Search for Resources
+
+
+After creating a class, you can search for resources from the large library of curriculum materials, interactives, simulations, and other activities available on learn.concord.org. 
+
+
+From your teacher homepage, there are several ways to find resources. Use the Find Resources link in the left-hand menu, which takes you to the learn.concord.org homepage. (See the Find Resources section of this guide.)
+
+
+There are other quick ways to find additional resources to assign to your classes.
+                           * Use the Find More Resources button available when you are viewing the Assignments.
+                           * Browse a collection using the Collections menu at the top of your page.
+
+
+Find More Resources Button
+
+
+Select a class in the left-hand menu and then click Assignments.
+
+
+Click on the Find More Resources button at the right of the page. This will pop up a menu for All Resources as well as suggestions for resources similar to what you have already assigned. If you choose All Resources a new window will allow you to search, filter, and sort resources in learn.concord.org. This is a similar view to the learn.concord.org homepage. 
+
+
+
+
+  
+
+  
+
+To find resources to assign to your class(es), there are several ways to browse:
+
+                           1. Filter by Subject. You can choose more than one selection at a time.
+                           2. Filter by Grade Level. You can choose more than one selection at a time.
+                           3. Search by Keywords (or name of activity).
+
+
+Note: You may filter by using any combination of any of the methods described above.
+
+
+Once you have found resources you want to use, you can do the following:
+
+                           * If you would like to preview or demo the resource, click the Preview button to the right of each resource listing. A new browser tab will open and allow you to explore the resource before assigning it to your class.
+                           * If you are already familiar with the resource and/or have already previewed it, click the Assign or Share button. Select the class(es) in which you would like to assign the resource and click Save. 
+                           * Note: Student work will not be saved if you use the “Share” option.
+
+
+Collections Menu
+ Collections.png 
+
+                           1. Click Collections at the top of learn.concord.org.   
+
+                           2. Click on a collection. Each collection displays the group of activities, assessments, teacher support materials, guides, and other associated items.
+
+                           3. Browse the collection’s materials, click on an activity, module, assessment, or interactive to learn more, and then click Assign or Share to assign the activity to your class(es).
+
+
+Assigning Resources to a Class
+
+
+To assign a resource to a class, click ASSIGN OR SHARE.
+
+
+  
+
+A window will pop up where you can select the class(es) to assign the resource.
+
+
+  
+
+Manage Resources
+
+
+To see the assigned resources and track student progress in a particular class, go to “My Classes,” then click the class name in the left-hand menu. Click on Assignments​ underneath the class name in the menu. Each assigned activity appears in the list. This opens a class-specific view, as shown below. This view includes all the resources you have assigned to the class as well as your class word, which students will need to join your class.
+
+
+  
+
+You can manage resources for your students in the following ways:
+
+                              * In the list of assignments, uncheck​ the “VISIBLE” box for any assignment that you do not want your students to see. This allows you to remove specific resources from view at any time. Student work is always saved. 
+                              * To lock any assignments so students are unable to change their answers, check the box under “LOCKED.” This will disable the button that allows students to run the assignment.
+                              * To reorder the materials, hover over the assignment name, click on the row, and drag​ ​and​ ​drop​ to reposition it within the list. This will be the order in which the assignments appear in your students’ view of the class.
+                              * Click on an activity's Show Detail link to see if students have started using the resource. The detail view will also give you access to the Class Dashboard and Teacher Edition buttons, if they are available. 
+
+
+The VISIBLE and LOCKED checkboxes above apply to the entire class. You can also control access to resources for individual students. First, click on Show Detail. Then, uncheck the VISIBLE box for specific students. Similarly, you can use the LOCKED checkbox to lock resources such that students can see them but cannot run them.
+  
+
+
+
+
+
+
+
+Add Links to Other Websites to a Class
+
+
+You can add a link, or a list of links, to other websites for students in each class. Each class that you create can have its own Links section. 
+
+
+Click the Create Link button. Enter the name to be displayed and the URL where the link will direct students. If you have added multiple links, you can manage their visibility, order them, delete them, or edit them.
+
+  
+
+
+
+
+
+When a student logs in, they will see a list of links above the assigned materials like this:
+  
+
+
+
+
+
+Manage Classes
+
+
+Archiving Past Classes
+
+
+To remove a class from your list of classes, click the Manage Classes button in the left menu. On the “Manage Class List” page, click Archive next to the name of the class you wish to make inactive. All data from the archived class will be preserved. 
+
+
+You can reorder the list of classes by hovering over the class name, clicking and holding the mouse down, and dragging and dropping. 
+
+
+  
+
+
+
+Copying Existing Classes  
+
+
+To make a copy of an existing class, click Copy to the right of the class name. Enter a new name for the class and a new class word. This will copy all assigned resources to the new class, but will not transfer links to other websites or the student roster. Note: Only copy a class if you know the resources are up to date!
+
+
+Using Resources with Students
+Overview
+To ensure that student work is saved each time they use a resource, students must first register and log into https://learn.concord.org/ and then click the Run button associated with the resource. 
+When a resource is visible and unlocked, students will see an orange Run button that they can click to get started. If the resource is locked, the Run button will be disabled as shown below.
+
+
+  
+
+
+
+Tip
+Try registering and logging into one of your classes as a student. Then, log in and see their view. This process will help you better understand what your students will be doing on learn.concord.org. It will also help you verify that your resources are assigned correctly.
+Teacher Edition
+
+
+Introduction
+
+
+Many resources include a Teacher Edition, which provides background information on content; instructions on how to use interactives and simulations; pedagogical strategies, tips, and tools; exemplar answers for open response questions; and correct responses/distractor rationales for multiple-choice questions. We highly recommend that you run the Teacher Edition prior to using the resource with your students.
+
+
+If a resource has an associated Teacher Edition, you will see a link for it under the name of the resource. Click this link to open Teacher Edition, which will appear in a new tab in your browser.
+
+
+  
+
+
+
+The Teacher Edition, like in a traditional textbook, is the student version of the resource with additional information for teachers. The example below shows the same page, one in the Teacher Edition (left) and the other in the student version (right). The Teacher Edition has an orange banner along the top. It also has tips, which you can click to open/close. The content in these tabs is only available to teachers; they are not accessible by students.
+
+
+  
+
+	  
+
+	Teacher Edition
+	Student Version
+	There are two basic varieties of Teacher Edition tips. Page Tips apply to an entire page or part of a page. Question Tips apply to a specific question prompt and are attached to that question. Note that not all pages have tips and not every type of tip will appear in every Teacher Edition.
+Types of Page Tips
+
+
+There are several kinds of tips that may be embedded in the pages of the Teacher Edition. They are listed below for your reference.
+  Teacher Tips may contain instructional resources and methods that you may find useful to help your students achieve the learning goals of the resource. Teacher Tips are commonly used for generic tips about the activity or embedded models.
+
+
+  
+
+Theory & Background provides information including the learning objectives of the instructional model developed for the activity or sequence of activities.
+
+
+This type of tip is commonly used for scientific background information, images, videos, or links to external resources. In addition, pedagogical background information such as a specific theory or framework may be presented.
+  Discussion Points list questions that may help prompt classroom discourse with the goal of expanding students’ understanding. 
+  To help differentiate instruction, Digging Deeper tips contain supplemental subject matter, questions, and/or related topics that you may find helpful in furthering students’ deeper understanding of the content. Links to external resources are sometimes included.
+  How to Use This Interactive contains instructions on how to use simulations or interactives on the page. This type of tip is usually embedded directly before interactives (e.g. simulations) and may include a screencast video.
+
+
+  
+
+Framing The Activity contains useful information for you to use when setting students up for the activity such as pre-activity discussion or information that would be important for students to know prior to starting the activity.
+  Demo contains instructions to teachers for performing a demonstration to their students (hands-on or online). 
+  Offline Activity tips contain instructions for performing a related offline activity or hands-on lab. If the directions for this offline activity are extensive, a link to a Google Doc with more explicit and detailed instructions may be provided.
+Types of Question Tips
+
+Question tips are added directly to questions on the page and contain useful information, such as:
+                              * teacher tips
+                              * exemplar answers
+                              * correct answers
+                              * distractor answers
+
+
+Below, there are four examples of question tips. In clockwise order from the upper left, an exemplar answer to an open response question is shown, then the correct responses to a multiple-choice question, then the distractors and rationale for those answers, and finally an example annotated snapshot.
+
+
+  
+
+	  
+
+	  
+
+	  
+
+	
+
+  Teacher Tips should help you identify misunderstandings or misconceptions for the particular question. They should also provide suggestions for how you might be able to help students reach the next level in their understanding. 
+  In a multiple-choice question, there may be one or more correct answer choices. When you click this tab, the correct answers will appear with a green check mark next to them. 
+
+
+  
+
+In a well-designed multiple-choice question, distractor options that are incorrect often reveal student misconceptions. When you click this tab, a red X will appear next to the distractor answers. Text that accompanies this tab may include information on why students might select incorrect responses and explain potential misconceptions.
+
+
+  Exemplar answers are written from the student’s perspective. Often, these responses have been crafted using actual student responses. You may also find these examples helpful as a guide to understanding the goal of the question. Snapshot questions may have an example screenshot of the interactive or other image on the page. 
+
+
+Working in Groups
+Some resources allow students to either work on their own or with other students. Working with other students is helpful when collecting common data or when 1:1 devices are not available. This option appears on student pages like this:
+  
+
+
+
+When choosing “Run with Other Students,” students should share a computer and only one student from a group should log in. 
+
+
+IMPORTANT: If multiple students log in, work will be overwritten and lost. 
+
+
+To add collaborators from the same class, the student who logged in must choose student names from the dropdown menu (1) and click Add (2). They must do this for each member of the group, then click “Run with Other Students” (3).
+
+  
+
+
+
+
+
+As work is completed by the group, all responses are saved to each student’s account. When the group has finished working together, the student who started the collaboration must log out to ensure that other students’ work is not overwritten.
+
+
+If a student in a group logs in on their own and changes their individual answers to questions, their updated answers will only save to their individual account.
+Class Dashboard Guide
+
+Overview
+While your students are working on many of the resources available on learn.concord.org, you can track them via a real-time Class Dashboard. We suggest that you open this dashboard on your computer or tablet every time your students are actively using the resources. The dashboard will update automatically, providing a glance into your students’ progress and performance as they work through the resources you have assigned. The dashboard can also be used before or after class to review student work, assess student understanding, plan for your next class period, and give students feedback on their responses. 
+
+
+Launching the Dashboard
+
+
+When you log in to learn.concord.org, you’ll be taken to the main search page. Click My Classes (your personalized home page) to be taken to your account.
+
+
+  
+
+
+
+
+
+Not all resources have a dashboard. On some networks, it may take up to 30 seconds for student work to show up in the dashboard. 
+
+
+Click on the Classes link in the left sidebar (1) to expand the list of your classes. Click the name of a class, then, click the Assignments link (2)  to open assignments for that class. Finally, click the  SHOW DETAIL link (3) to expand the assignment you are interested in.
+
+
+  
+
+
+
+
+
+
+
+For more detailed information on your students’ progress, click the Class Dashboard button. The dashboard will open in a new browser tab. Each class has a separate dashboard for each assignment.
+
+
+  
+
+Navigating the Dashboard
+
+
+The Class Dashboard provides three views into student work. (1) The Progress Dashboard is a grid view that can be used to quickly track students’ progress. You can sort students by progress (least progress or most progress). This view can help teachers quickly see who’s ahead and who’s behind, making it easier to identify those students who may need extra help. Or you can choose to anonymize names. (2) The Response Details view allows you to dive deeper into student responses. For example, this view makes it easy to read each student’s written responses to a specific question or to scroll through snapshots. For teachers who want to give their students feedback, there is a third view, the (3) Feedback Report. 
+
+
+  
+
+Click the top pull-down menu to switch between the three views.
+
+
+The Progress Dashboard
+
+
+When the Class Dashboard first opens, you will see the Progress Dashboard grid, which displays your students’ names down the left side of the screen and the activities that they’ve worked on across the top. In the example below, the module has six activities. Each one is represented by a different colored square at the top. Click the colored squares to expand the dashboard and see student responses to the questions in that activity.
+
+
+  
+
+
+
+Progress summary bars below each activity square indicate how many students have completed that activity, how many are currently working on it (in progress), and how many have yet to begin the activity. 
+  
+
+In this example, the bar indicates about a third of the class completed the activity (dark orange), a little more than half of the class is still working (lighter orange), and a small number of students have yet to start the activity (white). See Arrow 1 in the screenshot below for more examples.
+
+
+  
+
+
+
+Arrows 2 and 3
+
+
+A light orange half-circle shows that the student is in progress for that activity. A solid, dark orange circle indicates that the student completed the activity. For example, student Vanilla Bean has answered 6 of the 22 questions in Activity 3 of the module. A white square indicates that the student has not yet started the activity.
+
+
+Expanding an Activity
+
+
+To view student responses to a specific activity, click on one of the colored boxes at the top of the screen. The questions for that activity will expand into a grid view. As students submit answers to questions, the grid will fill in.
+
+
+Look at the numbered arrows on the screenshot below. 
+
+
+  
+
+
+
+(1) These bars show the page number. Right below the page title, question numbers are listed with an icon to signify the type of question. (2) This pull-down menu allows you to sort students alphabetically or by most/least amount of progress. (3) This student has completed this free-response question. (4) This student selected the correct response to this multiple-choice question. (5) This student received a perfect score on the multiple-choice questions in this activity. Only those questions that have specific correct answers are included in this ratio. 
+
+
+Last Run 
+
+
+This column shows the date and time that each student most recently logged in and ran the resource. The column can be hidden by opening the menu in the upper right corner of any of the three dashboard views and clicking on “Hide Last Run column.”
+
+
+  
+
+
+
+Digging Deeper into Student Responses
+
+
+Question Details 
+
+
+You can look more closely at each student’s response by clicking any of the icons within the grid on the Progress Dashboard. See the Open Response Question Example below (1). The Question Details panel will open up on the right side of the dashboard allowing you to read the student’s response. (2) You can move between questions by clicking the blue arrows. (3) You can also quickly flip up and down through the class to see each student’s response to this question by clicking the orange up and down arrows. (4) Finally, you can expand to full screen and see all student responses at once by clicking the View All Responses button at the top of the panel. Click Question Details in the panel to collapse it and continue looking at the grid view.
+
+
+Note that our activities have multiple types of questions. There is an icon key below for your reference. 
+Multiple Choice
+Scored and Unscored
+	Open Response
+Text-based free response
+	Snapshot
+Images with and without text response
+	Interactive
+Models, tables, fill-ins, CODAP, etc.
+	  
+  
+
+	  
+
+	  
+  
+
+	  
+
+	
+
+
+
+Open Response Question Example
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+Multiple-Choice Question Example
+  
+
+
+
+For multiple-choice questions, a Class Summary chart of students’ responses is displayed along with each individual student’s response. In the case of questions with more than one correct answer, all correct responses will be displayed along with the number of students who select each. The “No response” bar shows the number of students who have not yet answered the question.
+
+
+Response Details
+
+
+The second view that you can choose at the top menu is Response Details. This allows you to read student answers to a single question more easily. It also allows you to read all the answers from a single student more easily.
+
+
+In the example below, you can use the blue arrow buttons at the top of the screen to move from question to question in the activity. Both here and in the Progress Dashboard view you can anonymize student names by clicking on the slider (1). In this view, you can also check off specific students and “Spotlight” (2) them for the class. This is useful if you would like to share different student answers with the entire class on a projector in front of the room or via a video conference. (3) If you would like to refer to the original activity, you can click the blue icon in the right corner. If you would like to see the Teacher Edition of the activity, which includes tips and exemplary student answers, click the orange icon. These buttons appear in the grid view of the dashboard as well.
+
+
+  
+
+
+
+The type of question, as well as the full text of the question, is shown in this view. Images, and other types of questions, will also appear in this view.
+  
+
+
+
+Audio Responses
+Student audio responses will appear with a microphone icon    next to them. To listen to a student’s audio response, simply click on the microphone icon next to it. The audio recording will start playing automatically.
+
+
+  
+
+
+
+Giving Feedback & Scores
+Just like the other two views, the Feedback Report allows you to look at student data in multiple ways. You can scroll across activities and questions or scroll down the list of students. This view adds the ability to provide activity-level and question-level feedback. The Feedback Report can also be sorted by most/least progress and by students who have/have not yet received feedback for each question. The sort order selected in the Progress View will persist when the Feedback Report is opened.
+Activity Level Feedback & Score
+  
+
+
+
+Use the Activity/Questions buttons to switch between the two levels of feedback. 
+
+
+You can move between activities by clicking on the blue arrow next to the activity title if students are working through a module that has multiple activities. You can type feedback for each student on any or all of the activities in the module. This feedback will be shown to students on the last page of each activity. When students log into learn.concord.org, they will be notified that their teacher has left them feedback (see below). 
+
+
+A green box next to the student name indicates the student has gotten feedback while a white box indicates that you have not provided that student with feedback for that activity.
+Activity Score Settings
+At the Activity Level, you can also provide numerical scores to your students. You must add the option of including numerical scores. Note that scores will appear in the Progress Dashboard as the last column for each activity. 
+  
+
+To change the Activity Score Setting, open the Feedback Report. Click on the button to the left of Activity Score in the feedback panel. Select your mode of scoring from the pop-up and click Save to apply your changes.
+
+
+There are multiple options for scoring your activity:
+
+
+                              * No score: Use this setting if you do not wish to provide a score for the activity.
+                              * Manual score: Use this setting to provide a maximum score for the activity and manually enter scores per student.
+                              * Use score from autoscored multiple-choice questions: The activity score will be calculated based ONLY on the student’s score on the multiple-choice questions that have a correct or incorrect answer. This is enabled by default 
+                              * Use score from rubric: This setting will be enabled by default if your activity has a rubric. You may change it at any time. Scores will be calculated based on your inputs for the rubric for each student.
+Feedback Given & Awaiting Feedback Count
+In the upper left part of the dashboard you can see the “Awaiting feedback” and a number. This number indicates how many students in that class list have not yet received activity-level feedback. 
+
+
+                              * When providing feedback with a rubric, the feedback given badge will not appear on the student until all rows of the rubric have a score in them. At that point, the feedback given badge appears and the awaiting feedback count is updated.
+                              * When No score or Use score from autoscored multiple-choice questions is selected, you can enter text feedback or complete the rubric (if available) to mark a student as Feedback Given. At this point, the awaiting feedback count is updated. 
+                              * If Use score from rubric is selected, you must complete the rubric to mark a student as Feedback Given and update the awaiting feedback count. In this case, the feedback text field can be left blank and the student will still be marked Feedback Given (as long as the rubric is complete).
+                              * When Manual score is selected, you must enter a score in the score field. The Awaiting Feedback count will then be updated. In this case, the feedback text field can be left blank and the student will still be marked Feedback Given (as long as the score field is complete).
+Rubrics
+
+
+Some activities may have a rubric associated with them. This will be evident in the Feedback Report view of your activity’s dashboard. Select the radio buttons (one per row) to provide feedback to your students using the rubric. You may choose to also enter written feedback or leave that field blank.
+  
+
+Rubric Summary Button
+  
+
+  
+
+The Rubric Summary displays a graphical representation of how the students in your class performed on the activity based on your rubric scores. Each row in this table represents an aspect of proficiency in the rubric. 
+Question Level Feedback
+  
+
+
+
+You can add individualized feedback for each student and question. The green badges beside the students’ names show which students have already received feedback. Use the menu above the students’ names to select Awaiting Feedback. Those students who have not yet received feedback will appear at the top of the list.
+
+
+In this view you can use the “arrow” buttons next to the questions or the activities to scroll through the questions. You can use the mouse to scroll through the students to give feedback or you can use the Refresh list button to re-sort students and make sure everyone has received feedback.
+
+
+After you have given students activity-level or question-level feedback, return to the Progress Dashboard. The green badges will also appear in the grid view. The badge will look different if students update their answers after you provide feedback.
+  
+
+
+
+If you find the feedback badges distracting, you can hide them by clicking the menu in the upper right corner of the screen and selecting the Hide feedback badges option. You can also Hide the Last Run column and make the look of the dashboard more compact using this menu.
+	  
+
+	
+
+
+
+Student View of Feedback
+
+
+As soon as students log into learn.concord.org, they are alerted to feedback you have provided. Below each activity that you have given feedback on, the student will see a green icon and a message in orange text that reads, “Teacher Feedback, update on [date]”. To view the feedback, students click the Run button under the activity title, which launches the activity or curriculum module in a new browser tab.
+
+
+ Student view of the STEM Resource Finder 
+
+Students will also  find feedback icons on the homepage of the resource. In this example, a green feedback bubble icon indicates the teacher has provided feedback on the second activity.
+ Notification of teacher feedback 
+When a student opens an activity that contains feedback, the navigation bar at the top of the screen shows the pages where feedback is located. Green dots above activity page numbers indicate that teacher feedback is available.
+
+
+ Green dots above activity page numbers indicate feedback 
+
+Question-Level Feedback
+To view question-level feedback, students click on the large green “Show Teacher Feedback” button below a question. The feedback that the teacher entered in the dashboard then appears. At this point, for many types of questions, the student can decide to update their response to the question or not. If a student updates their answer, you will be notified in the dashboard.
+ Teacher feedback to a question Updated Teacher View
+When you open the dashboard to the Progress Dashboard view, there is an indicator attached to those icons if feedback has been given. 
+  
+A green diamond in the Progress Dashboard indicates that you have already provided feedback to the student for that question. 
+  
+A green diamond with a dot inside indicates that the student has revised an answer based on your feedback.
+
+
+  
+
+
+
+
+
+Student Reports
+
+
+Viewing Student Work
+
+
+Some resources have a Report button, in addition to or as a replacement for the Class Dashboard. The Report will also allow you to see student work. The information below applies to resources with the Report feature. 
+
+
+  
+
+
+
+
+
+Reports of student work can be accessed right from the Recent Updates or Assignments pages, using the Report button.
+
+
+Click the Report button for the assignment for which you are interested in viewing student responses. A new window will open with the student report for the assignment.
+
+
+ Class-Report_for_Physics_101.png 
+
+
+
+A report will be displayed showing the questions and answers in the assignment. There are several functions on the Report page in order for you to navigate your report.
+
+
+                              1. When the checkbox next to the question name is selected, you can use the Show selected button at the top of the page to show only questions that are selected.
+                              1. You may also click on the Question # in this header to launch the activity page with this question in a new browser tab.
+                              2. Click on the Show all button to show all questions in the assessment, regardless of which questions are selected.
+                              3. Click on the Show responses link to the right of the question name to display individual student answers.
+                              1. Use the Hide names button at the top of the page to hide student names. This can be useful when showing examples of student work to the class or other situations where it is appropriate to anonymize student names.
+                              4. Click on the Provide Feedback button to provide written text feedback on student work and/or a numerical score for their response.
+
+
+Providing Feedback
+ Providing-Feedback.png 
+
+When you choose to provide feedback to your students, the first thing to do is select which type(s) of feedback you would like to include in the student report.
+
+                              1. Select the Feedback Type you would like to include. If you would like to provide students with a numerical score for their response, please provide the maximum score.
+                              2. Provide your feedback. When your feedback is complete, select “Feedback Complete.”
+
+
+At any time, you may jump to view a particular student’s response by selecting the student’s name from the “Jump to” dropdown menu in the upper right corner of the Feedback window.
+
+
+The default view of the Feedback window is to show only students who need review. You may change this view by selecting “All students” in the “Show” menu in the upper-left corner of the Feedback window.
+ Provide-Feedback-Incom-Complete.png 
+
+When you are finished providing feedback to your students, click Done in the lower right corner of the Feedback window.
+
+
+When you return to the main page of your report, the total number of student responses awaiting feedback will be shown within the Provide Feedback button.
+If all student responses have been given feedback, a green checkmark will be displayed within the Provide Feedback button.
+
+
+Comparing Student Responses
+  
+
+The report allows you to compare and project student responses. After clicking Show responses, student responses to the selected question will be displayed. Select the answers that you would like to compare and/or project. Click the Compare/project button.
+
+
+The selected students’ answers will magnify in the window. You may highlight a student’s answer by clicking on Highlight in the upper right corner of the answer of interest. Click Remove to remove any student answers that you do not wish to view.
+
+
+  
+
+________________
+Customized Reports
+From the summary page you can create a customized report. Select the questions for which you want a report by selecting the checkboxes next to each item, then click the Show selected button. You can print the report using the Print student reports button in the upper right corner of the report.
+ Print-Student-Reports.png Reports for Image/Drawing Questions
+Students may submit snapshots of their work or create drawings as answers to image questions. You can browse the images by clicking on the thumbnails or use the controls on the left and right side to go to the next or previous image. Click on an image to enlarge it for closer viewing. 
+  
+
+
+
+Student Access to Reports
+
+
+Students can access a detailed report of their work via the Report link beneath those resources that have reports.
+
+
+  
+
+
+
+When a student opens a report of their work, they see:
+                              * The questions in the activity or sequence
+                              * Their own responses to the questions in the activity or sequence
+                              * Any feedback provided by the teacher
+                              * Overall feedback at the top of the report
+                              * Question feedback on the right-hand side of each question in the report

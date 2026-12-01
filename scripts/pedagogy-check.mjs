@@ -91,6 +91,22 @@ export function checkP7(files) {
   return errs;
 }
 
+// ---- P2: quotations in TEACHER-RESOURCES.md -----------------------------------
+// Each own-line quotation `> "text" (`path`)` must occur in the cited local file
+// (whitespace collapsed on both sides; a trailing ellipsis or cut is allowed).
+export function checkLocalQuotes(md, readFile) {
+  const errs = [];
+  const ws = (x) => x.replace(/^\uFEFF/, '').replace(/\s+/g, ' ').trim();
+  for (const m of md.matchAll(/^>\s*"(.+)"\s*\(`([^`]+)`\)\s*$/gm)) {
+    let q = m[1].replace(/(\.\.\.|…)$/, '');
+    let text; try { text = readFile(m[2]); } catch { errs.push(`P2: quoted file not found: ${m[2]}`); continue; }
+    const parts = ws(q).split(/\s*(?:\.\.\.|…)\s*/).filter(Boolean);
+    const t = ws(text);
+    if (!parts.every((p) => t.includes(p))) errs.push(`P2: quotation not in ${m[2]}: "${q.slice(0, 80)}"`);
+  }
+  return errs;
+}
+
 // ---- Runner -------------------------------------------------------------------
 const CHECKS = [];
 const add = (name, applies, run) => CHECKS.push({ name, applies, run });
@@ -112,6 +128,16 @@ add('P7 seven topic files; every entry has a citation and reading depth', () => 
   const errs = checkP7(files);
   const p7 = path.join(ROOT, 'docs', 'completion', 'P7.md');
   if (existsSync(p7) && !/## The prompts/.test(readFileSync(p7, 'utf8'))) errs.push('P7: P7.md does not list the prompts');
+  return errs;
+});
+
+add('P2 TEACHER-RESOURCES quotations occur in their files', () => ['wildfire-model', 'flooding-model', 'connected-bio-spaces'].some((m) => has(PED, m, 'TEACHER-RESOURCES.md')), () => {
+  const readFile = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+  const errs = [];
+  for (const m of ['wildfire-model', 'flooding-model', 'connected-bio-spaces']) {
+    const f = path.join(PED, m, 'TEACHER-RESOURCES.md');
+    if (existsSync(f)) errs.push(...checkLocalQuotes(readFileSync(f, 'utf8'), readFile).map((e) => `${m}: ${e}`));
+  }
   return errs;
 });
 

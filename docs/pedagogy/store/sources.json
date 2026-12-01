@@ -11,10 +11,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/wildfire-model/gdoc-16g2nEsaGj1DYQ1jAPHpO36FQxMzY5X-RFqmDeHsq84s.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U002",
@@ -28,10 +28,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/shared/gdoc-1C_6hiZzdSF_p6edhJeY_q_SvulFEPlawo7OKSaF7E88.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md and docs/pedagogy/flooding-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U003",
@@ -43,10 +43,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/wildfire-model/gdoc-1SMEhpT04t5xX6h1VxUQTxIyt0JnMUTIpT8ivM_0YTOo.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U004",
@@ -58,10 +58,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/wildfire-model/gdoc-1jg-adtjRhgZvJjuh-OhaWDhN1SyhyPgp97q_jDTL5GM.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U005",
@@ -73,10 +73,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/wildfire-model/gdoc-1yr-8kmdw25MoXboSiT2XlMR2dZKGxfFq78u4psOa-Gc.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U006",
@@ -88,9 +88,9 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "pdf",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 404,
    "note": ""
   },
   {
@@ -103,10 +103,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "pdf",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/wildfire-model/www.fema.gov_pdf_hazard_wildfire_wdfrdam.pdf",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md (extracted PDF text)"
   },
   {
    "id": "U008",
@@ -118,9 +118,9 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "pdf",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 500,
    "note": ""
   },
   {
@@ -137,10 +137,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/shared/concord.org.html",
+   "http_status": 200,
+   "note": "saved; not a teacher source (organisation home, licensing or privacy page, or a student reading link); not read"
   },
   {
    "id": "U010",
@@ -158,10 +158,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/shared/concord.org.html",
+   "http_status": 200,
+   "note": "saved; not a teacher source (organisation home, licensing or privacy page, or a student reading link); not read"
   },
   {
    "id": "U011",
@@ -173,10 +173,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U012",
@@ -188,10 +188,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U013",
@@ -203,10 +203,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U014",
@@ -218,10 +218,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U015",
@@ -233,10 +233,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U016",
@@ -248,10 +248,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U017",
@@ -263,10 +263,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U018",
@@ -278,10 +278,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U019",
@@ -293,10 +293,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U020",
@@ -308,10 +308,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U021",
@@ -323,10 +323,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U022",
@@ -342,10 +342,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "question interactive",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U023",
@@ -361,10 +361,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "question interactive",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U024",
@@ -380,10 +380,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "question interactive",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U025",
@@ -399,10 +399,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "question interactive",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U026",
@@ -418,10 +418,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "question interactive",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U027",
@@ -435,10 +435,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "question interactive",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U028",
@@ -450,10 +450,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U029",
@@ -465,10 +465,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U030",
@@ -480,10 +480,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U031",
@@ -495,10 +495,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U032",
@@ -510,10 +510,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U033",
@@ -525,10 +525,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U034",
@@ -540,9 +540,9 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 403,
    "note": ""
   },
   {
@@ -559,10 +559,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U036",
@@ -574,10 +574,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U037",
@@ -589,10 +589,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U038",
@@ -604,10 +604,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U039",
@@ -619,10 +619,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U040",
@@ -634,10 +634,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U041",
@@ -649,10 +649,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U042",
@@ -664,10 +664,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U043",
@@ -679,10 +679,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U044",
@@ -694,10 +694,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U045",
@@ -709,10 +709,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U046",
@@ -724,10 +724,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U047",
@@ -739,10 +739,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U048",
@@ -754,10 +754,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U049",
@@ -769,10 +769,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U050",
@@ -784,10 +784,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U051",
@@ -799,10 +799,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U052",
@@ -814,10 +814,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U053",
@@ -829,10 +829,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U054",
@@ -844,10 +844,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U055",
@@ -859,10 +859,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U056",
@@ -874,10 +874,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U057",
@@ -889,10 +889,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U058",
@@ -904,10 +904,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U059",
@@ -919,10 +919,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U060",
@@ -934,10 +934,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U061",
@@ -949,10 +949,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U062",
@@ -964,10 +964,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U063",
@@ -979,10 +979,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U064",
@@ -994,9 +994,9 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 404,
    "note": ""
   },
   {
@@ -1009,10 +1009,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U066",
@@ -1024,9 +1024,9 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 404,
    "note": ""
   },
   {
@@ -1039,10 +1039,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U068",
@@ -1054,10 +1054,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U069",
@@ -1069,10 +1069,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U070",
@@ -1084,10 +1084,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U071",
@@ -1099,10 +1099,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U072",
@@ -1114,10 +1114,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U073",
@@ -1129,10 +1129,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U074",
@@ -1144,10 +1144,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U075",
@@ -1159,10 +1159,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U076",
@@ -1174,10 +1174,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U077",
@@ -1189,10 +1189,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U078",
@@ -1204,10 +1204,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U079",
@@ -1219,10 +1219,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U080",
@@ -1234,10 +1234,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U081",
@@ -1249,10 +1249,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U082",
@@ -1264,10 +1264,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U083",
@@ -1279,10 +1279,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U084",
@@ -1294,10 +1294,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U085",
@@ -1309,10 +1309,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U086",
@@ -1324,10 +1324,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U087",
@@ -1339,10 +1339,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U088",
@@ -1354,10 +1354,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U089",
@@ -1369,10 +1369,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U090",
@@ -1384,10 +1384,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U091",
@@ -1399,10 +1399,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U092",
@@ -1414,10 +1414,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U093",
@@ -1429,10 +1429,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U094",
@@ -1444,10 +1444,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U095",
@@ -1459,10 +1459,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U096",
@@ -1474,10 +1474,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U097",
@@ -1489,10 +1489,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U098",
@@ -1504,10 +1504,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U099",
@@ -1519,10 +1519,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U100",
@@ -1534,10 +1534,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U101",
@@ -1549,10 +1549,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U102",
@@ -1564,10 +1564,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U103",
@@ -1579,10 +1579,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U104",
@@ -1594,10 +1594,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U105",
@@ -1609,10 +1609,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U106",
@@ -1624,10 +1624,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U107",
@@ -1639,10 +1639,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U108",
@@ -1654,10 +1654,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U109",
@@ -1669,10 +1669,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U110",
@@ -1684,10 +1684,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U111",
@@ -1699,10 +1699,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U112",
@@ -1714,10 +1714,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U113",
@@ -1729,10 +1729,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U114",
@@ -1744,10 +1744,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U115",
@@ -1759,10 +1759,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U116",
@@ -1774,10 +1774,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U117",
@@ -1789,10 +1789,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U118",
@@ -1804,10 +1804,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U119",
@@ -1819,10 +1819,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U120",
@@ -1834,10 +1834,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U121",
@@ -1849,10 +1849,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U122",
@@ -1864,10 +1864,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U123",
@@ -1879,10 +1879,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U124",
@@ -1894,10 +1894,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U125",
@@ -1909,10 +1909,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U126",
@@ -1924,10 +1924,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U127",
@@ -1939,10 +1939,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U128",
@@ -1954,10 +1954,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U129",
@@ -1969,10 +1969,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U130",
@@ -1984,10 +1984,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U131",
@@ -1999,10 +1999,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U132",
@@ -2014,10 +2014,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U133",
@@ -2029,10 +2029,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U134",
@@ -2044,10 +2044,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U135",
@@ -2059,10 +2059,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U136",
@@ -2074,10 +2074,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U137",
@@ -2089,10 +2089,10 @@
     "docs/inputs/concord-sequence-830.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U138",
@@ -2108,10 +2108,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U139",
@@ -2127,10 +2127,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U140",
@@ -2142,10 +2142,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/flooding-model/gdoc-10PsU3usPPIlBBHN1OYfQjd2zkLhrfGooEU05mtAju4A.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/flooding-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U141",
@@ -2157,10 +2157,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/flooding-model/gdoc-1DOya79Z8nciwwgBzBqz3syVjStTo-6dlrychk0PrRVE.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/flooding-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U142",
@@ -2172,10 +2172,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/flooding-model/gdoc-1IIZ0lk_az4kwhdHLiOaeu0NgmAVJ01wSUmvjsrhQHoc.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/flooding-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U143",
@@ -2187,10 +2187,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/flooding-model/gdoc-1jjb3PQkR4HVrsjrEbdLIqfxV44D65ToYWdJZG2-AwVo.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/flooding-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U144",
@@ -2202,10 +2202,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/flooding-model/gdoc-1tfQwtEKcYSlyCGl50DG_E7h1TmNjDqAiLmQWVUte8O4.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/flooding-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U145",
@@ -2217,10 +2217,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "pdf",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/flooding-model/pubs.usgs.gov_sir_2017_5116_sir20175116.pdf",
+   "http_status": 200,
+   "note": "read in part, docs/pedagogy/flooding-model/TEACHER-RESOURCES.md: front matter, abstract, introduction, uncertainties, first half of the summary"
   },
   {
    "id": "U146",
@@ -2235,10 +2235,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/shared/concord.org_licensing_.html",
+   "http_status": 200,
+   "note": "saved; not a teacher source (organisation home, licensing or privacy page, or a student reading link); not read"
   },
   {
    "id": "U147",
@@ -2253,10 +2253,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/shared/concord.org_privacy-policy.html",
+   "http_status": 200,
+   "note": "saved; not a teacher source (organisation home, licensing or privacy page, or a student reading link); not read"
   },
   {
    "id": "U148",
@@ -2268,10 +2268,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/flooding-model/learn.concord.org_browse_eresources_2517.html",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/flooding-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U149",
@@ -2283,10 +2283,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/flooding-model/learn.concord.org_eresources_2517.run_resource_html.html",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/flooding-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U150",
@@ -2298,10 +2298,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/flooding-model/learn.concord.org_geo-flood.html",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/flooding-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U151",
@@ -2313,10 +2313,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/flooding-model/learn.concord.org_resources_2517.html",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/flooding-model/TEACHER-RESOURCES.md"
   },
   {
    "id": "U152",
@@ -2343,10 +2343,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "sequence or player",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U154",
@@ -2358,10 +2358,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "sequence or player",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U155",
@@ -2373,10 +2373,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U156",
@@ -2388,10 +2388,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U157",
@@ -2403,10 +2403,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U158",
@@ -2418,10 +2418,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U159",
@@ -2433,10 +2433,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U160",
@@ -2448,10 +2448,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U161",
@@ -2463,10 +2463,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U162",
@@ -2478,10 +2478,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U163",
@@ -2493,10 +2493,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U164",
@@ -2508,10 +2508,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "other model or tool",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U165",
@@ -2523,10 +2523,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "other model or tool",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U166",
@@ -2538,10 +2538,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "question interactive",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U167",
@@ -2553,10 +2553,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U168",
@@ -2568,10 +2568,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U169",
@@ -2583,10 +2583,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U170",
@@ -2598,10 +2598,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U171",
@@ -2613,10 +2613,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U172",
@@ -2628,10 +2628,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U173",
@@ -2643,10 +2643,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U174",
@@ -2658,10 +2658,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U175",
@@ -2673,10 +2673,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U176",
@@ -2688,10 +2688,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U177",
@@ -2703,10 +2703,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U178",
@@ -2718,10 +2718,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U179",
@@ -2733,10 +2733,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U180",
@@ -2748,10 +2748,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U181",
@@ -2763,10 +2763,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U182",
@@ -2778,10 +2778,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U183",
@@ -2793,10 +2793,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U184",
@@ -2808,10 +2808,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U185",
@@ -2823,10 +2823,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U186",
@@ -2838,9 +2838,9 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 404,
    "note": ""
   },
   {
@@ -2853,10 +2853,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": "no response",
+   "note": "fetch failed"
   },
   {
    "id": "U188",
@@ -2868,10 +2868,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U189",
@@ -2883,10 +2883,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U190",
@@ -2898,10 +2898,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": "no response",
+   "note": "fetch failed"
   },
   {
    "id": "U191",
@@ -2913,10 +2913,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U192",
@@ -2928,10 +2928,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U193",
@@ -2943,10 +2943,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U194",
@@ -2958,10 +2958,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U195",
@@ -2973,10 +2973,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U196",
@@ -2988,10 +2988,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U197",
@@ -3003,10 +3003,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U198",
@@ -3018,10 +3018,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U199",
@@ -3033,10 +3033,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U200",
@@ -3048,10 +3048,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U201",
@@ -3063,10 +3063,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U202",
@@ -3078,10 +3078,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U203",
@@ -3093,10 +3093,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U204",
@@ -3108,10 +3108,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U205",
@@ -3123,10 +3123,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U206",
@@ -3138,10 +3138,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U207",
@@ -3153,10 +3153,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U208",
@@ -3168,10 +3168,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U209",
@@ -3183,10 +3183,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U210",
@@ -3198,10 +3198,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U211",
@@ -3213,10 +3213,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U212",
@@ -3228,10 +3228,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U213",
@@ -3243,10 +3243,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U214",
@@ -3258,10 +3258,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U215",
@@ -3273,10 +3273,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U216",
@@ -3288,10 +3288,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U217",
@@ -3303,10 +3303,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U218",
@@ -3318,10 +3318,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U219",
@@ -3333,10 +3333,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U220",
@@ -3348,10 +3348,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U221",
@@ -3363,10 +3363,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U222",
@@ -3378,10 +3378,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U223",
@@ -3393,10 +3393,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U224",
@@ -3408,10 +3408,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U225",
@@ -3423,10 +3423,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U226",
@@ -3438,10 +3438,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U227",
@@ -3453,10 +3453,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U228",
@@ -3468,10 +3468,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U229",
@@ -3483,10 +3483,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U230",
@@ -3498,10 +3498,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U231",
@@ -3513,10 +3513,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U232",
@@ -3528,10 +3528,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U233",
@@ -3543,10 +3543,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U234",
@@ -3558,10 +3558,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U235",
@@ -3573,10 +3573,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U236",
@@ -3588,10 +3588,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U237",
@@ -3603,10 +3603,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U238",
@@ -3618,10 +3618,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U239",
@@ -3633,10 +3633,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U240",
@@ -3648,10 +3648,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U241",
@@ -3663,10 +3663,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U242",
@@ -3678,10 +3678,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U243",
@@ -3693,10 +3693,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U244",
@@ -3708,10 +3708,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U245",
@@ -3723,10 +3723,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U246",
@@ -3738,10 +3738,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U247",
@@ -3753,10 +3753,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U248",
@@ -3768,10 +3768,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U249",
@@ -3783,10 +3783,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U250",
@@ -3798,10 +3798,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U251",
@@ -3813,10 +3813,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U252",
@@ -3828,10 +3828,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U253",
@@ -3843,10 +3843,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U254",
@@ -3859,10 +3859,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U255",
@@ -3874,10 +3874,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U256",
@@ -3889,10 +3889,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U257",
@@ -3904,10 +3904,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U258",
@@ -3919,10 +3919,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U259",
@@ -3934,10 +3934,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U260",
@@ -3949,10 +3949,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U261",
@@ -3964,10 +3964,10 @@
     "docs/sims/flooding-model/inputs/concord-sequence-678.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U262",
@@ -3982,10 +3982,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U263",
@@ -4000,10 +4000,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U264",
@@ -4018,10 +4018,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U265",
@@ -4036,10 +4036,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U266",
@@ -4054,10 +4054,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U267",
@@ -4072,10 +4072,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U268",
@@ -4090,10 +4090,10 @@
     "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U269",
@@ -4105,10 +4105,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-17CAWq_yMLEyvvu1wagsb6de4ngL7eiuPxI4puBtn5Tk.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U270",
@@ -4121,10 +4121,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-18zarLFNZuLHGLr7AMnjXd_YIt51bKpTwHWFtB3uzdKc.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U271",
@@ -4136,10 +4136,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-1CCyq3eu4b2PGtshPqOAXMjZd-Dc3EH8W_EFH8lEvJrA.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U272",
@@ -4152,10 +4152,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-1DtmuZRq2oh2rFcGg3Ksu7ow0zXDm2pJP9RCEFjyc0ZQ.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U273",
@@ -4167,10 +4167,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-1Kjpd4ZfciT72lDUyZYEmIel6oooxEU1hWOoaZQcgIqE.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U274",
@@ -4182,10 +4182,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-1Kjpd4ZfciT72lDUyZYEmIel6oooxEU1hWOoaZQcgIqE.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U275",
@@ -4198,10 +4198,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 410,
+   "note": "anonymous export failed"
   },
   {
    "id": "U276",
@@ -4213,10 +4213,10 @@
     "docs/sims/connected-bio-spaces/inputs/short-lma-location.txt"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 410,
+   "note": "anonymous export failed"
   },
   {
    "id": "U277",
@@ -4229,10 +4229,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 410,
+   "note": "anonymous export failed"
   },
   {
    "id": "U278",
@@ -4244,10 +4244,10 @@
     "docs/sims/connected-bio-spaces/inputs/short-lmr-location.txt"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 410,
+   "note": "anonymous export failed"
   },
   {
    "id": "U279",
@@ -4260,10 +4260,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-1ZgLQYvmYIs2Ufxza-ny49wi8Q8Iy1nnTINXetJrjWIQ.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U280",
@@ -4275,10 +4275,10 @@
     "docs/sims/connected-bio-spaces/inputs/short-lm5-location.txt"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
+   "state": "owner to export",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 401,
+   "note": "anonymous export refused"
   },
   {
    "id": "U281",
@@ -4290,10 +4290,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 410,
+   "note": "anonymous export failed"
   },
   {
    "id": "U282",
@@ -4305,10 +4305,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-1nSp4-DEqaxcEbgYmKJHUx7x3lbpXWbNaKMvt1_HEcxA.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U283",
@@ -4320,10 +4320,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-1nSp4-DEqaxcEbgYmKJHUx7x3lbpXWbNaKMvt1_HEcxA.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U284",
@@ -4335,10 +4335,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 410,
+   "note": "anonymous export failed"
   },
   {
    "id": "U285",
@@ -4350,10 +4350,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-1wzfunjRlbC5pw_oYEIeKC63jd9c8oij60UOju0aEaIY.txt",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U286",
@@ -4365,10 +4365,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-0BxiNUSTQND4bbjJkaVNsaHJUMVJGcF9WLWJjLUpoMTFMbXBN.bin",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md (extracted PDF text)"
   },
   {
    "id": "U287",
@@ -4380,10 +4380,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-16XsI_WWldPirdoKwhjXc9OEgWLldcBN-.bin",
+   "http_status": 200,
+   "note": "saved; image-only PDF (5 pages), text layer names it \"ConnectedBio – Unit 3, Lesson 3.1 – Card Sort\"; pages not viewed"
   },
   {
    "id": "U288",
@@ -4395,10 +4395,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-1RxU-w6wZI7JamqEUGEA3l2ePICnnl7zR.bin",
+   "http_status": 200,
+   "note": "saved; image-only PDF (2 pages), whose text layer names it \"ConnectedBio – Unit 3, Lesson 3.1 – Card Sort\"; page 1 viewed by the orchestrator (four labelled panels: transcription, Golgi and nucleus, hormone–receptor–signal protein, translation at a ribosome); page 2 not viewed"
   },
   {
    "id": "U289",
@@ -4410,10 +4410,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 404,
+   "note": "export redirect target returned 404"
   },
   {
    "id": "U290",
@@ -4425,10 +4425,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "google doc or drive",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/gdoc-1RxU-w6wZI7JamqEUGEA3l2ePICnnl7zR.bin",
+   "http_status": 200,
+   "note": "saved; image-only PDF (2 pages), whose text layer names it \"ConnectedBio – Unit 3, Lesson 3.1 – Card Sort\"; page 1 viewed by the orchestrator (four labelled panels: transcription, Golgi and nucleus, hormone–receptor–signal protein, translation at a ribosome); page 2 not viewed"
   },
   {
    "id": "U291",
@@ -4440,9 +4440,9 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "pdf",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 403,
    "note": ""
   },
   {
@@ -4455,10 +4455,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "pdf",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/learn-resources.concord.org_docs_teacher-user-guide-v1.2.pdf_20190802.pdf",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md (extracted PDF text)"
   },
   {
    "id": "U293",
@@ -4470,10 +4470,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "pdf",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/www.apa.org_pi_lgbt_resources_sexuality-definitions.html",
+   "http_status": 200,
+   "note": "saved; not a teacher source (organisation home, licensing or privacy page, or a student reading link); not read"
   },
   {
    "id": "U294",
@@ -4606,10 +4606,10 @@
     "docs/sims/connected-bio-spaces/inputs/short-lm4-location.txt"
    ],
    "kind": "survey",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "a survey form; opening it starts a response on the host; no request made"
   },
   {
    "id": "U303",
@@ -4621,10 +4621,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-home.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/learn.concord.org_connectedbio.html",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U304",
@@ -4638,10 +4638,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-relative-frequency-of-alleles.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/concord.org_.html",
+   "http_status": 200,
+   "note": "saved; not a teacher source (organisation home, licensing or privacy page, or a student reading link); not read"
   },
   {
    "id": "U305",
@@ -4655,10 +4655,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-relative-frequency-of-alleles.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/concord.org_our-work_research-projects_connected-biology_.html",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U306",
@@ -4670,10 +4670,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/connectedbio.org_icons_.html",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U307",
@@ -4685,10 +4685,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/connectedbio.org_quick-start-guide_.html",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U308",
@@ -4700,10 +4700,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-dna-mutations-protein-structure.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/connectedbio.org_resources_punnett-squares.html",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U309",
@@ -4730,10 +4730,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/learn.concord.org_.html",
+   "http_status": 200,
+   "note": "saved; not a teacher source (organisation home, licensing or privacy page, or a student reading link); not read"
   },
   {
    "id": "U311",
@@ -4761,10 +4761,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-eresources-1706-touch-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/learn.concord.org_connectedbio.html",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U313",
@@ -4776,10 +4776,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-eresources-1706-touch-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/learn.concord.org_eresources_1706.run_resource_html.html",
+   "http_status": 200,
+   "note": "read in full; catalogued in docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md"
   },
   {
    "id": "U314",
@@ -4791,10 +4791,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-eresources-1706-touch-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/learn.concord.org_resources_1706_deer-mouse-fur-color-from-the-field-to-the-beach-touch-de.html",
+   "http_status": 200,
+   "note": "read in part, docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md: metadata description and footer text"
   },
   {
    "id": "U315",
@@ -4808,10 +4808,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-relative-frequency-of-alleles.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/msu.edu.html",
+   "http_status": 200,
+   "note": "saved; not a teacher source (organisation home, licensing or privacy page, or a student reading link); not read"
   },
   {
    "id": "U316",
@@ -4823,10 +4823,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "project page",
-   "state": "not fetched",
-   "local": null,
-   "http_status": null,
-   "note": ""
+   "state": "fetched, not read",
+   "local": "docs/inputs/teacher/connected-bio-spaces/msu.edu_.html",
+   "http_status": 200,
+   "note": "saved; not a teacher source (organisation home, licensing or privacy page, or a student reading link); not read"
   },
   {
    "id": "U317",
@@ -4838,10 +4838,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "sequence or player",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U318",
@@ -4853,10 +4853,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "sequence or player",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U319",
@@ -4868,10 +4868,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-eresources-1706-touch-page-2026-11-30.html"
    ],
    "kind": "sequence or player",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U320",
@@ -4883,10 +4883,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-eresources-1706-touch-page-2026-11-30.html"
    ],
    "kind": "sequence or player",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U321",
@@ -4898,10 +4898,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U322",
@@ -4913,10 +4913,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U323",
@@ -4928,10 +4928,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U324",
@@ -4943,10 +4943,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U325",
@@ -4958,10 +4958,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U326",
@@ -4973,10 +4973,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U327",
@@ -4988,10 +4988,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U328",
@@ -5003,10 +5003,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U329",
@@ -5018,10 +5018,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U330",
@@ -5033,10 +5033,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U331",
@@ -5048,10 +5048,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U332",
@@ -5063,10 +5063,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U333",
@@ -5078,10 +5078,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U334",
@@ -5093,10 +5093,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U335",
@@ -5108,10 +5108,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U336",
@@ -5123,10 +5123,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U337",
@@ -5138,10 +5138,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U338",
@@ -5153,10 +5153,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U339",
@@ -5168,10 +5168,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U340",
@@ -5183,10 +5183,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U341",
@@ -5198,10 +5198,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U342",
@@ -5213,10 +5213,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U343",
@@ -5228,10 +5228,10 @@
     "docs/sims/connected-bio-spaces/inputs/short-lm3-location.txt"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U344",
@@ -5243,10 +5243,10 @@
     "docs/sims/connected-bio-spaces/inputs/short-lls-location.txt"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U345",
@@ -5260,10 +5260,10 @@
     "docs/sims/connected-bio-spaces/inputs/short-lm0-location.txt"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U346",
@@ -5275,10 +5275,10 @@
     "docs/sims/connected-bio-spaces/inputs/short-lmb-location.txt"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U347",
@@ -5290,10 +5290,10 @@
     "docs/sims/connected-bio-spaces/inputs/short-lmc-location.txt"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U348",
@@ -5305,10 +5305,10 @@
     "docs/sims/connected-bio-spaces/inputs/short-lm9-location.txt"
    ],
    "kind": "simulation embed",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U349",
@@ -5320,10 +5320,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "other model or tool",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U350",
@@ -5336,10 +5336,10 @@
     "docs/sims/connected-bio-spaces/inputs/short-lmn-location.txt"
    ],
    "kind": "other model or tool",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U351",
@@ -5351,10 +5351,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "other model or tool",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U352",
@@ -5366,10 +5366,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "question interactive",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U353",
@@ -5381,10 +5381,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "question interactive",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U354",
@@ -5396,10 +5396,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U355",
@@ -5411,10 +5411,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U356",
@@ -5426,10 +5426,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U357",
@@ -5441,10 +5441,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U358",
@@ -5456,10 +5456,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U359",
@@ -5471,10 +5471,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-home.html"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U360",
@@ -5486,10 +5486,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-home.html"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U361",
@@ -5501,10 +5501,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U362",
@@ -5516,10 +5516,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U363",
@@ -5531,10 +5531,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "video",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U364",
@@ -5546,10 +5546,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U365",
@@ -5561,10 +5561,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-home.html"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U366",
@@ -5576,9 +5576,9 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 404,
    "note": ""
   },
   {
@@ -5591,10 +5591,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U368",
@@ -5606,9 +5606,9 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 406,
    "note": ""
   },
   {
@@ -5621,9 +5621,9 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 403,
    "note": ""
   },
   {
@@ -5636,10 +5636,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U371",
@@ -5651,9 +5651,9 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 403,
    "note": ""
   },
   {
@@ -5666,10 +5666,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U373",
@@ -5681,9 +5681,9 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 404,
    "note": ""
   },
   {
@@ -5696,10 +5696,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-home.html"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": "no response",
+   "note": "fetch failed"
   },
   {
    "id": "U375",
@@ -5711,9 +5711,9 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 403,
    "note": ""
   },
   {
@@ -5726,9 +5726,9 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 403,
    "note": ""
   },
   {
@@ -5741,9 +5741,9 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "external reference",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 404,
    "note": ""
   },
   {
@@ -5756,10 +5756,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U379",
@@ -5772,10 +5772,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U380",
@@ -5788,10 +5788,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U381",
@@ -5804,10 +5804,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U382",
@@ -5820,10 +5820,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U383",
@@ -5835,10 +5835,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U384",
@@ -5850,10 +5850,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U385",
@@ -5865,10 +5865,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U386",
@@ -5880,10 +5880,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U387",
@@ -5895,10 +5895,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U388",
@@ -5911,10 +5911,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U389",
@@ -5926,10 +5926,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U390",
@@ -5942,10 +5942,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U391",
@@ -5957,10 +5957,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U392",
@@ -5972,10 +5972,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U393",
@@ -5987,10 +5987,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U394",
@@ -6002,10 +6002,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U395",
@@ -6017,10 +6017,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U396",
@@ -6032,10 +6032,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U397",
@@ -6047,10 +6047,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U398",
@@ -6062,10 +6062,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U399",
@@ -6077,10 +6077,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U400",
@@ -6092,10 +6092,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U401",
@@ -6107,10 +6107,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U402",
@@ -6122,10 +6122,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U403",
@@ -6137,10 +6137,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-eresources-1706-touch-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U404",
@@ -6153,10 +6153,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U405",
@@ -6168,10 +6168,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U406",
@@ -6183,10 +6183,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U407",
@@ -6198,10 +6198,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U408",
@@ -6214,10 +6214,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U409",
@@ -6229,10 +6229,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U410",
@@ -6244,10 +6244,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U411",
@@ -6259,10 +6259,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U412",
@@ -6274,10 +6274,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U413",
@@ -6289,10 +6289,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U414",
@@ -6304,10 +6304,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U415",
@@ -6319,10 +6319,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U416",
@@ -6334,10 +6334,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U417",
@@ -6349,10 +6349,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U418",
@@ -6364,10 +6364,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U419",
@@ -6379,10 +6379,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U420",
@@ -6394,10 +6394,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U421",
@@ -6410,10 +6410,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U422",
@@ -6425,10 +6425,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U423",
@@ -6441,10 +6441,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U424",
@@ -6456,10 +6456,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-dna-mutations-protein-structure.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U425",
@@ -6471,10 +6471,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-relative-frequency-of-alleles.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U426",
@@ -6486,10 +6486,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U427",
@@ -6501,10 +6501,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U428",
@@ -6516,10 +6516,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-home.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U429",
@@ -6531,10 +6531,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U430",
@@ -6546,10 +6546,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U431",
@@ -6561,10 +6561,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U432",
@@ -6576,10 +6576,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U433",
@@ -6591,9 +6591,9 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 404,
    "note": ""
   },
   {
@@ -6606,10 +6606,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U435",
@@ -6621,10 +6621,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U436",
@@ -6636,10 +6636,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U437",
@@ -6651,10 +6651,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U438",
@@ -6666,10 +6666,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U439",
@@ -6681,10 +6681,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U440",
@@ -6696,10 +6696,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U441",
@@ -6711,10 +6711,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U442",
@@ -6726,10 +6726,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U443",
@@ -6741,10 +6741,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U444",
@@ -6756,10 +6756,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U445",
@@ -6771,10 +6771,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U446",
@@ -6786,10 +6786,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U447",
@@ -6801,10 +6801,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U448",
@@ -6816,10 +6816,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U449",
@@ -6831,10 +6831,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U450",
@@ -6846,10 +6846,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U451",
@@ -6861,10 +6861,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U452",
@@ -6876,10 +6876,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U453",
@@ -6891,10 +6891,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U454",
@@ -6906,10 +6906,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U455",
@@ -6921,10 +6921,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U456",
@@ -6936,10 +6936,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U457",
@@ -6951,10 +6951,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U458",
@@ -6966,10 +6966,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U459",
@@ -6981,10 +6981,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U460",
@@ -6996,10 +6996,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U461",
@@ -7011,10 +7011,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U462",
@@ -7026,10 +7026,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U463",
@@ -7041,10 +7041,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U464",
@@ -7056,10 +7056,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U465",
@@ -7071,10 +7071,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U466",
@@ -7086,10 +7086,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U467",
@@ -7101,10 +7101,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U468",
@@ -7116,10 +7116,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U469",
@@ -7131,10 +7131,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U470",
@@ -7146,10 +7146,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U471",
@@ -7161,10 +7161,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U472",
@@ -7176,10 +7176,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U473",
@@ -7191,10 +7191,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U474",
@@ -7206,10 +7206,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U475",
@@ -7221,10 +7221,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U476",
@@ -7236,10 +7236,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U477",
@@ -7251,10 +7251,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U478",
@@ -7266,10 +7266,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U479",
@@ -7281,9 +7281,9 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "not available",
    "local": null,
-   "http_status": null,
+   "http_status": 400,
    "note": ""
   },
   {
@@ -7297,10 +7297,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U481",
@@ -7312,10 +7312,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U482",
@@ -7327,10 +7327,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U483",
@@ -7342,10 +7342,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U484",
@@ -7357,10 +7357,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U485",
@@ -7372,10 +7372,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U486",
@@ -7387,10 +7387,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U487",
@@ -7402,10 +7402,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U488",
@@ -7417,10 +7417,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U489",
@@ -7432,10 +7432,10 @@
     "docs/sims/connected-bio-spaces/inputs/concord-sequence-573.json"
    ],
    "kind": "image",
-   "state": "not fetched",
+   "state": "fetched, not read",
    "local": null,
-   "http_status": null,
-   "note": ""
+   "http_status": 200,
+   "note": "status only; content not examined"
   },
   {
    "id": "U490",
@@ -7447,10 +7447,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-home.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U491",
@@ -7464,10 +7464,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-relative-frequency-of-alleles.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U492",
@@ -7481,10 +7481,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-relative-frequency-of-alleles.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U493",
@@ -7496,10 +7496,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-home.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U494",
@@ -7512,10 +7512,10 @@
     "docs/sims/connected-bio-spaces/inputs/learn-cbio-deer-mouse-page-2026-11-30.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U495",
@@ -7528,10 +7528,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-relative-frequency-of-alleles.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   },
   {
    "id": "U496",
@@ -7545,10 +7545,10 @@
     "docs/sims/connected-bio-spaces/inputs/connectedbio-org-relative-frequency-of-alleles.html"
    ],
    "kind": "page infrastructure",
-   "state": "not fetched",
+   "state": "excluded",
    "local": null,
    "http_status": null,
-   "note": ""
+   "note": "page infrastructure (analytics, logging, fonts, scripts), not a source; no request made"
   }
  ]
 }

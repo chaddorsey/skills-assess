@@ -39,13 +39,20 @@ async function textOf(url) {
 
 const URL_RE = /https?:\/\/[^\s)<>|`"]+/g;
 const rows = [];
-for (const file of process.argv.slice(2)) {
+const ANY = process.argv.includes('--any');
+for (const file of process.argv.slice(2).filter((a) => !a.startsWith('--'))) {
   const lines = readFileSync(file, 'utf8').split('\n');
   let entry = '', lastUrl = null;
   for (const line of lines) {
-    const id = /\b(M[WFRNIGX]-\d\d)\b/.exec(line); if (id && /^#|^\|\s*\*?\*?(Id|ID)|^###|^## |^\*\*M/.test(line)) { entry = id[1]; lastUrl = null; }
+    if (ANY && /^##\s/.test(line)) { entry = line.replace(/^#+\s*/, '').slice(0, 40); lastUrl = null; }
+    const id = ANY ? null : /\b(M[WFRNIGX]-\d\d)\b/.exec(line); if (id && /^#|^\|\s*\*?\*?(Id|ID)|^###|^## |^\*\*M/.test(line)) { entry = id[1]; lastUrl = null; }
     else if (id && !entry) entry = id[1];
     const urls = (line.match(URL_RE) || []).map((u) => u.replace(/[.,;:]+$/, ''));
+    if (ANY) {
+      for (const q of line.matchAll(/["“]([^"”]{30,})["”]/g)) rows.push({ file: path.basename(file), entry, quote: q[1], url: urls[0] || lastUrl });
+      if (urls.length) lastUrl = urls[urls.length - 1];
+      continue;
+    }
     if (!/quotation/i.test(line)) { if (urls.length) lastUrl = urls[urls.length - 1]; continue; }
     const q = /["“]([^"”]{12,})["”]/.exec(line);
     if (!q) continue;

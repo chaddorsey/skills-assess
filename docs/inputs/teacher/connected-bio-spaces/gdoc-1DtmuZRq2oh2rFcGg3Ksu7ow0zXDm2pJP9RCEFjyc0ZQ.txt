@@ -1,0 +1,329 @@
+﻿Deer Mouse: From the Field to the Beach - Curriculum Guide for Teachers
+
+
+
+
+Deer Mouse Fur Color: From the Field to the Beach
+Lesson Overview for Teachers
+
+
+Case Driving Question
+Why do different mouse subspecies have different fur colors in different habitats?
+
+
+Introduction
+The deer mouse (Genus Peromyscus) is the most abundant mammal in North America and there are at least 53 species distributed across North America. One particular species of deer mouse (Peromyscus polionotus) lives in the southeastern United States (AL, GA, SC, FL). Throughout most of the range these mice live in overgrown agricultural fields, and in fact are often referred to as oldfield mice. However, within the last 6,000 years, oldfield mice have invaded sandbar islands and beaches along the coasts of Florida and Alabama. Currently these populations are treated as subspecies and referred to as beach mice. Dr. Hopi Hoekstra is an evolutionary biologist at Harvard University who, along with her team, has been studying these mice for many years, and in particular, exploring what has happened to the populations of oldfield mice as they invaded the beach habitats.
+
+
+The goal of the curriculum is to engage students in the practices of science using a series of interactive computer simulations that will allow them to create model(s) of evolutionary change across levels of biological organization.
+
+
+Curriculum Overview
+	Number of lessons
+	
+
+	UNIT 1
+	Ecology
+	2
+	
+
+	UNIT 2
+	Cell Biology
+	2
+	
+
+	UNIT 3
+	Molecular Biology 
+	2
+	
+
+	UNIT 4
+	Genetic Inheritance
+	2
+	
+
+	UNIT 5
+	Population Genetics
+	2
+	
+
+	
+
+	
+
+NGSS Alignment & Performance Expectations can be found here. 
+
+
+Table of Contents
+Case Driving Question
+Table of Contents
+UNIT 1. Ecology
+Lesson 1.1: Natural History of Deer Mouse Fur Color
+Lesson 1.2: Ecology of Deer Mouse Fur Color
+Unit 1 Teacher Preparation
+UNIT 2: Cell Biology
+Teacher Preparation
+Lesson 2.1: Cell Biology of Field Mouse Fur Color
+Lesson 2.2: Cell Biology of Beach Mouse Fur Color
+UNIT 3: Molecular Biology
+Teacher Preparation
+Lesson 3.1: Receptor Protein Synthesis
+Lesson 3.2: Protein: Structure and Function
+UNIT 4: Genetic Inheritance
+Teacher Preparation
+Lesson 4.1: Genes and Alleles
+UNIT 5: Population Genetics
+Teacher Preparation
+Lesson 5.1: Evolutionary Dynamics
+
+
+________________
+UNIT 1: Ecology
+
+
+Lesson 1.1: Natural History of Deer Mouse Fur Color
+Guiding  Question
+	What are students doing?
+Practice(s)  
+	What are students figuring out? 
+DCI 
+	Where do deer mice live and are they distributed in any particular pattern?
+	Students analyze and graph data to see meaningful relationships. The data includes the location of the populations, brightness of the habitat at each locality, and fur color of the mice found in each population.
+  
+Students use data from an original study on fur color and habitat color.
+	Students identify and describe the pattern or association between the fur color of the mice and the brightness of the habitat, noting that there is variation over the distribution of the species, but that variation appears to correlate with the habitat.
+	Brief Description of Lesson 
+Students are first introduced to field mice, and asked to think about what influences fur color.  After watching a short video students generate as many observations as they can. Students use data provided in an online data analysis platform, CODAP, from 9 sampled sites distributed across the southeastern United States. The data for each site includes latitude and longitude for each site, habitat coloration (measured as soil brightness), and fur brightness of mice sampled from each population (data obtained from Belk and Smith 1996).  Students graph these data to investigate if there is any pattern in the distribution of mice. Students then generate questions or hypotheses to explain the data. 
+	Lesson 1.2: Ecology of Deer Mouse Fur Color
+Guiding  Question
+	What are students doing?
+Practice(s)  
+	What are students figuring out? 
+DCI 
+	Why and how might the environment and the presence of predators affect the mice?
+	Students experiment with the Connected Bio multi-level simulation to build an explanation for how the number of light and dark mice in a population change in response to the presence of predators and a changing environment
+	Predators can more easily see the dark mice in the light habitat and the light mice in the dark habitat and show differential rates of predation dependent on environment results in changes in the colors of the mice in the populations.
+	Brief Description of Lesson 
+Students investigate/carry out experiments that test the hypothesis that light mice experience less predation on light sands while darker mice experience less predation in field habitats where the soil is darker.  Students begin by exploring the simulation with predators.  Students engage in data collection, running the simulation for a period of time and recording the numbers of different colored mice in the different types of habitat over time. Students then remove the predators from the system and collect data to compare how the predators influence the numbers of different colored mice in different habitats.
+	
+
+Unit 1 Teacher Preparation
+Materials
+	Reason for use
+	Sticky notes
+	If using a physical Driving Question Board (recommended), students record their questions on sticky notes and post on the board to share with the class.
+	Student Field Notebook - Unit 1
+	Students will record their responses in the Student Field Notebook. Printed copies are recommended for each student or group of students.
+	Lesson 1.1 - Teacher Edition
+
+
+Lesson 1.2 - Teacher Edition
+	The Teacher Edition of the online activity provides teacher tips, theory & background information, and exemplar responses in line with the questions and interactives used by students. 
+
+
+Note: To access the Teacher Edition and ensure that your progress is saved, please visit learn.concord.org/connectedbio as a logged in teacher.
+	
+
+  
+
+
+________________
+
+
+UNIT 2: Cell Biology
+Lesson 2.1: Cell Biology of Field Mouse Fur Color
+Guiding  Question
+	What are students doing?
+Practice(s)  
+	What are students figuring out? 
+DCI 
+	What occurs in the cells that influences (dark) mouse fur color?
+	Students explore the ConnectedBio Application of a field mouse melanocyte cell and measure the amounts of substances present in the different areas of the cell.    Students then add these different substances to the different regions of the cell and record any changes in the color of the field mouse. 
+	Students are figuring out that pigment in the cell determines the color of the fur, and that there are other substances that influence the amounts of eumelanin and pheomelanin.
+	Brief Description of Lesson 
+Students first observe a short series of pictures that zoom from the mouse to the melanocyte cell, illustrating the position of the melanocytes relative to the fur produced in the follicle. They use the organism and cell level of the ConnectedBio Application to investigate a model of the field mouse. Students first measure the amount of four different substances in the cell view of the field mouse. Students then experiment with adding these substances to different areas of the cell (extracellular region, cytoplasm, melanosome) and record what happens to the color of the fur.  Finally students can zoom in again to see the protein level and figure out the signal pathway for eumelanin production.
+	Lesson 2.2: Cell Biology of Beach Mouse Fur Color
+Guiding Question
+	What are students doing?
+Practice(s)  
+	What are students figuring out? 
+DCI 
+	What occurs in the cells that influences (light) mouse fur color?
+	Students explore the ConnectedBio Application of a beach mouse melanocyte cell and measure the amounts of substances present in the different areas of the cell.    
+Students then add these different substances to the different regions of the cell and record any changes in the color of the beach mouse.
+	Students are figuring out that there is a difference in the amount and type of pigment made, caused by a difference in the molecular events inside the melanocyte.
+	Brief Description of Lesson 
+Students use the ConnectedBio Application to record the presence of the same substances from Lesson 2.1 in the 3 different locations (cytoplasm, extracellular space, and melanosome) in a light colored mouse.  Students then predict what they think will happen when these substances are added to the locations, with respect to changes in the color of the fur.  Students record these predictions and then test them by adding the substances.  Students then compare the cell of a dark and light mouse side by side and develop a model to explain how the fur color production pathway is different for the two fur colors. 
+	Unit 2 Teacher Preparation
+Materials
+	Reason for use
+	Sticky notes
+	If using a physical Driving Question Board (recommended), students record their questions on sticky notes and post on the board to share with the class.
+	Student Field Notebook - Unit 2
+	Students will record their responses in the Student Field Notebook. Printed copies are recommended for each student or group of students.
+	Lesson 2.1 - Teacher Edition
+
+
+Lesson 2.2 - Teacher Edition
+	The Teacher Edition of the online activities provides teacher tips, theory & background information, and exemplar responses in line with the questions and interactives used by students. 
+
+
+Note: To access the Teacher Edition and ensure that your progress is saved, please visit learn.concord.org/connectedbio as a logged in teacher.
+	________________
+
+
+UNIT 3: Molecular Biology
+
+
+Lesson 3.1: Receptor Protein Synthesis
+Guiding  Question
+	What are students doing?
+Practice(s)  
+	What are students figuring out? 
+DCI 
+	Where does the receptor protein come from?
+	Students use a card sort activity to replicate transcription and translation of the receptor protein, and then model the synthesis of both types of receptor proteins [predicting where differences could occur]
+	The receptor protein is synthesized through the process of transcription and translation.
+	Brief Description of Lesson 
+This lesson is designed to be a review of transcription and translation.  The card sort activity allows students to order the process, identify where possible differences in the process could result in differences in the proteins.  Structural/functional differences are explored in Lesson 3.2.  The card sort activity also connects the different levels- receptor protein and amino acid structures in the cell/protein levels of the ConnectedBio Application with the DNA and amino acids from Molecular Workbench.
+	Lesson 3.2: Protein: Structure and Function
+Guiding  Question
+	What are students doing?
+Practice(s)  
+	What are students figuring out? 
+DCI 
+	How and why do the receptors function so differently?
+	Students inspect the two receptors and investigate how they are different with respect to amino acid sequences. They explore transcription and translation using a simulation, and discover how a small change in the DNA sequence can alter not only the structure of the protein, but also its resulting function. 
+	Changing the structure of the protein (e.g. the sequence of amino acids as a result of a mutation in the DNA) causes the receptor protein in the light brown mouse to no longer function in the synthesis of eumelanin.
+	Brief Description of Lesson 
+Students begin by revisiting the simulation and comparing how the two receptor proteins in the dark brown and light brown mice function differently, and making some predictions as to what causes the difference, based on their card sort results in Lesson 3.1 and the simulations from Unit 2.  Students then come up with an experiment for how to test their prediction (for example, some students may think there must be a mutation in the DNA sequence that codes for a different protein).  Students then take the DNA sequences from the two mice and go through transcription and translation to identify how a difference in the DNA impacts the sequence of amino acids that are coded for, which in turn alters the structure of the protein just a bit, making it so that it that in the light mouse, the protein no longer functions to initiate eumelanin production.
+	Unit 3 Teacher Preparation
+Materials
+	Reason for use
+	Sticky notes
+	If using a physical Driving Question Board (recommended), students record their questions on sticky notes and post on the board to share with the class.
+	Student Field Notebook - Unit 3
+	Students will record their responses in the Student Field Notebook. Printed copies are recommended for each student or group of students.
+	Lesson 3.1 - Teacher Edition
+
+
+Lesson 3.2 - Teacher Edition
+	The Teacher Edition of the online activities provides teacher tips, theory & background information, and exemplar responses in line with the questions and interactives used by students. 
+
+
+Note: To access the Teacher Edition and ensure that your progress is saved, please visit learn.concord.org/connectedbio as a logged in teacher.
+	Optional Worksheet
+	Students use fill-in-the-blank to review what they learned up through Lesson  3.1, or to take notes on the Lesson 3.2 introduction. 
+	________________
+UNIT 4: Genetic Inheritance 
+
+
+Lesson 4.1: Fur Color Genes and Alleles
+Guiding  Question
+	What are students doing?
+Practice(s)  
+	What are students figuring out? 
+DCI 
+	Why do some of the mice have a medium fur color?
+	Students investigate the relationship between alleles and phenotype. Students explore a mouse karyotype, use the ConnectedBio App to examine the chromosomes of a collected mouse, and inspect the receptor proteins at the membrane of a medium-brown mouse.
+	An individual mouse has two copies of the MC1R gene (each copy is considered an allele). The mouse inherits one allele from one parent and the other allele from the other parent. The combination of alleles determines the fur color of the mouse.
+	Brief Description of Lesson 
+Students begin with an overview of sexual reproduction, and answer a question about genes and alleles. They then make a prediction about the medium-brown mouse, and investigate by inspecting the melanocyte cell of the mouse. Next, students examine a mouse karyotype, zoom into the nucleus of the cells, and review the difference between chromosomes and chromatin. Students conduct an investigation into the MC1R gene, and explore the different alleles that influence fur color. The lesson concludes with developing a model of the pathway that leads to medium-dark fur color.
+	Lesson 4.2: Inheritance and Breeding
+Guiding Question
+	What are students doing?
+Practice(s)  
+	What are students figuring out? 
+DCI 
+	How does the fur color of the parents influence the fur color of the offspring?
+	Students breed pairs of mice to investigate inheritance patterns. They also conduct several investigations using the ConnectedBio App.
+	Mouse fur color is the result of incomplete dominance. Also, there is real world variation and so the ratio of fur color in the offspring of any given parents is similar to what you would expect if you had built a Punnett Square, but not identical to that. 
+	Brief Description of Lesson 
+Students are shown six nests of mouse parents and predict what color offspring each pair will produce. They then breed each pair, and the ConnectedBio Application shows both the offspring and pie charts that show the relative fur colors, genotypes, and sex. At first students breed each pair only once, but then work as a class to breed all the pairs multiple times and discuss why the pie charts adjust, when they start to stabilize, and what this means about inheritance patterns in mice. Students then brainstorm several questions about the mice and conduct investigations (using the ConnectedBio Application) to figure out the answers to their questions. The lesson concludes with a set of questions that are designed to help students think deeper about how inheritance relates to changes in populations over time.
+	Unit 4 Teacher Preparation
+Materials
+	Reason for use
+	Sticky notes
+	If using a physical Driving Question Board (recommended), students record their questions on sticky notes and post on the board to share with the class.
+	Student Field Notebook - Unit 4
+	Students will record their responses in the Student Field Notebook. Printed copies are recommended for each student or group of students.
+	Lesson 4.1 - Teacher Edition
+
+
+Lesson 4.2 - Teacher Edition
+
+
+
+
+
+
+	The Teacher Edition of the online activities provides teacher tips, theory & background information, and exemplar responses in line with the questions and interactives used by students. 
+
+
+Note: To access the Teacher Edition and ensure that your progress is saved, please visit learn.concord.org/connectedbio as a logged in teacher.
+
+
+	Optional Worksheet
+	Students work backwards, helping baby mice find their parents. 
+	
+
+	
+
+	
+
+________________
+
+
+UNIT 5: Population Genetics
+
+
+Lesson 5.1: Population Genetics
+Guiding Question
+	What are students doing?
+Practice(s)  
+	What are students figuring out? 
+DCI 
+	If a population changes over time, how would we know it, and how could we measure it?
+	Students experiment with mutation, inheritance, and predation to observe how allele frequencies can change in a population over time and how these compare with the fur color changes in the population.
+	Change in allele frequencies for coat color only change in a direction if mutation, inheritance, and selection are operating in the environment.
+	Brief Description of Lesson 
+At first, students learn how to calculate the relative frequency of fur colors and alleles in a population. Students then return to the population level of the ConnectedBio App, with knowledge of mutations and genetics, and conduct investigations that test the hypothesis that changes in the allele frequencies of the mice in the populations are the result of random sampling that creates genetic drift, and selection created by the predators. 
+	
+
+Lesson 5.2: Wrap-up of Mouse Fur Color
+Guiding Question
+	What are students doing?
+Practice(s)  
+	What are students figuring out? 
+DCI 
+	What factors control changes in allele frequencies over time?
+	Students model the relationship among mutation, inheritance, and predation on fur color in a population over time. They also complete a matrix that elicits the connections between each of the 5 mouse units.
+	Fur color changes in a population when there exists variation and some of the variants are more advantageous than others. A trait, such as fur color, is influenced by factors at many levels, from the environment down to the DNA.
+	Brief Description of Lesson 
+Students begin by synthesizing what they learned in Lesson 5.1 and developing a model that explains why and how allele frequency will change in a population over time. Next, they complete a matrix in their Field Notebook to answer the question of “How do all these levels work together to influence fur color in a mouse population?” The lesson then concludes with a three-part question where students come up with another trait that they believe has changed over time, hypothesize why the trait has changed, and propose an investigation on how to test this hypothesis. 
+	
+
+
+
+Unit 5 Teacher Preparation
+Materials
+	Reason for use
+	Sticky notes
+	If using a physical Driving Question Board (recommended), students record their questions on sticky notes and post on the board to share with the class.
+	Student Field Notebook - Unit 5
+	Students will record their responses in the Student Field Notebook. Printed copies are recommended for each student or group of students.
+	Lesson 5.1 - Teacher Edition
+
+
+Lesson 5.2 - Teacher Edition
+
+
+
+
+	The Teacher Edition of the online activities provides teacher tips, theory & background information, and exemplar responses in line with the questions and interactives used by students. 
+
+
+Note: To access the Teacher Edition and ensure that your progress is saved, please visit learn.concord.org/connectedbio as a logged in teacher.
+	
+
+Double-click to access: Table of Contents  |  Unit 1  |  Unit 2  |  Unit 3  |  Unit 4  |  Unit 5                                                                        Back to Top ↑
