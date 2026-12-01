@@ -322,6 +322,28 @@ below; later amendments to this plan start at **78**.
     orchestrator (the bridge would default to wildfire in between, and S7 could not run
     `upstream-contract` or `graph` against its own change).
 
+91. **Three more narrow edits for S7** (recorded 2026-11-30 by the orchestrator; **not yet
+    confirmed by the owner**). The S7 agent stopped a second time, before writing code.
+    (a) `apps/activity/src/sims/wildfire-model/layout.ts`: add wildfire's region locator
+    (from `packages/sim-host/src/sims/wildfire-model/`) to `wildfireSurface.regions`,
+    keeping `standBeside`. Reason: S6's test
+    `apps/activity/src/realisers/capabilities.test.ts:223` pins
+    `wildfireAdapter.regions` to that object by identity, so the locator cannot be attached
+    in `adapter.ts`. The `graphControl` and `highlight` descriptors stay as they are
+    (`capabilities.test.ts:230` reads their `patch` and `hook` fields).
+    (b) `packages/sim-host/package.json`: one added `exports` entry,
+    `"./sims/*": "./src/sims/*/index.ts"`, so that an adapter can import a simulation's
+    readers without the package root. Measured by the S7 agent: importing
+    `@hazbot/sim-host` in a node Vitest fails with `ReferenceError: window is not defined`
+    (the root re-exports `lara/host.ts`, which loads `iframe-phone`), and the subpath
+    without this entry fails in `tsc` with `TS2307`. Rejected: a relative import from
+    `apps/activity` into `packages/sim-host/src` (crosses the package boundary).
+    (c) `apps/activity/src/features/script.ts`: the `parseScript` call (line 53 at
+    `d43468e`) passes the adapter's vocabulary, once S7 has made the parser take one.
+    Without it a flood script naming flood anchors is rejected, and the call site is in
+    neither S7's nor S9's list.
+    Not a bail-out condition.
+
 ## Problem frame
 
 Hazbot was built against one simulation. Of 107 non-test source files, 50 are generic, 4
