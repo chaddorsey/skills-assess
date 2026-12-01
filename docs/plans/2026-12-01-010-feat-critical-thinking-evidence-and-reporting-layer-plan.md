@@ -165,6 +165,14 @@ causal engine ported to flood.
 for avatar-plan units 16 and 17, which is not yet written; help offered by consent ("do you want a
 hint?") is noted for a later plan.
 
+**Where this plan is executed, and two names fixed** (the orchestrator, 2026-12-01). Plan 010 runs on
+branch `reporting`, in worktree `~/.hazbot-worktrees/reporting`, created from branch `statements` at
+`e152aa7`; plan 007 continues on `statements` and is merged into `reporting` when it closes a unit this
+plan needs. The claim kind of each statement is authored in
+`docs/pedagogy/store/authored/claim-kinds.json` (not `statement-kinds.json`, which plan 007 amendment
+18 creates on `statements` for its list of procedure nodes; one file per plan avoids a merge
+conflict). The goal statement for goal one is `docs/GOAL-REPORTING-C0-C12.md`.
+
 The text below is the draft as written. Where it says wildfire only, fair pair, or one framework, this
 section wins.
 
