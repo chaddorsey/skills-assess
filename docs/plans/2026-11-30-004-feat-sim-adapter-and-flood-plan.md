@@ -493,6 +493,20 @@ below; later amendments to this plan start at **78**.
     (a loosened metric); a retry loop in the test until the long pose appears (hides
     what a student would see).
 
+98. **The short point pose is an open item, and does not block S9, S10 or the goal**
+    (decided by the owner on 2026-12-01, in the owner's words: "Fine with 97. Leave the
+    short pose as an open item for investigation after completion; don't block the goal
+    on the remaining pose misses."). The owner has read amendment 97 and its result.
+    `apps/activity/e2e/flood-actions.spec.ts` stays as it is and keeps failing its
+    bar-control test (5 of 7 controls within 16 px; `reload-button` 24.7 px and
+    `time-slider` 24.0 px in run `a97-bar-2`); the limit is not raised and the test is
+    not skipped. Wherever a unit's verification says `flood-actions` passes, read it as
+    "8 of 9 pass; the bar-control test is run and recorded, not required to pass". S9 and
+    S10 may be ticked with that failure recorded. The investigation (why the held point
+    pose in `packages/stage/src/character.ts` ends with the hand 48 px from the feet
+    instead of 62-63 px) is for after plan 004 and is listed in the handoff; it is not
+    authorised to change `packages/stage/` under this plan.
+
 ## Problem frame
 
 Hazbot was built against one simulation. Of 107 non-test source files, 50 are generic, 4
@@ -1101,7 +1115,8 @@ MIT notice.
 
 ### Wave 6 — parallel
 
-- [ ] **S9: Hazbot acts on flood** — Model: Opus 5.5
+- [x] **S9: Hazbot acts on flood** — Model: Opus 5.5
+  *(Ticked 2026-12-01 with one recorded failure, under amendment 98: `flood-actions.spec.ts` passes 8 of 9; the bar-control test fails on two of seven controls (24.7 px and 24.0 px against a 16 px limit). Evidence: `docs/completion/S9.md`, "After the owner's ruling on the bar".)*
 
 **Goal:** Flood's anchors, layout, graph reader, camera patch and gauge locator, so that
 look, ring, move and point work there.
