@@ -1107,7 +1107,7 @@ dispatcher. Nothing is pressed. All assertions are at 1440×900 (amendment 71).
 
 **Verification:** `flood-actions.spec.ts` and `flood-boots.spec.ts` pass; gate A passes.
 
-- [ ] **S12: Hazbot on Connected Bio** — Model: Opus 5.5
+- [x] **S12: Hazbot on Connected Bio** — Model: Opus 5.5
 
 **Goal:** A Connected Bio adapter: pages, transport, and five anchors.
 
