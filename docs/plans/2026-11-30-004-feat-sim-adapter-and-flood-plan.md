@@ -979,7 +979,7 @@ that check `bridge.ready()` must not refuse merely because a simulation lacks wi
 
 ### Wave 5 — parallel
 
-- [ ] **S7: Bridge and vocabulary per simulation** — Model: Opus 5.5
+- [x] **S7: Bridge and vocabulary per simulation** — Model: Opus 5.5
 
 **Goal:** Apply K3, and make the bridge's anchor lookup, graph reading, region location and
 camera access come from the adapter.
@@ -1020,7 +1020,7 @@ test edits under Q2.
 flood's and Connected Bio's units read is reached through the adapter. Constants only the
 engine reads are not.
 
-- [ ] **S8: Rings that stay on their target** — Model: Sonnet 5.5
+- [x] **S8: Rings that stay on their target** — Model: Sonnet 5.5
 
 **Goal:** Give Hazbot's own ring the coach-marks behaviours of plan 003 amendment 66. This
 is the one intended change to wildfire's behaviour (Q2).
