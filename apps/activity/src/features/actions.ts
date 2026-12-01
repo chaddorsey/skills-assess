@@ -39,6 +39,7 @@ import { createRecord, type AssistHook, type EvidenceRecord } from "../evidence/
 import { openStore } from "../evidence/store";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
+import { placeRingWhenPresent } from "./ring";
 
 // How far Hazbot stands from what it attends to, so it is never on top of it
 // (plan "Interaction defaults": keep-out).
@@ -51,9 +52,6 @@ const HAND_GAP = 12;
 // not on the simulation either.
 const THINKING_STAND_BELOW = 170;
 const PULSE_MS = 1600;
-const PULSE_PAD = 6;
-// A pulsed control that moves this far has changed state; its ring ends.
-const PULSE_MOVED_PX = 24;
 // Unit E1: how long `openGraph` waits for the panel to finish sliding in, and
 // how often it looks.
 const GRAPH_SETTLE_MAX_MS = 3000;
@@ -478,38 +476,25 @@ export function mountActions(
     // episode ends), until its control leaves the screen, or until the
     // control moves to a new place (the graph tab slides when the panel opens). The action itself completes after PULSE_MS, so a rung's later
     // actions are not held up.
-    pulse(anchor: AnyAnchorId) {
-      const found = bridge.anchorRect(anchor);
-      if (!found.found) throw new Error(`control ${anchor} is not on screen`);
-      pulses.get(anchor)?.();
-      const ring = document.createElement("div");
-      ring.className = "pulse-ring";
-      ring.dataset.anchor = anchor;
-      ring.setAttribute("aria-hidden", "true");
-      const place = (r: Rect) =>
-        Object.assign(ring.style, {
-          left: `${r.x - PULSE_PAD}px`,
-          top: `${r.y - PULSE_PAD}px`,
-          width: `${r.width + 2 * PULSE_PAD}px`,
-          height: `${r.height + 2 * PULSE_PAD}px`,
-        });
-      place(found.rect);
-      document.body.appendChild(ring);
-      // Ends when the control leaves the screen or moves to a new place (the
-      // graph tab slides left when the panel opens: the cue has done its job).
-      const start = found.rect;
-      const follow = window.setInterval(() => {
-        const now = bridge.anchorRect(anchor);
-        if (!now.found || now.rect.width === 0 || Math.hypot(now.rect.x - start.x, now.rect.y - start.y) > PULSE_MOVED_PX) end();
-        else place(now.rect);
-      }, 100);
-      const end = () => {
-        window.clearInterval(follow);
-        ring.remove();
-        if (pulses.get(anchor) === end) pulses.delete(anchor);
-      };
-      pulses.set(anchor, end);
-      return new Promise<void>((resolve) => window.setTimeout(resolve, PULSE_MS));
+    //
+    // `opts.waitMs` is opt-in per call (plan 004 S8): when set, an absent
+    // control is waited for that long (the action rejects "never appeared"
+    // after). Absent, an absent control rejects at once, as for wildfire.
+    pulse(anchor: AnyAnchorId, opts?: { readonly waitMs?: number }) {
+      const show = placeRingWhenPresent({
+        anchor,
+        lookup: (id) => bridge.anchorRect(id),
+        waitMs: opts?.waitMs,
+      });
+      return show.then((ring) => {
+        pulses.get(anchor)?.();
+        const end = () => {
+          ring.end();
+          if (pulses.get(anchor) === end) pulses.delete(anchor);
+        };
+        pulses.set(anchor, end);
+        return new Promise<void>((resolve) => window.setTimeout(resolve, PULSE_MS));
+      });
     },
     clearPulse() {
       for (const end of [...pulses.values()]) end();
