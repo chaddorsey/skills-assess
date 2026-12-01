@@ -116,7 +116,21 @@ for (const p of PAGES) {
       expect.soft(move.completed, `${id}: moveTo completed`).toMatchObject({ ok: true });
       const point = await dispatch(page, { type: "pointAt", target: { kind: "anchor", id } });
       expect.soft(point.completed, `${id}: pointAt completed`).toMatchObject({ ok: true });
-      const hz = await page.evaluate(() => (window as any).__hazbot.hazbot());
+      // The point pose is a clip, held once reached (the same wait as
+      // flood-actions.spec.ts, whose run 3 caught hands mid-raise): read the
+      // hands once neither has moved more than 0.5 px across three looks
+      // 250 ms apart, 15 s at most. Plan 004 amendment 95(c).
+      let hz = await page.evaluate(() => (window as any).__hazbot.hazbot());
+      for (let waited = 0, still = 0; waited < 15_000 && still < 3; waited += 250) {
+        await page.waitForTimeout(250);
+        const next = await page.evaluate(() => (window as any).__hazbot.hazbot());
+        const moved = Math.max(
+          Math.hypot(next.handL.x - hz.handL.x, next.handL.y - hz.handL.y),
+          Math.hypot(next.handR.x - hz.handR.x, next.handR.y - hz.handR.y),
+        );
+        still = moved < 0.5 ? still + 1 : 0;
+        hz = next;
+      }
       const now = (await anchorRect(page, id)).rect ?? target;
       const hand = Math.min(toRect(hz.handL, now), toRect(hz.handR, now));
       console.log("S12-ANCHOR", JSON.stringify({ page: p.id, id, target: now, lookOff, ring: ringRect, ringOnScreen, ringSides, foot: hz.foot, head: hz.head, handL: hz.handL, handR: hz.handR, hand }));

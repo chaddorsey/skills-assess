@@ -69,6 +69,11 @@ interface SurfaceLayout extends SimLayout {
   // pointing hand ends HAND_GAP short of the point, as beside the graph's
   // line, rather than STAND_OFF to its left. Absent (wildfire): unchanged.
   readonly reachPoints?: boolean;
+  // Plan 004 amendment 95(b): beside a control, stand so the pointing hand
+  // ends HAND_GAP short of the control's near edge at its mid-height, rather
+  // than above its top-left corner (Connected Bio, whose controls are not in a
+  // bottom bar). Absent (wildfire, flood): unchanged.
+  readonly reachControls?: boolean;
 }
 
 export interface SurfaceTables {
@@ -247,6 +252,7 @@ export function mountActions(
   if (!checked.ok) throw new Error(checked.problems.join(" "));
   const { barControls, barTopControls, panel, controls, standBeside } = checked.tables;
   const reachPoints = (sim.layout as SurfaceLayout).reachPoints === true;
+  const reachControls = (sim.layout as SurfaceLayout).reachControls === true;
   const hasRegions = hasCapability(sim, "regions");
   const hasHighlight = hasCapability(sim, "highlight");
   const hasGraphControl = hasCapability(sim, "graphControl");
@@ -441,6 +447,18 @@ export function mountActions(
       };
     }
     const control = controlAt(point);
+    // Plan 004 amendment 95(b), Connected Bio only (the layout's
+    // `reachControls`): measured in cbio-actions.spec.ts, the rule below left
+    // the hand 71.6-73.1 px from a toolbar button and 25.5-30.3 px from a
+    // left-panel anchor. Stand to the control's left, pointing right, the hand
+    // HAND_GAP short of its left edge at its mid-height; to its right,
+    // pointing left, when the page has no room on the left.
+    if (control && reachControls) {
+      const mid = control.y + control.height / 2;
+      const leftX = control.x - HAND_GAP - r.right;
+      const x = leftX - r.half >= 4 ? leftX : control.x + control.width + HAND_GAP + r.left;
+      return { x: clamp(x, 40, window.innerWidth - 40), y: clamp(mid + r.up, 120, window.innerHeight - 8) };
+    }
     if (control) return { x: clamp(control.x - 40, sim.x + 40, sim.x + sim.width - 40), y: control.y - 6 };
     const burn = regionBoxAt(point);
     // Plan 004 amendment 94(c), flood only (the layout's `reachPoints`):
