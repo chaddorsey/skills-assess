@@ -1,0 +1,121 @@
+<title>Opening Sketch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column for a working paper; wide tables scroll in place; the last section's items each carry a comment field. */
+:root {
+  --bg: #f3f5f6; --surface: #ffffff; --ink: #18232b; --muted: #5b6b76; --line: #d6dde2;
+  --accent: #0d6b6f; --wash: #e4eff0; --no: #a8322d; --no-wash: #f8e2e0;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11181d; --surface: #1a242b; --ink: #e6edf1; --muted: #9aabb6; --line: #2e3c46;
+  --accent: #58c3c7; --wash: #1d3336; --no: #f08a84; --no-wash: #3d2221; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11181d; --surface: #1a242b; --ink: #e6edf1; --muted: #9aabb6; --line: #2e3c46;
+  --accent: #58c3c7; --wash: #1d3336; --no: #f08a84; --no-wash: #3d2221; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 800px; margin: 0 auto; padding-block: 24px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .in { max-width: 800px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 12px; min-width: 0; }
+.bar a { font-size: 0.8rem; color: var(--accent); text-decoration: none; }
+.status { margin-left: auto; font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; background: var(--wash); color: var(--accent); }
+.status.bad { background: var(--no-wash); color: var(--no); }
+main { display: flex; flex-direction: column; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.9rem; line-height: 1.2; margin: 8px 0 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.35rem; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line); text-wrap: balance; scroll-margin-top: 64px; }
+h3 { font-family: var(--display); font-weight: 500; font-size: 1.08rem; margin: 10px 0 0; color: var(--accent); scroll-margin-top: 64px; }
+p, ul, ol { margin: 0; max-width: 68ch; }
+ul, ol { padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+li > ul { margin-top: 6px; }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--wash); padding: 1px 4px; border-radius: 3px; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); min-width: 9rem; }
+th { font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+li.open { list-style: none; margin-left: -1.3em; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; max-width: none; }
+li.open[data-has="1"] { border-left: 4px solid var(--accent); }
+.cmt { display: grid; gap: 4px; margin-top: 10px; }
+.cmt > span:first-child { font-size: 0.76rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+textarea { font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; box-sizing: border-box; resize: vertical; min-height: 4.5em; }
+textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.who { font-size: 0.76rem; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+.tools button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; }
+.tools span { color: var(--muted); font-size: 0.88rem; }
+#copyOut { font-family: var(--mono); font-size: 0.78rem; }
+</style>
+
+<div class="bar"><div class="in">
+  <nav aria-label="Sections"><a href="#1-what-you-asked-for">What you asked for</a><a href="#2-the-constraint-it-has-to-live-with">The constraint it has to live with</a><a href="#3-three-forms-it-could-take">Three forms it could take</a><a href="#4-played-out-form-a-on-flood-page-a2p1">Played out: form A on flood, page A2P1</a><a href="#5-what-gets-recorded">What gets recorded</a><a href="#6-how-it-reaches-later-responses-and-measurements">How it reaches later responses and measurements</a><a href="#7-the-switch">The switch</a><a href="#8-questions-for-you">Questions for you</a><a href="#not-verified">Not verified</a></nav>
+  <span class="status" id="status" role="status">Connecting…</span>
+</div></div>
+<div class="wrap">
+  <main><h1>A pre-simulation opening: sketch for review</h1><p>Written 2026-12-01 for the owner, as the first half of plan 010's unit C11. Nothing is built. This plays out what an opening before the simulation could look like, how its answers would be recorded, and how they would reach later choices and measurements, so you can react before anything is made.</p><h2 id="1-what-you-asked-for">1. What you asked for</h2><p>Asked whether statements may come before the first run, you chose to lift the rule and wrote: &quot;Let's play out what this looks like — we may need to have a pre-simulation introduction or overlay; we will want to experiment with this as a switch, and link it to our understanding of what the student knows as an input to our later responses and measurements.&quot;</p><p>Two earlier comments of yours bear on it. On questions without runs: &quot;There should be questions that students answer freely and contain qualifications of basis, asking whether it's their opinion or based on something, and how certain they are. These may appear without runs at times we deem valuable.&quot; On certainty: &quot;we may occasionally suppress it to avoid fatigue, but we can't measure what we don't collect.&quot;</p><p>And Amy's first step, from the conversation of 2026-11-24: set the phenomenon and its context, and find out what students know and want to know before anything else, so the scaffolding knows where to start.</p><h2 id="2-the-constraint-it-has-to-live-with">2. The constraint it has to live with</h2><p>Three standing decisions pull against an opening, and the sketch has to respect or knowingly bend each.</p><ul><li><strong>Nothing is blocked.</strong> You ruled no holds, and requirement R20 says the student can manipulate the simulation from the first moment. An overlay that must be completed before the simulation can be touched is a hold by another name.</li><li><strong>A wordless start.</strong> Plan 009 gives every page a wordless tour (your ruling H5). An opening is words. They cannot both be the first thing.</li><li><strong>No verdict.</strong> Whatever a student says before running anything is their starting point, not a pre-test. Nothing may mark it right or wrong, then or later.</li></ul><h2 id="3-three-forms-it-could-take">3. Three forms it could take</h2><div class="tw"><table><thead><tr><th>Form</th><th>What the student sees first</th><th>Simulation usable at once?</th><th>Needs</th></tr></thead><tbody><tr><td>A. An introduction over the page</td><td>One screen over the simulation: the phenomenon in two or three sentences and a picture, one or two statements to react to, and a &quot;Start exploring&quot; button that is always live</td><td>Yes, one tap away; answering is optional</td><td>A new overlay on our own surface</td></tr><tr><td>B. An opening beside the simulation</td><td>The simulation is live from the first moment; the phenomenon line and the statements sit at the top of the thinking region, where the page already asks things</td><td>Yes, immediately</td><td>Nothing new on the surface</td></tr><tr><td>C. The family opens</td><td>Two or three siblings walk on holding signs with rival ideas about the phenomenon; the student picks one, or none</td><td>Yes, immediately</td><td>Plan 008's sign actions</td></tr></tbody></table></div><p>My suggestion: build <strong>B first</strong> because it needs nothing new and bends none of the three constraints, try <strong>A</strong> behind the same switch as the experiment you described, and treat <strong>C</strong> as the form this is heading toward once plan 008 lands. All three record the same thing.</p><h2 id="4-played-out-form-a-on-flood-page-a2p1">4. Played out: form A on flood, page A2P1</h2><p>Flood's statements are not yet reviewed; the wording below is the bank's and is shown only to make the sketch concrete. The phenomenon text is a placeholder that someone has to author.</p><p><strong>Screen 1, before anything else.</strong> A panel over the simulation, which is visible and dimmed behind it.</p><ul><li>A picture and two or three sentences that set the place and the question. <em>(Placeholder: &quot;A big storm is forecast for the valley. People in the town want to know whether they should worry.&quot;)</em></li><li>One statement, in the page's voice: &quot;Heavy rain always floods the town, even if the storm is short.&quot; (<code>ST-F-005</code>, wording not yet reviewed.)</li><li>Three ways to respond: <strong>I think so</strong>, <strong>I don't think so</strong>, <strong>I'm not sure</strong>.</li><li>&quot;Start exploring&quot;, always live, in the corner.</li></ul><p><strong>Screen 2, only if they responded.</strong> Two small follow-ups, each one tap, each skippable.</p><ul><li>&quot;What is that based on?&quot; <strong>Just my guess</strong> · <strong>Something I've seen or learned</strong> · <strong>Something on this page</strong></li><li>&quot;How sure are you?&quot; <strong>Not very</strong> · <strong>Fairly</strong> · <strong>Very</strong></li><li>An optional line: &quot;Say more, if you like.&quot;</li></ul><p><strong>Then a second statement of a different kind</strong>, if the switch asks for two: &quot;How much rain and how long it rains work together to decide how big the flood is.&quot; (<code>ST-F-008</code>, wording not yet reviewed.) Same three responses, same follow-ups.</p><p><strong>Then the panel closes</strong> and the simulation is theirs. Under form B the same items simply sit at the top of the thinking region and can be answered at any point, or never.</p><p><strong>Later, after runs.</strong> The same statement can come back, now as plan 007's card: agree or disagree with a run cited, or wonder with a prediction. The page can say that it is coming back (&quot;Earlier you weren't sure about this. What do you think now?&quot;) without saying what the student should think.</p><h2 id="5-what-gets-recorded">5. What gets recorded</h2><p>One posing and one answer per statement, as plan 007 records them, with three additions.</p><ul><li><strong>When:</strong> that the answer was given before any run on this page.</li><li><strong>Basis:</strong> guess, prior experience, or something on the page.</li><li><strong>Certainty:</strong> three steps.</li></ul><p>This needs a decision on the record's shape. Plan 007's answer requires a cited run to agree or disagree, and has no place for basis or certainty. The two ways to do it are an opening answer as its own kind of entry, or extending the statement answer; see question Q6.</p><h2 id="6-how-it-reaches-later-responses-and-measurements">6. How it reaches later responses and measurements</h2><div class="tw"><table><thead><tr><th>Where it goes</th><th>What it does there</th></tr></thead><tbody><tr><td>What the engine poses next</td><td>A statement the student was unsure of, or took a position on, is preferred for a later posing once they have runs to cite. The opening tells the policy where this student starts, which is what the shown-by triggers could not do (only 3 of 34 could be built from what the engine sees).</td></tr><tr><td>Revision</td><td>An opening answer and a later answer to the same statement, with runs in between, is the cleanest evidence of revising a view in light of evidence that we could collect.</td></tr><tr><td>Calibration</td><td>Certainty before and after: does confidence move with evidence? This is the measure the critical thinking paper treats as central and the rubric omits.</td></tr><tr><td>Critical thinking indicators</td><td>&quot;Based on a guess&quot; before and &quot;based on this run&quot; after bears on relying on evidence over opinion (indicator 3.2), which plan 007's card cannot show because it always requires a run.</td></tr><tr><td>The systems profile</td><td>Which statements a student engages with first (an effect, a condition, the whole) says something about where their thinking about the system starts. Evidence only, no level.</td></tr><tr><td>The teacher</td><td>&quot;Started unsure; after three runs disagreed, citing a run where the storm was short&quot; is a line a teacher can use.</td></tr></tbody></table></div><p>What it must never become: a score for the opening, a comparison of &quot;before&quot; and &quot;after&quot; as right and wrong, or a gate.</p><h2 id="7-the-switch">7. The switch</h2><ul><li>Off by default. With it off, the page behaves exactly as plan 007 leaves it (plan 007 amendment 19).</li><li>On, per page: which form (A or B), which statements, and whether the certainty question is asked.</li><li>The experiment it allows: the same page with and without an opening, comparing what students do in the simulation afterwards and what evidence the session yields.</li></ul><h2 id="8-questions-for-you">8. Questions for you</h2><ul><li id="Q1" class="open"><strong>Q1. Which form first?</strong> I suggest B (beside the simulation, nothing new on the surface), then A (the overlay) behind the same switch, with C (the family) later.<label class="cmt" for="c-Q1"><span>Your comment</span><textarea id="c-Q1" data-id="Q1" rows="3"></textarea><span class="who" id="w-Q1"></span></label></li><li id="Q2" class="open"><strong>Q2. May the overlay in form A sit over the simulation at all?</strong> &quot;Start exploring&quot; is always live, so nothing is held, but the simulation is behind a panel until the student dismisses it. Is that within &quot;nothing is blocked&quot;, or is it a hold?<label class="cmt" for="c-Q2"><span>Your comment</span><textarea id="c-Q2" data-id="Q2" rows="3"></textarea><span class="who" id="w-Q2"></span></label></li><li id="Q3" class="open"><strong>Q3. The response.</strong> Three stances (I think so, I don't think so, I'm not sure), then basis and certainty as optional one-tap follow-ups, then an optional line of text. Is that the shape you meant by &quot;qualifications of basis&quot; and &quot;how certain they are&quot;? Too much, too little?<label class="cmt" for="c-Q3"><span>Your comment</span><textarea id="c-Q3" data-id="Q3" rows="3"></textarea><span class="who" id="w-Q3"></span></label></li><li id="Q4" class="open"><strong>Q4. How many statements, and of what kind?</strong> I suggest one or two, and where there are two, one about a part (an effect) and one about the whole or a condition, so the opening itself is not only about isolated variables.<label class="cmt" for="c-Q4"><span>Your comment</span><textarea id="c-Q4" data-id="Q4" rows="3"></textarea><span class="who" id="w-Q4"></span></label></li><li id="Q5" class="open"><strong>Q5. Bringing a statement back.</strong> After runs, should the page say it is returning to something the student answered earlier, or pose it afresh with no reference to the first answer?<label class="cmt" for="c-Q5"><span>Your comment</span><textarea id="c-Q5" data-id="Q5" rows="3"></textarea><span class="who" id="w-Q5"></span></label></li><li id="Q6" class="open"><strong>Q6. The record.</strong> An opening answer needs no cited run and adds basis and certainty. Should it be its own kind of record entry (plan 007's statement entries stay exactly as they are), or should the statement answer be extended (one kind, but its shape changes and plan 007's bail-out on record shape applies)? I suggest its own kind.<label class="cmt" for="c-Q6"><span>Your comment</span><textarea id="c-Q6" data-id="Q6" rows="3"></textarea><span class="who" id="w-Q6"></span></label></li><li id="Q7" class="open"><strong>Q7. The wordless tour.</strong> Plan 009 gives every page a wordless tour. With an opening on, which comes first, or does a page have one or the other?<label class="cmt" for="c-Q7"><span>Your comment</span><textarea id="c-Q7" data-id="Q7" rows="3"></textarea><span class="who" id="w-Q7"></span></label></li><li id="Q8" class="open"><strong>Q8. The phenomenon text and picture.</strong> Nothing in the stores sets a phenomenon. Who writes it: you, Amy when she is brought in, or a draft from me for your review?<label class="cmt" for="c-Q8"><span>Your comment</span><textarea id="c-Q8" data-id="Q8" rows="3"></textarea><span class="who" id="w-Q8"></span></label></li><li id="Q9" class="open"><strong>Q9. Which pages first?</strong> I suggest flood A2P1 and wildfire A2P3, one page each, so the switch can be tried on both simulations.<label class="cmt" for="c-Q9"><span>Your comment</span><textarea id="c-Q9" data-id="Q9" rows="3"></textarea><span class="who" id="w-Q9"></span></label></li><li id="Q10" class="open"><strong>Q10. &quot;What do you want to know?&quot;</strong> Amy's first step also asks students what they want to find out. That is free text with no statement behind it. Include one optional line for it in the opening, or leave it for the units 16 and 17 plan?<label class="cmt" for="c-Q10"><span>Your comment</span><textarea id="c-Q10" data-id="Q10" rows="3"></textarea><span class="who" id="w-Q10"></span></label></li></ul><h2 id="not-verified">Not verified</h2><ul><li>Nothing here has been built or tried with a student.</li><li>The flood statement wording quoted is unreviewed (plan 010 unit C12 reviews it).</li><li>The claim that an opening tells the policy where a student starts is a design intention, not a finding.</li></ul></main>
+  <div class="tools">
+    <button type="button" id="copyBtn">Copy all comments</button>
+    <span>A fallback if saving is unavailable: paste the copied text into the Claude Code session.</span>
+  </div>
+  <textarea id="copyOut" hidden readonly aria-label="All comments as text"></textarea>
+</div>
+
+<script>
+(function () {
+  var IDS = ["Q1","Q2","Q3","Q4","Q5","Q6","Q7","Q8","Q9","Q10"], db = null, timers = {}, pending = 0, failed = false, state = {};
+  var $ = function (id) { return document.getElementById(id); };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function setStatus() {
+    var s = $('status'); s.classList.toggle('bad', failed || db === false);
+    s.textContent = failed ? 'Not saved: use Copy all comments' : db === null ? 'Connecting…' : db === false ? 'Saving unavailable here: use Copy all comments' : pending ? 'Saving…' : 'Comments saved';
+  }
+  function mark(id) { var li = $(id); if (li) li.setAttribute('data-has', state[id] && state[id].text.trim() ? '1' : '0'); var w = $('w-' + id); if (w) w.textContent = state[id] && state[id].at && state[id].text.trim() ? 'Last saved ' + state[id].at.slice(0, 16).replace('T', ' ') + ' UTC' : ''; }
+  function touch(id, text) {
+    state[id] = { text: text, at: new Date().toISOString() };
+    lsSet('opening-comments-draft', JSON.stringify(state)); mark(id);
+    if (!db) return;
+    clearTimeout(timers[id]); if (!timers[id]) pending++;
+    timers[id] = setTimeout(function () {
+      timers[id] = 0;
+      db.doc('comments/' + id).set({ text: state[id].text, at: state[id].at }).then(function () { pending--; setStatus(); }, function () { pending--; failed = true; setStatus(); });
+    }, 800);
+    setStatus();
+  }
+  try { var d = JSON.parse(lsGet('opening-comments-draft') || '{}'); for (var k in d) if (IDS.indexOf(k) >= 0 && d[k] && typeof d[k].text === 'string') state[k] = d[k]; } catch (e) {}
+  IDS.forEach(function (id) {
+    var t = $('c-' + id); if (!t) return;
+    if (state[id]) t.value = state[id].text; mark(id);
+    t.addEventListener('input', function () { touch(id, t.value); });
+  });
+  $('copyBtn').addEventListener('click', function () {
+    var lines = IDS.filter(function (id) { return state[id] && state[id].text.trim(); }).map(function (id) { return id + ': ' + state[id].text.trim(); });
+    var text = lines.join('\n\n') || '(no comments yet)', box = $('copyOut'); box.hidden = false; box.value = text; box.rows = Math.min(16, lines.length * 3 + 2);
+    var done = function () { $('copyBtn').textContent = 'Copied'; }, sel = function () { box.focus(); box.select(); $('copyBtn').textContent = 'Select the text below and copy it'; };
+    try { navigator.clipboard.writeText(text).then(done, sel); } catch (e) { sel(); }
+  });
+  setStatus();
+  var giveUp = setTimeout(function () { if (db === null) { db = false; setStatus(); } }, 10000);
+  if (window.claude && window.claude.use) {
+    window.claude.use('db').then(function (x) {
+      clearTimeout(giveUp);
+      if (!x) { db = false; setStatus(); return; }
+      db = x; setStatus();
+      x.collection('comments').onSnapshot(function (snap) {
+        snap.docs.forEach(function (doc) {
+          var v = doc.data(), id = doc.id, t = $('c-' + id);
+          if (!v || !t || timers[id]) return;
+          if (state[id] && state[id].at && v.at && String(state[id].at) > String(v.at)) return;
+          state[id] = { text: String(v.text || ''), at: String(v.at || '') };
+          if (document.activeElement !== t) t.value = state[id].text;
+          mark(id);
+        });
+      }, function () { failed = true; setStatus(); });
+    }, function () { clearTimeout(giveUp); db = false; setStatus(); });
+  } else { clearTimeout(giveUp); db = false; setStatus(); }
+})();
+</script>
