@@ -237,7 +237,8 @@ is still a source reading.
   out a region such as a burn, the simulation's own terrain rendering changes:
   the region's cells are tinted, their boundary cells are coloured as an outline,
   or they blink. Hazbot looks at and points toward the region while this
-  happens; nothing is drawn over the simulation by our canvas. This needs a
+  happens; nothing is drawn over the simulation by our canvas (2026-12-01: the family's figures and
+  signs are an owner-ruled exception, plan 003 amendment 68). This needs a
   second private patch, because the default terrain is per-cell vertex colours
   computed in `updateColors` (`src/components/view-3d/terrain.tsx:117-157`) with
   no hook, and the shader path with uniforms is used only when the vegetation key

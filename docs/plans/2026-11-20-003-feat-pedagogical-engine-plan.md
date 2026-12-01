@@ -526,6 +526,23 @@ places in `concord-consortium` repos."
     states whether it reproduced exactly; the per-tick record adds to each run's size,
     which has not been measured.
 
+68. **Owner ruling, 2026-12-01 (in session): the family may be drawn over the simulation.** Plan 002's
+    "Family-ready pass" (decisions FR-9 and FR-9a) puts the siblings centre stage over the live
+    simulation during family moments. That conflicts with this plan's boundary "Draw anything of ours over
+    the terrain or the graph" and with plan 001's K12 ("nothing is drawn over the simulation by our
+    canvas"). The owner ruled: "Family over the sim is allowed. We can allow the family on all the pages,
+    since we'll be using them in all cases." So:
+    - the family is an exception to both rules, for the family's own figures and signs only, and only
+      while it is on the page (`?family=` until a later plan makes it standing);
+    - Hazbot's attention cues stay inside the interface as K12 says (tints, outlines, blinks in the
+      simulation's own rendering);
+    - the family may appear on every simulation page (wildfire, flood, Connected Bio), not only the wildfire
+      page it was built and measured on.
+
+    Recorded before merging branch `family` into `main`, as `docs/HANDOFF-FAMILY-INTEGRATION.md` on that
+    branch asks. Making the family's sign calls dispatcher actions is a separate, preparatory plan for plan
+    007 (unit T6).
+
 - [x] **Unit E11: Show all the data** (follow-up to M2; evidence for the need in
   `docs/completion/M2.md`, "What the screenshots show"). A view-tier action
   `setGraphRange { range: "all" | "recent" }`, realised by pressing the simulation's
@@ -703,7 +720,7 @@ are not to be started as written.
 - Enable the `operate` tier for any source, or have Hazbot press a simulation control
   other than the graph tab and the graph's Show All Data / Show Recent Data control
   (amendment 58).
-- Draw anything of ours over the terrain or the graph.
+- Draw anything of ours over the terrain or the graph (the family's figures and signs excepted, amendment 68).
 - Copy student data, pseudonymous or not, into this repository.
 - Change `packages/stage/src/rig-contract.ts`, `assets/hazbot/`, or anything under
   `docs/design/family/`.
