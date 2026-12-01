@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12, 13, 16 and 17 added by the orchestrator and amendments 9, 10, 11, 14 and 15 ruled by the owner (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12, 13, 16 and 17 added by the orchestrator and amendments 9, 10, 11, 14, 15, 18 and 19 ruled by the owner (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -329,6 +329,41 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
       5302. "No other end-to-end run on the machine" (amendment 4) includes other sessions' runs: a
       counted run waits until no other Playwright run is in progress and the one-minute load is 15 or
       below. Waiting is not an uncounted attempt.
+18. **A set-up never brings on a statement about procedure by itself** (the owner's ruling S7,
+    2026-12-01; `docs/pedagogy/SYSTEMS-REASONING-AND-PLAN-010.md`, section 8). The question put: "May
+    the engine answer a set-up with a statement about procedure?" T5 as first built raised `ST-W-005`
+    ("If I change the terrain and the drought together, I can still tell which one made the
+    difference") ahead of other statements on a2p3 after a confounded set-up. The owner chose "Leave T5
+    as planned" and wrote: "This is intended more as a lean toward the evidence-only recording, but
+    with a caveat: if a student has clearly noted a desire to test a claim or provide evidence toward
+    or against something in particular, it may behoove us to make statements about procedure; that's a
+    different prospect than doing it out of the blue or as a matter of course, though. Please modify
+    accordingly or ask more questions." The orchestrator's reading, built into T5 (the owner may
+    overrule it):
+    - **Shown-by items are still recorded** as evidence, exactly as built. Nothing about them changes.
+    - **A procedure statement** is one whose node is about how to compare or how many runs are enough.
+      On 2026-12-01 these nodes are `K-LP-W-R1`, `K-LP-F-R3`, `MC-X-confounded-comparison` and
+      `MC-X-single-run` (seven approved statements: `ST-W-002`, `ST-W-005`, `ST-W-009`, `ST-W-030`,
+      `ST-X-005` and the statements on the other two nodes). The list is authored data
+      (`docs/pedagogy/store/authored/statement-kinds.json`) and reaches the code through the
+      generated node table, not by retyping.
+    - **A shown-by item never raises a procedure statement** in the policy's ranking.
+    - **A procedure statement is eligible only after the student has signalled a wish to test.** The
+      signal, from the record: a Wonder answer to a statement posed on this page that no later agree
+      or disagree to the same posing has followed; or a prediction saved in the thinking box (a
+      `thinking` entry with a frame) during this page visit. With no such signal, a procedure
+      statement is not posed, whatever else is or is not available.
+    - A non-procedure statement is chosen as before.
+    - T5's "Done when" gains two tests: a confounded set-up with no signal poses no procedure
+      statement; the same set-up after a saved prediction may.
+19. **Statements before the first run: the rule stays while a switch is off** (the owner's ruling S8,
+    2026-12-01). Asked whether to lift amendment 11, the owner chose "Lift it everywhere" and wrote:
+    "Let's play out what this looks like — we may need to have a pre-simulation introduction or
+    overlay; we will want to experiment with this as a switch, and link it to our understanding of
+    what the student knows as an input to our later responses and measurements." So amendment 11 is
+    not simply removed. It remains the behaviour of this plan's page by default. The pre-simulation
+    opening is designed and sketched under plan 010 (its unit C11), behind a switch; when that switch
+    is on, amendment 11 does not apply. Nothing in plan 007 builds the opening.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test

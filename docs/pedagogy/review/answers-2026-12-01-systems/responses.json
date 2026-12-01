@@ -1,0 +1,86 @@
+{
+ "K1": {
+  "decision": "o1",
+  "note": ""
+ },
+ "K2": {
+  "decision": "o1",
+  "note": ""
+ },
+ "K3": {
+  "decision": "o1",
+  "note": ""
+ },
+ "K4": {
+  "decision": "o2",
+  "note": "I'll be providing an API for a model that will be able to help with this"
+ },
+ "K5": {
+  "decision": "o1",
+  "note": ""
+ },
+ "K6": {
+  "decision": "o1",
+  "note": ""
+ },
+ "K7": {
+  "decision": "o1",
+  "note": ""
+ },
+ "P010": {
+  "decision": "o1",
+  "note": ""
+ },
+ "S1": {
+  "decision": "o3",
+  "note": "We want to measure both -- critical thinking is important to establish as a crosscutting measurement goal. Also, we are interested in concepts such as reasoning within a system. For these, we should have both held up as end metrics; but fair tests are definitely not the only metric for students' progress or their critical thinking, yes."
+ },
+ "S10": {
+  "decision": "o1",
+  "note": "Meaning that both get both — wildfire and flood both get critical thinking and systems reasoning."
+ },
+ "S11": {
+  "decision": "o1",
+  "note": ""
+ },
+ "S12": {
+  "decision": "o1",
+  "note": ""
+ },
+ "S13": {
+  "decision": "o1",
+  "note": ""
+ },
+ "S2": {
+  "decision": "o1",
+  "note": ""
+ },
+ "S3": {
+  "decision": "o1",
+  "note": ""
+ },
+ "S4": {
+  "decision": "o1",
+  "note": ""
+ },
+ "S5": {
+  "decision": "o1",
+  "note": ""
+ },
+ "S6": {
+  "decision": "o2",
+  "note": ""
+ },
+ "S7": {
+  "decision": "o3",
+  "note": "This is intended more as a lean toward the evidence-only recording, but with a caveat: if a student has clearly noted a desire to test a claim or provide evidence toward or against something in particular, it may behoove us to make statements about procedure; that's a different prospect than doing it out of the blue or as a matter of course, though. Please modify accordingly or ask more questions."
+ },
+ "S8": {
+  "decision": "o3",
+  "note": "Let's play out what this looks like — we may need to have a pre-simulation introduction or overlay; we will want to experiment with this as a switch, and link it to our understanding of what the student knows as an input to our later responses and measurements."
+ },
+ "S9": {
+  "decision": "o1",
+  "note": ""
+ }
+}

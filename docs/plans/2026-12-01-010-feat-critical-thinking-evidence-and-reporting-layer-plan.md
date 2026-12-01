@@ -1,13 +1,13 @@
 ---
 title: "feat: a reporting and evidence-weighing layer for critical thinking, above any one activity or simulation — evidence packets, automatic levels, a sample teacher dashboard and learner card"
 type: feat
-status: draft for the owner's review; nothing executed; not approved
+status: approved by the owner on 2026-12-01 with the rulings in "Approval and rulings", which change the draft's design and units; nothing executed
 date: 2026-12-01
 ---
 
 # feat: critical thinking evidence and a reporting layer above the activities
 
-**This is a draft.** Written 2026-12-01 at the owner's request ("draft plan 010"), by the session
+**Approved by the owner on 2026-12-01; "Approval and rulings" below wins wherever it differs from the older text.** Written as a draft 2026-12-01 at the owner's request ("draft plan 010"), by the session
 orchestrating plan 007 (Fable 5.2), in repo `/Users/chaddorsey/Dropbox/dev/hazbot`, worktree
 `~/.hazbot-worktrees/statements`, branch `statements`. It governs nothing until the owner approves it
 and answers "Owner decisions needed first". Plans 001 to 009 and their amendments stay in force.
@@ -27,6 +27,146 @@ teacher that level, its evidence and its change over time on a sample dashboard 
 - It makes no live call to a model and spends nothing until decision K4 is answered.
 - It builds no new run or fact derivation for flood or Connected Bio; it inventories what they can
   evidence (unit C1) and builds extractors only for what their records already hold.
+
+## Approval and rulings (2026-12-01)
+
+**How the approval was given.** After the draft was written the owner shared a conversation of
+2026-11-24 with Amy Pallant about how inquiry with an Earth-science simulation should play out and be
+measured. The orchestrator collated it, set it against the system, and proposed five moves and 21
+rulings on a private review page. The owner ruled on all 21 and then told the session "ruled on the
+rulings page now". The full account, the proposal and the rulings table are in
+`docs/pedagogy/SYSTEMS-REASONING-AND-PLAN-010.md`; the answers as stored are in
+`docs/pedagogy/review/answers-2026-12-01-systems/`. **Read that document before any unit.** The
+rulings, quoted:
+
+| Ruling | The owner's choice | The owner's note |
+|---|---|---|
+| S1. What are the measures for? | "Something else (say in the note)" | We want to measure both -- critical thinking is important to establish as a crosscutting measurement goal. Also, we are interested in concepts such as reasoning within a system. For these, we should have both held up as end metrics; but fair tests are definitely not the only metric for students' progress or their critical thinking, yes. |
+| S2. What makes evidence credible? (Move 1) | "Adopt fit between evidence and claim" (recommended) |  |
+| S3. How high can a fair test alone take a student? (Move 2) | "Adopt: fair testing alone stops at Analyzing" (recommended) |  |
+| S4. Can exploration count against a student? (Move 3) | "Adopt all four" (recommended) |  |
+| S5. An Earth-systems reasoning profile in plan 010? (Move 4) | "Include it as evidence only, with no levels" (recommended) |  |
+| S6. Who shapes the systems lens and flood's statements? | "You review both; involve Amy later" |  |
+| S7. May the engine answer a set-up with a statement about procedure? (Move 5, plan 007 unit T5, running now) | "Leave T5 as planned" | This is intended more as a lean toward the evidence-only recording, but with a caveat: if a student has clearly noted a desire to test a claim or provide evidence toward or against something in particular, it may behoove us to make statements about procedure; that's a different prospect than doing it out of the blue or as a matter of course, though. Please modify accordingly or ask more questions. |
+| S8. Preconceptions before the first run? | "Lift it everywhere" | Let's play out what this looks like — we may need to have a pre-simulation introduction or overlay; we will want to experiment with this as a switch, and link it to our understanding of what the student knows as an input to our later responses and measurements. |
+| S9. Help by consent | "Note it for a later plan; not in plan 010" (recommended) |  |
+| S10. Where does plan 010 build first? | "Both: wildfire as drafted, and flood designed from the systems lens, rated on the same rubric and rule set" (recommended) | Meaning that both get both — wildfire and flood both get critical thinking and systems reasoning. |
+| S11. Flood's statements | "Put flood's statements on a review page for approval, as wildfire's were" (recommended) |  |
+| S12. Record this in the repository? | "Record sections 1 to 7 and these rulings in docs/pedagogy/, as on this page" (recommended) |  |
+| S13. Units 16 and 17 | "Confirmed" (recommended) |  |
+| K1. Where ratings live | "Confirmed" (recommended) |  |
+| K2. The rubric's text | "Store and show them verbatim, for internal use" (recommended) |  |
+| K3. Who approves the weighing rules | "Confirmed" (recommended) |  |
+| K4. The hosted model | "Yes, with a different provider or cap (say in the note)" | I'll be providing an API for a model that will be able to help with this |
+| K5. Who the learner is | "A mapping file from session id to an anonymised learner id, supplied from outside the repository" (recommended) |  |
+| K6. Replay on earlier student sessions | "Yes, in place, aggregate counts only" (recommended) |  |
+| K7. What a teacher sees on the sample | "Confirmed" (recommended) |  |
+| Approve plan 010? | "Approve: fold these rulings in as amendments and start" (recommended) |  |
+
+### What the rulings change in this plan
+
+**The goal, restated.** Two end metrics, on every simulation the layer reads: critical thinking against
+the Carnegie–ETS progression (with levels), and reasoning within a system (a profile of evidence, no
+levels). The owner on S1: "we should have both held up as end metrics; but fair tests are definitely
+not the only metric for students' progress or their critical thinking". On S10: "wildfire and flood
+both get critical thinking and systems reasoning."
+
+**Design rules added** (each is a ruling above; `SYSTEMS-REASONING-AND-PLAN-010.md` section 5 has the
+reasoning):
+
+1. **Frameworks are data.** The layer holds more than one framework. An indicator belongs to a
+   framework; `critical-thinking` has levels, `systems-reasoning` has none. Reports and pages show both
+   side by side and never merge them into one figure.
+2. **Evidence is credible when it bears on the kind of claim made** (S2). Claims are sorted into five
+   kinds: an effect, a condition, an interaction, a mechanism, the whole. Every statement in a
+   statement table is given a kind as authored data, reviewed by the owner (S6). An evidence item
+   records the kind of the claim it was offered for and whether it bears on it. No run is correct or
+   incorrect in itself; "fair test" is not a descriptor of credibility.
+3. **The level cues** (S3): a fair pair on one variable is evidence at Analyzing and no higher;
+   Integrating needs relationships (an effect checked under different conditions, two factors
+   considered together, or a part tied back to the phenomenon); Extending needs the whole brought
+   together, or a named limit of what the model can show. The cues are ours and are a separate file;
+   the progression's descriptors are stored verbatim (K2) and are not changed.
+4. **Exploration is never negative evidence** (S4). A rating rests on a learner's best evidence, never
+   an average. No descriptor, rule or teacher-facing phrase says a set-up was correct or incorrect; a
+   test over the descriptor names and the pages' strings enforces a short list of forbidden words
+   (`correct`, `incorrect`, `wrong`, `failed`, `mistake`, `properly`). Breadth of exploration counts
+   toward indicator 1.2.
+5. **The systems profile** (S5): which of materials, space and time the learner's reasoning touched;
+   whether they reasoned across conditions, about interactions, over time and not only from end states,
+   and from parts to the whole; whether they met and named a limit of the model. Evidence items only.
+6. **The model** (K4): the owner will provide an API for a model. Until the owner gives its address,
+   what may be sent and a spending cap, only the recorded scorer runs. C7 stays gated on that.
+7. **K1, K2, K3, K5, K6, K7** are confirmed as proposed. K2: the progression's descriptors are stored
+   and shown verbatim, for internal use. K6: the replay may run in place on the earlier student
+   sessions, outside the repository, bringing back aggregate counts only.
+8. **Who reviews** (S6): the owner reviews the systems lens and flood's statement wording; Amy is
+   involved later.
+
+**Units changed.**
+
+- **C1** now covers wildfire, flood and Connected Bio against *both* frameworks, and adds the claim kind
+  of every statement in `docs/pedagogy/store/statements.json` as authored data
+  (`docs/pedagogy/store/authored/statement-kinds.json`, which plan 007 amendment 18 also reads). Its
+  matrix is 3 simulations by (9 critical thinking indicators plus the systems profile's entries).
+- **C2**'s sketch shows both frameworks for each invented learner, and at least one flood activity
+  beside a wildfire one.
+- **C3**'s contracts carry a framework id on every indicator, and a claim kind and a "bears on it" flag
+  on evidence items offered for a claim.
+- **C4** becomes extractors for wildfire **and flood**, for both frameworks. Wildfire's use its
+  existing run and fact derivation, read through design rule 2 (a pair of runs is described by what
+  differs between them, not as fair or confounded). Flood's are designed from the systems lens first
+  and use only what flood's record holds; if C1 finds flood's record cannot support them, the bail-out
+  on flood applies.
+- **C5**'s rule set 1 implements design rules 3 and 4, and its tests gain: a packet holding only fair
+  pairs on one variable is never rated above Analyzing on any indicator; adding a confounded or
+  repeated run to a packet never lowers any rating.
+- **C9** shows both frameworks and both simulations.
+
+**Units added.**
+
+- [ ] **C11: A pre-simulation opening, as a switch** (S8).
+  - **What:** first a sketch, for the owner's reaction: what a student sees before the simulation (an
+    introduction or overlay that sets the phenomenon and poses one or two statements about it), how
+    their answers are recorded, and how those answers reach later choices of what to pose and the
+    evidence packets ("link it to our understanding of what the student knows as an input to our later
+    responses and measurements"). Then, after the owner's comments, the opening itself behind a URL
+    switch, on wildfire and flood. With the switch off nothing changes (plan 007 amendment 19).
+  - **Done when:** the sketch is published as a private review page and the owner's comments are in
+    `docs/completion/C11.md`; then: with the switch off, plan 007's `statement.spec.ts` passes
+    unedited; with it on, an end-to-end test answers an opening statement before any run and the
+    record holds the posing and the answer with a later first run; an evidence item made from an
+    opening answer is marked as given before any run.
+- [ ] **C12: Flood's statements reviewed** (S11).
+  - **What:** the 31 `ST-F` statements and flood's ask wordings on a review page like wildfire's, each
+    with its claim kind shown; the reader writes them into `approved-statements.json` beside
+    wildfire's; a generated `packages/contracts/src/statements/flood.ts`.
+  - **Done when:** the reader exits 0 on the filled sheet; the flood table regenerates byte-identically;
+    a test fails if a flood statement in the table is not `approve` or `edit`.
+- [ ] **C13: Posing and answering statements on flood.**
+  - **What:** plan 007's card, record entries and idea state on flood pages, using C12's table. Flood
+    has no thinking box and no engine today (`docs/pedagogy/FRAMEWORK.md` part 4), so this unit begins
+    by establishing what the card needs there and what a student can cite as evidence on flood (a run,
+    as its record holds runs). It does not build fact derivation for flood.
+  - **Done when:** an end-to-end test on a flood page poses an approved flood statement, answers it
+    citing a flood run, and the record holds the entries; gate B's flood specs pass unchanged.
+
+**Order, replacing the draft's.** C0 · C1 · C2 · C11's sketch · C12's review page in parallel → the
+owner reviews C1's matrix and claim kinds, comments on C2 and C11's sketches, and fills in C12's sheet →
+C3 → C4 → C5 → (C6 · C8) → C9; C13 after C12 and plan 007's Goal B; C11's build after its sketch is
+commented on and plan 007's Goal B; C7 when the owner provides the model's API; C10 after plan 007's
+Goal B. Two goals with the owner's review between them: goal one is the five parallel items.
+
+**Bail-outs added:** a design rule above cannot be met without changing a Carnegie–ETS descriptor; flood
+cannot evidence the systems profile at all from what its record holds; posing on flood would need the
+causal engine ported to flood.
+
+**Noted, outside this plan** (S13 and S9): annotation and storyboards are required content of the plan
+for avatar-plan units 16 and 17, which is not yet written; help offered by consent ("do you want a
+hint?") is noted for a later plan.
+
+The text below is the draft as written. Where it says wildfire only, fair pair, or one framework, this
+section wins.
 
 ## Start here
 
