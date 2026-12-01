@@ -1,0 +1,4384 @@
+{
+  "module": "wildfire-model",
+  "move_revisions": [
+    {
+      "add": "orient to the interface",
+      "reason": "Several tips tell the teacher how a control, setting or graph feature of the simulation works or must be used (Setup box, fireline and helitack buttons, graph dotted lines, Hazbot Analysis unlock). None of the plan list covers explaining the interface itself.",
+      "entries": [
+        "tg:W:26806:1",
+        "tg:W:26812:1",
+        "tg:W:26812:2",
+        "tg:W:26823:1",
+        "tg:W:26841:1",
+        "tg:W:26853:1",
+        "tg:W:26887:1",
+        "tg:W:26901:1",
+        "tg:W:26905:1",
+        "tg:W:26906:1",
+        "tg:W:26906:2",
+        "tg:W:26906:3",
+        "tg:W:26933:1",
+        "tg:W:26949:1",
+        "tg:W:27811:1",
+        "tg:W:28002:1",
+        "tg:W:28732:1",
+        "tg:W:28732:2"
+      ]
+    },
+    {
+      "add": "teacher background",
+      "reason": "Many tips and theory shades give the teacher content knowledge or an anticipated student idea with no instruction to act. The plan list has no move for adult-only background.",
+      "entries": [
+        "tg:W:26776:2",
+        "tg:W:26779:2",
+        "tg:W:26792:1",
+        "tg:W:26794:2",
+        "tg:W:26796:2",
+        "tg:W:26807:1",
+        "tg:W:26822:2",
+        "tg:W:26827:1",
+        "tg:W:26838:1",
+        "tg:W:26840:1",
+        "tg:W:26852:3",
+        "tg:W:26856:1",
+        "tg:W:26867:1",
+        "tg:W:26871:1",
+        "tg:W:26874:1",
+        "tg:W:26885:1",
+        "tg:W:26899:1",
+        "tg:W:26900:1",
+        "tg:W:26911:1",
+        "tg:W:26936:1",
+        "tg:W:26938:1",
+        "tg:W:26942:1",
+        "tg:W:27663:1",
+        "tg:W:27676:1",
+        "tg:W:27806:1",
+        "tg:W:27808:1",
+        "tg:W:27809:1",
+        "tg:W:27810:1",
+        "tg:W:27812:1",
+        "tg:W:27814:1",
+        "tg:W:27818:1",
+        "tg:W:28214:2"
+      ]
+    }
+  ],
+  "items": {
+    "te:W:26776": [
+      {
+        "field": "content",
+        "quote": "Student work throughout the module is driven by the guiding question: **How will wildfire risks and impacts change over the next 100 years?**",
+        "status": "implied",
+        "implied_from": "Student work throughout the module is driven by the guiding question: **How will wildfire risks and impacts change over the next 100 years?**",
+        "move": "frame",
+        "trigger": "before the activity",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "Climate change plays an important role; warmer temperatures means drier vegetation, which acts as perfect kindling for fires.",
+        "status": "implied",
+        "implied_from": "Climate change plays an important role; warmer temperatures means drier vegetation, which acts as perfect kindling for fires.",
+        "move": "teacher background",
+        "trigger": "before the activity",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26777": [
+      {
+        "field": "teacherTip",
+        "quote": "The goal of this question is to have students write down their initial thoughts about the impacts of wildfires.",
+        "status": "implied",
+        "implied_from": "The goal of this question is to have students write down their initial thoughts about the impacts of wildfires.",
+        "move": "connect to background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "Many will say that wildfires can burn down homes, but there are many other impacts.",
+        "status": "implied",
+        "implied_from": "Many will say that wildfires can burn down homes, but there are many other impacts.",
+        "move": "surface a rival idea",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "The people living in this town may have their houses burned down, their roads destroyed, and their trees and other vegetation demolished.",
+        "status": "implied",
+        "implied_from": "The people living in this town may have their houses burned down, their roads destroyed, and their trees and other vegetation demolished.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3"
+        ]
+      }
+    ],
+    "te:W:26778": [
+      {
+        "field": "content",
+        "quote": "You can use the Class Dashboard (<a href=\"https://docs.google.com/document/d/1SMEhpT04t5xX6h1VxUQTxIyt0JnMUTIpT8ivM_0YTOo/edit?tab=t.7a6mlhxz39tx#heading=h.24vx58gpmngp&usp=sharing\" target=\"_blank\">dashboard instructions</a>) to quickly assess students' understanding.",
+        "status": "stated",
+        "move": "check understanding",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C3"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "While this first activity introduces wildfires, it is important to realize that we do not expect students to know all the answers at this early stage.",
+        "status": "stated",
+        "move": "frame",
+        "trigger": "before the activity",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3"
+        ]
+      }
+    ],
+    "te:W:26779": [
+      {
+        "field": "teacherTip",
+        "quote": "Take time to engage students in the topic by discussing their personal experiences.",
+        "status": "stated",
+        "move": "connect to background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "If you are in a wildfire prone area, be aware that some students may have experienced significant loss and trauma.",
+        "status": "stated",
+        "move": "teacher background",
+        "trigger": "on a named student behaviour: a student describes personal loss or trauma from a wildfire",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Student answers will vary.",
+        "status": "implied",
+        "implied_from": "Student answers will vary.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3"
+        ]
+      }
+    ],
+    "te:W:26780": [
+      {
+        "field": "teacherTip",
+        "quote": "Some students may think that fires burn all vegetation in their path.",
+        "status": "implied",
+        "implied_from": "Some students may think that fires burn all vegetation in their path.",
+        "move": "surface a rival idea",
+        "trigger": "on a named wrong answer: says they are surprised the tree survived because fires burn all vegetation",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Student answers will vary.",
+        "status": "implied",
+        "implied_from": "Student answers will vary.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C1"
+        ]
+      }
+    ],
+    "te:W:26781": [
+      {
+        "field": "correctExplanation",
+        "quote": "Fires decompose trees quickly, moving nutrients to the soil.",
+        "status": "implied",
+        "implied_from": "Fires decompose trees quickly, moving nutrients to the soil.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C1"
+        ]
+      }
+    ],
+    "te:W:26782": [
+      {
+        "field": "exemplar",
+        "quote": "Extremely high heat is provided by wildfires.",
+        "status": "implied",
+        "implied_from": "Extremely high heat is provided by wildfires.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C1"
+        ]
+      }
+    ],
+    "te:W:26783": [
+      {
+        "field": "content",
+        "quote": "It is okay if students' explanations are incomplete or incorrect.",
+        "status": "stated",
+        "move": "frame",
+        "trigger": "on a named student behaviour: an explanation is incomplete or incorrect",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C1"
+        ]
+      }
+    ],
+    "te:W:26784": [
+      {
+        "field": "exemplar",
+        "quote": "People migrating from the east to west coast stopped to build towns and cities.",
+        "status": "implied",
+        "implied_from": "People migrating from the east to west coast stopped to build towns and cities.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26785": [
+      {
+        "field": "teacherTip",
+        "quote": "This question can be used to gauge students' initial ideas around this concept.",
+        "status": "stated",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Forests that are allowed to grow for a long time without a fire will have more trees and other plant life.",
+        "status": "implied",
+        "implied_from": "Forests that are allowed to grow for a long time without a fire will have more trees and other plant life.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26786": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26787": [
+      {
+        "field": "exemplar",
+        "quote": "In general, an increasing amount of acres have burned per year from 1990 to 2023.",
+        "status": "implied",
+        "implied_from": "In general, an increasing amount of acres have burned per year from 1990 to 2023.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26788": [
+      {
+        "field": "teacherTip",
+        "quote": "If students are struggling with this question, help them realize that even though the trend in acres burned is increasing, there are some years that are lower than others.",
+        "status": "stated",
+        "move": "press for reasoning",
+        "trigger": "on a named student behaviour: struggling to explain why some years burned more acres than others",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Some years may have more acres burned because there is higher drought, which is a main factor in whether or not a wildfire will start.",
+        "status": "implied",
+        "implied_from": "Some years may have more acres burned because there is higher drought, which is a main factor in whether or not a wildfire will start.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26789": [
+      {
+        "field": "content",
+        "quote": "The goal of this first activity is to have students investigate the phenomena of wildfires in the western part of the United States.",
+        "status": "implied",
+        "implied_from": "The goal of this first activity is to have students investigate the phenomena of wildfires in the western part of the United States.",
+        "move": "frame",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26791": [
+      {
+        "field": "correctExplanation",
+        "quote": "Student answers will vary.",
+        "status": "implied",
+        "implied_from": "Student answers will vary.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26792": [
+      {
+        "field": "teacherTip",
+        "quote": "The general trend of wildfire frequency in the western U.S. is that it is increasing with time.",
+        "status": "implied",
+        "implied_from": "The general trend of wildfire frequency in the western U.S. is that it is increasing with time.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26793": [
+      {
+        "field": "teacherTip",
+        "quote": "Consider discussing this with students more deeply at the end of this activity.",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "after the activity",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C3"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Yes, there are groups of people that are more at risk when wildfires grow close to a city.",
+        "status": "implied",
+        "implied_from": "Yes, there are groups of people that are more at risk when wildfires grow close to a city.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C2",
+          "LP-W-C3"
+        ]
+      }
+    ],
+    "te:W:26794": [
+      {
+        "field": "content",
+        "quote": "It is important to help your students understand the distinction.",
+        "status": "stated",
+        "move": "frame",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C1",
+          "LP-W-C2"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "It is important to note that naturally occurring fires can benefit native vegetation, animals and ecosystems that have evolved with fires.",
+        "status": "implied",
+        "implied_from": "It is important to note that naturally occurring fires can benefit native vegetation, animals and ecosystems that have evolved with fires.",
+        "move": "teacher background",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C1"
+        ]
+      }
+    ],
+    "te:W:26795": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C2",
+          "LP-W-C3"
+        ]
+      }
+    ],
+    "te:W:26796": [
+      {
+        "field": "content",
+        "quote": "Students should practice using these terms and distinguish between them.",
+        "status": "stated",
+        "move": "frame",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C2",
+          "LP-W-C3",
+          "LP-W-C5"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "**Risk is the likelihood of a hazard to cause a specific impact.** For example, southern California is at a high risk (degree of likelihood) of fire (the hazard) burning down homes (impact) when there is severe drought in the area.",
+        "status": "implied",
+        "implied_from": "**Risk is the likelihood of a hazard to cause a specific impact.** For example, southern California is at a high risk (degree of likelihood) of fire (the hazard) burning down homes (impact) when there is severe drought in the area.",
+        "move": "teacher background",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:26797": [
+      {
+        "field": "content",
+        "quote": "*This is a great place to stop and elicit students’ initial ideas about the hazards and risks of wildfires.*",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C2",
+          "LP-W-C3"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "You can use any online or off-line tool to record student ideas as they progress toward an explanatory model of the phenomenon and guiding question: **How will wildfire risks and impacts change over the next 100 years?",
+        "status": "stated",
+        "move": "check understanding",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26798": [
+      {
+        "field": "exemplar",
+        "quote": "* Roadways may be closed, leaving people unable to go to work, school, or the hospital.",
+        "status": "implied",
+        "implied_from": "* Roadways may be closed, leaving people unable to go to work, school, or the hospital.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C2",
+          "LP-W-C3",
+          "LP-W-C5"
+        ]
+      }
+    ],
+    "te:W:26799": [
+      {
+        "field": "exemplar",
+        "quote": "First, smoke can travel very far and cause health problems to people in nearby and far away states.",
+        "status": "implied",
+        "implied_from": "First, smoke can travel very far and cause health problems to people in nearby and far away states.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C2",
+          "LP-W-C3",
+          "LP-W-C5"
+        ]
+      }
+    ],
+    "te:W:26800": [
+      {
+        "field": "teacherTip",
+        "quote": "Make sure to check the real-time Class Dashboard  to review students' answers to this question.",
+        "status": "stated",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C2",
+          "LP-W-C3",
+          "LP-W-C5"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Student responses will vary.",
+        "status": "implied",
+        "implied_from": "Student responses will vary.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C2",
+          "LP-W-C3",
+          "LP-W-C5"
+        ]
+      }
+    ],
+    "te:W:26801": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C2",
+          "LP-W-C3",
+          "LP-W-C5"
+        ]
+      }
+    ],
+    "te:W:26802": [
+      {
+        "field": "content",
+        "quote": "The goal of this activity is to have students **investigate the role that different factors play in wildfire spread**.",
+        "status": "implied",
+        "implied_from": "The goal of this activity is to have students **investigate the role that different factors play in wildfire spread**.",
+        "move": "frame",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "Students will use the model to set up different “controlled” experiments.",
+        "status": "implied",
+        "implied_from": "Students will use the model to set up different “controlled” experiments.",
+        "move": "prompt control of variables",
+        "trigger": "before a run",
+        "target": "sim",
+        "class": false,
+        "learning_points": [
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26803": [
+      {
+        "field": "teacherTip",
+        "quote": "However, the main reason there are more fires in the summer and fall is because people are outside more during those times.",
+        "status": "implied",
+        "implied_from": "However, the main reason there are more fires in the summer and fall is because people are outside more during those times.",
+        "move": "surface a rival idea",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Temperatures are much warmer in the summer and fall than at other times of the year, which means vegetation may be drier and burn more readily.",
+        "status": "implied",
+        "implied_from": "Temperatures are much warmer in the summer and fall than at other times of the year, which means vegetation may be drier and burn more readily.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26804": [
+      {
+        "field": "exemplar",
+        "quote": "The fire moves in the direction that the wind is blowing.",
+        "status": "implied",
+        "implied_from": "The fire moves in the direction that the wind is blowing.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26805": [
+      {
+        "field": "content",
+        "quote": "You can use the Class Dashboard (<a href=\"https://docs.google.com/document/d/1SMEhpT04t5xX6h1VxUQTxIyt0JnMUTIpT8ivM_0YTOo/edit?tab=t.7a6mlhxz39tx#heading=h.24vx58gpmngp&usp=sharing\" target=\"_blank\">dashboard instructions</a>) to quickly assess students' understanding.",
+        "status": "stated",
+        "move": "check understanding",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26806": [
+      {
+        "field": "teacherTip",
+        "quote": "The arrows in the visualization represent the wind speed and direction during the Camp Fire.",
+        "status": "implied",
+        "implied_from": "The arrows in the visualization represent the wind speed and direction during the Camp Fire.",
+        "move": "orient to the interface",
+        "trigger": "at a question",
+        "target": "needs:wind arrows on the Camp Fire visualization",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26807": [
+      {
+        "field": "content",
+        "quote": "The Fire Triangle is a simple way of understanding the interdependent ingredients needed for a fire.",
+        "status": "implied",
+        "implied_from": "The Fire Triangle is a simple way of understanding the interdependent ingredients needed for a fire.",
+        "move": "teacher background",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26808": [
+      {
+        "field": "exemplar",
+        "quote": "The three components needed for a wildfire are heat, fuel, and oxygen.",
+        "status": "implied",
+        "implied_from": "The three components needed for a wildfire are heat, fuel, and oxygen.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26809": [
+      {
+        "field": "teacherTip",
+        "quote": "This is a good time to have a discussion about what ways people can cause wildfires.",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "at a question",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "According to the video, heat sources include the sun, lightning, or a smoldering match.",
+        "status": "implied",
+        "implied_from": "According to the video, heat sources include the sun, lightning, or a smoldering match.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26810": [
+      {
+        "field": "content",
+        "quote": "Ask students to do some research on where in the United States these types of landscapes are found.",
+        "status": "stated",
+        "move": "extend",
+        "trigger": "after the activity",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "Begin to have students think about how fires in these areas may behave differently.",
+        "status": "stated",
+        "move": "elicit a prediction",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26811": [
+      {
+        "field": "teacherTip",
+        "quote": "The Fire Triangle is used as the framework throughout the module.",
+        "status": "implied",
+        "implied_from": "The Fire Triangle is used as the framework throughout the module.",
+        "move": "frame",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26812": [
+      {
+        "field": "teacherTip",
+        "quote": "To change the drought level, open the model **Setup** box by clicking the button in the bottom toolbar.",
+        "status": "implied",
+        "implied_from": "To change the drought level, open the model **Setup** box by clicking the button in the bottom toolbar.",
+        "move": "orient to the interface",
+        "trigger": "before a run",
+        "target": "setup-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "In order to unlock the questions below this model, students must run the simulation at least once and click the “Hazbot Analysis” button.",
+        "status": "implied",
+        "implied_from": "In order to unlock the questions below this model, students must run the simulation at least once and click the “Hazbot Analysis” button.",
+        "move": "orient to the interface",
+        "trigger": "before a run",
+        "target": "needs:Hazbot Analysis button",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26813": [
+      {
+        "field": "teacherTip",
+        "quote": "If students have trouble answering this question, make sure they are experimenting with different drought levels, which they can access in the Terrain Setup window.",
+        "status": "stated",
+        "move": "redirect to the model",
+        "trigger": "on a named student behaviour: has trouble answering and has not tried different drought levels",
+        "target": "terrain-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "Students should keep other variables constant in the experiment.",
+        "status": "stated",
+        "move": "prompt control of variables",
+        "trigger": "during a run",
+        "target": "terrain-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "Medium drought, which is the highest level of drought in this version of the model, will produce the fastest wildfire spread.",
+        "status": "implied",
+        "implied_from": "Medium drought, which is the highest level of drought in this version of the model, will produce the fastest wildfire spread.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26819": [
+      {
+        "field": "teacherTip",
+        "quote": "Encourage students to use evidence from the model to support their claim in the previous question.",
+        "status": "stated",
+        "move": "ask for evidence",
+        "trigger": "at a question",
+        "target": "graph-tab",
+        "class": false,
+        "learning_points": [
+          "LP-W-R2"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "The fire spread much faster and had a much thicker fire front area when I ran the model with high wind speed compared to low wind speed.",
+        "status": "implied",
+        "implied_from": "The fire spread much faster and had a much thicker fire front area when I ran the model with high wind speed compared to low wind speed.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26820": [
+      {
+        "field": "exemplar",
+        "quote": "The fire burns in the direction the wind is blowing.",
+        "status": "implied",
+        "implied_from": "The fire burns in the direction the wind is blowing.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26822": [
+      {
+        "field": "teacherTip",
+        "quote": "Encourage students to continue experimenting with the model to connect cause and effects between the factors and fire spread.",
+        "status": "stated",
+        "move": "redirect to the model",
+        "trigger": "at the end of a page",
+        "target": "sim",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "The relationships between these factors and fire spread can be summed up as follows:",
+        "status": "implied",
+        "implied_from": "The relationships between these factors and fire spread can be summed up as follows:",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Students may mention that drought, wind speed, and wind direction are all unpredictable variables during a wildfire.",
+        "status": "implied",
+        "implied_from": "Students may mention that drought, wind speed, and wind direction are all unpredictable variables during a wildfire.",
+        "move": "extend",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Students may mention that drought, wind speed, and wind direction are all unpredictable variables during a wildfire.",
+        "status": "implied",
+        "implied_from": "Students may mention that drought, wind speed, and wind direction are all unpredictable variables during a wildfire.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26823": [
+      {
+        "field": "teacherTip",
+        "quote": "Unlike drought and vegetation type, which can be set per zone, the wind speed and direction apply to all the zones in the model.",
+        "status": "implied",
+        "implied_from": "Unlike drought and vegetation type, which can be set per zone, the wind speed and direction apply to all the zones in the model.",
+        "move": "orient to the interface",
+        "trigger": "before a run",
+        "target": "terrain-wind",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26824": [
+      {
+        "field": "teacherTip",
+        "quote": "In order to compare the spread rate in each zone, students will need to keep the vegetation constant.",
+        "status": "implied",
+        "implied_from": "In order to compare the spread rate in each zone, students will need to keep the vegetation constant.",
+        "move": "prompt control of variables",
+        "trigger": "before a run",
+        "target": "terrain-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26826": [
+      {
+        "field": "correctExplanation",
+        "quote": "Fire moves more quickly uphill because the trees and other vegetation burning at the base of the hill preheat and dry out the trees right above them.",
+        "status": "implied",
+        "implied_from": "Fire moves more quickly uphill because the trees and other vegetation burning at the base of the hill preheat and dry out the trees right above them.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26827": [
+      {
+        "field": "teacherTip",
+        "quote": "Topography represents the heat side of the wildfire triangle.",
+        "status": "implied",
+        "implied_from": "Topography represents the heat side of the wildfire triangle.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Fire spreads faster uphill because heat from the fire rises and dries out the plants above it.",
+        "status": "implied",
+        "implied_from": "Fire spreads faster uphill because heat from the fire rises and dries out the plants above it.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26828": [
+      {
+        "field": "correctExplanation",
+        "quote": "Student answers will vary.",
+        "status": "implied",
+        "implied_from": "Student answers will vary.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26829": [
+      {
+        "field": "exemplar",
+        "quote": "Students may think that a fire travels faster downhill because they may be thinking about balls rolling uphill versus downhill.",
+        "status": "implied",
+        "implied_from": "Students may think that a fire travels faster downhill because they may be thinking about balls rolling uphill versus downhill.",
+        "move": "surface a rival idea",
+        "trigger": "on a named wrong answer: says fire travels faster downhill, like a ball rolling",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "If students are uncertain about how the terrain or the starting location of the spark affects the spread of a wildfire, encourage them to continue using the model to solidify their understanding.",
+        "status": "stated",
+        "move": "redirect to the model",
+        "trigger": "on a named student behaviour: uncertain how terrain or spark location affects spread",
+        "target": "sim",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26831": [
+      {
+        "field": "teacherTip",
+        "quote": "Just like a wildfire that starts at the base of a mountain spreads quickly upward, this experiment shows that fire moves faster uphill than downhill or on flat terrain.",
+        "status": "implied",
+        "implied_from": "Just like a wildfire that starts at the base of a mountain spreads quickly upward, this experiment shows that fire moves faster uphill than downhill or on flat terrain.",
+        "move": "connect to background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "The fire spread the fastest on the steep slope.",
+        "status": "implied",
+        "implied_from": "The fire spread the fastest on the steep slope.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26832": [
+      {
+        "field": "exemplar",
+        "quote": "Fire moves the fastest when lit at the bottom of a steep slope because it can easily reach and burn the other vegetation above it.",
+        "status": "implied",
+        "implied_from": "Fire moves the fastest when lit at the bottom of a steep slope because it can easily reach and burn the other vegetation above it.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26833": [
+      {
+        "field": "content",
+        "quote": "Ask students to relate this experiment to the Wildfire Explorer.",
+        "status": "stated",
+        "move": "prompt comparison",
+        "trigger": "after the activity",
+        "target": "sim",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "How does the experiment help them think about why fire spreads differently uphill compared to downhill?",
+        "status": "stated",
+        "move": "press for reasoning",
+        "trigger": "after the activity",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R2"
+        ]
+      }
+    ],
+    "te:W:26834": [
+      {
+        "field": "teacherTip",
+        "quote": "If students are having difficulty answering this question, direct them to watch the Camp Fire animation again and think about what evidence the video provides.",
+        "status": "stated",
+        "move": "ask for evidence",
+        "trigger": "on a named student behaviour: has difficulty explaining why the Camp Fire was so severe",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-P4",
+          "LP-W-R2"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "The Camp Fire was so severe because the conditions were perfect for a big fire.",
+        "status": "implied",
+        "implied_from": "The Camp Fire was so severe because the conditions were perfect for a big fire.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-P4"
+        ]
+      }
+    ],
+    "te:W:26835": [
+      {
+        "field": "content",
+        "quote": "Some questions to ask the students at this point include:",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26836": [
+      {
+        "field": "exemplar",
+        "quote": "After completing the past two activities, students may recognize that changes in environmental factors may play a role in both yearly changes and overall trends.",
+        "status": "implied",
+        "implied_from": "After completing the past two activities, students may recognize that changes in environmental factors may play a role in both yearly changes and overall trends.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26837": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26838": [
+      {
+        "field": "teacherTip",
+        "quote": "This graph shows that on average wildfires have become larger over time.",
+        "status": "implied",
+        "implied_from": "This graph shows that on average wildfires have become larger over time.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26839": [
+      {
+        "field": "content",
+        "quote": "The goal of this activity is to explore why wildfires are getting larger, specifically **how the amount and type of vegetation affects the spread of a wildfire**.",
+        "status": "implied",
+        "implied_from": "The goal of this activity is to explore why wildfires are getting larger, specifically **how the amount and type of vegetation affects the spread of a wildfire**.",
+        "move": "frame",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26840": [
+      {
+        "field": "teacherTip",
+        "quote": "While the number of fires each year in the United States has gone down slightly, the number of acres burned by those fires has grown substantially.",
+        "status": "implied",
+        "implied_from": "While the number of fires each year in the United States has gone down slightly, the number of acres burned by those fires has grown substantially.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26841": [
+      {
+        "field": "teacherTip",
+        "quote": "Students must change the vegetation type in each zone before running the model.",
+        "status": "implied",
+        "implied_from": "Students must change the vegetation type in each zone before running the model.",
+        "move": "orient to the interface",
+        "trigger": "before a run",
+        "target": "terrain-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26842": {
+      "exclude": "the only field is an image or image URL (snapshot exemplar or overlay); no guidance text"
+    },
+    "te:W:26843": [
+      {
+        "field": "correctExplanation",
+        "quote": "However, students may also notice that the shrubs burn for a longer time than the grass.",
+        "status": "implied",
+        "implied_from": "However, students may also notice that the shrubs burn for a longer time than the grass.",
+        "move": "prompt comparison",
+        "trigger": "after a run",
+        "target": "graph-line",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "The grass burns the fastest.",
+        "status": "implied",
+        "implied_from": "The grass burns the fastest.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26845": [
+      {
+        "field": "content",
+        "quote": "Have students discuss their answers and justifications to questions 7 and 8  with a partner and then share their ideas to the class as a whole.",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "Use the following common teacher **Talk Moves** to push for understanding: “Can you say more?”, “What do you mean when you say ___?”, “Who agrees/disagrees with what s/he said?”, and “Does anyone have another idea?”.",
+        "status": "stated",
+        "move": "press for reasoning",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-R2"
+        ]
+      }
+    ],
+    "te:W:26847": [
+      {
+        "field": "correctExplanation",
+        "quote": "The vegetation serves as fuel for the fire.",
+        "status": "implied",
+        "implied_from": "The vegetation serves as fuel for the fire.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26849": [
+      {
+        "field": "correctExplanation",
+        "quote": "In the forest with suppression, there is much more fuel and the fuel is closer together making the fire spread farther.",
+        "status": "implied",
+        "implied_from": "In the forest with suppression, there is much more fuel and the fuel is closer together making the fire spread farther.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26852": [
+      {
+        "field": "content",
+        "quote": "Ask students if they can think of different ways that humans change the outcome of wildfires.",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "Be sure to emphasize supporting claims with evidence and that no claim is wrong.",
+        "status": "stated",
+        "move": "ask for evidence",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-R2",
+          "LP-W-C7"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "* Controlled fires are intentionally lit by land management professionals.",
+        "status": "implied",
+        "implied_from": "* Controlled fires are intentionally lit by land management professionals.",
+        "move": "teacher background",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26853": [
+      {
+        "field": "teacherTip",
+        "quote": "Students will have to adjust the vegetation in each zone to conduct this experiment.",
+        "status": "implied",
+        "implied_from": "Students will have to adjust the vegetation in each zone to conduct this experiment.",
+        "move": "orient to the interface",
+        "trigger": "before a run",
+        "target": "terrain-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26856": [
+      {
+        "field": "content",
+        "quote": "The intensity of a fire refers to the amount of heat that the fire puts out.",
+        "status": "implied",
+        "implied_from": "The intensity of a fire refers to the amount of heat that the fire puts out.",
+        "move": "teacher background",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      }
+    ],
+    "te:W:26857": [
+      {
+        "field": "teacherTip",
+        "quote": "Students will have to run multiple experiments and adjust the vegetation type to conduct this investigation.",
+        "status": "implied",
+        "implied_from": "Students will have to run multiple experiments and adjust the vegetation type to conduct this investigation.",
+        "move": "prompt comparison",
+        "trigger": "before a run",
+        "target": "sim",
+        "class": false,
+        "learning_points": [
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26860": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      }
+    ],
+    "te:W:26861": [
+      {
+        "field": "correctExplanation",
+        "quote": "Student answers will vary.",
+        "status": "implied",
+        "implied_from": "Student answers will vary.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      }
+    ],
+    "te:W:26864": [
+      {
+        "field": "teacherTip",
+        "quote": "If they are having trouble getting fire to spread in the zone with forest, tell them to increase the drought level and set a high wind speed.",
+        "status": "stated",
+        "move": "redirect to the model",
+        "trigger": "on a named student behaviour: cannot get fire to spread in the forest zone",
+        "target": "terrain-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26865": [
+      {
+        "field": "exemplar",
+        "quote": "The burned area in the forest vegetation type has green dots left after the fire has passed through.",
+        "status": "implied",
+        "implied_from": "The burned area in the forest vegetation type has green dots left after the fire has passed through.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26867": [
+      {
+        "field": "teacherTip",
+        "quote": "In low- and medium-intensity fires, the fire does not burn the whole tree.",
+        "status": "implied",
+        "implied_from": "In low- and medium-intensity fires, the fire does not burn the whole tree.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "In the suppressed forest, there is much more fuel to burn.",
+        "status": "implied",
+        "implied_from": "In the suppressed forest, there is much more fuel to burn.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:26868": {
+      "exclude": "the only field is an image or image URL (snapshot exemplar or overlay); no guidance text"
+    },
+    "te:W:26869": [
+      {
+        "field": "correctExplanation",
+        "quote": "Intense wildfires are fires that have a lot of fuel to burn in the same area, which allows them to reach higher temperatures.",
+        "status": "implied",
+        "implied_from": "Intense wildfires are fires that have a lot of fuel to burn in the same area, which allows them to reach higher temperatures.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26870": [
+      {
+        "field": "exemplar",
+        "quote": "In Graphic A, there isn't much fuel between the larger trees.",
+        "status": "implied",
+        "implied_from": "In Graphic A, there isn't much fuel between the larger trees.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26871": [
+      {
+        "field": "teacherTip",
+        "quote": "While quick surface fires can enrich the soil and be beneficial in some environments, very intense fires can burn through to the deepest layers of the soil.",
+        "status": "implied",
+        "implied_from": "While quick surface fires can enrich the soil and be beneficial in some environments, very intense fires can burn through to the deepest layers of the soil.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "Just like we saw in Wildfire Explorer, grasses and small debris burn quickly but not intensely.",
+        "status": "implied",
+        "implied_from": "Just like we saw in Wildfire Explorer, grasses and small debris burn quickly but not intensely.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26872": [
+      {
+        "field": "exemplar",
+        "quote": "In a forest with suppression, there is a lot of fuel.",
+        "status": "implied",
+        "implied_from": "In a forest with suppression, there is a lot of fuel.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26873": [
+      {
+        "field": "content",
+        "quote": "Share this webpage with your students.",
+        "status": "stated",
+        "move": "extend",
+        "trigger": "after the activity",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:26874": [
+      {
+        "field": "teacherTip",
+        "quote": "If we continue with wildfire suppression, we will have more intense wildfires for a period of time.",
+        "status": "implied",
+        "implied_from": "If we continue with wildfire suppression, we will have more intense wildfires for a period of time.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-C8"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "If we carefully use prescribed burns to decrease the amount of dead/dry vegetation in the forest, we will move fuel from the fire triangle.",
+        "status": "implied",
+        "implied_from": "If we carefully use prescribed burns to decrease the amount of dead/dry vegetation in the forest, we will move fuel from the fire triangle.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26875": [
+      {
+        "field": "exemplar",
+        "quote": "If wildfires aren't fully suppressed, the risk of them burning down people's homes will increase in the short term.",
+        "status": "implied",
+        "implied_from": "If wildfires aren't fully suppressed, the risk of them burning down people's homes will increase in the short term.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26876": [
+      {
+        "field": "teacherTip",
+        "quote": "Use this question to start a discussion about the time scales and the availability of vegetation over time.",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "at a question",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-C8"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "If students select yes, they are likely thinking in the short term, where fires will likely continue to increase due to the availability of dry, dead fuel.",
+        "status": "implied",
+        "implied_from": "If students select yes, they are likely thinking in the short term, where fires will likely continue to increase due to the availability of dry, dead fuel.",
+        "move": "press for reasoning",
+        "trigger": "on a named student behaviour: selects yes (short-term thinking) or no (long-term thinking)",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "This is a tough question, and the time scale students think about will affect their answer.",
+        "status": "implied",
+        "implied_from": "This is a tough question, and the time scale students think about will affect their answer.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26881": [
+      {
+        "field": "content",
+        "quote": "As students go through the activity, emphasize that scientists are actively studying wildfire behavior for multiple reasons.",
+        "status": "stated",
+        "move": "frame",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "**The goal of this activity is to explore the hazards and risks caused by wildfires.**  The previous activities asked students to explore the factors that impact the spread of wildfires.",
+        "status": "implied",
+        "implied_from": "**The goal of this activity is to explore the hazards and risks caused by wildfires.**  The previous activities asked students to explore the factors that impact the spread of wildfires.",
+        "move": "frame",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C2",
+          "LP-W-C5"
+        ]
+      }
+    ],
+    "te:W:26882": [
+      {
+        "field": "content",
+        "quote": "Ask students to think about how this might happen.",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "at a question",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C3"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "<p>To spark discussion, share this slideshow with your students:</p>",
+        "status": "stated",
+        "move": "extend",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3"
+        ]
+      }
+    ],
+    "te:W:26883": [
+      {
+        "field": "teacherTip",
+        "quote": "Focus students attention on finding the most likely town the wildfire will impact.",
+        "status": "stated",
+        "move": "frame",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "Happy Valley is at the highest risk because the wind is blowing in its direction and it is closest to the fire.",
+        "status": "implied",
+        "implied_from": "Happy Valley is at the highest risk because the wind is blowing in its direction and it is closest to the fire.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:26884": [
+      {
+        "field": "exemplar",
+        "quote": "The fire is starting to the SW of Happy Valley, but the wind is blowing to the NE.",
+        "status": "implied",
+        "implied_from": "The fire is starting to the SW of Happy Valley, but the wind is blowing to the NE.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:26885": [
+      {
+        "field": "teacherTip",
+        "quote": "There are lots of ways individuals can lower the risk of wildfire burning their home and property.",
+        "status": "implied",
+        "implied_from": "There are lots of ways individuals can lower the risk of wildfire burning their home and property.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "People should listen carefully to trusted news sources during wildfire season.",
+        "status": "implied",
+        "implied_from": "People should listen carefully to trusted news sources during wildfire season.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:26887": [
+      {
+        "field": "teacherTip",
+        "quote": "This is just a snapshot of the Wildfire Explorer model, not a working model.",
+        "status": "implied",
+        "implied_from": "This is just a snapshot of the Wildfire Explorer model, not a working model.",
+        "move": "orient to the interface",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:26896": [
+      {
+        "field": "teacherTip",
+        "quote": "If students are having trouble answering this question, encourage them think about both short and long term impacts of wildfires.",
+        "status": "stated",
+        "move": "press for reasoning",
+        "trigger": "on a named student behaviour: has trouble choosing among the impacts",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3",
+          "LP-W-C2",
+          "LP-W-R2"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "These are all possible impacts of wildfires.",
+        "status": "implied",
+        "implied_from": "These are all possible impacts of wildfires.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3",
+          "LP-W-C2"
+        ]
+      }
+    ],
+    "te:W:26897": [
+      {
+        "field": "exemplar",
+        "quote": "People that have existing breathing conditions, such as asthma, are at a high risk of experiencing health issues from breathing in wildfire smoke.",
+        "status": "implied",
+        "implied_from": "People that have existing breathing conditions, such as asthma, are at a high risk of experiencing health issues from breathing in wildfire smoke.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3",
+          "LP-W-C2"
+        ]
+      }
+    ],
+    "te:W:26898": [
+      {
+        "field": "teacherTip",
+        "quote": "For real time observations and forecasts of hourly ground level concentration of smoke particles from wildfires, visit the <a href=\"https://fire.airnow.gov/#\" target=\"_blank\">fire and smoke map website</a>.",
+        "status": "stated",
+        "move": "extend",
+        "trigger": "after the activity",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3",
+          "LP-W-C2"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Smoke can travel far distances in the atmosphere.",
+        "status": "implied",
+        "implied_from": "Smoke can travel far distances in the atmosphere.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C3",
+          "LP-W-C2"
+        ]
+      }
+    ],
+    "te:W:26899": [
+      {
+        "field": "teacherTip",
+        "quote": "Real teams of firefighters, called **Hot Shots**, are deployed into often rough and difficult terrain to dig fire lines.",
+        "status": "implied",
+        "implied_from": "Real teams of firefighters, called **Hot Shots**, are deployed into often rough and difficult terrain to dig fire lines.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "It takes time to dig a fireline, so you cannot draw as many as you want one after another.",
+        "status": "implied",
+        "implied_from": "It takes time to dig a fireline, so you cannot draw as many as you want one after another.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26900": [
+      {
+        "field": "teacherTip",
+        "quote": "Firelines are more effective because they permanently remove one side of the fire triangle, vegetation.",
+        "status": "implied",
+        "implied_from": "Firelines are more effective because they permanently remove one side of the fire triangle, vegetation.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "Fire lines are the core of wildfire containment.",
+        "status": "implied",
+        "implied_from": "Fire lines are the core of wildfire containment.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26901": [
+      {
+        "field": "teacherTip",
+        "quote": "Mitigation interventions will be shown on the graph by vertical dotted lines at the time they were implemented.",
+        "status": "implied",
+        "implied_from": "Mitigation interventions will be shown on the graph by vertical dotted lines at the time they were implemented.",
+        "move": "orient to the interface",
+        "trigger": "after a run",
+        "target": "graph-tab",
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "An effective mitigation technique should decrease the slope of the line in the graph.",
+        "status": "implied",
+        "implied_from": "An effective mitigation technique should decrease the slope of the line in the graph.",
+        "move": "redirect to the model",
+        "trigger": "after a run",
+        "target": "graph-line",
+        "class": false,
+        "learning_points": [
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "The fire line causes a greater decrease in the slope of the line when used, which means it is more effective at slowing the rate of spread of the fire.",
+        "status": "implied",
+        "implied_from": "The fire line causes a greater decrease in the slope of the line when used, which means it is more effective at slowing the rate of spread of the fire.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26902": [
+      {
+        "field": "teacherTip",
+        "quote": "There is no one correct answer to this extension question.",
+        "status": "implied",
+        "implied_from": "There is no one correct answer to this extension question.",
+        "move": "extend",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "Rather, the goal is to generate student ideas that they will, hopefully, support with evidence from the model.",
+        "status": "implied",
+        "implied_from": "Rather, the goal is to generate student ideas that they will, hopefully, support with evidence from the model.",
+        "move": "ask for evidence",
+        "trigger": "at a question",
+        "target": "sim",
+        "class": false,
+        "learning_points": [
+          "LP-W-R2"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Yes, there are environmental conditions in which mitigation methods do not work.",
+        "status": "implied",
+        "implied_from": "Yes, there are environmental conditions in which mitigation methods do not work.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26903": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26904": {
+      "exclude": "the only field is an image or image URL (snapshot exemplar or overlay); no guidance text"
+    },
+    "te:W:26905": [
+      {
+        "field": "content",
+        "quote": "Both features can only be used after a fire has already started.",
+        "status": "implied",
+        "implied_from": "Both features can only be used after a fire has already started.",
+        "move": "orient to the interface",
+        "trigger": "before a run",
+        "target": "fireline-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26906": [
+      {
+        "field": "teacherTip",
+        "quote": "To use a **fireline**, click on the icon in the toolbar.",
+        "status": "implied",
+        "implied_from": "To use a **fireline**, click on the icon in the toolbar.",
+        "move": "orient to the interface",
+        "trigger": "during a run",
+        "target": "fireline-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "To use a **helitack**, click on the helicopter button in the toolbar.",
+        "status": "implied",
+        "implied_from": "To use a **helitack**, click on the helicopter button in the toolbar.",
+        "move": "orient to the interface",
+        "trigger": "during a run",
+        "target": "helitack-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "The fire line and helitak mitigation methods will become available once you press \"Start\".",
+        "status": "implied",
+        "implied_from": "The fire line and helitak mitigation methods will become available once you press \"Start\".",
+        "move": "orient to the interface",
+        "trigger": "before a run",
+        "target": "start-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:26907": [
+      {
+        "field": "exemplar",
+        "quote": "Creating a \"defensible zone\" removes fuel from around your home, reducing one side of the Fire Triangle.",
+        "status": "implied",
+        "implied_from": "Creating a \"defensible zone\" removes fuel from around your home, reducing one side of the Fire Triangle.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26908": [
+      {
+        "field": "teacherTip",
+        "quote": "Many students may think that rain can completely stop a wildfire.",
+        "status": "implied",
+        "implied_from": "Many students may think that rain can completely stop a wildfire.",
+        "move": "surface a rival idea",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26909": [
+      {
+        "field": "correctExplanation",
+        "quote": "Based on the environmental conditions, Hillsboro is most at risk.",
+        "status": "implied",
+        "implied_from": "Based on the environmental conditions, Hillsboro is most at risk.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:26910": [
+      {
+        "field": "exemplar",
+        "quote": "Hillsboro is at the greatest risk from this fire, with these environmental conditions, because it is closest to and downwind of the start of the fire.",
+        "status": "implied",
+        "implied_from": "Hillsboro is at the greatest risk from this fire, with these environmental conditions, because it is closest to and downwind of the start of the fire.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:26911": [
+      {
+        "field": "teacherTip",
+        "quote": "This model is not completely deterministic, meaning there is the possibility of different fire behavior every time you run it, even if the set up is the same for each run.",
+        "status": "implied",
+        "implied_from": "This model is not completely deterministic, meaning there is the possibility of different fire behavior every time you run it, even if the set up is the same for each run.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": "sim",
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-R4"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "- I protected the town by placing firelines near where the wildfire started.",
+        "status": "implied",
+        "implied_from": "- I protected the town by placing firelines near where the wildfire started.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:26912": [
+      {
+        "field": "content",
+        "quote": "**The challenge on this page is intended to pull together all that students have been learning in one place!**",
+        "status": "implied",
+        "implied_from": "**The challenge on this page is intended to pull together all that students have been learning in one place!**",
+        "move": "frame",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "Some questions to ask include:",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "after the activity",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:26913": {
+      "exclude": "the only field is an image or image URL (snapshot exemplar or overlay); no guidance text"
+    },
+    "te:W:26914": {
+      "exclude": "the only field is an image or image URL (snapshot exemplar or overlay); no guidance text"
+    },
+    "te:W:26915": [
+      {
+        "field": "correctExplanation",
+        "quote": "The areas of high temperatures and drought are mostly the same, though there are some differences.",
+        "status": "implied",
+        "implied_from": "The areas of high temperatures and drought are mostly the same, though there are some differences.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C5"
+        ]
+      }
+    ],
+    "te:W:26916": [
+      {
+        "field": "content",
+        "quote": "By the end of this activity, students will be better able to answer the framing question: **How will wildfire risks and impacts change over the next 100 years?**",
+        "status": "implied",
+        "implied_from": "By the end of this activity, students will be better able to answer the framing question: **How will wildfire risks and impacts change over the next 100 years?**",
+        "move": "frame",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C5"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "As students reason through the future of wildfires, encourage them to include uncertainty when making predictions, which is a core practice used when predicting near-term and long-term outcomes.",
+        "status": "stated",
+        "move": "press for reasoning",
+        "trigger": "on a named student behaviour: makes a prediction about the future of wildfire risk",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-R3",
+          "LP-W-C5"
+        ]
+      }
+    ],
+    "te:W:26917": [
+      {
+        "field": "exemplar",
+        "quote": "Many of the areas on the temperature map that are red, like the southwest and northwest U.S., also experienced the highest drought levels in the US in June 2021.",
+        "status": "implied",
+        "implied_from": "Many of the areas on the temperature map that are red, like the southwest and northwest U.S., also experienced the highest drought levels in the US in June 2021.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C5"
+        ]
+      }
+    ],
+    "te:W:26918": [
+      {
+        "field": "teacherTip",
+        "quote": "Remind students of the definition of risk.",
+        "status": "stated",
+        "move": "frame",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C5"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C5"
+        ]
+      }
+    ],
+    "te:W:26919": [
+      {
+        "field": "exemplar",
+        "quote": "If drought continues in the same areas of the US for many years, wildfire risk will increase.",
+        "status": "implied",
+        "implied_from": "If drought continues in the same areas of the US for many years, wildfire risk will increase.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C5"
+        ]
+      }
+    ],
+    "te:W:26920": [
+      {
+        "field": "teacherTip",
+        "quote": "Student answers will vary.",
+        "status": "implied",
+        "implied_from": "Student answers will vary.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C5"
+        ]
+      }
+    ],
+    "te:W:26921": [
+      {
+        "field": "exemplar",
+        "quote": "Encourage them to think back to the experiments with the model with drought.",
+        "status": "stated",
+        "move": "redirect to the model",
+        "trigger": "at a question",
+        "target": "sim",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26922": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26923": [
+      {
+        "field": "exemplar",
+        "quote": "Environmental conditions such as the amount and type of vegetation in these areas, the amount of wind each region experiences, and the amount of snow/snowmelt from the previous winter affect the risk of wildfires in these areas.",
+        "status": "implied",
+        "implied_from": "Environmental conditions such as the amount and type of vegetation in these areas, the amount of wind each region experiences, and the amount of snow/snowmelt from the previous winter affect the risk of wildfires in these areas.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26924": [
+      {
+        "field": "teacherTip",
+        "quote": "Student answers will vary.",
+        "status": "implied",
+        "implied_from": "Student answers will vary.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26925": [
+      {
+        "field": "teacherTip",
+        "quote": "Now would be a good time to gauge students' remaining conceptions about wildfires and what causes them to spread.",
+        "status": "stated",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "Ask them if they have heard on the news or read online any other factors that influence wildfires and could make them worse.",
+        "status": "stated",
+        "move": "connect to background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Student answers will vary.",
+        "status": "implied",
+        "implied_from": "Student answers will vary.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26927": [
+      {
+        "field": "teacherTip",
+        "quote": "This is a question meant to elicit a range of ideas from students.",
+        "status": "implied",
+        "implied_from": "This is a question meant to elicit a range of ideas from students.",
+        "move": "surface a rival idea",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-P3"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "Try to gather student responses either in the Summary Table or on a board at the front of the class.",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "at a question",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-P3"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Yes, it is possible.",
+        "status": "implied",
+        "implied_from": "Yes, it is possible.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-P3"
+        ]
+      }
+    ],
+    "te:W:26928": [
+      {
+        "field": "teacherTip",
+        "quote": "You can have students watch this video individually or project it in front of the class for everyone to view together.",
+        "status": "stated",
+        "move": "frame",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-P3"
+        ]
+      }
+    ],
+    "te:W:26929": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-P3"
+        ]
+      }
+    ],
+    "te:W:26930": [
+      {
+        "field": "teacherTip",
+        "quote": "Students may have noticed earlier that fire lines are not always effective.",
+        "status": "implied",
+        "implied_from": "Students may have noticed earlier that fire lines are not always effective.",
+        "move": "connect to background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-R6"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "I was not able to contain the fire.",
+        "status": "implied",
+        "implied_from": "I was not able to contain the fire.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:26931": [
+      {
+        "field": "exemplar",
+        "quote": "Scientists can model which areas will have more severe drought and dry vegetation that is susceptible to severe fires.",
+        "status": "implied",
+        "implied_from": "Scientists can model which areas will have more severe drought and dry vegetation that is susceptible to severe fires.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:26932": [
+      {
+        "field": "content",
+        "quote": "**Students should not leave the Wildfire Module feeling that all hope is lost!**",
+        "status": "stated",
+        "move": "frame",
+        "trigger": "after the activity",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-C8"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "Have students share their ideas on how people and their communities can prepare for more frequent or intense wildfires.",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "after the activity",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26933": [
+      {
+        "field": "teacherTip",
+        "quote": "This model has an additional *severe drought* setting that students can use to simulate the low moisture conditions that may occur with climate change.",
+        "status": "implied",
+        "implied_from": "This model has an additional *severe drought* setting that students can use to simulate the low moisture conditions that may occur with climate change.",
+        "move": "orient to the interface",
+        "trigger": "before a run",
+        "target": "terrain-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26934": [
+      {
+        "field": "correctExplanation",
+        "quote": "Wildfires need fuel to burn and vegetation takes a while to grow back.",
+        "status": "implied",
+        "implied_from": "Wildfires need fuel to burn and vegetation takes a while to grow back.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26935": [
+      {
+        "field": "exemplar",
+        "quote": "The picture shows a barren and burned landscape with no living vegetation.",
+        "status": "implied",
+        "implied_from": "The picture shows a barren and burned landscape with no living vegetation.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26936": [
+      {
+        "field": "content",
+        "quote": "Scientists predict that this trend is likely to continue as the world warms.",
+        "status": "implied",
+        "implied_from": "Scientists predict that this trend is likely to continue as the world warms.",
+        "move": "teacher background",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26937": [
+      {
+        "field": "exemplar",
+        "quote": "A wildfire can burn down old and decaying trees, making way for new seedlings and vegetation to grow.",
+        "status": "implied",
+        "implied_from": "A wildfire can burn down old and decaying trees, making way for new seedlings and vegetation to grow.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26938": [
+      {
+        "field": "teacherTip",
+        "quote": "Forest succession does not just include vegetation.",
+        "status": "implied",
+        "implied_from": "Forest succession does not just include vegetation.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26939": [
+      {
+        "field": "exemplar",
+        "quote": "After a fire, plants and trees grow back in a predictable way.",
+        "status": "implied",
+        "implied_from": "After a fire, plants and trees grow back in a predictable way.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26940": {
+      "exclude": "every field empty"
+    },
+    "te:W:26941": [
+      {
+        "field": "exemplar",
+        "quote": "Forests will probably not be able to completely recover.",
+        "status": "implied",
+        "implied_from": "Forests will probably not be able to completely recover.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26942": [
+      {
+        "field": "content",
+        "quote": "Climate change is also changing the cycle of forest succession.",
+        "status": "implied",
+        "implied_from": "Climate change is also changing the cycle of forest succession.",
+        "move": "teacher background",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "This is a good time to stop the class and ask students the following questions to generate discussion:",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26943": [
+      {
+        "field": "exemplar",
+        "quote": "If the climate continues to warm, some species of trees will struggle to grow in their usual locations.",
+        "status": "implied",
+        "implied_from": "If the climate continues to warm, some species of trees will struggle to grow in their usual locations.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8"
+        ]
+      }
+    ],
+    "te:W:26944": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C2"
+        ]
+      }
+    ],
+    "te:W:26945": [
+      {
+        "field": "exemplar",
+        "quote": "If more people move to the edge of the city, that means more people are likely building houses in forested areas.",
+        "status": "implied",
+        "implied_from": "If more people move to the edge of the city, that means more people are likely building houses in forested areas.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C2"
+        ]
+      }
+    ],
+    "te:W:26946": [
+      {
+        "field": "exemplar",
+        "quote": "This risk map could change in a couple ways.",
+        "status": "implied",
+        "implied_from": "This risk map could change in a couple ways.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C2"
+        ]
+      }
+    ],
+    "te:W:26948": [
+      {
+        "field": "content",
+        "quote": "Now that you are at the end of the module, have the students look across activities, identify patterns, and think about how these patterns can be brought together to create an explanation for the guiding question: **How will wildfire risks and impacts change over the next 100 years?**",
+        "status": "stated",
+        "move": "check understanding",
+        "trigger": "after the activity",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-R2"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "Questions that might stimulate class discussion include:",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "after the activity",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C5",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:26949": [
+      {
+        "field": "teacherTip",
+        "quote": "Make sure students understand what this map is representing.",
+        "status": "stated",
+        "move": "orient to the interface",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C2"
+        ]
+      }
+    ],
+    "te:W:27661": [
+      {
+        "field": "correctExplanation",
+        "quote": "Wildfire spreads faster in Zone 1 (drought) than in Zone 2 (no drought), as shown in the simulation visualization.",
+        "status": "implied",
+        "implied_from": "Wildfire spreads faster in Zone 1 (drought) than in Zone 2 (no drought), as shown in the simulation visualization.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:27662": [
+      {
+        "field": "correctExplanation",
+        "quote": "Student answers to this question will vary based on their model setup.",
+        "status": "implied",
+        "implied_from": "Student answers to this question will vary based on their model setup.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:27663": [
+      {
+        "field": "teacherTip",
+        "quote": "Drought conditions reduce the moisture content of vegetation, which lowers the amount of heat energy required for ignition.",
+        "status": "implied",
+        "implied_from": "Drought conditions reduce the moisture content of vegetation, which lowers the amount of heat energy required for ignition.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "A drought makes plants dry because they lose water.",
+        "status": "implied",
+        "implied_from": "A drought makes plants dry because they lose water.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:27664": [
+      {
+        "field": "correctExplanation",
+        "quote": "The student should see that more area is burned with a 20 mph windspeed.",
+        "status": "implied",
+        "implied_from": "The student should see that more area is burned with a 20 mph windspeed.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:27665": [
+      {
+        "field": "correctExplanation",
+        "quote": "Fire primarily burns in the direction that the wind is blowing.",
+        "status": "implied",
+        "implied_from": "Fire primarily burns in the direction that the wind is blowing.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:27666": [
+      {
+        "field": "correctExplanation",
+        "quote": "The higher the windspeed, the larger the fire front.",
+        "status": "implied",
+        "implied_from": "The higher the windspeed, the larger the fire front.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:27667": [
+      {
+        "field": "correctExplanation",
+        "quote": "High winds add more oxygen to the fire.",
+        "status": "implied",
+        "implied_from": "High winds add more oxygen to the fire.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:27668": [
+      {
+        "field": "correctExplanation",
+        "quote": "When the spark is at the bottom of a mountain, the fire will preheat the vegetation above.",
+        "status": "implied",
+        "implied_from": "When the spark is at the bottom of a mountain, the fire will preheat the vegetation above.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:27669": [
+      {
+        "field": "exemplar",
+        "quote": "Grass fires spread fastest because grass is very thin and grows close together, and therefore catches on fire easily and transfers fire quickly.",
+        "status": "implied",
+        "implied_from": "Grass fires spread fastest because grass is very thin and grows close together, and therefore catches on fire easily and transfers fire quickly.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:27670": [
+      {
+        "field": "teacherTip",
+        "quote": "To have the wildfire spread is caused by only the vegetation type, other variables should be kept constant.",
+        "status": "implied",
+        "implied_from": "To have the wildfire spread is caused by only the vegetation type, other variables should be kept constant.",
+        "move": "prompt control of variables",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Drought and terrain are kept the same so that vegetation is the only factor that differs between the zones.",
+        "status": "implied",
+        "implied_from": "Drought and terrain are kept the same so that vegetation is the only factor that differs between the zones.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:27671": [
+      {
+        "field": "teacherTip",
+        "quote": "This is an open-ended experiment so student responses will vary.",
+        "status": "implied",
+        "implied_from": "This is an open-ended experiment so student responses will vary.",
+        "move": "frame",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "- High wind speeds can make the fire more intense because strong winds help the fire spread faster.",
+        "status": "implied",
+        "implied_from": "- High wind speeds can make the fire more intense because strong winds help the fire spread faster.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      }
+    ],
+    "te:W:27672": [
+      {
+        "field": "correctExplanation",
+        "quote": "Even in a drought with a high wind, grass will not produce a high intensity fire.",
+        "status": "implied",
+        "implied_from": "Even in a drought with a high wind, grass will not produce a high intensity fire.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      }
+    ],
+    "te:W:27673": [
+      {
+        "field": "content",
+        "quote": "Stop the class here and ask if they have any questions.",
+        "status": "stated",
+        "move": "discuss as a class",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "Prompt students to consider the unintended consequences of wildfire suppression.",
+        "status": "stated",
+        "move": "extend",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "If there have been wildfires in your area, or on the news, discuss the factors that made those fires more or less intense.",
+        "status": "stated",
+        "move": "connect to background",
+        "trigger": "at the end of a page",
+        "target": null,
+        "class": true,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      }
+    ],
+    "te:W:27674": [
+      {
+        "field": "correctExplanation",
+        "quote": "The forest that has experienced fire suppression has extra fuel to burn.",
+        "status": "implied",
+        "implied_from": "The forest that has experienced fire suppression has extra fuel to burn.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:27675": [
+      {
+        "field": "exemplar",
+        "quote": "Fire suppression causes more fuel to build up in forests because dead plants and debris are not burned away.",
+        "status": "implied",
+        "implied_from": "Fire suppression causes more fuel to build up in forests because dead plants and debris are not burned away.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:27676": [
+      {
+        "field": "teacherTip",
+        "quote": "The simulation indicates that wildfire spreads more rapidly and farther in forests with suppression due to increased fuel accumulation.",
+        "status": "implied",
+        "implied_from": "The simulation indicates that wildfire spreads more rapidly and farther in forests with suppression due to increased fuel accumulation.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "The simulation shows that the fire spreads farther in the forest with suppression than in the forest without suppression.",
+        "status": "implied",
+        "implied_from": "The simulation shows that the fire spreads farther in the forest with suppression than in the forest without suppression.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:27677": [
+      {
+        "field": "correctExplanation",
+        "quote": "Fuel is increased by wildfire suppression as dead vegetation builds up on the forest floor over many years.",
+        "status": "implied",
+        "implied_from": "Fuel is increased by wildfire suppression as dead vegetation builds up on the forest floor over many years.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:27804": [
+      {
+        "field": "exemplar",
+        "quote": "I made the largest fire that I could by making all the factors to their most extreme level.",
+        "status": "implied",
+        "implied_from": "I made the largest fire that I could by making all the factors to their most extreme level.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      }
+    ],
+    "te:W:27805": [
+      {
+        "field": "teacherTip",
+        "quote": "It is important to keep the drought and terrain the same so students can make a fair comparison between forests with and without wildfire suppression.",
+        "status": "implied",
+        "implied_from": "It is important to keep the drought and terrain the same so students can make a fair comparison between forests with and without wildfire suppression.",
+        "move": "prompt control of variables",
+        "trigger": "at a question",
+        "target": "terrain-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "If the drought or terrain are different, that could also change how the wildfire spreads.",
+        "status": "implied",
+        "implied_from": "If the drought or terrain are different, that could also change how the wildfire spreads.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:27806": [
+      {
+        "field": "content",
+        "quote": "Wildfires become natural hazards when they bring fire and smoke to regions where people live.",
+        "status": "implied",
+        "implied_from": "Wildfires become natural hazards when they bring fire and smoke to regions where people live.",
+        "move": "teacher background",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C2"
+        ]
+      }
+    ],
+    "te:W:27807": [
+      {
+        "field": "exemplar",
+        "quote": "- Sometimes the wildfire reached Rolling Rock and other times the fire missed it.",
+        "status": "implied",
+        "implied_from": "- Sometimes the wildfire reached Rolling Rock and other times the fire missed it.",
+        "move": "prompt comparison",
+        "trigger": "after a run",
+        "target": "burned-region",
+        "class": false,
+        "learning_points": [
+          "LP-W-C5"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "- The wildfire generally moved from west to east, matching the wind direction.",
+        "status": "implied",
+        "implied_from": "- The wildfire generally moved from west to east, matching the wind direction.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:27808": [
+      {
+        "field": "teacherTip",
+        "quote": "Risk depends on how likely an event is to occur.",
+        "status": "implied",
+        "implied_from": "Risk depends on how likely an event is to occur.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "Hillsboro and Sunrise had the same results almost every time, but Rolling Rock didn’t.",
+        "status": "implied",
+        "implied_from": "Hillsboro and Sunrise had the same results almost every time, but Rolling Rock didn’t.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:27809": [
+      {
+        "field": "teacherTip",
+        "quote": "If a lightning strike starts a fire somewhere inside the circled area and winds are blowing to the south, Hillsboro and Sunrise are closer to the fire and could be affected faster than Rolling Rock.",
+        "status": "implied",
+        "implied_from": "If a lightning strike starts a fire somewhere inside the circled area and winds are blowing to the south, Hillsboro and Sunrise are closer to the fire and could be affected faster than Rolling Rock.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "The highest wildfire risk from this lightning strike is for Hillsboro.",
+        "status": "implied",
+        "implied_from": "The highest wildfire risk from this lightning strike is for Hillsboro.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:27810": [
+      {
+        "field": "teacherTip",
+        "quote": "Wildfires spread in the direction of wind.",
+        "status": "implied",
+        "implied_from": "Wildfires spread in the direction of wind.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "At first, the wind was blowing to the east so Sunrise was at the highest risk.",
+        "status": "implied",
+        "implied_from": "At first, the wind was blowing to the east so Sunrise was at the highest risk.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:27811": [
+      {
+        "field": "teacherTip",
+        "quote": "Mitigation interventions will be shown on the graph by vertical dotted lines at the time they were implemented.",
+        "status": "implied",
+        "implied_from": "Mitigation interventions will be shown on the graph by vertical dotted lines at the time they were implemented.",
+        "move": "orient to the interface",
+        "trigger": "after a run",
+        "target": "graph-tab",
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "An effective mitigation technique should decrease the slope of the line in the graph.",
+        "status": "implied",
+        "implied_from": "An effective mitigation technique should decrease the slope of the line in the graph.",
+        "move": "redirect to the model",
+        "trigger": "after a run",
+        "target": "graph-line",
+        "class": false,
+        "learning_points": [
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "Student answers will depend on how and where they placed the helitack.",
+        "status": "implied",
+        "implied_from": "Student answers will depend on how and where they placed the helitack.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:27812": [
+      {
+        "field": "teacherTip",
+        "quote": "Helitacks can help slow down a wildfire, but they usually cannot stop it completely.",
+        "status": "implied",
+        "implied_from": "Helitacks can help slow down a wildfire, but they usually cannot stop it completely.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "- The helitack could not stop the wildfire because it only drops a small amount of water at one time.",
+        "status": "implied",
+        "implied_from": "- The helitack could not stop the wildfire because it only drops a small amount of water at one time.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:27813": [
+      {
+        "field": "correctExplanation",
+        "quote": "Student answers will depend on how and where they placed the fireline.",
+        "status": "implied",
+        "implied_from": "Student answers will depend on how and where they placed the fireline.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:27814": [
+      {
+        "field": "teacherTip",
+        "quote": "When a wildfire reaches a fireline, the fire may stop at first because the fireline removes vegetation and other fuel from the ground.",
+        "status": "implied",
+        "implied_from": "When a wildfire reaches a fireline, the fire may stop at first because the fireline removes vegetation and other fuel from the ground.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "- When a wildfire reached a fireline, the fire stopped moving in that direction because there was no vegetation to burn.",
+        "status": "implied",
+        "implied_from": "- When a wildfire reached a fireline, the fire stopped moving in that direction because there was no vegetation to burn.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:27815": [
+      {
+        "field": "correctExplanation",
+        "quote": "Firelines and helitacks work best when they are applied quickly.",
+        "status": "implied",
+        "implied_from": "Firelines and helitacks work best when they are applied quickly.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:27816": [
+      {
+        "field": "teacherTip",
+        "quote": "There is no correct answer to this question.",
+        "status": "implied",
+        "implied_from": "There is no correct answer to this question.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:27817": [
+      {
+        "field": "exemplar",
+        "quote": "- I placed the spark(s) in the corner of the map so that with the wind, it spread away from the towns.",
+        "status": "implied",
+        "implied_from": "- I placed the spark(s) in the corner of the map so that with the wind, it spread away from the towns.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:27818": [
+      {
+        "field": "teacherTip",
+        "quote": "While the previous question focused on the specifics of the students’ simulation runs, this question focuses on the _general process of attempting to contain a fire when there is a severe drought._",
+        "status": "implied",
+        "implied_from": "While the previous question focused on the specifics of the students’ simulation runs, this question focuses on the _general process of attempting to contain a fire when there is a severe drought._",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-R6"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "In a Severe Drought condition, the land is very dry and there is a lot of fuel, so the fire gets intense and moves quickly.",
+        "status": "implied",
+        "implied_from": "In a Severe Drought condition, the land is very dry and there is a lot of fuel, so the fire gets intense and moves quickly.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:27999": [
+      {
+        "field": "distractorsExplanation",
+        "quote": "Moist vegetation is slower to burn.",
+        "status": "implied",
+        "implied_from": "Moist vegetation is slower to burn.",
+        "move": "check understanding",
+        "trigger": "on a named wrong answer: selects moist vegetation as fuel",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "In this activity, students will learn more about how the moisture in different types of vegetation impacts wildfire spread.",
+        "status": "implied",
+        "implied_from": "In this activity, students will learn more about how the moisture in different types of vegetation impacts wildfire spread.",
+        "move": "frame",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      },
+      {
+        "field": "correctExplanation",
+        "quote": "Dead and dry vegetation is flammable.",
+        "status": "implied",
+        "implied_from": "Dead and dry vegetation is flammable.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:28000": [
+      {
+        "field": "correctExplanation",
+        "quote": "All of these choices are correct!",
+        "status": "implied",
+        "implied_from": "All of these choices are correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:28002": [
+      {
+        "field": "teacherTip",
+        "quote": "There is always a direction to the wind.",
+        "status": "implied",
+        "implied_from": "There is always a direction to the wind.",
+        "move": "orient to the interface",
+        "trigger": "before a run",
+        "target": "terrain-wind",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:28003": [
+      {
+        "field": "teacherTip",
+        "quote": "Ask them to slow the wind down and make sure they are placing one spark at a mountain peak and the other at the base of a mountain.",
+        "status": "stated",
+        "move": "prompt control of variables",
+        "trigger": "on a named student behaviour: raises the wind speed in the slope experiment",
+        "target": "spark-button",
+        "class": false,
+        "learning_points": [
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:28004": [
+      {
+        "field": "correctExplanation",
+        "quote": "There are the same number of fires but each one is burning more acres.",
+        "status": "implied",
+        "implied_from": "There are the same number of fires but each one is burning more acres.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7",
+          "LP-W-P2"
+        ]
+      }
+    ],
+    "te:W:28005": [
+      {
+        "field": "correctExplanation",
+        "quote": "Make sure the students observe the dead vegetation at the bottom of the forest with suppression.",
+        "status": "implied",
+        "implied_from": "Make sure the students observe the dead vegetation at the bottom of the forest with suppression.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:28213": [
+      {
+        "field": "correctExplanation",
+        "quote": "Notice the burned areas labeled by date.",
+        "status": "implied",
+        "implied_from": "Notice the burned areas labeled by date.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C1"
+        ]
+      }
+    ],
+    "te:W:28214": [
+      {
+        "field": "teacherTip",
+        "quote": "More acres were burned in the zone with drought.",
+        "status": "implied",
+        "implied_from": "More acres were burned in the zone with drought.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "teacherTip",
+        "quote": "The model landscape is continuous and fire will spread from one zone to another.",
+        "status": "implied",
+        "implied_from": "The model landscape is continuous and fire will spread from one zone to another.",
+        "move": "teacher background",
+        "trigger": "at a question",
+        "target": "zone",
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:28215": [
+      {
+        "field": "correctExplanation",
+        "quote": "The zone with the higher level of drought should have shown faster fire spread.",
+        "status": "implied",
+        "implied_from": "The zone with the higher level of drought should have shown faster fire spread.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:28216": [
+      {
+        "field": "correctExplanation",
+        "quote": "All of these choices are correct!",
+        "status": "implied",
+        "implied_from": "All of these choices are correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:28217": [
+      {
+        "field": "correctExplanation",
+        "quote": "The flame rises.",
+        "status": "implied",
+        "implied_from": "The flame rises.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:28218": {
+      "exclude": "the only field is an image or image URL (snapshot exemplar or overlay); no guidance text"
+    },
+    "te:W:28219": [
+      {
+        "field": "correctExplanation",
+        "quote": "The more fuel, the more intense the fire!",
+        "status": "implied",
+        "implied_from": "The more fuel, the more intense the fire!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      }
+    ],
+    "te:W:28220": [
+      {
+        "field": "exemplar",
+        "quote": "Students should mention that more fuel equals more fire and more heat.",
+        "status": "implied",
+        "implied_from": "Students should mention that more fuel equals more fire and more heat.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      }
+    ],
+    "te:W:28221": {
+      "exclude": "the only field is an image or image URL (snapshot exemplar or overlay); no guidance text"
+    },
+    "te:W:28222": [
+      {
+        "field": "exemplar",
+        "quote": "A combination of factors (dry vegetation, high winds) will produce the most intense fires.",
+        "status": "implied",
+        "implied_from": "A combination of factors (dry vegetation, high winds) will produce the most intense fires.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-R5"
+        ]
+      },
+      {
+        "field": "exemplar",
+        "quote": "There are multiple ways to produce a high intensity fire, which is one of the learning goals of this investigation.",
+        "status": "implied",
+        "implied_from": "There are multiple ways to produce a high intensity fire, which is one of the learning goals of this investigation.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R5"
+        ]
+      }
+    ],
+    "te:W:28223": [
+      {
+        "field": "correctExplanation",
+        "quote": "Students should see small unburnt islands in the regular forest.",
+        "status": "implied",
+        "implied_from": "Students should see small unburnt islands in the regular forest.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:28224": [
+      {
+        "field": "correctExplanation",
+        "quote": "The forest with more fuel (Graphic B) will likely produce a more intense fire that could reach the crowns of the trees.",
+        "status": "implied",
+        "implied_from": "The forest with more fuel (Graphic B) will likely produce a more intense fire that could reach the crowns of the trees.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4"
+        ]
+      }
+    ],
+    "te:W:28225": [
+      {
+        "field": "correctExplanation",
+        "quote": "The bottom photo shows a controlled burn where the underbrush is removed in a low intensity fire.",
+        "status": "implied",
+        "implied_from": "The bottom photo shows a controlled burn where the underbrush is removed in a low intensity fire.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:28226": [
+      {
+        "field": "correctExplanation",
+        "quote": "Prescribed burns remove extra fuel from the forest floor.",
+        "status": "implied",
+        "implied_from": "Prescribed burns remove extra fuel from the forest floor.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7"
+        ]
+      }
+    ],
+    "te:W:28227": [
+      {
+        "field": "teacherTip",
+        "quote": "There is no correct answer to this question, it depends on where the student placed their spark.",
+        "status": "implied",
+        "implied_from": "There is no correct answer to this question, it depends on where the student placed their spark.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:28228": {
+      "exclude": "the only field is an image or image URL (snapshot exemplar or overlay); no guidance text"
+    },
+    "te:W:28229": {
+      "exclude": "the only field is an image or image URL (snapshot exemplar or overlay); no guidance text"
+    },
+    "te:W:28230": [
+      {
+        "field": "correctExplanation",
+        "quote": "The model has variation and will result in a different burn pattern each time.",
+        "status": "implied",
+        "implied_from": "The model has variation and will result in a different burn pattern each time.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:28231": [
+      {
+        "field": "correctExplanation",
+        "quote": "Though other towns may be impacted, Sunrise is at the highest risk.",
+        "status": "implied",
+        "implied_from": "Though other towns may be impacted, Sunrise is at the highest risk.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:28232": [
+      {
+        "field": "correctExplanation",
+        "quote": "Rolling Rock may or may not burn.",
+        "status": "implied",
+        "implied_from": "Rolling Rock may or may not burn.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:28233": [
+      {
+        "field": "correctExplanation",
+        "quote": "The location of the strike will impact the risk to the towns.",
+        "status": "implied",
+        "implied_from": "The location of the strike will impact the risk to the towns.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:28234": [
+      {
+        "field": "correctExplanation",
+        "quote": "Student answers will vary.",
+        "status": "implied",
+        "implied_from": "Student answers will vary.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:28235": [
+      {
+        "field": "correctExplanation",
+        "quote": "Student answers will vary.",
+        "status": "implied",
+        "implied_from": "Student answers will vary.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C7",
+          "LP-W-R6"
+        ]
+      }
+    ],
+    "te:W:28236": [
+      {
+        "field": "content",
+        "quote": "To learn more, check out this <a href=\"https://science.nasa.gov/earth/explore/wildfires-and-climate-change/\" target=\"_blank\">NASA website on wildfires and climate change</a>.",
+        "status": "stated",
+        "move": "extend",
+        "trigger": "after the activity",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-P3"
+        ]
+      }
+    ],
+    "te:W:28507": [
+      {
+        "field": "exemplar",
+        "quote": "The people in Long Beach are the most likely to experience wildfire smoke and strong winds that lower air quality and makes people stay inside.",
+        "status": "implied",
+        "implied_from": "The people in Long Beach are the most likely to experience wildfire smoke and strong winds that lower air quality and makes people stay inside.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C2",
+          "LP-W-C3"
+        ]
+      }
+    ],
+    "te:W:28732": [
+      {
+        "field": "content",
+        "quote": "After they set up and run the model, they can click the Hazbot Analysis button to get help setting up their investigation.",
+        "status": "implied",
+        "implied_from": "After they set up and run the model, they can click the Hazbot Analysis button to get help setting up their investigation.",
+        "move": "orient to the interface",
+        "trigger": "at the start of a page",
+        "target": "needs:Hazbot Analysis button",
+        "class": false,
+        "learning_points": [
+          "LP-W-R1"
+        ]
+      },
+      {
+        "field": "content",
+        "quote": "These questions are unlocked after the student runs the simulation at least once and clicks Hazbot Analysis at least once.",
+        "status": "implied",
+        "implied_from": "These questions are unlocked after the student runs the simulation at least once and clicks Hazbot Analysis at least once.",
+        "move": "orient to the interface",
+        "trigger": "at the start of a page",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:28733": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-P4"
+        ]
+      }
+    ],
+    "te:W:28734": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-P4"
+        ]
+      }
+    ],
+    "te:W:28735": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-P4"
+        ]
+      }
+    ],
+    "te:W:28736": [
+      {
+        "field": "correctExplanation",
+        "quote": "The vegetation at the bottom of the forest floor will burn but most of the trees will survive.",
+        "status": "implied",
+        "implied_from": "The vegetation at the bottom of the forest floor will burn but most of the trees will survive.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C4",
+          "LP-W-R1"
+        ]
+      }
+    ],
+    "te:W:28737": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:28738": [
+      {
+        "field": "correctExplanation",
+        "quote": "Correct!",
+        "status": "implied",
+        "implied_from": "Correct!",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C5",
+          "LP-W-C6"
+        ]
+      }
+    ],
+    "te:W:28739": [
+      {
+        "field": "exemplar",
+        "quote": "1) As temperatures rise and drought becomes more severe, many places in the U.S. will see more severe wildfires encroaching on people's homes and workplaces.",
+        "status": "implied",
+        "implied_from": "1) As temperatures rise and drought becomes more severe, many places in the U.S. will see more severe wildfires encroaching on people's homes and workplaces.",
+        "move": "check understanding",
+        "trigger": "at a question",
+        "target": null,
+        "class": false,
+        "learning_points": [
+          "LP-W-C8",
+          "LP-W-C7"
+        ]
+      }
+    ]
+  }
+}

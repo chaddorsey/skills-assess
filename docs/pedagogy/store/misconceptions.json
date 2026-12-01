@@ -1,0 +1,4223 @@
+{
+ "_about": "Plan 006, P8: misconceptions from the P7 literature, the Task 25 codebook and the lessons; edges competes-with, often-with, shown-by; tested_by per node. Generated from authored/misconceptions.json; do not edit.",
+ "nodes": [
+  {
+   "id": "MC-C-need-adapt",
+   "text": "The mice turn the color they need to hide from hawks; nature or the mice themselves make the change happen because it helps them survive (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-01",
+    "MN-09"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-01, MN-09; lesson cue: docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md te:C:6594 teacherTip (\"need\" or \"intent\" to avoid predation)",
+   "prevalence": "not reported for grade 6-12; undergraduates: mean 43% incorrect on need/function CINS options (Kelemen 2012); grade 6-8 after a unit: 33% of 21 interview groups did not state that wanting cannot change an animal (Cassells et al. 2024); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a2p1",
+    "lesson:C:a2p2",
+    "lesson:C:a2p3",
+    "lesson:C:a13p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the Inheritance and Mutations checkboxes and the population graph (A13P3)",
+     "experiment": "the student switches inheritance and mutations off, runs with hawks, and sees whether any color shift appears when need alone cannot create or pass on a variant"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-individual-change",
+   "text": "Each mouse changes its own fur color during its life, or the whole population gradually shifts together, to match its habitat (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-02"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-02; lesson cue: docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md te:C:6609 discussionPoints (\"Do individual mice change colors during their lives?\")",
+   "prevalence": "moth-shading task: 47% transformational vs 22% variational (N=42, grade 9 to college, Shtulman 2006); grade 6-8 after a unit: 58% of 21 groups did not say that changing one animal cannot change the population (Cassells et al. 2024); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a2p1",
+    "lesson:C:a2p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for individual mice and a record of one mouse over time",
+     "experiment": "the student follows one collected mouse across the run and checks whether its color ever changes while it lives"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-acquired",
+   "text": "Traits a mouse gets from its life, such as fur lightened by sun or dirt, are passed on to its babies (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-03"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-03",
+   "prevalence": "grade 6-8 after a unit: 81% of 21 groups said acquired traits are not inherited (Cassells et al. 2024); eighth grade: under half understood this after instruction (Beardsley 2004, secondary); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a11p1",
+    "lesson:C:a11p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "mice in the simulation have no way to gain or lose a trait during life, so an acquired trait cannot be created and its passing-on cannot be checked"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-env-mutation",
+   "text": "The environment, or the hawks, cause the mutations the mice need, so DNA changes because of the habitat (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-04"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-04; lesson cues: docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md te:C:7036 theoryAndBackground (\"persist in saying that the environment is causing a change in the DNA\"); docs/pedagogy/connected-bio-spaces/PUBLICATIONS.md item 5 (\"the environment forces mutations\")",
+   "prevalence": "\"most students believe\" this (college, >500 responses, no percentage; Garvin-Doxas and Klymkowsky 2008); not reported for grade 6-12; this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a8p3",
+    "lesson:C:a10p3",
+    "lesson:C:a13p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the Mutations checkbox and the allele-frequency graph (A13P3)",
+     "experiment": "the student turns mutations on with and without hawks in both habitats and checks whether new alleles appear whether or not selection is present"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-all-alike",
+   "text": "All the mice are basically the same, so small differences in color do not matter to who survives (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-05"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-05 (the Orchestrator check marks its quotation as not confirmed verbatim, so the entry is read as paraphrase)",
+   "prevalence": "moth-shading task 47% transformational (N=42); grade 6-12 classroom prevalence: not reported; this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a2p1",
+    "lesson:C:a2p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the population graph at the start of a run",
+     "experiment": "the student reads the starting percentages of light, medium and dark mice before any hawks act"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-fittest-strong",
+   "text": "The mice that survive are the strongest, fastest or healthiest ones, not just the ones that match the ground (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-06"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-06",
+   "prevalence": "not reported (CINS item-level values not extracted); grade 6-12: not reported; this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a2p3",
+    "lesson:C:a11p6"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "the only trait that varies among simulated mice is fur color, so strength or speed cannot be set apart from color match to the habitat"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-chance",
+   "text": "Fur color changes are just luck; or there is no luck at all and the same thing happens every run (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-07"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-07; lesson cue: docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md te:C:6609 and CURRICULUM A2P2 tip (preoccupation with small differences)",
+   "prevalence": "college only: \"almost totally absent\" understanding of random processes (no percentage; Garvin-Doxas and Klymkowsky 2008); grade 6-12: not reported; this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a2p2",
+    "lesson:C:a13p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "run the same field-with-hawks setup three times and compare trials: the endpoints differ a little but the direction of change is the same each time",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "say"
+     ],
+     "targets": [
+      "run-button",
+      "reset-button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-C-good-species",
+   "text": "The mice change so the species survives, and mice help each other rather than compete (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-08"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-08",
+   "prevalence": "not reported; this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a2p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "the simulation has no cooperation or competition setting among the mice; only hawks, habitat and breeding are controllable"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-dominant-common",
+   "text": "The most common fur color is the dominant one, because dominant traits spread through a population (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MI-01"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/inheritance.md",
+   "locator": "MI-01; note that this module teaches incomplete dominance (medium brown is the heterozygote), so \"dominant\" is not a taught term",
+   "prevalence": "about 90% of 1,004 junior high students after Mendelian instruction linked dominant traits to frequency and survival (Yamanoi); grade not specified; this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a11p5",
+    "lesson:C:a11p6"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the pie charts and the Inspect panel to read each parent's alleles",
+     "experiment": "the student breeds a pair whose offspring color is rare and checks that rarity does not follow from which allele is expressed"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-gene-is-trait",
+   "text": "A gene is the fur color itself: there is a gene for light fur and a gene for dark fur (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MI-03",
+    "MG-01"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/inheritance.md",
+   "locator": "MI-03 and docs/pedagogy/misconceptions/gene-protein-levels.md MG-01",
+   "prevalence": "AAAS field tests, 2,000+ students per question: 15% identified genes as chemical sequences rather than traits; 28% of 152 ninth graders held a nonmechanistic gene-trait idea (Haskel-Ittah and Yarden 2018); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a10p3",
+    "lesson:C:a10p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the Inspect panel at the chromosome and DNA level",
+     "experiment": "the student inspects the MC1R gene and the mouse side by side and notes that the gene is a stretch of DNA, not a color"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-one-gene",
+   "text": "One gene decides fur color; there are no other genes involved (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MI-03"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/inheritance.md",
+   "locator": "MI-03 part (b); lesson cue: docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md te:C:7031 theoryAndBackground (a10p5 page note: the module simplifies MC1R to one gene with two alleles on purpose)",
+   "prevalence": "27.4% of interviewed grade 7-12 students (N=62, Lebanon) said each trait is coded by a single gene; this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a10p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the Inspect panel at the chromosome level",
+     "experiment": "the student counts the fur color genes on the three chromosome pairs"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-gene-allele",
+   "text": "A mouse has two genes for fur color, one from each parent (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MI-04"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/inheritance.md",
+   "locator": "MI-04",
+   "prevalence": "seen in grade 10 and 11 interview excerpts (part of N=62); no percentage given; this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a10p3",
+    "lesson:C:a10p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the Inspect panel at the chromosome level",
+     "experiment": "the student locates the MC1R gene on chromosome 8 in each of the pair and compares the two versions"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-punnett-routine",
+   "text": "Making gametes and fertilization are the same step; the cross is just a routine to fill in (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MI-05"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/inheritance.md",
+   "locator": "MI-05 (outside the grade band: grade 13, N=8)",
+   "prevalence": "N=8 grade 13 case study: 6 of 8 tied gamete formation to fusion of two alleles; no grade 6-12 figure; this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a11p4",
+    "lesson:C:a11p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the Inspect Gametes view and a breeding record",
+     "experiment": "the student switches on Inspect Gametes, breeds a litter and traces which gamete from each parent made each baby"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-punnett-expression",
+   "text": "A Punnett square shows how the genes make the color, and the dominant letter just wins (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MI-06"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/inheritance.md",
+   "locator": "MI-06 (outside the grade band: undergraduates)",
+   "prevalence": "undergraduates: 45% (10 of 22 interviewed) drew a Punnett square for gene expression; only 21% of 52 gave process-based explanations; this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a11p3",
+    "lesson:C:a8p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the zoom levels linking breeding to the receptor protein",
+     "experiment": "the student zooms from a bred offspring to its cell membrane and sees the protein, not an outcome rule, produce the color"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-same-sex",
+   "text": "Daughters get their fur color from the mother and sons from the father (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MI-07"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/inheritance.md",
+   "locator": "MI-07 (outside the grade band: adults); lesson cue: warm-up on A11P1 about the parent that determines sex",
+   "prevalence": "adults: \"many participants\" showed the bias (N=66 or 70); no percentage; this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a11p1",
+    "lesson:C:a11p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "breed one nesting pair for many litters and compare the fur colors of the sons and the daughters",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "say"
+     ],
+     "targets": [
+      "breed-button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-C-gene-direct",
+   "text": "The gene makes the fur color directly; proteins are a different topic (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MG-02"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/gene-protein-levels.md",
+   "locator": "MG-02",
+   "prevalence": "13.9% of 115 university students included the gene-to-protein link in their models (Reinagel and Bray Speth 2016, outside the grade band); no ninth grader linked protein to gene at pretest (Haskel-Ittah and Yarden 2018); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a4p5",
+    "lesson:C:a5p3",
+    "lesson:C:a5p4",
+    "lesson:C:a8p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the zoom control and the receptor proteins at the cell membrane",
+     "experiment": "the student zooms to the cell membrane of a light and a dark mouse and shows that the receptor protein, not the gene, handles the signal"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-levels-separate",
+   "text": "What happens inside a cell, the mouse and the population are separate stories that do not affect each other (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MG-03"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/gene-protein-levels.md",
+   "locator": "MG-03",
+   "prevalence": "not reported as a percentage (review of molecular-to-higher-level connection difficulties; Knippels and Waarlo 2018); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a4p3",
+    "lesson:C:a5p1",
+    "lesson:C:a5p4",
+    "lesson:C:a11p6"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the zoom control",
+     "experiment": "the student zooms through organism, cell and membrane for a light and a dark mouse and says how each level shows the same color difference"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-broken-gene",
+   "text": "A mutation means a gene is broken, missing or switched off (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MG-04"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/gene-protein-levels.md",
+   "locator": "MG-04",
+   "prevalence": "12th grade: 3% described a broken gene as a changed DNA sequence or changed instructions (Wright, Fisk and Newman 2014, citing NCES; N not reported); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a8p1",
+    "lesson:C:a8p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the Show DNA checkboxes and the amino acid sequence panel",
+     "experiment": "the student compares the two alleles letter by letter and finds a changed nucleotide, not a missing gene"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-cell-types",
+   "text": "Every kind of cell has different DNA, with only the genes that cell needs (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MG-05"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/gene-protein-levels.md",
+   "locator": "MG-05",
+   "prevalence": "58% chose the first and 43% the second AAAS statement (no N or grade band reported for these items); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a4p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "only one cell type, the melanocyte, is modeled on these pages, so DNA cannot be compared across cell types"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-rna-convert",
+   "text": "DNA is turned into RNA, which is then turned into the protein, and the DNA gets used up (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MG-07"
+   ],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/gene-protein-levels.md",
+   "locator": "MG-07 (college biology students, outside the grade band; the file lists no Orchestrator quote check for MG-06 or MG-07)",
+   "prevalence": "36% of 128 college students described transcription as a chemical conversion of DNA or said RNA existed beforehand (Wright, Fisk and Newman 2014); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a8p1",
+    "lesson:C:a8p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the Show DNA checkboxes and the transcription view",
+     "experiment": "the student watches the DNA stay in the nucleus while a copy leaves"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-dirt-bleach",
+   "text": "The mice get their color from rolling in the dirt or being bleached by the sun, so the habitat colors each mouse (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+   "locator": "te:C:6596 exemplar (\"rolling in the dirt, or by being bleached in the sun\"); te:C:6613 teacherTip; docs/pedagogy/connected-bio-spaces/PUBLICATIONS.md item 2 (asserted, no numbers)",
+   "prevalence": "not reported (asserted by the curriculum authors, no counts; Ellis et al. 2021 and Reichsman 2020); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a2p1",
+    "lesson:C:a2p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "run the field with hawks, then reset and run it again with hawks removed (three trials each); compare how fur colors shift",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "say"
+     ],
+     "targets": [
+      "run-button",
+      "reset-button",
+      "explore-options"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-C-dna-needs-condense",
+   "text": "DNA is packed into chromosomes because it needs to be, so it will not get tangled or lose information (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+   "locator": "te:C:6683 diggingDeeper (\"DNA needs to be condensed in order not to get tangled\")",
+   "prevalence": "not reported (teacher-edition tip only); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a10p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "a purpose or need cannot be tested with a run: the simulation shows the chromatin and chromosome forms but cannot show why only one arrangement persisted"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-all-snps",
+   "text": "Any change in a DNA letter changes the amino acid and so changes the protein (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+   "locator": "te:C:6667 teacherTip (\"avoid a misconception that all nucleotide differences make a difference in the amino acid sequence\"); docs/pedagogy/connected-bio-spaces/PUBLICATIONS.md item 1",
+   "prevalence": "not reported (named in the Teacher Edition and Ellis et al. 2021 as a known difficulty, no counts); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a8p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "needs": "a target for the Show DNA checkboxes and the clickable nucleotides",
+     "experiment": "the student mutates different nucleotides and checks which ones change the amino acid sequence"
+    }
+   ]
+  },
+  {
+   "id": "MC-C-soil-color",
+   "text": "Soil color changes the babies' fur directly: a mouse born on dark ground gets darker fur than its parents' genes give it (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+   "locator": "te:C:6689 teacherTip (\"persistent misconceptions such as direct impact of soil color\")",
+   "prevalence": "not reported (teacher-edition tip only); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a11p1",
+    "lesson:C:a11p6"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "breed one nesting pair many times in the field and then in the beach environment, and compare the litters' fur colors",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "say"
+     ],
+     "targets": [
+      "breed-button",
+      "explore-options"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-C-expected-every-time",
+   "text": "A Punnett square gives the result every time: if the parents have four babies, two will always be dark brown (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+   "locator": "te:C:6693 howToUse (\"common misconception that the expected ratios ... are to be expected all the time\"); docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md Punnett-squares page quote",
+   "prevalence": "not reported (asserted in the Teacher Edition and the Punnett-squares mini-lesson, no counts); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a11p2",
+    "lesson:C:a11p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "breed one nesting pair litter by litter and watch whether each litter and the running pie chart match the typical results",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "say"
+     ],
+     "targets": [
+      "breed-button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-C-any-diff-significant",
+   "text": "Any difference between two sets of results means something is different; a few percent of difference proves the environment matters (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "connected-bio-spaces",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+   "locator": "a11p6 teacher note (\"any difference in offspring ratios is significant\", te:C:6915 question wrapper); CURRICULUM A2P2 tip K-LP-C-R5 (preoccupied with exact numbers)",
+   "prevalence": "not reported (teacher-edition note only); this module's own students: no student evidence yet",
+   "pages": [
+    "lesson:C:a2p2",
+    "lesson:C:a2p3",
+    "lesson:C:a11p6"
+   ],
+   "tested_by": [
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "breed the same pair the same number of times twice in one environment and compare the two repeats, then compare across environments",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "say"
+     ],
+     "targets": [
+      "breed-button",
+      "explore-options",
+      "reset-button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-F-groundwater-lake",
+   "text": "Water under the ground sits in big pools, rivers or caves, not in the soil and rock itself (our wording; MF-02 is the caveat that this is right only for karst)",
+   "origin": "literature",
+   "literature": [
+    "MF-01",
+    "MF-02"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/flooding-hydrology.md",
+   "locator": "MF-01 Claim; MF-02 Claim and Quotation (quotation not confirmed, read as paraphrase)",
+   "prevalence": "MF-01: pre-test, 75% (12 of 16) and 78% (11 of 14) of first-year teacher-education undergraduates showed no concept or a false concept; 71-94% chose water veins, 43-50% subsurface lakes (Germany, outside the 6-12 band); grade 6-12 frequencies not reported in anything read in full; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "needs": "a model of water held in soil pore space and a water table seen in the ground (flood simulation shows the water table only as a line in a gauge cross-section)",
+     "experiment": "Student raises the starting water level and watches the water table line rise through the ground at a gauge; to tell \"pool\" from \"saturated ground\" they would need to see the pores filling, which the flood simulation does not show"
+    }
+   ]
+  },
+  {
+   "id": "MC-F-100yr-schedule",
+   "text": "A 100-year flood comes once every 100 years on a schedule, so after one has just happened another is unlikely, and after a long quiet spell one is due (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MF-03",
+    "MR-06"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/flooding-hydrology.md",
+   "locator": "MF-03 Claim (secondary source only); MR-06 in docs/pedagogy/misconceptions/risk-uncertainty-climate.md Claim",
+   "prevalence": "MF-03: college students, N = 243, reported only secondhand (not checked against the paper); MR-06: not reported by either source. Neither is grade 6-12; for this module's students: no student evidence yet",
+   "pages": [],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the 14-day storm simulation covers one storm in one place, so a return period (a 1% yearly chance, independent each year) cannot be sampled or compared; no run of the flood simulation can show how often an event of this size recurs"
+    }
+   ]
+  },
+  {
+   "id": "MC-F-rain-only-in-river",
+   "text": "Rain only changes how high a river is if it falls straight into the river (our wording; the source says \"in some cases\")",
+   "origin": "literature",
+   "literature": [
+    "MF-04"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/flooding-hydrology.md",
+   "locator": "MF-04 Claim and Quotation (quotation not confirmed, read as paraphrase)",
+   "prevalence": "not reported (source says \"in some cases\"; grade 4, outside the 6-12 band); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p1",
+    "lesson:F:a3p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the same storm on the past Silverton map and the present Silver City map; the river and the rain falling on it are similar, but the land around it is paved in one, so the flooded acres on the graph differ. That change can only come from rain falling on the land.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "maps-tab",
+      "graph-tab",
+      "start-stop-button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-F-sand-more-pore-space",
+   "text": "Sand has more pore space than clay, so a ground that lets water through quickly must hold more water (our wording; the source reports this about porosity, not flooding)",
+   "origin": "literature",
+   "literature": [
+    "MF-05"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/flooding-hydrology.md",
+   "locator": "MF-05 Claim and Quotation",
+   "prevalence": "28 of 43 university civil-engineering students expected larger porosity in sands, 11 in clays, 4 \"it depends\" (the 43 is implied by the counts; Athens, outside the 6-12 band); grade 6-12 not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a3p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "needs": "a soil model with porosity and permeability as separate settings (the flood simulation sets permeability per map only and has no porosity)",
+     "experiment": "Student compares a high-permeability and a low-permeability soil of different pore size and measures how much water each holds versus how fast it drains"
+    }
+   ]
+  },
+  {
+   "id": "MC-F-graph-map-reading",
+   "text": "The map picture is enough to tell how bad the flood is; the graph, the time slider and the gauges add nothing (our wording; the source reports a reading difficulty with maps and hydrographs, not a stated belief)",
+   "origin": "literature",
+   "literature": [
+    "MF-06"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/flooding-hydrology.md",
+   "locator": "MF-06 Claim (abstract only)",
+   "prevalence": "not reported (elementary teachers, outside the 6-12 band; abstract only); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a1p7",
+    "lesson:F:a2p6",
+    "lesson:F:a3p4",
+    "lesson:F:a5p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run a storm, then drag the time slider back and forth; the line on the graph and the flood on the map move together, and a gauge cross-section shows the same moment as a river height.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "time-slider",
+      "graph-tab",
+      "gauge-1-tab"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-R-event-due",
+   "text": "After a big flood or earthquake another cannot happen soon, or after a long gap one is \"due\"; streaks must end (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-05"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-05 Claim and Quotation (found at the URL)",
+   "prevalence": "not reported (instructor observation; undergraduate geology context, outside the band); for this module's students: no student evidence yet",
+   "pages": [],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the 14-day storm simulation covers one storm in one place, so a return period (a 1% yearly chance, independent each year) cannot be sampled or compared; no run of the flood simulation can show how often an event of this size recurs"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-format-longer-likelier",
+   "text": "The same chance sounds more likely when it is stated over a longer period or in another format (1-in-100 years versus 1% a year versus a lifetime percentage) (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-07"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-07 Claim (abstract only; the three formats come from a search summary, unverified)",
+   "prevalence": "not reported (university students, N=262, Sydney; outside the band); for this module's students: no student evidence yet",
+   "pages": [],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the 14-day storm simulation covers one storm in one place, so a return period (a 1% yearly chance, independent each year) cannot be sampled or compared; no run of the flood simulation can show how often an event of this size recurs"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-wait-for-certainty",
+   "text": "Because scientists are not sure, it is better to wait and not act yet; I do not know enough to decide (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-08"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-08 Claim and Quotation (found at the URL)",
+   "prevalence": "10 US high school seniors interviewed, qualitative, no prevalence; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a4p7"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Place levees in two different arrangements, run each under the same storm, and compare the highest water at gauge 1; the runs give evidence to choose between them even though the student is not certain the real river would behave the same.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "levees-button",
+      "start-stop-button",
+      "gauge-1-tab",
+      "graph-tab"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-R-hedged-means-doubtful",
+   "text": "If the text says climate change \"may\" do something or \"some scientists\" say so, then it is less certain that humans cause it (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-09"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-09 Claim (press-release summary only)",
+   "prevalence": "453 middle and high school students; certainty fell from 2.81 to 2.67 after the hedged text (four-point scale); secondary source; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the effect is about how a text is worded; no flood simulation setting changes wording or certainty"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-ozone-hole-warming",
+   "text": "The hole in the ozone layer causes global warming, so heavier rain from a warmer climate comes from the ozone hole (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-01"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-01 Claim (quotation not confirmed, read as paraphrase)",
+   "prevalence": "48% pre-test, 31% post-test of 46 Singapore Secondary 3 boys; one class, not a prevalence estimate; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood simulation has no atmosphere or greenhouse model; \"Extreme\" rain is just a setting"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-ozone-blanket",
+   "text": "The ozone layer is a blanket that keeps heat in, so changes to it explain a warmer climate and heavier rain (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-02"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-02 Claim and Quotation (found)",
+   "prevalence": "12.8-20% across Year 8 and 10 samples depending on the answer category (UK 1991: 16.0% hole, 5.0% ozone warming, 11.0% gases affecting ozone; Australia 2007: 1.0%, 3.0%, 9.0%); N=740; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood simulation has no atmosphere or greenhouse model"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-climate-only-warming-or-weird",
+   "text": "Climate change means only warming, and it causes things like earthquakes or acid rain; big storms are natural so climate change is natural (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-03"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-03 Claim and Quotation (found with breaks)",
+   "prevalence": "Singapore Secondary 3, N=46: 43% pre, 20% post for \"solely warming\"; 30% post linked climate change to tsunamis or earthquakes; 11% post said storms are natural; one class; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood simulation has no climate or tectonic model; \"Extreme\" is a rain setting"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-single-event-evidence",
+   "text": "One extreme storm (or one cold snap) is evidence for or against climate change (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-04"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-04 Claim and Quotation (found; abstract only)",
+   "prevalence": "not reported (college students, outside the band; no grade 6-12 study found); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the simulation runs one storm at a time and has no record of years of weather, so a single run cannot be set against a climate pattern"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-plastic-recycling-climate",
+   "text": "Plastic trash in waterways is a major cause of climate change and recycling is among the most effective personal actions (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-10"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-10 Claim and Quotation (found; secondary news report)",
+   "prevalence": "\"nearly three-quarters\" of 1,017 US teens aged 13-19 said plastic in waterways is a major contributor; 57% overestimated recycling (survey, not peer-reviewed); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood simulation has no emissions, plastic or recycling model"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-carbon-water-vapour",
+   "text": "Burning fossil fuels creates carbon, the ocean holds little carbon, water vapor is not a greenhouse gas, and greenhouse gases warm the air in an unexplained way (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-11"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-11 Claim and Quotation (found; secondary summary)",
+   "prevalence": "\"the majority\" of 229 students aged 13-16 (counts not reported; summary of the paper only); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood simulation has no carbon cycle or radiation model; warmer air holding more water vapor is stated on A5P1 but not simulated"
+    }
+   ]
+  },
+  {
+   "id": "MC-F-floods-stop-with-rain",
+   "text": "A flood is over when the rain stops (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/flooding-model/TEACHER-RESOURCES.md",
+   "locator": "Student difficulties or misconceptions named; te:F:17959 exemplar",
+   "prevalence": "not reported; the teacher resource says \"not uncommon\" (no count); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a1p7",
+    "lesson:F:a2p1",
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run a storm with a short duration, then keep the run going and watch the flooded-acres line on the graph keep rising or hold after the rain has ended; drag the time slider to the end of the rain and compare the map with the graph.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "rain-duration",
+      "time-slider",
+      "graph-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "quote_note": "\"it is not uncommon for students to think floods stop when the rain stops\" (TEACHER-RESOURCES.md, Student difficulties or misconceptions named)"
+  },
+  {
+   "id": "MC-F-one-place-floods",
+   "text": "Only the spot I picked, or only the river bank, floods; the rest of the map stays dry (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17861 exemplar (\"low-lying flat areas next to the river\"), ev:F:a1p7:22250",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a1p7"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the prescribed storm on Silverton and look along the whole river: every low-lying area near the river floods, not one spot; drag the time slider to see the order.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "maps-tab",
+      "time-slider",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17861 exemplar says the other areas flooded because they had similar topography, which implies students are expected to think only the predicted area floods; the lesson asks \"More than one area on the map flooded\""
+  },
+  {
+   "id": "MC-F-heavy-rain-always-floods",
+   "text": "Heavy rain always floods the town, however short the storm (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17881 exemplar, te:F:17883 exemplar, te:F:17880 correctExplanation",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Set heavy rain, keep the starting water level at medium, and run short, medium and long storms; compare flooded acres on the graph.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "rain-intensity",
+      "rain-duration",
+      "start-stop-button",
+      "graph-tab"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17881 exemplar corrects \"Heavy rain does not cause flooding unless it continues for a medium to long Storm Duration\" and te:F:17883 says \"Heavy rain with a short duration does not produce flooding\"; the exemplars state what the student should find, which implies the opposite idea is expected"
+  },
+  {
+   "id": "MC-F-long-storm-always-floods",
+   "text": "A long storm floods the town even if the rain is light (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17881 exemplar (\"a long Storm Duration doesn't cause flooding if there is only a light rain falling\"), te:F:17880",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Set a long storm duration and run light, medium and heavy rain with starting water level at medium; compare the graphs.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "rain-duration",
+      "rain-intensity",
+      "start-stop-button",
+      "graph-tab"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17881 exemplar says a long duration does not cause flooding with only light rain, which implies students may expect the reverse"
+  },
+  {
+   "id": "MC-F-start-water-irrelevant",
+   "text": "How wet the ground already is does not matter; only the size of the storm decides whether it floods (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17908 correctExplanation, te:F:17909 correctExplanation, the te:F:17907 exemplar on A2P6 (\"Higher water tables increase the risk of flooding\")",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the same heavy, long storm at low, medium and high starting water level and compare the three gauges and the graph.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "starting-water-level",
+      "gauge-1-tab",
+      "gauge-2-tab",
+      "gauge-3-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17908 says \"None of the areas are likely to flood when the starting water level is low\" and te:F:17909 says all flood when it is high; the key addresses the idea that the starting level does not change the outcome"
+  },
+  {
+   "id": "MC-R-risk-is-flood-size-only",
+   "text": "The place that floods the most (or first) is the place at the highest risk of flood damage, whoever is there (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17910 correctExplanation, ev:F:a2p6:22300",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "At medium starting water level, run the storm and compare water height at gauges 1, 2 and 3 with what each gauge sits beside (undeveloped land, farm, edge of town).",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "gauge-1",
+      "gauge-2",
+      "gauge-3",
+      "gauge-1-tab",
+      "gauge-2-tab",
+      "gauge-3-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17910 says the highest risk comes from \"both the likelihood of flooding and the potential damage\", and the question text says \"Consider both\"; the explicit reminder implies students may judge on one factor"
+  },
+  {
+   "id": "MC-R-risk-is-people-only",
+   "text": "The place with the most people or the most important buildings is the highest risk, whether or not it floods (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17934 correctExplanation, te:F:17987 correctExplanation, te:F:17996 exemplar",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the same storm on Silverton and Silver City and read the acres and days flooded for each; the risk difference includes more flooding, not only more people.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "graph-tab",
+      "maps-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17934 gives population as the reason for greater risk and te:F:17937 and te:F:17996 add impermeable surfaces and flood duration; the Silver City \"more people\" answer can be reached without the flood evidence, which implies the lesson expects students may stop at the people"
+  },
+  {
+   "id": "MC-F-flood-size-fixed-by-storm",
+   "text": "The same storm makes the same flood wherever it falls and whatever the ground is like (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17937 exemplar, te:F:17996 exemplar and teacherTip, te:F:17932 and te:F:17933 correctExplanation",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Hold rain amount, storm duration and starting water level fixed; run Silverton, then Silver City, then Silver Metropolis, and compare acres and days flooded.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "maps-tab",
+      "graph-tab",
+      "rain-intensity",
+      "rain-duration",
+      "starting-water-level",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17996 says \"Permeability is the biggest factor\" and its teacher tip points students to the permeability map key when they have trouble, which implies some answer from the storm alone; A3P4 holds the storm fixed and changes only the map"
+  },
+  {
+   "id": "MC-F-levee-no-side-effect",
+   "text": "A levee only protects; it cannot make flooding worse on the other bank or farther down the river (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17979 exemplar, te:F:18004 exemplar, te:F:17970 teacherTip (Valley Park levees)",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a4p5",
+    "lesson:F:a4p7",
+    "lesson:F:a5p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Place levees on one bank, run the storm, and compare gauge 1 and the far bank with a run without levees.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "levees-button",
+      "gauge-1-tab",
+      "gauge-2-tab",
+      "gauge-3-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17979 exemplar says \"The water will flow somewhere\" and te:F:17970 names the Valley Park levee dispute; the lesson built a page (A4P6) on the downstream neighbour blaming the levee, which implies the idea that levees have no downside"
+  },
+  {
+   "id": "MC-F-levees-stop-all",
+   "text": "With enough levees in the right places I can keep the city dry, even in extreme rain (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:18002 exemplar, te:F:18003 exemplar",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Set extreme rain, long storm, medium starting level, place all 10 levees, run, and read all three gauges.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "levees-button",
+      "rain-intensity",
+      "gauge-1-tab",
+      "gauge-2-tab",
+      "gauge-3-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:18002 says students \"will likely find that no matter where they put the levees, the city still flooded in an extreme rainstorm\", which implies they begin by expecting levees to work"
+  },
+  {
+   "id": "MC-F-only-flooded-places-affected",
+   "text": "A flood only affects people whose homes or workplaces are under water (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17935 exemplar (Route 8), te:F:17988 exemplar (Brookside University)",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the storm on Silver City and watch Route 8 and the other roads go under water; note the places that stay dry but are cut off.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "maps-tab",
+      "time-slider",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17988 exemplar says people at Brookside \"will not experience direct flood risks but they will be impacted\" and te:F:17935 asks how Route 8 affects \"people throughout the whole Silver City region\", which implies students may limit impact to flooded places"
+  },
+  {
+   "id": "MC-W-oxygen-role-unclear",
+   "text": "Air or oxygen has to be there for a fire, but I don't know what it does; it isn't really part of the burning (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-01"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-01",
+   "prevalence": "Potvin et al. 2015, grades 8-11: ingredients accepted (air necessary 70% accurate and certain); the misconception is about role (combustion study, not wildfire)",
+   "pages": [
+    "lesson:W:a2p4",
+    "lesson:W:a3p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run the same spark at wind 0 and wind 20 and ask what the wind is doing to the fire; the model has no oxygen setting separate from wind, so the role of oxygen as a reactant cannot be isolated",
+     "needs": "an oxygen variable independent of wind"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood model has no combustion"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "the Connected Bio model has no combustion"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-flames-seek-oxygen",
+   "text": "Flames go up because they are looking for oxygen in the air (our wording of the study's item)",
+   "origin": "literature",
+   "literature": [
+    "MW-02"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-02",
+   "prevalence": "48% inaccurate and certain, 33% inaccurate but uncertain (Potvin et al. 2015, N 212, grades 8-11, combustion item, not wildfire)",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Compare uphill and downhill spread, then ask why flames and heat go up; the model shows spread, not flame or heated-air movement",
+     "needs": "a view of flame and heated-air direction in the model"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no flames in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no flames in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-fuel-used-up",
+   "text": "When something burns it just turns into heat or nothing, so burned fuel is not changed into anything and is not a reason for later fire behaviour (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-03"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-03 (secondary sources; the orchestrator could not confirm the quotation, read as paraphrase)",
+   "prevalence": "Driver et al. 1985, age 15: about 40% predicted a mass decrease and 40% an increase for burning iron wool (secondary, N not stated)",
+   "pages": [
+    "lesson:W:a3p3",
+    "lesson:W:a3p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run a forest to completion and ask what the black burned area is made of and whether it could burn again; the model has no fuel-remaining display",
+     "needs": "a fuel-remaining view after the burn"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no burning in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no burning in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-heat-is-a-substance",
+   "text": "Heat is a stuff that the burning makes, rather than energy that moves from the fire into the plants next to it (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-04"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-04",
+   "prevalence": "not reported; Science Learning Hub lists it without evidence",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Ask what travels from burning plants to the plants above them on the slope; the model shows burned area, not heat transfer",
+     "needs": "a heat-transfer view in the model"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no heat in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no heat in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-bigger-is-hotter",
+   "text": "A bigger fire is always a hotter fire, and a fire that covers more ground is more intense (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-05"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-05 (quotation not confirmed by the orchestrator; read as paraphrase)",
+   "prevalence": "36% inaccurate and certain, 25% inaccurate uncertain on 'a bigger fire is always hotter' (Potvin et al. 2015, grades 8-11, combustion item)",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run grass and thick forest in separate zones with the same drought and wind; compare the acres-burned lines (spread) with the colour of the burning front (intensity) and see whether the biggest burned area is also the most intense front",
+     "actions": [
+      "pointAt",
+      "highlight",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "burning",
+      "burned",
+      "right-panel-tab",
+      "zone1",
+      "zone2",
+      "zone3"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no fire intensity in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no fire intensity in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-black-smoke-intense",
+   "text": "Black smoke means a more intense fire than white smoke (item wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-06"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-06",
+   "prevalence": "26% inaccurate and certain, 29% inaccurate uncertain (Potvin et al. 2015, grades 8-11, less reliable item)",
+   "pages": [],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "none_possible": "the Wildfire Explorer draws no smoke or smoke colour"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no smoke in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no smoke in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-fire-is-matter",
+   "text": "Fire is a gas, or a kind of stuff, instead of the burning of fuel (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-07"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-07",
+   "prevalence": "45% inaccurate certain on 'fire is a gas' (possibly inflated by question order, per the authors); combustion study, not wildfire",
+   "pages": [],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "none_possible": "the model shows spread of a burned area, with no flame state that could tell fire-as-process from fire-as-substance"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no fire in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no fire in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-water-neutralises",
+   "text": "Water puts out a fire because it neutralises the flames (our wording of the item)",
+   "origin": "literature",
+   "literature": [
+    "MW-08"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-08",
+   "prevalence": "35% inaccurate and certain, 36% inaccurate uncertain (Potvin et al. 2015, grades 8-11)",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Drop a helitack on the front and then rerun with drier fuel to see whether wetting or cooling is what slows the fire; the helitack's effect on fuel moisture is not shown",
+     "needs": "a display of fuel moisture under a helitack drop"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood model has no fire"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no fire in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-some-fuels-wont-burn",
+   "text": "Some kinds of vegetation can't burn at all, or only certain things count as fuel (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-09"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-09",
+   "prevalence": "diamonds can burn: 50% inaccurate and certain; but the authors say the literature overstates this belief (Potvin et al. 2015, combustion items)",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Set grass, shrub and forest in three zones with identical drought, terrain and wind and run to the end; check whether every zone burns, even if the rate differs",
+     "actions": [
+      "pointAt",
+      "highlight",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "burned",
+      "zone",
+      "right-panel-tab",
+      "zone1",
+      "zone2",
+      "zone3"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no fuels in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no fuels in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-wildfire-always-accidental",
+   "text": "Wildfires are always accidents and do nothing good for the land (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-10"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-10 (K-12 teachers, outside the grade band; abstract only)",
+   "prevalence": "35% of surveyed teachers said wildfires were always unintentional; 78% showed too little knowledge of benefits (N not reported)",
+   "pages": [
+    "lesson:W:a5p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "none_possible": "the student places the spark; the model has no ignition cause and no ecological benefit to compare"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "not a flood idea"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "not a Connected Bio idea"
+    }
+   ],
+   "note": "MW-10 is outside the grade band (teachers); kept because a student can hold the same idea and teachers pass it on."
+  },
+  {
+   "id": "MC-W-gravity",
+   "text": "Fire spreads faster going downhill because gravity pulls it down, so a fire that starts at the top is faster (our wording)",
+   "origin": "codebook",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Gravity",
+   "prevalence": "15 of 500 coded Task 25 responses carry the code Gravity (3.0%); all uses of the code, the incorrect-leaning share is not reported.",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper (the model has no gravity setting, and the base-start fire is the faster one)",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-more-oxygen-at-top",
+   "text": "There is more oxygen up at the top of a mountain, so a fire that starts there spreads faster (our wording)",
+   "origin": "codebook",
+   "literature": [
+    "MW-01"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Oxygen Access",
+   "prevalence": "22 of 500 coded Task 25 responses carry the code Oxygen Access (4.4%); all uses of the code, the incorrect-leaning share is not reported. The coder notes 'correct oxygen association but wrong geography knowledge'; the code is more split in correctness than heat or slope.",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-more-fuel-at-top",
+   "text": "There is more vegetation at the top of the mountain, so the fire spreads faster from there (our wording)",
+   "origin": "codebook",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Veg Access",
+   "prevalence": "88 of 500 coded Task 25 responses carry the code Veg Access (17.6%); all uses of the code, the incorrect-leaning share is not reported. Vegetation was the most common reason given; type A (more fuel at the bottom) is also coded here.",
+   "pages": [
+    "lesson:W:a2p5",
+    "lesson:W:a3p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper with the same vegetation type in both zones, so fuel is equal and only the slope differs",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-warmer-at-top",
+   "text": "It is hotter at the top of the mountain (or in the sun there), so the fire spreads faster from the top (our wording)",
+   "origin": "codebook",
+   "literature": [
+    "MW-04"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Air temperature",
+   "prevalence": "9 of 500 coded Task 25 responses carry the code Air temperature (1.8%); all uses of the code, the incorrect-leaning share is not reported. The plan also names 'sun'; the codebook has no sun code, only Air temperature.",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-more-space-at-top",
+   "text": "There is more open space around a spark at the top, so the fire can spread faster from there (our wording)",
+   "origin": "codebook",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Space to move (type B)",
+   "prevalence": "24 of 500 coded Task 25 responses carry the code Space to move (type B) (4.8%); all uses of the code, the incorrect-leaning share is not reported.",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-smoke-falls-or-top-burns-more",
+   "text": "Smoke and fire fall, or rising means the top of the mountain burns more, so the top-start fire is faster (our wording)",
+   "origin": "codebook",
+   "literature": [
+    "MW-02"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Smoke/Fire rises (type B)",
+   "prevalence": "34 of 500 coded Task 25 responses carry the code Smoke/Fire rises (type B) (6.8%); all uses of the code, the incorrect-leaning share is not reported. Most uses of this code and of Heat Rises (44) are the correct-leaning idea that the fire follows rising heat; type B is the exception.",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-wind-not-slope",
+   "text": "The wind, not the slope, is what makes the fire spread differently on the mountain (our wording)",
+   "origin": "codebook",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Wind",
+   "prevalence": "72 of 500 coded Task 25 responses carry the code Wind (14.4%); all uses of the code, the incorrect-leaning share is not reported. Type A is 'wind adds oxygen' and is technically correct, but the simulation's wind is constant so it does not explain the zone difference; the code is the second reason in most two-factor responses.",
+   "pages": [
+    "lesson:W:a2p4",
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Set wind to 0 mph in both zones, then place one spark at the bottom and one at the top of the same mountain and compare spread; the base-start fire is still faster with no wind",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "terrain-wind",
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-terrain-geography-reversed",
+   "text": "I put the spark in the wrong place, or I think the plain is higher than the mountain top (our wording)",
+   "origin": "codebook",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Terrain (type B, reversed or incorrect geography)",
+   "prevalence": "13 of 500 coded Task 25 responses carry the code Terrain (type B, reversed or incorrect geography) (2.6%); all uses of the code, the incorrect-leaning share is not reported. Not all students have the same sense of terrain geography (coder's note).",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Highlight the spark region after the student places each spark and check it sits at the peak or base the page asks for before the run starts",
+     "actions": [
+      "pointAt",
+      "highlight",
+      "lookAt"
+     ],
+     "targets": [
+      "spark",
+      "spark-button",
+      "terrain-button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-ball-rolling",
+   "text": "A fire is like a ball: it goes downhill faster than uphill (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md",
+   "locator": "te:W:26829 exemplar: 'Students may think that a fire travels faster downhill because they may be thinking about balls rolling uphill versus downhill.'",
+   "prevalence": "not measured",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-spark-location-irrelevant",
+   "text": "Where I put the spark does not change how the fire spreads, so I can place it anywhere in the zone (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "inferred",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 notes: 'Students need help placing the sparks in their intended location'; Task 43 only 38% placed the spark as expected",
+   "prevalence": "38% of students placed the spark as expected on the old Task 43 (a related behaviour, not this belief)",
+   "pages": [
+    "lesson:W:a2p3",
+    "lesson:W:a2p5",
+    "lesson:W:a4p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run the same setup twice, spark in a different zone place each time, and compare which towns or zones burn first",
+     "actions": [
+      "pointAt",
+      "highlight",
+      "openGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "spark",
+      "start-button"
+     ]
+    }
+   ],
+   "inferred_from": "Task 43 coverage figure and the coder's remark that students need help placing sparks; the belief itself is inferred"
+  },
+  {
+   "id": "MC-W-spread-equals-intensity",
+   "text": "The fire that burns the most acres fastest is also the most intense fire; speed and intensity are the same thing (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "inferred",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "section 7 summary, A3 row 'spread is distinct from intensity'",
+   "prevalence": "not measured",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Make one zone grass and another thick forest with suppression, same drought and wind, and compare the slope of the lines (spread) with the colour of the red front (intensity)",
+     "actions": [
+      "pointAt",
+      "highlight",
+      "highlightGraph"
+     ],
+     "targets": [
+      "burning",
+      "zone1",
+      "zone2",
+      "right-panel-tab"
+     ]
+    }
+   ],
+   "inferred_from": "A3 learning objective 'spread is distinct from intensity'; the conflation is inferred from the need to teach the distinction"
+  },
+  {
+   "id": "MC-W-suppression-means-less-fuel",
+   "text": "Putting out every fire keeps a forest safe, so a forest with suppression has less to burn (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "locator": "lesson:W:a3p3 evidence ev:W:a3p3:370881 'Which type of forest contains more fuel?' (marked-correct: Forest with suppression)",
+   "prevalence": "not measured",
+   "pages": [
+    "lesson:W:a3p3",
+    "lesson:W:a3p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "One zone forest and one forest with suppression, same drought, terrain and wind; compare burned area on the graph",
+     "actions": [
+      "pointAt",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "zone1",
+      "zone2",
+      "right-panel-tab",
+      "start-button"
+     ]
+    }
+   ],
+   "inferred_from": "The marked-correct choice 'Forest with suppression' on question 370881 and the A3P3 background that suppression builds up fuel"
+  },
+  {
+   "id": "MC-W-mitigation-always-works",
+   "text": "A fireline or helitack always stops a fire once the fire reaches it (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md",
+   "locator": "A4P4 extension answer: 'Yes, there are environmental conditions in which mitigation methods do not work. If the wind is very strong, the fire blows over the fire line'",
+   "prevalence": "not measured",
+   "pages": [
+    "lesson:W:a4p4",
+    "lesson:W:a4p6",
+    "lesson:W:a5p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "fireline-button",
+      "helitack-button",
+      "start-button",
+      "zone1"
+     ]
+    }
+   ],
+   "inferred_from": "Teacher Edition extension answer that mitigation fails under strong wind or dry fuel"
+  },
+  {
+   "id": "MC-X-confounded-comparison",
+   "text": "To see what one thing does, I can change several settings at once and credit the one I care about (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-01"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-01 (quotation not confirmed by the orchestrator; read as paraphrase)",
+   "prevalence": "not reported in the abstract; ages 7-10 (below the band)",
+   "pages": [
+    "lesson:W:a2p3",
+    "lesson:W:a2p4",
+    "lesson:W:a3p2",
+    "lesson:F:a2p1",
+    "lesson:F:a2p6",
+    "lesson:C:a2p3",
+    "lesson:C:a8p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Change terrain and drought together between two zones and compare spread, then change only the drought and see which change accounts for the difference",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "terrain-button",
+      "terrain-next",
+      "start-button",
+      "zone1",
+      "zone2"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Change rain intensity and storm duration together in one run, then change only intensity in the next, and compare flooded area",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "rain-intensity",
+      "rain-duration",
+      "start-stop-button",
+      "restart-button"
+     ]
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Change two environment settings in one 60-month population run and one in the next",
+     "needs": "a Connected Bio panel that names which settings changed between runs"
+    }
+   ]
+  },
+  {
+   "id": "MC-X-causes-dont-add",
+   "text": "The effect of a factor is not steady: wind (or dryness) helps one time and not another, so there is no use isolating one (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-02"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-02 (quotation not confirmed by the orchestrator; read as paraphrase)",
+   "prevalence": "not reported; middle school, 'sometimes well beyond' (Kuhn et al. 2000 abstract)",
+   "pages": [
+    "lesson:W:a3p4",
+    "lesson:W:a2p4",
+    "lesson:F:a5p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run wind only, dryness only, then both on the same terrain and vegetation and check whether the effects line up the same way each time",
+     "actions": [
+      "pointAt",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "terrain-wind",
+      "terrain-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2",
+      "zone3"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Run high-intensity-short and low-intensity-long storms and the combined case, and compare flooded areas",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "rain-intensity",
+      "rain-duration",
+      "graph-tab"
+     ]
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Vary one factor at a time in the population trial",
+     "needs": "a Connected Bio panel that exposes single-factor settings"
+    }
+   ]
+  },
+  {
+   "id": "MC-X-slope-height-confusion",
+   "text": "To say which one spread faster I pick the line that ends highest, instead of the steeper line (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-03"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-03",
+   "prevalence": "25% of undergraduate physics students used curve height for velocity (Svec 1995, secondary); 5 of 14 middle school students picked the highest point (Clement et al. 1985, secondary); lessons: think-aloud N = 4, three of four did not understand slope",
+   "pages": [
+    "lesson:W:a2p4",
+    "lesson:W:a2p5",
+    "lesson:W:a3p2",
+    "lesson:W:a4p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Two zones where one burns more acres in total but the other has the steeper line early on; ask which spread faster while the graph is open and highlighted per zone",
+     "actions": [
+      "openGraph",
+      "setGraphRange",
+      "highlightGraph",
+      "pointAt"
+     ],
+     "targets": [
+      "right-panel-tab",
+      "zone1",
+      "zone2",
+      "graph-tab"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Two storms where the final flooded area is the same but the line rises at different rates; ask which flooded faster",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "graph-tab",
+      "flood-area",
+      "time-slider"
+     ]
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Ask which population of mice grew faster from a line whose height and steepness disagree",
+     "needs": "a population graph that Hazbot can point at (Connected Bio has no graph target ids)"
+    }
+   ],
+   "observable_note": "think-aloud: nobody opened the graph unprompted; three of four students did not understand slope"
+  },
+  {
+   "id": "MC-X-graph-as-picture",
+   "text": "The graph is a picture of where the fire went, so its up and down is the shape of the burn on the map (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-04"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-04",
+   "prevalence": "'many' middle and high school students for motion graphs (Stephens 2024, secondary); not measured for fire or flood graphs",
+   "pages": [
+    "lesson:W:a2p5",
+    "lesson:W:a3p2",
+    "lesson:W:a4p6",
+    "lesson:F:a2p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Put the acres-burned graph beside a long thin burn and a round burn of equal area, and ask what the rises and flat parts of the line mean",
+     "actions": [
+      "openGraph",
+      "setGraphRange",
+      "highlightGraph",
+      "pointAt"
+     ],
+     "targets": [
+      "right-panel-tab",
+      "burned",
+      "zone1",
+      "zone2"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Compare the flood graph with the map of the same run and ask what a flat part of the line means",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "graph-tab",
+      "maps-tab",
+      "flood-area"
+     ]
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Ask what the up-and-down of the mouse population line means",
+     "needs": "a population graph that Hazbot can point at"
+    }
+   ]
+  },
+  {
+   "id": "MC-X-slope-not-in-science",
+   "text": "I know slope in a maths problem, but I can't say what the slope means for the fire or the flood (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-05"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-05",
+   "prevalence": "over 460 grade 6-8 students could not interpret graph features in context (Lai et al. 2016, as reported by Stephens 2024, secondary)",
+   "pages": [
+    "lesson:W:a3p2",
+    "lesson:W:a4p4",
+    "lesson:W:a4p6",
+    "lesson:F:a3p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "After a helitack or fireline, ask what a flatter line after the dotted marker says about the fire in the model",
+     "actions": [
+      "pointAt",
+      "highlightGraph",
+      "setGraphRange",
+      "openGraph"
+     ],
+     "targets": [
+      "right-panel-tab",
+      "zone1",
+      "helitack-button",
+      "fireline-button"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Ask what a steeper flood line means for the people in the area",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "graph-tab",
+      "flood-area"
+     ]
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Ask what the slope of the population line means for the mice",
+     "needs": "a population graph that Hazbot can point at"
+    }
+   ]
+  },
+  {
+   "id": "MC-X-model-is-world",
+   "text": "The model is a small copy of the real fire, so what it shows is what a real fire would do (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-06"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-06",
+   "prevalence": "33 grade 7 and 22 grade 11 students interviewed; 'students in both groups' held naive realist views (Grosslight et al. 1991, abstract); no count per level",
+   "pages": [
+    "lesson:W:a4p6",
+    "lesson:W:a5p5",
+    "lesson:F:a3p4",
+    "lesson:F:a5p4",
+    "lesson:C:a13p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Ask what the model leaves out (embers, spotting, crown fires) after a protection plan succeeds",
+     "needs": "a way to show what the model omits next to a real fire"
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Ask what the flood model leaves out after a levee plan succeeds",
+     "needs": "a way to show what the model omits next to a real flood"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Ask what the mouse model leaves out after a population run",
+     "needs": "a way to show what the model omits next to real mice"
+    }
+   ]
+  },
+  {
+   "id": "MC-X-outcome-approach",
+   "text": "Nobody can say which town is more at risk or how a run will go, because anything can happen (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-07",
+    "MX-08"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-07 and MX-08",
+   "prevalence": "72% answered 'equally likely' correctly in Konold et al. 1993, but only half did so on the paired question; MX-08 children 'anything can happen' (Canada 2019, 33 students, no counts)",
+   "pages": [
+    "lesson:W:a4p1",
+    "lesson:W:a5p5",
+    "lesson:F:a3p4",
+    "lesson:C:a11p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Repeat the unchanged run three times and tally how often each town burns; then ask which town is most at risk",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlight"
+     ],
+     "targets": [
+      "restart-button",
+      "start-button",
+      "town",
+      "right-panel-tab"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the same storm several times; the flood model's repeat runs give identical results, so a chance-variation test is not available",
+     "needs": "a stochastic mode or run-to-run comparison view on flood"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Breed the same pair several times and tally the offspring colours",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "breed-button",
+      "reset-button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-X-single-run",
+   "text": "One run of the model is enough to say what will happen (our wording; the literature has no direct study of this)",
+   "origin": "literature",
+   "literature": [
+    "MX-08"
+   ],
+   "module": "all",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-08 and the 'Sought and not found' note: no study measures conclusions from a single simulation run",
+   "prevalence": "not measured; the nearest evidence is indirect (probability reasoning)",
+   "pages": [
+    "lesson:W:a2p3",
+    "lesson:W:a4p1",
+    "lesson:W:a5p5",
+    "lesson:F:a3p4",
+    "lesson:F:a4p7",
+    "lesson:C:a2p3",
+    "lesson:C:a13p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run twice with identical settings and compare the zones: do they burn the same acres, and do the same towns burn",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlight"
+     ],
+     "targets": [
+      "restart-button",
+      "start-button",
+      "zone1",
+      "zone2",
+      "town"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the same storm twice and compare flooded area; run comparison across repeats is not available on flood",
+     "needs": "run comparison on flood"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Repeat the 60-month population trial three times with the same settings and compare the final fractions of dark mice",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "run-button",
+      "reset-button"
+     ]
+    }
+   ],
+   "inferred_from": "Cross-cutting file note 'Drawing conclusions from a single simulation run': no study measures this; built from MX-08 (variation in random outcomes) and the Task 8 fixed-setup repeat on A4P1"
+  },
+  {
+   "id": "MC-X-variation-as-error",
+   "text": "If the runs look different, the model is broken, or the differences are real effects (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-10"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-10 (secondary: Stephens 2024)",
+   "prevalence": "not reported; middle school to adulthood (Schauble 1996, secondary)",
+   "pages": [
+    "lesson:W:a4p1",
+    "lesson:C:a11p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Repeat the unchanged run three times and ask whether the differences in towns burned are errors or the random part of the model",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph"
+     ],
+     "targets": [
+      "restart-button",
+      "start-button",
+      "right-panel-tab",
+      "town"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Compare repeats for noise versus change",
+     "needs": "run comparison on flood"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Breed several litters and ask whether the colour ratios that differ are errors",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "breed-button",
+      "reset-button"
+     ]
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "MC-C-need-adapt",
+   "type": "competes-with",
+   "to": "K-LP-C-C2"
+  },
+  {
+   "from": "MC-C-need-adapt",
+   "type": "competes-with",
+   "to": "K-LP-C-C10"
+  },
+  {
+   "from": "MC-C-need-adapt",
+   "type": "competes-with",
+   "to": "K-LP-C-R1"
+  },
+  {
+   "from": "MC-C-need-adapt",
+   "type": "competes-with",
+   "to": "K-LP-C-P2"
+  },
+  {
+   "from": "MC-C-need-adapt",
+   "type": "often-with",
+   "to": "MC-C-individual-change"
+  },
+  {
+   "from": "MC-C-need-adapt",
+   "type": "often-with",
+   "to": "MC-C-env-mutation"
+  },
+  {
+   "from": "MC-C-need-adapt",
+   "type": "often-with",
+   "to": "MC-C-dirt-bleach"
+  },
+  {
+   "from": "MC-C-need-adapt",
+   "type": "shown-by",
+   "observable": "open-response phrases 'need to', 'wanted to', 'so they can hide' with no mention of variation or who survives (ev:C:a2p1:319661, ev:C:a2p2:319662)",
+   "page": "lesson:C:a2p1"
+  },
+  {
+   "from": "MC-C-need-adapt",
+   "type": "shown-by",
+   "observable": "prediction on A2P3 that says the mice 'will change to' the habitat color (ev:C:a2p3:319664)",
+   "page": "lesson:C:a2p3"
+  },
+  {
+   "from": "MC-C-individual-change",
+   "type": "competes-with",
+   "to": "K-LP-C-R6"
+  },
+  {
+   "from": "MC-C-individual-change",
+   "type": "competes-with",
+   "to": "K-LP-C-C2"
+  },
+  {
+   "from": "MC-C-individual-change",
+   "type": "often-with",
+   "to": "MC-C-dirt-bleach"
+  },
+  {
+   "from": "MC-C-individual-change",
+   "type": "often-with",
+   "to": "MC-C-need-adapt"
+  },
+  {
+   "from": "MC-C-individual-change",
+   "type": "shown-by",
+   "observable": "open-response phrase 'the mice turned lighter' or 'it changed color' about single mice (ev:C:a2p2:319662)",
+   "page": "lesson:C:a2p2"
+  },
+  {
+   "from": "MC-C-individual-change",
+   "type": "shown-by",
+   "observable": "answers that the population's colors changed with no mention of births, deaths or generations (ev:C:a2p1:319661)",
+   "page": "lesson:C:a2p1"
+  },
+  {
+   "from": "MC-C-acquired",
+   "type": "competes-with",
+   "to": "K-LP-C-C7"
+  },
+  {
+   "from": "MC-C-acquired",
+   "type": "often-with",
+   "to": "MC-C-dirt-bleach"
+  },
+  {
+   "from": "MC-C-acquired",
+   "type": "shown-by",
+   "observable": "open-response phrase 'other factors' such as sun or food changing offspring color (ev:C:a11p1:319733)",
+   "page": "lesson:C:a11p1"
+  },
+  {
+   "from": "MC-C-env-mutation",
+   "type": "competes-with",
+   "to": "K-LP-C-C9"
+  },
+  {
+   "from": "MC-C-env-mutation",
+   "type": "competes-with",
+   "to": "K-LP-C-C12"
+  },
+  {
+   "from": "MC-C-env-mutation",
+   "type": "competes-with",
+   "to": "K-LP-C-R1"
+  },
+  {
+   "from": "MC-C-env-mutation",
+   "type": "often-with",
+   "to": "MC-C-need-adapt"
+  },
+  {
+   "from": "MC-C-env-mutation",
+   "type": "shown-by",
+   "observable": "explanation phrase 'the environment changed the DNA' or 'hawks cause mutations' (ev:C:a13p3:319758)",
+   "page": "lesson:C:a13p3"
+  },
+  {
+   "from": "MC-C-env-mutation",
+   "type": "shown-by",
+   "observable": "answer to what causes the differing amino acid that names the habitat (ev:C:a8p3:319709)",
+   "page": "lesson:C:a8p3"
+  },
+  {
+   "from": "MC-C-all-alike",
+   "type": "competes-with",
+   "to": "K-LP-C-C1"
+  },
+  {
+   "from": "MC-C-all-alike",
+   "type": "competes-with",
+   "to": "K-LP-C-C2"
+  },
+  {
+   "from": "MC-C-all-alike",
+   "type": "often-with",
+   "to": "MC-C-fittest-strong"
+  },
+  {
+   "from": "MC-C-all-alike",
+   "type": "shown-by",
+   "observable": "observations that name one mouse color for a habitat and no spread of colors (ev:C:a2p1:319661)",
+   "page": "lesson:C:a2p1"
+  },
+  {
+   "from": "MC-C-fittest-strong",
+   "type": "competes-with",
+   "to": "K-LP-C-C2"
+  },
+  {
+   "from": "MC-C-fittest-strong",
+   "type": "competes-with",
+   "to": "K-LP-C-P2"
+  },
+  {
+   "from": "MC-C-fittest-strong",
+   "type": "often-with",
+   "to": "MC-C-need-adapt"
+  },
+  {
+   "from": "MC-C-fittest-strong",
+   "type": "shown-by",
+   "observable": "explanation phrase 'the strongest', 'the fastest' or 'healthiest mice survive' (ev:C:a2p3:319665)",
+   "page": "lesson:C:a2p3"
+  },
+  {
+   "from": "MC-C-chance",
+   "type": "competes-with",
+   "to": "K-LP-C-R5"
+  },
+  {
+   "from": "MC-C-chance",
+   "type": "competes-with",
+   "to": "K-LP-C-C2"
+  },
+  {
+   "from": "MC-C-chance",
+   "type": "often-with",
+   "to": "MC-C-any-diff-significant"
+  },
+  {
+   "from": "MC-C-chance",
+   "type": "shown-by",
+   "observable": "explanation phrase 'it is random' or 'just chance' for why the trials differ (ev:C:a2p2:319663)",
+   "page": "lesson:C:a2p2"
+  },
+  {
+   "from": "MC-C-good-species",
+   "type": "competes-with",
+   "to": "K-LP-C-C2"
+  },
+  {
+   "from": "MC-C-good-species",
+   "type": "often-with",
+   "to": "MC-C-need-adapt"
+  },
+  {
+   "from": "MC-C-good-species",
+   "type": "shown-by",
+   "observable": "explanation phrase 'for the good of the species' (ev:C:a2p1:319661)",
+   "page": "lesson:C:a2p1"
+  },
+  {
+   "from": "MC-C-dominant-common",
+   "type": "competes-with",
+   "to": "K-LP-C-C8"
+  },
+  {
+   "from": "MC-C-dominant-common",
+   "type": "often-with",
+   "to": "MC-C-punnett-expression"
+  },
+  {
+   "from": "MC-C-dominant-common",
+   "type": "shown-by",
+   "observable": "answer to the question about the most common color that says it is 'dominant' (ev:C:a11p5:319739)",
+   "page": "lesson:C:a11p5"
+  },
+  {
+   "from": "MC-C-gene-is-trait",
+   "type": "competes-with",
+   "to": "K-LP-C-C7"
+  },
+  {
+   "from": "MC-C-gene-is-trait",
+   "type": "competes-with",
+   "to": "K-LP-C-C4"
+  },
+  {
+   "from": "MC-C-gene-is-trait",
+   "type": "often-with",
+   "to": "MC-C-one-gene"
+  },
+  {
+   "from": "MC-C-gene-is-trait",
+   "type": "often-with",
+   "to": "MC-C-gene-direct"
+  },
+  {
+   "from": "MC-C-gene-is-trait",
+   "type": "shown-by",
+   "observable": "answer to 'what variations might the other genes produce' that treats a gene as a color (ev:C:a10p5:319730)",
+   "page": "lesson:C:a10p5"
+  },
+  {
+   "from": "MC-C-one-gene",
+   "type": "competes-with",
+   "to": "K-LP-C-C7"
+  },
+  {
+   "from": "MC-C-one-gene",
+   "type": "competes-with",
+   "to": "K-LP-C-R3"
+  },
+  {
+   "from": "MC-C-one-gene",
+   "type": "often-with",
+   "to": "MC-C-gene-is-trait"
+  },
+  {
+   "from": "MC-C-one-gene",
+   "type": "shown-by",
+   "observable": "answer that gives 1 as the count of fur color genes (ev:C:a10p5:319730)",
+   "page": "lesson:C:a10p5"
+  },
+  {
+   "from": "MC-C-gene-allele",
+   "type": "competes-with",
+   "to": "K-LP-C-C7"
+  },
+  {
+   "from": "MC-C-gene-allele",
+   "type": "often-with",
+   "to": "MC-C-gene-is-trait"
+  },
+  {
+   "from": "MC-C-gene-allele",
+   "type": "shown-by",
+   "observable": "answer to why a mouse has only two copies of MC1R among 10 alleles that says 'two genes' (ev:C:a10p5:319729)",
+   "page": "lesson:C:a10p5"
+  },
+  {
+   "from": "MC-C-gene-allele",
+   "type": "shown-by",
+   "observable": "answer to what alleles a medium brown mouse must have (ev:C:a10p3:319722)",
+   "page": "lesson:C:a10p3"
+  },
+  {
+   "from": "MC-C-punnett-routine",
+   "type": "competes-with",
+   "to": "K-LP-C-C8"
+  },
+  {
+   "from": "MC-C-punnett-routine",
+   "type": "competes-with",
+   "to": "K-LP-C-P5"
+  },
+  {
+   "from": "MC-C-punnett-routine",
+   "type": "often-with",
+   "to": "MC-C-punnett-expression"
+  },
+  {
+   "from": "MC-C-punnett-routine",
+   "type": "shown-by",
+   "observable": "explanation phrase that mixes 'gametes' with 'babies' in the class questions (ev:C:a11p4:319738)",
+   "page": "lesson:C:a11p4"
+  },
+  {
+   "from": "MC-C-punnett-expression",
+   "type": "competes-with",
+   "to": "K-LP-C-C8"
+  },
+  {
+   "from": "MC-C-punnett-expression",
+   "type": "competes-with",
+   "to": "K-LP-C-C6"
+  },
+  {
+   "from": "MC-C-punnett-expression",
+   "type": "often-with",
+   "to": "MC-C-gene-direct"
+  },
+  {
+   "from": "MC-C-punnett-expression",
+   "type": "often-with",
+   "to": "MC-C-dominant-common"
+  },
+  {
+   "from": "MC-C-punnett-expression",
+   "type": "shown-by",
+   "observable": "answer to 'why are typical results useful' that treats the Punnett square as the cause of color (ev:C:a11p3:319736)",
+   "page": "lesson:C:a11p3"
+  },
+  {
+   "from": "MC-C-same-sex",
+   "type": "competes-with",
+   "to": "K-LP-C-C7"
+  },
+  {
+   "from": "MC-C-same-sex",
+   "type": "often-with",
+   "to": "MC-C-soil-color"
+  },
+  {
+   "from": "MC-C-same-sex",
+   "type": "shown-by",
+   "observable": "answer predicting offspring color by the baby's sex (ev:C:a11p1:319733)",
+   "page": "lesson:C:a11p1"
+  },
+  {
+   "from": "MC-C-gene-direct",
+   "type": "competes-with",
+   "to": "K-LP-C-C11"
+  },
+  {
+   "from": "MC-C-gene-direct",
+   "type": "competes-with",
+   "to": "K-LP-C-C4"
+  },
+  {
+   "from": "MC-C-gene-direct",
+   "type": "competes-with",
+   "to": "K-LP-C-R2"
+  },
+  {
+   "from": "MC-C-gene-direct",
+   "type": "often-with",
+   "to": "MC-C-levels-separate"
+  },
+  {
+   "from": "MC-C-gene-direct",
+   "type": "often-with",
+   "to": "MC-C-gene-is-trait"
+  },
+  {
+   "from": "MC-C-gene-direct",
+   "type": "shown-by",
+   "observable": "model explanation with no protein between gene and fur color (ev:C:a5p3:319685, ev:C:a8p1:319698)",
+   "page": "lesson:C:a5p3"
+  },
+  {
+   "from": "MC-C-gene-direct",
+   "type": "shown-by",
+   "observable": "claim about the difference between mice that names genes but not protein shape (ev:C:a5p4:319688)",
+   "page": "lesson:C:a5p4"
+  },
+  {
+   "from": "MC-C-levels-separate",
+   "type": "competes-with",
+   "to": "K-LP-C-R2"
+  },
+  {
+   "from": "MC-C-levels-separate",
+   "type": "competes-with",
+   "to": "K-LP-C-R3"
+  },
+  {
+   "from": "MC-C-levels-separate",
+   "type": "competes-with",
+   "to": "K-LP-C-R1"
+  },
+  {
+   "from": "MC-C-levels-separate",
+   "type": "often-with",
+   "to": "MC-C-gene-direct"
+  },
+  {
+   "from": "MC-C-levels-separate",
+   "type": "shown-by",
+   "observable": "answers that describe the cell and the fur separately (ev:C:a4p3:319675, ev:C:a5p4:319686)",
+   "page": "lesson:C:a5p4"
+  },
+  {
+   "from": "MC-C-broken-gene",
+   "type": "competes-with",
+   "to": "K-LP-C-C6"
+  },
+  {
+   "from": "MC-C-broken-gene",
+   "type": "competes-with",
+   "to": "K-LP-C-C12"
+  },
+  {
+   "from": "MC-C-broken-gene",
+   "type": "often-with",
+   "to": "MC-C-all-snps"
+  },
+  {
+   "from": "MC-C-broken-gene",
+   "type": "shown-by",
+   "observable": "answer to the difference between the two mice that says 'a gene is broken' (ev:C:a8p3:319705)",
+   "page": "lesson:C:a8p3"
+  },
+  {
+   "from": "MC-C-cell-types",
+   "type": "competes-with",
+   "to": "K-LP-C-C3"
+  },
+  {
+   "from": "MC-C-cell-types",
+   "type": "competes-with",
+   "to": "K-LP-C-R2"
+  },
+  {
+   "from": "MC-C-cell-types",
+   "type": "often-with",
+   "to": "MC-C-need-adapt"
+  },
+  {
+   "from": "MC-C-cell-types",
+   "type": "shown-by",
+   "observable": "answer about why the melanocyte is specialized that says it has only the genes for pigment (ev:C:a4p3:319675)",
+   "page": "lesson:C:a4p3"
+  },
+  {
+   "from": "MC-C-rna-convert",
+   "type": "competes-with",
+   "to": "K-LP-C-C5"
+  },
+  {
+   "from": "MC-C-rna-convert",
+   "type": "competes-with",
+   "to": "K-LP-C-C6"
+  },
+  {
+   "from": "MC-C-rna-convert",
+   "type": "often-with",
+   "to": "MC-C-gene-direct"
+  },
+  {
+   "from": "MC-C-rna-convert",
+   "type": "shown-by",
+   "observable": "answer to how the cell's product connects to DNA (ev:C:a8p1:319698)",
+   "page": "lesson:C:a8p1"
+  },
+  {
+   "from": "MC-C-dirt-bleach",
+   "type": "competes-with",
+   "to": "K-LP-C-C2"
+  },
+  {
+   "from": "MC-C-dirt-bleach",
+   "type": "competes-with",
+   "to": "K-LP-C-C10"
+  },
+  {
+   "from": "MC-C-dirt-bleach",
+   "type": "competes-with",
+   "to": "K-LP-C-R6"
+  },
+  {
+   "from": "MC-C-dirt-bleach",
+   "type": "often-with",
+   "to": "MC-C-individual-change"
+  },
+  {
+   "from": "MC-C-dirt-bleach",
+   "type": "often-with",
+   "to": "MC-C-need-adapt"
+  },
+  {
+   "from": "MC-C-dirt-bleach",
+   "type": "shown-by",
+   "observable": "open-response phrases 'roll in the dirt', 'sun bleaches', 'matches its habitat' (ev:C:a2p1:319661, ev:C:a2p3:319664)",
+   "page": "lesson:C:a2p1"
+  },
+  {
+   "from": "MC-C-dirt-bleach",
+   "type": "shown-by",
+   "observable": "prediction that without hawks the field mice will still turn lighter (ev:C:a2p3:319664)",
+   "page": "lesson:C:a2p3"
+  },
+  {
+   "from": "MC-C-dna-needs-condense",
+   "type": "competes-with",
+   "to": "K-LP-C-R1"
+  },
+  {
+   "from": "MC-C-dna-needs-condense",
+   "type": "often-with",
+   "to": "MC-C-need-adapt"
+  },
+  {
+   "from": "MC-C-dna-needs-condense",
+   "type": "shown-by",
+   "observable": "answer to the advantage of each form of DNA that says 'in order to' or 'so that it won't' (ev:C:a10p4:319725)",
+   "page": "lesson:C:a10p4"
+  },
+  {
+   "from": "MC-C-dna-needs-condense",
+   "type": "shown-by",
+   "observable": "answer about cell division in chromatin form (ev:C:a10p4:319726)",
+   "page": "lesson:C:a10p4"
+  },
+  {
+   "from": "MC-C-all-snps",
+   "type": "competes-with",
+   "to": "K-LP-C-C12"
+  },
+  {
+   "from": "MC-C-all-snps",
+   "type": "competes-with",
+   "to": "K-LP-C-C6"
+  },
+  {
+   "from": "MC-C-all-snps",
+   "type": "often-with",
+   "to": "MC-C-broken-gene"
+  },
+  {
+   "from": "MC-C-all-snps",
+   "type": "shown-by",
+   "observable": "answer to what the codon differences do (ev:C:a8p3:319707)",
+   "page": "lesson:C:a8p3"
+  },
+  {
+   "from": "MC-C-soil-color",
+   "type": "competes-with",
+   "to": "K-LP-C-C7"
+  },
+  {
+   "from": "MC-C-soil-color",
+   "type": "competes-with",
+   "to": "K-LP-C-C8"
+  },
+  {
+   "from": "MC-C-soil-color",
+   "type": "often-with",
+   "to": "MC-C-acquired"
+  },
+  {
+   "from": "MC-C-soil-color",
+   "type": "often-with",
+   "to": "MC-C-dirt-bleach"
+  },
+  {
+   "from": "MC-C-soil-color",
+   "type": "shown-by",
+   "observable": "answer that names soil or habitat as another factor in offspring color (ev:C:a11p1:319733, ev:C:a11p6:319743)",
+   "page": "lesson:C:a11p1"
+  },
+  {
+   "from": "MC-C-expected-every-time",
+   "type": "competes-with",
+   "to": "K-LP-C-C8"
+  },
+  {
+   "from": "MC-C-expected-every-time",
+   "type": "competes-with",
+   "to": "K-LP-C-R4"
+  },
+  {
+   "from": "MC-C-expected-every-time",
+   "type": "competes-with",
+   "to": "K-LP-C-P6"
+  },
+  {
+   "from": "MC-C-expected-every-time",
+   "type": "often-with",
+   "to": "MC-C-any-diff-significant"
+  },
+  {
+   "from": "MC-C-expected-every-time",
+   "type": "often-with",
+   "to": "MC-C-punnett-routine"
+  },
+  {
+   "from": "MC-C-expected-every-time",
+   "type": "shown-by",
+   "observable": "answer to 'were any results surprising' that expects each litter to match the typical ratio (ev:C:a11p2:319735)",
+   "page": "lesson:C:a11p2"
+  },
+  {
+   "from": "MC-C-expected-every-time",
+   "type": "shown-by",
+   "observable": "answer to why individual results differ from typical results (ev:C:a11p3:319737)",
+   "page": "lesson:C:a11p3"
+  },
+  {
+   "from": "MC-C-any-diff-significant",
+   "type": "competes-with",
+   "to": "K-LP-C-R5"
+  },
+  {
+   "from": "MC-C-any-diff-significant",
+   "type": "competes-with",
+   "to": "K-LP-C-R4"
+  },
+  {
+   "from": "MC-C-any-diff-significant",
+   "type": "competes-with",
+   "to": "K-LP-C-P6"
+  },
+  {
+   "from": "MC-C-any-diff-significant",
+   "type": "often-with",
+   "to": "MC-C-chance"
+  },
+  {
+   "from": "MC-C-any-diff-significant",
+   "type": "often-with",
+   "to": "MC-C-expected-every-time"
+  },
+  {
+   "from": "MC-C-any-diff-significant",
+   "type": "shown-by",
+   "observable": "answer comparing average percentages that stresses small differences (ev:C:a2p2:319663, ev:C:a2p3:319665)",
+   "page": "lesson:C:a2p2"
+  },
+  {
+   "from": "MC-C-any-diff-significant",
+   "type": "shown-by",
+   "observable": "answer on whether the environment affects offspring (ev:C:a11p6:319743)",
+   "page": "lesson:C:a11p6"
+  },
+  {
+   "from": "MC-F-groundwater-lake",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-groundwater-lake",
+   "type": "shown-by",
+   "observable": "explanation phrase in the open response ev:F:a2p6:22295 about the blue underground area and the water table: 'underground lake', 'pool of water', 'river under the ground'",
+   "page": "lesson:F:a2p6"
+  },
+  {
+   "from": "MC-F-100yr-schedule",
+   "type": "competes-with",
+   "to": "K-LP-F-C5"
+  },
+  {
+   "from": "MC-F-100yr-schedule",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'once every 100 years', 'it already happened so it cannot happen again', 'it is due'. The A2P2 page text itself says a 500-year flood 'would be expected once every 500 years' (docs/pedagogy/flooding-model/PAGES.md, A2P2), so the wording may be learned there; A2P2 is not a simulation page and has no evidence ids in lesson.json"
+  },
+  {
+   "from": "MC-F-rain-only-in-river",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-rain-only-in-river",
+   "type": "often-with",
+   "to": "MC-F-floods-stop-with-rain"
+  },
+  {
+   "from": "MC-F-rain-only-in-river",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a3p4:22327 or ev:F:a2p1:22268: 'the rain has to land in the river', 'rain on the ground doesn't matter'",
+   "page": "lesson:F:a3p4"
+  },
+  {
+   "from": "MC-F-sand-more-pore-space",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-sand-more-pore-space",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'sand holds more water', 'water goes through so it holds more'",
+   "page": "lesson:F:a3p4"
+  },
+  {
+   "from": "MC-F-graph-map-reading",
+   "type": "competes-with",
+   "to": "K-LP-F-P3"
+  },
+  {
+   "from": "MC-F-graph-map-reading",
+   "type": "shown-by",
+   "observable": "answer choice: an answer other than the marked '1400 acres' (ev:F:a1p7:22251) or '4 days' (ev:F:a1p7:22252); setup pattern: student answers a graph question without opening the graph tab",
+   "page": "lesson:F:a1p7"
+  },
+  {
+   "from": "MC-R-event-due",
+   "type": "competes-with",
+   "to": "K-LP-F-C5"
+  },
+  {
+   "from": "MC-R-event-due",
+   "type": "often-with",
+   "to": "MC-F-100yr-schedule"
+  },
+  {
+   "from": "MC-R-event-due",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'it just happened so it won't again', 'it's due'"
+  },
+  {
+   "from": "MC-R-format-longer-likelier",
+   "type": "competes-with",
+   "to": "K-LP-F-C5"
+  },
+  {
+   "from": "MC-R-format-longer-likelier",
+   "type": "shown-by",
+   "observable": "setup pattern: the same likelihood judged differently when reworded; the flood lesson never states a probability format on its simulation pages, so no observable is expected there"
+  },
+  {
+   "from": "MC-R-wait-for-certainty",
+   "type": "competes-with",
+   "to": "K-LP-F-R2"
+  },
+  {
+   "from": "MC-R-wait-for-certainty",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a4p7:22370: 'not sure so we should wait', 'I don't know enough'; answer choice: the lowest certainty option on ev:F:a4p7:22369",
+   "page": "lesson:F:a4p7"
+  },
+  {
+   "from": "MC-R-hedged-means-doubtful",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-hedged-means-doubtful",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'it says may, so nobody knows if rain is getting heavier'",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-ozone-hole-warming",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-ozone-hole-warming",
+   "type": "often-with",
+   "to": "MC-R-ozone-blanket"
+  },
+  {
+   "from": "MC-R-ozone-hole-warming",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the ozone hole', 'hole in the sky' when asked why storms are heavier",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-ozone-blanket",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-ozone-blanket",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'ozone layer traps heat'",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-climate-only-warming-or-weird",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-climate-only-warming-or-weird",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a5p2:22379 or 22376: 'storms are natural', 'climate change causes earthquakes'",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-single-event-evidence",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-single-event-evidence",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'this one storm proves climate change' or 'one storm doesn't prove anything' offered as the reason for the extreme-rain result",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-plastic-recycling-climate",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-plastic-recycling-climate",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'pollution and trash cause the extreme rain'",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-carbon-water-vapour",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-carbon-water-vapour",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'water vapor isn't a greenhouse gas' when asked why warmer air brings heavier rain",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-F-floods-stop-with-rain",
+   "type": "competes-with",
+   "to": "K-LP-F-C1"
+  },
+  {
+   "from": "MC-F-floods-stop-with-rain",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-floods-stop-with-rain",
+   "type": "shown-by",
+   "observable": "answer choice: ev:F:a1p7:22252 ('4 days') or ev:F:a5p2:22378 chosen as the storm length rather than the flood length; setup pattern: student stops or restarts the run (SimulationStopped, SimulationRestarted) when the rain ends",
+   "page": "lesson:F:a1p7"
+  },
+  {
+   "from": "MC-F-one-place-floods",
+   "type": "competes-with",
+   "to": "K-LP-F-C2"
+  },
+  {
+   "from": "MC-F-one-place-floods",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a1p7:22250: 'I don't know why', 'it just flooded', no mention of low or flat land or the river",
+   "page": "lesson:F:a1p7"
+  },
+  {
+   "from": "MC-F-heavy-rain-always-floods",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-heavy-rain-always-floods",
+   "type": "often-with",
+   "to": "MC-F-long-storm-always-floods"
+  },
+  {
+   "from": "MC-F-heavy-rain-always-floods",
+   "type": "shown-by",
+   "observable": "answer choice: any choice other than 'Medium amount of rain with a long duration' in ev:F:a2p1:22267; explanation phrase in ev:F:a2p1:22269: 'heavy rain always floods'",
+   "page": "lesson:F:a2p1"
+  },
+  {
+   "from": "MC-F-long-storm-always-floods",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-long-storm-always-floods",
+   "type": "shown-by",
+   "observable": "answer choice: 'Light rain with a long duration' style choice other than 'Medium amount of rain with a long duration' in ev:F:a2p1:22267 (distractor wording not in lesson.json; only the correct choice is recorded)",
+   "page": "lesson:F:a2p1"
+  },
+  {
+   "from": "MC-F-start-water-irrelevant",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-start-water-irrelevant",
+   "type": "shown-by",
+   "observable": "answer choice: any area selected in ev:F:a2p6:22298 (the marked answer is 'No flooding occurs anywhere.'); same-size flooded areas at low and high settings in the student's own runs",
+   "page": "lesson:F:a2p6"
+  },
+  {
+   "from": "MC-R-risk-is-flood-size-only",
+   "type": "competes-with",
+   "to": "K-LP-F-R1"
+  },
+  {
+   "from": "MC-R-risk-is-flood-size-only",
+   "type": "competes-with",
+   "to": "K-LP-F-C6"
+  },
+  {
+   "from": "MC-R-risk-is-flood-size-only",
+   "type": "often-with",
+   "to": "MC-R-risk-is-people-only"
+  },
+  {
+   "from": "MC-R-risk-is-flood-size-only",
+   "type": "shown-by",
+   "observable": "answer choice: 'Undeveloped area (gauge 1)' or 'Hidden Valley Farm (gauge 2)' in ev:F:a2p6:22300 (marked answer is 'Near the edge of the town of Silverton (gauge 3)')",
+   "page": "lesson:F:a2p6"
+  },
+  {
+   "from": "MC-R-risk-is-people-only",
+   "type": "competes-with",
+   "to": "K-LP-F-R1"
+  },
+  {
+   "from": "MC-R-risk-is-people-only",
+   "type": "competes-with",
+   "to": "K-LP-F-C6"
+  },
+  {
+   "from": "MC-R-risk-is-people-only",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a3p4:22327 or ev:F:a5p4:22384: only 'more people' or 'more buildings', no mention of flooded acres, days or permeability",
+   "page": "lesson:F:a3p4"
+  },
+  {
+   "from": "MC-F-flood-size-fixed-by-storm",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-flood-size-fixed-by-storm",
+   "type": "competes-with",
+   "to": "K-LP-F-R4"
+  },
+  {
+   "from": "MC-F-flood-size-fixed-by-storm",
+   "type": "often-with",
+   "to": "MC-R-risk-is-people-only"
+  },
+  {
+   "from": "MC-F-flood-size-fixed-by-storm",
+   "type": "shown-by",
+   "observable": "answer choice: not 'Flooding occurs for a longer duration now' (ev:F:a3p4:22323), not 'More areas flooded now than the past' (ev:F:a3p4:22324), not 'Silver Metropolis Map' (ev:F:a5p4:22388, 22383)",
+   "page": "lesson:F:a3p4"
+  },
+  {
+   "from": "MC-F-levee-no-side-effect",
+   "type": "competes-with",
+   "to": "K-LP-F-R6"
+  },
+  {
+   "from": "MC-F-levee-no-side-effect",
+   "type": "competes-with",
+   "to": "K-LP-F-C7"
+  },
+  {
+   "from": "MC-F-levee-no-side-effect",
+   "type": "often-with",
+   "to": "MC-F-levees-stop-all"
+  },
+  {
+   "from": "MC-F-levee-no-side-effect",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a4p7:22367, ev:F:a5p5:22392: 'no problems', 'it helps everyone'; setup pattern: levees on one bank only and no look at the opposite bank",
+   "page": "lesson:F:a4p7"
+  },
+  {
+   "from": "MC-F-levees-stop-all",
+   "type": "competes-with",
+   "to": "K-LP-F-C7"
+  },
+  {
+   "from": "MC-F-levees-stop-all",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-F-levees-stop-all",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a5p5:22390: 'the levees worked', 'the city stayed dry'; a snapshot (ev:F:a5p5:22394) taken before reading the gauges",
+   "page": "lesson:F:a5p5"
+  },
+  {
+   "from": "MC-F-only-flooded-places-affected",
+   "type": "competes-with",
+   "to": "K-LP-F-C3"
+  },
+  {
+   "from": "MC-F-only-flooded-places-affected",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a3p4:22326 or ev:F:a5p2:22376: 'it would not affect them because their building is dry'",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-W-gravity",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-gravity",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-more-oxygen-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-more-oxygen-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-more-fuel-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-more-fuel-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-warmer-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-warmer-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-more-space-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-more-space-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-smoke-falls-or-top-burns-more",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-smoke-falls-or-top-burns-more",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-ball-rolling",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-ball-rolling",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-terrain-geography-reversed",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-terrain-geography-reversed",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-flames-seek-oxygen",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-flames-seek-oxygen",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-heat-is-a-substance",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-heat-is-a-substance",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-oxygen-role-unclear",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-oxygen-role-unclear",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-fuel-used-up",
+   "type": "competes-with",
+   "to": "K-LP-W-C7"
+  },
+  {
+   "from": "MC-W-fuel-used-up",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-bigger-is-hotter",
+   "type": "competes-with",
+   "to": "K-LP-W-R5"
+  },
+  {
+   "from": "MC-W-spread-equals-intensity",
+   "type": "competes-with",
+   "to": "K-LP-W-R5"
+  },
+  {
+   "from": "MC-W-spread-equals-intensity",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-black-smoke-intense",
+   "type": "competes-with",
+   "to": "K-LP-W-R5"
+  },
+  {
+   "from": "MC-W-fire-is-matter",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-water-neutralises",
+   "type": "competes-with",
+   "to": "K-LP-W-C7"
+  },
+  {
+   "from": "MC-W-mitigation-always-works",
+   "type": "competes-with",
+   "to": "K-LP-W-R6"
+  },
+  {
+   "from": "MC-W-mitigation-always-works",
+   "type": "competes-with",
+   "to": "K-LP-W-C7"
+  },
+  {
+   "from": "MC-W-some-fuels-wont-burn",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-suppression-means-less-fuel",
+   "type": "competes-with",
+   "to": "K-LP-W-C7"
+  },
+  {
+   "from": "MC-W-wildfire-always-accidental",
+   "type": "competes-with",
+   "to": "K-LP-W-C1"
+  },
+  {
+   "from": "MC-W-wildfire-always-accidental",
+   "type": "competes-with",
+   "to": "K-LP-W-C8"
+  },
+  {
+   "from": "MC-W-spark-location-irrelevant",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-spark-location-irrelevant",
+   "type": "competes-with",
+   "to": "K-LP-W-R1"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "competes-with",
+   "to": "K-LP-W-R1"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "competes-with",
+   "to": "K-LP-F-R3"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "competes-with",
+   "to": "K-LP-C-P3"
+  },
+  {
+   "from": "MC-X-causes-dont-add",
+   "type": "competes-with",
+   "to": "K-LP-W-R5"
+  },
+  {
+   "from": "MC-X-causes-dont-add",
+   "type": "competes-with",
+   "to": "K-LP-F-R5"
+  },
+  {
+   "from": "MC-X-causes-dont-add",
+   "type": "competes-with",
+   "to": "K-LP-W-R1"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "competes-with",
+   "to": "K-LP-W-P2"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "competes-with",
+   "to": "K-LP-F-P3"
+  },
+  {
+   "from": "MC-X-graph-as-picture",
+   "type": "competes-with",
+   "to": "K-LP-W-P2"
+  },
+  {
+   "from": "MC-X-graph-as-picture",
+   "type": "competes-with",
+   "to": "K-LP-F-P3"
+  },
+  {
+   "from": "MC-X-slope-not-in-science",
+   "type": "competes-with",
+   "to": "K-LP-W-P2"
+  },
+  {
+   "from": "MC-X-slope-not-in-science",
+   "type": "competes-with",
+   "to": "K-LP-F-P3"
+  },
+  {
+   "from": "MC-X-model-is-world",
+   "type": "competes-with",
+   "to": "K-LP-W-R4"
+  },
+  {
+   "from": "MC-X-model-is-world",
+   "type": "competes-with",
+   "to": "K-LP-W-P3"
+  },
+  {
+   "from": "MC-X-model-is-world",
+   "type": "competes-with",
+   "to": "K-LP-F-P1"
+  },
+  {
+   "from": "MC-X-outcome-approach",
+   "type": "competes-with",
+   "to": "K-LP-W-C5"
+  },
+  {
+   "from": "MC-X-outcome-approach",
+   "type": "competes-with",
+   "to": "K-LP-W-C6"
+  },
+  {
+   "from": "MC-X-outcome-approach",
+   "type": "competes-with",
+   "to": "K-LP-F-C5"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "competes-with",
+   "to": "K-LP-W-R3"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "competes-with",
+   "to": "K-LP-W-C5"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "competes-with",
+   "to": "K-LP-C-P6"
+  },
+  {
+   "from": "MC-X-variation-as-error",
+   "type": "competes-with",
+   "to": "K-LP-W-R3"
+  },
+  {
+   "from": "MC-X-variation-as-error",
+   "type": "competes-with",
+   "to": "K-LP-C-R5"
+  },
+  {
+   "from": "MC-W-gravity",
+   "type": "often-with",
+   "to": "MC-W-ball-rolling"
+  },
+  {
+   "from": "MC-W-gravity",
+   "type": "often-with",
+   "to": "MC-W-smoke-falls-or-top-burns-more"
+  },
+  {
+   "from": "MC-W-more-oxygen-at-top",
+   "type": "often-with",
+   "to": "MC-W-more-fuel-at-top"
+  },
+  {
+   "from": "MC-W-more-oxygen-at-top",
+   "type": "often-with",
+   "to": "MC-W-warmer-at-top"
+  },
+  {
+   "from": "MC-W-more-fuel-at-top",
+   "type": "often-with",
+   "to": "MC-W-more-space-at-top"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "often-with",
+   "to": "MC-W-terrain-geography-reversed"
+  },
+  {
+   "from": "MC-W-oxygen-role-unclear",
+   "type": "often-with",
+   "to": "MC-W-more-oxygen-at-top"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "often-with",
+   "to": "MC-X-slope-not-in-science"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "often-with",
+   "to": "MC-X-graph-as-picture"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "often-with",
+   "to": "MC-X-outcome-approach"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "often-with",
+   "to": "MC-X-variation-as-error"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "often-with",
+   "to": "MC-X-causes-dont-add"
+  },
+  {
+   "from": "MC-W-spread-equals-intensity",
+   "type": "often-with",
+   "to": "MC-W-bigger-is-hotter"
+  },
+  {
+   "from": "MC-W-spark-location-irrelevant",
+   "type": "often-with",
+   "to": "MC-W-terrain-geography-reversed"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "often-with",
+   "to": "MC-X-confounded-comparison"
+  },
+  {
+   "from": "MC-W-gravity",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'gravity', 'falls down', 'pulled down', 'rolls down', with a claim that the top-start fire is faster",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-gravity",
+   "type": "shown-by",
+   "observable": "answer: a2p5 multiple choice 369418 ('As you watched the simulation, how do wildfires spread?') not 'Wildfires spread faster going uphill.'",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-more-oxygen-at-top",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'more oxygen at the top', 'higher up there is more air' in the answer to ev:W:a2p5:369420",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-more-fuel-at-top",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'more trees/vegetation at the top' while both zones have the same vegetation type",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-warmer-at-top",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'hotter at the top', 'the sun hits the top'",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the wind', 'wind pushes it up' in the mountain answer, with wind 0 or equal in both zones",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "shown-by",
+   "observable": "setup pattern: student raises wind speed on a2p5 although the teacher tip says to slow the wind so uphill spread can be seen",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-ball-rolling",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'like a ball', 'rolls downhill'",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-terrain-geography-reversed",
+   "type": "shown-by",
+   "observable": "setup pattern: SparkPlaced coordinates in the plain or on the wrong side of the peak although the page says top or bottom of a mountain",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-spark-location-irrelevant",
+   "type": "shown-by",
+   "observable": "setup pattern: two sparks in the same zone, or sparks placed next to each other, on a page that asks for one spark per zone",
+   "page": "lesson:W:a2p3"
+  },
+  {
+   "from": "MC-W-spark-location-irrelevant",
+   "type": "shown-by",
+   "observable": "setup pattern: the same setup run twice with the spark moved and the student's explanation does not mention the spark",
+   "page": "lesson:W:a4p1"
+  },
+  {
+   "from": "MC-W-spread-equals-intensity",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'fastest and hottest', the same zone named for both spread and intensity on ev:W:a3p4:369449",
+   "page": "lesson:W:a3p4"
+  },
+  {
+   "from": "MC-W-bigger-is-hotter",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'bigger fire, more intense' on ev:W:a3p4:372402",
+   "page": "lesson:W:a3p4"
+  },
+  {
+   "from": "MC-W-suppression-means-less-fuel",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a3p3:370881 not 'Forest with suppression'",
+   "page": "lesson:W:a3p3"
+  },
+  {
+   "from": "MC-W-suppression-means-less-fuel",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a3p3:372401 does not select dead trees or dry branches on the ground",
+   "page": "lesson:W:a3p3"
+  },
+  {
+   "from": "MC-W-fuel-used-up",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the fuel is gone', 'burned up', 'nothing left to burn' about a burned area that is expected to burn again",
+   "page": "lesson:W:a3p5"
+  },
+  {
+   "from": "MC-W-mitigation-always-works",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the fireline stopped it' with no mention of wind, drought or fire crossing the line",
+   "page": "lesson:W:a4p4"
+  },
+  {
+   "from": "MC-W-mitigation-always-works",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a5p5:373008 statement that containment worked in severe drought without mention of wind or fuel dryness",
+   "page": "lesson:W:a5p5"
+  },
+  {
+   "from": "MC-W-water-neutralises",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the water kills the fire', 'neutralises the flames' on ev:W:a4p4:371854",
+   "page": "lesson:W:a4p4"
+  },
+  {
+   "from": "MC-W-some-fuels-wont-burn",
+   "type": "shown-by",
+   "observable": "setup pattern: a zone never burns and the student explains it as 'can't burn' rather than 'burns slowly'",
+   "page": "lesson:W:a3p2"
+  },
+  {
+   "from": "MC-W-oxygen-role-unclear",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a2p4:370877 not 'The amount of oxygen'; explanation phrases 'air just has to be there'",
+   "page": "lesson:W:a2p4"
+  },
+  {
+   "from": "MC-W-wildfire-always-accidental",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'someone started it by accident', 'wildfires are bad' in the future-risk answers",
+   "page": "lesson:W:a5p5"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "shown-by",
+   "observable": "setup pattern: more than one setting differs between two zones (for example terrain and drought both changed) on a page that asks for a comparison",
+   "page": "lesson:W:a2p3"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a3p2:369437 does not say that drought and terrain were kept the same",
+   "page": "lesson:W:a3p2"
+  },
+  {
+   "from": "MC-X-causes-dont-add",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'wind sometimes does and sometimes doesn't' with no comparison of runs",
+   "page": "lesson:W:a3p4"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "shown-by",
+   "observable": "behaviour: the graph is never opened (think-aloud N = 4) or the zone whose line ends highest is named as fastest on ev:W:a3p2:369434",
+   "page": "lesson:W:a3p2"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the line is higher so it spread faster' on A2P5 graph question",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-X-graph-as-picture",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the line went up and down because the fire went up and down the hill'",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-X-slope-not-in-science",
+   "type": "shown-by",
+   "observable": "setup pattern: student states the line is steep but not what it says about the fire",
+   "page": "lesson:W:a4p4"
+  },
+  {
+   "from": "MC-X-model-is-world",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the model shows that', 'in real life it will' without mention of what the model leaves out",
+   "page": "lesson:W:a4p6"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "shown-by",
+   "observable": "setup pattern: one run of the setup, then a claim; no restart between snapshots",
+   "page": "lesson:W:a4p1"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a4p1:371809 'Yes' to 'Did the simulation give the same results all three times?' (correct is 'No')",
+   "page": "lesson:W:a4p1"
+  },
+  {
+   "from": "MC-X-outcome-approach",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'it could go anywhere', 'you can't tell' on ev:W:a4p1:371813",
+   "page": "lesson:W:a4p1"
+  },
+  {
+   "from": "MC-X-variation-as-error",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the model glitched', 'something is wrong with the model' after a repeated run",
+   "page": "lesson:W:a4p1"
+  }
+ ]
+}

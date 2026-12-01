@@ -1,0 +1,816 @@
+{
+ "_about": "Plan 006 P10 flooding-model scaffold cards, authored. Every rung is least to most; the student runs the simulation, no rung operates it. Words at ask and tell come from the page (decision: the page asks, not Hazbot). Family actions are needs: (branch family; not on main). Inferred wording is ours.",
+ "cards": {
+  "a1p7": {
+   "wildfire_states": [],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "graph-tab",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the Graph tab or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "time-slider",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student moves the time slider or a run starts"
+    },
+    {
+     "rung": "emphasise",
+     "target": "needs:flooded-area target on the map",
+     "action": "needs:highlight on flood map",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student touches the map or the run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "flood-area",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student hovers or reads the Total Flood graph"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you press start: which parts of the map do you think will end up under water?",
+     "withdraw": "the student answers, dismisses it, or presses start"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "say",
+     "presenter": "activity",
+     "wording": "Look at the graph and the time slider, then at the map again. What does each one show about the flood?",
+     "withdraw": "the student dismisses it or starts another run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-F-002",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites a run in which water reached places beyond the picked spot (evidence from the map and graph); Hazbot indicates the map",
+      "disagree": "stance drops when their run shows water beyond the picked spot; Hazbot indicates the map and says nothing of right or wrong",
+      "wonder": "the student wonders where else water could go; the page asks for a prediction, then the student runs it; nothing is pressed for them"
+     }
+    },
+    {
+     "id": "ST-F-009",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites the graph still rising or flat-high after the rain stopped (time slider, flooded acres); Hazbot indicates the graph",
+      "disagree": "stance drops when the graph shows flooding continuing after rain ends",
+      "wonder": "the student wonders how long it lasts; prediction captured first, then they run and watch the slider"
+     }
+    },
+    {
+     "id": "ST-F-004",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites runs where rain and land both changed the flood; Hazbot indicates the map and graph",
+      "disagree": "stance drops if their runs show the flood followed rain alone; Hazbot points back to the model",
+      "wonder": "the student wonders what else matters; prediction first, then an experiment they set up themselves"
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:highlight on flood map",
+    "needs:flooded-area target on the map",
+    "needs:flood graph series highlight",
+    "needs:flood run comparison (no derived facts)",
+    "needs:family showSigns on main"
+   ],
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md"
+  },
+  "a2p1": {
+   "wildfire_states": [],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "rain-intensity",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student touches a rain control or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "rain-duration",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student changes the rain duration"
+    },
+    {
+     "rung": "emphasise",
+     "target": "needs:flood graph series highlight",
+     "action": "needs:highlightGraph on flood",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the graph or the run ends"
+    },
+    {
+     "rung": "reveal",
+     "target": "needs:flood run comparison (no derived facts)",
+     "action": "needs:flood run comparison (no derived facts)",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student has run two settings"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: if you change only the rain amount, what do you expect to happen to the flooded acres? Then tell us how you would keep the other settings the same.",
+     "withdraw": "the student answers, dismisses it, or presses start"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "say",
+     "presenter": "activity",
+     "wording": "Compare your two runs. Which settings changed between them, and what does the graph show?",
+     "withdraw": "the student dismisses it or starts another run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-F-007",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student shows two runs differing in one setting and reads the graph for each (run evidence); Hazbot indicates the settings",
+      "disagree": "stance drops when they change several settings and cannot tell which caused the difference; Hazbot indicates the settings panel",
+      "wonder": "the student wonders about one setting; prediction captured first, then they set up and press start"
+     }
+    },
+    {
+     "id": "ST-F-008",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites runs where changing amount and duration both changed the flooded acres (graph reading); Hazbot indicates the graph",
+      "disagree": "stance drops if a run shows one of them alone decided the result",
+      "wonder": "the student wonders which matters more; prediction first, then their own pair of runs"
+     }
+    },
+    {
+     "id": "ST-X-001",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student shows a multi-change run and a clean one and reads both graphs; Hazbot indicates the graph",
+      "disagree": "stance drops when they see that a confounded run cannot be attributed to one setting",
+      "wonder": "the student wonders; prediction first, then they run one setting changed at a time"
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:flood run comparison (no derived facts)",
+    "needs:flood graph series highlight",
+    "needs:flood graph control (open, close, set range)",
+    "needs:family showSigns on main"
+   ],
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md"
+  },
+  "a2p6": {
+   "wildfire_states": [],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "starting-water-level",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student touches the starting water level or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "gauge-1-tab",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens a gauge tab"
+    },
+    {
+     "rung": "emphasise",
+     "target": "needs:map layer and permeability key target",
+     "action": "needs:highlight on flood map",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the map key"
+    },
+    {
+     "rung": "focus",
+     "target": "gauge-1",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the gauge"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: with the same storm, what do you think a higher starting water level will do to the flooded acres?",
+     "withdraw": "the student answers, dismisses it, or presses start"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "say",
+     "presenter": "activity",
+     "wording": "Look at the gauge and the flood graph for both starting levels. What differs, and where does the risk depend on what is at the place?",
+     "withdraw": "the student dismisses it or starts another run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-F-011",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites two runs with the same storm and different starting water levels, with the gauge or graph reading each (run evidence); Hazbot indicates the gauge",
+      "disagree": "stance drops if their runs show the same flood at both levels",
+      "wonder": "the student wonders how high is high enough; prediction first, then they set the level and press start"
+     }
+    },
+    {
+     "id": "ST-F-013",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites a place where flooding was likely and what it holds (gauge and map reading); Hazbot indicates the gauge region",
+      "disagree": "stance drops if they find a likely-flood place with little to lose, which changes the risk",
+      "wonder": "the student wonders where the risk is highest; prediction first, then a run they start"
+     }
+    },
+    {
+     "id": "ST-F-012",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student names a place that floods most and checks it against what there is to lose (gauge, map); Hazbot indicates the gauge",
+      "disagree": "stance drops once a less-flooded place with more to lose reads as higher risk",
+      "wonder": "the student wonders; prediction first, then they compare places on their own runs"
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:flood run comparison (no derived facts)",
+    "needs:map layer and permeability key target",
+    "needs:map place targets (hospital, Bend Elementary, Route 8)",
+    "needs:highlight on flood map",
+    "needs:family showSigns on main"
+   ],
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md"
+  },
+  "a3p4": {
+   "wildfire_states": [],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "maps-tab",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the Maps tab or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "gauge-2-tab",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens that gauge tab"
+    },
+    {
+     "rung": "emphasise",
+     "target": "needs:map layer and permeability key target",
+     "action": "needs:highlight on flood map",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the permeability key"
+    },
+    {
+     "rung": "focus",
+     "target": "gauge-2",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the gauge"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run the same storm on a different map: do you expect the flooded area to be the same or different? Why?",
+     "withdraw": "the student answers, dismisses it, or presses start"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "say",
+     "presenter": "activity",
+     "wording": "Compare the runs on the two maps. What changed, and which part of the map or key explains it? How sure are you, and why?",
+     "withdraw": "the student dismisses it or starts another run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-F-015",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites the same storm on two maps with different graphs or gauges (run evidence); Hazbot indicates the gauge",
+      "disagree": "stance drops when their two maps give different floods from the same storm",
+      "wonder": "the student wonders what in the map matters; prediction first, then they run another map"
+     }
+    },
+    {
+     "id": "ST-F-014",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites runs on a paved/built map flooding more than a permeable one (graph, key); Hazbot indicates the key",
+      "disagree": "stance drops if their run shows no increase; Hazbot points back to the model",
+      "wonder": "the student wonders how much; prediction first, then their own pair of runs"
+     }
+    },
+    {
+     "id": "ST-X-002",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student shows one run and a second on the same setup, and what they say is sure (run evidence); Hazbot indicates the graph",
+      "disagree": "stance drops once a second run differs or tells them more",
+      "wonder": "the student wonders about repeat runs; prediction first, then they press start again"
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:flood run comparison (no derived facts)",
+    "needs:map layer and permeability key target",
+    "needs:map place targets (hospital, Bend Elementary, Route 8)",
+    "needs:highlight on flood map",
+    "needs:flood graph series highlight",
+    "needs:family showSigns on main"
+   ],
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md"
+  },
+  "a4p5": {
+   "wildfire_states": [],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "levees-button",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student presses the levees button"
+    },
+    {
+     "rung": "indicate",
+     "target": "gauge-3-tab",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens that gauge tab"
+    },
+    {
+     "rung": "emphasise",
+     "target": "needs:levee segment targets",
+     "action": "needs:highlight on flood map",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student places or removes a levee"
+    },
+    {
+     "rung": "focus",
+     "target": "gauge-3",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the gauge"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: where will you put your levee, and what do you expect to happen on both sides of the river?",
+     "withdraw": "the student answers, dismisses it, or presses start"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "say",
+     "presenter": "activity",
+     "wording": "Look at both sides of the river on the map and the gauges. What happened at the places you did not protect?",
+     "withdraw": "the student dismisses it or starts another run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-F-021",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites a run in which water went around the end of a levee (map and gauge reading); Hazbot indicates the gauge",
+      "disagree": "stance drops if their run shows no water around the end; Hazbot points back to the model",
+      "wonder": "the student wonders about another position; prediction first, then they place it and press start"
+     }
+    },
+    {
+     "id": "ST-F-020",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites a run where protecting one place left another worse (gauge or graph reading); Hazbot indicates the gauge",
+      "disagree": "stance drops once their run shows another place flooded more",
+      "wonder": "the student wonders; prediction first, then their own pair of runs"
+     }
+    },
+    {
+     "id": "ST-F-019",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites a run where a levee kept water from its place (gauge reading); Hazbot indicates the gauge",
+      "disagree": "stance drops if the water still arrived there",
+      "wonder": "the student wonders about a better position; prediction first, then they place it themselves"
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:flood run comparison (no derived facts)",
+    "needs:levee segment targets",
+    "needs:map place targets (hospital, Bend Elementary, Route 8)",
+    "needs:flooded-area target on the map",
+    "needs:highlight on flood map",
+    "needs:family showSigns on main"
+   ],
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md"
+  },
+  "a4p7": {
+   "wildfire_states": [],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "levees-button",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student presses the levees button"
+    },
+    {
+     "rung": "indicate",
+     "target": "gauge-1-tab",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens a gauge tab"
+    },
+    {
+     "rung": "emphasise",
+     "target": "needs:map place targets (hospital, Bend Elementary, Route 8)",
+     "action": "needs:highlight on flood map",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the map or the run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "gauge-1",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the gauge"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: with the levees you choose, who do you think will be protected and who will not?",
+     "withdraw": "the student answers, dismisses it, or presses start"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "say",
+     "presenter": "activity",
+     "wording": "Look at the runs. How sure are you about what the model shows, and about a real flood? What would you want to know?",
+     "withdraw": "the student dismisses it or starts another run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-F-023",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites a run where one bank was protected and the other flooded more (gauge reading); Hazbot indicates the gauge",
+      "disagree": "stance drops when their run shows no change on the other bank",
+      "wonder": "the student wonders; prediction first, then they place levees and press start"
+     }
+    },
+    {
+     "id": "ST-F-025",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student separates what repeated runs show from what a real flood might do; Hazbot indicates the graph",
+      "disagree": "stance drops if they treat the model as the real flood; Hazbot points back to the model",
+      "wonder": "the student wonders how to check; prediction first, then repeat runs they start"
+     }
+    },
+    {
+     "id": "ST-F-024",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student weighs what the runs show against waiting (evidence from runs); Hazbot indicates the gauge",
+      "disagree": "stance drops once runs show a levee helping despite uncertainty",
+      "wonder": "the student wonders; prediction first, then another run they start"
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:flood run comparison (no derived facts)",
+    "needs:levee segment targets",
+    "needs:map place targets (hospital, Bend Elementary, Route 8)",
+    "needs:highlight on flood map",
+    "needs:family showSigns on main"
+   ],
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md"
+  },
+  "a5p2": {
+   "wildfire_states": [],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "rain-intensity",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student touches a rain control or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "rain-duration",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student changes the rain duration"
+    },
+    {
+     "rung": "emphasise",
+     "target": "needs:flood graph series highlight",
+     "action": "needs:highlightGraph on flood",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the graph"
+    },
+    {
+     "rung": "focus",
+     "target": "flood-area",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the Total Flood graph"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run an extreme storm: how do you expect the flooded acres and the days flooded to change from a usual storm?",
+     "withdraw": "the student answers, dismisses it, or presses start"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "say",
+     "presenter": "activity",
+     "wording": "Compare the extreme and the usual storm on the graph. What does it show about the area flooded and for how long?",
+     "withdraw": "the student dismisses it or starts another run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-F-026",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites an extreme-rain run with a larger or longer flood than a usual one (graph reading); Hazbot indicates the graph",
+      "disagree": "stance drops if their run shows no bigger or longer flood",
+      "wonder": "the student wonders how much heavier; prediction first, then they set the rain and press start"
+     }
+    },
+    {
+     "id": "ST-F-009",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites the graph staying high after the rain stopped (time slider); Hazbot indicates the graph",
+      "disagree": "stance drops when the graph shows flooding after the rain ends",
+      "wonder": "the student wonders how long it lasts; prediction first, then they run it"
+     }
+    },
+    {
+     "id": "ST-F-017",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites places not under water that are still affected (map and gauge); Hazbot indicates the map",
+      "disagree": "stance drops when their map shows only flooded places affected",
+      "wonder": "the student wonders; prediction first, then they look at the map in a run they start"
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:flood run comparison (no derived facts)",
+    "needs:flood graph series highlight",
+    "needs:flood graph control (open, close, set range)",
+    "needs:map place targets (hospital, Bend Elementary, Route 8)",
+    "needs:family showSigns on main"
+   ],
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md"
+  },
+  "a5p4": {
+   "wildfire_states": [],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "maps-tab",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the Maps tab or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "gauge-2-tab",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens that gauge tab"
+    },
+    {
+     "rung": "emphasise",
+     "target": "needs:map layer and permeability key target",
+     "action": "needs:highlight on flood map",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the map key"
+    },
+    {
+     "rung": "focus",
+     "target": "flood-area",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the graph"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run the future map: do you expect the same storm to flood it more, less or the same as today? Why?",
+     "withdraw": "the student answers, dismisses it, or presses start"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "say",
+     "presenter": "activity",
+     "wording": "Compare the future run with today on the graph and gauges. Which factors in the model changed, and how do they work together?",
+     "withdraw": "the student dismisses it or starts another run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-F-027",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites the same storm on the two maps, with graph and gauge readings for each (run evidence); Hazbot indicates the graph",
+      "disagree": "stance drops if their runs show no worse flood on the future map",
+      "wonder": "the student wonders about each factor; prediction first, then they run the other map"
+     }
+    },
+    {
+     "id": "ST-F-028",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites runs where rain, land, ground and water table each changed the flood (graph readings); Hazbot indicates the settings",
+      "disagree": "stance drops if a run shows one factor alone decided the result",
+      "wonder": "the student wonders about one factor; prediction first, then they change it themselves"
+     }
+    },
+    {
+     "id": "ST-X-004",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student separates what the model showed from what a real flood would do; Hazbot indicates the model",
+      "disagree": "stance drops once they see the model is a simplified copy",
+      "wonder": "the student wonders how far it applies; prediction first, then a run they start"
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:flood run comparison (no derived facts)",
+    "needs:map layer and permeability key target",
+    "needs:highlight on flood map",
+    "needs:flood graph series highlight",
+    "needs:family showSigns on main"
+   ],
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md"
+  },
+  "a5p5": {
+   "wildfire_states": [],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "levees-button",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student presses the levees button"
+    },
+    {
+     "rung": "indicate",
+     "target": "gauge-3-tab",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens that gauge tab"
+    },
+    {
+     "rung": "emphasise",
+     "target": "needs:levee segment targets",
+     "action": "needs:highlight on flood map",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student places a levee"
+    },
+    {
+     "rung": "focus",
+     "target": "gauge-3",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the gauge"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: with your levees and extreme rain, do you think the city will stay dry? What about places farther down the river?",
+     "withdraw": "the student answers, dismisses it, or presses start"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "say",
+     "presenter": "activity",
+     "wording": "Look at the city and the places down the river in your run. What does the model show about what the levees did?",
+     "withdraw": "the student dismisses it or starts another run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-F-029",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites a run where the city stayed dry in extreme rain and the gauge reading for it; Hazbot indicates the gauge",
+      "disagree": "stance drops once an extreme run floods the city despite the levees",
+      "wonder": "the student wonders how many levees; prediction first, then they place them and press start"
+     }
+    },
+    {
+     "id": "ST-F-030",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites a run where protecting one place raised water farther down (gauge reading); Hazbot indicates the gauge",
+      "disagree": "stance drops if their run shows no change downstream",
+      "wonder": "the student wonders; prediction first, then their own pair of runs"
+     }
+    },
+    {
+     "id": "ST-F-031",
+     "poser": "family",
+     "leads_to": {
+      "agree": "the student cites extreme rain on the paved map flooding more than usual rain (graph reading); Hazbot indicates the graph",
+      "disagree": "stance drops if the run shows no extra difficulty",
+      "wonder": "the student wonders; prediction first, then they run it"
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:flood run comparison (no derived facts)",
+    "needs:levee segment targets",
+    "needs:map place targets (hospital, Bend Elementary, Route 8)",
+    "needs:highlight on flood map",
+    "needs:family showSigns on main"
+   ],
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md"
+  }
+ }
+}

@@ -1,0 +1,913 @@
+{
+ "statements": [
+  {
+   "id": "ST-W-001",
+   "text": "A fire spreads faster through dry vegetation from a drought than through the same vegetation when it is moist.",
+   "knowledge": "K-LP-W-C4",
+   "pages": [
+    "lesson:W:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-C4 on A2P3 and the Teacher Edition key that drought lowers the energy needed to ignite (wording is ours)"
+  },
+  {
+   "id": "ST-W-002",
+   "text": "To compare two zones fairly I should change only the drought level and keep the terrain and vegetation the same.",
+   "knowledge": "K-LP-W-R1",
+   "pages": [
+    "lesson:W:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-R1 on A2P3 (controlled comparison) (wording is ours)"
+  },
+  {
+   "id": "ST-W-003",
+   "text": "Where I put the spark in a zone does not change how the fire spreads.",
+   "misconception": "MC-W-spark-location-irrelevant",
+   "pages": [
+    "lesson:W:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MC-W-spark-location-irrelevant; Task 43 spark-placement coverage (wording is ours)"
+  },
+  {
+   "id": "ST-W-004",
+   "text": "My answer about which zone spread faster has to match the runs I actually did, and say why.",
+   "knowledge": "K-LP-W-R2",
+   "pages": [
+    "lesson:W:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-R2 evidence and mechanism (wording is ours)"
+  },
+  {
+   "id": "ST-W-005",
+   "text": "If I change the terrain and the drought together, I can still tell which one made the difference.",
+   "misconception": "MC-X-confounded-comparison",
+   "pages": [
+    "lesson:W:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-01; A2P3 asks for two zones matched to two photos (wording is ours)"
+  },
+  {
+   "id": "ST-W-006",
+   "text": "A stronger wind makes a fire burn more acres in the same amount of time.",
+   "knowledge": "K-LP-W-C4",
+   "pages": [
+    "lesson:W:a2p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "evidence ev:W:a2p4:369412 (wording is ours)"
+  },
+  {
+   "id": "ST-W-007",
+   "text": "A fire only needs air to be there; how much air blows past it does not change how it burns.",
+   "misconception": "MC-W-oxygen-role-unclear",
+   "pages": [
+    "lesson:W:a2p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-01 and the A2P4 oxygen question ev:W:a2p4:370877 (wording is ours)"
+  },
+  {
+   "id": "ST-W-008",
+   "text": "The fire on a mountain behaves differently only because of the wind, not because of the slope.",
+   "misconception": "MC-W-wind-not-slope",
+   "pages": [
+    "lesson:W:a2p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Task 25 Wind code (72 of 500) (wording is ours)"
+  },
+  {
+   "id": "ST-W-009",
+   "text": "When I change only the wind speed I should keep the spark in the same spot.",
+   "knowledge": "K-LP-W-R1",
+   "pages": [
+    "lesson:W:a2p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-R1 on A2P4 (wording is ours)"
+  },
+  {
+   "id": "ST-W-010",
+   "text": "Wind helps a fire sometimes and not other times, so I cannot say wind makes it spread faster.",
+   "misconception": "MC-X-causes-dont-add",
+   "pages": [
+    "lesson:W:a2p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-02 (wording is ours)"
+  },
+  {
+   "id": "ST-W-011",
+   "text": "A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom.",
+   "knowledge": "K-LP-W-C4",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a2p5:369418, the key that wildfires spread faster going uphill (wording is ours)"
+  },
+  {
+   "id": "ST-W-012",
+   "text": "Fire runs faster downhill because gravity pulls it down.",
+   "misconception": "MC-W-gravity",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Task 25 Gravity code (15 of 500) (wording is ours)"
+  },
+  {
+   "id": "ST-W-013",
+   "text": "A fire is like a ball: it goes downhill faster than uphill.",
+   "misconception": "MC-W-ball-rolling",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Teacher Edition te:W:26829 exemplar (wording is ours)"
+  },
+  {
+   "id": "ST-W-014",
+   "text": "There is more oxygen at the top of a mountain, so a fire that starts there burns faster.",
+   "misconception": "MC-W-more-oxygen-at-top",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Task 25 Oxygen Access code (22 of 500) (wording is ours)"
+  },
+  {
+   "id": "ST-W-015",
+   "text": "It is hotter at the top of the mountain, so a fire that starts there spreads faster.",
+   "misconception": "MC-W-warmer-at-top",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Task 25 Air temperature code (9 of 500) (wording is ours)"
+  },
+  {
+   "id": "ST-W-016",
+   "text": "Thin, closely spaced vegetation like grass lets a fire spread faster than forest does.",
+   "knowledge": "K-LP-W-C4",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p2:369434 correct choice Grass (wording is ours)"
+  },
+  {
+   "id": "ST-W-017",
+   "text": "Keeping drought and terrain the same is what makes vegetation the only difference between the zones.",
+   "knowledge": "K-LP-W-R1",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p2:369437 (wording is ours)"
+  },
+  {
+   "id": "ST-W-018",
+   "text": "Some kinds of vegetation cannot burn at all.",
+   "misconception": "MC-W-some-fuels-wont-burn",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-09 (wording is ours)"
+  },
+  {
+   "id": "ST-W-019",
+   "text": "On the graph, the zone whose line ends highest is the zone where the fire spread fastest.",
+   "misconception": "MC-X-slope-height-confusion",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-03; the A3P2 hint about slope of the line; think-aloud N = 4 (wording is ours)"
+  },
+  {
+   "id": "ST-W-020",
+   "text": "There is more vegetation at the top of the mountain, so the fire spreads faster from there.",
+   "misconception": "MC-W-more-fuel-at-top",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Task 25 Veg Access code (88 of 500) (wording is ours)"
+  },
+  {
+   "id": "ST-W-021",
+   "text": "A forest where every fire has been put out for many years has more dead fuel on the ground and can burn a larger area.",
+   "knowledge": "K-LP-W-C7",
+   "pages": [
+    "lesson:W:a3p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p3:370881 and ev:W:a3p3:369438 (wording is ours)"
+  },
+  {
+   "id": "ST-W-022",
+   "text": "Putting out every fire keeps a forest safe, so there is less left to burn later.",
+   "misconception": "MC-W-suppression-means-less-fuel",
+   "pages": [
+    "lesson:W:a3p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "A3P3 key that suppression builds fuel (wording is ours)"
+  },
+  {
+   "id": "ST-W-023",
+   "text": "When something burns it just disappears, so a burned place has no fuel left in it.",
+   "misconception": "MC-W-fuel-used-up",
+   "pages": [
+    "lesson:W:a3p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-03 (wording is ours)"
+  },
+  {
+   "id": "ST-W-024",
+   "text": "Dry, thick, closely spaced vegetation with high wind gives the most intense fire.",
+   "knowledge": "K-LP-W-R5",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p4:370882 (wording is ours)"
+  },
+  {
+   "id": "ST-W-025",
+   "text": "The fire that burns the most acres fastest is also the most intense fire.",
+   "misconception": "MC-W-spread-equals-intensity",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "A3 objective: spread is distinct from intensity (wording is ours)"
+  },
+  {
+   "id": "ST-W-026",
+   "text": "A bigger fire is always a hotter fire.",
+   "misconception": "MC-W-bigger-is-hotter",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-05 (wording is ours)"
+  },
+  {
+   "id": "ST-W-027",
+   "text": "Wind and dryness each add their own part, so together they just add up.",
+   "misconception": "MC-X-causes-dont-add",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-02 and LP-W-R5 (wording is ours)"
+  },
+  {
+   "id": "ST-W-028",
+   "text": "In a forest with less built-up fuel more trees survive a fire.",
+   "knowledge": "K-LP-W-C7",
+   "pages": [
+    "lesson:W:a3p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p5:369452 and ev:W:a3p5:371193 (wording is ours)"
+  },
+  {
+   "id": "ST-W-029",
+   "text": "Once a patch has burned, the fuel is gone and nothing there can burn again.",
+   "misconception": "MC-W-fuel-used-up",
+   "pages": [
+    "lesson:W:a3p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-03 (wording is ours)"
+  },
+  {
+   "id": "ST-W-030",
+   "text": "To compare the forests fairly I need every setting the same except the forest type.",
+   "knowledge": "K-LP-W-R1",
+   "pages": [
+    "lesson:W:a3p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p5:371193 (wording is ours)"
+  },
+  {
+   "id": "ST-W-031",
+   "text": "Running the same setup again can give a different fire.",
+   "knowledge": "K-LP-W-C5",
+   "pages": [
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a4p1:371809 (correct: No, not the same) (wording is ours)"
+  },
+  {
+   "id": "ST-W-032",
+   "text": "One run of the model is enough to say which town will burn.",
+   "misconception": "MC-X-single-run",
+   "pages": [
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "A4P1 asks for an unchanged run three times (wording is ours)"
+  },
+  {
+   "id": "ST-W-033",
+   "text": "A town's risk depends on how likely the fire is to reach it and how much harm it would do there.",
+   "knowledge": "K-LP-W-C6",
+   "pages": [
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-C6; ev:W:a4p1:371811 (wording is ours)"
+  },
+  {
+   "id": "ST-W-034",
+   "text": "Nobody can say which town is more at risk, because a fire can go anywhere.",
+   "misconception": "MC-X-outcome-approach",
+   "pages": [
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-07 and MX-08 (wording is ours)"
+  },
+  {
+   "id": "ST-W-035",
+   "text": "If the three runs look different, the model must be broken.",
+   "misconception": "MC-X-variation-as-error",
+   "pages": [
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-10 (wording is ours)"
+  },
+  {
+   "id": "ST-W-036",
+   "text": "Helitack drops and firelines work best when the fire has just started.",
+   "knowledge": "K-LP-W-R6",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a4p4:371857 (wording is ours)"
+  },
+  {
+   "id": "ST-W-037",
+   "text": "A fireline always stops a fire once the fire reaches it.",
+   "misconception": "MC-W-mitigation-always-works",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Teacher Edition note that firelines fail in strong wind (wording is ours)"
+  },
+  {
+   "id": "ST-W-038",
+   "text": "Water puts a fire out by neutralising the flames.",
+   "misconception": "MC-W-water-neutralises",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-08 (wording is ours)"
+  },
+  {
+   "id": "ST-W-039",
+   "text": "After a good fire-fighting move the line on the graph gets flatter.",
+   "knowledge": "K-LP-W-P2",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Teacher Edition A4P4 graph-slope tip (wording is ours)"
+  },
+  {
+   "id": "ST-W-040",
+   "text": "I know how to find the steepness of a line in maths class, but I cannot say what it tells me about the fire.",
+   "misconception": "MC-X-slope-not-in-science",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-05 (wording is ours)"
+  },
+  {
+   "id": "ST-W-041",
+   "text": "Where I put the firelines and helitacks changes which towns the fire reaches.",
+   "knowledge": "K-LP-W-C7",
+   "pages": [
+    "lesson:W:a4p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a4p6:371859 (wording is ours)"
+  },
+  {
+   "id": "ST-W-042",
+   "text": "If the model shows my town is saved, a real fire would not burn it either.",
+   "misconception": "MC-X-model-is-world",
+   "pages": [
+    "lesson:W:a4p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-06 (wording is ours)"
+  },
+  {
+   "id": "ST-W-043",
+   "text": "I can improve my plan by trying different placements and comparing the runs.",
+   "knowledge": "K-LP-W-R6",
+   "pages": [
+    "lesson:W:a4p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-R6 on A4P6 (wording is ours)"
+  },
+  {
+   "id": "ST-W-044",
+   "text": "Severe drought makes a wildfire harder to contain than a moderate drought does.",
+   "knowledge": "K-LP-W-C8",
+   "pages": [
+    "lesson:W:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a5p5:371873 (wording is ours)"
+  },
+  {
+   "id": "ST-W-045",
+   "text": "Firelines and helitacks will contain a fire even in severe drought.",
+   "misconception": "MC-W-mitigation-always-works",
+   "pages": [
+    "lesson:W:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a5p5:373008 (wording is ours)"
+  },
+  {
+   "id": "ST-W-046",
+   "text": "Wildfires are always started by accident and do nothing good for the land.",
+   "misconception": "MC-W-wildfire-always-accidental",
+   "pages": [
+    "lesson:W:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-10 (wording is ours)"
+  },
+  {
+   "id": "ST-W-047",
+   "text": "The model leaves things out, so what it shows about future fires is a guide, not a prediction.",
+   "knowledge": "K-LP-W-R4",
+   "pages": [
+    "lesson:W:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-R4 (wording is ours)"
+  },
+  {
+   "id": "ST-X-001",
+   "text": "I can change several settings at once and still tell which one caused the difference.",
+   "misconception": "MC-X-confounded-comparison",
+   "pages": [
+    "lesson:W:a2p3",
+    "lesson:F:a2p1",
+    "lesson:C:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "MX-01 across the three simulations (wording is ours)"
+  },
+  {
+   "id": "ST-X-002",
+   "text": "One run of the model is enough to say what will happen.",
+   "misconception": "MC-X-single-run",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:C:a13p3",
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "single-run note in the cross-cutting literature (wording is ours)"
+  },
+  {
+   "id": "ST-X-003",
+   "text": "The line on the graph is a picture of what happened, so its ups and downs are the shape of the thing on the map.",
+   "misconception": "MC-X-graph-as-picture",
+   "pages": [
+    "lesson:W:a2p5",
+    "lesson:F:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "MX-04 (wording is ours)"
+  },
+  {
+   "id": "ST-X-004",
+   "text": "What the model shows is what the real world would do.",
+   "misconception": "MC-X-model-is-world",
+   "pages": [
+    "lesson:F:a5p4",
+    "lesson:C:a13p3",
+    "lesson:W:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "MX-06 (wording is ours)"
+  },
+  {
+   "id": "ST-X-005",
+   "text": "Change one setting at a time and keep the rest the same, then compare the runs.",
+   "knowledge": "K-LP-F-R3",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "LP-F-R3 control of variables, the same idea as LP-W-R1 (wording is ours)"
+  },
+  {
+   "id": "ST-X-006",
+   "text": "Small differences between runs are just chance, and it is the overall trend that matters.",
+   "knowledge": "K-LP-C-R5",
+   "pages": [
+    "lesson:C:a13p3",
+    "lesson:C:a11p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "LP-C-R5 chance and the overall trend (wording is ours)"
+  }
+ ]
+}

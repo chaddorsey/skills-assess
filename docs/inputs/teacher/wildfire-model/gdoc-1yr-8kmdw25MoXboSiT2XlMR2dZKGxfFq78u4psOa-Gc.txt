@@ -1,0 +1,72 @@
+﻿Wildfire Module with Hazbot: 
+Standards Alignment (NGSS, NSES, AAAS)
+
+
+	Standards Alignments
+National Research Council (2012). A framework for K–12 science education: Practices, crosscutting concepts, and core ideas. Washington, DC: National Academies Press.
+Science and Engineering Practices:
+* Developing and Using Models
+* Planning and carrying out investigations
+* Analyzing and Interpreting Data
+* Constructing explanations
+* Engaging in Argument from Evidence
+Crosscutting Concepts:
+* Patterns
+* Systems and System Models
+Disciplinary Core Ideas:
+ESS2: Earth’s Systems
+        ESS2.D: Weather and Climate
+(Grade 8 expectations) Weather and climate are influenced by interactions involving sunlight, the ocean, the atmosphere, ice, landforms, and living things. These interactions vary with latitude, altitude, and local and regional geography, all of which can affect oceanic and atmospheric flow patterns. Because these patterns are so complex, weather can be predicted only probabilistically. (p.188) 
+
+
+(Grade 12 expectations) Global climate models incorporate scientists’ best knowledge of physical and chemical processes and of the interactions of relevant systems. They are tested by their ability to fit past climate variations. Current models predict that, although future regional climate changes will be complex and varied, average global temperatures will continue to rise. (p.199) 
+
+
+ESS3: Earth and Human Activity
+ESS3.B: Natural Hazards
+(Grade 8 expectations) Some natural hazards, such as volcanic eruptions and severe weather, are preceded by phenomena that allow for reliable predictions. Others, such as earthquakes, occur suddenly and with no notice, and thus they are not yet predictable However, mapping the history of natural hazards in a region, combined with the understanding of related geological forces can help forecast the locations and likelihoods of future events. (p. 194) 
+
+
+(Grade 12 expectations) Natural hazards can be local, regional, or global in origin, and their risks increase as populations grow. Human activities can contribute to the frequency and intensity of some natural hazards. (p.194) 
+
+
+NGSS Standards
+
+
+NGSS Lead States. (2013). Next generation science standards: For states, by states. Washington, DC: The National Academies Press.
+
+
+Middle School
+MS-ESS3-2. Analyze and interpret data on natural hazards to forecast future catastrophic events and inform the development of technologies to mitigate their effects. 
+
+
+High School
+HS-ESS3-5. Analyze geoscience data and the results from global climate models to make an evidence-based forecast of the current rate of global or regional climate change and associated future impacts to Earth systems. ()
+
+
+HS-ESS3-6. Use a computational representation to illustrate the relationships among Earth systems and how those relationships are being modified due to human activity.
+National Science Education Standards (NRC, 1996)
+National Research Council (1996). National science education standards. Washington, DC: National Academy Press.
+
+
+Content Standard F: Science in Personal and Social Perspectives
+
+
+Grades 5-8
+Natural Hazards
+8FSPSP3.1 Internal and external processes of the earth system cause natural hazards, events that change or destroy human and wildlife habitats, damage property, and harm or kill humans. Natural hazards include earthquakes, landslides, wildfires, volcanic eruptions, floods, storms, and even possible impacts of asteroids.(p.168)
+
+
+Risks and Benefits
+8FSPSP4.1 Risk analysis considers the type of hazard and estimates the number of people that might be exposed and the number likely to suffer consequences. The results are used to determine the options for reducing or eliminating risks. (p.169)
+
+
+8FSPSP4.3 Individuals can use a systematic approach to thinking critically about risks and benefits. Examples include applying probability estimates to risks and comparing them to estimated personal and social benefits. (p. 169)
+
+
+Grades 9-12
+Natural and Human-Induced Hazards
+12FSPSP5.3 Some hazards, such as earthquakes, volcanic eruptions, and severe weather, are rapid and spectacular. But there are slow and progressive changes that also result in problems for individuals and societies. For example, change in stream channel position, erosion of bridge foundations, sedimentation in lakes and harbors, coastal erosion, and continuing erosion and wasting of soil and landscapes can all negatively affect society. (p.199)
+
+
+12FSPSP5.4 Natural and human-induced hazards present the need for humans to assess potential danger and risk. Many changes in the environment designed by humans bring benefits to society, as well as cause risks. Students should understand the costs and trade-offs of various hazards—ranging from those with minor risk to a few people to major catastrophes with major risk to many people. The scale of events and the accuracy with which scientists and engineers can (and cannot) predict events are important considerations. (p.199).

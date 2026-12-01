@@ -1,0 +1,1101 @@
+{
+ "cards": {
+  "a2p3": {
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md",
+   "wildfire_states": [
+    "WS-1",
+    "WS-2",
+    "WS-3",
+    "WS-4",
+    "WS-5",
+    "WS-6",
+    "WS-8",
+    "WS-9"
+   ],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "terrain-button",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the terrain panel or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "spark-button",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student places a spark or a run starts"
+    },
+    {
+     "rung": "emphasise",
+     "target": "start-button",
+     "action": "pulse",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "a run starts"
+    },
+    {
+     "rung": "reveal",
+     "target": "graph-tab",
+     "action": "openGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student closes the graph or a run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "zone",
+     "action": "highlight",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student starts a run or the zone is no longer in view"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: which zone do you expect to burn more acres, the drier one or the moister one? What makes you think so?",
+     "withdraw": "the student answers or dismisses it, or a run starts"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Which settings did you change between your two runs, and which did you keep the same? Look at your runs on the graph.",
+     "withdraw": "the student answers, dismisses it, or sets up a new run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-W-001",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies two runs that differ only in drought and the acres-over-time reading from each; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run and graph line. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair where drought is the same but the spread differs because something else changed, or a graph reading that shows no difference; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a pair of runs that differ only in drought; a prediction is captured first; avatars indicate the terrain panel drought control and the start button (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-002",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run pair with terrain and vegetation held fixed and only drought changed; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited two runs. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair where drought alone was not the only change; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names what to hold fixed while changing drought; a prediction is captured first; avatars indicate the terrain panel controls (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-X-001",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a confounded run pair and a reading showing the difference cannot be credited to one setting; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited confounded runs. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies two runs changing several settings, and an attempt to credit one that the graph cannot support; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a run pair changing one setting and one changing two; a prediction is captured first; avatars indicate the terrain panel controls (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:family showSigns on main",
+    "needs:saved-run comparison (plan 005)",
+    "needs:thinking-box statement surface"
+   ]
+  },
+  "a2p4": {
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md",
+   "wildfire_states": [
+    "WS-1",
+    "WS-2",
+    "WS-3",
+    "WS-4",
+    "WS-5",
+    "WS-6",
+    "WS-8",
+    "WS-9"
+   ],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "terrain-wind",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the wind control or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "terrain-wind",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student changes the wind or a run starts"
+    },
+    {
+     "rung": "emphasise",
+     "target": "spark-button",
+     "action": "pulse",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student places the spark or a run starts"
+    },
+    {
+     "rung": "reveal",
+     "target": "graph-tab",
+     "action": "openGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student closes the graph or a run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "graph-line",
+     "action": "highlightGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the graph or starts a new run"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: what do you expect a stronger wind to do to the fire? What will you keep the same?",
+     "withdraw": "the student answers or dismisses it, or a run starts"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Your two runs used different wind. Did the spark stay in the same place, and the other settings stay the same? What does the graph show?",
+     "withdraw": "the student answers, dismisses it, or starts a new run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-W-006",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies two runs differing only in wind and the acres burned at the same time in each; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run and graph line. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a pair of runs where stronger wind gives no larger burned area at the same time; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a pair of runs with only the wind changed; a prediction is captured first; avatars indicate the wind control and the start button (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-008",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run on flat ground and one on the mountain with the same wind, showing the slope makes no difference; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run pair. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair with the same wind where slope alone changes the spread; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a run pair that changes slope and holds wind; a prediction is captured first; avatars indicate the terrain and wind controls (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-009",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies two runs with the spark in the same place showing the wind effect cleanly; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run pair. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies two runs with different spark places showing a confounded wind effect; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a run pair that moves the spark and one that does not; a prediction is captured first; avatars indicate the spark button and wind control (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:family showSigns on main",
+    "needs:saved-run comparison (plan 005)",
+    "needs:thinking-box statement surface"
+   ]
+  },
+  "a2p5": {
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md",
+   "wildfire_states": [
+    "WS-1",
+    "WS-2",
+    "WS-3",
+    "WS-4",
+    "WS-5",
+    "WS-6",
+    "WS-8",
+    "WS-9"
+   ],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "terrain-button",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the terrain panel or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "spark-button",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student places a spark or a run starts"
+    },
+    {
+     "rung": "emphasise",
+     "target": "right-panel-tab",
+     "action": "pulse",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the right panel or a run starts"
+    },
+    {
+     "rung": "reveal",
+     "target": "graph-tab",
+     "action": "openGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student closes the graph or a run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "burning",
+     "action": "highlight",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student starts a run or the region leaves view"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: if the fire starts at the bottom of the hill, will it reach the top faster or slower than a fire that starts at the top reaches the bottom? Why?",
+     "withdraw": "the student answers or dismisses it, or a run starts"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Compare the two runs. Where did each spark start, and what did you keep the same? What does the graph show about how fast each spread?",
+     "withdraw": "the student answers, dismisses it, or starts a new run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-W-011",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run from the bottom and one from the top with all else held fixed, and the time each took to reach the far end; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run pair and graph reading. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair where the top-start fire is not slower, or a pair that differs in more than the spark place; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a pair of runs that differ only in spark position; a prediction is captured first; avatars indicate the spark button and the start button (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-012",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run showing a downhill fire spreading faster, with a reason that does not depend on the model; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run showing that fire spreads uphill faster, which the gravity idea does not predict; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names runs started uphill and downhill; a prediction is captured first; avatars indicate the spark button (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-X-003",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a graph reading matched to the burned area on the map at the same time; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited graph line and burned region. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run where the graph line rises while the burned area looks the same, or the reverse; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a run where the graph and the map are read side by side; a prediction is captured first; avatars indicate the graph and the burned region (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:family showSigns on main",
+    "needs:saved-run comparison (plan 005)",
+    "needs:thinking-box statement surface"
+   ]
+  },
+  "a3p2": {
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md",
+   "wildfire_states": [
+    "WS-1",
+    "WS-2",
+    "WS-3",
+    "WS-4",
+    "WS-5",
+    "WS-6",
+    "WS-8",
+    "WS-9"
+   ],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "terrain-button",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the terrain panel or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "zone",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student selects a zone or a run starts"
+    },
+    {
+     "rung": "emphasise",
+     "target": "start-button",
+     "action": "pulse",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "a run starts"
+    },
+    {
+     "rung": "reveal",
+     "target": "graph-tab",
+     "action": "openGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student closes the graph or a run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "zone1",
+     "action": "highlightGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the lines or starts a new run"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: which vegetation do you expect to burn fastest, and which to burn slowest? What will you keep the same in the zones?",
+     "withdraw": "the student answers or dismisses it, or a run starts"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Look at the graph. Which zone burned fastest by the line, and how do you know from the runs rather than from where the line ends?",
+     "withdraw": "the student answers, dismisses it, or starts a new run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-W-016",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies two runs, grass and forest, with drought and terrain held fixed, and the burned acres at the same time; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run pair and graph line. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair where forest spreads as fast or faster than grass; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a pair of runs that differ only in vegetation; a prediction is captured first; avatars indicate the terrain panel vegetation control (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-017",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run pair with drought and terrain the same and vegetation changed; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited two runs. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair in which drought or terrain also differed; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names what must be held fixed in a vegetation comparison; a prediction is captured first; avatars indicate the terrain panel controls (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-019",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a graph where the highest end is also the fastest, and the slopes read from it; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited graph lines. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a graph where one line ends highest but another rose faster earlier; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a reading of two lines by their slope rather than their end; a prediction is captured first; avatars indicate the graph lines (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:family showSigns on main",
+    "needs:saved-run comparison (plan 005)",
+    "needs:thinking-box statement surface"
+   ]
+  },
+  "a3p3": {
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md",
+   "wildfire_states": [
+    "WS-1",
+    "WS-2",
+    "WS-3",
+    "WS-4",
+    "WS-5",
+    "WS-6",
+    "WS-8",
+    "WS-9"
+   ],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "terrain-button",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the terrain panel or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "burned-region",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student looks at the burned area or a run ends"
+    },
+    {
+     "rung": "emphasise",
+     "target": "start-button",
+     "action": "pulse",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "a run starts"
+    },
+    {
+     "rung": "reveal",
+     "target": "graph-tab",
+     "action": "openGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student closes the graph or a run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "burned",
+     "action": "highlight",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student starts a new run or the region leaves view"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: if every fire in this forest has been put out for years, do you expect a later fire to burn less, the same, or more? Why?",
+     "withdraw": "the student answers or dismisses it, or a run starts"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Compare your runs on the graph. What did you change between them, and what does the burned area say about fuel that was left unburned?",
+     "withdraw": "the student answers, dismisses it, or starts a new run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-W-021",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run on a long-suppressed forest and one on a forest that burned recently, with the acres burned in each; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run pair and burned region. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair where the suppressed forest burns no more than the other; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a pair of runs that differ only in fire history; a prediction is captured first; avatars indicate the terrain panel controls (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-022",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run in which the suppressed forest burns less, with an account of why; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run showing a suppressed forest burning a larger area; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names how a suppressed and an unsuppressed forest would burn; a prediction is captured first; avatars indicate the terrain panel controls (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-023",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a burned region that has no fuel left, shown in the model; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited burned region. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run where fuel remains in a burned place, or a mechanism that keeps burned fuel as ash and heat; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names what is left in a burned place; a prediction is captured first; avatars indicate the burned region (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:family showSigns on main",
+    "needs:saved-run comparison (plan 005)",
+    "needs:thinking-box statement surface"
+   ]
+  },
+  "a3p4": {
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md",
+   "wildfire_states": [
+    "WS-1",
+    "WS-2",
+    "WS-3",
+    "WS-4",
+    "WS-5",
+    "WS-6",
+    "WS-8",
+    "WS-9"
+   ],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "terrain-wind",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the wind control or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "terrain-button",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the terrain panel or a run starts"
+    },
+    {
+     "rung": "emphasise",
+     "target": "start-button",
+     "action": "pulse",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "a run starts"
+    },
+    {
+     "rung": "reveal",
+     "target": "graph-tab",
+     "action": "openGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student closes the graph or a run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "graph-line",
+     "action": "highlightGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the lines or starts a new run"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: which combination of dryness, vegetation and wind do you expect to give the most intense fire? How would you tell a more intense fire from a bigger one?",
+     "withdraw": "the student answers or dismisses it, or a run starts"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Look at your runs. Which settings did you change from run to run, and does the graph show the same fire for each combination?",
+     "withdraw": "the student answers, dismisses it, or starts a new run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-W-024",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run with dry, thick vegetation and high wind and the graph line showing it the steepest; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run and graph line. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run with these settings that is not the most intense; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a run with all three settings set against one with one set; a prediction is captured first; avatars indicate the terrain panel and wind controls (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-025",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run where the largest burned area is also the fastest rising line; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run and graph line. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair where the fire burning most acres is not the one that rose fastest; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names two runs read by area and by rate; a prediction is captured first; avatars indicate the graph lines (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-027",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run set showing wind and dryness effects that simply add; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run set. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run set where the effects of wind and dryness together exceed their separate effects; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names runs with wind alone, dryness alone, and both; a prediction is captured first; avatars indicate the wind and terrain controls (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:family showSigns on main",
+    "needs:saved-run comparison (plan 005)",
+    "needs:thinking-box statement surface"
+   ]
+  },
+  "a3p5": {
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md",
+   "wildfire_states": [
+    "WS-1",
+    "WS-2",
+    "WS-3",
+    "WS-4",
+    "WS-5",
+    "WS-6",
+    "WS-8",
+    "WS-9"
+   ],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "terrain-button",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student opens the terrain panel or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "burned-region",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student looks at the burned area or a run ends"
+    },
+    {
+     "rung": "emphasise",
+     "target": "start-button",
+     "action": "pulse",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "a run starts"
+    },
+    {
+     "rung": "reveal",
+     "target": "graph-tab",
+     "action": "openGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student closes the graph or a run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "burned",
+     "action": "highlight",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student starts a new run or the region leaves view"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: in which forest will more trees survive a fire, one with built-up fuel or one without? What will you keep the same?",
+     "withdraw": "the student answers or dismisses it, or a run starts"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Look at your two runs. Which setting did you change, and what did you keep the same? What does the burned area show about what survived?",
+     "withdraw": "the student answers, dismisses it, or starts a new run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-W-028",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run pair differing only in forest fuel build-up and the area burned in each; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run pair and burned region. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair where more trees survive the build-up forest; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a pair of runs that differ only in fuel build-up; a prediction is captured first; avatars indicate the terrain panel controls (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-030",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run pair with every setting the same except the forest type; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run pair. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair where a second setting also changed; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names what would have to be kept the same; a prediction is captured first; avatars indicate the terrain panel controls (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-029",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a burned patch that cannot burn again in the model, shown by a run; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run and burned region. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run where fuel remains and a patch burns again; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names whether a burned patch can burn again; a prediction is captured first; avatars indicate the burned region (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:family showSigns on main",
+    "needs:saved-run comparison (plan 005)",
+    "needs:thinking-box statement surface"
+   ]
+  },
+  "a4p1": {
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md",
+   "wildfire_states": [
+    "WS-1",
+    "WS-2",
+    "WS-6",
+    "WS-9"
+   ],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "spark-button",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student places a spark or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "town",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student looks at the town or a run starts"
+    },
+    {
+     "rung": "emphasise",
+     "target": "start-button",
+     "action": "pulse",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "a run starts"
+    },
+    {
+     "rung": "reveal",
+     "target": "graph-tab",
+     "action": "openGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student closes the graph or a run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "town",
+     "action": "highlight",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student starts a run or the town leaves view"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: do you expect the same fire every time you run the same setup? Which town do you think is at more risk, and why?",
+     "withdraw": "the student answers or dismisses it, or a run starts"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "You have run this setup more than once. What was the same and what was different between the runs, and what does that say about risk to each town?",
+     "withdraw": "the student answers, dismisses it, or starts another run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-W-031",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies two runs of the same setup that gave different burned areas; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run pair. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies two runs of the same setup that gave identical results every time; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names whether the same setup gives the same fire; a prediction is captured first; avatars indicate the spark and start buttons (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-032",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a single run reaching the town, supported by a reading of one result; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited single run. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a second run of the same setup in which the town does not burn; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names how many runs would say which town burns; a prediction is captured first; avatars indicate the start button (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-033",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies runs counting how often fire reaches each town and what it would cost there; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited several runs and town. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run set where a town is reached often but costs little; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names how likely and how harmful a fire is for each town; a prediction is captured first; avatars indicate the town and start button (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:family showSigns on main",
+    "needs:saved-run comparison (plan 005)",
+    "needs:thinking-box statement surface",
+    "needs:repeated-run tally"
+   ]
+  },
+  "a4p4": {
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md",
+   "wildfire_states": [
+    "WS-1",
+    "WS-2",
+    "WS-3",
+    "WS-6",
+    "WS-7",
+    "WS-8",
+    "WS-9"
+   ],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "fireline-button",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student selects a tool or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "helitack-button",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student selects a tool or a run starts"
+    },
+    {
+     "rung": "emphasise",
+     "target": "start-button",
+     "action": "pulse",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "a run starts"
+    },
+    {
+     "rung": "reveal",
+     "target": "graph-tab",
+     "action": "openGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student closes the graph or a run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "graph-line",
+     "action": "highlightGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the graph or starts a new run"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: if you place a fireline or helitack, where and when will you use it, and what do you expect the graph line to do? Will you run once with no help first?",
+     "withdraw": "the student answers or dismisses it, or a run starts"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Compare your run with help and your run without. What changed, and how does the slope of the line tell you?",
+     "withdraw": "the student answers, dismisses it, or starts a new run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-W-036",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run with an early fireline or helitack and one with a late one, comparing burned area; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run pair. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair where the late move works as well as the early one; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a pair of runs differing only in when help is used; a prediction is captured first; avatars indicate the fireline and helitack buttons (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-037",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run where a fireline stops the fire; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run where the fire crosses the fireline; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names where a fireline would not hold; a prediction is captured first; avatars indicate the fireline button (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-039",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a graph line that flattens after a move, read by its slope; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited graph line. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run where a good move does not flatten the line, or where the line flattens for another reason; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names what the line would do after a move; a prediction is captured first; avatars indicate the graph line and the fireline button (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:family showSigns on main",
+    "needs:saved-run comparison (plan 005)",
+    "needs:thinking-box statement surface"
+   ]
+  },
+  "a4p6": {
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md",
+   "wildfire_states": [
+    "WS-1",
+    "WS-2",
+    "WS-3",
+    "WS-6",
+    "WS-7",
+    "WS-8",
+    "WS-9"
+   ],
+   "ladder": [
+    {
+     "rung": "glance",
+     "target": "fireline-button",
+     "action": "lookAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student selects a tool or a run starts"
+    },
+    {
+     "rung": "indicate",
+     "target": "helitack-button",
+     "action": "pointAt",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student selects a tool or a run starts"
+    },
+    {
+     "rung": "emphasise",
+     "target": "town",
+     "action": "pulse",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student looks at the town or a run starts"
+    },
+    {
+     "rung": "reveal",
+     "target": "graph-tab",
+     "action": "openGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student closes the graph or a run ends"
+    },
+    {
+     "rung": "focus",
+     "target": "graph-line",
+     "action": "highlightGraph",
+     "presenter": "hazbot",
+     "wording": null,
+     "withdraw": "the student reads the graph or starts a new run"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: where will you place firelines and helitacks to save the town? Will you run once with none first?",
+     "withdraw": "the student answers or dismisses it, or a run starts"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Compare your plans. What did you change between them, and which plan saved more of the town? What does the model leave out of a real fire?",
+     "withdraw": "the student answers, dismisses it, or starts a new run"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-W-041",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies two runs that differ only in placement and the towns reached in each; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run pair and town. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair where different placement reaches the same towns; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a pair of runs differing only in placement; a prediction is captured first; avatars indicate the fireline and helitack buttons (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-042",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a model run of a saved town with a reason the real fire matches; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies an account of what the model leaves out that a real fire has; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names what a real fire has that the model lacks; a prediction is captured first; avatars indicate the model and the town (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-043",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a sequence of runs where each plan improves on the last; the family member holds the idea on a sign (on a family sign; see not_possible); Hazbot indicates the cited run set. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run set where trying different placements does not improve the result; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a run set comparing placements; a prediction is captured first; avatars indicate the fireline and helitack buttons (pointAt) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:family showSigns on main",
+    "needs:saved-run comparison (plan 005)",
+    "needs:thinking-box statement surface"
+   ]
+  },
+  "a5p5": {
+   "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md",
+   "wildfire_states": [
+    "WS-1",
+    "WS-6",
+    "WS-7",
+    "WS-9"
+   ],
+   "note": "A5P5 has no Hazbot on purpose: independence is the end state. The ladder holds only page-level ask rungs (presenter activity); no avatar acts on the interface, and no statement is posed by a family sign.",
+   "ladder": [
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Before you run it: how do you expect a severe drought to change what firelines and helitacks can do? Run a baseline with no help first.",
+     "withdraw": "the student answers or dismisses it, or a run starts; Hazbot is absent here by design"
+    },
+    {
+     "rung": "ask",
+     "target": "prompt",
+     "action": "setPrompt",
+     "presenter": "activity",
+     "wording": "Compare your runs. What did you change between them, and how far does what the model shows about future fires reach beyond the model?",
+     "withdraw": "the student answers or dismisses it; the page asks, Hazbot is absent here by design"
+    }
+   ],
+   "statements": [
+    {
+     "id": "ST-W-044",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies a run at moderate drought and one at severe drought, with all else held fixed; the family member holds the idea on a sign (on a family sign; see not_possible); the page names the cited run pair. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a run pair where severe drought is as easy to contain; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names a pair of runs differing only in drought; a prediction is captured first; the page names the terrain panel drought control (no Hazbot on this page) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    },
+    {
+     "id": "ST-W-047",
+     "poser": "family",
+     "leads_to": {
+      "agree": "The student supplies an account of what the model leaves out, tied to a run; the family member holds the idea on a sign (on a family sign; see not_possible); the page names the cited run. Recorded as support, with the assistance state.",
+      "disagree": "The student supplies a case where the model shows a future fire as a certain prediction; the holder's stance drops from confident to unsure when the evidence bears on it (on a family sign; see not_possible). Recorded as refutation.",
+      "wonder": "The student names what the model would need to predict a fire; a prediction is captured first; the page names the model (no Hazbot on this page) and nothing is pressed for the student; the run's outcome is then recorded."
+     }
+    }
+   ],
+   "not_possible": [
+    "needs:family showSigns on main",
+    "needs:saved-run comparison (plan 005)"
+   ]
+  }
+ }
+}

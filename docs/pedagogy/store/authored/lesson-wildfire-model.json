@@ -1,0 +1,1403 @@
+{
+ "module": "wildfire-model",
+ "learning_points": [
+  {
+   "id": "LP-W-C1",
+   "kind": "content",
+   "text": "W1. Wildfire is an unplanned fire that burns in a natural area such as a forest, grassland, or prairie. Hazards from wildfire consist of intense and widespread fire and heavy smoke.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1, W1"
+  },
+  {
+   "id": "LP-W-C2",
+   "kind": "content",
+   "text": "W2. Wildfires become natural hazards when they approach a region where people live.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1, W2"
+  },
+  {
+   "id": "LP-W-C3",
+   "kind": "content",
+   "text": "W3. Wildfire hazards can cause damages and losses (negative impacts) to (man-made and environmental) resources important to humans.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1, W3"
+  },
+  {
+   "id": "LP-W-C4",
+   "kind": "content",
+   "text": "W4. Factors influencing wildfire formation and progression are drought, vegetation type, topography, wind strength & direction, and so on.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1, W4"
+  },
+  {
+   "id": "LP-W-C5",
+   "kind": "content",
+   "text": "W5. (ontic uncertainty) Predicting the likelihood of wildfire occurrences and how much impact they incur involves uncertainty.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1, W5"
+  },
+  {
+   "id": "LP-W-C6",
+   "kind": "content",
+   "text": "W6. (epistemic uncertainty) Assessing risk involves both uncertainty and impact at a specific location in time. Uncertainty is caused by unpredictability in wildfire behaviors (changes in path, intensity, and time (rate) and in human behaviors",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1, W6"
+  },
+  {
+   "id": "LP-W-C7",
+   "kind": "content",
+   "text": "W7. Human actions can increase or decrease short-term and long-term wildfire risks.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1, W7"
+  },
+  {
+   "id": "LP-W-C8",
+   "kind": "content",
+   "text": "W8. Future wildfire risks increase given climate change and land management.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1, W8"
+  },
+  {
+   "id": "LP-W-P1",
+   "kind": "practice",
+   "text": "Plan an investigation individually and collaboratively, and in the design: identify independent and dependent variables and controls, what tools are needed to do the gathering, how measurements will be recorded, and how many data are needed to support a claim.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/11-science-practices.md",
+   "locator": "2.4 Practice 3 (Planning and Carrying Out Investigations), grades 6-8; the module names this practice in 2.1 (SEPs 2, 3, 4, 6 and 7)"
+  },
+  {
+   "id": "LP-W-P2",
+   "kind": "practice",
+   "text": "Construct, analyze, and/or interpret graphical displays of data and/or large data sets to identify linear and nonlinear relationships.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/11-science-practices.md",
+   "locator": "2.4 Practice 4 (Analyzing and Interpreting Data), grades 6-8"
+  },
+  {
+   "id": "LP-W-P3",
+   "kind": "practice",
+   "text": "Use and/or develop a model of simple systems with uncertain and less predictable factors.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/11-science-practices.md",
+   "locator": "2.4 Practice 2 (Developing and Using Models), grades 6-8"
+  },
+  {
+   "id": "LP-W-P4",
+   "kind": "practice",
+   "text": "Construct an explanation that includes qualitative or quantitative relationships between variables that predict(s) and/or describe(s) phenomena.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/11-science-practices.md",
+   "locator": "2.4 Practice 6 (Constructing Explanations and Designing Solutions), grades 6-8"
+  },
+  {
+   "id": "LP-W-P5",
+   "kind": "practice",
+   "text": "Construct, use, and/or present an oral and written argument supported by empirical evidence and scientific reasoning to support or refute an explanation or a model for a phenomenon or a solution to a problem.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/11-science-practices.md",
+   "locator": "2.4 Practice 7 (Engaging in Argument from Evidence), grades 6-8"
+  },
+  {
+   "id": "LP-W-P6",
+   "kind": "practice",
+   "text": "Undertake a design project, engaging in the design cycle, to construct and/or implement a solution that meets specific design criteria and constraints.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/11-science-practices.md",
+   "locator": "2.4 Practice 6 (Constructing Explanations and Designing Solutions), grades 6-8"
+  },
+  {
+   "id": "LP-W-R1",
+   "kind": "reasoning",
+   "text": "In this activity, students will practice setting up controlled experiments by changing one factor while keeping others constant.",
+   "basis": "verbatim",
+   "source": "docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md",
+   "locator": "U004 Quick Start Guide, Activity 3 (control of variables; also 6-durable-skills.md 5.1 \"Explore and diagnose the system\" and 8-geoscience-reasoning-frame.md section 8 on Pyle)"
+  },
+  {
+   "id": "LP-W-R2",
+   "kind": "reasoning",
+   "text": "Make the claim agree with the runs actually made, and give a mechanism that says how the evidence supports it (evidence evaluation and logical warrant), most often by naming a side of the Fire Triangle.",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/6-durable-skills.md",
+   "locator": "5.2 Critical thinking: \"Evidence evaluation\" and \"Logical warrant\"; module standard stated in 4-activity-sequence.md 7.2 (parts 3 and 4)"
+  },
+  {
+   "id": "LP-W-R3",
+   "kind": "reasoning",
+   "text": "encourage them to include uncertainty when making predictions, which is a core practice used when predicting near-term and long-term outcomes.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "5.2 Activity 5 (A5.P1 Teacher Edition); also 6-durable-skills.md 5.2 \"Uncertainty\": repeat runs before committing to a risk judgment"
+  },
+  {
+   "id": "LP-W-R4",
+   "kind": "reasoning",
+   "text": "Judge what the simulation leaves out and how far a model run bears on a real fire (simulation-to-world judgement): laboratory and computer models are repeatable, but how they bear on a particular real case is uncertain.",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/8-geoscience-reasoning-frame.md",
+   "locator": "section 9 \"Frodeman on models\"; 6-durable-skills.md 5.2 \"Model assumptions and limits\"; A4P4 and A5P5 questions on limits"
+  },
+  {
+   "id": "LP-W-R5",
+   "kind": "reasoning",
+   "text": "A combination of factors (dry vegetation, high winds) will produce the most intense fires.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "4.6 Teacher Edition target for A3.P4 (multi-factor interaction; systems thinking as links between factors, 8-geoscience-reasoning-frame.md section 8)"
+  },
+  {
+   "id": "LP-W-R6",
+   "kind": "reasoning",
+   "text": "Searching for effective or optimized solutions through iterative trial-and-error, refining strategies across successive trials",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/2-island-derivations.md",
+   "locator": "section on the inquiry-type layers, LA 3 (Mitigation column)"
+  }
+ ],
+ "fading": [
+  {
+   "text": "Instruction specificity falls from six numbered click-steps naming each click (Click Setup; adjust Zone 1 and Zone 2 to match the photos; Click Next, then OK; place one Spark in each zone; Start the model) on A2P3 to 3-5 step or bullet lists in Activity 3 (A3P4 is \"Run the model using various settings\"), to two-sentence instructions on A4P6, to \"Place one spark anywhere you want\" on A5P5.",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "7.3 row \"Instruction specificity\"; PAGES.md A2P3, A3P4, A4P6, A5P5"
+  },
+  {
+   "text": "The graphical \"Hints\" cartoon beside the simulation is present on A2P3-A2P5 and A3P2-A3P5, present on A4P4 only where new tools (helitack, fireline) appear, and absent on A4P1, A4P6 and A5P5.",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "7.3 row \"Graphical Hints cartoon\""
+  },
+  {
+   "text": "The comparison design moves from given (two zones matched to two photos on A2P3; one side of the comparison supplied as a 0 mph image on A2P4), to student-built (three-way comparison on A3P2), to open search (A3P4, make the most intense fire), to replication of a fixed setup (A4P1), to a student-designed intervention strategy (A4P4, A4P6, A5P5).",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "7.3 row \"Comparison design\"; 7-simulation-progression.md \"The progression, read across\""
+  },
+  {
+   "text": "Control of variables moves from implicit in the setup instructions (A2P3 photo matching; terrain fixed by the preset on A2P5), to explicit in the instructions (\"Leaving all other conditions the same\", A3P2), to asked about afterwards only (A3P2, A3P5 questions; on A3P5 it is no longer in the instructions), to replaced by the opposite rule \"do not change the setup\" on A4P1 and A4P4.",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "7.3 row \"Control of variables\"; 4.7 (A3.P5 note)"
+  },
+  {
+   "text": "Evidence capture moves from a snapshot with no graph (A2P3), to a snapshot with the graph and a slope-reading hint (A2P5, A3P2, A3P3), to an annotated snapshot (A3P5, circle surviving trees), to two snapshots across replicates (A4P1), to a snapshot chosen to support a claim (A4P6), to no snapshot at all (A4P4, A5P5).",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "7.3 row \"Evidence capture\"; 4.12 table"
+  },
+  {
+   "text": "The answer format after the simulation moves from describe, choose, explain with an inline hint (A2P3), to choose, explain, map to the Fire Triangle, justify the design (Activity 3), to reporting one's own outcome through multiple-choice items with no key, explaining success or failure, and generalising (A4P4, A4P6, A5P5). Six of eight post-simulation multiple-choice items on A4P4, A4P6 and A5P5 have no key because the answer depends on the student's own run.",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "7.3 rows \"Answer format\" and \"Keyed versus un-keyed claims\""
+  },
+  {
+   "text": "Hazbot is introduced on A2P3 (first use; must be clicked once to unlock the questions), is the same through A4P6, and is declared absent on A5P5; the Quick Start Guide describes A5P5 as a chance to assess independent use of the Wildfire Explorer without Hazbot support.",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "7.3 row \"Hazbot\"; TEACHER-RESOURCES.md U004 Assessment/feedback"
+  },
+  {
+   "text": "Use this investigation as an opportunity to assess how well students can use the Wildfire Explorer independently, without Hazbot support.",
+   "basis": "verbatim",
+   "source": "docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md",
+   "locator": "U004 Quick Start Guide, Assessment/feedback (A5P5)"
+  },
+  {
+   "text": "Three things are never faded and are the same on every simulation page: the gate, the Instructions callout, and the claim-then-explain ordering.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "7.3, closing paragraph (the source labels the paragraph an inference)"
+  },
+  {
+   "text": "Support fades from procedural (\"which buttons\") toward epistemic (\"is this a fair test\", \"does your evidence support your claim\"), and the last investigation removes the procedural supports and Hazbot at once; the gate text is still present on A5P5 although its instructions say there is no Hazbot Analysis.",
+   "basis": "inferred",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "7.3 closing paragraph; 4.11 \"Configuration conflict\"",
+   "inferred_from": "the 7.3 table rows (instruction specificity, hint cartoon, comparison design, Hazbot) read across A2P3 to A5P5, and the A5P5 gate configuration in 4.11"
+  }
+ ],
+ "notes": [
+  {
+   "text": "Investigate the occurrence of real-world wildfires",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1 right column, \"students will be able to\" performance for W1 (belongs to LP-W-C1)"
+  },
+  {
+   "text": "Determine under what conditions (geographical, climate, and weather) a wildfire becomes a hazard for a community (city, town in region).",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1 right column, \"students will be able to\" performance for W2 (belongs to LP-W-C2)"
+  },
+  {
+   "text": "Link hazards to impacts of wildfires to homes, farms, and human health.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1 right column, \"students will be able to\" performance for W3 (belongs to LP-W-C3)"
+  },
+  {
+   "text": "Using a simulation, investigate how moisture content, wind speed, wind directions, topography and vegetation types can affect the spread of wildfires.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1 right column, \"students will be able to\" performance for W4 (belongs to LP-W-C4)"
+  },
+  {
+   "text": "Recognize that predicting future wildfire risks is complex because of uncertainties in (not knowing exactly about)",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1 right column, \"students will be able to\" performance for W5 (belongs to LP-W-C5)"
+  },
+  {
+   "text": "Investigate and explain how wind speed and direction affect a town's risk.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1 right column, \"students will be able to\" performance for W6 (belongs to LP-W-C6)"
+  },
+  {
+   "text": "Describe ways in which firefighters and homeowners can mitigate risks and impacts of wildfires.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1 right column, \"students will be able to\" performance for W7 (belongs to LP-W-C7)"
+  },
+  {
+   "text": "Predict and explain how increase in atmospheric temperature due to climate change might affect long-term wildfire risks.",
+   "basis": "verbatim",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1 right column, \"students will be able to\" performance for W8 (belongs to LP-W-C8)"
+  },
+  {
+   "text": "Page numbering is inconsistent across the sources: hazbotRules 41 (A4P1), 44 (A4P4) and 46 (A4P6) in sequence 830 are the pages the older task numbering calls 43, 45 and 47; hazbotRules 23-35 and 54 are the same in both. The inquiry typing below uses the sequence 830 number and says which older number it corresponds to.",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2-island-derivations.md",
+   "locator": "2.4 page-numbering table (Task 41/42 old 43; 44/45 old 45; 46/47 old 47; 54/55 old 54)"
+  },
+  {
+   "text": "Content goals W1-W3 are met on the Activity 1 pages and are not tied to a simulation page here; the module background infers W1-W3 ~ Activity 1, W4 ~ Activities 2-3, W5-W7 ~ Activity 4 (W7 also Activity 3 suppression), W8 ~ Activity 5. The page-to-goal assignments below follow that inference and the pages' own questions.",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/5-original-module-background.md",
+   "locator": "3.1 closing inference paragraph"
+  },
+  {
+   "text": "Practice learning points are the NGSS Appendix F elements for grades 6-8 quoted in 11-science-practices.md 2.4; the file's section 5 observable indicators are its own inference, not NGSS text. The module's own documents name practices three ways (SEPs 2, 3, 4, 6, 7; or 2, 3, 4, 7; or 2, 4, 7); LP-W-P5 and LP-W-P6 are tied only to the pages where the questions ask for evidence-supported claims or a design.",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/11-science-practices.md",
+   "locator": "2.1 closing paragraph; TEACHER-RESOURCES.md U005 lists the five practices"
+  }
+ ],
+ "pages": {
+  "a2p3": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "A2/A3 task 1 of the eleven, hazbotRules=23: a controlled comparison of factors on one outcome (spread or intensity). The published typing is seven causal tasks (Tasks 1 to 7, hazbotRules 23-35), one forecasting (Task 8) and three mitigation (Tasks 9 to 11). Task 23 is the representative causal task (control of variables, zone to zone on drought).",
+    "basis": "paraphrase",
+    "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+    "locator": "line 855 (NARST/published inquiry typing); README.md \"Inquiry typing is settled as seven causal tasks (23-35)\"; 4-activity-sequence.md section 1 table for the page to hazbotRules map"
+   },
+   "learning_points": [
+    "LP-W-C4",
+    "LP-W-P1",
+    "LP-W-P4",
+    "LP-W-R1",
+    "LP-W-R2"
+   ],
+   "background": [
+    {
+     "text": "Before this page the student has had Activity 1 (wildfire in the U.S., acres-burned trend, hazard, impact and risk vocabulary) and A2P1-A2P2 (fire season, the Camp Fire, the Fire Triangle video and fuel items). The page assumes no earlier use of the simulation.",
+     "basis": "inferred",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 1 outline, A1.P1-A2.P2 purposes",
+     "inferred_from": "the outline table rows A1.P2-A2.P2 and the fact that A2.P3 is described as the first use of Wildfire Explorer and Hazbot"
+    },
+    {
+     "text": "SIM 1 - Drought Investigation: first use of Wildfire Explorer and Hazbot; two-zone comparison of drought level.",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 1, A2.P3 row"
+    },
+    {
+     "text": "A drought is a long period of unusually dry weather caused by warm temperatures, a lack of rain, or both.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P3 text block (vocabulary supplied on the page)"
+    },
+    {
+     "text": "The Wildfire Explorer is a model that allows you to simulate wildfires similar to what scientists do when they study wildfires.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P3 text block (what the model is)"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "numbered-steps",
+     "text": "1. Click Setup. 2. Click on Zone 1. Adjust the terrain type, vegetation type, and drought index to match Photo 1. 3. Click on Zone 2. Adjust the terrain type, vegetation type, and drought index to match Photo 2. 4. Click Next, then OK! 5. Place one Spark in each zone. 6. Start the model.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P3 \"Instructions\" block (the six numbered click-steps)"
+    },
+    {
+     "kind": "comparison-image",
+     "text": "Photo 1 on the left shows dry grass on hills during a drought.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P3 text block, photo captions (Photo 2: green grass on hills during normal conditions)"
+    },
+    {
+     "kind": "prescribed-settings",
+     "text": "Matching both zones to the photos fixes terrain and vegetation to the same kind and leaves drought as the only difference, so the fair-test setup is built into the instructions and never named.",
+     "basis": "inferred",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.1 Evidence and Teacher Edition target",
+     "inferred_from": "the 4.1 statement that \"both photos show hills with the same kind of vegetation, so matching both zones to the photos leaves drought as the only difference\""
+    },
+    {
+     "kind": "worked-example",
+     "text": "Wildfire Explorer allows you to set up different environmental conditions in each zone so that you can compare wildfire spread!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.1 Told (caption of the \"Hints\" cartoon beside the simulation)"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "You can change the setup and run the model as many times as you like.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P3 \"Instructions\" block (licenses repetition)"
+    },
+    {
+     "kind": "snapshot-prompt",
+     "text": "After the fires are done spreading in both zones, take a snapshot.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P3 Image Question 372284"
+    },
+    {
+     "kind": "hint",
+     "text": "Hint: Consider how much moisture is in the plants.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P3 Open Response 370874 (inline hint toward the fuel-moisture mechanism)"
+    },
+    {
+     "kind": "gating",
+     "text": "Run the model and click Hazbot Analysis before you answer the questions!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 0 headline finding 2 and section 4 (identical on all 11 simulation embeds)"
+    }
+   ],
+   "student_evidence": [
+    {
+     "text": "Task 23 (this page; legacy module without Hazbot), N = 852 students: students who never ran the simulation got the claim right 23-29% of the time, against 91-96% for students with at least one fair test (target-variable control-of-variables run).",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/README.md",
+     "locator": "Findings, \"From 2-island-derivations.md\" (Task 23, N = 852); 2-island-derivations.md 2.1 pattern table (N = 852 and N = 847 passes)"
+    },
+    {
+     "text": "Task 23: claim correct 66.3% (N = 890), but fewer than 15% of students reached the \"meets expectation\" explanation (explanation score 0-4; 3 -> 14.0%, 4 -> 0.7%; N = 847); the best simulation pattern lifts mean explanation score only from about 1.6 to about 1.85.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2-island-derivations.md",
+     "locator": "Task 23 outcomes (Wildfire_tasks L765-781 as summarised in section 2.1)"
+    },
+    {
+     "text": "Task 23: only 11.0% of students included a target-variable control-of-variables streak (96% correct against 67% without); returning to the simulation after making a claim is the strongest behavioural correlate of a correct claim (r = 0.41, N = 852); 36% enabled the graph feature.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2-island-derivations.md",
+     "locator": "2.1 streak-based coding paragraph; early-pass correlation table (S_after_C r = 0.41; graph_displayed 36%)"
+    },
+    {
+     "text": "Parameter coverage on Task 23: only 36% of students ever ran \"no drought\" and 54% ever ran \"medium\", the focal variable being drought.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "e5 \"Readings that bear on rule design\" (parameter coverage table)"
+    },
+    {
+     "text": "Think-aloud (N = 4, 2026-10-27, Hazbot v1): students did not know when to click Hazbot and dismissed the first pop-up instead of pressing \"Show me\"; they cleared the model before reaching the snapshot question.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "additions list item 5 (first direct observation of students using Hazbot v1)"
+    },
+    {
+     "text": "Published across all eleven tasks: an average of 22.8% of students (SD = 7.6%) did not run the simulation but still engaged with the claim and explanation, ranging 15.5% to 41.0% by task; an average of 12.6% ran only the default settings across the seven causal tasks.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "NARST 2027 proposal summary, \"Non-use\" (line 868)"
+    }
+   ]
+  },
+  "a2p4": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "A2/A3 task 2 of the eleven, hazbotRules=24: a controlled comparison of factors on one outcome (spread or intensity). The published typing is seven causal tasks (Tasks 1 to 7, hazbotRules 23-35), one forecasting (Task 8) and three mitigation (Tasks 9 to 11). Comparison is trial to trial (wind speed and direction; one reference image supplied), not zone to zone.",
+    "basis": "paraphrase",
+    "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+    "locator": "line 855 (NARST/published inquiry typing); README.md \"Inquiry typing is settled as seven causal tasks (23-35)\"; 4-activity-sequence.md section 1 table for the page to hazbotRules map"
+   },
+   "learning_points": [
+    "LP-W-C4",
+    "LP-W-P1",
+    "LP-W-P2",
+    "LP-W-R1"
+   ],
+   "background": [
+    {
+     "text": "In the last investigation, you learned that drought can make wildfires spread faster.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P4 text block"
+    },
+    {
+     "text": "The Fire Triangle (heat, fuel, oxygen) was taught on A2P2 and is used on this page's last question (higher wind speed increases oxygen); the Graph tab is first introduced on this page.",
+     "basis": "inferred",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.2 and section 1 A2.P2/A2.P4 rows",
+     "inferred_from": "A2.P2 purpose \"The Fire Triangle (heat, fuel, oxygen) introduced by video\" and the A2.P4 question \"Which side of the Fire Triangle does higher wind speed increase?\""
+    },
+    {
+     "text": "You might have noticed the Graph tab on the Wildfire Explorer. It shows you the number of acres burned in each zone.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P4 text block (graph introduced)"
+    },
+    {
+     "text": "While there are multiple zones in each WFE investigation, the wind setting is the same for all zones!",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md",
+     "locator": "U004 Quick Start Guide, simulation guidance (wind is global)"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "in-sim-instructions",
+     "text": "Leave the zones as they are and click Next.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P4 \"Instructions\" block (bulleted click list; the last bullet is \"Click the play button.\")"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "Use the slider to change the wind speed.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P4 \"Instructions\" block"
+    },
+    {
+     "kind": "comparison-image",
+     "text": "Here's a snapshot of the burned area of a wildfire that burned with no wind (0 mph). It includes the graph showing the acres burned.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P4 text block; the only page where the comparison condition is supplied as a finished image (AS 4.2)"
+    },
+    {
+     "kind": "prescribed-settings",
+     "text": "Go back to the model and set the wind speed to 20 mph and place a spark in the same area as the snapshot to the left.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P4 Image Question 370876"
+    },
+    {
+     "kind": "hint",
+     "text": "Open the Graph while the fire is burning to watch its progress.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P4 Image Question 370876"
+    },
+    {
+     "kind": "hint",
+     "text": "Use the graph, observations of the fire front (the red area), and the time counter in the upper left as evidence from the model.",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.2 Teacher Edition target (an unattached teacher tip)"
+    },
+    {
+     "kind": "snapshot-prompt",
+     "text": "Take a snapshot after the wildfire has stopped burning.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P4 Image Question 370876"
+    },
+    {
+     "kind": "gating",
+     "text": "Run the model and click Hazbot Analysis before you answer the questions!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 0 headline finding 2 and section 4"
+    }
+   ],
+   "student_evidence": [
+    {
+     "text": "Think-aloud (N = 4): nobody opened the graph unprompted, although this is the page that introduces the Graph tab; three of four students did not understand slope.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "additions list item 5; table row \"Graph-reading help\" (line 762)"
+    },
+    {
+     "text": "Published across tasks: causal tasks need fewer runs (task-level averages 1.5 to 6.8; all-task average 3.3, SD 1.8) because most required controlled conditions between zones within a run.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "NARST/published engagement paragraph (line 857)"
+    }
+   ]
+  },
+  "a2p5": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "A2/A3 task 3 of the eleven, hazbotRules=25: a controlled comparison of factors on one outcome (spread or intensity). The published typing is seven causal tasks (Tasks 1 to 7, hazbotRules 23-35), one forecasting (Task 8) and three mitigation (Tasks 9 to 11). Factor is spark location (bottom vs top of a mountain) on a fixed-terrain preset.",
+    "basis": "paraphrase",
+    "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+    "locator": "line 855 (NARST/published inquiry typing); README.md \"Inquiry typing is settled as seven causal tasks (23-35)\"; 4-activity-sequence.md section 1 table for the page to hazbotRules map"
+   },
+   "learning_points": [
+    "LP-W-C4",
+    "LP-W-P2",
+    "LP-W-P4",
+    "LP-W-R2"
+   ],
+   "background": [
+    {
+     "text": "Wind and drought are just some of the factors that affect how fast wildfires can spread.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P5 text block"
+    },
+    {
+     "text": "Below, both zones are set to mountain terrain.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P5 text block (preset mountainTwoZoneFixedTerrain fixes terrain)"
+    },
+    {
+     "text": "The mechanism is then taught explicitly on the next page (A2.P6 matchstick video).",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.3 Teacher Edition target (the preheating mechanism is taught after this page, not before)"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "prescribed-settings",
+     "text": "In Zone 1, place a spark at the bottom of a mountain.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P5 \"Instructions\" block"
+    },
+    {
+     "kind": "prescribed-settings",
+     "text": "In Zone 2, place a spark at the top of a mountain.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P5 \"Instructions\" block"
+    },
+    {
+     "kind": "worked-example",
+     "text": "Click on the landscape to zoom in, rotate, or tilt it to see the elevation in the mountains.",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.3 Told (caption of the hint image)"
+    },
+    {
+     "kind": "snapshot-prompt",
+     "text": "After the fire stops, open the Graph. Click the \"Show All Data\" button. Take a snapshot of the model with the graph open.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A2P5 Image Question 369421"
+    },
+    {
+     "kind": "hint",
+     "text": "If students increase the wind in this task, it may be more difficult to see the uphill spread phenomenon",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.3 Teacher Edition target (teacher tip: ask them to slow the wind down)"
+    },
+    {
+     "kind": "gating",
+     "text": "Run the model and click Hazbot Analysis before you answer the questions!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 0 headline finding 2 and section 4"
+    }
+   ],
+   "student_evidence": [
+    {
+     "text": "Quick Start Guide: students may need help placing sparks at the bottom and top of the mountain.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md",
+     "locator": "U004 Student difficulties (\"They may need help placing sparks at these locations.\")"
+    }
+   ]
+  },
+  "a3p2": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "A2/A3 task 4 of the eleven, hazbotRules=32: a controlled comparison of factors on one outcome (spread or intensity). The published typing is seven causal tasks (Tasks 1 to 7, hazbotRules 23-35), one forecasting (Task 8) and three mitigation (Tasks 9 to 11). Three zones, vegetation the only difference; control of variables is stated in the instructions.",
+    "basis": "paraphrase",
+    "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+    "locator": "line 855 (NARST/published inquiry typing); README.md \"Inquiry typing is settled as seven causal tasks (23-35)\"; 4-activity-sequence.md section 1 table for the page to hazbotRules map"
+   },
+   "learning_points": [
+    "LP-W-C4",
+    "LP-W-P1",
+    "LP-W-P2",
+    "LP-W-R1",
+    "LP-W-R2"
+   ],
+   "background": [
+    {
+     "text": "In the previous activity, you learned that drought, terrain, and wind affect how wildfires spread.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P2 text block"
+    },
+    {
+     "text": "The photos below show three common types of vegetation: grass, shrubs, and forests.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P2 text block"
+    },
+    {
+     "text": "Data reading: number of fires flat but acres burned rising 1983-2025; why?",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 1, A3.P1 row (the preceding data page)"
+    },
+    {
+     "text": "The Fire Triangle mapping (vegetation is fuel) is asked on this page; graph slope as rate of spread is introduced by the hint on this page, not before.",
+     "basis": "inferred",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P2 questions 369436 and image question 369433",
+     "inferred_from": "the A3P2 hint \"A steep slope indicates that the fire is spreading faster\" and the absence of an earlier slope explanation in A2P4/A2P5 text"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "in-sim-instructions",
+     "text": "In this version of the model, there are 3 zones.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P2 \"Instructions\" block"
+    },
+    {
+     "kind": "prescribed-settings",
+     "text": "Leaving all other conditions the same, set each zone to a different vegetation type: Grass, Forest or Shrub.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P2 \"Instructions\" block (control of variables made explicit)"
+    },
+    {
+     "kind": "prescribed-settings",
+     "text": "Leave the wind speed at 0 mph and click OK!",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P2 \"Instructions\" block"
+    },
+    {
+     "kind": "hint",
+     "text": "Hint: Scroll back in the graph and look at the slope of the line for each zone. A steep slope indicates that the fire is spreading faster.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P2 Image Question 369433"
+    },
+    {
+     "kind": "snapshot-prompt",
+     "text": "After you run the model, open the graph to compare the acres burned in each zone.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P2 Image Question 369433"
+    },
+    {
+     "kind": "other",
+     "text": "To compare the wildfire spread with different vegetation types, you needed to keep drought and terrain the same in each zone. Why is that important? Explain.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P2 Open Response 369437 (control of variables asked about afterwards)"
+    },
+    {
+     "kind": "gating",
+     "text": "Run the model and click Hazbot Analysis before you answer the questions!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 0 headline finding 2 and section 4"
+    }
+   ],
+   "student_evidence": [
+    {
+     "text": "Think-aloud (N = 4): three of four students did not understand slope, the concept the A3P2 hint relies on; nobody opened the graph or the vegetation key until asked.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "additions list item 5; table row \"Graph-reading help\" (line 762)"
+    },
+    {
+     "text": "Task 32 parameter coverage (old three-zone design): 83% of students ever ran grass but only 65-66% ran shrub or forest.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "e5 \"Readings that bear on rule design\""
+    }
+   ]
+  },
+  "a3p3": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "A2/A3 task 5 of the eleven, hazbotRules=33: a controlled comparison of factors on one outcome (spread or intensity). The published typing is seven causal tasks (Tasks 1 to 7, hazbotRules 23-35), one forecasting (Task 8) and three mitigation (Tasks 9 to 11). Forest vs Forest with Suppression (fuel load).",
+    "basis": "paraphrase",
+    "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+    "locator": "line 855 (NARST/published inquiry typing); README.md \"Inquiry typing is settled as seven causal tasks (23-35)\"; 4-activity-sequence.md section 1 table for the page to hazbotRules map"
+   },
+   "learning_points": [
+    "LP-W-C4",
+    "LP-W-C7",
+    "LP-W-P2",
+    "LP-W-P5",
+    "LP-W-R2"
+   ],
+   "background": [
+    {
+     "text": "In Activity 1, you learned that in the early 1900s, the U.S. Forest Service started the practice of fire suppression, which is putting out all wildfires as quickly as possible.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P3 text block (recalls A1P4)"
+    },
+    {
+     "text": "Fire suppression has caused many regions to become overgrown.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P3 text block"
+    },
+    {
+     "text": "To represent a forest that has experience years of fire suppression, the Wildfire Explorer now has a new type of vegetation: Forest with Suppression.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P3 text block (new vegetation type introduced)"
+    },
+    {
+     "text": "Two un-gated multiple-choice items on forest photos (what is on the forest floor; which forest has more fuel) come before the simulation, so the fuel idea is stated before the run.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.5 Told and \"Common to all 11\""
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "numbered-steps",
+     "text": "1. Set up one zone to Forest with Suppression and the other zone to regular Forest. 2. Add a Spark to each zone. 3. Start the model and open the Graph. Watch the fire spread in both zones.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P3 \"Instructions\" block (three numbered steps)"
+    },
+    {
+     "kind": "snapshot-prompt",
+     "text": "After you run the model, take a snapshot. Make sure the snapshot includes the graph.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P3 Image Question 369439"
+    },
+    {
+     "kind": "prediction-prompt",
+     "text": "Which type of forest contains more fuel?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P3 pre-simulation Multiple Choice 370881 (un-gated; states the fuel difference before the run)"
+    },
+    {
+     "kind": "other",
+     "text": "Use evidence from the model, your snapshot, and the photos above.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P3 Open Response 369443 (first prompt that asks the student to coordinate three evidence sources)"
+    },
+    {
+     "kind": "gating",
+     "text": "Run the model and click Hazbot Analysis before you answer the questions!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 0 headline finding 2 and section 4"
+    }
+   ],
+   "student_evidence": []
+  },
+  "a3p4": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "A2/A3 task 6 of the eleven, hazbotRules=34: a controlled comparison of factors on one outcome (spread or intensity). The published typing is seven causal tasks (Tasks 1 to 7, hazbotRules 23-35), one forecasting (Task 8) and three mitigation (Tasks 9 to 11). Open goal (make the most intense fire) but the published typing counts it as causal; earlier files list it as classified inconsistently (explanatory or forecasting).",
+    "basis": "paraphrase",
+    "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+    "locator": "line 855 (NARST/published inquiry typing); README.md \"Inquiry typing is settled as seven causal tasks (23-35)\"; 4-activity-sequence.md section 1 table for the page to hazbotRules map"
+   },
+   "learning_points": [
+    "LP-W-C4",
+    "LP-W-P1",
+    "LP-W-R5"
+   ],
+   "background": [
+    {
+     "text": "You have learned so much about wildfires! Vegetation, drought, wind, and terrain all impact how quickly wildfires spread.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P4 text block"
+    },
+    {
+     "text": "Fire intensity measures the amount of heat a wildfire creates as it burns.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P4 text block (new concept: intensity, distinct from spread)"
+    },
+    {
+     "text": "A fuels table and photos, and two un-gated items (which vegetation characteristics give the most intense fires; explain why), come before the simulation.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.6 Told"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "in-sim-instructions",
+     "text": "Run the model using various settings to experiment with Fire Intensity.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P4 \"Instructions\" block (replaces a prescribed comparison)"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "Pause the model and Zoom into the landscape to see the different fire intensity.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P4 \"Instructions\" block"
+    },
+    {
+     "kind": "hint",
+     "text": "The brighter the red color, the more intense the fire.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P4 text block (colour key for intensity)"
+    },
+    {
+     "kind": "prediction-prompt",
+     "text": "Try to create the highest intensity fire that you can!",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P4 Image Question 369445 (goal rather than steps)"
+    },
+    {
+     "kind": "snapshot-prompt",
+     "text": "Pause the model when you see a red (intense) fire front and take a snapshot.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P4 Image Question 369445"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "1. Terrain: 2. Type of vegetation: 3. Drought level: 4. Wind speed:",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.6 Consumed by (pre-filled template in Open Response 372403)"
+    },
+    {
+     "kind": "gating",
+     "text": "Run the model and click Hazbot Analysis before you answer the questions!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 0 headline finding 2 and section 4"
+    }
+   ],
+   "student_evidence": [
+    {
+     "text": "Task 34 parameter coverage: only 43-45% of students ever tried grass, forest or forest with suppression, although the task needs combinations of fuel, wind and drought.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "e5 \"Readings that bear on rule design\""
+    }
+   ]
+  },
+  "a3p5": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "A2/A3 task 7 of the eleven, hazbotRules=35: a controlled comparison of factors on one outcome (spread or intensity). The published typing is seven causal tasks (Tasks 1 to 7, hazbotRules 23-35), one forecasting (Task 8) and three mitigation (Tasks 9 to 11). Forest vs Forest with Suppression again, now asking about tree survival; a \"forecasting inquiry type\" label in the original task document is superseded by the published typing, and the revised task is a two-zone controlled comparison.",
+    "basis": "paraphrase",
+    "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+    "locator": "line 855 (NARST/published inquiry typing); README.md \"Inquiry typing is settled as seven causal tasks (23-35)\"; 4-activity-sequence.md section 1 table for the page to hazbotRules map"
+   },
+   "learning_points": [
+    "LP-W-C4",
+    "LP-W-C7",
+    "LP-W-P4",
+    "LP-W-R1",
+    "LP-W-R5"
+   ],
+   "background": [
+    {
+     "text": "Wildfires that burn in forests that have experienced 100 years of wildfire suppression have more fuel and can have high intensity fires.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P5 text block"
+    },
+    {
+     "text": "Remember the photo of the tree rings in the first activity of this module.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P5 pre-simulation Open Response 372404 (recalls A1P3 burn scars)"
+    },
+    {
+     "text": "The fuel and intensity ideas from A3P3 and A3P4 are assumed; drought and terrain are not told to be held equal in the instructions.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.7 Teacher Edition target and the note on the instructions"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "prediction-prompt",
+     "text": "what do you think will happen to most of the trees in the photo?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P5 pre-simulation Open Response 372404 (un-gated prediction-style item)"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "1. Set one zone to Forest with Suppression. Set the other zone to Forest. 2. Place a Spark in each zone and Start the model. 3. Zoom in and examine the burned areas closely. Then, answer the questions below.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P5 \"Instructions\" block"
+    },
+    {
+     "kind": "snapshot-prompt",
+     "text": "Circle the places in the model that have trees that survived the wildfire.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P5 Image Question 369451 (annotated snapshot)"
+    },
+    {
+     "kind": "hint",
+     "text": "have students look for green dots within the burned areas, which represent surviving trees.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md",
+     "locator": "U004 Quick Start Guide, simulation guidance (teacher tip)"
+    },
+    {
+     "kind": "other",
+     "text": "To best compare the impact of the wildfire on forests with and without wildfire suppression, it is important to set the drought and terrain in each zone the same.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A3P5 Open Response 371193 (control of variables appears only in a question, not in the instructions)"
+    },
+    {
+     "kind": "gating",
+     "text": "Run the model and click Hazbot Analysis before you answer the questions!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 0 headline finding 2 and section 4"
+    }
+   ],
+   "student_evidence": []
+  },
+  "a4p1": {
+   "inquiry": {
+    "type": "forecasting",
+    "reason": "A4P1 (hazbotRules=41) is the one forecasting task, Task 8 of the eleven: the setup is fixed and the student repeats an unchanged run three times and reasons from the spread of outcomes to a town's risk. In the older task numbering it is Task 43 (the one forecasting task); the published typing is one forecasting task (Task 8).",
+    "basis": "paraphrase",
+    "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+    "locator": "line 855 (published typing); README.md \"one forecasting (43)\"; 2-island-derivations.md 2.4 table (Task 41/42 = old 43); 4-activity-sequence.md 4.8"
+   },
+   "learning_points": [
+    "LP-W-C2",
+    "LP-W-C5",
+    "LP-W-C6",
+    "LP-W-P3",
+    "LP-W-R3"
+   ],
+   "background": [
+    {
+     "text": "Risk describes how likely it is that these harmful impacts will happen.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P1 text block (risk vocabulary; hazard, impact and risk were introduced on A1P7)"
+    },
+    {
+     "text": "The student has met no earlier town-based run: this is the first page where towns appear, and the first where changing the setup is the error; the paper cases of uncertain risk (A4P2) come after this page.",
+     "basis": "inferred",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.8 and section 1 A4.P1/A4.P2 rows",
+     "inferred_from": "A4.P2 purpose \"Two paper cases of uncertain risk: unknown lightning-strike location; a wind shift\" is later than A4.P1"
+    },
+    {
+     "text": "The scientific practice changes here: from manipulating one variable to replicating an unchanged condition and reasoning from the spread of outcomes.",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.8"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "prescribed-settings",
+     "text": "In this investigation, you will NOT change the model setup*.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P1 \"Instructions\" block (setup, wind 2 at 270.5 and the spark are fixed by the URL)"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "Observe the starting conditions of the model.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P1 \"Instructions\" block (numbered 1., with four bulleted facts about towns, wind, spark)"
+    },
+    {
+     "kind": "hint",
+     "text": "*Hint: In this investigation, you will run the model several times without changing the setup!",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P1 \"Instructions\" block"
+    },
+    {
+     "kind": "snapshot-prompt",
+     "text": "Take a snapshot after the fire is done burning. Make sure you didn't change the model setup!",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P1 Image Question 371807"
+    },
+    {
+     "kind": "snapshot-prompt",
+     "text": "Restart the model without changing the setup. Take a snapshot after the fire is done burning.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P1 Image Question 371808"
+    },
+    {
+     "kind": "other",
+     "text": "There is no hint image.",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.8 Told (hint cartoon withdrawn)"
+    },
+    {
+     "kind": "gating",
+     "text": "Run the model and click Hazbot Analysis before you answer the questions!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 0 headline finding 2 and section 4"
+    }
+   ],
+   "student_evidence": [
+    {
+     "text": "Original page 43 (the old design, where the student placed the spark): only 38% of students placed the spark as expected. The current A4P1 presets the spark, so this finding is about the earlier design.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "e5 \"Readings that bear on rule design\" (Task 43)"
+    },
+    {
+     "text": "Published: the forecasting task averaged 2.8 simulation runs (all-task average 3.3).",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "published engagement paragraph (line 857)"
+    }
+   ]
+  },
+  "a4p4": {
+   "inquiry": {
+    "type": "mitigation",
+    "reason": "Task 9 of the eleven, hazbotRules=44 (older task number 45): the student iterates interventions (helitack, fireline) against a goal in a fixed or chosen scenario. The published typing is three mitigation tasks (Tasks 9 to 11, hazbotRules 44, 46, 54; older numbering 45, 47, 54).",
+    "basis": "paraphrase",
+    "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+    "locator": "line 855 (published typing); README.md \"three mitigation (45/47/54)\"; 2-island-derivations.md 2.4 table for the 44/45 and 46/47 numbering"
+   },
+   "learning_points": [
+    "LP-W-C7",
+    "LP-W-P6",
+    "LP-W-R4",
+    "LP-W-R6"
+   ],
+   "background": [
+    {
+     "text": "Many wildfires are too intense and too large to be easily put out, so instead firefighters work to contain the fire.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P4 text block"
+    },
+    {
+     "text": "Helitacks: Helicopters or airplanes that fly above fires and drop water to reduce the flames.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P4 text block (vocabulary supplied on the page)"
+    },
+    {
+     "text": "Firelines: Strips of land that have firefighters clear of vegetation in order to stop fire spread.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P4 text block (vocabulary supplied on the page)"
+    },
+    {
+     "text": "Towns, preset wind and sparks were first met on A4P1; household mitigation (defensible zone) is A4P5, after this page.",
+     "basis": "inferred",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 1 A4.P1/A4.P5 rows",
+     "inferred_from": "A4.P5 \"Household mitigation: defensible zone (FEMA graphic)\" follows A4.P4 in the outline"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "numbered-steps",
+     "text": "1. Don't change the model setup.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P4 \"Instructions\" block (four numbered steps: setup fixed; tools become clickable after Start; Fireline pauses the model for drawing; Helitack then click to drop water)"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "the model will pause, giving you time to draw it. Then, click Start to continue running the model.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P4 \"Instructions\" block, step 3 (Fireline)"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "Run the model several times, trying out the different fire containment features.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P4 \"Instructions\" block"
+    },
+    {
+     "kind": "worked-example",
+     "text": "Present only on A4.P4, where new tools appear",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "7.3 row \"Graphical Hints cartoon\" (the only A4-A5 page with a hint cartoon)"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "Using a helitack _____ the spread of the wildfire.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P4 Multiple Choice 371853 (stopped / slowed / had no impact on; no key)"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "Placing a fireline _________ stopped the wildfire from moving in that direction.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P4 Multiple Choice 371855 (always / sometimes / never; no key)"
+    },
+    {
+     "kind": "hint",
+     "text": "An effective mitigation technique should slow the spread, which means it should result in a decrease in slope on the graph.",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.9 Teacher Edition target (teacher tip; the graph is not asked of the student)"
+    },
+    {
+     "kind": "hint",
+     "text": "Hint: Think about fighting fires in the real world.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P4 Open Response 369486 (on the model's design limitation)"
+    },
+    {
+     "kind": "gating",
+     "text": "Run the model and click Hazbot Analysis before you answer the questions!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 0 headline finding 2 and section 4"
+    }
+   ],
+   "student_evidence": [
+    {
+     "text": "Original Task 45 (n = 552): 5.7 simulation runs on average; 62% used firelines and 70% helitacks; 86% took a snapshot, 38% annotated it; correct claim 31% and 25% on its two claim items.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "e5 table column 45"
+    },
+    {
+     "text": "Published: mitigation tasks drew the highest run counts (M = 5.7, 6.8 and 5.1 for Tasks 9 to 11).",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "published engagement paragraph (line 857)"
+    }
+   ]
+  },
+  "a4p6": {
+   "inquiry": {
+    "type": "mitigation",
+    "reason": "Task 10 of the eleven, hazbotRules=46 (older task number 47): the student iterates interventions (helitack, fireline) against a goal in a fixed or chosen scenario. The published typing is three mitigation tasks (Tasks 9 to 11, hazbotRules 44, 46, 54; older numbering 45, 47, 54). The older task document labels it \"Forecasting/ mitigation\": the student first runs a baseline to see which towns are at risk, then iterates containment; the published typing is mitigation.",
+    "basis": "paraphrase",
+    "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+    "locator": "line 855 (published typing); README.md \"three mitigation (45/47/54)\"; 2-island-derivations.md 2.4 table for the 44/45 and 46/47 numbering"
+   },
+   "learning_points": [
+    "LP-W-C6",
+    "LP-W-C7",
+    "LP-W-P5",
+    "LP-W-P6",
+    "LP-W-R3",
+    "LP-W-R6"
+   ],
+   "background": [
+    {
+     "text": "Building firelines and using helitacks are important ways to fight wildfires, but they take time and cost a lot of money.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P6 text block"
+    },
+    {
+     "text": "Helitacks and firelines were introduced on A4P4 and household mitigation on A4P5; the predict-before-running step of the original module was dropped from this page.",
+     "basis": "inferred",
+     "source": "docs/research/pedagogy/7-simulation-progression.md",
+     "locator": "table row 10 and \"What the Hazbot revision changed\"",
+     "inferred_from": "the row 10 note that the original student predicted the most at-risk town BEFORE running, and the later bullet that the revision \"dropped the predict-before-running step on the Concord Wildfire page\""
+    },
+    {
+     "text": "The challenge on this page is intended to pull together all that students have been learning in one place!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.10 Teacher Edition target"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "in-sim-instructions",
+     "text": "Run the model to see which towns the wildfire will reach.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P6 \"Instructions\" block (baseline run first)"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "Run the model again using firelines and helitacks, to find the best way to protect one of the towns.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P6 \"Instructions\" block (a design goal, not steps)"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "You can restart and run the model as many times as you like.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P6 \"Instructions\" block"
+    },
+    {
+     "kind": "snapshot-prompt",
+     "text": "Take a snapshot to support your answer in the previous question. The graph in your snapshot will show when firelines and helitacks were used.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A4P6 Image Question 369500 (the only page where the snapshot follows the claim)"
+    },
+    {
+     "kind": "other",
+     "text": "There is no hint image.",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.10 Told"
+    },
+    {
+     "kind": "gating",
+     "text": "Run the model and click Hazbot Analysis before you answer the questions!",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 0 headline finding 2 and section 4"
+    }
+   ],
+   "student_evidence": [
+    {
+     "text": "Original Task 47 (n = 527): 6.8 simulation runs on average; 62% used firelines and 60% helitacks; 84% took a snapshot; correct claim 70%.",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "e5 table column 47 (the source warns that some 47 and 54 cells may be shifted; check the sheet before reuse)"
+    }
+   ]
+  },
+  "a5p5": {
+   "inquiry": {
+    "type": "mitigation",
+    "reason": "Task 11 of the eleven, hazbotRules=54 (older task number 54): the student iterates interventions (helitack, fireline) against a goal in a fixed or chosen scenario. The published typing is three mitigation tasks (Tasks 9 to 11, hazbotRules 44, 46, 54; older numbering 45, 47, 54). Performance assessment: severe drought, five towns, no Hazbot analysis by design.",
+    "basis": "paraphrase",
+    "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+    "locator": "line 855 (published typing); README.md \"three mitigation (45/47/54)\"; 2-island-derivations.md 2.4 table for the 44/45 and 46/47 numbering"
+   },
+   "learning_points": [
+    "LP-W-C5",
+    "LP-W-C7",
+    "LP-W-C8",
+    "LP-W-P6",
+    "LP-W-R4",
+    "LP-W-R6"
+   ],
+   "background": [
+    {
+     "text": "The video on the previous page suggested that models, such as the Wildfire Explorer, can be helpful for thinking about how wildfires might behave in the future.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A5P5 text block (recalls A5P4)"
+    },
+    {
+     "text": "How will wildfire risks and impacts change over the next 100 years?",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "section 1 sequence description (the module's guiding question; A5P1-A5P4 supply climate data, drought, and what models are for)"
+    },
+    {
+     "text": "Use this investigation as an opportunity to assess how well students can use the Wildfire Explorer independently, without Hazbot support.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md",
+     "locator": "U004 Quick Start Guide, Assessment/feedback"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "in-sim-instructions",
+     "text": "Set all the zones to the new drought setting: Severe Drought.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A5P5 \"Instructions\" block"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "Place one spark anywhere you want.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A5P5 \"Instructions\" block (the end state of the fade)"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "Run the model once without firelines and helitacks and observe the towns that are impacted by the fire.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A5P5 \"Instructions\" block (baseline first)"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "Note: There is no Hazbot Analysis in this Investigation.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/wildfire-model/PAGES.md",
+     "locator": "A5P5 \"Instructions\" block"
+    },
+    {
+     "kind": "gating",
+     "text": "the embed still carries the gate and the locked text that tells the student to click Hazbot Analysis",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.11 \"Configuration conflict\" (the gate is configured although the instructions say there is no Hazbot Analysis)"
+    },
+    {
+     "kind": "other",
+     "text": "There is no hint image.",
+     "basis": "verbatim",
+     "source": "docs/research/pedagogy/4-activity-sequence.md",
+     "locator": "4.11 Told"
+    }
+   ],
+   "student_evidence": [
+    {
+     "text": "Original Task 54 (n = 606): 5.1 simulation runs on average and 1.0 simulation visits; 53% used firelines and 53% helitacks; 40% placed sparks as expected; only 39% ever set severe drought (the point of the task).",
+     "basis": "paraphrase",
+     "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "e5 table column 54 and \"Readings that bear on rule design\""
+    }
+   ]
+  }
+ }
+}

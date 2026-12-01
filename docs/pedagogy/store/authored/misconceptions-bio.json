@@ -1,0 +1,1337 @@
+{
+  "mapping_notes": [
+    "Method. Each literature entry that bears on the Deer Mouse module was mapped to the K-LP-C learning points it competes with; entries that do not bear are listed below. Prevalence is copied as reported; the module's own students have no data. The Orchestrator verification sections were respected: MN-05's quotation is not confirmed verbatim and is read as paraphrase (node MC-C-all-alike); MI-05, MI-06, MI-07, MG-05 and MG-07 come from samples outside grade 6-12 (college, grade 13 or adults) and the node says so; MG-06 and MG-07 have no Orchestrator quote-check row, so their support is weaker than that of MG-01..MG-05.",
+    "Natural selection to learning points. MN-01 and MN-09 (need-based, nature as agent) -> MC-C-need-adapt, competing with K-LP-C-C2, C10, R1, P2. MN-02 (individual change) -> MC-C-individual-change vs K-LP-C-R6 and C2. MN-03 (acquired traits) -> MC-C-acquired vs C7. MN-04 (mutation on demand) -> MC-C-env-mutation vs C9, C12. MN-05 -> MC-C-all-alike vs C1, C2. MN-06 -> MC-C-fittest-strong vs C2, P2. MN-07 -> MC-C-chance vs R5, C2. MN-08 -> MC-C-good-species vs C2.",
+    "Inheritance to learning points. MI-01 -> MC-C-dominant-common vs K-LP-C-C8 (the module teaches incomplete dominance, so the term 'dominant' is not taught; the idea can still surface when students explain why one color is most common). MI-03 -> MC-C-gene-is-trait and MC-C-one-gene vs C7, C4, R3; the module simplifies MC1R to one gene with two alleles on purpose (Teacher Edition te:C:7031) and then A10P5 shows the other fur color genes, so this node is both a risk the simplification creates and a point the lesson later undoes. MI-04 -> MC-C-gene-allele vs C7. MI-05 -> MC-C-punnett-routine vs C8, P5. MI-06 -> MC-C-punnett-expression vs C8, C6. MI-07 -> MC-C-same-sex vs C7.",
+    "Gene, protein and level entries. MG-01 -> MC-C-gene-is-trait (shared with MI-03). MG-02 -> MC-C-gene-direct vs C11, C4, R2. MG-03 -> MC-C-levels-separate vs R2, R3, R1. MG-04 -> MC-C-broken-gene vs C6, C12. MG-05 -> MC-C-cell-types vs C3, R2. MG-07 -> MC-C-rna-convert vs C5, C6. K-LP-C-C5 (transcription and translation) has no page in lesson.json, so MC-C-rna-convert is shown only on A8P1 and A8P3.",
+    "Literature entries that do not bear on this module: MI-02 (dominant means stronger; the module has no dominant allele, and incomplete dominance has no 'stronger' allele) and MG-06 (only animals have DNA; the module has only mice).",
+    "Lesson-specific misconceptions the literature does not cover: MC-C-dirt-bleach (mice roll in dirt or are bleached; Teacher Edition te:C:6596 and te:C:6613, PUBLICATIONS item 2); MC-C-dna-needs-condense (need-based thinking about DNA structure rather than organisms; te:C:6683); MC-C-all-snps (every nucleotide change alters the protein; te:C:6667, PUBLICATIONS item 1, which cites Kalinowski et al. 2016 only for need-based thinking); MC-C-soil-color (te:C:6689); MC-C-expected-every-time (te:C:6693 and the Punnett-squares page, 'two will always be dark brown'); MC-C-any-diff-significant (a11p6 note and CURRICULUM A2P2). PUBLICATIONS lists these as asserted or cited, not tabulated; there is no coded misconception inventory for this module.",
+    "Partly covered. MC-C-dirt-bleach overlaps MN-02 and MN-03 (individual change; acquired traits) but names a mechanism (dirt, sun) the literature does not; MC-C-dna-needs-condense is an instance of MN-01's need-based pattern, applied to a structure instead of an organism. The Kampourakis (2020) nuance in MN-01 (teleological wording is not itself the error) applies: a detector should read the cause given, not the words 'in order to'.",
+    "Tested_by honesty. Of the experiments a student can run with Hazbot only pointing, ringing and speaking: no-hawks versus hawks runs (MC-C-dirt-bleach), repeated trials (MC-C-chance), repeated breeding (MC-C-expected-every-time, MC-C-same-sex, MC-C-soil-color, MC-C-any-diff-significant). Everything that needs the graph, the pie charts, the Inspect panel, the zoom levels or the Inheritance and Mutations checkboxes is marked needs."
+  ],
+  "disagreements": [],
+  "nodes": [
+    {
+      "id": "MC-C-need-adapt",
+      "text": "The mice turn the color they need to hide from hawks; nature or the mice themselves make the change happen because it helps them survive (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MN-01",
+        "MN-09"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/natural-selection.md",
+      "locator": "MN-01, MN-09; lesson cue: docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md te:C:6594 teacherTip (\"need\" or \"intent\" to avoid predation)",
+      "prevalence": "not reported for grade 6-12; undergraduates: mean 43% incorrect on need/function CINS options (Kelemen 2012); grade 6-8 after a unit: 33% of 21 interview groups did not state that wanting cannot change an animal (Cassells et al. 2024); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a2p1",
+        "lesson:C:a2p2",
+        "lesson:C:a2p3",
+        "lesson:C:a13p3"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the Inheritance and Mutations checkboxes and the population graph (A13P3)",
+          "experiment": "the student switches inheritance and mutations off, runs with hawks, and sees whether any color shift appears when need alone cannot create or pass on a variant"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-individual-change",
+      "text": "Each mouse changes its own fur color during its life, or the whole population gradually shifts together, to match its habitat (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MN-02"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/natural-selection.md",
+      "locator": "MN-02; lesson cue: docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md te:C:6609 discussionPoints (\"Do individual mice change colors during their lives?\")",
+      "prevalence": "moth-shading task: 47% transformational vs 22% variational (N=42, grade 9 to college, Shtulman 2006); grade 6-8 after a unit: 58% of 21 groups did not say that changing one animal cannot change the population (Cassells et al. 2024); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a2p1",
+        "lesson:C:a2p2"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for individual mice and a record of one mouse over time",
+          "experiment": "the student follows one collected mouse across the run and checks whether its color ever changes while it lives"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-acquired",
+      "text": "Traits a mouse gets from its life, such as fur lightened by sun or dirt, are passed on to its babies (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MN-03"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/natural-selection.md",
+      "locator": "MN-03",
+      "prevalence": "grade 6-8 after a unit: 81% of 21 groups said acquired traits are not inherited (Cassells et al. 2024); eighth grade: under half understood this after instruction (Beardsley 2004, secondary); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a11p1",
+        "lesson:C:a11p2"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "none_possible": "mice in the simulation have no way to gain or lose a trait during life, so an acquired trait cannot be created and its passing-on cannot be checked"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-env-mutation",
+      "text": "The environment, or the hawks, cause the mutations the mice need, so DNA changes because of the habitat (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MN-04"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/natural-selection.md",
+      "locator": "MN-04; lesson cues: docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md te:C:7036 theoryAndBackground (\"persist in saying that the environment is causing a change in the DNA\"); docs/pedagogy/connected-bio-spaces/PUBLICATIONS.md item 5 (\"the environment forces mutations\")",
+      "prevalence": "\"most students believe\" this (college, >500 responses, no percentage; Garvin-Doxas and Klymkowsky 2008); not reported for grade 6-12; this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a8p3",
+        "lesson:C:a10p3",
+        "lesson:C:a13p3"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the Mutations checkbox and the allele-frequency graph (A13P3)",
+          "experiment": "the student turns mutations on with and without hawks in both habitats and checks whether new alleles appear whether or not selection is present"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-all-alike",
+      "text": "All the mice are basically the same, so small differences in color do not matter to who survives (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MN-05"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/natural-selection.md",
+      "locator": "MN-05 (the Orchestrator check marks its quotation as not confirmed verbatim, so the entry is read as paraphrase)",
+      "prevalence": "moth-shading task 47% transformational (N=42); grade 6-12 classroom prevalence: not reported; this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a2p1",
+        "lesson:C:a2p2"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the population graph at the start of a run",
+          "experiment": "the student reads the starting percentages of light, medium and dark mice before any hawks act"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-fittest-strong",
+      "text": "The mice that survive are the strongest, fastest or healthiest ones, not just the ones that match the ground (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MN-06"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/natural-selection.md",
+      "locator": "MN-06",
+      "prevalence": "not reported (CINS item-level values not extracted); grade 6-12: not reported; this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a2p3",
+        "lesson:C:a11p6"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "none_possible": "the only trait that varies among simulated mice is fur color, so strength or speed cannot be set apart from color match to the habitat"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-chance",
+      "text": "Fur color changes are just luck; or there is no luck at all and the same thing happens every run (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MN-07"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/natural-selection.md",
+      "locator": "MN-07; lesson cue: docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md te:C:6609 and CURRICULUM A2P2 tip (preoccupation with small differences)",
+      "prevalence": "college only: \"almost totally absent\" understanding of random processes (no percentage; Garvin-Doxas and Klymkowsky 2008); grade 6-12: not reported; this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a2p2",
+        "lesson:C:a13p3"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "experiment": "run the same field-with-hawks setup three times and compare trials: the endpoints differ a little but the direction of change is the same each time",
+          "actions": [
+            "pointAt",
+            "pulse",
+            "say"
+          ],
+          "targets": [
+            "run-button",
+            "reset-button"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MC-C-good-species",
+      "text": "The mice change so the species survives, and mice help each other rather than compete (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MN-08"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/natural-selection.md",
+      "locator": "MN-08",
+      "prevalence": "not reported; this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a2p1"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "none_possible": "the simulation has no cooperation or competition setting among the mice; only hawks, habitat and breeding are controllable"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-dominant-common",
+      "text": "The most common fur color is the dominant one, because dominant traits spread through a population (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MI-01"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/inheritance.md",
+      "locator": "MI-01; note that this module teaches incomplete dominance (medium brown is the heterozygote), so \"dominant\" is not a taught term",
+      "prevalence": "about 90% of 1,004 junior high students after Mendelian instruction linked dominant traits to frequency and survival (Yamanoi); grade not specified; this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a11p5",
+        "lesson:C:a11p6"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the pie charts and the Inspect panel to read each parent's alleles",
+          "experiment": "the student breeds a pair whose offspring color is rare and checks that rarity does not follow from which allele is expressed"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-gene-is-trait",
+      "text": "A gene is the fur color itself: there is a gene for light fur and a gene for dark fur (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MI-03",
+        "MG-01"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/inheritance.md",
+      "locator": "MI-03 and docs/pedagogy/misconceptions/gene-protein-levels.md MG-01",
+      "prevalence": "AAAS field tests, 2,000+ students per question: 15% identified genes as chemical sequences rather than traits; 28% of 152 ninth graders held a nonmechanistic gene-trait idea (Haskel-Ittah and Yarden 2018); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a10p3",
+        "lesson:C:a10p5"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the Inspect panel at the chromosome and DNA level",
+          "experiment": "the student inspects the MC1R gene and the mouse side by side and notes that the gene is a stretch of DNA, not a color"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-one-gene",
+      "text": "One gene decides fur color; there are no other genes involved (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MI-03"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/inheritance.md",
+      "locator": "MI-03 part (b); lesson cue: docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md te:C:7031 theoryAndBackground (a10p5 page note: the module simplifies MC1R to one gene with two alleles on purpose)",
+      "prevalence": "27.4% of interviewed grade 7-12 students (N=62, Lebanon) said each trait is coded by a single gene; this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a10p5"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the Inspect panel at the chromosome level",
+          "experiment": "the student counts the fur color genes on the three chromosome pairs"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-gene-allele",
+      "text": "A mouse has two genes for fur color, one from each parent (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MI-04"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/inheritance.md",
+      "locator": "MI-04",
+      "prevalence": "seen in grade 10 and 11 interview excerpts (part of N=62); no percentage given; this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a10p3",
+        "lesson:C:a10p5"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the Inspect panel at the chromosome level",
+          "experiment": "the student locates the MC1R gene on chromosome 8 in each of the pair and compares the two versions"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-punnett-routine",
+      "text": "Making gametes and fertilization are the same step; the cross is just a routine to fill in (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MI-05"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/inheritance.md",
+      "locator": "MI-05 (outside the grade band: grade 13, N=8)",
+      "prevalence": "N=8 grade 13 case study: 6 of 8 tied gamete formation to fusion of two alleles; no grade 6-12 figure; this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a11p4",
+        "lesson:C:a11p5"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the Inspect Gametes view and a breeding record",
+          "experiment": "the student switches on Inspect Gametes, breeds a litter and traces which gamete from each parent made each baby"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-punnett-expression",
+      "text": "A Punnett square shows how the genes make the color, and the dominant letter just wins (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MI-06"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/inheritance.md",
+      "locator": "MI-06 (outside the grade band: undergraduates)",
+      "prevalence": "undergraduates: 45% (10 of 22 interviewed) drew a Punnett square for gene expression; only 21% of 52 gave process-based explanations; this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a11p3",
+        "lesson:C:a8p3"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the zoom levels linking breeding to the receptor protein",
+          "experiment": "the student zooms from a bred offspring to its cell membrane and sees the protein, not an outcome rule, produce the color"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-same-sex",
+      "text": "Daughters get their fur color from the mother and sons from the father (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MI-07"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/inheritance.md",
+      "locator": "MI-07 (outside the grade band: adults); lesson cue: warm-up on A11P1 about the parent that determines sex",
+      "prevalence": "adults: \"many participants\" showed the bias (N=66 or 70); no percentage; this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a11p1",
+        "lesson:C:a11p2"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "experiment": "breed one nesting pair for many litters and compare the fur colors of the sons and the daughters",
+          "actions": [
+            "pointAt",
+            "pulse",
+            "say"
+          ],
+          "targets": [
+            "breed-button"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MC-C-gene-direct",
+      "text": "The gene makes the fur color directly; proteins are a different topic (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MG-02"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/gene-protein-levels.md",
+      "locator": "MG-02",
+      "prevalence": "13.9% of 115 university students included the gene-to-protein link in their models (Reinagel and Bray Speth 2016, outside the grade band); no ninth grader linked protein to gene at pretest (Haskel-Ittah and Yarden 2018); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a4p5",
+        "lesson:C:a5p3",
+        "lesson:C:a5p4",
+        "lesson:C:a8p1"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the zoom control and the receptor proteins at the cell membrane",
+          "experiment": "the student zooms to the cell membrane of a light and a dark mouse and shows that the receptor protein, not the gene, handles the signal"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-levels-separate",
+      "text": "What happens inside a cell, the mouse and the population are separate stories that do not affect each other (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MG-03"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/gene-protein-levels.md",
+      "locator": "MG-03",
+      "prevalence": "not reported as a percentage (review of molecular-to-higher-level connection difficulties; Knippels and Waarlo 2018); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a4p3",
+        "lesson:C:a5p1",
+        "lesson:C:a5p4",
+        "lesson:C:a11p6"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the zoom control",
+          "experiment": "the student zooms through organism, cell and membrane for a light and a dark mouse and says how each level shows the same color difference"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-broken-gene",
+      "text": "A mutation means a gene is broken, missing or switched off (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MG-04"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/gene-protein-levels.md",
+      "locator": "MG-04",
+      "prevalence": "12th grade: 3% described a broken gene as a changed DNA sequence or changed instructions (Wright, Fisk and Newman 2014, citing NCES; N not reported); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a8p1",
+        "lesson:C:a8p3"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the Show DNA checkboxes and the amino acid sequence panel",
+          "experiment": "the student compares the two alleles letter by letter and finds a changed nucleotide, not a missing gene"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-cell-types",
+      "text": "Every kind of cell has different DNA, with only the genes that cell needs (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MG-05"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/gene-protein-levels.md",
+      "locator": "MG-05",
+      "prevalence": "58% chose the first and 43% the second AAAS statement (no N or grade band reported for these items); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a4p3"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "none_possible": "only one cell type, the melanocyte, is modeled on these pages, so DNA cannot be compared across cell types"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-rna-convert",
+      "text": "DNA is turned into RNA, which is then turned into the protein, and the DNA gets used up (our wording)",
+      "origin": "literature",
+      "literature": [
+        "MG-07"
+      ],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/misconceptions/gene-protein-levels.md",
+      "locator": "MG-07 (college biology students, outside the grade band; the file lists no Orchestrator quote check for MG-06 or MG-07)",
+      "prevalence": "36% of 128 college students described transcription as a chemical conversion of DNA or said RNA existed beforehand (Wright, Fisk and Newman 2014); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a8p1",
+        "lesson:C:a8p3"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the Show DNA checkboxes and the transcription view",
+          "experiment": "the student watches the DNA stay in the nucleus while a copy leaves"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-dirt-bleach",
+      "text": "The mice get their color from rolling in the dirt or being bleached by the sun, so the habitat colors each mouse (our wording)",
+      "origin": "lesson",
+      "literature": [],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+      "locator": "te:C:6596 exemplar (\"rolling in the dirt, or by being bleached in the sun\"); te:C:6613 teacherTip; docs/pedagogy/connected-bio-spaces/PUBLICATIONS.md item 2 (asserted, no numbers)",
+      "prevalence": "not reported (asserted by the curriculum authors, no counts; Ellis et al. 2021 and Reichsman 2020); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a2p1",
+        "lesson:C:a2p3"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "experiment": "run the field with hawks, then reset and run it again with hawks removed (three trials each); compare how fur colors shift",
+          "actions": [
+            "pointAt",
+            "pulse",
+            "say"
+          ],
+          "targets": [
+            "run-button",
+            "reset-button",
+            "explore-options"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MC-C-dna-needs-condense",
+      "text": "DNA is packed into chromosomes because it needs to be, so it will not get tangled or lose information (our wording)",
+      "origin": "lesson",
+      "literature": [],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+      "locator": "te:C:6683 diggingDeeper (\"DNA needs to be condensed in order not to get tangled\")",
+      "prevalence": "not reported (teacher-edition tip only); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a10p4"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "none_possible": "a purpose or need cannot be tested with a run: the simulation shows the chromatin and chromosome forms but cannot show why only one arrangement persisted"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-all-snps",
+      "text": "Any change in a DNA letter changes the amino acid and so changes the protein (our wording)",
+      "origin": "lesson",
+      "literature": [],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+      "locator": "te:C:6667 teacherTip (\"avoid a misconception that all nucleotide differences make a difference in the amino acid sequence\"); docs/pedagogy/connected-bio-spaces/PUBLICATIONS.md item 1",
+      "prevalence": "not reported (named in the Teacher Edition and Ellis et al. 2021 as a known difficulty, no counts); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a8p3"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "needs": "a target for the Show DNA checkboxes and the clickable nucleotides",
+          "experiment": "the student mutates different nucleotides and checks which ones change the amino acid sequence"
+        }
+      ]
+    },
+    {
+      "id": "MC-C-soil-color",
+      "text": "Soil color changes the babies' fur directly: a mouse born on dark ground gets darker fur than its parents' genes give it (our wording)",
+      "origin": "lesson",
+      "literature": [],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+      "locator": "te:C:6689 teacherTip (\"persistent misconceptions such as direct impact of soil color\")",
+      "prevalence": "not reported (teacher-edition tip only); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a11p1",
+        "lesson:C:a11p6"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "experiment": "breed one nesting pair many times in the field and then in the beach environment, and compare the litters' fur colors",
+          "actions": [
+            "pointAt",
+            "pulse",
+            "say"
+          ],
+          "targets": [
+            "breed-button",
+            "explore-options"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MC-C-expected-every-time",
+      "text": "A Punnett square gives the result every time: if the parents have four babies, two will always be dark brown (our wording)",
+      "origin": "lesson",
+      "literature": [],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+      "locator": "te:C:6693 howToUse (\"common misconception that the expected ratios ... are to be expected all the time\"); docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md Punnett-squares page quote",
+      "prevalence": "not reported (asserted in the Teacher Edition and the Punnett-squares mini-lesson, no counts); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a11p2",
+        "lesson:C:a11p3"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "experiment": "breed one nesting pair litter by litter and watch whether each litter and the running pie chart match the typical results",
+          "actions": [
+            "pointAt",
+            "pulse",
+            "say"
+          ],
+          "targets": [
+            "breed-button"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MC-C-any-diff-significant",
+      "text": "Any difference between two sets of results means something is different; a few percent of difference proves the environment matters (our wording)",
+      "origin": "lesson",
+      "literature": [],
+      "module": "connected-bio-spaces",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+      "locator": "a11p6 teacher note (\"any difference in offspring ratios is significant\", te:C:6915 question wrapper); CURRICULUM A2P2 tip K-LP-C-R5 (preoccupied with exact numbers)",
+      "prevalence": "not reported (teacher-edition note only); this module's own students: no student evidence yet",
+      "pages": [
+        "lesson:C:a2p2",
+        "lesson:C:a2p3",
+        "lesson:C:a11p6"
+      ],
+      "tested_by": [
+        {
+          "sim": "connected-bio-spaces",
+          "experiment": "breed the same pair the same number of times twice in one environment and compare the two repeats, then compare across environments",
+          "actions": [
+            "pointAt",
+            "pulse",
+            "say"
+          ],
+          "targets": [
+            "breed-button",
+            "explore-options",
+            "reset-button"
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "MC-C-need-adapt",
+      "type": "competes-with",
+      "to": "K-LP-C-C2"
+    },
+    {
+      "from": "MC-C-need-adapt",
+      "type": "competes-with",
+      "to": "K-LP-C-C10"
+    },
+    {
+      "from": "MC-C-need-adapt",
+      "type": "competes-with",
+      "to": "K-LP-C-R1"
+    },
+    {
+      "from": "MC-C-need-adapt",
+      "type": "competes-with",
+      "to": "K-LP-C-P2"
+    },
+    {
+      "from": "MC-C-need-adapt",
+      "type": "often-with",
+      "to": "MC-C-individual-change"
+    },
+    {
+      "from": "MC-C-need-adapt",
+      "type": "often-with",
+      "to": "MC-C-env-mutation"
+    },
+    {
+      "from": "MC-C-need-adapt",
+      "type": "often-with",
+      "to": "MC-C-dirt-bleach"
+    },
+    {
+      "from": "MC-C-need-adapt",
+      "type": "shown-by",
+      "observable": "open-response phrases 'need to', 'wanted to', 'so they can hide' with no mention of variation or who survives (ev:C:a2p1:319661, ev:C:a2p2:319662)",
+      "page": "lesson:C:a2p1"
+    },
+    {
+      "from": "MC-C-need-adapt",
+      "type": "shown-by",
+      "observable": "prediction on A2P3 that says the mice 'will change to' the habitat color (ev:C:a2p3:319664)",
+      "page": "lesson:C:a2p3"
+    },
+    {
+      "from": "MC-C-individual-change",
+      "type": "competes-with",
+      "to": "K-LP-C-R6"
+    },
+    {
+      "from": "MC-C-individual-change",
+      "type": "competes-with",
+      "to": "K-LP-C-C2"
+    },
+    {
+      "from": "MC-C-individual-change",
+      "type": "often-with",
+      "to": "MC-C-dirt-bleach"
+    },
+    {
+      "from": "MC-C-individual-change",
+      "type": "often-with",
+      "to": "MC-C-need-adapt"
+    },
+    {
+      "from": "MC-C-individual-change",
+      "type": "shown-by",
+      "observable": "open-response phrase 'the mice turned lighter' or 'it changed color' about single mice (ev:C:a2p2:319662)",
+      "page": "lesson:C:a2p2"
+    },
+    {
+      "from": "MC-C-individual-change",
+      "type": "shown-by",
+      "observable": "answers that the population's colors changed with no mention of births, deaths or generations (ev:C:a2p1:319661)",
+      "page": "lesson:C:a2p1"
+    },
+    {
+      "from": "MC-C-acquired",
+      "type": "competes-with",
+      "to": "K-LP-C-C7"
+    },
+    {
+      "from": "MC-C-acquired",
+      "type": "often-with",
+      "to": "MC-C-dirt-bleach"
+    },
+    {
+      "from": "MC-C-acquired",
+      "type": "shown-by",
+      "observable": "open-response phrase 'other factors' such as sun or food changing offspring color (ev:C:a11p1:319733)",
+      "page": "lesson:C:a11p1"
+    },
+    {
+      "from": "MC-C-env-mutation",
+      "type": "competes-with",
+      "to": "K-LP-C-C9"
+    },
+    {
+      "from": "MC-C-env-mutation",
+      "type": "competes-with",
+      "to": "K-LP-C-C12"
+    },
+    {
+      "from": "MC-C-env-mutation",
+      "type": "competes-with",
+      "to": "K-LP-C-R1"
+    },
+    {
+      "from": "MC-C-env-mutation",
+      "type": "often-with",
+      "to": "MC-C-need-adapt"
+    },
+    {
+      "from": "MC-C-env-mutation",
+      "type": "shown-by",
+      "observable": "explanation phrase 'the environment changed the DNA' or 'hawks cause mutations' (ev:C:a13p3:319758)",
+      "page": "lesson:C:a13p3"
+    },
+    {
+      "from": "MC-C-env-mutation",
+      "type": "shown-by",
+      "observable": "answer to what causes the differing amino acid that names the habitat (ev:C:a8p3:319709)",
+      "page": "lesson:C:a8p3"
+    },
+    {
+      "from": "MC-C-all-alike",
+      "type": "competes-with",
+      "to": "K-LP-C-C1"
+    },
+    {
+      "from": "MC-C-all-alike",
+      "type": "competes-with",
+      "to": "K-LP-C-C2"
+    },
+    {
+      "from": "MC-C-all-alike",
+      "type": "often-with",
+      "to": "MC-C-fittest-strong"
+    },
+    {
+      "from": "MC-C-all-alike",
+      "type": "shown-by",
+      "observable": "observations that name one mouse color for a habitat and no spread of colors (ev:C:a2p1:319661)",
+      "page": "lesson:C:a2p1"
+    },
+    {
+      "from": "MC-C-fittest-strong",
+      "type": "competes-with",
+      "to": "K-LP-C-C2"
+    },
+    {
+      "from": "MC-C-fittest-strong",
+      "type": "competes-with",
+      "to": "K-LP-C-P2"
+    },
+    {
+      "from": "MC-C-fittest-strong",
+      "type": "often-with",
+      "to": "MC-C-need-adapt"
+    },
+    {
+      "from": "MC-C-fittest-strong",
+      "type": "shown-by",
+      "observable": "explanation phrase 'the strongest', 'the fastest' or 'healthiest mice survive' (ev:C:a2p3:319665)",
+      "page": "lesson:C:a2p3"
+    },
+    {
+      "from": "MC-C-chance",
+      "type": "competes-with",
+      "to": "K-LP-C-R5"
+    },
+    {
+      "from": "MC-C-chance",
+      "type": "competes-with",
+      "to": "K-LP-C-C2"
+    },
+    {
+      "from": "MC-C-chance",
+      "type": "often-with",
+      "to": "MC-C-any-diff-significant"
+    },
+    {
+      "from": "MC-C-chance",
+      "type": "shown-by",
+      "observable": "explanation phrase 'it is random' or 'just chance' for why the trials differ (ev:C:a2p2:319663)",
+      "page": "lesson:C:a2p2"
+    },
+    {
+      "from": "MC-C-good-species",
+      "type": "competes-with",
+      "to": "K-LP-C-C2"
+    },
+    {
+      "from": "MC-C-good-species",
+      "type": "often-with",
+      "to": "MC-C-need-adapt"
+    },
+    {
+      "from": "MC-C-good-species",
+      "type": "shown-by",
+      "observable": "explanation phrase 'for the good of the species' (ev:C:a2p1:319661)",
+      "page": "lesson:C:a2p1"
+    },
+    {
+      "from": "MC-C-dominant-common",
+      "type": "competes-with",
+      "to": "K-LP-C-C8"
+    },
+    {
+      "from": "MC-C-dominant-common",
+      "type": "often-with",
+      "to": "MC-C-punnett-expression"
+    },
+    {
+      "from": "MC-C-dominant-common",
+      "type": "shown-by",
+      "observable": "answer to the question about the most common color that says it is 'dominant' (ev:C:a11p5:319739)",
+      "page": "lesson:C:a11p5"
+    },
+    {
+      "from": "MC-C-gene-is-trait",
+      "type": "competes-with",
+      "to": "K-LP-C-C7"
+    },
+    {
+      "from": "MC-C-gene-is-trait",
+      "type": "competes-with",
+      "to": "K-LP-C-C4"
+    },
+    {
+      "from": "MC-C-gene-is-trait",
+      "type": "often-with",
+      "to": "MC-C-one-gene"
+    },
+    {
+      "from": "MC-C-gene-is-trait",
+      "type": "often-with",
+      "to": "MC-C-gene-direct"
+    },
+    {
+      "from": "MC-C-gene-is-trait",
+      "type": "shown-by",
+      "observable": "answer to 'what variations might the other genes produce' that treats a gene as a color (ev:C:a10p5:319730)",
+      "page": "lesson:C:a10p5"
+    },
+    {
+      "from": "MC-C-one-gene",
+      "type": "competes-with",
+      "to": "K-LP-C-C7"
+    },
+    {
+      "from": "MC-C-one-gene",
+      "type": "competes-with",
+      "to": "K-LP-C-R3"
+    },
+    {
+      "from": "MC-C-one-gene",
+      "type": "often-with",
+      "to": "MC-C-gene-is-trait"
+    },
+    {
+      "from": "MC-C-one-gene",
+      "type": "shown-by",
+      "observable": "answer that gives 1 as the count of fur color genes (ev:C:a10p5:319730)",
+      "page": "lesson:C:a10p5"
+    },
+    {
+      "from": "MC-C-gene-allele",
+      "type": "competes-with",
+      "to": "K-LP-C-C7"
+    },
+    {
+      "from": "MC-C-gene-allele",
+      "type": "often-with",
+      "to": "MC-C-gene-is-trait"
+    },
+    {
+      "from": "MC-C-gene-allele",
+      "type": "shown-by",
+      "observable": "answer to why a mouse has only two copies of MC1R among 10 alleles that says 'two genes' (ev:C:a10p5:319729)",
+      "page": "lesson:C:a10p5"
+    },
+    {
+      "from": "MC-C-gene-allele",
+      "type": "shown-by",
+      "observable": "answer to what alleles a medium brown mouse must have (ev:C:a10p3:319722)",
+      "page": "lesson:C:a10p3"
+    },
+    {
+      "from": "MC-C-punnett-routine",
+      "type": "competes-with",
+      "to": "K-LP-C-C8"
+    },
+    {
+      "from": "MC-C-punnett-routine",
+      "type": "competes-with",
+      "to": "K-LP-C-P5"
+    },
+    {
+      "from": "MC-C-punnett-routine",
+      "type": "often-with",
+      "to": "MC-C-punnett-expression"
+    },
+    {
+      "from": "MC-C-punnett-routine",
+      "type": "shown-by",
+      "observable": "explanation phrase that mixes 'gametes' with 'babies' in the class questions (ev:C:a11p4:319738)",
+      "page": "lesson:C:a11p4"
+    },
+    {
+      "from": "MC-C-punnett-expression",
+      "type": "competes-with",
+      "to": "K-LP-C-C8"
+    },
+    {
+      "from": "MC-C-punnett-expression",
+      "type": "competes-with",
+      "to": "K-LP-C-C6"
+    },
+    {
+      "from": "MC-C-punnett-expression",
+      "type": "often-with",
+      "to": "MC-C-gene-direct"
+    },
+    {
+      "from": "MC-C-punnett-expression",
+      "type": "often-with",
+      "to": "MC-C-dominant-common"
+    },
+    {
+      "from": "MC-C-punnett-expression",
+      "type": "shown-by",
+      "observable": "answer to 'why are typical results useful' that treats the Punnett square as the cause of color (ev:C:a11p3:319736)",
+      "page": "lesson:C:a11p3"
+    },
+    {
+      "from": "MC-C-same-sex",
+      "type": "competes-with",
+      "to": "K-LP-C-C7"
+    },
+    {
+      "from": "MC-C-same-sex",
+      "type": "often-with",
+      "to": "MC-C-soil-color"
+    },
+    {
+      "from": "MC-C-same-sex",
+      "type": "shown-by",
+      "observable": "answer predicting offspring color by the baby's sex (ev:C:a11p1:319733)",
+      "page": "lesson:C:a11p1"
+    },
+    {
+      "from": "MC-C-gene-direct",
+      "type": "competes-with",
+      "to": "K-LP-C-C11"
+    },
+    {
+      "from": "MC-C-gene-direct",
+      "type": "competes-with",
+      "to": "K-LP-C-C4"
+    },
+    {
+      "from": "MC-C-gene-direct",
+      "type": "competes-with",
+      "to": "K-LP-C-R2"
+    },
+    {
+      "from": "MC-C-gene-direct",
+      "type": "often-with",
+      "to": "MC-C-levels-separate"
+    },
+    {
+      "from": "MC-C-gene-direct",
+      "type": "often-with",
+      "to": "MC-C-gene-is-trait"
+    },
+    {
+      "from": "MC-C-gene-direct",
+      "type": "shown-by",
+      "observable": "model explanation with no protein between gene and fur color (ev:C:a5p3:319685, ev:C:a8p1:319698)",
+      "page": "lesson:C:a5p3"
+    },
+    {
+      "from": "MC-C-gene-direct",
+      "type": "shown-by",
+      "observable": "claim about the difference between mice that names genes but not protein shape (ev:C:a5p4:319688)",
+      "page": "lesson:C:a5p4"
+    },
+    {
+      "from": "MC-C-levels-separate",
+      "type": "competes-with",
+      "to": "K-LP-C-R2"
+    },
+    {
+      "from": "MC-C-levels-separate",
+      "type": "competes-with",
+      "to": "K-LP-C-R3"
+    },
+    {
+      "from": "MC-C-levels-separate",
+      "type": "competes-with",
+      "to": "K-LP-C-R1"
+    },
+    {
+      "from": "MC-C-levels-separate",
+      "type": "often-with",
+      "to": "MC-C-gene-direct"
+    },
+    {
+      "from": "MC-C-levels-separate",
+      "type": "shown-by",
+      "observable": "answers that describe the cell and the fur separately (ev:C:a4p3:319675, ev:C:a5p4:319686)",
+      "page": "lesson:C:a5p4"
+    },
+    {
+      "from": "MC-C-broken-gene",
+      "type": "competes-with",
+      "to": "K-LP-C-C6"
+    },
+    {
+      "from": "MC-C-broken-gene",
+      "type": "competes-with",
+      "to": "K-LP-C-C12"
+    },
+    {
+      "from": "MC-C-broken-gene",
+      "type": "often-with",
+      "to": "MC-C-all-snps"
+    },
+    {
+      "from": "MC-C-broken-gene",
+      "type": "shown-by",
+      "observable": "answer to the difference between the two mice that says 'a gene is broken' (ev:C:a8p3:319705)",
+      "page": "lesson:C:a8p3"
+    },
+    {
+      "from": "MC-C-cell-types",
+      "type": "competes-with",
+      "to": "K-LP-C-C3"
+    },
+    {
+      "from": "MC-C-cell-types",
+      "type": "competes-with",
+      "to": "K-LP-C-R2"
+    },
+    {
+      "from": "MC-C-cell-types",
+      "type": "often-with",
+      "to": "MC-C-need-adapt"
+    },
+    {
+      "from": "MC-C-cell-types",
+      "type": "shown-by",
+      "observable": "answer about why the melanocyte is specialized that says it has only the genes for pigment (ev:C:a4p3:319675)",
+      "page": "lesson:C:a4p3"
+    },
+    {
+      "from": "MC-C-rna-convert",
+      "type": "competes-with",
+      "to": "K-LP-C-C5"
+    },
+    {
+      "from": "MC-C-rna-convert",
+      "type": "competes-with",
+      "to": "K-LP-C-C6"
+    },
+    {
+      "from": "MC-C-rna-convert",
+      "type": "often-with",
+      "to": "MC-C-gene-direct"
+    },
+    {
+      "from": "MC-C-rna-convert",
+      "type": "shown-by",
+      "observable": "answer to how the cell's product connects to DNA (ev:C:a8p1:319698)",
+      "page": "lesson:C:a8p1"
+    },
+    {
+      "from": "MC-C-dirt-bleach",
+      "type": "competes-with",
+      "to": "K-LP-C-C2"
+    },
+    {
+      "from": "MC-C-dirt-bleach",
+      "type": "competes-with",
+      "to": "K-LP-C-C10"
+    },
+    {
+      "from": "MC-C-dirt-bleach",
+      "type": "competes-with",
+      "to": "K-LP-C-R6"
+    },
+    {
+      "from": "MC-C-dirt-bleach",
+      "type": "often-with",
+      "to": "MC-C-individual-change"
+    },
+    {
+      "from": "MC-C-dirt-bleach",
+      "type": "often-with",
+      "to": "MC-C-need-adapt"
+    },
+    {
+      "from": "MC-C-dirt-bleach",
+      "type": "shown-by",
+      "observable": "open-response phrases 'roll in the dirt', 'sun bleaches', 'matches its habitat' (ev:C:a2p1:319661, ev:C:a2p3:319664)",
+      "page": "lesson:C:a2p1"
+    },
+    {
+      "from": "MC-C-dirt-bleach",
+      "type": "shown-by",
+      "observable": "prediction that without hawks the field mice will still turn lighter (ev:C:a2p3:319664)",
+      "page": "lesson:C:a2p3"
+    },
+    {
+      "from": "MC-C-dna-needs-condense",
+      "type": "competes-with",
+      "to": "K-LP-C-R1"
+    },
+    {
+      "from": "MC-C-dna-needs-condense",
+      "type": "often-with",
+      "to": "MC-C-need-adapt"
+    },
+    {
+      "from": "MC-C-dna-needs-condense",
+      "type": "shown-by",
+      "observable": "answer to the advantage of each form of DNA that says 'in order to' or 'so that it won't' (ev:C:a10p4:319725)",
+      "page": "lesson:C:a10p4"
+    },
+    {
+      "from": "MC-C-dna-needs-condense",
+      "type": "shown-by",
+      "observable": "answer about cell division in chromatin form (ev:C:a10p4:319726)",
+      "page": "lesson:C:a10p4"
+    },
+    {
+      "from": "MC-C-all-snps",
+      "type": "competes-with",
+      "to": "K-LP-C-C12"
+    },
+    {
+      "from": "MC-C-all-snps",
+      "type": "competes-with",
+      "to": "K-LP-C-C6"
+    },
+    {
+      "from": "MC-C-all-snps",
+      "type": "often-with",
+      "to": "MC-C-broken-gene"
+    },
+    {
+      "from": "MC-C-all-snps",
+      "type": "shown-by",
+      "observable": "answer to what the codon differences do (ev:C:a8p3:319707)",
+      "page": "lesson:C:a8p3"
+    },
+    {
+      "from": "MC-C-soil-color",
+      "type": "competes-with",
+      "to": "K-LP-C-C7"
+    },
+    {
+      "from": "MC-C-soil-color",
+      "type": "competes-with",
+      "to": "K-LP-C-C8"
+    },
+    {
+      "from": "MC-C-soil-color",
+      "type": "often-with",
+      "to": "MC-C-acquired"
+    },
+    {
+      "from": "MC-C-soil-color",
+      "type": "often-with",
+      "to": "MC-C-dirt-bleach"
+    },
+    {
+      "from": "MC-C-soil-color",
+      "type": "shown-by",
+      "observable": "answer that names soil or habitat as another factor in offspring color (ev:C:a11p1:319733, ev:C:a11p6:319743)",
+      "page": "lesson:C:a11p1"
+    },
+    {
+      "from": "MC-C-expected-every-time",
+      "type": "competes-with",
+      "to": "K-LP-C-C8"
+    },
+    {
+      "from": "MC-C-expected-every-time",
+      "type": "competes-with",
+      "to": "K-LP-C-R4"
+    },
+    {
+      "from": "MC-C-expected-every-time",
+      "type": "competes-with",
+      "to": "K-LP-C-P6"
+    },
+    {
+      "from": "MC-C-expected-every-time",
+      "type": "often-with",
+      "to": "MC-C-any-diff-significant"
+    },
+    {
+      "from": "MC-C-expected-every-time",
+      "type": "often-with",
+      "to": "MC-C-punnett-routine"
+    },
+    {
+      "from": "MC-C-expected-every-time",
+      "type": "shown-by",
+      "observable": "answer to 'were any results surprising' that expects each litter to match the typical ratio (ev:C:a11p2:319735)",
+      "page": "lesson:C:a11p2"
+    },
+    {
+      "from": "MC-C-expected-every-time",
+      "type": "shown-by",
+      "observable": "answer to why individual results differ from typical results (ev:C:a11p3:319737)",
+      "page": "lesson:C:a11p3"
+    },
+    {
+      "from": "MC-C-any-diff-significant",
+      "type": "competes-with",
+      "to": "K-LP-C-R5"
+    },
+    {
+      "from": "MC-C-any-diff-significant",
+      "type": "competes-with",
+      "to": "K-LP-C-R4"
+    },
+    {
+      "from": "MC-C-any-diff-significant",
+      "type": "competes-with",
+      "to": "K-LP-C-P6"
+    },
+    {
+      "from": "MC-C-any-diff-significant",
+      "type": "often-with",
+      "to": "MC-C-chance"
+    },
+    {
+      "from": "MC-C-any-diff-significant",
+      "type": "often-with",
+      "to": "MC-C-expected-every-time"
+    },
+    {
+      "from": "MC-C-any-diff-significant",
+      "type": "shown-by",
+      "observable": "answer comparing average percentages that stresses small differences (ev:C:a2p2:319663, ev:C:a2p3:319665)",
+      "page": "lesson:C:a2p2"
+    },
+    {
+      "from": "MC-C-any-diff-significant",
+      "type": "shown-by",
+      "observable": "answer on whether the environment affects offspring (ev:C:a11p6:319743)",
+      "page": "lesson:C:a11p6"
+    }
+  ]
+}

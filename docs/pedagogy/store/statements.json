@@ -1,0 +1,2285 @@
+{
+ "_about": "Plan 006, P8: statements a student can agree with, disagree with or wonder about; each tied to one node; none marked right or wrong. Wording is ours (inferred) and needs the owner's and a teacher's eye before a student sees it. Generated from authored/statements.json; do not edit.",
+ "statements": [
+  {
+   "id": "ST-C-001",
+   "text": "The mice in the field turn light because they roll in the dirt.",
+   "misconception": "MC-C-dirt-bleach",
+   "pages": [
+    "lesson:C:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A2P1 page text and the node MC-C-dirt-bleach"
+  },
+  {
+   "id": "ST-C-002",
+   "text": "Each mouse slowly changes its own fur color to match where it lives.",
+   "misconception": "MC-C-individual-change",
+   "pages": [
+    "lesson:C:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A2P1 page text and the node MC-C-individual-change"
+  },
+  {
+   "id": "ST-C-003",
+   "text": "A mouse keeps the same fur color its whole life; it is the group that changes.",
+   "knowledge": "K-LP-C-R6",
+   "pages": [
+    "lesson:C:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A2P1 page text and the node K-LP-C-R6"
+  },
+  {
+   "id": "ST-C-004",
+   "text": "The mice end up the color they need so hawks cannot see them.",
+   "misconception": "MC-C-need-adapt",
+   "pages": [
+    "lesson:C:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A2P1 page text and the node MC-C-need-adapt"
+  },
+  {
+   "id": "ST-C-005",
+   "text": "Hawks catch dark mice on a light field more often than light mice.",
+   "knowledge": "K-LP-C-C2",
+   "pages": [
+    "lesson:C:a2p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A2P2 page text and the node K-LP-C-C2"
+  },
+  {
+   "id": "ST-C-006",
+   "text": "Every trial turns out different, so the color changes are just luck.",
+   "misconception": "MC-C-chance",
+   "pages": [
+    "lesson:C:a2p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A2P2 page text and the node MC-C-chance"
+  },
+  {
+   "id": "ST-C-007",
+   "text": "If one trial ends with 31% dark mice and another with 28%, the field did something different each time.",
+   "misconception": "MC-C-any-diff-significant",
+   "pages": [
+    "lesson:C:a2p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A2P2 page text and the node MC-C-any-diff-significant"
+  },
+  {
+   "id": "ST-C-008",
+   "text": "Take the hawks away and the mice stop shifting toward the color of the field.",
+   "knowledge": "K-LP-C-C10",
+   "pages": [
+    "lesson:C:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A2P3 page text and the node K-LP-C-C10"
+  },
+  {
+   "id": "ST-C-009",
+   "text": "Even with no hawks, field mice still turn lighter from sun and dirt.",
+   "misconception": "MC-C-dirt-bleach",
+   "pages": [
+    "lesson:C:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A2P3 page text and the node MC-C-dirt-bleach"
+  },
+  {
+   "id": "ST-C-010",
+   "text": "The mice that survive the hawks are the fastest, strongest ones.",
+   "misconception": "MC-C-fittest-strong",
+   "pages": [
+    "lesson:C:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A2P3 page text and the node MC-C-fittest-strong"
+  },
+  {
+   "id": "ST-C-011",
+   "text": "The pigment inside the melanocyte is what gives the fur its color.",
+   "knowledge": "K-LP-C-C3",
+   "pages": [
+    "lesson:C:a4p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A4P3 page text and the node K-LP-C-C3"
+  },
+  {
+   "id": "ST-C-012",
+   "text": "What happens inside one cell has nothing to do with the color of the mouse.",
+   "misconception": "MC-C-levels-separate",
+   "pages": [
+    "lesson:C:a4p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A4P3 page text and the node MC-C-levels-separate"
+  },
+  {
+   "id": "ST-C-013",
+   "text": "Every kind of cell in a mouse has different DNA, with only what that cell needs.",
+   "misconception": "MC-C-cell-types",
+   "pages": [
+    "lesson:C:a4p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A4P3 page text and the node MC-C-cell-types"
+  },
+  {
+   "id": "ST-C-014",
+   "text": "Adding a substance in one place can make the cell darker, while the same substance in another place does nothing.",
+   "knowledge": "K-LP-C-C3",
+   "pages": [
+    "lesson:C:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A4P4 page text and the node K-LP-C-C3"
+  },
+  {
+   "id": "ST-C-015",
+   "text": "One try of adding a substance is enough to say what makes a cell darker.",
+   "knowledge": "K-LP-C-P4",
+   "pages": [
+    "lesson:C:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A4P4 page text and the node K-LP-C-P4"
+  },
+  {
+   "id": "ST-C-016",
+   "text": "The shape of a protein at the cell membrane decides what it can pick up.",
+   "knowledge": "K-LP-C-C11",
+   "pages": [
+    "lesson:C:a4p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A4P5 page text and the node K-LP-C-C11"
+  },
+  {
+   "id": "ST-C-017",
+   "text": "A gene colors the fur by itself; proteins are a separate topic.",
+   "misconception": "MC-C-gene-direct",
+   "pages": [
+    "lesson:C:a4p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A4P5 page text and the node MC-C-gene-direct"
+  },
+  {
+   "id": "ST-C-018",
+   "text": "A light brown mouse's cell makes different pigment than a dark brown mouse's cell.",
+   "knowledge": "K-LP-C-C4",
+   "pages": [
+    "lesson:C:a5p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A5P1 page text and the node K-LP-C-C4"
+  },
+  {
+   "id": "ST-C-019",
+   "text": "A light brown mouse and a dark brown mouse are different only on the outside.",
+   "misconception": "MC-C-levels-separate",
+   "pages": [
+    "lesson:C:a5p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A5P1 page text and the node MC-C-levels-separate"
+  },
+  {
+   "id": "ST-C-020",
+   "text": "If my model is right, the same substance should give a different result in a light cell than in a dark cell.",
+   "knowledge": "K-LP-C-C4",
+   "pages": [
+    "lesson:C:a5p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A5P3 page text and the node K-LP-C-C4"
+  },
+  {
+   "id": "ST-C-021",
+   "text": "My model does not need proteins: the gene just says dark or light.",
+   "misconception": "MC-C-gene-direct",
+   "pages": [
+    "lesson:C:a5p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A5P3 page text and the node MC-C-gene-direct"
+  },
+  {
+   "id": "ST-C-022",
+   "text": "The two mice have receptor proteins shaped differently, and only one of them works.",
+   "knowledge": "K-LP-C-C11",
+   "pages": [
+    "lesson:C:a5p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A5P4 page text and the node K-LP-C-C11"
+  },
+  {
+   "id": "ST-C-023",
+   "text": "The cell stuff and the fur color are two separate stories.",
+   "misconception": "MC-C-levels-separate",
+   "pages": [
+    "lesson:C:a5p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A5P4 page text and the node MC-C-levels-separate"
+  },
+  {
+   "id": "ST-C-024",
+   "text": "A tiny change in DNA can change a protein.",
+   "knowledge": "K-LP-C-C12",
+   "pages": [
+    "lesson:C:a8p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A8P1 page text and the node K-LP-C-C12"
+  },
+  {
+   "id": "ST-C-025",
+   "text": "A mutation means a gene is broken or missing.",
+   "misconception": "MC-C-broken-gene",
+   "pages": [
+    "lesson:C:a8p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A8P1 page text and the node MC-C-broken-gene"
+  },
+  {
+   "id": "ST-C-026",
+   "text": "Any change in a DNA letter changes the amino acid.",
+   "misconception": "MC-C-all-snps",
+   "pages": [
+    "lesson:C:a8p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A8P3 page text and the node MC-C-all-snps"
+  },
+  {
+   "id": "ST-C-027",
+   "text": "One different amino acid can make the receptor stop working.",
+   "knowledge": "K-LP-C-C6",
+   "pages": [
+    "lesson:C:a8p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A8P3 page text and the node K-LP-C-C6"
+  },
+  {
+   "id": "ST-C-028",
+   "text": "DNA is turned into RNA, and then the DNA is used up.",
+   "misconception": "MC-C-rna-convert",
+   "pages": [
+    "lesson:C:a8p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A8P3 page text and the node MC-C-rna-convert"
+  },
+  {
+   "id": "ST-C-029",
+   "text": "A medium brown mouse got one kind of allele from each parent.",
+   "knowledge": "K-LP-C-C7",
+   "pages": [
+    "lesson:C:a10p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A10P3 page text and the node K-LP-C-C7"
+  },
+  {
+   "id": "ST-C-030",
+   "text": "A mouse has two genes for fur color, one from each parent.",
+   "misconception": "MC-C-gene-allele",
+   "pages": [
+    "lesson:C:a10p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A10P3 page text and the node MC-C-gene-allele"
+  },
+  {
+   "id": "ST-C-031",
+   "text": "DNA packs into chromosomes so that it will not get tangled.",
+   "misconception": "MC-C-dna-needs-condense",
+   "pages": [
+    "lesson:C:a10p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A10P4 page text and the node MC-C-dna-needs-condense"
+  },
+  {
+   "id": "ST-C-032",
+   "text": "Chromosomes come in pairs, one from each parent.",
+   "knowledge": "K-LP-C-C7",
+   "pages": [
+    "lesson:C:a10p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A10P4 page text and the node K-LP-C-C7"
+  },
+  {
+   "id": "ST-C-033",
+   "text": "One gene decides fur color, and that is the only gene involved.",
+   "misconception": "MC-C-one-gene",
+   "pages": [
+    "lesson:C:a10p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A10P5 page text and the node MC-C-one-gene"
+  },
+  {
+   "id": "ST-C-034",
+   "text": "The MC1R gene is the fur color.",
+   "misconception": "MC-C-gene-is-trait",
+   "pages": [
+    "lesson:C:a10p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A10P5 page text and the node MC-C-gene-is-trait"
+  },
+  {
+   "id": "ST-C-035",
+   "text": "A mouse born on dark ground gets darker fur than its parents' genes would give it.",
+   "misconception": "MC-C-soil-color",
+   "pages": [
+    "lesson:C:a11p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P1 page text and the node MC-C-soil-color"
+  },
+  {
+   "id": "ST-C-036",
+   "text": "Daughters get their fur color from their mother and sons from their father.",
+   "misconception": "MC-C-same-sex",
+   "pages": [
+    "lesson:C:a11p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P1 page text and the node MC-C-same-sex"
+  },
+  {
+   "id": "ST-C-037",
+   "text": "If a pair has four babies, they will come out in exactly the Punnett square ratio.",
+   "misconception": "MC-C-expected-every-time",
+   "pages": [
+    "lesson:C:a11p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P2 page text and the node MC-C-expected-every-time"
+  },
+  {
+   "id": "ST-C-038",
+   "text": "Each nesting pair has a typical mix of baby colors, even though one litter rarely matches it.",
+   "knowledge": "K-LP-C-C8",
+   "pages": [
+    "lesson:C:a11p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P2 page text and the node K-LP-C-C8"
+  },
+  {
+   "id": "ST-C-039",
+   "text": "It takes hundreds of babies before the percentages settle near the typical results.",
+   "knowledge": "K-LP-C-R4",
+   "pages": [
+    "lesson:C:a11p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P3 page text and the node K-LP-C-R4"
+  },
+  {
+   "id": "ST-C-040",
+   "text": "A Punnett square shows how the genes make the color.",
+   "misconception": "MC-C-punnett-expression",
+   "pages": [
+    "lesson:C:a11p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P3 page text and the node MC-C-punnett-expression"
+  },
+  {
+   "id": "ST-C-041",
+   "text": "A surprising litter is a good question to test with another cross.",
+   "knowledge": "K-LP-C-P5",
+   "pages": [
+    "lesson:C:a11p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P4 page text and the node K-LP-C-P5"
+  },
+  {
+   "id": "ST-C-042",
+   "text": "Making gametes and fertilization are the same step.",
+   "misconception": "MC-C-punnett-routine",
+   "pages": [
+    "lesson:C:a11p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P4 page text and the node MC-C-punnett-routine"
+  },
+  {
+   "id": "ST-C-043",
+   "text": "To answer a breeding question, change one thing and keep everything else the same.",
+   "knowledge": "K-LP-C-P3",
+   "pages": [
+    "lesson:C:a11p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P5 page text and the node K-LP-C-P3"
+  },
+  {
+   "id": "ST-C-044",
+   "text": "The most common baby color is the dominant one.",
+   "misconception": "MC-C-dominant-common",
+   "pages": [
+    "lesson:C:a11p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P5 page text and the node MC-C-dominant-common"
+  },
+  {
+   "id": "ST-C-045",
+   "text": "If field litters differ from beach litters by a few percent, the environment changed the babies' color.",
+   "misconception": "MC-C-any-diff-significant",
+   "pages": [
+    "lesson:C:a11p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P6 page text and the node MC-C-any-diff-significant"
+  },
+  {
+   "id": "ST-C-046",
+   "text": "Fur color depends on things from the environment all the way down to the DNA.",
+   "knowledge": "K-LP-C-R3",
+   "pages": [
+    "lesson:C:a11p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P6 page text and the node K-LP-C-R3"
+  },
+  {
+   "id": "ST-C-047",
+   "text": "Allele frequencies only shift in one direction when selection is acting.",
+   "knowledge": "K-LP-C-C9",
+   "pages": [
+    "lesson:C:a11p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A11P6 page text and the node K-LP-C-C9"
+  },
+  {
+   "id": "ST-C-048",
+   "text": "Switching inheritance off changes what happens to the allele frequencies.",
+   "knowledge": "K-LP-C-C13",
+   "pages": [
+    "lesson:C:a13p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A13P3 page text and the node K-LP-C-C13"
+  },
+  {
+   "id": "ST-C-049",
+   "text": "The hawks cause the mutations that let mice get lighter.",
+   "misconception": "MC-C-env-mutation",
+   "pages": [
+    "lesson:C:a13p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A13P3 page text and the node MC-C-env-mutation"
+  },
+  {
+   "id": "ST-C-050",
+   "text": "The mice change color because they need to survive.",
+   "misconception": "MC-C-need-adapt",
+   "pages": [
+    "lesson:C:a13p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A13P3 page text and the node MC-C-need-adapt"
+  },
+  {
+   "id": "ST-C-051",
+   "text": "Selection is just luck.",
+   "misconception": "MC-C-chance",
+   "pages": [
+    "lesson:C:a13p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "inferred_from": "A13P3 page text and the node MC-C-chance"
+  },
+  {
+   "id": "ST-F-001",
+   "text": "The areas next to the river and lower than it are the ones that flood.",
+   "knowledge": "K-LP-F-C2",
+   "pages": [
+    "lesson:F:a1p7"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A1P7 asks the student to check a prediction about which area floods first on the topographic map"
+  },
+  {
+   "id": "ST-F-002",
+   "text": "Only the spot I picked will flood; the rest of the map stays dry.",
+   "misconception": "MC-F-one-place-floods",
+   "pages": [
+    "lesson:F:a1p7"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A1P7 open response \"More than one area on the map flooded. Explain why these areas flooded in addition to the one you predicted.\""
+  },
+  {
+   "id": "ST-F-003",
+   "text": "The highest point on the flood line is the most acres that flooded.",
+   "knowledge": "K-LP-F-P3",
+   "pages": [
+    "lesson:F:a1p7"
+   ],
+   "responses": [
+    "agree and support",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A1P7 asks for the maximum area flooded and the days flooded from the graph"
+  },
+  {
+   "id": "ST-F-004",
+   "text": "Where the flood goes depends on the rain and on how the land lies together.",
+   "knowledge": "K-LP-F-C4",
+   "pages": [
+    "lesson:F:a1p7"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A1P7 follows A1P4 (Flood Diamond) and A1P6 (topographic map prediction)"
+  },
+  {
+   "id": "ST-F-005",
+   "text": "Heavy rain always floods the town, even if the storm is short.",
+   "misconception": "MC-F-heavy-rain-always-floods",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P1 open response \"Under which storm duration does heavy rain not lead to flooding?\""
+  },
+  {
+   "id": "ST-F-006",
+   "text": "A long storm will flood the town even if the rain is light.",
+   "misconception": "MC-F-long-storm-always-floods",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P1 multiple choice \"Which of these scenarios results in flooding?\""
+  },
+  {
+   "id": "ST-F-007",
+   "text": "To see what the rain does, I should change only one setting at a time.",
+   "knowledge": "K-LP-F-R3",
+   "pages": [
+    "lesson:F:a2p1",
+    "lesson:F:a2p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P1 and A2P6 prescribe holding one setting fixed while changing another"
+  },
+  {
+   "id": "ST-F-008",
+   "text": "How much rain and how long it rains work together to decide how big the flood is.",
+   "knowledge": "K-LP-F-C4",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P1 open response about how Amount of Rain and Storm Duration affect likelihood of flooding"
+  },
+  {
+   "id": "ST-F-009",
+   "text": "When the rain stops, the flood is over.",
+   "misconception": "MC-F-floods-stop-with-rain",
+   "pages": [
+    "lesson:F:a1p7",
+    "lesson:F:a2p1",
+    "lesson:F:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-RESOURCES.md",
+   "inferred_from": "TEACHER-RESOURCES.md: \"it is not uncommon for students to think floods stop when the rain stops\"; A1P7 asks how many days Silverton flooded, A5P2 how many days Silver City stayed flooded"
+  },
+  {
+   "id": "ST-F-010",
+   "text": "How wet the ground already is does not matter; only the size of the storm does.",
+   "misconception": "MC-F-start-water-irrelevant",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P6 has the student run the same storm at low, medium and high starting water level"
+  },
+  {
+   "id": "ST-F-011",
+   "text": "When the water table starts high, even a smaller storm can flood the land.",
+   "knowledge": "K-LP-F-C4",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P6 prescribes three runs with low, medium and high Starting Water Level"
+  },
+  {
+   "id": "ST-F-012",
+   "text": "The place that floods the most is the place at the highest risk.",
+   "misconception": "MC-R-risk-is-flood-size-only",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P6 question 22: \"Consider both the likelihood of flooding and the damage flooding can cause\""
+  },
+  {
+   "id": "ST-F-013",
+   "text": "Risk is higher where a flood is likely and there is more to lose.",
+   "knowledge": "K-LP-F-R1",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P6 and A3P4 ask which place or time is at greater risk of flood damage"
+  },
+  {
+   "id": "ST-F-014",
+   "text": "Building on farmland and paving it can make floods bigger.",
+   "knowledge": "K-LP-F-C7",
+   "pages": [
+    "lesson:F:a3p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 compares Silverton (past) with Silver City (present), with more impermeable surfaces"
+  },
+  {
+   "id": "ST-F-015",
+   "text": "The same storm makes the same flood on any map.",
+   "misconception": "MC-F-flood-size-fixed-by-storm",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 and A5P4 hold the storm fixed and change only the map"
+  },
+  {
+   "id": "ST-F-016",
+   "text": "Silver City is at more risk only because more people live there.",
+   "misconception": "MC-R-risk-is-people-only",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 and A5P4 ask \"Consider both changes in the likelihood of flooding and the people/properties\""
+  },
+  {
+   "id": "ST-F-017",
+   "text": "A flood only affects people whose buildings are under water.",
+   "misconception": "MC-F-only-flooded-places-affected",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 asks what happens along Route 8; A5P2 asks about Brookside University"
+  },
+  {
+   "id": "ST-F-018",
+   "text": "I can say how sure I am and then explain why using what the model showed.",
+   "knowledge": "K-LP-F-R2",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a4p7"
+   ],
+   "responses": [
+    "agree and support",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 and A4P7 ask how certain the student is and then to explain with evidence from the model"
+  },
+  {
+   "id": "ST-F-019",
+   "text": "A levee can keep water away from the place it protects.",
+   "knowledge": "K-LP-F-C7",
+   "pages": [
+    "lesson:F:a4p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P5 has the student place levees to protect the hospital"
+  },
+  {
+   "id": "ST-F-020",
+   "text": "A levee only helps; it cannot make things worse anywhere else.",
+   "misconception": "MC-F-levee-no-side-effect",
+   "pages": [
+    "lesson:F:a4p5",
+    "lesson:F:a4p7"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P5 open response asks how levee location affected the hospital and the area across the river"
+  },
+  {
+   "id": "ST-F-021",
+   "text": "Where I put a levee matters, because water can go around the end of it.",
+   "knowledge": "K-LP-F-P5",
+   "pages": [
+    "lesson:F:a4p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P5 exemplar: levees \"needed to be placed far enough up and down stream\""
+  },
+  {
+   "id": "ST-F-022",
+   "text": "A flood at the hospital would hurt more people than a flood in an empty field.",
+   "knowledge": "K-LP-F-C3",
+   "pages": [
+    "lesson:F:a4p5",
+    "lesson:F:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P5 asks which places to protect; A5P2 asks which flooded places affect the most people"
+  },
+  {
+   "id": "ST-F-023",
+   "text": "Protecting one side of the river can push more water onto the other side.",
+   "knowledge": "K-LP-F-R6",
+   "pages": [
+    "lesson:F:a4p7"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P7 open response asks how levees change the risk on both sides of the river"
+  },
+  {
+   "id": "ST-F-024",
+   "text": "If I cannot be completely sure the levees work, it is better to wait than to build them.",
+   "misconception": "MC-R-wait-for-certainty",
+   "pages": [
+    "lesson:F:a4p7"
+   ],
+   "responses": [
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P7 asks how certain the student is that levees minimised risk, then to explain with model evidence"
+  },
+  {
+   "id": "ST-F-025",
+   "text": "I can be fairly sure about what the model shows and still not sure about a real flood.",
+   "knowledge": "K-LP-F-C5",
+   "pages": [
+    "lesson:F:a4p7"
+   ],
+   "responses": [
+    "agree and support",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 and A4P7 certainty questions separate certainty from explanation"
+  },
+  {
+   "id": "ST-F-026",
+   "text": "A heavier storm from a warmer climate can make floods bigger and longer.",
+   "knowledge": "K-LP-F-C8",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P2 runs heavy then extreme rainfall and asks how many days Silver City stayed flooded"
+  },
+  {
+   "id": "ST-F-027",
+   "text": "The same storm on the future map will flood Silver Metropolis worse than Silver City today.",
+   "knowledge": "K-LP-F-R4",
+   "pages": [
+    "lesson:F:a5p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P4 prediction prompt \"Will Silver Metropolis flood in the same way as Silver City does now?\""
+  },
+  {
+   "id": "ST-F-028",
+   "text": "Rain, the shape of the land, the ground and the water table all decide the flood together.",
+   "knowledge": "K-LP-F-R5",
+   "pages": [
+    "lesson:F:a5p4",
+    "lesson:F:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P4 exemplar and A5P5 exemplar cite factors of the Flood Diamond together"
+  },
+  {
+   "id": "ST-F-029",
+   "text": "With enough levees in the right places I can keep the city dry, even in extreme rain.",
+   "misconception": "MC-F-levees-stop-all",
+   "pages": [
+    "lesson:F:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P5 gives 10 levees under extreme rain and asks if they protected the most people"
+  },
+  {
+   "id": "ST-F-030",
+   "text": "A levee that protects one place can mean more water farther down the river.",
+   "knowledge": "K-LP-F-R6",
+   "pages": [
+    "lesson:F:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P5 open response \"Describe any unintended consequences by the levees you constructed.\""
+  },
+  {
+   "id": "ST-F-031",
+   "text": "Extreme rain and more pavement together make the city harder to protect.",
+   "knowledge": "K-LP-F-C8",
+   "pages": [
+    "lesson:F:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P5 final open response about extreme rainfall and urbanization"
+  },
+  {
+   "id": "ST-W-001",
+   "text": "A fire spreads faster through dry vegetation from a drought than through the same vegetation when it is moist.",
+   "knowledge": "K-LP-W-C4",
+   "pages": [
+    "lesson:W:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-C4 on A2P3 and the Teacher Edition key that drought lowers the energy needed to ignite (wording is ours)"
+  },
+  {
+   "id": "ST-W-002",
+   "text": "To compare two zones fairly I should change only the drought level and keep the terrain and vegetation the same.",
+   "knowledge": "K-LP-W-R1",
+   "pages": [
+    "lesson:W:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-R1 on A2P3 (controlled comparison) (wording is ours)"
+  },
+  {
+   "id": "ST-W-003",
+   "text": "Where I put the spark in a zone does not change how the fire spreads.",
+   "misconception": "MC-W-spark-location-irrelevant",
+   "pages": [
+    "lesson:W:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MC-W-spark-location-irrelevant; Task 43 spark-placement coverage (wording is ours)"
+  },
+  {
+   "id": "ST-W-004",
+   "text": "My answer about which zone spread faster has to match the runs I actually did, and say why.",
+   "knowledge": "K-LP-W-R2",
+   "pages": [
+    "lesson:W:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-R2 evidence and mechanism (wording is ours)"
+  },
+  {
+   "id": "ST-W-005",
+   "text": "If I change the terrain and the drought together, I can still tell which one made the difference.",
+   "misconception": "MC-X-confounded-comparison",
+   "pages": [
+    "lesson:W:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-01; A2P3 asks for two zones matched to two photos (wording is ours)"
+  },
+  {
+   "id": "ST-W-006",
+   "text": "A stronger wind makes a fire burn more acres in the same amount of time.",
+   "knowledge": "K-LP-W-C4",
+   "pages": [
+    "lesson:W:a2p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "evidence ev:W:a2p4:369412 (wording is ours)"
+  },
+  {
+   "id": "ST-W-007",
+   "text": "A fire only needs air to be there; how much air blows past it does not change how it burns.",
+   "misconception": "MC-W-oxygen-role-unclear",
+   "pages": [
+    "lesson:W:a2p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-01 and the A2P4 oxygen question ev:W:a2p4:370877 (wording is ours)"
+  },
+  {
+   "id": "ST-W-008",
+   "text": "The fire on a mountain behaves differently only because of the wind, not because of the slope.",
+   "misconception": "MC-W-wind-not-slope",
+   "pages": [
+    "lesson:W:a2p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Task 25 Wind code (72 of 500) (wording is ours)"
+  },
+  {
+   "id": "ST-W-009",
+   "text": "When I change only the wind speed I should keep the spark in the same spot.",
+   "knowledge": "K-LP-W-R1",
+   "pages": [
+    "lesson:W:a2p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-R1 on A2P4 (wording is ours)"
+  },
+  {
+   "id": "ST-W-010",
+   "text": "Wind helps a fire sometimes and not other times, so I cannot say wind makes it spread faster.",
+   "misconception": "MC-X-causes-dont-add",
+   "pages": [
+    "lesson:W:a2p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-02 (wording is ours)"
+  },
+  {
+   "id": "ST-W-011",
+   "text": "A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom.",
+   "knowledge": "K-LP-W-C4",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a2p5:369418, the key that wildfires spread faster going uphill (wording is ours)"
+  },
+  {
+   "id": "ST-W-012",
+   "text": "Fire runs faster downhill because gravity pulls it down.",
+   "misconception": "MC-W-gravity",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Task 25 Gravity code (15 of 500) (wording is ours)"
+  },
+  {
+   "id": "ST-W-013",
+   "text": "A fire is like a ball: it goes downhill faster than uphill.",
+   "misconception": "MC-W-ball-rolling",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Teacher Edition te:W:26829 exemplar (wording is ours)"
+  },
+  {
+   "id": "ST-W-014",
+   "text": "There is more oxygen at the top of a mountain, so a fire that starts there burns faster.",
+   "misconception": "MC-W-more-oxygen-at-top",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Task 25 Oxygen Access code (22 of 500) (wording is ours)"
+  },
+  {
+   "id": "ST-W-015",
+   "text": "It is hotter at the top of the mountain, so a fire that starts there spreads faster.",
+   "misconception": "MC-W-warmer-at-top",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Task 25 Air temperature code (9 of 500) (wording is ours)"
+  },
+  {
+   "id": "ST-W-016",
+   "text": "Thin, closely spaced vegetation like grass lets a fire spread faster than forest does.",
+   "knowledge": "K-LP-W-C4",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p2:369434 correct choice Grass (wording is ours)"
+  },
+  {
+   "id": "ST-W-017",
+   "text": "Keeping drought and terrain the same is what makes vegetation the only difference between the zones.",
+   "knowledge": "K-LP-W-R1",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p2:369437 (wording is ours)"
+  },
+  {
+   "id": "ST-W-018",
+   "text": "Some kinds of vegetation cannot burn at all.",
+   "misconception": "MC-W-some-fuels-wont-burn",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-09 (wording is ours)"
+  },
+  {
+   "id": "ST-W-019",
+   "text": "On the graph, the zone whose line ends highest is the zone where the fire spread fastest.",
+   "misconception": "MC-X-slope-height-confusion",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-03; the A3P2 hint about slope of the line; think-aloud N = 4 (wording is ours)"
+  },
+  {
+   "id": "ST-W-020",
+   "text": "There is more vegetation at the top of the mountain, so the fire spreads faster from there.",
+   "misconception": "MC-W-more-fuel-at-top",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Task 25 Veg Access code (88 of 500) (wording is ours)"
+  },
+  {
+   "id": "ST-W-021",
+   "text": "A forest where every fire has been put out for many years has more dead fuel on the ground and can burn a larger area.",
+   "knowledge": "K-LP-W-C7",
+   "pages": [
+    "lesson:W:a3p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p3:370881 and ev:W:a3p3:369438 (wording is ours)"
+  },
+  {
+   "id": "ST-W-022",
+   "text": "Putting out every fire keeps a forest safe, so there is less left to burn later.",
+   "misconception": "MC-W-suppression-means-less-fuel",
+   "pages": [
+    "lesson:W:a3p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "A3P3 key that suppression builds fuel (wording is ours)"
+  },
+  {
+   "id": "ST-W-023",
+   "text": "When something burns it just disappears, so a burned place has no fuel left in it.",
+   "misconception": "MC-W-fuel-used-up",
+   "pages": [
+    "lesson:W:a3p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-03 (wording is ours)"
+  },
+  {
+   "id": "ST-W-024",
+   "text": "Dry, thick, closely spaced vegetation with high wind gives the most intense fire.",
+   "knowledge": "K-LP-W-R5",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p4:370882 (wording is ours)"
+  },
+  {
+   "id": "ST-W-025",
+   "text": "The fire that burns the most acres fastest is also the most intense fire.",
+   "misconception": "MC-W-spread-equals-intensity",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "A3 objective: spread is distinct from intensity (wording is ours)"
+  },
+  {
+   "id": "ST-W-026",
+   "text": "A bigger fire is always a hotter fire.",
+   "misconception": "MC-W-bigger-is-hotter",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-05 (wording is ours)"
+  },
+  {
+   "id": "ST-W-027",
+   "text": "Wind and dryness each add their own part, so together they just add up.",
+   "misconception": "MC-X-causes-dont-add",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-02 and LP-W-R5 (wording is ours)"
+  },
+  {
+   "id": "ST-W-028",
+   "text": "In a forest with less built-up fuel more trees survive a fire.",
+   "knowledge": "K-LP-W-C7",
+   "pages": [
+    "lesson:W:a3p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p5:369452 and ev:W:a3p5:371193 (wording is ours)"
+  },
+  {
+   "id": "ST-W-029",
+   "text": "Once a patch has burned, the fuel is gone and nothing there can burn again.",
+   "misconception": "MC-W-fuel-used-up",
+   "pages": [
+    "lesson:W:a3p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-03 (wording is ours)"
+  },
+  {
+   "id": "ST-W-030",
+   "text": "To compare the forests fairly I need every setting the same except the forest type.",
+   "knowledge": "K-LP-W-R1",
+   "pages": [
+    "lesson:W:a3p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a3p5:371193 (wording is ours)"
+  },
+  {
+   "id": "ST-W-031",
+   "text": "Running the same setup again can give a different fire.",
+   "knowledge": "K-LP-W-C5",
+   "pages": [
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a4p1:371809 (correct: No, not the same) (wording is ours)"
+  },
+  {
+   "id": "ST-W-032",
+   "text": "One run of the model is enough to say which town will burn.",
+   "misconception": "MC-X-single-run",
+   "pages": [
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "A4P1 asks for an unchanged run three times (wording is ours)"
+  },
+  {
+   "id": "ST-W-033",
+   "text": "A town's risk depends on how likely the fire is to reach it and how much harm it would do there.",
+   "knowledge": "K-LP-W-C6",
+   "pages": [
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-C6; ev:W:a4p1:371811 (wording is ours)"
+  },
+  {
+   "id": "ST-W-034",
+   "text": "Nobody can say which town is more at risk, because a fire can go anywhere.",
+   "misconception": "MC-X-outcome-approach",
+   "pages": [
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-07 and MX-08 (wording is ours)"
+  },
+  {
+   "id": "ST-W-035",
+   "text": "If the three runs look different, the model must be broken.",
+   "misconception": "MC-X-variation-as-error",
+   "pages": [
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-10 (wording is ours)"
+  },
+  {
+   "id": "ST-W-036",
+   "text": "Helitack drops and firelines work best when the fire has just started.",
+   "knowledge": "K-LP-W-R6",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a4p4:371857 (wording is ours)"
+  },
+  {
+   "id": "ST-W-037",
+   "text": "A fireline always stops a fire once the fire reaches it.",
+   "misconception": "MC-W-mitigation-always-works",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Teacher Edition note that firelines fail in strong wind (wording is ours)"
+  },
+  {
+   "id": "ST-W-038",
+   "text": "Water puts a fire out by neutralising the flames.",
+   "misconception": "MC-W-water-neutralises",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-08 (wording is ours)"
+  },
+  {
+   "id": "ST-W-039",
+   "text": "After a good fire-fighting move the line on the graph gets flatter.",
+   "knowledge": "K-LP-W-P2",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "Teacher Edition A4P4 graph-slope tip (wording is ours)"
+  },
+  {
+   "id": "ST-W-040",
+   "text": "I know how to find the steepness of a line in maths class, but I cannot say what it tells me about the fire.",
+   "misconception": "MC-X-slope-not-in-science",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-05 (wording is ours)"
+  },
+  {
+   "id": "ST-W-041",
+   "text": "Where I put the firelines and helitacks changes which towns the fire reaches.",
+   "knowledge": "K-LP-W-C7",
+   "pages": [
+    "lesson:W:a4p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a4p6:371859 (wording is ours)"
+  },
+  {
+   "id": "ST-W-042",
+   "text": "If the model shows my town is saved, a real fire would not burn it either.",
+   "misconception": "MC-X-model-is-world",
+   "pages": [
+    "lesson:W:a4p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MX-06 (wording is ours)"
+  },
+  {
+   "id": "ST-W-043",
+   "text": "I can improve my plan by trying different placements and comparing the runs.",
+   "knowledge": "K-LP-W-R6",
+   "pages": [
+    "lesson:W:a4p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-R6 on A4P6 (wording is ours)"
+  },
+  {
+   "id": "ST-W-044",
+   "text": "Severe drought makes a wildfire harder to contain than a moderate drought does.",
+   "knowledge": "K-LP-W-C8",
+   "pages": [
+    "lesson:W:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a5p5:371873 (wording is ours)"
+  },
+  {
+   "id": "ST-W-045",
+   "text": "Firelines and helitacks will contain a fire even in severe drought.",
+   "misconception": "MC-W-mitigation-always-works",
+   "pages": [
+    "lesson:W:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "ev:W:a5p5:373008 (wording is ours)"
+  },
+  {
+   "id": "ST-W-046",
+   "text": "Wildfires are always started by accident and do nothing good for the land.",
+   "misconception": "MC-W-wildfire-always-accidental",
+   "pages": [
+    "lesson:W:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "MW-10 (wording is ours)"
+  },
+  {
+   "id": "ST-W-047",
+   "text": "The model leaves things out, so what it shows about future fires is a guide, not a prediction.",
+   "knowledge": "K-LP-W-R4",
+   "pages": [
+    "lesson:W:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "inferred_from": "LP-W-R4 (wording is ours)"
+  },
+  {
+   "id": "ST-X-001",
+   "text": "I can change several settings at once and still tell which one caused the difference.",
+   "misconception": "MC-X-confounded-comparison",
+   "pages": [
+    "lesson:W:a2p3",
+    "lesson:F:a2p1",
+    "lesson:C:a2p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "MX-01 across the three simulations (wording is ours)"
+  },
+  {
+   "id": "ST-X-002",
+   "text": "One run of the model is enough to say what will happen.",
+   "misconception": "MC-X-single-run",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:C:a13p3",
+    "lesson:W:a4p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "single-run note in the cross-cutting literature (wording is ours)"
+  },
+  {
+   "id": "ST-X-003",
+   "text": "The line on the graph is a picture of what happened, so its ups and downs are the shape of the thing on the map.",
+   "misconception": "MC-X-graph-as-picture",
+   "pages": [
+    "lesson:W:a2p5",
+    "lesson:F:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "MX-04 (wording is ours)"
+  },
+  {
+   "id": "ST-X-004",
+   "text": "What the model shows is what the real world would do.",
+   "misconception": "MC-X-model-is-world",
+   "pages": [
+    "lesson:F:a5p4",
+    "lesson:C:a13p3",
+    "lesson:W:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "MX-06 (wording is ours)"
+  },
+  {
+   "id": "ST-X-005",
+   "text": "Change one setting at a time and keep the rest the same, then compare the runs.",
+   "knowledge": "K-LP-F-R3",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "LP-F-R3 control of variables, the same idea as LP-W-R1 (wording is ours)"
+  },
+  {
+   "id": "ST-X-006",
+   "text": "Small differences between runs are just chance, and it is the overall trend that matters.",
+   "knowledge": "K-LP-C-R5",
+   "pages": [
+    "lesson:C:a13p3",
+    "lesson:C:a11p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "inferred_from": "LP-C-R5 chance and the overall trend (wording is ours)"
+  }
+ ]
+}

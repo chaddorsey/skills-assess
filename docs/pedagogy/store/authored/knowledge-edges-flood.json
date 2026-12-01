@@ -1,0 +1,180 @@
+{
+ "_about": "Plan 006 P8, flood module: requires and part-of edges among K-LP-F nodes. No generalises edges (wildfire links are added separately). All inferred.",
+ "edges": [
+  {
+   "from": "K-LP-F-C2",
+   "type": "requires",
+   "to": "K-LP-F-C1",
+   "basis": "inferred",
+   "inferred_from": "F2 (floods become hazards near a river or at low elevation) presupposes F1 (what a flood is and what hazards it brings)"
+  },
+  {
+   "from": "K-LP-F-C3",
+   "type": "requires",
+   "to": "K-LP-F-C2",
+   "basis": "inferred",
+   "inferred_from": "F3 (damage and loss to resources) presupposes F2 (a flood becomes a hazard where people and property are)"
+  },
+  {
+   "from": "K-LP-F-C4",
+   "type": "requires",
+   "to": "K-LP-F-C1",
+   "basis": "inferred",
+   "inferred_from": "F4 (factors that influence flooding) presupposes F1 (flooding from rainfall)"
+  },
+  {
+   "from": "K-LP-F-C5",
+   "type": "requires",
+   "to": "K-LP-F-C4",
+   "basis": "inferred",
+   "inferred_from": "F5 (uncertainty in predicting flood likelihood) presupposes F4 (the factors being predicted from)"
+  },
+  {
+   "from": "K-LP-F-C6",
+   "type": "requires",
+   "to": "K-LP-F-C5",
+   "basis": "inferred",
+   "inferred_from": "F6 (risk involves uncertainty and impact) uses uncertainty as one of its two parts (F5)"
+  },
+  {
+   "from": "K-LP-F-C6",
+   "type": "requires",
+   "to": "K-LP-F-C3",
+   "basis": "inferred",
+   "inferred_from": "F6 (risk involves uncertainty and impact) uses impact, which is the damage and loss of F3"
+  },
+  {
+   "from": "K-LP-F-C7",
+   "type": "requires",
+   "to": "K-LP-F-C4",
+   "basis": "inferred",
+   "inferred_from": "F7 (human actions raise or lower flood risk) acts through the factors of F4 (permeability, proximity to the river)"
+  },
+  {
+   "from": "K-LP-F-C7",
+   "type": "requires",
+   "to": "K-LP-F-C3",
+   "basis": "inferred",
+   "inferred_from": "F7 judges actions by their effect on damage and loss (F3)"
+  },
+  {
+   "from": "K-LP-F-C8",
+   "type": "requires",
+   "to": "K-LP-F-C4",
+   "basis": "inferred",
+   "inferred_from": "F8 (future flood risk with climate change and land management) acts through precipitation and permeability in F4"
+  },
+  {
+   "from": "K-LP-F-C8",
+   "type": "requires",
+   "to": "K-LP-F-C7",
+   "basis": "inferred",
+   "inferred_from": "F8 names land management, a human action covered by F7"
+  },
+  {
+   "from": "K-LP-F-R1",
+   "type": "requires",
+   "to": "K-LP-F-C6",
+   "basis": "inferred",
+   "inferred_from": "A2P6 question on highest risk: judging risk by combining likelihood and damage applies F6"
+  },
+  {
+   "from": "K-LP-F-R1",
+   "type": "part-of",
+   "to": "K-LP-F-C6",
+   "basis": "inferred",
+   "inferred_from": "R1 (combine likelihood and damage) is the working skill of F6 (risk involves uncertainty and impact)"
+  },
+  {
+   "from": "K-LP-F-R2",
+   "type": "requires",
+   "to": "K-LP-F-C5",
+   "basis": "inferred",
+   "inferred_from": "R2 (move from personal uncertainty to uncertainty explained by model evidence) presupposes that predictions are uncertain (F5)"
+  },
+  {
+   "from": "K-LP-F-R3",
+   "type": "part-of",
+   "to": "K-LP-F-P4",
+   "basis": "inferred",
+   "inferred_from": "R3 (control of variables) is part of planning and carrying out investigations with the model (A2P1 and A2P6 prescribe holding settings fixed)"
+  },
+  {
+   "from": "K-LP-F-R4",
+   "type": "requires",
+   "to": "K-LP-F-R3",
+   "basis": "inferred",
+   "inferred_from": "R4 (same storm on different maps) holds rain settings fixed while changing the map, which is control of variables (A3P4)"
+  },
+  {
+   "from": "K-LP-F-R4",
+   "type": "requires",
+   "to": "K-LP-F-C4",
+   "basis": "inferred",
+   "inferred_from": "R4 attributes the difference between maps to permeability, a factor in F4"
+  },
+  {
+   "from": "K-LP-F-R5",
+   "type": "requires",
+   "to": "K-LP-F-C4",
+   "basis": "inferred",
+   "inferred_from": "R5 (Flood Diamond) combines the factors of F4"
+  },
+  {
+   "from": "K-LP-F-R5",
+   "type": "requires",
+   "to": "K-LP-F-R4",
+   "basis": "inferred",
+   "inferred_from": "R5 combines several factors; the A5P4 run reads one change at a time against the diamond (R4)"
+  },
+  {
+   "from": "K-LP-F-P2",
+   "type": "requires",
+   "to": "K-LP-F-P3",
+   "basis": "inferred",
+   "inferred_from": "P2 (argue from evidence) uses data read and compared as in P3 (graphs, gauges)"
+  },
+  {
+   "from": "K-LP-F-P3",
+   "type": "requires",
+   "to": "K-LP-F-P1",
+   "basis": "inferred",
+   "inferred_from": "P3 (read the Total Flood Area graph) presupposes P1 (use Flood Explorer as a model)"
+  },
+  {
+   "from": "K-LP-F-P4",
+   "type": "requires",
+   "to": "K-LP-F-P1",
+   "basis": "inferred",
+   "inferred_from": "P4 (choose and run storm scenarios) presupposes P1 (using the Flood Explorer)"
+  },
+  {
+   "from": "K-LP-F-P5",
+   "type": "requires",
+   "to": "K-LP-F-P1",
+   "basis": "inferred",
+   "inferred_from": "P5 (place levees under constraint) presupposes using the model"
+  },
+  {
+   "from": "K-LP-F-P5",
+   "type": "requires",
+   "to": "K-LP-F-C7",
+   "basis": "inferred",
+   "inferred_from": "P5 (judge how well levees protect people) presupposes F7 (levees decrease flood risk)"
+  },
+  {
+   "from": "K-LP-F-R6",
+   "type": "requires",
+   "to": "K-LP-F-P5",
+   "basis": "inferred",
+   "inferred_from": "R6 (a protective action may worsen flooding elsewhere) is seen by placing levees (A4P5, A4P7, A5P5)"
+  },
+  {
+   "from": "K-LP-F-R6",
+   "type": "requires",
+   "to": "K-LP-F-C7",
+   "basis": "inferred",
+   "inferred_from": "R6 (trade-offs of protective action) builds on F7 (human actions change risk)"
+  }
+ ]
+}

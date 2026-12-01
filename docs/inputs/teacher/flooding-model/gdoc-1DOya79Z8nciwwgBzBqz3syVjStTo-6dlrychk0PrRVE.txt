@@ -1,0 +1,151 @@
+﻿Flood Module: Synthesizing Student Ideas with a Summary Table
+
+
+	
+
+Introduction
+
+
+One of the most important and difficult things about helping students build explanations of complex phenomena like floods is helping them keep track of all their ideas and evidence and how they fit together to create a coherent explanation. 
+
+
+Summary Tables are a great tool to use with students to keep track of their developing explanations over the course of the module. Within the flood curriculum, you can use a Summary Table to help students record their thinking about the guiding question, “How will flood risks and impacts change over the next 100 years?”  This table should be a shared class document and can be created on the board in the front of your room or be copied and pasted into your own shared Google Doc. Students can also keep their own version of the Summary Table in a science notebook, Google Doc, or other format according to your classroom norms. 
+
+
+A Summary Table consists of one row for each activity with which students will engage during the unit of study. For the Flood Module, you can use the activity numbers, the names of the activities, or you can use a description to help students remember the activity — for example, “the activity where we focused on the flood diamond.” 
+
+
+The columns hold information about the explanation that students are developing. The first column has observations. Observations are things that students can see in the data or simulations in the curriculum. These are not inferences — in other words, these are not ideas students have about the observations or patterns but are things that everyone can agree on and see in the visualizations. 
+
+
+The second column contains students’ ideas about how or why things are happening — in other words, what is the possible cause of the patterns. These ideas need not be strictly scientifically accurate; you are trying to gather the students’ ideas so that you can examine them as you collect more observations. There are also samples of some student ideas in the Summary Table example below. 
+
+
+The third column is where you will record students’ thinking about the bigger explanation and how this activity helps them understand it. In the case of the Flood Module, the question is how do these ideas help us to better understand the risks associated with flooding and the factors that influence that risk. 
+
+
+The Summary Table is intended to be a living document where you can capture changes in students’ thinking over the five activities in the Flood Module. Your Summary Table will support students in pulling together their thinking across the activities in the module. As students move through the different activities, they will need to think about what patterns they see in the data, consider possible causes of these patterns, and make connections between the individual activities and the larger guiding question. The Flood Module Teacher Edition includes tips on where to stop in each activity to have a discussion to elicit students’ thinking and record ideas on the table.
+
+
+You might also want to have your students keep their own personal Summary Tables. They can record their personal thoughts or ideas from small group discussions. These individual Summary Tables can help students as you engage them to solicit ideas and collate those ideas into a class version. If you are asking students to keep their own records, it is important that you also have whole-class consensus-building sessions, both for formative purposes and to help support students’ learning from each other. There is no single correct way to do a Summary Table, but you can begin with the basic structure of what a table can look like at the start of your class and modify the table to fit your students’ needs. For example, having them use different font colors to denote new ideas and questions they have in their summary table.
+
+
+The Summary Table is a tool developed for Ambitious Science Teaching (Windschitl, Thompson & Braaten, 2018). If you want to look at more examples or read more about Summary Tables, you can do that here.  
+
+
+
+
+Example Summary Table
+
+
+As a guide to help you with your Summary Table, we have shown the overall structure for a table that matches the activities in the Flood Module and has some samples of how you might fill out the sections of the table. 
+
+
+Imagine that you have just completed the first activity with students and you are debriefing as a class. These are the kinds of contributions you can expect from students. In the first column are their observations. Notice that these are things that can be seen directly in the data and do not require much inference. As you are talking with students, you might ask them how they know things, like that the slope of the land is related to how water moves, but students are not trying to explain anything in this column. The goal is to capture specific observations.
+
+
+The second column is where you will get a wide variety of ideas, and that is okay at this point. Students need time to develop their ideas, and that is why the Summary Table is a living document. We included here some common answers students give to what factors impact river flooding. These ideas can be treated as productive starting points for students’ explanations. For example, it is not uncommon for students to think floods stop when the rain stops but that isn’t true. Topography, permeability, precipitation and the height of the water table impact the risk of a river overflowing its banks, but the interplay between these factors is complex. This idea can be built on as students begin to understand floods better. The goal is to provide a space for students to make sense of the individual activities in the module sequence, seek patterns across these activities, and draw on these experiences to explain the target phenomenon or answer the driving question.
+
+
+The third column is the one that will develop most as the unit develops and students get more ideas and evidence. In the beginning of the module, there will not be much students can say to link the scientific factors of floods with flood hazards and risk. But as they get deeper into the curriculum, there are more opportunities for students to think about connections. For example, after they look at the fourth activity, Flood Hazards, they may wonder about the cost and benefit of flood mitigation techniques like levees that protect some communities but can harm others. This helps them seek parts of the explanation they are missing. The Summary Table is a key tool when building up these connections and leading students to an explanation over time.  
+
+
+The big question is: 
+How will flood risks and impacts change over the next 100 years?
+
+
+* How do these four factors, topography, precipitation, permeability, and water table impact the severity and extent of flooding? 
+* How do the differences in climate and human development near rivers change the risk of and therefore the actions of people in response to flooding?
+* In what ways do floods impact humans? 
+* How can flood prediction be used to help people prepare for and mitigate flood hazards?
+
+
+Please note that this is an example Summary Table--your students’ responses will vary.
+Activity
+	What did we observe?
+	What is causing these patterns or observations?
+	How does this help us understand flood hazards?
+	Activity 1: Go with the flow- Topography and frequency
+	Flat areas at a low elevation and adjacent to the river are more likely to flood than steep, high elevation areas.
+
+
+More large floods are taking place in the Midwest and Northeast United States. The number of large floods in the Southwest are decreasing.
+	Heavy rain for 4 days caused the flat, green areas next to the river in the Flood Explorer model to flood. The steep areas did not flood.
+
+
+Even though the topography of the US has stayed relatively the same, there is more flooding in the Midwest and Northeast because there are more large rain storms. There are less large rain storms in the Southwest.
+	Climate change is resulting in larger rain storms in some locations and drier weather in others. Larger rain storms will result in more flooding in flat areas near rivers. 
+	Activity 2: Here comes the flood- Precipitation and water table
+	The amount of rain and the duration (length of time it rains) impacts flooding.
+
+
+The water table changes based on the amount of rain and the shape of the land.
+
+
+Wide and deep rivers flood later than narrow and shallow rivers.
+	When using Flood Explorer, the more it rained and the longer it rained, the more likely it was to flood and the larger the flood. Light rain never resulted in a flood. 
+
+
+As it rained, the water table went up and the river level went up. When they both reached the top of the river the land flooded. 
+
+
+The water table followed the shape of the land.
+	Climate change is resulting in larger rain storms that drop more precipitation for a longer period of time. These larger storms are likely to result in more flooding. 
+
+
+The water table is impacted not only by the amount of precipitation but also the topography (shape of the land), shape of the river bed, and the development of cities. 
+	Activity 3: Permeability Problems- Permeability
+	Development of land in the US is increasing.
+
+
+The surface (pavement vs. grass) impacts the amount of rain that can permeate the surface and be absorbed into the ground below.
+
+
+Silver City (present) flooded more (by area) than Silverton did in the past map. 
+	Increased development is due to a greater number of people living and working as the population increases. Much of this growth is near rivers.  Silver City and Brookside are far more developed in the future image compared to Silverton in the past image.
+
+
+Rain water does not get absorbed into the land below pavement as much as it does in farmland. 
+
+
+The Silver City map resulted in ___ acres of land flooded when the rain was heavy for 4 days and the starting water level was high. The past Silverton map resulted in ____ acres of flooded land under the same conditions. Additionally, Silver City and Brookside had lower permeability in the current map than they did in the past map. 
+	Development of cities is decreasing the permeability of the land. The decrease in permeability in conjunction with the increase in larger rain storms is likely to increase the risk for flooding in cities near rivers. 
+	Activity 4:Flood Hazards
+	The hazards associated with flooding (inundation, current)  increases the risk to humans and property. 
+	Risk includes more than a threat to physical well-being. It also includes damage to property, long term health impacts, economic impacts, and damage to infrastructure.
+
+
+Levees are built to protect people and property from inundation and strong currents from moving water. 
+
+
+Using flood explorer, we were able to prevent some flooding with strategically placed levees.
+	Levees create a higher river bank changing the topography and preventing water from inundating developed areas (ie, make it so more water is required to flood an area).  
+
+
+Government entities use many methods to keep people safe both before and during flooding including public service announcements, evacuation, and warning signs.  These should all be heeded due to the danger of risk associated with flooding and its hazards. 
+	Activity 5: Future Floods
+	There are more heavy rainfall events now than in the past.
+
+
+The area flooded and the frequency of floods will increase.
+
+
+In the future “Silver City” there is more flooding.
+
+
+
+
+	[Your State] has experienced _______ heavy downpours in 2010 compared to _____ heavy downpours in 1950.  Nationally, heavy downpour events have increased.
+
+
+Within the Flood Explorer we saw extreme rainfall lead to more acres being flooded and the flood lasted longer than for heavy rainfall. [insert data]
+
+
+In future Silver City, we saw much more flooding. Because of human development, we see the surface of the city is much less permeable.
+	Climate change is resulting in larger rain events. More large rain events coupled with a decrease in permeability due to urban development increases the risk for flooding. 
+
+
+Climate mitigation efforts as well as building levees may help prevent urban areas from flooding, helping to reduce risk.
+
+
+Human development along riverways reduces permeable land and can increase flood risks and impacts.

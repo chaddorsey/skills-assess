@@ -1,0 +1,83 @@
+﻿Flood Module: Standards Alignment 
+(NGSS, NSES, AAAS)
+
+
+	NGSS Alignments
+Science and Engineering Practices:
+Developing and Using Models
+Engaging in Argument from Evidence
+Analyzing and Interpreting Data
+Crosscutting Concepts:
+Patterns
+Systems and System Models
+Disciplinary Core Ideas:
+        ESS2.C: The Roles of Water in Earth’s Surface Processes
+The complex patterns of the changes and the movement of water in the atmosphere, determined by winds, landforms, and ocean temperatures and currents, are major determinants of local weather patterns. (MS-ESS2-2)
+
+
+The abundance of liquid water on Earth’s surface and its unique combination of physical and chemical properties are central to the planet’s dynamics. (HS-ESS2-1)
+
+
+        ESS2.D: Weather and Climate
+Weather and climate are influenced by interactions involving sunlight, the ocean, the atmosphere, ice, landforms, and living things. These interactions vary with latitude, altitude, and local and regional geography, all of which can affect oceanic and atmospheric flow patterns. Because these patterns are so complex, weather can be predicted only probabilistically. (MS-ESS2-1 GBE)
+
+
+Global climate models incorporate scientists’ best knowledge of physical and chemical processes and of the interactions of relevant systems. They are tested by their ability to fit past climate variations. Current models predict that, although future regional climate changes will be complex and varied, average global temperatures will continue to rise. (HS.ESS2.D GBE)
+
+
+ESS3.B: Natural Hazards
+Some natural hazards, such as volcanic eruptions and severe weather, are preceded by phenomena that allow for reliable predictions. Others, such as earthquakes, occur suddenly and with no notice, and thus they are not yet predictable However, mapping the history of natural hazards in a region, combined with the understanding of related geological forces can help forecast the locations and likelihoods of future events. (MS-ESS3-1 GBE)
+
+
+Natural hazards can be local, regional, or global in origin, and their risks increase as populations grow. Human activities can contribute to the frequency and intensity of some natural hazards. (HS-ESS3-3 GBE)
+
+
+Analyze geoscience data and the results from global climate models to make an evidence-based forecast of the current rate of global or regional climate change and associated future impacts to Earth systems. (HS-ESS3-5 GBE)
+
+
+ESS3.C: Human Impacts on Earth Systems
+“Recorded history, as well as chemical and geological evidence, indicates that human activities in agriculture, industry, and everyday life have had major impacts on the land, rivers, ocean, and air. Humans affect the quality, availability, and distribution of Earth’s water through the modification of streams, lakes, and groundwater” (p. 194).
+
+
+But changes to Earth’s environments can have different impacts (negative and positive) for different living things. Typically, as human populations and per-capita consumption of natural resources increase, so do the negative impacts on Earth unless the activities and technologies involved are engineered otherwise. (MS-ESS3.C GBE)
+
+
+ESS3.D: Global Climate Change
+“Global climate change, shown to be driven by both natural phenomena and by human activities, could have large consequences for all of Earth’s surface systems, including the biosphere. Humans are now so numerous and resource dependent that their activities affect every part of the environment…” (p. 196).
+
+
+Human activities, such as the release of greenhouse gases from burning fossil fuels, are major factors in the current rise in Earth’s mean surface temperature (global warming). Reducing human vulnerability to whatever climate changes do occur depend on the understanding of climate science, engineering capabilities, and other kinds of knowledge. (MS-ESS3.D GBE)
+
+
+Though the magnitudes of humans’ impacts are greater than they have ever been, so too are humans’ abilities to model, predict, and manage current and future impacts. Through computer simulations and other studies, important discoveries are still being made about how the ocean, the atmosphere, and the biosphere interact and are modified in response to human activities, as well as to changes in human activities. (HS-ESS3.D GBE)
+
+
+
+
+NSES
+Grades 5-8
+8DESS1.9 Clouds, formed by the condensation of water vapor, affect weather and climate.
+
+
+8DESS1.10 Global patterns of atmospheric movement influence local weather. Oceans have a major effect on climate, because water in the oceans holds a large amount of heat.
+
+
+8FSPSP3.1 Internal and external processes of the earth system cause natural hazards, events that change or destroy human and wildlife habitats, damage property, and harm or kill humans. Natural hazards include earthquakes, landslides, wildfires, volcanic eruptions, floods, storms, and even possible impacts of asteroids.
+
+
+8FSPSP4.1 Risk analysis considers the type of hazard and estimates the number of people that might be exposed and the number likely to suffer consequences. The results are used to determine the options for reducing or eliminating risks.
+
+
+8FSPSP4.3 Individuals can use a systematic approach to thinking critically about risks and benefits. Examples include applying probability estimates to risks and comparing them to estimated personal and social benefits.
+
+
+Grades 9-12
+12FSPSP5.3 Some hazards, such as earthquakes, volcanic eruptions, and severe weather, are rapid and spectacular. But there are slow and progressive changes that also result in problems for individuals and societies. For example, change in stream channel position, erosion of bridge foundations, sedimentation in lakes and harbors, coastal erosion, and continuing erosion and wasting of soil and landscapes can all negatively affect society.
+12FSPSP5.4 Natural and human-induced hazards present the need for humans to assess potential danger and risk. Many changes in the environment designed by humans bring benefits to society, as well as cause risks. Students should understand the costs and trade-offs of various hazards—ranging from those with minor risk to a few people to major catastrophes with major risk to many people. The scale of events and the accuracy with which scientists and engineers can (and cannot) predict events are important considerations.
+
+
+AAAS Benchmarks
+Grades 6-8
+Water evaporates from the surface of the earth, rises and cools, condenses into rain or snow, and falls again to the surface. The water falling on land collects in rivers and lakes, soil, and porous layers of rock, and much of it flows back into the oceans. The cycling of water in and out of the atmosphere is a significant aspect of the weather patterns on Earth. 4B/M7*
+Grades 9-12
+Climatic conditions result from latitude, altitude, and from the position of mountain ranges, oceans, and lakes. Dynamic processes such as cloud formation, ocean currents, and atmospheric circulation patterns influence climates as well. 4B/H5** (NSES)

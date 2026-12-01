@@ -1,0 +1,105 @@
+﻿Wildfire with Hazbot:
+Quick Start Guide for Teachers
+	Welcome to the Wildfire Module with Hazbot!
+This Quick Guide offers practical at-a-glance  tips for supporting your students as they work through the module, especially for the Wildfire Explorer model-based tasks. For each activity, we provide a brief overview, list the science concepts covered, and tips on helping students use Wildfire Explorer and Hazbot. We suggest you first work through the interactive Teacher Edition of the module, available at  learn.concord.org/hazbot-wildfire. Then, print this guide and keep it handy when using the module with your students. 
+
+Why use simulations for science inquiry?
+Wildfires are impacting more and more communities across the United States. While it is not possible to investigate wildfires in the classroom, the Wildfire Explorer simulation enables students to investigate the environmental factors that impact the spread and intensity of wildfires (e.g. drought, wind, fuel). The Wildfire Explorer (WFE) is a unique way to engage students both in science content and in the NGSS Science and Engineering Practice of modeling. Through 11 model-based investigations, students use WFE to perform controlled experiments where they set initial variables, observe outcomes, and analyze resulting data to learn the science behind wildfire spread.
+
+What is Hazbot?
+Hazbot is a friendly “hazard robot” designed to recognize how students use a simulation and provide guidance to support more productive model-based inquiry. Hazbot gives both text hints and visual cues to guide students on how to effectively setup and run WFE to support their investigations of different fire concepts. Hazbot’s goal is to help students set up WFE to produce the evidence needed to answer claim-evidence-reasoning questions related to each task. Our past research on the wildfire module has shown that about one third of students didn’t use previous versions of the WFE effectively. When we compared their CERs to those students who collected evidence through intended model use, the difference in learning was significant.  
+Your students will find WFE investigations with Hazbot in activities 2, 3, and 4.  Above each WFE task, students will be given instructions on how to set up the model for that particular investigation. Below the WFE, students will see the CER questions. In order to unlock the questions, students must run the simulation at least once and click the “Hazbot Analysis” button that appears at the bottom of the WFE. 
+At that point, Hazbot will review the student’s model setup and guide students if needed. After clicking the Hazbot Analysis button, the questions below WFE will be unlocked and stay open. Students can then decide whether to continue investigating with the model or move on to answer the questions.
+Teaching Wildfire with Hazbot
+Before you use the module with students, make sure to run the interactive Teacher Edition, which you can find at learn.concord.org/hazbot-wildfire. The Teacher Edition allows you to use the student version of the module with an added layer of information just for teachers. You will find helpful tips on using the WFE, an answer key for the multiple choice questions, and exemplar answers for the free response questions. In addition, science background and discussion prompts are provided. When using the Teacher Edition, make sure to run the WFE tasks and click on the Hazbot Analysis button to see the type of guidance given.
+Hazbot should help students set up their investigations and free you  to focus on helping students make sense of the simulation outcomes. If students find a particular simulation-based task challenging, you may want to project the WFE on a screen in front of the room and walk through the task. Students are welcome to work with an elbow partner or in small groups. However, each student should create their own account at learn.concord.org, log in each day, and add their own answers to the module.
+Each of the five activities in the module is summarized in this document. Each page includes an overview of the activity, the major wildfire concepts introduced in the activity, and at-a-glance insights about the model-based tasks and real-world data.
+
+
+Note: Students should NOT use generative AI tools such as ChatGPT, Claude, or Gemini while completing the module. Questions? Email us at island@concord.org.
+
+
+________________
+
+
+  
+
+Activity 1. Feelin’ Hot, Hot, Hot!
+Students will first learn about wildfire phenomena in the United States through data, videos, tree rings, and historical records. Students will learn  that wildfires are common natural or human caused phenomena that can become hazards when they approach nearby communities. Students will explore real-world data on the frequency of wildfires and the number of acres burned over time. Students will also consider what makes wildfires hazardous and how they impact people, their communities, and the environment.
+🔥Wildfire Concepts 
+* Depending on the location of your school, wildfires can be a very personal experience. Learn more about teaching socioscientifc issues in the classroom in the teacher materials provided at learn.concord.org/hazbot-wildfire.
+
+
+* Elicit students’ initial ideas about and personal experience with wildfires: While this first activity introduces wildfires, it is important to recognize that we do not expect students to know all the answers at this early stage. The questions in this activity are designed to elicit students’ initial understanding and provide insight into what they know about wildfires at the beginning of the module. Have students write their initial ideas about wildfires up on the board or in their personal lab notebooks. Save these ideas and have students update them as they move through the activities in the module.
+
+
+💻Simulations & Data
+* There are no simulation-based investigations in this activity. Rather, the activity focuses on introducing students to real U.S. wildfire history and data. 
+* It is important for students to know that while wildfires can look dangerous and cause damage and harm, they have long been a part of natural ecosystems. Wildfires become hazards when they threaten communities where people, infrastructure, and property are concentrated.   
+* On Page 3, students learn that some species of trees (e.g. Giant Sequoia) need fire in order for their cones to open!
+* On Page 5, students are presented with a graph that shows an upward trend in acres burned since 1990. While the number of acres burned each year, as shown by the bars, goes up and down, students should recognize the upward trend.
+
+
+Activity 2. Earth, Wind, and Wildfire   
+In this activity, students learn about the Fire Triangle, which consists of three components needed for a fire to burn: heat, fuel, and oxygen. 
+Students then use the Wildfire Explorer to investigate how fast and how far wildfires spread under different environmental conditions like drought, wind speed and direction, and terrain. 
+🔥Wildfire Concepts 
+   * The Fire Triangle. On Page 2, students are introduced to the Fire Triangle via a video about the three components needed for fires to burn: oxygen, heat, and fuel. 
+   * Oxygen. When the wind blows, oxygen is added to the fire. Fire generally burns in the direction that the wind blows. This explains why high winds can result in fast spreading fires. 
+   * Heat: In order for a fire to start, it needs heat. Sparks can come from natural sources like lightning or from people who aren’t careful with camp fires or fireworks. Faulty electrical wires can also spark wildfires.
+   * Fuel: Fires need fuel to burn. The more fuel, the larger the fire. In the WFE, the fuel consists of different types of vegetation like trees (forest), shrubs, and grass.
+   * Terrain. The WFE contains three possible types of terrain: mountains, hills, and plains. Fire moves differently depending on the combination of terrain, wind, and fuel. In general, fire moves quickly uphill compared to downhill as flames shoot upward and preheat vegetation above.
+💻Simulations & Data
+In this activity, students will use the WFE and Hazbot analysis for the first time.
+   * Drought Investigation (Page 3): Students will need to set up WFE with one zone containing a higher level of drought than the other. To compare they will also have to set two sparks, one in each zone, and compare the wildfire spread in each zone. Hazbot will guide students through this process if needed.
+   * Wind Investigation (Page 4): Students must adjust the wind speed (using the slider)and direction (by rotating the arrow) on the second window of the Setup  to investigate how wildfire spread differs under different wind conditions. While there are multiple zones in each WFE investigation, the wind setting is the same for all zones!  
+   * Mountain Investigation (Page 5): It is important for students to set sparks  at the bottom and top of a mountain to compare the role of topography on wildfire spreads. They may need help placing sparks at these locations. Students will discover that wildfires spread faster uphill than downhill. 
+   * The video on page 6 will help explain this observation by showing how flames at the bottom of a slope heat the matches above them spreading the wildfire faster.  
+________________
+Activity 3. Growth of a Wildfire   
+Students investigate how different types and amounts of vegetation affect wildfire behavior. They explore what makes wildfires more intense and whether some trees can survive wildfires. Students will also investigate fire suppression—the practice of putting out fires as quickly as possible—and consider the impacts of long-term fire suppression.
+🔥Wildfire Concepts
+      * Wildfire Trends: The graphs on Page 1 show wildfire trends over time. While the number of wildfires has stayed about the same overall, the number of acres burned has increased, with some year-to-year variations.
+      * Fuel and Fire Intensity: The WFE investigations in this activity have students compare wildfires with different fuels (e.g. vegetation) of different amounts and sizes. In general, grass burns quickly but less intensely whereas forest wildfires burn slower but can be very intense. Shrubs are dense and close together. Wildfires can burn quickly and intensely in a zone with shrubs!
+      * Wildfire Suppression: For hundreds of years, fires of all sizes have been put out as quickly as possible leaving a layer of unburned vegetation on the forest floor, which provides the next wildfire with a large amount of fuel to burn. Encourage students to think about short and long-term impacts of fire suppression. In WFE, “Forest with Suppression” represents a forest with extra fuel whereas regular “Forest” does not have extra fuel.
+💻Simulations & Data
+In this activity, students will practice setting up controlled experiments by changing one factor while keeping others constant. Hazbot will guide students in setting up controlled experiments.
+      * Fire Trends (Page1) Help students make sense of the two graphs. While the number of fires burned each year and the number of acres burned  goes up and down, students should recognize that the number of fires on average has not changed but the number of acres burned have increased dramatically.
+      * Vegetation Investigation (Page 2): Students will need to setup WFE to compare vegetation (grass, shrubs, and forests)  between zones. There are three zones, help them use the Setup button to change the vegetation in each zone. It is important for them to  keep terrain and drought conditions the same. 
+      * Fire Suppression Investigation (Page 3): For students to compare wildfire spread in forests with and without fire suppression on mountain terrains they again need to change vegetation and keep all other conditions the same. 
+      * Fire Intensity Investigation (page 4): This is a complex investigation. Students will need to run multiple experiments and adjust the vegetation type to conduct the investigation. Note that the color of the burning fire front represents different fire intensities. To produce the most intense fire, students should set the model to maximize the wind, drought, and fuel. 
+      * Tree survival investigation (page 5): To  investigate how fire suppression affects tree survival, have students look for green dots within the burned areas, which represent surviving trees.
+________________
+  
+
+Activity 4. Risky Business 
+Students use WFE to forecast where and when wildfires might reach nearby communities, thinking about uncertainties that make forecasting difficult. Students use firelines and water-dropping helicopters (called helitacks) to explore methods for containing  wildfires. Students also learn different ways to reduce wildfire risks for people and communities.
+🔥Wildfire Concepts
+         * Risk. Risk is the likelihood of impacts caused by wildfire hazards..
+         * Forecasting Uncertainty. Changing environmental conditions make wildfire forecasting difficult. For example, forecasts of wildfire risk do not include the  exact location where a fire starts, and when a fire is burning wind conditions may change unexpectedly over time.
+         * Containing Wildfire. To control large wildfires, firefighters try to contain the fire and reduce access to additional fuel. Containment strategies like building firelines (e.g. removing fuel along the perimeter of the fire) can help prevent fires from further spreading to reach communities. Firelines can block a fire, but the fire may spread around their edges. Fire helicopters (helitacks) can extinguish small areas of fire when the risk of spread is particularly dangerous.   Helitacks can slow wildfires but cannot completely extinguish them. 
+💻Simulations & Data
+In these model-based investigations, students predict which communities might be affected by wildfires and explore ways to contain them. Students should not change any initial conditions. Hazbot will provide feedback if students change any variables. Hazbot will also encourage students to try BOTH firelines and helitacks to contain fires. 
+
+         * Risk Investigation (page 1): Students will need to run  WFE multiple times under the same conditions (they should not change the setup). The model includes variability so, over three runs, they will discover that the outcomes can differ from run to run. The goal is to observe that some towns may be affected every time, while others are affected only occasionally or not at all.
+         * Fire Containment Investigation (page 4): Students will need to test  how firelines and helitacks can help, but may not always completely contain wildfires. Make sure students o test each method separately. Remind students that the helitacks and firelines  cannot be applied continuously because, like in the real-world, building firelines and reloading water takes time.
+         * Concord Wildfire Investigation (page 6): Students  need to run the model as it is setup to  first identify which towns are likely to be affected by the fire. Then, they will need to  choose a town to protect and develop, test, and improve containment strategies using firelines and helitacks.  
+
+
+
+
+Activity 5. Wildfires in the Future   
+The future of wildfire risk is complex, and scientists are still studying how it may change. In this activity, students investigate the question: How will wildfire risks and impacts change over the next 100 years? Students will explore how heat and drought conditions have changed over time. They will then use WFE to model these changes and investigate how they could affect future wildfire hazards, risks, and impacts. Students will also learn how ecosystems and forests change and recover after wildfires.
+🔥Wildfire Concepts
+         * Temperature and Drought.Future wildfires will depend on the interaction of several factors. Mainly temperature, because higher temperatures can dry vegetation, and precipitation, where extended dry periods make fuel more flammable.  
+         * Environmental Trends. Scientists predict that wildfires will become more frequent in some regions, more intense, and more difficult to control over the coming decades particularly as climate change increases temperatures and droughts increase. 
+         * Forest Succession. This is the process by which forests regrow after wildfires. 
+💻Simulations & Data
+Hazbot is not available during the Future Investigation. Use this investigation as an opportunity to assess how well students can use the Wildfire Explorer independently, without Hazbot support. Observe how students conduct their investigations and use the simulation to evaluate their performance.
+         * Temperature and Drought.  On page 1, help students interpret the maps showing changes in summer temperatures and drought levels and consider how these changes may affect wildfire risks. Help students notice the overlap in area. On page 2, students see a wildfire risk map of the entire U.S. On page 3, they zoom into the community of Santa Fe, New Mexico. Discuss with your students how the environmental conditions such as vegetation, amount of wind in a region, snowmelt, and  the location of where people live affects wildfire likelihood and what might happen if the population increases along with temperatures. 
+         * Future Investigation (Page 5): Students have a new setting in which they can set all zones to Severe Drought. First, they place a spark to observe how fast the wildfire spreads and which towns are affected without using firelines or helitacks. Then they run the simulation again, this time using firelines and helitacks to try to protect the towns. Unless they are able to put out the fire quickly, students will not be able to contain the fire.
+         * For summative discussion ideas, see the Teacher Edition available at at learn.concord.org/hazbot-wildfire 
+
+
+This resource was developed as part of the Intelligent Simulation-based Learning About Natural Disasters (ISLAND) Project under a grant from the National Science Foundation (DRL-2508895) with partners at the American Meteorological Society, Physics Front, and WestEd. The ISLAND curriculum materials and simulations are built upon a prior National Science Foundation project called GeoHazard (DRL-1812362). Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the National Science Foundation.  For more information on the project, see the project page.
+© 2026 The Concord Consortium. All rights reserved. Page

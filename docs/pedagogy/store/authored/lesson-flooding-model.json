@@ -1,0 +1,1012 @@
+{
+  "module": "flooding-model",
+  "learning_points": [
+    {
+      "id": "LP-F-C1",
+      "kind": "content",
+      "text": "Caused by heavy rainfall, snowmelt, or storm surges, floods are the most frequent type of natural disaster that occurs on Earth. Hazards from flooding include currents and deep water to areas that are otherwise dry.",
+      "basis": "verbatim",
+      "source": "docs/inputs/teacher/flooding-model/gws-14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA-hazard-construct-learning-goals.txt",
+      "locator": "F1"
+    },
+    {
+      "id": "LP-F-C2",
+      "kind": "content",
+      "text": "Floods become natural hazards if people or properties are located close to the nearby river and/or at the similar to or lower elevations than the river.",
+      "basis": "verbatim",
+      "source": "docs/inputs/teacher/flooding-model/gws-14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA-hazard-construct-learning-goals.txt",
+      "locator": "F2"
+    },
+    {
+      "id": "LP-F-C3",
+      "kind": "content",
+      "text": "Flood hazards can cause damages and losses (negative impacts) to (man-made and environmental) resources important to humans.",
+      "basis": "verbatim",
+      "source": "docs/inputs/teacher/flooding-model/gws-14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA-hazard-construct-learning-goals.txt",
+      "locator": "F3"
+    },
+    {
+      "id": "LP-F-C4",
+      "kind": "content",
+      "text": "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river.",
+      "basis": "verbatim",
+      "source": "docs/inputs/teacher/flooding-model/gws-14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA-hazard-construct-learning-goals.txt",
+      "locator": "F4"
+    },
+    {
+      "id": "LP-F-C5",
+      "kind": "content",
+      "text": "Predicting the likelihood of flood occurrences and how much impact they incur involves uncertainty. Uncertainty is caused by unpredictability in flooding behaviors and in human behaviors (ontic uncertainty)...however flooding is more predictable than any other types of hazards.",
+      "basis": "verbatim",
+      "source": "docs/inputs/teacher/flooding-model/gws-14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA-hazard-construct-learning-goals.txt",
+      "locator": "F5"
+    },
+    {
+      "id": "LP-F-C6",
+      "kind": "content",
+      "text": "Assessing risk involves both uncertainty and impact at a specific location in time. (epistemic uncertainty associated with simulation-based investigation to assess risks)",
+      "basis": "verbatim",
+      "source": "docs/inputs/teacher/flooding-model/gws-14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA-hazard-construct-learning-goals.txt",
+      "locator": "F6"
+    },
+    {
+      "id": "LP-F-C7",
+      "kind": "content",
+      "text": "Human actions (building cities, eliminating permeable surfaces) can increase or (building levees or not building near flood-prone areas) decrease flooding risks.",
+      "basis": "verbatim",
+      "source": "docs/inputs/teacher/flooding-model/gws-14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA-hazard-construct-learning-goals.txt",
+      "locator": "F7"
+    },
+    {
+      "id": "LP-F-C8",
+      "kind": "content",
+      "text": "Future flooding risks increase given climate change and land management.",
+      "basis": "verbatim",
+      "source": "docs/inputs/teacher/flooding-model/gws-14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA-hazard-construct-learning-goals.txt",
+      "locator": "F8"
+    },
+    {
+      "id": "LP-F-P1",
+      "kind": "practice",
+      "text": "Developing and Using Models: use the Flood Explorer as a model of a river area to investigate flooding (NGSS practice named in the Flood standards alignment).",
+      "basis": "paraphrase",
+      "source": "docs/inputs/teacher/flooding-model/gdoc-1jjb3PQkR4HVrsjrEbdLIqfxV44D65ToYWdJZG2-AwVo.txt",
+      "locator": "NGSS Science and Engineering Practices"
+    },
+    {
+      "id": "LP-F-P2",
+      "kind": "practice",
+      "text": "Engaging in Argument from Evidence: support a claim about flood risk with evidence from model runs, graphs, gauges and snapshots (NGSS practice named in the Flood standards alignment).",
+      "basis": "paraphrase",
+      "source": "docs/inputs/teacher/flooding-model/gdoc-1jjb3PQkR4HVrsjrEbdLIqfxV44D65ToYWdJZG2-AwVo.txt",
+      "locator": "NGSS Science and Engineering Practices"
+    },
+    {
+      "id": "LP-F-P3",
+      "kind": "practice",
+      "text": "Analyzing and Interpreting Data: read flooded acres and days flooded from the Total Flood Area graph and compare graphs across runs and maps (NGSS practice named in the Flood standards alignment).",
+      "basis": "paraphrase",
+      "source": "docs/inputs/teacher/flooding-model/gdoc-1jjb3PQkR4HVrsjrEbdLIqfxV44D65ToYWdJZG2-AwVo.txt",
+      "locator": "NGSS Science and Engineering Practices"
+    },
+    {
+      "id": "LP-F-P4",
+      "kind": "practice",
+      "text": "Planning and carrying out investigations with the model: choose and run several storm scenarios and keep track of them.",
+      "basis": "inferred",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A2P1",
+      "inferred_from": "A2P1 text \"run the model with several different types of rain storms\" and \"Be sure to keep track of the investigations you run!\"; this practice is not in the Flood standards alignment list, so it is our inference"
+    },
+    {
+      "id": "LP-F-P5",
+      "kind": "practice",
+      "text": "Designing and evaluating a solution under constraint: place a limited number of levees and judge how well they protect people (an engineering-design practice).",
+      "basis": "inferred",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A4P5, A5P5",
+      "inferred_from": "A4P5 \"Levees are expensive to build!\" and A5P5 \"You can only build 10 levees\"; the Flood standards alignment lists no engineering practice, so this is our inference"
+    },
+    {
+      "id": "LP-F-R1",
+      "kind": "reasoning",
+      "text": "Judge risk by combining the likelihood of flooding with the damage it would cause at a place (risk = uncertainty and impact, as in F5-F6 and the wildfire module).",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A2P6 question on highest risk of flood damage; A3P4 and A5P4 explain-risk prompts"
+    },
+    {
+      "id": "LP-F-R2",
+      "kind": "reasoning",
+      "text": "Move from personal uncertainty to uncertainty explained with evidence from the model (rate certainty, then explain it with model evidence).",
+      "basis": "paraphrase",
+      "source": "docs/inputs/teacher/flooding-model/gdoc-1IIZ0lk_az4kwhdHLiOaeu0NgmAVJ01wSUmvjsrhQHoc.txt",
+      "locator": "Teaching Uncertainty and Risk: aim and claim-explanation-uncertainty tasks"
+    },
+    {
+      "id": "LP-F-R3",
+      "kind": "reasoning",
+      "text": "Control of variables: change one setting while holding the others fixed, then compare outcomes.",
+      "basis": "inferred",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A2P1, A2P6",
+      "inferred_from": "A2P1 \"Set the amount of rain to heavy and starting water level to medium. Don’t change these!\" and A2P6 \"run the model three times with a different Starting Water Level for each run\"; no source names control of variables for flood (see note 8-geoscience-reasoning-frame.md for the general frame)"
+    },
+    {
+      "id": "LP-F-R4",
+      "kind": "reasoning",
+      "text": "Comparison across maps and times: run the same storm on different maps (past, present, future) and attribute the difference to land change.",
+      "basis": "inferred",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A3P4, A5P4",
+      "inferred_from": "A3P4 \"compare flooding events between Silverton and Silver City under the same rain conditions\" and A5P4 \"Let's compare Silver Metropolis to Silver City\""
+    },
+    {
+      "id": "LP-F-R5",
+      "kind": "reasoning",
+      "text": "Systems reasoning with the Flood Diamond: several interacting factors (precipitation, topography, permeability, water table) plus human factors together set flood extent.",
+      "basis": "paraphrase",
+      "source": "docs/inputs/teacher/flooding-model/gdoc-1isNCSYW2Vw8zpXH1b0ZWGfe25LaCICDGMrv81mX6PRY.txt",
+      "locator": "Flood Module: Introduction, four scientific factors"
+    },
+    {
+      "id": "LP-F-R6",
+      "kind": "reasoning",
+      "text": "Trade-offs and unintended consequences: a protective action in one place can shift or worsen flooding elsewhere.",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A4P6, A4P7, A5P5"
+    }
+  ],
+  "fading": [
+    {
+      "text": "The module introduces the variables in stages",
+      "basis": "verbatim",
+      "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+      "locator": "te:F:18027 (A1P7 howToUse)"
+    },
+    {
+      "text": "Controls appear in stages: A1P7 has Amount of Rain and Storm Duration (Starting Water Level held at medium); A2P6 adds three gauge tabs and Starting Water Level as the variable; A4P5 adds the levee button; A5P2 adds the Extreme rain and Very long storm options.",
+      "basis": "paraphrase",
+      "source": "docs/sims/flooding-model/CURRICULUM.md",
+      "locator": "section 3"
+    },
+    {
+      "text": "Bold prescribed settings on A1P7, A2P6, A3P4, A4P7, A5P2, A5P4 and A5P5; the student varies or places things freely on A2P1 (rain amount and duration) and A4P5 (levee placement).",
+      "basis": "paraphrase",
+      "source": "docs/sims/flooding-model/CURRICULUM.md",
+      "locator": "section 3, final observation"
+    },
+    {
+      "text": "Video tutorials come at the first use of a new feature (A1P7 Flood Explorer Intro, A2P6 stream gauges); no video on the later sim pages. Levees (A4P5) are taught by an instruction image instead.",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A1P7, A2P6, A4P5"
+    },
+    {
+      "text": "Only A5P2 numbers its steps; A1P7 to A4P7 give prose instructions; A5P5 states a goal, the storm settings and the levee limit, and no step list or hint.",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A5P2, A5P5"
+    },
+    {
+      "text": "Comparison snapshots are shown beside the sim on A3P4 (Silverton) and A5P4 (Silver City); the student then runs the other map under identical settings.",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A3P4, A5P4"
+    },
+    {
+      "text": "The certainty question pair (how certain; explain with model evidence) appears on A3P4 and A4P7 only.",
+      "basis": "paraphrase",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A3P4, A4P7"
+    },
+    {
+      "text": "Scaffold fading overall: hints and step-by-step (A1P7, A2P1, A2P6) give way to comparison design (A3P4, A5P4), then free levee design (A4P5, A4P7), then a goal-only task (A5P5).",
+      "basis": "inferred",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A1P7 to A5P5",
+      "inferred_from": "the per-page scaffold lists above, read in page order"
+    }
+  ],
+  "notes": [
+    {
+      "text": "Flood has no stated student performances. The right-hand \"Students will be able to\" column of the flood table in the hazard-construct learning-goals document is a copy of the wildfire performances and is not cited for flood.",
+      "basis": "paraphrase",
+      "source": "docs/inputs/teacher/flooding-model/gws-14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA-hazard-construct-learning-goals.txt",
+      "locator": "flood table, right-hand column"
+    },
+    {
+      "text": "Inquiry types are our judgement from page text; no source types the flood tasks. Cross-map pages: A3P4 causal (past versus present, one factor isolated), A5P4 forecasting (projected map).",
+      "basis": "inferred",
+      "source": "docs/pedagogy/flooding-model/PAGES.md",
+      "locator": "A3P4, A5P4",
+      "inferred_from": "page text and the wildfire typing guidance"
+    }
+  ],
+  "pages": {
+    "a1p7": {
+      "inquiry": {
+        "type": "causal",
+        "reason": "First model run: student compares a prediction with the run and explains why areas flooded from topography.",
+        "basis": "inferred",
+        "source": "docs/pedagogy/flooding-model/PAGES.md",
+        "locator": "A1P7",
+        "inferred_from": "A1P7 text \"see if your prediction was correct\" and the open response \"Explain why these areas flooded in addition to the one you predicted\"; one prescribed storm, no variable is changed, so this is the least-typed page, filed under causal because the task is to explain a cause (topography)"
+      },
+      "learning_points": [
+        "LP-F-C2",
+        "LP-F-C4",
+        "LP-F-P1",
+        "LP-F-P3"
+      ],
+      "background": [
+        {
+          "text": "Flood Diamond introduced: four factors (precipitation, topography, permeability, water table) that scientists consider.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A1P4"
+        },
+        {
+          "text": "Student read the topographic map of Silverton and predicted which area would flood first in a large storm.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A1P6"
+        },
+        {
+          "text": "Video \"Flood Explorer Intro\" is supplied on the page itself, before the first run.",
+          "basis": "paraphrase",
+          "source": "docs/sims/flooding-model/CURRICULUM.md",
+          "locator": "section 1 table, A1P7"
+        },
+        {
+          "text": "No Lab water model yet; the Lab water models come later (A2P5, A3P2).",
+          "basis": "paraphrase",
+          "source": "docs/sims/flooding-model/CURRICULUM.md",
+          "locator": "section 1 table"
+        }
+      ],
+      "scaffolds": [
+        {
+          "kind": "video-tutorial",
+          "text": "Watch the video to learn how to use the Flood Explorer!",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A1P7 video player"
+        },
+        {
+          "kind": "prescribed-settings",
+          "text": "adjusting the Amount of Rain to heavy and the Storm Duration to long. The Starting Water Level should stay set at medium.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A1P7 text block"
+        },
+        {
+          "kind": "in-sim-instructions",
+          "text": "Click the Start button when you are ready to run the model. You may have to wait for a few seconds while the flood develops!",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A1P7 text block"
+        },
+        {
+          "kind": "prediction-prompt",
+          "text": "Did the area you predicted on the prior page flood in the model?",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A1P7 multiple choice"
+        },
+        {
+          "kind": "hint",
+          "text": "Graph-reading prompts \"Examine the graph.\" ask for the maximum total area flooded and the days of flooding; only two controls are enabled and only the maps and graph tabs exist.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A1P7 multiple choice; CURRICULUM section 1a"
+        },
+        {
+          "kind": "other",
+          "text": "Make sure students have set the Amount of Rain and Storm Duration to their maximum setting.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+          "locator": "te:F:17862 teacherTip (teacher-facing)"
+        }
+      ]
+    },
+    "a2p1": {
+      "inquiry": {
+        "type": "causal",
+        "reason": "Student varies rain amount and storm duration and compares flood size, holding water level fixed.",
+        "basis": "inferred",
+        "source": "docs/pedagogy/flooding-model/PAGES.md",
+        "locator": "A2P1",
+        "inferred_from": "A2P1 text \"run the model with several different types of rain storms. You can adjust both the Amount of Rain and the Storm Duration.\""
+      },
+      "learning_points": [
+        "LP-F-C4",
+        "LP-F-P3",
+        "LP-F-P4",
+        "LP-F-R3"
+      ],
+      "background": [
+        {
+          "text": "First use of the Flood Explorer on A1P7 (heavy rain, long storm, medium water level), so the controls and the Total Flood Area graph are known.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A1P7"
+        },
+        {
+          "text": "Flood Diamond named precipitation as one of four factors; A2P1 is the first page to vary precipitation.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A1P4"
+        },
+        {
+          "text": "Page defines risk for the student: \"Risk is the likelihood of people and their property being impacted by floods.\"",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P1"
+        }
+      ],
+      "scaffolds": [
+        {
+          "kind": "prescribed-settings",
+          "text": "(The Starting Water Level should stay set at medium.)",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P1 text block"
+        },
+        {
+          "kind": "in-sim-instructions",
+          "text": "You can adjust both the Amount of Rain and the Storm Duration.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P1 text block"
+        },
+        {
+          "kind": "in-sim-instructions",
+          "text": "Be sure to keep track of the investigations you run!",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P1 text block"
+        },
+        {
+          "kind": "hint",
+          "text": "Hover over the graph line with your mouse to see the exact number of acres flooded. You can also use the Time (days) slider below the graph to rewind and replay the flood!",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P1 first multiple choice"
+        },
+        {
+          "kind": "prescribed-settings",
+          "text": "Set the amount of rain to heavy and starting water level to medium. Don’t change these!",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P1 open response"
+        },
+        {
+          "kind": "hint",
+          "text": "Run three experiments by adjusting the Amount of Rain and Storm Duration.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P1 third question hint"
+        },
+        {
+          "kind": "in-sim-instructions",
+          "text": "The Flood Explorer displays a graph showing Total Flood Area over Time",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P1 text block"
+        }
+      ]
+    },
+    "a2p6": {
+      "inquiry": {
+        "type": "causal",
+        "reason": "Student varies starting water level over three runs and compares the gauges.",
+        "basis": "inferred",
+        "source": "docs/pedagogy/flooding-model/PAGES.md",
+        "locator": "A2P6",
+        "inferred_from": "A2P6 text \"run the model three times with a different Starting Water Level for each run: low, medium, and high.\""
+      },
+      "learning_points": [
+        "LP-F-C4",
+        "LP-F-C6",
+        "LP-F-P1",
+        "LP-F-P2",
+        "LP-F-R1"
+      ],
+      "background": [
+        {
+          "text": "Lab water-table model on A2P5: rain raises the water table in and near the river; student tried different starting water levels.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P5"
+        },
+        {
+          "text": "Varying rain amount and storm duration practised on A2P1; starting water level was held at medium until now.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P1"
+        },
+        {
+          "text": "Gauge cross-sections are introduced on this page by text and by the video \"Flood Module Stream Gauges\".",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6"
+        }
+      ],
+      "scaffolds": [
+        {
+          "kind": "video-tutorial",
+          "text": "Watch the video below to learn about the stream gauges in the Flood Explorer.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6 text block"
+        },
+        {
+          "kind": "in-sim-instructions",
+          "text": "the blue colored area shows the water underground and the dark blue line is the top of the water table.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6 text block"
+        },
+        {
+          "kind": "prescribed-settings",
+          "text": "First, set the Amount of Rain to heavy and the Storm Duration to medium.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6 text block"
+        },
+        {
+          "kind": "numbered-steps",
+          "text": "Then, run the model three times with a different Starting Water Level for each run: low, medium, and high.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6 text block"
+        },
+        {
+          "kind": "in-sim-instructions",
+          "text": "Examine the stream gauges in all three locations and under all three conditions.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6 text block"
+        },
+        {
+          "kind": "hint",
+          "text": "Remember to set the Amount of Rain to Heavy and the Storm Duration to Medium!",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6 multiple choice hint"
+        },
+        {
+          "kind": "hint",
+          "text": "Remember to check the water level at all three gauges!",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6 risk question"
+        },
+        {
+          "kind": "hint",
+          "text": "Consider both the likelihood of flooding and the damage flooding can cause in the area.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6 risk question"
+        },
+        {
+          "kind": "snapshot-prompt",
+          "text": "Take a snapshot to support your answer to Question 21.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6 image question"
+        },
+        {
+          "kind": "sentence-frame",
+          "text": "Use the snapshot to explain your answer to Question 21.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6 open response"
+        }
+      ]
+    },
+    "a3p4": {
+      "inquiry": {
+        "type": "causal",
+        "reason": "Same storm on Silverton and Silver City; difference attributed to urbanization (past versus present).",
+        "basis": "inferred",
+        "source": "docs/pedagogy/flooding-model/PAGES.md",
+        "locator": "A3P4",
+        "inferred_from": "A3P4 text \"compare flooding events between Silverton and Silver City under the same rain conditions\"; judgement: causal not forecasting, because the two maps are past and present (no projected condition) and one factor, land development, is isolated while the storm is held fixed. Contrast A5P4."
+      },
+      "learning_points": [
+        "LP-F-C2",
+        "LP-F-C4",
+        "LP-F-C5",
+        "LP-F-C6",
+        "LP-F-C7",
+        "LP-F-P2",
+        "LP-F-R2",
+        "LP-F-R4"
+      ],
+      "background": [
+        {
+          "text": "Lab permeability model on A3P2: water droplets on farmland versus paved area; the paved area is less permeable.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P2"
+        },
+        {
+          "text": "A3P3 compared the Silverton and Silver City maps and found the present map has more impermeable surfaces.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P3"
+        },
+        {
+          "text": "A3P1 supplied the population growth that put more people at risk.",
+          "basis": "paraphrase",
+          "source": "docs/sims/flooding-model/CURRICULUM.md",
+          "locator": "section 1 table, A3P1"
+        },
+        {
+          "text": "The Silverton run with heavy rain, long storm and high water level is supplied as a snapshot on this page.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P4 text block"
+        }
+      ],
+      "scaffolds": [
+        {
+          "kind": "comparison-image",
+          "text": "The snapshot on the right shows a large flood in Silverton when the amount of rain was heavy, the storm duration was long, and the starting water level was high.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P4 text block"
+        },
+        {
+          "kind": "prescribed-settings",
+          "text": "Set the Amount of Rain to heavy, the Storm Duration to long, and the Starting Water Level to high.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P4 text block"
+        },
+        {
+          "kind": "in-sim-instructions",
+          "text": "Run the model and use observations from the map and from the graph to support your answers to the questions below.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P4 text block"
+        },
+        {
+          "kind": "hint",
+          "text": "Compare the Acres Flooded vs. Time graphs for Silverton in the past and Silver City now.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P4 multiple choice"
+        },
+        {
+          "kind": "hint",
+          "text": "Consider both changes in the likelihood of flooding and the people/properties resulting from urbanization.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P4 open response"
+        },
+        {
+          "kind": "prediction-prompt",
+          "text": "How certain are you that the people living in the time period that you chose in Question 14 are likely to experience a greater risk of flood damage?",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P4 certainty question"
+        },
+        {
+          "kind": "sentence-frame",
+          "text": "Using evidence from the model, explain why you are certain or uncertain about the greater risk time period that you chose.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P4 certainty explanation"
+        },
+        {
+          "kind": "other",
+          "text": "The embed opens on the permeability map layer (mapType=permeability), so low-permeability urban areas are visible.",
+          "basis": "paraphrase",
+          "source": "docs/sims/flooding-model/CURRICULUM.md",
+          "locator": "A3P4 embed URL"
+        }
+      ]
+    },
+    "a4p5": {
+      "inquiry": {
+        "type": "mitigation",
+        "reason": "Student places levees to protect the hospital and sees the effect on both banks.",
+        "basis": "inferred",
+        "source": "docs/pedagogy/flooding-model/PAGES.md",
+        "locator": "A4P5",
+        "inferred_from": "A4P5 text \"The mayor of Silver City is planning to build levees to protect the city resources from flooding.\" and \"you can experiment with where to place levees along the river.\""
+      },
+      "learning_points": [
+        "LP-F-C3",
+        "LP-F-C7",
+        "LP-F-P1",
+        "LP-F-P5",
+        "LP-F-R6"
+      ],
+      "background": [
+        {
+          "text": "A4P1-A4P3 showed flood hazards (inundation, strong currents) and their damage.",
+          "basis": "paraphrase",
+          "source": "docs/sims/flooding-model/CURRICULUM.md",
+          "locator": "section 1 table, A4P1-A4P3"
+        },
+        {
+          "text": "A4P4: dams, spillways and levees control flooding; a levee changes the topography around the river.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P4"
+        },
+        {
+          "text": "Heavy rain, long storm, high water level settings were last used on A3P4; levees are new on this page.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P4"
+        }
+      ],
+      "scaffolds": [
+        {
+          "kind": "in-sim-instructions",
+          "text": "Using the Flood Explorer, you can experiment with where to place levees along the river. Levees are expensive to build! Just like in the real world, you cannot build a levee along the entire river.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P5 text block"
+        },
+        {
+          "kind": "prescribed-settings",
+          "text": "investigate which areas are prone to flood when the Flood Explorer is set for a heavy rain, long duration storm when the starting water level is high.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P5 text block"
+        },
+        {
+          "kind": "in-sim-instructions",
+          "text": "In order to place levees in the Flood Explorer, look at the instructions below.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P5 text block (an instruction image follows; its content is not in PAGES.md)"
+        },
+        {
+          "kind": "prediction-prompt",
+          "text": "Which of the following places are likely to have major flood damage in a long storm with heavy rain? Check all that apply.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P5 multiple choice"
+        },
+        {
+          "kind": "snapshot-prompt",
+          "text": "Take a snapshot when the river is at its highest point during the flood.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P5 image question"
+        },
+        {
+          "kind": "other",
+          "text": "Levee placement is free (the student chooses where); only the storm settings are prescribed.",
+          "basis": "paraphrase",
+          "source": "docs/sims/flooding-model/CURRICULUM.md",
+          "locator": "A4P5 text block"
+        }
+      ]
+    },
+    "a4p7": {
+      "inquiry": {
+        "type": "mitigation",
+        "reason": "Student runs several experiments placing levees on one or both banks.",
+        "basis": "inferred",
+        "source": "docs/pedagogy/flooding-model/PAGES.md",
+        "locator": "A4P7",
+        "inferred_from": "A4P7 text \"Place levees around the river to minimize flood damage risks.\" and \"investigate how the placement of levees affects the level of risk of flood damage to communities on both sides of the river.\""
+      },
+      "learning_points": [
+        "LP-F-C5",
+        "LP-F-C6",
+        "LP-F-C7",
+        "LP-F-P2",
+        "LP-F-P5",
+        "LP-F-R2",
+        "LP-F-R6"
+      ],
+      "background": [
+        {
+          "text": "A4P5: student placed levees to protect the hospital and saw the effect on the area across the river.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P5"
+        },
+        {
+          "text": "A4P6: Valley Park levee; Fenton downstream blamed it for worse flooding.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P6"
+        },
+        {
+          "text": "Stream gauges and the water-level reading were taught on A2P6.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A2P6"
+        }
+      ],
+      "scaffolds": [
+        {
+          "kind": "prescribed-settings",
+          "text": "Run several experiments with the Amount of Rain set to heavy, the Storm Duration to long, and the Starting Water Level at medium.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P7 text block"
+        },
+        {
+          "kind": "in-sim-instructions",
+          "text": "Place levees around the river to minimize flood damage risks.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P7 text block"
+        },
+        {
+          "kind": "hint",
+          "text": "Gauge 1 is installed on the river between Waterwork Park and Retirement Village.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P7 multiple choice"
+        },
+        {
+          "kind": "snapshot-prompt",
+          "text": "Take a snapshot of Gauge 1 when the water is at its highest level.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P7 image question"
+        },
+        {
+          "kind": "prediction-prompt",
+          "text": "How certain are you that levees minimized risks of flood damages in this area?",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P7 certainty question"
+        },
+        {
+          "kind": "sentence-frame",
+          "text": "Using evidence from the model, explain why you are certain or uncertain that the levees you constructed would minimize the flood damage risks.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P7 certainty explanation"
+        }
+      ]
+    },
+    "a5p2": {
+      "inquiry": {
+        "type": "forecasting",
+        "reason": "Student tests a climate-driven extreme storm scenario and judges impact on people.",
+        "basis": "inferred",
+        "source": "docs/pedagogy/flooding-model/PAGES.md",
+        "locator": "A5P2",
+        "inferred_from": "A5P2 text \"Many areas of the United States have recently experienced more extreme rainfall events due to rising temperatures.\" and \"investigate how extreme rainfall events can affect floods in Silver City\"; judgement: it is also a two-run single-factor comparison (heavy versus extreme), but the extreme scenario is a projected condition and the questions ask who would be impacted, so it is filed under forecasting"
+      },
+      "learning_points": [
+        "LP-F-C3",
+        "LP-F-C4",
+        "LP-F-C8",
+        "LP-F-P3",
+        "LP-F-R1"
+      ],
+      "background": [
+        {
+          "text": "A5P1: climate graphs (temperature anomalies; warmer air holds more water vapor and drives more precipitation).",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P1"
+        },
+        {
+          "text": "Heavy, long, high settings and reading acres and days flooded were practised on A1P7, A2P1, A3P4, A4P5.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P4"
+        },
+        {
+          "text": "Extreme and Very long options in the controls appear first on this page (the embed drops extremeRain=false and veryLongStorm=false).",
+          "basis": "paraphrase",
+          "source": "docs/sims/flooding-model/CURRICULUM.md",
+          "locator": "section 1a"
+        }
+      ],
+      "scaffolds": [
+        {
+          "kind": "numbered-steps",
+          "text": "Run two experiments.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P2 text block"
+        },
+        {
+          "kind": "prescribed-settings",
+          "text": "Set the Amount of Rain to heavy, the Storm Duration to long, and the Starting Water Level to high.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P2 text block step 1"
+        },
+        {
+          "kind": "prescribed-settings",
+          "text": "Now, set the Amount of Rain to extreme, the Storm Duration to very long, and the Starting Water Level to high.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P2 text block step 3"
+        },
+        {
+          "kind": "table-to-fill",
+          "text": "In the heavy and long rainfall experiment, [blank-1] acres were flooded.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P2 fill in the blank"
+        },
+        {
+          "kind": "prediction-prompt",
+          "text": "Which of the following places, if they flooded, are likely to impact the most people? Check all that apply.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P2 multiple choice"
+        }
+      ]
+    },
+    "a5p4": {
+      "inquiry": {
+        "type": "forecasting",
+        "reason": "Future map (Silver Metropolis) run and compared with present Silver City to judge future risk.",
+        "basis": "inferred",
+        "source": "docs/pedagogy/flooding-model/PAGES.md",
+        "locator": "A5P4",
+        "inferred_from": "A5P4 text \"Will Silver Metropolis flood in the same way as Silver City does now?\" and \"who would be at a greater risk of flood damage? ... People living in Silver Metropolis in the future\"; judgement: same design as A3P4 (same storm, different map) but filed under forecasting because the map is a projection 100 years ahead, not an observed past"
+      },
+      "learning_points": [
+        "LP-F-C4",
+        "LP-F-C6",
+        "LP-F-C7",
+        "LP-F-C8",
+        "LP-F-P2",
+        "LP-F-P3",
+        "LP-F-R4",
+        "LP-F-R5"
+      ],
+      "background": [
+        {
+          "text": "A5P3: the future Silver Metropolis map from projected urban growth; student circled the biggest changes in a snapshot.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P3"
+        },
+        {
+          "text": "A3P4 used the same compare-two-maps design for Silverton and Silver City; permeability was taught on A3P2-A3P3.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A3P4"
+        },
+        {
+          "text": "A snapshot of Silver City under the same storm is supplied beside the simulation.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P4 text block"
+        }
+      ],
+      "scaffolds": [
+        {
+          "kind": "prediction-prompt",
+          "text": "Will Silver Metropolis flood in the same way as Silver City does now? Is the risk of flooding the same in Silver Metropolis versus Silver City?",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P4 text block"
+        },
+        {
+          "kind": "comparison-image",
+          "text": "First, look at the snapshot on the right. It shows a flood in Silver City for a heavy, long rainstorm with a high starting water level.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P4 text block"
+        },
+        {
+          "kind": "prescribed-settings",
+          "text": "Set the Amount of Rain to heavy, the Storm Duration to long, and the Starting Water Level to high.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P4 text block"
+        },
+        {
+          "kind": "hint",
+          "text": "Examine the graphs for both maps.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P4 multiple choice"
+        },
+        {
+          "kind": "hint",
+          "text": "Consider both changes in the likelihood of flooding and the people/properties resulting from urbanization.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P4 open response"
+        },
+        {
+          "kind": "hint",
+          "text": "The open-response hint is an image of the Flood Diamond (flood-diamond.png).",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P4 open response hint"
+        }
+      ]
+    },
+    "a5p5": {
+      "inquiry": {
+        "type": "mitigation",
+        "reason": "Student places ten levees under extreme rain to protect the most people.",
+        "basis": "inferred",
+        "source": "docs/pedagogy/flooding-model/PAGES.md",
+        "locator": "A5P5",
+        "inferred_from": "A5P5 text \"Use levees in the Flood Explorer to try to protect important areas of future Silver City in the extreme rainfall scenario. Can levees help reduce the impact to people in extreme rainfall conditions?\"; the scenario is future, but the manipulated thing is the intervention, so mitigation"
+      },
+      "learning_points": [
+        "LP-F-C3",
+        "LP-F-C7",
+        "LP-F-C8",
+        "LP-F-P5",
+        "LP-F-R5",
+        "LP-F-R6"
+      ],
+      "background": [
+        {
+          "text": "Levee placement and its unintended consequences were practised on A4P5, A4P6 and A4P7.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A4P5, A4P6, A4P7"
+        },
+        {
+          "text": "Extreme rainfall (A5P2) and the future map (A5P4) are combined on this page.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P2, A5P4"
+        },
+        {
+          "text": "Pages A5P3 and A5P1 gave urban growth and climate trends.",
+          "basis": "paraphrase",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P1, A5P3"
+        }
+      ],
+      "scaffolds": [
+        {
+          "kind": "prescribed-settings",
+          "text": "Set the Amount of Rain to extreme, the Storm Duration to long, and the Starting Water level to medium.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P5 text block"
+        },
+        {
+          "kind": "in-sim-instructions",
+          "text": "You can only build 10 levees because building levees is expensive!",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P5 text block"
+        },
+        {
+          "kind": "in-sim-instructions",
+          "text": "Place the 10 levees to reduce the impacts of flooding to the most number of people.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P5 image question"
+        },
+        {
+          "kind": "snapshot-prompt",
+          "text": "Take a snapshot showing the location of the levees that you placed.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P5 image question"
+        },
+        {
+          "kind": "hint",
+          "text": "Based on your snapshot, and your examination of all three gauges, explain your answer.",
+          "basis": "verbatim",
+          "source": "docs/pedagogy/flooding-model/PAGES.md",
+          "locator": "A5P5 open response"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,155 @@
+﻿GEOHAZARD project:
+
+
+Hurricane Module  
+Student Learning Goals
+
+
+Hazard Science Ideas
+	Learning Goal(s)
+Students will be able to...
+	H1. A Hurricane is a natural phenomenon that occurs over tropical oceans. Hurricane hazards include strong winds, heavy precipitation, and storm surge.
+	* Identify naturally-occurring hurricanes over satellite images and videos by their appearance (eye, eyewall, swirling clouds near the center) and their tracks.
+	H2. A Hurricane becomes a natural hazard when it approaches a region where people live.
+	* Determine whether a hurricane will bring natural hazards to people based on changes in the size, strength, and path of the hurricane.
+	H3. Hurricane hazards can cause damages and losses (negative impacts) on those important to humans such as lives, health, properties, etc.
+	* Identify three types of hurricane hazards: strong winds, heavy precipitation, and storm surge.
+* Causally link each type of hazard to particular impacts.
+	H4. Factors influencing hurricane formation and progression are sea surface temperatures, wind directions, pressure systems, and so on.
+	* Explain how sea surface temperatures affect hurricane formation and change hurricane intensity.
+* Explain how wind strengths and directions surrounding pressure systems affect the path of a hurricane. 
+	H5. Predicting the future locations of a hurricane involves uncertainty often illustrated using the cone of uncertainty.
+	* Describe what the cone of uncertainty does and does not represent in predicting the future path of a hurricane.
+	H6 Assessing risk involves both uncertainty and impact at a specific location in time
+	* Use the cone of uncertainty to assess risks to the communities of concern.
+* Consider why estimating exact impacts is difficult ahead of time: uncertainty involved in forecasting the  hurricane’s path and strength (and human behaviors-not the focus). 
+* Assess risks in terms of uncertainty (qualitative or quantitative terms) related to the occurrence of a particular impact at a particular location for a particular hurricane. E.g. 50% chance of houses collapsing in xx coastline for category 4 hurricane xx.
+	H7. Human actions can increase or decrease short-term and long-term hurricane risks.
+	* 	H8. Future hurricane risks increase as rising ocean temperatures continue.
+	* From data, identify patterns that (1) ocean temperatures have been rising and (2) stronger hurricanes have formed more frequently over time. 
+* Based on that data, hypothesize that stronger hurricanes would occur more frequently in the future as ocean temperatures continue to rise.
+	
+
+
+
+Wildfire Module
+Student Learning Goals
+
+
+Hazard Science Ideas
+	Learning Goal(s)
+Students will be able to...
+	W1. Wildfire is an unplanned fire that burns in a natural area such as a forest, grassland, or prairie. Hazards from wildfire consist of intense and widespread fire and heavy smoke.
+	* Investigate the occurrence of real-world wildfires 
+* Describe how wildfires occur naturally and are important for ecosystems.
+* Describe the interdependent  ingredients needed for a fire--heat, fuel, and oxygen.
+* Identify potential  hazards associated with wildfires.
+	W2. Wildfires become natural hazards when they  approach a region where people live.
+	* Determine under what conditions (geographical, climate, and weather) a wildfire becomes a hazard for a community (city, town in region).
+	W3. Wildfire hazards can cause damages and losses (negative impacts) to (man-made and environmental) resources   important to humans.
+	* Link hazards to impacts of wildfires to homes, farms, and human health. 
+	W4. Factors influencing wildfire formation and progression are drought, vegetation type, topography, wind strength & direction, and so on.
+	* Using a simulation, investigate how moisture content, wind speed, wind directions, topography and vegetation types can affect the spread of wildfires. 
+* Explain how each of the factors affect the spread of wildfires based on the fire triangle.
+	W5. (ontic uncertainty) Predicting the likelihood of wildfire occurrences and how much impact they incur involves uncertainty.
+	* Recognize that predicting future wildfire risks is complex because of uncertainties in (not knowing exactly about):
+   * Whether and how increased heat and drought might impact wildfires.
+   * Whether and how forest succession after wildfire burns might affect future wildfires. 
+   * How randomness in wildfire behaviors might should be considered
+   * How human behaviors would change
+	W6. (epistemic uncertainty) Assessing risk involves both uncertainty and impact at a specific location in time. Uncertainty is caused by unpredictability in wildfire behaviors (changes in path, intensity, and time (rate) and in human behaviors
+	* Using the simulation, students investigate and explain how geographical and climate conditions  can affect the likelihood of having specific impacts (caused by smoke or fire hazards) for people living in different towns. 
+* Investigate and explain how wind speed and direction affect a town’s risk.
+	W7. Human actions can increase or decrease short-term and long-term wildfire risks.
+	* Explain how human actions such as where they live, whether they take mitigating actions, or if they have engaged in fire suppression activities can affect wildfire risks.
+*  Describe ways in which firefighters and homeowners can mitigate risks and impacts of wildfires.
+* Explain how short-term human actions (e.g. fire suppression) and  long-term human actions responsible for climate change can alter future wildfire risks.
+	W8. Future wildfire risks increase given climate change and land management.
+	* Identify patterns related to the number of wildfires and the acres burned per year.
+* Based on the patterns, explain how climate  change and land management may have affected wildfire hazards over time.
+* Predict and explain how increase in atmospheric temperature due to climate change might affect long-term wildfire risks.
+	
+
+FLOOD module
+
+
+Hazard Science Ideas
+	Learning Goal(s)
+Students will be able to...
+	F1. Caused by heavy rainfall, snowmelt, or storm surges, floods are the most frequent type of natural disaster that occurs on Earth. Hazards from flooding include currents and deep water to areas that are otherwise dry.
+	* Investigate the occurrence of real-world wildfires 
+* Describe how wildfires occur naturally and are important for ecosystems.
+* Describe the interdependent  ingredients needed for a fire--heat, fuel, and oxygen.
+* Identify potential  hazards associated with wildfires.
+	F2. Floods become natural hazards if people or properties are located close to the nearby river and/or at the similar to or lower elevations than the river. 
+	* Determine under what conditions (geographical, climate, and weather) a wildfire becomes a hazard for a community (city, town in region).
+	F3. Flood hazards can cause damages and losses (negative impacts) to (man-made and environmental) resources   important to humans.
+	* Link hazards to impacts of wildfires to homes, farms, and human health. 
+	F4. Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river.
+	* Using a simulation, investigate how moisture content, wind speed, wind directions, topography and vegetation types can affect the spread of wildfires. 
+* Explain how each of the factors affect the spread of wildfires based on the fire triangle.
+	F5. Predicting the likelihood of flood occurrences and how much impact they incur involves uncertainty. Uncertainty is caused by unpredictability in flooding behaviors and in human behaviors (ontic uncertainty)...however flooding is more predictable than any other types of hazards.
+	* Recognize that predicting future wildfire risks is complex because of uncertainties in (not knowing exactly about):
+   * Whether and how increased heat and drought might impact wildfires.
+   * Whether and how forest succession after wildfire burns might affect future wildfires. 
+   * How randomness in wildfire behaviors might should be considered
+   * How human behaviors would change
+	F6. Assessing risk involves both uncertainty and impact at a specific location in time. (epistemic uncertainty associated with simulation-based investigation to assess risks)
+	* Using the simulation, students investigate and explain how geographical and climate conditions  can affect the likelihood of having specific impacts (caused by smoke or fire hazards) for people living in different towns. 
+* Investigate and explain how wind speed and direction affect a town’s risk.
+	F7. Human actions (building cities, eliminating permeable surfaces) can increase or (building levees or not building near flood-prone areas) decrease flooding risks.
+	* Explain how human actions such as where they live, whether they take mitigating actions, or if they have engaged in fire suppression activities can affect wildfire risks.
+*  Describe ways in which firefighters and homeowners can mitigate risks and impacts of wildfires.
+* Explain how short-term human actions (e.g. fire suppression) and  long-term human actions responsible for climate change can alter future wildfire risks.
+	F8. Future flooding risks increase given climate change and land management.
+	* Identify patterns related to the number of wildfires and the acres burned per year.
+* Based on the patterns, explain how climate  change and land management may have affected wildfire hazards over time.
+* Predict and explain how increase in atmospheric temperature due to climate change might affect long-term wildfire risks.
+	
+
+
+
+
+
+============================================
+GEOCODE project
+Exploring Volcanic Hazard Impacts and Predicting Risks Module
+Student Learning Goals
+
+
+Hazard Science Ideas
+	Computational Concepts
+	Learning Goal(s)
+Students will be able to...
+	Volcanic eruption occurs naturally when lava and gas erupt out. Related hazards are pyroclastic flow, lava flow, tephra fall, etc.
+	N/A
+	* Recognize that volcanic eruptions naturally occur when magma and gases from Earth’s interiors reach the surface and escape.
+* Identify tephra, volcanic bombs, lava, ash, pyroclastic flow etc. as hazards associated with volcanic eruption that have the potential to cause harm.
+	Tephra becomes a natural hazard when it occurs in a region where people live or have various economical, ecological, societal interests/concerns.
+	N/A
+	* Explain that tephra particles ejected from a volcano, as small as ash to volcanic bombs, are carried by the wind and then fall to Earth.
+* Determine that people and surrounding environments will be impacted by tephra hazards.
+	Tephra hazards cause damages and losses (negative impacts) to humans and the environment.
+	N/A
+	* Identify what and who will be impacted by tephra hazard, and to what extent.
+	Factors influencing tephra distribution are volcanic eruption index (column height & eruption volume), wind speed and direction. 
+	* Function is a piece of code that can be easily called over and over again.
+* Parameter is a piece of information passed to a function to customize it for a specific need.
+* Function call is a piece of code that you add to a program to indicate that the program should run the code inside a function at a certain time.
+* Variable is a placeholder for a piece of information that can change. Variables enable the flexibility to represent different situations, process different sets of data, and produce varying outputs.
+* For loop is a loop with a predetermined beginning, end, and increment (step interval).
+* Algorithms affect how people interact with computers and the way computers respond. 
+* Visualization and Transformation. Data can be transformed to remove errors, highlight or expose relationships, and/or make it easier for computers to process.
+	* Use code to create simulations to investigate and explain how VEI, wind speed and wind direction influence tephra distribution.
+* Use code to create data visualizations to examine how historical wind data can be used to estimate future probability of tephra hazards and risks.
+* Examine how volcano explosivity can be used to represent both erupted volume and column height in estimating future probability of tephra hazards and risks.  
+	Forecasting tephra distribution involves uncertainty, expressed as a probability. Models have limitations and cannot provide prediction with 100% certainty, requiring testing & improving multiple models.
+	Inference and models. Computer models can be used to simulate events, examine theories and inferences, or make predictions with either few or millions of data points. Computer models are abstractions that (1) represent phenomena and (2) use data and algorithms to emphasize key features and relationships within a system. With more data, models can be refined.
+	* Use code to create simulations to calculate future probability of tephra hazards and risks for a specific location.
+* Use probability to explain how tephra hazards and risks are determined.
+* Explain uncertainty involved in predicting distribution of tephra based on historical data.
+* Explain how future risks related to tephra hazards are based on randomness of wind on any given day, size of volcanic eruption and where communities are located near the volcano.
+	Assessing risk associated with tephra fall involves both probability and impact at a specific location in time.
+	N/A
+	* Use code to create a Monte Carlo simulation to estimate probability of impact caused by tephra accumulation for specific locations near a volcano.
+* Use code to investigate different scenarios with various tephra distribution thresholds, VEI, locations near a volcano times of the year, etc. to assess and explain the hazards and risks based on simulation outcomes.

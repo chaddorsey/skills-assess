@@ -468,3 +468,28 @@ An honest failure is a store entry marked "not found" or "not read", with what w
   is a finding for `GAPS.md`, not a reason to drop it.
 - Statement wording is ours, not a source's; it is marked `inferred` and needs the owner's
   and a teacher's eye before any student sees it.
+
+### Answer recorded 2026-12-01, later in the session (the owner, in session)
+
+- **D2, widened for one document.** P5 bailed out (`docs/completion/P5-BAILOUT.md`): the flood
+  learning goals F1–F8 are only in "Copy of hazard construct-learning goals"
+  (`14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA`), and the anonymous export returned HTTP 401. Asked
+  how to proceed, the owner chose "Allow one gws read": that one document may be read through
+  `/usr/local/bin/gws` (read-only), saved under `docs/inputs/teacher/flooding-model/`, and cited
+  verbatim. This widens D2 for that document only.
+
+### Correction recorded 2026-12-01 (P12 review)
+
+The table in "What is already known", row "What Hazbot can do there", says of Connected Bio: "no run except
+in the population space". On `main` as plan 004 left it, Connected Bio's adapter has no `runLifecycle` and no
+`runData` (`docs/pedagogy/store/surface.json`, `sims["connected-bio-spaces"].capabilities`), so **no run is
+derived anywhere in Connected Bio**. `M3b.md` agrees ("Connected Bio has no run outside its population space,
+and no derived facts"; its test reports run count 0). The cell is left as written; this note corrects it.
+
+### Answer recorded 2026-12-01, at the close of P12 (the owner, in session)
+
+- **Orchestrator model.** The goal's discipline says "Fable 5.2 orchestrates". P0–P12 were orchestrated by
+  Claude Opus 5.5, which every completion note discloses (`docs/completion/P0.md` onward). Asked whether to
+  accept that, have Fable re-verify, or leave the goal open, the owner chose "Accept as done": the deviation
+  is accepted, and the goal is closed with P0–P12 complete. The open questions in `docs/pedagogy/GAPS.md` §4
+  remain the owner's, for later.

@@ -1,0 +1,14 @@
+{
+  "_about": "URLs whose response is already saved in the repository, and where (plan 006, unit P0). Exact strings as the P0 scan finds them. A short link counts as on disk when its saved Location file holds its one-hop target.",
+  "https://learn.concord.org/resources/2517/flood-risks-impacts-module": "docs/sims/flooding-model/inputs/learn-resource-2517-page-2026-11-30.html",
+  "https://learn.concord.org/browse/eresources/1706": "docs/sims/connected-bio-spaces/inputs/learn-eresources-1706-touch-page-2026-11-30.html",
+  "https://connectedbio.org/resources/relative-frequency-of-alleles.html": "docs/sims/connected-bio-spaces/inputs/connectedbio-org-relative-frequency-of-alleles.html",
+  "https://short.concord.org/lm9": "docs/sims/connected-bio-spaces/inputs/short-lm9-location.txt",
+  "http://short.concord.org/lm9": "docs/sims/connected-bio-spaces/inputs/short-lm9-location.txt",
+  "http://short.concord.org/lma": "docs/sims/connected-bio-spaces/inputs/short-lma-location.txt",
+  "http://short.concord.org/lmb": "docs/sims/connected-bio-spaces/inputs/short-lmb-location.txt",
+  "http://short.concord.org/lmc": "docs/sims/connected-bio-spaces/inputs/short-lmc-location.txt",
+  "http://short.concord.org/lm4": "docs/sims/connected-bio-spaces/inputs/short-lm4-location.txt",
+  "http://short.concord.org/lmn": "docs/sims/connected-bio-spaces/inputs/short-lmn-location.txt",
+  "http://short.concord.org/lmr": "docs/sims/connected-bio-spaces/inputs/short-lmr-location.txt"
+}
