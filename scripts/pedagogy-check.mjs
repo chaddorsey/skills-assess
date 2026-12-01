@@ -62,6 +62,35 @@ export function checkSurface(surface, readFile) {
   return errs;
 }
 
+// ---- P7: the literature pass ------------------------------------------------
+export const P7_FILES = ['wildfire-behaviour', 'flooding-hydrology', 'risk-uncertainty-climate', 'natural-selection', 'inheritance', 'gene-protein-levels', 'cross-cutting-inquiry'];
+const DEPTH_RE = /full text read|full text of|full text fetched|abstract only|secondary source|secondary only|second-hand|read in full|substantial text read/i;
+const CITE_RE = /doi|https?:\/\/|\b(19|20)\d\d\b/i;
+// Entries are the sections headed `## <id>` or `### <id>`.
+export function p7Entries(md) {
+  const out = []; const lines = md.split('\n'); let cur = null;
+  for (const l of lines) {
+    const m = /^#{2,3}\s+(M[WFRNIGX]-\d\d)\b/.exec(l);
+    if (m) { cur = { id: m[1], body: '' }; out.push(cur); continue; }
+    if (/^#{1,2}\s/.test(l)) cur = null;
+    else if (cur) cur.body += l + '\n';
+  }
+  return out;
+}
+export function checkP7(files) {
+  const errs = [];
+  for (const [name, md] of Object.entries(files)) {
+    if (md == null) { errs.push(`P7: misconceptions/${name}.md is missing`); continue; }
+    const es = p7Entries(md);
+    if (!es.length) errs.push(`P7: ${name}.md has no entries`);
+    for (const e of es) {
+      if (!CITE_RE.test(e.body)) errs.push(`P7: ${name} ${e.id} has no citation`);
+      if (!DEPTH_RE.test(e.body)) errs.push(`P7: ${name} ${e.id} has no reading depth`);
+    }
+  }
+  return errs;
+}
+
 // ---- Runner -------------------------------------------------------------------
 const CHECKS = [];
 const add = (name, applies, run) => CHECKS.push({ name, applies, run });
@@ -76,6 +105,14 @@ add('P0 register covers every scanned URL', () => has(PED, 'SOURCES.md'), () => 
 add('P4 surface.json ids exist in the code', () => has(STORE, 'surface.json'), () => {
   const readFile = (f) => readFileSync(path.join(ROOT, f), 'utf8');
   return checkSurface(readJson(path.join(STORE, 'surface.json')), readFile);
+});
+
+add('P7 seven topic files; every entry has a citation and reading depth', () => has(PED, 'misconceptions'), () => {
+  const files = Object.fromEntries(P7_FILES.map((n) => { const f = path.join(PED, 'misconceptions', `${n}.md`); return [n, existsSync(f) ? readFileSync(f, 'utf8') : null]; }));
+  const errs = checkP7(files);
+  const p7 = path.join(ROOT, 'docs', 'completion', 'P7.md');
+  if (existsSync(p7) && !/## The prompts/.test(readFileSync(p7, 'utf8'))) errs.push('P7: P7.md does not list the prompts');
+  return errs;
 });
 
 export function runAll() {
