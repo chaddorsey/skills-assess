@@ -106,15 +106,18 @@ describe("runs from an adapter's lifecycle", () => {
   };
 
   it("an adapter with no runLifecycle: zero runs, and no abandoned entry on a restart mid-run", () => {
-    expect(floodAdapter.runLifecycle).toBeUndefined();
-    const r = withLifecycle(floodAdapter.runLifecycle ?? null);
+    // Amendment 87: flood has a run lifecycle since S5; a stand-in without one.
+    const { runLifecycle: _l, runData: _d, ...rest } = floodAdapter;
+    const noLifecycle: typeof floodAdapter = rest;
+    expect(noLifecycle.runLifecycle).toBeUndefined();
+    const r = withLifecycle(noLifecycle.runLifecycle ?? null);
     send(r, "SimulationStarted", startPayload);
     send(r, "SimulationEnded", { reason: "SimulationRestarted", outcome });
     send(r, "SimulationRestarted");
     send(r, "SimulationStarted", startPayload);
     send(r, "SimulationEnded", { reason: "ByItself", outcome });
     expect(r.entries().filter((e) => e.kind === "abandoned")).toHaveLength(0);
-    expect(deriveRunCores(r.entries(), floodAdapter.runLifecycle)).toEqual([]);
+    expect(deriveRunCores(r.entries(), noLifecycle.runLifecycle)).toEqual([]);
     expect(deriveRunCores(parseJsonl(fixtureText), null)).toEqual([]);
   });
 

@@ -109,8 +109,8 @@ describe("the flood adapter", () => {
     expect(bad).toEqual({ ok: false, message: `Unknown page "a2p3" for the simulation "flooding-model". Known pages: ${FLOOD_PAGE_IDS.join(", ")}.` });
   });
 
-  it("supplies none of the capabilities S3 does not build (K7: absent, not stubbed)", () => {
-    for (const member of ["runLifecycle", "runData", "graphRead", "graphControl", "regions", "highlight", "camera", "predicates", "scripts", "engine"] as const) {
+  it("supplies none of the capabilities S5 does not build (K7: absent, not stubbed)", () => {
+    for (const member of ["graphRead", "graphControl", "regions", "highlight", "camera", "predicates", "scripts", "engine"] as const) {
       expect(floodAdapter, member).not.toHaveProperty(member);
     }
   });
