@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7 (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, and amendment 8 added by the orchestrator (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -93,6 +93,42 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
 
    The orchestrator keeps every verification, amendment and bail-out. A subagent's report is a claim:
    the orchestrator runs the unit's tests itself before ticking its box.
+8. **Goal A's names, baseline and run rules** (recorded by the orchestrator on 2026-12-01; the goal
+   statement is `docs/GOAL-STATEMENTS-A-T0-T2.md`, and this plan governs it).
+   - **T0's files.** Generator `scripts/pedagogy-review-sheet.mjs`; reader
+     `scripts/pedagogy-review-read.mjs`; tests `scripts/pedagogy-review.test.mjs` (picked up by
+     `npm run test:scripts`); sheet `docs/pedagogy/review/wildfire-statements.md`. The reader takes the
+     sheet's path and the output path as arguments, defaulting to the sheet above and
+     `docs/pedagogy/store/approved-statements.json`; its tests write only to a temporary directory. The
+     sheet has 53 statement rows (47 `ST-W`, 6 `ST-X`, counted in `docs/pedagogy/store/statements.json`
+     on 2026-12-01) and one ask-wording row for each card in `scaffolds.json` whose `page` begins
+     `lesson:W:`. Decisions are `approve`, `edit` (with new wording) or `drop`.
+   - **T2's test statement.** Id `ST-TEST-1`, wording "Test wording, never shown to a student." It may
+     appear only in `*.test.ts` files and in `fixtures/wildfire-model/evidence-statement.jsonl`. That new
+     fixture is the one change to `fixtures/wildfire-model` this plan makes; no existing file there
+     changes.
+   - **The nine existing record fixtures** T2's reader test must accept:
+     `fixtures/wildfire-model/evidence-two-runs.jsonl` and the eight files
+     `fixtures/wildfire-model/engine/*.jsonl` (`confounded`, `explore-then-control`, `fair-test-drought`,
+     `never-ran`, `predicted-then-ran`, `ran-defaults`, `repeat-x3`, `revised-after-run`). The other
+     `.jsonl` files under `fixtures/` are simulation log streams, not records.
+   - **Baseline**, measured by the orchestrator on `896b974` (branch `statements`) on 2026-12-01, load
+     average 12 at the start: `npx tsc --noEmit` exits 0 in all four packages; `npx vitest run` passes
+     33 in `packages/contracts`, 29 in `packages/stage`, 109 in `packages/sim-host`, and 1105 with 2
+     skipped in `apps/activity`; `npm run test:scripts` passes 30 of 30 (so plan 004's 22 from
+     `node --test scripts/` was short); `node scripts/check-no-notify.mjs` and
+     `node scripts/pedagogy-check.mjs` exit 0. Gate B was not run for the baseline.
+   - **Dependencies and the built simulations.** The worktree has its own `node_modules` (`npm ci`).
+     `apps/activity/public/sim` is git-ignored build output; on 2026-12-01 it was copied from the main
+     checkout (`cp -R /Users/chaddorsey/Dropbox/dev/hazbot/apps/activity/public/sim`). Reading the main
+     checkout is allowed; writing to it is not. If the directory is missing, copy it again.
+   - **End-to-end runs.** From `apps/activity`:
+     `HAZBOT_PORT=5302 npx playwright test e2e/<name>.spec.ts --workers=1`, one spec at a time, with no
+     other end-to-end run on the machine. Record `uptime`'s one-minute load beside each result. A run
+     started while that load is above 15 is not counted and is taken again, at most three times; after
+     three uncounted runs the spec is written up as "not verified, load" in the completion note and the
+     goal goes on. Ports 5173, 5193, 5197 and 5198 belong to other sessions; never stop a server on
+     them.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test
