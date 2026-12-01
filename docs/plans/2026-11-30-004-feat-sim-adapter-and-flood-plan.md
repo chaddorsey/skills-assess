@@ -507,6 +507,22 @@ below; later amendments to this plan start at **78**.
     pose in `packages/stage/src/character.ts` ends with the hand 48 px from the feet
     instead of 62-63 px) is for after plan 004 and is listed in the handoff; it is not
     authorised to change `packages/stage/` under this plan.
+99. **Amendment 98 extends to the `gauge-1` and graph-line hand distances** (decided by
+    the owner on 2026-12-01, by choosing the option "Extend amendment 98" when asked
+    how to proceed; the other options offered were to lift the freeze on
+    `packages/stage` and investigate, and to leave S9 failing). Evidence, in
+    `docs/completion/M3a.md`, "Reruns on `ab35400`" and "Third whole-file run and a pose
+    probe": in three whole-file runs of `apps/activity/e2e/flood-actions.spec.ts` on
+    `ab35400` the `gauge-1` test passed 1 of 3 (50.9 and 53.0 px against 40) and the
+    graph-line test 1 of 3 (154.3 and 423.2 px against 40); a probe showed the held
+    point reach 62 px right of the feet and later fall to 22.3 px with the feet
+    still. The spec stays as it is: no limit is raised, no wait lengthened, no retry
+    added, and the two tests may fail. S9 stands on the ring tests (4 px), the `lookAt`
+    test, the rejection tests and "nothing pressed", which passed in all three runs.
+    The lost hold is an open defect, visible to students, whose likely place is
+    `packages/stage` (frozen by this plan); fixing it is separate work that needs the
+    owner's leave. Rejected: lifting the freeze now (a peer session is working on the
+    family in that area).
 
 ## Problem frame
 
@@ -1117,7 +1133,7 @@ MIT notice.
 ### Wave 6 — parallel
 
 - [x] **S9: Hazbot acts on flood** — Model: Opus 5.5
-  *(Ticked 2026-12-01 with one recorded failure, under amendment 98: `flood-actions.spec.ts` passes 8 of 9; the bar-control test fails on two of seven controls (24.7 px and 24.0 px against a 16 px limit). Evidence: `docs/completion/S9.md`, "After the owner's ruling on the bar".)*
+  *(Ticked 2026-12-01 with one recorded failure, under amendment 98: `flood-actions.spec.ts` passes 8 of 9; the bar-control test fails on two of seven controls (24.7 px and 24.0 px against a 16 px limit). Evidence: `docs/completion/S9.md`, "After the owner's ruling on the bar". Amendment 99, same day: on `ab35400` the `gauge-1` and graph-line tests also fail 2 runs in 3; evidence `docs/completion/M3a.md`.)*
 
 **Goal:** Flood's anchors, layout, graph reader, camera patch and gauge locator, so that
 look, ring, move and point work there.

@@ -18,7 +18,7 @@ Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, branch `main`, no remote. Pins: `up
 - **S6:** missing capabilities reject; full gate B.
 - **S7:** wildfire's validator rejects a flood anchor; full gate B.
 - **S8:** `ring.test.ts` passes; gate B: `m2`, `graph`.
-- **S9:** `flood-actions` passes but for its bar-control test (amendment 98): rings within 4 px; hand within 40 px of the graph line and `gauge-1`; nothing pressed.
+- **S9:** `flood-actions` passes its ring (4 px), `lookAt`, rejection and nothing-pressed tests; its three hand-distance tests may fail (amendments 98, 99).
 - **S10:** `m3a` passes; full gate B; `M3a.md` written.
 - **S11:** `upstream:sync -- connected-bio-spaces` twice gives one sha; build exits 0.
 - **S12:** `cbio-boots`, `cbio-actions` pass (Breed recorded `actor:"student"`; no `addDataPoint` in 30 s; five anchors each resolve to one element).
