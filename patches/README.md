@@ -23,9 +23,33 @@ and report.
 read `[PATCH 1/2]`, `[PATCH 2/2]`; `0003` reads `[PATCH 3/3]`. `git am` drops the
 bracket, so the commits (and the HEAD sha) do not depend on it.
 
+## flooding-model (pin `083868bb416cecada72e7ca829cf8085a10b8b98`)
+
+| Patch | What | Files |
+|---|---|---|
+| `0001-expose-camera.patch` | `window.hazbotCamera` (the live three.js camera) and `window.hazbotCameraControls` (the controls), set unconditionally. Hazbot only reads them, to project a gauge marker to the screen; it never moves flood's camera (plan 004, amendment 94(d)) | `src/components/view-3d/view-3d.tsx` |
+
+Named by plan 004's K10 (`docs/plans/2026-11-30-004-feat-sim-adapter-and-flood-plan.md`);
+written in unit S9 (`docs/completion/S9.md`). HEAD with the series applied:
+`ceaccef3efcd94e59aa8c60f3862a78b830b0fb1` (two syncs on 2026-12-01 gave this sha both
+times). No second flood patch is planned: if one seems needed, bail out and report.
+
+## connected-bio-spaces (pin `236cd95224fef5a2f94852d3b91e371c246c4459`)
+
+| Patch | What | Files |
+|---|---|---|
+| `0001-build-on-current-node.patch` | Builds on current Node: dart-sass in place of node-sass, with the three `.sass` files that needed a syntax change | `package.json`, `package-lock.json`, `src/components/spaces/breeding/breeding-view.pea.sass`, `src/components/spaces/organisms/chromosome-viewer.sass`, `src/components/spaces/organisms/organisms-container.sass` |
+| `0002-log-student-actions.patch` | Sends an allow-list of the student's state-tree actions over the iframe-phone channel as log events named `<store>.<action>` with their arguments | `src/index.tsx` |
+
+Both are named by plan 004's K10; written in unit S11 (`docs/completion/S11.md`), first
+checked in a host page in S12 (`docs/completion/S12.md`). HEAD with the series applied:
+`cde8b844006f79465fe33a22198a852152868a65`. No third patch is planned: if one seems
+needed, bail out and report.
+
 ## Changing a patch
 
-1. `npm run upstream:sync` (clone at the pin plus the series).
+1. `npm run upstream:sync -- <key>` (clone at the pin plus the series; no argument means
+   `wildfire-model`). The steps below name wildfire's paths; use the key's own.
 2. In `upstream/wildfire-model`, edit and amend the relevant commit (or add a fixup and rebase).
    Use the same fixed identity: `hazbot patches <hazbot-patches@invalid>`, date `2026-01-01T00:00:00Z`.
 3. `git -C upstream/wildfire-model format-patch -N --no-stat --no-signature -o ../../patches/wildfire-model`

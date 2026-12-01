@@ -41,9 +41,30 @@ result.
 | Curriculum page tables | `docs/sims/<key>/CURRICULUM.md` | Written for flood (sequence 678) and Connected Bio (sequence 573). Wildfire's is a section of the root `INVENTORY.md` |
 | Curriculum inputs (sequence JSON, saved pages) | `docs/sims/<key>/inputs/` | Saved for flood and Connected Bio. Wildfire's is `docs/inputs/concord-sequence-830.json` |
 
+## State after plan 004 (added 2026-12-01)
+
+The tables above and the section below were written before plan 004
+(`docs/plans/2026-11-30-004-feat-sim-adapter-and-flood-plan.md`) ran. Plan 004 changed
+these rows; where this section and an older one differ, this section is the current state.
+
+| What | Path | State on 2026-12-01 |
+|---|---|---|
+| Private patch series | `patches/<key>/` | All three have one: wildfire 3 patches, flood 1, Connected Bio 2. `patches/README.md` lists them |
+| Inventory | `docs/sims/<key>/INVENTORY.md` | Written for flood and Connected Bio. Wildfire's is still the root `INVENTORY.md` |
+| Fixtures | `fixtures/<key>/` | Split (plan 004 S2): `fixtures/wildfire-model/`, `fixtures/flooding-model/`, `fixtures/connected-bio-spaces/`. Old-to-new paths: plan 004, "Path changes" |
+| Built bundle (git-ignored) | `apps/activity/public/sim/<key>/` | One per key. `npm run build:sim -- <key>`; no argument means `wildfire-model` |
+| Adapter | `apps/activity/src/sims/<key>/` | One per key, registered in `apps/activity/src/sims/index.ts`. The page takes `?sim=<key>&page=<id>`; no key means wildfire |
+| Vocabulary (anchors, regions, graph series) | `packages/contracts/src/sims/<key>.ts` | One per key |
+| Readers inside the simulation's frame | `packages/sim-host/src/sims/<key>/` | Wildfire and flood. Connected Bio needs none |
+| Evidence store prefix | `hazbot.evidence.v1.` (wildfire), `hazbot.evidence.<key>.v1.` (others) | `apps/activity/src/evidence/store.ts`, `evidencePrefix` |
+
+What each simulation supports is in the milestone notes: `docs/completion/M3a.md`
+(wildfire and flood) and `docs/completion/M3b.md` (Connected Bio).
+
 ## Not moved, and why
 
-These moves fit the rule but were left alone on 2026-11-30:
+These moves fit the rule but were left alone on 2026-11-30. **Plan 004 has since done the
+second, third and fourth** (see "State after plan 004" above); the first still holds:
 
 - **`INVENTORY.md` (wildfire) stays at the root.** Seven documents cite it by that path,
   including governing plan 001, completion note `U0.md`, and

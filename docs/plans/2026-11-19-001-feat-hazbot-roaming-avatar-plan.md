@@ -9,6 +9,10 @@ origin: docs/brainstorms/2026-11-19-hazbot-avatar-requirements.md
 
 # feat: Hazbot roaming 3D avatar on a simulation-first activity surface
 
+> **Paths moved since this plan was written (added 2026-12-01).** Plan 004 moved some paths
+> this plan cites; the old-to-new table is "Path changes" in
+> `docs/plans/2026-11-30-004-feat-sim-adapter-and-flood-plan.md`.
+
 **This document governs.** A goal statement written from it is a pointer; where
 the two differ, this document wins.
 

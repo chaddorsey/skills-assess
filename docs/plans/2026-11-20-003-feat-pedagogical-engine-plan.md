@@ -8,6 +8,10 @@ origin: docs/brainstorms/2026-11-20-pedagogical-engine-requirements.md
 
 # feat: pedagogical engine, first pass
 
+> **Paths moved since this plan was written (added 2026-12-01).** Plan 004 moved some paths
+> this plan cites; the old-to-new table is "Path changes" in
+> `docs/plans/2026-11-30-004-feat-sim-adapter-and-flood-plan.md`.
+
 **This document governs.** A goal statement written from it
 (`docs/GOAL-ENGINE-E0-E10.md`) is a pointer; where the two differ, this document wins.
 
