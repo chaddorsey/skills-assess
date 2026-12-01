@@ -485,3 +485,11 @@ in the population space". On `main` as plan 004 left it, Connected Bio's adapter
 `runData` (`docs/pedagogy/store/surface.json`, `sims["connected-bio-spaces"].capabilities`), so **no run is
 derived anywhere in Connected Bio**. `M3b.md` agrees ("Connected Bio has no run outside its population space,
 and no derived facts"; its test reports run count 0). The cell is left as written; this note corrects it.
+
+### Answer recorded 2026-12-01, at the close of P12 (the owner, in session)
+
+- **Orchestrator model.** The goal's discipline says "Fable 5.2 orchestrates". P0–P12 were orchestrated by
+  Claude Opus 5.5, which every completion note discloses (`docs/completion/P0.md` onward). Asked whether to
+  accept that, have Fable re-verify, or leave the goal open, the owner chose "Accept as done": the deviation
+  is accepted, and the goal is closed with P0–P12 complete. The open questions in `docs/pedagogy/GAPS.md` §4
+  remain the owner's, for later.
