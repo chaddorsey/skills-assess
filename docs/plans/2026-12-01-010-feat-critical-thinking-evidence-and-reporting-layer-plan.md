@@ -379,6 +379,8 @@ amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not
     with what is missing; the matrix has 3 simulations by 9 indicators with no empty cell; every
     `needs` marker appears once in a list at the end of the generated file.
 - [ ] **C2: A first sketch of the dashboard and learner card.**
+  *(Built and published 2026-12-01; not ticked until the owner's comments are recorded, which is part
+  of its "Done when". Links and the orchestrator's check are in `docs/completion/C2.md`.)*
   - **What:** two static pages built from one hand-written example report (invented learners, clearly
     labelled as examples): a class view and a learner card, per K7. Published as a private review page
     with comment fields. It exists to get the owner's reaction before the data shapes harden.

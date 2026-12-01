@@ -1,0 +1,2264 @@
+{
+  "note": "Everything in this file is invented: the learners, their ids, the dates, the record sequence numbers and the evidence. No rating here was computed by any code; the rules are drafts (ct-rules-1 (draft)). It exists to show a layout for the owner to react to, before the data shapes are fixed.",
+  "ruleSet": "ct-rules-1 (draft)",
+  "levels": [
+    "Exploring",
+    "Analyzing",
+    "Integrating",
+    "Extending"
+  ],
+  "noRatingStates": [
+    "no opportunity",
+    "not enough evidence"
+  ],
+  "assistanceStates": [
+    "unaided",
+    "cued",
+    "revealed",
+    "prompted-neutral",
+    "prompted-content",
+    "told",
+    "unaided-after-support"
+  ],
+  "evidenceKinds": {
+    "E1": "Action traces",
+    "E2": "Predictions",
+    "E3": "Responses to a posed claim",
+    "E4": "Evidence selection",
+    "E5": "Written reasoning",
+    "E6": "Revision",
+    "E7": "Response to others",
+    "E8": "Assistance context",
+    "E9": "Sequence"
+  },
+  "claimKinds": [
+    "effect",
+    "condition",
+    "interaction",
+    "mechanism",
+    "whole"
+  ],
+  "frameworks": [
+    {
+      "id": "critical-thinking",
+      "name": "Critical thinking",
+      "hasLevels": true,
+      "indicators": [
+        {
+          "id": "1.1",
+          "short": "Formulate relevant questions",
+          "name": "Formulate relevant questions to address gaps in information"
+        },
+        {
+          "id": "1.2",
+          "short": "Pursue multiple, credible, relevant sources",
+          "name": "Pursue multiple, credible, relevant sources"
+        },
+        {
+          "id": "1.3",
+          "short": "Fact-check claims and ideas",
+          "name": "Fact-check claims and ideas"
+        },
+        {
+          "id": "2.1",
+          "short": "Synthesize multiple pieces of information",
+          "name": "Synthesize multiple pieces of information"
+        },
+        {
+          "id": "2.2",
+          "short": "Evaluate the strength of evidence",
+          "name": "Evaluate the strength of evidence"
+        },
+        {
+          "id": "3.1",
+          "short": "Address counterarguments",
+          "name": "Effectively address counterarguments"
+        },
+        {
+          "id": "3.2",
+          "short": "Rely on evidence over opinion",
+          "name": "Rely on evidence, data and facts over opinions"
+        },
+        {
+          "id": "4.1",
+          "short": "Draw specific conclusions",
+          "name": "Draw specific conclusions from general statements"
+        },
+        {
+          "id": "4.2",
+          "short": "Recognize and avoid fallacies",
+          "name": "Recognize and avoid logical fallacies"
+        }
+      ]
+    },
+    {
+      "id": "systems-reasoning",
+      "name": "Systems reasoning",
+      "hasLevels": false,
+      "entries": [
+        {
+          "id": "materials-space-time",
+          "name": "Materials, space and time touched"
+        },
+        {
+          "id": "across-conditions",
+          "name": "Reasoning across conditions"
+        },
+        {
+          "id": "interactions",
+          "name": "About interactions"
+        },
+        {
+          "id": "over-time",
+          "name": "Over time, not only end states"
+        },
+        {
+          "id": "parts-to-whole",
+          "name": "From parts to the whole"
+        },
+        {
+          "id": "named-limit",
+          "name": "A named limit of the model"
+        }
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-1",
+      "sim": "wildfire",
+      "page": "a2p3",
+      "date": "2026-11-03",
+      "title": "Wildfire, drought page"
+    },
+    {
+      "id": "act-2",
+      "sim": "flood",
+      "page": "a2p1",
+      "date": "2026-11-10",
+      "title": "Flood, first page"
+    },
+    {
+      "id": "act-3",
+      "sim": "wildfire",
+      "page": "a2p5",
+      "date": "2026-11-17",
+      "title": "Wildfire, slope page"
+    }
+  ],
+  "learners": [
+    {
+      "id": "learner-a",
+      "summary": "Explores widely; reasons across conditions and terrains.",
+      "activities": [
+        {
+          "activity": "act-1",
+          "evidence": [
+            {
+              "id": "ev-a-1-01",
+              "description": "Ran drought at low, medium and high on the hill: three runs, one setting changed each time.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                4,
+                7,
+                11
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            },
+            {
+              "id": "ev-a-1-02",
+              "description": "Repeated the drought comparison on the mountain terrain.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                15,
+                19
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            },
+            {
+              "id": "ev-a-1-03",
+              "description": "Wrote before the mountain runs: if drought rises the fire reaches the top sooner, because dry fuel catches faster.",
+              "kind": "E2",
+              "assistance": "unaided",
+              "seq": [
+                13
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            },
+            {
+              "id": "ev-a-1-04",
+              "description": "Ran two set-ups first, then answered the statement (wonder, runs, answer).",
+              "kind": "E9",
+              "assistance": "unaided",
+              "seq": [
+                10,
+                12,
+                22
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            },
+            {
+              "id": "ev-a-1-05",
+              "description": "Cited the hill pair and the mountain pair for the posed statement.",
+              "kind": "E4",
+              "assistance": "unaided",
+              "seq": [
+                22,
+                23
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03",
+              "statementId": "ST-W-001",
+              "statementText": "A fire spreads faster in drought than in the same vegetation if it's moist",
+              "wordingStatus": "approved",
+              "claimKind": "effect",
+              "bearsOnClaim": true
+            },
+            {
+              "id": "ev-a-1-06",
+              "description": "Wrote in the thinking box that the drought effect held on both terrains.",
+              "kind": "E5",
+              "assistance": "unaided",
+              "seq": [
+                24
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            },
+            {
+              "id": "ev-a-1-07",
+              "description": "Changed the answer from wonder to agree after the mountain runs.",
+              "kind": "E6",
+              "assistance": "unaided",
+              "seq": [
+                26
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "Analyzing",
+              "rule": "ct-1.1-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-1-03"
+              ],
+              "level": "Analyzing"
+            },
+            "1.2": {
+              "state": "Integrating",
+              "rule": "ct-1.2-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-1-01",
+                "ev-a-1-02"
+              ],
+              "level": "Integrating"
+            },
+            "1.3": {
+              "state": "Analyzing",
+              "rule": "ct-1.3-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-1-04"
+              ],
+              "level": "Analyzing"
+            },
+            "2.1": {
+              "state": "Integrating",
+              "rule": "ct-2.1-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-1-05",
+                "ev-a-1-06"
+              ],
+              "level": "Integrating"
+            },
+            "2.2": {
+              "state": "Analyzing",
+              "rule": "ct-2.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-1-05"
+              ],
+              "level": "Analyzing"
+            },
+            "3.1": {
+              "state": "no opportunity",
+              "rule": "ct-3.1-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.2": {
+              "state": "Analyzing",
+              "rule": "ct-3.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-1-05",
+                "ev-a-1-06"
+              ],
+              "level": "Analyzing"
+            },
+            "4.1": {
+              "state": "Analyzing",
+              "rule": "ct-4.1-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-1-03"
+              ],
+              "level": "Analyzing"
+            },
+            "4.2": {
+              "state": "Analyzing",
+              "rule": "ct-4.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-1-01",
+                "ev-a-1-02"
+              ],
+              "level": "Analyzing"
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-a-1-01",
+              "ev-a-1-02"
+            ],
+            "across-conditions": [
+              "ev-a-1-02",
+              "ev-a-1-06"
+            ],
+            "interactions": [],
+            "over-time": [],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        },
+        {
+          "activity": "act-2",
+          "evidence": [
+            {
+              "id": "ev-a-2-01",
+              "description": "Ran the same storm on a low and on a high water table, then a smaller storm on the high one.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                3,
+                6,
+                9
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            },
+            {
+              "id": "ev-a-2-02",
+              "description": "Ran the storm on two maps.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                12,
+                15
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            },
+            {
+              "id": "ev-a-2-03",
+              "description": "Wrote before the run: the flood reaches further with a high water table even for the smaller storm, because the ground cannot take more water.",
+              "kind": "E2",
+              "assistance": "unaided",
+              "seq": [
+                8
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            },
+            {
+              "id": "ev-a-2-04",
+              "description": "Cited the smaller storm on the high water table for the posed statement.",
+              "kind": "E4",
+              "assistance": "unaided",
+              "seq": [
+                17
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10",
+              "statementId": "ST-F-011",
+              "statementText": "When the water table starts high, even a smaller storm can flood the land.",
+              "wordingStatus": "wording not yet reviewed",
+              "claimKind": "condition",
+              "bearsOnClaim": true
+            },
+            {
+              "id": "ev-a-2-05",
+              "description": "Wrote that rain and the water table act together, and that the gauge keeps rising after the rain stops.",
+              "kind": "E5",
+              "assistance": "unaided",
+              "seq": [
+                18
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            },
+            {
+              "id": "ev-a-2-06",
+              "description": "Looked at the gauge graph during and after the rain before answering.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                14,
+                16
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            },
+            {
+              "id": "ev-a-2-07",
+              "description": "Agreed with the posed statement and wondered how a levee would change it.",
+              "kind": "E3",
+              "assistance": "unaided",
+              "seq": [
+                19
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10",
+              "statementId": "ST-F-011",
+              "statementText": "When the water table starts high, even a smaller storm can flood the land.",
+              "wordingStatus": "wording not yet reviewed",
+              "claimKind": "condition",
+              "bearsOnClaim": true
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "Integrating",
+              "rule": "ct-1.1-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-2-03",
+                "ev-a-2-07"
+              ],
+              "level": "Integrating"
+            },
+            "1.2": {
+              "state": "Integrating",
+              "rule": "ct-1.2-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-2-01",
+                "ev-a-2-02"
+              ],
+              "level": "Integrating"
+            },
+            "1.3": {
+              "state": "Analyzing",
+              "rule": "ct-1.3-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-2-04",
+                "ev-a-2-07"
+              ],
+              "level": "Analyzing"
+            },
+            "2.1": {
+              "state": "Integrating",
+              "rule": "ct-2.1-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-2-04",
+                "ev-a-2-05"
+              ],
+              "level": "Integrating"
+            },
+            "2.2": {
+              "state": "Analyzing",
+              "rule": "ct-2.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-2-04"
+              ],
+              "level": "Analyzing"
+            },
+            "3.1": {
+              "state": "no opportunity",
+              "rule": "ct-3.1-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.2": {
+              "state": "Analyzing",
+              "rule": "ct-3.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-2-04",
+                "ev-a-2-05"
+              ],
+              "level": "Analyzing"
+            },
+            "4.1": {
+              "state": "Integrating",
+              "rule": "ct-4.1-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-2-03"
+              ],
+              "level": "Integrating"
+            },
+            "4.2": {
+              "state": "no opportunity",
+              "rule": "ct-4.2-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-a-2-01",
+              "ev-a-2-02",
+              "ev-a-2-06"
+            ],
+            "across-conditions": [
+              "ev-a-2-01",
+              "ev-a-2-02"
+            ],
+            "interactions": [
+              "ev-a-2-05"
+            ],
+            "over-time": [
+              "ev-a-2-05",
+              "ev-a-2-06"
+            ],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        },
+        {
+          "activity": "act-3",
+          "evidence": [
+            {
+              "id": "ev-a-3-01",
+              "description": "Ran the spark at the base and at the top on the same hill.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                5,
+                8
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-a-3-02",
+              "description": "Repeated the base and top comparison on the mountain with the wind raised.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                11,
+                14
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-a-3-03",
+              "description": "Wrote before the runs: the bottom fire reaches the top sooner, with the wind held the same.",
+              "kind": "E2",
+              "assistance": "unaided",
+              "seq": [
+                4
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-a-3-04",
+              "description": "Wondered, ran two set-ups, then answered (wonder, runs, answer).",
+              "kind": "E9",
+              "assistance": "unaided",
+              "seq": [
+                3,
+                6,
+                16
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-a-3-05",
+              "description": "Disagreed with the posed statement about gravity; the runs cited show how fast the fire moved.",
+              "kind": "E3",
+              "assistance": "unaided",
+              "seq": [
+                17
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17",
+              "statementId": "ST-W-012",
+              "statementText": "Fire runs faster downhill because gravity pulls it down.",
+              "wordingStatus": "approved",
+              "claimKind": "mechanism",
+              "bearsOnClaim": false
+            },
+            {
+              "id": "ev-a-3-06",
+              "description": "Cited the base and top pair, with the wind held the same, against the rival statement about wind and slope.",
+              "kind": "E4",
+              "assistance": "unaided",
+              "seq": [
+                18,
+                19
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17",
+              "statementId": "ST-W-008",
+              "statementText": "The fire on a mountain behaves differently only because of the wind, not because of the slope.",
+              "wordingStatus": "approved",
+              "claimKind": "interaction",
+              "bearsOnClaim": true
+            },
+            {
+              "id": "ev-a-3-07",
+              "description": "Wrote that slope matters even with the wind held the same, and that the wind adds to it.",
+              "kind": "E5",
+              "assistance": "unaided",
+              "seq": [
+                20
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-a-3-08",
+              "description": "Wrote that the model has no gravity setting, so it cannot show why the fire climbs faster.",
+              "kind": "E5",
+              "assistance": "unaided",
+              "seq": [
+                22
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "Integrating",
+              "rule": "ct-1.1-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-3-03"
+              ],
+              "level": "Integrating"
+            },
+            "1.2": {
+              "state": "Integrating",
+              "rule": "ct-1.2-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-3-01",
+                "ev-a-3-02"
+              ],
+              "level": "Integrating"
+            },
+            "1.3": {
+              "state": "Integrating",
+              "rule": "ct-1.3-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-3-04",
+                "ev-a-3-06"
+              ],
+              "level": "Integrating"
+            },
+            "2.1": {
+              "state": "Integrating",
+              "rule": "ct-2.1-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-3-06",
+                "ev-a-3-07"
+              ],
+              "level": "Integrating"
+            },
+            "2.2": {
+              "state": "Integrating",
+              "rule": "ct-2.2-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-3-06"
+              ],
+              "level": "Integrating"
+            },
+            "3.1": {
+              "state": "Integrating",
+              "rule": "ct-3.1-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-3-06",
+                "ev-a-3-07"
+              ],
+              "level": "Integrating"
+            },
+            "3.2": {
+              "state": "Analyzing",
+              "rule": "ct-3.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-3-06",
+                "ev-a-3-07"
+              ],
+              "level": "Analyzing"
+            },
+            "4.1": {
+              "state": "Extending",
+              "rule": "ct-4.1-extending",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-3-08",
+                "ev-a-3-03"
+              ],
+              "level": "Extending"
+            },
+            "4.2": {
+              "state": "Analyzing",
+              "rule": "ct-4.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-a-3-01",
+                "ev-a-3-02"
+              ],
+              "level": "Analyzing"
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-a-3-01",
+              "ev-a-3-02"
+            ],
+            "across-conditions": [
+              "ev-a-3-02",
+              "ev-a-3-07"
+            ],
+            "interactions": [
+              "ev-a-3-06",
+              "ev-a-3-07"
+            ],
+            "over-time": [],
+            "parts-to-whole": [
+              "ev-a-3-07"
+            ],
+            "named-limit": [
+              "ev-a-3-08"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "learner-b",
+      "summary": "Tests one variable at a time, and repeats a result to see whether it holds.",
+      "activities": [
+        {
+          "activity": "act-1",
+          "evidence": [
+            {
+              "id": "ev-b-1-01",
+              "description": "Ran drought low, then high; nothing else changed.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                3,
+                6
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            },
+            {
+              "id": "ev-b-1-02",
+              "description": "Ran the drought pair a second time to see whether the result repeated.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                9,
+                12
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            },
+            {
+              "id": "ev-b-1-03",
+              "description": "Cited the drought pair for the posed statement.",
+              "kind": "E4",
+              "assistance": "unaided",
+              "seq": [
+                15
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03",
+              "statementId": "ST-W-001",
+              "statementText": "A fire spreads faster in drought than in the same vegetation if it's moist",
+              "wordingStatus": "approved",
+              "claimKind": "effect",
+              "bearsOnClaim": true
+            },
+            {
+              "id": "ev-b-1-04",
+              "description": "Agreed with the posed statement.",
+              "kind": "E3",
+              "assistance": "unaided",
+              "seq": [
+                14
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03",
+              "statementId": "ST-W-001",
+              "statementText": "A fire spreads faster in drought than in the same vegetation if it's moist",
+              "wordingStatus": "approved",
+              "claimKind": "effect",
+              "bearsOnClaim": true
+            },
+            {
+              "id": "ev-b-1-05",
+              "description": "Wrote: more drought, faster burn, same hill.",
+              "kind": "E5",
+              "assistance": "unaided",
+              "seq": [
+                16
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "not enough evidence",
+              "rule": "ct-1.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "1.2": {
+              "state": "Analyzing",
+              "rule": "ct-1.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-1-01",
+                "ev-b-1-02"
+              ],
+              "level": "Analyzing"
+            },
+            "1.3": {
+              "state": "Analyzing",
+              "rule": "ct-1.3-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-1-03",
+                "ev-b-1-04"
+              ],
+              "level": "Analyzing"
+            },
+            "2.1": {
+              "state": "Exploring",
+              "rule": "ct-2.1-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-1-05"
+              ],
+              "level": "Exploring"
+            },
+            "2.2": {
+              "state": "Analyzing",
+              "rule": "ct-2.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-1-03"
+              ],
+              "level": "Analyzing"
+            },
+            "3.1": {
+              "state": "no opportunity",
+              "rule": "ct-3.1-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.2": {
+              "state": "Analyzing",
+              "rule": "ct-3.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-1-03"
+              ],
+              "level": "Analyzing"
+            },
+            "4.1": {
+              "state": "not enough evidence",
+              "rule": "ct-4.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "4.2": {
+              "state": "Analyzing",
+              "rule": "ct-4.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-1-01"
+              ],
+              "level": "Analyzing"
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-b-1-01"
+            ],
+            "across-conditions": [],
+            "interactions": [],
+            "over-time": [],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        },
+        {
+          "activity": "act-2",
+          "evidence": [
+            {
+              "id": "ev-b-2-01",
+              "description": "Ran the storm with the water table low, then high; nothing else changed.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                2,
+                5
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            },
+            {
+              "id": "ev-b-2-02",
+              "description": "Ran the storm short, then long; nothing else changed.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                8,
+                10
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            },
+            {
+              "id": "ev-b-2-03",
+              "description": "Cited the water table pair for the posed statement.",
+              "kind": "E4",
+              "assistance": "unaided",
+              "seq": [
+                13
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10",
+              "statementId": "ST-F-011",
+              "statementText": "When the water table starts high, even a smaller storm can flood the land.",
+              "wordingStatus": "wording not yet reviewed",
+              "claimKind": "condition",
+              "bearsOnClaim": true
+            },
+            {
+              "id": "ev-b-2-04",
+              "description": "Agreed with the posed statement.",
+              "kind": "E3",
+              "assistance": "unaided",
+              "seq": [
+                12
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10",
+              "statementId": "ST-F-011",
+              "statementText": "When the water table starts high, even a smaller storm can flood the land.",
+              "wordingStatus": "wording not yet reviewed",
+              "claimKind": "condition",
+              "bearsOnClaim": true
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "not enough evidence",
+              "rule": "ct-1.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "1.2": {
+              "state": "Analyzing",
+              "rule": "ct-1.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-2-01",
+                "ev-b-2-02"
+              ],
+              "level": "Analyzing"
+            },
+            "1.3": {
+              "state": "Analyzing",
+              "rule": "ct-1.3-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-2-03",
+                "ev-b-2-04"
+              ],
+              "level": "Analyzing"
+            },
+            "2.1": {
+              "state": "Exploring",
+              "rule": "ct-2.1-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-2-03"
+              ],
+              "level": "Exploring"
+            },
+            "2.2": {
+              "state": "Analyzing",
+              "rule": "ct-2.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-2-03"
+              ],
+              "level": "Analyzing"
+            },
+            "3.1": {
+              "state": "no opportunity",
+              "rule": "ct-3.1-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.2": {
+              "state": "Analyzing",
+              "rule": "ct-3.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-2-03"
+              ],
+              "level": "Analyzing"
+            },
+            "4.1": {
+              "state": "not enough evidence",
+              "rule": "ct-4.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "4.2": {
+              "state": "no opportunity",
+              "rule": "ct-4.2-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-b-2-01",
+              "ev-b-2-02"
+            ],
+            "across-conditions": [],
+            "interactions": [],
+            "over-time": [],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        },
+        {
+          "activity": "act-3",
+          "evidence": [
+            {
+              "id": "ev-b-3-01",
+              "description": "Ran the spark at the base, then at the top; nothing else changed.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                4,
+                7
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-b-3-02",
+              "description": "Ran the wind low, then high, with the slope held.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                10,
+                12
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-b-3-03",
+              "description": "Cited the base and top pair for the posed statement about gravity; the pair shows how fast the fire moved.",
+              "kind": "E4",
+              "assistance": "unaided",
+              "seq": [
+                15
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17",
+              "statementId": "ST-W-012",
+              "statementText": "Fire runs faster downhill because gravity pulls it down.",
+              "wordingStatus": "approved",
+              "claimKind": "mechanism",
+              "bearsOnClaim": false
+            },
+            {
+              "id": "ev-b-3-04",
+              "description": "Agreed with the posed statement about gravity.",
+              "kind": "E3",
+              "assistance": "unaided",
+              "seq": [
+                14
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17",
+              "statementId": "ST-W-012",
+              "statementText": "Fire runs faster downhill because gravity pulls it down.",
+              "wordingStatus": "approved",
+              "claimKind": "mechanism",
+              "bearsOnClaim": false
+            },
+            {
+              "id": "ev-b-3-05",
+              "description": "Wrote: bottom start is faster, same wind.",
+              "kind": "E5",
+              "assistance": "unaided",
+              "seq": [
+                16
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "not enough evidence",
+              "rule": "ct-1.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "1.2": {
+              "state": "Analyzing",
+              "rule": "ct-1.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-3-01",
+                "ev-b-3-02"
+              ],
+              "level": "Analyzing"
+            },
+            "1.3": {
+              "state": "Analyzing",
+              "rule": "ct-1.3-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-3-03",
+                "ev-b-3-04"
+              ],
+              "level": "Analyzing"
+            },
+            "2.1": {
+              "state": "Exploring",
+              "rule": "ct-2.1-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-3-05"
+              ],
+              "level": "Exploring"
+            },
+            "2.2": {
+              "state": "Analyzing",
+              "rule": "ct-2.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-3-01",
+                "ev-b-3-02"
+              ],
+              "level": "Analyzing"
+            },
+            "3.1": {
+              "state": "not enough evidence",
+              "rule": "ct-3.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.2": {
+              "state": "Analyzing",
+              "rule": "ct-3.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-3-03",
+                "ev-b-3-05"
+              ],
+              "level": "Analyzing"
+            },
+            "4.1": {
+              "state": "not enough evidence",
+              "rule": "ct-4.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "4.2": {
+              "state": "Analyzing",
+              "rule": "ct-4.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-b-3-01",
+                "ev-b-3-02"
+              ],
+              "level": "Analyzing"
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-b-3-01",
+              "ev-b-3-02"
+            ],
+            "across-conditions": [],
+            "interactions": [],
+            "over-time": [],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "learner-c",
+      "summary": "Has only a little recorded so far.",
+      "activities": [
+        {
+          "activity": "act-1",
+          "evidence": [
+            {
+              "id": "ev-c-1-01",
+              "description": "Ran the default set-up once.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                3
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            },
+            {
+              "id": "ev-c-1-02",
+              "description": "Chose wonder on the posed statement after the card was shown.",
+              "kind": "E3",
+              "assistance": "cued",
+              "seq": [
+                5
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03",
+              "statementId": "ST-W-001",
+              "statementText": "A fire spreads faster in drought than in the same vegetation if it's moist",
+              "wordingStatus": "approved",
+              "claimKind": "effect",
+              "bearsOnClaim": false
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "Exploring",
+              "rule": "ct-1.1-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-c-1-02"
+              ],
+              "level": "Exploring"
+            },
+            "1.2": {
+              "state": "not enough evidence",
+              "rule": "ct-1.2-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-c-1-01"
+              ]
+            },
+            "1.3": {
+              "state": "not enough evidence",
+              "rule": "ct-1.3-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "2.1": {
+              "state": "not enough evidence",
+              "rule": "ct-2.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "2.2": {
+              "state": "not enough evidence",
+              "rule": "ct-2.2-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.1": {
+              "state": "no opportunity",
+              "rule": "ct-3.1-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.2": {
+              "state": "not enough evidence",
+              "rule": "ct-3.2-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "4.1": {
+              "state": "not enough evidence",
+              "rule": "ct-4.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "4.2": {
+              "state": "not enough evidence",
+              "rule": "ct-4.2-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-c-1-01"
+            ],
+            "across-conditions": [],
+            "interactions": [],
+            "over-time": [],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        },
+        {
+          "activity": "act-2",
+          "evidence": [
+            {
+              "id": "ev-c-2-01",
+              "description": "Ran the default storm once.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                2
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            },
+            {
+              "id": "ev-c-2-02",
+              "description": "Chose wonder on the posed statement.",
+              "kind": "E3",
+              "assistance": "unaided",
+              "seq": [
+                6
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10",
+              "statementId": "ST-F-011",
+              "statementText": "When the water table starts high, even a smaller storm can flood the land.",
+              "wordingStatus": "wording not yet reviewed",
+              "claimKind": "condition",
+              "bearsOnClaim": false
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "Exploring",
+              "rule": "ct-1.1-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-c-2-02"
+              ],
+              "level": "Exploring"
+            },
+            "1.2": {
+              "state": "not enough evidence",
+              "rule": "ct-1.2-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-c-2-01"
+              ]
+            },
+            "1.3": {
+              "state": "not enough evidence",
+              "rule": "ct-1.3-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "2.1": {
+              "state": "not enough evidence",
+              "rule": "ct-2.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "2.2": {
+              "state": "not enough evidence",
+              "rule": "ct-2.2-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.1": {
+              "state": "no opportunity",
+              "rule": "ct-3.1-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.2": {
+              "state": "not enough evidence",
+              "rule": "ct-3.2-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "4.1": {
+              "state": "not enough evidence",
+              "rule": "ct-4.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "4.2": {
+              "state": "no opportunity",
+              "rule": "ct-4.2-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-c-2-01"
+            ],
+            "across-conditions": [],
+            "interactions": [],
+            "over-time": [],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "learner-d",
+      "summary": "Everything recorded so far followed a prompt or a cue; the last page was done without one.",
+      "activities": [
+        {
+          "activity": "act-1",
+          "evidence": [
+            {
+              "id": "ev-d-1-01",
+              "description": "Ran drought high after a cue pointing to the drought control.",
+              "kind": "E1",
+              "assistance": "cued",
+              "seq": [
+                5
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            },
+            {
+              "id": "ev-d-1-02",
+              "description": "Wrote a prediction after being asked what they expected: the burn will be bigger.",
+              "kind": "E2",
+              "assistance": "prompted-neutral",
+              "seq": [
+                8
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            },
+            {
+              "id": "ev-d-1-03",
+              "description": "Answered agree on the posed statement after being asked.",
+              "kind": "E3",
+              "assistance": "prompted-neutral",
+              "seq": [
+                11
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03",
+              "statementId": "ST-W-001",
+              "statementText": "A fire spreads faster in drought than in the same vegetation if it's moist",
+              "wordingStatus": "approved",
+              "claimKind": "effect",
+              "bearsOnClaim": true
+            },
+            {
+              "id": "ev-d-1-04",
+              "description": "Cited the first default run for the posed statement; that run changes no drought setting.",
+              "kind": "E4",
+              "assistance": "prompted-neutral",
+              "seq": [
+                12
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03",
+              "statementId": "ST-W-001",
+              "statementText": "A fire spreads faster in drought than in the same vegetation if it's moist",
+              "wordingStatus": "approved",
+              "claimKind": "effect",
+              "bearsOnClaim": false
+            },
+            {
+              "id": "ev-d-1-05",
+              "description": "Wrote a sentence the card had supplied.",
+              "kind": "E5",
+              "assistance": "told",
+              "seq": [
+                14
+              ],
+              "page": "a2p3",
+              "date": "2026-11-03"
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "Exploring",
+              "rule": "ct-1.1-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-1-02"
+              ],
+              "level": "Exploring"
+            },
+            "1.2": {
+              "state": "Exploring",
+              "rule": "ct-1.2-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-1-01"
+              ],
+              "level": "Exploring"
+            },
+            "1.3": {
+              "state": "Exploring",
+              "rule": "ct-1.3-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-1-03"
+              ],
+              "level": "Exploring"
+            },
+            "2.1": {
+              "state": "not enough evidence",
+              "rule": "ct-2.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "2.2": {
+              "state": "Exploring",
+              "rule": "ct-2.2-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-1-04"
+              ],
+              "level": "Exploring"
+            },
+            "3.1": {
+              "state": "no opportunity",
+              "rule": "ct-3.1-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.2": {
+              "state": "Exploring",
+              "rule": "ct-3.2-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-1-03",
+                "ev-d-1-05"
+              ],
+              "level": "Exploring"
+            },
+            "4.1": {
+              "state": "Exploring",
+              "rule": "ct-4.1-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-1-02"
+              ],
+              "level": "Exploring"
+            },
+            "4.2": {
+              "state": "not enough evidence",
+              "rule": "ct-4.2-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-d-1-01"
+            ],
+            "across-conditions": [],
+            "interactions": [],
+            "over-time": [],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        },
+        {
+          "activity": "act-2",
+          "evidence": [
+            {
+              "id": "ev-d-2-01",
+              "description": "Ran a low and a high water table after a cue.",
+              "kind": "E1",
+              "assistance": "cued",
+              "seq": [
+                3,
+                5
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            },
+            {
+              "id": "ev-d-2-02",
+              "description": "Wrote a prediction after being asked what they expected.",
+              "kind": "E2",
+              "assistance": "prompted-neutral",
+              "seq": [
+                7
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            },
+            {
+              "id": "ev-d-2-03",
+              "description": "Cited the high water table run for the posed statement.",
+              "kind": "E4",
+              "assistance": "prompted-neutral",
+              "seq": [
+                10
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10",
+              "statementId": "ST-F-011",
+              "statementText": "When the water table starts high, even a smaller storm can flood the land.",
+              "wordingStatus": "wording not yet reviewed",
+              "claimKind": "condition",
+              "bearsOnClaim": true
+            },
+            {
+              "id": "ev-d-2-04",
+              "description": "Answered agree on the posed statement after being asked.",
+              "kind": "E3",
+              "assistance": "prompted-neutral",
+              "seq": [
+                9
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10",
+              "statementId": "ST-F-011",
+              "statementText": "When the water table starts high, even a smaller storm can flood the land.",
+              "wordingStatus": "wording not yet reviewed",
+              "claimKind": "condition",
+              "bearsOnClaim": true
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "Exploring",
+              "rule": "ct-1.1-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-2-02"
+              ],
+              "level": "Exploring"
+            },
+            "1.2": {
+              "state": "Exploring",
+              "rule": "ct-1.2-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-2-01"
+              ],
+              "level": "Exploring"
+            },
+            "1.3": {
+              "state": "Exploring",
+              "rule": "ct-1.3-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-2-04"
+              ],
+              "level": "Exploring"
+            },
+            "2.1": {
+              "state": "not enough evidence",
+              "rule": "ct-2.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "2.2": {
+              "state": "Exploring",
+              "rule": "ct-2.2-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-2-03"
+              ],
+              "level": "Exploring"
+            },
+            "3.1": {
+              "state": "no opportunity",
+              "rule": "ct-3.1-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.2": {
+              "state": "Exploring",
+              "rule": "ct-3.2-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-2-03"
+              ],
+              "level": "Exploring"
+            },
+            "4.1": {
+              "state": "Exploring",
+              "rule": "ct-4.1-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-2-02"
+              ],
+              "level": "Exploring"
+            },
+            "4.2": {
+              "state": "no opportunity",
+              "rule": "ct-4.2-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-d-2-01"
+            ],
+            "across-conditions": [],
+            "interactions": [],
+            "over-time": [],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        },
+        {
+          "activity": "act-3",
+          "evidence": [
+            {
+              "id": "ev-d-3-01",
+              "description": "Ran the spark at the base and at the top with no cue, after the earlier pages.",
+              "kind": "E1",
+              "assistance": "unaided-after-support",
+              "seq": [
+                4,
+                7
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-d-3-02",
+              "description": "Wrote a prediction before the run without being asked.",
+              "kind": "E2",
+              "assistance": "unaided-after-support",
+              "seq": [
+                3
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-d-3-03",
+              "description": "Cited the base and top pair for the posed statement about gravity; the pair shows how fast the fire moved.",
+              "kind": "E4",
+              "assistance": "unaided-after-support",
+              "seq": [
+                12
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17",
+              "statementId": "ST-W-012",
+              "statementText": "Fire runs faster downhill because gravity pulls it down.",
+              "wordingStatus": "approved",
+              "claimKind": "mechanism",
+              "bearsOnClaim": false
+            },
+            {
+              "id": "ev-d-3-04",
+              "description": "Answered agree on the posed statement after being asked.",
+              "kind": "E3",
+              "assistance": "prompted-neutral",
+              "seq": [
+                11
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17",
+              "statementId": "ST-W-012",
+              "statementText": "Fire runs faster downhill because gravity pulls it down.",
+              "wordingStatus": "approved",
+              "claimKind": "mechanism",
+              "bearsOnClaim": false
+            },
+            {
+              "id": "ev-d-3-05",
+              "description": "Wrote a prediction, ran one comparison, then answered (prediction, run, answer).",
+              "kind": "E9",
+              "assistance": "unaided-after-support",
+              "seq": [
+                3,
+                5,
+                10
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "Analyzing",
+              "rule": "ct-1.1-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-3-02"
+              ],
+              "level": "Analyzing"
+            },
+            "1.2": {
+              "state": "Analyzing",
+              "rule": "ct-1.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-3-01"
+              ],
+              "level": "Analyzing"
+            },
+            "1.3": {
+              "state": "Analyzing",
+              "rule": "ct-1.3-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-3-05"
+              ],
+              "level": "Analyzing"
+            },
+            "2.1": {
+              "state": "not enough evidence",
+              "rule": "ct-2.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "2.2": {
+              "state": "Exploring",
+              "rule": "ct-2.2-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-3-03"
+              ],
+              "level": "Exploring"
+            },
+            "3.1": {
+              "state": "not enough evidence",
+              "rule": "ct-3.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.2": {
+              "state": "Exploring",
+              "rule": "ct-3.2-exploring",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-3-03"
+              ],
+              "level": "Exploring"
+            },
+            "4.1": {
+              "state": "Analyzing",
+              "rule": "ct-4.1-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-d-3-02"
+              ],
+              "level": "Analyzing"
+            },
+            "4.2": {
+              "state": "not enough evidence",
+              "rule": "ct-4.2-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-d-3-01"
+            ],
+            "across-conditions": [],
+            "interactions": [],
+            "over-time": [],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "learner-e",
+      "summary": "Joined from the second activity; moved from one-condition runs to comparisons across terrains.",
+      "activities": [
+        {
+          "activity": "act-2",
+          "evidence": [
+            {
+              "id": "ev-e-2-01",
+              "description": "Ran the storm on three maps.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                2,
+                5,
+                8
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            },
+            {
+              "id": "ev-e-2-02",
+              "description": "Cited the run with a smaller storm and a high water table for the posed statement.",
+              "kind": "E4",
+              "assistance": "unaided",
+              "seq": [
+                10
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10",
+              "statementId": "ST-F-011",
+              "statementText": "When the water table starts high, even a smaller storm can flood the land.",
+              "wordingStatus": "wording not yet reviewed",
+              "claimKind": "condition",
+              "bearsOnClaim": true
+            },
+            {
+              "id": "ev-e-2-03",
+              "description": "Disagreed with the posed statement, citing a run where that set-up stayed in the channel.",
+              "kind": "E3",
+              "assistance": "unaided",
+              "seq": [
+                9
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10",
+              "statementId": "ST-F-011",
+              "statementText": "When the water table starts high, even a smaller storm can flood the land.",
+              "wordingStatus": "wording not yet reviewed",
+              "claimKind": "condition",
+              "bearsOnClaim": true
+            },
+            {
+              "id": "ev-e-2-04",
+              "description": "Wrote that the result may depend on the map.",
+              "kind": "E5",
+              "assistance": "unaided",
+              "seq": [
+                11
+              ],
+              "page": "a2p1",
+              "date": "2026-11-10"
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "not enough evidence",
+              "rule": "ct-1.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "1.2": {
+              "state": "Analyzing",
+              "rule": "ct-1.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-2-01"
+              ],
+              "level": "Analyzing"
+            },
+            "1.3": {
+              "state": "Analyzing",
+              "rule": "ct-1.3-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-2-03",
+                "ev-e-2-02"
+              ],
+              "level": "Analyzing"
+            },
+            "2.1": {
+              "state": "Analyzing",
+              "rule": "ct-2.1-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-2-01",
+                "ev-e-2-04"
+              ],
+              "level": "Analyzing"
+            },
+            "2.2": {
+              "state": "Analyzing",
+              "rule": "ct-2.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-2-02"
+              ],
+              "level": "Analyzing"
+            },
+            "3.1": {
+              "state": "no opportunity",
+              "rule": "ct-3.1-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "3.2": {
+              "state": "Analyzing",
+              "rule": "ct-3.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-2-02",
+                "ev-e-2-03"
+              ],
+              "level": "Analyzing"
+            },
+            "4.1": {
+              "state": "not enough evidence",
+              "rule": "ct-4.1-not-enough-evidence",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            },
+            "4.2": {
+              "state": "no opportunity",
+              "rule": "ct-4.2-no-opportunity",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": []
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-e-2-01"
+            ],
+            "across-conditions": [
+              "ev-e-2-01",
+              "ev-e-2-04"
+            ],
+            "interactions": [],
+            "over-time": [],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        },
+        {
+          "activity": "act-3",
+          "evidence": [
+            {
+              "id": "ev-e-3-01",
+              "description": "Ran the spark at the base and at the top on the hill.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                3,
+                6
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-e-3-02",
+              "description": "Ran the base and top comparison again on the mountain.",
+              "kind": "E1",
+              "assistance": "unaided",
+              "seq": [
+                9,
+                12
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-e-3-03",
+              "description": "Wrote a prediction before the first run: the bottom fire reaches the top sooner.",
+              "kind": "E2",
+              "assistance": "unaided",
+              "seq": [
+                2
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-e-3-04",
+              "description": "Disagreed with the posed statement about gravity.",
+              "kind": "E3",
+              "assistance": "unaided",
+              "seq": [
+                14
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17",
+              "statementId": "ST-W-012",
+              "statementText": "Fire runs faster downhill because gravity pulls it down.",
+              "wordingStatus": "approved",
+              "claimKind": "mechanism",
+              "bearsOnClaim": false
+            },
+            {
+              "id": "ev-e-3-05",
+              "description": "Cited the hill pair and the mountain pair against the rival statement about wind and slope.",
+              "kind": "E4",
+              "assistance": "unaided",
+              "seq": [
+                15,
+                16
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17",
+              "statementId": "ST-W-008",
+              "statementText": "The fire on a mountain behaves differently only because of the wind, not because of the slope.",
+              "wordingStatus": "approved",
+              "claimKind": "interaction",
+              "bearsOnClaim": true
+            },
+            {
+              "id": "ev-e-3-06",
+              "description": "Switched a sibling sign after looking at the two pairs.",
+              "kind": "E7",
+              "assistance": "unaided",
+              "seq": [
+                17
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            },
+            {
+              "id": "ev-e-3-07",
+              "description": "Wrote that the slope matters on both terrains.",
+              "kind": "E5",
+              "assistance": "unaided",
+              "seq": [
+                18
+              ],
+              "page": "a2p5",
+              "date": "2026-11-17"
+            }
+          ],
+          "ratings": {
+            "1.1": {
+              "state": "Analyzing",
+              "rule": "ct-1.1-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-3-03"
+              ],
+              "level": "Analyzing"
+            },
+            "1.2": {
+              "state": "Integrating",
+              "rule": "ct-1.2-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-3-01",
+                "ev-e-3-02"
+              ],
+              "level": "Integrating"
+            },
+            "1.3": {
+              "state": "Analyzing",
+              "rule": "ct-1.3-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-3-04",
+                "ev-e-3-05"
+              ],
+              "level": "Analyzing"
+            },
+            "2.1": {
+              "state": "Integrating",
+              "rule": "ct-2.1-integrating",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-3-05",
+                "ev-e-3-07"
+              ],
+              "level": "Integrating"
+            },
+            "2.2": {
+              "state": "Analyzing",
+              "rule": "ct-2.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-3-05"
+              ],
+              "level": "Analyzing"
+            },
+            "3.1": {
+              "state": "Analyzing",
+              "rule": "ct-3.1-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-3-06",
+                "ev-e-3-05"
+              ],
+              "level": "Analyzing"
+            },
+            "3.2": {
+              "state": "Analyzing",
+              "rule": "ct-3.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-3-05",
+                "ev-e-3-07"
+              ],
+              "level": "Analyzing"
+            },
+            "4.1": {
+              "state": "Analyzing",
+              "rule": "ct-4.1-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-3-03"
+              ],
+              "level": "Analyzing"
+            },
+            "4.2": {
+              "state": "Analyzing",
+              "rule": "ct-4.2-analyzing",
+              "ruleSet": "ct-rules-1 (draft)",
+              "evidence": [
+                "ev-e-3-01",
+                "ev-e-3-02"
+              ],
+              "level": "Analyzing"
+            }
+          },
+          "systems": {
+            "materials-space-time": [
+              "ev-e-3-01",
+              "ev-e-3-02"
+            ],
+            "across-conditions": [
+              "ev-e-3-02",
+              "ev-e-3-05"
+            ],
+            "interactions": [
+              "ev-e-3-05"
+            ],
+            "over-time": [],
+            "parts-to-whole": [],
+            "named-limit": []
+          }
+        }
+      ]
+    }
+  ]
+}
