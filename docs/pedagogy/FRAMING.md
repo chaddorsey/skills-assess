@@ -29,7 +29,10 @@ one framework move and one phase, set by two rule tables in that script. The tab
 | discuss as a class | class |
 
 Phase comes from the move where the move fixes it: elicit → wonder and predict; compare → compare;
-extend → extend; teacher → orient. Otherwise it comes from the trigger:
+extend → extend; teacher → orient. **Exception** (added after the P12 review): a compare, evidence or
+reason move triggered before a run is planning the test, so its phase is "plan a test". Orient and teacher
+moves keep phase "orient" whatever their trigger: 18 "orient to the interface" entries and 1 "frame" entry
+are triggered before a run, and they stay orient. Otherwise the phase comes from the trigger:
 
 | Trigger | Phase |
 |---|---|
@@ -55,11 +58,13 @@ extend → extend; teacher → orient. Otherwise it comes from the trigger:
 | rival | 6 | 4 | 15 |
 | elicit | 1 | 2 | 9 |
 
-By phase over all three: explain with evidence 431, orient 175, revise 84, run and observe 68, compare 55,
-extend 36, wonder and predict 12, **plan a test 0**.
+By phase over all three: explain with evidence 431, orient 175, revise 84, run and observe 68, compare 47,
+extend 36, wonder and predict 12, plan a test 8.
 
 Reading (ours): the written teacher role concentrates on two moments, before the work (orient) and at the
-questions afterwards (check). Almost nothing is addressed to the moment a student decides what to run. The
+questions afterwards (check). Little is addressed to the moment a student decides what to run: 8 entries
+plan a test and 12 elicit a prediction, out of 861. A first version of this file said 0 for "plan a test";
+that was an artefact of the rule table, corrected after the P12 review. The
 owner's engine decisions put an elicitation and a captured prediction exactly there ("ask before telling";
 "capture a prediction before a run", README decision 5). That is new support, not a translation of
 existing teacher guidance, and FRAMEWORK.md says so.
@@ -95,13 +100,14 @@ prediction, and simulation-to-world limits.
 
 **The teacher's assumed role.**
 - Mostly checking (156 of 287 entries) and orienting (43). Background addressed to the teacher is 32.
-- Class-level work is small (23 class-level entries).
+- Class-level work is small: 23 entries are flagged `class: true` (whole-class work the avatar cannot do).
+  The framework move "class" (teacher move "discuss as a class") is narrower: 14 entries.
 - The module was built for Hazbot to carry the in-task support. The question gate on every simulation page
   ("Run the model and click Hazbot Analysis before you answer the questions!") is the only enforcement, and
   no question is required (`4-activity-sequence.md`).
 
 **Independence.** It is the stated end state: "Hazbot is not available during the Future Investigation"
-(Quick Start Guide; `5-original-module-background.md` line 614). A5P5 has no Hazbot on purpose, and the
+(Quick Start Guide; `5-original-module-background.md` line 614). A5P5 has no Hazbot on purpose (its card has no Hazbot rung, and its statement responses are the page's), and the
 page text fades from six numbered click-steps (A2P3) to "Place one spark anywhere you want" (A5P5).
 
 ## 2. Flood (sequence 678, 9 simulation pages)
@@ -135,7 +141,8 @@ The "Flood Diamond" (precipitation, topography, permeability, water table) organ
   no correct answer". LP-F-R2 follows "GeoHazard: Teaching Uncertainty and Risk".
 
 **The teacher's assumed role.**
-- More class-level than wildfire (35 of 248 entries): Class Dashboard reading, discussion of real floods
+- More class-level than wildfire: 35 of 248 entries are flagged `class: true` (29 have the move "discuss
+  as a class"). They cover Class Dashboard reading, discussion of real floods
   and socioscientific issues, and the module Summary Table.
 - In-task: answer keys (139) and orientation (31).
 - Only 4 entries ask for evidence and 3 prompt comparison, though four pages are comparisons by design.
@@ -184,8 +191,8 @@ from the gene-to-trait story, levels not interrelated).
 
 **The teacher's assumed role.**
 - The most active of the three: 326 entries, of which 179 are stated.
-- Orientation (98) and class discussion (42; 62 class-level entries, including the Driving Question Board
-  on A11P4–A11P5).
+- Orientation (98) and class discussion (42 with the move "discuss as a class"; 62 flagged `class: true`,
+  including the Driving Question Board on A11P4–A11P5).
 - More evidence (20), comparison (21), reasoning (19) and rival-idea (15) moves than the other two
   together in some rows.
 - The Teacher Edition expects the teacher to manage pacing across 25 days and a paper Field Notebook in

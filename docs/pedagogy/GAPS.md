@@ -184,27 +184,32 @@ The ladder is realisable in full. The gaps are evidence and representation:
 
 ## 3. Proposed units for plan 007 (for the owner; not a plan)
 
-Ordered so each unit's evidence is checkable without judgement once written.
+Wildfire first: it is the only simulation where the framework is realisable today (FRAMEWORK.md part 4,
+"Scope"). Reordered after the P12 review, which found that the first order recorded support before anything
+could hold the evidence it needs.
 
-1. **S-statement surface.** The page shows a statement and three responses: agree and support, disagree and
-   refute, wonder and test. The record keeps the response and its assistance state. Wildfire first; it reuses
-   the thinking box. *Done when* a fixture of a statement and its three responses replays to the same record
-   bytes.
-2. **Family on `main`.** Merge the family branch's sign calls as dispatcher actions (`showSigns`, `address`,
-   `openPick`) and add a `family.signPicked` stream event. This is the family session's work (plan 002), so
-   the unit is coordination, not code here.
+0. **Owner decision: question capture.** Should the Hazbot page host the curriculum's questions (answers,
+   open responses, snapshots)? Without them, "check" and most `shown-by` triggers can never fire. Everything
+   below depends on the answer.
+1. **Wording gate (bail-out step).** A teacher and the owner review the 135 statements and the cards'
+   ask/tell wording before any student sees them. Plan 007 stops here if they are not approved.
+2. **Run as a target** (wildfire). Let an action and a statement response point at a run or a point in a run.
+   This is what "agree and support" cites. Saved runs (plan 005) extend it.
 3. **Overlay store.** Per knowledge or misconception node, a list of evidence items (source seq, page,
-   assistance state, polarity), with no score. Fed by S-statement responses and wildfire's facts.
-4. **Flood facts.** Derive comparisons between runs on a page: which settings differ, flooded acres, days
-   flooded, gauge peaks. Plus a highlight on the flood graph series (a flood patch, like wildfire's 0003).
-5. **Flood map targets.** Anchors or regions for the permeability key and the map layer, the named places, and
-   levee segments.
-6. **Connected Bio targets and runs.** Anchors for the population graph, the Change and Add buttons, the
-   checkboxes, Inspect, the zoom controls and the breeding pie charts. Plus run derivation for the population
-   space: start, end, environment, hawks, counts at 60 months.
-7. **Saved runs** (plan 005), feeding "compare" and "match".
-8. **Question capture** (or not). Decide whether the Hazbot page hosts the curriculum's questions. Without
-   them, "check" and most `shown-by` edges stay unobservable.
+   assistance state, polarity), with no score.
+4. **Statement surface** (wildfire). The page shows a statement on a family sign and records the response
+   with its cited run and assistance state, into the overlay. *Done when* a fixture with a cited run replays
+   to the same record bytes **and** the overlay holds one evidence item that cites that run's seq.
+5. **Selection policy** (FRAMEWORK.md part 7). Choose the next statement from the overlay: testable here;
+   distinguishing over confirming; rarely; never during a run. *Done when* replayed fixtures choose the same
+   statement each time.
+6. **Family on `main`.** The family branch's sign calls become dispatcher actions, plus a `family.signPicked`
+   stream event. This is the family session's work (plan 002); here it is coordination.
+7. **Flood facts and emphasis.** Run comparison on a page (settings that differ, acres, days, gauge peaks); a
+   highlight on the flood graph series; map targets (permeability key, places, levee segments).
+8. **Connected Bio targets and runs.** Anchors for the population graph, the Change and Add buttons, the
+   checkboxes, Inspect, the zoom controls and the pie charts; run derivation for the population space.
+9. **Saved runs** (plan 005), feeding "compare" and "match".
 
 ## 4. Open questions for the owner
 
@@ -219,7 +224,8 @@ Ordered so each unit's evidence is checkable without judgement once written.
      `4-activity-sequence.md` §8).
    - The Task 25 codebook against the Teacher Edition on mechanism.
    - Wind's place in the fire triangle.
-5. **May a `tell` rung state content?** Several cards' tells ask again instead (`P10.md`).
+5. **May a `tell` rung state content?** After the P12 review, 12 tells worded as questions were relabelled `ask`.
+   18 Connected Bio tells remain, and some state the finding. Whether a tell may state content is the owner's call.
 6. **Statement wording** (135 statements) and card wording are ours. They need the owner's and a teacher's
    eye before a student sees them (plan, Risks).
 7. **The grade band** for the literature pass (6–12) was the plan's default and is unconfirmed.

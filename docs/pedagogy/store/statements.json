@@ -13,7 +13,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A2P1 page text and the node MC-C-dirt-bleach"
@@ -45,7 +45,7 @@
     "agree and support",
     "disagree and refute"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A2P1 page text and the node K-LP-C-R6"
@@ -78,7 +78,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A2P2 page text and the node K-LP-C-C2"
@@ -112,7 +112,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A2P2 page text and the node MC-C-any-diff-significant"
@@ -129,7 +129,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A2P3 page text and the node K-LP-C-C10"
@@ -146,7 +146,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A2P3 page text and the node MC-C-dirt-bleach"
@@ -178,7 +178,7 @@
     "agree and support",
     "disagree and refute"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A4P3 page text and the node K-LP-C-C3"
@@ -227,7 +227,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A4P4 page text and the node K-LP-C-C3"
@@ -261,7 +261,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A4P5 page text and the node K-LP-C-C11"
@@ -294,7 +294,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A5P1 page text and the node K-LP-C-C4"
@@ -327,7 +327,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A5P3 page text and the node K-LP-C-C4"
@@ -360,7 +360,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A5P4 page text and the node K-LP-C-C11"
@@ -392,7 +392,7 @@
     "agree and support",
     "disagree and refute"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A8P1 page text and the node K-LP-C-C12"
@@ -424,7 +424,7 @@
     "agree and support",
     "disagree and refute"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A8P3 page text and the node MC-C-all-snps"
@@ -440,7 +440,7 @@
     "agree and support",
     "disagree and refute"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A8P3 page text and the node K-LP-C-C6"
@@ -472,7 +472,7 @@
     "agree and support",
     "disagree and refute"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A10P3 page text and the node K-LP-C-C7"
@@ -504,7 +504,7 @@
     "agree and support",
     "disagree and refute"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A10P4 page text and the node MC-C-dna-needs-condense"
@@ -520,7 +520,7 @@
     "agree and support",
     "disagree and refute"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A10P4 page text and the node K-LP-C-C7"
@@ -536,7 +536,7 @@
     "agree and support",
     "disagree and refute"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A10P5 page text and the node MC-C-one-gene"
@@ -586,7 +586,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A11P1 page text and the node MC-C-same-sex"
@@ -603,7 +603,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A11P2 page text and the node MC-C-expected-every-time"
@@ -620,7 +620,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A11P2 page text and the node K-LP-C-C8"
@@ -637,7 +637,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A11P3 page text and the node K-LP-C-R4"
@@ -670,7 +670,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A11P4 page text and the node K-LP-C-P5"
@@ -703,7 +703,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A11P5 page text and the node K-LP-C-P3"
@@ -736,7 +736,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A11P6 page text and the node MC-C-any-diff-significant"
@@ -752,7 +752,7 @@
     "agree and support",
     "disagree and refute"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A11P6 page text and the node K-LP-C-R3"
@@ -768,7 +768,7 @@
     "agree and support",
     "disagree and refute"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A11P6 page text and the node K-LP-C-C9"
@@ -785,7 +785,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
    "inferred_from": "A13P3 page text and the node K-LP-C-C13"
@@ -852,7 +852,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A1P7 asks the student to check a prediction about which area floods first on the topographic map"
@@ -869,7 +869,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A1P7 open response \"More than one area on the map flooded. Explain why these areas flooded in addition to the one you predicted.\""
@@ -885,7 +885,7 @@
     "agree and support",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A1P7 asks for the maximum area flooded and the days flooded from the graph"
@@ -919,7 +919,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A2P1 open response \"Under which storm duration does heavy rain not lead to flooding?\""
@@ -936,7 +936,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A2P1 multiple choice \"Which of these scenarios results in flooding?\""
@@ -971,7 +971,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A2P1 open response about how Amount of Rain and Storm Duration affect likelihood of flooding"
@@ -1007,7 +1007,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A2P6 has the student run the same storm at low, medium and high starting water level"
@@ -1024,7 +1024,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A2P6 prescribes three runs with low, medium and high Starting Water Level"
@@ -1041,7 +1041,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A2P6 question 22: \"Consider both the likelihood of flooding and the damage flooding can cause\""
@@ -1075,7 +1075,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A3P4 compares Silverton (past) with Silver City (present), with more impermeable surfaces"
@@ -1093,7 +1093,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A3P4 and A5P4 hold the storm fixed and change only the map"
@@ -1111,7 +1111,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A3P4 and A5P4 ask \"Consider both changes in the likelihood of flooding and the people/properties\""
@@ -1129,7 +1129,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A3P4 asks what happens along Route 8; A5P2 asks about Brookside University"
@@ -1163,7 +1163,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A4P5 has the student place levees to protect the hospital"
@@ -1181,7 +1181,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A4P5 open response asks how levee location affected the hospital and the area across the river"
@@ -1198,7 +1198,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A4P5 exemplar: levees \"needed to be placed far enough up and down stream\""
@@ -1215,7 +1215,7 @@
     "agree and support",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A4P5 asks which places to protect; A5P2 asks which flooded places affect the most people"
@@ -1232,7 +1232,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A4P7 open response asks how levees change the risk on both sides of the river"
@@ -1248,7 +1248,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A4P7 asks how certain the student is that levees minimised risk, then to explain with model evidence"
@@ -1281,7 +1281,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A5P2 runs heavy then extreme rainfall and asks how many days Silver City stayed flooded"
@@ -1298,7 +1298,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A5P4 prediction prompt \"Will Silver Metropolis flood in the same way as Silver City does now?\""
@@ -1333,7 +1333,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A5P5 gives 10 levees under extreme rain and asks if they protected the most people"
@@ -1350,7 +1350,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A5P5 open response \"Describe any unintended consequences by the levees you constructed.\""
@@ -1367,7 +1367,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A5P5 final open response about extreme rainfall and urbanization"
@@ -1384,7 +1384,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-C4 on A2P3 and the Teacher Edition key that drought lowers the energy needed to ignite (wording is ours)"
@@ -1401,7 +1401,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-R1 on A2P3 (controlled comparison) (wording is ours)"
@@ -1435,7 +1435,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-R2 evidence and mechanism (wording is ours)"
@@ -1469,7 +1469,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "evidence ev:W:a2p4:369412 (wording is ours)"
@@ -1486,7 +1486,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "MW-01 and the A2P4 oxygen question ev:W:a2p4:370877 (wording is ours)"
@@ -1520,7 +1520,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-R1 on A2P4 (wording is ours)"
@@ -1554,7 +1554,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a2p5:369418, the key that wildfires spread faster going uphill (wording is ours)"
@@ -1588,7 +1588,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "Teacher Edition te:W:26829 exemplar (wording is ours)"
@@ -1639,7 +1639,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p2:369434 correct choice Grass (wording is ours)"
@@ -1656,7 +1656,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p2:369437 (wording is ours)"
@@ -1690,7 +1690,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "MX-03; the A3P2 hint about slope of the line; think-aloud N = 4 (wording is ours)"
@@ -1724,7 +1724,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p3:370881 and ev:W:a3p3:369438 (wording is ours)"
@@ -1741,7 +1741,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "A3P3 key that suppression builds fuel (wording is ours)"
@@ -1775,7 +1775,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p4:370882 (wording is ours)"
@@ -1792,7 +1792,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "A3 objective: spread is distinct from intensity (wording is ours)"
@@ -1843,7 +1843,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p5:369452 and ev:W:a3p5:371193 (wording is ours)"
@@ -1877,7 +1877,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p5:371193 (wording is ours)"
@@ -1894,7 +1894,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a4p1:371809 (correct: No, not the same) (wording is ours)"
@@ -1928,7 +1928,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-C6; ev:W:a4p1:371811 (wording is ours)"
@@ -1979,7 +1979,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a4p4:371857 (wording is ours)"
@@ -1996,7 +1996,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "Teacher Edition note that firelines fail in strong wind (wording is ours)"
@@ -2030,7 +2030,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "Teacher Edition A4P4 graph-slope tip (wording is ours)"
@@ -2064,7 +2064,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a4p6:371859 (wording is ours)"
@@ -2098,7 +2098,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-R6 on A4P6 (wording is ours)"
@@ -2115,7 +2115,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a5p5:371873 (wording is ours)"
@@ -2132,7 +2132,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a5p5:373008 (wording is ours)"
@@ -2166,7 +2166,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-R4 (wording is ours)"
@@ -2258,7 +2258,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
    "inferred_from": "LP-F-R3 control of variables, the same idea as LP-W-R1 (wording is ours)"

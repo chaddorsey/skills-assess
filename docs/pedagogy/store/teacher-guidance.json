@@ -1403,7 +1403,7 @@
    "expects": {},
    "generalises_to": {
     "move": "compare",
-    "phase": "compare",
+    "phase": "plan a test",
     "basis": "inferred",
     "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
    }
@@ -2730,7 +2730,7 @@
    "expects": {},
    "generalises_to": {
     "move": "compare",
-    "phase": "compare",
+    "phase": "plan a test",
     "basis": "inferred",
     "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
    }
@@ -4365,7 +4365,7 @@
    "expects": {},
    "generalises_to": {
     "move": "compare",
-    "phase": "compare",
+    "phase": "plan a test",
     "basis": "inferred",
     "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt comparison\", trigger \"before a run\""
    }
@@ -9476,7 +9476,7 @@
    },
    "generalises_to": {
     "move": "compare",
-    "phase": "compare",
+    "phase": "plan a test",
     "basis": "inferred",
     "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
    }
@@ -21966,7 +21966,7 @@
    "expects": {},
    "generalises_to": {
     "move": "compare",
-    "phase": "compare",
+    "phase": "plan a test",
     "basis": "inferred",
     "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
    }
@@ -23492,7 +23492,7 @@
    "expects": {},
    "generalises_to": {
     "move": "compare",
-    "phase": "compare",
+    "phase": "plan a test",
     "basis": "inferred",
     "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
    }
@@ -23518,7 +23518,7 @@
    "expects": {},
    "generalises_to": {
     "move": "compare",
-    "phase": "compare",
+    "phase": "plan a test",
     "basis": "inferred",
     "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
    }
@@ -23544,7 +23544,7 @@
    "expects": {},
    "generalises_to": {
     "move": "compare",
-    "phase": "compare",
+    "phase": "plan a test",
     "basis": "inferred",
     "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
    }

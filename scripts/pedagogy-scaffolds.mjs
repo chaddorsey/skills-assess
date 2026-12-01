@@ -26,8 +26,11 @@ export function build() {
     const a = J(`authored/scaffolds-${m}.json`, { cards: {} });
     for (const p of lesson.pages.filter((x) => x.module === m)) {
       const au = a.cards[p.page] || {};
-      const shown = new Set(mc.edges.filter((e) => e.type === 'shown-by' && (e.page === p.id || (e.observable || '').includes(p.page))).map((e) => e.from));
-      const misc = mc.nodes.filter((n) => (n.pages || []).includes(p.id) || shown.has(n.id)).map((n) => n.id);
+      // Review fix (P12): join on the full lesson page id and keep the card's own module's nodes plus the
+      // cross-cutting (MC-X) and risk (MC-R) families; the first join matched a2p3 across modules.
+      const own = { 'wildfire-model': 'MC-W-', 'flooding-model': 'MC-F-', 'connected-bio-spaces': 'MC-C-' }[m];
+      const shown = new Set(mc.edges.filter((e) => e.type === 'shown-by' && (e.page === p.id || (e.observable || '').includes(p.id))).map((e) => e.from));
+      const misc = mc.nodes.filter((n) => ((n.pages || []).includes(p.id) || shown.has(n.id)) && (n.id.startsWith(own) || /^MC-[XR]-/.test(n.id))).map((n) => n.id);
       cards.push({
         page: p.id, module: m, page_ref: p.page_ref, title: p.title, inquiry: p.inquiry?.type ?? null,
         goal: p.learning_points,

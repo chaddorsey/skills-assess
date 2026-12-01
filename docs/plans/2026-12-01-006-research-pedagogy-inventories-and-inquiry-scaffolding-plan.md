@@ -477,3 +477,11 @@ An honest failure is a store entry marked "not found" or "not read", with what w
   how to proceed, the owner chose "Allow one gws read": that one document may be read through
   `/usr/local/bin/gws` (read-only), saved under `docs/inputs/teacher/flooding-model/`, and cited
   verbatim. This widens D2 for that document only.
+
+### Correction recorded 2026-12-01 (P12 review)
+
+The table in "What is already known", row "What Hazbot can do there", says of Connected Bio: "no run except
+in the population space". On `main` as plan 004 left it, Connected Bio's adapter has no `runLifecycle` and no
+`runData` (`docs/pedagogy/store/surface.json`, `sims["connected-bio-spaces"].capabilities`), so **no run is
+derived anywhere in Connected Bio**. `M3b.md` agrees ("Connected Bio has no run outside its population space,
+and no derived facts"; its test reports run count 0). The cell is left as written; this note corrects it.

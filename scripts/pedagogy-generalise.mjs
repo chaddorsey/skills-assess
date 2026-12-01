@@ -24,6 +24,9 @@ export const MOVE_RULES = {
 export function phaseOf(e) {
   const fm = MOVE_RULES[e.move];
   if (fm === 'elicit') return 'wonder and predict';
+  // Review fix (P12, 2026-12-01): a comparison, evidence or reasoning move triggered before a run is
+  // planning the test, not comparing results; the first rule table let the move win over the trigger.
+  if (/before a run/.test(e.trigger || '') && ['compare', 'evidence', 'reason'].includes(fm)) return 'plan a test';
   if (fm === 'compare') return 'compare';
   if (fm === 'extend') return 'extend';
   if (fm === 'teacher') return 'orient';

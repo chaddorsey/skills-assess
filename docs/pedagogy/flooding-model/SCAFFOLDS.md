@@ -22,7 +22,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 | emphasise | needs:flooded-area target on the map | needs:highlight on flood map | hazbot | — | the student touches the map or the run ends |
 | focus | flood-area | pointAt | hazbot | — | the student hovers or reads the Total Flood graph |
 | ask | prompt | setPrompt | activity | Before you press start: which parts of the map do you think will end up under water? | the student answers, dismisses it, or presses start |
-| tell | prompt | say | activity | Look at the graph and the time slider, then at the map again. What does each one show about the flood? | the student dismisses it or starts another run |
+| ask | prompt | say | activity | Look at the graph and the time slider, then at the map again. What does each one show about the flood? | the student dismisses it or starts another run |
 
 **Statements:**
 
@@ -36,7 +36,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 
 **Goal:** LP-F-C4 (Factors influencing flooding are the amount, intensity, and duration of precipitation, top…); LP-F-P3 (Analyzing and Interpreting Data: read flooded acres and days flooded from the Total Flood …); LP-F-P4 (Planning and carrying out investigations with the model: choose and run several storm scen…); LP-F-R3 (Control of variables: change one setting while holding the others fixed, then compare outc…)
 
-**Likely states:** MC-C-need-adapt: The mice turn the color they need to hide from hawks; nature or the mice themsel; MC-C-individual-change: Each mouse changes its own fur color during its life, or the whole population gr; MC-C-all-alike: All the mice are basically the same, so small differences in color do not matter; MC-C-good-species: The mice change so the species survives, and mice help each other rather than co; MC-C-dirt-bleach: The mice get their color from rolling in the dirt or being bleached by the sun, ; MC-F-rain-only-in-river: Rain only changes how high a river is if it falls straight into the river (our w; MC-F-floods-stop-with-rain: A flood is over when the rain stops (our wording); MC-F-heavy-rain-always-floods: Heavy rain always floods the town, however short the storm (our wording); MC-F-long-storm-always-floods: A long storm floods the town even if the rain is light (our wording); MC-X-confounded-comparison: To see what one thing does, I can change several settings at once and credit the; MC-X-graph-as-picture: The graph is a picture of where the fire went, so its up and down is the shape o
+**Likely states:** MC-F-rain-only-in-river: Rain only changes how high a river is if it falls straight into the river (our w; MC-F-floods-stop-with-rain: A flood is over when the rain stops (our wording); MC-F-heavy-rain-always-floods: Heavy rain always floods the town, however short the storm (our wording); MC-F-long-storm-always-floods: A long storm floods the town even if the rain is light (our wording); MC-X-confounded-comparison: To see what one thing does, I can change several settings at once and credit the; MC-X-graph-as-picture: The graph is a picture of where the fire went, so its up and down is the shape o
 
 **Evidence available:** captured by our record: ev:F:a2p1:sim (runs, events). Not captured: 4 question item(s) (ev:F:a2p1:22266, ev:F:a2p1:22269, ev:F:a2p1:22267, ev:F:a2p1:22268). Student evidence: no student evidence yet.
 
@@ -51,7 +51,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 | emphasise | needs:flood graph series highlight | needs:highlightGraph on flood | hazbot | — | the student reads the graph or the run ends |
 | reveal | needs:flood run comparison (no derived facts) | needs:flood run comparison (no derived facts) | hazbot | — | the student has run two settings |
 | ask | prompt | setPrompt | activity | Before you run it: if you change only the rain amount, what do you expect to happen to the flooded acres? Then tell us how you would keep the other settings the same. | the student answers, dismisses it, or presses start |
-| tell | prompt | say | activity | Compare your two runs. Which settings changed between them, and what does the graph show? | the student dismisses it or starts another run |
+| ask | prompt | say | activity | Compare your two runs. Which settings changed between them, and what does the graph show? | the student dismisses it or starts another run |
 
 **Statements:**
 
@@ -80,7 +80,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 | emphasise | needs:map layer and permeability key target | needs:highlight on flood map | hazbot | — | the student reads the map key |
 | focus | gauge-1 | pointAt | hazbot | — | the student reads the gauge |
 | ask | prompt | setPrompt | activity | Before you run it: with the same storm, what do you think a higher starting water level will do to the flooded acres? | the student answers, dismisses it, or presses start |
-| tell | prompt | say | activity | Look at the gauge and the flood graph for both starting levels. What differs, and where does the risk depend on what is at the place? | the student dismisses it or starts another run |
+| ask | prompt | say | activity | Look at the gauge and the flood graph for both starting levels. What differs, and where does the risk depend on what is at the place? | the student dismisses it or starts another run |
 
 **Statements:**
 
@@ -94,7 +94,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 
 **Goal:** LP-F-C2 (Floods become natural hazards if people or properties are located close to the nearby rive…); LP-F-C4 (Factors influencing flooding are the amount, intensity, and duration of precipitation, top…); LP-F-C5 (Predicting the likelihood of flood occurrences and how much impact they incur involves unc…); LP-F-C6 (Assessing risk involves both uncertainty and impact at a specific location in time. (epist…); LP-F-C7 (Human actions (building cities, eliminating permeable surfaces) can increase or (building …); LP-F-P2 (Engaging in Argument from Evidence: support a claim about flood risk with evidence from mo…); LP-F-R2 (Move from personal uncertainty to uncertainty explained with evidence from the model (rate…); LP-F-R4 (Comparison across maps and times: run the same storm on different maps (past, present, fut…)
 
-**Likely states:** MC-F-rain-only-in-river: Rain only changes how high a river is if it falls straight into the river (our w; MC-F-sand-more-pore-space: Sand has more pore space than clay, so a ground that lets water through quickly ; MC-F-graph-map-reading: The map picture is enough to tell how bad the flood is; the graph, the time slid; MC-R-wait-for-certainty: Because scientists are not sure, it is better to wait and not act yet; I do not ; MC-R-risk-is-people-only: The place with the most people or the most important buildings is the highest ri; MC-F-flood-size-fixed-by-storm: The same storm makes the same flood wherever it falls and whatever the ground is; MC-F-only-flooded-places-affected: A flood only affects people whose homes or workplaces are under water (our wordi; MC-W-bigger-is-hotter: A bigger fire is always a hotter fire, and a fire that covers more ground is mor; MC-W-spread-equals-intensity: The fire that burns the most acres fastest is also the most intense fire; speed ; MC-X-slope-not-in-science: I know slope in a maths problem, but I can't say what the slope means for the fi; MC-X-model-is-world: The model is a small copy of the real fire, so what it shows is what a real fire; MC-X-outcome-approach: Nobody can say which town is more at risk or how a run will go, because anything; MC-X-single-run: One run of the model is enough to say what will happen (our wording; the literat
+**Likely states:** MC-F-rain-only-in-river: Rain only changes how high a river is if it falls straight into the river (our w; MC-F-sand-more-pore-space: Sand has more pore space than clay, so a ground that lets water through quickly ; MC-F-graph-map-reading: The map picture is enough to tell how bad the flood is; the graph, the time slid; MC-R-wait-for-certainty: Because scientists are not sure, it is better to wait and not act yet; I do not ; MC-R-risk-is-people-only: The place with the most people or the most important buildings is the highest ri; MC-F-flood-size-fixed-by-storm: The same storm makes the same flood wherever it falls and whatever the ground is; MC-F-only-flooded-places-affected: A flood only affects people whose homes or workplaces are under water (our wordi; MC-X-slope-not-in-science: I know slope in a maths problem, but I can't say what the slope means for the fi; MC-X-model-is-world: The model is a small copy of the real fire, so what it shows is what a real fire; MC-X-outcome-approach: Nobody can say which town is more at risk or how a run will go, because anything; MC-X-single-run: One run of the model is enough to say what will happen (our wording; the literat
 
 **Evidence available:** captured by our record: ev:F:a3p4:sim (runs, events). Not captured: 7 question item(s) (ev:F:a3p4:22323, ev:F:a3p4:22324, ev:F:a3p4:22325, ev:F:a3p4:22327, ev:F:a3p4:22328, ev:F:a3p4:22329, ev:F:a3p4:22326). Student evidence: no student evidence yet.
 
@@ -109,7 +109,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 | emphasise | needs:map layer and permeability key target | needs:highlight on flood map | hazbot | — | the student reads the permeability key |
 | focus | gauge-2 | pointAt | hazbot | — | the student reads the gauge |
 | ask | prompt | setPrompt | activity | Before you run the same storm on a different map: do you expect the flooded area to be the same or different? Why? | the student answers, dismisses it, or presses start |
-| tell | prompt | say | activity | Compare the runs on the two maps. What changed, and which part of the map or key explains it? How sure are you, and why? | the student dismisses it or starts another run |
+| ask | prompt | say | activity | Compare the runs on the two maps. What changed, and which part of the map or key explains it? How sure are you, and why? | the student dismisses it or starts another run |
 
 **Statements:**
 
@@ -138,7 +138,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 | emphasise | needs:levee segment targets | needs:highlight on flood map | hazbot | — | the student places or removes a levee |
 | focus | gauge-3 | pointAt | hazbot | — | the student reads the gauge |
 | ask | prompt | setPrompt | activity | Before you run it: where will you put your levee, and what do you expect to happen on both sides of the river? | the student answers, dismisses it, or presses start |
-| tell | prompt | say | activity | Look at both sides of the river on the map and the gauges. What happened at the places you did not protect? | the student dismisses it or starts another run |
+| ask | prompt | say | activity | Look at both sides of the river on the map and the gauges. What happened at the places you did not protect? | the student dismisses it or starts another run |
 
 **Statements:**
 
@@ -167,7 +167,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 | emphasise | needs:map place targets (hospital, Bend Elementary, Route 8) | needs:highlight on flood map | hazbot | — | the student reads the map or the run ends |
 | focus | gauge-1 | pointAt | hazbot | — | the student reads the gauge |
 | ask | prompt | setPrompt | activity | Before you run it: with the levees you choose, who do you think will be protected and who will not? | the student answers, dismisses it, or presses start |
-| tell | prompt | say | activity | Look at the runs. How sure are you about what the model shows, and about a real flood? What would you want to know? | the student dismisses it or starts another run |
+| ask | prompt | say | activity | Look at the runs. How sure are you about what the model shows, and about a real flood? What would you want to know? | the student dismisses it or starts another run |
 
 **Statements:**
 
@@ -196,7 +196,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 | emphasise | needs:flood graph series highlight | needs:highlightGraph on flood | hazbot | — | the student reads the graph |
 | focus | flood-area | pointAt | hazbot | — | the student reads the Total Flood graph |
 | ask | prompt | setPrompt | activity | Before you run an extreme storm: how do you expect the flooded acres and the days flooded to change from a usual storm? | the student answers, dismisses it, or presses start |
-| tell | prompt | say | activity | Compare the extreme and the usual storm on the graph. What does it show about the area flooded and for how long? | the student dismisses it or starts another run |
+| ask | prompt | say | activity | Compare the extreme and the usual storm on the graph. What does it show about the area flooded and for how long? | the student dismisses it or starts another run |
 
 **Statements:**
 
@@ -210,7 +210,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 
 **Goal:** LP-F-C4 (Factors influencing flooding are the amount, intensity, and duration of precipitation, top…); LP-F-C6 (Assessing risk involves both uncertainty and impact at a specific location in time. (epist…); LP-F-C7 (Human actions (building cities, eliminating permeable surfaces) can increase or (building …); LP-F-C8 (Future flooding risks increase given climate change and land management.…); LP-F-P2 (Engaging in Argument from Evidence: support a claim about flood risk with evidence from mo…); LP-F-P3 (Analyzing and Interpreting Data: read flooded acres and days flooded from the Total Flood …); LP-F-R4 (Comparison across maps and times: run the same storm on different maps (past, present, fut…); LP-F-R5 (Systems reasoning with the Flood Diamond: several interacting factors (precipitation, topo…)
 
-**Likely states:** MC-C-gene-direct: The gene makes the fur color directly; proteins are a different topic (our wordi; MC-C-levels-separate: What happens inside a cell, the mouse and the population are separate stories th; MC-F-graph-map-reading: The map picture is enough to tell how bad the flood is; the graph, the time slid; MC-R-risk-is-people-only: The place with the most people or the most important buildings is the highest ri; MC-F-flood-size-fixed-by-storm: The same storm makes the same flood wherever it falls and whatever the ground is; MC-X-causes-dont-add: The effect of a factor is not steady: wind (or dryness) helps one time and not a; MC-X-model-is-world: The model is a small copy of the real fire, so what it shows is what a real fire
+**Likely states:** MC-F-graph-map-reading: The map picture is enough to tell how bad the flood is; the graph, the time slid; MC-R-risk-is-people-only: The place with the most people or the most important buildings is the highest ri; MC-F-flood-size-fixed-by-storm: The same storm makes the same flood wherever it falls and whatever the ground is; MC-X-causes-dont-add: The effect of a factor is not steady: wind (or dryness) helps one time and not a; MC-X-model-is-world: The model is a small copy of the real fire, so what it shows is what a real fire
 
 **Evidence available:** captured by our record: ev:F:a5p4:sim (runs, events). Not captured: 4 question item(s) (ev:F:a5p4:22388, ev:F:a5p4:22383, ev:F:a5p4:22385, ev:F:a5p4:22384). Student evidence: no student evidence yet.
 
@@ -225,7 +225,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 | emphasise | needs:map layer and permeability key target | needs:highlight on flood map | hazbot | — | the student reads the map key |
 | focus | flood-area | pointAt | hazbot | — | the student reads the graph |
 | ask | prompt | setPrompt | activity | Before you run the future map: do you expect the same storm to flood it more, less or the same as today? Why? | the student answers, dismisses it, or presses start |
-| tell | prompt | say | activity | Compare the future run with today on the graph and gauges. Which factors in the model changed, and how do they work together? | the student dismisses it or starts another run |
+| ask | prompt | say | activity | Compare the future run with today on the graph and gauges. Which factors in the model changed, and how do they work together? | the student dismisses it or starts another run |
 
 **Statements:**
 
@@ -239,7 +239,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 
 **Goal:** LP-F-C3 (Flood hazards can cause damages and losses (negative impacts) to (man-made and environment…); LP-F-C7 (Human actions (building cities, eliminating permeable surfaces) can increase or (building …); LP-F-C8 (Future flooding risks increase given climate change and land management.…); LP-F-P5 (Designing and evaluating a solution under constraint: place a limited number of levees and…); LP-F-R5 (Systems reasoning with the Flood Diamond: several interacting factors (precipitation, topo…); LP-F-R6 (Trade-offs and unintended consequences: a protective action in one place can shift or wors…)
 
-**Likely states:** MC-F-levee-no-side-effect: A levee only protects; it cannot make flooding worse on the other bank or farthe; MC-F-levees-stop-all: With enough levees in the right places I can keep the city dry, even in extreme ; MC-W-mitigation-always-works: A fireline or helitack always stops a fire once the fire reaches it (our wording
+**Likely states:** MC-F-levee-no-side-effect: A levee only protects; it cannot make flooding worse on the other bank or farthe; MC-F-levees-stop-all: With enough levees in the right places I can keep the city dry, even in extreme 
 
 **Evidence available:** captured by our record: ev:F:a5p5:sim (runs, events). Not captured: 4 question item(s) (ev:F:a5p5:22394, ev:F:a5p5:22390, ev:F:a5p5:22392, ev:F:a5p5:22393). Student evidence: no student evidence yet.
 
@@ -254,7 +254,7 @@ Targets and actions are `surface.json` ids; anything else is marked `needs:` and
 | emphasise | needs:levee segment targets | needs:highlight on flood map | hazbot | — | the student places a levee |
 | focus | gauge-3 | pointAt | hazbot | — | the student reads the gauge |
 | ask | prompt | setPrompt | activity | Before you run it: with your levees and extreme rain, do you think the city will stay dry? What about places farther down the river? | the student answers, dismisses it, or presses start |
-| tell | prompt | say | activity | Look at the city and the places down the river in your run. What does the model show about what the levees did? | the student dismisses it or starts another run |
+| ask | prompt | say | activity | Look at the city and the places down the river in your run. What does the model show about what the levees did? | the student dismisses it or starts another run |
 
 **Statements:**
 

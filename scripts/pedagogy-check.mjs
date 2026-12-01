@@ -267,7 +267,11 @@ export function checkScaffolds(sc, surface, lesson, guidance, mc, st) {
     const m = lesson.pages.find((p) => p.id === c.page).module, sim = surface.sims[m];
     const ids = new Set([...sim.anchors, ...sim.regions, ...sim.graph_series, ...(sim.engine_targets || []), ...surface.surface_ids]);
     for (const g of c.teacher_guidance || []) if (!gIds.has(g)) errs.push(`${w}: unknown guidance entry ${g}`);
-    for (const x of c.likely_states?.misconceptions || []) if (!mIds.has(x)) errs.push(`${w}: unknown misconception ${x}`);
+    const own = { 'wildfire-model': 'MC-W-', 'flooding-model': 'MC-F-', 'connected-bio-spaces': 'MC-C-' }[m];
+    for (const x of c.likely_states?.misconceptions || []) {
+      if (!mIds.has(x)) errs.push(`${w}: unknown misconception ${x}`);
+      else if (!x.startsWith(own) && !/^MC-[XR]-/.test(x)) errs.push(`${w}: misconception ${x} belongs to another module`);
+    }
     for (const x of c.statements || []) if (!sIds.has(x.id)) errs.push(`${w}: unknown statement ${x.id}`);
     if (!(c.ladder || []).length) errs.push(`${w}: empty ladder`);
     let last = -1;

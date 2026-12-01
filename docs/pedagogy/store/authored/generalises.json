@@ -253,7 +253,7 @@
  },
  "tg:W:26802:2": {
   "move": "compare",
-  "phase": "compare",
+  "phase": "plan a test",
   "basis": "inferred",
   "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
  },
@@ -529,7 +529,7 @@
  },
  "tg:W:26824:1": {
   "move": "compare",
-  "phase": "compare",
+  "phase": "plan a test",
   "basis": "inferred",
   "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
  },
@@ -865,7 +865,7 @@
  },
  "tg:W:26857:1": {
   "move": "compare",
-  "phase": "compare",
+  "phase": "plan a test",
   "basis": "inferred",
   "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt comparison\", trigger \"before a run\""
  },
@@ -1921,7 +1921,7 @@
  },
  "tg:F:17862:2": {
   "move": "compare",
-  "phase": "compare",
+  "phase": "plan a test",
   "basis": "inferred",
   "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
  },
@@ -4639,7 +4639,7 @@
  },
  "tg:C:6694:1": {
   "move": "compare",
-  "phase": "compare",
+  "phase": "plan a test",
   "basis": "inferred",
   "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
  },
@@ -4975,19 +4975,19 @@
  },
  "tg:C:6784:1": {
   "move": "compare",
-  "phase": "compare",
+  "phase": "plan a test",
   "basis": "inferred",
   "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
  },
  "tg:C:6784:2": {
   "move": "compare",
-  "phase": "compare",
+  "phase": "plan a test",
   "basis": "inferred",
   "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
  },
  "tg:C:6784:3": {
   "move": "compare",
-  "phase": "compare",
+  "phase": "plan a test",
   "basis": "inferred",
   "inferred_from": "P9 rule tables in scripts/pedagogy-generalise.mjs: move \"prompt control of variables\", trigger \"before a run\""
  },

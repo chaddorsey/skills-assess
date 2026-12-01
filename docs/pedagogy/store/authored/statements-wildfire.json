@@ -12,7 +12,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-C4 on A2P3 and the Teacher Edition key that drought lowers the energy needed to ignite (wording is ours)"
@@ -29,7 +29,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-R1 on A2P3 (controlled comparison) (wording is ours)"
@@ -63,7 +63,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-R2 evidence and mechanism (wording is ours)"
@@ -97,7 +97,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "evidence ev:W:a2p4:369412 (wording is ours)"
@@ -114,7 +114,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "MW-01 and the A2P4 oxygen question ev:W:a2p4:370877 (wording is ours)"
@@ -148,7 +148,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-R1 on A2P4 (wording is ours)"
@@ -182,7 +182,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a2p5:369418, the key that wildfires spread faster going uphill (wording is ours)"
@@ -216,7 +216,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "Teacher Edition te:W:26829 exemplar (wording is ours)"
@@ -267,7 +267,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p2:369434 correct choice Grass (wording is ours)"
@@ -284,7 +284,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p2:369437 (wording is ours)"
@@ -318,7 +318,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "MX-03; the A3P2 hint about slope of the line; think-aloud N = 4 (wording is ours)"
@@ -352,7 +352,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p3:370881 and ev:W:a3p3:369438 (wording is ours)"
@@ -369,7 +369,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "A3P3 key that suppression builds fuel (wording is ours)"
@@ -403,7 +403,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p4:370882 (wording is ours)"
@@ -420,7 +420,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "A3 objective: spread is distinct from intensity (wording is ours)"
@@ -471,7 +471,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p5:369452 and ev:W:a3p5:371193 (wording is ours)"
@@ -505,7 +505,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a3p5:371193 (wording is ours)"
@@ -522,7 +522,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a4p1:371809 (correct: No, not the same) (wording is ours)"
@@ -556,7 +556,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-C6; ev:W:a4p1:371811 (wording is ours)"
@@ -607,7 +607,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a4p4:371857 (wording is ours)"
@@ -624,7 +624,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "Teacher Edition note that firelines fail in strong wind (wording is ours)"
@@ -658,7 +658,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "Teacher Edition A4P4 graph-slope tip (wording is ours)"
@@ -692,7 +692,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a4p6:371859 (wording is ours)"
@@ -726,7 +726,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-R6 on A4P6 (wording is ours)"
@@ -743,7 +743,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a5p5:371873 (wording is ours)"
@@ -760,7 +760,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "ev:W:a5p5:373008 (wording is ours)"
@@ -794,7 +794,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-R4 (wording is ours)"
@@ -886,7 +886,7 @@
     "disagree and refute",
     "wonder and test"
    ],
-   "poser": "page",
+   "poser": "family",
    "basis": "inferred",
    "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
    "inferred_from": "LP-F-R3 control of variables, the same idea as LP-W-R1 (wording is ours)"

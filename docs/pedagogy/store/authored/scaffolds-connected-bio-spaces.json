@@ -33,7 +33,7 @@
      "target": "needs:Change-environment button target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -47,8 +47,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Look at the graph: the line shows how many mice of each color there are at each month.",
      "withdraw": "the student answers or runs again"
     }
@@ -56,7 +56,7 @@
    "statements": [
     {
      "id": "ST-C-001",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the sample of mice and the graph, with the habitat changed, showing whether the color shift depends on where the mice live. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the sample of mice and the graph, with the habitat changed, showing whether the color shift depends on where the mice live that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -74,7 +74,7 @@
     },
     {
      "id": "ST-C-004",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the graph line and the hawk count together over repeated runs. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the graph line and the hawk count together over repeated runs that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -122,7 +122,7 @@
      "target": "needs:sample collection target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -136,8 +136,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Compare the two runs on the graph: they are alike in direction and different in exact numbers.",
      "withdraw": "the student answers or runs again"
     }
@@ -145,7 +145,7 @@
    "statements": [
     {
      "id": "ST-C-005",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the population graph and the collected sample from several runs. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the population graph and the collected sample from several runs that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -163,7 +163,7 @@
     },
     {
      "id": "ST-C-007",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply repeated trials whose differences are small against the shared trend. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply repeated trials whose differences are small against the shared trend that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -211,7 +211,7 @@
      "target": "needs:Change-environment button target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -225,8 +225,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Set this run beside the one with hawks: the color shift is the difference to look at.",
      "withdraw": "the student answers or runs again"
     }
@@ -234,7 +234,7 @@
    "statements": [
     {
      "id": "ST-C-008",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply a run with hawks and a run without hawks, nothing else changed. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply a run with hawks and a run without hawks, nothing else changed that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -252,7 +252,7 @@
     },
     {
      "id": "ST-X-001",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply two runs that differ in one setting only. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply two runs that differ in one setting only that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -293,7 +293,7 @@
      "target": "needs:cell location targets",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -301,7 +301,7 @@
      "target": "needs:cell location targets (numbered)",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -315,8 +315,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "The model has several levels: the mouse, the skin, the cell. Look at how they connect.",
      "withdraw": "the student answers or runs again"
     }
@@ -324,7 +324,7 @@
    "statements": [
     {
      "id": "ST-C-011",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply what is inside the cell at the location where the fur gets its color. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply what is inside the cell at the location where the fur gets its color that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -342,7 +342,7 @@
     },
     {
      "id": "ST-C-013",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the cell view of mice of different colors. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the cell view of mice of different colors that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -383,7 +383,7 @@
      "target": "needs:cell location targets",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -391,7 +391,7 @@
      "target": "needs:cell membrane target",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -405,8 +405,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "A substance can matter in one location and not in another. Compare the two results you saw.",
      "withdraw": "the student answers or runs again"
     }
@@ -414,7 +414,7 @@
    "statements": [
     {
      "id": "ST-C-014",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the same substance added at two locations, with the cell's color after each. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the same substance added at two locations, with the cell's color after each that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -463,7 +463,7 @@
      "target": "needs:receptor protein target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -471,7 +471,7 @@
      "target": "needs:amino-acid slider target",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -485,8 +485,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Follow the steps from the substance, to the protein at the membrane, to the pigment, to the fur.",
      "withdraw": "the student answers or runs again"
     }
@@ -494,7 +494,7 @@
    "statements": [
     {
      "id": "ST-C-016",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the protein shape at the membrane and what happens to the substance when it meets it. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the protein shape at the membrane and what happens to the substance when it meets it that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -551,7 +551,7 @@
      "target": "needs:cell location targets",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -565,8 +565,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Look at the pigment amount and type in this cell, then at the fur.",
      "withdraw": "the student answers or runs again"
     }
@@ -574,7 +574,7 @@
    "statements": [
     {
      "id": "ST-C-018",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply pigment amount and type in a light brown cell and a dark brown cell. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply pigment amount and type in a light brown cell and a dark brown cell that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -624,7 +624,7 @@
      "target": "needs:cell location targets",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -632,7 +632,7 @@
      "target": "needs:cell membrane target",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -644,10 +644,10 @@
      "withdraw": "the student answers or dismisses the prompt"
     },
     {
-     "rung": "tell",
+     "rung": "ask",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Set your prediction beside what the cell did. Does the difference point to the protein or to the gene?",
      "withdraw": "the student answers or runs again"
     }
@@ -655,7 +655,7 @@
    "statements": [
     {
      "id": "ST-C-020",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the same substance tried in a light cell and a dark cell, with your prediction beside each result. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the same substance tried in a light cell and a dark cell, with your prediction beside each result that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -704,7 +704,7 @@
      "target": "needs:receptor protein target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -712,7 +712,7 @@
      "target": "needs:amino-acid slider target",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -726,8 +726,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Put the light cell and the dark cell side by side: look at the protein, then the pigment, then the fur.",
      "withdraw": "the student answers or runs again"
     }
@@ -735,7 +735,7 @@
    "statements": [
     {
      "id": "ST-C-022",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the receptor proteins of the two mice inspected and compared. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the receptor proteins of the two mice inspected and compared that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -792,7 +792,7 @@
      "target": "needs:amino-acid slider target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -806,8 +806,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Compare the DNA letters of the two mice, then the amino acids they give.",
      "withdraw": "the student answers or runs again"
     }
@@ -815,7 +815,7 @@
    "statements": [
     {
      "id": "ST-C-024",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply DNA of two mice shown with the amino acids each makes. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply DNA of two mice shown with the amino acids each makes that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -864,7 +864,7 @@
      "target": "needs:receptor protein target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -872,7 +872,7 @@
      "target": "needs:cell membrane target",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -886,8 +886,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Compare the protein with one amino acid different: look at its shape and what it picks up.",
      "withdraw": "the student answers or runs again"
     }
@@ -895,7 +895,7 @@
    "statements": [
     {
      "id": "ST-C-026",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply amino acid changes tried one at a time, with whether the receptor changed each time. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply amino acid changes tried one at a time, with whether the receptor changed each time that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -913,7 +913,7 @@
     },
     {
      "id": "ST-C-028",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the DNA still present after the protein is made. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the DNA still present after the protein is made that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -961,7 +961,7 @@
      "target": "needs:Inspect panel target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -975,8 +975,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Look at the two copies of the gene in this mouse and compare them.",
      "withdraw": "the student answers or runs again"
     }
@@ -984,7 +984,7 @@
    "statements": [
     {
      "id": "ST-C-029",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the two alleles of the inspected medium brown mouse and where each came from. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the two alleles of the inspected medium brown mouse and where each came from that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1033,7 +1033,7 @@
      "target": "needs:chromosome target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -1041,7 +1041,7 @@
      "target": "needs:Show DNA target",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -1055,8 +1055,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Zoom in step by step from nucleus to chromosome to DNA and say what you see at each level.",
      "withdraw": "the student answers or runs again"
     }
@@ -1064,7 +1064,7 @@
    "statements": [
     {
      "id": "ST-C-031",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the nucleus zoom showing how the DNA is packed and what the packing allows. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the nucleus zoom showing how the DNA is packed and what the packing allows that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1112,7 +1112,7 @@
      "target": "needs:allele target (on the chromosome)",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -1120,7 +1120,7 @@
      "target": "needs:Inspect panel target",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -1134,8 +1134,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Find the fur-color gene on the chromosome, then look for other genes that also matter.",
      "withdraw": "the student answers or runs again"
     }
@@ -1143,7 +1143,7 @@
    "statements": [
     {
      "id": "ST-C-033",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply an inspected chromosome with more than one fur-color gene shown. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply an inspected chromosome with more than one fur-color gene shown that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1200,7 +1200,7 @@
      "target": "needs:parent mice records",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -1214,8 +1214,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Compare each baby's color with its parents, and then with the other babies.",
      "withdraw": "the student answers or runs again"
     }
@@ -1223,7 +1223,7 @@
    "statements": [
     {
      "id": "ST-C-035",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply babies of the same parents raised on different ground colors. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply babies of the same parents raised on different ground colors that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1272,7 +1272,7 @@
      "target": "needs:litter counts target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -1280,7 +1280,7 @@
      "target": "needs:Inspect Gametes target",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -1294,8 +1294,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Compare this litter with what the pair's alleles lead you to expect, and then with another litter.",
      "withdraw": "the student answers or runs again"
     }
@@ -1303,7 +1303,7 @@
    "statements": [
     {
      "id": "ST-C-037",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply litters from the same pair, with counts for each litter. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply litters from the same pair, with counts for each litter that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1353,7 +1353,7 @@
      "target": "needs:litter counts target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -1361,7 +1361,7 @@
      "target": "needs:pie chart target",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -1375,8 +1375,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Add the new litters to the earlier ones: look at how the percentages change as the number grows.",
      "withdraw": "the student answers or runs again"
     }
@@ -1384,7 +1384,7 @@
    "statements": [
     {
      "id": "ST-C-039",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the running percentages across many litters, as the number of babies grows. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the running percentages across many litters, as the number of babies grows that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1402,7 +1402,7 @@
     },
     {
      "id": "ST-X-006",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply repeated trials whose small differences sit around a shared trend. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply repeated trials whose small differences sit around a shared trend that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1450,7 +1450,7 @@
      "target": "needs:nesting pair targets",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -1464,8 +1464,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Compare what the gametes carried with what the baby got.",
      "withdraw": "the student answers or runs again"
     }
@@ -1473,7 +1473,7 @@
    "statements": [
     {
      "id": "ST-C-041",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply a surprising litter followed by a second cross that tests the question. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply a surprising litter followed by a second cross that tests the question that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1522,7 +1522,7 @@
      "target": "needs:litter counts target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -1530,7 +1530,7 @@
      "target": "needs:Inspect Gametes target",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -1542,10 +1542,10 @@
      "withdraw": "the student answers or dismisses the prompt"
     },
     {
-     "rung": "tell",
+     "rung": "ask",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Check your plan: is only one thing different between the two crosses?",
      "withdraw": "the student answers or runs again"
     }
@@ -1553,7 +1553,7 @@
    "statements": [
     {
      "id": "ST-C-043",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply two crosses that differ in one setting only, with litter counts for each. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply two crosses that differ in one setting only, with litter counts for each that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1602,7 +1602,7 @@
      "target": "needs:litter counts target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -1610,7 +1610,7 @@
      "target": "needs:zoom-level controls target (environment to DNA)",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -1624,8 +1624,8 @@
     {
      "rung": "tell",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Link what you saw at each level, from the DNA to the cell to the mouse to the population, to the color you see.",
      "withdraw": "the student answers or runs again"
     }
@@ -1633,7 +1633,7 @@
    "statements": [
     {
      "id": "ST-C-045",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply litter counts from field-type and beach-type crosses, with the sizes of the differences against run-to-run variation. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply litter counts from field-type and beach-type crosses, with the sizes of the differences against run-to-run variation that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1651,7 +1651,7 @@
     },
     {
      "id": "ST-C-047",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply the allele graph over a run with selection on and with selection off. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply the allele graph over a run with selection on and with selection off that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1692,7 +1692,7 @@
      "target": "needs:Mutations checkbox target",
      "action": "needs:reveal of that target",
      "presenter": "hazbot",
-     "wording": "Have another look at this part of the model.",
+     "wording": null,
      "withdraw": "the student opens it, or dismisses the cue"
     },
     {
@@ -1700,7 +1700,7 @@
      "target": "needs:population graph target",
      "action": "needs:camera or zoom to that target",
      "presenter": "hazbot",
-     "wording": "Look closely at this part of the model.",
+     "wording": null,
      "withdraw": "the student moves away from it or changes the zoom"
     },
     {
@@ -1712,10 +1712,10 @@
      "withdraw": "the student answers or dismisses the prompt"
     },
     {
-     "rung": "tell",
+     "rung": "ask",
      "target": "sim",
-     "action": "say",
-     "presenter": "hazbot",
+     "action": "setPrompt",
+     "presenter": "activity",
      "wording": "Compare your runs on the allele graph: which setting changed, and what stayed the same?",
      "withdraw": "the student answers or runs again"
     }
@@ -1723,7 +1723,7 @@
    "statements": [
     {
      "id": "ST-C-048",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply two runs, one with Inheritance on and one off, nothing else changed. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply two runs, one with Inheritance on and one off, nothing else changed that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
@@ -1741,7 +1741,7 @@
     },
     {
      "id": "ST-X-002",
-     "poser": "page",
+     "poser": "family",
      "leads_to": {
       "agree": "The student must supply several runs of one setup showing run-to-run variation. If they do, Dot points back to it and asks what else it would show. Nothing is told.",
       "disagree": "The student must supply several runs of one setup showing run-to-run variation that conflicts with the statement. If they do, Dot points to where the model shows it and asks what they think explains it.",
