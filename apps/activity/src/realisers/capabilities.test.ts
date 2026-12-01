@@ -24,6 +24,16 @@ import { wildfireAdapter } from "../sims/wildfire-model/adapter";
 import { wildfireLayout, wildfireSurface } from "../sims/wildfire-model/layout";
 import { wildfireScripts } from "../sims/wildfire-model/scripts";
 
+// Plan 004 amendment 94(b): flood as S3 and S5 left it — no graphRead,
+// regions, camera or scripts, and the empty layout — so that the flood cases
+// below keep testing an adapter without those capabilities after S9 gives
+// flood's own adapter them. S9 asserts flood's new members in its own tests
+// (apps/activity/src/sims/flooding-model/surface.test.ts).
+const floodBeforeS9: SimAdapter = (() => {
+  const { graphRead: _g, regions: _r, camera: _c, scripts: _s, ...rest } = floodAdapter;
+  return { ...rest, layout: { barControls: [], panel: null } };
+})();
+
 // Wildfire's adapter with some members taken away (absent, not undefined-valued).
 function without(...members: readonly (keyof SimAdapter)[]): SimAdapter {
   const copy: Record<string, unknown> = { ...wildfireAdapter };
@@ -48,7 +58,7 @@ describe("capabilityRefusals: one refusing realiser per action whose capability 
   });
 
   it("flood (no graphControl, regions, highlight or predicates yet) refuses each such action, naming the capability", () => {
-    const table = capabilityRefusals(floodAdapter);
+    const table = capabilityRefusals(floodBeforeS9);
     expect(Object.keys(table).sort()).toEqual(Object.keys(CAPABILITY_NEEDS).sort());
     const meta = { source: "script", owner: undefined } as const;
     const reason = (a: Action) => {
@@ -165,7 +175,7 @@ describe("mountScript reads the simulation's scripts", () => {
   const stream = { subscribe: () => () => {} };
 
   it("a name the simulation does not have is a stated error", () => {
-    const s = mountScript(dispatcher, stream, floodAdapter, "?script=fixture-cross");
+    const s = mountScript(dispatcher, stream, floodBeforeS9, "?script=fixture-cross");
     expect(s.run).toBeNull();
     expect(s.errors).toEqual([{ line: 0, message: 'no script is named "fixture-cross" for the simulation "flooding-model" (known: none)' }]);
   });
@@ -201,7 +211,7 @@ describe("surfaceTables: the layout's ids are in the simulation's own vocabulary
   });
 
   it("flood (S3's empty layout): passes, with no bar, no panel and no burn", () => {
-    const c = surfaceTables(floodAdapter);
+    const c = surfaceTables(floodBeforeS9);
     expect(c).toMatchObject({ ok: true, tables: { barControls: [], barTopControls: [], panel: null, standBeside: [] } });
   });
 
@@ -315,7 +325,7 @@ async function mounted(sim: SimAdapter, tried: readonly Action[]) {
 // (`zone1`, `burned`, `start-button`, `sim.runStarted`) would be rejected by the
 // validator before the capability check. This is flood with wildfire's
 // vocabulary: valid words, none of the capabilities.
-const floodWithWildfireWords: SimAdapter = { ...floodAdapter, vocabulary: wildfireAdapter.vocabulary };
+const floodWithWildfireWords: SimAdapter = { ...floodBeforeS9, vocabulary: wildfireAdapter.vocabulary };
 
 describe("mountActions wires the ports from the adapter (jsdom, fake bridge)", () => {
   it("flood: every graph, region, highlight and hold action is refused naming its capability; the bridge is never pressed", async () => {

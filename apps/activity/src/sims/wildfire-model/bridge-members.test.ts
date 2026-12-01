@@ -37,8 +37,12 @@ describe("wildfire's adapter carries the members S7 attaches", () => {
     expect(wildfire.graphRead).toBe(wildfireGraphRead);
     expect(wildfire.regions).toBe(wildfireSurface.regions);
     expect(wildfire.camera).toBe(wildfireCamera);
-    const flood = bridgeParts(floodAdapter);
+    // Plan 004 amendment 94(b): flood as S3 and S5 left it (no readers); S9
+    // gives flood's own adapter readers and asserts them in
+    // apps/activity/src/sims/flooding-model/surface.test.ts.
+    const { graphRead: _g, regions: _r, camera: _c, scripts: _s, ...floodBeforeS9 } = floodAdapter;
+    const flood = bridgeParts(floodBeforeS9);
     expect(flood).toMatchObject({ graphRead: null, regions: null, camera: null });
-    expect(flood.anchors).toBe(floodAdapter.vocabulary.anchors);
+    expect(flood.anchors).toBe(floodBeforeS9.vocabulary.anchors);
   });
 });

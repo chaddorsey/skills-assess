@@ -5,6 +5,9 @@ import {
   ANCHOR_IDS,
   ANY_ANCHOR_IDS,
   EXTRA_ANCHOR_IDS,
+  FLOOD_ANCHORS,
+  FLOOD_GRAPH_SERIES,
+  FLOOD_REGION_NAMES,
   GRAPH_SERIES,
   GRAPH_STRETCHES,
   HOLD_MAX_MS_LIMIT,
@@ -348,24 +351,28 @@ const FLOOD_LIKE: SimVocabulary = {
 
 describe("createValidator (plan 004, S7; K3)", () => {
   it("wildfire's validator rejects an anchor that is in flood's table and not wildfire's, with the existing rejection code", () => {
+    // Plan 004, S9: re-pointed at flood's own contracts table, now filled.
     // `start-stop-button` is flood's Start/Stop test id (FLOOD §5); wildfire's is `start-button`.
-    expect(Object.keys(WILDFIRE_VOCABULARY.anchors)).not.toContain("start-stop-button");
-    expect(Object.keys(FLOOD_LIKE.anchors)).toContain("start-stop-button");
+    const floodOnly = Object.keys(FLOOD_ANCHORS).filter((id) => !Object.keys(WILDFIRE_VOCABULARY.anchors).includes(id));
+    expect(floodOnly).toContain("start-stop-button");
     const wildfire = createValidator(WILDFIRE_VOCABULARY);
-    for (const input of [
-      { type: "pulse", anchor: "start-stop-button" },
-      { type: "pointAt", target: anchor("start-stop-button") },
-    ]) {
-      for (const v of [wildfire.validateAction(input), validateAction(input)]) {
-        expect(v.ok, input.type).toBe(false);
-        if (!v.ok) {
-          expect(v.code).toBe("unknown-target");
-          expect(v.reason).toContain("start-stop-button");
+    for (const id of floodOnly) {
+      for (const input of [
+        { type: "pulse", anchor: id },
+        { type: "pointAt", target: anchor(id) },
+      ]) {
+        for (const v of [wildfire.validateAction(input), validateAction(input)]) {
+          expect(v.ok, `${input.type} ${id}`).toBe(false);
+          if (!v.ok) {
+            expect(v.code).toBe("unknown-target");
+            expect(v.reason).toContain(id);
+          }
         }
       }
     }
-    // And the flood-like validator accepts it.
-    expect(createValidator(FLOOD_LIKE).validateAction({ type: "pulse", anchor: "start-stop-button" }).ok).toBe(true);
+    // And flood's own validator accepts them.
+    const flood = createValidator({ anchors: FLOOD_ANCHORS, regions: FLOOD_REGION_NAMES, graphSeries: FLOOD_GRAPH_SERIES });
+    for (const id of floodOnly) expect(flood.validateAction({ type: "pulse", anchor: id }).ok, id).toBe(true);
   });
 
   it("a validator made for wildfire's vocabulary decides every GOOD example as the module's exports do", () => {

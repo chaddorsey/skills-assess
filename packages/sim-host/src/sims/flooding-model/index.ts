@@ -1,0 +1,12 @@
+// Flood's bridge readers (plan 004, unit S9): the graph reader, the gauge
+// locator and the read-only camera access its adapter carries
+// (`apps/activity/src/sims/flooding-model/layout.ts`) and the bridge uses
+// (`../../bridge/index.ts`, `createBridge`). Imported as
+// `@hazbot/sim-host/sims/flooding-model` (package.json `exports`).
+//
+// Nothing here touches `window` or the frame when it is loaded; at call time
+// everything goes through `ReachIn` (../../bridge/reach-in.ts).
+
+export { floodGraphRead, readFloodGraph, openTab } from "./graph";
+export { floodGaugeLocator, readGaugeMarkers, FLOOD_GAUGE_NAMES, type GaugeMarker } from "./gauges";
+export { floodCamera, floodControls, FLOOD_CAMERA_LIMITS, FLOOD_CAMERA_READ_ONLY_REASON, type FloodCamera } from "./camera";

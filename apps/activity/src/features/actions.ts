@@ -64,6 +64,11 @@ const GRAPH_SETTLE_POLL_MS = 100;
 // `layout.ts` says why it has one). Absent, the whole bar counts.
 interface SurfaceLayout extends SimLayout {
   readonly barTopControls?: readonly string[];
+  // Plan 004 amendment 94(c): for a point on the simulation that is on no
+  // control, panel or burn (flood: a gauge marker on the map), stand so the
+  // pointing hand ends HAND_GAP short of the point, as beside the graph's
+  // line, rather than STAND_OFF to its left. Absent (wildfire): unchanged.
+  readonly reachPoints?: boolean;
 }
 
 export interface SurfaceTables {
@@ -156,6 +161,12 @@ export const CAPABILITY_NEEDS: { readonly [T in ActionType]?: readonly SurfaceCa
 
 const hasCapability = (sim: SimAdapter, capability: SurfaceCapability): boolean => sim[capability] !== undefined;
 
+// Plan 004 amendment 94(d): a simulation whose camera member says
+// `readOnly: true` (flood's) lends its camera for projecting only. Hazbot does
+// not move it, so the actions that write a camera pose are refused.
+const CAMERA_WRITES: readonly ActionType[] = ["view", "restoreView"];
+export const hasReadOnlyCamera = (sim: SimAdapter): boolean => isRecord(sim.camera) && sim.camera.readOnly === true;
+
 // The refusing realisers for the page's simulation: one per action type whose
 // capability it lacks; none for wildfire. Handed to the dispatcher as
 // replacements of the default table's entries.
@@ -163,7 +174,13 @@ export function capabilityRefusals(sim: SimAdapter): Partial<RealiserTable> {
   const table: Partial<Record<ActionType, Realiser>> = {};
   for (const type of Object.keys(CAPABILITY_NEEDS) as ActionType[]) {
     const missing = (CAPABILITY_NEEDS[type] ?? []).filter((c) => !hasCapability(sim, c));
-    if (missing.length === 0) continue;
+    if (missing.length === 0) {
+      if (CAMERA_WRITES.includes(type) && hasReadOnlyCamera(sim)) {
+        const reason = `${type} is refused: the simulation "${sim.key}" has a read-only camera, which Hazbot does not move`;
+        table[type] = () => ({ ok: false, reason });
+      }
+      continue;
+    }
     const reason = `${type} is refused: the simulation "${sim.key}" has no ${missing.join(" and no ")} capability`;
     table[type] = () => ({ ok: false, reason });
   }
@@ -229,6 +246,7 @@ export function mountActions(
   const checked = surfaceTables(sim);
   if (!checked.ok) throw new Error(checked.problems.join(" "));
   const { barControls, barTopControls, panel, controls, standBeside } = checked.tables;
+  const reachPoints = (sim.layout as SurfaceLayout).reachPoints === true;
   const hasRegions = hasCapability(sim, "regions");
   const hasHighlight = hasCapability(sim, "highlight");
   const hasGraphControl = hasCapability(sim, "graphControl");
@@ -425,6 +443,17 @@ export function mountActions(
     const control = controlAt(point);
     if (control) return { x: clamp(control.x - 40, sim.x + 40, sim.x + sim.width - 40), y: control.y - 6 };
     const burn = regionBoxAt(point);
+    // Plan 004 amendment 94(c), flood only (the layout's `reachPoints`):
+    // measured in flood-actions.spec.ts, the rule below left the hand 64.5 px
+    // (top-down) and 53.4 px (tilted) from a gauge marker. Stand to the
+    // point's lower left, pointing right, the hand HAND_GAP short of it; to
+    // its lower right, pointing left, when there is no room on the left.
+    if (reachPoints && !burn) {
+      const frame = frameBox();
+      const roomLeft = point.x - HAND_GAP - r.right - r.half >= Math.max(0, frame.x) + 4;
+      const x = roomLeft ? point.x - HAND_GAP - r.right : point.x + HAND_GAP + r.left;
+      return { x: clamp(x, 40, window.innerWidth - 40), y: clamp(point.y + r.up, 120, window.innerHeight - 8) };
+    }
     const left = (burn ? burn.x : point.x) - STAND_OFF;
     const y = burn ? burn.y + burn.height * 0.75 : point.y + 12;
     return { x: clamp(left, 40, window.innerWidth - 40), y: clamp(y, 120, window.innerHeight - 8) };
