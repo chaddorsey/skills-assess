@@ -1,0 +1,1527 @@
+{
+ "module": "connected-bio-spaces",
+ "learning_points": [
+  {
+   "id": "LP-C-C1",
+   "kind": "content",
+   "text": "Students identify and describe the pattern or association between the fur color of the mice and the brightness of the habitat, noting that there is variation over the distribution of the species, but that variation appears to correlate with the habitat.",
+   "basis": "verbatim",
+   "source": "docs/inputs/teacher/connected-bio-spaces/gdoc-1DtmuZRq2oh2rFcGg3Ksu7ow0zXDm2pJP9RCEFjyc0ZQ.txt",
+   "locator": "Lesson 1.1, students are figuring out"
+  },
+  {
+   "id": "LP-C-C2",
+   "kind": "content",
+   "text": "Predators can more easily see the dark mice in the light habitat and the light mice in the dark habitat and show differential rates of predation dependent on environment results in changes in the colors of the mice in the populations.",
+   "basis": "verbatim",
+   "source": "docs/inputs/teacher/connected-bio-spaces/gdoc-1DtmuZRq2oh2rFcGg3Ksu7ow0zXDm2pJP9RCEFjyc0ZQ.txt",
+   "locator": "Lesson 1.2, students are figuring out"
+  },
+  {
+   "id": "LP-C-C3",
+   "kind": "content",
+   "text": "Students are figuring out that pigment in the cell determines the color of the fur, and that there are other substances that influence the amounts of eumelanin and pheomelanin.",
+   "basis": "verbatim",
+   "source": "docs/inputs/teacher/connected-bio-spaces/gdoc-1DtmuZRq2oh2rFcGg3Ksu7ow0zXDm2pJP9RCEFjyc0ZQ.txt",
+   "locator": "Lesson 2.1, students are figuring out"
+  },
+  {
+   "id": "LP-C-C4",
+   "kind": "content",
+   "text": "Students are figuring out that there is a difference in the amount and type of pigment made, caused by a difference in the molecular events inside the melanocyte.",
+   "basis": "verbatim",
+   "source": "docs/inputs/teacher/connected-bio-spaces/gdoc-1DtmuZRq2oh2rFcGg3Ksu7ow0zXDm2pJP9RCEFjyc0ZQ.txt",
+   "locator": "Lesson 2.2, students are figuring out"
+  },
+  {
+   "id": "LP-C-C5",
+   "kind": "content",
+   "text": "The receptor protein is synthesized through the process of transcription and translation.",
+   "basis": "verbatim",
+   "source": "docs/inputs/teacher/connected-bio-spaces/gdoc-1DtmuZRq2oh2rFcGg3Ksu7ow0zXDm2pJP9RCEFjyc0ZQ.txt",
+   "locator": "Lesson 3.1, students are figuring out"
+  },
+  {
+   "id": "LP-C-C6",
+   "kind": "content",
+   "text": "Changing the structure of the protein (e.g. the sequence of amino acids as a result of a mutation in the DNA) causes the receptor protein in the light brown mouse to no longer function in the synthesis of eumelanin.",
+   "basis": "verbatim",
+   "source": "docs/inputs/teacher/connected-bio-spaces/gdoc-1DtmuZRq2oh2rFcGg3Ksu7ow0zXDm2pJP9RCEFjyc0ZQ.txt",
+   "locator": "Lesson 3.2, students are figuring out"
+  },
+  {
+   "id": "LP-C-C7",
+   "kind": "content",
+   "text": "An individual mouse has two copies of the MC1R gene (each copy is considered an allele). The mouse inherits one allele from one parent and the other allele from the other parent. The combination of alleles determines the fur color of the mouse.",
+   "basis": "verbatim",
+   "source": "docs/inputs/teacher/connected-bio-spaces/gdoc-1DtmuZRq2oh2rFcGg3Ksu7ow0zXDm2pJP9RCEFjyc0ZQ.txt",
+   "locator": "Lesson 4.1, students are figuring out"
+  },
+  {
+   "id": "LP-C-C8",
+   "kind": "content",
+   "text": "Mouse fur color is the result of incomplete dominance. Also, there is real world variation and so the ratio of fur color in the offspring of any given parents is similar to what you would expect if you had built a Punnett Square, but not identical to that.",
+   "basis": "verbatim",
+   "source": "docs/inputs/teacher/connected-bio-spaces/gdoc-1DtmuZRq2oh2rFcGg3Ksu7ow0zXDm2pJP9RCEFjyc0ZQ.txt",
+   "locator": "Lesson 4.2, students are figuring out"
+  },
+  {
+   "id": "LP-C-C9",
+   "kind": "content",
+   "text": "Change in allele frequencies for coat color only change in a direction if mutation, inheritance, and selection are operating in the environment.",
+   "basis": "verbatim",
+   "source": "docs/inputs/teacher/connected-bio-spaces/gdoc-1DtmuZRq2oh2rFcGg3Ksu7ow0zXDm2pJP9RCEFjyc0ZQ.txt",
+   "locator": "Lesson 5.1, students are figuring out"
+  },
+  {
+   "id": "LP-C-C10",
+   "kind": "content",
+   "text": "analyze data to explain how predation affects the numbers",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Unit 1 goals (\"students should be able to\")"
+  },
+  {
+   "id": "LP-C-C11",
+   "kind": "content",
+   "text": "explain how differences in protein shape/function can",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Unit 2 goals"
+  },
+  {
+   "id": "LP-C-C12",
+   "kind": "content",
+   "text": "explain how small changes in a DNA sequence can alter the",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Unit 3 goals"
+  },
+  {
+   "id": "LP-C-C13",
+   "kind": "content",
+   "text": "use the multilevel simulation to investigate how predation, inheritance, and mutation influence changes in allele frequencies",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Unit 5 goals"
+  },
+  {
+   "id": "LP-C-P1",
+   "kind": "practice",
+   "text": "Develop and use a model to illustrate the hierarchical organization of interacting systems that",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Table 1, Unit 2, HS-LS1-2"
+  },
+  {
+   "id": "LP-C-P2",
+   "kind": "practice",
+   "text": "Construct an explanation based on evidence for how natural selection leads to adaptation of",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Table 1, Units 1 and 5, HS-LS4-4"
+  },
+  {
+   "id": "LP-C-P3",
+   "kind": "practice",
+   "text": "design an experiment to identify differences between two",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Unit 3 goals"
+  },
+  {
+   "id": "LP-C-P4",
+   "kind": "practice",
+   "text": "Evaluate the evidence supporting claims that changes in environmental conditions may result",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Table 1, Unit 1, HS-LS4-5"
+  },
+  {
+   "id": "LP-C-P5",
+   "kind": "practice",
+   "text": "Ask questions to clarify relationships about the role of DNA and chromosomes/genes/alleles in",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Table 1, Unit 4, HS-LS3-1"
+  },
+  {
+   "id": "LP-C-P6",
+   "kind": "practice",
+   "text": "Apply concepts of statistics and probability to explain the variation and distribution of",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Table 1, Unit 4, HS-LS3-3"
+  },
+  {
+   "id": "LP-C-R1",
+   "kind": "reasoning",
+   "text": "explain how evolution of deer mouse fur color results from",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Unit 5 goals (levels: molecular, cellular, organism, population)"
+  },
+  {
+   "id": "LP-C-R2",
+   "kind": "reasoning",
+   "text": "relate changes in cell function to macro-scale phenomena",
+   "basis": "verbatim",
+   "source": "docs/inputs/papers/ellis-2021-connectedbio-abt.txt",
+   "locator": "Unit 2 goals"
+  },
+  {
+   "id": "LP-C-R3",
+   "kind": "reasoning",
+   "text": "A trait, such as fur color, is influenced by factors at many levels, from the environment down to the DNA.",
+   "basis": "verbatim",
+   "source": "docs/inputs/teacher/connected-bio-spaces/gdoc-1DtmuZRq2oh2rFcGg3Ksu7ow0zXDm2pJP9RCEFjyc0ZQ.txt",
+   "locator": "Lesson 5.2, students are figuring out"
+  },
+  {
+   "id": "LP-C-R4",
+   "kind": "reasoning",
+   "text": "It can easily take hundreds of offspring before the ratios are close to the predicted proportions.",
+   "basis": "verbatim",
+   "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+   "locator": "A11P2 teacher tip (chance: ratios and sample size) (re-pointed by the orchestrator from CURRICULUM.md to the Teacher Edition it quotes)"
+  },
+  {
+   "id": "LP-C-R5",
+   "kind": "reasoning",
+   "text": "Students may become preoccupied with exact numbers and small differences that arise from chance. Encourage them to make their observations about the overall trend.",
+   "basis": "verbatim",
+   "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+   "locator": "A2P2 teacher tip (trend versus noise across repeated trials)"
+  },
+  {
+   "id": "LP-C-R6",
+   "kind": "reasoning",
+   "text": "Do individual mice change colors during their lives, or is something else happening?",
+   "basis": "verbatim",
+   "source": "docs/pedagogy/connected-bio-spaces/TEACHER-EDITION.md",
+   "locator": "A2P1 discussion tip (individual versus population change) (re-pointed by the orchestrator from CURRICULUM.md to the Teacher Edition it quotes)"
+  }
+ ],
+ "fading": [
+  {
+   "text": "Labels are made progressively less mysterious: A4P3 numbered locations and lettered substances ... A4P4 named locations, lettered substances; A4P5 and later named locations and substances.",
+   "basis": "verbatim",
+   "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+   "locator": "section 3, Unit 2; A4P3, A4P4, A4P5"
+  },
+  {
+   "text": "Controls are added level by level: population space only in Unit 1, the organism space and zooms in Unit 2, amino-acid inspection in Unit 3, the nucleus then the breeding space in Unit 4, and the Inheritance and Mutations checkboxes in Unit 5.",
+   "basis": "paraphrase",
+   "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+   "locator": "section 3, units 1-5"
+  },
+  {
+   "text": "Instruction support fades: the first embed (A2P1) lists the controls; later embeds restate only what is new. A2P2 gives numbered steps (each environment three times, record at 60 months); A13P3 gives only a try-this and asks groups to write their own question, procedure and data table.",
+   "basis": "inferred",
+   "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+   "locator": "A2P1, A2P2, A13P3",
+   "inferred_from": "CURRICULUM.md section 3 (\"restate only what is new\") and the A2P2 and A13P3 instruction texts in PAGES.md"
+  },
+  {
+   "text": "Students move from prescribed comparisons (A2P2 environments with hawks, A4P4 add each substance) to predicting and testing (A5P2-A5P3), to designing an experiment on paper (A8P1), to choosing which crosses to run (A11P5), to a group-designed investigation (A13P3).",
+   "basis": "inferred",
+   "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+   "locator": "A2P2, A4P4, A5P3, A8P1, A11P5, A13P3",
+   "inferred_from": "the page instructions and prompts on these pages in PAGES.md"
+  },
+  {
+   "text": "Preloaded backpacks give the student the mice to compare (male CC on A5P3, then MCC and FRR on A5P4 and A8P1), so the student does not need to collect them.",
+   "basis": "paraphrase",
+   "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+   "locator": "section 3, Unit 2 and Unit 3"
+  }
+ ],
+ "notes": [
+  {
+   "text": "The module has no wildfire-style causal, forecasting or mitigation task on most pages. Two inquiry types are proposed: observe-and-sample (zoom, measure and inspect across levels) and designed-cross (breeding as a designed intervention). Both are marked proposal: true.",
+   "basis": "inferred",
+   "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+   "locator": "section 2",
+   "inferred_from": "the tasks listed for every simulation page in CURRICULUM.md section 2"
+  },
+  {
+   "text": "Student answers live in the Activity Player and the paper Field Notebook; the Hazbot record does not see them. No student evidence yet.",
+   "basis": "paraphrase",
+   "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+   "locator": "section 2 intro"
+  }
+ ],
+ "pages": {
+  "a2p1": {
+   "inquiry": {
+    "type": "observe-and-sample",
+    "proposal": true,
+    "reason": "Not causal, forecasting or mitigation: the student zooms, measures or inspects across biological levels and records what is found, rather than varying a factor to test an effect. Free play with Run, Add (hawks), Change (environment) and the graph, to make open observations.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A2P1",
+    "inferred_from": "A2P1 page text, open response and in-sim instructions in CURRICULUM.md section 2"
+   },
+   "learning_points": [
+    "LP-C-C2",
+    "LP-C-R6",
+    "LP-C-C10"
+   ],
+   "background": [
+    {
+     "text": "First simulation page of the module. Lesson 1.1 (A1) supplied the field data on fur color and habitat brightness and the question of what influences fur color; this page lets students see population change over time.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A1P1-A1P7, A2P1"
+    },
+    {
+     "text": "Students are expected to ask what changes in the population: births, deaths and time passing, not individual mice changing color.",
+     "basis": "paraphrase",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A2P1 open response"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "in-sim-instructions",
+     "text": "Experiment with the buttons",
+     "basis": "verbatim",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A2P1 in-sim instructions"
+    },
+    {
+     "kind": "in-sim-instructions",
+     "text": "Click the graph button.",
+     "basis": "verbatim",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A2P1 in-sim instructions"
+    },
+    {
+     "kind": "worked-example",
+     "text": "Here's an example observation to get you started: When you run the simulation, the mice move around the environment.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P1 open response"
+    },
+    {
+     "kind": "hint",
+     "text": "What happens when you add hawks?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P1 open response"
+    },
+    {
+     "kind": "hint",
+     "text": "Does the environment make a difference?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P1 open response"
+    }
+   ]
+  },
+  "a2p2": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "The student varies the environment (field or beach) with hawks present, three trials each, and records the resulting numbers of light, medium and dark mice: environment as the varied factor, fur-color counts as the effect.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A2P2",
+    "inferred_from": "A2P2 page text and in-sim instructions in CURRICULUM.md section 2 (Varies: environment, with hawks always added; three repeat trials)"
+   },
+   "learning_points": [
+    "LP-C-C2",
+    "LP-C-C10",
+    "LP-C-P4",
+    "LP-C-R5"
+   ],
+   "background": [
+    {
+     "text": "Builds on A2P1 free play: the controls are known, and the question now is what influences fur color. No hawk-free baseline yet; that comes on A2P3.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P1, A2P2"
+    },
+    {
+     "text": "Students record counts in the paper Field Notebook (Lesson 1.2 Table 1); the data live there, not in the simulation.",
+     "basis": "paraphrase",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A2P2 text"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "prescribed-settings",
+     "text": "Run the simulation with hawks added, as follows",
+     "basis": "verbatim",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A2P2 in-sim instructions"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Use each environment three times, recording the number light, medium and dark brown mice at the end of 60 months (5 years).",
+     "basis": "verbatim",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A2P2 in-sim instructions"
+    },
+    {
+     "kind": "table-to-fill",
+     "text": "In your Deer Mouse Field Notebook, fill in Lesson 1.2 Table 1 as you experiment and collect data on the number of mice with different fur colors over time.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P2 text"
+    },
+    {
+     "kind": "hint",
+     "text": "The population always starts with approximately 33% of each color.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P2 open response"
+    }
+   ]
+  },
+  "a2p3": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "The student removes the predator and repeats the A2P2 experiments in both environments; comparing with and without hawks isolates the effect of predation. The student first writes a prediction.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A2P3",
+    "inferred_from": "A2P3 page text and in-sim instructions in CURRICULUM.md section 2 (environment varied, hawks absent)"
+   },
+   "learning_points": [
+    "LP-C-C2",
+    "LP-C-C10",
+    "LP-C-P4",
+    "LP-C-R5"
+   ],
+   "background": [
+    {
+     "text": "Repeats the A2P2 design with one change (no hawks); the student carries over the Lesson 1.2 Table 1 data from A2P2 for comparison.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P2, A2P3"
+    },
+    {
+     "text": "Class discussion on this page fills Lesson 1.2 Table 3, comparing the two predator conditions.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P3 class discussion"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "prediction-prompt",
+     "text": "Before trying the simulation, write a prediction for how the numbers of mice with different colors will change when there is no predator.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P3 open response"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "When the environment is light (beach), the number of dark, medium, and light mice at the end of the trial will be",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P3 open response"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "1. Before you start the simulation, write down your prediction ... 2. Repeat your experiments on the different environments, but this time do not add any hawks.",
+     "basis": "verbatim",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A2P3 in-sim instructions"
+    },
+    {
+     "kind": "table-to-fill",
+     "text": "In the Deer Mouse Field Notebook, fill in Lesson 1.2 Table 3.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P3 class discussion"
+    }
+   ]
+  },
+  "a4p3": {
+   "inquiry": {
+    "type": "observe-and-sample",
+    "proposal": true,
+    "reason": "Not causal, forecasting or mitigation: the student zooms, measures or inspects across biological levels and records what is found, rather than varying a factor to test an effect. The student collects a dark brown mouse, zooms to the cell and explores five numbered locations.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A4P3",
+    "inferred_from": "A4P3 in-sim steps and open response in PAGES.md and CURRICULUM.md section 2"
+   },
+   "learning_points": [
+    "LP-C-C3",
+    "LP-C-P1",
+    "LP-C-R2"
+   ],
+   "background": [
+    {
+     "text": "Unit 1 used the population space only; this is the first page where the organism space opens and the student collects a mouse and zooms from organism to skin to cell.",
+     "basis": "paraphrase",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A2P1-A4P3, CURRICULUM.md section 3"
+    },
+    {
+     "text": "The module aims to let students discover how the cell can produce a variety of fur colors over the next lessons.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P3 text"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "numbered-steps",
+     "text": "1. Collect a dark brown mouse.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P3 instructions"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "3. Explore the cell level.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P3 instructions"
+    },
+    {
+     "kind": "other",
+     "text": "Mystery labels: the five cell locations are shown only as numbers (the mystery-organelles flag is on). On A4P4 the locations are named; the substances stay lettered.",
+     "basis": "paraphrase",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A4P3, A4P4; CURRICULUM.md section 1b"
+    },
+    {
+     "kind": "hint",
+     "text": "There are five locations marked in and around the melanocyte cell.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P3 open response"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "List the three locations by number and suggest how each one might be important in the functioning of the cell.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P3 open response"
+    },
+    {
+     "kind": "other",
+     "text": "Talk with a partner about your ideas.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P3 open response"
+    }
+   ]
+  },
+  "a4p4": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "The student adds each of four substances at each of three cell locations, many times, and records whether the cell gets darker, lighter or unchanged: substance and location are varied, cell color is the effect. Investigation 1 (measure what is present) is observe-and-sample in service of this.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A4P4",
+    "inferred_from": "A4P4 instructions (Investigation 1 and Investigation 2) and CURRICULUM.md section 2"
+   },
+   "learning_points": [
+    "LP-C-C3",
+    "LP-C-P4",
+    "LP-C-R2"
+   ],
+   "background": [
+    {
+     "text": "Follows A4P3, where the locations were only numbered; here they are named and the substances are lettered A to D so students focus on location and response without new terminology.",
+     "basis": "paraphrase",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A4P3, A4P4; CURRICULUM.md section 2"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "in-sim-instructions",
+     "text": "Below you will see (when moving the cursor over the cell) that the numbered locations are now labeled with the name of the cellular region.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P4 text"
+    },
+    {
+     "kind": "other",
+     "text": "four substances (A, B, C, D)",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P4 text (mystery substances: lettered, named on A4P5)"
+    },
+    {
+     "kind": "table-to-fill",
+     "text": "In your Field Notebook: Lesson 2.1 - Table 1, write yes (Y) if the substance is present and no (N) if it is not.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P4 Investigation 1"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Add substances to the three locations in the melanocyte.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P4 Investigation 2"
+    },
+    {
+     "kind": "hint",
+     "text": "Tip: Add one substance and watch what happens. Pay attention to both the cell AND the graph.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P4 Investigation 2"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Repeat the process several times in each location to be sure that you know exactly what is happening.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P4 Investigation 2"
+    },
+    {
+     "kind": "snapshot-prompt",
+     "text": "label the three locations by name and place the substances where they were found. Write A, B, C, or D in the locations where the substances were present.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P4 image question"
+    }
+   ]
+  },
+  "a4p5": {
+   "inquiry": {
+    "type": "observe-and-sample",
+    "proposal": true,
+    "reason": "Not causal, forecasting or mitigation: the student zooms, measures or inspects across biological levels and records what is found, rather than varying a factor to test an effect. The student zooms from cell to cell membrane and watches proteins act while adding substances; the page asks what is seen, not a controlled comparison.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A4P5",
+    "inferred_from": "A4P5 steps and questions in PAGES.md and CURRICULUM.md section 2"
+   },
+   "learning_points": [
+    "LP-C-C3",
+    "LP-C-C11",
+    "LP-C-R2"
+   ],
+   "background": [
+    {
+     "text": "Relies on the A4P4 data on where substances are present and what they do to cell color; now the lettered substances are named and the protein level is shown.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P4, A4P5"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "other",
+     "text": "Below you will see that the substances are now identified by name.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P5 text"
+    },
+    {
+     "kind": "hint",
+     "text": "Note: In a real cell, individual proteins are too small to see, even with a microscope.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P5 text"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Spend some time watching the simulation to understand what is happening. Be sure to watch carefully!",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P5 multi-level investigation"
+    },
+    {
+     "kind": "other",
+     "text": "(a) Discuss with a partner about what you think each image represents.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P5 image question"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "(b) Label each image with scientific vocabulary.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P5 image question"
+    }
+   ]
+  },
+  "a5p1": {
+   "inquiry": {
+    "type": "observe-and-sample",
+    "proposal": true,
+    "reason": "Not causal, forecasting or mitigation: the student zooms, measures or inspects across biological levels and records what is found, rather than varying a factor to test an effect. The student collects a light brown mouse and measures substances in three cell locations; there is no question on the page.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A5P1",
+    "inferred_from": "A5P1 setup text in PAGES.md and CURRICULUM.md section 2"
+   },
+   "learning_points": [
+    "LP-C-C4",
+    "LP-C-R2"
+   ],
+   "background": [
+    {
+     "text": "Assumes the dark brown mouse work of Lesson 2.1 (A4): the same substances, locations and Field Notebook table, now measured in a light brown (beach) mouse.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P4, A5P1"
+    },
+    {
+     "text": "Genotype and allele graphs first appear on this page; the population starts 100% light.",
+     "basis": "paraphrase",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A5P1, CURRICULUM.md section 1b"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "numbered-steps",
+     "text": "Measure the three locations in the melanocyte cell of the light brown mouse to see and graph the substances present in each area.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P1 setup"
+    },
+    {
+     "kind": "table-to-fill",
+     "text": "In your Field Notebook: Lesson 2.2 - Table 1, write yes (Y) if the substance is present and no (N) if it is not.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P1 setup"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Collect a light brown mouse.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P1 setup"
+    }
+   ]
+  },
+  "a5p3": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "The student adds substances at each location and records the change in cell color to test written predictions: substance is the varied factor, cell color the effect.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A5P3",
+    "inferred_from": "A5P2 prediction page and A5P3 investigation text in PAGES.md"
+   },
+   "learning_points": [
+    "LP-C-C4",
+    "LP-C-P4"
+   ],
+   "background": [
+    {
+     "text": "A5P2 (no simulation) asks students to predict, from the dark-mouse table (Lesson 2.1 Table 1) and the light-mouse measurements (Lesson 2.2 Table 1), how fur color will change; their predictions are written in Lesson 2.2 Table 2 and tested here.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P2"
+    },
+    {
+     "text": "After the simulation students build a SageModeler model of how substances produce the light fur color (A5P3), comparing it with their dark-mouse model.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P3 model task"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "prediction-prompt",
+     "text": "Write your predictions in Lesson 2.2 - Table 2 in your field notebook.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P2 text"
+    },
+    {
+     "kind": "prediction-prompt",
+     "text": "Compare and explain your predictions with a classmate.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P2 text"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Investigation: Test your predictions of changes in cell color when adding substances.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P3 text"
+    },
+    {
+     "kind": "table-to-fill",
+     "text": "Record when the cell gets darker (D), lighter (L), or if nothing changes (--) in your Field Notebook: Lesson 2.2 - Table 3.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P3 text"
+    },
+    {
+     "kind": "hint",
+     "text": "Tip: Add one substance and watch what happens. Pay attention to both the cell AND the graph.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P3 text"
+    }
+   ]
+  },
+  "a5p4": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "The student adds the same substances to a light and a dark mouse cell side by side and compares responses at the cell and membrane levels, then claims what difference causes the different fur colors.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A5P4",
+    "inferred_from": "A5P4 Investigation 1 and 2 text in PAGES.md and CURRICULUM.md section 2"
+   },
+   "learning_points": [
+    "LP-C-C4",
+    "LP-C-C11",
+    "LP-C-P2",
+    "LP-C-R2"
+   ],
+   "background": [
+    {
+     "text": "Uses the dark and light mouse data tables from Lesson 2.1 and 2.2, and the models students built on A4P7 and A5P3.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P7, A5P3, A5P4"
+    },
+    {
+     "text": "The cell membrane view is the same one first seen on A4P5.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A4P5, A5P4"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "numbered-steps",
+     "text": "Zoom in to the cell level for both mice.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P4 Investigation 1"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Add substances to the locations in each mouse cell and directly compare how the two cells respond.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P4 Investigation 1"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Add substances to the locations in each cell to investigate the difference in response and what might cause the difference.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P4 Investigation 2"
+    },
+    {
+     "kind": "hint",
+     "text": "This is the same key that you made for Lesson 2.1.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P4 open response"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "a) Make a claim about the difference between the melanocyte cells in the dark brown mice and the light brown mice.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A5P4 open response"
+    }
+   ]
+  },
+  "a8p1": {
+   "inquiry": {
+    "type": "observe-and-sample",
+    "proposal": true,
+    "reason": "Not causal, forecasting or mitigation: the student zooms, measures or inspects across biological levels and records what is found, rather than varying a factor to test an effect. The student reviews the two receptor proteins at the membrane, then writes (not runs) an experiment design; the simulation use is review.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A8P1",
+    "inferred_from": "A8P1 in-sim review instructions and the experiment-design prompt in PAGES.md"
+   },
+   "learning_points": [
+    "LP-C-C6",
+    "LP-C-C12",
+    "LP-C-P3",
+    "LP-C-R2"
+   ],
+   "background": [
+    {
+     "text": "Assumes the hands-on protein synthesis card sort of Lesson 3.1 (A7), where students identified where and how receptor proteins are synthesized, and the SageModeler model they built there.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A7P1-A7P4"
+    },
+    {
+     "text": "Assumes the Unit 2 finding that the receptor protein differs between dark and light mice, and the written prediction about the cause from page 4 of Lesson 3.1.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P1"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "numbered-steps",
+     "text": "Zoom in to the membrane level.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P1 instructions"
+    },
+    {
+     "kind": "hint",
+     "text": "Reminder: Proteins are made by connecting small molecules called amino acids into a long chain, which then folds up into a particular structure.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P1 text"
+    },
+    {
+     "kind": "hint",
+     "text": "Hint: What do we still need to learn about the receptor proteins?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P1 open response"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "Your hypothesis: What do you think causes this difference?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P1 open response"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "Data to collect: How would you collect this data?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P1 open response"
+    }
+   ]
+  },
+  "a8p3": {
+   "inquiry": {
+    "type": "observe-and-sample",
+    "proposal": true,
+    "reason": "Not causal, forecasting or mitigation: the student zooms, measures or inspects across biological levels and records what is found, rather than varying a factor to test an effect. The student inspects the amino acid sequence of each receptor, finds the one position that differs and shows the DNA codon behind it.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A8P3",
+    "inferred_from": "A8P3 inspect steps in PAGES.md and CURRICULUM.md section 2"
+   },
+   "learning_points": [
+    "LP-C-C6",
+    "LP-C-C12",
+    "LP-C-R2"
+   ],
+   "background": [
+    {
+     "text": "Assumes A8P2 (not a CBS page): the Lab protein synthesis model where students synthesize amino acids 60-79 from a DNA sequence for each receptor; the order of amino acids determines folding.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P2"
+    },
+    {
+     "text": "Assumes the hands-on transcription and translation of Lesson 3.1.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A7P2-A7P3"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "numbered-steps",
+     "text": "Click Inspect and then click on a receptor protein in each mouse.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P3 inspect steps"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "4. Identify the amino acid that is different between the two receptors.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P3 inspect steps"
+    },
+    {
+     "kind": "hint",
+     "text": "Pay attention to where the amino acids are different AND where the protein looks different.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P3 open response"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "Discuss with a partner: How might the difference in amino acid #67 cause the difference in the receptor proteins' shape?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P3 open response"
+    }
+   ]
+  },
+  "a10p3": {
+   "inquiry": {
+    "type": "observe-and-sample",
+    "proposal": true,
+    "reason": "Not causal, forecasting or mitigation: the student zooms, measures or inspects across biological levels and records what is found, rather than varying a factor to test an effect. The student zooms to the membrane of a medium brown mouse, then compares what is found with a prediction written on A10P2.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A10P3",
+    "inferred_from": "A10P2 prediction and A10P3 questions in PAGES.md"
+   },
+   "learning_points": [
+    "LP-C-C7",
+    "LP-C-R1"
+   ],
+   "background": [
+    {
+     "text": "A10P2 (no simulation) asks for a prediction of the medium brown mouse's MC1R alleles; this page checks it.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P2"
+    },
+    {
+     "text": "Relies on the Unit 2 and 3 account of how the receptor protein variant changes cell function and color.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A8P3, A10P3"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "prediction-prompt",
+     "text": "Predict: What MC1R alleles does the medium brown mouse in the simulation have? Explain the reason for your prediction.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P2 open response"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Zoom in to the cell membrane to explore the receptor proteins in the medium brown mouse.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P3 text"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "c) Does your answer match your prediction?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P3 open response"
+    }
+   ]
+  },
+  "a10p4": {
+   "inquiry": {
+    "type": "observe-and-sample",
+    "proposal": true,
+    "reason": "Not causal, forecasting or mitigation: the student zooms, measures or inspects across biological levels and records what is found, rather than varying a factor to test an effect. The student zooms from cell to nucleus and explores the DNA as chromatin and as chromosomes.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A10P4",
+    "inferred_from": "A10P4 simulation instructions in PAGES.md"
+   },
+   "learning_points": [
+    "LP-C-C7",
+    "LP-C-R1"
+   ],
+   "background": [
+    {
+     "text": "Introduces the nucleus zoom, a new level below the protein level; students have already linked protein, cell and organism levels in Units 2 and 3.",
+     "basis": "paraphrase",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A10P4, CURRICULUM.md section 3"
+    },
+    {
+     "text": "The page text explains that real mice have 20 chromosome pairs and the simulation shows three.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P4 text"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "numbered-steps",
+     "text": "In the simulation, zoom in to the cells of each mouse, and then into the nucleus of the cell.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P4 text"
+    },
+    {
+     "kind": "other",
+     "text": "With a partner, discuss ideas for potential advantages that each form of the DNA might provide.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P4 open response"
+    },
+    {
+     "kind": "hint",
+     "text": "Discuss your response with a partner before answering.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P4 open response"
+    }
+   ]
+  },
+  "a10p5": {
+   "inquiry": {
+    "type": "observe-and-sample",
+    "proposal": true,
+    "reason": "Not causal, forecasting or mitigation: the student zooms, measures or inspects across biological levels and records what is found, rather than varying a factor to test an effect. The student inspects the chromosomes, finds the MC1R gene and counts alleles and fur color genes.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A10P5",
+    "inferred_from": "A10P5 questions in PAGES.md and CURRICULUM.md section 2"
+   },
+   "learning_points": [
+    "LP-C-C7",
+    "LP-C-R1",
+    "LP-C-P5"
+   ],
+   "background": [
+    {
+     "text": "Follows A10P4 (chromatin versus chromosomes); here the student reads gene and allele information off the chromosomes.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P4, A10P5"
+    },
+    {
+     "text": "Prepares the Lesson 4.2 breeding pages, where the two alleles per mouse produce offspring genotypes.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P5, A11P1"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "other",
+     "text": "Use the simulation to Inspect the chromosomes and find the MC1R gene. On which chromosome is the gene located?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P5 multiple choice"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "Each individual mouse has only two copies of the MC1R gene. If there are 10 alleles, why does each mouse only have 2?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A10P5 open response"
+    }
+   ]
+  },
+  "a11p1": {
+   "inquiry": {
+    "type": "observe-and-sample",
+    "proposal": true,
+    "reason": "Not causal, forecasting or mitigation: the student zooms, measures or inspects across biological levels and records what is found, rather than varying a factor to test an effect. The embed shows the organism space only (nucleus, chromosomes); the page asks for written predictions of offspring color and a warm-up on sex.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A11P1",
+    "inferred_from": "A11P1 text and CURRICULUM.md section 2 (two embeds, organism space only)"
+   },
+   "learning_points": [
+    "LP-C-C8",
+    "LP-C-C7"
+   ],
+   "background": [
+    {
+     "text": "Draws on all of Unit 4 and Unit 2-3 work on genes and alleles. Predictions are recorded in the paper Field Notebook, Lesson 4.2 Table 1, for later checking on A11P2.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P1"
+    },
+    {
+     "text": "A common difficulty named in the module publications: shown a Punnett square, students say that four babies means two will always be dark brown.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md",
+     "locator": "Punnett squares resource page"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "prediction-prompt",
+     "text": "Predict: For each of the nesting pairs, what fur color(s) will their offspring have?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P1 Make a Prediction"
+    },
+    {
+     "kind": "table-to-fill",
+     "text": "Write your predictions in Lesson 4.2 - Table 1 in your Field Notebook.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P1 Make a Prediction"
+    },
+    {
+     "kind": "other",
+     "text": "In this lesson, you will explore 6 pairs of mice.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P1 Pairs of Mice"
+    }
+   ]
+  },
+  "a11p2": {
+   "inquiry": {
+    "type": "designed-cross",
+    "proposal": true,
+    "reason": "Not causal, forecasting or mitigation as the wildfire module uses them: the student picks one of six parent pairs, breeds it, and compares the litters with a prediction made from the parents. The cross is the designed intervention and the pie charts are the outcome.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A11P2",
+    "inferred_from": "A11P2 breeding steps in PAGES.md and CURRICULUM.md section 2 (breeding space opens)"
+   },
+   "learning_points": [
+    "LP-C-C8",
+    "LP-C-P6",
+    "LP-C-R4"
+   ],
+   "background": [
+    {
+     "text": "Compares results with the predictions made on A11P1 (Lesson 4.2 Table 1); the breeding space opens here for the first time in the module.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P1, A11P2"
+    },
+    {
+     "text": "Inspect Gametes is off on this page, so the student sees only offspring and pie charts.",
+     "basis": "paraphrase",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A11P2, CURRICULUM.md section 1b"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "prediction-prompt",
+     "text": "Use the simulation to test your predictions by breeding the six pairs of mice.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P2 Test your predictions"
+    },
+    {
+     "kind": "table-to-fill",
+     "text": "Record your findings in Lesson 4.2 - Table 2 in your Field Notebook.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P2 Test your predictions"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Choose a pair to breed by clicking on them.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P2 Test your predictions"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Each time you click the Breed button, a litter of mice is produced.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P2 Test your predictions"
+    },
+    {
+     "kind": "hint",
+     "text": "b) How many offspring did you each breed?",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P2 open response"
+    }
+   ]
+  },
+  "a11p3": {
+   "inquiry": {
+    "type": "designed-cross",
+    "proposal": true,
+    "reason": "The student breeds an assigned pair once, ten times and more than ten times, and records how the percentages change with the number of offspring: a designed repeated cross whose outcome is a ratio that stabilizes.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A11P3",
+    "inferred_from": "A11P3 steps in PAGES.md and Lesson 4.2 Table 3 in TEACHER-RESOURCES.md"
+   },
+   "learning_points": [
+    "LP-C-C8",
+    "LP-C-P6",
+    "LP-C-R4"
+   ],
+   "background": [
+    {
+     "text": "Follows A11P2, where classmates compared different results from the same pair; this page isolates sample size.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P2, A11P3"
+    },
+    {
+     "text": "Counters the idea, seen with Punnett squares, that four babies means two will always be dark brown.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/TEACHER-RESOURCES.md",
+     "locator": "Punnett squares resource page"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "numbered-steps",
+     "text": "a) Breed your assigned pair once and record the percentage of each fur color in the first litter.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P3 text"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "b) Breed 10 times and record the percentage of fur colors.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P3 text"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "c) Breed more than 10 times (the number is up to you",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P3 text"
+    },
+    {
+     "kind": "table-to-fill",
+     "text": "As you work, record the results in Lesson 4.2 - Table 3 of your field notebook",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P3 text"
+    }
+   ]
+  },
+  "a11p4": {
+   "inquiry": {
+    "type": "designed-cross",
+    "proposal": true,
+    "reason": "The student breeds pairs freely with Inspect Gametes on and writes questions the results raise; the page is the question-generation step before designed crosses on A11P5.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A11P4",
+    "inferred_from": "A11P4 text in PAGES.md"
+   },
+   "learning_points": [
+    "LP-C-C8",
+    "LP-C-P5"
+   ],
+   "background": [
+    {
+     "text": "Uses the breeding results from A11P2-A11P3; the Inspect Gametes button is on for the first time in the breeding space.",
+     "basis": "paraphrase",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A11P3, A11P4, CURRICULUM.md section 1b"
+    },
+    {
+     "text": "A class discussion adds the questions to the Driving Question Board.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P4 Discuss"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "hint",
+     "text": "Notice that the \"Inspect Gametes\" button will be enabled.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P4 text"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "Brainstorm and record at least 2 questions that you think would make for a good discussion and/or investigation.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P4 open response"
+    },
+    {
+     "kind": "other",
+     "text": "Be prepared to explain at least one of your questions to the class.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P4 open response"
+    }
+   ]
+  },
+  "a11p5": {
+   "inquiry": {
+    "type": "designed-cross",
+    "proposal": true,
+    "reason": "The student answers questions the class chose, and one of their own, by designing breeding crosses in the simulation and explaining how the simulation gave the answer.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A11P5",
+    "inferred_from": "A11P5 open responses in PAGES.md"
+   },
+   "learning_points": [
+    "LP-C-C8",
+    "LP-C-P3"
+   ],
+   "background": [
+    {
+     "text": "Uses the questions the class wrote on A11P4; the simulation is reset so the student starts from a clean state.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P4, A11P5"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "sentence-frame",
+     "text": "a) Record the question you are answering.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P5 open response"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "b) Use the simulation to figure out an answer.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P5 open response"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "d) Explain how you used the simulation to figure it out.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P5 open response"
+    },
+    {
+     "kind": "other",
+     "text": "In the first three questions below, answer questions that your class has chosen. In the fourth, answer one of your own questions.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P5 text"
+    }
+   ]
+  },
+  "a11p6": {
+   "inquiry": {
+    "type": "designed-cross",
+    "proposal": true,
+    "reason": "The student compares offspring across environments, uses Inspect Gametes to explain why Pair 1 never has a light brown offspring, and marks a pedigree to show a hawk removing a parent: crosses and pedigree reasoning that link inheritance back to selection.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A11P6",
+    "inferred_from": "A11P6 questions in PAGES.md and CURRICULUM.md section 2"
+   },
+   "learning_points": [
+    "LP-C-C8",
+    "LP-C-C9",
+    "LP-C-R3",
+    "LP-C-P2"
+   ],
+   "background": [
+    {
+     "text": "Draws on Unit 1 (predation favors the mouse that matches the environment) and Unit 4 (alleles are inherited); the pedigree task combines them.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A2P2, A11P6"
+    },
+    {
+     "text": "Leads into Lesson 5.1 on allele frequencies and sets up the population-level genetic controls in A13P3.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P6, A13P3"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "other",
+     "text": "Compare your crossed out pedigree with a neighbor.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P6 open response"
+    },
+    {
+     "kind": "worked-example",
+     "text": "Circle this mouse in blue.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P6 image question"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "Support your answer with evidence from the Inspect Gametes display and your knowledge of genes and DNA.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A11P6 open response"
+    }
+   ]
+  },
+  "a13p3": {
+   "inquiry": {
+    "type": "causal",
+    "reason": "Small groups choose their own question about inheritance, mutation, environment and hawks, predict, plan trials and tables, and run the simulation: the student designs the investigation and the factors are varied by choice.",
+    "basis": "inferred",
+    "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+    "locator": "A13P3",
+    "inferred_from": "A13P3 text, \"Try This!\" and open responses in PAGES.md and CURRICULUM.md section 2 (Varies: Inheritance, Mutations, environment, hawks)"
+   },
+   "learning_points": [
+    "LP-C-C9",
+    "LP-C-C13",
+    "LP-C-P3",
+    "LP-C-P5",
+    "LP-C-R1"
+   ],
+   "background": [
+    {
+     "text": "A13P1-A13P2 teach how to compute the relative frequency of fur colors and alleles in a population; students bring Unit 1 population-level data tables and the Unit 4 genotype work.",
+     "basis": "paraphrase",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A13P1, A13P2"
+    },
+    {
+     "text": "The only embed with the Inheritance and Mutations checkboxes; the student combines the population space of Unit 1 with the genetics of Unit 4.",
+     "basis": "paraphrase",
+     "source": "docs/sims/connected-bio-spaces/CURRICULUM.md",
+     "locator": "A13P3, CURRICULUM.md section 1b"
+    }
+   ],
+   "scaffolds": [
+    {
+     "kind": "in-sim-instructions",
+     "text": "With inheritance turned off, each mouse gets a random fur color at birth.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A13P3 text"
+    },
+    {
+     "kind": "numbered-steps",
+     "text": "Allow the population to evolve until there are only dark brown mice in the population.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A13P3 Try This"
+    },
+    {
+     "kind": "prediction-prompt",
+     "text": "Before collecting any data, predict how the phenotype, genotype, and relative frequency of alleles will change as you adjust the different factors your group selected.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A13P3 open response"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "In your small group, discuss and decide on a question to ask",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A13P3 open response"
+    },
+    {
+     "kind": "sentence-frame",
+     "text": "Decide how many trials you will need to run.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A13P3 Field Notebook steps"
+    },
+    {
+     "kind": "table-to-fill",
+     "text": "Draw the data table you will use to collect the data to answer your research question.",
+     "basis": "verbatim",
+     "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+     "locator": "A13P3 Field Notebook steps"
+    }
+   ]
+  }
+ }
+}

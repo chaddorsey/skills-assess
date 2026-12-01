@@ -79,3 +79,14 @@ scripts/pedagogy-check.test.mjs` 5 pass; `node scripts/check-no-notify.mjs` ok.
   unfinished like the right-hand column. Either way it cannot be read anonymously.
 - Whether another copy of the GeoHazard learning goals is public somewhere not searched (P3's
   query list is in `flooding-model/PUBLICATIONS.md`).
+
+## Resolution (2026-12-01, later in the session)
+
+The owner chose option B ("Allow one gws read"), recorded in the plan under "Answer recorded
+2026-12-01, later in the session". The document was exported once with `gws drive files export`
+(text/plain) to
+`docs/inputs/teacher/flooding-model/gws-14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA-hazard-construct-learning-goals.txt`
+and logged in `fetch-log.tsv`. Finding: the flood table's left column ("Hazard Science Ideas", F1–F8) is
+flood-specific. Its right column ("Learning Goal(s) / Students will be able to…") repeats wildfire's
+performances word for word. So P5 cites F1–F8 `verbatim`, and any flood performance statement is
+`inferred` from F1–F8, the pages and the Teacher Edition. P5 resumed.

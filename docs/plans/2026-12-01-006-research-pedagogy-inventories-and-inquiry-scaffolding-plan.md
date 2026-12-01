@@ -468,3 +468,12 @@ An honest failure is a store entry marked "not found" or "not read", with what w
   is a finding for `GAPS.md`, not a reason to drop it.
 - Statement wording is ours, not a source's; it is marked `inferred` and needs the owner's
   and a teacher's eye before any student sees it.
+
+### Answer recorded 2026-12-01, later in the session (the owner, in session)
+
+- **D2, widened for one document.** P5 bailed out (`docs/completion/P5-BAILOUT.md`): the flood
+  learning goals F1–F8 are only in "Copy of hazard construct-learning goals"
+  (`14dIfrUHXBwWvAWofq6ssUlcpM7zCWAFM6tE1PI4IiUA`), and the anonymous export returned HTTP 401. Asked
+  how to proceed, the owner chose "Allow one gws read": that one document may be read through
+  `/usr/local/bin/gws` (read-only), saved under `docs/inputs/teacher/flooding-model/`, and cited
+  verbatim. This widens D2 for that document only.
