@@ -194,7 +194,7 @@ test("M3a: one session loads wildfire then flood; each records a student event a
   const banner = page.getByTestId("inspector-loaded-banner");
   await expect(banner).toBeVisible();
   await expect(banner).toContainText(`${lines} entries`);
-  expect(await page.evaluate(() => (window as any).__hazbot.inspector)).toMatchObject({ mode: "loaded", entries: lines });
+  expect(await page.evaluate(() => (window as any).__hazbot.inspector())).toMatchObject({ mode: "loaded", entries: lines });
   expect(await runCards(page), "the loaded file's run list is the live one").toEqual(floodRuns);
   await page.getByTestId("inspector-back-live").click();
   await expect(banner).toBeHidden();
