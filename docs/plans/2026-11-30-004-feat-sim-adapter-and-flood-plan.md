@@ -422,6 +422,32 @@ below; later amendments to this plan start at **78**.
     and lines 66–68) may be corrected; comments only.
     None is a bail-out condition: no patch beyond K10's, no engine change, no gate B
     expected value, no press.
+95. **Three edits made by the orchestrator when merging S9 and S12** (recorded 2026-12-01
+    by the orchestrator; **not yet confirmed by the owner**). None is a bail-out condition:
+    no patch, no engine file, no `packages/stage` file, no expected value loosened.
+    (a) `apps/activity/src/sims/flooding-model/adapter.test.ts`: the assertion
+    `expect(SIM_KEYS).toEqual(["wildfire-model", "flooding-model"])` gains
+    `"connected-bio-spaces"`, because S12 registers the third key (S12 could not edit the
+    file while S9 owned it; S12's gate A had this one failure at line 98).
+    (b) `apps/activity/src/features/actions.ts`: an optional layout field `reachControls`,
+    read only in `standingSpot`'s control branch, set only by
+    `apps/activity/src/sims/connected-bio-spaces/layout.ts`. With it Hazbot stands to a
+    control's left with the hand `HAND_GAP` short of the control's left edge at its
+    mid-height (to its right when the page has no room on the left). Evidence that it was
+    needed: S12's `cbio-actions.spec.ts` runs measured the hand 71.6-73.1 px from the
+    toolbar buttons and 25.5-30.3 px from the left-panel anchors against a limit of
+    `HAND_GAP` + 4 = 16 px, because the default control rule (feet at `control.x - 40`,
+    `control.y - 6`) was written for wildfire's bottom bar. Wildfire and flood do not set
+    the field and their paths are unchanged. Rejected: changing the default control rule
+    (would move Hazbot on wildfire and put gate B's expected positions at risk); setting
+    flood's `reachPoints` on Connected Bio (that branch is reached only for points on no
+    control); leaving `cbio-actions` failing (a fix inside the page surface existed).
+    (c) `apps/activity/e2e/cbio-actions.spec.ts` reads Hazbot's hands only after the point
+    pose stops moving (neither hand moves more than 0.5 px across three looks 250 ms
+    apart, 15 s at most), the same wait `flood-actions.spec.ts` uses. Evidence: S12's run 2
+    read hand offsets from the feet of (42, -30) and (27, -23) px on some anchors and
+    (60..62, -67..-76) px on others, i.e. some reads were mid-raise. The limit of
+    `HAND_GAP` + 4 px is unchanged.
 
 ## Problem frame
 
