@@ -287,6 +287,41 @@ below; later amendments to this plan start at **78**.
     scenario); S8 reading the iframe from the page (breaks the plain-data rule); handing
     the bridge edit to S7 (S8 could not then test its own ring against real radii).
 
+90. **S7 may edit the three call sites that hand the adapter to the bridge, the LARA host
+    and the dispatcher** (recorded 2026-11-30 by the orchestrator; **not yet confirmed by
+    the owner**). The S7 agent stopped before any edit and reported that its Files list
+    omits them. Evidence at `fdfd1cc`: the bridge is created only at
+    `apps/activity/src/main.ts:82` (`createBridge(frame)`), with the iframe alone; the
+    interactive name is hard-coded in `packages/sim-host/src/lara/messages.ts:92` and
+    reaches it through `packages/sim-host/src/lara/host.ts:141`, whose options
+    (`host.ts:40-46`) have no name field, the host being created at `main.ts:66`; the
+    dispatcher is built only at `apps/activity/src/features/actions.ts:682` and
+    `DispatcherOptions` carries nothing simulation-specific. Permitted, and nothing wider:
+    (a) `apps/activity/src/main.ts`, the `createLaraHost` and `createBridge` calls only;
+    (b) `packages/sim-host/src/lara/host.ts`, an option for the interactive name passed
+    through to `initInteractive`;
+    (c) `apps/activity/src/features/actions.ts`, one added property in the
+    `createDispatcher` call that passes the adapter's vocabulary. This narrows the "Not
+    modified" line in S7's Files and amendment 88's rejection: S8 edits only the `pulse`
+    path, a different part of the file, and the orchestrator resolves the merge.
+    Amendment 88(b) (the `CAPABILITY_NEEDS` gating by the orchestrator) stands;
+    (d) `packages/contracts/src/sim.ts`, where S7 needs `SimVocabulary` to change, with the
+    reason recorded in `docs/completion/S7.md` (S1's text already allows later units to
+    amend `sim.ts` under amendment 68).
+    The dispatcher's vocabulary option is optional, and a dispatcher made without it uses
+    the existing wildfire-bound `validateRequest`. That is K3's own rule ("the existing
+    exports stay, bound to wildfire, so engine callers and existing tests are untouched"),
+    not the module-level default K3 rejects: the page always passes the adapter's
+    vocabulary. `createBridge` takes the simulation's parts as a required argument, and the
+    sim-host tests that call it with the iframe alone are changed to pass wildfire's parts
+    with no expected value changed. The metric "wildfire's validator rejects a flood
+    anchor" is tested with the literal id `start-stop-button` (flood's test id, FLOOD §5),
+    after asserting it is absent from wildfire's table, because flood's contracts table is
+    empty until S9. Not a bail-out condition. Rejected: sim-host working out the key from
+    the frame's URL (the second registry amendment 83 rejects); deferring all wiring to the
+    orchestrator (the bridge would default to wildfire in between, and S7 could not run
+    `upstream-contract` or `graph` against its own change).
+
 ## Problem frame
 
 Hazbot was built against one simulation. Of 107 non-test source files, 50 are generic, 4
