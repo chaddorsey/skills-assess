@@ -14,7 +14,7 @@
 // READ ONLY. The inspector reads the record and the engine; it never appends,
 // dispatches or answers. Nothing is sent over the network: export is a local
 // download (a blob: URL), load reads a local file.
-import type { EvidenceEntry } from "@hazbot/contracts";
+import { WILDFIRE_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
 import { exportJsonl } from "../../evidence/export";
 import { clearEvidence, DEFAULT_STORE_SIM, refuseOtherSim } from "../../evidence/store";
 import { h } from "./dom";
@@ -27,6 +27,7 @@ import {
   explainBefore,
   genericRuns,
   hasEngine,
+  ideasView,
   INSPECTOR_TABS,
   pageOf,
   parseFile,
@@ -38,7 +39,7 @@ import {
   type RowActor,
 } from "./model";
 import { INSPECTOR_CSS } from "./style";
-import { renderGenericRuns, renderLadder, renderLearner, renderPolicy, renderRecord, renderRuns, type ViewCtx } from "./views";
+import { renderGenericRuns, renderIdeas, renderLadder, renderLearner, renderPolicy, renderRecord, renderRuns, type ViewCtx } from "./views";
 
 export interface InspectorDeps {
   readonly record: {
@@ -394,6 +395,9 @@ export function mountInspector(deps: InspectorDeps): Inspector {
       }
       case "ladder":
         renderLadder(panel, ctx);
+        break;
+      case "ideas":
+        renderIdeas(panel, ctx, ideasView(es, WILDFIRE_STATEMENTS));
         break;
     }
     // The record follows new entries when it was scrolled to the bottom.

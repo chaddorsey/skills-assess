@@ -21,11 +21,13 @@ import {
   questionClosedAt,
   recordRow,
   runRow,
+  IDEAS_NO_STATEMENTS,
   RUNS_EMPTY_NO_LIFECYCLE,
   RUNS_EMPTY_NONE_YET,
   seconds,
   type Derived,
   type GenericRuns,
+  type IdeasView,
   type EvaluationPoint,
   type Explained,
   type InspectedEngine,
@@ -528,5 +530,64 @@ export function renderLadder(panel: HTMLElement, ctx: ViewCtx): void {
         ),
       ),
     );
+  panel.replaceChildren(...(out.filter(Boolean) as Node[]));
+}
+
+// Plan 007, unit T7. Plain data in, plain DOM out; nothing is coloured as good
+// or bad, no polarity is called a finding, and no count is shown as a level.
+export function renderIdeas(panel: HTMLElement, ctx: ViewCtx, view: IdeasView): void {
+  const out: Child[] = [h("p", { class: "hi-note" }, "What the record holds, as filed by the engine's own derivation. An item is a response or a set-up, not a finding about the student; no response is right or wrong.")];
+
+  out.push(h("h3", {}, "Statements posed and answered"));
+  if (view.posings.length === 0) out.push(h("p", { class: "hi-note", "data-testid": "inspector-ideas-no-posings" }, IDEAS_NO_STATEMENTS));
+  for (const p of view.posings) {
+    const answers =
+      p.answers.length === 0
+        ? h("span", { class: "hi-note" }, "no answer")
+        : h(
+            "ol",
+            { class: "hi-list" },
+            ...p.answers.map((a) =>
+              h(
+                "li",
+                { "data-testid": "inspector-ideas-answer", "data-seq": a.seq },
+                ctx.seqLink(a.seq),
+                ` ${a.response}; runs cited: ${a.runs.length ? a.runs.join(", ") : "none"}; prediction ${a.predicted ? "given" : "not given"}; `,
+                assistChip(a.assistance),
+              ),
+            ),
+          );
+    out.push(
+      h(
+        "div",
+        { class: "hi-card", "data-testid": "inspector-ideas-posing", "data-seq": p.seq, "data-statement": p.statementId },
+        h("h4", {}, ctx.seqLink(p.seq), ` ${p.statementId}`),
+        h("p", { class: "hi-quote" }, p.words),
+        kv(["presenter", p.presenter], ["support", p.supportSeq === null ? h("span", { class: "hi-note" }, "none") : ctx.seqLink(p.supportSeq)], ["answers", answers]),
+      ),
+    );
+  }
+
+  out.push(h("h3", {}, "Idea nodes"));
+  if (view.nodesNote !== null) out.push(h("p", { class: "hi-note", "data-testid": "inspector-ideas-note" }, view.nodesNote));
+  for (const n of view.nodes) {
+    const items =
+      n.items.length === 0
+        ? h("span", { class: "hi-note" }, "not observed")
+        : h(
+            "ol",
+            { class: "hi-list" },
+            ...n.items.map((i) =>
+              h(
+                "li",
+                { "data-testid": "inspector-ideas-item", "data-seq": i.seq },
+                ctx.seqLink(i.seq),
+                ` page ${i.page ?? "none"}; ${i.kind}; ${i.polarity}${i.statementId === null ? "" : `; ${i.statementId}`}; `,
+                assistChip(i.assistance),
+              ),
+            ),
+          );
+    out.push(h("div", { class: "hi-card", "data-testid": "inspector-ideas-node", "data-node": n.nodeId, "data-observed": String(n.items.length > 0) }, h("h4", {}, n.nodeId, h("span", { class: "hi-note" }, ` ${n.nodeKind}`)), items));
+  }
   panel.replaceChildren(...(out.filter(Boolean) as Node[]));
 }

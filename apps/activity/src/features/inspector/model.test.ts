@@ -3,7 +3,7 @@
 // tested beside `decide` (engine/policy/explain.test.ts).
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { EvidenceEntry } from "@hazbot/contracts";
+import { WILDFIRE_STATEMENTS, type EvidenceEntry, type StatementRow } from "@hazbot/contracts";
 import { FIXTURE_NAMES, STATE_FIXTURE_NAMES } from "../../../../../fixtures/wildfire-model/engine/generate";
 import { exportJsonl, parseJsonl } from "../../evidence/export";
 import {
@@ -21,6 +21,8 @@ import {
   explainBefore,
   genericRuns,
   hasEngine,
+  ideasView,
+  IDEAS_NO_TABLE,
   parseFile,
   recordRow,
   runRow,
@@ -259,5 +261,77 @@ describe("the inspector with and without an engine on the adapter", () => {
     } finally {
       g.document = before;
     }
+  });
+});
+
+// ---- The Ideas tab (plan 007, unit T7) ----------------------------------------
+describe("ideasView", () => {
+  const stFile = parseJsonl(readFileSync(new URL("../../../../../fixtures/wildfire-model/evidence-statement.jsonl", import.meta.url), "utf8"));
+  const row: StatementRow = { id: "ST-TEST-1", words: "Test wording, never shown to a student.", nodeId: "TEST-NODE-A", nodeKind: "misconception", pages: ["a2p5"], responses: ["agree", "disagree", "wonder"] };
+  const other: StatementRow = { id: "ST-TEST-2", words: "Other.", nodeId: "TEST-NODE-B", nodeKind: "knowledge", pages: ["a2p5"], responses: ["agree"] };
+  const posing = {
+    seq: 3,
+    statementId: "ST-TEST-1",
+    presenter: "activity",
+    words: "Test wording, never shown to a student.",
+    supportSeq: null,
+    answers: [
+      { seq: 4, response: "wonder", runs: [], predicted: true, assistance: "prompted-content" },
+      { seq: 11, response: "agree", runs: [1], predicted: false, assistance: "prompted-content" },
+      { seq: 12, response: "disagree", runs: [1], predicted: false, assistance: "prompted-content" },
+    ],
+  };
+
+  it("with a one-row table: the node with its three items by seq, an untouched node not observed, the posing with its answers", () => {
+    expect(ideasView(stFile, [row, other])).toStrictEqual({
+      nodes: [
+        {
+          nodeId: "TEST-NODE-A",
+          nodeKind: "misconception",
+          items: [
+            { seq: 4, page: "a2p5", kind: "response", polarity: "prediction", statementId: "ST-TEST-1", assistance: "prompted-content" },
+            { seq: 11, page: "a2p5", kind: "response", polarity: "supports", statementId: "ST-TEST-1", assistance: "prompted-content" },
+            { seq: 12, page: "a2p5", kind: "response", polarity: "refutes", statementId: "ST-TEST-1", assistance: "prompted-content" },
+          ],
+        },
+        { nodeId: "TEST-NODE-B", nodeKind: "knowledge", items: [] },
+      ],
+      nodesNote: null,
+      posings: [posing],
+    });
+  });
+
+  it("with no table: the posed-and-answered list is the same, no nodes, one explanatory line", () => {
+    expect(ideasView(stFile, [])).toStrictEqual({ nodes: [], nodesNote: IDEAS_NO_TABLE, posings: [posing] });
+  });
+
+  it("with a table that does not know the file's statement: the list stays, the nodes are the table's, one line names the statement", () => {
+    const v = ideasView(stFile, [other]);
+    expect(v.posings).toStrictEqual([posing]);
+    expect(v.nodes).toStrictEqual([{ nodeId: "TEST-NODE-B", nodeKind: "knowledge", items: [] }]);
+    expect(v.nodesNote).toBe("Only nodes this page's statement table knows are listed; this statement is not in it, so no answer to it is filed under a node: ST-TEST-1.");
+  });
+
+  it("a posing with no answer lists no answers and adds no item; an empty record is empty", () => {
+    const posedOnly = stFile.filter((e) => e.seq <= 3);
+    const v = ideasView(posedOnly, [row]);
+    expect(v.posings).toStrictEqual([{ ...posing, answers: [] }]);
+    expect(v.nodes).toStrictEqual([{ nodeId: "TEST-NODE-A", nodeKind: "misconception", items: [] }]);
+    expect(ideasView([], [row])).toStrictEqual({ nodes: [{ nodeId: "TEST-NODE-A", nodeKind: "misconception", items: [] }], nodesNote: null, posings: [] });
+  });
+
+  it("a shown-by item is shown with polarity neither and no statement id", () => {
+    // The confounded fixture: zones differing on two or more settings (MC-X-confounded-comparison, from the generated node table).
+    const run = fixture("confounded");
+    const wildfire = ideasView(run, WILDFIRE_STATEMENTS);
+    const shown = wildfire.nodes.flatMap((n) => n.items.filter((i) => i.kind === "shown-by"));
+    expect(shown.length).toBeGreaterThan(0);
+    for (const i of shown) expect(i).toMatchObject({ kind: "shown-by", polarity: "neither", statementId: null });
+  });
+
+  it("a misconception node with a supports item is shown as exactly that, and nothing carries a number but seq", () => {
+    const v = ideasView(stFile, [row]);
+    expect(v.nodes[0]!.items.find((i) => i.polarity === "supports")).toMatchObject({ polarity: "supports", kind: "response" });
+    expect(JSON.stringify(v)).not.toMatch(/holds|score|correct|wrong|level/i);
   });
 });

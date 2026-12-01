@@ -18,6 +18,9 @@ import {
   type SimAdapter,
   type SimRunCore,
   type SimRunLine,
+  type StatementAnsweredEntry,
+  type StatementPosedEntry,
+  type StatementRow,
   type SupportEntry,
   type Target,
   type UptakeOutcome,
@@ -25,7 +28,7 @@ import {
 import { parseJsonl } from "../../evidence/export";
 import { deriveRunCores, trackerOf } from "../../evidence/runs";
 import { deriveFacts } from "../../engine/facts/index";
-import { deriveState } from "../../engine/state/index";
+import { deriveState, mergeAcrossPages } from "../../engine/state/index";
 import { candidates, explain, firedFromRecord, policySignals, type PolicyExplanation, type PolicySignals } from "../../engine/policy/causal";
 import { inquiryOf } from "../../engine/state/pages";
 import type { LadderState } from "../../engine/ladder/index";
@@ -269,13 +272,15 @@ export type InspectedSim = Pick<SimAdapter, "key" | "runLifecycle" | "runData" |
 // for a loaded file alike (K9).
 export const hasEngine = (sim: InspectedSim): boolean => sim !== null && sim.engine !== undefined;
 
-export type InspectorTab = "record" | "runs" | "learner" | "policy" | "ladder";
+export type InspectorTab = "record" | "runs" | "learner" | "policy" | "ladder" | "ideas";
 export const INSPECTOR_TABS: readonly { readonly id: InspectorTab; readonly label: string; readonly needsEngine: boolean }[] = [
   { id: "record", label: "Record", needsEngine: false },
   { id: "runs", label: "Runs", needsEngine: false },
   { id: "learner", label: "Learner", needsEngine: true },
   { id: "policy", label: "Policy", needsEngine: true },
   { id: "ladder", label: "Ladder", needsEngine: true },
+  // Plan 007, unit T7: read-only; idea nodes with their evidence, and the statements posed and answered.
+  { id: "ideas", label: "Ideas", needsEngine: true },
 ];
 
 // Whether a tab is offered. An engine tab needs the adapter's engine and,
@@ -550,4 +555,96 @@ export function parseFile(text: string): { ok: true; entries: EvidenceEntry[] } 
   const entries = parseJsonl(text);
   if (entries.length === 0) return { ok: false, error: "the file has no entries" };
   return { ok: true, entries };
+}
+
+// ---- The Ideas tab (plan 007, unit T7) --------------------------------------
+// Read-only: per idea node the statement table references, "not observed" or
+// its evidence items in seq order; and the statements posed and answered in
+// the record. Items come from the engine's own fold (deriveState with the
+// table), one derivation per page in the record, merged as the engine carries
+// state between pages, so what is shown is what the engine reads. No score, no
+// verdict: an item is a student's response (or a set-up that showed a pattern)
+// and is shown as exactly that.
+export interface IdeaItemView {
+  readonly seq: number;
+  readonly page: string | null;
+  readonly kind: "response" | "shown-by";
+  readonly polarity: "supports" | "refutes" | "prediction" | "neither";
+  // The statement answered, for a response; null for a shown-by item.
+  readonly statementId: string | null;
+  readonly assistance: AssistanceState;
+}
+export interface IdeaNodeView {
+  readonly nodeId: string;
+  readonly nodeKind: "knowledge" | "misconception";
+  // Empty for "not observed".
+  readonly items: readonly IdeaItemView[];
+}
+export interface AnswerView {
+  readonly seq: number;
+  readonly response: "agree" | "disagree" | "wonder";
+  readonly runs: readonly number[];
+  readonly predicted: boolean;
+  readonly assistance: AssistanceState;
+}
+export interface PosingView {
+  readonly seq: number;
+  readonly statementId: string;
+  readonly presenter: StatementPosedEntry["presenter"];
+  // The words as the record holds them.
+  readonly words: string;
+  readonly supportSeq: number | null;
+  readonly answers: readonly AnswerView[];
+}
+export interface IdeasView {
+  readonly nodes: readonly IdeaNodeView[];
+  // One plain line about the per-node list, or null when nothing needs saying.
+  readonly nodesNote: string | null;
+  readonly posings: readonly PosingView[];
+}
+
+export const IDEAS_NO_TABLE = "No statement table is available, so no idea nodes are listed. The statements posed and answered are below.";
+export const IDEAS_NO_STATEMENTS = "No statement has been posed in this record.";
+
+export function ideasView(entries: readonly EvidenceEntry[], table: readonly StatementRow[]): IdeasView {
+  const statements = entries.filter((e): e is StatementPosedEntry | StatementAnsweredEntry => e.kind === "statement");
+  const answers = new Map<number, AnswerView[]>();
+  for (const e of statements) {
+    if (e.response === null) continue;
+    const list = answers.get(e.posedSeq) ?? [];
+    list.push({
+      seq: e.seq,
+      response: e.response,
+      runs: e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])),
+      predicted: e.prediction !== null,
+      assistance: e.assistance,
+    });
+    answers.set(e.posedSeq, list);
+  }
+  const posings: PosingView[] = statements
+    .filter((e): e is StatementPosedEntry => e.response === null)
+    .map((e) => ({ seq: e.seq, statementId: e.statementId, presenter: e.presenter, words: e.words, supportSeq: e.supportSeq, answers: (answers.get(e.seq) ?? []).sort((a, b) => a.seq - b.seq) }));
+
+  if (table.length === 0) return { nodes: [], nodesNote: IDEAS_NO_TABLE, posings };
+
+  const rungs = [...new Set(entries.flatMap((e) => (e.rung === null ? [] : [e.rung])))];
+  const pages = rungs.length === 0 ? [null] : rungs;
+  const carried = mergeAcrossPages(pages.map((r) => deriveState(entries, deriveFacts(entries, r), r, table)));
+  const known = new Set(table.map((r) => r.id));
+  const unknown = [...new Set(statements.map((e) => e.statementId).filter((id) => !known.has(id)))];
+  const kindOf = new Map<string, "knowledge" | "misconception">();
+  for (const r of table) if (!kindOf.has(r.nodeId)) kindOf.set(r.nodeId, r.nodeKind);
+  const nodes: IdeaNodeView[] = Object.entries(carried.ideas ?? {}).map(([nodeId, st]) => ({
+    nodeId,
+    nodeKind: kindOf.get(nodeId)!,
+    items:
+      st.status === "not-observed"
+        ? []
+        : st.items.map((i) => ({ seq: i.seq, page: i.page, kind: i.kind, polarity: i.polarity, statementId: i.kind === "response" ? i.statementId : null, assistance: i.assistance })),
+  }));
+  const nodesNote =
+    unknown.length === 0
+      ? null
+      : `Only nodes this page's statement table knows are listed; ${unknown.length === 1 ? "this statement is" : "these statements are"} not in it, so no answer to ${unknown.length === 1 ? "it is" : "them is"} filed under a node: ${unknown.join(", ")}.`;
+  return { nodes, nodesNote, posings };
 }
