@@ -1,5 +1,5 @@
 {
- "_about": "Plan 006 P10 authored scaffold cards for Connected Bio (21 simulation pages). Targets/actions are surface.json ids or needs:. The doc, not this file, governs.",
+ "_about": "Plan 006 P10 authored scaffold cards for Connected Bio (21 simulation pages). Targets/actions are surface.json ids or are marked as needs. The doc, not this file, governs.",
  "cards": {
   "a2p1": {
    "wildfire_states": [],

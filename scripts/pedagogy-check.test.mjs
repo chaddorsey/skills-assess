@@ -49,3 +49,32 @@ test('P4: an anchor or action not in the code fails the surface check', async ()
   assert.ok(errs.some((e) => e.includes('no-such-anchor')), errs.join('\n'));
   assert.ok(errs.some((e) => e.includes('"fly"')), errs.join('\n'));
 });
+
+test('P8: a dangling edge and a statement tied to two nodes both fail', async () => {
+  const { checkGraphs } = await import('./pedagogy-check.mjs');
+  const surface = { surface_ids: [], sims: { 'flooding-model': { anchors: ['rain-intensity'], regions: [], graph_series: [], actions: { pointAt: { works: true } } } } };
+  const lesson = { pages: [{ id: 'lesson:F:a2p1' }], learning_points: [{ id: 'LP-F-C1' }] };
+  const k = { nodes: [], edges: [{ from: 'K-a', type: 'requires', to: 'K-b' }] };
+  const mc = { nodes: [], edges: [] };
+  const st = { statements: [{ id: 'ST-1', knowledge: 'K-a', misconception: 'MC-a', responses: ['wonder and test'], basis: 'inferred', source: 'x', inferred_from: 'y' }] };
+  const errs = checkGraphs(k, mc, st, surface, lesson, () => '');
+  assert.ok(errs.some((e) => /dangling knowledge edge/.test(e)), errs.join('\n'));
+  assert.ok(errs.some((e) => /exactly one node/.test(e)), errs.join('\n'));
+});
+
+test('P10: an operate action or an unknown target fails the scaffold check', async () => {
+  const { checkScaffolds } = await import('./pedagogy-check.mjs');
+  const surface = { surface_ids: ['prompt'], sims: { 'flooding-model': { pages: ['a2p1'], anchors: ['rain-intensity'], regions: [], graph_series: [], actions: { pointAt: { works: true }, operate: { works: false } } } } };
+  const lesson = { pages: [{ id: 'lesson:F:a2p1', module: 'flooding-model' }] };
+  const sc = { cards: [{ page: 'lesson:F:a2p1', ladder: [{ rung: 'glance', target: 'no-such', action: 'pointAt', withdraw: 'x' }, { rung: 'tell', target: 'rain-intensity', action: 'operate', withdraw: 'x' }] }] };
+  const errs = checkScaffolds(sc, surface, lesson, { entries: [] }, { nodes: [] }, { statements: [] });
+  assert.ok(errs.some((e) => /no-such/.test(e)), errs.join('\n'));
+  assert.ok(errs.some((e) => /operates the simulation/.test(e)), errs.join('\n'));
+});
+
+test('P12: a needs marker listed twice, or not at all, fails', async () => {
+  const { checkGaps, collectNeeds } = await import('./pedagogy-check.mjs');
+  const markers = collectNeeds([{ a: 'needs:x', b: { needs: 'y' } }]);
+  assert.deepEqual([...markers].sort(), ['needs:x', 'needs:y']);
+  assert.equal(checkGaps('`needs:x` `needs:x`', markers).length, 2);
+});
