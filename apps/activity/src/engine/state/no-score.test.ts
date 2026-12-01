@@ -1,4 +1,5 @@
-import type { EvidenceEntry, LearnerState } from "@hazbot/contracts";
+import { readFileSync } from "node:fs";
+import type { EvidenceEntry, LearnerState, StatementRow } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_ZONE,
@@ -13,6 +14,7 @@ import {
   startPayload,
 } from "../../../../../fixtures/wildfire-model/engine/generate";
 import { loadFixture } from "../../../../../fixtures/wildfire-model/engine/load";
+import { parseJsonl } from "../../evidence/export";
 import { deriveFacts } from "../facts/index";
 import { deriveState, mergeAcrossPages } from "./index";
 
@@ -83,6 +85,7 @@ export const NUMERIC_FIELDS: ReadonlyMap<string, string> = new Map<string, strin
   ["help.elicitations[].supportSeq", "seq of the support entry that asked"],
   ["evidence[].seq", "seq of the entry described"],
   ["evidence[].supportSeq", "seq of the support entry that set its assistance stamp"],
+  ["ideas.*.items[].seq", "seq of the answering statement entry that makes the item"],
 ]);
 
 // CarriedState prefixes, rewritten to the LearnerState path they repeat.
@@ -147,11 +150,23 @@ function synthetic(): readonly EvidenceEntry[] {
   return s.entries();
 }
 
+// Plan 007: a state derived WITH a statement table has `ideas`. This is T2's
+// fixture, read with a one-row test table (the test id stays in test files).
+const TEST_TABLE: readonly StatementRow[] = [
+  { id: "ST-TEST-1", words: "Test wording.", nodeId: "TEST-NODE-A", nodeKind: "misconception", pages: [RUNG_3], responses: ["agree", "disagree", "wonder"] },
+  { id: "ST-TEST-2", words: "Test wording.", nodeId: "TEST-NODE-B", nodeKind: "knowledge", pages: [RUNG_3], responses: ["agree"] },
+];
+function withIdeas(): LearnerState {
+  const entries = parseJsonl(readFileSync(new URL("../../../../../fixtures/wildfire-model/evidence-statement.jsonl", import.meta.url), "utf8"));
+  return deriveState(entries, deriveFacts(entries, RUNG_3), RUNG_3, TEST_TABLE);
+}
+
 function outputs(): { name: string; state: LearnerState }[] {
   const out = [...FIXTURE_NAMES, ...STATE_FIXTURE_NAMES].map((name) => ({ name, state: loadFixture(name).state }));
   const entries = synthetic();
   out.push({ name: "synthetic", state: deriveState(entries, deriveFacts(entries, RUNG_1), RUNG_1) });
   out.push({ name: "synthetic rung 3", state: deriveState(entries, deriveFacts(entries, RUNG_3), RUNG_3) });
+  out.push({ name: "with ideas", state: withIdeas() });
   return out;
 }
 
@@ -185,11 +200,27 @@ describe("no field of the learner state is a score, level, percentage or average
       { ...pages[1]!, rung: "fixture-page-a" },
       { ...pages[0]!, rung: "fixture-page-b" },
       deriveState(entries, deriveFacts(entries, RUNG_3), RUNG_3),
+      { ...withIdeas(), rung: "fixture-page-c" },
     ]);
+    expect(carried.ideas).toBeDefined();
     const unlisted = [...numericPaths(carried)]
       .map((p) => CARRIED_AS.reduce((x, [re, to]) => x.replace(re, to), p))
       .filter((p) => rowFor(p) === undefined);
     expect(unlisted).toEqual([]);
+  });
+
+  it("ideas: the only numbers under `ideas` are seqs, and the state has items to show it", () => {
+    const ideas = withIdeas().ideas!;
+    expect(Object.keys(ideas)).toEqual(["TEST-NODE-A", "TEST-NODE-B"]);
+    const paths = [...numericPaths(ideas)];
+    expect(paths.length).toBeGreaterThan(0);
+    for (const p of paths) expect(p).toMatch(/^[^.]+\.items\[\]\.seq$/);
+  });
+
+  it("the check bites: an added score under `ideas` is caught", () => {
+    const st = withIdeas() as unknown as { ideas: Record<string, { items: object[] }> };
+    const bad = { ...st, ideas: { ...st.ideas, "TEST-NODE-A": { ...st.ideas["TEST-NODE-A"]!, items: [{ ...st.ideas["TEST-NODE-A"]!.items[0]!, score: 1 }] } } };
+    expect([...numericPaths(bad)].filter((p) => rowFor(p) === undefined)).toEqual(["ideas.TEST-NODE-A.items[].score"]);
   });
 
   it("the check bites: an added score is caught", () => {

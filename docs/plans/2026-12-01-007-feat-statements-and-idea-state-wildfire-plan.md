@@ -366,7 +366,13 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
     - answering Wonder, running base and top, and answering Disagree with that run cited;
     - the expected `statement` entries in order;
     - no `action-dispatched` of tier `operate`.
-- [ ] **T4: Idea-level learner state.**
+- [x] **T4: Idea-level learner state.**
+  *(Ticked 2026-12-01 under amendments 12 and 13. The orchestrator read the diff and reran the checks
+  on the working tree, load average 25: `tsc --noEmit` exits 0 in four packages; Vitest passes
+  contracts 34, stage 29, sim-host 109, activity 1159 with 2 skipped; `npm run test:scripts` 36; the
+  fixture, script-schema and snapshot-schema diffs exit 0 after the fixture tests ran with
+  `HAZBOT_WRITE_FIXTURES=1`. No existing expected value changed. Not wired into the live page: no
+  caller passes a statement table yet (T1 and T5 do that). Evidence: `docs/completion/T4.md`.)*
   - **What:** `LearnerState` gains `ideas`: per node referenced by an approved statement, the list of
     evidence items. Each item has seq, page, assistance and polarity (supports, refutes, prediction,
     neither). It is derived from the record by a pure function, like the rest of the state.

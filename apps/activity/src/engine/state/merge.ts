@@ -3,11 +3,14 @@ import {
   REASONING_DIMENSIONS,
   type CarriedState,
   type EvidenceItem,
+  type IdeaItem,
+  type IdeaNodeState,
   type LearnerState,
   type NoticingObservation,
   type NoticingState,
   type NoticingTargetId,
 } from "@hazbot/contracts";
+import { ideaNodeState } from "./ideas";
 import { isEngineTarget, targetLadder, unobservableReason } from "./noticing";
 
 // What persists from page to page (REQ §4.3 "state persists across pages";
@@ -19,6 +22,7 @@ import { isEngineTarget, targetLadder, unobservableReason } from "./noticing";
 //  - the support history CARRIES, each support labelled with its page;
 //  - the reasoning record ACCUMULATES: each page's reasoning and claim
 //    versions are kept, and the dimensions observed on any page are listed;
+//  - IDEA ITEMS (plan 007) CARRY whole, when any page has `ideas`;
 //  - the PROCESS AXIS DOES NOT CARRY: it resets with each page, and is absent.
 // `states` are one per page, in the order the pages were visited; seqs are
 // global to the record, so they stay comparable across pages. A page given
@@ -62,7 +66,7 @@ export function mergeAcrossPages(states: readonly LearnerState[]): CarriedState 
   const bySeq = new Map<number, EvidenceItem>();
   for (const s of states) for (const e of s.evidence) bySeq.set(e.seq, e);
 
-  return {
+  const carried: CarriedState = {
     pages: rungs,
     noticing,
     help: { supports, elicitations },
@@ -72,4 +76,20 @@ export function mergeAcrossPages(states: readonly LearnerState[]): CarriedState 
     },
     evidence: [...bySeq.values()].sort((a, b) => a.seq - b.seq),
   };
+  // Idea items carry whole: every page's items for a node, sorted by seq; a
+  // node is not observed only if it is not observed on every page. `ideas`
+  // is absent unless some page's state has it.
+  const withIdeas = states.flatMap((s) => (s.ideas === undefined ? [] : [s.ideas]));
+  if (withIdeas.length === 0) return carried;
+  const items = new Map<string, IdeaItem[]>();
+  for (const pageIdeas of withIdeas) {
+    for (const [node, st] of Object.entries(pageIdeas)) {
+      const list = items.get(node) ?? [];
+      if (st.status === "observed") list.push(...st.items);
+      items.set(node, list);
+    }
+  }
+  const ideas: { [nodeId: string]: IdeaNodeState } = {};
+  for (const [node, list] of items) ideas[node] = ideaNodeState(list);
+  return { ...carried, ideas };
 }

@@ -109,7 +109,9 @@ export function recentDecisions(entries: readonly EvidenceEntry[], page: string 
 
 // The learner state with each evidence item's `name` written as `event`.
 export function snapshotState(state: LearnerState): SnapshotState {
-  return { ...state, evidence: state.evidence.map(({ name, ...rest }) => ({ ...rest, event: name })) };
+  // `ideas` (plan 007) is never emitted: the snapshot's schema is pinned.
+  const { ideas: _ideas, ...kept } = state;
+  return { ...kept, evidence: state.evidence.map(({ name, ...rest }) => ({ ...rest, event: name })) };
 }
 
 export function buildSnapshot(input: SnapshotInput): EngineSnapshot {
