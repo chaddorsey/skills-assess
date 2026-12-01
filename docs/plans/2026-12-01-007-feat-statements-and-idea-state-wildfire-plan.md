@@ -1,16 +1,98 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: draft for the owner's review; nothing executed; not approved
+status: approved by the owner on 2026-12-01 with amendments 1 to 7 (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
 # feat: statements and idea-level learner state, wildfire first
 
-**This is a draft.** It was written on 2026-12-01 at the owner's request, in repo
-`/Users/chaddorsey/Dropbox/dev/hazbot`, branch `main` (after merge `f0a272b` brought in plan 006's
-outputs). It governs nothing until the owner approves it and answers the decisions in "Owner decisions
-needed first". Plans 001–006 and their amendments stay in force.
+**Approved by the owner on 2026-12-01**, with the changes in "Approval and amendments" below; where
+that section and the older text differ, that section wins. The plan was written as a draft on 2026-12-01
+at the owner's request, in repo `/Users/chaddorsey/Dropbox/dev/hazbot`, branch `main` (after merge
+`f0a272b` brought in plan 006's outputs). It is executed on branch `statements`, in worktree
+`~/.hazbot-worktrees/statements`, never in the main checkout. Plans 001–006 and their amendments stay
+in force.
+
+## Approval and amendments (2026-12-01)
+
+**How the approval was given.** The orchestrating session (Fable 5.2, worktree
+`~/.hazbot-worktrees/statements`) asked the owner four questions in one dialog on 2026-12-01. The
+answers below are the options the owner chose, quoted as the dialog recorded them. An earlier brief
+written by another agent carried the same E1 to E6 answers in square brackets; that brief was not
+treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, section 2).
+
+- **Approval.** Question: "Do you approve plan 007 (statements and idea-level learner state, wildfire
+  first)?" Owner: "Approve with handoff changes (Recommended)". The handoff changes are amendments 1
+  to 6.
+- **E1 to E6.** The question listed the six as below. Owner: "Confirm all six".
+
+  | Decision | Owner's answer, 2026-12-01 |
+  |---|---|
+  | E1, wording gate | Yes. Reviewers: the owner and one teacher; the owner chose "Name to follow" for the teacher's name. The filled review sheet carries each reviewer's name (T0's reader records it). |
+  | E2, question capture | Proceed without it. |
+  | E3, who shows the words | The page, until the family's sign actions are on `main`. |
+  | E4, first pages | A2P5, then A2P4, then A2P3. |
+  | E5, intents | Reuse `rival` and `compare`; no new intent. |
+  | E6, tells | Statements stop at `ask`. |
+
+- **The point-hold defect** (`docs/HANDOFF-2026-12-01-plans-007-008.md`, section 6;
+  `docs/completion/M3a.md`). Owner: "Diagnose first (Recommended)": leave to add one read-only debug
+  entry in `packages/stage` (the one-shot clip's name, weight and paused flag), reproduce on the merged
+  `main`, and report the cause. **No fix until the owner has seen the diagnosis.** It is its own small
+  piece of work, outside plans 007 and 008; nothing else in `packages/stage` may change under it. Read
+  on `family-into-main` at `d70ca56`: `FamilyCharacter extends Character`
+  (`packages/stage/src/family-character.ts` line 220) and its `pointAt` calls `super.pointAt` for a
+  left-arm point (line 623), so siblings can be expected to inherit the defect. Not reproduced on a
+  sibling.
+
+**Amendments.**
+
+1. **Two goals, with the owner's review between them.** A goal loop cannot wait for a person, so the
+   plan runs as:
+   - **Goal A: T0 and T2**, in parallel. T2's fixture uses a statement id with test wording that never
+     reaches the page. Ends when the sheet is generated and T2's tests pass.
+   - **The owner and the teacher fill in `docs/pedagogy/review/wildfire-statements.md`.** No session runs.
+   - **Goal B: T1, then (T3 · T4), then T5, then T7; T6 if its gate is open.** Precondition, checked from
+     disk: `docs/pedagogy/store/approved-statements.json` exists and T0's reader exits 0 on the filled
+     sheet.
+
+   This replaces "Order and parallelism" as first written.
+2. **`engine=causal`.** The thinking box is mounted only with `engine=causal`, and T3's card opens its
+   evidence picker. T3's e2e loads the page with `engine=causal`. Without `engine=causal` no statement
+   is posed and no card is shown. (The second sentence is the orchestrator's reading, recorded
+   2026-12-01: T5's policy row lives in the causal engine's policy, so nothing would pose a statement
+   without it. The owner may overrule it.)
+3. **Gate B is twelve specs**, under plan 004 amendment 96: `sim-boots`, `upstream-contract`,
+   `geometry`, `view`, `highlight-burn`, `hazbot-on-surface`, `graph`, `graph-probe`, `thinking`,
+   `engine-smoke`, `inspector`, `m2` (`apps/activity/e2e/<name>.spec.ts`). `m1.spec.ts` is run and
+   recorded, and is not required to pass.
+4. **"Three times in a row"** (the T3 e2e metric) means three consecutive runs, each taken alone: one
+   spec, `--workers=1`, no other end-to-end run on the machine, with the one-minute load average
+   recorded beside each result. A run started while that load is above 15 is not counted either way and
+   is taken again.
+5. **T6 and the point-hold defect.** T6 puts a family member in front of the student holding a sign.
+   Until the defect above is diagnosed and the owner has ruled on a fix, T6 does not assert a held
+   pointing pose, and its completion note says whether the defect was seen.
+6. **Script tests.** Gate A's script-test command is `npm run test:scripts` (from the repository root;
+   it runs `node --test scripts/*.test.mjs`). Record the count it gives; plan 004's notes record 22 from
+   `node --test scripts/`, which may be short of the full set.
+7. **Models** (the orchestrator's recommendation from the handoff, section 3 item 4, written in at
+   approval as the handoff asked; the owner's standing instruction is that Fable 5.2 orchestrates and
+   hands unit work to less expensive models):
+
+   | Unit | Does the work | Reviewed by |
+   |---|---|---|
+   | T0 | Sonnet 5.5 | orchestrator runs both scripts |
+   | T1 | Sonnet 5.5 | orchestrator runs the test |
+   | T2 | Opus 5.5 | orchestrator reads the diff; it changes the record's shape |
+   | T3 | Opus 5.5 | orchestrator runs the e2e |
+   | T4 | Sonnet 5.5 | orchestrator, against the no-score rule |
+   | T5 | Opus 5.5 | orchestrator reads the diff; engine policy and determinism |
+   | T7 | Sonnet 5.5 | orchestrator runs the inspector spec |
+
+   The orchestrator keeps every verification, amendment and bail-out. A subagent's report is a claim:
+   the orchestrator runs the unit's tests itself before ticking its box.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test
@@ -61,7 +143,8 @@ thinking box already does, through an `EvidenceRef`. Hazbot pointing at a run is
 
 ## Owner decisions needed first
 
-These are the owner's. No unit that depends on one starts until it is answered and recorded here, dated.
+These are the owner's. **All six were answered on 2026-12-01; the answers are in "Approval and
+amendments" above.** The text below is each question as it was put.
 
 - **E1. Wording gate.** Every statement shown to a student, and every card's ask or tell wording, is
   plan 006's own and unreviewed (`statements.json` `_about`; GAPS.md §4 Q6). Proposed: the owner and one
@@ -183,22 +266,21 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
 
 ## Order and parallelism
 
-E1–E5 → T0 (sheet) → owner review → T1 → T2 → (T3 · T4) → T5 → T7, and T6 when its gate opens. T0 can
-start as soon as E1 is answered; T2's contract work can be drafted in parallel with the review, but no
-statement words enter the code before the review is done.
+As amendment 1: Goal A (T0 · T2) → owner review → Goal B (T1 → (T3 · T4) → T5 → T7, and T6 when its
+gate opens). No statement words enter the code before the review is done.
 
 ## Completion metrics (checkable without judgement)
 
-- Gates A, B and C as plan 004 defines them pass, on the final commit:
+- Gates A, B and C as plan 004 defines them pass, on the final commit (gate B as amendment 3):
   - `npx tsc --noEmit` in four packages;
   - Vitest in four packages;
-  - `node --test scripts/*.test.mjs`;
+  - `npm run test:scripts` (amendment 6);
   - `node scripts/check-no-notify.mjs`;
   - the fixture tests with `git diff --exit-code -- fixtures/wildfire-model`.
 - `node scripts/pedagogy-check.mjs` exits 0 (plan 006's stores are not broken by this plan).
 - Every statement in `packages/contracts/src/statements/wildfire.ts` is `approve` or `edit` in
   `approved-statements.json` (T1's test).
-- The T3 e2e spec passes three times in a row on A2P5.
+- The T3 e2e spec passes three times in a row on A2P5 (read as amendment 4).
 - The no-score test covers `ideas` and passes.
 - No `action-dispatched` entry of tier `operate` in any fixture or spec record (a test over the fixtures).
 
