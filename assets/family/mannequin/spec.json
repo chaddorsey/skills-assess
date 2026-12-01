@@ -1,0 +1,49 @@
+{
+  "id": "mannequin",
+  "about": "Unit F1's featureless test character: a neutral grey capsule on every limb bone of assets/family/skeleton.json, a plain head carrying Hazbot's visor and face, the pictogram card, the sockets and the telescope. Not a named character. Points are [front, left, up] in au (1 au = 2/66 GLB units), up from the ground, or bone-relative; see assets/family/blender/lib.py.",
+  "scale": 1.0,
+  "outline": 0.55,
+  "palette": {
+    "outline": "#070D28",
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "screen": "#96F1FF",
+    "screen_dk": "#3ACDDD",
+    "plate": "#D6E8E8",
+    "grey_lt": "#D9DDE2",
+    "grey": "#B4BAC2",
+    "grey_dk": "#868D97"
+  },
+  "telescope": { "tube_r": 1.2, "tone": "plate" },
+  "parts": [
+    { "shape": "ellipsoid", "bone": "head", "center": [0, 0, 41.85], "r": [13.0, 16.0, 14.55], "n": 4.0,
+      "segs": 32, "rows": 18,
+      "tone": { "by": "up", "steps": [[33.7, "grey"]], "else": "grey_lt" } },
+    { "shape": "lathe", "bone": "torso", "origin": [0, 0, 0], "axis": [0, 0, 1], "squash": [0.82, 1.0], "segs": 24,
+      "profile": [[0.0, 30.3], [5.5, 29.9], [8.0, 29.1], [9.6, 26.9], [10.4, 23.9], [10.5, 19.9], [10.0, 15.9],
+                  [8.6, 12.9], [6.0, 11.1], [0.0, 10.5]],
+      "tone": { "by": "up", "steps": [[13.9, "grey_dk"], [26.3, "grey"]], "else": "grey_dk" } },
+
+    { "shape": "capsule", "bone": "arm_upper_L", "p0": "arm_upper_L", "p1": "arm_lower_L", "r0": 2.0, "r1": 1.9,
+      "segs": 12, "cap": 3, "tone": "grey", "mirror": true },
+    { "shape": "capsule", "bone": "arm_lower_L", "p0": "arm_lower_L", "p1": "hand_L", "r0": 1.8, "r1": 1.8,
+      "segs": 12, "cap": 3, "tone": "grey", "mirror": true },
+    { "shape": "capsule", "bone": "arm_lower_L", "p0": { "bone": "hand_L", "along": -0.9 },
+      "p1": { "bone": "hand_L", "along": -0.1 }, "r0": 2.15, "r1": 2.15, "segs": 12, "cap": 2,
+      "tone": "grey_dk", "mirror": true },
+    { "shape": "egg", "bone": "hand_L", "center": { "bone": "hand_L", "along": 2.912 },
+      "axis": [0, 0.46947, -0.88295], "r": 2.5, "half": 2.688, "segs": 12, "rows": 8,
+      "tone": "grey_dk", "mirror": true },
+    { "shape": "capsule", "bone": "hand_L", "p0": { "bone": "hand_L", "along": 2.312, "offset": [1.375, 0, 0] },
+      "p1": { "bone": "hand_L", "along": 3.412, "offset": [2.625, 0, 0] }, "r0": 0.95, "r1": 0.85,
+      "segs": 8, "cap": 3, "tone": "grey_dk", "mirror": true },
+
+    { "shape": "capsule", "bone": "leg_upper_L", "p0": "leg_upper_L", "p1": "leg_lower_L", "r0": 2.0, "r1": 2.0,
+      "segs": 12, "cap": 3, "tone": "grey_dk", "mirror": true },
+    { "shape": "capsule", "bone": "leg_lower_L", "p0": "leg_lower_L", "p1": "foot_L", "r0": 1.9, "r1": 1.9,
+      "segs": 12, "cap": 3, "tone": "grey", "mirror": true },
+    { "shape": "ellipsoid", "bone": "foot_L", "center": [1.2, 3.9, 1.9], "r": [3.8, 2.6, 1.9], "n": 3.0,
+      "segs": 20, "rows": 10,
+      "tone": { "by": "up", "steps": [[1.0, "grey_dk"]], "else": "grey" }, "mirror": true }
+  ]
+}

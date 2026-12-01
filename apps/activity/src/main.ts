@@ -99,6 +99,14 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
     thinking: () => mountThinking(ctx, actions.record),
     engine: () => mountEngine(ctx, actions),
   });
+  // The family (task D1, plan 2026-11-20-002 "Family-ready pass"), only when the
+  // URL carries family= (family=1, or ids like family=chick,rabbit); loaded on
+  // demand, so without the switch none of it exists. Debug: __hazbot.family.
+  // On every simulation page (plan 003 amendment 68, owner ruling 2026-12-01).
+  const familyParam = new URLSearchParams(window.location.search).get("family");
+  if (familyParam) {
+    void import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam));
+  }
   // The inspector (docs/completion/inspector.md), only when the URL carries
   // inspect=1; loaded on demand, so without the switch none of it exists.
   if (new URLSearchParams(window.location.search).get("inspect") === "1") {

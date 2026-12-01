@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Family stage test page</title>
+    <style>
+      body { margin: 0; font: 15px/1.4 system-ui, sans-serif; background: #eef2f5; color: #1d2433; }
+      main { padding: 16px 24px; }
+      h1 { font-size: 20px; margin: 0 0 6px; }
+      .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+      .controls button { font: inherit; padding: 4px 10px; border: 1px solid #9aa3ad; background: #fff; border-radius: 6px; }
+      #status { margin-top: 6px; color: #4c566a; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Family stage test page</h1>
+      <p>Hazbot at the left; the family character named by <code>?character=&lt;id&gt;</code> (default <code>mannequin</code>), loaded from <code>assets/family/&lt;id&gt;/</code>, at the right.</p>
+      <div class="controls">
+        <button data-op="produce">produce</button>
+        <button data-op="produce3">produce 3x1</button>
+        <button data-op="thrust">thrust</button>
+        <button data-op="swap">swap hands</button>
+        <button data-op="flip">flip</button>
+        <button data-op="rest">rest</button>
+        <button data-op="raise">raise</button>
+        <button data-op="stow">stow</button>
+        <button data-op="card">card</button>
+        <button data-op="nocard">hide card</button>
+        <button data-op="reduced">reduced motion</button>
+      </div>
+      <p id="status" data-testid="status">loading</p>
+    </main>
+    <script type="module" src="./family.ts"></script>
+  </body>
+</html>

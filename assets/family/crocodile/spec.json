@@ -1,0 +1,283 @@
+{
+  "id": "crocodile",
+  "about": "Unit F4: the crocodile -- patient, watches before committing. Written from docs/design/family/crocodile/ (turnaround, NOTES.md, build.py numbers) on assets/family/skeleton.json; head, snout, jaw and scutes REVISED in the family-ready pass (2026-11-30, docs/completion/FR-E-crocodile.md; numbers derived by docs/completion/FR-E-crocodile-gen.py). Plan units convert as au = plan x 0.213, heights up from the ground plus about 1.5 au. Hazbot's face block is kept exactly (centre [0,0,41.85]). Round it: a rounder green skull, a green hood rim (tube) on the block's front edge that leaves a thin blue frame, jowls that widen the head toward the snout, a nape. THE SNOUT (rigid, on `head`) HANGS BELOW THE PICTOGRAM CARD: the card's bottom edge is 30.8 au up and every snout part tops out at or under 30.4, so nothing covers the card from the front (packages/stage/src/card-clear.test.ts). The long snout is one lathe tilted 10 degrees down, so the front view sees its top, its nostril bumps and its teeth as a snout pointing at the viewer; the hinged lower `jaw` is a lathe tilted 5 degrees under it. Back scutes are wide plates raked upward so they show from behind. The tail chain tail_1..tail_5 rests straight back on the centre plane (contract C-REST-5); its curl to the character's left is a pose of eager-idle. Points are [front, left, up] in au (1 au = 2/66 GLB units); see assets/family/blender/lib.py and docs/completion/F4.md.",
+  "scale": 0.9,
+  "screen_mouth": false,
+  "outline": 0.55,
+  "palette": {
+    "outline": "#070D28",
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "screen": "#96F1FF",
+    "screen_dk": "#3ACDDD",
+    "visor": "#2BB3EF",
+    "visor_dk": "#007EC4",
+    "green_lt": "#B6F2A0",
+    "green": "#2FBF4A",
+    "green_dk": "#14803A",
+    "belly_lt": "#FFFBD4",
+    "belly": "#FFF3A6",
+    "belly_dk": "#E0CF78",
+    "shell_sh": "#D6E8E8",
+    "green_light": "#00EF00",
+    "amber": "#EDE600"
+  },
+  "telescope": {
+    "tube_r": 1.2,
+    "tone": "shell_sh"
+  },
+  "sign": {
+    "clear_margin": 1.0,
+    "tilt_deg": 10.0
+  },
+  "bones": [
+    {
+      "name": "jaw",
+      "parent": "head",
+      "head": [
+        4.0,
+        0,
+        23.6
+      ],
+      "tail": [
+        8.0,
+        0,
+        23.1
+      ]
+    },
+    {
+      "name": "tail_1",
+      "parent": "torso",
+      "head": [
+        -7.0,
+        0.0,
+        13.6
+      ],
+      "tail": [
+        -12.6,
+        0.0,
+        10.4
+      ]
+    },
+    {
+      "name": "tail_2",
+      "parent": "tail_1",
+      "head": [
+        -12.6,
+        0.0,
+        10.4
+      ],
+      "tail": [
+        -17.6,
+        0.0,
+        7.8
+      ]
+    },
+    {
+      "name": "tail_3",
+      "parent": "tail_2",
+      "head": [
+        -17.6,
+        0.0,
+        7.8
+      ],
+      "tail": [
+        -22.0,
+        0.0,
+        6.4
+      ]
+    },
+    {
+      "name": "tail_4",
+      "parent": "tail_3",
+      "head": [
+        -22.0,
+        0.0,
+        6.4
+      ],
+      "tail": [
+        -26.0,
+        0.0,
+        6.1
+      ]
+    },
+    {
+      "name": "tail_5",
+      "parent": "tail_4",
+      "head": [
+        -26.0,
+        0.0,
+        6.1
+      ],
+      "tail": [
+        -30.6,
+        0.0,
+        8.6
+      ]
+    }
+  ],
+  "clips": "clips_crocodile.py",
+  "renders": {
+    "clear_sign": true,
+    "rest": {
+      "ortho": 2.6,
+      "look": [
+        -0.08,
+        0,
+        0.98
+      ]
+    },
+    "wide": {
+      "ortho": 3.4,
+      "look": [
+        0,
+        -0.35,
+        1.45
+      ]
+    },
+    "frame_view": {
+      "size": 360,
+      "ortho": 3.0,
+      "look": [
+        -0.1,
+        0,
+        0.95
+      ]
+    },
+    "frames": {
+      "eager-idle": [
+        0.0,
+        0.25,
+        0.5,
+        0.56,
+        0.75
+      ],
+      "enter-slide": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "prone-to-stand": [
+        0.0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75,
+        0.9,
+        1.0
+      ],
+      "tail-thump": [
+        0.0,
+        0.3,
+        0.42,
+        0.48,
+        0.7,
+        1.0
+      ],
+      "jaw-clack": [
+        0.2,
+        0.3,
+        0.48,
+        1.0
+      ],
+      "celebrate": [
+        0.3,
+        0.68
+      ],
+      "react-positive": [
+        0.4
+      ],
+      "point": [
+        1.0
+      ],
+      "indicate-region": [
+        0.5,
+        1.0
+      ],
+      "react-surprise": [
+        0.5
+      ],
+      "speak": [
+        0.1,
+        0.22,
+        0.45,
+        0.6
+      ],
+      "react-concern": [
+        0.45
+      ],
+      "change-of-mind": [
+        0.4,
+        0.82
+      ],
+      "scramble-run": [
+        0.0,
+        0.25
+      ]
+    }
+  },
+  "parts": [
+    {"shape": "ellipsoid", "bone": "head", "center": [-3.0, 0.0, 43.4], "r": [15.2, 18.0, 17.4], "n": 2.3, "segs": 40, "rows": 22, "tone": {"by": "normal_up", "steps": [[-0.3, "green_dk"], [0.62, "green"]], "else": "green_lt"}},
+    {"shape": "ellipsoid", "bone": "head", "center": [0, 0, 41.85], "r": [13.0, 16.0, 14.55], "n": 4.0, "segs": 32, "rows": 18, "tone": {"by": "up", "steps": [[33.2, "visor_dk"]], "else": "visor"}},
+    {"shape": "tube", "bone": "head", "r": 2.5, "segs": 10, "tone": {"by": "normal_up", "steps": [[-0.3, "green_dk"], [0.62, "green"]], "else": "green_lt"}, "path": [[9.6, 0.0, 27.45], [9.6, 5.373, 27.555], [9.6, 8.019, 27.869], [9.6, 10.055, 28.395], [9.6, 11.705, 29.138], [9.6, 13.049, 30.106], [9.6, 14.125, 31.316], [9.6, 14.95, 32.8], [9.6, 15.535, 34.633], [9.6, 15.884, 37.015], [9.6, 16.0, 41.85], [9.6, 15.884, 46.685], [9.6, 15.535, 49.067], [9.6, 14.95, 50.9], [9.6, 14.125, 52.384], [9.6, 13.049, 53.594], [9.6, 11.705, 54.562], [9.6, 10.055, 55.305], [9.6, 8.019, 55.831], [9.6, 5.373, 56.145], [9.6, 0.0, 56.25], [9.6, -5.373, 56.145], [9.6, -8.019, 55.831], [9.6, -10.055, 55.305], [9.6, -11.705, 54.562], [9.6, -13.049, 53.594], [9.6, -14.125, 52.384], [9.6, -14.95, 50.9], [9.6, -15.535, 49.067], [9.6, -15.884, 46.685], [9.6, -16.0, 41.85], [9.6, -15.884, 37.015], [9.6, -15.535, 34.633], [9.6, -14.95, 32.8], [9.6, -14.125, 31.316], [9.6, -13.049, 30.106], [9.6, -11.705, 29.138], [9.6, -10.055, 28.395], [9.6, -8.019, 27.869], [9.6, -5.373, 27.555], [9.6, -0.0, 27.45]]},
+    {"shape": "ellipsoid", "bone": "head", "center": [8.6, 17.2, 31.4], "r": [4.6, 4.0, 6.2], "n": 2.3, "segs": 24, "rows": 14, "tone": {"by": "normal_up", "steps": [[-0.3, "green_dk"], [0.62, "green"]], "else": "green_lt"}, "mirror": true},
+    {"shape": "ellipsoid", "bone": "head", "center": [-3.4, 0.0, 31.7], "r": [12.4, 15.4, 4.3], "n": 2.4, "segs": 32, "rows": 12, "tone": {"by": "normal_up", "steps": [[-0.3, "green_dk"], [0.62, "green"]], "else": "green_lt"}},
+    {"shape": "lathe", "bone": "head", "origin": [-15.4, 0.0, 32.2], "axis": [-0.55, 0.0, 0.85], "squash": [1.0, 0.55], "segs": 12, "profile": [[0.0, -0.7], [4.0, -0.35], [3.44, 1.456], [2.0, 3.432], [0.64, 4.94], [0.0, 5.2]], "tone": "green_dk"},
+    {"shape": "dome", "bone": "head", "center": [4.6, 0.0, 58.665], "axis": [0.27, 0.0, 0.963], "r": 3.7, "bulge": 1.0, "rim": 0.6, "segs": 20, "rows": 2, "tone": "green_dk"},
+    {"shape": "dome", "bone": "head", "center": [4.816, 0.0, 59.435], "axis": [0.27, 0.0, 0.963], "r": 2.75, "bulge": 2.5, "segs": 20, "rows": 5, "tone": {"by": "normal_up", "steps": [[0.55, "shell_sh"]], "else": "white"}, "hull": true},
+    {"shape": "lathe", "bone": "head", "origin": [4.0, 7.0, 57.966], "axis": [0.2, 0.15, 0.97], "squash": [0.65, 1.0], "segs": 12, "profile": [[0.0, -0.7], [2.7, -0.35], [2.322, 1.176], [1.35, 2.772], [0.432, 3.99], [0.0, 4.2]], "tone": "green_dk", "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [2.5, 12.6, 55.252], "axis": [0.1, 0.45, 0.89], "squash": [0.65, 1.0], "segs": 12, "profile": [[0.0, -0.7], [2.6, -0.35], [2.236, 1.092], [1.3, 2.574], [0.416, 3.705], [0.0, 3.9]], "tone": "green_dk", "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [-14.569, 0.0, 54.4], "axis": [-0.454, 0.0, 1.019], "squash": [1.0, 0.55], "segs": 12, "profile": [[0.0, -0.7], [4.2, -0.35], [3.612, 1.568], [2.1, 3.696], [0.672, 5.32], [0.0, 5.6]], "tone": "green_dk"},
+    {"shape": "lathe", "bone": "head", "origin": [-17.167, 0.0, 46.9], "axis": [-0.545, 0.0, 0.89], "squash": [1.0, 0.55], "segs": 12, "profile": [[0.0, -0.7], [4.2, -0.35], [3.612, 1.568], [2.1, 3.696], [0.672, 5.32], [0.0, 5.6]], "tone": "green_dk"},
+    {"shape": "lathe", "bone": "head", "origin": [-17.249, 0.0, 39.4], "axis": [-0.547, 0.0, 0.818], "squash": [1.0, 0.55], "segs": 12, "profile": [[0.0, -0.7], [4.2, -0.35], [3.612, 1.568], [2.1, 3.696], [0.672, 5.32], [0.0, 5.6]], "tone": "green_dk"},
+    {"shape": "lathe", "bone": "head", "origin": [-14.34, 9.8, 50.9], "axis": [-0.454, 0.129, 0.959], "squash": [1.0, 0.55], "segs": 12, "profile": [[0.0, -0.7], [3.2, -0.35], [2.752, 1.148], [1.6, 2.706], [0.512, 3.895], [0.0, 4.1]], "tone": "green_dk", "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [-15.703, 9.8, 43.4], "axis": [-0.502, 0.123, 0.854], "squash": [1.0, 0.55], "segs": 12, "profile": [[0.0, -0.7], [3.2, -0.35], [2.752, 1.148], [1.6, 2.706], [0.512, 3.895], [0.0, 4.1]], "tone": "green_dk", "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [-14.781, 9.8, 35.9], "axis": [-0.471, 0.127, 0.763], "squash": [1.0, 0.55], "segs": 12, "profile": [[0.0, -0.7], [3.2, -0.35], [2.752, 1.148], [1.6, 2.706], [0.512, 3.895], [0.0, 4.1]], "tone": "green_dk", "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [-8.0, 0.0, 59.7], "axis": [-0.3, 0.0, 0.95], "squash": [0.62, 1.0], "segs": 12, "profile": [[0.0, -0.7], [3.0, -0.35], [2.58, 1.064], [1.5, 2.508], [0.48, 3.61], [0.0, 3.8]], "tone": "green_dk"},
+    {"shape": "ellipsoid", "bone": "head", "center": [9.6, 0.0, 27.65], "r": [6.6, 20.6, 2.7], "n": 3.2, "segs": 40, "rows": 14, "tone": {"by": "normal_up", "steps": [[-0.45, "green_dk"], [0.7, "green"]], "else": "green_lt"}},
+    {"shape": "lathe", "bone": "head", "origin": [13.0, 0.0, 26.9], "axis": [0.985, 0.0, -0.174], "squash": [1.0, 0.26], "segs": 32, "profile": [[0.0, -2.0], [9.0, -1.6], [12.6, 0.0], [12.2, 4.0], [10.6, 9.0], [9.5, 13.0], [9.6, 15.5], [10.6, 18.0], [10.2, 20.0], [7.8, 21.7], [3.8, 22.6], [0.0, 22.9]], "tone": {"by": "normal_up", "steps": [[-0.45, "green_dk"], [0.7, "green"]], "else": "green_lt"}},
+    {"shape": "dome", "bone": "head", "center": [31.317, 3.3, 25.85], "axis": [0.3, 0.25, 1.0], "r": 2.1, "bulge": 1.7, "segs": 14, "rows": 4, "tone": "green_dk", "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [34.075, 2.4, 22.684], "axis": [0.0, 0.0, -1.0], "segs": 8, "profile": [[0.0, -0.4], [1.1, -0.2], [0.902, 1.125], [0.418, 2.125], [0.0, 2.5]], "tone": {"by": "normal_front", "steps": [[-0.2, "shell_sh"]], "else": "white"}, "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [32.302, 9.28, 22.996], "axis": [0.0, 0.0, -1.0], "segs": 8, "profile": [[0.0, -0.4], [1.2, -0.2], [0.984, 1.26], [0.456, 2.38], [0.0, 2.8]], "tone": {"by": "normal_front", "steps": [[-0.2, "shell_sh"]], "else": "white"}, "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [28.363, 8.74, 23.691], "axis": [0.0, 0.0, -1.0], "segs": 8, "profile": [[0.0, -0.4], [1.15, -0.2], [0.943, 1.17], [0.437, 2.21], [0.0, 2.6]], "tone": {"by": "normal_front", "steps": [[-0.2, "shell_sh"]], "else": "white"}, "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [23.833, 9.15, 24.49], "axis": [0.0, 0.0, -1.0], "segs": 8, "profile": [[0.0, -0.4], [1.15, -0.2], [0.943, 1.17], [0.437, 2.21], [0.0, 2.6]], "tone": {"by": "normal_front", "steps": [[-0.2, "shell_sh"]], "else": "white"}, "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [19.303, 10.532, 25.289], "axis": [0.0, 0.0, -1.0], "segs": 8, "profile": [[0.0, -0.4], [1.1, -0.2], [0.902, 1.125], [0.418, 2.125], [0.0, 2.5]], "tone": {"by": "normal_front", "steps": [[-0.2, "shell_sh"]], "else": "white"}, "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [6.6, 18.6, 25.6], "axis": [0.0, 0.0, -1.0], "segs": 8, "profile": [[0.0, -0.4], [1.15, -0.2], [0.943, 1.17], [0.437, 2.21], [0.0, 2.6]], "tone": {"by": "normal_front", "steps": [[-0.2, "shell_sh"]], "else": "white"}, "mirror": true},
+    {"shape": "lathe", "bone": "head", "origin": [11.2, 18.6, 25.6], "axis": [0.0, 0.0, -1.0], "segs": 8, "profile": [[0.0, -0.4], [1.15, -0.2], [0.943, 1.17], [0.437, 2.21], [0.0, 2.6]], "tone": {"by": "normal_front", "steps": [[-0.2, "shell_sh"]], "else": "white"}, "mirror": true},
+    {"shape": "lathe", "bone": "jaw", "origin": [12.4, 0.0, 22.4], "axis": [0.996, 0.0, -0.087], "squash": [1.0, 0.23], "segs": 28, "profile": [[0.0, -1.6], [7.0, -1.3], [9.6, 0.0], [9.6, 5.0], [8.4, 10.0], [7.7, 14.0], [7.9, 16.5], [6.8, 18.6], [3.3, 19.8], [0.0, 20.1]], "tone": {"by": "normal_up", "steps": [[-0.3, "belly_dk"], [0.55, "belly"]], "else": "belly_lt"}},
+    {"shape": "lathe", "bone": "jaw", "origin": [30.73, 2.6, 21.696], "axis": [0.0, 0.0, 1.0], "segs": 8, "profile": [[0.0, -0.4], [0.8, -0.2], [0.656, 0.675], [0.304, 1.275], [0.0, 1.5]], "tone": {"by": "normal_front", "steps": [[-0.2, "shell_sh"]], "else": "white"}, "mirror": true},
+    {"shape": "lathe", "bone": "jaw", "origin": [27.741, 5.6, 21.958], "axis": [0.0, 0.0, 1.0], "segs": 8, "profile": [[0.0, -0.4], [0.8, -0.2], [0.656, 0.675], [0.304, 1.275], [0.0, 1.5]], "tone": {"by": "normal_front", "steps": [[-0.2, "shell_sh"]], "else": "white"}, "mirror": true},
+    {"shape": "lathe", "bone": "torso", "origin": [0, 0, 0], "axis": [0, 0, 1], "squash": [0.84, 1.0], "segs": 28, "profile": [[0.0, 30.3], [5.5, 29.9], [8.0, 29.1], [9.6, 26.9], [10.4, 23.9], [10.6, 19.9], [10.2, 15.9], [8.8, 12.9], [6.2, 11.1], [0.0, 10.4]], "tone": {"by": "up", "steps": [[14.6, "green_dk"], [26.0, "green"]], "else": "green_lt"}},
+    {"shape": "ellipsoid", "bone": "torso", "center": [8.1, 0.0, 18.8], "r": [1.5, 4.1, 5.0], "n": 4.0, "segs": 24, "rows": 12, "tone": {"by": "up", "steps": [[15.4, "belly_dk"]], "else": "belly"}},
+    {"shape": "tube", "bone": "torso", "r": 0.42, "segs": 6, "tone": "outline", "hull": false, "path": [[9.422, -3.4, 17.2], [9.635, -1.7, 17.2], [9.646, 0.0, 17.2], [9.635, 1.7, 17.2], [9.422, 3.4, 17.2]]},
+    {"shape": "tube", "bone": "torso", "r": 0.42, "segs": 6, "tone": "outline", "hull": false, "path": [[9.422, -3.4, 20.4], [9.635, -1.7, 20.4], [9.646, 0.0, 20.4], [9.635, 1.7, 20.4], [9.422, 3.4, 20.4]]},
+    {"shape": "dome", "bone": "torso", "center": [7.032, -6.1, 20.6], "axis": [0.861, -0.509, -0.05], "r": 2.1, "bulge": 0.7, "segs": 14, "rows": 2, "tone": "outline", "hull": false},
+    {"shape": "dome", "bone": "torso", "center": [7.382, -6.1, 20.6], "axis": [0.861, -0.509, -0.05], "r": 1.45, "bulge": 1.1, "segs": 14, "rows": 3, "tone": "green_light", "hull": false},
+    {"shape": "dome", "bone": "torso", "center": [7.032, 6.1, 20.6], "axis": [0.861, 0.509, -0.05], "r": 2.1, "bulge": 0.7, "segs": 14, "rows": 2, "tone": "outline", "hull": false},
+    {"shape": "dome", "bone": "torso", "center": [7.382, 6.1, 20.6], "axis": [0.861, 0.509, -0.05], "r": 1.45, "bulge": 1.1, "segs": 14, "rows": 3, "tone": "amber", "hull": false},
+    {"shape": "lathe", "bone": "torso", "origin": [-7.873999999999999, 0.0, 23.0], "axis": [-0.62, 0.0, 0.78], "squash": [1.0, 0.6], "segs": 12, "profile": [[0.0, -0.875], [3.25, -0.438], [2.795, 1.155], [1.625, 2.723], [0.52, 3.919], [0.0, 4.125]], "tone": "green_dk"},
+    {"shape": "lathe", "bone": "torso", "origin": [-7.811, 0.0, 17.6], "axis": [-0.62, 0.0, 0.78], "squash": [1.0, 0.6], "segs": 12, "profile": [[0.0, -0.875], [3.25, -0.438], [2.795, 1.155], [1.625, 2.723], [0.52, 3.919], [0.0, 4.125]], "tone": "green_dk"},
+    {"shape": "egg", "bone": "tail_1", "center": [-9.279, 0.0, 12.298], "axis": [-0.868, 0.0, -0.496], "r": 5.7, "half": 5.975, "segs": 18, "rows": 10, "tone": {"by": "normal_up", "steps": [[-0.3, "green_dk"], [0.62, "green"]], "else": "green_lt"}},
+    {"shape": "lathe", "bone": "tail_1", "origin": [-11.313, 0.0, 15.857], "axis": [-0.896, 0.0, 0.868], "squash": [1.0, 0.6], "segs": 12, "profile": [[0.0, -0.875], [3.25, -0.438], [2.795, 1.085], [1.625, 2.558], [0.52, 3.681], [0.0, 3.875]], "tone": "green_dk"},
+    {"shape": "egg", "bone": "tail_2", "center": [-14.568, 0.0, 9.377], "axis": [-0.887, 0.0, -0.461], "r": 4.902, "half": 5.183, "segs": 18, "rows": 10, "tone": {"by": "normal_up", "steps": [[-0.3, "green_dk"], [0.62, "green"]], "else": "green_lt"}},
+    {"shape": "lathe", "bone": "tail_2", "origin": [-16.194, 0.0, 12.505], "axis": [-0.861, 0.0, 0.887], "squash": [1.0, 0.6], "segs": 12, "profile": [[0.0, -0.875], [2.795, -0.438], [2.404, 0.933], [1.397, 2.199], [0.447, 3.166], [0.0, 3.333]], "tone": "green_dk"},
+    {"shape": "egg", "bone": "tail_3", "center": [-19.228, 0.0, 7.282], "axis": [-0.953, 0.0, -0.303], "r": 3.99, "half": 4.234, "segs": 18, "rows": 10, "tone": {"by": "normal_up", "steps": [[-0.3, "green_dk"], [0.62, "green"]], "else": "green_lt"}},
+    {"shape": "lathe", "bone": "tail_3", "origin": [-20.098, 0.0, 10.017], "axis": [-0.703, 0.0, 0.953], "squash": [1.0, 0.6], "segs": 12, "profile": [[0.0, -0.875], [2.275, -0.438], [1.956, 0.76], [1.137, 1.79], [0.364, 2.577], [0.0, 2.712]], "tone": "green_dk"},
+    {"shape": "egg", "bone": "tail_4", "center": [-23.402, 0.0, 6.295], "axis": [-0.997, 0.0, -0.075], "r": 2.8, "half": 3.546, "segs": 18, "rows": 10, "tone": {"by": "normal_up", "steps": [[-0.3, "green_dk"], [0.62, "green"]], "else": "green_lt"}},
+    {"shape": "lathe", "bone": "tail_4", "origin": [-23.573, 0.0, 8.584], "axis": [-0.475, 0.0, 0.997], "squash": [1.0, 0.6], "segs": 12, "profile": [[0.0, -0.875], [1.82, -0.438], [1.565, 0.608], [0.91, 1.432], [0.291, 2.062], [0.0, 2.17]], "tone": "green_dk"},
+    {"shape": "lathe", "bone": "tail_5", "origin": [-26.176, 0.0, 6.196], "axis": [-0.879, 0.0, 0.478], "segs": 14, "profile": [[0.0, -1.4], [1.6, -1.0], [2.3, 0.2], [2.0, 1.6], [1.2, 3.4], [0.45, 5.0], [0.0, 5.8]], "tone": {"by": "normal_up", "steps": [[-0.3, "green_dk"], [0.62, "green"]], "else": "green_lt"}},
+    {"shape": "capsule", "bone": "arm_upper_L", "p0": "arm_upper_L", "p1": "arm_lower_L", "r0": 2.25, "r1": 2.1, "segs": 14, "cap": 3, "tone": "green", "mirror": true},
+    {"shape": "capsule", "bone": "arm_lower_L", "p0": "arm_lower_L", "p1": "hand_L", "r0": 2.0, "r1": 2.0, "segs": 14, "cap": 3, "tone": "green", "mirror": true},
+    {"shape": "capsule", "bone": "arm_lower_L", "p0": {"bone": "hand_L", "along": -1.0}, "p1": {"bone": "hand_L", "along": -0.1}, "r0": 2.3, "r1": 2.3, "segs": 14, "cap": 2, "tone": "green_dk", "mirror": true},
+    {"shape": "egg", "bone": "hand_L", "center": {"bone": "hand_L", "along": 2.912}, "axis": [0, 0.46947, -0.88295], "r": 2.7, "half": 2.75, "segs": 14, "rows": 8, "tone": {"by": "normal_up", "steps": [[-0.45, "green_dk"], [0.6, "green"]], "else": "green_lt"}, "mirror": true},
+    {"shape": "capsule", "bone": "hand_L", "p0": {"bone": "hand_L", "along": 2.312, "offset": [1.375, 0, 0]}, "p1": {"bone": "hand_L", "along": 3.412, "offset": [2.725, 0, 0]}, "r0": 1.05, "r1": 0.95, "segs": 8, "cap": 3, "tone": "green", "mirror": true},
+    {"shape": "capsule", "bone": "leg_upper_L", "p0": "leg_upper_L", "p1": "leg_lower_L", "r0": 2.3, "r1": 2.2, "segs": 14, "cap": 3, "tone": "green_dk", "mirror": true},
+    {"shape": "capsule", "bone": "leg_lower_L", "p0": "leg_lower_L", "p1": "foot_L", "r0": 2.1, "r1": 2.1, "segs": 14, "cap": 3, "tone": "green", "mirror": true},
+    {"shape": "ellipsoid", "bone": "foot_L", "center": [1.4, 4.0, 1.95], "r": [4.6, 3.0, 1.95], "n": 3.0, "segs": 22, "rows": 10, "tone": {"by": "up", "steps": [[1.0, "green_dk"]], "else": "green"}, "mirror": true},
+    {"shape": "lathe", "bone": "foot_L", "origin": [5.3, 2.5, 1.1], "axis": [1, 0, -0.12], "segs": 8, "profile": [[0.0, -0.4], [0.72, -0.2], [0.6, 0.6], [0.25, 1.25], [0.0, 1.5]], "tone": {"by": "normal_up", "steps": [[0.2, "shell_sh"]], "else": "white"}, "mirror": true},
+    {"shape": "lathe", "bone": "foot_L", "origin": [5.3, 4.0, 1.1], "axis": [1, 0, -0.12], "segs": 8, "profile": [[0.0, -0.4], [0.72, -0.2], [0.6, 0.6], [0.25, 1.25], [0.0, 1.5]], "tone": {"by": "normal_up", "steps": [[0.2, "shell_sh"]], "else": "white"}, "mirror": true},
+    {"shape": "lathe", "bone": "foot_L", "origin": [5.3, 5.5, 1.1], "axis": [1, 0, -0.12], "segs": 8, "profile": [[0.0, -0.4], [0.72, -0.2], [0.6, 0.6], [0.25, 1.25], [0.0, 1.5]], "tone": {"by": "normal_up", "steps": [[0.2, "shell_sh"]], "else": "white"}, "mirror": true}
+  ]
+}
