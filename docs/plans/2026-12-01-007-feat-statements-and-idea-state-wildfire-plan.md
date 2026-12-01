@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12, 13, 16 and 17 added by the orchestrator and amendments 9, 10, 11, 14, 15, 18 and 19 ruled by the owner (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12, 13, 16 and 17 added by the orchestrator and amendments 9, 10, 11, 14, 15, 18, 19 and 20 ruled by the owner (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -365,6 +365,18 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
     not simply removed. It remains the behaviour of this plan's page by default. The pre-simulation
     opening is designed and sketched under plan 010 (its unit C11), behind a switch; when that switch
     is on, amendment 11 does not apply. Nothing in plan 007 builds the opening.
+20. **The statement card's strings are reviewed** (the owner, 2026-12-01). Amendments 16 and 17 left
+    the card's strings that the plan did not word to be reviewed before the plan closes. They were put
+    to the owner on a private review page with flood's statements ("Flood Statement Review", 21 card
+    strings with ids `CARD-<key>`), and the owner then told the session "statement review completed".
+    Read back from the page's store and saved verbatim on branch `reporting` at
+    `docs/pedagogy/review/answers-2026-12-01-flood/responses.json`. Result: 20 strings `approve`; one
+    `edit`, `cardLabel` (the card's name for screen readers), from "A statement to think about" to the
+    owner's new wording, typed as `"To think about"` with the quotation marks. The orchestrator applied
+    it without the quotation marks, reading them as marking the phrase, not as part of it: the label is
+    now `To think about`. If the owner meant the marks to be spoken, that is a one-line change in
+    `apps/activity/src/features/statement-words.ts`. This closes what T3's tick note listed as still
+    owed.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test
