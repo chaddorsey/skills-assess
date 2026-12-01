@@ -65,7 +65,7 @@ These are the owner's. No unit that depends on one starts until it is answered a
 
 - **E1. Wording gate.** Every statement shown to a student, and every card's ask or tell wording, is
   plan 006's own and unreviewed (`statements.json` `_about`; GAPS.md §4 Q6). Proposed: the owner and one
-  teacher review the wildfire set (42 `ST-W` and 6 `ST-X` statements) in a review sheet produced by unit
+  teacher review the wildfire set (47 `ST-W` and 6 `ST-X` statements) in a review sheet produced by unit
   T0. Only approved wording enters the code. Agree, or name another reviewer?
 - **E2. Question capture.** Should the Hazbot page host the curriculum's questions (GAPS.md §3 unit 0)?
   This plan proceeds **without** them: wildfire's `shown-by` triggers then come only from simulation
