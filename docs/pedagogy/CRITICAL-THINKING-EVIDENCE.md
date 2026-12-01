@@ -375,6 +375,72 @@ Each has a comment field in the HTML companion.
 
   _Your comment:_
 
+## 8. The owner's comments, 2026-12-01
+
+The owner typed these into the review page's comment fields on 2026-12-01 and then told the session
+"responded to the new page now". They were read back from the page's store and are copied here
+verbatim. They are comments on a thinking document, not approvals of any plan.
+
+| Item | The owner's comment |
+|---|---|
+| Q1 | The intent is to assign them for research and evaluation; they won't be shown to a student at present, but will be made available for evaluators and teachers. Revisit that rule as needed to consider a teacher dashboard or to provide a learner "card" identifying proficiency levels and connecting them to evidence. |
+| Q2 | Sure, but we will want to push ourselves toward more coverage rather than less so we can identify the needs and fragile points early on. |
+| Q3 | There should be questions that students answer freely and contain qualifications of basis, asking whether it's their opinion or based on something, and how certain they are. These may appear without runs at times we deem valuable. |
+| Q4 | This is feedback to teachers as formative assessment first and foremost. As we're developing it, it's also for evaluation and research to improve the tool. However, ultimately such systems will feed portraits of graduates, learner cards, and portable learning records, so we will want to think about where and how reliability could come into the picture down the line. (Might also come from teacher verification of sampled material from the work/judgments, etc.) This will be an evolving area, but we will want a sample "dashboard" and "learning card" early on to give us a sense of how those get formed, how they display and make available the evidence trains underlying ratings, how to identify and follow learners' improvement over time, and how to make all of the above better iteratively. But formative assessment information for teachers is the touchstone. |
+| Q5 | Middle and high school. We can rewrite level cues if needed, but shouldn't rewrite rubrics from Carnegie or the LAK paper. |
+| Q6 | That's okay for now -- yes; we may attach additional student actions to these in order to add even more credibility but that can come in later steps. |
+| Q7 | We will use anonymized student IDs so no personally identifiable information is included. We will do tests with hosted models, but may later consider a combination. But we'll be integrating remote hosted models early on. |
+| Q8 | This is deferred to later on, but will ultimately be a part of our validity and reliability we expect. |
+| Q9 | We want to use all of these for critical thinking -- they may require different constructs and affordances -- a flood run is evidence and reflection on it is reasoning. Similarly, the state of a Connected Bio model holds evidence and observations, tests, and cited states/pages potentially with commentary are potential evidence of critical thinking as well. |
+| O1 | This is very good, especially given those rubric levels, yes. |
+| O2 | Definitely we want this -- we *always* want rich, inspectable evidence underlying our assignment of a student to a rubric level. |
+| O3 | Yes indeed -- it's critical to have both true statements and known misconceptions built into what's shown/offered. |
+| O4 | Yes for certain—this is a must. |
+| O5 | This is good, yes -- we may occasionally suppress it to avoid fatigue, but we can't measure what we don't collect. |
+| O6 | Yes -- this is a good way to test things. |
+| O7 | We will want to think carefully about how we integrate question-asking into this model so we ensure it does not become a glorified worksheet. But the pedagogy behind those questions is essential, and questions, answers, arguments, and explanations are the stuff of science learning in many ways, so they should be leveraged. |
+| O8 | We're sticking to critical thinking for now. |
+
+### What the comments settle, and what they open
+
+Settled as direction:
+
+- **Purpose (Q4).** Formative assessment for teachers is the touchstone; research and evaluation while
+  the tool is developed; later, learner cards, portraits of a graduate and portable learning records.
+- **Levels (Q1).** Levels are assigned for evaluators and teachers and are not shown to a student "at
+  present". Every level must rest on inspectable evidence (O2).
+- **Scope.** All three simulations (Q9), middle and high school (Q5), critical thinking only (O8), and
+  toward more indicators, not fewer (Q2).
+- **The rubric is not rewritten (Q5).** Our level cues may be; the Carnegie–ETS descriptors are used as
+  written. (The comment says "the LAK paper"; the paper read for this document is from EDM 2026.)
+- **Wanted:** the assistance state as the support dimension (O1), evidence packets (O2), true statements
+  as well as misconceptions (O3), two-run citation as "a must" (O4), a certainty question that may be
+  suppressed at times (O5), an offline replay (O6), and runs treated as sources for now (Q6).
+
+Opened, and each needs a plan before anything is built:
+
+1. **Plan 007's no-score rule and levels for teachers.** Plan 007 forbids a score, verdict or number on a
+   response or an idea, and its no-score test enforces it on the learner state. A level shown to a
+   teacher has to live somewhere that rule does not reach, or the rule has to be amended. The owner's
+   words: "Revisit that rule as needed". Not yet revisited.
+2. **A sample teacher dashboard and learner card, early (Q4).** Not in any plan. It would show the
+   evidence trail under each rating and change over time.
+3. **Free questions with a basis and a certainty (Q3).** A new kind of student input: an answer, whether
+   it is an opinion or based on something, and how sure. It overlaps avatar-plan unit 17 (question
+   capture), which the owner ruled is its own plan, and O7's warning that it must not become "a
+   glorified worksheet".
+4. **Hosted models, early (Q7).** Every approved plan (003, 004, 007, 008, 009) forbids calling a model
+   API, spending money or sending records anywhere. Q7 states the direction (anonymised student ids,
+   tests with hosted models) but changes none of those boundaries by itself; the plan that introduces
+   a model must say what is sent, to whom, at what cost, and how a name typed into a text box is
+   kept out (plan 003 amendment 55 records that this is not detected today).
+5. **Flood and Connected Bio (Q9).** Run and fact derivation exist only for wildfire. The owner's framing
+   for the others: a flood run is evidence and reflection on it is reasoning; a Connected Bio model
+   state, observations, tests and cited states or pages with commentary are evidence. These need
+   their own evidence kinds; section 3's table is wildfire's.
+6. **Human coding and reliability (Q8).** Deferred by the owner; teacher verification of sampled
+   judgements is one suggested source of reliability (Q4).
+
 ## Not verified
 
 - The level each rubric cell belongs to was recovered from text positions, not from a rendered page; the
