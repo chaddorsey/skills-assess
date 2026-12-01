@@ -367,8 +367,8 @@ below; later amendments to this plan start at **78**.
     left the file alone and reported.
 
 93. **S12 may add Connected Bio's tables to the three vocabulary unions in
-    `packages/contracts/src/actions.ts`** (recorded 2026-11-30 by the orchestrator; **not
-    yet confirmed by the owner**). S7 made `AnyAnchorId`, `RegionName` and `GraphSeries`
+    `packages/contracts/src/actions.ts`** (recorded 2026-11-30 by the orchestrator;
+    **confirmed by the owner on 2026-11-30**). S7 made `AnyAnchorId`, `RegionName` and `GraphSeries`
     unions across simulations, written out in `packages/contracts/src/actions.ts`
     (`docs/completion/S7.md`, "Gap for S12"). Flood's tables are already in the unions and
     start to contribute when S9 makes them `as const`; Connected Bio's are not, and
