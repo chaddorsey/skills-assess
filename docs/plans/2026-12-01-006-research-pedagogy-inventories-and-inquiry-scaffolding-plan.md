@@ -124,9 +124,14 @@ requested. Deer mouse yes. The signs are word-capable now."
   carries a word; P10 and P11 treat that sentence as out of date, read the family
   session's current sign specification before writing any statement placement, and
   record which file and date they read.
-- **D4 and D7: not answered.** D4 (aggregate student evidence for flood or Connected
-  Bio) stays open. D7 uses its default: abstract plus any open-access version, marked as
-  such.
+- **D4: answered for this pass** (the owner, 2026-12-01: "I'll work on student evidence
+  but this pass will need to run without for now"). This plan runs with no student
+  evidence for flood or Connected Bio. Every store entry that would rest on it (how
+  common a misconception is among these modules' students, which page states occur) is
+  marked `no student evidence yet`, so a later pass can find and fill them. Wildfire's
+  aggregate findings in `docs/research/pedagogy/` are still cited.
+- **D7: not answered; the default applies** — abstract plus any open-access version,
+  marked as such.
 
 ## Outputs, and where they live
 
