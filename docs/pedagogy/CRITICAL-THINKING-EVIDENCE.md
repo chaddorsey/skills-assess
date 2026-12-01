@@ -13,9 +13,13 @@ review page) has a comment field under each one.
 | *Skills Progressions, Vol. 1* (Carnegie Foundation and ETS, 2026), "Critical Thinking", pages 22 to 26 | A progression with four subskills, nine indicators (most split into A and B), and four levels: Exploring, Analyzing, Integrating, Extending | The rubric to align to |
 | Peczuh, Ashok Kumar, Baker and others, "Toward LLM-supported Automated Assessment of Critical Thinking Subskills", EDM 2026 | Human and language-model scoring of 500 student argumentative essays against an earlier, three-level version of the same progression | How hard each subskill is to score reliably, and what goes wrong |
 
-Both were read in full as extracted text. For the rubric, the level each cell belongs to was recovered
-from the position of the text on the page. Six "B" indicators have three descriptors, not four: there
-is no separate Analyzing cell (1.1B, 1.3B, 2.2B, 3.1B, 4.1B, 4.2B).
+Both were read in full as extracted text. For the rubric, the level each cell belongs to was first
+recovered from the position of the text on the page, and that reading was wrong in one respect,
+corrected on 2026-12-01 from rendered page images (plan 010 unit C0): the progression has 17 parts and
+62 cells (indicator 3.2 has an A part only), and six "B" parts (1.1B, 1.3B, 2.2B, 3.1B, 4.1B, 4.2B)
+have three descriptors because they share one Exploring cell with their A part; each has its own
+Analyzing, Integrating and Extending descriptors. This document first said they lacked an Analyzing
+cell. The rubric as published is in `docs/pedagogy/CT-RUBRIC.md`, which wins over anything here.
 
 The definition the progression uses: critical thinking is "the skill and disposition to actively seek
 and evaluate information and construct evidence-based arguments to reach well-founded conclusions or

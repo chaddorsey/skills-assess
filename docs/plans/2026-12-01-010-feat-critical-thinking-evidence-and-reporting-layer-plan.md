@@ -165,6 +165,21 @@ causal engine ported to flood.
 for avatar-plan units 16 and 17, which is not yet written; help offered by consent ("do you want a
 hint?") is noted for a later plan.
 
+**The rubric's shape, corrected** (2026-12-01, from unit C0; the orchestrator checked the image of page
+23 itself). The draft and `CRITICAL-THINKING-EVIDENCE.md` said the progression has 18 parts and 66
+level cells and that six "B" parts lack an Analyzing descriptor. Both were the orchestrator's errors,
+made from extracted text positions before any page could be rendered. As printed on pages 23, 25 and
+26: there are **17 parts** (indicator 3.2 has an A part only) and **62 cells**; and in the six
+three-cell parts (1.1B, 1.3B, 2.2B, 3.1B, 4.1B, 4.2B) the level with no cell of its own is
+**Exploring**: one Exploring cell spans the A and B rows of the indicator, and each B part has its own
+Analyzing, Integrating and Extending descriptors. So every descriptor the earlier documents filed
+under a B part's "Exploring" is in fact its Analyzing descriptor. `docs/pedagogy/CT-RUBRIC.md` and
+`docs/pedagogy/store/authored/ct-rubric.json` are right; where they differ from
+`CRITICAL-THINKING-EVIDENCE.md` they win. Read C0's "66 cells" and "18 parts" below as 62 and 17. This
+plan's bail-out "C0's check finds a cell assigned to the wrong level in
+`CRITICAL-THINKING-EVIDENCE.md`" fired; it is a correction of fact, with nothing for the owner to
+choose, and is reported to the owner as such.
+
 **Where this plan is executed, and two names fixed** (the orchestrator, 2026-12-01). Plan 010 runs on
 branch `reporting`, in worktree `~/.hazbot-worktrees/reporting`, created from branch `statements` at
 `e152aa7`; plan 007 continues on `statements` and is merged into `reporting` when it closes a unit this
@@ -333,7 +348,13 @@ decides a level; Sonnet 5.5 for inventories, generators and pages; the orchestra
 verifies every claim by running the tests, reads every diff that can change a rating, and keeps
 amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not verified" section.
 
-- [ ] **C0: The rubric as data.**
+- [x] **C0: The rubric as data.**
+  *(Ticked 2026-12-01 with the correction above. The orchestrator reran the generator (hashes
+  `ccba8938…` for the contracts table and `9e12b3ea…` for `CT-RUBRIC.md`, the same on a rerun), its 5
+  tests, and `tsc` and Vitest in `packages/contracts` (38); counted 4 subskills, 9 indicators and 17
+  parts in the stored file; and compared indicator 1.1's and 1.3's rows with the rendered image of
+  page 23. The other pages' cells were checked by the C0 agent against images, not by the
+  orchestrator. Evidence: `docs/completion/C0.md`.)*
   - **What:** `docs/pedagogy/store/authored/ct-rubric.json`: the four subskills, nine indicators with
     their A and B parts, and each level's descriptor, verbatim, with page numbers; six "B" parts have
     no Analyzing descriptor and are stored so. A generator writes a contracts table

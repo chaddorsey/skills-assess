@@ -11,7 +11,7 @@ Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, no remote. Work only in worktree `~
 **Completion metrics**
 - **C0:**
   - `node scripts/pedagogy-ct-rubric.mjs` run twice leaves `packages/contracts/src/rubrics/critical-thinking.ts` and `docs/pedagogy/CT-RUBRIC.md` with identical bytes.
-  - A test counts 4 subskills, 9 indicators, 18 parts and 66 level cells.
+  - A test counts 4 subskills, 9 indicators, 17 parts and 62 level cells.
   - `docs/completion/C0.md` lists each cell with the page image it was checked on.
 - **C1:**
   - `docs/pedagogy/store/authored/claim-kinds.json` gives every statement in `statements.json` one of five kinds: effect, condition, interaction, mechanism, whole.
