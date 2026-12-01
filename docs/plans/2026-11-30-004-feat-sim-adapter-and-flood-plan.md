@@ -367,13 +367,61 @@ below; later amendments to this plan start at **78**.
     left the file alone and reported.
 
 93. **S12 may add Connected Bio's tables to the three vocabulary unions in
-    `packages/contracts/src/actions.ts`** (recorded 2026-11-30 by the orchestrator; **not
-    yet confirmed by the owner**). S7 made `AnyAnchorId`, `RegionName` and `GraphSeries`
+    `packages/contracts/src/actions.ts`** (recorded 2026-11-30 by the orchestrator;
+    **confirmed by the owner on 2026-11-30**). S7 made `AnyAnchorId`, `RegionName` and `GraphSeries`
     unions across simulations, written out in `packages/contracts/src/actions.ts`
     (`docs/completion/S7.md`, "Gap for S12"). Flood's tables are already in the unions and
     start to contribute when S9 makes them `as const`; Connected Bio's are not, and
     `actions.ts` is not in S12's Files list. Permitted: the three union lines, and the
     import they need. No other change to that file. Not a bail-out condition.
+
+94. **Edits S9 needs outside its Files list, and two rulings on its scope** (recorded
+    2026-11-30 by the orchestrator; **not yet confirmed by the owner**). The S9 agent
+    stopped before writing code and reported six points; nothing was committed.
+    (a) `apps/activity/src/realisers/highlight.ts`, `describeRegion` (line 56 on branch
+    `wave5`): one added `default` case. It is an exhaustive `switch` over `RegionName`;
+    once flood's region names are `as const` the union widens and `tsc` fails in
+    `apps/activity` (measured by the S9 agent: `TS2366` at `highlight.ts(56,49)`).
+    Wildfire's words do not change.
+    (b) Tests that pin flood's emptiness: in
+    `apps/activity/src/realisers/capabilities.test.ts` (the flood cases near lines 50, 168,
+    208 and 318 on `wave5`) and
+    `apps/activity/src/sims/wildfire-model/bridge-members.test.ts:40-43`, S9 may use a
+    stand-in declared in the test file: `floodAdapter` without `graphRead`, `regions`,
+    `camera` and `scripts`, with the empty layout `{barControls: [], panel: null}`. No
+    expected value changes; S9 asserts flood's new members in its own tests. Same pattern
+    as amendments 87 and 92.
+    (c) `apps/activity/src/features/actions.ts`, `standingSpot`: **only if a measurement
+    in the real build shows it is needed.** The agent computed, from plan 003 amendment
+    60's reach numbers, that the existing rule leaves the hand about 74 px from a bar
+    control and 56 px from a gauge; that is arithmetic, not a measurement, and wildfire's
+    `geometry.spec.ts` passes with the same rule. S9 first fills flood's layout and
+    measures. If the hand is then outside the scenario's distance, S9 may add a standing
+    rule driven by optional fields of the simulation's layout, leaving every wildfire path
+    unchanged (gate B's `geometry`, `view`, `hazbot-on-surface` and `m2` are the check).
+    (d) `apps/activity/src/features/actions.ts`, `CAPABILITY_NEEDS` and `hasCapability`:
+    **Hazbot does not move flood's camera in this plan.** Attaching `regions` and `camera`
+    to flood (needed to project a gauge) would switch on `view` and `restoreView`, which
+    move the simulation's camera through the patched controls. That is no press, but no S9
+    scenario covers it and it would change what the student sees in flood. Flood's camera
+    member is marked read-only and `view` and `restoreView` are refused on such a
+    simulation with a reason saying so; S9 makes that edit and tests it. Reversible by the
+    owner later. Rejected: implementing the camera write untested.
+    (e) The gauge's height: S9 accepts the bridge's existing world mapping (the gauge as a
+    region with a fractional centroid) and records the error it measures; the agent
+    estimates about 1.2 px top-down and 8.5 px at an 81° tilt, inside the 40 px metric. No
+    per-simulation world mapping is added to `packages/sim-host/src/bridge/projection.ts`.
+    (f) The scenario "the hand within `HAND_GAP` + 4 px of each bar control and Hazbot's box
+    intersects no bar control": the agent computes that both cannot hold for most of
+    flood's bar (controls 0–21 px apart in S3's rectangles). S9 measures it in our page. If
+    both cannot hold, that scenario fails with the measurements written down and the rest
+    of S9 proceeds; the wording is not changed by the unit. It is not among the goal
+    statement's S9 metrics (rings within 4 px; hand within 40 px of the graph line and of
+    `gauge-1`; nothing pressed).
+    (g) The stale comments in `apps/activity/src/sims/flooding-model/adapter.ts` (header
+    and lines 66–68) may be corrected; comments only.
+    None is a bail-out condition: no patch beyond K10's, no engine change, no gate B
+    expected value, no press.
 
 ## Problem frame
 
