@@ -219,7 +219,10 @@ describe("the inspector with and without an engine on the adapter", () => {
   });
 
   it("no lifecycle: zero runs and the no-lifecycle empty state", () => {
-    const v = genericRuns(twoRuns, floodAdapter);
+    // Amendment 87: flood has a run lifecycle since S5; a stand-in without one.
+    const { runLifecycle: _l, runData: _d, ...rest } = floodAdapter;
+    const noLifecycle: typeof floodAdapter = rest;
+    const v = genericRuns(twoRuns, noLifecycle);
     expect(v).toEqual({ lifecycle: false, runs: [], inProgress: null, abandoned: [] });
   });
 
@@ -233,6 +236,9 @@ describe("the inspector with and without an engine on the adapter", () => {
   });
 
   it("the generic Runs view for zero runs shows the empty-state line", () => {
+    // Amendment 87: flood has a run lifecycle since S5; a stand-in without one.
+    const { runLifecycle: _l, runData: _d, ...rest } = floodAdapter;
+    const noLifecycle: typeof floodAdapter = rest;
     // jsdom ships no types; only its window is used here.
     const { JSDOM } = createRequire(import.meta.url)("jsdom") as { JSDOM: new (html: string) => { window: Window & typeof globalThis } };
     const { window } = new JSDOM("<!doctype html><body></body>");
@@ -242,7 +248,7 @@ describe("the inspector with and without an engine on the adapter", () => {
     try {
       const ctx = { entries: [], derived: () => { throw new Error("no derive"); }, now: 0, live: true, engine: null, seqLink: (s: number) => window.document.createElement("span").appendChild(window.document.createTextNode(`#${s}`)).parentElement!, waitSince: () => null };
       const panel = window.document.createElement("div");
-      renderGenericRuns(panel, ctx, genericRuns([], floodAdapter));
+      renderGenericRuns(panel, ctx, genericRuns([], noLifecycle));
       expect(panel.querySelector('[data-testid="inspector-runs-empty"]')?.textContent).toBe(RUNS_EMPTY_NO_LIFECYCLE);
       expect(panel.querySelectorAll('[data-testid="inspector-run"]')).toHaveLength(0);
       renderGenericRuns(panel, ctx, genericRuns(twoRuns.slice(0, 1), wildfireAdapter));
