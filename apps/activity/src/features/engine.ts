@@ -2,6 +2,16 @@
 // main.ts only when the page URL carries `engine=causal`; without it this
 // module's mount is never called and nothing of the engine exists.
 //
+// Plan 004, unit S6 (K1, K7, amendment 69): the URL asks for an engine by name
+// (`engine=causal`), and the page's simulation says which engine it has, by
+// name, in its adapter's `engine` member (wildfire: `{ name: "causal" }`; the
+// member names the engine rather than importing it, because only this module
+// may import `engine/index`). A simulation without the member — flood,
+// Connected Bio — has none: `engine=causal` there constructs nothing, mounts
+// no thinking box, and is refused with a stated reason (chooseEngine,
+// startEngine). The inspector, when open, states that the simulation has no
+// engine (features/inspector/mount.ts, S4).
+//
 // This file is the engine's only DOM: the page's CARD at the top of the
 // thinking region (plan amendments 43, 46, 47), where the ACTIVITY — never
 // Hazbot — puts a question with statements to pick from, or one plain
@@ -18,7 +28,7 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
-import { ENGINE_TIMING, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { createExternal } from "../engine/external/propose";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
@@ -127,6 +137,58 @@ function createCard(region: HTMLElement, onAnswer: (questionId: string, choice: 
 }
 
 const plain = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
+
+// ---- Plan 004, unit S6: which engine, if any -----------------------------------
+
+// What the page's `engine` parameter asks of its simulation.
+export type EngineChoice =
+  | { readonly kind: "off" }
+  | { readonly kind: "on"; readonly name: string }
+  | { readonly kind: "refused"; readonly asked: string; readonly reason: string };
+
+// The name of the engine the adapter's `engine` member names, or null when the
+// simulation has none.
+export function engineName(sim: Pick<SimAdapter, "engine">): string | null {
+  const engine = sim.engine;
+  if (typeof engine !== "object" || engine === null) return null;
+  const name = (engine as { readonly name?: unknown }).name;
+  return typeof name === "string" && name.length > 0 ? name : null;
+}
+
+// `search` is `location.search`. No `engine` parameter: off, as before. A
+// name the simulation has: on. Anything else is refused, and nothing of the
+// engine is constructed (for wildfire, `engine=` with another name was
+// already "off"; it now also says why).
+export function chooseEngine(search: string, sim: Pick<SimAdapter, "key" | "engine">): EngineChoice {
+  const asked = new URLSearchParams(search).get("engine");
+  if (asked === null) return { kind: "off" };
+  const has = engineName(sim);
+  if (has === null) {
+    return { kind: "refused", asked, reason: `engine=${asked} is refused: the simulation "${sim.key}" has no engine` };
+  }
+  if (asked !== has) {
+    return { kind: "refused", asked, reason: `engine=${asked} is refused: the simulation "${sim.key}" has the engine "${has}" only` };
+  }
+  return { kind: "on", name: has };
+}
+
+// Mounts the thinking box and the engine only for "on"; for "refused" it
+// mounts nothing and puts the reason where tests and a developer can read it
+// (`window.__hazbot.engineRefused`, the console). Returns the engine, or null.
+export function startEngine<E>(
+  choice: EngineChoice,
+  ctx: Pick<FeatureContext, "debug">,
+  mounts: { readonly thinking: () => void; readonly engine: () => E },
+): E | null {
+  if (choice.kind === "refused") {
+    ctx.debug.engineRefused = choice.reason;
+    console.warn(choice.reason);
+    return null;
+  }
+  if (choice.kind === "off") return null;
+  mounts.thinking();
+  return mounts.engine();
+}
 
 export function mountEngine(ctx: FeatureContext, actions: Actions): Engine {
   const model = modelParam(window.location.search);
