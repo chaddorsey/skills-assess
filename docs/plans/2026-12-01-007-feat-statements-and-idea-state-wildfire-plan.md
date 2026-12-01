@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, and amendment 8 added by the orchestrator (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendment 8 added by the orchestrator and amendment 9 ruled by the owner (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -129,6 +129,21 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
      three uncounted runs the spec is written up as "not verified, load" in the completion note and the
      goal goes on. Ports 5173, 5193, 5197 and 5198 belong to other sessions; never stop a server on
      them.
+9. **T2 may change two expected values in `packages/contracts/src/engine.test.ts`** (the owner's
+   ruling, 2026-12-01). The T2 agent stopped before changing anything, on Goal A's bail-out "an
+   existing test passes only with a changed expected value": the test "Unit E7: intent-refused is an
+   evidence kind (the last, fourteen in all)" at lines 190 to 192 pins
+   `EVIDENCE_KINDS.at(-1)` to `"intent-refused"` and the tuple's length to 14, and a new record kind
+   must be appended to `EVIDENCE_KINDS` (`packages/contracts/src/evidence.ts`), which lists every kind.
+   The orchestrator read the lines and confirmed them, then asked the owner. Owner: "Allow the two edits
+   (Recommended)": append `"statement"` to `EVIDENCE_KINDS` and change exactly those two expected values
+   to `"statement"` and 15 (the test's title may be corrected to match). No other existing expected
+   value may change. Rejected: a second tuple for the new kind with a widened `EvidenceKind` type, which
+   leaves the test unedited but stops `EVIDENCE_KINDS` listing every kind, against its own comment and
+   what the test guards.
+   Also found by the T2 agent and binding on T2: contracts may export no function
+   (`packages/contracts/src/contracts.test.ts`, K4), so the runtime validator for `statement` entries
+   lives in `apps/activity/src/evidence/`, and contracts holds types and type-level tests only.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test
@@ -211,7 +226,12 @@ amendments" above.** The text below is each question as it was put.
 Model and orchestration follow plan 004's convention. The orchestrator verifies each unit's claims before
 the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not verified" section.
 
-- [ ] **T0: Wording review sheet.**
+- [x] **T0: Wording review sheet.**
+  *(Ticked 2026-12-01. The orchestrator reran every Goal A metric for T0 on the working tree: the
+  generator gave `7c60bddffe94552dd4eb604b2299607c9adff31c` on two runs; the sheet has 47 `ST-W` and 6
+  `ST-X` rows and 22 ask rows (11 wildfire cards, 2 ask wordings each); the reader exits 1 on the blank
+  sheet, naming `ST-W-001`; `npm run test:scripts` passes 36 of 36; `approved-statements.json` does not
+  exist. Evidence: `docs/completion/T0.md`.)*
   - **What:** a script generates `docs/pedagogy/review/wildfire-statements.md` from `statements.json` and
     `scaffolds.json`. For each wildfire statement it gives the id, words, node, pages, the responses it
     supports and the card's leads-to text, plus each card's ask wording. It adds an empty "decision" column
