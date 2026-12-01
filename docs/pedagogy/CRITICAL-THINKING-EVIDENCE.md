@@ -408,7 +408,15 @@ Settled as direction:
 - **Purpose (Q4).** Formative assessment for teachers is the touchstone; research and evaluation while
   the tool is developed; later, learner cards, portraits of a graduate and portable learning records.
 - **Levels (Q1).** Levels are assigned for evaluators and teachers and are not shown to a student "at
-  present". Every level must rest on inspectable evidence (O2).
+  present". Every level must rest on inspectable evidence (O2). After reading this section the owner
+  added, the same day: "on Q1 we want to make a run at assigning automatically FWIW". So the aim is
+  automatic assignment of levels, not levels by people first. That changes section 6: layer 3
+  ("level judgements, by people first") becomes an automatic first pass, with human coding as the
+  later check on it (Q8, deferred). The EDM paper's figures are the caution: its best automatic
+  scorer agreed with people at 0.61 overall and 0.23 to 0.74 by subskill, and could not score a
+  subskill it had no coded examples for. For the five indicators that need no text (section 4's
+  summary), an automatic level can be a rule over record-derived descriptors and the assistance
+  state, which is deterministic and inspectable; for the four that need text, it needs a model.
 - **Scope.** All three simulations (Q9), middle and high school (Q5), critical thinking only (O8), and
   toward more indicators, not fewer (Q2).
 - **The rubric is not rewritten (Q5).** Our level cues may be; the Carnegie–ETS descriptors are used as
