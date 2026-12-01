@@ -165,6 +165,26 @@ causal engine ported to flood.
 for avatar-plan units 16 and 17, which is not yet written; help offered by consent ("do you want a
 hint?") is noted for a later plan.
 
+**The owner's comments on the three sketches** (2026-12-01; verbatim in `docs/completion/C2.md` and
+`docs/completion/C11.md`, each with what it changes).
+- *Dashboard and learner card.* C9 follows `docs/completion/C2.md`, "What they change for C9": the
+  class view filtered per simulation with a per-activity view inside it; a rating per simulation as
+  well as per activity; the systems profile on its own page, normalised by opportunity; no overall
+  figures yet; no "draft rules" in cells.
+- *The opening (C11).* The owner redirected the sketch: the opening is a short captioned video clip
+  followed by two open questions ("What do you know about floods and what causes them?" and "What are
+  some things you wonder about or would like to know about floods?", and their equivalents for other
+  scenarios), not statements with stances. Both forms (a modal over the simulation with an always-live
+  "Start Exploring", and beside the simulation), behind a switch settable per activity and layout; the
+  opening first, the wordless tour after it is dismissed; on the first page of each simulation's first
+  activity; an opening answer is its own kind of record entry. **C11's "Done when" is replaced by:**
+  with the switch off, plan 007's `statement.spec.ts` passes unedited; with it on, an end-to-end test
+  on wildfire's and on flood's first page sees the opening, types an answer to each question,
+  dismisses it, and finds two opening entries in the record before any run and the simulation usable;
+  dismissing without answering records nothing and blocks nothing; existing record fixtures still
+  read. Four things must be settled before that build starts, listed in `docs/completion/C11.md`: the
+  video's source, how free-text answers are read, wildfire's wording, and privacy of open answers.
+
 **Two rulings from C1** (the owner, 2026-12-01, asked in one dialog after C1 reported).
 - *The 48 statements that fit none of the five claim kinds.* Owner: "A second axis (Recommended)". The
   five kinds stay as kinds of claim about how the system behaves. The 48 get no claim kind; each has
@@ -409,9 +429,11 @@ amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not
     names record entry kinds that exist in `packages/contracts/src/evidence.ts` or is marked `needs`
     with what is missing; the matrix has 3 simulations by 9 indicators with no empty cell; every
     `needs` marker appears once in a list at the end of the generated file.
-- [ ] **C2: A first sketch of the dashboard and learner card.**
+- [x] **C2: A first sketch of the dashboard and learner card.**
   *(Built and published 2026-12-01; not ticked until the owner's comments are recorded, which is part
-  of its "Done when". Links and the orchestrator's check are in `docs/completion/C2.md`.)*
+  of its "Done when". Links and the orchestrator's check are in `docs/completion/C2.md`. **The owner
+  commented on all 17 questions the same day; they are recorded there with what they change for C9.
+  Ticked.**)*
   - **What:** two static pages built from one hand-written example report (invented learners, clearly
     labelled as examples): a class view and a learner card, per K7. Published as a private review page
     with comment fields. It exists to get the owner's reaction before the data shapes harden.
