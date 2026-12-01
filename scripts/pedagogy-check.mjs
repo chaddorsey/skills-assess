@@ -370,6 +370,16 @@ add('P9 FRAMING.md has a section per module', () => has(PED, 'FRAMING.md'), () =
   return ['Wildfire', 'Flood', 'Connected Bio'].filter((n) => !new RegExp(`^## \\d+\\. ${n}`, 'm').test(md)).map((n) => `P9: FRAMING.md has no section for ${n}`);
 });
 
+add('P11 FRAMEWORK.md has the eight parts; every move cites its entry count per module', () => has(PED, 'FRAMEWORK.md'), () => {
+  const md = readFileSync(path.join(PED, 'FRAMEWORK.md'), 'utf8'); const errs = [];
+  for (let i = 1; i <= 8; i++) if (!new RegExp(`^## ${i}\\. `, 'm').test(md)) errs.push(`P11: FRAMEWORK.md lacks part ${i}`);
+  const a = md.indexOf('<!-- BEGIN MOVES'), b = md.indexOf('<!-- END MOVES');
+  const rows = a < 0 || b < 0 ? [] : md.slice(a, b).split('\n').filter((l) => l.startsWith('| **'));
+  if (!rows.length) errs.push('P11: no move table');
+  for (const r of rows) { const c = r.split('|').map((x) => x.trim()); if (![c[3], c[4], c[5]].every((x) => /^\d+$/.test(x))) errs.push(`P11: move ${c[1]} lacks a count per module`); }
+  return errs;
+});
+
 export function runAll() {
   const results = [];
   for (const c of CHECKS) {
