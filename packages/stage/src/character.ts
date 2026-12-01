@@ -436,6 +436,16 @@ export class Character implements Updatable {
     });
   }
 
+  /** Make `name` the base loop while a held one-shot owns the pose: no fade in, so
+   *  the hold keeps full weight; endOneShot() fades the new base in on release. */
+  private setBaseUnderHold(name: ClipName): void {
+    const next = this.actions[name];
+    if (!next || this.base === next) return;
+    this.base?.stop();
+    next.reset().setEffectiveWeight(0).play();
+    this.base = next;
+  }
+
   release(fade = 0.35): void {
     if (this.oneShot) this.endOneShot(fade);
   }
@@ -731,7 +741,13 @@ export class Character implements Updatable {
         this.root.position.copy(m.target).addScaledVector(m.dir!, ov);
         if (s >= 0.45) {
           this.root.position.copy(m.target);
-          if (!this.facingOverride) {
+          // A one-shot held since before arrival (a point that began while this move was still
+          // flying: the dispatcher abandons a realiser after 20 s, so under a stalled page the next
+          // action can start mid-flight) keeps its facing and its weight. Swap the base to idle
+          // underneath it without fading it in; release() fades it in (docs/completion/M3a.md,
+          // "the lost point hold"; plan 004 amendment 99).
+          if (this.holdingOneShot) this.setBaseUnderHold("idle");
+          else if (!this.facingOverride) {
             this.targetFacing = 0;
             this.setBase("idle");
           }
@@ -747,7 +763,8 @@ export class Character implements Updatable {
         const want = dist < brakeDist ? Math.max((floating ? 0.12 : 0.18) * m.cruise, m.cruise * (dist / brakeDist) ** 1.5) : m.cruise;
         m.v += (want - m.v) * Math.min(1, dt * (want > m.v ? (floating ? 4 : 10) : floating ? 9 : 16));
         const step = m.v * dt;
-        this.faceToward(this.stage.screenFromWorld(m.target).x);
+        // a held gesture (a point) owns the facing until release(); see the arrival settle below
+        if (!this.holdingOneShot) this.faceToward(this.stage.screenFromWorld(m.target).x);
         if (dist <= Math.max(step, 0.02)) {
           m.dir = dist > 1e-5 ? delta.normalize() : new THREE.Vector3(0, 0, -1);
           if (m.arrive) {
