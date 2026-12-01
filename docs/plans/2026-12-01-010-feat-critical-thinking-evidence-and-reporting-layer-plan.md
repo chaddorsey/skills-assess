@@ -165,6 +165,25 @@ causal engine ported to flood.
 for avatar-plan units 16 and 17, which is not yet written; help offered by consent ("do you want a
 hint?") is noted for a later plan.
 
+**Two rulings from C1** (the owner, 2026-12-01, asked in one dialog after C1 reported).
+- *The 48 statements that fit none of the five claim kinds.* Owner: "A second axis (Recommended)". The
+  five kinds stay as kinds of claim about how the system behaves. The 48 get no claim kind; each has
+  an "about" label of its own (procedure, variation, definition or structure, risk and consequence,
+  representation, model limits, certainty and decision, outside the model), which is the
+  `unclassified` section of `docs/pedagogy/store/authored/claim-kinds.json` as C1 wrote it. Design
+  rule 2 ("evidence is credible when it bears on the kind of claim made") applies to the 87 classified
+  statements. What counts as evidence for each "about" label is written separately, as authored data
+  reviewed by the owner, before any extractor or rule uses a statement that has one; until then an
+  answer to such a statement yields evidence items with no "bears on it" flag. Rejected: extending the
+  five kinds to about twelve ("claim kind" would stop meaning a claim about the system); forcing the
+  48 into the five (C1 judged they do not fit).
+- *Flood and Connected Bio evidence one indicator each today.* Owner: "Flood now, Connected Bio later
+  (Recommended)". Flood proceeds through C12 and C13. Connected Bio stays inventoried only in this
+  plan: recording its model state and outcomes and giving it a card is its own later plan. So in this
+  plan "every simulation the layer reads" means wildfire and flood; C4's extractors, C5's rules and
+  C9's pages cover those two; the layer's contracts must still not assume two (C3's test builds a
+  report from records of different simulations).
+
 **The rubric's shape, corrected** (2026-12-01, from unit C0; the orchestrator checked the image of page
 23 itself). The draft and `CRITICAL-THINKING-EVIDENCE.md` said the progression has 18 parts and 66
 level cells and that six "B" parts lack an Analyzing descriptor. Both were the orchestrator's errors,
@@ -365,7 +384,7 @@ amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not
   - **Done when:** the table regenerates byte-identically; a test counts 4 subskills, 9 indicators and
     30 descriptor rows' worth of cells (12 parts with four levels, 6 with three: 66 cells); the
     completion note lists each of the 66 cells as checked against its page image; depends on K2.
-- [ ] **C1: What flood and Connected Bio can evidence, and one matrix for all three.**
+- [x] **C1: What flood and Connected Bio can evidence, and one matrix for all three.**
   *(Built and committed 2026-12-01, NOT ticked: two bail-outs are with the owner. The orchestrator
   reran `npm run test:scripts` (65 pass), `node scripts/pedagogy-check.mjs` (13 checks pass) and the
   generator (`b24d75ce…`, the same on a rerun). (1) **48 of the 135 statements fit none of the five
@@ -376,7 +395,8 @@ amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not
   evidence more than two indicators without new derivation": flood's route to more is a statement
   card and a place for words (units C12 and C13, not derivation); Connected Bio's is recording its
   model state and outcomes, plus a card. Details and the agent's findings: `docs/completion/C1.md`
-  and `docs/pedagogy/CT-EVIDENCE-MATRIX.md`.)*
+  and `docs/pedagogy/CT-EVIDENCE-MATRIX.md`. **Both were ruled on by the owner the same day (below,
+  "Two rulings from C1") and the box is ticked on that basis.**)*
   - **What:** from plan 006's stores and each simulation's adapter and record, an inventory of evidence
     kinds per simulation, in the form of `CRITICAL-THINKING-EVIDENCE.md` section 3, and a matrix of
     simulation by indicator: fit, the record entries that would evidence it, whether it is automatic,
