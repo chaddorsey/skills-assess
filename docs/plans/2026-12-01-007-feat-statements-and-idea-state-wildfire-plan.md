@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8 and 12 added by the orchestrator and amendments 9, 10 and 11 ruled by the owner (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12 and 13 added by the orchestrator and amendments 9, 10 and 11 ruled by the owner (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -200,6 +200,33 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
     - **T6's gate**, checked from disk: `git grep -q '"showSigns"' main -- packages/contracts/src/actions.ts`
       exits 0 (plan 008's sign actions are in the contracts on `main`). Otherwise T6 is recorded as not
       started in `docs/completion/T6.md` and the plan closes without it.
+13. **T4 starts before the owner's review, and `ideas` is present only when a statement table is
+    given** (the orchestrator's readings, 2026-12-01, made under the owner's instruction of that day to
+    "proceed from there, as independently as you're able"; the owner may overrule either).
+    - **Goal A is complete** on `8ec7162` (`docs/completion/T0.md`, `T2.md`). Goal B waits for the
+      filled review sheet. T4 needs no approved words: it is a pure derivation over the record, tested
+      on T2's fixture with the test statement (amendment 12). So T4 runs now, ahead of Goal B's order in
+      amendment 1. The wording gate is untouched: no statement words enter the code. When Goal B runs,
+      T4 is already ticked and its metrics are rechecked on Goal B's final commit.
+    - **A conflict in the plan as written, and the reading that resolves it.** T4 says "`LearnerState`
+      gains `ideas`". The eight files `fixtures/wildfire-model/engine/*.state.json` are whole
+      `LearnerState` values compared with `toStrictEqual` and rewritten under `HAZBOT_WRITE_FIXTURES=1`
+      (`apps/activity/src/engine/state/fixtures.test.ts`). A field always present would change those
+      bytes, which gate C and Goal B's bail-out forbid. Reading: `ideas` is an optional field of
+      `LearnerState`. The derivation takes the statement table as an optional argument; with no table
+      the key is absent and the state is byte-for-byte what it was; with a table, `ideas` has an entry
+      for every node the table references, each either `not observed` or observed with its items. The
+      existing fixture tests pass no table. Rejected: regenerating the eight state fixtures (it changes
+      gate C's bytes, the owner's to allow); a separate idea-state object beside `LearnerState` (the
+      plan says the state gains it).
+    - **The external snapshot does not change in this plan.** `snapshotState`
+      (`apps/activity/src/engine/external/snapshot.ts`) must not emit `ideas`; its schema bytes are
+      pinned. Carrying idea state to an external source is plan 009's M1.
+    - **Item shape for T4.** An item has `seq`, `page` (the record's rung id), `assistance`, `kind`
+      (`response` or `shown-by`) and `polarity`. From a `statement` answer: agree gives `supports`,
+      disagree gives `refutes`, wonder gives `prediction`, each toward the statement as posed and filed
+      under the statement's node. `shown-by` items (polarity `neither`) are produced by T5; T4 defines
+      the type and merges them but derives none. A posing with no answer adds no item.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test
