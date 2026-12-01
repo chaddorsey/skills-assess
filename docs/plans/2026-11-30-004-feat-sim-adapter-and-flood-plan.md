@@ -462,6 +462,37 @@ below; later amendments to this plan start at **78**.
     one-of-three rule (it never passed once); editing the expected value at line 83 (a
     bail-out condition).
 
+97. **Hazbot may cover flood's bar while it points at a bar control** (ruled by the owner
+    on 2026-12-01, in the owner's words: "Allow covering for now"). This answers
+    amendment 94(f). The owner was offered three options: accept the miss (hand 58-73 px
+    from the control); show a ring instead of pointing (already within 4 px); or let
+    Hazbot's body stand over the bar. The owner chose the third, "for now", so it is
+    open to change. Commit `ab35400`:
+    (a) `apps/activity/src/sims/flooding-model/layout.ts`: `floodLayout` gains
+    `reachControls: true`, the standing rule amendment 95(b) built for Connected Bio
+    (`apps/activity/src/features/actions.ts`, `standingSpot`; only a comment changes
+    there).
+    (b) `apps/activity/src/sims/flooding-model/adapter.test.ts`: the pinned layout gains
+    `reachControls: true`.
+    (c) `apps/activity/e2e/flood-actions.spec.ts`, the bar-control test: the clause
+    "Hazbot's box intersects no bar control" is no longer asserted (the covered controls
+    are still measured into the notes), and the test sends `goHome` between controls, as
+    `cbio-actions.spec.ts` does. The hand limit, `HAND_GAP` + 4 = 16 px, is unchanged.
+    **Result: the test still fails, on the hand clause.** Run `a97-bar-2` (2026-12-01):
+    `rain-intensity` 9.6 px, `rain-duration` 12.1, `starting-water-level` 14.4,
+    `restart-button` 14.4, `start-stop-button` 10.0 pass; `reload-button` 24.7 px and
+    `time-slider` 24.0 px fail. Hazbot's box covers one or two neighbouring controls at
+    every control but `rain-intensity`. Diagnosis, measured not fixed: the held point
+    pose ends in one of two states. In the five passing cases the pointing hand is
+    62-63 px right of the feet and 66-75 px above them; in the two failing cases it is
+    48.4 px right and 54-55 px above. Without `goHome` between controls (run
+    `a97-flood-actions-1`) every control after the first ended in the short state
+    (23.0-26.6 px). The pose is played by `packages/stage/src/character.ts`
+    (`pointAt`, `play`), which this plan does not allow to change; why it ends short is
+    not established. S9 therefore stays unticked. Rejected: raising the 16 px limit
+    (a loosened metric); a retry loop in the test until the long pose appears (hides
+    what a student would see).
+
 ## Problem frame
 
 Hazbot was built against one simulation. Of 107 non-test source files, 50 are generic, 4
