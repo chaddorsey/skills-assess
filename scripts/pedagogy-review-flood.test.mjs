@@ -1,0 +1,113 @@
+// Plan 010, C12: the flood module of the review sheet generator and reader. Tests write only under os.tmpdir().
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { renderSheet, buildRows, splitRow } from './pedagogy-review-sheet.mjs';
+import { parseSheet, validate, readSheet } from './pedagogy-review-read.mjs';
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
+const SHEET = path.join(DIR, 'pedagogy-review-sheet.mjs'), READ = path.join(DIR, 'pedagogy-review-read.mjs');
+const tmp = () => mkdtempSync(path.join(os.tmpdir(), 'review-flood-'));
+const flood = () => renderSheet(buildRows('flood'), 'flood');
+function fill(sheet, fn, date = '2026-12-03') {
+  let i = 0;
+  return sheet.replace('Date: \n', `Date: ${date}\n`).split('\n').map((line) => {
+    if (!line.startsWith('| ') || line.startsWith('| id ')) return line;
+    const [dec, nw] = fn(splitRow(line)[0], i++);
+    return line.replace(/\|  \|  \|  \|$/, `| ${dec} | ${nw} | Test Reviewer |`);
+  }).join('\n');
+}
+
+// sha1 of the blank wildfire sheet as `node scripts/pedagogy-review-sheet.mjs <tmp>` wrote it before plan 010 C12.
+const WILDFIRE_BLANK_SHA1 = '7c60bddffe94552dd4eb604b2299607c9adff31c';
+
+test('the flood generator is byte-identical on two runs, also through the command line', () => {
+  assert.equal(flood(), flood());
+  const d = tmp(), a = path.join(d, 'a.md'), b = path.join(d, 'b', 'b.md');
+  for (const p of [a, b]) assert.equal(spawnSync('node', [SHEET, '--module', 'flood', p], { encoding: 'utf8' }).status, 0);
+  assert.equal(readFileSync(a, 'utf8'), readFileSync(b, 'utf8'));
+  assert.equal(readFileSync(a, 'utf8'), flood());
+  assert.ok(!readFileSync(a, 'utf8').includes('\r'));
+});
+
+test('the flood sheet has 31 statement rows and the ask rows, all decisions empty, each statement with a claim kind or about label', () => {
+  const { statements, asks } = buildRows('flood');
+  assert.equal(statements.length, 31);
+  assert.ok(statements.every((s) => s.id.startsWith('ST-F-')));
+  assert.ok(statements.every((s) => /^(claim|about): [a-z-]+$/.test(s.claim)), 'every statement has claim: <kind> or about: <label>');
+  assert.ok(asks.length >= 9);
+  assert.ok(asks.every((a) => /^F-A\dP\d-ask-\d+$/.test(a.id)));
+  const wild = buildRows().asks.map((a) => a.id);
+  assert.ok(asks.every((a) => !wild.includes(a.id)), 'flood ask ids never collide with wildfire ask ids');
+  const { rows } = parseSheet(flood());
+  assert.equal(rows.length, 31 + asks.length);
+  assert.ok(rows.every((r) => r.decision === '' && r.newWording === '' && r.reviewer === ''));
+  assert.equal(rows.filter((r) => r.id.startsWith('ST-F-')).length, 31);
+});
+
+test('the flood reader rejects the blank sheet naming the first blank row, and writes nothing', () => {
+  const first = buildRows('flood').statements[0].id;
+  assert.throws(() => validate(parseSheet(flood()), 'flood'), new RegExp(`^Error: ${first}: decision is blank`));
+  const d = tmp(), sheet = path.join(d, 's.md'), out = path.join(d, 'o.json');
+  assert.equal(spawnSync('node', [SHEET, '--module', 'flood', sheet]).status, 0);
+  const r = spawnSync('node', [READ, '--module', 'flood', sheet, out], { encoding: 'utf8' });
+  assert.notEqual(r.status, 0);
+  assert.ok(r.stderr.includes(first));
+  assert.equal(existsSync(out), false);
+});
+
+test('a programmatically filled flood sheet is accepted and written, with the claim kind or about label per statement row', () => {
+  const d = tmp(), sheet = path.join(d, 's.md'), out = path.join(d, 'sub', 'approved-flood.json');
+  writeFileSync(sheet, fill(flood(), (id, i) => (i === 1 ? ['edit', 'New wording \\| here'] : i === 2 ? ['drop', ''] : ['approve', ''])));
+  const o = readSheet(sheet, out, 'flood');
+  const j = JSON.parse(readFileSync(out, 'utf8'));
+  assert.equal(j.rows.length, o.rows.length);
+  const { statements, asks } = buildRows('flood');
+  assert.equal(j.rows.length, statements.length + asks.length);
+  const e = j.rows.find((r) => r.id === statements[1].id);
+  assert.equal(e.decision, 'edit'); assert.equal(e.new_wording, 'New wording | here');
+  assert.equal(e.reviewer, 'Test Reviewer'); assert.equal(e.date, '2026-12-03');
+  for (const s of statements) {
+    const r = j.rows.find((x) => x.id === s.id), [k, v] = s.claim.split(': ');
+    assert.equal(r[k], v);
+  }
+  assert.ok(j.rows.filter((r) => r.id.startsWith('F-')).every((r) => !('claim' in r) && !('about' in r)));
+});
+
+test('the flood reader applies the same validation as the wildfire reader', () => {
+  const base = flood(), ids = [...buildRows('flood').statements, ...buildRows('flood').asks].map((r) => r.id);
+  const ok = () => ['approve', ''];
+  const v = (t) => validate(parseSheet(t), 'flood');
+  assert.doesNotThrow(() => v(fill(base, ok)));
+  assert.throws(() => v(fill(base, (id, i) => (i === 4 ? ['maybe', ''] : ok()))), new RegExp(`${ids[4]}: decision "maybe"`));
+  assert.throws(() => v(fill(base, (id, i) => (i === 5 ? ['edit', ''] : ok()))), new RegExp(`${ids[5]}: .*no new wording`));
+  assert.throws(() => v(fill(base, ok).replace('| Test Reviewer |', '|  |')), new RegExp(`${ids[0]}: reviewer is missing`));
+  assert.throws(() => v(fill(base, ok, '')), /date line is missing/);
+  assert.throws(() => v(fill(base, ok).replace(`| ${ids[8]} |`, '| ST-F-999 |')), /ST-F-999: row id is not in the stores/);
+  const lines = fill(base, ok).split('\n');
+  assert.throws(() => v(lines.filter((l) => !l.startsWith(`| ${ids[7]} `)).join('\n')), new RegExp(`${ids[7]}: store row is missing`));
+  assert.throws(() => v(fill(base, ok).replace('| The areas next to the river', '| Changed words next to the river')), /ST-F-001: original wording/);
+  // a wildfire sheet is not a flood sheet
+  assert.throws(() => validate(parseSheet(fill(renderSheet(), ok)), 'flood'), /row id is not in the stores/);
+});
+
+test('the wildfire generator output for wildfire is unchanged by the flood module', () => {
+  const d = tmp(), p = path.join(d, 'wildfire.md');
+  assert.equal(spawnSync('node', [SHEET, p], { encoding: 'utf8' }).status, 0);
+  assert.equal(createHash('sha1').update(readFileSync(p)).digest('hex'), WILDFIRE_BLANK_SHA1);
+  assert.equal(readFileSync(p, 'utf8'), renderSheet());
+});
+
+test('no flood test touches the real wildfire sheet, the wildfire store or the flood store', () => {
+  const real = [path.join(DIR, '..', 'docs', 'pedagogy', 'store', 'approved-statements-flood.json')];
+  const before = real.map((p) => existsSync(p) && readFileSync(p, 'utf8'));
+  const d = tmp();
+  writeFileSync(path.join(d, 's.md'), fill(flood(), () => ['approve', '']));
+  readSheet(path.join(d, 's.md'), path.join(d, 'o.json'), 'flood');
+  assert.deepEqual(real.map((p) => existsSync(p) && readFileSync(p, 'utf8')), before);
+});

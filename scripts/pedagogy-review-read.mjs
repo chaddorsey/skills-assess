@@ -1,15 +1,18 @@
 #!/usr/bin/env node
 // Plan 007, T0: read the filled review sheet.
-//   node scripts/pedagogy-review-read.mjs [sheet] [out]
+//   node scripts/pedagogy-review-read.mjs [--module flood] [sheet] [out]
 // Defaults: docs/pedagogy/review/wildfire-statements.md and docs/pedagogy/store/approved-statements.json.
+// With --module flood: docs/pedagogy/review/flood-statements.md -> docs/pedagogy/store/approved-statements-flood.json (a separate file).
 // Exits 1 with a message naming the first offending row id; writes nothing unless every row is valid.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT, STORE } from './pedagogy/lib.mjs';
-import { DEFAULT_SHEET, NO_ASK, buildRows, splitRow } from './pedagogy-review-sheet.mjs';
+import { NO_ASK, buildRows, splitRow, defaultSheet, parseModuleArgs } from './pedagogy-review-sheet.mjs';
 
 export const DEFAULT_OUT = path.join(STORE, 'approved-statements.json');
+export const DEFAULT_OUT_FLOOD = path.join(STORE, 'approved-statements-flood.json');
+export const defaultOut = (mod = 'wildfire') => (mod === 'flood' ? DEFAULT_OUT_FLOOD : DEFAULT_OUT);
 export const DECISIONS = ['approve', 'edit', 'drop'];
 
 // Sheet text -> { date, rows: [{ id, original, decision, newWording, reviewer }] } in sheet order.
@@ -29,8 +32,9 @@ export function parseSheet(text) {
 }
 
 // Throws an Error naming the first offending row id. Returns the output object when valid.
-export function validate(parsed) {
-  const { statements, asks } = buildRows();
+export function validate(parsed, mod = 'wildfire') {
+  const { statements, asks } = buildRows(mod);
+  const claims = new Map(statements.map((s) => [s.id, s.claim]));
   const expected = new Map([...statements, ...asks].map((r) => [r.id, r.words]));
   const seen = new Set();
   for (const r of parsed.rows) {
@@ -51,21 +55,24 @@ export function validate(parsed) {
   const rows = parsed.rows.map((r) => ({
     id: r.id, decision: r.decision, original: expected.get(r.id) ?? null,
     new_wording: r.decision === 'edit' ? r.newWording : null, reviewer: r.reviewer, date: parsed.date,
+    ...(mod === 'flood' && claims.has(r.id) ? (([k, v]) => ({ [k]: v }))(claims.get(r.id).split(': ')) : {}),
   })).sort((a, b) => (a.id < b.id ? -1 : 1));
   return { rows };
 }
 
 export const render = (o) => JSON.stringify(o, null, 1) + '\n';
 
-export function readSheet(sheet = DEFAULT_SHEET, out = DEFAULT_OUT) {
-  const o = validate(parseSheet(readFileSync(sheet, 'utf8')));
+export function readSheet(sheet = defaultSheet(), out = DEFAULT_OUT, mod = 'wildfire') {
+  const o = validate(parseSheet(readFileSync(sheet, 'utf8')), mod);
   mkdirSync(path.dirname(out), { recursive: true });
   writeFileSync(out, render(o));
   return o;
 }
 
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1] === fileURLToPath(import.meta.url)) {
-  const sheet = path.resolve(process.argv[2] || DEFAULT_SHEET), out = path.resolve(process.argv[3] || DEFAULT_OUT);
-  try { const o = readSheet(sheet, out); console.log(`wrote ${out}: ${o.rows.length} rows`); }
-  catch (e) { console.error(`review sheet rejected: ${e.message}`); process.exit(1); }
+  try {
+    const { mod, rest } = parseModuleArgs(process.argv.slice(2));
+    const sheet = path.resolve(rest[0] || defaultSheet(mod)), out = path.resolve(rest[1] || defaultOut(mod));
+    const o = readSheet(sheet, out, mod); console.log(`wrote ${out}: ${o.rows.length} rows`);
+  } catch (e) { console.error(`review sheet rejected: ${e.message}`); process.exit(1); }
 }
