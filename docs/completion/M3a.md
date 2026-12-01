@@ -175,3 +175,21 @@ bail-out condition, reported to the owner and not decided here. `poseSettled` in
 spec also returns early when the page stalls; lengthening it was not done, because it
 would not stop the hold being lost afterwards.
 
+Ruled out by reading the code on `ab35400` (no further runs):
+
+- **The engine.** The spec loads `/?sim=flooding-model&page=<id>` without `engine=causal`,
+  so `startEngine` creates nothing; the engine's go-home rule (`engine/index.ts`,
+  `goHomeIfDue`) is not on the page.
+- **A dispatcher timeout.** The dispatcher ends an action after 20 s
+  (`DEFAULT_MAX_REALISE_MS`) and a queued one after 15 s; either would make
+  `completed.ok` false, and the test asserts it true before it measures. The failures
+  are on the distance, not on that assertion.
+- **Speech.** `features/hazbot.ts` plays `speak` when a line is shown; the test shows none.
+- **The clip ending.** `character.ts:293-294` sets every one-shot clip to
+  `clampWhenFinished`, and the `finished` listener (`character.ts:355-357`) skips a held
+  clip.
+
+That leaves the frame loop and animation mixer inside `packages/stage` under a slow or
+stalled page as the place the hold is lost. The debug handle (`window.__hazbot`) returns
+plain data only, so the clip weights cannot be read from a test without adding to it.
+
