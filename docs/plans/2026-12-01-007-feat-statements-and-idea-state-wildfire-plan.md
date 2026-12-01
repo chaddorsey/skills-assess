@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendment 8 added by the orchestrator and amendments 9, 10 and 11 ruled by the owner (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8 and 12 added by the orchestrator and amendments 9, 10 and 11 ruled by the owner (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -170,6 +170,36 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
       (says so, offers Wonder) stays in the card and is covered by a unit test of the card, since a
       script could still pose one early; the e2e does not reach it.
     - Nothing else changes.
+12. **Goal B's names, counts and fixed choices** (recorded by the orchestrator on 2026-12-01; the goal
+    statement is `docs/GOAL-STATEMENTS-B-T1-T7.md`, and this plan governs it).
+    - **Counts after Goal A**, measured by the orchestrator on the T2 working tree (committed as
+      `8ec7162`): Vitest passes 34 in `packages/contracts`, 29 in `packages/stage`, 109 in
+      `packages/sim-host`, and 1142 with 2 skipped in `apps/activity`; `npm run test:scripts` passes 36.
+      Goal B's gate A counts must not be below these. If `main` is merged in first, take the counts
+      again after the merge and before T1, and write them in `docs/completion/T1.md`; those then
+      replace these.
+    - **T1's files.** Generator `scripts/pedagogy-statements-table.mjs` (reads
+      `docs/pedagogy/store/approved-statements.json` and `statements.json`); table
+      `packages/contracts/src/statements/wildfire.ts`. Contracts exports no function (K4): the table is
+      const data and types only.
+    - **The statement T3's e2e poses.** `ST-W-012` ("Fire runs faster downhill because gravity pulls it
+      down", node `MC-W-gravity`) if its decision is `approve` or `edit`. If it is `drop`: the
+      lowest-numbered statement whose pages include `lesson:W:a2p5`, whose node id begins `MC-`, and
+      whose decision is `approve` or `edit`. If there is none, bail out. On 2026-12-01 A2P5 has six
+      statements: `ST-W-011` to `ST-W-015` and `ST-X-003`; "more than half rejected" (the plan's
+      bail-out) is four or more of these six with decision `drop`.
+    - **T3's files.** Spec `apps/activity/e2e/statement.spec.ts`. In a spec or test, the statement is
+      posed through the dispatcher or record by the test itself until T5's policy row exists.
+    - **The fixture T4 and T7 replay** ("T3's fixture" in the units) is
+      `fixtures/wildfire-model/evidence-statement.jsonl`, written by T2 with the test statement
+      `ST-TEST-1`. T4's derivation takes the statement table as an argument, so its test passes a
+      one-row test table mapping `ST-TEST-1` to a test node id; `ST-TEST-1` stays out of the generated
+      table and out of non-test code.
+    - **T5's replay fixture** is `docs/completion/E9-replay.json`'s kind of input, as
+      `apps/activity/src/engine/replay/replay.test.ts` already uses it.
+    - **T6's gate**, checked from disk: `git grep -q '"showSigns"' main -- packages/contracts/src/actions.ts`
+      exits 0 (plan 008's sign actions are in the contracts on `main`). Otherwise T6 is recorded as not
+      started in `docs/completion/T6.md` and the plan closes without it.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test
