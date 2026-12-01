@@ -9,4 +9,5 @@ export * from "./sims/flooding-model";
 export * from "./sims/connected-bio-spaces";
 export * from "./statements/wildfire";
 export * from "./statements/wildfire-nodes";
+export * from "./statements/flood";
 export * from "./rubrics/critical-thinking";

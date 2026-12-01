@@ -137,7 +137,13 @@ reasoning):
     unedited; with it on, an end-to-end test answers an opening statement before any run and the
     record holds the posing and the answer with a later first run; an evidence item made from an
     opening answer is marked as given before any run.
-- [ ] **C12: Flood's statements reviewed** (S11).
+- [x] **C12: Flood's statements reviewed** (S11).
+  *(Ticked 2026-12-01. The owner reviewed all 49 flood rows the same day (31 statements approved, one
+  ask wording edited). The orchestrator filled the sheet, ran the reader (exit 0, 49 rows in
+  `docs/pedagogy/store/approved-statements-flood.json`), and reran the checks after the table was
+  generated: `packages/contracts/src/statements/flood.ts` is `29b7bc4d…` on a rerun with 31 rows;
+  contracts `tsc` exits 0 and Vitest passes 42; `npm run test:scripts` passes 75; wildfire's table,
+  sheet and approved file are byte-identical to before. Evidence: `docs/completion/C12.md`.)*
   - **What:** the 31 `ST-F` statements and flood's ask wordings on a review page like wildfire's, each
     with its claim kind shown; the reader writes them into `approved-statements.json` beside
     wildfire's; a generated `packages/contracts/src/statements/flood.ts`.
