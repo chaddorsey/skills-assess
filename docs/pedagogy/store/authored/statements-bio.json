@@ -1,0 +1,843 @@
+{
+  "statements": [
+    {
+      "id": "ST-C-001",
+      "text": "The mice in the field turn light because they roll in the dirt.",
+      "misconception": "MC-C-dirt-bleach",
+      "pages": [
+        "lesson:C:a2p1"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A2P1 page text and the node MC-C-dirt-bleach"
+    },
+    {
+      "id": "ST-C-002",
+      "text": "Each mouse slowly changes its own fur color to match where it lives.",
+      "misconception": "MC-C-individual-change",
+      "pages": [
+        "lesson:C:a2p1"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A2P1 page text and the node MC-C-individual-change"
+    },
+    {
+      "id": "ST-C-003",
+      "text": "A mouse keeps the same fur color its whole life; it is the group that changes.",
+      "knowledge": "K-LP-C-R6",
+      "pages": [
+        "lesson:C:a2p1"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A2P1 page text and the node K-LP-C-R6"
+    },
+    {
+      "id": "ST-C-004",
+      "text": "The mice end up the color they need so hawks cannot see them.",
+      "misconception": "MC-C-need-adapt",
+      "pages": [
+        "lesson:C:a2p1"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A2P1 page text and the node MC-C-need-adapt"
+    },
+    {
+      "id": "ST-C-005",
+      "text": "Hawks catch dark mice on a light field more often than light mice.",
+      "knowledge": "K-LP-C-C2",
+      "pages": [
+        "lesson:C:a2p2"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A2P2 page text and the node K-LP-C-C2"
+    },
+    {
+      "id": "ST-C-006",
+      "text": "Every trial turns out different, so the color changes are just luck.",
+      "misconception": "MC-C-chance",
+      "pages": [
+        "lesson:C:a2p2"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A2P2 page text and the node MC-C-chance"
+    },
+    {
+      "id": "ST-C-007",
+      "text": "If one trial ends with 31% dark mice and another with 28%, the field did something different each time.",
+      "misconception": "MC-C-any-diff-significant",
+      "pages": [
+        "lesson:C:a2p2"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A2P2 page text and the node MC-C-any-diff-significant"
+    },
+    {
+      "id": "ST-C-008",
+      "text": "Take the hawks away and the mice stop shifting toward the color of the field.",
+      "knowledge": "K-LP-C-C10",
+      "pages": [
+        "lesson:C:a2p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A2P3 page text and the node K-LP-C-C10"
+    },
+    {
+      "id": "ST-C-009",
+      "text": "Even with no hawks, field mice still turn lighter from sun and dirt.",
+      "misconception": "MC-C-dirt-bleach",
+      "pages": [
+        "lesson:C:a2p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A2P3 page text and the node MC-C-dirt-bleach"
+    },
+    {
+      "id": "ST-C-010",
+      "text": "The mice that survive the hawks are the fastest, strongest ones.",
+      "misconception": "MC-C-fittest-strong",
+      "pages": [
+        "lesson:C:a2p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A2P3 page text and the node MC-C-fittest-strong"
+    },
+    {
+      "id": "ST-C-011",
+      "text": "The pigment inside the melanocyte is what gives the fur its color.",
+      "knowledge": "K-LP-C-C3",
+      "pages": [
+        "lesson:C:a4p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A4P3 page text and the node K-LP-C-C3"
+    },
+    {
+      "id": "ST-C-012",
+      "text": "What happens inside one cell has nothing to do with the color of the mouse.",
+      "misconception": "MC-C-levels-separate",
+      "pages": [
+        "lesson:C:a4p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A4P3 page text and the node MC-C-levels-separate"
+    },
+    {
+      "id": "ST-C-013",
+      "text": "Every kind of cell in a mouse has different DNA, with only what that cell needs.",
+      "misconception": "MC-C-cell-types",
+      "pages": [
+        "lesson:C:a4p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A4P3 page text and the node MC-C-cell-types"
+    },
+    {
+      "id": "ST-C-014",
+      "text": "Adding a substance in one place can make the cell darker, while the same substance in another place does nothing.",
+      "knowledge": "K-LP-C-C3",
+      "pages": [
+        "lesson:C:a4p4"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A4P4 page text and the node K-LP-C-C3"
+    },
+    {
+      "id": "ST-C-015",
+      "text": "One try of adding a substance is enough to say what makes a cell darker.",
+      "knowledge": "K-LP-C-P4",
+      "pages": [
+        "lesson:C:a4p4"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A4P4 page text and the node K-LP-C-P4"
+    },
+    {
+      "id": "ST-C-016",
+      "text": "The shape of a protein at the cell membrane decides what it can pick up.",
+      "knowledge": "K-LP-C-C11",
+      "pages": [
+        "lesson:C:a4p5"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A4P5 page text and the node K-LP-C-C11"
+    },
+    {
+      "id": "ST-C-017",
+      "text": "A gene colors the fur by itself; proteins are a separate topic.",
+      "misconception": "MC-C-gene-direct",
+      "pages": [
+        "lesson:C:a4p5"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A4P5 page text and the node MC-C-gene-direct"
+    },
+    {
+      "id": "ST-C-018",
+      "text": "A light brown mouse's cell makes different pigment than a dark brown mouse's cell.",
+      "knowledge": "K-LP-C-C4",
+      "pages": [
+        "lesson:C:a5p1"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A5P1 page text and the node K-LP-C-C4"
+    },
+    {
+      "id": "ST-C-019",
+      "text": "A light brown mouse and a dark brown mouse are different only on the outside.",
+      "misconception": "MC-C-levels-separate",
+      "pages": [
+        "lesson:C:a5p1"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A5P1 page text and the node MC-C-levels-separate"
+    },
+    {
+      "id": "ST-C-020",
+      "text": "If my model is right, the same substance should give a different result in a light cell than in a dark cell.",
+      "knowledge": "K-LP-C-C4",
+      "pages": [
+        "lesson:C:a5p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A5P3 page text and the node K-LP-C-C4"
+    },
+    {
+      "id": "ST-C-021",
+      "text": "My model does not need proteins: the gene just says dark or light.",
+      "misconception": "MC-C-gene-direct",
+      "pages": [
+        "lesson:C:a5p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A5P3 page text and the node MC-C-gene-direct"
+    },
+    {
+      "id": "ST-C-022",
+      "text": "The two mice have receptor proteins shaped differently, and only one of them works.",
+      "knowledge": "K-LP-C-C11",
+      "pages": [
+        "lesson:C:a5p4"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A5P4 page text and the node K-LP-C-C11"
+    },
+    {
+      "id": "ST-C-023",
+      "text": "The cell stuff and the fur color are two separate stories.",
+      "misconception": "MC-C-levels-separate",
+      "pages": [
+        "lesson:C:a5p4"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A5P4 page text and the node MC-C-levels-separate"
+    },
+    {
+      "id": "ST-C-024",
+      "text": "A tiny change in DNA can change a protein.",
+      "knowledge": "K-LP-C-C12",
+      "pages": [
+        "lesson:C:a8p1"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A8P1 page text and the node K-LP-C-C12"
+    },
+    {
+      "id": "ST-C-025",
+      "text": "A mutation means a gene is broken or missing.",
+      "misconception": "MC-C-broken-gene",
+      "pages": [
+        "lesson:C:a8p1"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A8P1 page text and the node MC-C-broken-gene"
+    },
+    {
+      "id": "ST-C-026",
+      "text": "Any change in a DNA letter changes the amino acid.",
+      "misconception": "MC-C-all-snps",
+      "pages": [
+        "lesson:C:a8p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A8P3 page text and the node MC-C-all-snps"
+    },
+    {
+      "id": "ST-C-027",
+      "text": "One different amino acid can make the receptor stop working.",
+      "knowledge": "K-LP-C-C6",
+      "pages": [
+        "lesson:C:a8p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A8P3 page text and the node K-LP-C-C6"
+    },
+    {
+      "id": "ST-C-028",
+      "text": "DNA is turned into RNA, and then the DNA is used up.",
+      "misconception": "MC-C-rna-convert",
+      "pages": [
+        "lesson:C:a8p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A8P3 page text and the node MC-C-rna-convert"
+    },
+    {
+      "id": "ST-C-029",
+      "text": "A medium brown mouse got one kind of allele from each parent.",
+      "knowledge": "K-LP-C-C7",
+      "pages": [
+        "lesson:C:a10p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A10P3 page text and the node K-LP-C-C7"
+    },
+    {
+      "id": "ST-C-030",
+      "text": "A mouse has two genes for fur color, one from each parent.",
+      "misconception": "MC-C-gene-allele",
+      "pages": [
+        "lesson:C:a10p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A10P3 page text and the node MC-C-gene-allele"
+    },
+    {
+      "id": "ST-C-031",
+      "text": "DNA packs into chromosomes so that it will not get tangled.",
+      "misconception": "MC-C-dna-needs-condense",
+      "pages": [
+        "lesson:C:a10p4"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A10P4 page text and the node MC-C-dna-needs-condense"
+    },
+    {
+      "id": "ST-C-032",
+      "text": "Chromosomes come in pairs, one from each parent.",
+      "knowledge": "K-LP-C-C7",
+      "pages": [
+        "lesson:C:a10p4"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A10P4 page text and the node K-LP-C-C7"
+    },
+    {
+      "id": "ST-C-033",
+      "text": "One gene decides fur color, and that is the only gene involved.",
+      "misconception": "MC-C-one-gene",
+      "pages": [
+        "lesson:C:a10p5"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A10P5 page text and the node MC-C-one-gene"
+    },
+    {
+      "id": "ST-C-034",
+      "text": "The MC1R gene is the fur color.",
+      "misconception": "MC-C-gene-is-trait",
+      "pages": [
+        "lesson:C:a10p5"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A10P5 page text and the node MC-C-gene-is-trait"
+    },
+    {
+      "id": "ST-C-035",
+      "text": "A mouse born on dark ground gets darker fur than its parents' genes would give it.",
+      "misconception": "MC-C-soil-color",
+      "pages": [
+        "lesson:C:a11p1"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P1 page text and the node MC-C-soil-color"
+    },
+    {
+      "id": "ST-C-036",
+      "text": "Daughters get their fur color from their mother and sons from their father.",
+      "misconception": "MC-C-same-sex",
+      "pages": [
+        "lesson:C:a11p1"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P1 page text and the node MC-C-same-sex"
+    },
+    {
+      "id": "ST-C-037",
+      "text": "If a pair has four babies, they will come out in exactly the Punnett square ratio.",
+      "misconception": "MC-C-expected-every-time",
+      "pages": [
+        "lesson:C:a11p2"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P2 page text and the node MC-C-expected-every-time"
+    },
+    {
+      "id": "ST-C-038",
+      "text": "Each nesting pair has a typical mix of baby colors, even though one litter rarely matches it.",
+      "knowledge": "K-LP-C-C8",
+      "pages": [
+        "lesson:C:a11p2"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P2 page text and the node K-LP-C-C8"
+    },
+    {
+      "id": "ST-C-039",
+      "text": "It takes hundreds of babies before the percentages settle near the typical results.",
+      "knowledge": "K-LP-C-R4",
+      "pages": [
+        "lesson:C:a11p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P3 page text and the node K-LP-C-R4"
+    },
+    {
+      "id": "ST-C-040",
+      "text": "A Punnett square shows how the genes make the color.",
+      "misconception": "MC-C-punnett-expression",
+      "pages": [
+        "lesson:C:a11p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P3 page text and the node MC-C-punnett-expression"
+    },
+    {
+      "id": "ST-C-041",
+      "text": "A surprising litter is a good question to test with another cross.",
+      "knowledge": "K-LP-C-P5",
+      "pages": [
+        "lesson:C:a11p4"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P4 page text and the node K-LP-C-P5"
+    },
+    {
+      "id": "ST-C-042",
+      "text": "Making gametes and fertilization are the same step.",
+      "misconception": "MC-C-punnett-routine",
+      "pages": [
+        "lesson:C:a11p4"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P4 page text and the node MC-C-punnett-routine"
+    },
+    {
+      "id": "ST-C-043",
+      "text": "To answer a breeding question, change one thing and keep everything else the same.",
+      "knowledge": "K-LP-C-P3",
+      "pages": [
+        "lesson:C:a11p5"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P5 page text and the node K-LP-C-P3"
+    },
+    {
+      "id": "ST-C-044",
+      "text": "The most common baby color is the dominant one.",
+      "misconception": "MC-C-dominant-common",
+      "pages": [
+        "lesson:C:a11p5"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P5 page text and the node MC-C-dominant-common"
+    },
+    {
+      "id": "ST-C-045",
+      "text": "If field litters differ from beach litters by a few percent, the environment changed the babies' color.",
+      "misconception": "MC-C-any-diff-significant",
+      "pages": [
+        "lesson:C:a11p6"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P6 page text and the node MC-C-any-diff-significant"
+    },
+    {
+      "id": "ST-C-046",
+      "text": "Fur color depends on things from the environment all the way down to the DNA.",
+      "knowledge": "K-LP-C-R3",
+      "pages": [
+        "lesson:C:a11p6"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P6 page text and the node K-LP-C-R3"
+    },
+    {
+      "id": "ST-C-047",
+      "text": "Allele frequencies only shift in one direction when selection is acting.",
+      "knowledge": "K-LP-C-C9",
+      "pages": [
+        "lesson:C:a11p6"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A11P6 page text and the node K-LP-C-C9"
+    },
+    {
+      "id": "ST-C-048",
+      "text": "Switching inheritance off changes what happens to the allele frequencies.",
+      "knowledge": "K-LP-C-C13",
+      "pages": [
+        "lesson:C:a13p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "page",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A13P3 page text and the node K-LP-C-C13"
+    },
+    {
+      "id": "ST-C-049",
+      "text": "The hawks cause the mutations that let mice get lighter.",
+      "misconception": "MC-C-env-mutation",
+      "pages": [
+        "lesson:C:a13p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A13P3 page text and the node MC-C-env-mutation"
+    },
+    {
+      "id": "ST-C-050",
+      "text": "The mice change color because they need to survive.",
+      "misconception": "MC-C-need-adapt",
+      "pages": [
+        "lesson:C:a13p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A13P3 page text and the node MC-C-need-adapt"
+    },
+    {
+      "id": "ST-C-051",
+      "text": "Selection is just luck.",
+      "misconception": "MC-C-chance",
+      "pages": [
+        "lesson:C:a13p3"
+      ],
+      "responses": [
+        "agree and support",
+        "disagree and refute",
+        "wonder and test"
+      ],
+      "poser": "family",
+      "basis": "inferred",
+      "source": "docs/pedagogy/connected-bio-spaces/PAGES.md",
+      "inferred_from": "A13P3 page text and the node MC-C-chance"
+    }
+  ]
+}

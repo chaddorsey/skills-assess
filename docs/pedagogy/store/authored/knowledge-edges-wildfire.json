@@ -1,0 +1,340 @@
+{
+ "edges": [
+  {
+   "from": "K-LP-W-C2",
+   "type": "requires",
+   "to": "K-LP-W-C1",
+   "basis": "inferred",
+   "inferred_from": "a hazard is a wildfire near people, so the idea of what a wildfire is comes first | LP-W-C2: 'W2. Wildfires become natural hazards when they approach a region where people live.' | LP-W-C1: 'W1. Wildfire is an unplanned fire that burns in a natural area such as a forest, grassland, or prairie. Hazard...'"
+  },
+  {
+   "from": "K-LP-W-C3",
+   "type": "requires",
+   "to": "K-LP-W-C2",
+   "basis": "inferred",
+   "inferred_from": "impacts follow from the hazard | LP-W-C3: 'W3. Wildfire hazards can cause damages and losses (negative impacts) to (man-made and environmental) resources...' | LP-W-C2: 'W2. Wildfires become natural hazards when they approach a region where people live.'"
+  },
+  {
+   "from": "K-LP-W-C4",
+   "type": "requires",
+   "to": "K-LP-W-C1",
+   "basis": "inferred",
+   "inferred_from": "factors act on the phenomenon | LP-W-C4: 'W4. Factors influencing wildfire formation and progression are drought, vegetation type, topography, wind stre...' | LP-W-C1: 'W1. Wildfire is an unplanned fire that burns in a natural area such as a forest, grassland, or prairie. Hazard...'"
+  },
+  {
+   "from": "K-LP-W-C5",
+   "type": "requires",
+   "to": "K-LP-W-C4",
+   "basis": "inferred",
+   "inferred_from": "predicting likelihood needs the factors that set it | LP-W-C5: 'W5. (ontic uncertainty) Predicting the likelihood of wildfire occurrences and how much impact they incur invol...' | LP-W-C4: 'W4. Factors influencing wildfire formation and progression are drought, vegetation type, topography, wind stre...'"
+  },
+  {
+   "from": "K-LP-W-C6",
+   "type": "requires",
+   "to": "K-LP-W-C5",
+   "basis": "inferred",
+   "inferred_from": "risk uses uncertainty | LP-W-C6: 'W6. (epistemic uncertainty) Assessing risk involves both uncertainty and impact at a specific location in time...' | LP-W-C5: 'W5. (ontic uncertainty) Predicting the likelihood of wildfire occurrences and how much impact they incur invol...'"
+  },
+  {
+   "from": "K-LP-W-C6",
+   "type": "requires",
+   "to": "K-LP-W-C3",
+   "basis": "inferred",
+   "inferred_from": "risk is uncertainty times impact (plan P8; construct W1 to W8) | LP-W-C6: 'W6. (epistemic uncertainty) Assessing risk involves both uncertainty and impact at a specific location in time...' | LP-W-C3: 'W3. Wildfire hazards can cause damages and losses (negative impacts) to (man-made and environmental) resources...'"
+  },
+  {
+   "from": "K-LP-W-C7",
+   "type": "requires",
+   "to": "K-LP-W-C6",
+   "basis": "inferred",
+   "inferred_from": "actions change risk | LP-W-C7: 'W7. Human actions can increase or decrease short-term and long-term wildfire risks.' | LP-W-C6: 'W6. (epistemic uncertainty) Assessing risk involves both uncertainty and impact at a specific location in time...'"
+  },
+  {
+   "from": "K-LP-W-C7",
+   "type": "requires",
+   "to": "K-LP-W-C4",
+   "basis": "inferred",
+   "inferred_from": "actions work through the factors | LP-W-C7: 'W7. Human actions can increase or decrease short-term and long-term wildfire risks.' | LP-W-C4: 'W4. Factors influencing wildfire formation and progression are drought, vegetation type, topography, wind stre...'"
+  },
+  {
+   "from": "K-LP-W-C8",
+   "type": "requires",
+   "to": "K-LP-W-C4",
+   "basis": "inferred",
+   "inferred_from": "future risk changes through the factors | LP-W-C8: 'W8. Future wildfire risks increase given climate change and land management.' | LP-W-C4: 'W4. Factors influencing wildfire formation and progression are drought, vegetation type, topography, wind stre...'"
+  },
+  {
+   "from": "K-LP-W-C8",
+   "type": "requires",
+   "to": "K-LP-W-C7",
+   "basis": "inferred",
+   "inferred_from": "land management is a human action | LP-W-C8: 'W8. Future wildfire risks increase given climate change and land management.' | LP-W-C7: 'W7. Human actions can increase or decrease short-term and long-term wildfire risks.'"
+  },
+  {
+   "from": "K-LP-W-R1",
+   "type": "part-of",
+   "to": "K-LP-W-P1",
+   "basis": "inferred",
+   "inferred_from": "controls are one part of planning an investigation | LP-W-R1: 'In this activity, students will practice setting up controlled experiments by changing one factor while keepin...' | LP-W-P1: 'Plan an investigation individually and collaboratively, and in the design: identify independent and dependent...'"
+  },
+  {
+   "from": "K-LP-W-R2",
+   "type": "part-of",
+   "to": "K-LP-W-P5",
+   "basis": "inferred",
+   "inferred_from": "evidence and warrant are the core of an argument | LP-W-R2: 'Make the claim agree with the runs actually made, and give a mechanism that says how the evidence supports it...' | LP-W-P5: 'Construct, use, and/or present an oral and written argument supported by empirical evidence and scientific rea...'"
+  },
+  {
+   "from": "K-LP-W-R6",
+   "type": "part-of",
+   "to": "K-LP-W-P6",
+   "basis": "inferred",
+   "inferred_from": "iterative trial and error is the design cycle | LP-W-R6: 'Searching for effective or optimized solutions through iterative trial-and-error, refining strategies across s...' | LP-W-P6: 'Undertake a design project, engaging in the design cycle, to construct and/or implement a solution that meets...'"
+  },
+  {
+   "from": "K-LP-W-R5",
+   "type": "part-of",
+   "to": "K-LP-W-C4",
+   "basis": "inferred",
+   "inferred_from": "combined factors are a case of the factors | LP-W-R5: 'A combination of factors (dry vegetation, high winds) will produce the most intense fires.' | LP-W-C4: 'W4. Factors influencing wildfire formation and progression are drought, vegetation type, topography, wind stre...'"
+  },
+  {
+   "from": "K-LP-W-P4",
+   "type": "requires",
+   "to": "K-LP-W-P2",
+   "basis": "inferred",
+   "inferred_from": "explaining relationships from data needs the graph | LP-W-P4: 'Construct an explanation that includes qualitative or quantitative relationships between variables that predic...' | LP-W-P2: 'Construct, analyze, and/or interpret graphical displays of data and/or large data sets to identify linear and...'"
+  },
+  {
+   "from": "K-LP-W-P5",
+   "type": "requires",
+   "to": "K-LP-W-P4",
+   "basis": "inferred",
+   "inferred_from": "an argument needs an explanation to support | LP-W-P5: 'Construct, use, and/or present an oral and written argument supported by empirical evidence and scientific rea...' | LP-W-P4: 'Construct an explanation that includes qualitative or quantitative relationships between variables that predic...'"
+  },
+  {
+   "from": "K-LP-W-R5",
+   "type": "requires",
+   "to": "K-LP-W-R1",
+   "basis": "inferred",
+   "inferred_from": "combinations are understood after single-factor controlled runs | LP-W-R5: 'A combination of factors (dry vegetation, high winds) will produce the most intense fires.' | LP-W-R1: 'In this activity, students will practice setting up controlled experiments by changing one factor while keepin...'"
+  },
+  {
+   "from": "K-LP-W-R3",
+   "type": "requires",
+   "to": "K-LP-W-P3",
+   "basis": "inferred",
+   "inferred_from": "uncertainty in predictions is about using a model of uncertain factors | LP-W-R3: 'encourage them to include uncertainty when making predictions, which is a core practice used when predicting n...' | LP-W-P3: 'Use and/or develop a model of simple systems with uncertain and less predictable factors.'"
+  },
+  {
+   "from": "K-LP-W-R4",
+   "type": "requires",
+   "to": "K-LP-W-P3",
+   "basis": "inferred",
+   "inferred_from": "judging what a model leaves out needs using the model | LP-W-R4: 'Judge what the simulation leaves out and how far a model run bears on a real fire (simulation-to-world judgeme...' | LP-W-P3: 'Use and/or develop a model of simple systems with uncertain and less predictable factors.'"
+  },
+  {
+   "from": "K-LP-W-P6",
+   "type": "requires",
+   "to": "K-LP-W-P1",
+   "basis": "inferred",
+   "inferred_from": "a design project plans trials | LP-W-P6: 'Undertake a design project, engaging in the design cycle, to construct and/or implement a solution that meets...' | LP-W-P1: 'Plan an investigation individually and collaboratively, and in the design: identify independent and dependent...'"
+  },
+  {
+   "from": "K-LP-W-C1",
+   "type": "generalises",
+   "to": "K-LP-F-C1",
+   "basis": "inferred",
+   "inferred_from": "GeoHazard construct step 1, same step in the wildfire and flood modules | LP-W-C1: 'W1. Wildfire is an unplanned fire that burns in a natural area such as a forest, grassland, or prairie. Hazard...' | LP-F-C1: 'Caused by heavy rainfall, snowmelt, or storm surges, floods are the most frequent type of natural disaster tha...'"
+  },
+  {
+   "from": "K-LP-W-C2",
+   "type": "generalises",
+   "to": "K-LP-F-C2",
+   "basis": "inferred",
+   "inferred_from": "GeoHazard construct step 2, same step in the wildfire and flood modules | LP-W-C2: 'W2. Wildfires become natural hazards when they approach a region where people live.' | LP-F-C2: 'Floods become natural hazards if people or properties are located close to the nearby river and/or at the simi...'"
+  },
+  {
+   "from": "K-LP-W-C3",
+   "type": "generalises",
+   "to": "K-LP-F-C3",
+   "basis": "inferred",
+   "inferred_from": "GeoHazard construct step 3, same step in the wildfire and flood modules | LP-W-C3: 'W3. Wildfire hazards can cause damages and losses (negative impacts) to (man-made and environmental) resources...' | LP-F-C3: 'Flood hazards can cause damages and losses (negative impacts) to (man-made and environmental) resources import...'"
+  },
+  {
+   "from": "K-LP-W-C4",
+   "type": "generalises",
+   "to": "K-LP-F-C4",
+   "basis": "inferred",
+   "inferred_from": "GeoHazard construct step 4, same step in the wildfire and flood modules | LP-W-C4: 'W4. Factors influencing wildfire formation and progression are drought, vegetation type, topography, wind stre...' | LP-F-C4: 'Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location),...'"
+  },
+  {
+   "from": "K-LP-W-C5",
+   "type": "generalises",
+   "to": "K-LP-F-C5",
+   "basis": "inferred",
+   "inferred_from": "GeoHazard construct step 5, same step in the wildfire and flood modules | LP-W-C5: 'W5. (ontic uncertainty) Predicting the likelihood of wildfire occurrences and how much impact they incur invol...' | LP-F-C5: 'Predicting the likelihood of flood occurrences and how much impact they incur involves uncertainty. Uncertaint...'"
+  },
+  {
+   "from": "K-LP-W-C6",
+   "type": "generalises",
+   "to": "K-LP-F-C6",
+   "basis": "inferred",
+   "inferred_from": "GeoHazard construct step 6, same step in the wildfire and flood modules | LP-W-C6: 'W6. (epistemic uncertainty) Assessing risk involves both uncertainty and impact at a specific location in time...' | LP-F-C6: 'Assessing risk involves both uncertainty and impact at a specific location in time. (epistemic uncertainty ass...'"
+  },
+  {
+   "from": "K-LP-W-C7",
+   "type": "generalises",
+   "to": "K-LP-F-C7",
+   "basis": "inferred",
+   "inferred_from": "GeoHazard construct step 7, same step in the wildfire and flood modules | LP-W-C7: 'W7. Human actions can increase or decrease short-term and long-term wildfire risks.' | LP-F-C7: 'Human actions (building cities, eliminating permeable surfaces) can increase or (building levees or not buildi...'"
+  },
+  {
+   "from": "K-LP-W-C8",
+   "type": "generalises",
+   "to": "K-LP-F-C8",
+   "basis": "inferred",
+   "inferred_from": "GeoHazard construct step 8, same step in the wildfire and flood modules | LP-W-C8: 'W8. Future wildfire risks increase given climate change and land management.' | LP-F-C8: 'Future flooding risks increase given climate change and land management.'"
+  },
+  {
+   "from": "K-LP-W-C6",
+   "type": "generalises",
+   "to": "K-LP-F-R1",
+   "basis": "inferred",
+   "inferred_from": "wildfire W6 states risk = uncertainty and impact; the flood module's F-R1 says it is the same reasoning (F-R1 names wildfire) | LP-W-C6: 'W6. (epistemic uncertainty) Assessing risk involves both uncertainty and impact at a specific location in time...' | LP-F-R1: 'Judge risk by combining the likelihood of flooding with the damage it would cause at a place (risk = uncertain...'"
+  },
+  {
+   "from": "K-LP-W-P1",
+   "type": "generalises",
+   "to": "K-LP-F-P4",
+   "basis": "inferred",
+   "inferred_from": "planning and carrying out investigations with the model | LP-W-P1: 'Plan an investigation individually and collaboratively, and in the design: identify independent and dependent...' | LP-F-P4: 'Planning and carrying out investigations with the model: choose and run several storm scenarios and keep track...'"
+  },
+  {
+   "from": "K-LP-W-P2",
+   "type": "generalises",
+   "to": "K-LP-F-P3",
+   "basis": "inferred",
+   "inferred_from": "reading and comparing graphs of outcomes across runs | LP-W-P2: 'Construct, analyze, and/or interpret graphical displays of data and/or large data sets to identify linear and...' | LP-F-P3: 'Analyzing and Interpreting Data: read flooded acres and days flooded from the Total Flood Area graph and compa...'"
+  },
+  {
+   "from": "K-LP-W-P3",
+   "type": "generalises",
+   "to": "K-LP-F-P1",
+   "basis": "inferred",
+   "inferred_from": "using a simulation as a model of a system | LP-W-P3: 'Use and/or develop a model of simple systems with uncertain and less predictable factors.' | LP-F-P1: 'Developing and Using Models: use the Flood Explorer as a model of a river area to investigate flooding (NGSS p...'"
+  },
+  {
+   "from": "K-LP-W-P5",
+   "type": "generalises",
+   "to": "K-LP-F-P2",
+   "basis": "inferred",
+   "inferred_from": "argument from evidence: claim supported by model runs and graphs | LP-W-P5: 'Construct, use, and/or present an oral and written argument supported by empirical evidence and scientific rea...' | LP-F-P2: 'Engaging in Argument from Evidence: support a claim about flood risk with evidence from model runs, graphs, ga...'"
+  },
+  {
+   "from": "K-LP-W-R2",
+   "type": "generalises",
+   "to": "K-LP-F-P2",
+   "basis": "inferred",
+   "inferred_from": "claim that agrees with the runs, with a mechanism (evidence and warrant) | LP-W-R2: 'Make the claim agree with the runs actually made, and give a mechanism that says how the evidence supports it...' | LP-F-P2: 'Engaging in Argument from Evidence: support a claim about flood risk with evidence from model runs, graphs, ga...'"
+  },
+  {
+   "from": "K-LP-W-P6",
+   "type": "generalises",
+   "to": "K-LP-F-P5",
+   "basis": "inferred",
+   "inferred_from": "designing and judging a solution under constraint, with the model | LP-W-P6: 'Undertake a design project, engaging in the design cycle, to construct and/or implement a solution that meets...' | LP-F-P5: 'Designing and evaluating a solution under constraint: place a limited number of levees and judge how well they...'"
+  },
+  {
+   "from": "K-LP-W-R1",
+   "type": "generalises",
+   "to": "K-LP-F-R3",
+   "basis": "inferred",
+   "inferred_from": "control of variables: change one setting and hold the others fixed | LP-W-R1: 'In this activity, students will practice setting up controlled experiments by changing one factor while keepin...' | LP-F-R3: 'Control of variables: change one setting while holding the others fixed, then compare outcomes.'"
+  },
+  {
+   "from": "K-LP-W-R5",
+   "type": "generalises",
+   "to": "K-LP-F-R5",
+   "basis": "inferred",
+   "inferred_from": "several interacting factors together set the outcome | LP-W-R5: 'A combination of factors (dry vegetation, high winds) will produce the most intense fires.' | LP-F-R5: 'Systems reasoning with the Flood Diamond: several interacting factors (precipitation, topography, permeability...'"
+  },
+  {
+   "from": "K-LP-W-R3",
+   "type": "generalises",
+   "to": "K-LP-F-R2",
+   "basis": "inferred",
+   "inferred_from": "moving from a personal view of uncertainty to uncertainty reasoned from model evidence | LP-W-R3: 'encourage them to include uncertainty when making predictions, which is a core practice used when predicting n...' | LP-F-R2: 'Move from personal uncertainty to uncertainty explained with evidence from the model (rate certainty, then exp...'"
+  },
+  {
+   "from": "K-LP-C-P3",
+   "type": "generalises",
+   "to": "K-LP-W-P1",
+   "basis": "inferred",
+   "inferred_from": "designing an experiment to identify differences (Connected Bio) and planning an investigation with controls (wildfire) | LP-C-P3: 'design an experiment to identify differences between two' | LP-W-P1: 'Plan an investigation individually and collaboratively, and in the design: identify independent and dependent...'"
+  },
+  {
+   "from": "K-LP-C-P3",
+   "type": "generalises",
+   "to": "K-LP-F-R3",
+   "basis": "inferred",
+   "inferred_from": "designing an experiment to compare two cases is the control-of-variables idea | LP-C-P3: 'design an experiment to identify differences between two' | LP-F-R3: 'Control of variables: change one setting while holding the others fixed, then compare outcomes.'"
+  },
+  {
+   "from": "K-LP-C-P3",
+   "type": "generalises",
+   "to": "K-LP-W-R1",
+   "basis": "inferred",
+   "inferred_from": "designing an experiment to identify differences between two groups holds the other things equal (control of variables) | LP-C-P3: 'design an experiment to identify differences between two' | LP-W-R1: 'In this activity, students will practice setting up controlled experiments by changing one factor while keepin...'"
+  },
+  {
+   "from": "K-LP-C-P2",
+   "type": "generalises",
+   "to": "K-LP-W-P4",
+   "basis": "inferred",
+   "inferred_from": "constructing an explanation from evidence | LP-C-P2: 'Construct an explanation based on evidence for how natural selection leads to adaptation of' | LP-W-P4: 'Construct an explanation that includes qualitative or quantitative relationships between variables that predic...'"
+  },
+  {
+   "from": "K-LP-C-P4",
+   "type": "generalises",
+   "to": "K-LP-W-P5",
+   "basis": "inferred",
+   "inferred_from": "evaluating evidence for a claim is the argument-from-evidence practice | LP-C-P4: 'Evaluate the evidence supporting claims that changes in environmental conditions may result' | LP-W-P5: 'Construct, use, and/or present an oral and written argument supported by empirical evidence and scientific rea...'"
+  },
+  {
+   "from": "K-LP-C-P4",
+   "type": "generalises",
+   "to": "K-LP-F-P2",
+   "basis": "inferred",
+   "inferred_from": "evaluating evidence for a claim about a hazard or a population | LP-C-P4: 'Evaluate the evidence supporting claims that changes in environmental conditions may result' | LP-F-P2: 'Engaging in Argument from Evidence: support a claim about flood risk with evidence from model runs, graphs, ga...'"
+  },
+  {
+   "from": "K-LP-C-P1",
+   "type": "generalises",
+   "to": "K-LP-W-P3",
+   "basis": "inferred",
+   "inferred_from": "developing and using a model of a system with interacting parts | LP-C-P1: 'Develop and use a model to illustrate the hierarchical organization of interacting systems that' | LP-W-P3: 'Use and/or develop a model of simple systems with uncertain and less predictable factors.'"
+  },
+  {
+   "from": "K-LP-C-P6",
+   "type": "generalises",
+   "to": "K-LP-W-R3",
+   "basis": "inferred",
+   "inferred_from": "statistics and probability to explain variation in outcomes is the chance and uncertainty idea | LP-C-P6: 'Apply concepts of statistics and probability to explain the variation and distribution of' | LP-W-R3: 'encourage them to include uncertainty when making predictions, which is a core practice used when predicting n...'"
+  },
+  {
+   "from": "K-LP-C-R5",
+   "type": "generalises",
+   "to": "K-LP-W-C5",
+   "basis": "inferred",
+   "inferred_from": "do not over-read small differences caused by chance; look at the overall trend (Connected Bio) is the ontic-uncertainty idea (wildfire) | LP-C-R5: 'Students may become preoccupied with exact numbers and small differences that arise from chance. Encourage the...' | LP-W-C5: 'W5. (ontic uncertainty) Predicting the likelihood of wildfire occurrences and how much impact they incur invol...'"
+  },
+  {
+   "from": "K-LP-C-R4",
+   "type": "generalises",
+   "to": "K-LP-W-R3",
+   "basis": "inferred",
+   "inferred_from": "it can take hundreds of offspring before ratios settle: more data and more runs before a conclusion, as in repeated unchanged wildfire runs | LP-C-R4: 'It can easily take hundreds of offspring before the ratios are close to the predicted proportions.' | LP-W-R3: 'encourage them to include uncertainty when making predictions, which is a core practice used when predicting n...'"
+  }
+ ]
+}

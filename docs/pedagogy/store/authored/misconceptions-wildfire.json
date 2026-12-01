@@ -1,0 +1,1924 @@
+{
+ "_about": "P8 misconception nodes for the wildfire module (MC-W), cross-cutting (MC-X); the 'competes-with' edges point at generated K-LP nodes. Quotations in the literature files that the orchestrator could not confirm (MW-03, MW-05, MX-01, MX-02, MX-09) are used as paraphrase only.",
+ "mapping_notes": [
+  "P7 second step. Literature to learning points. MW-01 (oxygen's role unclear), MW-02 (flames seek oxygen), MW-04 (heat is a substance): compete with K-LP-W-C4 (factors, including the Fire Triangle sides) and K-LP-W-R2 (a mechanism that names a side of the Fire Triangle). MW-03 (fuel used up) competes with K-LP-W-C7 and C4 (fuel and suppression, A3P3 and A3P5). MW-05 (bigger is hotter) competes with K-LP-W-R5 (combinations make the most intense fires, A3P4). MW-06 (black smoke) and MW-07 (fire is matter) map to no page and no test: the model has no smoke and no flame state. MW-08 (water neutralises) maps to A4P4 helitacks, K-LP-W-C7. MW-09 (some fuels can't burn) maps to A3P2 vegetation. MW-10 (teachers, outside the grade band) maps to K-LP-W-C1 and C8 and A5P5 but cannot be tested.",
+  "The wildfire literature has almost no research on student ideas about slope, wind, fuel moisture or uphill and downhill spread (wildfire-behaviour.md, 'Sought and not found'). Everything about wildfire spread in this file is therefore from the Task 25 codebook or the lessons, not from published studies; the MW entries are combustion studies (ages 14-16) extended to wildfire.",
+  "Cross-cutting literature to learning points. MX-01 (confounded comparisons) competes with K-LP-W-R1, K-LP-F-R3 and K-LP-C-P3. MX-02 (causes do not add) competes with K-LP-W-R5 and K-LP-F-R5. MX-03, MX-04 and MX-05 (slope and graph reading) compete with K-LP-W-P2 and K-LP-F-P3; the think-aloud finding (N = 4, nobody opened the graph unprompted, three of four did not understand slope) is the wildfire evidence for MX-03 and has no published source. MX-06 (model taken as the world) competes with K-LP-W-R4, W-P3 and F-P1. MX-07 and MX-08 (outcome approach, expecting regular outcomes) compete with K-LP-W-C5, W-C6 and F-C5. MX-10 (variation as error or effect) competes with K-LP-W-R3 and K-LP-C-R5. MC-X-single-run is built from MX-08 because the literature has no study of single-run conclusions (cross-cutting-inquiry.md, 'Sought and not found'). MX-09 (trusting data over a theoretical model) is N = 1 and is not made a node.",
+  "The orchestrator could not confirm the quotations of MW-03, MW-05, MX-01, MX-02 and MX-09 at their cited URLs (see each file's Orchestrator verification table). Those entries are used as paraphrase; their claims are kept at the weaker support the file states.",
+  "Task 25 codebook (n = 500 coded responses; one response can carry several codes). The plan's four families map as follows. 'Gravity pulls fire downhill' is MC-W-gravity (Gravity, 15) with MC-W-ball-rolling (Teacher Edition exemplar). 'More oxygen, fuel or sun at the top' is MC-W-more-oxygen-at-top (Oxygen Access, 22), MC-W-more-fuel-at-top (Veg Access, 88) and MC-W-warmer-at-top (Air temperature, 9); the codebook has no 'sun' code, so the heat family is Air temperature. 'Wind not slope' is MC-W-wind-not-slope (Wind, 72). Two more type-B families from the same codebook are included: MC-W-more-space-at-top (Space to move, 24) and MC-W-smoke-falls-or-top-burns-more (Smoke/Fire rises, 34), plus MC-W-terrain-geography-reversed (Terrain, 13). The counts are of code use, not of wrong answers: the codebook's accuracy coding failed (the coder abandoned it after about 150 responses) and its type A/B/C split has no per-code counts. Heat Rises (44) and Slope (22) are mostly correct-leaning and are knowledge, not misconceptions, so they are not nodes; Dryness (15), Direction (39), Speed (9), Altitude (8), Other (21) and No Idea/Blank (196) are not misconceptions.",
+  "How the codebook relates to the literature. Veg Access, Oxygen Access and Air temperature are the three sides of the Fire Triangle; the literature (MW-01, MW-04) treats the triangle's ingredients as largely known and the role as the gap, while the codebook shows students applying the sides to the wrong place (top versus base). The literature has no counterpart to the 'wind not slope' family (wind is not an MW topic), and no counterpart for gravity, space or geography errors. The Wind code and the A2P4 key 'wind adds oxygen' agree; the Wind code type A is technically correct yet does not explain the zone difference because wind is constant.",
+  "Lesson-specific misconceptions the literature does not cover: MC-W-ball-rolling (Teacher Edition exemplar, te:W:26829), MC-W-spark-location-irrelevant (Task 43 coverage 38% and the 'help placing sparks' notes), MC-W-spread-equals-intensity (A3 objective that spread is distinct from intensity), MC-W-suppression-means-less-fuel (the A3P3 key that suppression builds fuel) and MC-W-mitigation-always-works (Teacher Edition note that firelines and helitacks fail under strong wind or dry fuel). The last three are inferred from the key or objective, not observed.",
+  "tested_by honesty. Wildfire supports every action except operate: the student always runs the model, so every experiment is something the student does while Hazbot points, highlights or opens the graph. Flood allows only look, point, pulse, say and setPrompt, with its few targets (rain-intensity, rain-duration, graph-tab, flood-area and others); Connected Bio has only run-button, reset-button, breed-button, explore-options and backpack-items and no graph or region targets, so graph and model-level tests there are marked needs. MW-01 to MW-04 and MW-08 are marked needs for the wildfire model because it has no oxygen variable apart from wind, no flame or heat display and no fuel-moisture display; MW-06, MW-07 and MW-10 are none_possible."
+ ],
+ "disagreements": [
+  {
+   "id": "D-W-1",
+   "topic": "wind direction",
+   "sources": [
+    {
+     "file": "docs/pedagogy/store/lesson.json",
+     "locator": "ev:W:a2p4:369414 'How does wind direction affect where the wildfire spreads?' marked-correct choice",
+     "says": "Wildfires spread more in the direction the wind is blowing FROM."
+    },
+    {
+     "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md",
+     "locator": "te:W:27665 correctExplanation",
+     "says": "Fire primarily burns in the direction that the wind is blowing."
+    }
+   ],
+   "note": "Two answer keys on the same question can be read as opposite (from versus toward); the literature (MW, MX) says nothing about wind direction. Not resolved here; the owner decides."
+  },
+  {
+   "id": "D-W-2",
+   "topic": "why fire spreads faster uphill (codebook coder's type A versus the Teacher Edition key)",
+   "sources": [
+    {
+     "file": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "e6 codebook, Type A columns for Veg Access ('more fuel at the bottom, sparser at the top'), Oxygen Access ('more oxygen at the base'), Air temperature ('colder at the top')",
+     "says": "coder treats geography-based reasons (fuel, oxygen, temperature differing between base and top) as correct-leaning"
+    },
+    {
+     "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md",
+     "locator": "te:W:26826 correctExplanation and te:W:26827 teacherTip",
+     "says": "fire moves faster uphill because burning vegetation at the base preheats and dries the vegetation above it; topography is the heat side of the triangle"
+    },
+    {
+     "file": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+     "locator": "MW-02 competing correct idea",
+     "says": "heated air rises and carries heat upslope and ahead of the front"
+    }
+   ],
+   "note": "The literature and the Teacher Edition agree on the mechanism (heat rising, preheating). The coder's Type A for fuel, oxygen and temperature gives a different reading of what counts as right. Statements for these codes are not marked right or wrong and no resolution is made."
+  },
+  {
+   "id": "D-W-3",
+   "topic": "role of oxygen and wind",
+   "sources": [
+    {
+     "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md",
+     "locator": "te:W:27667 correctExplanation (A2P4 'Which side of the Fire Triangle does higher wind speed increase?')",
+     "says": "High winds add more oxygen to the fire."
+    },
+    {
+     "file": "docs/research/pedagogy/2b-island-drive-additions.md",
+     "locator": "e6 codebook, Wind Type A",
+     "says": "wind adds oxygen: technically correct, but the simulation's constant wind does not explain the zone difference"
+    },
+    {
+     "file": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+     "locator": "MW-01",
+     "says": "oxygen is a reactant, and the misconception is about its role; nothing is said about wind"
+    }
+   ],
+   "note": "No conflict about oxygen's role is found, but the key puts wind on the oxygen side while the literature has nothing on wind; recorded so the owner can confirm."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "MC-W-oxygen-role-unclear",
+   "text": "Air or oxygen has to be there for a fire, but I don't know what it does; it isn't really part of the burning (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-01"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-01",
+   "prevalence": "Potvin et al. 2015, grades 8-11: ingredients accepted (air necessary 70% accurate and certain); the misconception is about role (combustion study, not wildfire)",
+   "pages": [
+    "lesson:W:a2p4",
+    "lesson:W:a3p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run the same spark at wind 0 and wind 20 and ask what the wind is doing to the fire; the model has no oxygen setting separate from wind, so the role of oxygen as a reactant cannot be isolated",
+     "needs": "an oxygen variable independent of wind"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood model has no combustion"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "the Connected Bio model has no combustion"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-flames-seek-oxygen",
+   "text": "Flames go up because they are looking for oxygen in the air (our wording of the study's item)",
+   "origin": "literature",
+   "literature": [
+    "MW-02"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-02",
+   "prevalence": "48% inaccurate and certain, 33% inaccurate but uncertain (Potvin et al. 2015, N 212, grades 8-11, combustion item, not wildfire)",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Compare uphill and downhill spread, then ask why flames and heat go up; the model shows spread, not flame or heated-air movement",
+     "needs": "a view of flame and heated-air direction in the model"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no flames in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no flames in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-fuel-used-up",
+   "text": "When something burns it just turns into heat or nothing, so burned fuel is not changed into anything and is not a reason for later fire behaviour (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-03"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-03 (secondary sources; the orchestrator could not confirm the quotation, read as paraphrase)",
+   "prevalence": "Driver et al. 1985, age 15: about 40% predicted a mass decrease and 40% an increase for burning iron wool (secondary, N not stated)",
+   "pages": [
+    "lesson:W:a3p3",
+    "lesson:W:a3p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run a forest to completion and ask what the black burned area is made of and whether it could burn again; the model has no fuel-remaining display",
+     "needs": "a fuel-remaining view after the burn"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no burning in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no burning in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-heat-is-a-substance",
+   "text": "Heat is a stuff that the burning makes, rather than energy that moves from the fire into the plants next to it (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-04"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-04",
+   "prevalence": "not reported; Science Learning Hub lists it without evidence",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Ask what travels from burning plants to the plants above them on the slope; the model shows burned area, not heat transfer",
+     "needs": "a heat-transfer view in the model"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no heat in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no heat in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-bigger-is-hotter",
+   "text": "A bigger fire is always a hotter fire, and a fire that covers more ground is more intense (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-05"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-05 (quotation not confirmed by the orchestrator; read as paraphrase)",
+   "prevalence": "36% inaccurate and certain, 25% inaccurate uncertain on 'a bigger fire is always hotter' (Potvin et al. 2015, grades 8-11, combustion item)",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run grass and thick forest in separate zones with the same drought and wind; compare the acres-burned lines (spread) with the colour of the burning front (intensity) and see whether the biggest burned area is also the most intense front",
+     "actions": [
+      "pointAt",
+      "highlight",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "burning",
+      "burned",
+      "right-panel-tab",
+      "zone1",
+      "zone2",
+      "zone3"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no fire intensity in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no fire intensity in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-black-smoke-intense",
+   "text": "Black smoke means a more intense fire than white smoke (item wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-06"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-06",
+   "prevalence": "26% inaccurate and certain, 29% inaccurate uncertain (Potvin et al. 2015, grades 8-11, less reliable item)",
+   "pages": [],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "none_possible": "the Wildfire Explorer draws no smoke or smoke colour"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no smoke in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no smoke in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-fire-is-matter",
+   "text": "Fire is a gas, or a kind of stuff, instead of the burning of fuel (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-07"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-07",
+   "prevalence": "45% inaccurate certain on 'fire is a gas' (possibly inflated by question order, per the authors); combustion study, not wildfire",
+   "pages": [],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "none_possible": "the model shows spread of a burned area, with no flame state that could tell fire-as-process from fire-as-substance"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no fire in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no fire in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-water-neutralises",
+   "text": "Water puts out a fire because it neutralises the flames (our wording of the item)",
+   "origin": "literature",
+   "literature": [
+    "MW-08"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-08",
+   "prevalence": "35% inaccurate and certain, 36% inaccurate uncertain (Potvin et al. 2015, grades 8-11)",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Drop a helitack on the front and then rerun with drier fuel to see whether wetting or cooling is what slows the fire; the helitack's effect on fuel moisture is not shown",
+     "needs": "a display of fuel moisture under a helitack drop"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood model has no fire"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no fire in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-some-fuels-wont-burn",
+   "text": "Some kinds of vegetation can't burn at all, or only certain things count as fuel (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-09"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-09",
+   "prevalence": "diamonds can burn: 50% inaccurate and certain; but the authors say the literature overstates this belief (Potvin et al. 2015, combustion items)",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Set grass, shrub and forest in three zones with identical drought, terrain and wind and run to the end; check whether every zone burns, even if the rate differs",
+     "actions": [
+      "pointAt",
+      "highlight",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "burned",
+      "zone",
+      "right-panel-tab",
+      "zone1",
+      "zone2",
+      "zone3"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "no fuels in the flood model"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "no fuels in Connected Bio"
+    }
+   ]
+  },
+  {
+   "id": "MC-W-wildfire-always-accidental",
+   "text": "Wildfires are always accidents and do nothing good for the land (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MW-10"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/wildfire-behaviour.md",
+   "locator": "MW-10 (K-12 teachers, outside the grade band; abstract only)",
+   "prevalence": "35% of surveyed teachers said wildfires were always unintentional; 78% showed too little knowledge of benefits (N not reported)",
+   "pages": [
+    "lesson:W:a5p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "none_possible": "the student places the spark; the model has no ignition cause and no ecological benefit to compare"
+    },
+    {
+     "sim": "flooding-model",
+     "none_possible": "not a flood idea"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "none_possible": "not a Connected Bio idea"
+    }
+   ],
+   "note": "MW-10 is outside the grade band (teachers); kept because a student can hold the same idea and teachers pass it on."
+  },
+  {
+   "id": "MC-W-gravity",
+   "text": "Fire spreads faster going downhill because gravity pulls it down, so a fire that starts at the top is faster (our wording)",
+   "origin": "codebook",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Gravity",
+   "prevalence": "15 of 500 coded Task 25 responses carry the code Gravity (3.0%); all uses of the code, the incorrect-leaning share is not reported.",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper (the model has no gravity setting, and the base-start fire is the faster one)",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-more-oxygen-at-top",
+   "text": "There is more oxygen up at the top of a mountain, so a fire that starts there spreads faster (our wording)",
+   "origin": "codebook",
+   "literature": [
+    "MW-01"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Oxygen Access",
+   "prevalence": "22 of 500 coded Task 25 responses carry the code Oxygen Access (4.4%); all uses of the code, the incorrect-leaning share is not reported. The coder notes 'correct oxygen association but wrong geography knowledge'; the code is more split in correctness than heat or slope.",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-more-fuel-at-top",
+   "text": "There is more vegetation at the top of the mountain, so the fire spreads faster from there (our wording)",
+   "origin": "codebook",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Veg Access",
+   "prevalence": "88 of 500 coded Task 25 responses carry the code Veg Access (17.6%); all uses of the code, the incorrect-leaning share is not reported. Vegetation was the most common reason given; type A (more fuel at the bottom) is also coded here.",
+   "pages": [
+    "lesson:W:a2p5",
+    "lesson:W:a3p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper with the same vegetation type in both zones, so fuel is equal and only the slope differs",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-warmer-at-top",
+   "text": "It is hotter at the top of the mountain (or in the sun there), so the fire spreads faster from the top (our wording)",
+   "origin": "codebook",
+   "literature": [
+    "MW-04"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Air temperature",
+   "prevalence": "9 of 500 coded Task 25 responses carry the code Air temperature (1.8%); all uses of the code, the incorrect-leaning share is not reported. The plan also names 'sun'; the codebook has no sun code, only Air temperature.",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-more-space-at-top",
+   "text": "There is more open space around a spark at the top, so the fire can spread faster from there (our wording)",
+   "origin": "codebook",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Space to move (type B)",
+   "prevalence": "24 of 500 coded Task 25 responses carry the code Space to move (type B) (4.8%); all uses of the code, the incorrect-leaning share is not reported.",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-smoke-falls-or-top-burns-more",
+   "text": "Smoke and fire fall, or rising means the top of the mountain burns more, so the top-start fire is faster (our wording)",
+   "origin": "codebook",
+   "literature": [
+    "MW-02"
+   ],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Smoke/Fire rises (type B)",
+   "prevalence": "34 of 500 coded Task 25 responses carry the code Smoke/Fire rises (type B) (6.8%); all uses of the code, the incorrect-leaning share is not reported. Most uses of this code and of Heat Rises (44) are the correct-leaning idea that the fire follows rising heat; type B is the exception.",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-wind-not-slope",
+   "text": "The wind, not the slope, is what makes the fire spread differently on the mountain (our wording)",
+   "origin": "codebook",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Wind",
+   "prevalence": "72 of 500 coded Task 25 responses carry the code Wind (14.4%); all uses of the code, the incorrect-leaning share is not reported. Type A is 'wind adds oxygen' and is technically correct, but the simulation's wind is constant so it does not explain the zone difference; the code is the second reason in most two-factor responses.",
+   "pages": [
+    "lesson:W:a2p4",
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Set wind to 0 mph in both zones, then place one spark at the bottom and one at the top of the same mountain and compare spread; the base-start fire is still faster with no wind",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "terrain-wind",
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-terrain-geography-reversed",
+   "text": "I put the spark in the wrong place, or I think the plain is higher than the mountain top (our wording)",
+   "origin": "codebook",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 codebook, Terrain (type B, reversed or incorrect geography)",
+   "prevalence": "13 of 500 coded Task 25 responses carry the code Terrain (type B, reversed or incorrect geography) (2.6%); all uses of the code, the incorrect-leaning share is not reported. Not all students have the same sense of terrain geography (coder's note).",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Highlight the spark region after the student places each spark and check it sits at the peak or base the page asks for before the run starts",
+     "actions": [
+      "pointAt",
+      "highlight",
+      "lookAt"
+     ],
+     "targets": [
+      "spark",
+      "spark-button",
+      "terrain-button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-ball-rolling",
+   "text": "A fire is like a ball: it goes downhill faster than uphill (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md",
+   "locator": "te:W:26829 exemplar: 'Students may think that a fire travels faster downhill because they may be thinking about balls rolling uphill versus downhill.'",
+   "prevalence": "not measured",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "start-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-W-spark-location-irrelevant",
+   "text": "Where I put the spark does not change how the fire spreads, so I can place it anywhere in the zone (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "inferred",
+   "source": "docs/research/pedagogy/2b-island-drive-additions.md",
+   "locator": "e6, Task 25 notes: 'Students need help placing the sparks in their intended location'; Task 43 only 38% placed the spark as expected",
+   "prevalence": "38% of students placed the spark as expected on the old Task 43 (a related behaviour, not this belief)",
+   "pages": [
+    "lesson:W:a2p3",
+    "lesson:W:a2p5",
+    "lesson:W:a4p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run the same setup twice, spark in a different zone place each time, and compare which towns or zones burn first",
+     "actions": [
+      "pointAt",
+      "highlight",
+      "openGraph"
+     ],
+     "targets": [
+      "spark-button",
+      "spark",
+      "start-button"
+     ]
+    }
+   ],
+   "inferred_from": "Task 43 coverage figure and the coder's remark that students need help placing sparks; the belief itself is inferred"
+  },
+  {
+   "id": "MC-W-spread-equals-intensity",
+   "text": "The fire that burns the most acres fastest is also the most intense fire; speed and intensity are the same thing (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "inferred",
+   "source": "docs/research/pedagogy/4-activity-sequence.md",
+   "locator": "section 7 summary, A3 row 'spread is distinct from intensity'",
+   "prevalence": "not measured",
+   "pages": [
+    "lesson:W:a3p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Make one zone grass and another thick forest with suppression, same drought and wind, and compare the slope of the lines (spread) with the colour of the red front (intensity)",
+     "actions": [
+      "pointAt",
+      "highlight",
+      "highlightGraph"
+     ],
+     "targets": [
+      "burning",
+      "zone1",
+      "zone2",
+      "right-panel-tab"
+     ]
+    }
+   ],
+   "inferred_from": "A3 learning objective 'spread is distinct from intensity'; the conflation is inferred from the need to teach the distinction"
+  },
+  {
+   "id": "MC-W-suppression-means-less-fuel",
+   "text": "Putting out every fire keeps a forest safe, so a forest with suppression has less to burn (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/lesson.json",
+   "locator": "lesson:W:a3p3 evidence ev:W:a3p3:370881 'Which type of forest contains more fuel?' (marked-correct: Forest with suppression)",
+   "prevalence": "not measured",
+   "pages": [
+    "lesson:W:a3p3",
+    "lesson:W:a3p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "One zone forest and one forest with suppression, same drought, terrain and wind; compare burned area on the graph",
+     "actions": [
+      "pointAt",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "zone1",
+      "zone2",
+      "right-panel-tab",
+      "start-button"
+     ]
+    }
+   ],
+   "inferred_from": "The marked-correct choice 'Forest with suppression' on question 370881 and the A3P3 background that suppression builds up fuel"
+  },
+  {
+   "id": "MC-W-mitigation-always-works",
+   "text": "A fireline or helitack always stops a fire once the fire reaches it (our wording)",
+   "origin": "lesson",
+   "literature": [],
+   "module": "wildfire-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md",
+   "locator": "A4P4 extension answer: 'Yes, there are environmental conditions in which mitigation methods do not work. If the wind is very strong, the fire blows over the fire line'",
+   "prevalence": "not measured",
+   "pages": [
+    "lesson:W:a4p4",
+    "lesson:W:a4p6",
+    "lesson:W:a5p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "fireline-button",
+      "helitack-button",
+      "start-button",
+      "zone1"
+     ]
+    }
+   ],
+   "inferred_from": "Teacher Edition extension answer that mitigation fails under strong wind or dry fuel"
+  },
+  {
+   "id": "MC-X-confounded-comparison",
+   "text": "To see what one thing does, I can change several settings at once and credit the one I care about (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-01"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-01 (quotation not confirmed by the orchestrator; read as paraphrase)",
+   "prevalence": "not reported in the abstract; ages 7-10 (below the band)",
+   "pages": [
+    "lesson:W:a2p3",
+    "lesson:W:a2p4",
+    "lesson:W:a3p2",
+    "lesson:F:a2p1",
+    "lesson:F:a2p6",
+    "lesson:C:a2p3",
+    "lesson:C:a8p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Change terrain and drought together between two zones and compare spread, then change only the drought and see which change accounts for the difference",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "terrain-button",
+      "terrain-next",
+      "start-button",
+      "zone1",
+      "zone2"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Change rain intensity and storm duration together in one run, then change only intensity in the next, and compare flooded area",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "rain-intensity",
+      "rain-duration",
+      "start-stop-button",
+      "restart-button"
+     ]
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Change two environment settings in one 60-month population run and one in the next",
+     "needs": "a Connected Bio panel that names which settings changed between runs"
+    }
+   ]
+  },
+  {
+   "id": "MC-X-causes-dont-add",
+   "text": "The effect of a factor is not steady: wind (or dryness) helps one time and not another, so there is no use isolating one (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-02"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-02 (quotation not confirmed by the orchestrator; read as paraphrase)",
+   "prevalence": "not reported; middle school, 'sometimes well beyond' (Kuhn et al. 2000 abstract)",
+   "pages": [
+    "lesson:W:a3p4",
+    "lesson:W:a2p4",
+    "lesson:F:a5p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run wind only, dryness only, then both on the same terrain and vegetation and check whether the effects line up the same way each time",
+     "actions": [
+      "pointAt",
+      "openGraph",
+      "highlightGraph"
+     ],
+     "targets": [
+      "terrain-wind",
+      "terrain-button",
+      "right-panel-tab",
+      "zone1",
+      "zone2",
+      "zone3"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Run high-intensity-short and low-intensity-long storms and the combined case, and compare flooded areas",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "rain-intensity",
+      "rain-duration",
+      "graph-tab"
+     ]
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Vary one factor at a time in the population trial",
+     "needs": "a Connected Bio panel that exposes single-factor settings"
+    }
+   ]
+  },
+  {
+   "id": "MC-X-slope-height-confusion",
+   "text": "To say which one spread faster I pick the line that ends highest, instead of the steeper line (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-03"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-03",
+   "prevalence": "25% of undergraduate physics students used curve height for velocity (Svec 1995, secondary); 5 of 14 middle school students picked the highest point (Clement et al. 1985, secondary); lessons: think-aloud N = 4, three of four did not understand slope",
+   "pages": [
+    "lesson:W:a2p4",
+    "lesson:W:a2p5",
+    "lesson:W:a3p2",
+    "lesson:W:a4p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Two zones where one burns more acres in total but the other has the steeper line early on; ask which spread faster while the graph is open and highlighted per zone",
+     "actions": [
+      "openGraph",
+      "setGraphRange",
+      "highlightGraph",
+      "pointAt"
+     ],
+     "targets": [
+      "right-panel-tab",
+      "zone1",
+      "zone2",
+      "graph-tab"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Two storms where the final flooded area is the same but the line rises at different rates; ask which flooded faster",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "graph-tab",
+      "flood-area",
+      "time-slider"
+     ]
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Ask which population of mice grew faster from a line whose height and steepness disagree",
+     "needs": "a population graph that Hazbot can point at (Connected Bio has no graph target ids)"
+    }
+   ],
+   "observable_note": "think-aloud: nobody opened the graph unprompted; three of four students did not understand slope"
+  },
+  {
+   "id": "MC-X-graph-as-picture",
+   "text": "The graph is a picture of where the fire went, so its up and down is the shape of the burn on the map (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-04"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-04",
+   "prevalence": "'many' middle and high school students for motion graphs (Stephens 2024, secondary); not measured for fire or flood graphs",
+   "pages": [
+    "lesson:W:a2p5",
+    "lesson:W:a3p2",
+    "lesson:W:a4p6",
+    "lesson:F:a2p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Put the acres-burned graph beside a long thin burn and a round burn of equal area, and ask what the rises and flat parts of the line mean",
+     "actions": [
+      "openGraph",
+      "setGraphRange",
+      "highlightGraph",
+      "pointAt"
+     ],
+     "targets": [
+      "right-panel-tab",
+      "burned",
+      "zone1",
+      "zone2"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Compare the flood graph with the map of the same run and ask what a flat part of the line means",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "graph-tab",
+      "maps-tab",
+      "flood-area"
+     ]
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Ask what the up-and-down of the mouse population line means",
+     "needs": "a population graph that Hazbot can point at"
+    }
+   ]
+  },
+  {
+   "id": "MC-X-slope-not-in-science",
+   "text": "I know slope in a maths problem, but I can't say what the slope means for the fire or the flood (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-05"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-05",
+   "prevalence": "over 460 grade 6-8 students could not interpret graph features in context (Lai et al. 2016, as reported by Stephens 2024, secondary)",
+   "pages": [
+    "lesson:W:a3p2",
+    "lesson:W:a4p4",
+    "lesson:W:a4p6",
+    "lesson:F:a3p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "After a helitack or fireline, ask what a flatter line after the dotted marker says about the fire in the model",
+     "actions": [
+      "pointAt",
+      "highlightGraph",
+      "setGraphRange",
+      "openGraph"
+     ],
+     "targets": [
+      "right-panel-tab",
+      "zone1",
+      "helitack-button",
+      "fireline-button"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Ask what a steeper flood line means for the people in the area",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "graph-tab",
+      "flood-area"
+     ]
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Ask what the slope of the population line means for the mice",
+     "needs": "a population graph that Hazbot can point at"
+    }
+   ]
+  },
+  {
+   "id": "MC-X-model-is-world",
+   "text": "The model is a small copy of the real fire, so what it shows is what a real fire would do (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-06"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-06",
+   "prevalence": "33 grade 7 and 22 grade 11 students interviewed; 'students in both groups' held naive realist views (Grosslight et al. 1991, abstract); no count per level",
+   "pages": [
+    "lesson:W:a4p6",
+    "lesson:W:a5p5",
+    "lesson:F:a3p4",
+    "lesson:F:a5p4",
+    "lesson:C:a13p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Ask what the model leaves out (embers, spotting, crown fires) after a protection plan succeeds",
+     "needs": "a way to show what the model omits next to a real fire"
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Ask what the flood model leaves out after a levee plan succeeds",
+     "needs": "a way to show what the model omits next to a real flood"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Ask what the mouse model leaves out after a population run",
+     "needs": "a way to show what the model omits next to real mice"
+    }
+   ]
+  },
+  {
+   "id": "MC-X-outcome-approach",
+   "text": "Nobody can say which town is more at risk or how a run will go, because anything can happen (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-07",
+    "MX-08"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-07 and MX-08",
+   "prevalence": "72% answered 'equally likely' correctly in Konold et al. 1993, but only half did so on the paired question; MX-08 children 'anything can happen' (Canada 2019, 33 students, no counts)",
+   "pages": [
+    "lesson:W:a4p1",
+    "lesson:W:a5p5",
+    "lesson:F:a3p4",
+    "lesson:C:a11p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Repeat the unchanged run three times and tally how often each town burns; then ask which town is most at risk",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlight"
+     ],
+     "targets": [
+      "restart-button",
+      "start-button",
+      "town",
+      "right-panel-tab"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the same storm several times; the flood model's repeat runs give identical results, so a chance-variation test is not available",
+     "needs": "a stochastic mode or run-to-run comparison view on flood"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Breed the same pair several times and tally the offspring colours",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "breed-button",
+      "reset-button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-X-single-run",
+   "text": "One run of the model is enough to say what will happen (our wording; the literature has no direct study of this)",
+   "origin": "literature",
+   "literature": [
+    "MX-08"
+   ],
+   "module": "all",
+   "basis": "inferred",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-08 and the 'Sought and not found' note: no study measures conclusions from a single simulation run",
+   "prevalence": "not measured; the nearest evidence is indirect (probability reasoning)",
+   "pages": [
+    "lesson:W:a2p3",
+    "lesson:W:a4p1",
+    "lesson:W:a5p5",
+    "lesson:F:a3p4",
+    "lesson:F:a4p7",
+    "lesson:C:a2p3",
+    "lesson:C:a13p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Run twice with identical settings and compare the zones: do they burn the same acres, and do the same towns burn",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph",
+      "highlight"
+     ],
+     "targets": [
+      "restart-button",
+      "start-button",
+      "zone1",
+      "zone2",
+      "town"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the same storm twice and compare flooded area; run comparison across repeats is not available on flood",
+     "needs": "run comparison on flood"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Repeat the 60-month population trial three times with the same settings and compare the final fractions of dark mice",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "run-button",
+      "reset-button"
+     ]
+    }
+   ],
+   "inferred_from": "Cross-cutting file note 'Drawing conclusions from a single simulation run': no study measures this; built from MX-08 (variation in random outcomes) and the Task 8 fixed-setup repeat on A4P1"
+  },
+  {
+   "id": "MC-X-variation-as-error",
+   "text": "If the runs look different, the model is broken, or the differences are real effects (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MX-10"
+   ],
+   "module": "all",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/cross-cutting-inquiry.md",
+   "locator": "MX-10 (secondary: Stephens 2024)",
+   "prevalence": "not reported; middle school to adulthood (Schauble 1996, secondary)",
+   "pages": [
+    "lesson:W:a4p1",
+    "lesson:C:a11p3"
+   ],
+   "tested_by": [
+    {
+     "sim": "wildfire-model",
+     "experiment": "Repeat the unchanged run three times and ask whether the differences in towns burned are errors or the random part of the model",
+     "actions": [
+      "pointAt",
+      "pulse",
+      "openGraph"
+     ],
+     "targets": [
+      "restart-button",
+      "start-button",
+      "right-panel-tab",
+      "town"
+     ]
+    },
+    {
+     "sim": "flooding-model",
+     "experiment": "Compare repeats for noise versus change",
+     "needs": "run comparison on flood"
+    },
+    {
+     "sim": "connected-bio-spaces",
+     "experiment": "Breed several litters and ask whether the colour ratios that differ are errors",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "breed-button",
+      "reset-button"
+     ]
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "MC-W-gravity",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-gravity",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-more-oxygen-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-more-oxygen-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-more-fuel-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-more-fuel-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-warmer-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-warmer-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-more-space-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-more-space-at-top",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-smoke-falls-or-top-burns-more",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-smoke-falls-or-top-burns-more",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-ball-rolling",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-ball-rolling",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-terrain-geography-reversed",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-terrain-geography-reversed",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-flames-seek-oxygen",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-flames-seek-oxygen",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-heat-is-a-substance",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-heat-is-a-substance",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-oxygen-role-unclear",
+   "type": "competes-with",
+   "to": "K-LP-W-R2"
+  },
+  {
+   "from": "MC-W-oxygen-role-unclear",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-fuel-used-up",
+   "type": "competes-with",
+   "to": "K-LP-W-C7"
+  },
+  {
+   "from": "MC-W-fuel-used-up",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-bigger-is-hotter",
+   "type": "competes-with",
+   "to": "K-LP-W-R5"
+  },
+  {
+   "from": "MC-W-spread-equals-intensity",
+   "type": "competes-with",
+   "to": "K-LP-W-R5"
+  },
+  {
+   "from": "MC-W-spread-equals-intensity",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-black-smoke-intense",
+   "type": "competes-with",
+   "to": "K-LP-W-R5"
+  },
+  {
+   "from": "MC-W-fire-is-matter",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-water-neutralises",
+   "type": "competes-with",
+   "to": "K-LP-W-C7"
+  },
+  {
+   "from": "MC-W-mitigation-always-works",
+   "type": "competes-with",
+   "to": "K-LP-W-R6"
+  },
+  {
+   "from": "MC-W-mitigation-always-works",
+   "type": "competes-with",
+   "to": "K-LP-W-C7"
+  },
+  {
+   "from": "MC-W-some-fuels-wont-burn",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-suppression-means-less-fuel",
+   "type": "competes-with",
+   "to": "K-LP-W-C7"
+  },
+  {
+   "from": "MC-W-wildfire-always-accidental",
+   "type": "competes-with",
+   "to": "K-LP-W-C1"
+  },
+  {
+   "from": "MC-W-wildfire-always-accidental",
+   "type": "competes-with",
+   "to": "K-LP-W-C8"
+  },
+  {
+   "from": "MC-W-spark-location-irrelevant",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
+  },
+  {
+   "from": "MC-W-spark-location-irrelevant",
+   "type": "competes-with",
+   "to": "K-LP-W-R1"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "competes-with",
+   "to": "K-LP-W-R1"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "competes-with",
+   "to": "K-LP-F-R3"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "competes-with",
+   "to": "K-LP-C-P3"
+  },
+  {
+   "from": "MC-X-causes-dont-add",
+   "type": "competes-with",
+   "to": "K-LP-W-R5"
+  },
+  {
+   "from": "MC-X-causes-dont-add",
+   "type": "competes-with",
+   "to": "K-LP-F-R5"
+  },
+  {
+   "from": "MC-X-causes-dont-add",
+   "type": "competes-with",
+   "to": "K-LP-W-R1"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "competes-with",
+   "to": "K-LP-W-P2"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "competes-with",
+   "to": "K-LP-F-P3"
+  },
+  {
+   "from": "MC-X-graph-as-picture",
+   "type": "competes-with",
+   "to": "K-LP-W-P2"
+  },
+  {
+   "from": "MC-X-graph-as-picture",
+   "type": "competes-with",
+   "to": "K-LP-F-P3"
+  },
+  {
+   "from": "MC-X-slope-not-in-science",
+   "type": "competes-with",
+   "to": "K-LP-W-P2"
+  },
+  {
+   "from": "MC-X-slope-not-in-science",
+   "type": "competes-with",
+   "to": "K-LP-F-P3"
+  },
+  {
+   "from": "MC-X-model-is-world",
+   "type": "competes-with",
+   "to": "K-LP-W-R4"
+  },
+  {
+   "from": "MC-X-model-is-world",
+   "type": "competes-with",
+   "to": "K-LP-W-P3"
+  },
+  {
+   "from": "MC-X-model-is-world",
+   "type": "competes-with",
+   "to": "K-LP-F-P1"
+  },
+  {
+   "from": "MC-X-outcome-approach",
+   "type": "competes-with",
+   "to": "K-LP-W-C5"
+  },
+  {
+   "from": "MC-X-outcome-approach",
+   "type": "competes-with",
+   "to": "K-LP-W-C6"
+  },
+  {
+   "from": "MC-X-outcome-approach",
+   "type": "competes-with",
+   "to": "K-LP-F-C5"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "competes-with",
+   "to": "K-LP-W-R3"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "competes-with",
+   "to": "K-LP-W-C5"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "competes-with",
+   "to": "K-LP-C-P6"
+  },
+  {
+   "from": "MC-X-variation-as-error",
+   "type": "competes-with",
+   "to": "K-LP-W-R3"
+  },
+  {
+   "from": "MC-X-variation-as-error",
+   "type": "competes-with",
+   "to": "K-LP-C-R5"
+  },
+  {
+   "from": "MC-W-gravity",
+   "type": "often-with",
+   "to": "MC-W-ball-rolling"
+  },
+  {
+   "from": "MC-W-gravity",
+   "type": "often-with",
+   "to": "MC-W-smoke-falls-or-top-burns-more"
+  },
+  {
+   "from": "MC-W-more-oxygen-at-top",
+   "type": "often-with",
+   "to": "MC-W-more-fuel-at-top"
+  },
+  {
+   "from": "MC-W-more-oxygen-at-top",
+   "type": "often-with",
+   "to": "MC-W-warmer-at-top"
+  },
+  {
+   "from": "MC-W-more-fuel-at-top",
+   "type": "often-with",
+   "to": "MC-W-more-space-at-top"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "often-with",
+   "to": "MC-W-terrain-geography-reversed"
+  },
+  {
+   "from": "MC-W-oxygen-role-unclear",
+   "type": "often-with",
+   "to": "MC-W-more-oxygen-at-top"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "often-with",
+   "to": "MC-X-slope-not-in-science"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "often-with",
+   "to": "MC-X-graph-as-picture"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "often-with",
+   "to": "MC-X-outcome-approach"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "often-with",
+   "to": "MC-X-variation-as-error"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "often-with",
+   "to": "MC-X-causes-dont-add"
+  },
+  {
+   "from": "MC-W-spread-equals-intensity",
+   "type": "often-with",
+   "to": "MC-W-bigger-is-hotter"
+  },
+  {
+   "from": "MC-W-spark-location-irrelevant",
+   "type": "often-with",
+   "to": "MC-W-terrain-geography-reversed"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "often-with",
+   "to": "MC-X-confounded-comparison"
+  },
+  {
+   "from": "MC-W-gravity",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'gravity', 'falls down', 'pulled down', 'rolls down', with a claim that the top-start fire is faster",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-gravity",
+   "type": "shown-by",
+   "observable": "answer: a2p5 multiple choice 369418 ('As you watched the simulation, how do wildfires spread?') not 'Wildfires spread faster going uphill.'",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-more-oxygen-at-top",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'more oxygen at the top', 'higher up there is more air' in the answer to ev:W:a2p5:369420",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-more-fuel-at-top",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'more trees/vegetation at the top' while both zones have the same vegetation type",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-warmer-at-top",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'hotter at the top', 'the sun hits the top'",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the wind', 'wind pushes it up' in the mountain answer, with wind 0 or equal in both zones",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-wind-not-slope",
+   "type": "shown-by",
+   "observable": "setup pattern: student raises wind speed on a2p5 although the teacher tip says to slow the wind so uphill spread can be seen",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-ball-rolling",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'like a ball', 'rolls downhill'",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-terrain-geography-reversed",
+   "type": "shown-by",
+   "observable": "setup pattern: SparkPlaced coordinates in the plain or on the wrong side of the peak although the page says top or bottom of a mountain",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-W-spark-location-irrelevant",
+   "type": "shown-by",
+   "observable": "setup pattern: two sparks in the same zone, or sparks placed next to each other, on a page that asks for one spark per zone",
+   "page": "lesson:W:a2p3"
+  },
+  {
+   "from": "MC-W-spark-location-irrelevant",
+   "type": "shown-by",
+   "observable": "setup pattern: the same setup run twice with the spark moved and the student's explanation does not mention the spark",
+   "page": "lesson:W:a4p1"
+  },
+  {
+   "from": "MC-W-spread-equals-intensity",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'fastest and hottest', the same zone named for both spread and intensity on ev:W:a3p4:369449",
+   "page": "lesson:W:a3p4"
+  },
+  {
+   "from": "MC-W-bigger-is-hotter",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'bigger fire, more intense' on ev:W:a3p4:372402",
+   "page": "lesson:W:a3p4"
+  },
+  {
+   "from": "MC-W-suppression-means-less-fuel",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a3p3:370881 not 'Forest with suppression'",
+   "page": "lesson:W:a3p3"
+  },
+  {
+   "from": "MC-W-suppression-means-less-fuel",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a3p3:372401 does not select dead trees or dry branches on the ground",
+   "page": "lesson:W:a3p3"
+  },
+  {
+   "from": "MC-W-fuel-used-up",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the fuel is gone', 'burned up', 'nothing left to burn' about a burned area that is expected to burn again",
+   "page": "lesson:W:a3p5"
+  },
+  {
+   "from": "MC-W-mitigation-always-works",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the fireline stopped it' with no mention of wind, drought or fire crossing the line",
+   "page": "lesson:W:a4p4"
+  },
+  {
+   "from": "MC-W-mitigation-always-works",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a5p5:373008 statement that containment worked in severe drought without mention of wind or fuel dryness",
+   "page": "lesson:W:a5p5"
+  },
+  {
+   "from": "MC-W-water-neutralises",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the water kills the fire', 'neutralises the flames' on ev:W:a4p4:371854",
+   "page": "lesson:W:a4p4"
+  },
+  {
+   "from": "MC-W-some-fuels-wont-burn",
+   "type": "shown-by",
+   "observable": "setup pattern: a zone never burns and the student explains it as 'can't burn' rather than 'burns slowly'",
+   "page": "lesson:W:a3p2"
+  },
+  {
+   "from": "MC-W-oxygen-role-unclear",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a2p4:370877 not 'The amount of oxygen'; explanation phrases 'air just has to be there'",
+   "page": "lesson:W:a2p4"
+  },
+  {
+   "from": "MC-W-wildfire-always-accidental",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'someone started it by accident', 'wildfires are bad' in the future-risk answers",
+   "page": "lesson:W:a5p5"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "shown-by",
+   "observable": "setup pattern: more than one setting differs between two zones (for example terrain and drought both changed) on a page that asks for a comparison",
+   "page": "lesson:W:a2p3"
+  },
+  {
+   "from": "MC-X-confounded-comparison",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a3p2:369437 does not say that drought and terrain were kept the same",
+   "page": "lesson:W:a3p2"
+  },
+  {
+   "from": "MC-X-causes-dont-add",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'wind sometimes does and sometimes doesn't' with no comparison of runs",
+   "page": "lesson:W:a3p4"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "shown-by",
+   "observable": "behaviour: the graph is never opened (think-aloud N = 4) or the zone whose line ends highest is named as fastest on ev:W:a3p2:369434",
+   "page": "lesson:W:a3p2"
+  },
+  {
+   "from": "MC-X-slope-height-confusion",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the line is higher so it spread faster' on A2P5 graph question",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-X-graph-as-picture",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the line went up and down because the fire went up and down the hill'",
+   "page": "lesson:W:a2p5"
+  },
+  {
+   "from": "MC-X-slope-not-in-science",
+   "type": "shown-by",
+   "observable": "setup pattern: student states the line is steep but not what it says about the fire",
+   "page": "lesson:W:a4p4"
+  },
+  {
+   "from": "MC-X-model-is-world",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the model shows that', 'in real life it will' without mention of what the model leaves out",
+   "page": "lesson:W:a4p6"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "shown-by",
+   "observable": "setup pattern: one run of the setup, then a claim; no restart between snapshots",
+   "page": "lesson:W:a4p1"
+  },
+  {
+   "from": "MC-X-single-run",
+   "type": "shown-by",
+   "observable": "answer: ev:W:a4p1:371809 'Yes' to 'Did the simulation give the same results all three times?' (correct is 'No')",
+   "page": "lesson:W:a4p1"
+  },
+  {
+   "from": "MC-X-outcome-approach",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'it could go anywhere', 'you can't tell' on ev:W:a4p1:371813",
+   "page": "lesson:W:a4p1"
+  },
+  {
+   "from": "MC-X-variation-as-error",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the model glitched', 'something is wrong with the model' after a repeated run",
+   "page": "lesson:W:a4p1"
+  }
+ ]
+}

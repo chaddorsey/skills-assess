@@ -1,0 +1,537 @@
+{
+ "_about": "Plan 006 P8, flood module statements. Wording is ours (inferred) and needs the owner's and a teacher's eye before a student sees it. None is marked right or wrong.",
+ "statements": [
+  {
+   "id": "ST-F-001",
+   "text": "The areas next to the river and lower than it are the ones that flood.",
+   "knowledge": "K-LP-F-C2",
+   "pages": [
+    "lesson:F:a1p7"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A1P7 asks the student to check a prediction about which area floods first on the topographic map"
+  },
+  {
+   "id": "ST-F-002",
+   "text": "Only the spot I picked will flood; the rest of the map stays dry.",
+   "misconception": "MC-F-one-place-floods",
+   "pages": [
+    "lesson:F:a1p7"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A1P7 open response \"More than one area on the map flooded. Explain why these areas flooded in addition to the one you predicted.\""
+  },
+  {
+   "id": "ST-F-003",
+   "text": "The highest point on the flood line is the most acres that flooded.",
+   "knowledge": "K-LP-F-P3",
+   "pages": [
+    "lesson:F:a1p7"
+   ],
+   "responses": [
+    "agree and support",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A1P7 asks for the maximum area flooded and the days flooded from the graph"
+  },
+  {
+   "id": "ST-F-004",
+   "text": "Where the flood goes depends on the rain and on how the land lies together.",
+   "knowledge": "K-LP-F-C4",
+   "pages": [
+    "lesson:F:a1p7"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A1P7 follows A1P4 (Flood Diamond) and A1P6 (topographic map prediction)"
+  },
+  {
+   "id": "ST-F-005",
+   "text": "Heavy rain always floods the town, even if the storm is short.",
+   "misconception": "MC-F-heavy-rain-always-floods",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P1 open response \"Under which storm duration does heavy rain not lead to flooding?\""
+  },
+  {
+   "id": "ST-F-006",
+   "text": "A long storm will flood the town even if the rain is light.",
+   "misconception": "MC-F-long-storm-always-floods",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P1 multiple choice \"Which of these scenarios results in flooding?\""
+  },
+  {
+   "id": "ST-F-007",
+   "text": "To see what the rain does, I should change only one setting at a time.",
+   "knowledge": "K-LP-F-R3",
+   "pages": [
+    "lesson:F:a2p1",
+    "lesson:F:a2p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P1 and A2P6 prescribe holding one setting fixed while changing another"
+  },
+  {
+   "id": "ST-F-008",
+   "text": "How much rain and how long it rains work together to decide how big the flood is.",
+   "knowledge": "K-LP-F-C4",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P1 open response about how Amount of Rain and Storm Duration affect likelihood of flooding"
+  },
+  {
+   "id": "ST-F-009",
+   "text": "When the rain stops, the flood is over.",
+   "misconception": "MC-F-floods-stop-with-rain",
+   "pages": [
+    "lesson:F:a1p7",
+    "lesson:F:a2p1",
+    "lesson:F:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-RESOURCES.md",
+   "inferred_from": "TEACHER-RESOURCES.md: \"it is not uncommon for students to think floods stop when the rain stops\"; A1P7 asks how many days Silverton flooded, A5P2 how many days Silver City stayed flooded"
+  },
+  {
+   "id": "ST-F-010",
+   "text": "How wet the ground already is does not matter; only the size of the storm does.",
+   "misconception": "MC-F-start-water-irrelevant",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P6 has the student run the same storm at low, medium and high starting water level"
+  },
+  {
+   "id": "ST-F-011",
+   "text": "When the water table starts high, even a smaller storm can flood the land.",
+   "knowledge": "K-LP-F-C4",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P6 prescribes three runs with low, medium and high Starting Water Level"
+  },
+  {
+   "id": "ST-F-012",
+   "text": "The place that floods the most is the place at the highest risk.",
+   "misconception": "MC-R-risk-is-flood-size-only",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P6 question 22: \"Consider both the likelihood of flooding and the damage flooding can cause\""
+  },
+  {
+   "id": "ST-F-013",
+   "text": "Risk is higher where a flood is likely and there is more to lose.",
+   "knowledge": "K-LP-F-R1",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A2P6 and A3P4 ask which place or time is at greater risk of flood damage"
+  },
+  {
+   "id": "ST-F-014",
+   "text": "Building on farmland and paving it can make floods bigger.",
+   "knowledge": "K-LP-F-C7",
+   "pages": [
+    "lesson:F:a3p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 compares Silverton (past) with Silver City (present), with more impermeable surfaces"
+  },
+  {
+   "id": "ST-F-015",
+   "text": "The same storm makes the same flood on any map.",
+   "misconception": "MC-F-flood-size-fixed-by-storm",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 and A5P4 hold the storm fixed and change only the map"
+  },
+  {
+   "id": "ST-F-016",
+   "text": "Silver City is at more risk only because more people live there.",
+   "misconception": "MC-R-risk-is-people-only",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 and A5P4 ask \"Consider both changes in the likelihood of flooding and the people/properties\""
+  },
+  {
+   "id": "ST-F-017",
+   "text": "A flood only affects people whose buildings are under water.",
+   "misconception": "MC-F-only-flooded-places-affected",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 asks what happens along Route 8; A5P2 asks about Brookside University"
+  },
+  {
+   "id": "ST-F-018",
+   "text": "I can say how sure I am and then explain why using what the model showed.",
+   "knowledge": "K-LP-F-R2",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a4p7"
+   ],
+   "responses": [
+    "agree and support",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 and A4P7 ask how certain the student is and then to explain with evidence from the model"
+  },
+  {
+   "id": "ST-F-019",
+   "text": "A levee can keep water away from the place it protects.",
+   "knowledge": "K-LP-F-C7",
+   "pages": [
+    "lesson:F:a4p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P5 has the student place levees to protect the hospital"
+  },
+  {
+   "id": "ST-F-020",
+   "text": "A levee only helps; it cannot make things worse anywhere else.",
+   "misconception": "MC-F-levee-no-side-effect",
+   "pages": [
+    "lesson:F:a4p5",
+    "lesson:F:a4p7"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P5 open response asks how levee location affected the hospital and the area across the river"
+  },
+  {
+   "id": "ST-F-021",
+   "text": "Where I put a levee matters, because water can go around the end of it.",
+   "knowledge": "K-LP-F-P5",
+   "pages": [
+    "lesson:F:a4p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P5 exemplar: levees \"needed to be placed far enough up and down stream\""
+  },
+  {
+   "id": "ST-F-022",
+   "text": "A flood at the hospital would hurt more people than a flood in an empty field.",
+   "knowledge": "K-LP-F-C3",
+   "pages": [
+    "lesson:F:a4p5",
+    "lesson:F:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P5 asks which places to protect; A5P2 asks which flooded places affect the most people"
+  },
+  {
+   "id": "ST-F-023",
+   "text": "Protecting one side of the river can push more water onto the other side.",
+   "knowledge": "K-LP-F-R6",
+   "pages": [
+    "lesson:F:a4p7"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P7 open response asks how levees change the risk on both sides of the river"
+  },
+  {
+   "id": "ST-F-024",
+   "text": "If I cannot be completely sure the levees work, it is better to wait than to build them.",
+   "misconception": "MC-R-wait-for-certainty",
+   "pages": [
+    "lesson:F:a4p7"
+   ],
+   "responses": [
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A4P7 asks how certain the student is that levees minimised risk, then to explain with model evidence"
+  },
+  {
+   "id": "ST-F-025",
+   "text": "I can be fairly sure about what the model shows and still not sure about a real flood.",
+   "knowledge": "K-LP-F-C5",
+   "pages": [
+    "lesson:F:a4p7"
+   ],
+   "responses": [
+    "agree and support",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A3P4 and A4P7 certainty questions separate certainty from explanation"
+  },
+  {
+   "id": "ST-F-026",
+   "text": "A heavier storm from a warmer climate can make floods bigger and longer.",
+   "knowledge": "K-LP-F-C8",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P2 runs heavy then extreme rainfall and asks how many days Silver City stayed flooded"
+  },
+  {
+   "id": "ST-F-027",
+   "text": "The same storm on the future map will flood Silver Metropolis worse than Silver City today.",
+   "knowledge": "K-LP-F-R4",
+   "pages": [
+    "lesson:F:a5p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P4 prediction prompt \"Will Silver Metropolis flood in the same way as Silver City does now?\""
+  },
+  {
+   "id": "ST-F-028",
+   "text": "Rain, the shape of the land, the ground and the water table all decide the flood together.",
+   "knowledge": "K-LP-F-R5",
+   "pages": [
+    "lesson:F:a5p4",
+    "lesson:F:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P4 exemplar and A5P5 exemplar cite factors of the Flood Diamond together"
+  },
+  {
+   "id": "ST-F-029",
+   "text": "With enough levees in the right places I can keep the city dry, even in extreme rain.",
+   "misconception": "MC-F-levees-stop-all",
+   "pages": [
+    "lesson:F:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P5 gives 10 levees under extreme rain and asks if they protected the most people"
+  },
+  {
+   "id": "ST-F-030",
+   "text": "A levee that protects one place can mean more water farther down the river.",
+   "knowledge": "K-LP-F-R6",
+   "pages": [
+    "lesson:F:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P5 open response \"Describe any unintended consequences by the levees you constructed.\""
+  },
+  {
+   "id": "ST-F-031",
+   "text": "Extreme rain and more pavement together make the city harder to protect.",
+   "knowledge": "K-LP-F-C8",
+   "pages": [
+    "lesson:F:a5p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "page",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/PAGES.md",
+   "inferred_from": "A5P5 final open response about extreme rainfall and urbanization"
+  }
+ ]
+}

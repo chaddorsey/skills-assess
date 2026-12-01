@@ -1,0 +1,1076 @@
+{
+ "_about": "Plan 006 P8, flood module and shared risk/uncertainty topic. Misconception nodes and edges for flooding-model, from docs/pedagogy/misconceptions/flooding-hydrology.md (MF-01..06), risk-uncertainty-climate.md (MR-01..11) and the flood Teacher Edition. Lesson-origin nodes are inferred and need a teacher's eye. Merged into authored/misconceptions.json by the orchestrator.",
+ "nodes": [
+  {
+   "id": "MC-F-groundwater-lake",
+   "text": "Water under the ground sits in big pools, rivers or caves, not in the soil and rock itself (our wording; MF-02 is the caveat that this is right only for karst)",
+   "origin": "literature",
+   "literature": [
+    "MF-01",
+    "MF-02"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/flooding-hydrology.md",
+   "locator": "MF-01 Claim; MF-02 Claim and Quotation (quotation not confirmed, read as paraphrase)",
+   "prevalence": "MF-01: pre-test, 75% (12 of 16) and 78% (11 of 14) of first-year teacher-education undergraduates showed no concept or a false concept; 71-94% chose water veins, 43-50% subsurface lakes (Germany, outside the 6-12 band); grade 6-12 frequencies not reported in anything read in full; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "needs": "a model of water held in soil pore space and a water table seen in the ground (flood simulation shows the water table only as a line in a gauge cross-section)",
+     "experiment": "Student raises the starting water level and watches the water table line rise through the ground at a gauge; to tell \"pool\" from \"saturated ground\" they would need to see the pores filling, which the flood simulation does not show"
+    }
+   ]
+  },
+  {
+   "id": "MC-F-100yr-schedule",
+   "text": "A 100-year flood comes once every 100 years on a schedule, so after one has just happened another is unlikely, and after a long quiet spell one is due (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MF-03",
+    "MR-06"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/flooding-hydrology.md",
+   "locator": "MF-03 Claim (secondary source only); MR-06 in docs/pedagogy/misconceptions/risk-uncertainty-climate.md Claim",
+   "prevalence": "MF-03: college students, N = 243, reported only secondhand (not checked against the paper); MR-06: not reported by either source. Neither is grade 6-12; for this module's students: no student evidence yet",
+   "pages": [],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the 14-day storm simulation covers one storm in one place, so a return period (a 1% yearly chance, independent each year) cannot be sampled or compared; no run of the flood simulation can show how often an event of this size recurs"
+    }
+   ]
+  },
+  {
+   "id": "MC-F-rain-only-in-river",
+   "text": "Rain only changes how high a river is if it falls straight into the river (our wording; the source says \"in some cases\")",
+   "origin": "literature",
+   "literature": [
+    "MF-04"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/flooding-hydrology.md",
+   "locator": "MF-04 Claim and Quotation (quotation not confirmed, read as paraphrase)",
+   "prevalence": "not reported (source says \"in some cases\"; grade 4, outside the 6-12 band); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p1",
+    "lesson:F:a3p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the same storm on the past Silverton map and the present Silver City map; the river and the rain falling on it are similar, but the land around it is paved in one, so the flooded acres on the graph differ. That change can only come from rain falling on the land.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "maps-tab",
+      "graph-tab",
+      "start-stop-button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-F-sand-more-pore-space",
+   "text": "Sand has more pore space than clay, so a ground that lets water through quickly must hold more water (our wording; the source reports this about porosity, not flooding)",
+   "origin": "literature",
+   "literature": [
+    "MF-05"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/flooding-hydrology.md",
+   "locator": "MF-05 Claim and Quotation",
+   "prevalence": "28 of 43 university civil-engineering students expected larger porosity in sands, 11 in clays, 4 \"it depends\" (the 43 is implied by the counts; Athens, outside the 6-12 band); grade 6-12 not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a3p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "needs": "a soil model with porosity and permeability as separate settings (the flood simulation sets permeability per map only and has no porosity)",
+     "experiment": "Student compares a high-permeability and a low-permeability soil of different pore size and measures how much water each holds versus how fast it drains"
+    }
+   ]
+  },
+  {
+   "id": "MC-F-graph-map-reading",
+   "text": "The map picture is enough to tell how bad the flood is; the graph, the time slider and the gauges add nothing (our wording; the source reports a reading difficulty with maps and hydrographs, not a stated belief)",
+   "origin": "literature",
+   "literature": [
+    "MF-06"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/flooding-hydrology.md",
+   "locator": "MF-06 Claim (abstract only)",
+   "prevalence": "not reported (elementary teachers, outside the 6-12 band; abstract only); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a1p7",
+    "lesson:F:a2p6",
+    "lesson:F:a3p4",
+    "lesson:F:a5p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run a storm, then drag the time slider back and forth; the line on the graph and the flood on the map move together, and a gauge cross-section shows the same moment as a river height.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "time-slider",
+      "graph-tab",
+      "gauge-1-tab"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-R-event-due",
+   "text": "After a big flood or earthquake another cannot happen soon, or after a long gap one is \"due\"; streaks must end (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-05"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-05 Claim and Quotation (found at the URL)",
+   "prevalence": "not reported (instructor observation; undergraduate geology context, outside the band); for this module's students: no student evidence yet",
+   "pages": [],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the 14-day storm simulation covers one storm in one place, so a return period (a 1% yearly chance, independent each year) cannot be sampled or compared; no run of the flood simulation can show how often an event of this size recurs"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-format-longer-likelier",
+   "text": "The same chance sounds more likely when it is stated over a longer period or in another format (1-in-100 years versus 1% a year versus a lifetime percentage) (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-07"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-07 Claim (abstract only; the three formats come from a search summary, unverified)",
+   "prevalence": "not reported (university students, N=262, Sydney; outside the band); for this module's students: no student evidence yet",
+   "pages": [],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the 14-day storm simulation covers one storm in one place, so a return period (a 1% yearly chance, independent each year) cannot be sampled or compared; no run of the flood simulation can show how often an event of this size recurs"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-wait-for-certainty",
+   "text": "Because scientists are not sure, it is better to wait and not act yet; I do not know enough to decide (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-08"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-08 Claim and Quotation (found at the URL)",
+   "prevalence": "10 US high school seniors interviewed, qualitative, no prevalence; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a4p7"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Place levees in two different arrangements, run each under the same storm, and compare the highest water at gauge 1; the runs give evidence to choose between them even though the student is not certain the real river would behave the same.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "levees-button",
+      "start-stop-button",
+      "gauge-1-tab",
+      "graph-tab"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-R-hedged-means-doubtful",
+   "text": "If the text says climate change \"may\" do something or \"some scientists\" say so, then it is less certain that humans cause it (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-09"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-09 Claim (press-release summary only)",
+   "prevalence": "453 middle and high school students; certainty fell from 2.81 to 2.67 after the hedged text (four-point scale); secondary source; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the effect is about how a text is worded; no flood simulation setting changes wording or certainty"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-ozone-hole-warming",
+   "text": "The hole in the ozone layer causes global warming, so heavier rain from a warmer climate comes from the ozone hole (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-01"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-01 Claim (quotation not confirmed, read as paraphrase)",
+   "prevalence": "48% pre-test, 31% post-test of 46 Singapore Secondary 3 boys; one class, not a prevalence estimate; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood simulation has no atmosphere or greenhouse model; \"Extreme\" rain is just a setting"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-ozone-blanket",
+   "text": "The ozone layer is a blanket that keeps heat in, so changes to it explain a warmer climate and heavier rain (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-02"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-02 Claim and Quotation (found)",
+   "prevalence": "12.8-20% across Year 8 and 10 samples depending on the answer category (UK 1991: 16.0% hole, 5.0% ozone warming, 11.0% gases affecting ozone; Australia 2007: 1.0%, 3.0%, 9.0%); N=740; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood simulation has no atmosphere or greenhouse model"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-climate-only-warming-or-weird",
+   "text": "Climate change means only warming, and it causes things like earthquakes or acid rain; big storms are natural so climate change is natural (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-03"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-03 Claim and Quotation (found with breaks)",
+   "prevalence": "Singapore Secondary 3, N=46: 43% pre, 20% post for \"solely warming\"; 30% post linked climate change to tsunamis or earthquakes; 11% post said storms are natural; one class; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood simulation has no climate or tectonic model; \"Extreme\" is a rain setting"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-single-event-evidence",
+   "text": "One extreme storm (or one cold snap) is evidence for or against climate change (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-04"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-04 Claim and Quotation (found; abstract only)",
+   "prevalence": "not reported (college students, outside the band; no grade 6-12 study found); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the simulation runs one storm at a time and has no record of years of weather, so a single run cannot be set against a climate pattern"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-plastic-recycling-climate",
+   "text": "Plastic trash in waterways is a major cause of climate change and recycling is among the most effective personal actions (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-10"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-10 Claim and Quotation (found; secondary news report)",
+   "prevalence": "\"nearly three-quarters\" of 1,017 US teens aged 13-19 said plastic in waterways is a major contributor; 57% overestimated recycling (survey, not peer-reviewed); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood simulation has no emissions, plastic or recycling model"
+    }
+   ]
+  },
+  {
+   "id": "MC-R-carbon-water-vapour",
+   "text": "Burning fossil fuels creates carbon, the ocean holds little carbon, water vapor is not a greenhouse gas, and greenhouse gases warm the air in an unexplained way (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MR-11"
+   ],
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/risk-uncertainty-climate.md",
+   "locator": "MR-11 Claim and Quotation (found; secondary summary)",
+   "prevalence": "\"the majority\" of 229 students aged 13-16 (counts not reported; summary of the paper only); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "none_possible": "the flood simulation has no carbon cycle or radiation model; warmer air holding more water vapor is stated on A5P1 but not simulated"
+    }
+   ]
+  },
+  {
+   "id": "MC-F-floods-stop-with-rain",
+   "text": "A flood is over when the rain stops (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/flooding-model/TEACHER-RESOURCES.md",
+   "locator": "Student difficulties or misconceptions named; te:F:17959 exemplar",
+   "prevalence": "not reported; the teacher resource says \"not uncommon\" (no count); for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a1p7",
+    "lesson:F:a2p1",
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run a storm with a short duration, then keep the run going and watch the flooded-acres line on the graph keep rising or hold after the rain has ended; drag the time slider to the end of the rain and compare the map with the graph.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "rain-duration",
+      "time-slider",
+      "graph-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "quote_note": "\"it is not uncommon for students to think floods stop when the rain stops\" (TEACHER-RESOURCES.md, Student difficulties or misconceptions named)"
+  },
+  {
+   "id": "MC-F-one-place-floods",
+   "text": "Only the spot I picked, or only the river bank, floods; the rest of the map stays dry (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17861 exemplar (\"low-lying flat areas next to the river\"), ev:F:a1p7:22250",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a1p7"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the prescribed storm on Silverton and look along the whole river: every low-lying area near the river floods, not one spot; drag the time slider to see the order.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "maps-tab",
+      "time-slider",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17861 exemplar says the other areas flooded because they had similar topography, which implies students are expected to think only the predicted area floods; the lesson asks \"More than one area on the map flooded\""
+  },
+  {
+   "id": "MC-F-heavy-rain-always-floods",
+   "text": "Heavy rain always floods the town, however short the storm (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17881 exemplar, te:F:17883 exemplar, te:F:17880 correctExplanation",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Set heavy rain, keep the starting water level at medium, and run short, medium and long storms; compare flooded acres on the graph.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "rain-intensity",
+      "rain-duration",
+      "start-stop-button",
+      "graph-tab"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17881 exemplar corrects \"Heavy rain does not cause flooding unless it continues for a medium to long Storm Duration\" and te:F:17883 says \"Heavy rain with a short duration does not produce flooding\"; the exemplars state what the student should find, which implies the opposite idea is expected"
+  },
+  {
+   "id": "MC-F-long-storm-always-floods",
+   "text": "A long storm floods the town even if the rain is light (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17881 exemplar (\"a long Storm Duration doesn't cause flooding if there is only a light rain falling\"), te:F:17880",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Set a long storm duration and run light, medium and heavy rain with starting water level at medium; compare the graphs.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "rain-duration",
+      "rain-intensity",
+      "start-stop-button",
+      "graph-tab"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17881 exemplar says a long duration does not cause flooding with only light rain, which implies students may expect the reverse"
+  },
+  {
+   "id": "MC-F-start-water-irrelevant",
+   "text": "How wet the ground already is does not matter; only the size of the storm decides whether it floods (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17908 correctExplanation, te:F:17909 correctExplanation, the te:F:17907 exemplar on A2P6 (\"Higher water tables increase the risk of flooding\")",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the same heavy, long storm at low, medium and high starting water level and compare the three gauges and the graph.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "starting-water-level",
+      "gauge-1-tab",
+      "gauge-2-tab",
+      "gauge-3-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17908 says \"None of the areas are likely to flood when the starting water level is low\" and te:F:17909 says all flood when it is high; the key addresses the idea that the starting level does not change the outcome"
+  },
+  {
+   "id": "MC-R-risk-is-flood-size-only",
+   "text": "The place that floods the most (or first) is the place at the highest risk of flood damage, whoever is there (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17910 correctExplanation, ev:F:a2p6:22300",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a2p6"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "At medium starting water level, run the storm and compare water height at gauges 1, 2 and 3 with what each gauge sits beside (undeveloped land, farm, edge of town).",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "gauge-1",
+      "gauge-2",
+      "gauge-3",
+      "gauge-1-tab",
+      "gauge-2-tab",
+      "gauge-3-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17910 says the highest risk comes from \"both the likelihood of flooding and the potential damage\", and the question text says \"Consider both\"; the explicit reminder implies students may judge on one factor"
+  },
+  {
+   "id": "MC-R-risk-is-people-only",
+   "text": "The place with the most people or the most important buildings is the highest risk, whether or not it floods (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17934 correctExplanation, te:F:17987 correctExplanation, te:F:17996 exemplar",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the same storm on Silverton and Silver City and read the acres and days flooded for each; the risk difference includes more flooding, not only more people.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "graph-tab",
+      "maps-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17934 gives population as the reason for greater risk and te:F:17937 and te:F:17996 add impermeable surfaces and flood duration; the Silver City \"more people\" answer can be reached without the flood evidence, which implies the lesson expects students may stop at the people"
+  },
+  {
+   "id": "MC-F-flood-size-fixed-by-storm",
+   "text": "The same storm makes the same flood wherever it falls and whatever the ground is like (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17937 exemplar, te:F:17996 exemplar and teacherTip, te:F:17932 and te:F:17933 correctExplanation",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p4"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Hold rain amount, storm duration and starting water level fixed; run Silverton, then Silver City, then Silver Metropolis, and compare acres and days flooded.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "maps-tab",
+      "graph-tab",
+      "rain-intensity",
+      "rain-duration",
+      "starting-water-level",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17996 says \"Permeability is the biggest factor\" and its teacher tip points students to the permeability map key when they have trouble, which implies some answer from the storm alone; A3P4 holds the storm fixed and changes only the map"
+  },
+  {
+   "id": "MC-F-levee-no-side-effect",
+   "text": "A levee only protects; it cannot make flooding worse on the other bank or farther down the river (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17979 exemplar, te:F:18004 exemplar, te:F:17970 teacherTip (Valley Park levees)",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a4p5",
+    "lesson:F:a4p7",
+    "lesson:F:a5p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Place levees on one bank, run the storm, and compare gauge 1 and the far bank with a run without levees.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "levees-button",
+      "gauge-1-tab",
+      "gauge-2-tab",
+      "gauge-3-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17979 exemplar says \"The water will flow somewhere\" and te:F:17970 names the Valley Park levee dispute; the lesson built a page (A4P6) on the downstream neighbour blaming the levee, which implies the idea that levees have no downside"
+  },
+  {
+   "id": "MC-F-levees-stop-all",
+   "text": "With enough levees in the right places I can keep the city dry, even in extreme rain (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:18002 exemplar, te:F:18003 exemplar",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a5p5"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Set extreme rain, long storm, medium starting level, place all 10 levees, run, and read all three gauges.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "levees-button",
+      "rain-intensity",
+      "gauge-1-tab",
+      "gauge-2-tab",
+      "gauge-3-tab",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:18002 says students \"will likely find that no matter where they put the levees, the city still flooded in an extreme rainstorm\", which implies they begin by expecting levees to work"
+  },
+  {
+   "id": "MC-F-only-flooded-places-affected",
+   "text": "A flood only affects people whose homes or workplaces are under water (our wording)",
+   "origin": "lesson",
+   "module": "flooding-model",
+   "basis": "inferred",
+   "source": "docs/pedagogy/flooding-model/TEACHER-EDITION.md",
+   "locator": "te:F:17935 exemplar (Route 8), te:F:17988 exemplar (Brookside University)",
+   "prevalence": "not reported; for this module's students: no student evidence yet",
+   "pages": [
+    "lesson:F:a3p4",
+    "lesson:F:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "flooding-model",
+     "experiment": "Run the storm on Silver City and watch Route 8 and the other roads go under water; note the places that stay dry but are cut off.",
+     "actions": [
+      "pointAt",
+      "pulse"
+     ],
+     "targets": [
+      "maps-tab",
+      "time-slider",
+      "start-stop-button"
+     ]
+    }
+   ],
+   "inferred_from": "te:F:17988 exemplar says people at Brookside \"will not experience direct flood risks but they will be impacted\" and te:F:17935 asks how Route 8 affects \"people throughout the whole Silver City region\", which implies students may limit impact to flooded places"
+  }
+ ],
+ "edges": [
+  {
+   "from": "MC-F-groundwater-lake",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-groundwater-lake",
+   "type": "shown-by",
+   "observable": "explanation phrase in the open response ev:F:a2p6:22295 about the blue underground area and the water table: 'underground lake', 'pool of water', 'river under the ground'",
+   "page": "lesson:F:a2p6"
+  },
+  {
+   "from": "MC-F-100yr-schedule",
+   "type": "competes-with",
+   "to": "K-LP-F-C5"
+  },
+  {
+   "from": "MC-F-100yr-schedule",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'once every 100 years', 'it already happened so it cannot happen again', 'it is due'. The A2P2 page text itself says a 500-year flood 'would be expected once every 500 years' (docs/pedagogy/flooding-model/PAGES.md, A2P2), so the wording may be learned there; A2P2 is not a simulation page and has no evidence ids in lesson.json"
+  },
+  {
+   "from": "MC-F-rain-only-in-river",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-rain-only-in-river",
+   "type": "often-with",
+   "to": "MC-F-floods-stop-with-rain"
+  },
+  {
+   "from": "MC-F-rain-only-in-river",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a3p4:22327 or ev:F:a2p1:22268: 'the rain has to land in the river', 'rain on the ground doesn't matter'",
+   "page": "lesson:F:a3p4"
+  },
+  {
+   "from": "MC-F-sand-more-pore-space",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-sand-more-pore-space",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'sand holds more water', 'water goes through so it holds more'",
+   "page": "lesson:F:a3p4"
+  },
+  {
+   "from": "MC-F-graph-map-reading",
+   "type": "competes-with",
+   "to": "K-LP-F-P3"
+  },
+  {
+   "from": "MC-F-graph-map-reading",
+   "type": "shown-by",
+   "observable": "answer choice: an answer other than the marked '1400 acres' (ev:F:a1p7:22251) or '4 days' (ev:F:a1p7:22252); setup pattern: student answers a graph question without opening the graph tab",
+   "page": "lesson:F:a1p7"
+  },
+  {
+   "from": "MC-R-event-due",
+   "type": "competes-with",
+   "to": "K-LP-F-C5"
+  },
+  {
+   "from": "MC-R-event-due",
+   "type": "often-with",
+   "to": "MC-F-100yr-schedule"
+  },
+  {
+   "from": "MC-R-event-due",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'it just happened so it won't again', 'it's due'"
+  },
+  {
+   "from": "MC-R-format-longer-likelier",
+   "type": "competes-with",
+   "to": "K-LP-F-C5"
+  },
+  {
+   "from": "MC-R-format-longer-likelier",
+   "type": "shown-by",
+   "observable": "setup pattern: the same likelihood judged differently when reworded; the flood lesson never states a probability format on its simulation pages, so no observable is expected there"
+  },
+  {
+   "from": "MC-R-wait-for-certainty",
+   "type": "competes-with",
+   "to": "K-LP-F-R2"
+  },
+  {
+   "from": "MC-R-wait-for-certainty",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a4p7:22370: 'not sure so we should wait', 'I don't know enough'; answer choice: the lowest certainty option on ev:F:a4p7:22369",
+   "page": "lesson:F:a4p7"
+  },
+  {
+   "from": "MC-R-hedged-means-doubtful",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-hedged-means-doubtful",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'it says may, so nobody knows if rain is getting heavier'",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-ozone-hole-warming",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-ozone-hole-warming",
+   "type": "often-with",
+   "to": "MC-R-ozone-blanket"
+  },
+  {
+   "from": "MC-R-ozone-hole-warming",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'the ozone hole', 'hole in the sky' when asked why storms are heavier",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-ozone-blanket",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-ozone-blanket",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'ozone layer traps heat'",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-climate-only-warming-or-weird",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-climate-only-warming-or-weird",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a5p2:22379 or 22376: 'storms are natural', 'climate change causes earthquakes'",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-single-event-evidence",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-single-event-evidence",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'this one storm proves climate change' or 'one storm doesn't prove anything' offered as the reason for the extreme-rain result",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-plastic-recycling-climate",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-plastic-recycling-climate",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'pollution and trash cause the extreme rain'",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-R-carbon-water-vapour",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-R-carbon-water-vapour",
+   "type": "shown-by",
+   "observable": "explanation phrase: 'water vapor isn't a greenhouse gas' when asked why warmer air brings heavier rain",
+   "page": "lesson:F:a5p2"
+  },
+  {
+   "from": "MC-F-floods-stop-with-rain",
+   "type": "competes-with",
+   "to": "K-LP-F-C1"
+  },
+  {
+   "from": "MC-F-floods-stop-with-rain",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-floods-stop-with-rain",
+   "type": "shown-by",
+   "observable": "answer choice: ev:F:a1p7:22252 ('4 days') or ev:F:a5p2:22378 chosen as the storm length rather than the flood length; setup pattern: student stops or restarts the run (SimulationStopped, SimulationRestarted) when the rain ends",
+   "page": "lesson:F:a1p7"
+  },
+  {
+   "from": "MC-F-one-place-floods",
+   "type": "competes-with",
+   "to": "K-LP-F-C2"
+  },
+  {
+   "from": "MC-F-one-place-floods",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a1p7:22250: 'I don't know why', 'it just flooded', no mention of low or flat land or the river",
+   "page": "lesson:F:a1p7"
+  },
+  {
+   "from": "MC-F-heavy-rain-always-floods",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-heavy-rain-always-floods",
+   "type": "often-with",
+   "to": "MC-F-long-storm-always-floods"
+  },
+  {
+   "from": "MC-F-heavy-rain-always-floods",
+   "type": "shown-by",
+   "observable": "answer choice: any choice other than 'Medium amount of rain with a long duration' in ev:F:a2p1:22267; explanation phrase in ev:F:a2p1:22269: 'heavy rain always floods'",
+   "page": "lesson:F:a2p1"
+  },
+  {
+   "from": "MC-F-long-storm-always-floods",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-long-storm-always-floods",
+   "type": "shown-by",
+   "observable": "answer choice: 'Light rain with a long duration' style choice other than 'Medium amount of rain with a long duration' in ev:F:a2p1:22267 (distractor wording not in lesson.json; only the correct choice is recorded)",
+   "page": "lesson:F:a2p1"
+  },
+  {
+   "from": "MC-F-start-water-irrelevant",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-start-water-irrelevant",
+   "type": "shown-by",
+   "observable": "answer choice: any area selected in ev:F:a2p6:22298 (the marked answer is 'No flooding occurs anywhere.'); same-size flooded areas at low and high settings in the student's own runs",
+   "page": "lesson:F:a2p6"
+  },
+  {
+   "from": "MC-R-risk-is-flood-size-only",
+   "type": "competes-with",
+   "to": "K-LP-F-R1"
+  },
+  {
+   "from": "MC-R-risk-is-flood-size-only",
+   "type": "competes-with",
+   "to": "K-LP-F-C6"
+  },
+  {
+   "from": "MC-R-risk-is-flood-size-only",
+   "type": "often-with",
+   "to": "MC-R-risk-is-people-only"
+  },
+  {
+   "from": "MC-R-risk-is-flood-size-only",
+   "type": "shown-by",
+   "observable": "answer choice: 'Undeveloped area (gauge 1)' or 'Hidden Valley Farm (gauge 2)' in ev:F:a2p6:22300 (marked answer is 'Near the edge of the town of Silverton (gauge 3)')",
+   "page": "lesson:F:a2p6"
+  },
+  {
+   "from": "MC-R-risk-is-people-only",
+   "type": "competes-with",
+   "to": "K-LP-F-R1"
+  },
+  {
+   "from": "MC-R-risk-is-people-only",
+   "type": "competes-with",
+   "to": "K-LP-F-C6"
+  },
+  {
+   "from": "MC-R-risk-is-people-only",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a3p4:22327 or ev:F:a5p4:22384: only 'more people' or 'more buildings', no mention of flooded acres, days or permeability",
+   "page": "lesson:F:a3p4"
+  },
+  {
+   "from": "MC-F-flood-size-fixed-by-storm",
+   "type": "competes-with",
+   "to": "K-LP-F-C4"
+  },
+  {
+   "from": "MC-F-flood-size-fixed-by-storm",
+   "type": "competes-with",
+   "to": "K-LP-F-R4"
+  },
+  {
+   "from": "MC-F-flood-size-fixed-by-storm",
+   "type": "often-with",
+   "to": "MC-R-risk-is-people-only"
+  },
+  {
+   "from": "MC-F-flood-size-fixed-by-storm",
+   "type": "shown-by",
+   "observable": "answer choice: not 'Flooding occurs for a longer duration now' (ev:F:a3p4:22323), not 'More areas flooded now than the past' (ev:F:a3p4:22324), not 'Silver Metropolis Map' (ev:F:a5p4:22388, 22383)",
+   "page": "lesson:F:a3p4"
+  },
+  {
+   "from": "MC-F-levee-no-side-effect",
+   "type": "competes-with",
+   "to": "K-LP-F-R6"
+  },
+  {
+   "from": "MC-F-levee-no-side-effect",
+   "type": "competes-with",
+   "to": "K-LP-F-C7"
+  },
+  {
+   "from": "MC-F-levee-no-side-effect",
+   "type": "often-with",
+   "to": "MC-F-levees-stop-all"
+  },
+  {
+   "from": "MC-F-levee-no-side-effect",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a4p7:22367, ev:F:a5p5:22392: 'no problems', 'it helps everyone'; setup pattern: levees on one bank only and no look at the opposite bank",
+   "page": "lesson:F:a4p7"
+  },
+  {
+   "from": "MC-F-levees-stop-all",
+   "type": "competes-with",
+   "to": "K-LP-F-C7"
+  },
+  {
+   "from": "MC-F-levees-stop-all",
+   "type": "competes-with",
+   "to": "K-LP-F-C8"
+  },
+  {
+   "from": "MC-F-levees-stop-all",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a5p5:22390: 'the levees worked', 'the city stayed dry'; a snapshot (ev:F:a5p5:22394) taken before reading the gauges",
+   "page": "lesson:F:a5p5"
+  },
+  {
+   "from": "MC-F-only-flooded-places-affected",
+   "type": "competes-with",
+   "to": "K-LP-F-C3"
+  },
+  {
+   "from": "MC-F-only-flooded-places-affected",
+   "type": "shown-by",
+   "observable": "explanation phrase in ev:F:a3p4:22326 or ev:F:a5p2:22376: 'it would not affect them because their building is dry'",
+   "page": "lesson:F:a5p2"
+  }
+ ],
+ "mapping_notes": [
+  "MF-01 and MF-02 map to one node, MC-F-groundwater-lake, competing with K-LP-F-C4 (water table is one of the factors); MF-02 is a caveat on MF-01 (underground lakes are real in karst), not a separate misconception.",
+  "MF-03 and MR-06 map to one node, MC-F-100yr-schedule (same idea, flood wording); MR-05 stays separate as the general 'due after a gap' idea (MC-R-event-due) and MR-07 as the format effect (MC-R-format-longer-likelier). All three compete with K-LP-F-C5 (predicting likelihood involves uncertainty). Each is none_possible in the flood simulation; no flood simulation page states a return period (the 500-year floods appear on A2P2, which has no simulation).",
+  "MF-04 (rain must fall into the river) maps to K-LP-F-C4 and is testable on A3P4 by changing only the map; MF-05 (sand has more pore space) maps to K-LP-F-C4 (permeability) and needs a soil model the flood simulation lacks; MF-06 (hydrograph difficulty) is a performance finding, kept as MC-F-graph-map-reading with K-LP-F-P3 and flagged in its text as not a stated belief.",
+  "MR-08 maps to K-LP-F-R2 (move from personal uncertainty to evidence); MR-09 to K-LP-F-C8 (climate and extreme rain wording); MR-01, MR-02, MR-03, MR-04, MR-10 and MR-11 bear on the flood lesson only through K-LP-F-C8 and the A5P1/A5P2 explanation of why rain is heavier; all are none_possible in the flood simulation because it has no atmosphere, carbon or multi-year weather model.",
+  "No literature entry covers risk = likelihood x impact (the P7 file searched and found none), so MC-R-risk-is-flood-size-only and MC-R-risk-is-people-only are lesson-specific, from te:F:17910, te:F:17934 and the 'Consider both' wording.",
+  "Lesson-specific misconceptions the literature does not cover: MC-F-floods-stop-with-rain (TEACHER-RESOURCES.md names it), MC-F-one-place-floods, MC-F-heavy-rain-always-floods, MC-F-long-storm-always-floods, MC-F-start-water-irrelevant, MC-F-flood-size-fixed-by-storm, MC-F-levee-no-side-effect, MC-F-levees-stop-all, MC-F-only-flooded-places-affected. The Teacher Edition has no distractorsExplanation naming what students think on the flood simulation pages; these are inferred from exemplars and correct explanations that state what students should find, so each is basis inferred and needs a teacher's eye.",
+  "Not given a statement: MC-F-groundwater-lake, MC-F-sand-more-pore-space and the 100-year, format and climate-cause nodes, because the flood simulation cannot support agree/refute/test on them. No statement offers a response the simulation cannot support."
+ ],
+ "disagreements": [
+  {
+   "literature": "MF-03 and MR-06 (docs/pedagogy/misconceptions/flooding-hydrology.md, risk-uncertainty-climate.md): a 100-year flood is a 1% chance in any year, not a schedule; it can happen in consecutive years",
+   "answer_key": "A2P2 key: 'A 10-year flood is projected to occur once every ten years. These projections are based on historical data.' (correctExplanation); page text: 'this 500-year flood level would be expected once every 500 years'",
+   "te_or_evidence_id": "te:F:17886 (answer to ev 22273 on A2P2, marked correct '10-year flood'); PAGES.md A2P2 text 161037-Embeddable::Xhtml; also te:F:17885",
+   "what": "The key and page text state the return period in the 'once every N years' form that the literature identifies as the source of the schedule misreading. The page's own 'five 500-year floods in 25 years' sits uneasily with it. The marked-correct answer ('10-year flood is more likely') is not wrong; the wording that explains it is what differs. Not resolved here; A2P2 is not a simulation page and is not in lesson.json."
+  }
+ ]
+}

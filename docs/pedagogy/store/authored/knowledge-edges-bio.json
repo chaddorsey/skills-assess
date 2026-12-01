@@ -1,0 +1,214 @@
+{
+  "edges": [
+    {
+      "from": "K-LP-C-C2",
+      "type": "requires",
+      "to": "K-LP-C-C1",
+      "basis": "inferred",
+      "inferred_from": "predation can only be tied to color if the color-habitat pattern (C1) is seen first (A2P1 to A2P3)"
+    },
+    {
+      "from": "K-LP-C-C10",
+      "type": "requires",
+      "to": "K-LP-C-C2",
+      "basis": "inferred",
+      "inferred_from": "analyzing data to explain predation effects needs the predation mechanism (A2P2, A2P3)"
+    },
+    {
+      "from": "K-LP-C-R6",
+      "type": "part-of",
+      "to": "K-LP-C-C2",
+      "basis": "inferred",
+      "inferred_from": "individual versus population change is part of understanding why colors shift (te:C:6609)"
+    },
+    {
+      "from": "K-LP-C-R5",
+      "type": "part-of",
+      "to": "K-LP-C-C10",
+      "basis": "inferred",
+      "inferred_from": "reading the overall trend instead of exact numbers is part of analyzing the trial data (CURRICULUM A2P2)"
+    },
+    {
+      "from": "K-LP-C-P4",
+      "type": "requires",
+      "to": "K-LP-C-C10",
+      "basis": "inferred",
+      "inferred_from": "evaluating evidence that conditions change numbers uses the data analysis of A2P2 and A2P3"
+    },
+    {
+      "from": "K-LP-C-P2",
+      "type": "requires",
+      "to": "K-LP-C-C2",
+      "basis": "inferred",
+      "inferred_from": "a selection explanation uses the predation mechanism (A5P4, A11P6)"
+    },
+    {
+      "from": "K-LP-C-P1",
+      "type": "part-of",
+      "to": "K-LP-C-R2",
+      "basis": "inferred",
+      "inferred_from": "modelling levels is how cell function is related to the organism (A4P3)"
+    },
+    {
+      "from": "K-LP-C-R2",
+      "type": "requires",
+      "to": "K-LP-C-C3",
+      "basis": "inferred",
+      "inferred_from": "relating cell function to fur color needs pigment-in-the-cell (A4P3 to A4P5)"
+    },
+    {
+      "from": "K-LP-C-C4",
+      "type": "requires",
+      "to": "K-LP-C-C3",
+      "basis": "inferred",
+      "inferred_from": "different pigment amounts and types build on pigment determining color (A5P1 after A4P4)"
+    },
+    {
+      "from": "K-LP-C-C11",
+      "type": "requires",
+      "to": "K-LP-C-C4",
+      "basis": "inferred",
+      "inferred_from": "protein shape differences explain the different molecular events (A4P5, A5P4)"
+    },
+    {
+      "from": "K-LP-C-C5",
+      "type": "requires",
+      "to": "K-LP-C-C4",
+      "basis": "inferred",
+      "inferred_from": "the receptor protein is what the molecular events in the melanocyte depend on (A8P1)"
+    },
+    {
+      "from": "K-LP-C-C6",
+      "type": "requires",
+      "to": "K-LP-C-C5",
+      "basis": "inferred",
+      "inferred_from": "a mutation changes the protein only through transcription and translation of the gene (A8P1, A8P3)"
+    },
+    {
+      "from": "K-LP-C-C6",
+      "type": "requires",
+      "to": "K-LP-C-C11",
+      "basis": "inferred",
+      "inferred_from": "a changed amino acid matters because protein shape and function matter (A8P3)"
+    },
+    {
+      "from": "K-LP-C-C12",
+      "type": "requires",
+      "to": "K-LP-C-C5",
+      "basis": "inferred",
+      "inferred_from": "DNA changes alter protein only via transcription and translation (A8P3)"
+    },
+    {
+      "from": "K-LP-C-C12",
+      "type": "part-of",
+      "to": "K-LP-C-C6",
+      "basis": "inferred",
+      "inferred_from": "a small DNA change is the first step of the chain in C6 (A8P3)"
+    },
+    {
+      "from": "K-LP-C-C7",
+      "type": "requires",
+      "to": "K-LP-C-C6",
+      "basis": "inferred",
+      "inferred_from": "an allele is a version of the gene whose protein differs (A10P3 after A8P3)"
+    },
+    {
+      "from": "K-LP-C-P5",
+      "type": "requires",
+      "to": "K-LP-C-C7",
+      "basis": "inferred",
+      "inferred_from": "asking questions about DNA, genes and alleles needs the allele idea (A10P5)"
+    },
+    {
+      "from": "K-LP-C-C8",
+      "type": "requires",
+      "to": "K-LP-C-C7",
+      "basis": "inferred",
+      "inferred_from": "offspring ratios follow from how alleles are inherited (A11P1, A11P2)"
+    },
+    {
+      "from": "K-LP-C-R4",
+      "type": "part-of",
+      "to": "K-LP-C-C8",
+      "basis": "inferred",
+      "inferred_from": "needing hundreds of offspring is part of the ratio-and-variation idea (A11P2, A11P3)"
+    },
+    {
+      "from": "K-LP-C-P6",
+      "type": "requires",
+      "to": "K-LP-C-C8",
+      "basis": "inferred",
+      "inferred_from": "explaining variation in offspring needs the expected ratio (A11P2, A11P3)"
+    },
+    {
+      "from": "K-LP-C-P3",
+      "type": "requires",
+      "to": "K-LP-C-C8",
+      "basis": "inferred",
+      "inferred_from": "designing a breeding experiment needs the cross idea (A11P5)"
+    },
+    {
+      "from": "K-LP-C-R3",
+      "type": "requires",
+      "to": "K-LP-C-R2",
+      "basis": "inferred",
+      "inferred_from": "factors from environment to DNA includes the cell-function link (A11P6)"
+    },
+    {
+      "from": "K-LP-C-R1",
+      "type": "requires",
+      "to": "K-LP-C-R3",
+      "basis": "inferred",
+      "inferred_from": "explaining fur color evolution across levels uses the many-levels idea (A13P3)"
+    },
+    {
+      "from": "K-LP-C-R1",
+      "type": "requires",
+      "to": "K-LP-C-C2",
+      "basis": "inferred",
+      "inferred_from": "the population level of R1 is the predation idea (A13P3)"
+    },
+    {
+      "from": "K-LP-C-R1",
+      "type": "requires",
+      "to": "K-LP-C-C7",
+      "basis": "inferred",
+      "inferred_from": "the organism and molecular levels of R1 include inheritance (A13P3)"
+    },
+    {
+      "from": "K-LP-C-C9",
+      "type": "requires",
+      "to": "K-LP-C-C2",
+      "basis": "inferred",
+      "inferred_from": "a directional change needs selection (A11P6, A13P3)"
+    },
+    {
+      "from": "K-LP-C-C9",
+      "type": "requires",
+      "to": "K-LP-C-C7",
+      "basis": "inferred",
+      "inferred_from": "a directional change needs inheritance (A13P3)"
+    },
+    {
+      "from": "K-LP-C-C9",
+      "type": "requires",
+      "to": "K-LP-C-C12",
+      "basis": "inferred",
+      "inferred_from": "a directional change needs mutation as a source of variation (A13P3)"
+    },
+    {
+      "from": "K-LP-C-C13",
+      "type": "requires",
+      "to": "K-LP-C-C9",
+      "basis": "inferred",
+      "inferred_from": "using the multilevel simulation to investigate frequencies builds on the claim in C9 (A13P3)"
+    },
+    {
+      "from": "K-LP-C-C13",
+      "type": "part-of",
+      "to": "K-LP-C-R1",
+      "basis": "inferred",
+      "inferred_from": "investigating predation, inheritance and mutation is part of explaining evolution of fur color across levels (A13P3)"
+    }
+  ]
+}
