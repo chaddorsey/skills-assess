@@ -1,0 +1,3683 @@
+{
+ "module": "flooding-model",
+ "move_revisions": [
+  {
+   "add": "orient to the interface",
+   "reason": "Teacher tips that explain how to operate or read the simulation, its graph, time slider, map layers or levee tool, so the student can use the interface. None of the twelve moves is about the tool itself.",
+   "entries": [
+    "tg:F:17859:1",
+    "tg:F:18024:1",
+    "tg:F:18027:1",
+    "tg:F:18029:1",
+    "tg:F:18030:1",
+    "tg:F:18033:1"
+   ]
+  },
+  {
+   "add": "teacher background",
+   "reason": "Window shades and tips that give the teacher background science, standards context, or an outside resource, and tell the teacher nothing to do beside the student. Not a move toward the student, but a large share of the guidance text. (Renamed from \"give the teacher background\" by the orchestrator, 2026-12-01, to match the wildfire and Connected Bio files.)",
+   "entries": [
+    "tg:F:17837:1",
+    "tg:F:17854:2",
+    "tg:F:17865:1",
+    "tg:F:17884:1",
+    "tg:F:17888:1",
+    "tg:F:17889:1",
+    "tg:F:17893:1",
+    "tg:F:17900:1",
+    "tg:F:17950:1",
+    "tg:F:17977:1",
+    "tg:F:18015:1",
+    "tg:F:18023:1",
+    "tg:F:18034:1",
+    "tg:F:18035:1",
+    "tg:F:18811:1"
+   ]
+  }
+ ],
+ "items": {
+  "te:F:17837": [
+   {
+    "field": "content",
+    "quote": "Floods are one of the world's most destructive and dangerous natural hazards.",
+    "status": "implied",
+    "implied_from": "Floods are one of the world's most destructive and dangerous natural hazards.",
+    "move": "teacher background",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C1",
+     "LP-F-C3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Student work throughout the module is driven by the guiding question:",
+    "status": "implied",
+    "implied_from": "Student work throughout the module is driven by the guiding question: **How will flood risks and impacts change over the next 100 years?**",
+    "move": "frame",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17838": [
+   {
+    "field": "content",
+    "quote": "You can use the Class Dashboard",
+    "status": "stated",
+    "move": "check understanding",
+    "trigger": "at the start of a page",
+    "target": "needs:Class Dashboard",
+    "class": true,
+    "learning_points": []
+   },
+   {
+    "field": "content",
+    "quote": "we do not expect students to know all the answers at this early stage",
+    "status": "implied",
+    "implied_from": "While this first activity introduces floods, it is important to realize that we do not expect students to know all the answers at this early stage.",
+    "move": "frame",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:F:17839": [
+   {
+    "field": "correctExplanation",
+    "quote": "The people shown in the video were impacted by the floods in multiple ways.",
+    "status": "implied",
+    "implied_from": "The people shown in the video were impacted by the floods in multiple ways.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17840": [
+   {
+    "field": "exemplar",
+    "quote": "Answers will vary based on students' past experiences.",
+    "status": "implied",
+    "implied_from": "Answers will vary based on students' past experiences.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "pause for discussion and have students who are willing share any experiences",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Feel free to share your own flooding stories, if appropriate.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "It is important to not shy away from these conversations but instead facilitate informed, sensitive discussions.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students share loss or vulnerability, raising equity",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C3",
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:18811": [
+   {
+    "field": "content",
+    "quote": "Students explore real-world data and case studies to come up with their own ideas about why flooding is likely to occur in some areas and not others.",
+    "status": "implied",
+    "implied_from": "**Students explore real-world data and case studies to come up with their own ideas about why flooding is likely to occur in some areas and not others.** Students will also begin to consider what makes floods hazardous and impact people and their communities.",
+    "move": "teacher background",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C2",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17842": [
+   {
+    "field": "content",
+    "quote": "It is okay if students' explanations are incomplete or incorrect.",
+    "status": "implied",
+    "implied_from": "It is okay if students' explanations are incomplete or incorrect.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:F:17843": [
+   {
+    "field": "exemplar",
+    "quote": "Students' answers will vary as they brainstorm ideas about what causes an area to flood.",
+    "status": "implied",
+    "implied_from": "Students' answers will vary as they brainstorm ideas about what causes an area to flood.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17844": [
+   {
+    "field": "exemplar",
+    "quote": "Yes, areas that flooded in the past are likely to flood again in the future because those low areas near the river are the easiest places for flood waters to flow again.",
+    "status": "implied",
+    "implied_from": "Yes, areas that flooded in the past are likely to flood again in the future because those low areas near the river are the easiest places for flood waters to flow again.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2"
+    ]
+   }
+  ],
+  "te:F:17845": [
+   {
+    "field": "exemplar",
+    "quote": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/ExemplarSnapshotA1P2Q3.png\" width=\"350\">",
+    "status": "implied",
+    "implied_from": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/ExemplarSnapshotA1P2Q3.png\" width=\"350\">",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2"
+    ]
+   }
+  ],
+  "te:F:17846": [
+   {
+    "field": "teacherTip",
+    "quote": "The Flood Diamond introduces four of the main factors of flooding to students.",
+    "status": "implied",
+    "implied_from": "The Flood Diamond introduces four of the main factors of flooding to students.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C4",
+     "LP-F-R5"
+    ]
+   }
+  ],
+  "te:F:17847": [
+   {
+    "field": "correctExplanation",
+    "quote": "Topography is the factor that deals with the slope and elevation of the land.",
+    "status": "implied",
+    "implied_from": "Topography is the factor that deals with the slope and elevation of the land.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17849": [
+   {
+    "field": "correctExplanation",
+    "quote": "In terms of topography, students should understand that water flows downhill.",
+    "status": "implied",
+    "implied_from": "In terms of topography, students should understand that water flows downhill.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17848": [
+   {
+    "field": "content",
+    "quote": "Have students explain their thinking about how the four main factors are connected to one another before they investigate each one individually.",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-R5"
+    ]
+   }
+  ],
+  "te:F:17850": [
+   {
+    "field": "correctExplanation",
+    "quote": "Water flows the fastest in Zone 1 due to the steep slope.",
+    "status": "implied",
+    "implied_from": "Water flows the fastest in Zone 1 due to the steep slope.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4",
+     "LP-F-C2"
+    ]
+   }
+  ],
+  "te:F:17851": [
+   {
+    "field": "correctExplanation",
+    "quote": "Zone 3 has the lowest and flattest terrain.",
+    "status": "implied",
+    "implied_from": "Zone 3 has the lowest and flattest terrain.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4",
+     "LP-F-C2"
+    ]
+   }
+  ],
+  "te:F:17852": [
+   {
+    "field": "exemplar",
+    "quote": "Zone 1 has the steepest topography due to the mountains.",
+    "status": "implied",
+    "implied_from": "Zone 1 has the steepest topography due to the mountains.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4",
+     "LP-F-C2"
+    ]
+   }
+  ],
+  "te:F:17853": [
+   {
+    "field": "exemplar",
+    "quote": "Zone 3 has the flattest terrain of the three choices, so there is likely to be more  low-lying land areas near the river than in the other zones.",
+    "status": "implied",
+    "implied_from": "Zone 3 has the flattest terrain of the three choices, so there is likely to be more  low-lying land areas near the river than in the other zones.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4",
+     "LP-F-C2"
+    ]
+   }
+  ],
+  "te:F:17854": [
+   {
+    "field": "content",
+    "quote": "It is important to help your students understand the distinction.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C1",
+     "LP-F-C2"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "naturally occurring floods benefit native vegetation, animals and ecosystems",
+    "status": "implied",
+    "implied_from": "It is important to note that naturally occurring floods benefit native vegetation, animals and ecosystems that have evolved with flooding.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C1"
+    ]
+   }
+  ],
+  "te:F:17855": [
+   {
+    "field": "correctExplanation",
+    "quote": "B has the steepest slope, indicated by the dark grey.",
+    "status": "implied",
+    "implied_from": "B has the steepest slope, indicated by the dark grey.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17856": [
+   {
+    "field": "correctExplanation",
+    "quote": "C is the area that is likely to flood first.",
+    "status": "implied",
+    "implied_from": "C is the area that is likely to flood first.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17857": [
+   {
+    "field": "exemplar",
+    "quote": "Area C is the flattest area on the map, and it appears to be at the same level as the river.",
+    "status": "implied",
+    "implied_from": "Area C is the flattest area on the map, and it appears to be at the same level as the river.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17858": [
+   {
+    "field": "correctExplanation",
+    "quote": "Looking at the map, C is the lowest area and a clear flood plain.",
+    "status": "implied",
+    "implied_from": "Looking at the map, C is the lowest area and a clear flood plain.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17859": [
+   {
+    "field": "teacherTip",
+    "quote": "The darker shading means steeper topography on the map.",
+    "status": "implied",
+    "implied_from": "The darker shading means steeper topography on the map.",
+    "move": "orient to the interface",
+    "trigger": "at a question",
+    "target": "needs:map layer",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4",
+     "LP-F-P3"
+    ]
+   }
+  ],
+  "te:F:18027": [
+   {
+    "field": "content",
+    "quote": "There are three variables that students can adjust in the model: Amount of Rain, Storm Duration, and Starting Water Level.",
+    "status": "implied",
+    "implied_from": "There are three variables that students can adjust in the model: Amount of Rain, Storm Duration, and Starting Water Level.",
+    "move": "orient to the interface",
+    "trigger": "before a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-F-P1",
+     "LP-F-P4"
+    ]
+   }
+  ],
+  "te:F:17860": [
+   {
+    "field": "teacherTip",
+    "quote": "Students may, or may not, have made an accurate prediction.",
+    "status": "implied",
+    "implied_from": "Students may, or may not, have made an accurate prediction.",
+    "move": "prompt comparison",
+    "trigger": "after a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-F-P1",
+     "LP-F-P2"
+    ]
+   }
+  ],
+  "te:F:17861": [
+   {
+    "field": "exemplar",
+    "quote": "The other areas that flooded had similar topography to the area that I chose.",
+    "status": "implied",
+    "implied_from": "The other areas that flooded had similar topography to the area that I chose.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17862": [
+   {
+    "field": "correctExplanation",
+    "quote": "About 1400 acres flood.",
+    "status": "implied",
+    "implied_from": "About 1400 acres flood.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "graph-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-P3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Make sure students have set the Amount of Rain and Storm Duration to their maximum setting.",
+    "status": "stated",
+    "move": "prompt control of variables",
+    "trigger": "before a run",
+    "target": "rain-intensity",
+    "class": false,
+    "learning_points": [
+     "LP-F-R3",
+     "LP-F-P4"
+    ]
+   }
+  ],
+  "te:F:17863": [
+   {
+    "field": "correctExplanation",
+    "quote": "Silverton experienced flooding for approximately 4 days.",
+    "status": "implied",
+    "implied_from": "Silverton experienced flooding for approximately 4 days.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "graph-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-P3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If students have trouble reading the graph, consider projecting the model in front of the classroom.",
+    "status": "stated",
+    "move": "redirect to the model",
+    "trigger": "on a named student behaviour: trouble reading the graph",
+    "target": "graph-tab",
+    "class": true,
+    "learning_points": [
+     "LP-F-P3"
+    ]
+   }
+  ],
+  "te:F:17864": [
+   {
+    "field": "content",
+    "quote": "Ask students to adjust the Flood Explorer settings to create different flood scenarios.",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "at the end of a page",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-F-P4",
+     "LP-F-R3"
+    ]
+   }
+  ],
+  "te:F:17865": [
+   {
+    "field": "content",
+    "quote": "An important concept that forms the basis and motivation for this module is the understanding of hazards, impacts, and risk.",
+    "status": "implied",
+    "implied_from": "An important concept that forms the basis and motivation for this module is the understanding of hazards, impacts, and risk.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C3",
+     "LP-F-C6",
+     "LP-F-R1"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Students should practice using these terms and distinguish between them.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C3",
+     "LP-F-R1"
+    ]
+   }
+  ],
+  "te:F:18810": [
+   {
+    "field": "exemplar",
+    "quote": "It is our goal throughout the module to move students from explanations of personal uncertainty toward explanations of uncertainty that exhibit scientific reasoning.",
+    "status": "implied",
+    "implied_from": "It is our goal throughout the module to move students from explanations of personal uncertainty toward explanations of uncertainty that exhibit scientific reasoning.",
+    "move": "press for reasoning",
+    "trigger": "on a named student behaviour: certain only because they know, no evidence given",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students struggle to say how certain they are and why",
+    "target": "prompt",
+    "class": true,
+    "learning_points": [
+     "LP-F-R2"
+    ]
+   }
+  ],
+  "te:F:17866": {
+   "exclude": "every field empty"
+  },
+  "te:F:17867": [
+   {
+    "field": "exemplar",
+    "quote": "Similar to the situation in Silverton from the Flood Explorer, the low-lying flat areas near the river in this part of Omaha also flooded.",
+    "status": "implied",
+    "implied_from": "Similar to the situation in Silverton from the Flood Explorer, the low-lying flat areas near the river in this part of Omaha also flooded.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2",
+     "LP-F-P2"
+    ]
+   }
+  ],
+  "te:F:17868": [
+   {
+    "field": "exemplar",
+    "quote": "Students' answers will vary as they brainstorm ideas for what might be changing the size of floods across the country.",
+    "status": "implied",
+    "implied_from": "Students' answers will vary as they brainstorm ideas for what might be changing the size of floods across the country.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17869": [
+   {
+    "field": "exemplar",
+    "quote": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/ExemplarSnapshotA1P7Q21.png\" width=\"300\">",
+    "status": "implied",
+    "implied_from": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/ExemplarSnapshotA1P7Q21.png\" width=\"300\">",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "There is a ridgeline separating the floodplain from the higher topography areas along both sides.",
+    "status": "implied",
+    "implied_from": "There is a ridgeline separating the floodplain from the higher topography areas along both sides.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:map layer",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2"
+    ]
+   }
+  ],
+  "te:F:17870": [
+   {
+    "field": "content",
+    "quote": "This is the first time students are asked about certainty in their explanations.",
+    "status": "implied",
+    "implied_from": "This is the first time students are asked about certainty in their explanations.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-R2",
+     "LP-F-C5"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "If students struggle with these questions, take some time to discuss the ways that explanations in science evolve based on new data.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students struggle to say how certain they are and why",
+    "target": "prompt",
+    "class": true,
+    "learning_points": [
+     "LP-F-R2"
+    ]
+   }
+  ],
+  "te:F:17871": [
+   {
+    "field": "correctExplanation",
+    "quote": "Students make a claim and here and will explain their reasoning in the following question.",
+    "status": "implied",
+    "implied_from": "Students make a claim and here and will explain their reasoning in the following question.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2"
+    ]
+   }
+  ],
+  "te:F:17872": [
+   {
+    "field": "exemplar",
+    "quote": "These same areas are likely to flood again because they are close to the river.",
+    "status": "implied",
+    "implied_from": "These same areas are likely to flood again because they are close to the river.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2"
+    ]
+   }
+  ],
+  "te:F:17873": [
+   {
+    "field": "correctExplanation",
+    "quote": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "status": "implied",
+    "implied_from": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C5",
+     "LP-F-R2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students struggle to say how certain they are and why",
+    "target": "prompt",
+    "class": true,
+    "learning_points": [
+     "LP-F-R2",
+     "LP-F-C5"
+    ]
+   }
+  ],
+  "te:F:17874": [
+   {
+    "field": "content",
+    "quote": "This is a great place to stop and elicit students",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C3",
+     "LP-F-C6"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Asking questions like,",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C3",
+     "LP-F-C7"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "We suggest you use an off-line tool called a Summary Table to record student ideas.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": "needs:Summary Table",
+    "class": true,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17875": [
+   {
+    "field": "correctExplanation",
+    "quote": "Students' answers will vary as they brainstorm ideas for what might be changing the size of floods across the country.",
+    "status": "implied",
+    "implied_from": "Students' answers will vary as they brainstorm ideas for what might be changing the size of floods across the country.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17876": [
+   {
+    "field": "correctExplanation",
+    "quote": "Both the Midwest and the Northeast have seen an increase in floods.",
+    "status": "implied",
+    "implied_from": "Both the Midwest and the Northeast have seen an increase in floods.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17877": [
+   {
+    "field": "teacherTip",
+    "quote": "Make sure to read these responses using the",
+    "status": "stated",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:Class Dashboard",
+    "class": true,
+    "learning_points": []
+   },
+   {
+    "field": "teacherTip",
+    "quote": "You may want to list some of the questions on the board in front of the class.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": []
+   },
+   {
+    "field": "teacherTip",
+    "quote": "check in on the questions periodically and see if they are being answered",
+    "status": "stated",
+    "move": "check understanding",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:F:18028": [
+   {
+    "field": "content",
+    "quote": "Ask students to investigate current flood conditions in their state",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "after the activity",
+    "target": "needs:external flood map",
+    "class": false,
+    "learning_points": [
+     "LP-F-C2",
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17878": [
+   {
+    "field": "content",
+    "quote": "Students will use the model to set up different",
+    "status": "implied",
+    "implied_from": "Students will use the model to set up different “controlled” experiments.",
+    "move": "frame",
+    "trigger": "before the activity",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-F-R3",
+     "LP-F-P4"
+    ]
+   }
+  ],
+  "te:F:17879": [
+   {
+    "field": "correctExplanation",
+    "quote": "About 1400 acres are flooded.",
+    "status": "implied",
+    "implied_from": "About 1400 acres are flooded.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "graph-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-P3"
+    ]
+   },
+   {
+    "field": "correctExplanation",
+    "quote": "If students come up with incorrect responses, make sure that they are not adjusting the starting water level.",
+    "status": "stated",
+    "move": "prompt control of variables",
+    "trigger": "on a named wrong answer: an acreage far from about 1400 acres",
+    "target": "starting-water-level",
+    "class": false,
+    "learning_points": [
+     "LP-F-R3"
+    ]
+   }
+  ],
+  "te:F:17880": [
+   {
+    "field": "correctExplanation",
+    "quote": "A long duration storm with a medium amount of rain will produce a flood in the Flood Explorer model.",
+    "status": "implied",
+    "implied_from": "A long duration storm with a medium amount of rain will produce a flood in the Flood Explorer model.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-F-R3",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17881": [
+   {
+    "field": "exemplar",
+    "quote": "From the investigations in the model, I found that the Storm Duration and Amount of Rain are connected in the way that they affect the risk of flooding to people in the Silverton area.",
+    "status": "implied",
+    "implied_from": "From the investigations in the model, I found that the Storm Duration and Amount of Rain are connected in the way that they affect the risk of flooding to people in the Silverton area.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R5",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17882": [
+   {
+    "field": "content",
+    "quote": "You can see your students' snapshots in the Class Dashboard.",
+    "status": "stated",
+    "move": "check understanding",
+    "trigger": "after a run",
+    "target": "needs:Class Dashboard",
+    "class": true,
+    "learning_points": [
+     "LP-F-P4"
+    ]
+   }
+  ],
+  "te:F:17883": [
+   {
+    "field": "exemplar",
+    "quote": "Heavy rain with a short duration does not produce flooding.",
+    "status": "implied",
+    "implied_from": "Heavy rain with a short duration does not produce flooding.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R3"
+    ]
+   }
+  ],
+  "te:F:18029": [
+   {
+    "field": "teacherTip",
+    "quote": "You can hover over the line to see the exact number of acres flooded.",
+    "status": "implied",
+    "implied_from": "You can hover over the line to see the exact number of acres flooded.",
+    "move": "orient to the interface",
+    "trigger": "after a run",
+    "target": "graph-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-P3"
+    ]
+   }
+  ],
+  "te:F:17884": [
+   {
+    "field": "content",
+    "quote": "asks students to think about why 500-year floods can happen multiple times over the course of only a few years",
+    "status": "implied",
+    "implied_from": "In this activity, students will begin with a case study (that they will return to in the end) that **asks students to think about why 500-year floods can happen multiple times over the course of only a few years**.",
+    "move": "teacher background",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C5",
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17885": [
+   {
+    "field": "correctExplanation",
+    "quote": "500-year floods are named for their frequency.",
+    "status": "implied",
+    "implied_from": "500-year floods are named for their frequency.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C5"
+    ]
+   }
+  ],
+  "te:F:17886": [
+   {
+    "field": "correctExplanation",
+    "quote": "A 10-year flood is projected to occur once every ten years.",
+    "status": "implied",
+    "implied_from": "A 10-year flood is projected to occur once every ten years.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C5"
+    ]
+   }
+  ],
+  "te:F:17887": [
+   {
+    "field": "exemplar",
+    "quote": "Students' answers will vary as they brainstorm about possible causes for this series of historic floods.",
+    "status": "implied",
+    "implied_from": "Students' answers will vary as they brainstorm about possible causes for this series of historic floods.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17888": [
+   {
+    "field": "content",
+    "quote": "may help you answer questions students might have about these designations",
+    "status": "implied",
+    "implied_from": "This <a href=\"https://www.usgs.gov/special-topics/water-science-school/science/floods-and-recurrence-intervals\" target=\"_blank\">Flooding and Recurrence Intervals</a> resource may help you answer questions students might have about these designations.",
+    "move": "teacher background",
+    "trigger": "on a named student behaviour: confusion about 100-year or 500-year flood names",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C5"
+    ]
+   }
+  ],
+  "te:F:17889": [
+   {
+    "field": "teacherTip",
+    "quote": "Note that the northeast of the US also has an increase flood risk.",
+    "status": "implied",
+    "implied_from": "Note that the northeast of the US also has an increase flood risk.",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17890": [
+   {
+    "field": "correctExplanation",
+    "quote": "The Midwest region has experienced an increase in precipitation.",
+    "status": "implied",
+    "implied_from": "The Midwest region has experienced an increase in precipitation.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17891": [
+   {
+    "field": "exemplar",
+    "quote": "Greater precipitation has been causing larger floods in the Midwest and lower precipitation has been causing smaller floods in the Southwest.",
+    "status": "implied",
+    "implied_from": "Greater precipitation has been causing larger floods in the Midwest and lower precipitation has been causing smaller floods in the Southwest.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8",
+     "LP-F-P2"
+    ]
+   }
+  ],
+  "te:F:17892": [
+   {
+    "field": "exemplar",
+    "quote": "The map showing the precipitation changes during 1991-2012 indicates that the Midwest region has been getting much more precipitation than normal, and the map showing trends in flood magnitude indicates that the Midwest has been getting larger floods than in the past.",
+    "status": "implied",
+    "implied_from": "The map showing the precipitation changes during 1991-2012 indicates that the Midwest region has been getting much more precipitation than normal, and the map showing trends in flood magnitude indicates that the Midwest has been getting larger floods than in the past.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-P2",
+     "LP-F-P3"
+    ]
+   }
+  ],
+  "te:F:17893": [
+   {
+    "field": "teacherTip",
+    "quote": "Since 1900, average annual precipitation over the U.S. has increased by roughly 5%.",
+    "status": "implied",
+    "implied_from": "Since 1900, average annual precipitation over the U.S.",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17894": [
+   {
+    "field": "correctExplanation",
+    "quote": "The Southwest region has experienced a decrease in large flooding events.",
+    "status": "implied",
+    "implied_from": "The Southwest region has experienced a decrease in large flooding events.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17895": [
+   {
+    "field": "exemplar",
+    "quote": "Students may notice that parts of Nevada and Utah experienced increases in precipitation",
+    "status": "implied",
+    "implied_from": "Students may notice that parts of Nevada and Utah experienced increases in precipitation which is opposite the general trend and may cause uncertainty in the relationship they identified for the Southwest.",
+    "move": "surface a rival idea",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R2",
+     "LP-F-C5"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students struggle to say how certain they are and why",
+    "target": "prompt",
+    "class": true,
+    "learning_points": [
+     "LP-F-R2"
+    ]
+   }
+  ],
+  "te:F:17896": [
+   {
+    "field": "teacherTip",
+    "quote": "There is no correct answer to this question.",
+    "status": "implied",
+    "implied_from": "There is no correct answer to this question.",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R2"
+    ]
+   }
+  ],
+  "te:F:17897": [
+   {
+    "field": "correctExplanation",
+    "quote": "Stream gauges measure the amount of rainfall and the discharge.",
+    "status": "implied",
+    "implied_from": "Stream gauges measure the amount of rainfall and the discharge.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17898": [
+   {
+    "field": "exemplar",
+    "quote": "If scientists notice that the river is starting to rise, they will be able to alert the community so that people can evacuate and protect their belongings before the river floods and it is too late!",
+    "status": "implied",
+    "implied_from": "If scientists notice that the river is starting to rise, they will be able to alert the community so that people can evacuate and protect their belongings before the river floods and it is too late!",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17899": [
+   {
+    "field": "correctExplanation",
+    "quote": "Higher than normal discharge means more water flowing at a faster rate which provides an increased risk of flooding.",
+    "status": "implied",
+    "implied_from": "Higher than normal discharge means more water flowing at a faster rate which provides an increased risk of flooding.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17900": [
+   {
+    "field": "content",
+    "quote": "Gauges are used in rivers across the U.S. to monitor the water level, or stage, of rivers.",
+    "status": "implied",
+    "implied_from": "Gauges are used in rivers across the U.S.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17901": [
+   {
+    "field": "correctExplanation",
+    "quote": "The water table is the top of the water level both in the river and underground near the river.",
+    "status": "implied",
+    "implied_from": "The water table is the top of the water level both in the river and underground near the river.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17902": [
+   {
+    "field": "exemplar",
+    "quote": "When flooding occurs, the ground is already saturated with all the water it can hold, and the water table rises above the ground level.",
+    "status": "implied",
+    "implied_from": "When flooding occurs, the ground is already saturated with all the water it can hold, and the water table rises above the ground level.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17903": [
+   {
+    "field": "exemplar",
+    "quote": "If rainfall begins when the water table is low, then the ground will be able to absorb a lot of water and reduce the likelihood of flooding.",
+    "status": "implied",
+    "implied_from": "If rainfall begins when the water table is low, then the ground will be able to absorb a lot of water and reduce the likelihood of flooding.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4",
+     "LP-F-R5"
+    ]
+   }
+  ],
+  "te:F:17904": [
+   {
+    "field": "exemplar",
+    "quote": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/FloodTEA2P5Q14.png\" width=\"300\">",
+    "status": "implied",
+    "implied_from": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/FloodTEA2P5Q14.png\" width=\"300\">",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-P2"
+    ]
+   }
+  ],
+  "te:F:17905": [
+   {
+    "field": "content",
+    "quote": "Ask the students if they have well water or understand how wells work.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "you can ask the students if they have experienced digging a hole and having it fill with water from within",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:18030": [
+   {
+    "field": "content",
+    "quote": "Students can pause and rewind the model using the Time slider.",
+    "status": "implied",
+    "implied_from": "Students can pause and rewind the model using the Time slider.",
+    "move": "orient to the interface",
+    "trigger": "during a run",
+    "target": "time-slider",
+    "class": false,
+    "learning_points": [
+     "LP-F-P1",
+     "LP-F-P3"
+    ]
+   }
+  ],
+  "te:F:17906": [
+   {
+    "field": "exemplar",
+    "quote": "The area with the most risk of flood damage is definitely around Gauge 3.",
+    "status": "implied",
+    "implied_from": "The area with the most risk of flood damage is definitely around Gauge 3.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "gauge-3",
+    "class": false,
+    "learning_points": [
+     "LP-F-R1",
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17907": [
+   {
+    "field": "exemplar",
+    "quote": "Student answers will vary.",
+    "status": "implied",
+    "implied_from": "Student answers will vary.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R3",
+     "LP-F-P2"
+    ]
+   }
+  ],
+  "te:F:17908": [
+   {
+    "field": "correctExplanation",
+    "quote": "None of the areas are likely to flood when the starting water level is low.",
+    "status": "implied",
+    "implied_from": "None of the areas are likely to flood when the starting water level is low.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17909": [
+   {
+    "field": "correctExplanation",
+    "quote": "All of the areas are likely to experience flooding when the water table is high.",
+    "status": "implied",
+    "implied_from": "All of the areas are likely to experience flooding when the water table is high.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17910": [
+   {
+    "field": "correctExplanation",
+    "quote": "When thinking about both the likelihood of flooding and the potential damage, the area around gauge 3 is at the highest risk.",
+    "status": "implied",
+    "implied_from": "When thinking about both the likelihood of flooding and the potential damage, the area around gauge 3 is at the highest risk.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "gauge-3",
+    "class": false,
+    "learning_points": [
+     "LP-F-R1"
+    ]
+   }
+  ],
+  "te:F:17911": [
+   {
+    "field": "exemplar",
+    "quote": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/act26snapshot.png\" width =\"350\">",
+    "status": "implied",
+    "implied_from": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/act26snapshot.png\" width =\"350\">",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-P2"
+    ]
+   }
+  ],
+  "te:F:17912": [
+   {
+    "field": "correctExplanation",
+    "quote": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "status": "implied",
+    "implied_from": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C5",
+     "LP-F-R2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students struggle to say how certain they are and why",
+    "target": "prompt",
+    "class": true,
+    "learning_points": [
+     "LP-F-R2",
+     "LP-F-C5"
+    ]
+   }
+  ],
+  "te:F:17913": [
+   {
+    "field": "content",
+    "quote": "Ask students why they think this might be a less-than-ideal way to name the size of floods.",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C5"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Have students read this",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C5"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Do you think the Turkey River area will flood again soon? Why or why not?",
+    "status": "stated",
+    "move": "elicit a prediction",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C5",
+     "LP-F-C8"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "How do topography, precipitation and water table affect the likelihood of flooding?",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-R5"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Now would be a great time to update the",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": "needs:Summary Table",
+    "class": true,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17914": [
+   {
+    "field": "correctExplanation",
+    "quote": "A lot of rain and a high water table are two possible causes.",
+    "status": "implied",
+    "implied_from": "A lot of rain and a high water table are two possible causes.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17915": [
+   {
+    "field": "correctExplanation",
+    "quote": "Even though it's called a 500 year flood, based on the data, there's no reason to think this trend will end soon.",
+    "status": "implied",
+    "implied_from": "Even though it's called a 500 year flood, based on the data, there's no reason to think this trend will end soon.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C5",
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17916": [
+   {
+    "field": "exemplar",
+    "quote": "Students' answers will vary.",
+    "status": "implied",
+    "implied_from": "Students' answers will vary.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-P2"
+    ]
+   }
+  ],
+  "te:F:17917": [
+   {
+    "field": "content",
+    "quote": "In this activity, students think about the evolving use of land around rivers",
+    "status": "implied",
+    "implied_from": "**In this activity, students think about the evolving use of land around rivers (more development and larger populations) and investigate the final piece of the Flood Diamond, permeability.** The map in the Flood Explorer will be updated from a rural farming community to a present day “Silver City.” With this change, students should observe a difference in the location and magnitude of flooding on the map.",
+    "move": "frame",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C7",
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:17918": [
+   {
+    "field": "correctExplanation",
+    "quote": "All of these answers are correct!",
+    "status": "implied",
+    "implied_from": "All of these answers are correct!",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17919": [
+   {
+    "field": "exemplar",
+    "quote": "Students’ answers will vary as they brainstorm ideas about how the changes in the city might be related to the risk of impacts from flooding.",
+    "status": "implied",
+    "implied_from": "Students’ answers will vary as they brainstorm ideas about how the changes in the city might be related to the risk of impacts from flooding.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Collect students initial ideas about the connections between urban development and flooding and put them in the front of the classroom.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "It is important that students understand that there is a much larger population of people living there now.",
+    "status": "implied",
+    "implied_from": "It is important that students understand that there is a much larger population of people living there now.",
+    "move": "check understanding",
+    "trigger": "on a named student behaviour: attending only to topography and not to population",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3",
+     "LP-F-R1"
+    ]
+   }
+  ],
+  "te:F:17920": [
+   {
+    "field": "content",
+    "quote": "Have students find photos of their town, both past and present",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "after the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17921": [
+   {
+    "field": "exemplar",
+    "quote": "This model shows that paved areas flood more quickly than undeveloped areas.",
+    "status": "implied",
+    "implied_from": "This model shows that paved areas flood more quickly than undeveloped areas.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R4",
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17922": [
+   {
+    "field": "exemplar",
+    "quote": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/Act3-Page2SnapshotTED.png\" width=\"350\">",
+    "status": "implied",
+    "implied_from": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/Act3-Page2SnapshotTED.png\" width=\"350\">",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-P2"
+    ]
+   }
+  ],
+  "te:F:17923": [
+   {
+    "field": "correctExplanation",
+    "quote": "Students should notice that water passes through the farm surface much more readily than the paved area.",
+    "status": "implied",
+    "implied_from": "Students should notice that water passes through the farm surface much more readily than the paved area.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17924": [
+   {
+    "field": "exemplar",
+    "quote": "Student answers will vary.",
+    "status": "implied",
+    "implied_from": "Student answers will vary.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R2"
+    ]
+   }
+  ],
+  "te:F:17925": [
+   {
+    "field": "correctExplanation",
+    "quote": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "status": "implied",
+    "implied_from": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C5",
+     "LP-F-R2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students struggle to say how certain they are and why",
+    "target": "prompt",
+    "class": true,
+    "learning_points": [
+     "LP-F-R2",
+     "LP-F-C5"
+    ]
+   }
+  ],
+  "te:F:17927": [
+   {
+    "field": "correctExplanation",
+    "quote": "The current map of Silverton includes more roads and buildings, which means it has more impermeable surfaces.",
+    "status": "implied",
+    "implied_from": "The current map of Silverton includes more roads and buildings, which means it has more impermeable surfaces.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17928": [
+   {
+    "field": "exemplar",
+    "quote": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/ExemplarSnapshotA3P4Q8.png\" width=\"300\">",
+    "status": "implied",
+    "implied_from": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/ExemplarSnapshotA3P4Q8.png\" width=\"300\">",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Many areas in Silverton have developed to include more roads and buildings.",
+    "status": "implied",
+    "implied_from": "Many areas in Silverton have developed to include more roads and buildings.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:map layer",
+    "class": false,
+    "learning_points": [
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:17929": [
+   {
+    "field": "exemplar",
+    "quote": "Many areas in Silverton have more roads and buildings today.",
+    "status": "implied",
+    "implied_from": "Many areas in Silverton have more roads and buildings today.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:17930": [
+   {
+    "field": "exemplar",
+    "quote": "Yes, I think the likelihood of flooding would increase due to urban development.",
+    "status": "implied",
+    "implied_from": "Yes, I think the likelihood of flooding would increase due to urban development.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17931": [
+   {
+    "field": "content",
+    "quote": "Have the students make a comparison between their community and the images above.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Can they think of any changes that can be made to the community to reduce the risk of flooding?",
+    "status": "implied",
+    "implied_from": "Can they think of any changes that can be made to the community to reduce the risk of flooding?",
+    "move": "extend",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:18023": [
+   {
+    "field": "teacherTip",
+    "quote": "The Silverton map on the left shows a rural area with very little human development",
+    "status": "implied",
+    "implied_from": "The Silverton map on the left shows a rural area with very little human development and, therefore, more permeable surfaces.",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": "needs:map layer",
+    "class": false,
+    "learning_points": [
+     "LP-F-R4",
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17932": [
+   {
+    "field": "correctExplanation",
+    "quote": "The flood lasts longer in the present.",
+    "status": "implied",
+    "implied_from": "The flood lasts longer in the present.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "graph-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-P3",
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:17933": [
+   {
+    "field": "correctExplanation",
+    "quote": "The flood covers more acres in the present.",
+    "status": "implied",
+    "implied_from": "The flood covers more acres in the present.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "graph-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-P3",
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:17934": [
+   {
+    "field": "correctExplanation",
+    "quote": "There are more people in Silver City than in Silverton.",
+    "status": "implied",
+    "implied_from": "There are more people in Silver City than in Silverton.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R1",
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17935": [
+   {
+    "field": "exemplar",
+    "quote": "Route 8 becomes completely blocked by water during the flood.",
+    "status": "implied",
+    "implied_from": "Route 8 becomes completely blocked by water during the flood.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   },
+   {
+    "field": "teacherTipImageOverlay",
+    "quote": "https://has-production.s3.amazonaws.com/resources/geohazard-flood/floodpermmap.png",
+    "status": "implied",
+    "implied_from": "https://has-production.s3.amazonaws.com/resources/geohazard-flood/floodpermmap.png",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:map layer",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17936": [
+   {
+    "field": "content",
+    "quote": "Have students discuss their answers and justifications to question 15 with a partner and then share their ideas to the class as a whole.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-R2",
+     "LP-F-P2"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Use the following common teacher **Talk Moves** to push for understanding",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-R2",
+     "LP-F-P2"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "check in to make sure the students are making sense of what they are seeing",
+    "status": "stated",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   },
+   {
+    "field": "content",
+    "quote": "How might flooding in the midwest of the United States affect people living in other parts of the country?",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "on a named student behaviour: students need prompting",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17937": [
+   {
+    "field": "exemplar",
+    "quote": "Silver City is more urbanized than Silverton.",
+    "status": "implied",
+    "implied_from": "Silver City is more urbanized than Silverton.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7",
+     "LP-F-R1"
+    ]
+   }
+  ],
+  "te:F:17938": [
+   {
+    "field": "exemplar",
+    "quote": "Answers will vary.",
+    "status": "implied",
+    "implied_from": "Answers will vary.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R2"
+    ]
+   }
+  ],
+  "te:F:17939": [
+   {
+    "field": "correctExplanation",
+    "quote": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "status": "implied",
+    "implied_from": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C5",
+     "LP-F-R2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students struggle to say how certain they are and why",
+    "target": "prompt",
+    "class": true,
+    "learning_points": [
+     "LP-F-R2",
+     "LP-F-C5"
+    ]
+   }
+  ],
+  "te:F:18024": [
+   {
+    "field": "content",
+    "quote": "You can click on the Maps tab on the model to see all the map types.",
+    "status": "implied",
+    "implied_from": "You can click on the Maps tab on the model to see all the map types.",
+    "move": "orient to the interface",
+    "trigger": "before a run",
+    "target": "maps-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-P1",
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:17940": [
+   {
+    "field": "correctExplanation",
+    "quote": "Developed areas tend to have more buildings and roads and, therefore, more impermeable surfaces.",
+    "status": "implied",
+    "implied_from": "Developed areas tend to have more buildings and roads and, therefore, more impermeable surfaces.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17941": [
+   {
+    "field": "exemplar",
+    "quote": "Because developed areas have low permeability, rainwater builds up more quickly to become floodwater during a storm.",
+    "status": "implied",
+    "implied_from": "Because developed areas have low permeability, rainwater builds up more quickly to become floodwater during a storm.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4",
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17942": [
+   {
+    "field": "content",
+    "quote": "Use this time to discuss the dangers of high water on roadways",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C1",
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17943": [
+   {
+    "field": "correctExplanation",
+    "quote": "There is a natural area between the buildings and the river.",
+    "status": "implied",
+    "implied_from": "There is a natural area between the buildings and the river.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17944": [
+   {
+    "field": "exemplar",
+    "quote": "The city of St Louis is so close to the river.",
+    "status": "implied",
+    "implied_from": "The city of St Louis is so close to the river.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17945": [
+   {
+    "field": "content",
+    "quote": "This is a good point to stop the class and elicit students",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "How does climate change affect how you think about flood hazards?",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Record student ideas on the",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": "needs:Summary Table",
+    "class": true,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17946": [
+   {
+    "field": "exemplar",
+    "quote": "Precipitation must be: HIGH",
+    "status": "implied",
+    "implied_from": "Precipitation must be: HIGH",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R5",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17947": [
+   {
+    "field": "content",
+    "quote": "The two hazards focused on in this module are inundation and strong currents.",
+    "status": "implied",
+    "implied_from": "**The two hazards focused on in this module are inundation and strong currents.** Students will see several visual examples of how damaging these hazards can be.",
+    "move": "frame",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C1",
+     "LP-F-C7",
+     "LP-F-R6"
+    ]
+   }
+  ],
+  "te:F:17948": [
+   {
+    "field": "exemplar",
+    "quote": "People could lose their homes, property, or even their lives.",
+    "status": "implied",
+    "implied_from": "People could lose their homes, property, or even their lives.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17949": [
+   {
+    "field": "correctExplanation",
+    "quote": "All of these answers are correct.",
+    "status": "implied",
+    "implied_from": "All of these answers are correct.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17950": [
+   {
+    "field": "teacherTip",
+    "quote": "For more information about the 1996 flood in Pittsburgh",
+    "status": "implied",
+    "implied_from": "For more information about the 1996 flood in Pittsburgh, see https://www.weather.gov/pbz/flood96",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17951": [
+   {
+    "field": "content",
+    "quote": "The following one hour documentary details the mitigation strategies",
+    "status": "implied",
+    "implied_from": "The following one hour documentary details the mitigation strategies used by communities in South Dakota as they prepared for the Missouri River flood of 2011 as well as the impacts that the flood had on the people living along the river.",
+    "move": "extend",
+    "trigger": "after the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C3",
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17952": [
+   {
+    "field": "content",
+    "quote": "Ask students if they can think of different ways that humans change the outcome of floods.",
+    "status": "stated",
+    "move": "surface a rival idea",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Ask the students to make an initial claim about the value of development next to rivers.",
+    "status": "stated",
+    "move": "elicit a prediction",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Be sure to emphasize supporting claims with evidence and that no claim is wrong.",
+    "status": "stated",
+    "move": "ask for evidence",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C7",
+     "LP-F-P2"
+    ]
+   }
+  ],
+  "te:F:17953": [
+   {
+    "field": "correctExplanation",
+    "quote": "All of these are possible impacts.",
+    "status": "implied",
+    "implied_from": "All of these are possible impacts.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17954": [
+   {
+    "field": "correctExplanation",
+    "quote": "Flooding can help enrich nearby land with nutrients from rivers.",
+    "status": "implied",
+    "implied_from": "Flooding can help enrich nearby land with nutrients from rivers.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17955": [
+   {
+    "field": "exemplar",
+    "quote": "Exemplar answers will involve some discussion of solutions for keeping flood waters away from homes and other valuable property.",
+    "status": "implied",
+    "implied_from": "Exemplar answers will involve some discussion of solutions for keeping flood waters away from homes and other valuable property.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Students may realize that some people living in less wealthy communities may not have the means to prepare for a flood or rebuild after a flood.",
+    "status": "implied",
+    "implied_from": "Students may realize that some people living in less wealthy communities may not have the means to prepare for a flood or rebuild after a flood.",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students raise that poorer communities cannot prepare or rebuild",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C3",
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17956": [
+   {
+    "field": "correctExplanation",
+    "quote": "Unfortunately, when flood waters cover farmland, they can overwater the land, wash seeds away, and rot the roots of crops.",
+    "status": "implied",
+    "implied_from": "Unfortunately, when flood waters cover farmland, they can overwater the land, wash seeds away, and rot the roots of crops.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:18032": [
+   {
+    "field": "content",
+    "quote": "The questions on this page are meant to help students think about some of the other ways flooding can impact people",
+    "status": "implied",
+    "implied_from": "The questions on this page are meant to help students think about some of the other ways flooding can impact people and their communities.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17957": [
+   {
+    "field": "correctExplanation",
+    "quote": "Moving water is very powerful!",
+    "status": "implied",
+    "implied_from": "Moving water is very powerful!",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C1",
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17958": [
+   {
+    "field": "exemplar",
+    "quote": "Some people may not read warnings from their community officials that they see on the news or online text postings.",
+    "status": "implied",
+    "implied_from": "Some people may not read warnings from their community officials that they see on the news or online text postings.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17959": [
+   {
+    "field": "exemplar",
+    "quote": "Even after the rain has stopped, water from upstream can cause flooding for a long time as it flows down the river.",
+    "status": "implied",
+    "implied_from": "Even after the rain has stopped, water from upstream can cause flooding for a long time as it flows down the river.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C1",
+     "LP-F-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "you can discuss this with students and elicit their ideas",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17960": [
+   {
+    "field": "exemplar",
+    "quote": "A truck is washed away by flood waters and a road collapses into the river.",
+    "status": "implied",
+    "implied_from": "A truck is washed away by flood waters and a road collapses into the river.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17961": [
+   {
+    "field": "content",
+    "quote": "have the students create a Public Service Announcement",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "after the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17962": [
+   {
+    "field": "content",
+    "quote": "Ask students to share their responses to this question and discuss why a music video might be more powerful than other means of messaging.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17963": [
+   {
+    "field": "correctExplanation",
+    "quote": "Students may select topography, permeability, or water table.",
+    "status": "implied",
+    "implied_from": "Students may select topography, permeability, or water table.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7",
+     "LP-F-R5"
+    ]
+   },
+   {
+    "field": "correctExplanation",
+    "quote": "However, in the next question, students may explain their reasoning for the other choices.",
+    "status": "implied",
+    "implied_from": "However, in the next question, students may explain their reasoning for the other choices.",
+    "move": "surface a rival idea",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R5"
+    ]
+   }
+  ],
+  "te:F:17964": [
+   {
+    "field": "exemplar",
+    "quote": "Levees change the topography around a river by raising the banks to a higher elevations than they were naturally.",
+    "status": "implied",
+    "implied_from": "Levees change the topography around a river by raising the banks to a higher elevations than they were naturally.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17965": [
+   {
+    "field": "content",
+    "quote": "Take some time to look at your student responses in the",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": "needs:Class Dashboard",
+    "class": true,
+    "learning_points": [
+     "LP-F-R5",
+     "LP-F-C7"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Some students may comment that a concrete levee is less permeable, and water will have a hard time passing through.",
+    "status": "implied",
+    "implied_from": "Some students may comment that a concrete levee is less permeable, and water will have a hard time passing through.",
+    "move": "surface a rival idea",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R5"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Remember, the four factors of the flood diamond aren't mutually exclusive!",
+    "status": "implied",
+    "implied_from": "Remember, the four factors of the flood diamond aren't mutually exclusive!",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R5"
+    ]
+   }
+  ],
+  "te:F:21923": [
+   {
+    "field": "correctExplanation",
+    "quote": "Both the Bend Elementary School and the Retirement Village will be underwater in this scenario.",
+    "status": "implied",
+    "implied_from": "Both the Bend Elementary School and the Retirement Village will be underwater in this scenario.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-F-R1"
+    ]
+   }
+  ],
+  "te:F:17966": [
+   {
+    "field": "correctExplanation",
+    "quote": "It is a thought exercise.",
+    "status": "implied",
+    "implied_from": "It is a thought exercise.",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "needs:levee placement",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5"
+    ]
+   }
+  ],
+  "te:F:17967": [
+   {
+    "field": "exemplar",
+    "quote": "Students may decide to protect different areas but should include a rationale in their answers.",
+    "status": "implied",
+    "implied_from": "Students may decide to protect different areas but should include a rationale in their answers.",
+    "move": "press for reasoning",
+    "trigger": "at a question",
+    "target": "needs:levee placement",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5",
+     "LP-F-R1"
+    ]
+   }
+  ],
+  "te:F:17968": [
+   {
+    "field": "teacherTip",
+    "quote": "Students should have levees placed along the east side of the river near the hospital.",
+    "status": "implied",
+    "implied_from": "Students should have levees placed along the east side of the river near the hospital.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:levee placement",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5"
+    ]
+   },
+   {
+    "field": "teacherTipImageOverlay",
+    "quote": "https://has-production.s3.amazonaws.com/resources/geohazard-flood/ExemplarSnapshotA4P5Q13.png",
+    "status": "implied",
+    "implied_from": "https://has-production.s3.amazonaws.com/resources/geohazard-flood/ExemplarSnapshotA4P5Q13.png",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:levee placement",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5"
+    ]
+   }
+  ],
+  "te:F:17969": [
+   {
+    "field": "exemplar",
+    "quote": "From the snapshot, you can see that the levees blocked water from reaching the hospital.",
+    "status": "implied",
+    "implied_from": "From the snapshot, you can see that the levees blocked water from reaching the hospital.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:levee placement",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5",
+     "LP-F-R6"
+    ]
+   }
+  ],
+  "te:F:17970": [
+   {
+    "field": "exemplar",
+    "quote": "It looked as though flooding across the river got a little worse.",
+    "status": "implied",
+    "implied_from": "It looked as though flooding across the river got a little worse.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R6"
+    ]
+   }
+  ],
+  "te:F:17971": [
+   {
+    "field": "content",
+    "quote": "Divide students into small groups based on their selections.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-P5",
+     "LP-F-R1"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Ask students how they think communities make these same decisions.",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-R1",
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17972": [
+   {
+    "field": "content",
+    "quote": "Find the",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "after the activity",
+    "target": "needs:external levee map",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17973": [
+   {
+    "field": "exemplar",
+    "quote": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/ExemplarSnapshotA4P5Q13.png\" width=\"400\">",
+    "status": "implied",
+    "implied_from": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/ExemplarSnapshotA4P5Q13.png\" width=\"400\">",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Students should have levees placed along the east side of the river near the hospital.",
+    "status": "implied",
+    "implied_from": "Students should have levees placed along the east side of the river near the hospital.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:levee placement",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5"
+    ]
+   }
+  ],
+  "te:F:18033": [
+   {
+    "field": "teacherTip",
+    "quote": "When you click the levee button, a dotted line will appear up and down the enter river on both sides.",
+    "status": "implied",
+    "implied_from": "When you click the levee button, a dotted line will appear up and down the enter river on both sides.",
+    "move": "orient to the interface",
+    "trigger": "before a run",
+    "target": "levees-button",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5",
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17974": [
+   {
+    "field": "exemplar",
+    "quote": "By building a large levee around Valley Park, the water from the river was contained and had no way to flow into that town.",
+    "status": "implied",
+    "implied_from": "By building a large levee around Valley Park, the water from the river was contained and had no way to flow into that town.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R6"
+    ]
+   }
+  ],
+  "te:F:17975": [
+   {
+    "field": "exemplar",
+    "quote": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/Act4-Page5SnapshotTED.png\" width=\"350\">",
+    "status": "implied",
+    "implied_from": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/Act4-Page5SnapshotTED.png\" width=\"350\">",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R6"
+    ]
+   }
+  ],
+  "te:F:17976": [
+   {
+    "field": "correctExplanation",
+    "quote": "The levee was build to protect the area behind it, Valley Park.",
+    "status": "implied",
+    "implied_from": "The levee was build to protect the area behind it, Valley Park.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17977": [
+   {
+    "field": "teacherTip",
+    "quote": "The placement of levees can be controversial.",
+    "status": "implied",
+    "implied_from": "The placement of levees can be controversial.",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-R6",
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17978": [
+   {
+    "field": "correctExplanation",
+    "quote": "The retirement village is a vulnerable location that would benefit from the addition of levees.",
+    "status": "implied",
+    "implied_from": "The retirement village is a vulnerable location that would benefit from the addition of levees.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:levee placement",
+    "class": false,
+    "learning_points": [
+     "LP-F-R1",
+     "LP-F-P5"
+    ]
+   }
+  ],
+  "te:F:17979": [
+   {
+    "field": "exemplar",
+    "quote": "The water will flow somewhere.",
+    "status": "implied",
+    "implied_from": "The water will flow somewhere.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R6"
+    ]
+   }
+  ],
+  "te:F:17980": [
+   {
+    "field": "content",
+    "quote": "If you would like to engage students in a discussion that touches upon these types of issues",
+    "status": "implied",
+    "implied_from": "If you would like to engage students in a discussion that touches upon these types of issues, read our <a href=\"https://docs.google.com/document/d/1tfQwtEKcYSlyCGl50DG_E7h1TmNjDqAiLmQWVUte8O4/edit?usp=sharing\"> Addressing Socioscientific Issues in the Classroom</a> for tips.",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C7",
+     "LP-F-R1"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "make sure students complete the Activity 4 section of their",
+    "status": "stated",
+    "move": "check understanding",
+    "trigger": "at the end of a page",
+    "target": "needs:Summary Table",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17981": [
+   {
+    "field": "exemplar",
+    "quote": "Student answers will vary.",
+    "status": "implied",
+    "implied_from": "Student answers will vary.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R2",
+     "LP-F-R6"
+    ]
+   }
+  ],
+  "te:F:17982": [
+   {
+    "field": "correctExplanation",
+    "quote": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "status": "implied",
+    "implied_from": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C5",
+     "LP-F-R2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students struggle to say how certain they are and why",
+    "target": "prompt",
+    "class": true,
+    "learning_points": [
+     "LP-F-R2",
+     "LP-F-C5"
+    ]
+   }
+  ],
+  "te:F:17983": [
+   {
+    "field": "exemplar",
+    "quote": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/act47snapshot.png\", width=\"400\">",
+    "status": "implied",
+    "implied_from": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/act47snapshot.png\", width=\"400\">",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "The levees may not hold the water during heavy rainfall but they can lesson the amount of flooding.",
+    "status": "implied",
+    "implied_from": "The levees may not hold the water during heavy rainfall but they can lesson the amount of flooding.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:levee placement",
+    "class": false,
+    "learning_points": [
+     "LP-F-R6",
+     "LP-F-P5"
+    ]
+   }
+  ],
+  "te:F:17984": [
+   {
+    "field": "correctExplanation",
+    "quote": "The orange and red bars show higher than average temperatures.",
+    "status": "implied",
+    "implied_from": "The orange and red bars show higher than average temperatures.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17985": [
+   {
+    "field": "exemplar",
+    "quote": "An increase in water vapor in the air can cause greater amounts of precipitation for some areas of the US.",
+    "status": "implied",
+    "implied_from": "An increase in water vapor in the air can cause greater amounts of precipitation for some areas of the US.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:17986": [
+   {
+    "field": "content",
+    "quote": "There are two major components that need to be considered in forecasting future floods",
+    "status": "implied",
+    "implied_from": "There are two major components that need to be considered in forecasting future floods: *climate change and increased development*.",
+    "move": "frame",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C8",
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:18034": [
+   {
+    "field": "content",
+    "quote": "In this module, we focus on heavier precipitation.",
+    "status": "implied",
+    "implied_from": "In this module, we focus on heavier precipitation.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": "rain-intensity",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8",
+     "LP-F-C4"
+    ]
+   }
+  ],
+  "te:F:17987": [
+   {
+    "field": "correctExplanation",
+    "quote": "Students may have different answers for this question.",
+    "status": "implied",
+    "implied_from": "Students may have different answers for this question.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R1"
+    ]
+   }
+  ],
+  "te:F:17988": [
+   {
+    "field": "exemplar",
+    "quote": "Students and professors at Brookside University will not experience direct flood risks but they will be impacted by the flood.",
+    "status": "implied",
+    "implied_from": "Students and professors at Brookside University will not experience direct flood risks but they will be impacted by the flood.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:17989": [
+   {
+    "field": "exemplar",
+    "quote": "The answers are approximately 1800 and 3250 acres respectively.",
+    "status": "implied",
+    "implied_from": "The answers are approximately 1800 and 3250 acres respectively.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "graph-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-P3"
+    ]
+   }
+  ],
+  "te:F:17990": [
+   {
+    "field": "correctExplanation",
+    "quote": "In the extreme case, there is flooding for more than 11 days.",
+    "status": "implied",
+    "implied_from": "In the extreme case, there is flooding for more than 11 days.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "graph-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-P3"
+    ]
+   }
+  ],
+  "te:F:17991": {
+   "exclude": "every field empty"
+  },
+  "te:F:17992": [
+   {
+    "field": "exemplar",
+    "quote": "Student answers will vary.",
+    "status": "implied",
+    "implied_from": "Student answers will vary.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R1"
+    ]
+   }
+  ],
+  "te:F:18035": [
+   {
+    "field": "content",
+    "quote": "Besides climate change, land use changes and urban expansion are the biggest factors in changing flooding patterns and risk.",
+    "status": "implied",
+    "implied_from": "Besides climate change, land use changes and urban expansion are the biggest factors in changing flooding patterns and risk.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C8",
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17993": [
+   {
+    "field": "exemplar",
+    "quote": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/FloodExemplarA5P3Q7.png\" width=\"350\">",
+    "status": "implied",
+    "implied_from": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/FloodExemplarA5P3Q7.png\" width=\"350\">",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:17994": [
+   {
+    "field": "exemplar",
+    "quote": "Many of the changes were due to increased development in the Silver City region.",
+    "status": "implied",
+    "implied_from": "Many of the changes were due to increased development in the Silver City region.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R4",
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:17995": [
+   {
+    "field": "correctExplanation",
+    "quote": "Both experienced flooding but the Silver Metropolis map experienced more time flooded than Silver City.",
+    "status": "implied",
+    "implied_from": "Both experienced flooding but the Silver Metropolis map experienced more time flooded than Silver City.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "graph-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-P3",
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:17996": [
+   {
+    "field": "exemplar",
+    "quote": "Permeability is the biggest factor involved in the more extensive flooding in Silver Metropolis.",
+    "status": "implied",
+    "implied_from": "Permeability is the biggest factor involved in the more extensive flooding in Silver Metropolis.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R5",
+     "LP-F-R4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If students have trouble answering this question, point them to the permeability map key.",
+    "status": "stated",
+    "move": "redirect to the model",
+    "trigger": "on a named student behaviour: trouble explaining the difference between the two maps",
+    "target": "maps-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:17997": [
+   {
+    "field": "correctExplanation",
+    "quote": "Due to the increased in developed land and impermeable surfaces, the extent and duration of flooding will be greater in Silver Metropolis.",
+    "status": "implied",
+    "implied_from": "Due to the increased in developed land and impermeable surfaces, the extent and duration of flooding will be greater in Silver Metropolis.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R1"
+    ]
+   }
+  ],
+  "te:F:17998": [
+   {
+    "field": "correctExplanation",
+    "quote": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "status": "implied",
+    "implied_from": "*Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C5",
+     "LP-F-R2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students struggle to say how certain they are and why",
+    "target": "prompt",
+    "class": true,
+    "learning_points": [
+     "LP-F-R2",
+     "LP-F-C5"
+    ]
+   }
+  ],
+  "te:F:17999": [
+   {
+    "field": "exemplar",
+    "quote": "Answers will vary.",
+    "status": "implied",
+    "implied_from": "Answers will vary.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R2"
+    ]
+   }
+  ],
+  "te:F:18000": {
+   "exclude": "answer key is only the word \"Correct!\", no guidance"
+  },
+  "te:F:18001": [
+   {
+    "field": "correctExplanation",
+    "quote": "Both experienced flooding but the Silver Metropolis map experienced more acres flooded than Silver City.",
+    "status": "implied",
+    "implied_from": "Both experienced flooding but the Silver Metropolis map experienced more acres flooded than Silver City.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "graph-tab",
+    "class": false,
+    "learning_points": [
+     "LP-F-P3",
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:18002": [
+   {
+    "field": "exemplar",
+    "quote": "Answers will vary.",
+    "status": "implied",
+    "implied_from": "Answers will vary.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:levee placement",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5",
+     "LP-F-R6"
+    ]
+   }
+  ],
+  "te:F:18003": [
+   {
+    "field": "exemplar",
+    "quote": "There is no right or wrong answer for this question but it is likely that  the levees didn't work and the water level overwhelmed the city.",
+    "status": "implied",
+    "implied_from": "There is no right or wrong answer for this question but it is likely that  the levees didn't work and the water level overwhelmed the city.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:levee placement",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5"
+    ]
+   }
+  ],
+  "te:F:18004": [
+   {
+    "field": "exemplar",
+    "quote": "If I try to protect areas farther up river, there is more water down river.",
+    "status": "implied",
+    "implied_from": "If I try to protect areas farther up river, there is more water down river.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R6"
+    ]
+   }
+  ],
+  "te:F:18005": [
+   {
+    "field": "exemplar",
+    "quote": "If I try to protect areas farther up river, there is more water down river.",
+    "status": "implied",
+    "implied_from": "If I try to protect areas farther up river, there is more water down river.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R6"
+    ]
+   }
+  ],
+  "te:F:18006": [
+   {
+    "field": "exemplar",
+    "quote": "Extreme precipitation from climate change and low permeability from land development together increase risk.",
+    "status": "implied",
+    "implied_from": "Extreme precipitation from climate change and low permeability from land development together increase risk.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-R5",
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:18007": [
+   {
+    "field": "teacherTip",
+    "quote": "The answer to this question will vary depending on which area(s) the student decides to protect with levees.",
+    "status": "implied",
+    "implied_from": "The answer to this question will vary depending on which area(s) the student decides to protect with levees.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:levee placement",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5"
+    ]
+   }
+  ],
+  "te:F:18009": [
+   {
+    "field": "exemplar",
+    "quote": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/act5leveesnapshot.png\" width=\"350\">",
+    "status": "implied",
+    "implied_from": "<img src=\"https://has-production.s3.amazonaws.com/resources/geohazard-flood/act5leveesnapshot.png\" width=\"350\">",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-P5"
+    ]
+   }
+  ],
+  "te:F:18813": [
+   {
+    "field": "content",
+    "quote": "What other data, in addition to the map, would you like to have to help you more precisely place levees?",
+    "status": "implied",
+    "implied_from": "What other data, in addition to the map, would you like to have to help you more precisely place levees?",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-P5",
+     "LP-F-C5"
+    ]
+   }
+  ],
+  "te:F:18010": [
+   {
+    "field": "content",
+    "quote": "You can assign students the post-test for the Flood Module",
+    "status": "stated",
+    "move": "check understanding",
+    "trigger": "after the activity",
+    "target": "needs:post-test",
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:F:18011": [
+   {
+    "field": "exemplar",
+    "quote": "Students may write  different responses to this question, but exemplar answers should include discussions of how to reduce the impacts of flooding on communities.",
+    "status": "implied",
+    "implied_from": "Students may write  different responses to this question, but exemplar answers should include discussions of how to reduce the impacts of flooding on communities.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C7"
+    ]
+   }
+  ],
+  "te:F:18012": [
+   {
+    "field": "correctExplanation",
+    "quote": "Both floodplains would cover more area.",
+    "status": "implied",
+    "implied_from": "Both floodplains would cover more area.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Have your students consider the impacts they have seen in the Flood Explorer due to extreme rainfall and increased impermeable areas.",
+    "status": "stated",
+    "move": "redirect to the model",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8",
+     "LP-F-R4"
+    ]
+   }
+  ],
+  "te:F:18013": [
+   {
+    "field": "correctExplanation",
+    "quote": "More frequent and extensive flooding is likely due to an increase in precipitation due to a rise in temperature.",
+    "status": "implied",
+    "implied_from": "More frequent and extensive flooding is likely due to an increase in precipitation due to a rise in temperature.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:18014": [
+   {
+    "field": "exemplar",
+    "quote": "Many impacts are listed for the downpours highlighted, so students' answers may vary.",
+    "status": "implied",
+    "implied_from": "Many impacts are listed for the downpours highlighted, so students' answers may vary.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C3"
+    ]
+   }
+  ],
+  "te:F:18015": [
+   {
+    "field": "teacherTip",
+    "quote": "Not everywhere is experiencing worse floods.",
+    "status": "implied",
+    "implied_from": "Not everywhere is experiencing worse floods.",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:18016": [
+   {
+    "field": "exemplar",
+    "quote": "Precipitation-- the Southwest has received less precipitation over the years and therefore does not flood as much as it used to.",
+    "status": "implied",
+    "implied_from": "Precipitation-- the Southwest has received less precipitation over the years and therefore does not flood as much as it used to.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C4",
+     "LP-F-R5"
+    ]
+   }
+  ],
+  "te:F:18017": {
+   "exclude": "answer key is only the word \"Correct!\", no guidance"
+  },
+  "te:F:18018": [
+   {
+    "field": "exemplar",
+    "quote": "Climate change is contributing to the increased risk of flooding in many of parts of the U.S.",
+    "status": "implied",
+    "implied_from": "Climate change is contributing to the increased risk of flooding in many of parts of the U.S.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:18019": [
+   {
+    "field": "teacherTip",
+    "quote": "Answers will vary depending on the state that the student selects.",
+    "status": "implied",
+    "implied_from": "Answers will vary depending on the state that the student selects.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "prompt",
+    "class": false,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   }
+  ],
+  "te:F:18021": [
+   {
+    "field": "content",
+    "quote": "have the students complete their",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "after the activity",
+    "target": "needs:Summary Table",
+    "class": true,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Provide time for the students to generate answers to the question (as individuals or as a group), share their explanations with others in a peer review format, and finally generate a whole class explanation.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "after the activity",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C8",
+     "LP-F-P2"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "you can create a",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "after the activity",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C8"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "What are the uncertainties involved in making predictions about the severity of future risks and impacts?",
+    "status": "implied",
+    "implied_from": "* What are the uncertainties involved in making predictions about the severity of future risks and impacts?",
+    "move": "press for reasoning",
+    "trigger": "after the activity",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C5",
+     "LP-F-C8"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "What role does human mitigation play in the frequency and intensity of future floods?",
+    "status": "implied",
+    "implied_from": "* What role does human mitigation play in the frequency and intensity of future floods?",
+    "move": "extend",
+    "trigger": "after the activity",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-F-C7",
+     "LP-F-C8"
+    ]
+   }
+  ]
+ }
+}

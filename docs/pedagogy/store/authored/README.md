@@ -120,3 +120,35 @@ Knowledge nodes are generated: `K-<learning point id>` for every learning point 
 `statements.json`:
 `{ "statements": [ { "id": "ST-W-001", "text": "A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom.", "knowledge": "K-LP-W-C4" | "misconception": "MC-W-gravity", "pages": ["lesson:W:a2p5"], "responses": ["agree and support", "disagree and refute", "wonder and test"], "poser": "family" | "page", "basis": "inferred", "source": "…", "inferred_from": "…" } ] }`.
 Exactly one of `knowledge` / `misconception`. No `correct` field: a statement is never marked right or wrong.
+
+## `scaffolds-<module>.json` (P10) — read by `node scripts/pedagogy-scaffolds.mjs`
+
+The script assembles each page's goal, likely misconceptions, evidence, teacher guidance and available
+statements from the stores. The authored file adds, per page id (`a2p1`, …):
+
+```json
+{ "cards": { "a2p1": {
+  "wildfire_states": ["WS-1", "WS-6"],
+  "ladder": [
+    { "rung": "glance",   "target": "graph-tab", "action": "lookAt", "presenter": "hazbot", "wording": null,
+      "withdraw": "the student opens the Graph tab, or a run starts" },
+    { "rung": "ask", "target": "prompt", "action": "setPrompt", "presenter": "activity",
+      "wording": "Which storm do you think floods more acres: …?", "withdraw": "the student answers or dismisses" },
+    { "rung": "emphasise", "target": "needs:flood graph series highlight", "action": "needs:highlightGraph on flood", … }
+  ],
+  "statements": [ { "id": "ST-F-003", "poser": "family", "leads_to": { "agree": "…", "disagree": "…", "wonder": "…" } } ],
+  "not_possible": ["needs:flood run comparison (no derived facts)"],
+  "family_spec_read": "docs/pedagogy/store/authored/family-signs-read.md"
+} } }
+```
+
+- `rung` is one of glance, indicate, emphasise, reveal, focus, ask, tell, **in that order** (least to
+  most). The ladder asks before it tells: an `ask` comes before any `tell`. A prediction is captured
+  before a run where the page has one.
+- `target`: a `surface.json` id of the page's simulation, or `needs:<what>`. `action`: an action type
+  with `works: true` for that simulation in `surface.json`, or `needs:<what>`. **Never `operate`**:
+  the student runs the simulation; the owner has `operate` off (decision 4).
+- Family actions are written `needs:family <call>` (see `family-signs-read.md`: they live on branch
+  `family`, not on `main`). Statement words go on the family's signs (owner decision D6).
+- `wording` is ours (marked inferred by the card's source); `withdraw` says what ends the support.
+- `statements`: ids from `statements.json` that may be posed here, by whom, and what each response leads to.

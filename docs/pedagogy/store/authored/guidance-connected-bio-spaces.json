@@ -1,0 +1,4495 @@
+{
+ "module": "connected-bio-spaces",
+ "move_revisions": [
+  {
+   "add": "orient to the interface",
+   "reason": "Interface how-to for the simulation, CODAP or SageModeler (where to click, what to wait for, which mode to use) is guidance to the teacher about the tool, not about the student's reasoning, so none of the twelve moves holds it.",
+   "entries": [
+    "tg:C:6602:1",
+    "tg:C:6603:1",
+    "tg:C:6604:1",
+    "tg:C:6604:2",
+    "tg:C:6607:2",
+    "tg:C:6607:3",
+    "tg:C:6611:1",
+    "tg:C:6617:2",
+    "tg:C:7025:2",
+    "tg:C:6629:1",
+    "tg:C:6633:1",
+    "tg:C:6822:3",
+    "tg:C:6822:4",
+    "tg:C:6643:1",
+    "tg:C:6644:1",
+    "tg:C:6650:1",
+    "tg:C:6651:1",
+    "tg:C:6661:1",
+    "tg:C:6843:1",
+    "tg:C:6972:1",
+    "tg:C:6972:2",
+    "tg:C:6972:3",
+    "tg:C:7033:2"
+   ]
+  },
+  {
+   "add": "teacher background",
+   "reason": "Theory and background notes tell the teacher the science, the simulation's design or the lesson's aim, with no action beside the student; the twelve moves describe what the adult does, not what the adult knows.",
+   "entries": [
+    "tg:C:7012:2",
+    "tg:C:7013:1",
+    "tg:C:6600:1",
+    "tg:C:6604:3",
+    "tg:C:7023:1",
+    "tg:C:6607:4",
+    "tg:C:6793:2",
+    "tg:C:6613:3",
+    "tg:C:6615:1",
+    "tg:C:6622:1",
+    "tg:C:6622:2",
+    "tg:C:6625:3",
+    "tg:C:6637:2",
+    "tg:C:6646:1",
+    "tg:C:6655:1",
+    "tg:C:7035:1",
+    "tg:C:6661:2",
+    "tg:C:6662:2",
+    "tg:C:6667:1",
+    "tg:C:6668:1",
+    "tg:C:6668:2",
+    "tg:C:6679:3",
+    "tg:C:7030:1",
+    "tg:C:7031:1",
+    "tg:C:6690:1",
+    "tg:C:6693:3",
+    "tg:C:6906:1",
+    "tg:C:6906:2",
+    "tg:C:6700:1",
+    "tg:C:7021:4"
+   ]
+  }
+ ],
+ "items": {
+  "te:C:7012": [
+   {
+    "field": "content",
+    "quote": "Using a Driving Question Board (DQB) to organize student questions, and referring the DQB as a part of each class is a key part of NGSS three-dimensional learning.",
+    "status": "implied",
+    "implied_from": "Using a Driving Question Board (DQB) to organize student questions, and referring the DQB as a part of each class is a key part of NGSS three-dimensional learning.",
+    "move": "discuss as a class",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "The goal of the Deer Mouse Fur Color Case is to support investigating, understanding, explaining, and modeling the mechanisms of evolutionary change.",
+    "status": "implied",
+    "implied_from": "The goal of the Deer Mouse Fur Color Case is to support investigating, understanding, explaining, and modeling the mechanisms of evolutionary change.",
+    "move": "teacher background",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:7013": [
+   {
+    "field": "content",
+    "quote": "This first lesson in this unit, Natural History, includes research data for students to establish the phenomenon: patterns of coloration (fur brightness) that match the environment (soil brightness).",
+    "status": "implied",
+    "implied_from": "This first lesson in this unit, Natural History, includes research data for students to establish the phenomenon: patterns of coloration (fur brightness) that match the environment (soil brightness).",
+    "move": "teacher background",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:6590": [
+   {
+    "field": "exemplar",
+    "quote": "All answers that reflect students current thinking are acceptable here.",
+    "status": "implied",
+    "implied_from": "All answers that reflect students current thinking are acceptable here.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   },
+   {
+    "field": "teacherTip",
+    "quote": "The goal is to gather a wide variety of ideas about how this might work so that the class can pursue their ideas and use evidence to construct better explanations.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:6593": [
+   {
+    "field": "content",
+    "quote": "You may want to suggest types of observations, such as habitat that the mouse is in, how the mouse moves, its coloration patterns - not all brown, etc.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "on a named student behaviour: students cannot narrow down which observations to make while watching the video",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:6594": [
+   {
+    "field": "exemplar",
+    "quote": "For example, students often invoke the \"need\" of animals to avoid predation, or their _intent_ to do so, rather than thinking in terms of selection occurring over generations.",
+    "status": "implied",
+    "implied_from": "For example, students often invoke the \"need\" of animals to avoid predation, or their _intent_ to do so, rather than thinking in terms of selection occurring over generations.",
+    "move": "surface a rival idea",
+    "trigger": "on a named wrong answer: the mice need or intend to be camouflaged so they avoid predators",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "exemplar",
+    "quote": "Over many generations, the variety of different mice born into in a population allows for selection of the ones whose appearance and behaviors give them better chances to survive, so gradually, as prey animals, the ones the match the environment are more likely to reproduce.",
+    "status": "implied",
+    "implied_from": "Over many generations, the variety of different mice born into in a population allows for selection of the ones whose appearance and behaviors give them better chances to survive, so gradually, as prey animals, the ones the match the environment are more likely to reproduce.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "This question is intended to encourage students to read the material immediately above it, and do some reflecting on it before moving on.",
+    "status": "implied",
+    "implied_from": "This question is intended to encourage students to read the material immediately above it, and do some reflecting on it before moving on.",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6595": [
+   {
+    "field": "teacherTip",
+    "quote": "Students need not watch the entire 8 minute video.",
+    "status": "implied",
+    "implied_from": "Students need not watch the entire 8 minute video.",
+    "move": "frame",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Instruct students to record their observations in their field notebook, or provide paper if additional space is required.",
+    "status": "stated",
+    "move": "ask for evidence",
+    "trigger": "during a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:6596": [
+   {
+    "field": "exemplar",
+    "quote": "Some students may think that the mice purposely or accidentally come to \"match\" their habitat by rolling in the dirt, or by being bleached in the sun.",
+    "status": "implied",
+    "implied_from": "Some students may think that the mice purposely or accidentally come to \"match\" their habitat by rolling in the dirt, or by being bleached in the sun.",
+    "move": "surface a rival idea",
+    "trigger": "on a named wrong answer: mice match their habitat by rolling in dirt or being bleached by the sun",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Do not explain the correct answer, or indicate that they are incorrect. Field the ideas as avenues to be discussed and potentially investigated.",
+    "status": "stated",
+    "move": "surface a rival idea",
+    "trigger": "on a named wrong answer: any incorrect idea about what causes the mice's characteristics",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "That question elicits thinking in the present about characteristics and behaviors that help with survival in specific environments.",
+    "status": "implied",
+    "implied_from": "That question elicits thinking in the present about characteristics and behaviors that help with survival in specific environments.",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6597": [
+   {
+    "field": "content",
+    "quote": "You may have already introduced the DQB, or you may create one at this stage.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:6598": [
+   {
+    "field": "teacherTip",
+    "quote": "You may want to use partners or a group discussion to refine the questions before recording them.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": []
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Alternatively, ask students to write the questions on sticky notes that can be placed on the DQB.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": []
+   }
+  ],
+  "te:C:6599": [
+   {
+    "field": "teacherTip",
+    "quote": "On page 5, students will get a chance to test the relationships between variables.",
+    "status": "implied",
+    "implied_from": "On page 5, students will get a chance to test the relationships between variables.",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:6791": [
+   {
+    "field": "exemplar",
+    "quote": "Surface Soil Brightness",
+    "status": "implied",
+    "implied_from": "Surface Soil Brightness",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "This question is to ensure that students are carefully reading the table, which they will use in more detail on page 5.",
+    "status": "implied",
+    "implied_from": "This question is to ensure that students are carefully reading the table, which they will use in more detail on page 5.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:6600": [
+   {
+    "field": "content",
+    "quote": "This allows students to see and work with quantitative data as evidence of a phenomenon",
+    "status": "implied",
+    "implied_from": "This allows students to see and work with quantitative data as evidence of a phenomenon",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:6601": [
+   {
+    "field": "teacherTip",
+    "quote": "Here, however, they should just examine the data to get a sense of what was collected and start to think about what it means.",
+    "status": "implied",
+    "implied_from": "Here, however, they should just examine the data to get a sense of what was collected and start to think about what it means.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:6602": [
+   {
+    "field": "teacherTip",
+    "quote": "in order to understand how to use this type of interactive to graph the data",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6603": [
+   {
+    "field": "content",
+    "quote": "Remind students to click the fullscreen button in the lower right corner when analyzing the data.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "during a run",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6604": [
+   {
+    "field": "teacherTip",
+    "quote": "After working with the data, click the same button to exit fullscreen in order to answer the questions on the page.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Make sure that students open the map (click the map button) as well as a graph (click the graph button).",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "during a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "clicking any row in the table will highlight the corresponding data points in the graph and map, and vice versa.",
+    "status": "implied",
+    "implied_from": "clicking any row in the table will highlight the corresponding data points in the graph and map, and vice versa.",
+    "move": "teacher background",
+    "trigger": "during a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:6605": [
+   {
+    "field": "teacherTip",
+    "quote": "Students may need support to attend to: axis labels, intervals on the graph, independent vs. dependent variables, and/or trends in the plot points.",
+    "status": "implied",
+    "implied_from": "Students may need support to attend to: axis labels, intervals on the graph, independent vs. dependent variables, and/or trends in the plot points.",
+    "move": "press for reasoning",
+    "trigger": "on a named student behaviour: students describe a graph without attending to axis labels, intervals, variable roles or trends",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "When students have had a chance to make a graph or two, have a gallery walk or a show and tell regarding similarities/differences",
+    "status": "stated",
+    "move": "prompt comparison",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:7022": [
+   {
+    "field": "content",
+    "quote": "If your students have done a great job creating and analyzing their graphs, feel free to skip down to the discussion prompt at the bottom of the page.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:6957": [
+   {
+    "field": "teacherTip",
+    "quote": "Do these graphs match the ones you made in CODAP?",
+    "status": "stated",
+    "move": "prompt comparison",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "How do you determine if a scatterplot is showing a correlation?",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "How might the graphs change if the x and y axes were flipped? Would it change the correlations?",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:6958": [
+   {
+    "field": "teacherTip",
+    "quote": "Encourage students to consider not only if the graphs show correlations, but if the correlations can lead to claims about fur.",
+    "status": "stated",
+    "move": "ask for evidence",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C1"
+    ]
+   }
+  ],
+  "te:C:6792": [
+   {
+    "field": "teacherTip",
+    "quote": "Feel free to encourage them to add these new questions here and to the DQB.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:7023": [
+   {
+    "field": "content",
+    "quote": "This Lesson focuses on investigating the environmental forces that, over generations of mice, indirectly affect the color of fur in the mouse population.",
+    "status": "implied",
+    "implied_from": "This Lesson focuses on investigating the environmental forces that, over generations of mice, indirectly affect the color of fur in the mouse population.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   }
+  ],
+  "te:C:6606": [
+   {
+    "field": "teacherTip",
+    "quote": "An alternative is to project the page to the class and read the directions together.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "on a named student behaviour: students run the simulation without reading the instructions",
+    "target": "sim",
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6607": [
+   {
+    "field": "teacherTip",
+    "quote": "Some students may incorrectly read causation into these differences. In a discussion, you may want to probe for this and add some resulting questions to the DQB.",
+    "status": "stated",
+    "move": "surface a rival idea",
+    "trigger": "on a named student behaviour: students read causation into numerical differences between their runs",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-R5",
+     "LP-C-C8"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "at the top of the Instructions window to display a time series graph of fur colors in the population.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "before a run",
+    "target": "needs:population graph",
+    "class": false,
+    "learning_points": []
+   },
+   {
+    "field": "teacherTip",
+    "quote": "When viewing the graph, note the \"Show All Data\" button that toggles the graph between a moving scan of recent data and a cumulative graph that shows all the data.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "after a run",
+    "target": "needs:population graph",
+    "class": false,
+    "learning_points": []
+   },
+   {
+    "field": "teacherTip",
+    "quote": "The genetics engine underlying this simulation uses principles of genetics including random assortment of chromosomes, diploidy, meiosis, realistic lifespan, etc.",
+    "status": "implied",
+    "implied_from": "The genetics engine underlying this simulation uses principles of genetics including random assortment of chromosomes, diploidy, meiosis, realistic lifespan, etc.",
+    "move": "teacher background",
+    "trigger": "before a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C8"
+    ]
+   }
+  ],
+  "te:C:6609": [
+   {
+    "field": "content",
+    "quote": "Help students to verbalize that there are many generations of mice over a five year period.",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "after a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Engage your students in a discussion about how the fur color changes over time.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "after a run",
+    "target": "sim",
+    "class": true,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Do individual mice change colors during their lives, or is something else happening?",
+    "status": "stated",
+    "move": "surface a rival idea",
+    "trigger": "after a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-R6"
+    ]
+   }
+  ],
+  "te:C:6610": [
+   {
+    "field": "exemplar",
+    "quote": "In the field environment, when the hawks are present, the number of mice with dark fur color slowly increases, and the number of mice with light fur color decreases.",
+    "status": "implied",
+    "implied_from": "In the field environment, when the hawks are present, the number of mice with dark fur color slowly increases, and the number of mice with light fur color decreases.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2",
+     "LP-C-C10"
+    ]
+   },
+   {
+    "field": "exemplar",
+    "quote": "If you are looking for an opportunity to draw the distinction between an observation and reasoning about the observation, this is a good place to do it.",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Encourage them to make their observations about the overall trend over the course of the 5 years, as opposed to attending to small changes or differences in number.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "on a named student behaviour: students fixate on exact numbers and small chance differences",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R5",
+     "LP-C-C10"
+    ]
+   }
+  ],
+  "te:C:6611": [
+   {
+    "field": "teacherTip",
+    "quote": "To get the values at particular time points easily, students can place the cursor over the point on the graph.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "after a run",
+    "target": "needs:population graph",
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6793": [
+   {
+    "field": "exemplar",
+    "quote": "In a field environment with hawks, the population tends to mostly dark mice, some medium mice, and very few light mice.",
+    "status": "implied",
+    "implied_from": "In a field environment with hawks, the population tends to mostly dark mice, some medium mice, and very few light mice.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2",
+     "LP-C-C10"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Because this is a simulation and not an animation, the students will likely all come out with slightly different answers from each other. This is normal.",
+    "status": "implied",
+    "implied_from": "Because this is a simulation and not an animation, the students will likely all come out with slightly different answers from each other. This is normal.",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C8"
+    ]
+   }
+  ],
+  "te:C:6612": [
+   {
+    "field": "teacherTip",
+    "quote": "You may need to draw some students' attention to this prediction question, since some will jump into the simulation without reading much!",
+    "status": "stated",
+    "move": "elicit a prediction",
+    "trigger": "before a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   }
+  ],
+  "te:C:6613": [
+   {
+    "field": "teacherTip",
+    "quote": "Some students think that mice protect themselves by rolling in the dirt on fields, or that fur becomes bleached in the sun.",
+    "status": "implied",
+    "implied_from": "Some students think that mice protect themselves by rolling in the dirt on fields, or that fur becomes bleached in the sun.",
+    "move": "surface a rival idea",
+    "trigger": "on a named wrong answer: mice roll in dirt or their fur is bleached by the sun",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Rather than correcting these ideas, help students to investigate them.",
+    "status": "stated",
+    "move": "redirect to the model",
+    "trigger": "on a named wrong answer: mice roll in dirt or their fur is bleached by the sun",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "In other words, the evidence for the true nature of this phenomenon will emerge as the students progress.",
+    "status": "implied",
+    "implied_from": "In other words, the evidence for the true nature of this phenomenon will emerge as the students progress.",
+    "move": "teacher background",
+    "trigger": "after a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:6614": {
+   "exclude": "every field empty (author_data null)"
+  },
+  "te:C:6615": [
+   {
+    "field": "content",
+    "quote": "Without a predator, medium brown will usually (though not always) become the most common fur color in the population over 60 months, increasing from about 33% at the start, to around 50%.",
+    "status": "implied",
+    "implied_from": "Without a predator, medium brown will usually (though not always) become the most common fur color in the population over 60 months, increasing from about 33% at the start, to around 50%.",
+    "move": "teacher background",
+    "trigger": "after a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "It is OK for this question to arise, and to remain unanswered for now - it can go on the DQB.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students ask why medium brown is the most common color",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C8"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Even without selection, genetic drift is resulting in changes in the populations, and this process is random.",
+    "status": "implied",
+    "implied_from": "Even without selection, genetic drift is resulting in changes in the populations, and this process is random.",
+    "move": "prompt comparison",
+    "trigger": "after a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9"
+    ]
+   }
+  ],
+  "te:C:6616": [
+   {
+    "field": "content",
+    "quote": "Lesson 1.2 Table 3 is a summary table for the students to do some work on synthesizing their thoughts so far.",
+    "status": "implied",
+    "implied_from": "Lesson 1.2 Table 3 is a summary table for the students to do some work on synthesizing their thoughts so far.",
+    "move": "check understanding",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   }
+  ],
+  "te:C:7024": [
+   {
+    "field": "content",
+    "quote": "Encourage students to change the model if their new understanding calls for it",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "at the start of a page",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Remind them that a model explains a process, and there is more than one way to to represent it.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "on a named student behaviour: students try to build the \"correct\" model",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   }
+  ],
+  "te:C:6617": [
+   {
+    "field": "teacherTip",
+    "quote": "Help students to see that models are a tool for understanding and testing their ideas.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If not, consider diverting to it now.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "before the activity",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6619": [
+   {
+    "field": "content",
+    "quote": "This is a key moment for you to formatively assess your students' understanding so far.",
+    "status": "implied",
+    "implied_from": "This is a key moment for you to formatively assess your students' understanding so far.",
+    "move": "check understanding",
+    "trigger": "at the end of a page",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Having students explain their models to each other, or a small group, will reveal more about what they really think and what the relationships are in the model.",
+    "status": "implied",
+    "implied_from": "Having students explain their models to each other, or a small group, will reveal more about what they really think and what the relationships are in the model.",
+    "move": "press for reasoning",
+    "trigger": "at the end of a page",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Conclude the model discussion of sharing with a transition to the next page - what else might cause the shift in the fur color of a population?",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:6620": [
+   {
+    "field": "content",
+    "quote": "Use these questions to help frame the transition to the next Unit, Cell Biology of Fur Color.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "All relevant questions can go on the DQB, but from their questions, feature the ones that relate in some way to root causes",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:7034": [
+   {
+    "field": "content",
+    "quote": "we encourage you to guide students to truly think about",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "If you are teaching in person, we recommend having students work together in groups to discuss the question",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": []
+   },
+   {
+    "field": "content",
+    "quote": "Do not feel compelled to correct all the misconceptions as they arise, but rather keep note of them, and refer back to them when more material is covered.",
+    "status": "stated",
+    "move": "surface a rival idea",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:6621": [
+   {
+    "field": "teacherTip",
+    "quote": "You will want to highlight student answers that suggest that proteins or organelles might be at play.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "You will likely want to place the DNA suggestions off to the side to refer back to when you reach Unit 3.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6622": [
+   {
+    "field": "content",
+    "quote": "Variance in the amount of each results in gradations of fur color from light to dark brown.",
+    "status": "implied",
+    "implied_from": "Variance in the amount of each results in gradations of fur color from light to dark brown.",
+    "move": "teacher background",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "In the ConnectedBio multi-level simulation, pheomelanin is portrayed as a light tan pigment, because that is the fur color that results from its expression in this context (field and beach mice).",
+    "status": "implied",
+    "implied_from": "In the ConnectedBio multi-level simulation, pheomelanin is portrayed as a light tan pigment, because that is the fur color that results from its expression in this context (field and beach mice).",
+    "move": "teacher background",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   }
+  ],
+  "te:C:6624": [
+   {
+    "field": "teacherTip",
+    "quote": "This is not a time to correct students, but more to collect what they already think and know.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   }
+  ],
+  "te:C:6625": [
+   {
+    "field": "teacherTip",
+    "quote": "You may want to guide students to think about how fur color is generated and what makes for different colors of fur.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "You will want to group or organize student questions (or collect several questions and then have students sort the questions).",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": []
+   },
+   {
+    "field": "teacherTip",
+    "quote": "The mechanism for these differences–within and between mice—is the same",
+    "status": "implied",
+    "implied_from": "The mechanism for these differences–within and between mice—is the same",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   }
+  ],
+  "te:C:6626": [
+   {
+    "field": "content",
+    "quote": "One way to do this is to challenge students to verbalize what they see, guiding them to point out increasing magnification and some of the substructures of skin.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   }
+  ],
+  "te:C:6627": [
+   {
+    "field": "content",
+    "quote": "Visit the groups as they discuss their thoughts to get a sense of the class and different student viewpoints",
+    "status": "stated",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6628": [
+   {
+    "field": "content",
+    "quote": "it is important to connect student questions at this point to the driving question and to the explorations in Unit 1.",
+    "status": "implied",
+    "implied_from": "it is important to connect student questions at this point to the driving question and to the explorations in Unit 1.",
+    "move": "connect to background",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "There may be particular points that can be brought out by calling on these students to share their thoughts.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:7025": [
+   {
+    "field": "content",
+    "quote": "If students are already familiar with cell anatomy, you may choose to skip the questions on this page.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "make sure to have students collect the mouse as instructed below and zoom in to the cell level.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "before a run",
+    "target": "backpack-items",
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6629": [
+   {
+    "field": "teacherTip",
+    "quote": "While the animation may seem to go by too quickly, bear in mind that students will see the animation each time they zoom to the cell level.",
+    "status": "implied",
+    "implied_from": "While the animation may seem to go by too quickly, bear in mind that students will see the animation each time they zoom to the cell level.",
+    "move": "orient to the interface",
+    "trigger": "before a run",
+    "target": "needs:organism zoom",
+    "class": false,
+    "learning_points": []
+   },
+   {
+    "field": "teacherTip",
+    "quote": "The goal here is to familiarize students with some of the features of the cell and its surroundings before introducing terminology.",
+    "status": "implied",
+    "implied_from": "The goal here is to familiarize students with some of the features of the cell and its surroundings before introducing terminology.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If students are already comfortable with the terms cytoplasm, extracellular space, and nucleus, you may not need to use this page of the lesson.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   }
+  ],
+  "te:C:6631": [
+   {
+    "field": "teacherTip",
+    "quote": "For now, students can just refer to them by location number",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   }
+  ],
+  "te:C:6632": [
+   {
+    "field": "content",
+    "quote": "After students experiment, feel free to have them guess what the substances might be.",
+    "status": "stated",
+    "move": "elicit a prediction",
+    "trigger": "after a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "We suggest providing the formal names only after the second investigation below.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "after a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Students should fill out the tables in their field notebooks as they complete these investigations.",
+    "status": "stated",
+    "move": "ask for evidence",
+    "trigger": "during a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6633": [
+   {
+    "field": "teacherTip",
+    "quote": "Measurement of substances is required before additions can be seen on the graph.",
+    "status": "implied",
+    "implied_from": "Measurement of substances is required before additions can be seen on the graph.",
+    "move": "orient to the interface",
+    "trigger": "before a run",
+    "target": "needs:Measure mode",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "encourage them to think about how to experiment so as to see one thing happen at a time.",
+    "status": "stated",
+    "move": "prompt control of variables",
+    "trigger": "on a named student behaviour: students get confusing results because they add several substances or use several locations at once",
+    "target": "needs:Measure mode",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "to amplify the signal and extend the response if any",
+    "status": "implied",
+    "implied_from": "to amplify the signal and extend the response if any",
+    "move": "ask for evidence",
+    "trigger": "during a run",
+    "target": "needs:Measure mode",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6634": [
+   {
+    "field": "teacherTip",
+    "quote": "There is more than one right way to label the cell, as students can point to any melanosome, any spot in the cytoplasm, and any area of the extracellular space.",
+    "status": "implied",
+    "implied_from": "There is more than one right way to label the cell, as students can point to any melanosome, any spot in the cytoplasm, and any area of the extracellular space.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   }
+  ],
+  "te:C:7026": [
+   {
+    "field": "content",
+    "quote": "Some clues are found in the way that the shapes of the molecules fit together and others in the timing of the increases in substances as seen in the graph.",
+    "status": "implied",
+    "implied_from": "Some clues are found in the way that the shapes of the molecules fit together and others in the timing of the increases in substances as seen in the graph.",
+    "move": "redirect to the model",
+    "trigger": "during a run",
+    "target": "needs:cell bar graph",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6635": [
+   {
+    "field": "exemplar",
+    "quote": "A hormone attaches to the protein in the extracellular space. A protein then attaches to the membrane protein. The protein splits into 2 pieces.",
+    "status": "implied",
+    "implied_from": "A hormone attaches to the protein in the extracellular space. A protein then attaches to the membrane protein. The protein splits into 2 pieces.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6637": [
+   {
+    "field": "content",
+    "quote": "You may need to provide a general definition, such as",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "In our simplification of this complex pathway, the activated signal protein leaves the membrane and heads to the interior of the cell to indicate that a signal has been received and is being transmitted to the cell for a response.",
+    "status": "implied",
+    "implied_from": "In our simplification of this complex pathway, the activated signal protein leaves the membrane and heads to the interior of the cell to indicate that a signal has been received and is being transmitted to the cell for a response.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6638": [
+   {
+    "field": "content",
+    "quote": "You may want to go over the images and terms as a class to ensure that your students come to a common understanding of the different entities in the simulation.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Students might need some guidance to understand what a melanosome is.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "you will want to pay attention to student understanding and remind students to read the full word",
+    "status": "stated",
+    "move": "check understanding",
+    "trigger": "on a named student behaviour: students treat melanocyte and melanosome as the same word",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C3"
+    ]
+   }
+  ],
+  "te:C:6639": [
+   {
+    "field": "content",
+    "quote": "We recommend pausing here to go over what the substances actually are.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "after a run",
+    "target": "sim",
+    "class": true,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "It may be useful to have students update their labeled cell to use the actual substance names, or to include this key next to it.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "after a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6822": [
+   {
+    "field": "exemplar",
+    "quote": "Adding hormone to the extracellular space darkens the cell",
+    "status": "implied",
+    "implied_from": "Adding hormone to the extracellular space darkens the cell",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Remind students to wait for the reset before adding a substance to a second location, or adding a new substance to the same location.",
+    "status": "stated",
+    "move": "prompt control of variables",
+    "trigger": "during a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "add a substance multiple times in quick succession to the same location to magnify the results.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "during a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "The melanosomes move throughout the cell, and so students may need to wait a bit for one to come into view before they can add the substances to it.",
+    "status": "implied",
+    "implied_from": "The melanosomes move throughout the cell, and so students may need to wait a bit for one to come into view before they can add the substances to it.",
+    "move": "orient to the interface",
+    "trigger": "during a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6640": [
+   {
+    "field": "teacherTip",
+    "quote": "Here, we are looking for students to see that the hormone is the starting component of this pathway.",
+    "status": "implied",
+    "implied_from": "Here, we are looking for students to see that the hormone is the starting component of this pathway.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6641": [
+   {
+    "field": "correctExplanation",
+    "quote": "Extracellular space --> Cytoplasm --> Melanosome",
+    "status": "implied",
+    "implied_from": "Extracellular space --> Cytoplasm --> Melanosome",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Encourage your students to watch the simulation for a while to parse what is really happening.",
+    "status": "stated",
+    "move": "redirect to the model",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6642": [
+   {
+    "field": "teacherTip",
+    "quote": "Checking students' explanations here will give you an idea of whether they understand the events in the simulation",
+    "status": "implied",
+    "implied_from": "Checking students' explanations here will give you an idea of whether they understand the events in the simulation",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "(Use the dashboard for your class to see student answers in real time.)",
+    "status": "stated",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Reconstruct the events at the cellular and membrane levels using manipulatives, or in a discussion, or in a re-enactment with students playing the roles of the system components.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "on a named student behaviour: students cannot explain the events of the pathway",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "As ideas emerge, you (or better yet the students) can test the ideas in the simulation to see if they hold up.",
+    "status": "stated",
+    "move": "redirect to the model",
+    "trigger": "on a named student behaviour: students cannot explain the events of the pathway",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Review what the students have done and learned up to this point using the Summary Table for Lesson 2.1 (in the student field notebook).",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "on a named student behaviour: students cannot explain the events of the pathway",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6643": [
+   {
+    "field": "teacherTip",
+    "quote": "Images for the cell and membrane level components can be found in the components palette at the top left of the SageModeler screen.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "at the start of a page",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If you want to provide more scaffolding in your instruction, you could specify the starting and ending points",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "on a named student behaviour: students need more scaffolding to start their model",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "An option for structuring the modeling here is to have students test their model explanations using the simulation.",
+    "status": "stated",
+    "move": "redirect to the model",
+    "trigger": "after the activity",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1",
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6644": [
+   {
+    "field": "content",
+    "quote": "You may want to project the instructions onto a screen in the classroom for student reference.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "at the start of a page",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6645": [
+   {
+    "field": "content",
+    "quote": "This is a good time to ask the class for their ideas about what they think might be happening in the melanocytes of a light brown mouse to account for the light fur color.",
+    "status": "stated",
+    "move": "elicit a prediction",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C4",
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6646": [
+   {
+    "field": "content",
+    "quote": "In this lesson, students will use the MLS to investigate the production of fur color in a melanocyte from a light brown mouse, and then to compare the light and dark brown melanocytes head-to-head to understand how they produce different colors of fur.",
+    "status": "implied",
+    "implied_from": "In this lesson, students will use the MLS to investigate the production of fur color in a melanocyte from a light brown mouse, and then to compare the light and dark brown melanocytes head-to-head to understand how they produce different colors of fur.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4",
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6647": [
+   {
+    "field": "teacherTip",
+    "quote": "Students should _measure but not add_ substances on this page.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "before a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6648": [
+   {
+    "field": "exemplar",
+    "quote": "Adding pheomelanin won't change anything, because it seems to already have that color.",
+    "status": "implied",
+    "implied_from": "Adding pheomelanin won't change anything, because it seems to already have that color.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "encourage students to think back to the dark brown melanocyte. What are the differences they observe?",
+    "status": "stated",
+    "move": "prompt comparison",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4",
+     "LP-C-C6"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Support students by helping them base their predictions on their observations.",
+    "status": "stated",
+    "move": "ask for evidence",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Do not correct them—they will test their predictions using the simulation.",
+    "status": "implied",
+    "implied_from": "Do not correct them—they will test their predictions using the simulation.",
+    "move": "redirect to the model",
+    "trigger": "on a named student behaviour: a prediction that does not follow from the data they collected",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6649": [
+   {
+    "field": "content",
+    "quote": "Students could make more than one set of predictions if they think of alternative ways to account for the difference in color.",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6650": [
+   {
+    "field": "teacherTip",
+    "quote": "That they can add the same substance repeatedly to the same location to make a response easier to observe.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "on a named student behaviour: students cannot make out a response after adding a substance once",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "To allow the cell to return to its normal state before adding a different substance, or before adding to a different location.",
+    "status": "stated",
+    "move": "prompt control of variables",
+    "trigger": "during a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6651": [
+   {
+    "field": "teacherTip",
+    "quote": "Project or copy the modeling instructions on the board so students can see them while building their models in fullscreen mode.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "at the start of a page",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": []
+   },
+   {
+    "field": "teacherTip",
+    "quote": "you may wish to take some time to have a gallery walk or other similar activity so that students can share their thinking",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "after the activity",
+    "target": "needs:SageModeler",
+    "class": true,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "you may even want to give your students an opportunity to revise their own models after the walk.",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "after the activity",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "you will want to strongly emphasize that there is not a single correct model for this situation.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "on a named student behaviour: students revise their model toward a single correct model",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "we suggest that you vary how the students do the models.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "before the activity",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   }
+  ],
+  "te:C:6652": [
+   {
+    "field": "content",
+    "quote": "Have a class discussion about what students have done in pages 1–3 to address Driving Questions and to allow for sense-making before modeling.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C4",
+     "LP-C-C6"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "fill in _Lesson 2.2 - Table 4_ either as a class or in small groups.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6653": [
+   {
+    "field": "content",
+    "quote": "It’s important to return to the DQB frequently enough to maintain the coherence of the lessons.",
+    "status": "implied",
+    "implied_from": "It’s important to return to the DQB frequently enough to maintain the coherence of the lessons.",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "add the information as steps toward answering an overarching question",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "questions about the differences between the beach and field mice could be informed by these findings",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C3",
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6654": [
+   {
+    "field": "teacherTip",
+    "quote": "Encourage the students to watch the simulations to see what is happening similarly or differently to produce the outcomes that they found earlier.",
+    "status": "stated",
+    "move": "prompt comparison",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4",
+     "LP-C-C6"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "However, the point here is for students to look at both cells at the same time to pinpoint the differences.",
+    "status": "implied",
+    "implied_from": "However, the point here is for students to look at both cells at the same time to pinpoint the differences.",
+    "move": "prompt comparison",
+    "trigger": "on a named student behaviour: students say they have already collected this data",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C4",
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6655": [
+   {
+    "field": "content",
+    "quote": "The difference between the light and dark brown melanocytes resides in the structure and function of the melanocortin 1 receptor protein (MC1R).",
+    "status": "implied",
+    "implied_from": "The difference between the light and dark brown melanocytes resides in the structure and function of the melanocortin 1 receptor protein (MC1R).",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-C4"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "When they work at the membrane level, careful observation can reveal the",
+    "status": "implied",
+    "implied_from": "When they work at the membrane level, careful observation can reveal the",
+    "move": "redirect to the model",
+    "trigger": "during a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6656": [
+   {
+    "field": "content",
+    "quote": "There is an optional second summary table (Table 5) in the student field notebook that students can complete if you feel that they need more time considering and synthesizing what they learned during these investigations.",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4",
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6836": [
+   {
+    "field": "exemplar",
+    "quote": "The light mouse does not have a gap, so the signal protein is unable to attach, and then cannot become activated.",
+    "status": "implied",
+    "implied_from": "The light mouse does not have a gap, so the signal protein is unable to attach, and then cannot become activated.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6657": [
+   {
+    "field": "teacherTip",
+    "quote": "The goal is for students to enter Unit 3 prepared to explore how the differences in the receptor arise.",
+    "status": "implied",
+    "implied_from": "The goal is for students to enter Unit 3 prepared to explore how the differences in the receptor arise.",
+    "move": "frame",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:6658": [
+   {
+    "field": "content",
+    "quote": "You may want to show students the following simple simulation videos that indicate how activation of the signal protein results in four genes being transcribed and translated",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4",
+     "LP-C-C5"
+    ]
+   }
+  ],
+  "te:C:6837": [
+   {
+    "field": "teacherTip",
+    "quote": "this may be a good time to review the DQB and see if any of their previous queries have been answered.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Unit 3 will focus on protein synthesis, so you may want to particularly elicit student questions related to that.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C5"
+    ]
+   }
+  ],
+  "te:C:7035": [
+   {
+    "field": "content",
+    "quote": "This Summary Question for Unit 2 seeks to help students integrate what they learned about cells in Unit 2 with the population of mice in Unit 1.",
+    "status": "implied",
+    "implied_from": "This Summary Question for Unit 2 seeks to help students integrate what they learned about cells in Unit 2 with the population of mice in Unit 1.",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R2",
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Students may not be able to say this quite so succinctly, but they should be able to discuss the cellular events and how the light and dark brown fur colors in the population are generated.",
+    "status": "implied",
+    "implied_from": "Students may not be able to say this quite so succinctly, but they should be able to discuss the cellular events and how the light and dark brown fur colors in the population are generated.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C4",
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Making the connection back to Unit 1 may take more support.",
+    "status": "implied",
+    "implied_from": "Making the connection back to Unit 1 may take more support.",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R2",
+     "LP-C-C2"
+    ]
+   }
+  ],
+  "te:C:7028": [
+   {
+    "field": "content",
+    "quote": "help students make sense of where they are going by reminding them of how they got here, and set them up to connect new material to the overall storyline.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "We recommend using the introductory paragraph above along with the class Driving Question Board to orient students and activate their curiosity.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "In class, highlight DQB questions that relate to these, or use other questions on the board to lead students in thinking in this direction.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C5",
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6659": [
+   {
+    "field": "content",
+    "quote": "One way to do this is to use the introductory paragraph below along with the class Driving Question Board to orient students and activate their curiosity.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "In class, highlight DQB questions that relate to these, or use other questions on the board to lead students in thinking in this direction.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C5",
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:7573": [
+   {
+    "field": "teacherTip",
+    "quote": "This is more to note student thinking at the beginning, in order to be explicit about initial ideas and conceptions.",
+    "status": "implied",
+    "implied_from": "This is more to note student thinking at the beginning, in order to be explicit about initial ideas and conceptions.",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C5"
+    ]
+   }
+  ],
+  "te:C:6660": [
+   {
+    "field": "content",
+    "quote": "However, you will want to ensure that students have had previous experience with these terms and the process.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C5"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "You may want to point out to students that this is how the process occurs in eukaryotic cells.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C5"
+    ]
+   }
+  ],
+  "te:C:6775": [
+   {
+    "field": "content",
+    "quote": "As your students sort, guide them to think about what they want to say, and to use the cards to represent this story.",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "during a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C5"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "It may also be helpful for students to leave their sorted cards on their desks as they proceed through the rest of Lesson 3.1",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "during a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C5"
+    ]
+   }
+  ],
+  "te:C:6661": [
+   {
+    "field": "content",
+    "quote": "It is advisable to follow the instructions yourself first and practice adding icons",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "before the activity",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Having students add the icons allows them to process them individually rather than being confronted with a large number of unfamiliar components right from the start.",
+    "status": "implied",
+    "implied_from": "Having students add the icons allows them to process them individually rather than being confronted with a large number of unfamiliar components right from the start.",
+    "move": "teacher background",
+    "trigger": "before the activity",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   }
+  ],
+  "te:C:6662": [
+   {
+    "field": "content",
+    "quote": "A prediction can help students apply what they have just learned about protein synthesis to the previous work they have done on the receptor protein structure and function.",
+    "status": "implied",
+    "implied_from": "A prediction can help students apply what they have just learned about protein synthesis to the previous work they have done on the receptor protein structure and function.",
+    "move": "elicit a prediction",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C5",
+     "LP-C-C6"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "But connecting the general process of protein synthesis to the specific protein involved in mouse fur color is a stretch for many students.",
+    "status": "implied",
+    "implied_from": "But connecting the general process of protein synthesis to the specific protein involved in mouse fur color is a stretch for many students.",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C5",
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6663": [
+   {
+    "field": "teacherTip",
+    "quote": "It is helpful to revisit the DQB and find a question that is similar to or can lead to",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6664": [
+   {
+    "field": "content",
+    "quote": "This page is designed to support the cognitive work of connecting the lessons",
+    "status": "implied",
+    "implied_from": "This page is designed to support the cognitive work of connecting the lessons",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3",
+     "LP-C-C6"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "As an option for students who need more support, we provide a",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "on a named student behaviour: students need more support with the introductory paragraph",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6665": [
+   {
+    "field": "content",
+    "quote": "take their prediction and turn it into a hypothesis or claim.",
+    "status": "stated",
+    "move": "elicit a prediction",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "consider the design of their experiment, including what data and observations would be needed to test the claim or hypothesis.",
+    "status": "stated",
+    "move": "prompt control of variables",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "their investigation will inform their hypothesis",
+    "status": "stated",
+    "move": "ask for evidence",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P3"
+    ]
+   }
+  ],
+  "te:C:7029": [
+   {
+    "field": "content",
+    "quote": "Reading aloud involves a change of pace that is intended to slow students down and help them learn this piece of information.",
+    "status": "implied",
+    "implied_from": "Reading aloud involves a change of pace that is intended to slow students down and help them learn this piece of information.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6667": [
+   {
+    "field": "content",
+    "quote": "The difference in these DNA sequences from MC1R is the same mutation that distinguishes the real-world alleles.",
+    "status": "implied",
+    "implied_from": "The difference in these DNA sequences from MC1R is the same mutation that distinguishes the real-world alleles.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "If so, clarify that this is all one strand of DNA across multiple lines",
+    "status": "stated",
+    "move": "surface a rival idea",
+    "trigger": "on a named student behaviour: students read the wrapped lines of the nucleotide sequences as double-stranded DNA",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C5"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "You may want to pay attention to student understanding here to avoid a misconception that all nucleotide differences make a difference in the amino acid sequence.",
+    "status": "stated",
+    "move": "surface a rival idea",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-C12"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "After the comparison of the two alleles is finished, students could do experiments to test their ideas about this.",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "after a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C12"
+    ]
+   }
+  ],
+  "te:C:6843": [
+   {
+    "field": "teacherTip",
+    "quote": "If students get an error message when entering their DNA sequence, have them check to ensure that they have included no extra spaces.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "on a named student behaviour: students get an error message when entering a DNA sequence",
+    "target": "sim",
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6668": [
+   {
+    "field": "content",
+    "quote": "In this curriculum, we use the real-world change in DNA and protein sequences, but we simplified the functional consequence in the receptor.",
+    "status": "implied",
+    "implied_from": "In this curriculum, we use the real-world change in DNA and protein sequences, but we simplified the functional consequence in the receptor.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "(The real-world mechanism is that the binding of the hormone is sharply reduced in the non-functional receptor.",
+    "status": "implied",
+    "implied_from": "(The real-world mechanism is that the binding of the hormone is sharply reduced in the non-functional receptor.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6669": [
+   {
+    "field": "teacherTip",
+    "quote": "The answer is amino acid #67.",
+    "status": "implied",
+    "implied_from": "The answer is amino acid #67.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6670": [
+   {
+    "field": "exemplar",
+    "quote": "Cysteine and arginine are different from each other and might make the protein fold/work differently.",
+    "status": "implied",
+    "implied_from": "Cysteine and arginine are different from each other and might make the protein fold/work differently.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-C11"
+    ]
+   },
+   {
+    "field": "exemplar",
+    "quote": "More advanced students might include more specifics, referring to positive and negative amino acid side chains and/or hydrophobic and hydrophilic properties.",
+    "status": "implied",
+    "implied_from": "More advanced students might include more specifics, referring to positive and negative amino acid side chains and/or hydrophobic and hydrophilic properties.",
+    "move": "extend",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C11"
+    ]
+   }
+  ],
+  "te:C:6671": [
+   {
+    "field": "content",
+    "quote": "Use a class discussion here to ensure that students are looking at the specific amino acid change and what it contributes to the folding.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": true,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-C11"
+    ]
+   }
+  ],
+  "te:C:6849": [
+   {
+    "field": "exemplar",
+    "quote": "Name of amino acid: Arginine",
+    "status": "implied",
+    "implied_from": "Name of amino acid: Arginine",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6851": [
+   {
+    "field": "exemplar",
+    "quote": "Light Brown Mouse Codon: TGC",
+    "status": "implied",
+    "implied_from": "Light Brown Mouse Codon: TGC",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C5",
+     "LP-C-C12"
+    ]
+   }
+  ],
+  "te:C:6858": [
+   {
+    "field": "exemplar",
+    "quote": "Student drawings should look similar to this:",
+    "status": "implied",
+    "implied_from": "Student drawings should look similar to this:",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-C11"
+    ]
+   }
+  ],
+  "te:C:6672": [
+   {
+    "field": "content",
+    "quote": "The intent is to help them recognize that different models of the same thing can have different purposes, and focus on different aspects of a complicated phenomenon.",
+    "status": "implied",
+    "implied_from": "The intent is to help them recognize that different models of the same thing can have different purposes, and focus on different aspects of a complicated phenomenon.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   }
+  ],
+  "te:C:6673": [
+   {
+    "field": "exemplar",
+    "quote": "You can see how the DNA is used to make a protein.",
+    "status": "implied",
+    "implied_from": "You can see how the DNA is used to make a protein.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C5",
+     "LP-C-P1"
+    ]
+   }
+  ],
+  "te:C:6674": [
+   {
+    "field": "exemplar",
+    "quote": "You can see all of the amino acids, and also see the shape of the whole protein and how the chain of amino acids forms the shape.",
+    "status": "implied",
+    "implied_from": "You can see all of the amino acids, and also see the shape of the whole protein and how the chain of amino acids forms the shape.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-P1"
+    ]
+   }
+  ],
+  "te:C:6675": [
+   {
+    "field": "exemplar",
+    "quote": "In the first one you find out that the difference in DNA creates a difference in one amino acid.",
+    "status": "implied",
+    "implied_from": "In the first one you find out that the difference in DNA creates a difference in one amino acid.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-R2"
+    ]
+   }
+  ],
+  "te:C:6676": [
+   {
+    "field": "exemplar",
+    "quote": "There is a difference in the DNA sequence of the MC1R gene between the light brown and dark brown mice.",
+    "status": "implied",
+    "implied_from": "There is a difference in the DNA sequence of the MC1R gene between the light brown and dark brown mice.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:6859": [
+   {
+    "field": "exemplar",
+    "quote": "Students tables should contain the following:",
+    "status": "implied",
+    "implied_from": "Students tables should contain the following:",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6677": [
+   {
+    "field": "content",
+    "quote": "This is a good time to compare and contrast models, either by displaying anonymized student models from the class report or by having the students do a gallery walk.",
+    "status": "stated",
+    "move": "prompt comparison",
+    "trigger": "at the end of a page",
+    "target": "needs:SageModeler",
+    "class": true,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   }
+  ],
+  "te:C:6678": [
+   {
+    "field": "content",
+    "quote": "Questions such as the following may help to structure the discussion:",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "How does protein synthesis affect which mice are more likely to be seen by a predator?",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3",
+     "LP-C-C2"
+    ]
+   }
+  ],
+  "te:C:7036": [
+   {
+    "field": "content",
+    "quote": "An ideal response will say something that demonstrates the concept of DNA --> protein --> fur color --> survival/death.",
+    "status": "implied",
+    "implied_from": "An ideal response will say something that demonstrates the concept of DNA --> protein --> fur color --> survival/death.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "but they may need probing from you to follow the chain of causation all the way to survival.",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2",
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Some students may persist in saying that the environment is causing a change in the DNA.",
+    "status": "implied",
+    "implied_from": "Some students may persist in saying that the environment is causing a change in the DNA.",
+    "move": "surface a rival idea",
+    "trigger": "on a named student behaviour: students say the environment causes a change in the DNA",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Ask these students to consider why they think this is the case, and what further information they would need in order to verify or refute their idea.",
+    "status": "stated",
+    "move": "ask for evidence",
+    "trigger": "on a named student behaviour: students say the environment causes a change in the DNA",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9"
+    ]
+   }
+  ],
+  "te:C:6679": [
+   {
+    "field": "content",
+    "quote": "we recommend a Think-Pair-Share for students to recap and discuss what they know so far about mouse fur color.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Your Driving Question Board may contain some questions like the following, any of which could be the focus in your classroom.",
+    "status": "implied",
+    "implied_from": "Your Driving Question Board may contain some questions like the following, any of which could be the focus in your classroom.",
+    "move": "discuss as a class",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "In this Unit, we will explore how genes are passed from parent to offspring.",
+    "status": "implied",
+    "implied_from": "In this Unit, we will explore how genes are passed from parent to offspring.",
+    "move": "teacher background",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   }
+  ],
+  "te:C:6680": [
+   {
+    "field": "teacherTip",
+    "quote": "As students encounter alleles as different versions of a DNA sequence, they may be able to connect their knowledge of",
+    "status": "implied",
+    "implied_from": "As students encounter alleles as different versions of a DNA sequence, they may be able to connect their knowledge of",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7",
+     "LP-C-C5"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "This is a key element of the coherence across units that can help students see the mechanisms that explain how evolution occurs.",
+    "status": "implied",
+    "implied_from": "This is a key element of the coherence across units that can help students see the mechanisms that explain how evolution occurs.",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7",
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:6681": [
+   {
+    "field": "teacherTip",
+    "quote": "Some students may need support for remembering or rediscovering the connection between an allele and a protein, and that the two receptors are different",
+    "status": "implied",
+    "implied_from": "Some students may need support for remembering or rediscovering the connection between an allele and a protein, and that the two receptors are different",
+    "move": "connect to background",
+    "trigger": "on a named student behaviour: students cannot connect an allele to a protein or see that the two receptors differ",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C7",
+     "LP-C-C6"
+    ]
+   }
+  ],
+  "te:C:6903": [
+   {
+    "field": "teacherTip",
+    "quote": "Students will need to look closely at the two receptor proteins to recognize that only one is functional.",
+    "status": "implied",
+    "implied_from": "Students will need to look closely at the two receptor proteins to recognize that only one is functional.",
+    "move": "redirect to the model",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C6"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "As such, only when the signal proteins attach to the functional protein do they become activated.",
+    "status": "implied",
+    "implied_from": "As such, only when the signal proteins attach to the functional protein do they become activated.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:7030": [
+   {
+    "field": "content",
+    "quote": "This page helps students link the work they are doing in the simulation to the real world.",
+    "status": "implied",
+    "implied_from": "This page helps students link the work they are doing in the simulation to the real world.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "It also hints at the decisions that are made when modeling, something that you may choose to further bring to light, relating this to the models students build.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P1"
+    ]
+   }
+  ],
+  "te:C:6683": [
+   {
+    "field": "content",
+    "quote": "look out for statements that reflect that DNA \"needs\" to be condensed",
+    "status": "stated",
+    "move": "surface a rival idea",
+    "trigger": "on a named wrong answer: DNA needs to be condensed in order not to get tangled (need-based thinking)",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "look for ways to guide students to reframe the ideas correctly.",
+    "status": "stated",
+    "move": "surface a rival idea",
+    "trigger": "on a named wrong answer: DNA needs to be condensed in order not to get tangled (need-based thinking)",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Would they have been likely to survive?",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "on a named wrong answer: DNA needs to be condensed in order not to get tangled (need-based thinking)",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:6684": [
+   {
+    "field": "teacherTip",
+    "quote": "remind them of the protein synthesis interactive",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "during a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C5",
+     "LP-C-C7"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "If feasible, choose an opportune time to project that interactive to the class, pause the simulation as it gets to chromatin, and point it out.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "during a run",
+    "target": "sim",
+    "class": true,
+    "learning_points": [
+     "LP-C-C5"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "The goal here is to make a connection between the expression of genes into proteins that function in cells, ultimately producing traits, and the DNA that is inherited across generations via chromosomes in gametes.",
+    "status": "implied",
+    "implied_from": "The goal here is to make a connection between the expression of genes into proteins that function in cells, ultimately producing traits, and the DNA that is inherited across generations via chromosomes in gametes.",
+    "move": "frame",
+    "trigger": "during a run",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-R3",
+     "LP-C-C7"
+    ]
+   }
+  ],
+  "te:C:6685": [
+   {
+    "field": "exemplar",
+    "quote": "DNA forms chromosomes during cell division and meiosis.",
+    "status": "implied",
+    "implied_from": "DNA forms chromosomes during cell division and meiosis.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   }
+  ],
+  "te:C:6686": [
+   {
+    "field": "exemplar",
+    "quote": "If a cell divided while the DNA was in chromatin form, the DNA might get tangled and not separate properly.",
+    "status": "implied",
+    "implied_from": "If a cell divided while the DNA was in chromatin form, the DNA might get tangled and not separate properly.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   }
+  ],
+  "te:C:7031": [
+   {
+    "field": "content",
+    "quote": "awareness of the complexity is a step toward averting deterministic thinking about genetics.",
+    "status": "implied",
+    "implied_from": "awareness of the complexity is a step toward averting deterministic thinking about genetics.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C7",
+     "LP-C-C8"
+    ]
+   }
+  ],
+  "te:C:6688": [
+   {
+    "field": "content",
+    "quote": "This is a good place to stop the class to discuss how different genes and alleles can influence fur color.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": "sim",
+    "class": true,
+    "learning_points": [
+     "LP-C-C7",
+     "LP-C-C8"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "One idea that could emerge at this stage is that there are other ways to get a medium brown mouse",
+    "status": "implied",
+    "implied_from": "One idea that could emerge at this stage is that there are other ways to get a medium brown mouse",
+    "move": "check understanding",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C8"
+    ]
+   }
+  ],
+  "te:C:6904": [
+   {
+    "field": "teacherTip",
+    "quote": "Students will find the MC1R gene on both 8a and 8b. The correct answer is 8.",
+    "status": "implied",
+    "implied_from": "Students will find the MC1R gene on both 8a and 8b. The correct answer is 8.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:Inspect panel",
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   }
+  ],
+  "te:C:6905": [
+   {
+    "field": "exemplar",
+    "quote": "Each mouse inherits one allele from each parent, so the mouse has 2 alleles in total.",
+    "status": "implied",
+    "implied_from": "Each mouse inherits one allele from each parent, so the mouse has 2 alleles in total.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   }
+  ],
+  "te:C:6954": [
+   {
+    "field": "exemplar",
+    "quote": "Alleles are created when the DNA of a particular gene changes, and the change can be inherited by offspring.",
+    "status": "implied",
+    "implied_from": "Alleles are created when the DNA of a particular gene changes, and the change can be inherited by offspring.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C12",
+     "LP-C-C7"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Here we seek to invoke student thinking about various types of mutations (e.g., substitutions, insertions, deletions) that they may have studied in a different context",
+    "status": "implied",
+    "implied_from": "Here we seek to invoke student thinking about various types of mutations (e.g., substitutions, insertions, deletions) that they may have studied in a different context",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C12",
+     "LP-C-C9"
+    ]
+   }
+  ],
+  "te:C:6955": [
+   {
+    "field": "exemplar",
+    "quote": "Chromosome 8 has 30 fur color genes, chromosome 2 has 38, the X chromosome has 20, and the Y chromosome has none.",
+    "status": "implied",
+    "implied_from": "Chromosome 8 has 30 fur color genes, chromosome 2 has 38, the X chromosome has 20, and the Y chromosome has none.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": "needs:Inspect panel",
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "(b) The variations in fur color that are produced by fur color genes include different patterns of color along the length of a single hair",
+    "status": "implied",
+    "implied_from": "(b) The variations in fur color that are produced by fur color genes include different patterns of color along the length of a single hair",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Examples of a wide variety of mouse fur colors can be found online at various \"mouse fanciers\" websites",
+    "status": "implied",
+    "implied_from": "Examples of a wide variety of mouse fur colors can be found online at various \"mouse fanciers\" websites",
+    "move": "extend",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   }
+  ],
+  "te:C:6689": [
+   {
+    "field": "teacherTip",
+    "quote": "Monitoring student responses to this in the dashboard can inform you as to potential persistent misconceptions such as direct impact of soil color, etc.",
+    "status": "implied",
+    "implied_from": "Monitoring student responses to this in the dashboard can inform you as to potential persistent misconceptions such as direct impact of soil color, etc.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   }
+  ],
+  "te:C:6690": [
+   {
+    "field": "content",
+    "quote": "many students may not have realized that the father's contributed sex chromosome specifies the sex of the offspring.",
+    "status": "implied",
+    "implied_from": "many students may not have realized that the father's contributed sex chromosome specifies the sex of the offspring.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Some students may have questions or comments about biological sex vs. gender.",
+    "status": "implied",
+    "implied_from": "Some students may have questions or comments about biological sex vs. gender.",
+    "move": "connect to background",
+    "trigger": "on a named student behaviour: students raise questions about biological sex versus gender",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6691": [
+   {
+    "field": "content",
+    "quote": "These six pairs of mice in the figure represent all possible color combinations.",
+    "status": "implied",
+    "implied_from": "These six pairs of mice in the figure represent all possible color combinations.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C7",
+     "LP-C-C8"
+    ]
+   }
+  ],
+  "te:C:6692": [
+   {
+    "field": "teacherTip",
+    "quote": "make sure to give them time to compare their results with others.",
+    "status": "stated",
+    "move": "prompt comparison",
+    "trigger": "after a run",
+    "target": "needs:breeding pie chart",
+    "class": false,
+    "learning_points": [
+     "LP-C-C8",
+     "LP-C-R4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "It is important for students to understand that each pie chart reflects the cumulative number of offspring for a nesting pair.",
+    "status": "implied",
+    "implied_from": "It is important for students to understand that each pie chart reflects the cumulative number of offspring for a nesting pair.",
+    "move": "frame",
+    "trigger": "after a run",
+    "target": "needs:breeding pie chart",
+    "class": false,
+    "learning_points": [
+     "LP-C-R4"
+    ]
+   }
+  ],
+  "te:C:6693": [
+   {
+    "field": "content",
+    "quote": "The MLS breeding level seeks to counter the common misconception that the expected ratios of inheritance patterns (represented by the outcomes of a Punnett square) are to be expected all the time.",
+    "status": "implied",
+    "implied_from": "The MLS breeding level seeks to counter the common misconception that the expected ratios of inheritance patterns (represented by the outcomes of a Punnett square) are to be expected all the time.",
+    "move": "surface a rival idea",
+    "trigger": "after a run",
+    "target": "breed-button",
+    "class": false,
+    "learning_points": [
+     "LP-C-C8",
+     "LP-C-R4"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "We intend for students to notice this and become curious about it.",
+    "status": "implied",
+    "implied_from": "We intend for students to notice this and become curious about it.",
+    "move": "redirect to the model",
+    "trigger": "during a run",
+    "target": "needs:breeding pie chart",
+    "class": false,
+    "learning_points": [
+     "LP-C-R4"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "The litters do not represent different generations of mice.",
+    "status": "implied",
+    "implied_from": "The litters do not represent different generations of mice.",
+    "move": "teacher background",
+    "trigger": "during a run",
+    "target": "breed-button",
+    "class": false,
+    "learning_points": [
+     "LP-C-C8"
+    ]
+   }
+  ],
+  "te:C:6694": [
+   {
+    "field": "content",
+    "quote": "In the simulation, the fur colors per nest are consistent, while the sex of the mouse and the environment are randomized.",
+    "status": "implied",
+    "implied_from": "In the simulation, the fur colors per nest are consistent, while the sex of the mouse and the environment are randomized.",
+    "move": "prompt control of variables",
+    "trigger": "before a run",
+    "target": "breed-button",
+    "class": false,
+    "learning_points": [
+     "LP-C-C8"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "This allows you and the students to easily compare fur color results, a key aspect of this lesson.",
+    "status": "implied",
+    "implied_from": "This allows you and the students to easily compare fur color results, a key aspect of this lesson.",
+    "move": "prompt comparison",
+    "trigger": "after a run",
+    "target": "breed-button",
+    "class": false,
+    "learning_points": [
+     "LP-C-C8"
+    ]
+   }
+  ],
+  "te:C:6695": [
+   {
+    "field": "content",
+    "quote": "If your students need more work thinking about breeding and inheritance, an optional worksheet is available",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "on a named student behaviour: students need more work on breeding and inheritance",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   }
+  ],
+  "te:C:6696": [
+   {
+    "field": "teacherTip",
+    "quote": "Have students report their results and tally the classes results where everyone can see and discuss them.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "after a run",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C8",
+     "LP-C-R4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Here students have another chance to notice that as they breed the pairs that produce more than one color, the pie chart initially shows large fluctuations in the ratios of offspring fur colors, but then gradually stabilizes as the number of offspring increases.",
+    "status": "implied",
+    "implied_from": "Here students have another chance to notice that as they breed the pairs that produce more than one color, the pie chart initially shows large fluctuations in the ratios of offspring fur colors, but then gradually stabilizes as the number of offspring increases.",
+    "move": "redirect to the model",
+    "trigger": "during a run",
+    "target": "needs:breeding pie chart",
+    "class": false,
+    "learning_points": [
+     "LP-C-R4",
+     "LP-C-C8"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Have a class discussion to clarify some or all of the following points:",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "after a run",
+    "target": "needs:breeding pie chart",
+    "class": true,
+    "learning_points": [
+     "LP-C-C8",
+     "LP-C-R4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Why do the pie charts stabilize?",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "after a run",
+    "target": "needs:breeding pie chart",
+    "class": true,
+    "learning_points": [
+     "LP-C-R4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Do all the charts stabilize at the same point?",
+    "status": "stated",
+    "move": "prompt comparison",
+    "trigger": "after a run",
+    "target": "needs:breeding pie chart",
+    "class": true,
+    "learning_points": [
+     "LP-C-R4"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "How much difference from an expected/settled proportion is a true difference in results?",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "after a run",
+    "target": "needs:breeding pie chart",
+    "class": true,
+    "learning_points": [
+     "LP-C-R5",
+     "LP-C-C8"
+    ]
+   }
+  ],
+  "te:C:6697": [
+   {
+    "field": "content",
+    "quote": "Before moving ahead, it is important to have a discussion to explore the results at the class-wide level.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": "needs:breeding pie chart",
+    "class": true,
+    "learning_points": [
+     "LP-C-C8",
+     "LP-C-R4"
+    ]
+   }
+  ],
+  "te:C:6698": [
+   {
+    "field": "exemplar",
+    "quote": "However, in reality, there are variations and randomness that will not be captured in the \"expected\" results.",
+    "status": "implied",
+    "implied_from": "However, in reality, there are variations and randomness that will not be captured in the \"expected\" results.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C8",
+     "LP-C-R4"
+    ]
+   }
+  ],
+  "te:C:6906": [
+   {
+    "field": "teacherTip",
+    "quote": "The typical results are the results you would get if you had used Punnett Squares, instead of breeding.",
+    "status": "implied",
+    "implied_from": "The typical results are the results you would get if you had used Punnett Squares, instead of breeding.",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C8"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "We use the word \"typical\" instead of \"expected\" because the word \"expected\" may carry several connotations for students",
+    "status": "implied",
+    "implied_from": "We use the word \"typical\" instead of \"expected\" because the word \"expected\" may carry several connotations for students",
+    "move": "teacher background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C8",
+     "LP-C-R4"
+    ]
+   }
+  ],
+  "te:C:6699": [
+   {
+    "field": "teacherTip",
+    "quote": "you may wish to choose some in advance to guide their learning.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C8"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Why do medium brown mice have offspring of all three colors?",
+    "status": "implied",
+    "implied_from": "Why do medium brown mice have offspring of all three colors?",
+    "move": "extend",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C8"
+    ]
+   }
+  ],
+  "te:C:6700": [
+   {
+    "field": "content",
+    "quote": "To prepare for handling student questions generated by this question, please see the list of potential questions in the Teacher Tip above the MLS interactive.",
+    "status": "stated",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6701": [
+   {
+    "field": "content",
+    "quote": "Stop here and collect questions from the class. Add them to a new section of the DQB and then vote or use another process to select questions the class would like to answer.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "To address a wide range of questions, you may wish to have small groups that address different questions and report back to the rest of the class",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Make sure students have at least three questions to answer",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:6702": [
+   {
+    "field": "content",
+    "quote": "You may wish to use them differently, in which case you can instruct the students according to your own plan.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": []
+   }
+  ],
+  "te:C:7032": [
+   {
+    "field": "content",
+    "quote": "The questions on this page are designed to help students think deeper about what causes a population to shift over time, preparing them for the final unit.",
+    "status": "implied",
+    "implied_from": "The questions on this page are designed to help students think deeper about what causes a population to shift over time, preparing them for the final unit.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3",
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "the fur colors in a population are influenced by predation and the ability to camouflage, as this impacts which mice will survive to maturity and be able to pass on their alleles.",
+    "status": "implied",
+    "implied_from": "the fur colors in a population are influenced by predation and the ability to camouflage, as this impacts which mice will survive to maturity and be able to pass on their alleles.",
+    "move": "check understanding",
+    "trigger": "at the end of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2",
+     "LP-C-C7"
+    ]
+   }
+  ],
+  "te:C:6703": [
+   {
+    "field": "teacherTip",
+    "quote": "If your students seem confused with the process, ask them these guiding questions.",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "on a named student behaviour: students are confused by the pedigree and hawk-predation process",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "For these students, remind them to pay attention to which mice marry in to the family, and which are born.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "on a named student behaviour: students struggle to decide which mice to cross out",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2",
+     "LP-C-C7"
+    ]
+   }
+  ],
+  "te:C:6915": [
+   {
+    "field": "teacherTip",
+    "quote": "A common misunderstanding is that _any_ difference in offspring ratios is significant.",
+    "status": "implied",
+    "implied_from": "A common misunderstanding is that _any_ difference in offspring ratios is significant.",
+    "move": "surface a rival idea",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-R4",
+     "LP-C-R5"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "To counter this, you may want to have students consider how big a difference they would need to see in order to be confident that the environment was influencing the fur color of the offspring.",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-R5",
+     "LP-C-C8"
+    ]
+   }
+  ],
+  "te:C:6970": [
+   {
+    "field": "exemplar",
+    "quote": "The population of mice that survived (was born) blends in more with the environment.",
+    "status": "implied",
+    "implied_from": "The population of mice that survived (was born) blends in more with the environment.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   }
+  ],
+  "te:C:6974": [
+   {
+    "field": "exemplar",
+    "quote": "could make for a very rare occurrence of a light brown mouse.",
+    "status": "implied",
+    "implied_from": "could make for a very rare occurrence of a light brown mouse.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C12",
+     "LP-C-C9"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "This question can help to draw student attention to the lack of variability in fur color in the simulation at this point.",
+    "status": "implied",
+    "implied_from": "This question can help to draw student attention to the lack of variability in fur color in the simulation at this point.",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "sim",
+    "class": false,
+    "learning_points": [
+     "LP-C-C9"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "You may want to have students return to the Heredity level then, to breed pairs of mice with Mutations enabled.",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "after the activity",
+    "target": "breed-button",
+    "class": false,
+    "learning_points": [
+     "LP-C-C9",
+     "LP-C-C12"
+    ]
+   }
+  ],
+  "te:C:7037": [
+   {
+    "field": "content",
+    "quote": "Parents pass on one of their two alleles to their offspring.",
+    "status": "implied",
+    "implied_from": "Parents pass on one of their two alleles to their offspring.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Having all non-functioning receptors leads to light-colored mice, having all functioning receptor proteins leads to dark-colored mice, and having half of the receptors functioning leads to medium-colored mice.",
+    "status": "implied",
+    "implied_from": "Having all non-functioning receptors leads to light-colored mice, having all functioning receptor proteins leads to dark-colored mice, and having half of the receptors functioning leads to medium-colored mice.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C6",
+     "LP-C-C7"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "The more similar a mouse is to its environment, the more likely it is to survive.",
+    "status": "implied",
+    "implied_from": "The more similar a mouse is to its environment, the more likely it is to survive.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2"
+    ]
+   }
+  ],
+  "te:C:7021": [
+   {
+    "field": "content",
+    "quote": "we recommend returning to your Driving Question Board, and reviewing what students have answered thus far, and what they still want to figure out.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "In class, highlight DQB questions that relate to these, or use other questions on the board to lead students in thinking in this direction.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C13",
+     "LP-C-C9"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Encourage students to take time to develop a hypothesis to test, and allow the simulation to run long enough to observe the impact of altering inheritance and variation",
+    "status": "stated",
+    "move": "elicit a prediction",
+    "trigger": "before a run",
+    "target": "explore-options",
+    "class": false,
+    "learning_points": [
+     "LP-C-C13",
+     "LP-C-P3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Evolution is measured by scientists as a change in the relative frequency of alleles.",
+    "status": "implied",
+    "implied_from": "Evolution is measured by scientists as a change in the relative frequency of alleles.",
+    "move": "teacher background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9"
+    ]
+   }
+  ],
+  "te:C:6771": [
+   {
+    "field": "content",
+    "quote": "we recommend returning to your Driving Question Board, and reviewing what students have answered thus far, and what they still want to figure out.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Encourage students to take time to develop a hypothesis to test, and allow the simulation to run long enough to observe the impact of altering inheritance and variation",
+    "status": "stated",
+    "move": "elicit a prediction",
+    "trigger": "before a run",
+    "target": "explore-options",
+    "class": false,
+    "learning_points": [
+     "LP-C-C13",
+     "LP-C-P3"
+    ]
+   }
+  ],
+  "te:C:6773": [
+   {
+    "field": "content",
+    "quote": "we recommend that students refer back to their completed Field Notebook from Unit 1 to review how they calculated relative frequency of fur color",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C10",
+     "LP-C-C9"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "we recommend that students review their Unit 1 model",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "at the start of a page",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ],
+  "te:C:6777": [
+   {
+    "field": "content",
+    "quote": "This is done to avoid the common misconception that individual mice will change fur colors during their lifetime.",
+    "status": "implied",
+    "implied_from": "This is done to avoid the common misconception that individual mice will change fur colors during their lifetime.",
+    "move": "surface a rival idea",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R6"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "For simplicity, you may ask your students to all use the same method for displaying their answers, to use all three methods, or to choose what makes most sense to them.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9",
+     "LP-C-P6"
+    ]
+   }
+  ],
+  "te:C:6785": [
+   {
+    "field": "exemplar",
+    "quote": "What is most important is that students support their order with scientific reasoning.",
+    "status": "implied",
+    "implied_from": "What is most important is that students support their order with scientific reasoning.",
+    "move": "press for reasoning",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P2"
+    ]
+   },
+   {
+    "field": "exemplar",
+    "quote": "The population started dark. A mutation caused a mouse to be lighter color.",
+    "status": "implied",
+    "implied_from": "The population started dark. A mutation caused a mouse to be lighter color.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9",
+     "LP-C-C2"
+    ]
+   }
+  ],
+  "te:C:6968": [
+   {
+    "field": "exemplar",
+    "quote": "What is most important is that students support their order with scientific reasoning (see next question).",
+    "status": "implied",
+    "implied_from": "What is most important is that students support their order with scientific reasoning (see next question).",
+    "move": "press for reasoning",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "The questions on page 1 and 2 are designed to scaffold students toward exploring relative frequency of alleles as a measure of evolution.",
+    "status": "implied",
+    "implied_from": "The questions on page 1 and 2 are designed to scaffold students toward exploring relative frequency of alleles as a measure of evolution.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9"
+    ]
+   }
+  ],
+  "te:C:6778": [
+   {
+    "field": "exemplar",
+    "quote": "As 30% is closest to 32%, Population 2 is the most probable population.",
+    "status": "implied",
+    "implied_from": "As 30% is closest to 32%, Population 2 is the most probable population.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9",
+     "LP-C-P6"
+    ]
+   }
+  ],
+  "te:C:6969": [
+   {
+    "field": "exemplar",
+    "quote": "The relative frequency of alleles is the proportion of each allele in the population.",
+    "status": "implied",
+    "implied_from": "The relative frequency of alleles is the proportion of each allele in the population.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9"
+    ]
+   }
+  ],
+  "te:C:6971": [
+   {
+    "field": "content",
+    "quote": "Having students construct pie charts to display the data will help them interpret existing pie charts more readily.",
+    "status": "implied",
+    "implied_from": "Having students construct pie charts to display the data will help them interpret existing pie charts more readily.",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P6"
+    ]
+   }
+  ],
+  "te:C:6782": [
+   {
+    "field": "teacherTip",
+    "quote": "It will usually be necessary to include at least two independent variables",
+    "status": "implied",
+    "implied_from": "It will usually be necessary to include at least two independent variables",
+    "move": "prompt control of variables",
+    "trigger": "at a question",
+    "target": "explore-options",
+    "class": false,
+    "learning_points": [
+     "LP-C-P3",
+     "LP-C-C13"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "As can be seen in the example, the research questions should be very specific to help focus the student efforts on data collection",
+    "status": "implied",
+    "implied_from": "As can be seen in the example, the research questions should be very specific to help focus the student efforts on data collection",
+    "move": "frame",
+    "trigger": "at a question",
+    "target": "explore-options",
+    "class": false,
+    "learning_points": [
+     "LP-C-P3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "It may be okay for them to replicate similar research as in Lesson 1.2",
+    "status": "implied",
+    "implied_from": "It may be okay for them to replicate similar research as in Lesson 1.2",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C10"
+    ]
+   }
+  ],
+  "te:C:6779": [
+   {
+    "field": "content",
+    "quote": "Encourage students to explain what they think will happen if they turn inheritance off",
+    "status": "stated",
+    "move": "elicit a prediction",
+    "trigger": "before a run",
+    "target": "explore-options",
+    "class": false,
+    "learning_points": [
+     "LP-C-C13",
+     "LP-C-C9"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "The simulation allows students to evolve a population under a set of conditions and then change the conditions",
+    "status": "implied",
+    "implied_from": "The simulation allows students to evolve a population under a set of conditions and then change the conditions",
+    "move": "extend",
+    "trigger": "after a run",
+    "target": "explore-options",
+    "class": false,
+    "learning_points": [
+     "LP-C-C13"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "If there is no correlation between parent survival and offspring traits through inheritance then the population should not be able to respond to the change in environment.",
+    "status": "implied",
+    "implied_from": "If there is no correlation between parent survival and offspring traits through inheritance then the population should not be able to respond to the change in environment.",
+    "move": "check understanding",
+    "trigger": "after a run",
+    "target": "explore-options",
+    "class": false,
+    "learning_points": [
+     "LP-C-C9",
+     "LP-C-C13"
+    ]
+   }
+  ],
+  "te:C:6784": [
+   {
+    "field": "teacherTip",
+    "quote": "Write up their experimental design/methods as if someone else was going to replicate their study.",
+    "status": "stated",
+    "move": "prompt control of variables",
+    "trigger": "before a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Think about appropriate numbers of replicates (at minimum they should do at least 3, as they did in Lesson 1.2)",
+    "status": "stated",
+    "move": "prompt control of variables",
+    "trigger": "before a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Make their data table PRIOR to doing any data collection (to help focus their efforts during data collection)",
+    "status": "stated",
+    "move": "prompt control of variables",
+    "trigger": "before a run",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "The intention is to have each group present to the class so that all students can see the impact of all the possible factors (independent variables)",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "after the activity",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C13"
+    ]
+   }
+  ],
+  "te:C:6972": [
+   {
+    "field": "teacherTip",
+    "quote": "make sure that students see the pie chart button in the graph pane of the simulation, which will reveal pie charts for allele frequencies.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "before a run",
+    "target": "needs:allele pie chart",
+    "class": false,
+    "learning_points": [
+     "LP-C-C13",
+     "LP-C-C9"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Students may need help to realize that they can run the simulation and evolve the population to any particular ratio they would like to use as a starting point for an experiment.",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "on a named student behaviour: students do not realize they can evolve the population to a chosen starting ratio",
+    "target": "run-button",
+    "class": false,
+    "learning_points": [
+     "LP-C-C13"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Uncheck Inheritance to make the fur color of progeny random.",
+    "status": "implied",
+    "implied_from": "Uncheck Inheritance to make the fur color of progeny random.",
+    "move": "orient to the interface",
+    "trigger": "before a run",
+    "target": "explore-options",
+    "class": false,
+    "learning_points": [
+     "LP-C-C13"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Encourage students to take time to develop a hypothesis to test, and allow the simulation to run long enough to observe the impact of altering inheritance and variation.",
+    "status": "stated",
+    "move": "elicit a prediction",
+    "trigger": "before a run",
+    "target": "run-button",
+    "class": false,
+    "learning_points": [
+     "LP-C-P3",
+     "LP-C-C13"
+    ]
+   }
+  ],
+  "te:C:6783": [
+   {
+    "field": "content",
+    "quote": "Encourage students to write down a sentence or two that summarizes the results of their experiment.",
+    "status": "stated",
+    "move": "ask for evidence",
+    "trigger": "after the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C13"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Consider having students write down these summaries on large post-its that can be placed on a board where all students can see the results.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "after the activity",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C13"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "What types of conclusions can students make from evaluating all the different experiments?",
+    "status": "stated",
+    "move": "prompt comparison",
+    "trigger": "after the activity",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C13",
+     "LP-C-C9"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Can students come up with some general requirements that allow populations to evolve in response to an environmental change (i.e. adaptation)?",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "after the activity",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C9",
+     "LP-C-P4"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Are there other factors or forces that can result in changes in the frequency of alleles?",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "after the activity",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C9"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Help students understand that evolution refers to any change in allele frequency, whereas selection specifically results in adaptation and in order for adaptation to occur there must be inheritance.",
+    "status": "stated",
+    "move": "frame",
+    "trigger": "after the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9",
+     "LP-C-C13"
+    ]
+   }
+  ],
+  "te:C:6786": [
+   {
+    "field": "exemplar",
+    "quote": "When you remove mutation, the population cannot generate any new variation",
+    "status": "implied",
+    "implied_from": "When you remove mutation, the population cannot generate any new variation",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9",
+     "LP-C-C13"
+    ]
+   },
+   {
+    "field": "exemplar",
+    "quote": "However, if inheritance is turned off, the fur color of baby mice is random, and the population will have about 1/3 of each color mouse, regardless of which mice survived to parent them.",
+    "status": "implied",
+    "implied_from": "However, if inheritance is turned off, the fur color of baby mice is random, and the population will have about 1/3 of each color mouse, regardless of which mice survived to parent them.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9",
+     "LP-C-C13"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "you may choose to have your students turn and work with another group, structure group presentation to the entire class, or conduct a gallery walk.",
+    "status": "stated",
+    "move": "prompt comparison",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-C13"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "The goal is to allow students to see how mutations and inheritance influence the fur color in a population over time.",
+    "status": "implied",
+    "implied_from": "The goal is to allow students to see how mutations and inheritance influence the fur color in a population over time.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C9",
+     "LP-C-C13"
+    ]
+   }
+  ],
+  "te:C:6788": [
+   {
+    "field": "content",
+    "quote": "more advanced students can be encouraged to use SageModeler to create a model showing how the levels are all connected.",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "at the start of a page",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1",
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "The advantage of the final connections table is that it requires students to make these connections, and more specifically to write down their understanding of these connections.",
+    "status": "implied",
+    "implied_from": "The advantage of the final connections table is that it requires students to make these connections, and more specifically to write down their understanding of these connections.",
+    "move": "frame",
+    "trigger": "at the start of a page",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3",
+     "LP-C-R2"
+    ]
+   }
+  ],
+  "te:C:7033": [
+   {
+    "field": "content",
+    "quote": "you may want to have students spend time reviewing and synthesizing the models they have developed in Units 1-5.",
+    "status": "stated",
+    "move": "connect to background",
+    "trigger": "before the activity",
+    "target": "needs:SageModeler",
+    "class": false,
+    "learning_points": [
+     "LP-C-P1",
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Look back through the units to see what they have done thus far",
+    "status": "stated",
+    "move": "orient to the interface",
+    "trigger": "before the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Conduct a jigsaw where each expert member talks the group through the major findings from each individual unit, and then have the group as a whole try to tie it all together.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "before the activity",
+    "target": null,
+    "class": true,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Project a few student models from each unit to the class and lead a discussion that connects their models to the DQB.",
+    "status": "stated",
+    "move": "discuss as a class",
+    "trigger": "before the activity",
+    "target": "needs:SageModeler",
+    "class": true,
+    "learning_points": [
+     "LP-C-R3",
+     "LP-C-P1"
+    ]
+   }
+  ],
+  "te:C:6790": [
+   {
+    "field": "exemplar",
+    "quote": "Some examples that students are likely to generate include:",
+    "status": "implied",
+    "implied_from": "Some examples that students are likely to generate include:",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-P2",
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "Encourage students to consider the different levels that they have visited throughout this deer mouse case, and prompt them to consider:",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3",
+     "LP-C-R2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "How can they determine that a trait is inherited?",
+    "status": "stated",
+    "move": "ask for evidence",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C7"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "How can they figure out what type of selection might be acting?",
+    "status": "stated",
+    "move": "ask for evidence",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-C2",
+     "LP-C-P2"
+    ]
+   },
+   {
+    "field": "teacherTip",
+    "quote": "How can they figure out what is happening at the cell and molecular level to create the new trait?",
+    "status": "stated",
+    "move": "press for reasoning",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R2",
+     "LP-C-C4"
+    ]
+   }
+  ],
+  "te:C:7038": [
+   {
+    "field": "content",
+    "quote": "students may find it helpful to keep their Unit 5 Field Notebook in front of them",
+    "status": "implied",
+    "implied_from": "students may find it helpful to keep their Unit 5 Field Notebook in front of them",
+    "move": "connect to background",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Every mouse has two alleles, one from its mother and one from its father.",
+    "status": "implied",
+    "implied_from": "Every mouse has two alleles, one from its mother and one from its father.",
+    "move": "check understanding",
+    "trigger": "at a question",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3",
+     "LP-C-C7"
+    ]
+   },
+   {
+    "field": "content",
+    "quote": "Ask students to write up their answer in a formal summary or presentation.",
+    "status": "stated",
+    "move": "extend",
+    "trigger": "after the activity",
+    "target": null,
+    "class": false,
+    "learning_points": [
+     "LP-C-R3"
+    ]
+   }
+  ]
+ }
+}
