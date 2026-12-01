@@ -37,8 +37,6 @@ What `m3b.spec.ts` asserts:
 
 ## Not verified
 
-- `m3b.spec.ts` and `cbio-boots` were not rerun on `ab35400`; the changes since are
-  flood-only (see `M3a.md`, "Not verified").
 - Where Hazbot's body stands under Connected Bio's `reachControls` rule was measured,
   not looked at by a person.
 - The short point pose seen on flood (`M3a.md`, recorded failure 1) was not seen in
@@ -50,3 +48,20 @@ What `m3b.spec.ts` asserts:
 
 Amendment 95 (the key list in one flood test; `reachControls`; the settle wait) was
 confirmed by the owner on 2026-12-01.
+
+## Reruns on `ab35400` (2026-12-01)
+
+Run after this note was first written, on the main checkout at `ab35400` (later commits
+change only `docs/`).
+
+| Spec | Result | Load (one-minute, start to end) | Run label |
+|---|---|---|---|
+| `cbio-boots.spec.ts` | 3 passed (8.4 min) | 25.9 to 38.0 | `fin3-cbio-boots` |
+| `m3b.spec.ts` | 2 passed (49.1 min); ten-minute test 9,892 steps, entries 3 to 3, 582 localStorage characters | 21.6 to 28.3 | `par-m3b` |
+
+`par-m3b` ran on port 5303 at the same time as the serial runs on port 5302, at the
+owner's request ("If we can safely run one or more in parallel, it would be worth the
+try this morning"). That departs from plan 004's one-worktree-at-a-time rule for this
+one run. A second, serial `m3b` run was started and stopped by the orchestrator as
+redundant; it produced no result.
+

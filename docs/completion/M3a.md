@@ -67,13 +67,10 @@ What `m3a.spec.ts` asserts, in one browser session:
 
 ## Not verified
 
-- `m3a.spec.ts`, `flood-boots` and `flood-runs` were not rerun on `ab35400`. Between
-  their runs and `ab35400` the changes are: the flood layout's `reachControls` flag, one
-  pinned layout in a unit test, one comment in `features/actions.ts`, and the
-  bar-control test. None of the three specs points at a bar control.
-- The whole of `flood-actions.spec.ts` was not rerun after `goHome` was added between
-  bar controls; only the bar-control test was (`a97-bar-2`). The other eight tests
-  passed in `a97-flood-actions-1`, which already had the layout change.
+- The whole of `flood-actions.spec.ts` has not passed (bar-control test aside) on
+  `ab35400` in a run on a quiet machine. See "Reruns on `ab35400`" below: two whole-file
+  runs on 2026-12-01 failed further tests, both while the machine's load average was
+  above 13 (earlier passing runs had 8 to 15 at their end).
 - Where Hazbot stands while covering flood's bar was measured as rectangles and not
   looked at by a person.
 - The flood run card shows "flooded area at end 0 ac" (known from
@@ -87,3 +84,39 @@ What `m3a.spec.ts` asserts, in one browser session:
 Amendments 78-98 in the plan. Those of 2026-12-01: 94 and 95 confirmed; 96 (`m1` no
 longer an expected metric); 97 (covering flood's bar allowed "for now"); 98 (the short
 pose is an open item, not a blocker).
+
+## Reruns on `ab35400` (2026-12-01)
+
+Run after this note was first written, on the main checkout at `ab35400` (later commits
+change only `docs/`). Load is the machine's one-minute load average at start and end.
+
+| Spec | Result | Load | Run label |
+|---|---|---|---|
+| `flood-boots.spec.ts` | 2 passed (5.4 min) | 7.0 to 15.2 | `fin3-flood-boots` |
+| `flood-runs.spec.ts` | 1 passed (13.5 min) | 11.6 to 18.4 | `fin3-flood-runs` |
+| `m3a.spec.ts` | 1 passed (38.0 min) | 32.9 to 53.9 | `fin3-m3a` |
+| `flood-actions.spec.ts` | 7 passed, 2 failed (28.7 min) | 13.9 to 27.2 | `fin3-flood-actions` |
+| `flood-actions.spec.ts` | 6 passed, 3 failed (48.7 min) | 53.9 to 53.5 | `fin3-flood-actions-solo` |
+
+The two `flood-actions` runs are not evidence for or against the code. `fin3-flood-actions`
+overlapped `m3b.spec.ts` on port 5303 (run in parallel at the owner's request, a departure
+from the one-worktree-at-a-time rule). `fin3-flood-actions-solo` ran alone among the
+tests, while other applications on the machine (a video call, a presentation program,
+browsers) held the load above 50.
+
+- `fin3-flood-actions` failed the bar-control test (amendment 98 already excludes it) and
+  the graph-line test (`flood-actions.spec.ts:358`): hand 154.3 px from the line, limit
+  40. Earlier runs of that test alone gave 24 and 32.9 px.
+- `fin3-flood-actions-solo` failed the bar-control test (hands 28.8 to 114.5 px, limit
+  16), the `gauge-1` test before the drag (50.9 px, limit 40; after the drag 13.1 px) and
+  the graph-line test (423.2 px). In the two worst bar readings and in the graph-line
+  reading both hands are within 2 px of each other and about 22 px above the feet, which
+  is the walking pose, not the held point: the measurement was taken before Hazbot had
+  arrived and raised an arm. The tests wait a fixed time after `pointAt`, and at this
+  load the page's animation frames did not keep up. This is a reading of the recorded
+  coordinates, not a traced cause.
+- The ring tests (4 px gaps on all four targets), the `lookAt` test (0 px), the rejection
+  tests and "nothing pressed" passed in both runs.
+
+No limit was raised and no wait was lengthened in response.
+
