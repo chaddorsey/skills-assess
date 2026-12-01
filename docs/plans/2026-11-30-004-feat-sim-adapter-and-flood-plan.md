@@ -246,6 +246,27 @@ below; later amendments to this plan start at **78**.
     to expect flood's lifecycle (they would then test something else, and the
     no-lifecycle case would lose its tests until S12 adds Connected Bio).
 
+88. **S7 may modify `apps/activity/src/sims/wildfire-model/adapter.ts`, and the capability
+    gating S6 left for S7 is applied by the orchestrator after wave 5 merges** (recorded
+    2026-11-30 by the orchestrator; **not yet confirmed by the owner**). Two gaps in S7's
+    Files list, found by reading `docs/completion/S6.md` ("For S7") before S7 started.
+    (a) S7 makes graph reading and camera access come from the adapter, which means
+    attaching `graphRead` and `camera` (and the vocabulary object K3 names) to
+    `wildfireAdapter`; `adapter.ts` is not in S7's list. This is the same gap amendment 78
+    closed for S4 and S6, and amendment 85 already covers the matching test edit.
+    (b) S6 recorded that `CAPABILITY_NEEDS` in `apps/activity/src/features/actions.ts` must
+    gate `view` and `restoreView` on `camera`, and graph targets on `graphRead`, in the
+    change that attaches those members. S7's list says `features/actions.ts` is "Not
+    modified" because S8 edits it in the same wave. So S7 does not touch that file; after
+    S7 and S8 are both merged the orchestrator makes that one change (the
+    `CAPABILITY_NEEDS` table and the graph-target refusal, with a test in
+    `apps/activity/src/realisers/capabilities.test.ts`) and re-runs gates A and C before
+    S9 starts. Not a bail-out condition: no patch, no engine change, no gate B expected
+    value. Rejected: letting S7 edit `features/actions.ts` outside the `pulse` path (the
+    plan forbids it to keep the two parallel units from colliding); leaving the gating
+    out (flood and Connected Bio would then reach wildfire's camera code instead of being
+    refused with a reason).
+
 ## Problem frame
 
 Hazbot was built against one simulation. Of 107 non-test source files, 50 are generic, 4
