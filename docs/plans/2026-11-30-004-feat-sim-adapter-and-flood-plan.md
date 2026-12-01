@@ -366,6 +366,15 @@ below; later amendments to this plan start at **78**.
     (reorders the pipeline the dispatcher documents, for a test's sake). The S7 agent
     left the file alone and reported.
 
+93. **S12 may add Connected Bio's tables to the three vocabulary unions in
+    `packages/contracts/src/actions.ts`** (recorded 2026-11-30 by the orchestrator; **not
+    yet confirmed by the owner**). S7 made `AnyAnchorId`, `RegionName` and `GraphSeries`
+    unions across simulations, written out in `packages/contracts/src/actions.ts`
+    (`docs/completion/S7.md`, "Gap for S12"). Flood's tables are already in the unions and
+    start to contribute when S9 makes them `as const`; Connected Bio's are not, and
+    `actions.ts` is not in S12's Files list. Permitted: the three union lines, and the
+    import they need. No other change to that file. Not a bail-out condition.
+
 ## Problem frame
 
 Hazbot was built against one simulation. Of 107 non-test source files, 50 are generic, 4
