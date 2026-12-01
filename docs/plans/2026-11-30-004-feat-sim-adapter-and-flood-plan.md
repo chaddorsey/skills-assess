@@ -913,7 +913,7 @@ run took 705 s).
 **Verification:** The unit tests and `flood-runs.spec.ts` pass; gate A passes; gate B subset
 `inspector`.
 
-- [ ] **S6: The page surface takes its simulation from the adapter** — Model: Opus 5.5
+- [x] **S6: The page surface takes its simulation from the adapter** — Model: Opus 5.5
 
 **Goal:** Route layout, the graph and highlight realisers, predicates, authored scripts,
 the page title and engine construction through the adapter.
