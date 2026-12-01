@@ -1,7 +1,7 @@
 ---
 title: "research: pedagogy inventories, teacher guidance, misconceptions, and a general inquiry-scaffolding framework for three simulations"
 type: research
-status: draft — not approved, nothing executed
+status: draft — access decisions answered 2026-12-01; the plan itself not yet approved; nothing executed
 date: 2026-12-01
 ---
 
@@ -101,6 +101,32 @@ answered. Each is recorded here, dated, when answered.
 - **D7. Paid or blocked papers.** `3-publications.md` records publisher blocks. The
   misconception pass will hit the same. Default: abstract plus any open-access version,
   marked as such; the owner may supply PDFs to `docs/inputs/papers/`.
+
+### Answers recorded 2026-12-01 (the owner, in session)
+
+The owner's words: "Anonymous reads are fine of pages and Google Docs. Links to other
+files and folders on public materials are fair game. I can export for you if needed or
+requested. Deer mouse yes. The signs are word-capable now."
+
+- **D1: answered.** Anonymous reads of public pages are allowed, including Concord hosts.
+  Links found on public materials, to other files and folders, may be followed. Still no
+  login, no cookies, a generic User-Agent, and nothing written to any host.
+- **D2: answered for anonymous reads.** Google Docs and Drive files and folders that
+  open without signing in may be read. Reading through `/usr/local/bin/gws`, which is
+  signed in as the owner, is **not** covered by this answer: a document that needs it is
+  listed as "owner to export" (the planning session's reading of "anonymous"; the owner
+  may widen it).
+- **D3: answered.** The owner will export login-only material on request. P2 collects
+  the requests into one list in `docs/pedagogy/SOURCES.md`, section "Owner to export".
+- **D5: answered.** Connected Bio scope is the Deer Mouse sequence (573).
+- **D6: answered, and it changes the default above.** The family's signs can now carry
+  words. `docs/design/family/group/SIGNS.md` as read on 2026-12-01 still says no sign
+  carries a word; P10 and P11 treat that sentence as out of date, read the family
+  session's current sign specification before writing any statement placement, and
+  record which file and date they read.
+- **D4 and D7: not answered.** D4 (aggregate student evidence for flood or Connected
+  Bio) stays open. D7 uses its default: abstract plus any open-access version, marked as
+  such.
 
 ## Outputs, and where they live
 
