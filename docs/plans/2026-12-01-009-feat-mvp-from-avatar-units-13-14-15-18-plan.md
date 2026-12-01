@@ -1,13 +1,13 @@
 ---
 title: "feat: an MVP from what is left of avatar-plan units 13, 14, 15 and 18, built on plan 007 — wildfire only"
 type: feat
-status: draft for the owner's review; nothing executed; not approved
+status: approved by the owner on 2026-12-01 with the answers in "Approval and answers"; M3 is not to be built (H1: no holds); nothing executed
 date: 2026-12-01
 ---
 
 # feat: an MVP from avatar-plan units 13, 14, 15 and 18, on plan 007's architecture
 
-**This is a draft.** Written 2026-12-01 by the session orchestrating plan 007 (Fable 5.2), in repo
+**Approved by the owner on 2026-12-01; see "Approval and answers".** Written as a draft 2026-12-01 by the session orchestrating plan 007 (Fable 5.2), in repo
 `/Users/chaddorsey/Dropbox/dev/hazbot`, worktree `~/.hazbot-worktrees/statements`, branch
 `statements`. It governs nothing until the owner approves it and answers "Owner decisions needed
 first". The number 009 follows plan 008 (family actions), which is a draft on branch
@@ -32,6 +32,46 @@ built and what is left. This plan takes the remainder of four of them.
   and 2.2).
 - A live model, a proxy, a key or any spending.
 - Flood or Connected Bio. Nothing that operates the simulation.
+
+## Approval and answers (2026-12-01)
+
+The owner answered on 2026-12-01 in a private review page the orchestrator published for the
+purpose (readable only by the owner; 110 rows), and then told the session "ok -- done". The answers
+were read back from the page's store and are saved verbatim in
+`docs/pedagogy/review/answers-2026-12-01/responses.json`, with the questions and options as shown in
+`decisions.json` and `actions.json` beside it. The page's name field was left empty; the answers are
+attributed to the owner because the page was private to the owner.
+
+| Question | Owner's answer | Note |
+|---|---|---|
+| Approve plan 009? | "Approve, with the answers below" (the recommended option) |  |
+| H1. May a hold be used? | "No holds: the card asks for the prediction but nothing is blocked" |  |
+| H2. Is the MVP for our own page only? | "Our own page; the Activity Player question stays open and unsolved here" (the recommended option) |  |
+| H3. May a recorded external source choose which approved statement to pose? | "Yes, in recorded mode" (the recommended option) |  |
+| H4. A student-pressed "next page" on our page? | "Yes" (the recommended option) |  |
+| H5. Which page gets the wordless start? | "Every page" | Each page should have the capability for a wordless start / tour, and should have one to introduce new functionality made available on that page compared to the previous page. |
+| H6. Does "no statement before the first completed run" stay? | "It stays for plan 009" (the recommended option) |  |
+
+What the answers change in this plan:
+
+- **Approved**, to run after plan 007's Goal B.
+- **H1 is "no holds".** Unit M3 (the on-screen hold) is not built, as "Order" already provides: it is
+  recorded as not started and the plan closes without it. The Wonder card asks for the prediction and
+  blocks nothing. H2 (our own page only) was answered but, with no hold, has nothing left to govern
+  here. The page-level predicate M3 would have shared with plan 008 is plan 008's alone now.
+- **H5 is "every page"**, with the owner's note quoted in the table. So M2 changes: every page can run
+  a wordless start, and a page's start introduces what that page makes available that the previous
+  page did not. M2's "Done when" is read per page: on each of A2P3, A2P4 and A2P5 an e2e asserts no
+  `say`, `setPrompt` or `statement` entry and no text in the prompt area before that page's first
+  completed run in the sitting... **This last clause is the orchestrator's reading and needs the owner
+  before M2 starts:** plan 007 amendment 11 forbids a statement only before the *session's* first
+  completed run, and H6 says that rule stays. Whether "wordless" then holds on every page until that
+  page's first run, or only while the page's tour plays, is not decided. M2 must list, per page, the
+  functionality new on that page; that list is authored from `docs/pedagogy/wildfire-model/SCAFFOLDS.md`
+  and `packages/contracts/src/sims/wildfire-model` and goes to the owner with M2's completion note.
+- H3, H4 and H6: as proposed.
+
+The text below is the draft as written; where it differs from this section, this section wins.
 
 ## Start here
 

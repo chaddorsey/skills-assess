@@ -1,0 +1,14 @@
+[
+ {"id":"ACT-familyEnter","name":"familyEnter","tier":"indicate","shape":"{ siblings: SiblingId[] }","note":"Each sibling plays its entrance onto its slot."},
+ {"id":"ACT-familyLeave","name":"familyLeave","tier":"indicate","shape":"{ siblings?: SiblingId[] }","note":"Default all. Reuses entrance clips off-stage toward the nearer edge; the chick fades."},
+ {"id":"ACT-familyDeliberate","name":"familyDeliberate","tier":"indicate","shape":"{ signs }","note":"The huddle: enter, look, squabble for 3 to 5 s, emerge and show the signs. Depends on G3."},
+ {"id":"ACT-showSigns","name":"showSigns","tier":"annotate","shape":"{ presenter: \"sibling\"; signs: { sibling, idea, text }[] }","note":"Each sibling produces a sign with its text at 14 px or larger. Finding 6b would make this tier edit."},
+ {"id":"ACT-changeSign","name":"changeSign","tier":"annotate","shape":"{ presenter: \"sibling\"; sibling, idea, text }","note":"Flip one board to new text (repair, or respond to a switch). Finding 6b would make this tier edit."},
+ {"id":"ACT-lowerSigns","name":"lowerSigns","tier":"indicate","shape":"{ siblings?: SiblingId[] }","note":"Signs stay in hand, out of the way."},
+ {"id":"ACT-raiseSign","name":"raiseSign","tier":"indicate","shape":"{ sibling; thrust?: boolean }","note":"Draw attention to one idea."},
+ {"id":"ACT-siblingReact","name":"siblingReact","tier":"indicate","shape":"{ sibling; emote }","note":"Reuses Hazbot's emotes."},
+ {"id":"ACT-siblingLookAt","name":"siblingLookAt","tier":"indicate","shape":"{ sibling; target }","note":"Gaze at a target."},
+ {"id":"ACT-siblingPointAt","name":"siblingPointAt","tier":"indicate","shape":"{ sibling; target }","note":"Points with the free arm. Inherits Hazbot's point code; the lost-hold fix is on family-into-main."},
+ {"id":"ACT-say-sibling","name":"say (as a sibling)","tier":"indicate","shape":"{ presenter: \"sibling\"; sibling; text }","note":"A bubble at the sibling. Depends on finding 2."},
+ {"id":"ACT-signPicked","name":"family.signPicked (the student's side)","tier":"not an action","shape":"{ sibling, slot, idea, text }","note":"Recorded when the student picks a sign; the pick is changeable and each change records. Depends on finding 4."}
+]

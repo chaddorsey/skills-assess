@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12 and 13 added by the orchestrator and amendments 9, 10 and 11 ruled by the owner (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12 and 13 added by the orchestrator and amendments 9, 10, 11 and 14 ruled by the owner (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -240,6 +240,29 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
       built until then. To resume: check that file with `node scripts/pedagogy-review-read.mjs`, then
       run `docs/GOAL-STATEMENTS-B-T1-T7.md` (T4 is already done; recheck its metrics on the final
       commit).
+14. **The wording review is done, by the owner alone** (2026-12-01).
+    The owner answered on 2026-12-01 in a private review page the orchestrator published for the
+    purpose (readable only by the owner; 110 rows), and then told the session "ok -- done". The answers
+    were read back from the page's store and are saved verbatim in
+    `docs/pedagogy/review/answers-2026-12-01/responses.json`, with the questions and options as shown in
+    `decisions.json` and `actions.json` beside it. The page's name field was left empty; the answers are
+    attributed to the owner because the page was private to the owner.
+    - **E1's second reviewer.** Asked whether the teacher would review, the owner chose "I am reviewing
+      alone". So E1 is: reviewed by the owner; there is no second reviewer. This supersedes "name to
+      follow" in the table above.
+    - **Result.** Of the 53 statements, 50 are `approve` and 3 are `edit` (`ST-W-001`, `ST-W-040`,
+      `ST-X-003`); none is `drop`. All 22 ask wordings are `approve`. `ST-W-012`, which T3's e2e poses
+      (amendment 12), is `approve`.
+    - **How the sheet was filled.** The orchestrator wrote each row's decision and new wording from
+      `responses.json` into `docs/pedagogy/review/wildfire-statements.md`, with reviewer "Chad Dorsey"
+      (the repository's git user) and date 2026-12-01, then ran `node scripts/pedagogy-review-read.mjs`,
+      which exited 0 and wrote `docs/pedagogy/store/approved-statements.json` (75 rows). **Do not run
+      `node scripts/pedagogy-review-sheet.mjs` with its default path again: it would overwrite the
+      filled sheet with a blank one.** The filled sheet and `approved-statements.json` are not edited
+      by hand from here on (Goal B's boundary).
+    - **The two readings put to the owner stand:** amendment 2's second sentence (statements need
+      `engine=causal`) and amendment 13's optional `ideas` were each answered "Stands".
+    - Goal B's precondition is met. Goal B starts at T1; T4 is already ticked.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test

@@ -1,0 +1,604 @@
+{
+ "rows": [
+  {
+   "id": "A2P3-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: which zone do you expect to burn more acres, the drier one or the moister one? What makes you think so?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A2P3-ask-2",
+   "decision": "approve",
+   "original": "Which settings did you change between your two runs, and which did you keep the same? Look at your runs on the graph.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A2P4-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: what do you expect a stronger wind to do to the fire? What will you keep the same?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A2P4-ask-2",
+   "decision": "approve",
+   "original": "Your two runs used different wind. Did the spark stay in the same place, and the other settings stay the same? What does the graph show?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A2P5-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: if the fire starts at the bottom of the hill, will it reach the top faster or slower than a fire that starts at the top reaches the bottom? Why?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A2P5-ask-2",
+   "decision": "approve",
+   "original": "Compare the two runs. Where did each spark start, and what did you keep the same? What does the graph show about how fast each spread?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A3P2-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: which vegetation do you expect to burn fastest, and which to burn slowest? What will you keep the same in the zones?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A3P2-ask-2",
+   "decision": "approve",
+   "original": "Look at the graph. Which zone burned fastest by the line, and how do you know from the runs rather than from where the line ends?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A3P3-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: if every fire in this forest has been put out for years, do you expect a later fire to burn less, the same, or more? Why?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A3P3-ask-2",
+   "decision": "approve",
+   "original": "Compare your runs on the graph. What did you change between them, and what does the burned area say about fuel that was left unburned?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A3P4-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: which combination of dryness, vegetation and wind do you expect to give the most intense fire? How would you tell a more intense fire from a bigger one?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A3P4-ask-2",
+   "decision": "approve",
+   "original": "Look at your runs. Which settings did you change from run to run, and does the graph show the same fire for each combination?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A3P5-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: in which forest will more trees survive a fire, one with built-up fuel or one without? What will you keep the same?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A3P5-ask-2",
+   "decision": "approve",
+   "original": "Look at your two runs. Which setting did you change, and what did you keep the same? What does the burned area show about what survived?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A4P1-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: do you expect the same fire every time you run the same setup? Which town do you think is at more risk, and why?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A4P1-ask-2",
+   "decision": "approve",
+   "original": "You have run this setup more than once. What was the same and what was different between the runs, and what does that say about risk to each town?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A4P4-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: if you place a fireline or helitack, where and when will you use it, and what do you expect the graph line to do? Will you run once with no help first?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A4P4-ask-2",
+   "decision": "approve",
+   "original": "Compare your run with help and your run without. What changed, and how does the slope of the line tell you?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A4P6-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: where will you place firelines and helitacks to save the town? Will you run once with none first?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A4P6-ask-2",
+   "decision": "approve",
+   "original": "Compare your plans. What did you change between them, and which plan saved more of the town? What does the model leave out of a real fire?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A5P5-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: how do you expect a severe drought to change what firelines and helitacks can do? Run a baseline with no help first.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "A5P5-ask-2",
+   "decision": "approve",
+   "original": "Compare your runs. What did you change between them, and how far does what the model shows about future fires reach beyond the model?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-001",
+   "decision": "edit",
+   "original": "A fire spreads faster through dry vegetation from a drought than through the same vegetation when it is moist.",
+   "new_wording": "A fire spreads faster in drought than in the same vegetation if it's moist",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-002",
+   "decision": "approve",
+   "original": "To compare two zones fairly I should change only the drought level and keep the terrain and vegetation the same.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-003",
+   "decision": "approve",
+   "original": "Where I put the spark in a zone does not change how the fire spreads.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-004",
+   "decision": "approve",
+   "original": "My answer about which zone spread faster has to match the runs I actually did, and say why.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-005",
+   "decision": "approve",
+   "original": "If I change the terrain and the drought together, I can still tell which one made the difference.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-006",
+   "decision": "approve",
+   "original": "A stronger wind makes a fire burn more acres in the same amount of time.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-007",
+   "decision": "approve",
+   "original": "A fire only needs air to be there; how much air blows past it does not change how it burns.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-008",
+   "decision": "approve",
+   "original": "The fire on a mountain behaves differently only because of the wind, not because of the slope.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-009",
+   "decision": "approve",
+   "original": "When I change only the wind speed I should keep the spark in the same spot.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-010",
+   "decision": "approve",
+   "original": "Wind helps a fire sometimes and not other times, so I cannot say wind makes it spread faster.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-011",
+   "decision": "approve",
+   "original": "A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-012",
+   "decision": "approve",
+   "original": "Fire runs faster downhill because gravity pulls it down.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-013",
+   "decision": "approve",
+   "original": "A fire is like a ball: it goes downhill faster than uphill.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-014",
+   "decision": "approve",
+   "original": "There is more oxygen at the top of a mountain, so a fire that starts there burns faster.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-015",
+   "decision": "approve",
+   "original": "It is hotter at the top of the mountain, so a fire that starts there spreads faster.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-016",
+   "decision": "approve",
+   "original": "Thin, closely spaced vegetation like grass lets a fire spread faster than forest does.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-017",
+   "decision": "approve",
+   "original": "Keeping drought and terrain the same is what makes vegetation the only difference between the zones.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-018",
+   "decision": "approve",
+   "original": "Some kinds of vegetation cannot burn at all.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-019",
+   "decision": "approve",
+   "original": "On the graph, the zone whose line ends highest is the zone where the fire spread fastest.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-020",
+   "decision": "approve",
+   "original": "There is more vegetation at the top of the mountain, so the fire spreads faster from there.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-021",
+   "decision": "approve",
+   "original": "A forest where every fire has been put out for many years has more dead fuel on the ground and can burn a larger area.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-022",
+   "decision": "approve",
+   "original": "Putting out every fire keeps a forest safe, so there is less left to burn later.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-023",
+   "decision": "approve",
+   "original": "When something burns it just disappears, so a burned place has no fuel left in it.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-024",
+   "decision": "approve",
+   "original": "Dry, thick, closely spaced vegetation with high wind gives the most intense fire.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-025",
+   "decision": "approve",
+   "original": "The fire that burns the most acres fastest is also the most intense fire.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-026",
+   "decision": "approve",
+   "original": "A bigger fire is always a hotter fire.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-027",
+   "decision": "approve",
+   "original": "Wind and dryness each add their own part, so together they just add up.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-028",
+   "decision": "approve",
+   "original": "In a forest with less built-up fuel more trees survive a fire.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-029",
+   "decision": "approve",
+   "original": "Once a patch has burned, the fuel is gone and nothing there can burn again.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-030",
+   "decision": "approve",
+   "original": "To compare the forests fairly I need every setting the same except the forest type.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-031",
+   "decision": "approve",
+   "original": "Running the same setup again can give a different fire.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-032",
+   "decision": "approve",
+   "original": "One run of the model is enough to say which town will burn.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-033",
+   "decision": "approve",
+   "original": "A town's risk depends on how likely the fire is to reach it and how much harm it would do there.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-034",
+   "decision": "approve",
+   "original": "Nobody can say which town is more at risk, because a fire can go anywhere.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-035",
+   "decision": "approve",
+   "original": "If the three runs look different, the model must be broken.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-036",
+   "decision": "approve",
+   "original": "Helitack drops and firelines work best when the fire has just started.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-037",
+   "decision": "approve",
+   "original": "A fireline always stops a fire once the fire reaches it.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-038",
+   "decision": "approve",
+   "original": "Water puts a fire out by neutralising the flames.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-039",
+   "decision": "approve",
+   "original": "After a good fire-fighting move the line on the graph gets flatter.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-040",
+   "decision": "edit",
+   "original": "I know how to find the steepness of a line in maths class, but I cannot say what it tells me about the fire.",
+   "new_wording": "Finding the steepness of a line on the graph doesn't tell me about the fire.",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-041",
+   "decision": "approve",
+   "original": "Where I put the firelines and helitacks changes which towns the fire reaches.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-042",
+   "decision": "approve",
+   "original": "If the model shows my town is saved, a real fire would not burn it either.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-043",
+   "decision": "approve",
+   "original": "I can improve my plan by trying different placements and comparing the runs.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-044",
+   "decision": "approve",
+   "original": "Severe drought makes a wildfire harder to contain than a moderate drought does.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-045",
+   "decision": "approve",
+   "original": "Firelines and helitacks will contain a fire even in severe drought.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-046",
+   "decision": "approve",
+   "original": "Wildfires are always started by accident and do nothing good for the land.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-W-047",
+   "decision": "approve",
+   "original": "The model leaves things out, so what it shows about future fires is a guide, not a prediction.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-X-001",
+   "decision": "approve",
+   "original": "I can change several settings at once and still tell which one caused the difference.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-X-002",
+   "decision": "approve",
+   "original": "One run of the model is enough to say what will happen.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-X-003",
+   "decision": "edit",
+   "original": "The line on the graph is a picture of what happened, so its ups and downs are the shape of the thing on the map.",
+   "new_wording": "The line on the graph is a picture of what happened. If the line goes up, it means the fire went uphill.",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-X-004",
+   "decision": "approve",
+   "original": "What the model shows is what the real world would do.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-X-005",
+   "decision": "approve",
+   "original": "Change one setting at a time and keep the rest the same, then compare the runs.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-X-006",
+   "decision": "approve",
+   "original": "Small differences between runs are just chance, and it is the overall trend that matters.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  }
+ ]
+}
