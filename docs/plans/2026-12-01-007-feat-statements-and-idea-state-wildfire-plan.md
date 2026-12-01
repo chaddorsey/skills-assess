@@ -227,6 +227,19 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
       disagree gives `refutes`, wonder gives `prediction`, each toward the statement as posed and filed
       under the statement's node. `shown-by` items (polarity `neither`) are produced by T5; T4 defines
       the type and merges them but derives none. A posing with no answer adds no item.
+    - **A correction to amendment 12 for T7** (found after T4 was built, 2026-12-01). Amendment 12 says
+      T7 replays `fixtures/wildfire-model/evidence-statement.jsonl`. That fixture's statement is
+      `ST-TEST-1`, which is in no generated table, so the page's inspector would derive no `ideas` from
+      it. Reading: T7's unit test of the inspector's model uses that fixture with a test table, as T4's
+      tests do; T7's inspector spec (the end-to-end one) uses the record its own page makes by posing
+      and answering the approved statement amendment 12 names for T3. So T7 needs T1 and T3 and is not
+      started before the owner's review.
+    - **State on 2026-12-01 after T4** (`9bfd415`): T0, T2 and T4 are ticked. T1, T3, T5 and T7 all
+      need `docs/pedagogy/store/approved-statements.json`, which exists only after the owner and the
+      teacher fill in `docs/pedagogy/review/wildfire-statements.md`. Nothing more of this plan can be
+      built until then. To resume: check that file with `node scripts/pedagogy-review-read.mjs`, then
+      run `docs/GOAL-STATEMENTS-B-T1-T7.md` (T4 is already done; recheck its metrics on the final
+      commit).
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test
