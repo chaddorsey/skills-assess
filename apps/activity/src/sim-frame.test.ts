@@ -86,7 +86,7 @@ describe("unknown values: a stated error, and nothing started", () => {
   };
 
   it("sim=nope", () => {
-    expectStatedError("?sim=nope", 'Unknown simulation "nope". Known simulations: wildfire-model, flooding-model.');
+    expectStatedError("?sim=nope", 'Unknown simulation "nope". Known simulations: wildfire-model, flooding-model, connected-bio-spaces.');
   });
 
   it("page=nope", () => {
@@ -97,8 +97,8 @@ describe("unknown values: a stated error, and nothing started", () => {
   });
 
   it("sim=nope with a valid page, and an empty sim or page", () => {
-    expectStatedError(`?sim=nope&page=${RUNGS[0]!.id}`, 'Unknown simulation "nope". Known simulations: wildfire-model, flooding-model.');
-    expectStatedError("?sim=", 'Unknown simulation "". Known simulations: wildfire-model, flooding-model.');
+    expectStatedError(`?sim=nope&page=${RUNGS[0]!.id}`, 'Unknown simulation "nope". Known simulations: wildfire-model, flooding-model, connected-bio-spaces.');
+    expectStatedError("?sim=", 'Unknown simulation "". Known simulations: wildfire-model, flooding-model, connected-bio-spaces.');
     expect(resolveFrame("?page=", simByKey)).toMatchObject({ ok: false, message: expect.stringContaining('Unknown page ""') });
   });
 });
