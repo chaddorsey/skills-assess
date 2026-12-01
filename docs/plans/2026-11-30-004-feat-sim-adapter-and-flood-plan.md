@@ -704,7 +704,7 @@ serialised runs for `fixtures/wildfire-model/evidence-two-runs.jsonl`.
 
 ### Wave 4 — parallel
 
-- [ ] **S5: Flood runs** — Model: Opus 5.5
+- [x] **S5: Flood runs** — Model: Opus 5.5
 
 **Goal:** Flood's run lifecycle (K6), run data and inspector formatter.
 
