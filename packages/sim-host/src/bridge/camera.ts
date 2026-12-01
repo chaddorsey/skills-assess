@@ -2,12 +2,21 @@
 // to it: a pose (R29). Uses the two globals of patch 0001 — the live camera
 // and its OrbitControls — fetched from `reach-in.ts` on every call.
 //
-// Upstream limits (`components/view-3d/view-3d.tsx`): distance 0.8..5 from
-// the target, polar angle 0..0.4π from +Z, azimuth ±45°, panning off (writing
-// the target directly still works). `controls.update()` clamps a written pose
-// to them, so `writePose` returns the pose actually reached.
-import type { CameraPose, CameraSnapshot, CellBounds, Vec3 } from "@hazbot/contracts";
-import type { ReachIn } from "./reach-in";
+// Wildfire's upstream limits (`components/view-3d/view-3d.tsx`): distance
+// 0.8..5 from the target, polar angle 0..0.4π from +Z, azimuth ±45°, panning
+// off (writing the target directly still works). `controls.update()` clamps a
+// written pose to them, so `writePose` returns the pose actually reached.
+//
+// Plan 004, unit S7: WHERE the camera and its controls are, and the limits to
+// assume when the controls report none, are the simulation's (`SimCamera`,
+// the adapter's `camera` member; wildfire's is `../sims/wildfire-model/
+// camera.ts`). The bridge hands these functions a `ReachIn` whose `camera()`
+// and `controls()` are the simulation's (bridge/index.ts), so the maths here
+// and in projection.ts is unchanged. A simulation whose controls are not
+// OrbitControls (flood's drei CameraControls) supplies a shim with the
+// `LiveControls` shape.
+import type { CameraPose, CameraSnapshot, CellBounds, CellRef, Vec3 } from "@hazbot/contracts";
+import type { LiveCamera, LiveControls, Reach, ReachIn } from "./reach-in";
 
 export interface CameraLimits {
   readonly minDistance: number;
@@ -18,7 +27,25 @@ export interface CameraLimits {
   readonly maxAzimuthAngle: number;
 }
 
-// Upstream's values, used by `framePoseForBox` when the caller gives none.
+// A simulation's camera access (plan 004, S7). Live objects, fetched per call
+// and never kept or returned from the bridge.
+export interface SimCamera {
+  camera(reach: ReachIn): Reach<LiveCamera>;
+  controls(reach: ReachIn): Reach<LiveControls>;
+  // What `limits()` reports for a limit the controls do not give as a finite
+  // number (OrbitControls' own defaults are infinite).
+  readonly limits: CameraLimits;
+}
+
+export const isSimCamera = (x: unknown): x is SimCamera =>
+  typeof x === "object" && x !== null &&
+  typeof (x as SimCamera).camera === "function" &&
+  typeof (x as SimCamera).controls === "function" &&
+  typeof (x as SimCamera).limits === "object" && (x as SimCamera).limits !== null;
+
+// `framePoseForBox`'s distance limits when its caller gives none (wildfire's
+// upstream values; projection.test.ts relies on them). The bridge always
+// passes the simulation's own limits.
 export const UPSTREAM_MIN_DISTANCE = 0.8;
 export const UPSTREAM_MAX_DISTANCE = 5;
 
@@ -73,20 +100,21 @@ export function writePose(reach: ReachIn, pose: CameraPose): CameraPose | null {
   return readPose(reach);
 }
 
-export function readLimits(reach: ReachIn): CameraLimits | null {
+// `fallback` is the simulation's own limits (`SimCamera.limits`).
+export function readLimits(reach: ReachIn, fallback: CameraLimits): CameraLimits | null {
   const controls = reach.controls();
   if (!controls.ok) return null;
   const c = controls.value;
-  // Infinite limits (OrbitControls' defaults) would not survive JSON; upstream
-  // sets finite ones, and the fallbacks here are upstream's own values.
-  const n = (v: unknown, fallback: number): number => (typeof v === "number" && Number.isFinite(v) ? v : fallback);
+  // Infinite limits (OrbitControls' defaults) would not survive JSON; the
+  // simulation sets finite ones, and the fallbacks are its own values.
+  const n = (v: unknown, otherwise: number): number => (typeof v === "number" && Number.isFinite(v) ? v : otherwise);
   return {
-    minDistance: n(c.minDistance, UPSTREAM_MIN_DISTANCE),
-    maxDistance: n(c.maxDistance, UPSTREAM_MAX_DISTANCE),
-    minPolarAngle: n(c.minPolarAngle, 0),
-    maxPolarAngle: n(c.maxPolarAngle, Math.PI * 0.4),
-    minAzimuthAngle: n(c.minAzimuthAngle, -Math.PI * 0.25),
-    maxAzimuthAngle: n(c.maxAzimuthAngle, Math.PI * 0.25),
+    minDistance: n(c.minDistance, fallback.minDistance),
+    maxDistance: n(c.maxDistance, fallback.maxDistance),
+    minPolarAngle: n(c.minPolarAngle, fallback.minPolarAngle),
+    maxPolarAngle: n(c.maxPolarAngle, fallback.maxPolarAngle),
+    minAzimuthAngle: n(c.minAzimuthAngle, fallback.minAzimuthAngle),
+    maxAzimuthAngle: n(c.maxAzimuthAngle, fallback.maxAzimuthAngle),
   };
 }
 
@@ -153,26 +181,30 @@ export function framePoseForBox(
 // A pose that frames the cells inside `bounds`, by `framePoseForBox` over the
 // world box of those cells (their lowest and highest elevation included).
 // Nothing is written; pass the result to `writePose`. Null when not ready.
-export function framePose(reach: ReachIn, bounds: CellBounds): CameraPose | null {
-  const state = reach.readCellState();
+// Elevations are read for the cells in `bounds` only (plan 004, S7: through
+// `readElevations`, which every cell-grid simulation has, rather than
+// wildfire's whole cell state; the numbers are the same).
+export function framePose(reach: ReachIn, bounds: CellBounds, fallback: CameraLimits): CameraPose | null {
+  const gridOnly = reach.readElevations([]);
   const camera = snapshotCamera(reach);
-  const limits = readLimits(reach);
-  if (!state.ok || !camera || !limits) return null;
-  const { grid, elevation } = state.value;
+  const limits = readLimits(reach, fallback);
+  if (!gridOnly.ok || !camera || !limits) return null;
+  const grid = gridOnly.value.grid;
   const clampX = (x: number): number => Math.min(grid.gridWidth - 1, Math.max(0, Math.round(x)));
   const clampY = (y: number): number => Math.min(grid.gridHeight - 1, Math.max(0, Math.round(y)));
   const minX = clampX(Math.min(bounds.minX, bounds.maxX));
   const maxX = clampX(Math.max(bounds.minX, bounds.maxX));
   const minY = clampY(Math.min(bounds.minY, bounds.maxY));
   const maxY = clampY(Math.max(bounds.minY, bounds.maxY));
+  const cells: CellRef[] = [];
+  for (let y = minY; y <= maxY; y++) for (let x = minX; x <= maxX; x++) cells.push({ x, y });
+  const read = reach.readElevations(cells);
+  if (!read.ok) return null;
   let low = Infinity;
   let high = -Infinity;
-  for (let y = minY; y <= maxY; y++) {
-    for (let x = minX; x <= maxX; x++) {
-      const e = elevation[y * grid.gridWidth + x]!;
-      if (e < low) low = e;
-      if (e > high) high = e;
-    }
+  for (const e of read.value.elevations) {
+    if (e < low) low = e;
+    if (e > high) high = e;
   }
   const sx = grid.planeWidth / (grid.gridWidth - 1);
   const sy = grid.planeHeight / (grid.gridHeight - 1);

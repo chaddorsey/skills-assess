@@ -20,9 +20,16 @@
 //   target   := "anchor:"ANCHOR | "surface:"SURFACE | "region:"region
 //             | "graph:"SERIES":"STRETCH                  e.g. graph:zone1:steepest
 //   region   := NAME | NAME":"INDEX | "region:"region      e.g. burned, zone:1
-//   anchor   := ANCHOR                    a bare test id (which anchors a verb
+//   anchor   := ANCHOR                    a bare anchor id (which anchors a verb
 //                                         accepts is the contracts' decision:
-//                                         see ANY_ANCHOR_IDS in actions.ts)
+//                                         see AnyAnchorId in actions.ts)
+//
+// Plan 004, unit S7 (K3): the closed lists (anchors, gate anchors, regions,
+// graph series, predicates) are one simulation's vocabulary. `parseScript`,
+// `validateScript` and `buildScriptSchema` take it as an optional last
+// argument; without it they use wildfire's, as before S7, so the existing
+// callers and tests and wildfire's schema.json are unchanged. The page passes
+// its simulation's (features/script.ts).
 //   enum     := VALUE                     a bare value
 //   text     := '"' chars '"'             \" and \\ are escapes
 //   duration := NUMBER("ms"|"s")          1500ms, 30s
@@ -30,18 +37,14 @@
 import {
   ACTION_SPECS,
   ACTION_TYPES,
-  ANCHOR_IDS,
-  ANY_ANCHOR_IDS,
-  GRAPH_SERIES,
   GRAPH_STRETCHES,
   HOLD_MAX_MS_LIMIT,
-  PREDICATE_NAMES,
-  REGION_NAMES,
   SURFACE_IDS,
   TEXT_MAX_LENGTH,
+  WILDFIRE_VOCABULARY,
 } from "@hazbot/contracts";
-import type { Action, ActionType, ParamSpec, PredicateName, RegionRef, Target } from "@hazbot/contracts";
-import { validateAction } from "../../actions/validate";
+import type { Action, ActionType, ParamSpec, PredicateName, RegionRef, SimVocabulary, Target } from "@hazbot/contracts";
+import { createValidator, validateAction as validateWildfireAction, type Validator } from "../../actions/validate";
 
 // ---- Canonical JSON ---------------------------------------------------------
 
@@ -134,6 +137,35 @@ type Parsed<T> = { ok: true; value: T } | { ok: false; message: string };
 const good = <T>(value: T): Parsed<T> => ({ ok: true, value });
 const bad = (message: string): Parsed<never> => ({ ok: false, message });
 
+// The lists of one simulation's vocabulary, and its validator.
+interface Lang {
+  readonly anyAnchors: readonly string[];
+  readonly gateAnchors: readonly string[];
+  readonly regions: readonly string[];
+  readonly graphSeries: readonly string[];
+  readonly predicates: readonly string[];
+  readonly validateAction: Validator["validateAction"];
+}
+
+const langOf = (vocabulary: SimVocabulary, validateAction: Validator["validateAction"]): Lang => ({
+  anyAnchors: Object.keys(vocabulary.anchors),
+  gateAnchors: vocabulary.gateAnchors?.ids ?? [],
+  regions: vocabulary.regions,
+  graphSeries: vocabulary.graphSeries,
+  predicates: vocabulary.predicates ?? [],
+  validateAction,
+});
+
+// A closed list for a message; an empty one reads "none".
+const known = (list: readonly string[]): string => (list.length > 0 ? list.join(", ") : "none");
+
+// Wildfire's, made once: the default for every export below.
+const WILDFIRE_LANG = langOf(WILDFIRE_VOCABULARY, validateWildfireAction);
+const langFor = (vocabulary: SimVocabulary | undefined): Lang =>
+  vocabulary === undefined || vocabulary === WILDFIRE_VOCABULARY
+    ? WILDFIRE_LANG
+    : langOf(vocabulary, createValidator(vocabulary).validateAction);
+
 export function parseDuration(s: string, label = "duration"): Parsed<number> {
   const m = /^(\d+(?:\.\d+)?)(ms|s)$/.exec(s);
   if (!m) return bad(`${label} must look like 30s or 1500ms, got ${JSON.stringify(s)}`);
@@ -143,12 +175,12 @@ export function parseDuration(s: string, label = "duration"): Parsed<number> {
   return good(ms);
 }
 
-function parseRegion(s: string): Parsed<RegionRef> {
+function parseRegion(lang: Lang, s: string): Parsed<RegionRef> {
   const raw = s.startsWith("region:") ? s.slice("region:".length) : s;
   const parts = raw.split(":");
   const name = parts[0]!;
-  if (!(REGION_NAMES as readonly string[]).includes(name)) {
-    return bad(`no such region ${JSON.stringify(name)} (known: ${REGION_NAMES.join(", ")})`);
+  if (!lang.regions.includes(name)) {
+    return bad(`no such region ${JSON.stringify(name)} (known: ${known(lang.regions)})`);
   }
   if (parts.length > 2) return bad(`a region is NAME or NAME:INDEX, got ${JSON.stringify(s)}`);
   if (parts.length === 1) return good({ name } as RegionRef);
@@ -156,25 +188,25 @@ function parseRegion(s: string): Parsed<RegionRef> {
   return good({ name, index: Number(parts[1]) } as RegionRef);
 }
 
-function parseTarget(s: string): Parsed<Target> {
+function parseTarget(lang: Lang, s: string): Parsed<Target> {
   const colon = s.indexOf(":");
   const kind = colon < 0 ? s : s.slice(0, colon);
   const rest = colon < 0 ? "" : s.slice(colon + 1);
   if (kind === "region") {
-    const r = parseRegion(rest);
+    const r = parseRegion(lang, rest);
     return r.ok ? good({ kind: "region", region: r.value }) : r;
   }
   if (kind === "anchor" || kind === "surface") {
-    const list: readonly string[] = kind === "anchor" ? ANY_ANCHOR_IDS : SURFACE_IDS;
-    if (!list.includes(rest)) return bad(`no such ${kind} ${JSON.stringify(rest)} (known: ${list.join(", ")})`);
+    const list: readonly string[] = kind === "anchor" ? lang.anyAnchors : SURFACE_IDS;
+    if (!list.includes(rest)) return bad(`no such ${kind} ${JSON.stringify(rest)} (known: ${known(list)})`);
     return good({ kind, id: rest } as Target);
   }
   if (kind === "graph") {
     const parts = rest.split(":");
     if (parts.length !== 2) return bad(`a graph target is graph:SERIES:STRETCH, got ${JSON.stringify(s)}`);
     const [series, stretch] = parts as [string, string];
-    if (!(GRAPH_SERIES as readonly string[]).includes(series)) {
-      return bad(`no such graph series ${JSON.stringify(series)} (known: ${GRAPH_SERIES.join(", ")})`);
+    if (!lang.graphSeries.includes(series)) {
+      return bad(`no such graph series ${JSON.stringify(series)} (known: ${known(lang.graphSeries)})`);
     }
     if (!(GRAPH_STRETCHES as readonly string[]).includes(stretch)) {
       return bad(`no such graph stretch ${JSON.stringify(stretch)} (known: ${GRAPH_STRETCHES.join(", ")})`);
@@ -187,10 +219,16 @@ function parseTarget(s: string): Parsed<Target> {
 function parseAnchor(name: string, text: string, list: readonly string[]): Parsed<string> {
   return list.includes(text)
     ? good(text)
-    : bad(`${name} names no known anchor ${JSON.stringify(text)} (known: ${list.join(", ")})`);
+    : bad(`${name} names no known anchor ${JSON.stringify(text)} (known: ${known(list)})`);
 }
 
-function parseParam(spec: ParamSpec, name: string, tok: Token): Parsed<unknown> {
+function parseEnum(values: readonly string[], name: string, text: string): Parsed<string> {
+  return values.includes(text)
+    ? good(text)
+    : bad(`${name} must be one of ${values.join(", ")}; got ${JSON.stringify(text)}`);
+}
+
+function parseParam(lang: Lang, spec: ParamSpec, name: string, tok: Token): Parsed<unknown> {
   if (spec.kind === "text") {
     if (!tok.quoted) return bad(`${name} must be text in "double quotes"`);
     if (tok.text.trim().length === 0) return bad(`${name} must not be empty`);
@@ -199,22 +237,23 @@ function parseParam(spec: ParamSpec, name: string, tok: Token): Parsed<unknown> 
   }
   if (tok.quoted) return bad(`${name} must not be in quotes, got ${JSON.stringify(tok.text)}`);
   switch (spec.kind) {
-    case "target": return parseTarget(tok.text);
-    case "region": return parseRegion(tok.text);
-    case "anchor": return parseAnchor(name, tok.text, ANCHOR_IDS);
-    case "anyAnchor": return parseAnchor(name, tok.text, ANY_ANCHOR_IDS);
+    case "target": return parseTarget(lang, tok.text);
+    case "region": return parseRegion(lang, tok.text);
+    case "anchor": return parseAnchor(name, tok.text, lang.gateAnchors);
+    case "anyAnchor": return parseAnchor(name, tok.text, lang.anyAnchors);
     case "durationMs": return parseDuration(tok.text, name);
-    case "enum":
-      return spec.values.includes(tok.text)
-        ? good(tok.text)
-        : bad(`${name} must be one of ${spec.values.join(", ")}; got ${JSON.stringify(tok.text)}`);
+    // Plan 004, S7: parsed as the enums they were, from the vocabulary's list.
+    case "graphSeries": return parseEnum(lang.graphSeries, name, tok.text);
+    case "predicate": return parseEnum(lang.predicates, name, tok.text);
+    case "enum": return parseEnum(spec.values, name, tok.text);
   }
 }
 
 const paramsOf = (type: ActionType): [string, ParamSpec][] =>
   Object.entries(ACTION_SPECS[type].params as Record<string, ParamSpec>);
 
-const isPredicate = (s: string): s is PredicateName => (PREDICATE_NAMES as readonly string[]).includes(s);
+// `PredicateName` stays wildfire's (K3); a simulation's predicates are a subset.
+const isPredicate = (lang: Lang, s: string): s is PredicateName => lang.predicates.includes(s);
 const isVerb = (s: string): s is ActionType => Object.hasOwn(ACTION_SPECS, s);
 
 // ---- Parsing one line --------------------------------------------------------
@@ -224,7 +263,7 @@ type LineResult =
   | { ok: false; kind: ScriptErrorKind; message: string };
 const fail = (kind: ScriptErrorKind, message: string): LineResult => ({ ok: false, kind, message });
 
-function parseLine(tokens: Token[], line: number): LineResult {
+function parseLine(lang: Lang, tokens: Token[], line: number): LineResult {
   const head = tokens[0]!;
   const word = head.quoted ? "" : head.text;
   const args = tokens.slice(1);
@@ -232,14 +271,14 @@ function parseLine(tokens: Token[], line: number): LineResult {
   if (word === "on") {
     if (args.length !== 1) return fail("wrong-argument-count", `on takes one predicate, got ${args.length} argument(s)`);
     const p = args[0]!.text;
-    if (args[0]!.quoted || !isPredicate(p)) return fail("unknown-predicate", `unknown predicate ${JSON.stringify(p)} (known: ${PREDICATE_NAMES.join(", ")})`);
+    if (args[0]!.quoted || !isPredicate(lang, p)) return fail("unknown-predicate", `unknown predicate ${JSON.stringify(p)} (known: ${known(lang.predicates)})`);
     return { ok: true, step: { kind: "on", predicate: p } };
   }
   if (word === "wait") {
     if (args[0] !== undefined && !args[0].quoted && args[0].text === "for") {
       if (args.length !== 2) return fail("wrong-argument-count", `wait for takes one predicate, got ${args.length - 1} argument(s)`);
       const p = args[1]!.text;
-      if (args[1]!.quoted || !isPredicate(p)) return fail("unknown-predicate", `unknown predicate ${JSON.stringify(p)} (known: ${PREDICATE_NAMES.join(", ")})`);
+      if (args[1]!.quoted || !isPredicate(lang, p)) return fail("unknown-predicate", `unknown predicate ${JSON.stringify(p)} (known: ${known(lang.predicates)})`);
       return { ok: true, step: { kind: "waitFor", line, predicate: p } };
     }
     if (args.length !== 1) return fail("wrong-argument-count", `wait takes one duration (or "for PREDICATE"), got ${args.length} argument(s)`);
@@ -257,26 +296,26 @@ function parseLine(tokens: Token[], line: number): LineResult {
   const action: Record<string, unknown> = { type: word };
   for (let i = 0; i < params.length; i++) {
     const [name, spec] = params[i]!;
-    const r = parseParam(spec, `${word} ${name}`, args[i]!);
+    const r = parseParam(lang, spec, `${word} ${name}`, args[i]!);
     if (!r.ok) return fail("bad-argument", r.message);
     action[name] = r.value;
   }
-  const v = validateAction(action);
+  const v = lang.validateAction(action);
   if (!v.ok) return fail("bad-argument", v.reason);
   return { ok: true, step: { kind: "action", line, action: v.value } };
 }
 
 // ---- parseScript --------------------------------------------------------------
 
-export function parseScript(text: string): ParseResult {
+export function parseScript(text: string, vocabulary?: SimVocabulary): ParseResult {
   try {
-    return parseUnsafe(text);
+    return parseUnsafe(langFor(vocabulary), text);
   } catch (e) {
     return { ok: false, errors: [{ line: 0, kind: "invalid-script", message: `the script could not be read: ${String(e)}` }] };
   }
 }
 
-function parseUnsafe(text: string): ParseResult {
+function parseUnsafe(lang: Lang, text: string): ParseResult {
   if (typeof text !== "string") return { ok: false, errors: [{ line: 0, kind: "invalid-script", message: "a script must be text" }] };
   const lines = text.split(/\r\n|\r|\n/);
   if (lines.length > MAX_SCRIPT_LINES) {
@@ -310,7 +349,7 @@ function parseUnsafe(text: string): ParseResult {
     if (tk.tokens.length === 0) continue;
     const indented = indent > 0;
     if (!indented) { closeBlock(); skipBlock = false; }
-    const r = parseLine(tk.tokens, line);
+    const r = parseLine(lang, tk.tokens, line);
     if (!r.ok) {
       errors.push({ line, kind: r.kind, message: r.message });
       if (!indented && tk.tokens[0]!.text === "on" && !tk.tokens[0]!.quoted) skipBlock = true;
@@ -388,7 +427,8 @@ const lineOf = (x: unknown): number => (isObj(x) && typeof x.line === "number" &
 // Structural validation of canonical JSON arriving from elsewhere. Agrees with
 // schema.json (which is buildScriptSchema() written out; a test keeps them
 // equal). Returns a fresh copy holding only the known keys.
-export function validateScript(json: unknown): ParseResult {
+export function validateScript(json: unknown, vocabulary?: SimVocabulary): ParseResult {
+  const lang = langFor(vocabulary);
   const errors: ScriptError[] = [];
   const err = (line: number, path: string, message: string, kind: ScriptErrorKind = "invalid-script") =>
     errors.push({ line, kind, message, path });
@@ -411,7 +451,7 @@ export function validateScript(json: unknown): ParseResult {
       };
       if (x.kind === "action") {
         allowed(["kind", "line", "action"]);
-        const a = validateAction(x.action);
+        const a = lang.validateAction(x.action);
         if (!a.ok) {
           err(ln, `${path}.action`, a.reason, a.code === "unknown-type" ? "unknown-verb" : "bad-argument");
           return null;
@@ -420,7 +460,7 @@ export function validateScript(json: unknown): ParseResult {
       }
       if (x.kind === "waitFor") {
         allowed(["kind", "line", "predicate"]);
-        if (typeof x.predicate !== "string" || !isPredicate(x.predicate)) {
+        if (typeof x.predicate !== "string" || !isPredicate(lang, x.predicate)) {
           err(ln, `${path}.predicate`, `unknown predicate ${JSON.stringify(x.predicate)}`, "unknown-predicate");
           return null;
         }
@@ -445,7 +485,7 @@ export function validateScript(json: unknown): ParseResult {
         const ln = lineOf(x);
         for (const k of Object.keys(x)) if (!["kind", "line", "predicate", "steps"].includes(k)) err(ln, `${path}.${k}`, `unknown key ${k}`);
         if (ln === 0) err(0, `${path}.line`, "line must be a whole number of at least 1");
-        const predOk = typeof x.predicate === "string" && isPredicate(x.predicate);
+        const predOk = typeof x.predicate === "string" && isPredicate(lang, x.predicate);
         if (!predOk) err(ln, `${path}.predicate`, `unknown predicate ${JSON.stringify(x.predicate)}`, "unknown-predicate");
         if (!Array.isArray(x.steps) || x.steps.length === 0) {
           err(ln, `${path}.steps`, "an on block needs at least one step", "empty-block");
@@ -477,7 +517,7 @@ export function validateScript(json: unknown): ParseResult {
 
 type Json = Record<string, unknown>;
 
-function paramSchema(spec: ParamSpec): Json {
+function paramSchema(lang: Lang, spec: ParamSpec): Json {
   switch (spec.kind) {
     case "target": return { $ref: "#/$defs/target" };
     case "region": return { $ref: "#/$defs/regionRef" };
@@ -485,13 +525,17 @@ function paramSchema(spec: ParamSpec): Json {
     case "anyAnchor": return { $ref: "#/$defs/anyAnchorId" };
     case "text": return { type: "string", minLength: 1, maxLength: TEXT_MAX_LENGTH, pattern: "\\S" };
     case "durationMs": return { type: "number", exclusiveMinimum: 0, maximum: HOLD_MAX_MS_LIMIT };
+    // Plan 004, S7: the same inline enum the table used to hold.
+    case "graphSeries": return { enum: [...lang.graphSeries] };
+    case "predicate": return { enum: [...lang.predicates] };
     case "enum": return { enum: [...spec.values] };
   }
 }
 
 // The JSON Schema (draft 2020-12) for canonical scripts, derived from the
 // contracts. schema.json is this value written out; a test keeps them equal.
-export function buildScriptSchema(): Json {
+export function buildScriptSchema(vocabulary?: SimVocabulary): Json {
+  const lang = langFor(vocabulary);
   const actionDefs = ACTION_TYPES.map((type) => {
     const params = paramsOf(type);
     return {
@@ -500,7 +544,7 @@ export function buildScriptSchema(): Json {
       additionalProperties: false,
       properties: {
         type: { const: type },
-        ...Object.fromEntries(params.map(([n, s]) => [n, paramSchema(s)])),
+        ...Object.fromEntries(params.map(([n, s]) => [n, paramSchema(lang, s)])),
       },
     };
   });
@@ -518,22 +562,22 @@ export function buildScriptSchema(): Json {
     },
     $defs: {
       verb: { enum: [...ACTION_TYPES] },
-      predicate: { enum: [...PREDICATE_NAMES] },
-      anchorId: { enum: [...ANCHOR_IDS] },
-      anyAnchorId: { enum: [...ANY_ANCHOR_IDS] },
+      predicate: { enum: [...lang.predicates] },
+      anchorId: { enum: [...lang.gateAnchors] },
+      anyAnchorId: { enum: [...lang.anyAnchors] },
       surfaceId: { enum: [...SURFACE_IDS] },
       regionRef: {
         type: "object",
         required: ["name"],
         additionalProperties: false,
-        properties: { name: { enum: [...REGION_NAMES] }, index: { type: "integer", minimum: 0 } },
+        properties: { name: { enum: [...lang.regions] }, index: { type: "integer", minimum: 0 } },
       },
       target: {
         oneOf: [
           { type: "object", required: ["kind", "id"], additionalProperties: false, properties: { kind: { const: "anchor" }, id: { $ref: "#/$defs/anyAnchorId" } } },
           { type: "object", required: ["kind", "id"], additionalProperties: false, properties: { kind: { const: "surface" }, id: { $ref: "#/$defs/surfaceId" } } },
           { type: "object", required: ["kind", "region"], additionalProperties: false, properties: { kind: { const: "region" }, region: { $ref: "#/$defs/regionRef" } } },
-          { type: "object", required: ["kind", "series", "stretch"], additionalProperties: false, properties: { kind: { const: "graph" }, series: { enum: [...GRAPH_SERIES] }, stretch: { enum: [...GRAPH_STRETCHES] } } },
+          { type: "object", required: ["kind", "series", "stretch"], additionalProperties: false, properties: { kind: { const: "graph" }, series: { enum: [...lang.graphSeries] }, stretch: { enum: [...GRAPH_STRETCHES] } } },
         ],
       },
       action: { oneOf: actionDefs },

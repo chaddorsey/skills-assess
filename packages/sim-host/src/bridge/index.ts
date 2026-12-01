@@ -13,7 +13,17 @@
 // pixels (what `getBoundingClientRect` gives on the host page, what
 // `page.mouse.click` takes). Cells are the simulation's grid cells, x right,
 // y up the terrain (row 0 is the near edge), row-major index y*gridWidth+x.
+//
+// Plan 004, unit S7 (K3, K7): the bridge is made for ONE simulation, from its
+// adapter: `createBridge(iframe, adapter)`. Anchor lookup uses the adapter's
+// vocabulary (id -> locator); graph reading, region location and camera
+// access use the adapter's `graphRead`, `regions` and `camera` members. A
+// member that is absent leaves that part of the bridge reading nothing (null,
+// [], not found), and the page refuses the actions that need it
+// (apps/activity/src/features/actions.ts). A member that is present but is not
+// the reader the bridge needs is an error at creation, never a silent skip.
 import type {
+  AnchorLocator,
   AnchorLookup,
   CameraPose,
   CameraSnapshot,
@@ -31,21 +41,22 @@ import type {
 } from "@hazbot/contracts";
 import { anchorRect } from "./anchors";
 import { createBlocking } from "./blocking";
-import { framePose, readLimits, snapshotCamera, writePose, type CameraLimits } from "./camera";
+import { framePose, isSimCamera, readLimits, snapshotCamera, writePose, type CameraLimits, type SimCamera } from "./camera";
 import { clearHighlight, getHighlight, setHighlight, type HighlightState } from "./highlight";
 import {
-  readGraph,
+  isGraphReader,
   readGraphRange,
   setGraphHighlight,
   setGraphOpen,
   setGraphRange,
   type GraphRangeOutcome,
   type GraphTabOutcome,
+  type SimGraphReader,
 } from "./graph";
 import { createPointerWatch } from "./pointer";
 import { projectCell, projectCells } from "./projection";
-import { createReachIn, type NotReadyReason, type SimStatus } from "./reach-in";
-import { deriveRegions, findRegion } from "./regions";
+import { createReachIn, type NotReadyReason, type ReachIn, type SimStatus } from "./reach-in";
+import { findRegion, isRegionLocator, type SimRegionLocator } from "./regions";
 
 export interface BridgeStatus {
   // True when the document, `sim`, its data and the camera are all there.
@@ -60,14 +71,19 @@ export interface Bridge {
   ready(): boolean;
   status(): BridgeStatus;
 
-  // A control's rectangle. `{found:false}` when there is no such element now.
+  // A control's rectangle, by its anchor id in the simulation's vocabulary
+  // (found by that anchor's locator). `{found:false}` when there is no such
+  // element now, or the vocabulary has no such anchor.
   anchorRect(testId: string): AnchorLookup;
 
-  // Fire state, zone and elevation of every cell; sparks and towns as cells.
+  // The cell state the simulation's regions are derived from, where it has
+  // one (wildfire: fire state, zone and elevation of every cell; sparks and
+  // towns as cells). Null without one, or while not ready.
   readCellState(): CellStateSnapshot | null;
-  // Named regions derived from the cell state. Cached: recomputed only when
-  // the simulation's `cellsStateFlag`, grid size, sparks or towns change, or
-  // the frame reloads. Empty while not ready.
+  // The simulation's named regions (its region locator). Cached: recomputed
+  // only when the locator's key changes (wildfire: `cellsStateFlag`, grid
+  // size, sparks or towns), or the frame reloads. Empty while not ready, and
+  // for a simulation with no region locator.
   regions(): readonly Region[];
   // One region; an omitted index means 0. Null when there is none.
   region(ref: RegionRef): Region | null;
@@ -133,8 +149,57 @@ export interface Bridge {
   dispose(): void;
 }
 
-export function createBridge(iframe: HTMLIFrameElement): Bridge {
-  const reach = createReachIn(iframe);
+// What the bridge takes from the simulation's adapter (a `SimAdapter` is one).
+// The three readers are typed `unknown` in contracts (K4); the bridge checks
+// their shape here.
+export interface BridgeSim {
+  readonly key?: string;
+  readonly vocabulary: { readonly anchors: { readonly [id: string]: AnchorLocator } };
+  readonly graphRead?: unknown;
+  readonly regions?: unknown;
+  readonly camera?: unknown;
+}
+
+// The parts, checked.
+export interface SimBridgeParts {
+  readonly anchors: { readonly [id: string]: AnchorLocator };
+  readonly graphRead: SimGraphReader | null;
+  readonly regions: SimRegionLocator | null;
+  readonly camera: SimCamera | null;
+}
+
+// The adapter's members as bridge parts; throws, naming the simulation and the
+// member, when a present member is not the reader the bridge needs.
+export function bridgeParts(sim: BridgeSim): SimBridgeParts {
+  const who = `the simulation${sim.key ? ` "${sim.key}"` : ""}`;
+  const check = <T>(name: string, value: unknown, is: (x: unknown) => x is T, shape: string): T | null => {
+    if (value === undefined) return null;
+    if (!is(value)) throw new Error(`${who} has a ${name} member that is not ${shape}`);
+    return value;
+  };
+  return {
+    anchors: sim.vocabulary.anchors,
+    graphRead: check("graphRead", sim.graphRead, isGraphReader, "a graph reader ({read(reach)})"),
+    regions: check("regions", sim.regions, isRegionLocator, "a region locator ({key(reach), locate(reach)})"),
+    camera: check("camera", sim.camera, isSimCamera, "camera access ({camera(reach), controls(reach), limits})"),
+  };
+}
+
+export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge {
+  const parts = bridgeParts(sim);
+  const frameReach = createReachIn(iframe);
+  // The camera and its controls are the simulation's: every camera and
+  // projection function below gets them through this view of the frame.
+  const camera = parts.camera;
+  const reach: ReachIn = {
+    ...frameReach,
+    camera: () => (camera ? camera.camera(frameReach) : { ok: false, reason: "no-camera" }),
+    controls: () => (camera ? camera.controls(frameReach) : { ok: false, reason: "no-controls" }),
+  };
+  const limits = camera?.limits ?? null;
+  const graphRead = (): GraphSnapshot | null => parts.graphRead?.read(reach) ?? null;
+  const anchorOf = (id: string): AnchorLocator | undefined =>
+    Object.hasOwn(parts.anchors, id) ? parts.anchors[id] : undefined;
   const blocking = createBlocking(reach);
   const pointer = createPointerWatch(reach);
 
@@ -147,12 +212,14 @@ export function createBridge(iframe: HTMLIFrameElement): Bridge {
   });
 
   const regions = (): readonly Region[] => {
-    const key = reach.regionsKey();
-    if (!key.ok) return [];
-    if (cache && cache.key === key.value) return cache.regions;
-    const state = reach.readCellState();
-    if (!state.ok) return [];
-    cache = { key: key.value, regions: deriveRegions(state.value) };
+    const locator = parts.regions;
+    if (!locator) return [];
+    const key = locator.key(reach);
+    if (key === null) return [];
+    if (cache && cache.key === key) return cache.regions;
+    const found = locator.locate(reach);
+    if (!found) return [];
+    cache = { key, regions: found };
     return cache.regions;
   };
 
@@ -165,11 +232,8 @@ export function createBridge(iframe: HTMLIFrameElement): Bridge {
   return {
     ready: () => reach.notReady() === null,
     status,
-    anchorRect: (testId) => anchorRect(reach, testId),
-    readCellState() {
-      const state = reach.readCellState();
-      return state.ok ? state.value : null;
-    },
+    anchorRect: (testId) => anchorRect(reach, testId, anchorOf(testId)),
+    readCellState: () => parts.regions?.cellState?.(reach) ?? null,
     regions,
     region: (ref) => findRegion(regions(), ref),
     projectCell: (cell) => projectCell(reach, cell),
@@ -177,8 +241,8 @@ export function createBridge(iframe: HTMLIFrameElement): Bridge {
     camera: {
       readCamera: () => snapshotCamera(reach),
       writePose: (pose) => writePose(reach, pose),
-      framePose: (bounds) => framePose(reach, bounds),
-      limits: () => readLimits(reach),
+      framePose: (bounds) => (limits ? framePose(reach, bounds, limits) : null),
+      limits: () => (limits ? readLimits(reach, limits) : null),
     },
     highlight: {
       setHighlight: (request) => setHighlight(reach, request),
@@ -192,12 +256,12 @@ export function createBridge(iframe: HTMLIFrameElement): Bridge {
       onDown: (listener) => pointer.onDown(listener),
     },
     graph: {
-      read: () => readGraph(reach),
+      read: graphRead,
       highlight: (spec) => setGraphHighlight(reach, spec),
-      open: () => setGraphOpen(reach, true),
-      close: () => setGraphOpen(reach, false),
+      open: () => setGraphOpen(reach, graphRead, true),
+      close: () => setGraphOpen(reach, graphRead, false),
       range: () => readGraphRange(reach),
-      setRange: (range) => setGraphRange(reach, range),
+      setRange: (range) => setGraphRange(reach, graphRead, range),
     },
     watching: () => blocking.watching(),
     dispose() {
@@ -209,12 +273,13 @@ export function createBridge(iframe: HTMLIFrameElement): Bridge {
   };
 }
 
-export type { NotReadyReason, Reach, ReachIn, SimStatus } from "./reach-in";
+export type { LiveCamera, LiveControls, LiveModel, NotReadyReason, Reach, ReachIn, SimStatus } from "./reach-in";
 export { createReachIn } from "./reach-in";
-export type { CameraLimits, WorldBox } from "./camera";
+export type { CameraLimits, SimCamera, WorldBox } from "./camera";
 export { framePoseForBox } from "./camera";
 export type { HighlightState } from "./highlight";
-export type { GraphRangeOutcome, GraphTabOutcome, Stretch } from "./graph";
+export type { GraphRangeOutcome, GraphTabOutcome, SimGraphReader, Stretch } from "./graph";
 export { drawnSeries, largestRisePx, pointOnGraph, steepestStretch, wholeLinePoint } from "./graph";
 export { cellToWorld, projectWorld } from "./projection";
-export { deriveRegions, findRegion, FIRE_STATE } from "./regions";
+export type { SimRegionLocator } from "./regions";
+export { findRegion } from "./regions";

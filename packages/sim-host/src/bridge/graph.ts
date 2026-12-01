@@ -15,84 +15,32 @@
 //
 // Pure helpers below (`steepestStretch`, `wholeLinePoint`, `pointOnGraph`)
 // choose a page point on a drawn line; they read only a `GraphSnapshot`.
-import type { AxisRange, GraphRange, GraphRangeControl, GraphHighlightSpec, GraphPoint, GraphLine, GraphSnapshot, Point, Rect } from "@hazbot/contracts";
+//
+// Plan 004, unit S7: READING the graph is the simulation's (`SimGraphReader`,
+// the adapter's `graphRead`); wildfire's — patch 0003's field mapping (zone,
+// hour, acres) — moved to `../sims/wildfire-model/graph.ts`. What stays here
+// is generic geometry and wildfire's graph CONTROL (the tab, the range control
+// and the halo: `graphControl`, which no other simulation has in plan 004).
+// Both presses stay in reach-in.ts and take no argument.
+import type { GraphRange, GraphRangeControl, GraphHighlightSpec, GraphPoint, GraphLine, GraphSnapshot, Point, Rect } from "@hazbot/contracts";
 import { GRAPH_RANGE_LABELS, type ReachIn } from "./reach-in";
 
-const num = (v: unknown): number => (typeof v === "number" ? v : Number(v));
 const finite = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
-// The patch's `get()` result, shape-checked. Everything is copied into plain
-// data in this realm; anything malformed reads as "no chart".
-function toSnapshot(raw: any, frame: Rect): GraphSnapshot {
-  const open = raw?.open === true;
-  const allData = raw?.allData === true;
-  const c = raw?.canvas;
-  const p = raw?.plot;
-  const empty: GraphSnapshot = {
-    open, allData, canvas: null, plot: null, hours: null, acres: null, series: [],
-    highlight: toSpec(raw?.highlight),
-  };
-  if (!c || !p) return empty;
-  const left = num(c.left);
-  const top = num(c.top);
-  const chartWidth = num(c.chartWidth);
-  const chartHeight = num(c.chartHeight);
-  const width = num(c.width);
-  const height = num(c.height);
-  if (![left, top, width, height, chartWidth, chartHeight].every(finite) || chartWidth <= 0 || chartHeight <= 0) return empty;
-  // Chart pixels -> host page: the canvas's rectangle in the frame, scaled
-  // should its CSS box differ from the chart's own size, plus the frame.
-  const sx = width / chartWidth;
-  const sy = height / chartHeight;
-  const toX = (x: number): number => frame.x + left + x * sx;
-  const toY = (y: number): number => frame.y + top + y * sy;
-  const plot = { x: toX(num(p.left)), y: toY(num(p.top)), width: (num(p.right) - num(p.left)) * sx, height: (num(p.bottom) - num(p.top)) * sy };
-  if (![plot.x, plot.y, plot.width, plot.height].every(finite)) return empty;
-  const range = (r: any): AxisRange | null => (r && finite(num(r.min)) && finite(num(r.max)) ? { min: num(r.min), max: num(r.max) } : null);
-  const series: GraphLine[] = Array.from((raw.series ?? []) as ArrayLike<any>, (s) => ({
-    zone: num(s?.zone),
-    color: String(s?.color ?? ""),
-    visible: s?.visible !== false,
-    points: Array.from((s?.points ?? []) as ArrayLike<any>, (q): GraphPoint => ({
-      hour: num(q?.hour),
-      acres: num(q?.acres),
-      x: toX(num(q?.x)),
-      y: toY(num(q?.y)),
-    })).filter((q) => finite(q.hour) && finite(q.acres) && finite(q.x) && finite(q.y)),
-  })).filter((s) => Number.isInteger(s.zone));
-  return {
-    open,
-    allData,
-    canvas: { x: frame.x + left, y: frame.y + top, width, height },
-    plot,
-    hours: range(raw.hours),
-    acres: range(raw.acres),
-    series,
-    highlight: toSpec(raw.highlight),
-  };
+// PLAN 004, S7: a simulation's graph reader (the adapter's `graphRead`
+// member; K7 keeps it apart from `graphControl`). It returns the graph as it
+// is drawn now, in host-page pixels, or null when the simulation has no chart
+// to read. Wildfire's reads patch 0003's hook
+// (`../sims/wildfire-model/graph.ts`).
+export interface SimGraphReader {
+  read(reach: ReachIn): GraphSnapshot | null;
 }
 
-function toSpec(raw: any): GraphHighlightSpec | null {
-  if (!raw || !Number.isInteger(raw.zone)) return null;
-  const spec: { zone: number; fromHour?: number; toHour?: number } = { zone: raw.zone };
-  if (finite(raw.fromHour)) spec.fromHour = raw.fromHour;
-  if (finite(raw.toHour)) spec.toHour = raw.toHour;
-  return spec;
-}
+export const isGraphReader = (x: unknown): x is SimGraphReader =>
+  typeof x === "object" && x !== null && typeof (x as SimGraphReader).read === "function";
 
-// The graph now, in host-page pixels; null when patch 0003's hook is absent
-// (simulation not loaded).
-export function readGraph(reach: ReachIn): GraphSnapshot | null {
-  const hook = reach.graph();
-  if (!hook.ok) return null;
-  let raw: unknown;
-  try {
-    raw = hook.value.get();
-  } catch {
-    return null;
-  }
-  return toSnapshot(raw, reach.frameRect());
-}
+// A reader for the bridge to use: the simulation's, or none (null).
+export type GraphRead = () => GraphSnapshot | null;
 
 // Marks a series (or its hours from..to) in the chart's own drawing, or
 // removes the mark with null. False when the hook is absent or the spec is
@@ -118,8 +66,9 @@ export function setGraphHighlight(reach: ReachIn, spec: GraphHighlightSpec | nul
 // the wanted state; nothing pressed), or null (no hook or no tab: not pressed).
 export type GraphTabOutcome = "pressed" | "already" | null;
 
-export function setGraphOpen(reach: ReachIn, open: boolean): GraphTabOutcome {
-  const now = readGraph(reach);
+// `read` is the simulation's graph reader, bound to the frame.
+export function setGraphOpen(reach: ReachIn, read: GraphRead, open: boolean): GraphTabOutcome {
+  const now = read();
   if (!now) return null;
   if (now.open === open) return "already";
   const pressed = reach.pressGraphTab();
@@ -145,9 +94,9 @@ export function readGraphRange(reach: ReachIn): GraphRangeControl | null {
 // or no control: not pressed).
 export type GraphRangeOutcome = "pressed" | "already" | "closed" | null;
 
-export function setGraphRange(reach: ReachIn, range: GraphRange): GraphRangeOutcome {
+export function setGraphRange(reach: ReachIn, read: GraphRead, range: GraphRange): GraphRangeOutcome {
   if (range !== "all" && range !== "recent") return null;
-  const now = readGraph(reach);
+  const now = read();
   if (!now) return null;
   if (!now.open) return "closed";
   const control = readGraphRange(reach);

@@ -16,6 +16,7 @@ import type {
   Permissions,
   RejectionCode,
   Shield,
+  SimVocabulary,
   Source,
 } from "@hazbot/contracts";
 import { createRealisers } from "../realisers/index";
@@ -23,7 +24,7 @@ import type { Realiser, RealiserContext, RealiserPorts, RealiserResult, Realiser
 import { createCountingShield, createHoldManager, defaultTimers } from "./holds";
 import type { ActiveHold, EventStreamPort, PassableShield, RecordPort, Timers } from "./holds";
 import { checkPermission } from "./permissions";
-import { validateRequest } from "./validate";
+import { createValidator, validateRequest } from "./validate";
 
 export type {
   CharacterPort,
@@ -75,6 +76,12 @@ export interface DispatcherOptions {
   readonly shield?: Shield;
   readonly queueLifetimeMs?: number;
   readonly maxRealiseMs?: number;
+  // Plan 004, unit S7 (K3): the page's simulation's vocabulary; requests are
+  // validated against it. The page always passes it (features/actions.ts).
+  // Without it the dispatcher validates with `validateRequest`, the existing
+  // export bound to wildfire, so the tests and engine test kits that build a
+  // dispatcher are unchanged (amendment 90).
+  readonly vocabulary?: SimVocabulary;
 }
 
 export interface Dispatcher {
@@ -176,6 +183,7 @@ export function createDispatcher(options: DispatcherOptions): Dispatcher {
   const maxRealiseMs = options.maxRealiseMs ?? DEFAULT_MAX_REALISE_MS;
   const shield: PassableShield = options.shield ?? createCountingShield();
   const holds = createHoldManager({ shield, record, stream, now, timers });
+  const validate = options.vocabulary ? createValidator(options.vocabulary).validateRequest : validateRequest;
 
   const context: RealiserContext = {
     ...options.context,
@@ -322,7 +330,7 @@ export function createDispatcher(options: DispatcherOptions): Dispatcher {
     if (disposed) {
       return settled(rejectEntry(sourceLabel(request), actionOf(request), "refused", "the dispatcher has been disposed"));
     }
-    const valid = validateRequest(request);
+    const valid = validate(request);
     if (!valid.ok) {
       return settled(rejectEntry(sourceLabel(request), actionOf(request), valid.code, valid.reason));
     }

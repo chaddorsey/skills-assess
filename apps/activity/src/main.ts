@@ -63,7 +63,7 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   const frame = createSimFrame(surface.simSlot, params, key, adapter.title);
   // Same task as the iframe's creation, so the listener is in place before the
   // simulation's first hello.
-  const host = createLaraHost({ iframe: frame });
+  const host = createLaraHost({ iframe: frame, interactiveName: adapter.interactiveName });
   const debug: DebugHandle = {
     events: () => host.events(),
     messages: () => host.messages(),
@@ -79,7 +79,7 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
 
   // Features, registered here and nowhere else.
   // Unit 8: the bridge into the simulation (window.__hazbot.bridge).
-  const bridge = createBridge(frame);
+  const bridge = createBridge(frame, adapter);
   registerFeature((c) => {
     c.debug.bridge = bridge;
   });

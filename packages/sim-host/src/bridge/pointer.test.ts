@@ -4,6 +4,11 @@
 // document), as in plain-data.test.ts.
 import { afterEach, describe, expect, it } from "vitest";
 import { createBridge, type Bridge } from "./index";
+import { WILDFIRE_VOCABULARY } from "@hazbot/contracts";
+import { wildfireCamera, wildfireGraphRead, wildfireRegionLocator } from "../sims/wildfire-model/index";
+
+// Plan 004, S7: the bridge is made for one simulation; these tests use wildfire's parts.
+const WILDFIRE = { key: "wildfire-model", vocabulary: WILDFIRE_VOCABULARY, graphRead: wildfireGraphRead, regions: wildfireRegionLocator, camera: wildfireCamera };
 
 function fakeFrame(): { iframe: HTMLIFrameElement; load(): Document } {
   const iframe = document.createElement("iframe");
@@ -32,7 +37,7 @@ afterEach(() => {
   while (bridges.length) bridges.pop()!.dispose();
 });
 const bridgeFor = (iframe: HTMLIFrameElement): Bridge => {
-  const b = createBridge(iframe);
+  const b = createBridge(iframe, WILDFIRE);
   bridges.push(b);
   return b;
 };

@@ -4,13 +4,17 @@
 // pixels, the canvas's rectangle in the simulation's viewport, and a tab that
 // toggles the panel when clicked.
 import { afterEach, describe, expect, it } from "vitest";
-import type { GraphPoint, GraphSnapshot } from "@hazbot/contracts";
+import { WILDFIRE_VOCABULARY, type GraphPoint, type GraphSnapshot } from "@hazbot/contracts";
 import { createBridge, type Bridge } from "./index";
+import { wildfireCamera, wildfireGraphRead, wildfireRegionLocator } from "../sims/wildfire-model/index";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { largestRisePx, pointOnGraph, steepestStretch, wholeLinePoint } from "./graph";
 import { createReachIn } from "./reach-in";
+
+// Plan 004, S7: the bridge is made for one simulation; these tests use wildfire's parts.
+const WILDFIRE = { key: "wildfire-model", vocabulary: WILDFIRE_VOCABULARY, graphRead: wildfireGraphRead, regions: wildfireRegionLocator, camera: wildfireCamera };
 
 const stubRect = (el: Element, left: number, top: number, width: number, height: number): void => {
   el.getBoundingClientRect = () =>
@@ -92,7 +96,7 @@ afterEach(() => {
   while (bridges.length) bridges.pop()!.dispose();
 });
 const bridgeFor = (win: unknown): Bridge => {
-  const b = createBridge(fakeFrame(win));
+  const b = createBridge(fakeFrame(win), WILDFIRE);
   bridges.push(b);
   return b;
 };

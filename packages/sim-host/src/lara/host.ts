@@ -43,6 +43,10 @@ export interface LaraHostOptions {
   readonly iframe: HTMLIFrameElement;
   readonly now?: () => number;
   readonly endpointFactory?: EndpointFactory;
+  // Plan 004, unit S7: the interactive's name in every `initInteractive`, the
+  // simulation's (its adapter's `interactiveName`); the page always passes it.
+  // Without it, wildfire's name, as before (`initInteractive` in messages.ts).
+  readonly interactiveName?: string;
 }
 
 export interface LaraHost {
@@ -138,7 +142,7 @@ export function createLaraHost(options: LaraHostOptions): LaraHost {
     onHello: () => {
       if (disposed) return;
       record("in", "hello", undefined, now());
-      send("initInteractive", initInteractive(state));
+      send("initInteractive", initInteractive(state, options.interactiveName));
     },
     onMessage: (type, content) => {
       if (disposed) return;

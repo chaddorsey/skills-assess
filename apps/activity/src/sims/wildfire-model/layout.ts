@@ -8,6 +8,7 @@
 // stated error naming the id otherwise (features/actions.ts, surfaceTables).
 
 import type { SimLayout } from "@hazbot/contracts";
+import { wildfireRegionLocator } from "@hazbot/sim-host/sims/wildfire-model";
 
 // The layout, with one wildfire-measured addition to contracts' `SimLayout`.
 export interface WildfireLayout extends SimLayout {
@@ -50,9 +51,13 @@ export const wildfireLayout: WildfireLayout = {
 //   (docs/completion/S6.md, "Rejected options").
 // - `regions` are derived by the bridge from the cell state. `standBeside`
 //   names the regions Hazbot stands beside as a whole, rather than at the
-//   point it attends to (a burn).
+//   point it attends to (a burn). Since plan 004 S7 (amendment 91(a)) the
+//   member also carries wildfire's region locator (`key`, `locate`,
+//   `cellState`: the cell-state reader and FIRE_STATE regions, in
+//   packages/sim-host/src/sims/wildfire-model/regions.ts), which the bridge
+//   is made with (`createBridge(frame, adapter)`).
 export const wildfireSurface = {
   graphControl: { patch: "patches/wildfire-model/0003-graph-hook.patch", hook: "hazbotGraph" },
   highlight: { patch: "patches/wildfire-model/0002-highlight-hook.patch", hook: "hazbotHighlight" },
-  regions: { standBeside: ["burned", "burning"] },
+  regions: { standBeside: ["burned", "burning"], ...wildfireRegionLocator },
 } as const;

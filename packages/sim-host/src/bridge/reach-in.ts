@@ -18,7 +18,13 @@
 //   point it at anything else (graph.test.ts asserts it). Camera
 //   pose and highlight writes go through the patch globals, in `camera.ts`
 //   and `highlight.ts`, which get the live objects from here per call.
-import type { CellRef, CellStateSnapshot, GridInfo, Rect } from "@hazbot/contracts";
+//
+// Plan 004, unit S7: what is one simulation's moved out to
+// `../sims/<key>/` (wildfire: the cell-state reader and the regions key, in
+// `../sims/wildfire-model/regions.ts`). Those modules reach the frame only
+// through this file: `model()` (the live `sim` with its grid), `global()` (a
+// window global by name) and `find()` (an element by an anchor's locator).
+import type { AnchorLocator, CellRef, GridInfo, Rect } from "@hazbot/contracts";
 
 export type NotReadyReason =
   // The frame is cross-origin, or detached from the document.
@@ -93,6 +99,18 @@ export interface LiveGraph {
   highlight(spec: { zone: number; fromHour?: number; toHour?: number } | null): void;
 }
 
+// The simulation's live model (`window.sim`) once its data is ready, with the
+// grid derived from it. The model's `cells` each carry an `elevation` (feet):
+// wildfire's and flood's both do (AUDIT §1.3, projection.ts). A live object:
+// for a simulation's own reader under `../sims/`, never returned from the
+// bridge.
+export interface LiveModel {
+  readonly sim: any;
+  readonly grid: GridInfo;
+  // Model feet per cell.
+  readonly cellSize: number;
+}
+
 export interface ReachIn {
   // Why the simulation cannot be read right now, or null when it can
   // (document, `sim`, data and the camera are all there).
@@ -103,16 +121,23 @@ export interface ReachIn {
   // The element carrying `data-testid`, or null. A live element: for
   // `anchors.ts` and `blocking.ts` only, never returned from the bridge.
   query(testId: string): Reach<Element | null>;
+  // PLAN 004, S7: the one element an anchor's locator names (a test id, a CSS
+  // selector, or a role plus its visible text), or null when there is none or
+  // more than one. A live element: for `anchors.ts` only.
+  find(locator: AnchorLocator): Reach<Element | null>;
   // The simulation's `<canvas>` rectangle, in the iframe's own viewport pixels.
   canvasRect(): Reach<Rect>;
   status(): Reach<SimStatus>;
-  readCellState(): Reach<CellStateSnapshot>;
+  // PLAN 004, S7: the live model once its data is ready (see LiveModel). For a
+  // simulation's own reader (wildfire's cell state, `../sims/wildfire-model/`).
+  model(): Reach<LiveModel>;
   // The grid and the elevation (feet) of each given cell, without copying the
   // whole grid. A cell outside the grid has elevation 0.
   readElevations(cells: readonly CellRef[]): Reach<{ grid: GridInfo; elevations: number[] }>;
-  // A cheap string that changes whenever what `regions` is derived from may
-  // have changed: `cellsStateFlag`, the grid size, the sparks and the towns.
-  regionsKey(): Reach<string>;
+  // PLAN 004, S7: a global of the simulation's window by name, live, or
+  // `missing` when it is not there. For a simulation's own camera shim or
+  // reader. Do not keep it.
+  global<T>(name: string, missing: NotReadyReason): Reach<T>;
   // The three patch globals, live. Do not keep them.
   camera(): Reach<LiveCamera>;
   controls(): Reach<LiveControls>;
@@ -170,6 +195,46 @@ function findRangeControl(d: Document): HTMLElement | null {
     (el) => el.childElementCount === 0 && isRangeLabel((el.textContent ?? "").trim()),
   );
   return found.length === 1 ? (found[0] as HTMLElement) : null;
+}
+
+// The role an element has by its tag when it carries no `role` attribute, for
+// the roles an anchor is likely to name. Not the full ARIA mapping.
+const IMPLICIT_ROLES: { readonly [tag: string]: string } = { BUTTON: "button", A: "link", SELECT: "combobox", TEXTAREA: "textbox" };
+const roleOf = (el: Element): string | null => {
+  const explicit = el.getAttribute("role");
+  if (explicit) return explicit.trim().split(/\s+/)[0] ?? null;
+  if (el.tagName === "A" && !el.hasAttribute("href")) return null;
+  if (el.tagName === "INPUT") {
+    const type = (el.getAttribute("type") ?? "text").toLowerCase();
+    return type === "button" || type === "submit" || type === "reset" ? "button" : type === "checkbox" ? "checkbox" : type === "radio" ? "radio" : "textbox";
+  }
+  return IMPLICIT_ROLES[el.tagName] ?? null;
+};
+const visibleText = (el: Element): string => (el.textContent ?? "").replace(/\s+/g, " ").trim();
+
+// The single element a locator names in `d`, or null (none, or more than one:
+// an ambiguous anchor is not found, never a guess).
+function findByLocator(d: Document, locator: AnchorLocator): Element | null {
+  let found: Element[];
+  switch (locator.by) {
+    case "testId":
+      return d.querySelector(selector(locator.testId));
+    case "css":
+      try {
+        found = Array.from(d.querySelectorAll(locator.selector));
+      } catch {
+        return null; // a selector the document cannot parse
+      }
+      break;
+    case "role": {
+      const text = locator.text.replace(/\s+/g, " ").trim();
+      found = Array.from(d.querySelectorAll("*")).filter((el) => roleOf(el) === locator.role && visibleText(el) === text);
+      break;
+    }
+    default:
+      return null;
+  }
+  return found.length === 1 ? found[0]! : null;
 }
 
 const selector = (testId: string): string => `[data-testid="${testId.replace(/["\\]/g, "\\$&")}"]`;
@@ -236,12 +301,6 @@ export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
     return ok({ w: s.value.w, sim: m, grid, cellSize });
   };
 
-  // Model feet -> cell, as upstream's `cellAt` does, kept inside the grid.
-  const feetToCell = (x: unknown, y: unknown, cellSize: number, grid: GridInfo): CellRef => ({
-    x: Math.min(grid.gridWidth - 1, Math.max(0, Math.floor(num(x) / cellSize))),
-    y: Math.min(grid.gridHeight - 1, Math.max(0, Math.floor(num(y) / cellSize))),
-  });
-
   const global = <T>(name: string, missing: NotReadyReason): Reach<T> => {
     const w = win();
     if (!w.ok) return w;
@@ -274,6 +333,12 @@ export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
       return ok(d.value.querySelector(selector(testId)));
     },
 
+    find(locator) {
+      const d = doc();
+      if (!d.ok) return d;
+      return ok(findByLocator(d.value, locator));
+    },
+
     canvasRect() {
       const d = doc();
       if (!d.ok) return d;
@@ -302,31 +367,10 @@ export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
       });
     },
 
-    readCellState() {
+    model() {
       const s = readySim();
       if (!s.ok) return s;
-      const { sim: m, grid, cellSize } = s.value;
-      const count = grid.gridWidth * grid.gridHeight;
-      const fireState = new Array<number>(count);
-      const zoneIndex = new Array<number>(count);
-      const elevation = new Array<number>(count);
-      // Cells are a flat array, index = y * gridWidth + x.
-      for (let i = 0; i < count; i++) {
-        const cell = m.cells[i];
-        fireState[i] = num(cell.fireState);
-        zoneIndex[i] = num(cell.zoneIdx ?? 0);
-        elevation[i] = num(cell.elevation);
-      }
-      const sparks: CellRef[] = [];
-      for (const spark of Array.from((m.sparks ?? []) as ArrayLike<{ x: number; y: number }>)) {
-        sparks.push(feetToCell(spark.x, spark.y, cellSize, grid));
-      }
-      const towns: { name: string; x: number; y: number }[] = [];
-      for (const town of Array.from((m.townMarkers ?? []) as ArrayLike<{ name: unknown; position: { x: number; y: number } }>)) {
-        const at = feetToCell(town.position.x, town.position.y, cellSize, grid);
-        towns.push({ name: String(town.name), x: at.x, y: at.y });
-      }
-      return ok({ grid, cellsStateFlag: num(m.cellsStateFlag), fireState, zoneIndex, elevation, sparks, towns });
+      return ok({ sim: s.value.sim, grid: s.value.grid, cellSize: s.value.cellSize });
     },
 
     readElevations(cells) {
@@ -342,18 +386,7 @@ export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
       return ok({ grid, elevations });
     },
 
-    regionsKey() {
-      const s = readySim();
-      if (!s.ok) return s;
-      const { sim: m, grid } = s.value;
-      const points: string[] = [];
-      for (const p of Array.from((m.sparks ?? []) as ArrayLike<{ x: number; y: number }>)) points.push(`${num(p.x)},${num(p.y)}`);
-      points.push("|");
-      for (const t of Array.from((m.townMarkers ?? []) as ArrayLike<{ position: { x: number; y: number } }>)) {
-        points.push(`${num(t.position.x)},${num(t.position.y)}`);
-      }
-      return ok(`${num(m.cellsStateFlag)}/${grid.gridWidth}x${grid.gridHeight}/${points.join(";")}`);
-    },
+    global: <T>(name: string, missing: NotReadyReason) => global<T>(name, missing),
 
     camera: () => global<LiveCamera>("hazbotCamera", "no-camera"),
     controls: () => global<LiveControls>("hazbotCameraControls", "no-controls"),

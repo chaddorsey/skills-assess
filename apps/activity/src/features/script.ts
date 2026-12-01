@@ -50,7 +50,7 @@ export function mountScript(
       errors: [{ line: 0, message: `no script is named "${name}" for the simulation "${sim.key}" (known: ${known.length > 0 ? known.join(", ") : "none"})` }],
     };
   }
-  const parsed = parseScript(text);
+  const parsed = parseScript(text, "vocabulary" in sim ? (sim as SimAdapter).vocabulary : undefined);
   if (!parsed.ok) {
     console.warn(`script ${name} did not parse; nothing was run`, parsed.errors);
     return { run: null, name, errors: parsed.errors.map((e) => ({ line: e.line, message: e.message })) };

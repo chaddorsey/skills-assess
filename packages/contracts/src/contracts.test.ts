@@ -15,6 +15,7 @@ import {
   TARGET_KINDS,
   SOURCES,
   TIERS,
+  WILDFIRE_VOCABULARY,
   type Action,
   type ActionOf,
   type ActionType,
@@ -48,10 +49,13 @@ describe("vocabulary", () => {
     expect(ACTION_SPECS.openGraph).toEqual({ tier: "view", words: false, params: {} });
     expect(ACTION_SPECS.closeGraph).toEqual({ tier: "view", words: false, params: {} });
     expect(ACTION_SPECS.highlightGraph.tier).toBe("annotate");
+    // Plan 004, S7 (K3): the series is a kind resolved from the simulation's
+    // vocabulary; wildfire's values are the baseline's.
     expect(ACTION_SPECS.highlightGraph.params).toEqual({
-      series: { kind: "enum", values: ["zone1", "zone2", "zone3"] },
+      series: { kind: "graphSeries" },
       stretch: { kind: "enum", values: ["whole", "steepest"] },
     });
+    expect(WILDFIRE_VOCABULARY.graphSeries).toEqual(["zone1", "zone2", "zone3"]);
     expect(ACTION_SPECS.clearGraphHighlight).toEqual({ tier: "annotate", words: false, params: {} });
     expect(ACTION_SPECS.stepTo).toEqual({ tier: "indicate", words: false, params: { target: { kind: "target" } } });
     // Unit E11 added setGraphRange: was 22. clearPulse (2026-11-23): was 23.
@@ -81,10 +85,14 @@ describe("vocabulary", () => {
     expect(TARGET_KINDS).toEqual(["anchor", "surface", "region", "graph"]);
   });
 
+  // Plan 004, S7: re-pointed at wildfire's vocabulary; the values are the baseline's.
   it("keeps the extra anchors apart from Concord's ten", () => {
-    expect(ANCHOR_IDS).toHaveLength(10);
-    expect(EXTRA_ANCHOR_IDS).toEqual(["right-panel-tab", "right-panel", "vegetation-key-switch"]);
-    for (const id of EXTRA_ANCHOR_IDS) expect(ANCHOR_IDS as readonly string[]).not.toContain(id);
+    const gate = WILDFIRE_VOCABULARY.gateAnchors.ids;
+    const all = Object.keys(WILDFIRE_VOCABULARY.anchors);
+    expect(gate).toHaveLength(10);
+    expect(all.filter((id) => !(gate as readonly string[]).includes(id))).toEqual(["right-panel-tab", "right-panel", "vegetation-key-switch"]);
+    expect(gate).toBe(ANCHOR_IDS);
+    expect(all).toEqual([...ANCHOR_IDS, ...EXTRA_ANCHOR_IDS]);
     expect(ANY_ANCHOR_IDS).toEqual([...ANCHOR_IDS, ...EXTRA_ANCHOR_IDS]);
   });
 
@@ -129,6 +137,36 @@ const _rangeMissing: Action = { type: "setGraphRange" };
 const _rangeAll: Action = { type: "setGraphRange", range: "all" };
 void [_pulseExtra, _targetExtra, _graphTarget, _coverExtra, _operateExtra, _openGraphParam];
 void [_rangeBad, _rangeMissing, _rangeAll];
+
+// Plan 004, unit S7 (K3): wildfire's vocabulary object, with the baseline's values.
+describe("wildfire's vocabulary (contracts/src/sims/wildfire-model.ts)", () => {
+  it("has the ten anchors and three extras, each found by its test id, in the baseline's order", () => {
+    expect(Object.keys(WILDFIRE_VOCABULARY.anchors)).toEqual([
+      "restart-button", "clear-all-button", "terrain-button", "spark-button", "start-button",
+      "fireline-button", "helitack-button", "terrain-panel-container", "terrain-next", "terrain-wind",
+      "right-panel-tab", "right-panel", "vegetation-key-switch",
+    ]);
+    for (const [id, locator] of Object.entries(WILDFIRE_VOCABULARY.anchors)) expect(locator, id).toEqual({ by: "testId", testId: id });
+    expect(WILDFIRE_VOCABULARY.gateAnchors.name).toBe("Concord's ten anchors");
+  });
+
+  it("has the baseline's region names, graph series and predicate names", () => {
+    expect(WILDFIRE_VOCABULARY.regions).toEqual(["burned", "burning", "zone", "spark", "town"]);
+    expect(WILDFIRE_VOCABULARY.regions).toBe(contracts.REGION_NAMES);
+    expect(WILDFIRE_VOCABULARY.graphSeries).toEqual(["zone1", "zone2", "zone3"]);
+    expect(WILDFIRE_VOCABULARY.graphSeries).toBe(contracts.GRAPH_SERIES);
+    expect(WILDFIRE_VOCABULARY.predicates).toBe(contracts.PREDICATE_NAMES);
+    expect(contracts.PREDICATE_NAMES).toEqual([
+      "sim.runStarted", "sim.runEnded", "sim.restarted", "sim.sparkPlaced", "sim.setupChanged", "sim.setupChangedThenRun",
+    ]);
+  });
+
+  it("makes a hold's until a predicate kind and leaves the predicates' needs as they were", () => {
+    expect(ACTION_SPECS.hold.params.until).toEqual({ kind: "predicate" });
+    expect(Object.keys(contracts.PREDICATE_NEEDS)).toEqual([...contracts.PREDICATE_NAMES]);
+    expect(contracts.WILDFIRE_INTERACTIVE_NAME).toBe("Wildfire");
+  });
+});
 
 describe("default permissions", () => {
   it("deny operate for script, rules and model", () => {
