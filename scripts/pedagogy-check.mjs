@@ -31,6 +31,37 @@ export function checkRegister(scanned, rows, { p2 = false } = {}) {
   return errs;
 }
 
+// ---- P4: surface.json against the code ------------------------------------
+// Every vocabulary id must occur as a quoted string in the contracts file of its
+// simulation (packages/contracts/src/sims/); actions in ACTION_TYPES; engine ids
+// in packages/contracts/src/engine.ts; wildfire's page ids in its rungs file;
+// each recorded event in the fixture or patch it cites.
+export function checkSurface(surface, readFile) {
+  const errs = [];
+  const quoted = (text, id) => text.includes(`"${id}"`);
+  const actionsTs = readFile('packages/contracts/src/actions.ts');
+  const engineTs = readFile('packages/contracts/src/engine.ts');
+  for (const [m, s] of Object.entries(surface.sims || {})) {
+    const simTs = readFile(s.src.vocabulary);
+    if (!s.src.vocabulary.startsWith('packages/contracts/src/sims/')) errs.push(`P4: ${m} vocabulary source is not under packages/contracts/src/sims/`);
+    for (const [field, list] of [['anchors', s.anchors], ['gate_anchors', s.gate_anchors], ['regions', s.regions], ['graph_series', s.graph_series], ['predicates', s.predicates]])
+      for (const id of list) if (!quoted(simTs, id)) errs.push(`P4: ${m} ${field} id "${id}" is not in ${s.src.vocabulary}`);
+    const pagesText = readFile(s.pages_src);
+    for (const id of s.pages || []) if (!quoted(pagesText, id)) errs.push(`P4: ${m} page "${id}" is not in ${s.pages_src}`);
+    for (const a of Object.keys(s.actions)) if (!quoted(actionsTs, a) && !new RegExp(`"${a}"`).test(actionsTs)) errs.push(`P4: ${m} action "${a}" is not in actions.ts`);
+    for (const id of [...s.engine_targets]) if (!quoted(engineTs, id)) errs.push(`P4: ${m} engine target "${id}" is not in engine.ts`);
+    for (const e of s.recorded_events) {
+      const t = readFile(e.source); const bare = e.name.includes('.') ? e.name.split('.').pop() : e.name;
+      if (!t.includes(`"${bare}"`)) errs.push(`P4: ${m} event "${e.name}" is not in ${e.source}`);
+    }
+  }
+  for (const a of Object.keys(Object.values(surface.sims)[0]?.actions || {})) if (!actionsTs.match(new RegExp(`ACTION_TYPES = \\[[^\\]]*"${a}"`))) errs.push(`P4: action "${a}" is not in ACTION_TYPES`);
+  for (const id of surface.surface_ids || []) if (!quoted(actionsTs, id)) errs.push(`P4: surface id "${id}" is not in actions.ts`);
+  for (const id of surface.intents || []) if (!quoted(engineTs, id)) errs.push(`P4: intent "${id}" is not in engine.ts`);
+  for (const r of surface.ladder_rungs || []) if (!quoted(engineTs, r.name)) errs.push(`P4: rung "${r.name}" is not in engine.ts`);
+  return errs;
+}
+
 // ---- Runner -------------------------------------------------------------------
 const CHECKS = [];
 const add = (name, applies, run) => CHECKS.push({ name, applies, run });
@@ -40,6 +71,11 @@ add('P0 register covers every scanned URL', () => has(PED, 'SOURCES.md'), () => 
   const md = readFileSync(path.join(PED, 'SOURCES.md'), 'utf8');
   const p2 = has(ROOT, 'docs', 'completion', 'P2.md');
   return checkRegister([...scanAll().keys()], registerRows(md), { p2 });
+});
+
+add('P4 surface.json ids exist in the code', () => has(STORE, 'surface.json'), () => {
+  const readFile = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+  return checkSurface(readJson(path.join(STORE, 'surface.json')), readFile);
 });
 
 export function runAll() {

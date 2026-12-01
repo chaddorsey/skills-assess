@@ -34,3 +34,18 @@ test('after P2, a row left "not fetched" fails, and "not available" needs a stat
   const errs = checkRegister(['https://a.example/', 'https://b.example/', 'https://c.example/'], rows, { p2: true });
   assert.equal(errs.length, 2);
 });
+
+test('P4: an anchor or action not in the code fails the surface check', async () => {
+  const { checkSurface } = await import('./pedagogy-check.mjs');
+  const { readFileSync } = await import('node:fs');
+  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const readFile = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+  const surface = JSON.parse(readFile('docs/pedagogy/store/surface.json'));
+  assert.deepEqual(checkSurface(surface, readFile), []);
+  const bad = structuredClone(surface);
+  bad.sims['flooding-model'].anchors.push('no-such-anchor');
+  bad.sims['flooding-model'].actions.fly = { tier: 'indicate', works: true };
+  const errs = checkSurface(bad, readFile);
+  assert.ok(errs.some((e) => e.includes('no-such-anchor')), errs.join('\n'));
+  assert.ok(errs.some((e) => e.includes('"fly"')), errs.join('\n'));
+});
