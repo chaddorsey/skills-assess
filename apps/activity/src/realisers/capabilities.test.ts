@@ -72,6 +72,17 @@ describe("capabilityRefusals: one refusing realiser per action whose capability 
     expect(Object.keys(capabilityRefusals(without("regions"))).sort()).toEqual(["highlight", "view"]);
     expect(Object.keys(capabilityRefusals(without("predicates")))).toEqual(["hold"]);
   });
+
+  // Plan 004 amendment 88(b).
+  it("without camera: view and restoreView are refused naming camera", () => {
+    const table = capabilityRefusals(without("camera"));
+    expect(Object.keys(table).sort()).toEqual(["restoreView", "view"]);
+    const meta = { source: "script", owner: undefined } as const;
+    for (const a of [{ type: "view", region: { name: "burned" } }, { type: "restoreView" }] as const) {
+      const r = table[a.type]!(a as never, {}, meta);
+      expect(r, a.type).toEqual({ ok: false, reason: `${a.type} is refused: the simulation "wildfire-model" has no camera capability` });
+    }
+  });
 });
 
 // ---- 2. Through a real dispatcher: refused, recorded, nothing pressed ----------
@@ -299,9 +310,16 @@ async function mounted(sim: SimAdapter, tried: readonly Action[]) {
   }
 }
 
+// Plan 004 amendment 92: the page's dispatcher validates with the adapter's own
+// vocabulary (S7, K3), and flood's is empty until S9, so wildfire's words
+// (`zone1`, `burned`, `start-button`, `sim.runStarted`) would be rejected by the
+// validator before the capability check. This is flood with wildfire's
+// vocabulary: valid words, none of the capabilities.
+const floodWithWildfireWords: SimAdapter = { ...floodAdapter, vocabulary: wildfireAdapter.vocabulary };
+
 describe("mountActions wires the ports from the adapter (jsdom, fake bridge)", () => {
   it("flood: every graph, region, highlight and hold action is refused naming its capability; the bridge is never pressed", async () => {
-    const m = await mounted(floodAdapter, ALL_TRIED);
+    const m = await mounted(floodWithWildfireWords, ALL_TRIED);
     for (const a of GRAPH_ACTIONS) expect(m.outcomes[a.type], a.type).toMatchObject({ ok: false, reason: expect.stringContaining("no graphControl capability") });
     expect(m.outcomes.highlight).toMatchObject({ ok: false, reason: expect.stringContaining("no regions and no highlight capability") });
     expect(m.outcomes.clearHighlight).toMatchObject({ ok: false, reason: expect.stringContaining("no highlight capability") });
@@ -311,6 +329,13 @@ describe("mountActions wires the ports from the adapter (jsdom, fake bridge)", (
     expect(m.presses).toEqual([]);
     expect(m.entries.filter((e) => e.kind === "action-dispatched")).toEqual([]);
     expect(m.entries.filter((e) => e.kind === "action-rejected")).toHaveLength(ALL_TRIED.length);
+  });
+
+  // Plan 004 amendment 88(b).
+  it("without graphRead: a graph target is refused naming graphRead; the bridge is never pressed", async () => {
+    const m = await mounted(without("graphRead"), [{ type: "pointAt", target: { kind: "graph", series: "zone1", stretch: "whole" } }]);
+    expect(m.outcomes.pointAt).toMatchObject({ ok: false, reason: expect.stringContaining('the simulation "wildfire-model" has no graphRead capability') });
+    expect(m.presses).toEqual([]);
   });
 
   it("wildfire: the same requests reach the bridge (the ports are wired)", async () => {

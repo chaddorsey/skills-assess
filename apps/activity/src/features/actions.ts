@@ -136,7 +136,7 @@ export function surfaceTables(sim: SimAdapter): SurfaceCheck {
 // action whose simulation lacks one is refused with a reason naming it, and
 // its realiser never runs, so nothing is pressed or drawn. `view` needs a
 // region to frame; its camera is S7's capability and is not checked here.
-export type SurfaceCapability = "graphControl" | "regions" | "highlight" | "predicates";
+export type SurfaceCapability = "graphControl" | "regions" | "highlight" | "predicates" | "camera" | "graphRead";
 export const CAPABILITY_NEEDS: { readonly [T in ActionType]?: readonly SurfaceCapability[] } = {
   openGraph: ["graphControl"],
   closeGraph: ["graphControl"],
@@ -145,7 +145,11 @@ export const CAPABILITY_NEEDS: { readonly [T in ActionType]?: readonly SurfaceCa
   setGraphRange: ["graphControl"],
   highlight: ["regions", "highlight"],
   clearHighlight: ["highlight"],
-  view: ["regions"],
+  // Plan 004 amendment 88(b): framing a region moves the simulation's camera.
+  // `camera` is listed first so that the reason for a simulation with neither
+  // still ends "… and no regions capability", as S6's tests expect.
+  view: ["camera", "regions"],
+  restoreView: ["camera"],
   // A hold always waits on a predicate (`until` is required).
   hold: ["predicates"],
 };
@@ -521,6 +525,12 @@ export function mountActions(
         return p && p.visible ? { x: p.x, y: p.y } : null;
       }
       case "graph":
+        // Plan 004 amendment 88(b): a graph target is read from the simulation's
+        // own graph reader; without one it is refused with a reason, like a
+        // region target without `regions`.
+        if (!hasCapability(sim, "graphRead")) {
+          throw new Error(`graph targets cannot be located: the simulation "${sim.key}" has no graphRead capability`);
+        }
         // A line on the simulation's graph, from the chart's own geometry
         // (patch 0003): halfway along the line, or the middle of its steepest
         // drawn stretch. Only a point the chart draws now, inside its plot
