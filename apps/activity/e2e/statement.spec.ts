@@ -95,43 +95,165 @@ async function boot(page: Page): Promise<FrameLocator> {
   return sim;
 }
 
-// One spark per target, in order, through the simulation's own Spark button
-// and a click on the terrain. A click that lands more than two cells from its
-// target (the cell hidden behind a ridge, say) is undone with Clear All and
-// the next candidate is tried. Returns the cells the sparks landed on.
-async function placeSparks(page: Page, sim: FrameLocator, lists: (Point & { standing: number })[][]): Promise<Point[]> {
+interface Projected { x: number; y: number; visible: boolean }
+const project = (page: Page, cell: Point): Promise<Projected | null> => h<Projected | null>(page, "bridge.projectCell", { x: cell.x, y: cell.y });
+const simFrame = (page: Page) => {
+  const f = page.frames().find((x) => x.url().includes("/sim/wildfire-model/index.html"));
+  if (!f) throw new Error("simulation frame not found");
+  return f;
+};
+// The simulation's own model, read only: whether a spark can be added now.
+const sparkModel = (page: Page): Promise<{ started: boolean; sparks: number; remaining: number }> =>
+  simFrame(page).evaluate(() => {
+    const s = (window as any).sim;
+    return { started: !!s.simulationStarted, sparks: s.sparks.length, remaining: s.remainingSparks };
+  });
+
+// What sits under a page point: on our page (it must be the simulation's
+// iframe, nothing of ours over it) and inside the simulation (its canvas).
+async function under(page: Page, p: Point): Promise<{ page: string; sim: string }> {
+  const onPage = await page.evaluate(([x, y]) => {
+    const e = document.elementFromPoint(x!, y!) as HTMLElement | null;
+    return e ? `${e.tagName}${e.dataset?.testid ? `[${e.dataset.testid}]` : ""}` : "none";
+  }, [p.x, p.y]);
+  const box = (await page.locator(SIM).boundingBox())!;
+  const inSim = await simFrame(page).evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.tagName ?? "none", [p.x - box.x, p.y - box.y]);
+  return { page: onPage, sim: inSim };
+}
+
+// The cell's pixel once the camera has stopped moving: two readings 300 ms
+// apart within half a pixel (an engine `view` may be flying the camera).
+async function steadyPoint(page: Page, cell: Point): Promise<Projected | null> {
+  let prev = await project(page, cell);
+  for (let i = 0; i < 40; i++) {
+    await page.waitForTimeout(300);
+    const cur = await project(page, cell);
+    if (prev && cur && Math.hypot(cur.x - prev.x, cur.y - prev.y) < 0.5) return cur;
+    prev = cur;
+  }
+  throw new Error(`the camera did not settle over cell ${cell.x},${cell.y}`);
+}
+
+// Whether the simulation's graph panel is open (ChartTabShown is the last of
+// the two panel events in the stream).
+const graphOpen = async (page: Page): Promise<boolean> => {
+  const names = (await h<any[]>(page, "events")).map((e) => e.name).filter((n: string) => n === "ChartTabShown" || n === "ChartTabHidden");
+  return names.at(-1) === "ChartTabShown";
+};
+
+// Recent record entries, compactly, for a diagnosis.
+const recent = async (page: Page, sinceAt: number): Promise<string[]> =>
+  (await record(page))
+    .filter((e) => e.at >= sinceAt)
+    .map((e) => `${e.seq}@${e.at - sinceAt}ms ${e.kind}${e.name ? `:${e.name}` : ""}${e.action ? `:${e.action.type}` : ""}${e.intent ? `:${e.intent}/${e.target}/r${e.ladderRung}` : ""}`);
+
+// One spark on `target`, as a student places it: press Spark when the
+// simulation can take a spark, wait until it is in spark mode, then click the
+// cell's pixel once the camera is still and nothing covers it. If no spark
+// appears, the same student action is taken again (press Spark again if the
+// simulation left spark mode, else click again), at most four times; every
+// miss is written to the notes with what was under the point and what the
+// record shows. Returns the spark, or null when the cell is not on screen.
+async function placeOne(page: Page, sim: FrameLocator, target: Point, label: string): Promise<Point | null> {
+  const button = sim.locator('[data-testid="spark-button"]');
+  const misses: unknown[] = [];
+  for (let tries = 1; tries <= 4; tries++) {
+    const before = await sparkModel(page);
+    expect(before.started, "no run is open while sparks are placed").toBe(false);
+    expect(before.remaining, "the simulation can take another spark").toBeGreaterThan(0);
+    // Spark mode: press the button only when it is really enabled (a disabled
+    // button ignores the press, and then "disabled" proves nothing).
+    if (!(await button.isDisabled())) {
+      await button.click();
+      await expect(button).toBeDisabled();
+    } else {
+      // Disabled with sparks to spare and no run open: still in spark mode
+      // from the previous try (a click that placed nothing leaves it on).
+      await expect.poll(async () => (await button.isDisabled()) && !(await sparkModel(page)).started).toBe(true);
+    }
+    const at = await steadyPoint(page, target);
+    if (!at?.visible) {
+      notes[`${label}.offscreen`] = target;
+      return null;
+    }
+    // Something over the cell's pixel (the simulation's own graph panel, which
+    // the engine's graph-tab ladder opens at rung 4, slides over the right of
+    // the terrain): a student would not click there; the next candidate is used.
+    const what = await under(page, at);
+    // Evidence for the diagnosis (T3.md): where a fixed cell in the middle of
+    // the terrain projects now, and whether the graph panel is open.
+    const ref = await project(page, { x: 120, y: 80 });
+    notes[`${label}.clickedAt`] = { target, at: { x: +at.x.toFixed(1), y: +at.y.toFixed(1) }, under: what, ref: ref && { x: +ref.x.toFixed(1), y: +ref.y.toFixed(1) }, graphOpen: await graphOpen(page) };
+    if (what.sim !== "CANVAS" || !what.page.startsWith("IFRAME")) {
+      notes[`${label}.covered`] = { target, at, under: what };
+      return null;
+    }
+    const t0 = Date.now();
+    const clickedAt = (await record(page)).at(-1)?.at ?? 0;
+    await page.mouse.click(at.x, at.y);
+    try {
+      await expect.poll(async () => (await sparkModel(page)).sparks, { timeout: 15_000 }).toBe(before.sparks + 1);
+      if (misses.length) notes[`${label}.misses`] = misses;
+      return (await cellState(page)).sparks.at(-1)!;
+    } catch {
+      misses.push({
+        try: tries,
+        clicked: at,
+        under: what,
+        afterMs: Date.now() - t0,
+        buttonDisabled: await button.isDisabled(),
+        model: await sparkModel(page),
+        nowAt: await project(page, target),
+        record: await recent(page, clickedAt),
+      });
+      notes[`${label}.misses`] = misses;
+    }
+  }
+  throw new Error(`${label}: no spark appeared after four tries: ${JSON.stringify(misses)}`);
+}
+
+// One spark per target list, in order. A spark that lands more than two cells
+// from its target (the cell hidden behind a ridge, say) is undone with Clear
+// All and the next candidate is tried; so is a cell the camera does not show.
+// Returns the cells the sparks landed on.
+async function placeSparks(page: Page, sim: FrameLocator, lists: (Point & { standing: number })[][], label: string): Promise<Point[]> {
   const next = lists.map(() => 0);
   for (let attempt = 1; attempt <= 8; attempt++) {
     const placed: Point[] = [];
     let missed = -1;
-    for (let i = 0; i < lists.length; i++) {
-      let target = lists[i]![next[i]!]!;
-      let at = await h<{ x: number; y: number; visible: boolean } | null>(page, "bridge.projectCell", { x: target.x, y: target.y });
-      while (!at?.visible) {
-        next[i]!++;
-        target = lists[i]![next[i]!]!;
-        at = await h(page, "bridge.projectCell", { x: target.x, y: target.y });
-      }
-      const before = (await cellState(page)).sparks.length;
-      await sim.locator('[data-testid="spark-button"]').click();
-      await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
-      await page.mouse.click(at.x, at.y);
-      await expect.poll(async () => (await cellState(page)).sparks.length, { timeout: 60_000 }).toBe(before + 1);
-      const spark = (await cellState(page)).sparks.at(-1)!;
-      if (Math.abs(spark.x - target.x) > 2 || Math.abs(spark.y - target.y) > 2) {
-        missed = i;
+    for (let i = 0; i < lists.length && missed < 0; i++) {
+      for (;;) {
+        const target = lists[i]![next[i]!]!;
+        const spark = await placeOne(page, sim, target, `${label}.zone${i}.attempt${attempt}.c${next[i]}`);
+        if (spark === null) {
+          // Not on screen, or covered: nothing was placed; try the zone's next candidate.
+          notes[`${label}.zone${i}.skipped`] = [...((notes[`${label}.zone${i}.skipped`] as unknown[]) ?? []), { target, landed: null }];
+          next[i]!++;
+          if (next[i]! >= 40) throw new Error(`${label}: no usable candidate cell in zone ${i}`);
+          continue;
+        }
+        if (Math.abs(spark.x - target.x) > 2 || Math.abs(spark.y - target.y) > 2) {
+          notes[`${label}.zone${i}.skipped`] = [...((notes[`${label}.zone${i}.skipped`] as unknown[]) ?? []), { target, landed: spark }];
+          missed = i;
+        } else placed.push(spark);
         break;
       }
-      placed.push(spark);
     }
     if (missed < 0) return placed;
     next[missed]!++;
-    await sim.locator('[data-testid="clear-all-button"]').click();
-    await expect
-      .poll(async () => ((await h<boolean>(page, "bridge.ready")) ? (await cellState(page)).sparks.length : -1), { timeout: 60_000 })
-      .toBe(0);
+    if ((await sparkModel(page)).sparks > 0) await clearAll(page, sim);
   }
   throw new Error("could not place the sparks on their cells in eight tries");
+}
+
+// The simulation's own Clear All; then wait until its model holds no spark
+// and the bridge reads it again.
+async function clearAll(page: Page, sim: FrameLocator): Promise<void> {
+  await sim.locator('[data-testid="clear-all-button"]').click();
+  await expect
+    .poll(async () => ((await h<boolean>(page, "bridge.ready")) ? (await cellState(page)).sparks.length : -1), { timeout: 60_000 })
+    .toBe(0);
+  await expect.poll(async () => (await sparkModel(page)).sparks).toBe(0);
 }
 
 // Start, and wait for the run to burn out by itself.
@@ -148,12 +270,13 @@ async function runToEnd(page: Page, sim: FrameLocator): Promise<void> {
 
 // Restart and Clear All: a fresh terrain with no sparks, for the next run.
 async function clearForNextRun(page: Page, sim: FrameLocator): Promise<void> {
+  const restarts = (await h<any[]>(page, "events")).filter((e) => e.name === "SimulationRestarted").length;
   await sim.locator('[data-testid="restart-button"]').click();
-  await expect.poll(async () => (await h<any[]>(page, "events")).map((e) => e.name), { timeout: 60_000 }).toContain("SimulationRestarted");
-  await sim.locator('[data-testid="clear-all-button"]').click();
   await expect
-    .poll(async () => ((await h<boolean>(page, "bridge.ready")) ? (await cellState(page)).sparks.length : -1), { timeout: 60_000 })
-    .toBe(0);
+    .poll(async () => (await h<any[]>(page, "events")).filter((e) => e.name === "SimulationRestarted").length, { timeout: 60_000 })
+    .toBeGreaterThan(restarts);
+  await expect.poll(async () => (await sparkModel(page)).started, { timeout: 60_000 }).toBe(false);
+  await clearAll(page, sim);
 }
 
 test.afterAll(() => {
@@ -165,6 +288,8 @@ test("A2P5: pose ST-W-012 after a run, wonder, run base and top, disagree citing
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const sim = await boot(page);
+  const ref0 = await project(page, { x: 120, y: 80 });
+  notes.refAtBoot = ref0 && { x: +ref0.x.toFixed(1), y: +ref0.y.toFixed(1) };
 
   // ---- where the base and the top are, read from the terrain
   const terrain = await cellState(page);
@@ -177,11 +302,20 @@ test("A2P5: pose ST-W-012 after a run, wonder, run base and top, disagree citing
   notes.zone1Top = top1.slice(0, 3);
 
   // ---- 1. a first run, as a student would (top in zone 1, base in zone 2)
-  notes.run1Sparks = await placeSparks(page, sim, [top0, base1]);
+  notes.run1Sparks = await placeSparks(page, sim, [top0, base1], "run1");
   await runToEnd(page, sim);
   expect((await h<any>(page, "engine.facts")).runs).toHaveLength(1);
+  // What the engine's own statement row (T5) had done by now (diagnosis).
+  notes.atPosing = (await record(page)).filter((e) => e.kind === "statement" || e.kind === "support").map((e) => ({ seq: e.seq, kind: e.kind, statementId: e.statementId, intent: e.intent, target: e.target, rung: e.ladderRung }));
 
   // ---- 2. the page poses the statement
+  // T5's statement row has not posed by itself: it waits until no causal row
+  // has anything to do, no episode is open and the quiet interval is over, and
+  // run 1 is a fair test of spark position, so at its end row 4 (a fire of
+  // 6,000 acres or more: the graph-tab episode) or row 8 (a smaller fire: the
+  // seek-evidence ask) opens an episode first; the debug posing a few seconds
+  // after the run ends is therefore the visit's one posing.
+  expect((await record(page)).filter((e) => e.kind === "statement"), "nothing posed before the debug posing").toEqual([]);
   const posed = await h<{ statementId: string; posedSeq: number }>(page, "statement.pose", ST);
   expect(posed.statementId).toBe(ST);
   const card = page.getByTestId("statement-card");
@@ -206,7 +340,7 @@ test("A2P5: pose ST-W-012 after a run, wonder, run base and top, disagree citing
 
   // ---- 4. the base-and-top run
   await clearForNextRun(page, sim);
-  notes.run2Sparks = await placeSparks(page, sim, [base0, top1]);
+  notes.run2Sparks = await placeSparks(page, sim, [base0, top1], "run2");
   await runToEnd(page, sim);
   const facts = await h<any>(page, "engine.facts");
   expect(facts.runs).toHaveLength(2);
@@ -226,6 +360,10 @@ test("A2P5: pose ST-W-012 after a run, wonder, run base and top, disagree citing
 
   // ---- the record
   const rec = await record(page);
+  notes.timeline = rec
+    .filter((e) => (e.kind === "student-event" && /^(Spark|Simulation|ChartTab)/.test(e.name)) || (e.kind === "action-dispatched" && ["openGraph", "view", "closeGraph", "restoreView"].includes(e.action.type)) || e.kind === "statement")
+    .map((e) => `${e.seq} ${e.kind === "student-event" ? e.name : e.kind === "statement" ? `statement:${e.response ?? "posed"}` : e.action.type}`);
+  notes.statementsAndSupports = rec.filter((e) => e.kind === "statement" || e.kind === "support").map((e) => ({ seq: e.seq, kind: e.kind, statementId: e.statementId, response: e.response, intent: e.intent, target: e.target, rung: e.ladderRung }));
   const statements = rec.filter((e) => e.kind === "statement");
   expect(statements).toHaveLength(3);
   const [posing, wonder, disagree] = statements;
@@ -275,6 +413,9 @@ test("A2P5: pose ST-W-012 after a run, wonder, run base and top, disagree citing
   expect(wonder.seq).toBeLessThan(run2.startedSeq);
   expect(run2.endedSeq).toBeLessThan(disagree.seq);
 
+  // The visit's one posing is the debug posing, so T5's statement row
+  // started no episode on a statement (no support targets an idea).
+  expect(rec.filter((e) => e.kind === "support" && /^ST-/.test(String(e.target)))).toEqual([]);
   // No action of tier `operate` was dispatched; none was even asked for.
   const dispatched = rec.filter((e) => e.kind === "action-dispatched");
   const tiers = dispatched.map((e) => ACTION_SPECS[e.action.type as ActionType].tier);
