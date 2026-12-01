@@ -31,11 +31,15 @@ import {
   type EvidenceEntry,
   type Facts,
   type GraphSeries,
+  type IdeaNodeRow,
   type IntentName,
   type LadderRung,
   type LearnerState,
   type RunFacts,
+  type StatementRow,
   type SupportFact,
+  WILDFIRE_IDEA_NODES,
+  WILDFIRE_STATEMENTS,
 } from "@hazbot/contracts";
 import { SOMETHING_ELSE, WORDS, nameGapTell, type QuestionWords } from "./words";
 
@@ -650,3 +654,199 @@ export const rowProduces = (row: RowNumber, facts: Facts, state: LearnerState, c
   ROWS[row - 1]!.when(viewOf(facts, state, ctx)).length > 0;
 
 export { SOMETHING_ELSE };
+
+// ---- Plan 007, unit T5: the statement row ----------------------------------------------
+//
+// The policy row that poses a statement (plan 007, unit T5, second part). It
+// follows docs/pedagogy/FRAMEWORK.md part 7 ("Choosing what to pose next") and
+// the plan's T5 rules; every reading made here is in docs/completion/T5.md.
+//
+//   decideStatement(facts, state, ctx) -> StatementDecision | null
+//
+// PURE, like the rows above: no DOM, no clock, no randomness; the same inputs give
+// the same decision, and ties are broken by statement id. The engine
+// (engine/index.ts) consults it only when a statement table is supplied, and
+// only when the causal rows have nothing left to act on (it is the table's
+// last, lowest-priority row). With no table nothing here runs.
+//
+// THE RULES. A statement is posed on this page only if:
+//  - the page is a causal page the policy reads and is not held by row 7;
+//  - no run is in progress on the page (part 7 rule 4: "never during a run");
+//  - some run has been completed in the record, on any page (amendment 11);
+//  - nothing has been posed on this page visit (part 7 rule 4: one per visit;
+//    a visit begins at the page's latest `rung` entry);
+//  - the statement's `pages` include this page and it has not been posed before
+//    in the record (repeated statements irritate, part 7 rule 4);
+//  - its test is possible here (part 7 rules 1 and 3): a MISCONCEPTION
+//    statement's node has a `usable` wildfire `tested_by` (never `needs` or
+//    `none_possible`); a KNOWLEDGE statement has no `tested_by` of its own (no
+//    knowledge node has one), so it is posed only BESIDE A RIVAL: one of the
+//    misconception statements on this page whose node `competes-with` its node
+//    and is testable here has already been posed (owner decision E5: `compare`
+//    for a knowledge statement set beside a rival). Their shared test is the
+//    rival's (part 5, "Distinguish").
+// Among those, in this order (part 7 rule 2, prefer distinguishing two ideas):
+//  1. a knowledge statement completing a pair whose rival was posed;
+//  2. a statement with a `competes-with` partner statement poseable on this page
+//     (a knowledge–misconception pair);
+//  3. a statement whose node has a `shown-by` item on this page (part 6: a
+//     shown-by match "raises the matching statement to be posed");
+//  4. the lowest statement id.
+// Intent: `rival` for a misconception statement, `compare` for a knowledge one.
+// The decision starts the ladder at the ask rung (6) with ceiling 6 (owner
+// decision E6: statements stop at `ask`).
+
+export interface StatementPolicyTable {
+  readonly statements: readonly StatementRow[];
+  readonly nodes: readonly IdeaNodeRow[];
+}
+
+// The generated tables (plan 007, T1 and T5): what the live wildfire page supplies.
+export const WILDFIRE_STATEMENT_POLICY: StatementPolicyTable = { statements: WILDFIRE_STATEMENTS, nodes: WILDFIRE_IDEA_NODES };
+
+export type StatementIntent = "rival" | "compare";
+
+// A statement that may be posed on a page whatever the record says (its page
+// and its test), with the partners it would be set beside.
+export interface PoseableStatement {
+  readonly statementId: string;
+  readonly nodeId: string;
+  readonly intent: StatementIntent;
+  // Knowledge: the testable misconception statements on the page it competes
+  // with (one must have been posed first). Misconception: the knowledge
+  // statements on the page it competes with.
+  readonly partners: readonly string[];
+}
+
+// Part 7 rules 1 and 3, for one page: the statements whose test is possible here.
+export function poseableOn(table: StatementPolicyTable, page: string): PoseableStatement[] {
+  const node = new Map(table.nodes.map((n) => [n.nodeId, n]));
+  const here = table.statements.filter((s) => s.pages.includes(page));
+  const competes = (a: string, b: string): boolean => node.get(a)?.competesWith.includes(b) === true || node.get(b)?.competesWith.includes(a) === true;
+  const testable = here.filter((s) => s.nodeKind === "misconception" && node.get(s.nodeId)?.test === "usable");
+  const out: PoseableStatement[] = [];
+  for (const s of here) {
+    if (s.nodeKind === "misconception") {
+      if (node.get(s.nodeId)?.test !== "usable") continue;
+      const partners = here.filter((k) => k.nodeKind === "knowledge" && competes(k.nodeId, s.nodeId)).map((k) => k.id);
+      out.push({ statementId: s.id, nodeId: s.nodeId, intent: "rival", partners });
+    } else {
+      const rivals = testable.filter((m) => competes(s.nodeId, m.nodeId)).map((m) => m.id);
+      if (rivals.length > 0) out.push({ statementId: s.id, nodeId: s.nodeId, intent: "compare", partners: rivals });
+    }
+  }
+  return out.sort((a, b) => (a.statementId < b.statementId ? -1 : a.statementId > b.statementId ? 1 : 0));
+}
+
+export interface StatementDecision {
+  readonly row: "statement";
+  readonly intent: StatementIntent;
+  // The statement, which is also the idea target's id (amendment 15).
+  readonly statementId: string;
+  readonly nodeId: string;
+  readonly startRung: 6;
+  readonly ceiling: 6;
+  // For `compare`: the rival statement posed earlier that it is set beside; else null.
+  readonly beside: string | null;
+  // Why it was preferred, for readers (the ordering above).
+  readonly paired: boolean;
+  readonly raised: boolean;
+  // The visit's `rung` entry (0 when the record has none); key `statement:<triggerSeq>`.
+  readonly triggerSeq: number;
+  readonly key: string;
+}
+
+export interface StatementContext {
+  readonly table: StatementPolicyTable;
+  readonly signals: StatementSignals;
+  // Keys already acted on (the engine's).
+  readonly fired?: ReadonlySet<string>;
+}
+
+export const STATEMENT_ROW = {
+  name: "pose one approved statement whose test is possible here, after a completed run, once per page visit",
+  source: "docs/pedagogy/FRAMEWORK.md part 7; plan 007 T5, owner decisions E5 and E6, amendments 11, 13 and 15",
+} as const;
+
+// Why nothing is posed now, or null when something would be (for tests and readers).
+export function statementWhyNot(facts: Facts, state: LearnerState, ctx: StatementContext): string | null {
+  if (state.inquiry !== "causal") return `the page (${facts.rung ?? "none"}) is not a causal page`;
+  if (pageHeld(facts)) return "row 7 recorded a page-level hold-back";
+  if (facts.inProgress !== null) return "a run is in progress";
+  if (ctx.signals.firstCompletedRunSeq === null) return "no run has been completed yet (amendment 11)";
+  if (ctx.signals.posedThisVisitSeq !== null) return `a statement was already posed on this page visit (seq ${ctx.signals.posedThisVisitSeq})`;
+  if (ctx.fired?.has(keyOf(ctx.signals))) return "already acted on for this page visit";
+  return choose(facts, state, ctx) === null ? "no statement on this page is poseable now" : null;
+}
+
+const keyOf = (signals: StatementSignals): string => `statement:${signals.visitSeq ?? 0}`;
+
+function choose(facts: Facts, state: LearnerState, ctx: StatementContext): StatementDecision | null {
+  const page = facts.rung;
+  if (page === null) return null;
+  const posed = new Set(ctx.signals.posed);
+  const all = poseableOn(ctx.table, page);
+  const open = all.filter((p) => !posed.has(p.statementId));
+  const ideas = state.ideas ?? {};
+  const raisedNode = (nodeId: string): boolean => {
+    const s = ideas[nodeId];
+    return s !== undefined && s.status === "observed" && s.items.some((i) => i.kind === "shown-by" && i.page === page);
+  };
+  type Ranked = { readonly p: PoseableStatement; readonly beside: string | null; readonly paired: boolean; readonly raised: boolean };
+  const ranked: Ranked[] = [];
+  for (const p of open) {
+    if (p.intent === "compare") {
+      // Set beside a rival already posed; the lowest such rival id is named.
+      const beside = p.partners.filter((r) => posed.has(r)).sort()[0] ?? null;
+      if (beside === null) continue;
+      ranked.push({ p, beside, paired: true, raised: raisedNode(p.nodeId) });
+    } else {
+      ranked.push({ p, beside: null, paired: p.partners.length > 0, raised: raisedNode(p.nodeId) });
+    }
+  }
+  const rank = (r: Ranked): [number, number, number] => [r.beside !== null ? 0 : 1, r.paired ? 0 : 1, r.raised ? 0 : 1];
+  ranked.sort((a, b) => {
+    const x = rank(a);
+    const y = rank(b);
+    for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i]! - y[i]!;
+    return a.p.statementId < b.p.statementId ? -1 : a.p.statementId > b.p.statementId ? 1 : 0;
+  });
+  const best = ranked[0];
+  if (!best) return null;
+  const triggerSeq = ctx.signals.visitSeq ?? 0;
+  return {
+    row: "statement",
+    intent: best.p.intent,
+    statementId: best.p.statementId,
+    nodeId: best.p.nodeId,
+    startRung: 6,
+    ceiling: 6,
+    beside: best.beside,
+    paired: best.paired,
+    raised: best.raised,
+    triggerSeq,
+    key: keyOf(ctx.signals),
+  };
+}
+
+export function decideStatement(facts: Facts, state: LearnerState, ctx: StatementContext): StatementDecision | null {
+  if (state.inquiry !== "causal" || pageHeld(facts)) return null;
+  if (facts.inProgress !== null) return null;
+  if (ctx.signals.firstCompletedRunSeq === null) return null;
+  if (ctx.signals.posedThisVisitSeq !== null) return null;
+  if (ctx.fired?.has(keyOf(ctx.signals))) return null;
+  return choose(facts, state, ctx);
+}
+
+// What the row needs from the record beyond the page's facts and state: the
+// statement entries and completed runs are read over the WHOLE record.
+export interface StatementSignals {
+  // The seq of the SimulationEnded that completed the record's first run (any page), or null.
+  readonly firstCompletedRunSeq: number | null;
+  // The page's latest `rung` entry (the start of this visit), or null when the record has none.
+  readonly visitSeq: number | null;
+  // The seq of a statement posed on this page since the visit began, or null.
+  readonly posedThisVisitSeq: number | null;
+  // Every statement id posed in the record, in order, once each.
+  readonly posed: readonly string[];
+}

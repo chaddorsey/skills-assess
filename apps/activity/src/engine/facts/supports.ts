@@ -1,19 +1,39 @@
-import type { ElicitationEntry, ElicitationFact, SupportEntry, SupportFact, UptakeEntry } from "@hazbot/contracts";
+import {
+  ENGINE_TARGET_IDS,
+  type ElicitationEntry,
+  type ElicitationFact,
+  type EngineTargetId,
+  type SupportEntry,
+  type SupportFact,
+  type UptakeEntry,
+} from "@hazbot/contracts";
+
+// Whether a support's target is an engine target. Plan 007 (unit T5) also
+// writes supports whose target is an IDEA (a statement posed at the ask rung,
+// amendment 15). Those are not facts about the page's controls,
+// representations or elements and are left out of `supports`, so no policy
+// row, noticing ladder or snapshot reads them. No support with an idea target
+// existed before T5, so no existing fact changes.
+export const isEngineTargetId = (t: string): t is EngineTargetId => (ENGINE_TARGET_IDS as readonly string[]).includes(t);
 
 // Supports given (`support` entries, one per ladder rung tried) and how each
 // ended (`uptake` entries). A support with no uptake yet is open: outcome null.
 export function supportFacts(supports: readonly SupportEntry[], uptakes: readonly UptakeEntry[]): SupportFact[] {
-  return supports.map((s) => {
+  return supports.flatMap((s) => {
+    const target = s.target;
+    if (!isEngineTargetId(target)) return [];
     const u = uptakes.find((x) => x.supportSeq === s.seq);
-    return {
-      supportSeq: s.seq,
-      intent: s.intent,
-      target: s.target,
-      ladderRung: s.ladderRung,
-      source: s.source,
-      outcome: u?.outcome ?? null,
-      uptakeSeq: u?.seq ?? null,
-    };
+    return [
+      {
+        supportSeq: s.seq,
+        intent: s.intent,
+        target,
+        ladderRung: s.ladderRung,
+        source: s.source,
+        outcome: u?.outcome ?? null,
+        uptakeSeq: u?.seq ?? null,
+      },
+    ];
   });
 }
 

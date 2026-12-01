@@ -33,12 +33,23 @@
 //  A6. Fade is never on: it needs uptake, and A1 gives none.
 //  A7. A run's end is taken to be its start time `t` (the export has no
 //      duration).
+//
+// PLAN 007, UNIT T5 (optional third argument, the statement table). Given, the
+// learner state has `ideas` (with T5's shown-by items) and the statement row
+// (policy/causal.ts `decideStatement`) is consulted when the evaluable rows
+// have nothing left: a posing is a rung-6 `support` on the idea target, then
+// the `statement` posing entry naming it, then (A1: no answer) the support's
+// `uptake` `timed-out` 30 s later. It spends one of the page's interventions.
+// The whole replay is one page visit (the record has no `rung` entry), so at
+// most one statement is posed per student. Not given (every existing caller),
+// nothing here changes: the result has no `statements` key.
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { ENGINE_BUDGET, ENGINE_TIMING, LADDER_WAIT_MS } from "@hazbot/contracts";
 import { deriveFacts } from "../facts/index";
 import { presenterOf } from "../ladder/assist";
 import { replayEntries, type ReplayRun } from "../facts/replay";
-import { decide, policySignals, type Decision, type RowNumber } from "../policy/causal";
+import { decide, decideStatement, policySignals, type Decision, type RowNumber, type StatementPolicyTable } from "../policy/causal";
+import { statementSignals } from "../facts/statements";
 import { deriveState } from "../state/index";
 
 export const RUNG = "a2p3";
@@ -77,16 +88,33 @@ export interface StudentResult {
   readonly refusedForBudget: number;
   // The run after which the sixth intervention was spent, or null.
   readonly exhaustedAtRun: number | null;
+  // Plan 007, T5: present only when a statement table was given.
+  readonly statements?: readonly PosedStatement[];
+}
+
+// One statement the statement row posed (plan 007, T5).
+export interface PosedStatement {
+  readonly statementId: string;
+  readonly intent: string;
+  // The completed run number it was posed after.
+  readonly run: number;
+  // The `support` entry (ask rung) and the `statement` posing entry, in the replay's own record.
+  readonly supportSeq: number;
+  readonly posedSeq: number;
+  readonly paired: boolean;
+  readonly raised: boolean;
+  readonly beside: string | null;
 }
 
 const THIRD_OPTION: Readonly<Record<number, string>> = { 2: "find-out", 6: "not-sure" };
 const MAX_INTERVENTIONS = ENGINE_BUDGET.maxInterventionsPerPageVisit;
 
-export function simulate(runs: readonly ReplayRun[], scenario: Scenario): StudentResult {
+export function simulate(runs: readonly ReplayRun[], scenario: Scenario, statements?: StatementPolicyTable): StudentResult {
   const entries: EvidenceEntry[] = [];
   let seq = 0;
   const fired = new Set<string>();
   const log: FiredDecision[] = [];
+  const posedLog: PosedStatement[] = [];
   let interventions = 0;
   let refusedForBudget = 0;
   let exhaustedAtRun: number | null = null;
@@ -108,6 +136,21 @@ export function simulate(runs: readonly ReplayRun[], scenario: Scenario): Studen
     log.push({ row: d.row, intent: d.intent, run: runNo, counted: false, refused: true });
   };
 
+  // Plan 007, T5: the statement row, when the rows have nothing left (as the engine does).
+  const poseStatement = (facts: ReturnType<typeof deriveFacts>, state: ReturnType<typeof deriveState>, now: number, runNo: number) => {
+    const table = statements!;
+    const s = decideStatement(facts, state, { table, signals: statementSignals(entries, RUNG), fired });
+    if (!s) return;
+    fired.add(s.key);
+    if (interventions >= MAX_INTERVENTIONS) return;
+    const row = table.statements.find((r) => r.id === s.statementId)!;
+    spend(runNo);
+    const support = push({ kind: "support", at: now, intent: s.intent, target: s.statementId, ladderRung: 6, presenter: presenterOf(6), source: "rules", decisionKey: s.key });
+    const posing = push({ kind: "statement", at: now, statementId: s.statementId, presenter: "activity", words: row.words, response: null, supportSeq: support.seq });
+    push({ kind: "uptake", at: now + LADDER_WAIT_MS[6], supportSeq: support.seq, outcome: "timed-out" });
+    posedLog.push({ statementId: s.statementId, intent: s.intent, run: runNo, supportSeq: support.seq, posedSeq: posing.seq, paired: s.paired, raised: s.raised, beside: s.beside });
+  };
+
   // The engine's step loop, at time `startNow`, after `runNo` completed runs.
   const evaluate = (startNow: number, runNo: number) => {
     let now = startNow;
@@ -115,9 +158,12 @@ export function simulate(runs: readonly ReplayRun[], scenario: Scenario): Studen
     for (let i = 0; i < 32; i++) {
       if (openAskedAt !== null) return;
       const facts = deriveFacts(entries, RUNG);
-      const state = deriveState(entries, facts, RUNG);
+      const state = statements ? deriveState(entries, facts, RUNG, statements.statements, statements.nodes) : deriveState(entries, facts, RUNG);
       const d = decide(facts, state, { now, fired, signals: policySignals(entries, RUNG) }).find((x) => EVALUABLE_ROWS.has(x.row));
-      if (!d) return;
+      if (!d) {
+        if (statements) poseStatement(facts, state, now, runNo);
+        return;
+      }
       fired.add(d.key);
 
       if (d.intent === "holdBack") {
@@ -179,5 +225,6 @@ export function simulate(runs: readonly ReplayRun[], scenario: Scenario): Studen
   for (let k = 0; k < 8 && openAskedAt !== null; k++) evaluate(openAskedAt + timeoutMs, runs.length);
 
   const facts = deriveFacts(entries, RUNG);
-  return { runs: runs.length, simGroup: facts.codes.simGroup, fired: log, interventions, refusedForBudget, exhaustedAtRun };
+  const result: StudentResult = { runs: runs.length, simGroup: facts.codes.simGroup, fired: log, interventions, refusedForBudget, exhaustedAtRun };
+  return statements ? { ...result, statements: posedLog } : result;
 }

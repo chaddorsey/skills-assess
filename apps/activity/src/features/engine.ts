@@ -30,12 +30,14 @@
 // shown is also announced through a polite live region.
 import { ENGINE_TIMING, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
+import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { createExternal } from "../engine/external/propose";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { SOMETHING_ELSE, CARD_WORDS, type QuestionOption } from "../engine/policy/words";
 import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
+import type { StatementCard } from "./statement";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
 
@@ -190,12 +192,19 @@ export function startEngine<E>(
   return mounts.engine();
 }
 
-export function mountEngine(ctx: FeatureContext, actions: Actions): Engine {
+// `statements` (plan 007, unit T5): the page's statement card (mounted with the
+// thinking box, features/statement.ts). The engine is given the statement
+// table, so its learner state has `ideas`, and poses through this card. Only a
+// simulation with the causal engine (wildfire) reaches here.
+export function mountEngine(ctx: FeatureContext, actions: Actions, statements: StatementCard | null = null): Engine {
   const model = modelParam(window.location.search);
   let engine: Engine | null = null;
   const card = createCard(ctx.surface.thinking, (questionId, choice, text) => {
     engine?.answer(questionId, { choice, text });
   });
+  const ui: EngineUi = statements
+    ? { ...card, poseStatement: (statementId, supportSeq) => statements.pose(statementId, supportSeq) !== null }
+    : card;
 
   engine = createEngine({
     record: actions.record,
@@ -205,8 +214,9 @@ export function mountEngine(ctx: FeatureContext, actions: Actions): Engine {
       const t = window.setTimeout(fn, ms);
       return () => window.clearTimeout(t);
     },
-    ui: card,
+    ui,
     places: { thinkingBox: THINKING_BOX },
+    statements: WILDFIRE_STATEMENT_POLICY,
     // Unit E8: with `model=` in the URL only proposals act; the policy is off.
     policy: model.kind === "none",
   });

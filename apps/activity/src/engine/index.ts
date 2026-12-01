@@ -49,6 +49,8 @@ import {
 import { deriveFacts } from "./facts/index";
 import {
   createLadder,
+  IDEA_RUNG,
+  isIdeaTarget,
   type Cancel,
   type Ladder,
   type LadderDispatchHandle,
@@ -58,7 +60,18 @@ import {
   type LadderWords,
   type StartResult,
 } from "./ladder/index";
-import { candidates, decide, firedFromRecord, nextLapseAt, policySignals, SOMETHING_ELSE, type Decision } from "./policy/causal";
+import {
+  candidates,
+  decide,
+  decideStatement,
+  firedFromRecord,
+  nextLapseAt,
+  policySignals,
+  SOMETHING_ELSE,
+  type Decision,
+  type StatementPolicyTable,
+} from "./policy/causal";
+import { statementSignals } from "./facts/statements";
 import type { QuestionOption } from "./policy/words";
 import { deriveState } from "./state/index";
 import { inquiryOf } from "./state/pages";
@@ -70,6 +83,10 @@ export interface EngineUi {
   // A plain sentence in the same card (ladder rungs 6 and 7).
   showSentence(text: string): void;
   hideSentence(): void;
+  // Plan 007, unit T5: the page poses an approved statement on its statement
+  // card (features/statement.ts `pose`), as the support `supportSeq` (the ask
+  // rung's `support` entry). True when it was posed. Absent: no statement is posed.
+  poseStatement?(statementId: string, supportSeq: number): boolean;
 }
 
 export interface EngineOptions {
@@ -88,6 +105,12 @@ export interface EngineOptions {
   // started by it); the ladder, the stamps and going home still work, so an
   // external proposer's episodes are run exactly like the policy's. Default true.
   readonly policy?: boolean;
+  // Plan 007, unit T5 (amendment 13): the statement table and its node table.
+  // Given, the learner state has `ideas` (with T5's shown-by items) and, with
+  // the policy on and `ui.poseStatement`, the statement row may pose one
+  // statement per page visit. Absent (every existing caller and test), the
+  // engine is exactly what it was.
+  readonly statements?: StatementPolicyTable;
   // Overrides, for tests.
   readonly timing?: Partial<{ debounceMs: number; elicitTimeoutMs: number }>;
   readonly ladder?: Pick<LadderOptions, "budget" | "waits" | "graceMs">;
@@ -172,7 +195,7 @@ export function createEngine(opts: EngineOptions): Engine {
   const read = () => {
     const entries = record.entries();
     const facts = deriveFacts(entries, page);
-    const state = deriveState(entries, facts, page);
+    const state = opts.statements ? deriveState(entries, facts, page, opts.statements.statements, opts.statements.nodes) : deriveState(entries, facts, page);
     const signals = policySignals(entries, page);
     return { entries, facts, state, signals };
   };
@@ -231,7 +254,7 @@ export function createEngine(opts: EngineOptions): Engine {
   const interventions = (): number => ladder.state().budget.started + questionsAsked;
 
   // When a start that shows something may next be made, or null for now.
-  const quietUntil = (d: Decision): number | null => {
+  const quietUntil = (d: Pick<Decision, "intent" | "continues">): number | null => {
     const ends: number[] = [];
     const ladderEnded = ladder.state().budget.lastEndedAt;
     // The ladder's own interval binds every episode start.
@@ -256,7 +279,7 @@ export function createEngine(opts: EngineOptions): Engine {
     if (ls.open !== null || openQuestion !== null) return false;
 
     const d = decide(r.facts, r.state, context(r.signals))[0];
-    if (!d) return false;
+    if (!d) return poseStatement(r);
 
     if (d.intent === "holdBack") {
       fired.add(d.key);
@@ -332,6 +355,44 @@ export function createEngine(opts: EngineOptions): Engine {
     if (started.ok) return false;
     record.append({ kind: "intent-refused", intent: d.intent, target: d.target, reason: started.reason });
     return true;
+  };
+
+  // Plan 007, unit T5: the statement row, the table's last. Only with a
+  // statement table and a page that can pose; only when no causal row has
+  // anything left to act on. The support is started on the ladder at the ask
+  // rung (budget, quiet interval and the run-in-progress cap are the ladder's
+  // and the engine's as for any episode), then the page poses the statement
+  // naming that support. Its uptake is an answer to the statement.
+  const poseStatement = (r: ReturnType<typeof read>): boolean => {
+    const table = opts.statements;
+    if (!table || !ui.poseStatement) return false;
+    const s = decideStatement(r.facts, r.state, { table, signals: statementSignals(r.entries, page), fired });
+    if (!s) return false;
+    const target = s.statementId;
+    if (!isIdeaTarget(target)) {
+      // Not an idea target of the generated table (a test table): nothing to pose.
+      fired.add(s.key);
+      return false;
+    }
+    // With the page's interventions spent nothing is posed on this visit. It is
+    // not recorded as `intent-refused`: that entry's target stays an engine
+    // target (amendment 15 widens only the support's).
+    if (interventions() >= maxInterventions) {
+      fired.add(s.key);
+      return false;
+    }
+    const until = quietUntil({ intent: s.intent, continues: false });
+    if (until !== null) {
+      wakeAt(until);
+      return false;
+    }
+    fired.add(s.key);
+    const started = ladder.start({ name: s.intent, target, rung: IDEA_RUNG }, { ceiling: IDEA_RUNG, source: "rules", decisionKey: s.key });
+    if (!started.ok) return false;
+    const ep = ladder.state().open ?? ladder.state().last;
+    const supportSeq = ep?.supportSeqs[0];
+    if (supportSeq !== undefined) ui.poseStatement(target, supportSeq);
+    return false;
   };
 
   // Plan amendment 40: after an episode in which Hazbot looked, went or

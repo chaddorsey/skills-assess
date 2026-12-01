@@ -495,6 +495,20 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
     - replaying T3's fixture yields the expected `ideas` (a test with the literal expected value);
     - merging across pages keeps the list (a test).
 - [ ] **T5: Shown-by from engine facts, and the choice of what to pose.**
+  *(Built and committed 2026-12-01, NOT ticked. The orchestrator read the policy code and reran the
+  unit checks on the working tree, load average 27: `tsc --noEmit` exits 0 in four packages; Vitest
+  passes contracts 38, stage 29, sim-host 109, activity 1211 with 2 skipped; `npm run test:scripts` 45;
+  fixture, schema, store and e2e-spec diffs exit 0; the no-score test is unedited. Two things keep the
+  box open. (1) No end-to-end run has been taken with the policy live: the page now poses a statement
+  on a2p3 and a2p5 after a completed run, and gate B's specs and `statement.spec.ts` have not met that.
+  (2) A ruling is pending from the owner on whether the engine may raise a control-of-variables
+  statement in response to a set-up pattern (the review page "Systems Reasoning Rulings", ruling S7,
+  published 2026-12-01): as built, the predicate `zones-differ-on-two-or-more` raises `ST-W-005`
+  ahead of other statements on a2p3 after a confounded set-up. Findings for the owner are in
+  `docs/completion/T5.md`: only a2p3 and a2p5 can pose at all (the causal engine is inactive on the
+  other nine pages); 3 of 34 wildfire shown-by edges could be built from facts, 25 need the
+  curriculum's questions captured; a first visit always gets a misconception statement, and a
+  knowledge statement needs a second visit.)*
   - **What, first part:** plan 006's wildfire `shown-by` edges whose observable is a set-up or outcome
     pattern (for example, two sparks in the same zone, or sparks only at the top) become predicates over
     engine facts.

@@ -10,9 +10,11 @@
 // A rung whose realisation is `null` is not available for that target (and
 // those options) and is skipped by the climb.
 import {
+  IDEA_TARGET_IDS,
   TEXT_MAX_LENGTH,
   type Action,
   type EngineTargetId,
+  type IdeaTargetId,
   type EvidenceEntry,
   type GraphSeries,
   type LadderRung,
@@ -42,7 +44,12 @@ export interface RealiseOptions {
 type WordlessRung = 1 | 2 | 3 | 4 | 5;
 
 export interface LadderTarget {
-  readonly id: LadderTargetId;
+  // An idea target (plan 007, T5) has its statement's id.
+  readonly id: LadderTargetId | IdeaTargetId;
+  // Set on an idea target only: it is realised at the ask rung alone, by the
+  // page posing the statement (the engine does that; the ladder dispatches
+  // nothing for it).
+  readonly idea?: true;
   // Whether the record can ever show the student doing it (plan amendment 27).
   readonly observable: boolean;
   // The entry shows the thing done, BY ANYONE (actor not checked). Uptake is
@@ -71,6 +78,8 @@ export type LadderTargetId = (typeof LADDER_TARGET_IDS)[number];
 export const isLadderTarget = (t: string): t is LadderTargetId =>
   (LADDER_TARGET_IDS as readonly string[]).includes(t);
 
+export const isIdeaTarget = (t: string): t is IdeaTargetId => (IDEA_TARGET_IDS as readonly string[]).includes(t);
+
 const streamName = (e: Observed): string | null => (e.kind === "student-event" ? e.name : null);
 const named =
   (...names: string[]) =>
@@ -80,11 +89,14 @@ const named =
   };
 const never = (): boolean => false;
 
-// The student did it: a thinking entry (always the student's), or a stream
-// event the record attributes to the student. A Hazbot-caused echo is NEVER
-// the student's uptake.
+// The student did it: a thinking entry (always the student's), an answer to a
+// posed statement (always the student's; plan 007), or a stream event the
+// record attributes to the student. A Hazbot-caused echo is NEVER the
+// student's uptake.
 export const studentAuthored = (e: Observed): boolean =>
-  e.kind === "thinking" || (e.kind === "student-event" && e.actor === "student");
+  e.kind === "thinking" ||
+  (e.kind === "student-event" && e.actor === "student") ||
+  (e.kind === "statement" && e.response !== null);
 
 const TAB: Target = { kind: "anchor", id: "right-panel-tab" };
 const SETUP: Target = { kind: "anchor", id: "terrain-button" };
@@ -235,6 +247,25 @@ export const LADDER_TARGETS: { readonly [T in LadderTargetId]: LadderTarget } = 
   },
 };
 
+// The ask rung, the only rung of an idea target (plan 007, owner decision E6:
+// statements stop at `ask`).
+export const IDEA_RUNG = 6 as const;
+
+// An idea target (plan 007, unit T5): a statement the page poses as the ask
+// rung's support. Uptake is an answer to that statement (agree, disagree or
+// wonder; any answer, none of them right or wrong). It has no wordless rung,
+// and its ask rung dispatches nothing: the posing and the card are the page's.
+export function ideaTarget(id: IdeaTargetId): LadderTarget {
+  return {
+    id,
+    idea: true,
+    observable: true,
+    shows: (e) => e.kind === "statement" && e.response !== null && e.statementId === id,
+    movesOn: never,
+    wordless: () => null,
+  };
+}
+
 // Words are usable when they are a non-empty string within the contracts' limit.
 export function wordsProblem(w: LadderWords | undefined): string | null {
   if (w === undefined) return null;
@@ -252,6 +283,7 @@ const speak = (w: LadderWords): Action =>
 // The actions for `rung` on `target`, or null when the rung is not available.
 // Rung 0 is available everywhere and realises nothing.
 export function realisation(target: LadderTarget, rung: LadderRung, o: RealiseOptions): readonly Action[] | null {
+  if (target.idea) return rung === IDEA_RUNG ? [] : null;
   if (rung === 0) return [];
   if (rung === 6 || rung === 7) {
     const w = rung === 6 ? o.ask : o.tell;

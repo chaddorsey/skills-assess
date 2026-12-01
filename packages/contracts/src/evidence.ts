@@ -11,6 +11,7 @@ import type {
   EngineTargetId,
   EvidenceRef,
   IdeaSource,
+  IdeaTargetId,
   IntentName,
   LadderRung,
   StatementPrediction,
@@ -187,7 +188,10 @@ export interface ElicitationEntry extends EntryBase, AssistanceStamp {
 export interface SupportEntry extends EntryBase {
   readonly kind: "support";
   readonly intent: IntentName;
-  readonly target: EngineTargetId;
+  // Plan 007 amendment 15: a support may be about an idea (unit T5 poses a
+  // statement as the ask rung's support; the target is the statement's id).
+  // Only the type widens; no existing entry's bytes change.
+  readonly target: EngineTargetId | IdeaTargetId;
   readonly ladderRung: LadderRung;
   // Who chose it: `rules` is the engine's policy, `model` an external proposer.
   readonly source: Source;

@@ -1,4 +1,4 @@
-import type { EvidenceEntry, Facts, LearnerState, StudentEventEntry, ThinkingEntry } from "@hazbot/contracts";
+import { WILDFIRE_IDEA_NODES, type EvidenceEntry, type Facts, type IdeaNodeRow, type LearnerState, type StudentEventEntry, type ThinkingEntry } from "@hazbot/contracts";
 import { upgradeEntry } from "../../evidence/upgrade";
 import { claimState } from "./claim";
 import { evidenceIndex, evidenceItems } from "./evidence";
@@ -7,6 +7,7 @@ import { noticingState } from "./noticing";
 import { inquiryOf } from "./pages";
 import { processState } from "./process";
 import { reasoningState } from "./reasoning";
+import { shownByHits } from "./shown-by";
 
 export { evidenceIndex } from "./evidence";
 export { mergeAcrossPages } from "./merge";
@@ -24,12 +25,15 @@ export { mergeAcrossPages } from "./merge";
 // mergeAcrossPages (merge.ts).
 //
 // `table` (optional, plan 007): the statement table. Given, the state also has
-// `ideas` (state/ideas.ts); not given, it has no `ideas` key.
+// `ideas` (state/ideas.ts); not given, it has no `ideas` key. With a table the
+// `shown-by` items of unit T5 are derived too, from the facts and `nodes` (the
+// generated node table by default; state/shown-by.ts); without one they are not.
 export function deriveState(
   entries: readonly EvidenceEntry[],
   facts: Facts,
   rung: string | null,
   table?: StatementTable,
+  nodes: readonly IdeaNodeRow[] = WILDFIRE_IDEA_NODES,
 ): LearnerState {
   if (facts.rung !== rung) throw new Error(`deriveState: facts are for rung ${String(facts.rung)}, not ${String(rung)}`);
   const mine = entries.map(upgradeEntry).filter((e) => rung === null || e.rung === rung);
@@ -51,5 +55,5 @@ export function deriveState(
   // `ideas` exists only when a statement table is given (plan 007 amendment
   // 13): without one the key is absent, not undefined, and the state is what
   // it was before.
-  return table === undefined ? withEvidence : { ...withEvidence, ideas: ideaState(mine, table) };
+  return table === undefined ? withEvidence : { ...withEvidence, ideas: ideaState(mine, table, shownByHits(facts, mine, nodes)) };
 }

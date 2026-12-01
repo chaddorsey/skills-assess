@@ -20,7 +20,7 @@ import { mountHazbot } from "./features/hazbot";
 import { mountActions, surfaceTables } from "./features/actions";
 import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
-import { mountStatement } from "./features/statement";
+import { mountStatement, type StatementCard } from "./features/statement";
 import { chooseEngine, mountEngine, startEngine } from "./features/engine";
 
 export interface FeatureContext {
@@ -98,12 +98,14 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // simulation without one refuses `engine=causal` and creates nothing of it.
   // Plan 007, unit T3: the statement card, beside the thinking box and under
   // the same switch (amendment 2); window.__hazbot.statement poses one.
+  // Plan 007, unit T5: the engine poses statements through that card.
+  let statementCard: StatementCard | null = null;
   const engine = startEngine(chooseEngine(window.location.search, adapter), ctx, {
     thinking: () => {
       mountThinking(ctx, actions.record);
-      mountStatement(ctx, actions.record);
+      statementCard = mountStatement(ctx, actions.record);
     },
-    engine: () => mountEngine(ctx, actions),
+    engine: () => mountEngine(ctx, actions, statementCard),
   });
   // The inspector (docs/completion/inspector.md), only when the URL carries
   // inspect=1; loaded on demand, so without the switch none of it exists.

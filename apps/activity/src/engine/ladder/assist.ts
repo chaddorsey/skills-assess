@@ -33,7 +33,7 @@ import { LADDER_RUNGS, type AssistanceStamp, type LadderRung } from "@hazbot/con
 import type { Episode } from "./episode";
 import type { TargetMemory } from "./fade";
 import type { LadderSubject } from "./ports";
-import { LADDER_TARGETS, LADDER_TARGET_IDS, studentAuthored, type LadderTargetId } from "./targets";
+import { isLadderTarget, LADDER_TARGETS, LADDER_TARGET_IDS, studentAuthored, type LadderTargetId } from "./targets";
 
 // Who the student sees giving support at a rung (LADDER_RUNGS' presenter column).
 export const presenterOf = (rung: LadderRung): "hazbot" | "activity" =>
@@ -80,7 +80,9 @@ export function assistFor(subject: LadderSubject, view: AssistView): AssistanceS
     return UNAIDED;
   }
   // The open episode's target first, then the table's order.
-  const openTarget = view.open && !view.open.ended ? view.open.target.id : null;
+  // An open episode on an idea (plan 007, T5) is about no target an entry here can show.
+  const openId = view.open && !view.open.ended ? view.open.target.id : null;
+  const openTarget = openId !== null && isLadderTarget(openId) ? openId : null;
   const order = openTarget && shown.includes(openTarget) ? [openTarget, ...shown.filter((t) => t !== openTarget)] : shown;
 
   for (const t of order) {

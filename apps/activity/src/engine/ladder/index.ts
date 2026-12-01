@@ -19,6 +19,7 @@ import {
   LADDER_WAIT_MS,
   type AssistanceStamp,
   type EvidenceEntry,
+  type IdeaTargetId,
   type Intent,
   type LadderRung,
   type LadderStartRefusal,
@@ -31,13 +32,19 @@ import { createBudget, type BudgetLimits, type BudgetSnapshot } from "./budget";
 import { createEpisode, firstAvailable, type Episode, type EpisodeSnapshot } from "./episode";
 import { fadeStart, memoryFromHistory, NO_MEMORY, type TargetMemory } from "./fade";
 import type { LadderPorts, LadderSubject } from "./ports";
-import { isLadderTarget, LADDER_TARGETS, LADDER_TARGET_IDS, wordsProblem, type LadderTargetId, type LadderWords } from "./targets";
+import { IDEA_RUNG, ideaTarget, isIdeaTarget, isLadderTarget, LADDER_TARGETS, LADDER_TARGET_IDS, wordsProblem, type LadderTarget, type LadderTargetId, type LadderWords } from "./targets";
 
 export type { LadderPorts, LadderSubject, LadderDispatchHandle, LadderDispatchOutcome, LadderCard, Cancel } from "./ports";
 export type { LadderWords, LadderTargetId } from "./targets";
 export type { EpisodeSnapshot, EpisodeEndReason } from "./episode";
 export type { BudgetLimits, BudgetSnapshot } from "./budget";
-export { LADDER_TARGETS, LADDER_TARGET_IDS, isUptake, uptakeIn, realisation } from "./targets";
+export { LADDER_TARGETS, LADDER_TARGET_IDS, isUptake, uptakeIn, realisation, isIdeaTarget, IDEA_RUNG } from "./targets";
+
+// What `start` takes: an intent on an engine target, or (plan 007, unit T5;
+// amendment 15) the same on an idea target, the statement's id. An idea
+// intent is started only at the ask rung, with ceiling 6, no fade and no
+// words: the engine poses the statement itself once the support exists.
+export type LadderIntent = Intent | (Omit<Intent, "target"> & { readonly target: IdeaTargetId });
 export { fadeStart } from "./fade";
 
 export interface StartOptions {
@@ -95,7 +102,7 @@ export interface LadderState {
 }
 
 export interface Ladder {
-  start(intent: Intent, opts?: StartOptions): StartResult;
+  start(intent: LadderIntent, opts?: StartOptions): StartResult;
   // Ends the open episode (`uptake` outcome `superseded`); false if none was open.
   cancel(reason: string): boolean;
   // Every new record entry. Called by the ladder itself when `subscribe` is given.
@@ -166,15 +173,20 @@ export function createLadder(opts: LadderOptions): Ladder {
   };
   const onEnded = (ep: Episode, counted: boolean) => {
     if (counted) budget.ended(ep.endedAt() ?? ports.now());
-    lastEnded.set(ep.target.id, ep);
+    if (isLadderTarget(ep.target.id)) lastEnded.set(ep.target.id, ep);
     last = ep;
     if (open === ep) open = null;
   };
 
   const ladder: Ladder = {
     start(intent, o = {}) {
-      if (!intent || !isLadderTarget(intent.target)) {
+      const t = intent?.target;
+      const isIdea = typeof t === "string" && isIdeaTarget(t);
+      if (!intent || (!isLadderTarget(t) && !isIdea)) {
         return refuse("invalid-request", `not a ladder target: ${String(intent?.target)}`);
+      }
+      if (isIdea && (intent.rung !== IDEA_RUNG || o.ceiling !== IDEA_RUNG || o.fade || o.ask || o.tell || o.continues !== undefined)) {
+        return refuse("invalid-request", `an idea target is started at rung ${IDEA_RUNG} only, ceiling ${IDEA_RUNG}, with no fade, words or continuation`);
       }
       if (NOT_A_RUNG.has(intent.name)) return refuse("invalid-request", `${intent.name} is not realised on the ladder`);
       for (const [rung, w] of [
@@ -188,8 +200,8 @@ export function createLadder(opts: LadderOptions): Ladder {
       if (!isRung(ceiling)) return refuse("invalid-request", `ceiling ${String(ceiling)} is not a ladder rung`);
       if (!isRung(intent.rung)) return refuse("invalid-request", `rung ${String(intent.rung)} is not a ladder rung`);
 
-      const target = LADDER_TARGETS[intent.target];
-      const mem = memory.get(target.id) ?? NO_MEMORY;
+      const target: LadderTarget = isIdea ? ideaTarget(t) : LADDER_TARGETS[t as LadderTargetId];
+      const mem = (isLadderTarget(target.id) ? memory.get(target.id) : undefined) ?? NO_MEMORY;
       const faded = o.fade ? fadeStart(mem) : null;
       // A faded start above the caller's ceiling starts AT the ceiling.
       const requested = faded === null ? intent.rung : (Math.min(faded, ceiling) as LadderRung);
@@ -268,6 +280,8 @@ export function createLadder(opts: LadderOptions): Ladder {
           open?.observe(e);
           return;
         case "thinking":
+        case "statement":
+          // An answer to a posed statement is the uptake of its idea episode (plan 007, T5).
           open?.observe(e);
           return;
         default:

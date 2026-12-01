@@ -12,7 +12,7 @@ import type {
 // Idea-level state (plan 007, unit T4): per node of the statement table, the
 // items a student's answers to its statements make, or "not observed". Pure,
 // like the rest of the fold. No score, level or verdict: an item is a
-// student's response (or, from unit T5, something shown to them), and an
+// student's response (or, from unit T5, something their set-up showed), and an
 // agreeing answer to a misconception statement is evidence of the response,
 // not a finding about the student.
 
@@ -40,7 +40,9 @@ const isAnswer = (e: EvidenceEntry): e is StatementAnsweredEntry => e.kind === "
 // Every node the table references gets an entry; the nodes appear in the
 // order the table first names them. An answer whose statementId is not in the
 // table is ignored; a posing with no answer adds no item.
-export function ideaState(entries: readonly EvidenceEntry[], table: StatementTable): Ideas {
+// `shown` (plan 007, unit T5): `shown-by` items from engine facts
+// (state/shown-by.ts), filed under their node when the table references it.
+export function ideaState(entries: readonly EvidenceEntry[], table: StatementTable, shown: readonly { readonly nodeId: string; readonly item: IdeaItem }[] = []): Ideas {
   const nodeOf = new Map<string, string>();
   for (const row of table) if (!nodeOf.has(row.id)) nodeOf.set(row.id, row.nodeId);
   const items = new Map<string, IdeaItem[]>();
@@ -59,6 +61,7 @@ export function ideaState(entries: readonly EvidenceEntry[], table: StatementTab
       statementId: e.statementId,
     });
   }
+  for (const h of shown) items.get(h.nodeId)?.push(h.item);
   const out: { [nodeId: string]: IdeaNodeState } = {};
   for (const [node, list] of items) out[node] = ideaNodeState(list);
   return out;

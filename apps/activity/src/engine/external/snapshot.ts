@@ -35,6 +35,7 @@ import {
 } from "@hazbot/contracts";
 import type { LadderState } from "../ladder/index";
 import { inquiryOf } from "../state/pages";
+import { isEngineTargetId } from "../facts/supports";
 
 export interface SnapshotInput {
   readonly now: number;
@@ -97,6 +98,9 @@ export function recentDecisions(entries: readonly EvidenceEntry[], page: string 
   for (const e of entries) {
     if (page !== null && e.rung !== page) continue;
     if (e.kind === "support") {
+      // A statement posed at the ask rung (plan 007, T5) is a support about an
+      // idea; idea targets are not emitted (plan 007 amendment 13, 15).
+      if (!isEngineTargetId(e.target)) continue;
       out.push({ seq: e.seq, kind: "support", intent: e.intent, target: e.target, ladderRung: e.ladderRung, source: e.source, reason: null });
     } else if (e.kind === "intent-refused") {
       out.push({ seq: e.seq, kind: "refused", intent: e.intent, target: e.target, ladderRung: null, source: null, reason: e.reason });
@@ -134,7 +138,9 @@ export function buildSnapshot(input: SnapshotInput): EngineSnapshot {
       lastEpisodeEndedAt: b.lastEndedAt,
       runInProgress: input.ladder.runInProgress,
     },
-    openEpisode: open
+    // An open episode on an idea (a statement posed, plan 007 T5) is not
+    // emitted: the snapshot's targets are the engine's only (amendment 15).
+    openEpisode: open && isEngineTargetId(open.target)
       ? {
           id: open.id,
           intent: open.intent,

@@ -11,10 +11,11 @@
 //    and the separate prompt area stays unused. It is plain DOM on our own
 //    surface: no action is dispatched to show, change or hide it (no
 //    `setPrompt`), so the card cannot press, cover or hold anything.
-//  - Posing: `pose(id)` looks the id up in the generated table; an unknown id
-//    poses nothing. It appends the posing (`presenter: "activity"`, the
-//    table's words, `supportSeq: null`) and shows the card. T5's policy row is
-//    meant to call the same function.
+//  - Posing: `pose(id, supportSeq?)` looks the id up in the generated table; an
+//    unknown id poses nothing. It appends the posing (`presenter: "activity"`,
+//    the table's words, `supportSeq` or null) and shows the card. T5's policy
+//    row calls it through the engine's `ui.poseStatement` with the ask rung's
+//    support (features/engine.ts); the debug handle calls it without one.
 //  - Agree or disagree: the evidence picker of the thinking box (its run
 //    choices and their descriptions, `runChoices`), as a select on the card;
 //    the student must choose a completed run, then the answer is appended with
@@ -25,8 +26,10 @@
 //    the prediction's `text`; `frame` is null (ThinkingFrame cannot hold it).
 //  - Amendment 16: the card blocks nothing. A run that starts while the frame
 //    is open discards the unsaved frame and says a prediction comes first.
-//  - Answers: `assistance: "prompted-content"`, `supportSeq: null`, `posedSeq`
-//    of the posing. After an answer the card stays, quiet, for a further
+//  - Answers: `assistance: "prompted-content"`, `posedSeq` of the posing, and
+//    `supportSeq` the posing's (plan 007, T5: the policy poses through a
+//    support and names it; a posing made without one, as the debug handle
+//    makes, has null and so do its answers). After an answer the card stays, quiet, for a further
 //    answer to the same posing, until the student closes it or leaves the page.
 //    Closing is not recorded (the statement entry has no place for it).
 //  - Reload: the latest posing on this page with no answer yet is shown again,
@@ -56,13 +59,17 @@ export function findStatement(id: unknown, table: StatementTableLike = WILDFIRE_
   return table.find((row) => row.id === id) ?? null;
 }
 
-export function posingDraft(row: Pick<StatementRow, "id" | "words">): StatementDraft {
-  return { kind: "statement", statementId: row.id, presenter: "activity", words: row.words, response: null, supportSeq: null };
+// `supportSeq` (plan 007, T5): the ask rung's `support` entry the policy posed
+// it through; null when posed without one (the debug handle, a test).
+export function posingDraft(row: Pick<StatementRow, "id" | "words">, supportSeq: number | null = null): StatementDraft {
+  return { kind: "statement", statementId: row.id, presenter: "activity", words: row.words, response: null, supportSeq };
 }
 
+type PosingRef = Pick<StatementPosedEntry, "seq" | "statementId"> & Partial<Pick<StatementPosedEntry, "supportSeq">>;
+
 // An answer given on a card the page posed: the ask rung's state
-// (amendment 16), with no support until T5 poses through one.
-export function citedDraft(posing: Pick<StatementPosedEntry, "seq" | "statementId">, response: "agree" | "disagree", run: number): StatementDraft {
+// (amendment 16), naming the support the posing was made through, if any.
+export function citedDraft(posing: PosingRef, response: "agree" | "disagree", run: number): StatementDraft {
   return {
     kind: "statement",
     statementId: posing.statementId,
@@ -71,7 +78,7 @@ export function citedDraft(posing: Pick<StatementPosedEntry, "seq" | "statementI
     evidence: [{ kind: "run", run }],
     prediction: null,
     assistance: "prompted-content",
-    supportSeq: null,
+    supportSeq: posing.supportSeq ?? null,
   };
 }
 
@@ -91,7 +98,7 @@ export function predictionText(b: FrameBlanks): string | null {
   return `${W.frameIf} ${a}, ${W.frameThen} ${t} ${W.frameWill} ${w} ${W.frameBecause} ${c}${end}`;
 }
 
-export function wonderDraft(posing: Pick<StatementPosedEntry, "seq" | "statementId">, text: string): StatementDraft {
+export function wonderDraft(posing: PosingRef, text: string): StatementDraft {
   return {
     kind: "statement",
     statementId: posing.statementId,
@@ -100,7 +107,7 @@ export function wonderDraft(posing: Pick<StatementPosedEntry, "seq" | "statement
     evidence: [],
     prediction: { text, frame: null },
     assistance: "prompted-content",
-    supportSeq: null,
+    supportSeq: posing.supportSeq ?? null,
   };
 }
 
@@ -159,8 +166,10 @@ export interface CardView {
 export interface StatementCard {
   // Poses the statement `id` from the table: appends the posing and shows the
   // card. Returns the posing's seq, or null (nothing appended, nothing shown)
-  // for an id the table does not hold.
-  pose(id: string): { readonly statementId: string; readonly posedSeq: number } | null;
+  // for an id the table does not hold. `supportSeq` (plan 007, T5) is the ask
+  // rung's support the engine posed it through; the posing and every answer to
+  // it carry it. Omitted (the debug handle), they carry null.
+  pose(id: string, supportSeq?: number | null): { readonly statementId: string; readonly posedSeq: number } | null;
   shown(): CardView | null;
   // Hides the card. Records nothing.
   close(): void;
@@ -385,10 +394,10 @@ export function createStatementCard(region: HTMLElement, record: EvidenceRecord,
   if (restored) show(restored, findStatement(restored.statementId, table)!.words);
 
   return {
-    pose(id) {
+    pose(id, supportSeq = null) {
       const row = findStatement(id, table);
       if (!row) return null;
-      const posing = record.append(posingDraft(row)) as StatementPosedEntry;
+      const posing = record.append(posingDraft(row, supportSeq)) as StatementPosedEntry;
       show(posing, row.words);
       return { statementId: posing.statementId, posedSeq: posing.seq };
     },
