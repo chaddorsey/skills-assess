@@ -1,14 +1,43 @@
-// Pure derivation of named regions from a cell-state snapshot (K2, K12).
-// No DOM, no window, no iframe access: plain data in, plain data out.
+// Regions over a cell grid (K2, K12): the generic geometry, and the shape a
+// simulation's region locator has. Pure: no DOM, no window, no iframe access;
+// plain data in, plain data out.
+//
+// Plan 004, unit S7: which regions a simulation has, and how they are read,
+// are the simulation's own (its adapter's `regions` member). Wildfire's
+// locator — the cell-state reader, FIRE_STATE and `deriveRegions` (burned,
+// burning, zone, spark, town) — is `../sims/wildfire-model/regions.ts`. What
+// stays here is generic: building a region from its cells, 4-neighbour
+// connected components, a one-cell region, and finding a region by reference.
 
 import type { CellBounds, CellRef, CellStateSnapshot, Region, RegionRef } from "@hazbot/contracts";
+import type { ReachIn } from "./reach-in";
 
-// Local copies of the simulation's FireState numbers. Source (read-only
-// upstream): upstream/wildfire-model/src/models/cell.ts, lines 4-8,
-// `export enum FireState { Unburnt = 0, Burning = 1, Burnt = 2 }`.
-export const FIRE_STATE = { Unburnt: 0, Burning: 1, Burnt: 2 } as const;
+// A simulation's region locator (the bridge's `regions`/`region`; plan 004,
+// S7). Every value it returns is plain data.
+export interface SimRegionLocator {
+  // A cheap string that changes whenever the regions may have changed; null
+  // while they cannot be read. The bridge recomputes only when it changes, and
+  // on every frame load.
+  key(reach: ReachIn): string | null;
+  // Every region present now, in a stable order; null while not readable.
+  locate(reach: ReachIn): readonly Region[] | null;
+  // The cell state the regions are derived from, where the simulation has one
+  // (wildfire); the bridge's `readCellState`.
+  cellState?(reach: ReachIn): CellStateSnapshot | null;
+}
 
-function buildRegion(
+// True when `x` has the locator's shape (an adapter member is typed `unknown`
+// in contracts, so the bridge checks it at start).
+export const isRegionLocator = (x: unknown): x is SimRegionLocator =>
+  typeof x === "object" && x !== null &&
+  typeof (x as SimRegionLocator).key === "function" &&
+  typeof (x as SimRegionLocator).locate === "function" &&
+  ((x as SimRegionLocator).cellState === undefined || typeof (x as SimRegionLocator).cellState === "function");
+
+// A region from its member cells (row-major indices into a w*h grid, every one
+// labelled `lab` in `label`): bounds, centroid (snapped onto the region when
+// the mean falls outside it) and boundary cells.
+export function buildRegion(
   name: Region["name"],
   index: number,
   cellIdx: readonly number[],
@@ -63,10 +92,10 @@ function buildRegion(
   return { name, index, cellCount: n, bounds, centroid: { x: cx, y: cy }, cells, boundary };
 }
 
-// 4-neighbour connected components of cells whose fireState === state,
+// 4-neighbour connected components of cells whose `values[i] === state`,
 // largest first, ties by top-left-most cell (row-major).
-function components(
-  name: "burned" | "burning",
+export function components(
+  name: Region["name"],
   fireState: readonly number[],
   state: number,
   w: number,
@@ -102,7 +131,7 @@ function components(
   return order.map((lab, idx) => buildRegion(name, idx, members[lab]!, label, lab, w, h));
 }
 
-function singleCell(name: "spark" | "town", index: number, x: number, y: number): Region {
+export function singleCell(name: Region["name"], index: number, x: number, y: number): Region {
   return {
     name,
     index,
@@ -112,35 +141,6 @@ function singleCell(name: "spark" | "town", index: number, x: number, y: number)
     cells: [{ x, y }],
     boundary: [{ x, y }],
   };
-}
-
-// All regions present in a snapshot, in a stable order:
-// burned, burning, zone, spark, town.
-export function deriveRegions(snapshot: CellStateSnapshot): Region[] {
-  const w = snapshot.grid.gridWidth;
-  const h = snapshot.grid.gridHeight;
-  const out: Region[] = [];
-  if (w > 0 && h > 0) {
-    out.push(...components("burned", snapshot.fireState, FIRE_STATE.Burnt, w, h));
-    out.push(...components("burning", snapshot.fireState, FIRE_STATE.Burning, w, h));
-
-    const zones = new Map<number, number[]>();
-    const zlabel = new Int32Array(w * h).fill(-1);
-    for (let i = 0; i < w * h; i++) {
-      const z = snapshot.zoneIndex[i];
-      if (z === undefined || !Number.isInteger(z) || z < 0) continue;
-      zlabel[i] = z;
-      let l = zones.get(z);
-      if (!l) zones.set(z, (l = []));
-      l.push(i);
-    }
-    for (const z of [...zones.keys()].sort((a, b) => a - b)) {
-      out.push(buildRegion("zone", z, zones.get(z)!, zlabel, z, w, h));
-    }
-  }
-  snapshot.sparks.forEach((s, i) => out.push(singleCell("spark", i, s.x, s.y)));
-  snapshot.towns.forEach((t, i) => out.push(singleCell("town", i, t.x, t.y)));
-  return out;
 }
 
 // The region a reference names, or null when it does not currently exist.

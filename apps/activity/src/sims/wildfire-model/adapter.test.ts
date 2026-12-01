@@ -107,8 +107,8 @@ describe("the wildfire adapter wraps the existing modules", () => {
     expect(wildfireAdapter.engine).toEqual({ name: "causal" });
   });
 
-  it("leaves absent, not stubbed, what S6 does not supply yet (K7)", () => {
-    for (const member of ["graphRead", "camera"] as const) {
+  it("leaves absent, not stubbed, what S7 does not supply yet (K7)", () => {
+    for (const member of [] as const) {
       expect(member in wildfireAdapter, member).toBe(false);
     }
   });

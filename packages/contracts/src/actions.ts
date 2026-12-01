@@ -13,65 +13,59 @@ export type Source = (typeof SOURCES)[number];
 export const PRESENTERS = ["hazbot", "activity"] as const;
 export type Presenter = (typeof PRESENTERS)[number];
 
-// Concord's ten anchor test ids, verbatim from
-// wildfire-model/src/hazbot/wildfire/anchor-testids.ts at the pin.
-// "terrain-button" is the button labelled Setup.
-export const ANCHOR_IDS = [
-  "restart-button",
-  "clear-all-button",
-  "terrain-button",
-  "spark-button",
-  "start-button",
-  "fireline-button",
-  "helitack-button",
-  "terrain-panel-container",
-  "terrain-next",
-  "terrain-wind",
-] as const;
+// Wildfire's closed lists live in `./sims/wildfire-model.ts` (plan 004, unit
+// S7; K3) and are re-exported here under their old names and values, so
+// every existing import of them compiles unchanged.
+export * from "./sims/wildfire-model";
+import { ANCHOR_IDS, ANY_ANCHOR_IDS, GRAPH_SERIES, PREDICATE_NAMES, REGION_NAMES, EXTRA_ANCHOR_IDS } from "./sims/wildfire-model";
+import type { FLOOD_ANCHORS, FLOOD_GRAPH_SERIES, FLOOD_REGION_NAMES } from "./sims/flooding-model";
+
+// A table's ids as a union of literals, or nothing while the table is typed
+// with plain strings (flood's tables are, until S9 fills them `as const`), so
+// that a not-yet-literal table never widens a shared type to `string`.
+type LiteralKeys<T> = string extends keyof T ? never : Extract<keyof T, string>;
+type LiteralItems<T extends readonly unknown[]> = string extends T[number] ? never : Extract<T[number], string>;
+
+// The shared types are the union across simulations (K3). Which ids a given
+// simulation accepts is decided at run time by its own vocabulary (the
+// validator is made from it), never by these types. A new simulation adds its
+// table to each union here.
+//
+// `AnchorId` is the gate list (`cover`, `uncover`, `hold`, `operate`):
+// Concord's ten. No other simulation names gate anchors yet.
 export type AnchorId = (typeof ANCHOR_IDS)[number];
-
-// Controls of the simulation that are NOT among Concord's ten (plan KE3 of
-// docs/plans/2026-11-20-003-feat-pedagogical-engine-plan.md), kept apart so
-// ANCHOR_IDS stays verbatim Concord's list. All three are upstream test ids:
-// "right-panel" is the panel holding the graph, "right-panel-tab" the tab
-// that opens and closes it (upstream src/components/right-panel*.tsx), and
-// "vegetation-key-switch" the bottom bar's Vegetation Key switch (upstream
-// src/components/vegetation-key-switch.tsx; found by Unit E1).
-export const EXTRA_ANCHOR_IDS = ["right-panel-tab", "right-panel", "vegetation-key-switch"] as const;
 export type ExtraAnchorId = (typeof EXTRA_ANCHOR_IDS)[number];
-
-// Every anchor Hazbot may attend to: Concord's ten, then the extras.
+// Every anchor Hazbot may attend to, in any simulation.
 //
 // Which actions accept which list is decided here, once:
 //  - a target of kind `anchor` (moveTo, stepTo, lookAt, pointAt) and `pulse`
-//    accept ANY anchor — they only draw attention (indicate tier);
-//  - `cover`, `uncover`, `hold` and `operate` accept Concord's ten ONLY. The
-//    shield, the hold predicates (PREDICATE_NEEDS) and the upstream-contract
-//    spec are built on those ten; no predicate needs the graph tab; and the
-//    engine never gates or operates the graph (it opens it with `openGraph`).
-export const ANY_ANCHOR_IDS = [...ANCHOR_IDS, ...EXTRA_ANCHOR_IDS] as const;
-export type AnyAnchorId = (typeof ANY_ANCHOR_IDS)[number];
+//    accept ANY anchor of the simulation's vocabulary — they only draw
+//    attention (indicate tier);
+//  - `cover`, `uncover`, `hold` and `operate` accept the vocabulary's gate
+//    anchors ONLY (wildfire: Concord's ten). The shield, the hold predicates
+//    (PREDICATE_NEEDS) and the upstream-contract spec are built on those ten;
+//    no predicate needs the graph tab; and the engine never gates or operates
+//    the graph (it opens it with `openGraph`).
+export type AnyAnchorId = (typeof ANY_ANCHOR_IDS)[number] | LiteralKeys<typeof FLOOD_ANCHORS>;
 
 // Places on our own surface a target may name.
 // `thinking` is the thinking box's own region (Unit E4); empty unless the page URL carries engine=causal.
 export const SURFACE_IDS = ["home", "prompt", "sim", "thinking"] as const;
 export type SurfaceId = (typeof SURFACE_IDS)[number];
 
-// Named regions the bridge derives from cell state. `zone`, `spark` and `town`
-// take an index; `burned` and `burning` take an optional component index
-// (components are ordered largest first; omitted means the largest).
-export const REGION_NAMES = ["burned", "burning", "zone", "spark", "town"] as const;
-export type RegionName = (typeof REGION_NAMES)[number];
+// A named region of the simulation (wildfire: derived from cell state; see
+// REGION_NAMES). The union across simulations (K3).
+export type RegionName = (typeof REGION_NAMES)[number] | LiteralItems<typeof FLOOD_REGION_NAMES>;
 
 export interface RegionRef {
   readonly name: RegionName;
   readonly index?: number;
 }
 
-// A line on the simulation's own graph (plan KE3): one zone's series, and
-// either the whole line or its steepest stretch.
-export const GRAPH_SERIES = ["zone1", "zone2", "zone3"] as const;
-export type GraphSeries = (typeof GRAPH_SERIES)[number];
+// A line on the simulation's own graph (plan KE3): one series (wildfire: one
+// zone's, GRAPH_SERIES), and either the whole line or its steepest stretch.
+// The union across simulations (K3).
+export type GraphSeries = (typeof GRAPH_SERIES)[number] | LiteralItems<typeof FLOOD_GRAPH_SERIES>;
 export const GRAPH_STRETCHES = ["whole", "steepest"] as const;
 export type GraphStretch = (typeof GRAPH_STRETCHES)[number];
 // How much of the run the graph shows (Unit E11, plan amendment 58): every
@@ -95,18 +89,8 @@ export type HighlightStyle = (typeof HIGHLIGHT_STYLES)[number];
 export const EMOTES = ["react-positive", "react-concern", "celebrate"] as const;
 export type Emote = (typeof EMOTES)[number];
 
-// Predicates over the event stream. A hold's `until` and a script's
-// `wait for` name one of these; the implementations are registered in
-// apps/activity/src/actions/predicates.ts. Release is always decided by code
-// reading the stream, never by a model call (R18).
-export const PREDICATE_NAMES = [
-  "sim.runStarted",
-  "sim.runEnded",
-  "sim.restarted",
-  "sim.sparkPlaced",
-  "sim.setupChanged",
-  "sim.setupChangedThenRun",
-] as const;
+// Predicates over the event stream (PREDICATE_NAMES, wildfire's; K3 keeps
+// this type wildfire's: no other simulation has predicates in plan 004).
 export type PredicateName = (typeof PREDICATE_NAMES)[number];
 
 // The controls a student must be able to reach for a predicate to come true.
@@ -257,10 +241,17 @@ export const ACTION_TYPES = [
 export type ParamSpec =
   | { readonly kind: "target" }
   | { readonly kind: "region" }
-  // One of Concord's ten (ANCHOR_IDS).
+  // One of the vocabulary's gate anchors (wildfire: Concord's ten, ANCHOR_IDS).
   | { readonly kind: "anchor" }
-  // Any anchor, extras included (ANY_ANCHOR_IDS).
+  // Any anchor of the vocabulary, extras included (wildfire: ANY_ANCHOR_IDS).
   | { readonly kind: "anyAnchor" }
+  // One of the vocabulary's graph series (wildfire: GRAPH_SERIES). Plan 004,
+  // S7 (K3): was an inline enum of wildfire's table; the schema still emits
+  // the vocabulary's list as the same inline enum.
+  | { readonly kind: "graphSeries" }
+  // One of the vocabulary's predicate names (wildfire: PREDICATE_NAMES). S7,
+  // as for graphSeries.
+  | { readonly kind: "predicate" }
   | { readonly kind: "text" }
   | { readonly kind: "durationMs" }
   | { readonly kind: "enum"; readonly values: readonly string[] };
@@ -302,7 +293,7 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   highlightGraph: {
     tier: "annotate",
     words: false,
-    params: { series: { kind: "enum", values: GRAPH_SERIES }, stretch: { kind: "enum", values: GRAPH_STRETCHES } },
+    params: { series: { kind: "graphSeries" }, stretch: { kind: "enum", values: GRAPH_STRETCHES } },
   },
   clearGraphHighlight: { tier: "annotate", words: false, params: {} },
   cover: { tier: "gate", words: false, params: { anchor: { kind: "anchor" } } },
@@ -314,7 +305,7 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
       presenter: { kind: "enum", values: ["activity"] },
       anchor: { kind: "anchor" },
       reason: { kind: "text" },
-      until: { kind: "enum", values: PREDICATE_NAMES },
+      until: { kind: "predicate" },
       maxMs: { kind: "durationMs" },
     },
   },

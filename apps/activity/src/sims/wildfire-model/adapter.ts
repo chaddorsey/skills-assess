@@ -10,24 +10,25 @@
 // Present: pages (the rungs), layout (`layout.ts`, S6), the run lifecycle
 // (the existing run tracker, `run-lifecycle.ts`), run data (`run-data.ts`,
 // S4), graphControl, regions and highlight (`layout.ts`, S6), predicates
-// (built from `predicates.ts`, S6), scripts (`scripts.ts`, S6) and the
-// engine. Not yet supplied, though wildfire has them: graphRead and camera,
-// whose per-simulation code S7 moves into
-// `packages/sim-host/src/sims/wildfire-model/`. Until then no consumer reads
-// those two members, so nothing is refused for their absence.
+// (built from `predicates.ts`, S6), scripts (`scripts.ts`, S6), the engine,
+// and since S7 graphRead and camera (wildfire's readers in
+// `packages/sim-host/src/sims/wildfire-model/`; `regions` carries its region
+// locator from there too). Since S7 the vocabulary is the contracts' object
+// (`packages/contracts/src/sims/wildfire-model.ts`, K3), and the page makes
+// the bridge from this adapter (`createBridge(frame, adapter)`, main.ts), the
+// dispatcher's validator from its vocabulary (features/actions.ts) and the
+// LARA host's `initInteractive` name from `interactiveName`.
 //
 // Nothing here realises an action (`actions/import-graph.test.ts`).
 
 import {
-  ANY_ANCHOR_IDS,
-  GRAPH_SERIES,
-  REGION_NAMES,
-  type AnchorLocator,
+  WILDFIRE_INTERACTIVE_NAME,
+  WILDFIRE_VOCABULARY,
   type Rung,
   type SimAdapter,
   type SimParts,
-  type SimVocabulary,
 } from "@hazbot/contracts";
+import { wildfireCamera, wildfireGraphRead } from "@hazbot/sim-host/sims/wildfire-model";
 import { PREDICATES } from "../../actions/predicates";
 import { RUNGS, rungQuery } from "../../rungs/rungs";
 import { SIM_TITLE } from "../../sim-frame";
@@ -37,18 +38,6 @@ import { wildfireRunLifecycle } from "./run-lifecycle";
 import { wildfireScripts } from "./scripts";
 
 export const WILDFIRE_KEY = "wildfire-model";
-
-// Every wildfire anchor is found by its `data-testid`, which is its id
-// (`packages/sim-host/src/bridge/anchors.ts`).
-const anchors: { readonly [id: string]: AnchorLocator } = Object.fromEntries(
-  ANY_ANCHOR_IDS.map((id) => [id, { by: "testId", testId: id } as const]),
-);
-
-const vocabulary: SimVocabulary = {
-  anchors,
-  regions: REGION_NAMES,
-  graphSeries: GRAPH_SERIES,
-};
 
 // The engine is the existing causal engine, constructed by `features/engine.ts`
 // when the page's `engine` parameter names it (`engine=causal`). The adapter
@@ -62,9 +51,11 @@ export interface WildfireParts extends SimParts {
   readonly page: Rung;
   readonly layout: WildfireLayout;
   readonly runData: typeof wildfireRunData;
+  readonly graphRead: typeof wildfireGraphRead;
   readonly graphControl: typeof wildfireSurface.graphControl;
   readonly regions: typeof wildfireSurface.regions;
   readonly highlight: typeof wildfireSurface.highlight;
+  readonly camera: typeof wildfireCamera;
   readonly predicates: typeof PREDICATES;
   readonly engine: WildfireEngine;
 }
@@ -72,17 +63,19 @@ export interface WildfireParts extends SimParts {
 export const wildfireAdapter: SimAdapter<WildfireParts> = {
   key: WILDFIRE_KEY,
   title: SIM_TITLE,
-  // `initInteractive` in `packages/sim-host/src/lara/messages.ts`; also the
-  // page's title (main.ts), as `index.html` had it.
-  interactiveName: "Wildfire",
-  vocabulary,
+  // `initInteractive` (the LARA host, main.ts); also the page's title
+  // (main.ts), as `index.html` had it.
+  interactiveName: WILDFIRE_INTERACTIVE_NAME,
+  vocabulary: WILDFIRE_VOCABULARY,
   pages: { list: RUNGS, query: rungQuery },
   layout: wildfireLayout,
   runLifecycle: wildfireRunLifecycle,
   runData: wildfireRunData,
+  graphRead: wildfireGraphRead,
   graphControl: wildfireSurface.graphControl,
   regions: wildfireSurface.regions,
   highlight: wildfireSurface.highlight,
+  camera: wildfireCamera,
   predicates: PREDICATES,
   scripts: wildfireScripts,
   engine: { name: "causal" },

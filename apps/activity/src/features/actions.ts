@@ -679,7 +679,7 @@ export function mountActions(
   };
 
   const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1 };
-  const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim) });
+  const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim), vocabulary: sim.vocabulary });
 
   // For tests: issue a request and read the record, as plain data.
   ctx.debug.dispatch = async (request: unknown): Promise<{ accepted: DispatchOutcome; completed: DispatchOutcome }> => {

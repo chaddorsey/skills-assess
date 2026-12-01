@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { CellStateSnapshot } from "@hazbot/contracts";
-import { deriveRegions, FIRE_STATE, findRegion } from "./regions";
+import { findRegion } from "./regions";
+// Plan 004, S7: wildfire's regions moved beside its other readers.
+import { deriveRegions, FIRE_STATE } from "../sims/wildfire-model/regions";
 
 const fixture = JSON.parse(
   readFileSync(new URL("../../../../fixtures/wildfire-model/grid-burnt-block.json", import.meta.url), "utf8"),

@@ -26,11 +26,26 @@ export type AnchorLocator =
   | { readonly by: "role"; readonly role: string; readonly text: string };
 
 // One simulation's closed lists: its anchors (id -> locator), its region names
-// and its graph series. Plain strings here; the shared unions are S7's (K3).
+// and its graph series. Plain strings here; the shared unions are in
+// `actions.ts` (K3). The validator, the script parser, the schema builder and
+// the bridge are each given one of these (S7).
+//
+// S7 added the two optional fields (plan 004, amendment 90(d)), because two
+// action parameters name a list that is not among the three above:
+//  - `gateAnchors`: the anchors `cover`, `uncover`, `hold` and `operate` may
+//    name (the `anchor` parameter kind). Wildfire's are Concord's ten, a
+//    subset of its anchors; `name` is how a rejection names them ("Concord's
+//    ten anchors"). Absent: no anchor may be gated.
+//  - `predicates`: the names a hold's `until` and a script's `wait for` / `on`
+//    may use (the `predicate` parameter kind). Absent: none.
+// Both are optional so that a simulation without gates or predicates (flood,
+// Connected Bio) need not say so.
 export interface SimVocabulary {
   readonly anchors: { readonly [id: string]: AnchorLocator };
   readonly regions: readonly string[];
   readonly graphSeries: readonly string[];
+  readonly gateAnchors?: { readonly ids: readonly string[]; readonly name: string };
+  readonly predicates?: readonly string[];
 }
 
 // ---- Pages ------------------------------------------------------------------

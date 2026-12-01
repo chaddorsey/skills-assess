@@ -9,6 +9,8 @@
 // upstream facts". Every other message type the client library can send is
 // listed so it is recorded as known; anything else is recorded as unknown.
 
+import { WILDFIRE_INTERACTIVE_NAME } from "@hazbot/contracts";
+
 // Messages the interactive (client) may send to its host.
 export const CLIENT_MESSAGE_TYPES = [
   // iframe-phone handshake
@@ -83,13 +85,20 @@ export interface InitInteractiveMessage {
   readonly hostFeatures: Record<string, never>;
 }
 
-export const initInteractive = (interactiveState: unknown): InitInteractiveMessage => ({
+// Plan 004, unit S7: `interactiveName` is the simulation's (its adapter's
+// `interactiveName`), which the page passes to the host
+// (`LaraHostOptions.interactiveName`). Without it the name is wildfire's, as
+// it was before plan 004, so callers that pass none are unchanged.
+export const initInteractive = (
+  interactiveState: unknown,
+  interactiveName: string = WILDFIRE_INTERACTIVE_NAME,
+): InitInteractiveMessage => ({
   version: 1,
   mode: "runtime",
   authoredState: null,
   interactiveState: interactiveState ?? null,
   globalInteractiveState: null,
-  interactive: { id: "hazbot-sim", name: "Wildfire" },
+  interactive: { id: "hazbot-sim", name: interactiveName },
   linkedInteractives: [],
   hostFeatures: {},
 });
