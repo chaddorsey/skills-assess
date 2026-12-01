@@ -2,7 +2,7 @@
 
 Put on disk, for the wildfire, flood and Connected Bio (Deer Mouse) modules, what each lesson teaches and what evidence students produce, what teachers are told or implied to do (a separate store), what students are known to get wrong (an independent literature pass), and one inquiry-scaffolding framework tied to named interface targets and Hazbot and family actions.
 
-Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, branch `main`, no remote. Precondition: plan 004 is closed (`docs/completion/M3a.md` and `M3b.md` exist).
+Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, branch `main`, no remote. Precondition: `docs/completion/M3a.md` and `M3b.md` exist.
 
 **Read before starting:** `docs/plans/2026-12-01-006-research-pedagogy-inventories-and-inquiry-scaffolding-plan.md`, "Start here". The plan governs; where this statement differs, the plan wins. Its "Answers recorded 2026-12-01" hold the access decisions.
 
