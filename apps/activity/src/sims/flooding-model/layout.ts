@@ -36,12 +36,19 @@ export interface FloodLayout extends SimLayout {
   // Stand so the pointing hand reaches a point on the map (a gauge marker)
   // rather than standing STAND_OFF to its left. Measured need: S9.md.
   readonly reachPoints: true;
+  // Stand so the pointing hand reaches a bar control, Hazbot's body over the
+  // bar while it points (plan 004 amendment 97, the owner's ruling of
+  // 2026-12-01: "Allow covering for now"). The rule is amendment 95(b)'s,
+  // built for Connected Bio. Without it the hand ended 57.9-72.8 px from a
+  // bar control (S9.md, "pointAt each bar control").
+  readonly reachControls: true;
 }
 
 export const floodLayout: FloodLayout = {
   barControls: Object.keys(FLOOD_BAR_ANCHORS),
   panel: { slides: false, panelAnchor: "side-panel", tabAnchor: null },
   reachPoints: true,
+  reachControls: true,
 };
 
 export interface FloodSurface {

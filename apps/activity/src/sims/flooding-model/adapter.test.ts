@@ -116,7 +116,7 @@ describe("the flood adapter", () => {
   });
 
   it("has an empty layout and vocabulary until S9 fills them, and every layout id is in the vocabulary (K3)", () => {
-    expect(floodAdapter.layout).toEqual({ barControls: Object.keys(FLOOD_BAR_ANCHORS), panel: { slides: false, panelAnchor: "side-panel", tabAnchor: null }, reachPoints: true });
+    expect(floodAdapter.layout).toEqual({ barControls: Object.keys(FLOOD_BAR_ANCHORS), panel: { slides: false, panelAnchor: "side-panel", tabAnchor: null }, reachPoints: true, reachControls: true });
     expect(floodAdapter.vocabulary).toEqual({ anchors: FLOOD_ANCHORS, regions: ["gauge-1", "gauge-2", "gauge-3"], graphSeries: ["flood-area"] });
     const ids = [...floodAdapter.layout.barControls];
     for (const id of ids) expect(Object.keys(floodAdapter.vocabulary.anchors)).toContain(id);

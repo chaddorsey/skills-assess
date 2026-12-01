@@ -261,13 +261,12 @@ test.describe("flood A3P4 (gauge tabs, view3d=true)", () => {
     expect(off).toBeLessThanOrEqual(4);
   });
 
-  // KNOWN FAILURE (plan 004 amendment 94(f)); measurements in
-  // docs/completion/S9.md. Kept as the plan words it, and left failing: with
-  // the point clip's fixed reach, a hand within 16 px of a bar control puts
-  // Hazbot's body (about 95-107 px wide, measured) over the bar, where flood's
-  // controls stand 0-21 px apart.
-  test("pointAt each bar control ends with the hand within HAND_GAP + 4 px of it, and Hazbot's box intersects no bar control", async () => {
-    test.info().annotations.push({ type: "known-failure", description: "plan 004 amendment 94(f): both clauses cannot hold on flood's bar; see docs/completion/S9.md" });
+  // Plan 004 amendment 97 (owner's ruling, 2026-12-01: "Allow covering for
+  // now"): the hand must reach the control; Hazbot's body may stand over the
+  // bar while it points. The plan's second clause ("Hazbot's box intersects no
+  // bar control") is no longer asserted; which controls the box covers is
+  // still measured and written to the notes. History: docs/completion/S9.md.
+  test("pointAt each bar control ends with the hand within HAND_GAP + 4 px of it (Hazbot's box may cover bar controls: amendment 97)", async () => {
     test.setTimeout(900_000);
     // Enumerated from flood's contracts anchor table, not from the layout.
     const ids = Object.keys(FLOOD_BAR_ANCHORS);
@@ -291,11 +290,16 @@ test.describe("flood A3P4 (gauge tabs, view3d=true)", () => {
       const over = box ? Object.entries(bar).filter(([, r]) => intersects(box, r)).map(([k]) => k) : ["(no box)"];
       rows[id] = { handGapPx: r1(gap), hazbotBox: box, foot: hz.foot, handL: hz.handL, handR: hz.handR, intersects: over };
       if (!(gap <= HAND_GAP + 4)) failures.push(`${id}: hand ${r1(gap)} px from the control (limit ${HAND_GAP + 4})`);
-      if (over.length > 0) failures.push(`${id}: Hazbot's box intersects ${over.join(", ")}`);
+      // Home between controls, as cbio-actions.spec.ts does. Measured without
+      // it (run a97-flood-actions-1): the first control's hand ended 9.6 px
+      // away, and each later one, pointed at from the held point pose,
+      // 23.0-26.6 px away with the hand about 48 px right of and 52-56 px
+      // above the feet instead of 63 and 67.
+      await act(page, { type: "goHome" });
     }
     notes.pointBar = rows;
     await act(page, { type: "goHome" });
-    expect(failures, "every bar control: hand within HAND_GAP + 4 px, box over no bar control").toEqual([]);
+    expect(failures, "every bar control: hand within HAND_GAP + 4 px").toEqual([]);
   });
 
   test("on a view3d=true page, pointAt gauge-1 ends with the hand within 40 px of the marker, before and after the test drags the camera", async () => {

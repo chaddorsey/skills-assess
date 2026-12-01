@@ -447,8 +447,8 @@ export function mountActions(
       };
     }
     const control = controlAt(point);
-    // Plan 004 amendment 95(b), Connected Bio only (the layout's
-    // `reachControls`): measured in cbio-actions.spec.ts, the rule below left
+    // Plan 004 amendment 95(b), Connected Bio, and amendment 97, flood's bar
+    // (the layout's `reachControls`): measured in cbio-actions.spec.ts, the rule below left
     // the hand 71.6-73.1 px from a toolbar button and 25.5-30.3 px from a
     // left-panel anchor. Stand to the control's left, pointing right, the hand
     // HAND_GAP short of its left edge at its mid-height; to its right,
