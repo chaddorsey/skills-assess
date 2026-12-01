@@ -267,6 +267,26 @@ below; later amendments to this plan start at **78**.
     out (flood and Connected Bio would then reach wildfire's camera code instead of being
     refused with a reason).
 
+89. **S8 may add corner radii to the bridge's anchor lookup** (recorded 2026-11-30 by the
+    orchestrator; **not yet confirmed by the owner**). S8 must copy the target's four
+    corner radii, and its Files list holds only `features/ring.ts`, `ring.test.ts` and the
+    `pulse` path of `features/actions.ts`. The page cannot read them: `AnchorLookup`
+    (`packages/contracts/src/bridge.ts:29-31`) carries a rectangle only, `anchorRect`
+    (`packages/sim-host/src/bridge/anchors.ts`) returns only `getBoundingClientRect()`,
+    and `packages/sim-host/src/bridge/plain-data.test.ts` forbids anything but
+    `reach-in.ts` from touching the iframe's document. The S8 agent stopped and reported
+    before writing code. Permitted, and nothing wider: an optional
+    `radii: [topLeft, topRight, bottomRight, bottomLeft]` (CSS pixels) on the found branch
+    of `AnchorLookup`; filling it in `anchors.ts` from the element's computed style (through
+    `reach-in.ts` only if the plain-data rule requires it); unit tests for it beside those
+    files. Existing assertions keep their values. S7 edits the same two files in the same
+    wave; the orchestrator resolves the merge. The reload scenario is met by the existing
+    poll (a reloading simulation has no target for seconds); the bridge gets no reload
+    hook, and S8 records that a reload that restores the target within one poll would be
+    missed. Not a bail-out condition. Rejected: a fixed radius (contradicts S8's first
+    scenario); S8 reading the iframe from the page (breaks the plain-data rule); handing
+    the bridge edit to S7 (S8 could not then test its own ring against real radii).
+
 ## Problem frame
 
 Hazbot was built against one simulation. Of 107 non-test source files, 50 are generic, 4
