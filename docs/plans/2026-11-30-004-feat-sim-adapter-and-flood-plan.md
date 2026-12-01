@@ -345,7 +345,7 @@ below; later amendments to this plan start at **78**.
     Not a bail-out condition.
 
 92. **The orchestrator re-points one S6 test at a stand-in adapter after S7 merges**
-    (recorded 2026-11-30 by the orchestrator; **not yet confirmed by the owner**). S7
+    (recorded 2026-11-30 by the orchestrator; **confirmed by the owner on 2026-11-30**). S7
     makes the page's dispatcher validate with the adapter's own vocabulary (K3, amendment
     90(c)), and validation runs before a capability refusal. S6's test "flood: every
     graph, region, highlight and hold action is refused naming its capability…"
