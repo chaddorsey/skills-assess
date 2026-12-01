@@ -120,3 +120,58 @@ browsers) held the load above 50.
 
 No limit was raised and no wait was lengthened in response.
 
+### Third whole-file run and a pose probe (2026-12-01, after the table above)
+
+| Run | Result | Load | Label |
+|---|---|---|---|
+| `flood-actions.spec.ts`, alone | 7 passed, 2 failed (30.8 min) | 9.1 to 17.2 | `fin4-flood-actions-quiet` |
+
+Failed: the bar-control test (amendment 98) and the `gauge-1` test before the drag, 53.0
+px against a limit of 40 (after the drag 14.0 px). The graph-line test passed at 30.2 px.
+
+Across the three whole-file runs on `ab35400` the `gauge-1` test passed 1 of 3 and the
+graph-line test 1 of 3. **S9's metric "hand within 40 px of the graph line and `gauge-1`"
+is therefore not met reliably on `ab35400`.** This corrects the paragraph above that calls
+the first two runs "not evidence for or against the code": load is involved, but it is
+not the whole account.
+
+What the readings show, for `pointAt gauge-1` before the drag, feet within 3 px of
+(479, 313) in every run:
+
+| Hand, px right of the feet | Hand to marker | Runs |
+|---|---|---|
+| 63.0 | 8.9 to 11.5 px | `s9-flood-actions-4`, `m9-flood-actions`, `a97-flood-actions-1`, `fin3-flood-actions` |
+| 48.4 | 30.2 px | `s9-flood-actions-3` |
+| 22.3 | 50.9, 53.0 px | `fin3-flood-actions-solo`, `fin4-flood-actions-quiet` |
+
+The graph-line test read 22.3 px in every run in which it passed (18.8 to 32.9 px from
+the line), so that test has never measured a raised arm; it passes because the standing
+spot alone puts the hand within 40 px.
+
+A probe (a temporary copy of the spec, `e2e/zz-pose-probe.spec.ts`, deleted afterwards,
+which read the hand every 250 ms for 12 s after `poseSettled` returned; three runs of the
+`gauge-1` test, `probe-1..3`) gave:
+
+- `probe-1` before the drag: 3.8 px when `poseSettled` returned (the arm was not yet up
+  and three looks 250 ms apart had seen no movement), 66.2 px by 3.1 s, 61.8 px from 5.0
+  s to 10.2 s, then 22.3 px from the next reading at 13.7 s to the end. The page gave no
+  reading for 3.5 s between the last 61.8 and the first 22.3. After the drag: 22.3
+  throughout. Test failed.
+- `probe-2`: before 22.3 throughout; after 63.0 throughout. Test failed.
+- `probe-3` (load 17): 63.0 throughout, before and after. Test passed.
+
+So the arm reaches the pointing pose and can later fall to the 22.3 px pose and stay
+there, with nothing in the record moving Hazbot (the feet do not move). In the one case
+caught, the fall came across a 3.5 s gap in which the page did not answer. 22.3 px is
+probably the idle pose and 48.4 px a blend; that is an inference from the three values,
+not something read from the rig.
+
+Not established: what ends the hold. `apps/activity/src` calls `character.release()` only
+in `go` and `goHome` (`features/actions.ts:482`, `:502`), both of which move the feet,
+and `character.play` for `speak` and emotes, which the test does not use. The hold itself
+is `Character.play("point", { hold: true })` in `packages/stage/src/character.ts`, which
+plan 004 freezes. If the cause is there, the fix is a change to `packages/stage`: a
+bail-out condition, reported to the owner and not decided here. `poseSettled` in the
+spec also returns early when the page stalls; lengthening it was not done, because it
+would not stop the hold being lost afterwards.
+
