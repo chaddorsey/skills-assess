@@ -344,6 +344,28 @@ below; later amendments to this plan start at **78**.
     neither S7's nor S9's list.
     Not a bail-out condition.
 
+92. **The orchestrator re-points one S6 test at a stand-in adapter after S7 merges**
+    (recorded 2026-11-30 by the orchestrator; **not yet confirmed by the owner**). S7
+    makes the page's dispatcher validate with the adapter's own vocabulary (K3, amendment
+    90(c)), and validation runs before a capability refusal. S6's test "flood: every
+    graph, region, highlight and hold action is refused naming its capability…"
+    (`apps/activity/src/realisers/capabilities.test.ts:305` on branch `s7` at `9bff2e8`)
+    sends flood ten actions written with wildfire's names (`zone1`, `burned`,
+    `start-button`, `sim.runStarted`). Flood's vocabulary is empty until S9, so five of
+    the ten are now rejected by the validator (`invalid-parameter`, `unknown-target`)
+    before the capability check, and the test fails (measured by the S7 agent: 1 failed,
+    1069 passed in `apps/activity`). Every action is still rejected and nothing is
+    pressed. Permitted edit, in that test only: use an adapter declared in the test file
+    that is `floodAdapter` with wildfire's vocabulary, so the ten actions are valid words
+    and reach the capability check. No expected value changes; the test keeps its meaning
+    (an adapter without the capabilities refuses, naming the capability). The orchestrator
+    makes it in the same commit as amendment 88(b). Not a bail-out condition: the test
+    does not exist at baseline `b6df0f4` and is not a gate B spec. Rejected: changing the
+    five expected reasons (an expected value would change, and the capability refusals
+    would lose their test); checking capabilities before validation in the dispatcher
+    (reorders the pipeline the dispatcher documents, for a test's sake). The S7 agent
+    left the file alone and reported.
+
 ## Problem frame
 
 Hazbot was built against one simulation. Of 107 non-test source files, 50 are generic, 4
