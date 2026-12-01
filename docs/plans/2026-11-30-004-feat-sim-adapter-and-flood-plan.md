@@ -322,8 +322,8 @@ below; later amendments to this plan start at **78**.
     orchestrator (the bridge would default to wildfire in between, and S7 could not run
     `upstream-contract` or `graph` against its own change).
 
-91. **Three more narrow edits for S7** (recorded 2026-11-30 by the orchestrator; **not yet
-    confirmed by the owner**). The S7 agent stopped a second time, before writing code.
+91. **Three more narrow edits for S7** (recorded 2026-11-30 by the orchestrator;
+    **confirmed by the owner on 2026-11-30**). The S7 agent stopped a second time, before writing code.
     (a) `apps/activity/src/sims/wildfire-model/layout.ts`: add wildfire's region locator
     (from `packages/sim-host/src/sims/wildfire-model/`) to `wildfireSurface.regions`,
     keeping `standBeside`. Reason: S6's test
