@@ -376,7 +376,8 @@ below; later amendments to this plan start at **78**.
     import they need. No other change to that file. Not a bail-out condition.
 
 94. **Edits S9 needs outside its Files list, and two rulings on its scope** (recorded
-    2026-11-30 by the orchestrator; **not yet confirmed by the owner**). The S9 agent
+    2026-11-30 by the orchestrator; **confirmed by the owner on 2026-12-01**; the owner's
+    confirmation records point (f) as a known failure and is not a ruling on it). The S9 agent
     stopped before writing code and reported six points; nothing was committed.
     (a) `apps/activity/src/realisers/highlight.ts`, `describeRegion` (line 56 on branch
     `wave5`): one added `default` case. It is an exhaustive `switch` over `RegionName`;
@@ -423,7 +424,7 @@ below; later amendments to this plan start at **78**.
     None is a bail-out condition: no patch beyond K10's, no engine change, no gate B
     expected value, no press.
 95. **Three edits made by the orchestrator when merging S9 and S12** (recorded 2026-12-01
-    by the orchestrator; **not yet confirmed by the owner**). None is a bail-out condition:
+    by the orchestrator; **confirmed by the owner on 2026-12-01**). None is a bail-out condition:
     no patch, no engine file, no `packages/stage` file, no expected value loosened.
     (a) `apps/activity/src/sims/flooding-model/adapter.test.ts`: the assertion
     `expect(SIM_KEYS).toEqual(["wildfire-model", "flooding-model"])` gains
@@ -448,6 +449,18 @@ below; later amendments to this plan start at **78**.
     read hand offsets from the feet of (42, -30) and (27, -23) px on some anchors and
     (60..62, -67..-76) px on others, i.e. some reads were mid-raise. The limit of
     `HAND_GAP` + 4 px is unchanged.
+
+96. **`m1.spec.ts` is no longer an expected metric** (decided by the owner on 2026-12-01,
+    in the owner's words: "We can leave m1 failing and remove it as an expected goal
+    metric"). `apps/activity/e2e/m1.spec.ts` fails at line 83 (expected 321 or about
+    1949, received 0) on every run since baseline `b6df0f4`: 10 of 10 solo runs in
+    `docs/completion/S0.md`, and 0 of 3 in every gate B run recorded in
+    `docs/completion/S2.md` to `S8.md`. From this amendment on, gate B is the other twelve
+    specs; wherever a unit's verification lists `m1`, read it as "run and record, not
+    required to pass". The spec file stays in the repository unchanged and is not fixed,
+    skipped or deleted. Rejected: counting the failure as a pass under S0's
+    one-of-three rule (it never passed once); editing the expected value at line 83 (a
+    bail-out condition).
 
 ## Problem frame
 
