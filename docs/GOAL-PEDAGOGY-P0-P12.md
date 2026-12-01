@@ -4,7 +4,7 @@ Put on disk, for the wildfire, flood and Connected Bio (Deer Mouse) modules, wha
 
 Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, branch `main`, no remote. Precondition: plan 004 is closed (`docs/completion/M3a.md` and `M3b.md` exist).
 
-**Read before starting:** `docs/plans/2026-12-01-006-research-pedagogy-inventories-and-inquiry-scaffolding-plan.md`, "Start here". The plan governs; where this statement differs, the plan wins. Its "Answers recorded 2026-12-01" hold the owner's access decisions.
+**Read before starting:** `docs/plans/2026-12-01-006-research-pedagogy-inventories-and-inquiry-scaffolding-plan.md`, "Start here". The plan governs; where this statement differs, the plan wins. Its "Answers recorded 2026-12-01" hold the access decisions.
 
 **Discipline:** Fable 5.2 orchestrates. Parenthesised units run in parallel. A subagent's report is a claim: check its counts and quotations against the sources before ticking the box. Each unit writes `docs/completion/P<n>.md` with a "Not verified" section. Path-scoped `git add`. Every store entry carries provenance and one of `verbatim`, `paraphrase`, `inferred`; teacher guidance is `stated` or `implied`, never mixed. Flood and Connected Bio run with no student evidence: mark `no student evidence yet`. P7's agents are not given P5 or P6 output.
 
@@ -28,9 +28,9 @@ Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, branch `main`, no remote. Precondit
 - Copy student data in; cite aggregate findings only.
 - Put the owner's name, email or project name in a request to an outside service.
 - Change engine code, `packages/stage/`, `docs/design/family/`, or `docs/research/pedagogy/`.
-- Present an inferred goal, an implied teacher move or an unverified citation as stated in a source.
+- Present an inferred goal, implied move or unverified citation as stated in a source.
 - Call a model API or spend money.
 
 **Bail out and report — do not decide:** a module's learning goals exist only behind a login; a paper central to a misconception topic cannot be read at all; the literature and a lesson's answer key disagree on what is correct; the framework would require Hazbot to operate a simulation.
 
-Anything else that fails: mark the entry `not found` or `not read` with what was tried, write it in the completion note, and continue. An honest failure is a written reason with evidence, never a filled-in guess.
+Anything else that fails: mark the entry `not found` or `not read` with what was tried, and continue. An honest failure is a written reason with evidence, never a filled-in guess.
