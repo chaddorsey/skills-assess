@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12 and 13 added by the orchestrator and amendments 9, 10, 11 and 14 ruled by the owner (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12 and 13 added by the orchestrator and amendments 9, 10, 11, 14 and 15 ruled by the owner (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -263,6 +263,32 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
     - **The two readings put to the owner stand:** amendment 2's second sentence (statements need
       `engine=causal`) and amendment 13's optional `ideas` were each answered "Stands".
     - Goal B's precondition is met. Goal B starts at T1; T4 is already ticked.
+15. **Idea targets are a separate list, not part of `ENGINE_TARGET_IDS`** (the owner's ruling,
+    2026-12-01). The T1 agent stopped before changing anything, on Goal B's bail-outs. The orchestrator
+    read the lines and confirmed them: `packages/contracts/src/engine.test.ts` lines 149 to 156 pin
+    `ENGINE_TARGET_IDS` to a literal six-id list; `apps/activity/src/engine/ladder/targets.test.ts`
+    line 23 requires every engine target but `instructions` to be a ladder target;
+    `NOTICING_TARGET_IDS` (`engine.ts` line 1097) is built from the list, so each of the eight pinned
+    state fixtures would gain 53 noticing entries; the external snapshot schema
+    (`apps/activity/src/engine/external/snapshot-schema.ts` lines 98 and 130) and plan 006's
+    `docs/pedagogy/store/surface.json` (`scripts/pedagogy-surface.mjs` line 92) enumerate it too. Owner:
+    "Separate idea-target list (Recommended)". So:
+    - `ENGINE_TARGET_IDS`, `EngineTargetId`, `ENGINE_TARGETS`, `NOTICING_TARGET_IDS` and
+      `LADDER_TARGET_IDS` do not change.
+    - T1 adds a second const list, `IDEA_TARGET_IDS`, derived from the generated table (one id per
+      approved statement, the statement's own id), with type `IdeaTargetId`. Every idea target is of
+      kind `idea`.
+    - Only the type of a `support` entry's `target` (and of an intent's target where T5 needs it)
+      widens to `EngineTargetId | IdeaTargetId`, when T5 needs it; no recorded byte of an existing
+      entry changes.
+    - Idea targets are not noticing targets and cannot be proposed by an external source in this plan.
+      Plan 009's M1 adds that on purpose.
+    - This replaces T1's sentence "`ENGINE_TARGET_IDS` gains an `idea` id per approved statement" and
+      the same clause in `docs/GOAL-STATEMENTS-B-T1-T7.md`; read both as "`IDEA_TARGET_IDS` has exactly
+      one id per table row".
+    - Rejected: adding the ids to `ENGINE_TARGET_IDS` and regenerating the eight state fixtures, the
+      snapshot schema and `surface.json` (it changes gate C's bytes, gives every learner state 53
+      noticing entries for ideas, and makes them proposable at once).
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test
