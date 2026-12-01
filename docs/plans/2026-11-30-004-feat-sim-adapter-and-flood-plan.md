@@ -288,8 +288,8 @@ below; later amendments to this plan start at **78**.
     the bridge edit to S7 (S8 could not then test its own ring against real radii).
 
 90. **S7 may edit the three call sites that hand the adapter to the bridge, the LARA host
-    and the dispatcher** (recorded 2026-11-30 by the orchestrator; **not yet confirmed by
-    the owner**). The S7 agent stopped before any edit and reported that its Files list
+    and the dispatcher** (recorded 2026-11-30 by the orchestrator; **confirmed by the
+    owner on 2026-11-30**). The S7 agent stopped before any edit and reported that its Files list
     omits them. Evidence at `fdfd1cc`: the bridge is created only at
     `apps/activity/src/main.ts:82` (`createBridge(frame)`), with the iframe alone; the
     interactive name is hard-coded in `packages/sim-host/src/lara/messages.ts:92` and
