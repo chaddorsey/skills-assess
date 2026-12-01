@@ -261,6 +261,109 @@
         color: #5a5147;
         text-decoration: underline;
       }
+      /* The statement card (plan 007, T3): the page poses one approved
+         statement; the same tokens as the page's card above. Once answered it
+         turns quiet, the same way whatever the answer (no colour marks an
+         answer). No animation. */
+      .statement-card {
+        margin: 0 0 12px;
+        padding: 10px 10px 8px;
+        border-radius: 8px;
+        background: #fff6dc;
+        box-shadow: 0 0 0 1px rgba(150, 105, 0, 0.35);
+      }
+      .statement-card.statement-card-quiet {
+        background: #fff;
+        box-shadow: 0 0 0 1px var(--frame-edge);
+      }
+      .statement-card-text {
+        margin: 0 0 8px;
+        font: 600 14.5px/1.35 system-ui, sans-serif;
+      }
+      .statement-card-responses,
+      .statement-card-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .statement-card-row {
+        margin-top: 8px;
+      }
+      .statement-card button {
+        padding: 6px 10px;
+        border: 1px solid rgba(52, 44, 34, 0.45);
+        border-radius: 8px;
+        background: #fff;
+        color: #2f2a24;
+        font: 500 13.5px/1.3 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      .statement-card button:disabled {
+        color: #8a8178;
+        border-color: rgba(52, 44, 34, 0.2);
+        cursor: default;
+      }
+      .statement-card .statement-card-back,
+      .statement-card .statement-card-close {
+        border-color: transparent;
+        background: transparent;
+        color: #5a5147;
+        text-decoration: underline;
+      }
+      .statement-card-note,
+      .statement-card-status {
+        margin: 6px 0 0;
+        font-size: 12.5px;
+        color: #5a5147;
+      }
+      .statement-card-status:empty {
+        display: none;
+      }
+      .statement-card-cite label {
+        display: block;
+        margin: 0 0 2px;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .statement-card-cite select,
+      .statement-card-frame input {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        padding: 5px 7px;
+        border: 1px solid rgba(52, 44, 34, 0.35);
+        border-radius: 6px;
+        background: #fff;
+        color: inherit;
+        font: 400 14px/1.35 system-ui, sans-serif;
+      }
+      .statement-card-frame {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 4px 8px;
+        margin: 0;
+        padding: 6px 8px 8px;
+        border: 1px dashed rgba(52, 44, 34, 0.35);
+        border-radius: 6px;
+        min-width: 0;
+      }
+      .statement-card-frame > legend {
+        grid-column: 1 / -1;
+        padding: 0 4px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .statement-card-frame label {
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .statement-card-frame .statement-card-row {
+        grid-column: 1 / -1;
+      }
+      .statement-card [hidden] {
+        display: none;
+      }
       .surface-thinking :focus-visible {
         outline: 3px solid #1a5fb4;
         outline-offset: 2px;

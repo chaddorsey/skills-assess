@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12, 13 and 16 added by the orchestrator and amendments 9, 10, 11, 14 and 15 ruled by the owner (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12, 13, 16 and 17 added by the orchestrator and amendments 9, 10, 11, 14 and 15 ruled by the owner (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -305,6 +305,30 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
       run yet; a prediction comes before a run; the pick-a-run and save labels). T3 keeps every such
       string in one file, lists them in `docs/completion/T3.md`, and they go to the owner for review
       before the plan closes. They are not statement wording and do not come from plan 006's stores.
+17. **T3 as built, and where end-to-end runs are taken** (the orchestrator, 2026-12-01, after reading
+    T3's whole diff; the owner may overrule any).
+    - **The card sits at the top of the thinking region, not in the prompt area.** T3's text says "a
+      card in the prompt area". Plan 003 amendment 46 (the owner) puts every question the page asks in
+      the thinking region and leaves the separate prompt area unused; the existing ask card
+      (`apps/activity/src/features/engine.ts`) is there; and five existing specs assert the prompt area
+      stays empty. The statement card follows the ask card. It is plain DOM on our own surface and
+      dispatches no action, so nothing of tier `edit` (`setPrompt`) is involved.
+    - **The prediction's `frame` is always null.** `ThinkingFrame` holds only "If I increase
+      <variable>" from fixed lists, and cannot hold "put the spark at the bottom" or a "because". The
+      whole sentence the student built from the four blanks is `prediction.text`.
+    - **Closing the card is not recorded,** and on reload only a posing with no answer is restored: the
+      `statement` entry has no field for closing, and adding one would change T2's shape.
+    - **The card's strings not worded by the plan** are in
+      `apps/activity/src/features/statement-words.ts` and listed in `docs/completion/T3.md`. They have
+      not been reviewed by the owner (amendment 16) and must be before the plan closes.
+    - **End-to-end runs are taken from a second worktree of the commit under test.** Amendment 8 has
+      runs taken in `~/.hazbot-worktrees/statements`. Its dev server serves the working tree, so a unit
+      being built there would change the page under a run. From this amendment on, counted runs are
+      taken in `~/.hazbot-worktrees/statements-e2e`, a detached worktree checked out at the commit
+      under test (its own `npm ci`; `apps/activity/public/sim` copied as amendment 8 says), on port
+      5302. "No other end-to-end run on the machine" (amendment 4) includes other sessions' runs: a
+      counted run waits until no other Playwright run is in progress and the one-minute load is 15 or
+      below. Waiting is not an uncounted attempt.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test

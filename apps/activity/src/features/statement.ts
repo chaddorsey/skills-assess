@@ -1,0 +1,421 @@
+// Plan 007, unit T3: the statement card on the wildfire page. The page (the
+// ACTIVITY, presenter `activity`; never Hazbot) poses one approved statement
+// and the student answers it: agree or disagree citing a completed run, or
+// wonder with a prediction. Mounted from main.ts only with `engine=causal`,
+// beside the thinking box (amendment 2).
+//
+// Decisions (full reasons in docs/completion/T3.md):
+//  - Where it sits: at the top of the thinking region, where the page's other
+//    card already sits (features/engine.ts). Plan 003 amendment 46 (owner):
+//    every question and sentence the page puts to the student is shown there,
+//    and the separate prompt area stays unused. It is plain DOM on our own
+//    surface: no action is dispatched to show, change or hide it (no
+//    `setPrompt`), so the card cannot press, cover or hold anything.
+//  - Posing: `pose(id)` looks the id up in the generated table; an unknown id
+//    poses nothing. It appends the posing (`presenter: "activity"`, the
+//    table's words, `supportSeq: null`) and shows the card. T5's policy row is
+//    meant to call the same function.
+//  - Agree or disagree: the evidence picker of the thinking box (its run
+//    choices and their descriptions, `runChoices`), as a select on the card;
+//    the student must choose a completed run, then the answer is appended with
+//    `evidence: [{kind: "run", run}]`. With no completed run the two are
+//    disabled and the card says so and offers Wonder. The thinking box itself
+//    is not changed.
+//  - Wonder: the plan's frame, four blanks. The sentence the student built is
+//    the prediction's `text`; `frame` is null (ThinkingFrame cannot hold it).
+//  - Amendment 16: the card blocks nothing. A run that starts while the frame
+//    is open discards the unsaved frame and says a prediction comes first.
+//  - Answers: `assistance: "prompted-content"`, `supportSeq: null`, `posedSeq`
+//    of the posing. After an answer the card stays, quiet, for a further
+//    answer to the same posing, until the student closes it or leaves the page.
+//    Closing is not recorded (the statement entry has no place for it).
+//  - Reload: the latest posing on this page with no answer yet is shown again,
+//    from the record. An answered posing is not (see T3.md).
+//
+// The first half of the file is pure (no DOM) and is what most tests cover.
+import {
+  WILDFIRE_STATEMENTS,
+  type EvidenceDraft,
+  type EvidenceEntry,
+  type StatementPosedEntry,
+  type StatementResponse,
+  type StatementRow,
+} from "@hazbot/contracts";
+import type { EvidenceRecord } from "../evidence/record";
+import type { FeatureContext } from "../main";
+import { runChoices } from "./thinking";
+import { STATEMENT_CARD_WORDS as W } from "./statement-words";
+
+export type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
+export type StatementTableLike = readonly Pick<StatementRow, "id" | "words">[];
+
+// ---- Pure ---------------------------------------------------------------------------------
+
+export function findStatement(id: unknown, table: StatementTableLike = WILDFIRE_STATEMENTS): Pick<StatementRow, "id" | "words"> | null {
+  if (typeof id !== "string") return null;
+  return table.find((row) => row.id === id) ?? null;
+}
+
+export function posingDraft(row: Pick<StatementRow, "id" | "words">): StatementDraft {
+  return { kind: "statement", statementId: row.id, presenter: "activity", words: row.words, response: null, supportSeq: null };
+}
+
+// An answer given on a card the page posed: the ask rung's state
+// (amendment 16), with no support until T5 poses through one.
+export function citedDraft(posing: Pick<StatementPosedEntry, "seq" | "statementId">, response: "agree" | "disagree", run: number): StatementDraft {
+  return {
+    kind: "statement",
+    statementId: posing.statementId,
+    posedSeq: posing.seq,
+    response,
+    evidence: [{ kind: "run", run }],
+    prediction: null,
+    assistance: "prompted-content",
+    supportSeq: null,
+  };
+}
+
+export interface FrameBlanks {
+  readonly if: string;
+  readonly then: string;
+  readonly will: string;
+  readonly because: string;
+}
+
+// "If I <a>, then <b> will <c> because <d>." — or null while any blank is empty.
+export function predictionText(b: FrameBlanks): string | null {
+  const parts = [b.if, b.then, b.will, b.because].map((s) => s.trim().replace(/\s+/g, " "));
+  if (parts.some((p) => p === "")) return null;
+  const [a, t, w, c] = parts as [string, string, string, string];
+  const end = /[.!?]$/.test(c) ? "" : ".";
+  return `${W.frameIf} ${a}, ${W.frameThen} ${t} ${W.frameWill} ${w} ${W.frameBecause} ${c}${end}`;
+}
+
+export function wonderDraft(posing: Pick<StatementPosedEntry, "seq" | "statementId">, text: string): StatementDraft {
+  return {
+    kind: "statement",
+    statementId: posing.statementId,
+    posedSeq: posing.seq,
+    response: "wonder",
+    evidence: [],
+    prediction: { text, frame: null },
+    assistance: "prompted-content",
+    supportSeq: null,
+  };
+}
+
+const isPosing = (e: EvidenceEntry): e is StatementPosedEntry => e.kind === "statement" && e.response === null;
+
+export const answersTo = (entries: readonly EvidenceEntry[], posedSeq: number): EvidenceEntry[] =>
+  entries.filter((e) => e.kind === "statement" && e.response !== null && e.posedSeq === posedSeq);
+
+// The page the record is on now: the latest `rung` entry's page.
+export function currentPage(entries: readonly EvidenceEntry[]): string | null {
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i]!;
+    if (e.kind === "rung") return e.enteredRung;
+  }
+  return null;
+}
+
+// The posing whose card a fresh load shows again: the LATEST posing in the
+// record, if it was posed on the page the record is on now, no other page was
+// entered since, it has no answer, and the table still holds its id with the
+// same words. Otherwise null.
+export function restorablePosing(entries: readonly EvidenceEntry[], table: StatementTableLike = WILDFIRE_STATEMENTS): StatementPosedEntry | null {
+  let posing: StatementPosedEntry | null = null;
+  for (const e of entries) if (isPosing(e)) posing = e;
+  if (!posing) return null;
+  const page = currentPage(entries);
+  if (page === null || posing.rung !== page) return null;
+  if (entries.some((e) => e.seq > posing.seq && e.kind === "rung" && e.enteredRung !== page)) return null;
+  if (answersTo(entries, posing.seq).length > 0) return null;
+  const row = findStatement(posing.statementId, table);
+  return row && row.words === posing.words ? posing : null;
+}
+
+// ---- The card -----------------------------------------------------------------------------
+
+export type CardMode = "ask" | "cite" | "wonder";
+
+// What the card shows now, as plain data (tests, the debug handle).
+export interface CardView {
+  readonly statementId: string;
+  readonly posedSeq: number;
+  readonly words: string;
+  readonly mode: CardMode;
+  // Agree or disagree chosen, while the picker is open.
+  readonly citing: "agree" | "disagree" | null;
+  // At least one answer to this posing: the card is quiet.
+  readonly answered: boolean;
+  // No completed run: agree and disagree are off and the card says so.
+  readonly noRun: boolean;
+  // The runs the picker offers, by number.
+  readonly runs: readonly number[];
+  // The line under the buttons, if any.
+  readonly note: string | null;
+}
+
+export interface StatementCard {
+  // Poses the statement `id` from the table: appends the posing and shows the
+  // card. Returns the posing's seq, or null (nothing appended, nothing shown)
+  // for an id the table does not hold.
+  pose(id: string): { readonly statementId: string; readonly posedSeq: number } | null;
+  shown(): CardView | null;
+  // Hides the card. Records nothing.
+  close(): void;
+}
+
+const el = <K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  props: Partial<Record<string, string>> = {},
+  text?: string,
+): HTMLElementTagNameMap[K] => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) if (v !== undefined) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+
+interface Live {
+  readonly posing: StatementPosedEntry;
+  readonly root: HTMLElement;
+  mode: CardMode;
+  citing: "agree" | "disagree" | null;
+  note: string | null;
+  update(): void;
+  // Discards an open frame (a run started).
+  discardFrame(): void;
+}
+
+// The card, in `region` (the thinking region). Appends to `record` only when
+// posing and when the student answers.
+export function createStatementCard(region: HTMLElement, record: EvidenceRecord, table: StatementTableLike = WILDFIRE_STATEMENTS): StatementCard {
+  let live: Live | null = null;
+
+  const remove = (): void => {
+    if (!live) return;
+    const hadFocus = live.root.contains(document.activeElement);
+    live.root.remove();
+    live = null;
+    if (hadFocus) region.querySelector<HTMLElement>("textarea, button:not([disabled])")?.focus();
+  };
+
+  const show = (posing: StatementPosedEntry, words: string): void => {
+    live?.root.remove();
+    const id = `statement-card-${posing.seq}`;
+    const root = el("section", {
+      class: "statement-card",
+      "data-testid": "statement-card",
+      "data-statement": posing.statementId,
+      role: "group",
+      "aria-label": W.cardLabel,
+      "aria-describedby": `${id}-text`,
+    });
+    // The statement's words: from the table, as posed.
+    const text = el("p", { class: "statement-card-text", id: `${id}-text`, "data-testid": "statement-card-text" }, words);
+
+    const buttons = el("div", { class: "statement-card-responses", role: "group", "aria-label": W.responsesLabel });
+    const button = (r: StatementResponse, label: string): HTMLButtonElement =>
+      el("button", { type: "button", "data-testid": `statement-${r}`, "data-response": r }, label);
+    const agree = button("agree", W.agree);
+    const disagree = button("disagree", W.disagree);
+    const wonder = button("wonder", W.wonder);
+    buttons.append(agree, disagree, wonder);
+
+    const noRun = el("p", { class: "statement-card-note", "data-testid": "statement-no-run" }, W.noRunYet);
+
+    // -- the evidence picker (agree, disagree)
+    const cite = el("div", { class: "statement-card-cite", "data-testid": "statement-cite", hidden: "" });
+    const selectId = `${id}-run`;
+    const runSelect = el("select", { id: selectId, "data-testid": "statement-run" });
+    const useRun = el("button", { type: "button", "data-testid": "statement-use-run" }, W.useRun);
+    const citeBack = el("button", { type: "button", class: "statement-card-back", "data-testid": "statement-cite-back" }, W.back);
+    const citeRow = el("div", { class: "statement-card-row" });
+    citeRow.append(useRun, citeBack);
+    cite.append(el("label", { for: selectId }, W.pickRun), runSelect, citeRow);
+
+    // -- the prediction frame (wonder)
+    const frame = el("fieldset", { class: "statement-card-frame", "data-testid": "statement-frame", hidden: "" });
+    frame.append(el("legend", {}, W.frame));
+    const blank = (key: keyof FrameBlanks, label: string): HTMLInputElement => {
+      const inputId = `${id}-${key}`;
+      const input = el("input", { type: "text", id: inputId, maxlength: "120", autocomplete: "off", "data-testid": `statement-frame-${key}` });
+      frame.append(el("label", { for: inputId }, label), input);
+      return input;
+    };
+    const blanks = { if: blank("if", W.frameIf), then: blank("then", W.frameThen), will: blank("will", W.frameWill), because: blank("because", W.frameBecause) };
+    const save = el("button", { type: "button", "data-testid": "statement-save-prediction" }, W.savePrediction);
+    const frameBack = el("button", { type: "button", class: "statement-card-back", "data-testid": "statement-frame-back" }, W.back);
+    const frameRow = el("div", { class: "statement-card-row" });
+    frameRow.append(save, frameBack);
+    frame.append(frameRow);
+
+    const status = el("p", { class: "statement-card-status", role: "status", "aria-live": "polite", "data-testid": "statement-status" });
+    const close = el("button", { type: "button", class: "statement-card-close", "data-testid": "statement-close", hidden: "" }, W.close);
+
+    root.append(text, buttons, noRun, cite, frame, status, close);
+    region.prepend(root);
+
+    const clearBlanks = (): void => {
+      for (const input of Object.values(blanks)) input.value = "";
+    };
+
+    const state: Live = {
+      posing,
+      root,
+      mode: "ask",
+      citing: null,
+      note: null,
+      update() {
+        const choices = runChoices(record.entries());
+        const none = choices.length === 0;
+        const answered = answersTo(record.entries(), posing.seq).length > 0;
+        root.classList.toggle("statement-card-quiet", answered);
+        root.dataset.mode = state.mode;
+        agree.disabled = none;
+        disagree.disabled = none;
+        noRun.hidden = !none;
+        buttons.hidden = state.mode !== "ask";
+        cite.hidden = state.mode !== "cite";
+        frame.hidden = state.mode !== "wonder";
+        close.hidden = !answered || state.mode !== "ask";
+        // The picker's choices, keeping the one already chosen (as the thinking box does).
+        const chosen = runSelect.value;
+        runSelect.replaceChildren(
+          el("option", { value: "" }, W.pickRunNone),
+          ...choices.map((c) => el("option", { value: String(c.run) }, `${c.label} — ${c.description}`)),
+        );
+        runSelect.value = choices.some((c) => String(c.run) === chosen) ? chosen : "";
+        status.textContent = state.note ?? "";
+      },
+      discardFrame() {
+        if (state.mode !== "wonder") return;
+        const hadFocus = frame.contains(document.activeElement);
+        clearBlanks();
+        state.mode = "ask";
+        state.note = W.predictionBeforeRun;
+        state.update();
+        if (hadFocus) wonder.focus();
+      },
+    };
+
+    const afterAnswer = (): void => {
+      state.mode = "ask";
+      state.citing = null;
+      state.note = W.saved;
+      state.update();
+      // Keep the keyboard on the card.
+      buttons.querySelector<HTMLButtonElement>("button:not([disabled])")?.focus();
+    };
+
+    const openCite = (response: "agree" | "disagree"): void => {
+      if (runChoices(record.entries()).length === 0) return;
+      state.mode = "cite";
+      state.citing = response;
+      state.note = null;
+      runSelect.value = "";
+      state.update();
+      runSelect.focus();
+    };
+    agree.addEventListener("click", () => openCite("agree"));
+    disagree.addEventListener("click", () => openCite("disagree"));
+    useRun.addEventListener("click", () => {
+      const run = Number(runSelect.value);
+      const ok = runSelect.value !== "" && runChoices(record.entries()).some((c) => c.run === run);
+      if (!ok || state.citing === null) {
+        state.note = W.chooseRunFirst;
+        state.update();
+        runSelect.focus();
+        return;
+      }
+      record.append(citedDraft(posing, state.citing, run));
+      afterAnswer();
+    });
+    citeBack.addEventListener("click", () => {
+      const was = state.citing;
+      state.mode = "ask";
+      state.citing = null;
+      state.note = null;
+      state.update();
+      (was === "disagree" ? disagree : agree).focus();
+    });
+    wonder.addEventListener("click", () => {
+      state.mode = "wonder";
+      state.citing = null;
+      state.note = null;
+      clearBlanks();
+      state.update();
+      blanks.if.focus();
+    });
+    save.addEventListener("click", () => {
+      const sentence = predictionText({ if: blanks.if.value, then: blanks.then.value, will: blanks.will.value, because: blanks.because.value });
+      if (sentence === null) {
+        state.note = W.fillBlanksFirst;
+        state.update();
+        Object.values(blanks).find((i) => i.value.trim() === "")?.focus();
+        return;
+      }
+      record.append(wonderDraft(posing, sentence));
+      clearBlanks();
+      afterAnswer();
+    });
+    frameBack.addEventListener("click", () => {
+      clearBlanks();
+      state.mode = "ask";
+      state.note = null;
+      state.update();
+      wonder.focus();
+    });
+    close.addEventListener("click", remove);
+
+    live = state;
+    state.update();
+  };
+
+  // A run starting discards an unsaved prediction; a run ending can add a choice.
+  record.subscribe((e) => {
+    if (!live || e.kind !== "student-event") return;
+    if (e.name === "SimulationStarted") live.discardFrame();
+    else if (e.name === "SimulationEnded") live.update();
+  });
+
+  // A reload brings back the latest posing on this page that has no answer yet.
+  const restored = restorablePosing(record.entries(), table);
+  if (restored) show(restored, findStatement(restored.statementId, table)!.words);
+
+  return {
+    pose(id) {
+      const row = findStatement(id, table);
+      if (!row) return null;
+      const posing = record.append(posingDraft(row)) as StatementPosedEntry;
+      show(posing, row.words);
+      return { statementId: posing.statementId, posedSeq: posing.seq };
+    },
+    shown() {
+      if (!live) return null;
+      return {
+        statementId: live.posing.statementId,
+        posedSeq: live.posing.seq,
+        words: live.root.querySelector(".statement-card-text")!.textContent ?? "",
+        mode: live.mode,
+        citing: live.citing,
+        answered: answersTo(record.entries(), live.posing.seq).length > 0,
+        noRun: runChoices(record.entries()).length === 0,
+        runs: runChoices(record.entries()).map((c) => c.run),
+        note: live.note,
+      };
+    },
+    close: remove,
+  };
+}
+
+// Mounted from main.ts with the thinking box (only with `engine=causal`).
+export function mountStatement(ctx: Pick<FeatureContext, "surface" | "debug">, record: EvidenceRecord): StatementCard {
+  const card = createStatementCard(ctx.surface.thinking, record);
+  ctx.debug.statement = {
+    pose: (id: unknown) => (typeof id === "string" ? card.pose(id) : null),
+    card: () => JSON.parse(JSON.stringify(card.shown())) as CardView | null,
+  };
+  return card;
+}

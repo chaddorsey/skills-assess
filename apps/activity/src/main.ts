@@ -20,6 +20,7 @@ import { mountHazbot } from "./features/hazbot";
 import { mountActions, surfaceTables } from "./features/actions";
 import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
+import { mountStatement } from "./features/statement";
 import { chooseEngine, mountEngine, startEngine } from "./features/engine";
 
 export interface FeatureContext {
@@ -95,8 +96,13 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // of the engine is created and the surface behaves exactly as at M1.
   // Plan 004, unit S6: and only when the simulation has that engine; a
   // simulation without one refuses `engine=causal` and creates nothing of it.
+  // Plan 007, unit T3: the statement card, beside the thinking box and under
+  // the same switch (amendment 2); window.__hazbot.statement poses one.
   const engine = startEngine(chooseEngine(window.location.search, adapter), ctx, {
-    thinking: () => mountThinking(ctx, actions.record),
+    thinking: () => {
+      mountThinking(ctx, actions.record);
+      mountStatement(ctx, actions.record);
+    },
     engine: () => mountEngine(ctx, actions),
   });
   // The inspector (docs/completion/inspector.md), only when the URL carries
