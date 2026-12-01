@@ -1,15 +1,38 @@
 // Wires the single gate (plan Unit 9) to the real surface: the evidence record,
 // the simulation's event stream, and the ports the realisers act through — the
 // character on the stage, the prompt area, and where a target is on screen
-// right now (through the bridge). Nothing here realises an action itself.
+// right now (through the bridge). Nothing here realises an action itself; the
+// one exception is a refusal, for an action whose capability the page's
+// simulation does not have (capabilityRefusals).
+//
+// Plan 004, unit S6: everything simulation-specific comes from the page's
+// adapter (`ctx.sim`) — its layout (bar controls, the side panel), its
+// vocabulary (anchors, region names, graph series), and which of the optional
+// capabilities it has (K7). No wildfire control is named here.
 import { drawnSeries, pointOnGraph, steepestStretch, type Bridge } from "@hazbot/sim-host";
-import { ANCHOR_IDS, GRAPH_SERIES, type AnyAnchorId, type GraphRange, type GraphSeries, type EvidenceEntry, type Point, type Rect, type Target } from "@hazbot/contracts";
+import type {
+  ActionType,
+  AnyAnchorId,
+  EvidenceEntry,
+  GraphRange,
+  GraphSeries,
+  HighlightRequest,
+  Point,
+  Rect,
+  RegionRef,
+  SimAdapter,
+  SimLayout,
+  SimPanel,
+  Target,
+} from "@hazbot/contracts";
 import {
   createDispatcher,
   type CharacterPort,
   type Dispatcher,
   type DispatchOutcome,
+  type Realiser,
   type RealiserPorts,
+  type RealiserTable,
   type SurfacePort,
 } from "../actions/dispatcher";
 import { createRecord, type AssistHook, type EvidenceRecord } from "../evidence/record";
@@ -31,14 +54,119 @@ const PULSE_MS = 1600;
 const PULSE_PAD = 6;
 // A pulsed control that moves this far has changed state; its ring ends.
 const PULSE_MOVED_PX = 24;
-// Controls in the simulation's bottom bar beyond Concord's ten (EXTRA_ANCHOR_IDS):
-// Hazbot stands by them as by any bar control.
-const EXTRA_BAR_CONTROLS = ["vegetation-key-switch"] as const;
 // Unit E1: how long `openGraph` waits for the panel to finish sliding in, and
 // how often it looks.
 const GRAPH_SETTLE_MAX_MS = 3000;
 const GRAPH_SETTLE_POLL_MS = 100;
-const zoneOf = (series: GraphSeries): number => GRAPH_SERIES.indexOf(series) + 1;
+
+// ---- Plan 004, unit S6: the page surface's tables, from the adapter -----------
+
+// The layout as the page surface reads it: contracts' `SimLayout`, plus an
+// optional subset of the bar whose top edge is the bar's top (wildfire's
+// `layout.ts` says why it has one). Absent, the whole bar counts.
+interface SurfaceLayout extends SimLayout {
+  readonly barTopControls?: readonly string[];
+}
+
+export interface SurfaceTables {
+  // Hazbot never stands over one of these (they are the simulation's bar).
+  readonly barControls: readonly string[];
+  // Hazbot's feet stay above the highest top edge among these.
+  readonly barTopControls: readonly string[];
+  readonly panel: SimPanel | null;
+  // Every anchor that is a control Hazbot stands beside: the vocabulary's
+  // anchors, in its order, without the side panel and its tab (those have
+  // standing rules of their own). For wildfire: Concord's ten, then the
+  // Vegetation Key switch.
+  readonly controls: readonly string[];
+  // Regions Hazbot stands beside as a whole (wildfire: a burn), from the
+  // `regions` member's `standBeside`; none without it.
+  readonly standBeside: readonly string[];
+}
+
+export type SurfaceCheck =
+  | { readonly ok: true; readonly tables: SurfaceTables }
+  | { readonly ok: false; readonly problems: readonly string[] };
+
+const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null;
+
+// The registration check (K3): every anchor the layout names is in the
+// simulation's own vocabulary, and every region name in its region names. A
+// mismatch is a start-up error naming the id (main.ts shows it and starts
+// nothing), never a silent skip.
+export function surfaceTables(sim: SimAdapter): SurfaceCheck {
+  const layout: SurfaceLayout = sim.layout;
+  const problems: string[] = [];
+  const anchor = (id: string, where: string): void => {
+    if (!Object.hasOwn(sim.vocabulary.anchors, id)) {
+      problems.push(`The simulation "${sim.key}" names the anchor "${id}" in its ${where}, and its vocabulary has no such anchor.`);
+    }
+  };
+  for (const id of layout.barControls) anchor(id, "layout's bar controls");
+  const barTopControls = layout.barTopControls ?? layout.barControls;
+  for (const id of barTopControls) anchor(id, "layout's bar-top controls");
+  const panel = layout.panel;
+  if (panel) {
+    anchor(panel.panelAnchor, "layout's panel");
+    if (panel.tabAnchor !== null) anchor(panel.tabAnchor, "layout's panel tab");
+  }
+  const regions = sim.regions;
+  const standBeside =
+    isRecord(regions) && Array.isArray(regions.standBeside)
+      ? regions.standBeside.filter((x): x is string => typeof x === "string")
+      : [];
+  for (const name of standBeside) {
+    if (!sim.vocabulary.regions.includes(name)) {
+      problems.push(`The simulation "${sim.key}" names the region "${name}" in its regions' standBeside, and its vocabulary has no such region.`);
+    }
+  }
+  if (problems.length > 0) return { ok: false, problems };
+  const panelIds = panel ? [panel.panelAnchor, panel.tabAnchor] : [];
+  return {
+    ok: true,
+    tables: {
+      barControls: layout.barControls,
+      barTopControls,
+      panel,
+      controls: Object.keys(sim.vocabulary.anchors).filter((id) => !panelIds.includes(id)),
+      standBeside,
+    },
+  };
+}
+
+// The optional capabilities (K7) the page's actions need, by action type. An
+// action whose simulation lacks one is refused with a reason naming it, and
+// its realiser never runs, so nothing is pressed or drawn. `view` needs a
+// region to frame; its camera is S7's capability and is not checked here.
+export type SurfaceCapability = "graphControl" | "regions" | "highlight" | "predicates";
+export const CAPABILITY_NEEDS: { readonly [T in ActionType]?: readonly SurfaceCapability[] } = {
+  openGraph: ["graphControl"],
+  closeGraph: ["graphControl"],
+  highlightGraph: ["graphControl"],
+  clearGraphHighlight: ["graphControl"],
+  setGraphRange: ["graphControl"],
+  highlight: ["regions", "highlight"],
+  clearHighlight: ["highlight"],
+  view: ["regions"],
+  // A hold always waits on a predicate (`until` is required).
+  hold: ["predicates"],
+};
+
+const hasCapability = (sim: SimAdapter, capability: SurfaceCapability): boolean => sim[capability] !== undefined;
+
+// The refusing realisers for the page's simulation: one per action type whose
+// capability it lacks; none for wildfire. Handed to the dispatcher as
+// replacements of the default table's entries.
+export function capabilityRefusals(sim: SimAdapter): Partial<RealiserTable> {
+  const table: Partial<Record<ActionType, Realiser>> = {};
+  for (const type of Object.keys(CAPABILITY_NEEDS) as ActionType[]) {
+    const missing = (CAPABILITY_NEEDS[type] ?? []).filter((c) => !hasCapability(sim, c));
+    if (missing.length === 0) continue;
+    const reason = `${type} is refused: the simulation "${sim.key}" has no ${missing.join(" and no ")} capability`;
+    table[type] = () => ({ ok: false, reason });
+  }
+  return table as Partial<RealiserTable>;
+}
 
 export interface Actions {
   readonly record: EvidenceRecord;
@@ -93,6 +221,17 @@ export function mountActions(
   rungId: string,
 ): Actions {
   const { surface, host } = ctx;
+  const sim = ctx.sim;
+  // main.ts checks the tables before anything is created; this is the same
+  // check, for a caller that did not.
+  const checked = surfaceTables(sim);
+  if (!checked.ok) throw new Error(checked.problems.join(" "));
+  const { barControls, barTopControls, panel, controls, standBeside } = checked.tables;
+  const hasRegions = hasCapability(sim, "regions");
+  const hasHighlight = hasCapability(sim, "highlight");
+  const hasGraphControl = hasCapability(sim, "graphControl");
+  // The line a graph series is drawn as: its place in the vocabulary, from 1.
+  const zoneOf = (series: GraphSeries): number => sim.vocabulary.graphSeries.indexOf(series) + 1;
 
   // The record hears the stream BEFORE the dispatcher does, so a hold's
   // release is written after the event that caused it (docs/completion/U9.md).
@@ -121,10 +260,12 @@ export function mountActions(
     return hazbot;
   };
 
-  // The projected box of the burned or burning region a point falls in, if any.
+  // The projected box of a region Hazbot stands beside as a whole (wildfire:
+  // the burned or burning region) that a point falls in, if any.
   const regionBoxAt = (point: Point): Rect | null => {
+    if (standBeside.length === 0) return null;
     for (const region of bridge.regions()) {
-      if (region.name !== "burned" && region.name !== "burning") continue;
+      if (!standBeside.includes(region.name)) continue;
       const b = region.bounds;
       const corners = bridge.projectCells([
         { x: b.minX, y: b.minY },
@@ -151,7 +292,7 @@ export function mountActions(
 
   // The control a point falls on, if any.
   const controlAt = (point: Point): Rect | null => {
-    for (const id of [...ANCHOR_IDS, ...EXTRA_BAR_CONTROLS]) {
+    for (const id of controls) {
       const found = bridge.anchorRect(id);
       if (found.found && inside(point, found.rect)) return found.rect;
     }
@@ -162,8 +303,7 @@ export function mountActions(
   // or null when none is found. Hazbot's feet stay above it beside the graph,
   // so Hazbot never stands over Restart or Start (owner report after M2).
   const barTop = (): number | null => {
-    const bar = ["restart-button", "clear-all-button", "terrain-button", "spark-button", "start-button"] as const;
-    const tops = bar.flatMap((id) => {
+    const tops = barTopControls.flatMap((id) => {
       const a = bridge.anchorRect(id);
       return a.found && a.rect.height > 0 ? [a.rect.y] : [];
     });
@@ -172,7 +312,7 @@ export function mountActions(
 
   // Whether any bar control lies between x0 and x1.
   const barOverlaps = (x0: number, x1: number): boolean =>
-    (["restart-button", "clear-all-button", "terrain-button", "spark-button", "start-button", "fireline-button", "helitack-button"] as const).some((id) => {
+    barControls.some((id) => {
       const a = bridge.anchorRect(id);
       return a.found && a.rect.width > 0 && a.rect.x < x1 && a.rect.x + a.rect.width > x0;
     });
@@ -200,12 +340,18 @@ export function mountActions(
   // the panel, opening later in the same episode, will not cover it — and so
   // never stands over the plot or the Show All Data control (docs/completion/
   // M2.md, "What the screenshots show": it stood over that control).
+  //
+  // Plan 004, unit S6: the panel and its tab are the layout's; a simulation
+  // with no panel has no graph side, and a panel that does not slide is where
+  // it is.
   const graphSideAt = (point: Point): Rect | null => {
-    const panel = bridge.anchorRect("right-panel");
-    const rects = [panel, bridge.anchorRect("right-panel-tab")].flatMap((a) => (a.found ? [a.rect] : []));
+    if (!panel) return null;
+    const panelAt = bridge.anchorRect(panel.panelAnchor);
+    const lookups = panel.tabAnchor === null ? [panelAt] : [panelAt, bridge.anchorRect(panel.tabAnchor)];
+    const rects = lookups.flatMap((a) => (a.found ? [a.rect] : []));
     if (!rects.some((r) => inside(point, r))) return null;
     const frame = frameBox();
-    const slide = panel.found ? Math.max(0, panel.rect.x + panel.rect.width - (frame.x + frame.width)) : 0;
+    const slide = panel.slides && panelAt.found ? Math.max(0, panelAt.rect.x + panelAt.rect.width - (frame.x + frame.width)) : 0;
     const x = Math.min(...rects.map((r) => r.x)) - slide;
     const y = Math.min(...rects.map((r) => r.y));
     return { x, y, width: Math.max(...rects.map((r) => r.x + r.width)) - slide - x, height: Math.max(...rects.map((r) => r.y + r.height)) - y };
@@ -253,11 +399,12 @@ export function mountActions(
     // short of its near edge. Once the panel opens the tab moves with it, and
     // the graph-side spot below applies (rung 4 steps back there after
     // opening).
-    const tab = bridge.anchorRect("right-panel-tab");
-    const panel = bridge.anchorRect("right-panel");
+    // Only a panel that slides is ever closed off the frame's edge.
+    const tab = panel?.slides && panel.tabAnchor !== null ? bridge.anchorRect(panel.tabAnchor) : null;
+    const panelAt = panel?.slides ? bridge.anchorRect(panel.panelAnchor) : null;
     const frameNow = frameBox();
-    const panelClosed = panel.found && panel.rect.x + panel.rect.width > frameNow.x + frameNow.width + 1;
-    if (tab.found && panelClosed && inside(point, tab.rect)) {
+    const panelClosed = !!panelAt?.found && panelAt.rect.x + panelAt.rect.width > frameNow.x + frameNow.width + 1;
+    if (tab?.found && panelClosed && inside(point, tab.rect)) {
       const x = tab.rect.x - HAND_GAP - r.right;
       let y = point.y + r.up;
       const top = barTop();
@@ -378,6 +525,11 @@ export function mountActions(
       case "surface":
         return target.id === "home" && hazbot ? hazbot.homePoint() : centre(surface.rectOf(target.id));
       case "region": {
+        // Without the capability this is not "does not currently exist" but
+        // "cannot exist": the realiser records the reason (it throws through).
+        if (!hasRegions) {
+          throw new Error(`region targets cannot be located: the simulation "${sim.key}" has no regions capability`);
+        }
         const region = bridge.region(target.region);
         if (!region) return null;
         const p = bridge.projectCell(region.centroid);
@@ -406,12 +558,19 @@ export function mountActions(
   // "Back to my view": a real button on OUR surface, in the gutter below
   // Hazbot's home (left of the prompt band), never on the terrain (R29).
   let restoreButton: HTMLButtonElement | null = null;
+  // Plan 004, unit S6: a port whose capability the simulation lacks is not
+  // wired (and its actions are refused before a realiser runs:
+  // capabilityRefusals), so nothing can reach the simulation through it.
   const unit10: RealiserPorts = {
-    findRegion: (ref) => bridge.region(ref),
-    simHighlight: {
-      set: (request) => bridge.highlight.setHighlight(request),
-      clear: () => bridge.highlight.clearHighlight(),
-    },
+    ...(hasRegions ? { findRegion: (ref: RegionRef) => bridge.region(ref) } : {}),
+    ...(hasHighlight
+      ? {
+          simHighlight: {
+            set: (request: HighlightRequest) => bridge.highlight.setHighlight(request),
+            clear: () => bridge.highlight.clearHighlight(),
+          },
+        }
+      : {}),
     simCamera: {
       readPose() {
         const c = bridge.camera.readCamera();
@@ -484,26 +643,27 @@ export function mountActions(
       await new Promise((resolve) => window.setTimeout(resolve, GRAPH_SETTLE_POLL_MS));
     }
   };
-  const unitE1: RealiserPorts = {
-    simGraph: {
-      open: () => bridge.graph.open(),
-      close: () => bridge.graph.close(),
-      settled: graphSettled,
-      // From the graph as drawn now: the whole line, or the hours of its
-      // steepest drawn stretch (the same stretch `graph{steepest}` points at).
-      spec(series, stretch) {
-        const zone = zoneOf(series);
-        const line = drawnSeries(bridge.graph.read(), zone);
-        if (!line) return null;
-        if (stretch === "whole") return { zone };
-        const s = steepestStretch(line.points);
-        return s ? { zone, fromHour: s.fromHour, toHour: s.toHour } : null;
-      },
-      highlight: (spec) => bridge.graph.highlight(spec),
-      // Unit E11 (plan amendment 58): the graph's own range control.
-      setRange: (range) => bridge.graph.setRange(range),
-      rangeSettled: graphRangeSettled,
+  const simGraph: RealiserPorts["simGraph"] = {
+    open: () => bridge.graph.open(),
+    close: () => bridge.graph.close(),
+    settled: graphSettled,
+    // From the graph as drawn now: the whole line, or the hours of its
+    // steepest drawn stretch (the same stretch `graph{steepest}` points at).
+    spec(series, stretch) {
+      const zone = zoneOf(series);
+      const line = drawnSeries(bridge.graph.read(), zone);
+      if (!line) return null;
+      if (stretch === "whole") return { zone };
+      const s = steepestStretch(line.points);
+      return s ? { zone, fromHour: s.fromHour, toHour: s.toHour } : null;
     },
+    highlight: (spec) => bridge.graph.highlight(spec),
+    // Unit E11 (plan amendment 58): the graph's own range control.
+    setRange: (range) => bridge.graph.setRange(range),
+    rangeSettled: graphRangeSettled,
+  };
+  const unitE1: RealiserPorts = {
+    ...(hasGraphControl ? { simGraph } : {}),
     pendEcho: (name, ttlMs) => {
       const ticket = record.pendEcho(name, ttlMs);
       return {
@@ -519,7 +679,7 @@ export function mountActions(
   };
 
   const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1 };
-  const dispatcher = createDispatcher({ record, stream: host, context: ports });
+  const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim) });
 
   // For tests: issue a request and read the record, as plain data.
   ctx.debug.dispatch = async (request: unknown): Promise<{ accepted: DispatchOutcome; completed: DispatchOutcome }> => {

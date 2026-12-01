@@ -3,10 +3,17 @@
 // name has exactly one implementation here. Release is decided only by this
 // code reading the stream — never by a model call, never by a timer.
 //
-// Event names and payloads are the simulation's own, from
-// upstream/wildfire-model/LOGGED-EVENTS.md and the call sites at the pin
-// (src/components/bottom-bar.tsx, terrain-panel.tsx, wind-circular-control.tsx),
-// and from the captured stream in fixtures/log-stream-rung1.jsonl:
+// Plan 004, unit S6: the matcher machinery here is generic; WHICH events
+// stand for each moment is a simulation's table (`PredicateEvents`).
+// Wildfire's is `sims/wildfire-model/predicates.ts`, and `PREDICATES` below
+// is built from it; the wildfire adapter's `predicates` member is that object.
+// A simulation without the member has no predicates: the page refuses its
+// holds and its scripts' `wait for` and `on` (features/actions.ts,
+// features/script.ts). `PredicateName` stays wildfire's (plan 004, K3).
+//
+// Wildfire's events, from its table (names and payloads are the simulation's
+// own, from upstream/wildfire-model/LOGGED-EVENTS.md and the call sites at the
+// pin, and from the captured stream fixtures/wildfire-model/log-stream-rung1.jsonl):
 //
 //   sim.runStarted          `SimulationStarted`. Start logs it both for a first
 //                           start and for a resume after a pause
@@ -39,6 +46,31 @@
 
 import { PREDICATE_NAMES, PREDICATE_NEEDS } from "@hazbot/contracts";
 import type { AnchorId, PredicateName, StreamEvent } from "@hazbot/contracts";
+import { WILDFIRE_PREDICATE_EVENTS } from "../sims/wildfire-model/predicates";
+
+// One event, and optionally one field of its data that must equal a value.
+export interface EventMatch {
+  readonly name: string;
+  readonly field?: string;
+  readonly equals?: unknown;
+}
+
+// A simulation's predicate table: the events that stand for each moment the
+// predicates read. Each list matches when any one entry matches.
+export interface PredicateEvents {
+  // A run starts (a resume counts).
+  readonly runStarted: readonly EventMatch[];
+  // A run ends by itself.
+  readonly runEnded: readonly EventMatch[];
+  readonly restarted: readonly EventMatch[];
+  readonly sparkPlaced: readonly EventMatch[];
+  // The student changed the setup.
+  readonly setupChanged: readonly EventMatch[];
+  // A setup change made before it is thrown away.
+  readonly setupCancelled: readonly EventMatch[];
+  // No run is in progress after it.
+  readonly runHalted: readonly EventMatch[];
+}
 
 // What is already known about the stream when a matcher is made. A matcher
 // only sees events that arrive after it was created, so the one fact that
@@ -61,38 +93,28 @@ export interface Matcher {
 
 export type PredicateFactory = (context?: StreamContext) => Matcher;
 
-export const SETUP_CHANGE_EVENTS: readonly string[] = ["ZoneUpdated", "WindUpdated", "ZonesCountChanged"];
+export type PredicateTable = { readonly [P in PredicateName]: PredicateFactory };
 
 const field = (data: unknown, key: string): unknown =>
   typeof data === "object" && data !== null ? (data as Record<string, unknown>)[key] : undefined;
 
-const isRunStart = (e: StreamEvent): boolean => e.name === "SimulationStarted";
-const isRunEnd = (e: StreamEvent): boolean =>
-  e.name === "SimulationEnded" && field(e.data, "reason") === "ByItself";
-const isSetupChange = (e: StreamEvent): boolean => SETUP_CHANGE_EVENTS.includes(e.name);
-const isSetupCancel = (e: StreamEvent): boolean =>
-  e.name === "TerrainPanelClosed" && field(e.data, "reason") === "cancel";
+const matchesOne = (e: StreamEvent, m: EventMatch): boolean =>
+  e.name === m.name && (m.field === undefined || field(e.data, m.field) === m.equals);
+const matchesAny = (e: StreamEvent, list: readonly EventMatch[]): boolean => list.some((m) => matchesOne(e, m));
 
-// Whether a run is in progress, folded from the stream. `SimulationStopped`
-// (pause, or entering Fire Line mode) counts as not running: Start is needed
-// again to go on.
+export const SETUP_CHANGE_EVENTS: readonly string[] = WILDFIRE_PREDICATE_EVENTS.setupChanged.map((m) => m.name);
+
+// Whether a run is in progress, folded from the stream.
 export interface RunningTracker {
   observe(event: StreamEvent): void;
   readonly running: boolean;
 }
-export function createRunningTracker(initial = false): RunningTracker {
+export function createRunningTracker(initial = false, events: PredicateEvents = WILDFIRE_PREDICATE_EVENTS): RunningTracker {
   let running = initial;
   return {
     observe(e) {
-      if (e.name === "SimulationStarted") running = true;
-      else if (
-        e.name === "SimulationStopped" ||
-        e.name === "SimulationEnded" ||
-        e.name === "SimulationRestarted" ||
-        e.name === "SimulationReloaded"
-      ) {
-        running = false;
-      }
+      if (matchesAny(e, events.runStarted)) running = true;
+      else if (matchesAny(e, events.runHalted)) running = false;
     },
     get running() {
       return running;
@@ -115,39 +137,46 @@ function matcher(step: (e: StreamEvent) => boolean, remaining: () => readonly An
   return m;
 }
 
-const single = (name: PredicateName, test: (e: StreamEvent) => boolean): PredicateFactory =>
-  () => matcher(test, () => PREDICATE_NEEDS[name]);
+// The predicates over one simulation's table.
+export function createPredicates(events: PredicateEvents): PredicateTable {
+  const single = (name: PredicateName, list: readonly EventMatch[]): PredicateFactory =>
+    () => matcher((e) => matchesAny(e, list), () => PREDICATE_NEEDS[name]);
+  return {
+    "sim.runStarted": single("sim.runStarted", events.runStarted),
+    "sim.runEnded": (context) => {
+      // A run already in progress ends by itself: nothing more is needed from
+      // the student. Otherwise Start is.
+      const run = createRunningTracker(context?.running ?? false, events);
+      return matcher(
+        (e) => {
+          run.observe(e);
+          return matchesAny(e, events.runEnded);
+        },
+        () => (run.running ? NONE : PREDICATE_NEEDS["sim.runEnded"]),
+      );
+    },
+    "sim.restarted": single("sim.restarted", events.restarted),
+    "sim.sparkPlaced": single("sim.sparkPlaced", events.sparkPlaced),
+    "sim.setupChanged": single("sim.setupChanged", events.setupChanged),
+    "sim.setupChangedThenRun": () => {
+      let changed = false;
+      return matcher(
+        (e) => {
+          if (matchesAny(e, events.setupChanged)) changed = true;
+          else if (matchesAny(e, events.setupCancelled)) changed = false;
+          else if (matchesAny(e, events.runStarted)) return changed;
+          return false;
+        },
+        () => (changed ? ["start-button"] : PREDICATE_NEEDS["sim.setupChangedThenRun"]),
+      );
+    },
+  };
+}
 
-export const PREDICATES: { readonly [P in PredicateName]: PredicateFactory } = {
-  "sim.runStarted": single("sim.runStarted", isRunStart),
-  "sim.runEnded": (context) => {
-    // A fire already burning ends by itself: nothing more is needed from the
-    // student. Otherwise Start is.
-    const run = createRunningTracker(context?.running ?? false);
-    return matcher(
-      (e) => {
-        run.observe(e);
-        return isRunEnd(e);
-      },
-      () => (run.running ? NONE : PREDICATE_NEEDS["sim.runEnded"]),
-    );
-  },
-  "sim.restarted": single("sim.restarted", (e) => e.name === "SimulationRestarted"),
-  "sim.sparkPlaced": single("sim.sparkPlaced", (e) => e.name === "SparkPlaced"),
-  "sim.setupChanged": single("sim.setupChanged", isSetupChange),
-  "sim.setupChangedThenRun": () => {
-    let changed = false;
-    return matcher(
-      (e) => {
-        if (isSetupChange(e)) changed = true;
-        else if (isSetupCancel(e)) changed = false;
-        else if (isRunStart(e)) return changed;
-        return false;
-      },
-      () => (changed ? ["start-button"] : PREDICATE_NEEDS["sim.setupChangedThenRun"]),
-    );
-  },
-};
+// Wildfire's predicates. Holds (actions/holds.ts) and scripts
+// (sources/script/runner.ts) match with these; a page whose simulation has no
+// `predicates` member refuses both before they get here.
+export const PREDICATES: PredicateTable = createPredicates(WILDFIRE_PREDICATE_EVENTS);
 
 export function isPredicateName(x: unknown): x is PredicateName {
   return typeof x === "string" && (PREDICATE_NAMES as readonly string[]).includes(x);

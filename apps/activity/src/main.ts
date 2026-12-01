@@ -5,16 +5,22 @@
 // its page. Everything is created inside `start`, which runs only when both
 // resolve; an unknown value shows a stated error and creates no iframe, no
 // LARA host and no feature (sim-frame.ts, bootSim).
+//
+// Plan 004, unit S6: the page takes everything simulation-specific from the
+// adapter — its title (`interactiveName`), its layout and vocabulary (checked
+// here before anything is created: a table naming an anchor its vocabulary
+// lacks is a stated start-up error, K3), its scripts, and whether it has the
+// engine the URL asks for (`engine=causal`; features/engine.ts).
 import { createBridge, createLaraHost, type LaraHost, type RecordedMessage } from "@hazbot/sim-host";
 import type { Rect, SimAdapter, StreamEvent, SurfaceId } from "@hazbot/contracts";
 import { createSurface, type Surface } from "./surface";
-import { bootSim, createSimFrame } from "./sim-frame";
+import { bootSim, createSimFrame, showStartError } from "./sim-frame";
 import { simByKey } from "./sims/index";
 import { mountHazbot } from "./features/hazbot";
-import { mountActions } from "./features/actions";
+import { mountActions, surfaceTables } from "./features/actions";
 import { mountScript } from "./features/script";
-import { isCausalEngine, mountThinking } from "./features/thinking";
-import { mountEngine } from "./features/engine";
+import { mountThinking } from "./features/thinking";
+import { chooseEngine, mountEngine, startEngine } from "./features/engine";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -45,6 +51,12 @@ declare global {
 
 const app = document.getElementById("app")!;
 bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) => {
+  const checked = surfaceTables(adapter);
+  if (!checked.ok) {
+    showStartError(app, checked.problems.join(" "));
+    return;
+  }
+  document.title = adapter.interactiveName;
   const surface = createSurface(app);
   // The surface opens on the URL's page, by default the adapter's first (for
   // wildfire, rung 1: Concord's Activity 2 page 3; plan K5, OD1).
@@ -74,17 +86,19 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // Units 4, 5: Hazbot on the stage. Units 7, 9: the record and the single gate.
   const hazbot = mountHazbot(surface);
   const actions = mountActions(ctx, bridge, hazbot, page.id);
-  // Unit 11: an authored script, when the URL asks for one (?script=fixture-cross).
-  const script = mountScript(actions.dispatcher, host);
+  // Unit 11: an authored script, when the URL asks for one (?script=fixture-cross),
+  // from the simulation's own scripts.
+  const script = mountScript(actions.dispatcher, host, adapter);
   debug.script = () => ({ name: script.name, running: script.run !== null, errors: script.errors });
   // Unit E4: the thinking box, only when the URL carries engine=causal (plan KE1).
   // Unit E7: the pedagogical engine, under the same switch. Without it nothing
   // of the engine is created and the surface behaves exactly as at M1.
-  let engine: ReturnType<typeof mountEngine> | null = null;
-  if (isCausalEngine(window.location.search)) {
-    mountThinking(ctx, actions.record);
-    engine = mountEngine(ctx, actions);
-  }
+  // Plan 004, unit S6: and only when the simulation has that engine; a
+  // simulation without one refuses `engine=causal` and creates nothing of it.
+  const engine = startEngine(chooseEngine(window.location.search, adapter), ctx, {
+    thinking: () => mountThinking(ctx, actions.record),
+    engine: () => mountEngine(ctx, actions),
+  });
   // The inspector (docs/completion/inspector.md), only when the URL carries
   // inspect=1; loaded on demand, so without the switch none of it exists.
   if (new URLSearchParams(window.location.search).get("inspect") === "1") {
