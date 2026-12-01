@@ -497,7 +497,15 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
     - a fixture with one statement posed and answered three ways replays to identical record bytes;
     - existing fixtures under `fixtures/wildfire-model/` are unchanged with `HAZBOT_WRITE_FIXTURES=1`
       (`git diff --exit-code`).
-- [ ] **T3: The statement card on the wildfire page.**
+- [x] **T3: The statement card on the wildfire page.**
+  *(Ticked 2026-12-01 under amendments 16 and 17. The orchestrator read the card's code and reran the
+  unit checks (activity 1176 tests at the time). `apps/activity/e2e/statement.spec.ts` passed three
+  consecutive counted runs on `0bcdaea`, each taken alone, loads 5.99, 13.28 and 12.68 at the start.
+  Before that it failed two counted runs on `4bb5b4e` at the second run's spark placement; the likely
+  cause, the engine opening the graph and moving the terrain under a click point worked out earlier,
+  was fixed in the spec with no assertion about the record removed or loosened. Still owed before the
+  plan closes: the owner's review of the thirteen card strings in
+  `apps/activity/src/features/statement-words.ts`. Evidence: `docs/completion/T3.md`.)*
   - **What:** a card in the prompt area (presenter `activity`; the page asks, owner decision 15) shows the
     approved words and three buttons.
     - Agree or Disagree opens the thinking box's evidence-slot picker; the student must cite a completed
