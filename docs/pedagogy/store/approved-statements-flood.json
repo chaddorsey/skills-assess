@@ -1,0 +1,427 @@
+{
+ "rows": [
+  {
+   "id": "F-A1P7-ask-1",
+   "decision": "approve",
+   "original": "Before you press start: which parts of the map do you think will end up under water?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A1P7-ask-2",
+   "decision": "approve",
+   "original": "Look at the graph and the time slider, then at the map again. What does each one show about the flood?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A2P1-ask-1",
+   "decision": "edit",
+   "original": "Before you run it: if you change only the rain amount, what do you expect to happen to the flooded acres? Then tell us how you would keep the other settings the same.",
+   "new_wording": "Before you run it: if you change only the rain amount, what do you expect to happen to the flooded acres?",
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A2P1-ask-2",
+   "decision": "approve",
+   "original": "Compare your two runs. Which settings changed between them, and what does the graph show?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A2P6-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: with the same storm, what do you think a higher starting water level will do to the flooded acres?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A2P6-ask-2",
+   "decision": "approve",
+   "original": "Look at the gauge and the flood graph for both starting levels. What differs, and where does the risk depend on what is at the place?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A3P4-ask-1",
+   "decision": "approve",
+   "original": "Before you run the same storm on a different map: do you expect the flooded area to be the same or different? Why?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A3P4-ask-2",
+   "decision": "approve",
+   "original": "Compare the runs on the two maps. What changed, and which part of the map or key explains it? How sure are you, and why?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A4P5-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: where will you put your levee, and what do you expect to happen on both sides of the river?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A4P5-ask-2",
+   "decision": "approve",
+   "original": "Look at both sides of the river on the map and the gauges. What happened at the places you did not protect?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A4P7-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: with the levees you choose, who do you think will be protected and who will not?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A4P7-ask-2",
+   "decision": "approve",
+   "original": "Look at the runs. How sure are you about what the model shows, and about a real flood? What would you want to know?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A5P2-ask-1",
+   "decision": "approve",
+   "original": "Before you run an extreme storm: how do you expect the flooded acres and the days flooded to change from a usual storm?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A5P2-ask-2",
+   "decision": "approve",
+   "original": "Compare the extreme and the usual storm on the graph. What does it show about the area flooded and for how long?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A5P4-ask-1",
+   "decision": "approve",
+   "original": "Before you run the future map: do you expect the same storm to flood it more, less or the same as today? Why?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A5P4-ask-2",
+   "decision": "approve",
+   "original": "Compare the future run with today on the graph and gauges. Which factors in the model changed, and how do they work together?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A5P5-ask-1",
+   "decision": "approve",
+   "original": "Before you run it: with your levees and extreme rain, do you think the city will stay dry? What about places farther down the river?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "F-A5P5-ask-2",
+   "decision": "approve",
+   "original": "Look at the city and the places down the river in your run. What does the model show about what the levees did?",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "ST-F-001",
+   "decision": "approve",
+   "original": "The areas next to the river and lower than it are the ones that flood.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "effect"
+  },
+  {
+   "id": "ST-F-002",
+   "decision": "approve",
+   "original": "Only the spot I picked will flood; the rest of the map stays dry.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "effect"
+  },
+  {
+   "id": "ST-F-003",
+   "decision": "approve",
+   "original": "The highest point on the flood line is the most acres that flooded.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "about": "representation"
+  },
+  {
+   "id": "ST-F-004",
+   "decision": "approve",
+   "original": "Where the flood goes depends on the rain and on how the land lies together.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "interaction"
+  },
+  {
+   "id": "ST-F-005",
+   "decision": "approve",
+   "original": "Heavy rain always floods the town, even if the storm is short.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "condition"
+  },
+  {
+   "id": "ST-F-006",
+   "decision": "approve",
+   "original": "A long storm will flood the town even if the rain is light.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "condition"
+  },
+  {
+   "id": "ST-F-007",
+   "decision": "approve",
+   "original": "To see what the rain does, I should change only one setting at a time.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "about": "procedure"
+  },
+  {
+   "id": "ST-F-008",
+   "decision": "approve",
+   "original": "How much rain and how long it rains work together to decide how big the flood is.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "interaction"
+  },
+  {
+   "id": "ST-F-009",
+   "decision": "approve",
+   "original": "When the rain stops, the flood is over.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "mechanism"
+  },
+  {
+   "id": "ST-F-010",
+   "decision": "approve",
+   "original": "How wet the ground already is does not matter; only the size of the storm does.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "effect"
+  },
+  {
+   "id": "ST-F-011",
+   "decision": "approve",
+   "original": "When the water table starts high, even a smaller storm can flood the land.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "condition"
+  },
+  {
+   "id": "ST-F-012",
+   "decision": "approve",
+   "original": "The place that floods the most is the place at the highest risk.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "about": "risk-and-consequence"
+  },
+  {
+   "id": "ST-F-013",
+   "decision": "approve",
+   "original": "Risk is higher where a flood is likely and there is more to lose.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "about": "risk-and-consequence"
+  },
+  {
+   "id": "ST-F-014",
+   "decision": "approve",
+   "original": "Building on farmland and paving it can make floods bigger.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "effect"
+  },
+  {
+   "id": "ST-F-015",
+   "decision": "approve",
+   "original": "The same storm makes the same flood on any map.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "condition"
+  },
+  {
+   "id": "ST-F-016",
+   "decision": "approve",
+   "original": "Silver City is at more risk only because more people live there.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "about": "risk-and-consequence"
+  },
+  {
+   "id": "ST-F-017",
+   "decision": "approve",
+   "original": "A flood only affects people whose buildings are under water.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "about": "risk-and-consequence"
+  },
+  {
+   "id": "ST-F-018",
+   "decision": "approve",
+   "original": "I can say how sure I am and then explain why using what the model showed.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "about": "certainty-and-decision"
+  },
+  {
+   "id": "ST-F-019",
+   "decision": "approve",
+   "original": "A levee can keep water away from the place it protects.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "effect"
+  },
+  {
+   "id": "ST-F-020",
+   "decision": "approve",
+   "original": "A levee only helps; it cannot make things worse anywhere else.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "effect"
+  },
+  {
+   "id": "ST-F-021",
+   "decision": "approve",
+   "original": "Where I put a levee matters, because water can go around the end of it.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "mechanism"
+  },
+  {
+   "id": "ST-F-022",
+   "decision": "approve",
+   "original": "A flood at the hospital would hurt more people than a flood in an empty field.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "about": "risk-and-consequence"
+  },
+  {
+   "id": "ST-F-023",
+   "decision": "approve",
+   "original": "Protecting one side of the river can push more water onto the other side.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "effect"
+  },
+  {
+   "id": "ST-F-024",
+   "decision": "approve",
+   "original": "If I cannot be completely sure the levees work, it is better to wait than to build them.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "about": "certainty-and-decision"
+  },
+  {
+   "id": "ST-F-025",
+   "decision": "approve",
+   "original": "I can be fairly sure about what the model shows and still not sure about a real flood.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "about": "model-limits"
+  },
+  {
+   "id": "ST-F-026",
+   "decision": "approve",
+   "original": "A heavier storm from a warmer climate can make floods bigger and longer.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "effect"
+  },
+  {
+   "id": "ST-F-027",
+   "decision": "approve",
+   "original": "The same storm on the future map will flood Silver Metropolis worse than Silver City today.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "condition"
+  },
+  {
+   "id": "ST-F-028",
+   "decision": "approve",
+   "original": "Rain, the shape of the land, the ground and the water table all decide the flood together.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "whole"
+  },
+  {
+   "id": "ST-F-029",
+   "decision": "approve",
+   "original": "With enough levees in the right places I can keep the city dry, even in extreme rain.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "condition"
+  },
+  {
+   "id": "ST-F-030",
+   "decision": "approve",
+   "original": "A levee that protects one place can mean more water farther down the river.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "effect"
+  },
+  {
+   "id": "ST-F-031",
+   "decision": "approve",
+   "original": "Extreme rain and more pavement together make the city harder to protect.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-01",
+   "claim": "interaction"
+  }
+ ]
+}
