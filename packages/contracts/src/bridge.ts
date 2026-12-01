@@ -27,7 +27,15 @@ export interface CellRef {
 
 // A missing anchor is reported as not-found, never as a zero rectangle.
 export type AnchorLookup =
-  | { readonly found: true; readonly testId: string; readonly rect: Rect }
+  | {
+      readonly found: true;
+      readonly testId: string;
+      readonly rect: Rect;
+      // The control's corner radii in CSS px: top-left, top-right,
+      // bottom-right, bottom-left (plan 004 amendment 89). Optional: absent
+      // when the style cannot be read.
+      readonly radii?: readonly [number, number, number, number];
+    }
   | { readonly found: false; readonly testId: string };
 
 export type Vec3 = readonly [number, number, number];
