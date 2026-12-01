@@ -171,6 +171,17 @@ causal engine ported to flood.
 for avatar-plan units 16 and 17, which is not yet written; help offered by consent ("do you want a
 hint?") is noted for a later plan.
 
+**Goal one is complete** (2026-12-01, `527bf3c`). C0, C1, C2 and C12 are ticked; C11's sketch is
+published and commented on (its build half is not started). The orchestrator ran goal one's
+final-commit checks on `527bf3c`: `tsc --noEmit` exits 0 in four packages; Vitest passes contracts 42,
+stage 29, sim-host 109, activity 1211 with 2 skipped; `npm run test:scripts` passes 75;
+`node scripts/check-no-notify.mjs` and `node scripts/pedagogy-check.mjs` (13 checks) exit 0;
+`git diff e152aa7 -- fixtures packages/stage apps/activity/e2e` is empty. Not yet done by the owner:
+a review of C1's matrix and of the wildfire and Connected Bio claim kinds (the owner approved flood's
+statements with their kinds shown and questioned none). The goal statement for goal two is
+`docs/GOAL-REPORTING-C3-C9.md`; its unit C4 does not start until that review is recorded in
+`docs/completion/C1.md` under a heading "The owner's review".
+
 **The owner's comments on the three sketches** (2026-12-01; verbatim in `docs/completion/C2.md` and
 `docs/completion/C11.md`, each with what it changes).
 - *Dashboard and learner card.* C9 follows `docs/completion/C2.md`, "What they change for C9": the
