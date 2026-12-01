@@ -664,7 +664,8 @@ population model's play, pause and reset, which are state-tree actions
 
 ### Wave 3
 
-- [ ] **S4: Run records with a generic core, and a generic Runs view** — Model: Opus 5.5
+- [x] **S4: Run records with a generic core, and a generic Runs view** — Model: Opus 5.5
+  *(Ticked 2026-11-30 with one recorded failure: the gate B subset passes `inspector`, `engine-smoke` and `thinking`; `m1` fails 3 of 3 at `m1.spec.ts:83`, as at baseline `b6df0f4`. Evidence: `docs/completion/S4.md`, "Orchestrator verification".)*
 
 **Goal:** Apply K5, K6 (wildfire side) and K9's Runs view.
 
