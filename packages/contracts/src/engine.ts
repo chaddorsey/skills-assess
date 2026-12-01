@@ -7,6 +7,7 @@
 //
 import type { GraphSeries, Source } from "./actions";
 import type { EvidenceKind } from "./evidence";
+import { WILDFIRE_STATEMENT_IDS } from "./statements/wildfire";
 
 // TWO THINGS ARE CALLED "RUNG" IN THIS REPOSITORY. `Rung` (rung.ts) and the
 // `rung` field stamped on every evidence entry mean one of Concord's eleven
@@ -126,6 +127,14 @@ export const ENGINE_TARGETS: { readonly [T in EngineTargetId]: { readonly kind: 
   "burned-region": { kind: "phenomenon" },
   instructions: { kind: "page-element" },
 };
+
+// Idea targets (plan 007, amendment 15): one per approved statement, the id
+// being the statement's own. A SEPARATE list from ENGINE_TARGET_IDS on purpose:
+// they are not noticing targets, have no ladder realisation, and an external
+// source cannot propose them. Derived from the generated statement table.
+export const IDEA_TARGET_IDS = WILDFIRE_STATEMENT_IDS;
+export type IdeaTargetId = (typeof IDEA_TARGET_IDS)[number];
+export const IDEA_TARGET_KIND = "idea" as const satisfies EngineTargetKind;
 
 // What the policy chooses and the ladder realises (REQ §4.4: "every intent
 // takes a target and a starting rung"). `rung` here is a LADDER rung.
