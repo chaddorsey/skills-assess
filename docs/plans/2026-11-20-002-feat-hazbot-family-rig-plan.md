@@ -619,6 +619,8 @@ machine load (load ~28) and passed when re-run alone. Work continues on
   311 unit tests and the full stage e2e (57 passed, 49 min) green.
 - FR-16 (the huddle) built on `family-fr-b`: runtime `deliberate()`, Fable
   squabble clips for chick, crocodile, rabbit; see `docs/completion/FR-H.md`.
+- Integration into `main`: not done; how-to, predicted conflict and traps in
+  `docs/HANDOFF-FAMILY-INTEGRATION.md` (2026-12-01).
 - Open: D4 collisions log, A6
   performance on a real GPU, E11–E14, sibling speech bubbles (FR-10e).
 - Owner questions of 2026-11-30 closed by FR-10.
