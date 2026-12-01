@@ -365,6 +365,11 @@ add('P12 GAPS.md lists every needs marker once', () => has(PED, 'GAPS.md'), () =
   return checkGaps(readFileSync(path.join(PED, 'GAPS.md'), 'utf8'), markers);
 });
 
+add('P9 FRAMING.md has a section per module', () => has(PED, 'FRAMING.md'), () => {
+  const md = readFileSync(path.join(PED, 'FRAMING.md'), 'utf8');
+  return ['Wildfire', 'Flood', 'Connected Bio'].filter((n) => !new RegExp(`^## \\d+\\. ${n}`, 'm').test(md)).map((n) => `P9: FRAMING.md has no section for ${n}`);
+});
+
 export function runAll() {
   const results = [];
   for (const c of CHECKS) {
