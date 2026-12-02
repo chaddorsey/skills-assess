@@ -1,0 +1,10 @@
+{
+  "framework": "critical-thinking",
+  "indicator": "3.2",
+  "learner": "learner-a",
+  "excerpts": [{ "record": 1, "seq": 5 }],
+  "result": {
+    "level": "not-enough-evidence",
+    "justification": "Invented example. One short excerpt (seq 5) gives too little to go on."
+  }
+}

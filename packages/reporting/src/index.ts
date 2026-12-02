@@ -16,3 +16,4 @@ export * from "./runsets";
 export * from "./statements";
 export * from "./opportunity";
 export * from "./rules";
+export * from "./scorer";

@@ -18,7 +18,10 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
-const inReportingFolder = (file: string): boolean => relative(SRC, file).split(sep).includes("reporting");
+// "Reports only" folders: each simulation's `reporting/` (extractors, offers) and
+// `sims/reporting-replay/` (the offline replay, plan 010 unit C8).
+const REPORTS_ONLY = ["reporting", "reporting-replay"];
+const inReportingFolder = (file: string): boolean => relative(SRC, file).split(sep).some((part) => REPORTS_ONLY.includes(part));
 const isTest = (file: string): boolean => /\.test\.[cm]?[jt]sx?$/.test(file);
 
 function specifiers(text: string): string[] {
@@ -67,7 +70,21 @@ describe("only reports reach the extractors", () => {
   it("the extractors exist where this test looks for them", () => {
     const reporting = sourceFiles(SRC).filter((f) => inReportingFolder(f) && !isTest(f)).map((f) => relative(SRC, f));
     expect(reporting).toEqual(
-      expect.arrayContaining([join("sims", "wildfire-model", "reporting", "extractor.ts"), join("sims", "flooding-model", "reporting", "extractor.ts")]),
+      expect.arrayContaining([
+        join("sims", "wildfire-model", "reporting", "extractor.ts"),
+        join("sims", "flooding-model", "reporting", "extractor.ts"),
+        join("sims", "wildfire-model", "reporting", "offers.ts"),
+        join("sims", "flooding-model", "reporting", "offers.ts"),
+        join("sims", "reporting-replay", "replay.ts"),
+        join("sims", "reporting-replay", "fixtures.ts"),
+      ]),
     );
+  });
+
+  it("a file in sims/reporting-replay/ is treated as reports only (so nothing outside can import it)", () => {
+    const outside = join(SRC, "main.ts");
+    expect(reachesReporting(outside, "./sims/reporting-replay/replay")).toBe(true);
+    expect(reachesReporting(outside, "./sims/wildfire-model/reporting/offers")).toBe(true);
+    expect(reachesReporting(outside, "./sims/wildfire-model/adapter")).toBe(false);
   });
 });

@@ -517,7 +517,7 @@ amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not
     versions that the report refuses to place on one timeline; a test shows a packet whose every item
     is `prompted` or `told` is never rated above the first level by rule set 1; depends on K3 for
     anything shown as other than `draft rules`.
-- [ ] **C6: The scorer for text indicators, recorded first.**
+- [x] **C6: The scorer for text indicators, recorded first.**
   - **What:** the scorer interface and a recorded scorer reading fixtures. The request it would send is
     built and written to disk even in recorded mode, so what a hosted model would receive can be read
     before any is called: rubric text for one indicator, the packet's text excerpts, an anonymised
@@ -530,7 +530,7 @@ amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not
     enforced in code and every request and response written to a local log.
   - **Done when:** with the cap set to zero it makes no call and reports so; a run over the repository's
     fixtures stays under the cap K4 names and the log's total is written in the completion note.
-- [ ] **C8: Offline replay.**
+- [x] **C8: Offline replay.**
   - **What:** a script that runs extractors and rule set 1 over a directory of records and reports, per
     descriptor and per indicator, how often each fires and how often each no-rating state occurs.
   - **Done when:** it runs over the repository's record fixtures twice with identical output; the counts

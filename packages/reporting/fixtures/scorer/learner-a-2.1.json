@@ -1,0 +1,10 @@
+{
+  "framework": "critical-thinking",
+  "indicator": "2.1",
+  "learner": "learner-a",
+  "excerpts": [{ "record": 1, "seq": 3 }, { "record": 1, "seq": 5 }],
+  "result": {
+    "level": "Analyzing",
+    "justification": "Invented example. Excerpt 3 mentions the dry zone and excerpt 5 mentions the wind; both are named but not yet put together."
+  }
+}

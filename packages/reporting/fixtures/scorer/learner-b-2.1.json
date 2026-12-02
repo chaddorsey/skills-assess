@@ -1,0 +1,10 @@
+{
+  "framework": "critical-thinking",
+  "indicator": "2.1",
+  "learner": "learner-b",
+  "excerpts": [{ "record": 1, "seq": 2 }],
+  "result": {
+    "level": "Exploring",
+    "justification": "Invented example. Excerpt 2 restates one observation and relates it to nothing else."
+  }
+}

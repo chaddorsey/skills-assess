@@ -8,6 +8,7 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "replay": "vitest run --config vitest.replay.config.ts",
     "e2e": "playwright test"
   },
   "dependencies": {
