@@ -8,6 +8,7 @@ import { FIXTURE_NAMES, STATE_FIXTURE_NAMES } from "../../../../../fixtures/wild
 import { exportJsonl, parseJsonl } from "../../evidence/export";
 import {
   ASSISTANCE_STYLE,
+  ACTOR_LABEL,
   actorOf,
   assistanceOf,
   budgetFromRecord,
@@ -81,6 +82,26 @@ describe("record rows", () => {
     const dismissed = ev({ kind: "elicitation", questionId: "q", format: "statements", question: "?", response: { choice: null, text: null }, assistance: "prompted-neutral", supportSeq: null });
     expect(summaryOf(dismissed)).toBe("answered: dismissed");
     expect(recordRow(ev({ kind: "rung", enteredRung: "a2p5", seq: 7, at: 3_500 }), 1_000)).toEqual({ seq: 7, t: "0:02.5", kind: "rung", what: "page a2p5", actor: "activity", assistance: null, source: null });
+  });
+
+  it("labels the family's actions, picks and sibling supports (plan 008, A6)", () => {
+    const show = ev({ kind: "action-dispatched", source: "script", action: { type: "showSigns", presenter: "sibling", layout: "stagger", signs: [{ sibling: "chick", idea: "i1", text: "Uphill is faster." }, { sibling: "rabbit", idea: "i2", text: "Wind." }] } });
+    expect(actorOf(show)).toBe("sibling");
+    expect(summaryOf(show)).toBe('family: showSigns chick: "Uphill is faster."; rabbit: "Wind."');
+    const enter = ev({ kind: "action-dispatched", source: "script", action: { type: "familyEnter", siblings: ["chick", "rabbit"] } });
+    expect(actorOf(enter)).toBe("sibling");
+    expect(summaryOf(enter)).toBe("family: familyEnter chick, rabbit");
+    const react = ev({ kind: "action-dispatched", source: "script", action: { type: "siblingReact", sibling: "chick", emote: "cheer" } });
+    expect(actorOf(react)).toBe("sibling");
+    expect(summaryOf(react)).toBe("family: siblingReact chick");
+    const pick = ev({ kind: "sign-pick", actor: "student", sibling: "rabbit", slot: 2, idea: "ST-W-001", text: "Wind pushes the fire.", shownSeq: 4, assistance: "unaided", supportSeq: null });
+    expect(summaryOf(pick)).toBe('picked rabbit\'s sign: "Wind pushes the fire." (ST-W-001)');
+    expect(actorOf(pick)).toBe("student");
+    const sup = ev({ kind: "support", intent: "notice", target: "graph-tab", ladderRung: 2, presenter: "sibling", source: "rules" });
+    expect(actorOf(sup)).toBe("sibling");
+    expect(ACTOR_LABEL.sibling).toBe("a sibling");
+    // The activity's own actions are unchanged.
+    expect(actorOf(ev({ kind: "action-dispatched", source: "rules", action: { type: "setPrompt", presenter: "activity", text: "hi" } }))).toBe("activity");
   });
 
   it("every fixture entry gets a non-empty row, and every assistance state has a text label", () => {

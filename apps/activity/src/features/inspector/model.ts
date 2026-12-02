@@ -41,7 +41,15 @@ export interface InspectedEngine {
 
 // ---- One record entry as a timeline row -------------------------------------------
 
-export type RowActor = "student" | "hazbot" | "activity";
+export type RowActor = "student" | "hazbot" | "activity" | "sibling";
+
+// How a row's actor reads in the table (the filter chips use the key).
+export const ACTOR_LABEL: { readonly [A in RowActor]: string } = { student: "student", hazbot: "hazbot", activity: "activity", sibling: "a sibling" };
+
+// The family's actions (plan 008, A1): done by the siblings, not Hazbot.
+const FAMILY_ACTIONS = new Set([
+  "familyEnter", "familyLeave", "familyDeliberate", "showSigns", "changeSign", "lowerSigns", "raiseSign", "siblingReact", "siblingLookAt", "siblingPointAt",
+]);
 
 // Actions the activity (our page) performs in its own name; every other
 // dispatched action is done on Hazbot's behalf. A `presenter` field, where an
@@ -53,6 +61,7 @@ const actionActor = (action: unknown): RowActor => {
   const a = action as { type?: unknown; presenter?: unknown };
   if (a.presenter === "hazbot") return "hazbot";
   if (a.presenter === "activity") return "activity";
+  if (a.presenter === "sibling" || (typeof a.type === "string" && FAMILY_ACTIONS.has(a.type))) return "sibling";
   return typeof a.type === "string" && ACTIVITY_ACTIONS.has(a.type) ? "activity" : "hazbot";
 };
 
@@ -70,14 +79,13 @@ export function actorOf(e: EvidenceEntry): RowActor {
     case "elicitation":
       return e.response === null ? "activity" : "student";
     case "support":
-      // A sibling-presented support (plan 008, amendment 5) has no row actor
-      // of its own until the inspector shows the family (plan 008, unit A6);
-      // nothing writes one yet.
-      return e.presenter === "sibling" ? "activity" : (e.presenter ?? presenterOf(e.ladderRung));
+      return e.presenter ?? presenterOf(e.ladderRung);
     case "action-dispatched":
     case "action-expired":
     case "action-rejected":
       return actionActor(e.action);
+    case "sign-pick":
+      return "student";
     default:
       return "activity";
   }
@@ -132,6 +140,17 @@ export function targetText(t: unknown): string {
   }
 }
 
+// A family action's siblings and sign words: "chick, rabbit" or `chick: "…"; rabbit: "…"`.
+function familyText(a: Record<string, unknown>): string {
+  const bits: string[] = [];
+  if (typeof a.sibling === "string") bits.push(a.sibling);
+  if (Array.isArray(a.siblings)) bits.push(a.siblings.join(", "));
+  if (Array.isArray(a.signs)) {
+    bits.push(a.signs.map((g: { sibling?: unknown; text?: unknown }) => `${String(g?.sibling)}: "${clip(String(g?.text ?? ""), 40)}"`).join("; "));
+  }
+  return bits.join(" ");
+}
+
 export function actionText(action: unknown): string {
   if (!action || typeof action !== "object") return String(action);
   const a = action as Record<string, unknown>;
@@ -144,6 +163,8 @@ export function actionText(action: unknown): string {
   if (typeof a.name === "string") bits.push(a.name);
   if (typeof a.text === "string") bits.push(`"${clip(a.text, 50)}"`);
   if (typeof a.until === "string") bits.push(`until ${a.until}`);
+  const fam = familyText(a);
+  if (fam !== "") bits.push(fam);
   return [type, ...bits.filter((b) => b !== "")].join(" ");
 }
 
@@ -157,7 +178,7 @@ export function summaryOf(e: EvidenceEntry): string {
     case "student-event":
       return `${e.name}${e.causeSeq !== null ? ` (echo of #${e.causeSeq})` : ""}`;
     case "action-dispatched":
-      return actionText(e.action);
+      return actionActor(e.action) === "sibling" ? `family: ${actionText(e.action)}` : actionText(e.action);
     case "action-rejected":
       return `${actionText(e.action)} rejected: ${e.code}`;
     case "action-expired":
@@ -181,8 +202,7 @@ export function summaryOf(e: EvidenceEntry): string {
       return `${e.outcome} (support #${e.supportSeq})`;
     case "intent-refused":
       return `${e.intent} → ${e.target} refused: ${e.reason}`;
-    // Plan 008, unit A3: the summary line only; the inspector's view of
-    // family actions and picks is unit A6's.
+    // Plan 008, units A3 and A6: the student picked a sibling's sign.
     case "sign-pick":
       return `picked ${e.sibling}'s sign: "${clip(e.text, 50)}"${e.idea !== null ? ` (${e.idea})` : ""}`;
   }
