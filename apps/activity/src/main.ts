@@ -23,6 +23,7 @@ import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
 import { mountStatement, type StatementPoser } from "./features/statement";
 import { chooseEngine, mountEngine, startEngine } from "./features/engine";
+import { mountPageChange } from "./features/page-change";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -134,6 +135,11 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
     },
     engine: () => mountEngine(ctx, actions, statementPoser),
   });
+  // Plan 009, unit M4: the student's "Next page" control (A2P5, A2P4, A2P3 in
+  // the owner's order), under the same switch, at the end of the thinking
+  // region. It reloads the simulation with the next page's parameters between
+  // runs; the record carries on. Debug: window.__hazbot.pageChange.
+  if (engine) mountPageChange(ctx, actions.record, (statementPoser as StatementPoser | null)?.card ?? null);
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }

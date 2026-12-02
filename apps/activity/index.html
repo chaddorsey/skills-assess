@@ -179,6 +179,34 @@
         font: 600 13px/1.2 system-ui, sans-serif;
         cursor: pointer;
       }
+      /* Plan 009, unit M4: the student's "Next page" control, at the end of the
+         thinking region (engine=causal; A2P5 and A2P4 only). */
+      .page-change {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(52, 44, 34, 0.15);
+      }
+      .page-change-next {
+        padding: 6px 14px;
+        border: 1px solid rgba(52, 44, 34, 0.45);
+        border-radius: 999px;
+        background: #fff;
+        color: #2f2a24;
+        font: 600 13px/1.2 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      .page-change-next:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+      .page-change-why {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: #5a5147;
+      }
+      .page-change-why:empty {
+        display: none;
+      }
       .thinking-status {
         margin-left: 8px;
         font-size: 12px;
