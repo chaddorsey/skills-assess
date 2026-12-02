@@ -5,6 +5,8 @@
 
 Rule set `ct-rules`, version 1, status **draft** (plan 010, unit C5). Under owner ruling K3 it is not used for anything a teacher sees as other than draft rules until the owner has reviewed it.
 
+**Superseded** by `ct-rules` version 2. Kept as written; ratings made under it are never placed on one timeline with another version's.
+
 Rule set 1 for the Carnegie-ETS critical thinking progression (plan 010, unit C5). A draft until the owner reviews it (K3). A rating rests on the learner's best evidence: the highest level any rule below supports.
 
 ## How a rating is made

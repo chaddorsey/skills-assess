@@ -2,6 +2,7 @@
   "id": "ct-rules",
   "version": 1,
   "status": "draft",
+  "supersededBy": { "id": "ct-rules", "version": 2 },
   "framework": "critical-thinking",
   "about": "Rule set 1 for the Carnegie-ETS critical thinking progression (plan 010, unit C5). A draft until the owner reviews it (K3). A rating rests on the learner's best evidence: the highest level any rule below supports.",
   "assistanceCeiling": {

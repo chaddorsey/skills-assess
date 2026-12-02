@@ -234,6 +234,9 @@ export const DESCRIPTORS = [
     sims: [W],
   },
   // ---- Statements, answers and runs tied to them ------------------------------
+  // A run after a Wonder or a framed idea, and the Wonder-run-answer chain, also
+  // bear on 1.1: testing a claim is asking a question of it (the owner's review of
+  // rule set 1, 2026-12-02, docs/completion/C5.md).
   {
     id: "wondered-about-a-statement",
     description: "Answered a posed statement with Wonder and a prediction.",
@@ -245,14 +248,14 @@ export const DESCRIPTORS = [
     id: "ran-after-wondering",
     description: "Ran the simulation after wondering about a statement (the first run after it).",
     kind: "E9",
-    bearsOn: [ct("1.3")],
+    bearsOn: [ct("1.1"), ct("1.3")],
     sims: BOTH,
   },
   {
     id: "ran-after-framing-an-idea",
     description: "Ran the simulation after writing an idea with the fill-in frame (the first run after it).",
     kind: "E9",
-    bearsOn: [ct("1.3")],
+    bearsOn: [ct("1.1"), ct("1.3")],
     sims: BOTH,
   },
   {
@@ -273,7 +276,7 @@ export const DESCRIPTORS = [
     id: "tested-statement-before-answering",
     description: "Wondered about a statement, ran the simulation, then agreed or disagreed with it.",
     kind: "E9",
-    bearsOn: [ct("1.3"), ct("4.1")],
+    bearsOn: [ct("1.1"), ct("1.3"), ct("4.1")],
     sims: BOTH,
   },
   {

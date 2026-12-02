@@ -2,7 +2,7 @@
 // Items here are made by hand, or by the package's own run-set helper over
 // hand-made set-ups; nothing is imported from apps/.
 import { readFileSync } from "node:fs";
-import { CRITICAL_THINKING_RUBRIC, type AssistanceState, type CtIndicatorId, type EvidenceEntry } from "@hazbot/contracts";
+import { CRITICAL_THINKING_RUBRIC, PRESENTERS, type AssistanceState, type CtIndicatorId, type EvidenceEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import {
   DESCRIPTORS,
@@ -17,6 +17,8 @@ import {
   ratingProblem,
   readCtRuleSet,
   readRuleSet,
+  ruleBasis,
+  statementDrafts,
   runSetDrafts,
   traceRating,
   valuesComparator,
@@ -34,8 +36,17 @@ import {
   type RunView,
 } from "./index";
 
-const RAW = JSON.parse(readFileSync(new URL("../rules/ct-rules-1.json", import.meta.url), "utf8")) as unknown;
-const RS: CtRuleSet = readCtRuleSet(RAW);
+const fileOf = (v: number): string => readFileSync(new URL(`../rules/ct-rules-${v}.json`, import.meta.url), "utf8");
+const RAW1 = JSON.parse(fileOf(1)) as unknown;
+const RAW2 = JSON.parse(fileOf(2)) as unknown;
+// Version 1: the draft, superseded. Version 2: made from the owner's review (2026-12-02).
+const RS1: CtRuleSet = readCtRuleSet(RAW1);
+const RS2: CtRuleSet = readCtRuleSet(RAW2);
+const SETS = [RS1, RS2] as const;
+// The set in use, and the default in these tests.
+const RS: CtRuleSet = RS2;
+// Variants for the reader's refusals are built from version 1.
+const RAW = RAW1;
 
 const STATES = ["unaided", "cued", "revealed", "prompted-neutral", "prompted-content", "told", "unaided-after-support"] as const satisfies readonly AssistanceState[];
 const PROMPTED_OR_TOLD = ["prompted-neutral", "prompted-content", "told"] as const satisfies readonly AssistanceState[];
@@ -118,7 +129,6 @@ const recordsFor = (items: readonly EvidenceItem[], extra: readonly { learner: s
   return [...seen.values()];
 };
 
-const RULE_IDS = new Set([...RS.rules.map((r) => r.id), RS.noRating["no-opportunity"].id, RS.noRating["not-enough-evidence"].id]);
 
 // Every rating in every test output: a rule id of the set, the set's id and
 // version, a valid shape, and (for a level) at least one item id, each an item
@@ -215,12 +225,49 @@ function randomItem(rnd: () => number, make: ReturnType<typeof factory>, o: { st
 
 // ---- The rule set as data -------------------------------------------------------------
 
-describe("rule set 1 as data", () => {
-  it("validates with C3's readRuleSet and with the rule shape; id ct-rules, version 1, a draft", () => {
-    expect(() => readRuleSet(RAW)).not.toThrow();
+describe("the two versions on disk", () => {
+  it("version 1 is the draft, kept and marked superseded by version 2, with its blanket ceiling", () => {
+    expect(() => readRuleSet(RAW1)).not.toThrow();
+    expect(RS1).toMatchObject({ id: "ct-rules", version: 1, status: "draft", supersededBy: { id: "ct-rules", version: 2 } });
+    expect(RS1.assistanceCeiling?.states).toEqual(["prompted-neutral", "prompted-content", "told"]);
+  });
+
+  it("version 2 is reviewed by the owner on 2026-12-02 and has no ceiling", () => {
+    expect(() => readRuleSet(RAW2)).not.toThrow();
+    expect(RS2).toMatchObject({ id: "ct-rules", version: 2, status: "reviewed", reviewed: { by: "owner", on: "2026-12-02" } });
+    expect(RS2.assistanceCeiling).toBeUndefined();
+    expect(RS2.supersededBy).toBeUndefined();
+  });
+
+  it("only two rules of version 2 move a level by assistance: 1.1 Analyzing and 4.1 Analyzing, each on its cell's words", () => {
+    expect(RS2.rules.filter((r) => r.assistance).map((r) => [r.id, r.assistance!.basis.words])).toEqual([
+      ["1.1-analyzing-asked-or-tested-unaided", "with coaching"],
+      ["4.1-analyzing-tested-a-statement-unaided", "Independently"],
+    ]);
+  });
+
+  it("version 2 differs from version 1 only as the owner's review says", () => {
+    const ids = (rs: CtRuleSet) => rs.rules.map((r) => r.id);
+    expect(ids(RS2).filter((id) => !ids(RS1).includes(id))).toEqual([
+      "1.1-exploring-asked-or-tested",
+      "1.1-analyzing-asked-or-tested-unaided",
+      "2.2-integrating-cited-runs-bearing-on-a-relationship",
+    ]);
+    expect(ids(RS1).filter((id) => !ids(RS2).includes(id))).toEqual(["1.1-exploring-wondered", "1.1-analyzing-wondered-unaided"]);
+    for (const r of RS2.rules.filter((x) => ids(RS1).includes(x.id))) expect(r, r.id).toEqual(RS1.rules.find((x) => x.id === r.id));
+    const tested = ["wondered-about-a-statement", "ran-after-wondering", "ran-after-framing-an-idea", "tested-statement-before-answering"];
+    for (const id of ["1.1-exploring-asked-or-tested", "1.1-analyzing-asked-or-tested-unaided"]) {
+      expect(RS2.rules.find((r) => r.id === id)!.evidence).toEqual([{ descriptors: tested }]);
+    }
+    expect(RS2.notRuled.find((n) => n.indicator === "2.2")!.levels).toEqual(["Extending"]);
+    expect(RS2.noRating).toEqual(RS1.noRating);
+  });
+});
+
+describe.each(SETS.map((x) => [x.version, x] as const))("rule set version %i as data", (version, RS) => {
+  it("validates with the rule shape", () => {
     expect(RS.id).toBe("ct-rules");
-    expect(RS.version).toBe(1);
-    expect(RS.status).toBe("draft");
+    expect(RS.version).toBe(version);
     expect(RS.rules.length).toBeGreaterThan(0);
   });
 
@@ -273,7 +320,7 @@ describe("rule set 1 as data", () => {
     const texts = [
       ...RS.rules.flatMap((r) => [r.id, r.reason]),
       ...RS.notRuled.map((n) => n.reason),
-      RS.assistanceCeiling.reason,
+      ...(RS.assistanceCeiling ? [RS.assistanceCeiling.reason] : []),
       RS.noRating["no-opportunity"].id,
       RS.noRating["no-opportunity"].reason,
       RS.noRating["not-enough-evidence"].id,
@@ -281,7 +328,7 @@ describe("rule set 1 as data", () => {
     ];
     const hits = texts.flatMap((t) => FORBIDDEN.filter((w) => t.toLowerCase().includes(w)).map((w) => `${w}: ${t}`));
     expect(hits).toEqual([]);
-    expect(readFileSync(new URL("../rules/ct-rules-1.json", import.meta.url), "utf8").toLowerCase()).not.toMatch(new RegExp(FORBIDDEN.join("|")));
+    expect(fileOf(version).toLowerCase()).not.toMatch(new RegExp(FORBIDDEN.join("|")));
   });
 
   it("every rule at Integrating or above counts only relationship evidence (design rule 3)", () => {
@@ -294,7 +341,10 @@ describe("rule set 1 as data", () => {
     }
   });
 
-  it("the reader refuses a rule set that breaks the rule shape", () => {
+});
+
+describe("the reader", () => {
+  it("refuses a rule set that breaks the rule shape", () => {
     const base = JSON.parse(JSON.stringify(RAW)) as { rules: Record<string, unknown>[]; notRuled: unknown[] };
     const variant = (f: (x: typeof base) => void): unknown => {
       const x = JSON.parse(JSON.stringify(base)) as typeof base;
@@ -318,6 +368,19 @@ describe("rule set 1 as data", () => {
     expect(() => readCtRuleSet(variant((x) => (r0(x).atLeast = 0)))).toThrow(/positive integer/);
     expect(() => readCtRuleSet(variant((x) => x.notRuled.push({ indicator: "1.2", levels: ["Analyzing"], reason: "x" })))).toThrow(/has a rule/);
     expect(() => readCtRuleSet(variant((x) => x.rules.push({ ...r0(x) })))).toThrow(/appears twice/);
+    // A reviewed set records its review; supersededBy names a later version.
+    const v2 = (f: (x: Record<string, unknown>) => void): unknown => {
+      const x = JSON.parse(JSON.stringify(RAW2)) as Record<string, unknown>;
+      f(x);
+      return x;
+    };
+    expect(() => readCtRuleSet(v2((x) => delete x.reviewed))).toThrow(/records who reviewed it/);
+    expect(() => readCtRuleSet(v2((x) => (x.supersededBy = { id: "ct-rules", version: 1 })))).toThrow(/later version/);
+    // The 2.2 Integrating rule passes design rule 3 only while it is restricted to relationship claims.
+    expect(() => readCtRuleSet(v2((x) => {
+      const r = (x.rules as { id: string; evidence: unknown }[]).find((y) => y.id === "2.2-integrating-cited-runs-bearing-on-a-relationship")!;
+      r.evidence = [{ descriptors: ["cited-run-bearing-on-claim"], claimKinds: ["effect", "condition"], bearsOnClaim: true }];
+    }))).toThrow(/relationship evidence/);
   });
 });
 
@@ -340,7 +403,7 @@ describe("weighing: best evidence, never an average", () => {
     expect(ratingOf(run([items[0]!]), "1.2")).toMatchObject({ level: "Exploring", rule: "1.2-exploring-sought-information" });
   });
 
-  it("adding any item never lowers any rating, per activity or per simulation (seeded, 400 trials)", () => {
+  it("adding any item never lowers any rating, per activity or per simulation, under both versions (seeded, 400 trials)", () => {
     const rnd = mulberry32(20261202);
     let trials = 0;
     for (let t = 0; t < 400; t++) {
@@ -349,17 +412,19 @@ describe("weighing: best evidence, never an average", () => {
       const items = Array.from({ length: n }, () => randomItem(rnd, make));
       const extra = randomItem(rnd, make);
       const all = [WF, WF2, FL].map((activity) => ({ learner: "learner-1", activity }));
-      const before = run(items, RS, OFFERS, all);
-      const after = run([...items, extra], RS, OFFERS, all);
-      const was = new Map(before.ratings.map((r) => [scopeKeyOf(r), r]));
-      for (const r of after.ratings) {
-        const b = was.get(scopeKeyOf(r))!;
-        expect(rank(r), `${scopeKeyOf(r)} after adding ${extra.descriptor}`).toBeGreaterThanOrEqual(rank(b));
-      }
-      // A simulation's rating is never below any of its activities'.
-      for (const r of after.ratings.filter((x) => x.scope.kind === "activity")) {
-        const s = ratingOf(after, r.indicator, "simulation", (r.scope as { activity: ActivityRef }).activity);
-        expect(rank(s)).toBeGreaterThanOrEqual(rank(r));
+      for (const rs of SETS) {
+        const before = run(items, rs, OFFERS, all);
+        const after = run([...items, extra], rs, OFFERS, all);
+        const was = new Map(before.ratings.map((r) => [scopeKeyOf(r), r]));
+        for (const r of after.ratings) {
+          const b = was.get(scopeKeyOf(r))!;
+          expect(rank(r), `v${rs.version} ${scopeKeyOf(r)} after adding ${extra.descriptor}`).toBeGreaterThanOrEqual(rank(b));
+        }
+        // A simulation's rating is never below any of its activities'.
+        for (const r of after.ratings.filter((x) => x.scope.kind === "activity")) {
+          const s = ratingOf(after, r.indicator, "simulation", (r.scope as { activity: ActivityRef }).activity);
+          expect(rank(s)).toBeGreaterThanOrEqual(rank(r));
+        }
       }
       trials++;
     }
@@ -371,15 +436,17 @@ describe("weighing: best evidence, never an average", () => {
     const cmpr = valuesComparator(["a", "b", "c"]);
     for (let t = 0; t < 60; t++) {
       const setups = Array.from({ length: 6 }, () => ({ a: String(Math.floor(rnd() * 3)), b: String(Math.floor(rnd() * 2)), c: String(Math.floor(rnd() * 2)) }));
-      let prev: RateOutput | null = null;
-      for (let k = 1; k <= setups.length; k++) {
-        const items = itemsFromRuns(setups.slice(0, k), cmpr, WF);
-        const out = run(items, RS, OFFERS, [{ learner: "learner-1", activity: WF }]);
-        if (prev !== null) {
-          const was = new Map(prev.ratings.map((r) => [scopeKeyOf(r), r]));
-          for (const r of out.ratings) expect(rank(r)).toBeGreaterThanOrEqual(rank(was.get(scopeKeyOf(r))!));
+      for (const rs of SETS) {
+        let prev: RateOutput | null = null;
+        for (let k = 1; k <= setups.length; k++) {
+          const items = itemsFromRuns(setups.slice(0, k), cmpr, WF);
+          const out = run(items, rs, OFFERS, [{ learner: "learner-1", activity: WF }]);
+          if (prev !== null) {
+            const was = new Map(prev.ratings.map((r) => [scopeKeyOf(r), r]));
+            for (const r of out.ratings) expect(rank(r)).toBeGreaterThanOrEqual(rank(was.get(scopeKeyOf(r))!));
+          }
+          prev = out;
         }
-        prev = out;
       }
     }
   });
@@ -440,8 +507,10 @@ describe("the level cues (ruling S3, design rule 3)", () => {
         make("ran-after-framing-an-idea"),
         make("cited-a-run-in-the-thinking-box"),
       ].slice(0, 1 + Math.floor(rnd() * 12));
-      const out = run([...items, ...derived], RS, OFFERS, [{ learner: "learner-1", activity: WF }]);
-      for (const r of out.ratings) expect(rank(r), `${r.indicator} ${r.state === "level" ? r.level : r.state}`).toBeLessThanOrEqual(2);
+      for (const rs of SETS) {
+        const out = run([...items, ...derived], rs, OFFERS, [{ learner: "learner-1", activity: WF }]);
+        for (const r of out.ratings) expect(rank(r), `v${rs.version} ${r.indicator} ${r.state === "level" ? r.level : r.state}`).toBeLessThanOrEqual(2);
+      }
     }
   });
 
@@ -451,8 +520,7 @@ describe("the level cues (ruling S3, design rule 3)", () => {
       make("ran-pair-differing-in-one-variable", { facets: { differsIn: [["a", "b", "c", "d"][i % 4]!] } }),
     );
     const checks = Array.from({ length: 20 }, () => make("tested-statement-before-answering", { claim: claimOf("effect", true) }));
-    const out = run([...many, ...checks]);
-    for (const r of out.ratings) expect(rank(r)).toBeLessThanOrEqual(2);
+    for (const rs of SETS) for (const r of run([...many, ...checks], rs).ratings) expect(rank(r)).toBeLessThanOrEqual(2);
     // One piece of relationship evidence lifts each indicator it bears on.
     const crossing = make("tried-same-change-under-two-circumstances", { facets: { change: ["a"], circumstance: ["b"] } });
     expect(ratingOf(run([...many, crossing]), "1.2")).toMatchObject({ level: "Integrating", basis: [crossing.id] });
@@ -462,26 +530,66 @@ describe("the level cues (ruling S3, design rule 3)", () => {
     expect(ratingOf(run([...checks, make("tested-statement-before-answering", { claim: claimOf("interaction", false) })]), "1.3")).toMatchObject({ level: "Analyzing" });
   });
 
-  it("no indicator reaches Extending under rule set 1", () => {
+  it("no indicator reaches Extending under either version", () => {
     const rnd = mulberry32(99);
     const make = factory();
     const items = Array.from({ length: 300 }, () => randomItem(rnd, make, { states: ["unaided"] }));
-    for (const r of run(items).ratings) expect(r.state === "level" ? r.level : "").not.toBe("Extending");
+    for (const rs of SETS) for (const r of run(items, rs).ratings) expect(r.state === "level" ? r.level : "").not.toBe("Extending");
   });
 });
 
-describe("assistance (the progression's own wording, and the rule set's ceiling)", () => {
-  it("a packet whose every item was prompted or told is never rated above Exploring (seeded)", () => {
+describe("assistance (the progression's own wording; version 1's ceiling)", () => {
+  it("under version 1, a packet whose every item was prompted or told is never rated above Exploring (seeded)", () => {
     const rnd = mulberry32(5);
     for (let t = 0; t < 200; t++) {
       const make = factory();
       const items = Array.from({ length: 1 + Math.floor(rnd() * 15) }, () => randomItem(rnd, make, { states: PROMPTED_OR_TOLD }));
-      for (const r of run(items).ratings) expect(rank(r)).toBeLessThanOrEqual(1);
+      for (const r of run(items, RS1).ratings) expect(rank(r)).toBeLessThanOrEqual(1);
     }
   });
 
-  it("4.1: with support Exploring, independently Analyzing (4.1A's 'with support' and 'Independently')", () => {
-    for (const [state, level] of [
+  it("under version 2, the same prompted or told evidence can rise above Exploring (the versions differ)", () => {
+    const make = factory();
+    const told = [
+      make("tried-same-change-under-two-circumstances", { assistance: "told", facets: { change: ["a"], circumstance: ["b"] } }),
+      make("cited-run-bearing-on-claim", { assistance: "prompted-content", claim: claimOf("condition", true) }),
+    ];
+    expect(ratingOf(run(told, RS1), "1.2")).toMatchObject({ level: "Exploring" });
+    expect(ratingOf(run(told, RS2), "1.2")).toMatchObject({ level: "Integrating" });
+    expect(ratingOf(run(told, RS1), "2.2")).toMatchObject({ level: "Exploring" });
+    expect(ratingOf(run(told, RS2), "2.2")).toMatchObject({ level: "Integrating" });
+  });
+
+  it("under version 2, only the two worded rules depend on assistance; every other rating is the same whatever the items' states (seeded)", () => {
+    const rnd = mulberry32(55);
+    const worded = new Set(["1.1", "4.1"]);
+    for (let t = 0; t < 150; t++) {
+      const make = factory();
+      const items = Array.from({ length: 1 + Math.floor(rnd() * 15) }, () => randomItem(rnd, make));
+      const all = [WF, WF2, FL].map((activity) => ({ learner: "learner-1", activity }));
+      const as = (state: AssistanceState) => items.map((i) => ({ ...i, assistance: state }));
+      const outs = STATES.map((st) => run(as(st), RS2, OFFERS, all));
+      const unaided = outs[0]!;
+      for (const out of outs) {
+        out.ratings.forEach((r, k) => {
+          const u = unaided.ratings[k]!;
+          expect(scopeKeyOf(r)).toBe(scopeKeyOf(u));
+          if (!worded.has(r.indicator)) expect({ state: r.state, rule: r.rule, basis: r.basis }).toEqual({ state: u.state, rule: u.rule, basis: u.basis });
+          else expect(rank(r)).toBeLessThanOrEqual(rank(u));
+        });
+      }
+      // The worded rules count only unaided or unaided-after-support items.
+      for (const rule of RS2.rules.filter((r) => r.assistance)) {
+        expect([...rule.assistance!.states].sort()).toEqual(["unaided", "unaided-after-support"]);
+        for (const st of STATES.filter((x) => x !== "unaided" && x !== "unaided-after-support")) {
+          expect(ruleBasis(RS2, rule, as(st))).toBeNull();
+        }
+      }
+    }
+  });
+
+  it("4.1, both versions: with support Exploring, independently Analyzing (4.1A's 'with support' and 'Independently')", () => {
+    for (const rs of SETS) for (const [state, level] of [
       ["unaided", "Analyzing"],
       ["unaided-after-support", "Analyzing"],
       ["cued", "Exploring"],
@@ -490,16 +598,28 @@ describe("assistance (the progression's own wording, and the rule set's ceiling)
       ["told", "Exploring"],
     ] as const) {
       const make = factory();
-      const r = ratingOf(run([make("tested-statement-before-answering", { assistance: state, claim: claimOf("effect", true) })]), "4.1");
-      expect(r, state).toMatchObject({ state: "level", level });
+      const r = ratingOf(run([make("tested-statement-before-answering", { assistance: state, claim: claimOf("effect", true) })], rs), "4.1");
+      expect(r, `v${rs.version} ${state}`).toMatchObject({ state: "level", level });
     }
   });
 
-  it("1.1: a Wonder with coaching is Exploring; without, Analyzing", () => {
+  it("1.1, version 1: a Wonder with coaching is Exploring; without, Analyzing; a tested claim does not count", () => {
     const make = factory();
-    expect(ratingOf(run([make("wondered-about-a-statement", { assistance: "prompted-content" })]), "1.1")).toMatchObject({ level: "Exploring" });
-    expect(ratingOf(run([make("wondered-about-a-statement", { assistance: "cued" })]), "1.1")).toMatchObject({ level: "Exploring" });
-    expect(ratingOf(run([make("wondered-about-a-statement", { assistance: "unaided" })]), "1.1")).toMatchObject({ level: "Analyzing" });
+    expect(ratingOf(run([make("wondered-about-a-statement", { assistance: "prompted-content" })], RS1), "1.1")).toMatchObject({ level: "Exploring" });
+    expect(ratingOf(run([make("wondered-about-a-statement", { assistance: "cued" })], RS1), "1.1")).toMatchObject({ level: "Exploring" });
+    expect(ratingOf(run([make("wondered-about-a-statement", { assistance: "unaided" })], RS1), "1.1")).toMatchObject({ level: "Analyzing" });
+    expect(ratingOf(run([make("ran-after-framing-an-idea")], RS1), "1.1")).toMatchObject({ state: "not-enough-evidence" });
+  });
+
+  it("1.1, version 2: a Wonder or a tested claim is a question; with coaching Exploring, without Analyzing", () => {
+    for (const d of ["wondered-about-a-statement", "ran-after-wondering", "ran-after-framing-an-idea", "tested-statement-before-answering"] as const) {
+      const make = factory();
+      const claim = d === "tested-statement-before-answering" ? { claim: claimOf("effect", true) } : {};
+      expect(ratingOf(run([make(d, { assistance: "prompted-content", ...claim })]), "1.1"), d).toMatchObject({ level: "Exploring", rule: "1.1-exploring-asked-or-tested" });
+      expect(ratingOf(run([make(d, { assistance: "cued", ...claim })]), "1.1"), d).toMatchObject({ level: "Exploring" });
+      expect(ratingOf(run([make(d, { assistance: "unaided", ...claim })]), "1.1"), d).toMatchObject({ level: "Analyzing", rule: "1.1-analyzing-asked-or-tested-unaided" });
+      expect(ratingOf(run([make(d, { assistance: "unaided-after-support", ...claim })]), "1.1"), d).toMatchObject({ level: "Analyzing" });
+    }
   });
 
   it("where no cell's wording names support, cued or revealed evidence counts at every level the rule allows", () => {
@@ -508,13 +628,33 @@ describe("assistance (the progression's own wording, and the rule set's ceiling)
     expect(ratingOf(run([crossing]), "1.2")).toMatchObject({ level: "Integrating" });
   });
 
-  it("not-enough-evidence when there was opportunity and no rule is met, naming the items weighed", () => {
+  it("not-enough-evidence when there was opportunity and no rule is met, naming the items weighed (version 1); version 2 weighs the same item on its merits", () => {
     const make = factory();
     const told = make("cited-run-bearing-on-claim", { assistance: "told", claim: claimOf("effect", true) });
-    const r = ratingOf(run([told]), "4.2");
-    expect(r).toMatchObject({ state: "not-enough-evidence", rule: RS.noRating["not-enough-evidence"].id, basis: [told.id] });
+    const r = ratingOf(run([told], RS1), "4.2");
+    expect(r).toMatchObject({ state: "not-enough-evidence", rule: RS1.noRating["not-enough-evidence"].id, basis: [told.id] });
     // The same item gives 2.2 its first level (2.2's Exploring rule counts any assistance).
-    expect(ratingOf(run([told]), "2.2")).toMatchObject({ state: "level", level: "Exploring" });
+    expect(ratingOf(run([told], RS1), "2.2")).toMatchObject({ state: "level", level: "Exploring" });
+    expect(ratingOf(run([told], RS2), "4.2")).toMatchObject({ state: "level", level: "Analyzing" });
+    expect(ratingOf(run([told], RS2), "2.2")).toMatchObject({ state: "level", level: "Analyzing" });
+    // Version 2: not-enough-evidence on an activity that offers 4.2 when only other evidence is present.
+    const other = make("ran-a-set-up");
+    expect(ratingOf(run([other], RS2), "4.2")).toMatchObject({ state: "not-enough-evidence", rule: RS2.noRating["not-enough-evidence"].id, basis: [] });
+  });
+
+  it("2.2 Integrating (version 2): a cited run bearing on a condition, interaction or whole claim; an effect claim stays at Analyzing", () => {
+    for (const kind of ["condition", "interaction", "whole"] as const) {
+      const make = factory();
+      const item = make("cited-run-bearing-on-claim", { claim: claimOf(kind, true) });
+      expect(ratingOf(run([item]), "2.2"), kind).toMatchObject({ level: "Integrating", rule: "2.2-integrating-cited-runs-bearing-on-a-relationship", basis: [item.id] });
+      expect(ratingOf(run([item], RS1), "2.2"), kind).toMatchObject({ level: "Analyzing" });
+    }
+    const make = factory();
+    for (const kind of ["effect", "mechanism"] as const) {
+      expect(ratingOf(run([make("cited-run-bearing-on-claim", { claim: claimOf(kind, true) })]), "2.2"), kind).toMatchObject({ level: "Analyzing" });
+    }
+    const cell = CRITICAL_THINKING_RUBRIC.cells.find((c) => c.part === "2.2A" && c.level === "Integrating")!;
+    expect(RS2.rules.find((r) => r.id === "2.2-integrating-cited-runs-bearing-on-a-relationship")!.cells).toEqual([{ part: cell.part, level: cell.level }]);
   });
 });
 
@@ -561,7 +701,8 @@ describe("opportunity comes from the activity offer alone", () => {
 
   it("an item on an activity whose offer rules it out is refused, not rated", () => {
     const make = factory();
-    const bare: ActivityOffer = { ...fullOffer(WF), statements: [], competing: [] };
+    // No statements and no thinking box: nothing could evidence 1.1 (a thinking box with runs could, since version 2's review).
+    const bare: ActivityOffer = { ...fullOffer(WF), statements: [], competing: [], thinkingBox: false };
     expect(() => rate(RS, { offers: [bare], records: recordsFor([]).concat([{ learner: { id: "learner-1" }, activity: WF }]), items: [make("wondered-about-a-statement")] })).toThrow(/no opportunity/);
   });
 
@@ -663,9 +804,8 @@ describe("versions, and tracing to the record", () => {
   it("two rule sets with different versions are refused on one report", () => {
     const make = factory();
     const items = [make("ran-pair-differing-in-one-variable", { facets: { differsIn: ["a"] } })];
-    const v2 = readCtRuleSet({ ...(JSON.parse(JSON.stringify(RAW)) as object), version: 2 });
-    const r1 = run(items).ratings;
-    const r2 = run(items, v2).ratings;
+    const r1 = run(items, RS1).ratings;
+    const r2 = run(items, RS2).ratings;
     expect(r2[0]!.ruleSet).toEqual({ id: "ct-rules", version: 2 });
     expect(oneRuleSet([...r1, ...r2])).toEqual({ ok: false, found: [{ id: "ct-rules", version: 1 }, { id: "ct-rules", version: 2 }] });
     expect(oneRuleSet(r1)).toEqual({ ok: true, ruleSet: { id: "ct-rules", version: 1 } });
@@ -695,8 +835,29 @@ describe("versions, and tracing to the record", () => {
         for (const s of t.seqs) expect(rec.entries[s - 1]!.seq).toBe(s);
       }
     }
-    const v2 = readCtRuleSet({ ...(JSON.parse(JSON.stringify(RAW)) as object), version: 2 });
-    const mixed = [...out.ratings.filter((r) => r.scope.kind === "activity"), ...run(items, v2).ratings.filter((r) => r.scope.kind === "simulation")];
+    const mixed = [...run(items, RS1).ratings.filter((r) => r.scope.kind === "activity"), ...out.ratings.filter((r) => r.scope.kind === "simulation")];
     expect(() => assembleReport({ records: [recW, recF], items, ratings: mixed })).toThrow(MixedRuleSetsError);
+  });
+});
+
+// Ruling recorded in the owner's review (docs/completion/C5.md): a statement a
+// sibling poses counts exactly as one the page poses. On this branch PRESENTERS
+// does not yet include "sibling" (it arrives with branch `statements`), so this
+// test is skipped until the merge, and then runs unedited.
+describe("statements posed by a sibling", () => {
+  it.skipIf(!(PRESENTERS as readonly string[]).includes("sibling"))("the statement helpers treat a sibling's posing as the page's", () => {
+    const page = "a2p5";
+    const entries = (presenter: string): EvidenceEntry[] =>
+      [
+        { seq: 1, at: 10, rung: page, kind: "statement", statementId: STATEMENT_OF.effect, presenter, words: "w", response: null, supportSeq: null },
+        { seq: 2, at: 20, rung: page, kind: "statement", statementId: STATEMENT_OF.effect, posedSeq: 1, response: "wonder", evidence: [], prediction: { text: "p", frame: null }, assistance: "prompted-content", supportSeq: null },
+        { seq: 3, at: 30, rung: page, kind: "student-event", name: "start", data: {}, actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null },
+        { seq: 4, at: 40, rung: page, kind: "student-event", name: "end", data: {}, actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null },
+        { seq: 5, at: 50, rung: page, kind: "statement", statementId: STATEMENT_OF.effect, posedSeq: 1, response: "disagree", evidence: [{ kind: "run", run: 1 }], prediction: null, assistance: "prompted-content", supportSeq: null },
+      ] as unknown as EvidenceEntry[];
+    const ctx = { page, runs: [{ run: 1, startedSeq: 3, endedSeq: 4, page }], competes: () => false, isMisconception: () => true, bears: () => true };
+    const page_ = statementDrafts(entries("activity"), ctx);
+    expect(page_.length).toBeGreaterThan(0);
+    expect(statementDrafts(entries("sibling"), ctx)).toEqual(page_);
   });
 });

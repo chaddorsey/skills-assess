@@ -18,8 +18,9 @@
 //    at Integrating needs relationship evidence (the same change under two
 //    circumstances, or a cited set of runs bearing on a condition, interaction
 //    or whole claim); a rule at Extending needs the whole brought together;
-//  - the rule set's assistance ceiling: an item produced under one of its
-//    states counts only toward rules at or below its level;
+//  - the rule set's assistance ceiling, when it has one (version 1 does;
+//    version 2, after the owner's review, does not): an item produced under
+//    one of its states counts only toward rules at or below its level;
 //  - `no-opportunity` comes from the activity's offer alone (opportunity.ts);
 //    `not-enough-evidence` when there was opportunity and no rule is met;
 //  - the systems profile gets no level: per entry, the items, the number of
@@ -109,10 +110,21 @@ export interface NoRatingRule {
   readonly reason: string;
 }
 
+// Who reviewed a rule set, when, and where the answers are kept.
+export interface RuleSetReview {
+  readonly by: string;
+  readonly on: string;
+  readonly answers: string;
+}
+
 export interface CtRuleSet extends RuleSet<CtRule> {
-  readonly status: "draft" | "approved";
+  readonly status: "draft" | "reviewed" | "approved";
   readonly framework: "critical-thinking";
-  readonly assistanceCeiling: AssistanceCeiling;
+  // Optional: version 2 has none (the owner's review, Q-ceiling).
+  readonly assistanceCeiling?: AssistanceCeiling;
+  readonly reviewed?: RuleSetReview;
+  // The version that replaces this one, when there is one.
+  readonly supersededBy?: { readonly id: string; readonly version: number };
   readonly noRating: { readonly "no-opportunity": NoRatingRule; readonly "not-enough-evidence": NoRatingRule };
   readonly notRuled: readonly NotRuled[];
 }
@@ -198,10 +210,24 @@ export function ruleProblems(r: CtRule): string[] {
 export function readCtRuleSet(value: unknown): CtRuleSet {
   const rs = readRuleSet(value) as CtRuleSet;
   const out: string[] = [];
-  if (rs.status !== "draft" && rs.status !== "approved") out.push(`status must be "draft" or "approved"`);
+  if (rs.status !== "draft" && rs.status !== "reviewed" && rs.status !== "approved") out.push(`status must be "draft", "reviewed" or "approved"`);
+  if (rs.status !== "draft") {
+    const v = rs.reviewed;
+    if (v === undefined || typeof v.by !== "string" || v.by === "" || !/^\d{4}-\d{2}-\d{2}$/.test(v.on ?? "") || typeof v.answers !== "string" || v.answers === "") {
+      out.push(`a "${rs.status}" rule set records who reviewed it, on what date (YYYY-MM-DD) and where the answers are`);
+    }
+  }
+  if (rs.supersededBy !== undefined) {
+    const n = rs.supersededBy;
+    if (typeof n.id !== "string" || n.id === "" || !Number.isInteger(n.version) || (n.id === rs.id && n.version <= rs.version)) {
+      out.push("supersededBy names a rule set id and a later version");
+    }
+  }
   if (rs.framework !== "critical-thinking") out.push(`framework must be "critical-thinking"`);
   const c = rs.assistanceCeiling;
-  if (c === undefined || !Array.isArray(c.states) || !LEVELS.includes(c.level) || typeof c.reason !== "string" || c.reason === "") {
+  if (c === undefined) {
+    // No ceiling: assistance moves a level only through rules' own conditions.
+  } else if (!Array.isArray(c.states) || !LEVELS.includes(c.level) || typeof c.reason !== "string" || c.reason === "") {
     out.push("an assistance ceiling needs states, a level and a reason");
   } else for (const s of c.states) if (!(ASSISTANCE_STATES as readonly string[]).includes(s)) out.push(`ceiling: unknown assistance state "${s}"`);
   const ids = new Set(rs.rules.map((r) => r.id));
@@ -253,7 +279,7 @@ export function matchesEvidence(m: EvidenceMatch, item: EvidenceItem): boolean {
 function assistanceCounts(rs: CtRuleSet, rule: CtRule, item: EvidenceItem): boolean {
   if (rule.assistance !== undefined && !rule.assistance.states.includes(item.assistance)) return false;
   const c = rs.assistanceCeiling;
-  if (c.states.includes(item.assistance) && levelRank(rule.level) > levelRank(c.level)) return false;
+  if (c !== undefined && c.states.includes(item.assistance) && levelRank(rule.level) > levelRank(c.level)) return false;
   return true;
 }
 

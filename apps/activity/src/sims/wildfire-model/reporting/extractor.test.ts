@@ -222,10 +222,9 @@ describe("wildfire: what items carry", () => {
     const [item] = fired(CASES["tested-statement-before-answering"]!.yes(), "tested-statement-before-answering");
     // pose 3, wonder 4, run 5-6, answer 7
     expect(item!.seqs).toEqual([3, 4, 5, 6, 7]);
-    expect(item!.bearsOn).toEqual([
-      { framework: "critical-thinking", indicator: "1.3" },
-      { framework: "critical-thinking", indicator: "4.1" },
-    ]);
+    // Read from the descriptor list, never a copy of it (it gained 1.1 in rule set version 2's review).
+    expect(item!.bearsOn).toEqual(DESCRIPTORS.find((d) => d.id === "tested-statement-before-answering")!.bearsOn);
+    expect(item!.bearsOn.map((b) => b.indicator)).toEqual(["1.1", "1.3", "4.1"]);
     expect(Object.keys(item!).sort()).toEqual(["activity", "assistance", "at", "bearsOn", "claim", "descriptor", "id", "kind", "learner", "seqs", "sessionId"]);
   });
 

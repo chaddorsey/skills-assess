@@ -1,0 +1,566 @@
+{
+  "id": "ct-rules",
+  "version": 2,
+  "status": "reviewed",
+  "framework": "critical-thinking",
+  "reviewed": {
+    "by": "owner",
+    "on": "2026-12-02",
+    "answers": "docs/pedagogy/review/answers-2026-12-02-rules/responses.json"
+  },
+  "about": "Rule set 2 for the Carnegie-ETS critical thinking progression (plan 010, unit C5), made from the owner's review of rule set 1 on 2026-12-02 (docs/completion/C5.md, \"The owner's review\"). No blanket assistance cap: assistance moves a level only in rules whose rubric cell words it (1.1A and 4.1A). A rating rests on the learner's best evidence: the highest level any rule below supports.",
+  "noRating": {
+    "no-opportunity": {
+      "id": "ct-rules-no-opportunity",
+      "reason": "Nothing on this activity could have produced evidence for this indicator (decided from the activity, not from the learner)."
+    },
+    "not-enough-evidence": {
+      "id": "ct-rules-no-rule-met",
+      "reason": "The activity offered this indicator, and no rule's evidence is present yet."
+    }
+  },
+  "rules": [
+    {
+      "id": "1.1-exploring-asked-or-tested",
+      "indicator": "1.1",
+      "level": "Exploring",
+      "cells": [
+        {
+          "part": "1.1A",
+          "level": "Exploring"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "wondered-about-a-statement",
+            "ran-after-wondering",
+            "ran-after-framing-an-idea",
+            "tested-statement-before-answering"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Said Wonder about a statement, or tested a claim or their own idea by running the model after it: said more information is needed, a question asked by testing."
+    },
+    {
+      "id": "1.1-analyzing-asked-or-tested-unaided",
+      "indicator": "1.1",
+      "level": "Analyzing",
+      "cells": [
+        {
+          "part": "1.1A",
+          "level": "Analyzing"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "wondered-about-a-statement",
+            "ran-after-wondering",
+            "ran-after-framing-an-idea",
+            "tested-statement-before-answering"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "assistance": {
+        "states": [
+          "unaided",
+          "unaided-after-support"
+        ],
+        "basis": {
+          "part": "1.1A",
+          "level": "Exploring",
+          "words": "with coaching"
+        }
+      },
+      "reason": "Said Wonder, or tested a claim or their own idea against the model, with no help: a question to confirm what is claimed, asked without the coaching the first level names."
+    },
+    {
+      "id": "1.2-exploring-sought-information",
+      "indicator": "1.2",
+      "level": "Exploring",
+      "cells": [
+        {
+          "part": "1.2A",
+          "level": "Exploring"
+        },
+        {
+          "part": "1.2B",
+          "level": "Exploring"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "ran-a-set-up",
+            "ran-pair-differing-in-one-variable",
+            "ran-pair-differing-in-two-variables",
+            "ran-pair-differing-in-several-variables",
+            "repeated-a-set-up",
+            "tried-same-change-under-two-circumstances",
+            "returned-to-an-earlier-set-up",
+            "varied-rain-ground-water-and-land-across-runs",
+            "ran-zones-differing-in-one-variable",
+            "ran-zones-differing-in-two-variables",
+            "ran-zones-differing-in-several-variables",
+            "opened-the-graph",
+            "opened-the-vegetation-key",
+            "opened-a-gauge",
+            "opened-a-second-gauge",
+            "placed-or-removed-a-levee",
+            "clicked-a-place-on-the-map",
+            "opened-the-permeability-layer",
+            "opened-a-map-layer"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Ran the model or opened one of its displays: sought out a source of information."
+    },
+    {
+      "id": "1.2-analyzing-varied-one-setting",
+      "indicator": "1.2",
+      "level": "Analyzing",
+      "cells": [
+        {
+          "part": "1.2A",
+          "level": "Analyzing"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "ran-pair-differing-in-one-variable",
+            "ran-zones-differing-in-one-variable"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Changed one setting between two runs, or between two zones of a run, to find what it does: a targeted search for a relevant source, Analyzing-level and no higher (ruling S3)."
+    },
+    {
+      "id": "1.2-analyzing-varied-each-part",
+      "indicator": "1.2",
+      "level": "Analyzing",
+      "cells": [
+        {
+          "part": "1.2A",
+          "level": "Analyzing"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "varied-rain-ground-water-and-land-across-runs"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Across their runs varied the rain, the starting water level and the land: targeted searches on each part, which do not by themselves bring the parts together."
+    },
+    {
+      "id": "1.2-integrating-same-change-two-circumstances",
+      "indicator": "1.2",
+      "level": "Integrating",
+      "cells": [
+        {
+          "part": "1.2A",
+          "level": "Integrating"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "tried-same-change-under-two-circumstances"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Made the same change under two different circumstances: several runs, chosen to check one effect across conditions."
+    },
+    {
+      "id": "1.3-exploring-checked-against-the-model",
+      "indicator": "1.3",
+      "level": "Exploring",
+      "cells": [
+        {
+          "part": "1.3A",
+          "level": "Exploring"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "ran-after-wondering",
+            "ran-after-framing-an-idea",
+            "cited-runs-for-a-statement",
+            "tested-statement-before-answering"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Ran the model after stating an idea or a Wonder, or cited a run when answering a statement: checked an idea against the model."
+    },
+    {
+      "id": "1.3-analyzing-checked-when-unsure",
+      "indicator": "1.3",
+      "level": "Analyzing",
+      "cells": [
+        {
+          "part": "1.3A",
+          "level": "Analyzing"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "tested-statement-before-answering"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Said Wonder about a statement (information missing), ran the model, then agreed or disagreed with it: checked a claim when information was missing."
+    },
+    {
+      "id": "1.3-integrating-checked-a-relationship-claim",
+      "indicator": "1.3",
+      "level": "Integrating",
+      "cells": [
+        {
+          "part": "1.3B",
+          "level": "Integrating"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "tested-statement-before-answering",
+            "cited-runs-for-a-statement"
+          ],
+          "claimKinds": [
+            "condition",
+            "interaction",
+            "whole"
+          ],
+          "bearsOnClaim": true
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Checked a claim about a relationship (a condition, two factors together, or the whole) against runs whose set-ups bear on that kind of claim: chose evidence that fits the claim."
+    },
+    {
+      "id": "2.2-exploring-cited-a-run",
+      "indicator": "2.2",
+      "level": "Exploring",
+      "cells": [
+        {
+          "part": "2.2A",
+          "level": "Exploring"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "cited-run-bearing-on-claim"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Cited a run in support of an answer to a statement: identified evidence used to support a conclusion."
+    },
+    {
+      "id": "2.2-analyzing-cited-a-run-that-bears",
+      "indicator": "2.2",
+      "level": "Analyzing",
+      "cells": [
+        {
+          "part": "2.2A",
+          "level": "Analyzing"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "cited-run-bearing-on-claim"
+          ],
+          "bearsOnClaim": true
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Cited a run whose set-up bears on the kind of claim answered: recognised evidence relevant to a conclusion, Analyzing-level and no higher (ruling S3)."
+    },
+    {
+      "id": "2.2-integrating-cited-runs-bearing-on-a-relationship",
+      "indicator": "2.2",
+      "level": "Integrating",
+      "cells": [
+        {
+          "part": "2.2A",
+          "level": "Integrating"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "cited-run-bearing-on-claim"
+          ],
+          "claimKinds": [
+            "condition",
+            "interaction",
+            "whole"
+          ],
+          "bearsOnClaim": true
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Cited runs that bear on a claim about a relationship (a condition, two factors together, or the whole), not a single pair that cannot show it: told stronger evidence for such a claim from weaker."
+    },
+    {
+      "id": "3.1-exploring-answered-competing-statements",
+      "indicator": "3.1",
+      "level": "Exploring",
+      "cells": [
+        {
+          "part": "3.1A",
+          "level": "Exploring"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "answered-competing-statements"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Answered two statements about ideas that compete: met an opposing viewpoint."
+    },
+    {
+      "id": "3.2-exploring-cited-a-run-in-own-idea",
+      "indicator": "3.2",
+      "level": "Exploring",
+      "cells": [
+        {
+          "part": "3.2A",
+          "level": "Exploring"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "cited-a-run-in-the-thinking-box"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Put a run in the evidence slot of their own idea: set a result of the model apart from the idea itself."
+    },
+    {
+      "id": "3.2-analyzing-cited-a-run-in-own-idea",
+      "indicator": "3.2",
+      "level": "Analyzing",
+      "cells": [
+        {
+          "part": "3.2A",
+          "level": "Analyzing"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "cited-a-run-in-the-thinking-box"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Put a run in the evidence slot of their own idea, unprompted: used a fact from the model while developing their own argument."
+    },
+    {
+      "id": "4.1-exploring-tested-a-statement",
+      "indicator": "4.1",
+      "level": "Exploring",
+      "cells": [
+        {
+          "part": "4.1A",
+          "level": "Exploring"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "tested-statement-before-answering"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Predicted from a general statement, ran the model and answered, with or without help: simple deductive reasoning, which at this level is with support."
+    },
+    {
+      "id": "4.1-analyzing-tested-a-statement-unaided",
+      "indicator": "4.1",
+      "level": "Analyzing",
+      "cells": [
+        {
+          "part": "4.1A",
+          "level": "Analyzing"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "tested-statement-before-answering"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "assistance": {
+        "states": [
+          "unaided",
+          "unaided-after-support"
+        ],
+        "basis": {
+          "part": "4.1A",
+          "level": "Analyzing",
+          "words": "Independently"
+        }
+      },
+      "reason": "Predicted from a general statement, ran the model and answered, with no help: applied deductive reasoning independently to a simple relationship."
+    },
+    {
+      "id": "4.2-exploring-disagreed-with-a-misconception",
+      "indicator": "4.2",
+      "level": "Exploring",
+      "cells": [
+        {
+          "part": "4.2A",
+          "level": "Exploring"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "disagreed-with-a-misconception-citing-a-run"
+          ]
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Disagreed with a statement of a common misconception, citing a run. Cautious: rule set 1 rates 4.2 no higher than Analyzing until the owner decides how fallacies are checked."
+    },
+    {
+      "id": "4.2-analyzing-cited-a-run-that-bears",
+      "indicator": "4.2",
+      "level": "Analyzing",
+      "cells": [
+        {
+          "part": "4.2B",
+          "level": "Analyzing"
+        }
+      ],
+      "evidence": [
+        {
+          "descriptors": [
+            "cited-run-bearing-on-claim"
+          ],
+          "bearsOnClaim": true
+        }
+      ],
+      "atLeast": 1,
+      "distinct": "content",
+      "reason": "Cited a run whose set-up bears on the kind of claim answered, not resting the claim on runs that do not. Cautious: rule set 1 rates 4.2 no higher than Analyzing until the owner decides how fallacies are checked."
+    }
+  ],
+  "notRuled": [
+    {
+      "indicator": "1.1",
+      "levels": [
+        "Integrating",
+        "Extending"
+      ],
+      "reason": "Asking questions to explore gaps, or thought-provoking questions, needs the learner's own words; a Wonder answer carries no claim to relate."
+    },
+    {
+      "indicator": "1.2",
+      "levels": [
+        "Extending"
+      ],
+      "reason": "Judging sources credible by their content needs the learner's words."
+    },
+    {
+      "indicator": "1.3",
+      "levels": [
+        "Extending"
+      ],
+      "reason": "Checking efficiently and accurately would need whether a prediction came true, which the layer does not compute, by design."
+    },
+    {
+      "indicator": "2.1",
+      "levels": [
+        "Exploring",
+        "Analyzing",
+        "Integrating",
+        "Extending"
+      ],
+      "reason": "Synthesis needs the learner's words or an answer citing two runs (plan 010, unit C10); no descriptor bears on it."
+    },
+    {
+      "indicator": "2.2",
+      "levels": [
+        "Extending"
+      ],
+      "reason": "Saying why one piece of evidence is stronger than another needs the learner's words."
+    },
+    {
+      "indicator": "3.1",
+      "levels": [
+        "Analyzing",
+        "Integrating",
+        "Extending"
+      ],
+      "reason": "Explaining or answering an opposing view needs the learner's words; the items do not say which way each statement was answered."
+    },
+    {
+      "indicator": "3.2",
+      "levels": [
+        "Integrating",
+        "Extending"
+      ],
+      "reason": "Putting facts before opinions needs the words of the idea, which the layer never reads."
+    },
+    {
+      "indicator": "4.1",
+      "levels": [
+        "Integrating",
+        "Extending"
+      ],
+      "reason": "Whether the statement reasoned from is a sound assumption is not on the item, and articulating the reasoning needs words."
+    },
+    {
+      "indicator": "4.2",
+      "levels": [
+        "Integrating",
+        "Extending"
+      ],
+      "reason": "Cautious, by the owner's note on the matrix: whether this evidence fills the bill for fallacies is not yet decided."
+    }
+  ]
+}
