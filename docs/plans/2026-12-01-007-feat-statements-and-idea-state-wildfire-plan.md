@@ -550,7 +550,11 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
     - the no-score test is extended to `ideas` and passes;
     - replaying T3's fixture yields the expected `ideas` (a test with the literal expected value);
     - merging across pages keeps the list (a test).
-- [ ] **T5: Shown-by from engine facts, and the choice of what to pose.**
+- [x] **T5: Shown-by from engine facts, and the choice of what to pose.**
+  *(Ticked 2026-12-02. Both open points in the note below are closed: amendment 18 was built, and the
+  end-to-end gate was taken with the policy live on the commit merged with `main`, `727327a`: gate B's
+  twelve specs, `statement` and `inspector-ideas` pass. Evidence: `docs/completion/GOAL-B.md`,
+  `docs/completion/T5.md`.)*
   *(Built and committed 2026-12-01, NOT ticked. The orchestrator read the policy code and reran the
   unit checks on the working tree, load average 27: `tsc --noEmit` exits 0 in four packages; Vitest
   passes contracts 38, stage 29, sim-host 109, activity 1211 with 2 skipped; `npm run test:scripts` 45;
@@ -591,7 +595,12 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
   - **Gate:** this unit does not start until plan 002's integration has landed those actions on `main`. If
     it has not by the time T5 is done, the unit is recorded as not started and the plan closes without it.
   - **Done when:** the T3 spec passes with the family as poser and the record names the sibling.
-- [ ] **T7: Teacher-visible summary (read-only).**
+- [x] **T7: Teacher-visible summary (read-only).**
+  *(Ticked 2026-12-02. The orchestrator reran the unit checks when it was built (activity 1223 tests
+  then) and the spec `apps/activity/e2e/inspector-ideas.spec.ts` passed on `6ce281d` and again on the
+  merged commit `727327a`. The existing `inspector.spec.ts` was not edited and passes. Not verified:
+  the tab was not looked at by eye in a browser. Evidence: `docs/completion/T7.md`,
+  `docs/completion/GOAL-B.md`.)*
   - **What:** the inspector (`apps/activity/src/features/inspector/`) gains a tab listing, per idea node, its
     evidence items with assistance states, and the statements posed and answered. It is read-only, with no
     score and no verdict; it is plan 006's FRAMEWORK part 8 ("what stays with the teacher") in its smallest

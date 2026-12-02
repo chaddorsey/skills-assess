@@ -46,4 +46,46 @@ exits 0 after the fixture tests ran with `HAZBOT_WRITE_FIXTURES=1`.
 
 ## After the merge
 
-The gate on the merged commit is recorded below when it has run.
+The gate on the merged commit `727327a` (the merge `19ed0c5` plus this note), taken 2026-12-01 20:37 to
+2026-12-02 05:31 under the same rules. It took nine hours because another session was running
+end-to-end suites on the machine for most of that time; each spec waited for a gap.
+
+| Spec | Result | Start | Waited for a free machine | Duration | Load at start → end |
+|---|---|---|---|---|---|
+| sim-boots | 1 passed | 20:37 | 23 min | 175 s | 7.23 → 9.32 |
+| upstream-contract | 1 passed | 20:43 | 3 min | 140 s | 7.34 → 12.61 |
+| geometry | 1 passed | 20:59 | 13 min | 281 s | 11.94 → 13.73 |
+| view | 1 passed | 21:15 | 11 min | 116 s | 9.73 → 11.21 |
+| highlight-burn | 1 passed | 21:46 | 29 min | 250 s | 6.44 → 17.92 |
+| hazbot-on-surface | 1 passed | 22:18 | 27 min | 99 s | 7.70 → 7.65 |
+| graph | 1 passed | 22:19 | 0 min | 253 s | 7.65 → 14.16 |
+| graph-probe | 1 passed | 22:44 | 20 min | 237 s | 9.98 → 15.09 |
+| thinking | 2 passed | 23:53 | 64 min | 349 s | 6.40 → 22.92 |
+| engine-smoke | 1 passed | 01:11 | 71 min | 147 s | 12.76 → 19.68 |
+| inspector | not run: waited 90 min for a free machine; rerun below | | 90 min | | |
+| m2 | 2 passed | 04:12 | 86 min | 1022 s | 4.59 → 26.38 |
+| statement | 1 passed | 05:09 | 39 min | 417 s | 13.94 → 15.23 |
+| inspector-ideas | 1 passed | 05:16 | 0 min | 263 s | 11.11 → 7.64 |
+| m1 | 1 failed | 05:21 | 0 min | 215 s | 7.64 → 10.81 |
+| inspector (rerun) | 4 passed, 1 skipped | 05:24 | 0 min | 438 s | 10.42 → 6.96 |
+
+Result: all twelve of gate B's specs pass (amendment 3), and `statement` and `inspector-ideas` pass.
+`m1` fails at `m1.spec.ts` line 83 (expected 1007, received 0), the failure plan 004 amendment 96
+records as present since the baseline and not required. `geometry`, which failed before the merge,
+passed here; no code it loads changed between the two runs, which supports the earlier failure being
+the orchestrator's own concurrent test run.
+
+Gate A and gate C on `727327a`, rerun by the orchestrator at 05:35 on 2026-12-02, load 10:
+`tsc --noEmit` exits 0 in four packages; Vitest passes contracts 38, stage 336, sim-host 109, activity
+1250 with 2 skipped; `npm run test:scripts` passes 47; `node scripts/check-no-notify.mjs` and
+`node scripts/pedagogy-check.mjs` exit 0; the fixture tests with `HAZBOT_WRITE_FIXTURES=1` pass (76)
+and `git diff --exit-code -- fixtures/wildfire-model` exits 0; the no-score test and the
+no-operate-in-fixtures test pass (18 tests).
+
+## T6's gate opened during the run
+
+`git grep -q '"showSigns"' main -- packages/contracts/src/actions.ts` now exits 0: `main` moved again,
+to `ef90156`, with plan 008's six units done (the family's actions in the dispatcher). So T6 is no
+longer "gate closed". Goal B says to merge `main` first when it has moved; that merge, the gate on its
+result, and T6 itself are recorded below when done.
+
