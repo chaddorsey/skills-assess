@@ -20,6 +20,7 @@ import type {
   ThinkingFrame,
   UptakeOutcome,
 } from "./engine";
+import type { IdeaId, SiblingId } from "./family";
 import type { SimRunCore } from "./sim";
 
 export const EVIDENCE_KINDS = [
@@ -39,6 +40,8 @@ export const EVIDENCE_KINDS = [
   "uptake",
   // Added by Unit E7 (plan amendment 33).
   "intent-refused",
+  // Added by plan 008, unit A3 (amendment 7).
+  "sign-pick",
   // Added by plan 007, unit T2 (amendment 9).
   "statement",
 ] as const;
@@ -197,8 +200,9 @@ export interface SupportEntry extends EntryBase {
   readonly source: Source;
   // Who the student saw giving it (LADDER_RUNGS[rung].presenter), written at
   // the time. Absent on supports written before 2026-11-23; readers then fall
-  // back to the same table.
-  readonly presenter?: "hazbot" | "activity";
+  // back to the same table. `sibling` (plan 008, amendment 5; finding 10): a
+  // sibling posed it. Type only; nothing writes it yet.
+  readonly presenter?: "hazbot" | "activity" | "sibling";
   // The sentence the PAGE showed in its card for a worded rung (6 ask, 7 tell;
   // plan amendment 46: the activity asks, not Hazbot). Present only when the
   // ladder put words in the card; such words pass through no dispatcher
@@ -227,6 +231,26 @@ export interface IntentRefusedEntry extends EntryBase {
   readonly intent: IntentName;
   readonly target: EngineTargetId;
   readonly reason: string;
+}
+
+// A student's pick of a sibling's sign (plan 008, unit A3; amendment 7). Its
+// own kind, not a `student-event`, so no run tracker, uptake rule or
+// LearnerState derivation that filters on `student-event` sees it. The pick
+// is changeable: each pick is a further entry and none is withdrawn.
+// `shownSeq` is the `action-dispatched` entry that put the picked sign up
+// (`showSigns`, `changeSign` or `familyDeliberate`) and `idea` the idea it
+// gave that sign; both are null for a sign no action put up (the debug
+// handle's `__hazbot.family.showSigns`). `slot` is the sibling's place in the
+// page's family, from 0. The assistance stamp is the record's (its `assist`
+// hook) when the pick is appended, as for a `student-event`.
+export interface SignPickEntry extends EntryBase, AssistanceStamp {
+  readonly kind: "sign-pick";
+  readonly actor: "student";
+  readonly sibling: SiblingId;
+  readonly slot: number;
+  readonly idea: IdeaId | null;
+  readonly text: string;
+  readonly shownSeq: number | null;
 }
 
 // A short statement put to the student, and each answer given (plan 007, unit
@@ -292,18 +316,21 @@ export type EvidenceEntry =
   | SupportEntry
   | UptakeEntry
   | IntentRefusedEntry
+  | SignPickEntry
   | StatementEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a
 // stream event (default student / null), and the assistance stamp of a
-// `student-event` or `thinking` entry (from the record's `assist` hook;
-// default unaided / null), and a thinking entry's `kept` (default false). A
-// value given in the draft is kept as given.
+// `student-event`, `thinking` or `sign-pick` entry (from the record's `assist`
+// hook; default unaided / null), and a thinking entry's `kept` (default
+// false). A value given in the draft is kept as given.
 type RecordFilled<E> = E extends StudentEventEntry
   ? "actor" | "causeSeq" | "assistance" | "supportSeq"
   : E extends ThinkingEntry
     ? "assistance" | "supportSeq" | "kept"
-    : never;
+    : E extends SignPickEntry
+      ? "assistance" | "supportSeq"
+      : never;
 
 // An entry before the record stamps it.
 export type EvidenceDraft = EvidenceEntry extends infer E

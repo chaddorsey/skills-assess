@@ -2,6 +2,7 @@ import type {
   AssistanceStamp,
   EvidenceDraft,
   EvidenceEntry,
+  SignPickEntry,
   StreamEvent,
   StudentEventEntry,
   ThinkingEntry,
@@ -18,8 +19,13 @@ type Stamped = "seq" | "at" | "rung" | "assistance" | "supportSeq";
 // What the `assist` hook is shown: the entry about to be appended, complete
 // except for its stamps. For a stream event `actor` and `causeSeq` are
 // already decided, so the hook can tell a Hazbot-opened graph from a
-// student-opened one.
-export type AssistSubject = Omit<StudentEventEntry, Stamped> | Omit<ThinkingEntry, Stamped>;
+// student-opened one. Plan 008, unit A3: a `sign-pick` is stamped the same
+// way (amendment 7); no ladder target shows one, so the ladder's hook stamps
+// it unaided.
+export type AssistSubject =
+  | Omit<StudentEventEntry, Stamped>
+  | Omit<ThinkingEntry, Stamped>
+  | Omit<SignPickEntry, Stamped>;
 export type AssistHook = (subject: AssistSubject) => AssistanceStamp;
 
 const UNAIDED: AssistanceStamp = { assistance: "unaided", supportSeq: null };
@@ -82,7 +88,8 @@ export interface CreateRecordOptions {
   // The clock for `at` stamps and for the echo window. Defaults to Date.now.
   now?: () => number;
   sessionId?: string;
-  // Called at append time for every `student-event` and `thinking` entry, to
+  // Called at append time for every `student-event`, `thinking` and
+  // `sign-pick` entry, to
   // say what help it was produced under (plan KE4). Unit E6's ladder supplies
   // it. Absent — or if it throws — the stamp is unaided / null. A stamp given
   // in the draft itself is kept and the hook's value for that field unused.
@@ -167,6 +174,15 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = statementProblem(draft) ?? statementLinkProblem(draft, log);
       if (problem !== null) throw new Error(`statement entry refused: ${problem}`);
       return orderedStatement(draft);
+    }
+    if (draft.kind === "sign-pick") {
+      const { assistance, supportSeq, ...rest } = draft;
+      const stamp = assistance !== undefined && supportSeq !== undefined ? UNAIDED : assistFor(rest);
+      return {
+        ...rest,
+        assistance: assistance ?? stamp.assistance,
+        supportSeq: supportSeq !== undefined ? supportSeq : stamp.supportSeq,
+      };
     }
     return draft;
   };

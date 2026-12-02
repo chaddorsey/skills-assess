@@ -10,6 +10,7 @@
 // vocabulary (anchors, region names, graph series), and which of the optional
 // capabilities it has (K7). No wildfire control is named here.
 import { drawnSeries, pointOnGraph, steepestStretch, type Bridge } from "@hazbot/sim-host";
+import { posedVertices } from "@hazbot/stage";
 import type {
   ActionType,
   AnyAnchorId,
@@ -23,6 +24,7 @@ import type {
   SimAdapter,
   SimLayout,
   SimPanel,
+  SiblingId,
   Target,
 } from "@hazbot/contracts";
 import {
@@ -30,16 +32,21 @@ import {
   type CharacterPort,
   type Dispatcher,
   type DispatchOutcome,
+  type FamilyOps,
+  type SignPick,
   type Realiser,
   type RealiserPorts,
   type RealiserTable,
   type SurfacePort,
 } from "../actions/dispatcher";
 import { createRecord, type AssistHook, type EvidenceRecord } from "../evidence/record";
+import { recordSignPick } from "../evidence/sign-pick";
+import { createFamilyPort } from "./family-port";
 import { openStore } from "../evidence/store";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import { placeRingWhenPresent } from "./ring";
+import { standAside, type Box, type Extent } from "./stand-aside";
 
 // How far Hazbot stands from what it attends to, so it is never on top of it
 // (plan "Interaction defaults": keep-out).
@@ -74,6 +81,10 @@ interface SurfaceLayout extends SimLayout {
   // than above its top-left corner (Connected Bio, whose controls are not in a
   // bottom bar). Absent (wildfire, flood): unchanged.
   readonly reachControls?: boolean;
+  // Plan 008 amendment 16: where the family's feet stand, as a fraction of the
+  // frame's height (features/family.ts, `slotsOver`'s `ground`). Absent
+  // (wildfire, flood): 0.82. Connected Bio: 0.77, clear of its toolbar.
+  readonly familyGround?: number;
 }
 
 export interface SurfaceTables {
@@ -192,6 +203,27 @@ export function capabilityRefusals(sim: SimAdapter): Partial<RealiserTable> {
   return table as Partial<RealiserTable>;
 }
 
+// Plan 008, unit A2: the page's family, when the URL carries `family=`: the
+// siblings it asked for (known at once) and the family being loaded
+// (features/family.ts, mountFamily; loaded on demand by main.ts).
+// Unit A4 (amendment 13): `bodies()` is each sibling's body box on screen,
+// null while off stage; Hazbot's standing spot keeps clear of them. Optional,
+// so a family that cannot say (a test's fake) leaves Hazbot's spots as they were.
+export interface PageFamily {
+  readonly ids: readonly SiblingId[];
+  readonly loading: Promise<
+    FamilyOps & {
+      onPick(listener: (pick: SignPick) => void): () => void;
+      bodies?(): readonly (Box | null)[];
+    }
+  >;
+}
+
+// Plan 008, unit A4: Hazbot's box reaches this far past its posed body (it
+// bobs while floating), and at least this far past its pointing hand.
+const HAZBOT_BOX_PAD = 6;
+const HAND_PAD = 10;
+
 export interface Actions {
   readonly record: EvidenceRecord;
   readonly dispatcher: Dispatcher;
@@ -243,6 +275,9 @@ export function mountActions(
   bridge: Bridge,
   hazbotLoading: Promise<Hazbot>,
   rungId: string,
+  // Plan 008, unit A2: absent without `family=`; every family action is then
+  // refused, "this page has no family".
+  family?: PageFamily,
 ): Actions {
   const { surface, host } = ctx;
   const sim = ctx.sim;
@@ -477,10 +512,59 @@ export function mountActions(
     return { x: clamp(left, 40, window.innerWidth - 40), y: clamp(y, 120, window.innerHeight - 8) };
   };
 
+  // ---- Plan 008, unit A4 (amendment 13): stand clear of the family -------------
+  // The siblings on the stage, once the family has loaded (none before, and
+  // none without `family=`).
+  let familyBodies: () => readonly Box[] = () => [];
+  if (family) {
+    family.loading.then(
+      (f) => {
+        if (f.bodies) familyBodies = () => f.bodies!().filter((b): b is Box => b !== null);
+      },
+      () => {},
+    );
+  }
+  let hazbotMaterials: string[] | null = null;
+  // Hazbot's box relative to its foot point: its posed body now, padded for
+  // the bob, and at least as wide as its pointing reach on either side.
+  const hazbotExtent = (): Extent => {
+    const h = onStage();
+    const c = h.character;
+    if (!hazbotMaterials) {
+      const names = new Set<string>();
+      c.model.traverse((o) => {
+        const m = (o as unknown as { isMesh?: boolean; material?: { name?: string } | { name?: string }[] }).material;
+        if (!(o as unknown as { isMesh?: boolean }).isMesh || !m) return;
+        for (const x of Array.isArray(m) ? m : [m]) if (x.name) names.add(x.name);
+      });
+      hazbotMaterials = [...names];
+    }
+    const foot = c.footPoint();
+    const pts = posedVertices(c.model, hazbotMaterials).map((v) => h.stage.screenFromWorld(v));
+    const xs = pts.map((p) => p.x);
+    const ys = pts.map((p) => p.y);
+    const r = reach();
+    const side = r.right + HAND_PAD;
+    return {
+      left: Math.max(foot.x - Math.min(...xs), side) + HAZBOT_BOX_PAD,
+      right: Math.max(Math.max(...xs) - foot.x, side) + HAZBOT_BOX_PAD,
+      up: Math.max(0, foot.y - Math.min(...ys)) + HAZBOT_BOX_PAD,
+      down: Math.max(0, Math.max(...ys) - foot.y) + HAZBOT_BOX_PAD,
+    };
+  };
+  // Where Hazbot's feet go instead of `spot` while siblings are on the stage
+  // (stand-aside.ts has the rule); `spot` itself when nobody is in the way.
+  const clearOfFamily = (spot: Point): Point => {
+    const occupied = familyBodies();
+    if (occupied.length === 0 || !hazbot) return spot;
+    return standAside(spot, hazbotExtent(), occupied, { minX: 40, maxX: window.innerWidth - 40, minY: 120, maxY: window.innerHeight - 8 });
+  };
+  const placeFor = (point: Point): Point => clearOfFamily(standingSpot(point));
+
   const go = async (point: Point, gait: "float" | "walk"): Promise<void> => {
     const h = onStage();
     h.character.release();
-    const spot = standingSpot(point);
+    const spot = placeFor(point);
     await h.character.moveTo(spot.x, spot.y, { gait });
   };
 
@@ -501,7 +585,12 @@ export function mountActions(
       const h = onStage();
       h.character.release();
       h.character.clearGaze();
-      await h.character.goHome({ gait: "float" });
+      // Unit A4: home moves aside while a sibling stands on it; the siblings
+      // never move for Hazbot (amendment 13).
+      const home = h.homePoint();
+      const spot = clearOfFamily(home);
+      if (spot === home) await h.character.goHome({ gait: "float" });
+      else await h.character.moveTo(spot.x, spot.y, { gait: "float", base: "go-home" });
     },
     say(text) {
       if (!onStage().speech.say({ presenter: "hazbot", text })) throw new Error("the line was not shown");
@@ -720,7 +809,20 @@ export function mountActions(
     },
   };
 
-  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1 };
+  // ---- Plan 008, units A2 and A3: the page's family ------------------------------
+  // The port the family realisers act through, and every pick of a sign into
+  // the record. Without `family=` nothing of this exists.
+  const unitA2: RealiserPorts = family ? { family: createFamilyPort(family.ids, family.loading) } : {};
+  if (family) {
+    family.loading.then(
+      (f) => f.onPick((pick) => void recordSignPick(record, pick)),
+      () => {
+        // The port reports the failure (createFamilyPort).
+      },
+    );
+  }
+
+  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1, ...unitA2 };
   const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim), vocabulary: sim.vocabulary });
 
   // For tests: issue a request and read the record, as plain data.
@@ -732,7 +834,7 @@ export function mountActions(
   // For tests (Unit E1): where a target is now, and where Hazbot would stand for it.
   ctx.debug.resolveTarget = (target: Target): { point: Point | null; stand: Point | null } => {
     const point = resolveTarget(target);
-    return { point, stand: point ? standingSpot(point) : null };
+    return { point, stand: point ? placeFor(point) : null };
   };
   ctx.debug.hazbot = () =>
     hazbot

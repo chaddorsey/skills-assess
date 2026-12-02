@@ -10,8 +10,16 @@ export type Tier = (typeof TIERS)[number];
 export const SOURCES = ["script", "rules", "model"] as const;
 export type Source = (typeof SOURCES)[number];
 
-export const PRESENTERS = ["hazbot", "activity"] as const;
+// `sibling` presents the family's signs (plan 008, amendment 5). Speech
+// (`say`, `setPrompt`) keeps its own two-value list: sibling speech is
+// designed and built later (plan 008, amendment 2, "2A").
+export const PRESENTERS = ["hazbot", "activity", "sibling"] as const;
 export type Presenter = (typeof PRESENTERS)[number];
+export const SPEECH_PRESENTERS = ["hazbot", "activity"] as const satisfies readonly Presenter[];
+export type SpeechPresenter = (typeof SPEECH_PRESENTERS)[number];
+
+import { RAISE_STYLES, SIBLINGS, SIGN_LAYOUTS } from "./family";
+import type { IdeaId, RaiseStyle, SiblingId, Sign, SignLayout } from "./family";
 
 // Wildfire's closed lists live in `./sims/wildfire-model.ts` (plan 004, unit
 // S7; K3) and are re-exported here under their old names and values, so
@@ -106,6 +114,17 @@ export const PREDICATE_NEEDS: { readonly [P in PredicateName]: readonly AnchorId
   "sim.setupChangedThenRun": ["terrain-button", "start-button"],
 };
 
+// The page's predicates (plan 008, amendment 8; finding 5): things the page
+// itself observes, not a simulation. Separate from every simulation's
+// PREDICATE_NAMES and with no PREDICATE_NEEDS row (no control is needed for
+// one to come true). A script's `wait for` and `on` accept them on every
+// simulation; a hold's `until` does not (a hold waits on the simulation).
+//  - `family.signPicked`: the student picked a sign of the family (each pick
+//    through the family's pick layer; the page needs `?family=`).
+// Plan 007's later page predicates join this table.
+export const PAGE_PREDICATE_NAMES = ["family.signPicked"] as const;
+export type PagePredicateName = (typeof PAGE_PREDICATE_NAMES)[number];
+
 // ---- The actions -----------------------------------------------------------
 
 // indicate — move, look, point, speak, cue. Changes nothing but attention.
@@ -126,7 +145,7 @@ export interface ClearPulseAction { readonly type: "clearPulse" }
 // activity (the prompt area) is speaking.
 export interface SayAction {
   readonly type: "say";
-  readonly presenter: Presenter;
+  readonly presenter: SpeechPresenter;
   readonly text: string;
 }
 
@@ -176,10 +195,45 @@ export interface OperateAction { readonly type: "operate"; readonly anchor: Anch
 // edit — change what the surface says around the simulation.
 export interface SetPromptAction {
   readonly type: "setPrompt";
-  readonly presenter: Presenter;
+  readonly presenter: SpeechPresenter;
   readonly text: string;
 }
 export interface ClearPromptAction { readonly type: "clearPrompt" }
+
+// ---- The family (plan 008, unit A1; amendment 3) -----------------------------
+// The family never blocks, operates or changes the simulation: no family
+// action is of tier gate or operate. A sign-word action (one that puts words
+// on a sign) is tier edit, so a model, with edit off by default, cannot
+// dispatch one (finding 6b, "1A"). The rest are indicate.
+
+// indicate — enter, leave, lower, raise, react, look, point.
+export interface FamilyEnterAction { readonly type: "familyEnter"; readonly siblings: readonly SiblingId[] }
+export interface FamilyLeaveAction { readonly type: "familyLeave"; readonly siblings: readonly SiblingId[] }
+export interface LowerSignsAction { readonly type: "lowerSigns"; readonly siblings: readonly SiblingId[] }
+export interface RaiseSignAction { readonly type: "raiseSign"; readonly sibling: SiblingId; readonly style: RaiseStyle }
+export interface SiblingReactAction { readonly type: "siblingReact"; readonly sibling: SiblingId; readonly emote: Emote }
+export interface SiblingLookAtAction { readonly type: "siblingLookAt"; readonly sibling: SiblingId; readonly target: Target }
+export interface SiblingPointAtAction { readonly type: "siblingPointAt"; readonly sibling: SiblingId; readonly target: Target }
+
+// edit — words on signs, presented by a sibling.
+export interface FamilyDeliberateAction {
+  readonly type: "familyDeliberate";
+  readonly presenter: "sibling";
+  readonly signs: readonly Sign[];
+}
+export interface ShowSignsAction {
+  readonly type: "showSigns";
+  readonly presenter: "sibling";
+  readonly signs: readonly Sign[];
+  readonly layout: SignLayout;
+}
+export interface ChangeSignAction {
+  readonly type: "changeSign";
+  readonly presenter: "sibling";
+  readonly sibling: SiblingId;
+  readonly idea: IdeaId;
+  readonly text: string;
+}
 
 export type Action =
   | MoveToAction
@@ -205,7 +259,17 @@ export type Action =
   | HoldAction
   | OperateAction
   | SetPromptAction
-  | ClearPromptAction;
+  | ClearPromptAction
+  | FamilyEnterAction
+  | FamilyLeaveAction
+  | FamilyDeliberateAction
+  | ShowSignsAction
+  | ChangeSignAction
+  | LowerSignsAction
+  | RaiseSignAction
+  | SiblingReactAction
+  | SiblingLookAtAction
+  | SiblingPointAtAction;
 
 export type ActionType = Action["type"];
 export type ActionOf<T extends ActionType> = Extract<Action, { type: T }>;
@@ -235,6 +299,16 @@ export const ACTION_TYPES = [
   "operate",
   "setPrompt",
   "clearPrompt",
+  "familyEnter",
+  "familyLeave",
+  "familyDeliberate",
+  "showSigns",
+  "changeSign",
+  "lowerSigns",
+  "raiseSign",
+  "siblingReact",
+  "siblingLookAt",
+  "siblingPointAt",
 ] as const satisfies readonly ActionType[];
 
 // What an action's parameter may hold; enough for a validator and a script
@@ -255,7 +329,22 @@ export type ParamSpec =
   | { readonly kind: "predicate" }
   | { readonly kind: "text" }
   | { readonly kind: "durationMs" }
-  | { readonly kind: "enum"; readonly values: readonly string[] };
+  | { readonly kind: "enum"; readonly values: readonly string[] }
+  // An idea id (G1): text of the form IDEA_ID_PATTERN; no table is consulted.
+  | { readonly kind: "idea" }
+  // A list of `min` to `max` items, each an `of` (plan 008, amendment 4).
+  // `unique`, when present, says no two items may be the same: `true`
+  // compares whole items (a list of siblings); a field name compares that
+  // field of each record (a list of signs, each sibling at most once).
+  | {
+      readonly kind: "list";
+      readonly of: ParamSpec;
+      readonly min: number;
+      readonly max: number;
+      readonly unique?: true | string;
+    }
+  // A record with exactly these fields, every one required (amendment 4).
+  | { readonly kind: "record"; readonly fields: { readonly [name: string]: ParamSpec } };
 
 export interface ActionSpec<T extends ActionType = ActionType> {
   readonly tier: Tier;
@@ -265,6 +354,16 @@ export interface ActionSpec<T extends ActionType = ActionType> {
   // Every parameter is required; the vocabulary has no optional parameters.
   readonly params: { readonly [P in Exclude<keyof ActionOf<T>, "type">]: ParamSpec };
 }
+
+// The family's shared parameter shapes (plan 008, amendment 3).
+const SIBLING: ParamSpec = { kind: "enum", values: SIBLINGS };
+const SIBLING_PRESENTER: ParamSpec = { kind: "enum", values: ["sibling"] };
+// One to three siblings, none named twice.
+const SIBLING_LIST: ParamSpec = { kind: "list", of: SIBLING, min: 1, max: 3, unique: true };
+// A sign: { sibling, idea, text }.
+const SIGN: ParamSpec = { kind: "record", fields: { sibling: SIBLING, idea: { kind: "idea" }, text: { kind: "text" } } };
+// One to three signs, each sibling holding at most one.
+const SIGN_LIST: ParamSpec = { kind: "list", of: SIGN, min: 1, max: 3, unique: "sibling" };
 
 export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   moveTo: { tier: "indicate", words: false, params: { target: { kind: "target" } } },
@@ -278,7 +377,7 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   say: {
     tier: "indicate",
     words: true,
-    params: { presenter: { kind: "enum", values: PRESENTERS }, text: { kind: "text" } },
+    params: { presenter: { kind: "enum", values: SPEECH_PRESENTERS }, text: { kind: "text" } },
   },
   view: { tier: "view", words: false, params: { region: { kind: "region" } } },
   restoreView: { tier: "view", words: false, params: {} },
@@ -314,9 +413,29 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   setPrompt: {
     tier: "edit",
     words: true,
-    params: { presenter: { kind: "enum", values: PRESENTERS }, text: { kind: "text" } },
+    params: { presenter: { kind: "enum", values: SPEECH_PRESENTERS }, text: { kind: "text" } },
   },
   clearPrompt: { tier: "edit", words: false, params: {} },
+
+  // The family (plan 008, amendment 3).
+  familyEnter: { tier: "indicate", words: false, params: { siblings: SIBLING_LIST } },
+  familyLeave: { tier: "indicate", words: false, params: { siblings: SIBLING_LIST } },
+  familyDeliberate: { tier: "edit", words: true, params: { presenter: SIBLING_PRESENTER, signs: SIGN_LIST } },
+  showSigns: {
+    tier: "edit",
+    words: true,
+    params: { presenter: SIBLING_PRESENTER, signs: SIGN_LIST, layout: { kind: "enum", values: SIGN_LAYOUTS } },
+  },
+  changeSign: {
+    tier: "edit",
+    words: true,
+    params: { presenter: SIBLING_PRESENTER, sibling: SIBLING, idea: { kind: "idea" }, text: { kind: "text" } },
+  },
+  lowerSigns: { tier: "indicate", words: false, params: { siblings: SIBLING_LIST } },
+  raiseSign: { tier: "indicate", words: false, params: { sibling: SIBLING, style: { kind: "enum", values: RAISE_STYLES } } },
+  siblingReact: { tier: "indicate", words: false, params: { sibling: SIBLING, emote: { kind: "enum", values: EMOTES } } },
+  siblingLookAt: { tier: "indicate", words: false, params: { sibling: SIBLING, target: { kind: "target" } } },
+  siblingPointAt: { tier: "indicate", words: false, params: { sibling: SIBLING, target: { kind: "target" } } },
 };
 
 // The longest a hold may last, whatever its own maximum says (OD2).

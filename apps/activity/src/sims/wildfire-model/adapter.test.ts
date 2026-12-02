@@ -7,6 +7,7 @@ import { createRunTracker } from "../../evidence/runs";
 import { RUNGS, rungQuery } from "../../rungs/rungs";
 import { RUNG1_PARAMS, SIM_TITLE } from "../../sim-frame";
 import fixtureCross from "../../scripts/fixture-cross.hazbot?raw";
+import familyDemo from "../../scripts/family-demo.hazbot?raw";
 import { wildfireAdapter } from "./adapter";
 
 const FIX = new URL("../../../../../fixtures/wildfire-model/", import.meta.url);
@@ -103,7 +104,8 @@ describe("the wildfire adapter wraps the existing modules", () => {
 
   it("carries the existing predicates, the authored script and the engine", () => {
     expect(wildfireAdapter.predicates).toBe(PREDICATES);
-    expect(wildfireAdapter.scripts).toEqual({ "fixture-cross": fixtureCross });
+    // Plan 008, unit A5 adds family-demo (an enumeration of the authored scripts).
+    expect(wildfireAdapter.scripts).toEqual({ "fixture-cross": fixtureCross, "family-demo": familyDemo });
     expect(wildfireAdapter.engine).toEqual({ name: "causal" });
   });
 

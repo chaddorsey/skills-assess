@@ -24,6 +24,7 @@ import {
   IDEAS_NO_STATEMENTS,
   RUNS_EMPTY_NO_LIFECYCLE,
   RUNS_EMPTY_NONE_YET,
+  ACTOR_LABEL,
   seconds,
   type Derived,
   type GenericRuns,
@@ -100,7 +101,7 @@ export function renderRecord(panel: HTMLElement, ctx: ViewCtx, ui: RecordUi): vo
     kinds.append(b);
   }
   const actors = h("div", { class: "hi-filters", role: "group", "aria-label": "Show actors" }, h("span", { class: "hi-flabel" }, "Actors:"));
-  for (const a of ["student", "hazbot", "activity"] as const) {
+  for (const a of ["student", "hazbot", "activity", "sibling"] as const) {
     const b = h("button", { type: "button", class: "hi-chip", "aria-pressed": String(!ui.hiddenActors.has(a)), "data-filter-actor": a }, a);
     b.addEventListener("click", () => ui.toggleActor(a));
     actors.append(b);
@@ -125,7 +126,7 @@ export function renderRecord(panel: HTMLElement, ctx: ViewCtx, ui: RecordUi): vo
       h("td", { class: "hi-mono" }, r.t),
       h("td", { title: r.kind }, KIND_SHORT[r.kind] ?? r.kind),
       h("td", { class: "hi-what" }, r.what),
-      h("td", { class: "hi-actor" }, r.actor),
+      h("td", { class: "hi-actor" }, ACTOR_LABEL[r.actor]),
       h("td", {}, assistChip(r.assistance)),
       h("td", {}, r.source ?? ""),
     );

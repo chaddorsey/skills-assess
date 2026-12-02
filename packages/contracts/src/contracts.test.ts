@@ -16,6 +16,8 @@ import {
   SOURCES,
   TIERS,
   WILDFIRE_VOCABULARY,
+  PAGE_PREDICATE_NAMES,
+  PREDICATE_NEEDS,
   type Action,
   type ActionOf,
   type ActionType,
@@ -23,6 +25,13 @@ import {
 } from "./index";
 
 describe("vocabulary", () => {
+  it("keeps the page's predicates apart from the simulation's (plan 008, amendment 8)", () => {
+    expect([...PAGE_PREDICATE_NAMES]).toEqual(["family.signPicked"]);
+    for (const p of PAGE_PREDICATE_NAMES) {
+      expect(WILDFIRE_VOCABULARY.predicates as readonly string[]).not.toContain(p);
+      expect(Object.keys(PREDICATE_NEEDS)).not.toContain(p);
+    }
+  });
   it("names four places on our own surface, the thinking box among them (Unit E4)", () => {
     expect(contracts.SURFACE_IDS).toEqual(["home", "prompt", "sim", "thinking"]);
   });
@@ -41,7 +50,10 @@ describe("vocabulary", () => {
       const spec = ACTION_SPECS[type];
       expect("presenter" in spec.params, type).toBe(spec.words);
     }
-    expect(ACTION_TYPES.filter((t) => ACTION_SPECS[t].words).sort()).toEqual(["hold", "say", "setPrompt"]);
+    // Plan 008, unit A1 added the three sign-word actions.
+    expect(ACTION_TYPES.filter((t) => ACTION_SPECS[t].words).sort()).toEqual([
+      "changeSign", "familyDeliberate", "hold", "say", "setPrompt", "showSigns",
+    ]);
   });
 
   // Pedagogical engine plan, KE3.
@@ -59,7 +71,8 @@ describe("vocabulary", () => {
     expect(ACTION_SPECS.clearGraphHighlight).toEqual({ tier: "annotate", words: false, params: {} });
     expect(ACTION_SPECS.stepTo).toEqual({ tier: "indicate", words: false, params: { target: { kind: "target" } } });
     // Unit E11 added setGraphRange: was 22. clearPulse (2026-11-23): was 23.
-    expect(ACTION_TYPES).toHaveLength(24);
+    // Plan 008, unit A1 added the family's ten: was 24.
+    expect(ACTION_TYPES).toHaveLength(34);
     expect(ACTION_SPECS.clearPulse).toEqual({ tier: "indicate", words: false, params: {} });
   });
 
@@ -104,12 +117,103 @@ describe("vocabulary", () => {
   });
 });
 
+// Plan 008, unit A1 (amendments 3, 4, 5): the family's actions.
+describe("the family's actions (plan 008, unit A1)", () => {
+  const SIBLING = { kind: "enum", values: ["chick", "crocodile", "rabbit"] };
+  const SIBLINGS = { kind: "list", of: SIBLING, min: 1, max: 3, unique: true };
+  const SIGNS = {
+    kind: "list",
+    of: { kind: "record", fields: { sibling: SIBLING, idea: { kind: "idea" }, text: { kind: "text" } } },
+    min: 1,
+    max: 3,
+    unique: "sibling",
+  };
+  const PRESENTER = { kind: "enum", values: ["sibling"] };
+
+  it("states every family action's tier and parameters", () => {
+    expect(ACTION_SPECS.familyEnter).toEqual({ tier: "indicate", words: false, params: { siblings: SIBLINGS } });
+    expect(ACTION_SPECS.familyLeave).toEqual({ tier: "indicate", words: false, params: { siblings: SIBLINGS } });
+    expect(ACTION_SPECS.familyDeliberate).toEqual({ tier: "edit", words: true, params: { presenter: PRESENTER, signs: SIGNS } });
+    expect(ACTION_SPECS.showSigns).toEqual({
+      tier: "edit",
+      words: true,
+      params: { presenter: PRESENTER, signs: SIGNS, layout: { kind: "enum", values: ["plain", "stagger", "focus"] } },
+    });
+    expect(ACTION_SPECS.changeSign).toEqual({
+      tier: "edit",
+      words: true,
+      params: { presenter: PRESENTER, sibling: SIBLING, idea: { kind: "idea" }, text: { kind: "text" } },
+    });
+    expect(ACTION_SPECS.lowerSigns).toEqual({ tier: "indicate", words: false, params: { siblings: SIBLINGS } });
+    expect(ACTION_SPECS.raiseSign).toEqual({
+      tier: "indicate", words: false, params: { sibling: SIBLING, style: { kind: "enum", values: ["raise", "thrust"] } },
+    });
+    expect(ACTION_SPECS.siblingReact).toEqual({
+      tier: "indicate", words: false, params: { sibling: SIBLING, emote: { kind: "enum", values: [...contracts.EMOTES] } },
+    });
+    expect(ACTION_SPECS.siblingLookAt).toEqual({ tier: "indicate", words: false, params: { sibling: SIBLING, target: { kind: "target" } } });
+    expect(ACTION_SPECS.siblingPointAt).toEqual({ tier: "indicate", words: false, params: { sibling: SIBLING, target: { kind: "target" } } });
+    expect(ACTION_TYPES.slice(-10)).toEqual([
+      "familyEnter", "familyLeave", "familyDeliberate", "showSigns", "changeSign",
+      "lowerSigns", "raiseSign", "siblingReact", "siblingLookAt", "siblingPointAt",
+    ]);
+  });
+
+  it("gives no family action the gate or operate tier", () => {
+    const family = ACTION_TYPES.slice(-10);
+    for (const type of family) expect(["indicate", "edit"], type).toContain(ACTION_SPECS[type].tier);
+  });
+
+  it("adds the sibling presenter, and keeps speech to Hazbot and the activity", () => {
+    expect(contracts.PRESENTERS).toEqual(["hazbot", "activity", "sibling"]);
+    expect(contracts.SPEECH_PRESENTERS).toEqual(["hazbot", "activity"]);
+    expect(ACTION_SPECS.say.params.presenter).toEqual({ kind: "enum", values: ["hazbot", "activity"] });
+    expect(ACTION_SPECS.setPrompt.params.presenter).toEqual({ kind: "enum", values: ["hazbot", "activity"] });
+  });
+
+  it("holds the family's closed lists and the idea id's form", () => {
+    expect(contracts.SIBLINGS).toEqual(["chick", "crocodile", "rabbit"]);
+    expect(contracts.SIGN_LAYOUTS).toEqual(["plain", "stagger", "focus"]);
+    expect(contracts.RAISE_STYLES).toEqual(["raise", "thrust"]);
+    for (const id of ["ST-W-001", "ST-FL-999", "idea-0", "idea-123"]) expect(contracts.IDEA_ID_PATTERN.test(id), id).toBe(true);
+    for (const id of ["ST-W-01", "ST-w-001", "idea-", "idea-1a", "x-idea-1", "ST-W-001 "]) expect(contracts.IDEA_ID_PATTERN.test(id), id).toBe(false);
+  });
+
+  it("leaves the default permissions alone: a model may not edit, so may not put words on a sign", () => {
+    for (const type of ["familyDeliberate", "showSigns", "changeSign"] as const) {
+      expect(DEFAULT_PERMISSIONS.model[ACTION_SPECS[type].tier], type).toBe(false);
+    }
+    for (const type of ["familyEnter", "familyLeave", "lowerSigns", "raiseSign", "siblingReact", "siblingLookAt", "siblingPointAt"] as const) {
+      expect(DEFAULT_PERMISSIONS.model[ACTION_SPECS[type].tier], type).toBe(true);
+    }
+  });
+});
+
 // Type-level: these are checked by `tsc --noEmit`, not at runtime.
-type WordBearing = "say" | "setPrompt" | "hold";
+type WordBearing = "say" | "setPrompt" | "hold" | "familyDeliberate" | "showSigns" | "changeSign";
 type RequiresPresenter<T extends ActionType> = ActionOf<T> extends { presenter: Presenter } ? true : false;
 const _say: RequiresPresenter<"say"> = true;
 const _prompt: RequiresPresenter<"setPrompt"> = true;
 const _hold: RequiresPresenter<"hold"> = true;
+const _deliberate: RequiresPresenter<"familyDeliberate"> = true;
+const _showSigns: RequiresPresenter<"showSigns"> = true;
+const _changeSign: RequiresPresenter<"changeSign"> = true;
+// Signs are presented by a sibling only; speech never is (plan 008, amendment 5).
+const _signsSiblingOnly: ActionOf<"showSigns" | "changeSign" | "familyDeliberate">["presenter"] extends "sibling" ? true : false = true;
+const _speechNotSibling: "sibling" extends ActionOf<"say" | "setPrompt">["presenter"] ? false : true = true;
+// @ts-expect-error a say presented by a sibling is not an Action
+const _siblingSay: Action = { type: "say", presenter: "sibling", text: "hi" };
+// @ts-expect-error a prompt presented by a sibling is not an Action
+const _siblingPrompt: Action = { type: "setPrompt", presenter: "sibling", text: "hi" };
+// @ts-expect-error showSigns without a presenter is not an Action
+const _signsNoPresenter: Action = { type: "showSigns", signs: [{ sibling: "chick", idea: "idea-1", text: "t" }], layout: "plain" };
+// @ts-expect-error showSigns presented by Hazbot is not an Action
+const _hazbotSigns: Action = { type: "showSigns", presenter: "hazbot", signs: [], layout: "plain" };
+// @ts-expect-error familyEnter names siblings that are built
+const _mannequin: Action = { type: "familyEnter", siblings: ["mannequin"] };
+const _enter: Action = { type: "familyEnter", siblings: ["chick", "rabbit"] };
+void [_deliberate, _showSigns, _changeSign, _signsSiblingOnly, _speechNotSibling, _siblingSay, _siblingPrompt];
+void [_signsNoPresenter, _hazbotSigns, _mannequin, _enter];
 // A hold is presented by the activity only (OD2).
 const _holdActivityOnly: ActionOf<"hold">["presenter"] extends "activity" ? true : false = true;
 // No action outside the word-bearing ones carries a presenter.

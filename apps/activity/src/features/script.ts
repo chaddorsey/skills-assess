@@ -8,10 +8,21 @@
 // member); a name it does not have is a stated error. A script that waits on
 // a predicate (`wait for`, `on`, or a `hold`) is refused whole, before
 // anything moves, when the simulation has no `predicates` member (K7).
-import type { SimAdapter, StreamEvent } from "@hazbot/contracts";
+//
+// Plan 008, unit A5 (amendment 8): a script's `wait for` and `on` may also
+// name a page predicate (PAGE_PREDICATE_NAMES), on every simulation; those
+// need no simulation predicates. `family.signPicked` comes true on each pick
+// of a sign by the student (the family's `onPick`, features/family.ts). A
+// script that names it on a page without `?family=` is refused whole, before
+// anything moves, with a reason naming it. If the page has a family and it
+// fails to load, a running script that names it is cancelled and the reason
+// is added to `errors` (its family actions are refused too, by the
+// dispatcher: "this page's family could not be loaded: …").
+import type { PagePredicateName, SimAdapter, StreamEvent } from "@hazbot/contracts";
 import type { Dispatcher } from "../actions/dispatcher";
-import { parseScript, type SimpleStep, type Step } from "../sources/script/language";
-import { runScript, type ScriptRun } from "../sources/script/runner";
+import type { PageFamily } from "./actions";
+import { isPagePredicate, parseScript, type ScriptPredicateName, type SimpleStep, type Step } from "../sources/script/language";
+import { runScript, type PagePredicatePort, type ScriptRun } from "../sources/script/runner";
 
 export interface ScriptFeature {
   // The running script, or null when none was asked for or it failed to parse.
@@ -20,16 +31,43 @@ export interface ScriptFeature {
   readonly errors: readonly { line: number; message: string }[];
 }
 
-// The lines of a script that need the simulation's predicates, and why.
-function predicateUses(steps: readonly Step[]): { line: number; what: string }[] {
-  const simple = (s: SimpleStep): { line: number; what: string }[] => {
-    if (s.kind === "waitFor") return [{ line: s.line, what: `waits for ${s.predicate}` }];
-    if (s.kind === "action" && s.action.type === "hold") return [{ line: s.line, what: `holds until ${s.action.until}` }];
+interface PredicateUse { line: number; what: string; predicate: ScriptPredicateName }
+
+// The lines of a script that wait on a predicate, and why.
+function allPredicateUses(steps: readonly Step[]): PredicateUse[] {
+  const simple = (s: SimpleStep): PredicateUse[] => {
+    if (s.kind === "waitFor") return [{ line: s.line, what: `waits for ${s.predicate}`, predicate: s.predicate }];
+    if (s.kind === "action" && s.action.type === "hold") return [{ line: s.line, what: `holds until ${s.action.until}`, predicate: s.action.until }];
     return [];
   };
   return steps.flatMap((s) =>
-    s.kind === "on" ? [{ line: s.line, what: `runs on ${s.predicate}` }, ...s.steps.flatMap(simple)] : simple(s),
+    s.kind === "on" ? [{ line: s.line, what: `runs on ${s.predicate}`, predicate: s.predicate }, ...s.steps.flatMap(simple)] : simple(s),
   );
+}
+// The lines that need the simulation's predicates (not the page's).
+const predicateUses = (steps: readonly Step[]) => allPredicateUses(steps).filter((u) => !isPagePredicate(u.predicate));
+// The lines that need the page's family (`family.signPicked`).
+const familyUses = (steps: readonly Step[]) => allPredicateUses(steps).filter((u) => u.predicate === "family.signPicked");
+
+// `family.signPicked` from the family's pick hook, once it has loaded.
+function familyPredicates(family: Pick<PageFamily, "loading">): PagePredicatePort {
+  return {
+    subscribe(predicate: PagePredicateName, listener: () => void) {
+      if (predicate !== "family.signPicked") return () => {};
+      let unsub: (() => void) | null = null;
+      let gone = false;
+      family.loading.then(
+        (f) => {
+          if (!gone) unsub = f.onPick(() => listener());
+        },
+        () => {},
+      );
+      return () => {
+        gone = true;
+        unsub?.();
+      };
+    },
+  };
 }
 
 export function mountScript(
@@ -37,6 +75,7 @@ export function mountScript(
   stream: { subscribe(listener: (event: StreamEvent) => void): () => void },
   sim: Pick<SimAdapter, "key" | "scripts" | "predicates">,
   search: string = window.location.search,
+  family?: Pick<PageFamily, "loading">,
 ): ScriptFeature {
   const name = new URLSearchParams(search).get("script");
   if (name === null) return { run: null, name: null, errors: [] };
@@ -66,10 +105,30 @@ export function mountScript(
       return { run: null, name, errors };
     }
   }
+  const needsFamily = familyUses(parsed.script.steps);
+  if (needsFamily.length > 0 && family === undefined) {
+    const errors = needsFamily.map((u) => ({
+      line: u.line,
+      message: `the script ${u.what}, and this page has no family (its URL has no ?family=)`,
+    }));
+    console.warn(`script ${name} needs the page's family; nothing was run`, errors);
+    return { run: null, name, errors };
+  }
   const run = runScript(parsed.script, {
     dispatch: (request) => dispatcher.dispatch(request),
     stream,
     cancelOwner: (owner) => dispatcher.cancelOwner(owner),
+    ...(family ? { page: familyPredicates(family) } : {}),
   });
-  return { run, name, errors: [] };
+  const errors: { line: number; message: string }[] = [];
+  if (needsFamily.length > 0 && family) {
+    family.loading.catch((e: unknown) => {
+      for (const u of needsFamily) {
+        errors.push({ line: u.line, message: `the script ${u.what}, and this page's family could not be loaded: ${String(e)}` });
+      }
+      console.warn(`script ${name} needs the page's family, which could not be loaded; the run is cancelled`, errors);
+      run.cancel();
+    });
+  }
+  return { run, name, errors };
 }

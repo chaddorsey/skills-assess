@@ -15,6 +15,7 @@ import {
   ACTION_SPECS,
   GRAPH_STRETCHES,
   HOLD_MAX_MS_LIMIT,
+  IDEA_ID_PATTERN,
   SOURCES,
   SURFACE_IDS,
   TARGET_KINDS,
@@ -199,6 +200,16 @@ export function createValidator(vocabulary: SimVocabulary): Validator {
           return reject("invalid-parameter", `${where} is ${x.length} characters; the limit is ${TEXT_MAX_LENGTH}`);
         }
         return ok(x);
+      // Plan 008, amendment 3 (G1): the form only; no table is consulted.
+      case "idea":
+        if (typeof x !== "string" || !IDEA_ID_PATTERN.test(x)) {
+          return reject("invalid-parameter", `${where} must be an idea id such as ST-W-001 or idea-1, got ${show(x)}`);
+        }
+        return ok(x);
+      case "list":
+        return validateList(spec, x, where);
+      case "record":
+        return validateRecord(spec.fields, x, where);
       case "durationMs":
         if (typeof x !== "number" || !Number.isFinite(x) || x <= 0) {
           return reject("invalid-parameter", `${where} must be a positive number of milliseconds, got ${show(x)}`);
@@ -210,6 +221,61 @@ export function createValidator(vocabulary: SimVocabulary): Validator {
       case "enum":
         return validateEnum(spec.values, x, where);
     }
+  }
+
+  // Plan 008, amendment 4: a list of `min` to `max` items, each validated as
+  // `of`, and (with `unique`) no item, or no item's named field, repeated.
+  function validateList(spec: Extract<ParamSpec, { kind: "list" }>, x: unknown, where: string): Validated<unknown> {
+    if (!Array.isArray(x)) return reject("invalid-parameter", `${where} must be a list, got ${show(x)}`);
+    if (x.length < spec.min || x.length > spec.max) {
+      return reject(
+        "invalid-parameter",
+        `${where} must hold ${spec.min === spec.max ? spec.min : `${spec.min} to ${spec.max}`} item(s), got ${x.length}`,
+      );
+    }
+    const out: unknown[] = [];
+    for (let i = 0; i < x.length; i++) {
+      const v = validateParam(spec.of, x[i], `${where}[${i}]`);
+      if (!v.ok) return v;
+      out.push(v.value);
+    }
+    if (spec.unique !== undefined) {
+      const field = spec.unique === true ? null : spec.unique;
+      const seen = new Map<string, number>();
+      for (let i = 0; i < out.length; i++) {
+        const item = field === null ? out[i] : (out[i] as Record<string, unknown>)[field];
+        const key = JSON.stringify(item);
+        const first = seen.get(key);
+        if (first !== undefined) {
+          return reject(
+            "invalid-parameter",
+            field === null
+              ? `${where} names ${show(item)} twice (items ${first} and ${i}); each may appear at most once`
+              : `${where} gives ${field} ${show(item)} twice (items ${first} and ${i}); each ${field} may appear at most once`,
+          );
+        }
+        seen.set(key, i);
+      }
+    }
+    return ok(out);
+  }
+
+  // Plan 008, amendment 4: exactly these fields, every one required.
+  function validateRecord(fields: { readonly [name: string]: ParamSpec }, x: unknown, where: string): Validated<unknown> {
+    if (!isPlainObject(x)) return reject("invalid-parameter", `${where} must be a record, got ${show(x)}`);
+    const names = Object.keys(fields);
+    for (const name of names) {
+      if (x[name] === undefined) return reject("missing-parameter", `${where} is missing ${name}`);
+    }
+    const extra = extraKeys(x, names);
+    if (extra.length > 0) return reject("invalid-parameter", `${where} has unknown key(s): ${extra.join(", ")}`);
+    const out: Record<string, unknown> = {};
+    for (const name of names) {
+      const v = validateParam(fields[name]!, x[name], `${where}.${name}`);
+      if (!v.ok) return v;
+      out[name] = v.value;
+    }
+    return ok(out);
   }
 
   function validateEnum(values: readonly string[], x: unknown, where: string): Validated<unknown> {

@@ -91,3 +91,31 @@ Two further reasons to hold the code moves for a plan unit rather than do them a
 
 The intended home for these moves is the first unit of the generalisation plan
 (`docs/plans/…-004-…`, not yet written), after the coupling audit.
+
+## How to demo the family (added 2026-12-01, plan 008, unit A6)
+
+The family is Hazbot's three siblings (chick, crocodile, rabbit). It is off unless the URL
+asks for it.
+
+- **URL flag.** `?family=1` brings the whole family; `?family=chick,rabbit` brings only the
+  named siblings (unknown names are dropped). Without `family=` nothing of it loads, and a
+  dispatched family action is recorded `action-rejected` ("this page has no family").
+- **Every simulation page.** The flag works on wildfire, flood and Connected Bio pages alike.
+- **The `family-demo` script.** On wildfire, open `?family=1&script=family-demo`. The siblings
+  enter and huddle, each holds up a sign, the pick opens and the script waits for the student
+  to click one sign; the picked sibling reacts, the chick cheers, and the family leaves. The
+  sign words are demo strings, not approved statements (`apps/activity/src/scripts/family-demo.hazbot`).
+- **Debug handle `window.__hazbot.family`** (present only with `family=`), for looking and for
+  tests: `enter()` and `leave()` bring the siblings on and off; `showSigns(texts, layout)` puts
+  up one sign each (a text per sibling, `null` for none); `openPick()` lets the student pick a
+  sign (it returns the number of signs open); `pick(i)` picks slot `i` as the student would;
+  `deliberate(texts, opts)` runs the whole sequence: enter, look, huddle, squabble, emerge,
+  show signs.
+- **From the console, through the dispatcher.** `__hazbot.dispatch({ source: "script", action })`
+  runs a family action the way a script or the rules would, and records it, for example
+  `__hazbot.dispatch({ source: "script", action: { type: "familyEnter", siblings: ["chick", "rabbit"] } })`.
+  Sign-word actions (`showSigns`, `changeSign`, `familyDeliberate`) also need `presenter: "sibling"`
+  and `signs: [{ sibling, idea, text }]`.
+- **Seeing it in the record.** Add `&inspect=1` (with `engine=causal`): family actions show
+  with actor "a sibling" and their sign words, and each pick shows as
+  "picked <sibling>'s sign: <text>" with its idea.

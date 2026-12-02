@@ -937,3 +937,60 @@ describe("dispose", () => {
     expect(w.calls).toEqual(["moveTo 10,20"]);
   });
 });
+
+// ---- Plan 008, unit A1: the family's actions before the page has a family ----------
+
+describe("family actions (plan 008, unit A1)", () => {
+  const signs = [{ sibling: "chick", idea: "ST-W-001", text: "Fire climbs." }];
+  const signWords = [
+    { type: "showSigns", presenter: "sibling", signs, layout: "plain" },
+    { type: "changeSign", presenter: "sibling", sibling: "chick", idea: "idea-1", text: "Wind." },
+    { type: "familyDeliberate", presenter: "sibling", signs },
+  ];
+  const indicate = [
+    { type: "familyEnter", siblings: ["chick"] },
+    { type: "familyLeave", siblings: ["chick", "rabbit"] },
+    { type: "lowerSigns", siblings: ["rabbit"] },
+    { type: "raiseSign", sibling: "chick", style: "raise" },
+    { type: "siblingReact", sibling: "chick", emote: "celebrate" },
+    { type: "siblingLookAt", sibling: "chick", target: startAnchor },
+    { type: "siblingPointAt", sibling: "crocodile", target: { kind: "surface", id: "sim" } },
+  ];
+
+  it("a model's sign-word action is not permitted (edit tier; plan 008, amendment 2, 1A)", () => {
+    const w = world();
+    for (const action of signWords) {
+      const out = w.dispatcher.dispatch({ source: "model", action }).outcome();
+      expect(out, action.type).toMatchObject({
+        ok: false,
+        code: "not-permitted",
+        reason: `${action.type} is in the edit tier, which is off for the model source`,
+      });
+    }
+    expect(w.calls).toEqual([]);
+  });
+
+  it("a model's indicate-tier family action passes the permission check, then is refused: this page has no family", () => {
+    const w = world();
+    for (const action of indicate) {
+      expect(w.dispatcher.dispatch({ source: "model", action }).outcome(), action.type)
+        .toMatchObject({ ok: false, code: "refused", reason: "this page has no family" });
+    }
+    expect(w.ofKind("action-rejected").map((e) => e.code)).toEqual(indicate.map(() => "refused"));
+    expect(w.calls).toEqual([]);
+  });
+
+  it("scripts and rules may use every family action; without a family each is refused", () => {
+    const w = world();
+    for (const source of ["script", "rules"] as const) {
+      for (const action of [...signWords, ...indicate]) {
+        expect(w.dispatcher.dispatch({ source, action }).outcome(), `${source} ${action.type}`)
+          .toMatchObject({ ok: false, code: "refused", reason: "this page has no family" });
+      }
+    }
+  });
+
+  it("no family action is a character action (it gets its own queue in A2)", () => {
+    for (const action of [...signWords, ...indicate]) expect(isCharacterAction(action as never), action.type).toBe(false);
+  });
+});

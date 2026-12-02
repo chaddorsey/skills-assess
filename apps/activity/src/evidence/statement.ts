@@ -21,7 +21,8 @@ type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 // What it requires (evidence.ts, StatementEntry):
 //  - every entry: a non-empty `statementId`, and no field outside its shape
 //    (so no score, verdict or rating can ride along);
-//  - a posing (`response: null`): `presenter` hazbot or activity, non-empty
+//  - a posing (`response: null`): `presenter` one of PRESENTERS (hazbot,
+//    activity and, since plan 008 reached `main`, sibling), non-empty
 //    `words`, `supportSeq` null or a seq;
 //  - an answer: `posedSeq` a seq; `response` agree, disagree or wonder;
 //    `evidence` a list of evidence references; agree and disagree cite at
@@ -73,7 +74,7 @@ export function statementProblem(x: unknown): string | null {
   if (missing !== undefined) return `field "${missing}" is missing`;
   if (x.supportSeq !== null && !isSeq(x.supportSeq)) return "supportSeq is neither null nor a seq";
   if (posed) {
-    if (!oneOf(PRESENTERS, x.presenter)) return "presenter is not hazbot or activity";
+    if (!oneOf(PRESENTERS, x.presenter)) return "presenter is not one of the presenters";
     if (!isText(x.words)) return "words are missing or empty";
     return null;
   }

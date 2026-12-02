@@ -5,8 +5,12 @@
 // The source file stays at `apps/activity/src/scripts/fixture-cross.hazbot`
 // (milestone M1's script): moving it is not in S6's Files list, and
 // `docs/completion/M1.md` cites that path.
+//
+// Plan 008, unit A5: `family-demo` drives the family (it needs `?family=`:
+// `?family=1&script=family-demo`); it lives beside fixture-cross.
 
 import type { SimScripts } from "@hazbot/contracts";
 import fixtureCross from "../../scripts/fixture-cross.hazbot?raw";
+import familyDemo from "../../scripts/family-demo.hazbot?raw";
 
-export const wildfireScripts: SimScripts = { "fixture-cross": fixtureCross };
+export const wildfireScripts: SimScripts = { "fixture-cross": fixtureCross, "family-demo": familyDemo };
