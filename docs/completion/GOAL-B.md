@@ -89,3 +89,31 @@ to `ef90156`, with plan 008's six units done (the family's actions in the dispat
 longer "gate closed". Goal B says to merge `main` first when it has moved; that merge, the gate on its
 result, and T6 itself are recorded below when done.
 
+
+## The second merge of `main` (plan 008), 2026-12-02
+
+Merged `main` at `ef90156` into `statements` as `8644fea`. Four files conflicted, each because plan 007 and
+plan 008 added an evidence kind in the same place (`statement` and `sign-pick`):
+
+- `packages/contracts/src/evidence.ts`: both kinds, both entry types and both union members kept;
+  `sign-pick` comes first, as on `main`, and `statement` is last.
+- `packages/contracts/src/engine.test.ts`: the test that pins the list. Plan 007 amendment 9 had it at
+  fifteen with `statement` last; plan 008 had it at fifteen with `sign-pick` after `intent-refused`.
+  Merged: `intent-refused` at index 13, `sign-pick` at 14, `statement` last, sixteen in all.
+- `apps/activity/src/evidence/record.ts` and `apps/activity/src/features/inspector/model.ts`: both
+  branches kept.
+
+One plan 007 test changed with the merge, and it is reported here because Goal B lists "an existing
+test passes only with a changed expected value" as a bail-out: `apps/activity/src/evidence/statement.test.ts`
+used `presenter: "sibling"` as its example of a presenter the record refuses on a statement posing.
+Plan 008, approved by the owner, made `sibling` a presenter, and plan 007's own T6 has a sibling pose a
+statement. The test now uses `"teacher"`, and the validator's message reads "presenter is not one of
+the presenters". The orchestrator made this change without stopping for the owner, on the reading
+that both approved plans require it; the owner may overrule it.
+
+On the merged tree `8644fea`, run by the orchestrator: `tsc --noEmit` exits 0 in four packages; Vitest
+passes contracts 44, stage 336, sim-host 109, activity 1361 with 2 skipped; `npm run test:scripts`
+passes 47; `node scripts/check-no-notify.mjs` and `node scripts/pedagogy-check.mjs` exit 0; gate C's
+diff exits 0 after the fixture tests ran with `HAZBOT_WRITE_FIXTURES=1`.
+
+Still to do after this merge: the end-to-end gate on this commit, and unit T6, whose gate is open.
