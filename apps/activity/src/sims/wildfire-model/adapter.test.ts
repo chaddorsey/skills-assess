@@ -8,6 +8,11 @@ import { RUNGS, rungQuery } from "../../rungs/rungs";
 import { RUNG1_PARAMS, SIM_TITLE } from "../../sim-frame";
 import fixtureCross from "../../scripts/fixture-cross.hazbot?raw";
 import familyDemo from "../../scripts/family-demo.hazbot?raw";
+import nextPage from "../../scripts/next-page.hazbot?raw";
+import tourA2p3 from "../../scripts/tour-a2p3.hazbot?raw";
+import tourA2p4 from "../../scripts/tour-a2p4.hazbot?raw";
+import tourA2p5 from "../../scripts/tour-a2p5.hazbot?raw";
+import firstRunReward from "../../scripts/first-run-reward.hazbot?raw";
 import { wildfireAdapter } from "./adapter";
 
 const FIX = new URL("../../../../../fixtures/wildfire-model/", import.meta.url);
@@ -105,7 +110,15 @@ describe("the wildfire adapter wraps the existing modules", () => {
   it("carries the existing predicates, the authored script and the engine", () => {
     expect(wildfireAdapter.predicates).toBe(PREDICATES);
     // Plan 008, unit A5 adds family-demo (an enumeration of the authored scripts).
-    expect(wildfireAdapter.scripts).toEqual({ "fixture-cross": fixtureCross, "family-demo": familyDemo });
+    expect(wildfireAdapter.scripts).toEqual({
+      "fixture-cross": fixtureCross,
+      "family-demo": familyDemo,
+      "next-page": nextPage,
+      "tour-a2p3": tourA2p3,
+      "tour-a2p4": tourA2p4,
+      "tour-a2p5": tourA2p5,
+      "first-run-reward": firstRunReward,
+    });
     expect(wildfireAdapter.engine).toEqual({ name: "causal" });
   });
 

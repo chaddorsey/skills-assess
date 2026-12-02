@@ -119,6 +119,12 @@ export interface EngineOptions {
   // statement per page visit. Absent (every existing caller and test), the
   // engine is exactly what it was.
   readonly statements?: StatementPolicyTable;
+  // Plan 009, unit M2: true while the page is busy with a wordless tour
+  // (features/tour.ts). While it is, the engine starts nothing, asks nothing
+  // and poses nothing (evaluate does nothing), and refuses an external start
+  // (`startIntent`, `startStatement`) as `episode-open`; the page calls
+  // `evaluate()` when the tour ends. Absent: never busy, as before.
+  readonly busy?: () => boolean;
   // Overrides, for tests.
   readonly timing?: Partial<{ debounceMs: number; elicitTimeoutMs: number }>;
   readonly ladder?: Pick<LadderOptions, "budget" | "waits" | "graceMs">;
@@ -458,8 +464,12 @@ export function createEngine(opts: EngineOptions): Engine {
   };
 
   const policyOn = opts.policy !== false;
+  const busy = (): boolean => opts.busy?.() === true;
+  const BUSY = { ok: false, reason: "episode-open", detail: "a wordless tour is playing" } as const;
   function evaluate(): void {
     if (disposed) return;
+    // Plan 009, M2: nothing while a wordless tour plays; the page evaluates again when it ends.
+    if (busy()) return;
     if (!policyOn) {
       goHomeIfDue();
       return;
@@ -525,6 +535,7 @@ export function createEngine(opts: EngineOptions): Engine {
     startIntent(intent, o) {
       try {
         if (disposed) return { ok: false, reason: "invalid-request", detail: "the engine is disposed" };
+        if (busy()) return BUSY;
         if (intent.name === "holdBack") {
           record.append({ kind: "support", intent: "holdBack", target: intent.target, ladderRung: 0, presenter: "activity", source: o.source });
           return { ok: true, episode: 0, rung: 0 };
@@ -554,6 +565,7 @@ export function createEngine(opts: EngineOptions): Engine {
           return { ok: false, reason: "not-poseable", detail: "this page poses no statements (no statement table)" };
         }
         if (!active()) return { ok: false, reason: "not-poseable", detail: `the causal engine does not act on this page (${page ?? "no page"})` };
+        if (busy()) return BUSY;
         // A start while an episode or a question is open is refused as for any proposal.
         if (openQuestion !== null) return { ok: false, reason: "episode-open", detail: "a question card is open" };
         const r = read();

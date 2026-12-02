@@ -1,0 +1,7 @@
+# Plan 009, unit M2 (plan 001 unit 15, R24: "a visible reward when the student
+# first makes a fire run"): armed by features/tour.ts with ?tour=1 when the
+# sitting begins and the record holds no completed run yet; when the first
+# run burns out by itself, Hazbot celebrates. Wordless.
+
+wait for sim.runEnded
+emote celebrate
