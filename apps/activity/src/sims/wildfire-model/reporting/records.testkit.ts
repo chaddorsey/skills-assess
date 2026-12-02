@@ -11,6 +11,8 @@ export interface Zone {
 export interface RunSpec {
   readonly zones?: readonly Zone[];
   readonly wind?: { readonly speed: number; readonly direction: number };
+  // The stamp on the run's Start (default unaided), as the record's assist hook would set it.
+  readonly assistance?: AssistanceState;
 }
 
 const BASE_ZONE = { terrain: "Plains", vegetation: "Shrub", drought: "Mild Drought" };
@@ -46,7 +48,7 @@ export class WildfireRecordBuilder {
       zones: zones.map((z) => ({ terrainType: z.terrain, vegetation: z.vegetation, droughtLevel: z.drought })),
       wind: spec.wind ?? { speed: 0, direction: 0 },
       sparks: zones.map((_, i) => ({ x: (i + 0.5) / zones.length, y: 0.5, zoneIdx: i })),
-    });
+    }, "student", spec.assistance ?? "unaided");
     const end = this.event("SimulationEnded", { reason: "ByItself", outcome: { durationMinutes: 60, zones: [] } });
     return { run: ++this.runs, start, end };
   }

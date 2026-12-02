@@ -119,7 +119,12 @@ export function statementDrafts(entries: readonly EvidenceEntry[], ctx: Statemen
           out.push({
             descriptor: "tested-statement-before-answering",
             seqs: [...posedSeqs, wonder.seq, ...runSeqs(chain), a.seq],
-            act: a.seq,
+            // The owner's ruling (docs/completion/C5.md, "Two further rulings on
+            // version 2": "if the learner tested it's okay"): the chain carries the
+            // stamp of the learner's own run (the Start of its first run), not of
+            // the answer, which plan 007's card always stamps prompted-content.
+            // A run that was itself cued or prompted keeps that stamp.
+            act: chain[0]!.startedSeq,
             ...(claim ? { claim } : {}),
           });
         }

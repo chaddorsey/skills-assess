@@ -2,8 +2,9 @@
 // record where it fires and one where it does not. Shared descriptors
 // (statements, runs) are exercised here; flood's own are in
 // sims/flooding-model/reporting/extractor.test.ts.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DESCRIPTORS, itemProblem, type EvidenceItem } from "@hazbot/reporting";
+import { DESCRIPTORS, itemProblem, readCtRuleSet, weigh, type EvidenceItem } from "@hazbot/reporting";
 import { wildfireExtractor, wildfireStatementsCompete } from "./extractor";
 import { WildfireRecordBuilder } from "./records.testkit";
 
@@ -245,5 +246,58 @@ describe("wildfire: what items carry", () => {
     const b = two((x) => x.run());
     const items = wildfireExtractor.extract({ ...b.record(), activity: { sim: "wildfire-model", page: "a2p5" } });
     expect(items).toEqual([]);
+  });
+});
+
+// The owner's ruling on rule set version 2 (docs/completion/C5.md, "Two further
+// rulings on version 2"): a statement the learner tested before answering
+// counts as independent work, so the chain carries the stamp of the learner's
+// own run, not of the answers (which plan 007's card stamps prompted-content).
+describe("wildfire: assistance on the tested chain", () => {
+  const chain = (runAssistance: "unaided" | "cued") =>
+    two((b) => {
+      const p = b.pose("ST-W-001");
+      b.wonder(p, "ST-W-001");
+      b.run({ zones: [{ drought: MED }, {}], assistance: runAssistance });
+      b.answer(p, "ST-W-001", "agree", [1]);
+    });
+  // The builder's agree answer is unaided; make both answers prompted-content, as the card does.
+  const asCard = (b: WildfireRecordBuilder): WildfireRecordBuilder => {
+    for (let i = 0; i < b.entries.length; i++) {
+      const e = b.entries[i]!;
+      if (e.kind === "statement" && e.response !== null) b.entries[i] = { ...e, assistance: "prompted-content" };
+    }
+    return b;
+  };
+  const rs2 = readCtRuleSet(JSON.parse(readFileSync(new URL("../../../../../../packages/reporting/rules/ct-rules-2.json", import.meta.url), "utf8")));
+  const rate41 = (items: readonly EvidenceItem[]) => weigh(rs2, "4.1", items.filter((i) => i.bearsOn.some((r) => r.indicator === "4.1")), true);
+
+  it("an unaided run makes the chain unaided although both answers are prompted-content", () => {
+    const b = asCard(chain("unaided"));
+    const answers = b.entries.filter((e) => e.kind === "statement" && e.response !== null);
+    expect(answers.map((e) => (e as { assistance: string }).assistance)).toEqual(["prompted-content", "prompted-content"]);
+    const [item] = fired(b, "tested-statement-before-answering");
+    expect(item!.assistance).toBe("unaided");
+    // The answers keep the answer's stamp.
+    expect(fired(b, "wondered-about-a-statement")[0]!.assistance).toBe("prompted-content");
+    expect(fired(b, "cited-runs-for-a-statement")[0]!.assistance).toBe("prompted-content");
+    expect(fired(b, "cited-run-bearing-on-claim")[0]!.assistance).toBe("prompted-content");
+  });
+
+  it("a cued run makes the chain cued (the run's own stamp, never a fixed unaided)", () => {
+    const b = asCard(chain("cued"));
+    expect(fired(b, "tested-statement-before-answering")[0]!.assistance).toBe("cued");
+    expect(fired(b, "ran-after-wondering")[0]!.assistance).toBe("cued");
+  });
+
+  it("ran-after-framing-an-idea takes the run's stamp too", () => {
+    const b = two((x) => x.thinking({ variable: "drought", outcome: "spread", direction: "increase" }), (x) => x.run({ assistance: "cued" }));
+    expect(fired(b, "ran-after-framing-an-idea")[0]!.assistance).toBe("cued");
+  });
+
+  it("under rule set version 2 the unaided chain reaches 4.1 Analyzing and the cued one stays at Exploring", () => {
+    expect(rs2.version).toBe(2);
+    expect(rate41(extract(asCard(chain("unaided"))))).toMatchObject({ state: "level", level: "Analyzing", rule: "4.1-analyzing-tested-a-statement-unaided" });
+    expect(rate41(extract(asCard(chain("cued"))))).toMatchObject({ state: "level", level: "Exploring", rule: "4.1-exploring-tested-a-statement" });
   });
 });
