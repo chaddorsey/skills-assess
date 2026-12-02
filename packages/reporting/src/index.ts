@@ -18,3 +18,4 @@ export * from "./opportunity";
 export * from "./rules";
 export * from "./scorer";
 export * from "./report-file";
+export * from "./name-redaction";

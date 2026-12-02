@@ -42,6 +42,9 @@ export interface ScorerExcerpt {
   readonly text: string;
   readonly cut: boolean;
   readonly withheld: boolean;
+  // How many spans of the words were replaced by the name marker (unit C14); 0
+  // when the excerpt is withheld whole.
+  readonly nameSpans: number;
 }
 
 // For the indicators that need a student's words read: what a scorer is sent
@@ -49,7 +52,7 @@ export interface ScorerExcerpt {
 // scored. It holds no session id, no entry of the record beyond `excerpts`,
 // no simulation log data, no other learner's data and no name field.
 export interface ScorerRequest<F extends LevelledFrameworkId = LevelledFrameworkId> {
-  readonly schema: "hazbot-scorer-request/1";
+  readonly schema: "hazbot-scorer-request/2";
   readonly framework: F;
   readonly indicator: IndicatorIdOf<F>;
   // The anonymised learner id (K5).
@@ -65,6 +68,9 @@ export interface ScorerRequest<F extends LevelledFrameworkId = LevelledFramework
     readonly note: string;
     readonly withheldMarker: string;
     readonly withheldCount: number;
+    // Unit C14: the marker that replaces a detected name, and how many were replaced in all.
+    readonly nameMarker: string;
+    readonly nameSpanCount: number;
   };
   readonly ask: {
     readonly levels: readonly LevelOf<F>[];

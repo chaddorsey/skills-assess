@@ -180,11 +180,12 @@ describe("the redaction guard", () => {
     expect(JSON.stringify(r)).not.toContain("kim@example.org");
     expect(buildScorerRequest(P, recs(), CRITICAL_THINKING_RUBRIC).redaction.withheldCount).toBe(0);
   });
-  it("says in the request that it is not name detection (a typed name is not detected)", () => {
-    const r = buildScorerRequest(P, recs(record({ t3: "I am Alexandra Test and I tried it" })), CRITICAL_THINKING_RUBRIC);
+  it("replaces a typed name by the name marker (unit C14, replacing C6's 'a typed name is not detected')", () => {
+    const r = buildScorerRequest(P, recs(record({ t3: "I am Alexandra and I tried it" })), CRITICAL_THINKING_RUBRIC);
     expect(r.excerpts[0]!.withheld).toBe(false);
-    expect(r.redaction.note).toMatch(/not name detection/);
-    expect(r.redaction.note).toMatch(/not sufficient for sending text to a hosted model/);
+    expect(r.excerpts[0]!.text).toBe("[name withheld] and I tried it");
+    expect(r.excerpts[0]!.nameSpans).toBe(1);
+    expect(r.redaction.note).toMatch(/not sufficient by itself for sending text to a hosted model/);
   });
 });
 

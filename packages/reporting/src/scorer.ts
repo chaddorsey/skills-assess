@@ -22,6 +22,7 @@ import {
   type ScorerResult,
 } from "./interfaces";
 import { scopeKey, type Packet } from "./items";
+import { NAME_LIST_SIZE, NAME_MARKER, redactNames } from "./name-redaction";
 
 // An excerpt is cut at this many characters (Unicode code points), counted on
 // the words themselves; the cut marker is added after and is not counted.
@@ -31,14 +32,20 @@ export const WITHHELD_MARKER = "[withheld: possible personal detail]";
 
 // ---- The redaction guard ----------------------------------------------------
 //
-// IMPORTANT, AND NOT TO BE OVERSTATED: this is NOT name detection. A student's
-// own name typed into a thinking box is not detected (plan 003 amendment 55),
-// and neither is a school, a town or any other personal detail that does not
-// look like one of the three patterns below. It is NOT sufficient for sending
-// text to a hosted model. It exists so that the limitation is visible in the
-// request itself (`redaction.note`) and so that the most obvious identifiers
-// do not pass silently. It errs towards withholding: a run of digits that is
-// not a phone number (for example "10 20 30 40") is withheld too.
+// Two guards, applied to the words only (never to the local record):
+//   1. Three patterns (below). A hit WITHHOLDS THE WHOLE EXCERPT (the marker
+//      replaces it). Kept from unit C6.
+//   2. The name redactor (name-redaction.ts, unit C14): a bundled list of given
+//      names, cue phrases and a capitalisation rule. A hit REPLACES ONLY THE
+//      DETECTED SPAN with `NAME_MARKER`; the rest of the excerpt is sent. Why spans
+//      and not the whole excerpt: the capitalisation rule errs towards hits, and
+//      withholding a whole excerpt for one unknown capitalised word would discard
+//      the student's reasoning, which is the evidence; a span costs only the
+//      words that look like a name. An excerpt with a pattern hit is still withheld whole.
+//
+// IMPORTANT, AND NOT TO BE OVERSTATED: this is best-effort detection, not
+// recognition of names. See REDACTION_NOTE for what it does and does not catch. It
+// is NOT sufficient by itself for sending text to a hosted model.
 export const REDACTION_PATTERNS: readonly { readonly id: string; readonly pattern: RegExp }[] = [
   { id: "email-address", pattern: /[^\s@]+@[^\s@]+\.[^\s@]+/ },
   { id: "phone-like-digit-run", pattern: /(?:\+?\d[\s().-]*){7,}/ },
@@ -46,8 +53,12 @@ export const REDACTION_PATTERNS: readonly { readonly id: string; readonly patter
 ];
 
 export const REDACTION_NOTE =
-  "Withheld excerpts matched a short list of patterns (an email address, a run of seven or more digits, a line beginning 'my name is'). " +
-  "This is not name detection: a name typed by the student is not detected, and this guard is not sufficient for sending text to a hosted model.";
+  `Whole excerpts are withheld when they match a short list of patterns (an email address, a run of seven or more digits, a line beginning 'my name is'). ` +
+  `Likely personal names are replaced by '${NAME_MARKER}' (only the detected words): given names from a bundled list of ${NAME_LIST_SIZE.toLocaleString("en-US")} (about 1,300 names from an operating-system word list, less ordinary words; found when capitalised, or after a lead-in phrase such as 'my name is', 'I am', 'call me', 'my friend', 'Mr.'), ` +
+  `two capitalised words together, and a capitalised word that is not the first of a sentence and not one of the activities' own terms. ` +
+  `NOT reliably caught: surnames (there is no surname list; only lead-in phrases, capitalisation and pairs catch them), nicknames, uncommon names, names in lower case without a lead-in phrase, ` +
+  `schools and towns written in lower case, anything misspelt, and any other personal detail. ` +
+  `It also replaces some words that are not names. This is not sufficient by itself for sending text to a hosted model.`;
 
 // The ids of the patterns the words match (empty: nothing looks like a personal identifier).
 export function redactionHits(text: string): string[] {
@@ -106,6 +117,7 @@ export function buildScorerRequest(packet: Packet, records: readonly RecordEntri
 
   const excerpts: ScorerExcerpt[] = [];
   let withheldCount = 0;
+  let nameSpanCount = 0;
   order.forEach((sessionId, i) => {
     const rec = records.find((r) => r.sessionId === sessionId);
     if (rec === undefined) return;
@@ -120,10 +132,13 @@ export function buildScorerRequest(packet: Packet, records: readonly RecordEntri
       const base = { record: i + 1, seq: e.seq, entryKind: w.entryKind, ...(w.box !== undefined ? { box: w.box } : {}) };
       if (redactionHits(w.text).length > 0) {
         withheldCount++;
-        excerpts.push({ ...base, text: WITHHELD_MARKER, cut: false, withheld: true });
+        excerpts.push({ ...base, text: WITHHELD_MARKER, cut: false, withheld: true, nameSpans: 0 });
       } else {
-        const c = cut(w.text);
-        excerpts.push({ ...base, text: c.text, cut: c.cut, withheld: false });
+        // Names are replaced before the cut, so a name is never half-cut into the request.
+        const red = redactNames(w.text);
+        nameSpanCount += red.spanCount;
+        const c = cut(red.text);
+        excerpts.push({ ...base, text: c.text, cut: c.cut, withheld: false, nameSpans: red.spanCount });
       }
     }
   });
@@ -136,7 +151,7 @@ export function buildScorerRequest(packet: Packet, records: readonly RecordEntri
   if (cells.length === 0) throw new Error(`rubric has no cells for indicator ${indicator}`);
 
   return {
-    schema: "hazbot-scorer-request/1",
+    schema: "hazbot-scorer-request/2",
     framework: framework as LevelledFrameworkId,
     indicator: indicator as IndicatorIdOf<LevelledFrameworkId>,
     learner: packet.learner.id,
@@ -144,7 +159,7 @@ export function buildScorerRequest(packet: Packet, records: readonly RecordEntri
     rubric: cells,
     excerpts,
     excerptLimit: { maxChars: MAX_EXCERPT_CHARS, cutMarker: CUT_MARKER },
-    redaction: { note: REDACTION_NOTE, withheldMarker: WITHHELD_MARKER, withheldCount },
+    redaction: { note: REDACTION_NOTE, withheldMarker: WITHHELD_MARKER, withheldCount, nameMarker: NAME_MARKER, nameSpanCount },
     ask: {
       levels: [...f.levels] as LevelOf<LevelledFrameworkId>[],
       orElse: NOT_ENOUGH_EVIDENCE,

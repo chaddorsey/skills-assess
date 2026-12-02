@@ -137,7 +137,7 @@ reasoning):
     unedited; with it on, an end-to-end test answers an opening statement before any run and the
     record holds the posing and the answer with a later first run; an evidence item made from an
     opening answer is marked as given before any run.
-- [ ] **C14: A name redactor for student text** (the owner, 2026-12-02: "we should build in a name
+- [x] **C14: A name redactor for student text** (the owner, 2026-12-02: "we should build in a name
   redacter anyway").
   - **What:** a pure function in `packages/reporting` that withholds likely personal names from a
     student's typed text before it could go to a scorer, replacing C6's statement that names are not
