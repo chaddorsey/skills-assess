@@ -201,7 +201,8 @@ export interface SupportEntry extends EntryBase {
   // Who the student saw giving it (LADDER_RUNGS[rung].presenter), written at
   // the time. Absent on supports written before 2026-11-23; readers then fall
   // back to the same table. `sibling` (plan 008, amendment 5; finding 10): a
-  // sibling posed it. Type only; nothing writes it yet.
+  // sibling posed it (written by plan 007, unit T6, on the ask-rung support
+  // of a statement a sibling poses; nothing else writes it).
   readonly presenter?: "hazbot" | "activity" | "sibling";
   // The sentence the PAGE showed in its card for a worded rung (6 ask, 7 tell;
   // plan amendment 46: the activity asks, not Hazbot). Present only when the
@@ -269,14 +270,29 @@ export interface SignPickEntry extends EntryBase, AssistanceStamp {
 // ElicitationEntry.question). `supportSeq` is the `support` entry that posed
 // it, null when none did. It carries no assistance stamp: a posing is
 // evidence of nothing the student did.
-export interface StatementPosedEntry extends EntryBase {
+//
+// Plan 007, unit T6: a sibling may pose it, holding a sign with the words.
+// That posing has `presenter: "sibling"` and two more fields, present ONLY
+// then: `sibling`, who held the sign, and `shownSeq`, the `action-dispatched`
+// entry that put the sign up (as a `sign-pick`'s `shownSeq` names it). A
+// posing by the page has neither, so records written before T6 are read and
+// written byte for byte as they were.
+interface StatementPosedBase extends EntryBase {
   readonly kind: "statement";
   readonly statementId: string;
-  readonly presenter: Presenter;
   readonly words: string;
   readonly response: null;
   readonly supportSeq: number | null;
 }
+export interface StatementPosedByPageEntry extends StatementPosedBase {
+  readonly presenter: Exclude<Presenter, "sibling">;
+}
+export interface StatementPosedBySiblingEntry extends StatementPosedBase {
+  readonly presenter: "sibling";
+  readonly sibling: SiblingId;
+  readonly shownSeq: number;
+}
+export type StatementPosedEntry = StatementPosedByPageEntry | StatementPosedBySiblingEntry;
 interface StatementAnswerBase extends EntryBase {
   readonly kind: "statement";
   readonly statementId: string;

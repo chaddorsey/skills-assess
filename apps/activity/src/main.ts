@@ -21,7 +21,7 @@ import { mountActions, surfaceTables, type PageFamily } from "./features/actions
 import { parseFamily } from "./features/family-port";
 import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
-import { mountStatement, type StatementCard } from "./features/statement";
+import { mountStatement, type StatementPoser } from "./features/statement";
 import { chooseEngine, mountEngine, startEngine } from "./features/engine";
 
 export interface FeatureContext {
@@ -120,13 +120,19 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // Plan 007, unit T3: the statement card, beside the thinking box and under
   // the same switch (amendment 2); window.__hazbot.statement poses one.
   // Plan 007, unit T5: the engine poses statements through that card.
-  let statementCard: StatementCard | null = null;
+  // Plan 007, unit T6: with the family on the page, a sibling poses them
+  // instead, holding a sign with the words, through the dispatcher.
+  let statementPoser: StatementPoser | null = null;
   const engine = startEngine(chooseEngine(window.location.search, adapter), ctx, {
     thinking: () => {
       mountThinking(ctx, actions.record);
-      statementCard = mountStatement(ctx, actions.record);
+      statementPoser = mountStatement(
+        ctx,
+        actions.record,
+        family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : undefined,
+      );
     },
-    engine: () => mountEngine(ctx, actions, statementCard),
+    engine: () => mountEngine(ctx, actions, statementPoser),
   });
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));

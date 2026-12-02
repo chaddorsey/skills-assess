@@ -87,6 +87,11 @@ export interface EngineUi {
   // card (features/statement.ts `pose`), as the support `supportSeq` (the ask
   // rung's `support` entry). True when it was posed. Absent: no statement is posed.
   poseStatement?(statementId: string, supportSeq: number): boolean;
+  // Plan 007, unit T6: who poses it. "sibling" when the page has a family (a
+  // sibling holds a sign with the words; features/statement-family.ts): the
+  // ask rung's support then records `presenter: "sibling"`. Absent or
+  // "activity": the page's card, exactly as T5 built it.
+  statementPresenter?(): "activity" | "sibling";
 }
 
 export interface EngineOptions {
@@ -387,7 +392,14 @@ export function createEngine(opts: EngineOptions): Engine {
       return false;
     }
     fired.add(s.key);
-    const started = ladder.start({ name: s.intent, target, rung: IDEA_RUNG }, { ceiling: IDEA_RUNG, source: "rules", decisionKey: s.key });
+    // Plan 007, T6: a sibling poses it when the page has a family. The source
+    // is always `rules`: the engine itself shows the approved words (plan 008,
+    // the owner's 1A); a model never puts words on a sign.
+    const bySibling = ui.statementPresenter?.() === "sibling";
+    const started = ladder.start(
+      { name: s.intent, target, rung: IDEA_RUNG },
+      { ceiling: IDEA_RUNG, source: "rules", decisionKey: s.key, ...(bySibling ? { presenter: "sibling" as const } : {}) },
+    );
     if (!started.ok) return false;
     const ep = ladder.state().open ?? ladder.state().last;
     const supportSeq = ep?.supportSeqs[0];

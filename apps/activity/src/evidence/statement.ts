@@ -5,6 +5,7 @@ import {
   FRAME_OUTCOMES,
   FRAME_VARIABLES,
   PRESENTERS,
+  SIBLINGS,
   STATEMENT_RESPONSES,
   type EvidenceDraft,
   type EvidenceEntry,
@@ -24,6 +25,12 @@ type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 //  - a posing (`response: null`): `presenter` one of PRESENTERS (hazbot,
 //    activity and, since plan 008 reached `main`, sibling), non-empty
 //    `words`, `supportSeq` null or a seq;
+//  - a posing by a sibling (plan 007, T6): presenter `sibling`, and then, and
+//    only then, `sibling` (one of SIBLINGS) and `shownSeq` (a seq: the
+//    `action-dispatched` entry that put the sign up, which must, in the
+//    record, have put up a sign held by that sibling with the statement's id
+//    as its idea and the posing's words as its text). A posing by the page
+//    has neither field, exactly as before T6;
 //  - an answer: `posedSeq` a seq; `response` agree, disagree or wonder;
 //    `evidence` a list of evidence references; agree and disagree cite at
 //    least one and carry `prediction: null`; wonder carries a prediction
@@ -33,6 +40,10 @@ type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 // so nothing about how an existing kind is written or read changes.
 
 const POSED_KEYS = ["kind", "statementId", "presenter", "words", "response", "supportSeq"] as const;
+// Plan 007, T6: a sibling's posing (evidence.ts, StatementPosedBySiblingEntry).
+const SIBLING_POSED_KEYS = ["kind", "statementId", "presenter", "sibling", "words", "response", "supportSeq", "shownSeq"] as const;
+// The actions that put words on a sign (plan 008, amendment 3).
+const SIGN_WORD_ACTIONS = ["showSigns", "changeSign", "familyDeliberate"];
 const ANSWER_KEYS = ["kind", "statementId", "posedSeq", "response", "evidence", "prediction", "assistance", "supportSeq"] as const;
 const STAMPS = ["seq", "at", "rung"];
 
@@ -67,7 +78,8 @@ export function statementProblem(x: unknown): string | null {
   if (!isRecord(x) || x.kind !== "statement") return null;
   if (!isText(x.statementId)) return "statementId is missing or empty";
   const posed = x.response === null;
-  const allowed: readonly string[] = posed ? POSED_KEYS : ANSWER_KEYS;
+  const bySibling = posed && x.presenter === "sibling";
+  const allowed: readonly string[] = bySibling ? SIBLING_POSED_KEYS : posed ? POSED_KEYS : ANSWER_KEYS;
   const extra = Object.keys(x).find((k) => !allowed.includes(k) && !STAMPS.includes(k));
   if (extra !== undefined) return `field "${extra}" is not part of a statement ${posed ? "posing" : "answer"}`;
   const missing = allowed.find((k) => !(k in x));
@@ -76,6 +88,10 @@ export function statementProblem(x: unknown): string | null {
   if (posed) {
     if (!oneOf(PRESENTERS, x.presenter)) return "presenter is not one of the presenters";
     if (!isText(x.words)) return "words are missing or empty";
+    if (bySibling) {
+      if (!oneOf(SIBLINGS, x.sibling)) return "sibling is not one of the siblings";
+      if (!isSeq(x.shownSeq)) return "shownSeq is not a seq";
+    }
     return null;
   }
   if (!oneOf(STATEMENT_RESPONSES, x.response)) return "response is not agree, disagree or wonder";
@@ -101,8 +117,13 @@ export function statementProblem(x: unknown): string | null {
 // Why an answer cannot follow `earlier` in a record: its `posedSeq` must be
 // an earlier posing of the same statement. Null when it can (or for a posing,
 // or another kind).
+//
+// Plan 007, T6: a sibling's posing must follow the `action-dispatched` entry
+// (`shownSeq`) that put up a sign held by that sibling, with the statement's
+// id as its idea and the posing's words as its text.
 export function statementLinkProblem(x: unknown, earlier: readonly EvidenceEntry[]): string | null {
-  if (!isRecord(x) || x.kind !== "statement" || x.response === null) return null;
+  if (!isRecord(x) || x.kind !== "statement") return null;
+  if (x.response === null) return x.presenter === "sibling" ? signLinkProblem(x, earlier) : null;
   const posing = earlier.find((e) => e.seq === x.posedSeq);
   if (posing === undefined || posing.kind !== "statement" || posing.response !== null) {
     return `posedSeq ${String(x.posedSeq)} is not a statement posing in the record`;
@@ -113,12 +134,29 @@ export function statementLinkProblem(x: unknown, earlier: readonly EvidenceEntry
   return null;
 }
 
+function signLinkProblem(x: Record<string, unknown>, earlier: readonly EvidenceEntry[]): string | null {
+  const shown = earlier.find((e) => e.seq === x.shownSeq);
+  const action = shown?.kind === "action-dispatched" ? (shown.action as { type: string; signs?: unknown; sibling?: unknown; idea?: unknown; text?: unknown }) : null;
+  if (!action || !SIGN_WORD_ACTIONS.includes(action.type)) {
+    return `shownSeq ${String(x.shownSeq)} is not an action in the record that put up a sign`;
+  }
+  const signs = Array.isArray(action.signs) ? (action.signs as Record<string, unknown>[]) : [action as Record<string, unknown>];
+  const held = signs.find((s) => isRecord(s) && s.sibling === x.sibling);
+  if (!held) return `shownSeq ${String(x.shownSeq)} put up no sign held by ${String(x.sibling)}`;
+  if (held.idea !== x.statementId) return `the sign ${String(x.sibling)} held has the idea ${String(held.idea)}, not ${String(x.statementId)}`;
+  if (held.text !== x.words) return `the sign ${String(x.sibling)} held does not carry the posing's words`;
+  return null;
+}
+
 // A checked statement draft rebuilt in its fixed key order (evidence.ts), so
 // the exported bytes do not depend on how the draft was built. Arrays and the
 // prediction are copied, keys in a fixed order too, so the record does not
 // hold the caller's objects.
 export function orderedStatement(x: StatementDraft): object {
   if (x.response === null) {
+    if (x.presenter === "sibling") {
+      return { kind: x.kind, statementId: x.statementId, presenter: x.presenter, sibling: x.sibling, words: x.words, response: null, supportSeq: x.supportSeq, shownSeq: x.shownSeq };
+    }
     return { kind: x.kind, statementId: x.statementId, presenter: x.presenter, words: x.words, response: null, supportSeq: x.supportSeq };
   }
   return {
