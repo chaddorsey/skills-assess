@@ -72,7 +72,8 @@ describe("vocabulary", () => {
     expect(ACTION_SPECS.stepTo).toEqual({ tier: "indicate", words: false, params: { target: { kind: "target" } } });
     // Unit E11 added setGraphRange: was 22. clearPulse (2026-11-23): was 23.
     // Plan 008, unit A1 added the family's ten: was 24.
-    expect(ACTION_TYPES).toHaveLength(34);
+    // Plan 009, unit M5 added nextPage: was 34.
+    expect(ACTION_TYPES).toHaveLength(35);
     expect(ACTION_SPECS.clearPulse).toEqual({ tier: "indicate", words: false, params: {} });
   });
 

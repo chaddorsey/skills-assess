@@ -31,6 +31,7 @@ export type {
   FamilyOps,
   FamilyPort,
   GatePort,
+  PageChangePort,
   PortResult,
   Realiser,
   RealiserContext,

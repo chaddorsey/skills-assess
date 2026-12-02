@@ -1,21 +1,37 @@
-// Plan 009, unit M4: the student's "Next page" control, `engine=causal`.
+// Plan 009, units M4 and M5: the student's "Next page" control and the page
+// change as the action `nextPage`, `engine=causal`. Page order: Concord's own,
+// A2P3 then A2P4 then A2P5 (plan 009 amendment 10); the control is absent on
+// A2P5.
 //
-// (a) On A2P5 (the first page in plan 007 E4's order: A2P5, A2P4, A2P3): one
-//     run completed as a student would (amendment 11: nothing is posed before
-//     the session's first completed run), ST-W-012 posed through the debug
-//     handle (as statement.spec.ts poses it) and answered Wonder; then the
-//     student presses "Next page". The simulation reloads with A2P4's
-//     parameters in the same iframe, the LARA host answers the new document's
-//     hello again, and the record carries on:
+// (a) On A2P3 (the first page in the order): one run completed as a student
+//     would (amendment 11: nothing is posed before the session's first
+//     completed run); then an approved A2P3 statement on the card, answered
+//     Wonder. Which statement: if the engine's own statement row has posed one
+//     by the time the run has ended, that one; otherwise ST-W-003 posed through
+//     the debug handle (as statement.spec.ts poses on A2P5). The test asserts
+//     the exact account of every posing in the record (ids and seqs). If the
+//     engine's question ("What were you trying to find out?") is on its card,
+//     it is answered as m2.spec.ts answers it. Then the student presses "Next
+//     page". The simulation reloads with A2P4's parameters in the same iframe,
+//     the LARA host answers the new document's hello again, and the record
+//     carries on:
 //      - the press appends exactly one entry, the `rung` entry for A2P4, at a
-//        higher seq than the answer, and no `action-dispatched` entry;
+//        higher seq than the answer, and no `action-dispatched` entry; the
+//        only action type about pages is `nextPage` (M5), and none is recorded;
 //      - seq strictly increasing (each the last + 1) across the change;
 //      - the learner state across pages (the inspector's derivation, on the
 //        debug handle) still holds the earlier `ideas` items, unchanged;
 //      - a press of the reloaded simulation's own Spark button arrives in the
 //        record stamped A2P4 (the stream flows after the reload).
-// (b) On A2P5: the control is disabled while a run is open and enabled after
+// (b) On A2P3: the control is disabled while a run is open and enabled after
 //     it ends.
+// (c) M5, on A2P3 with `nextbutton=0`: the button is not in the page; after a
+//     completed run and an answered statement, the action `nextPage` is
+//     dispatched as source `script` through the page's debug dispatch handle
+//     (as the other specs dispatch actions); the record holds one
+//     `action-dispatched` for it followed at once by the one `rung` entry for
+//     A2P4, seq keeps increasing, the earlier `ideas` items are still in the
+//     learner state, and the button is still not in the page.
 //
 // Sparks are placed as statement.spec.ts places them: the spec reads the
 // terrain through the bridge and clicks a cell's projected pixel after the
@@ -33,8 +49,10 @@ interface CellState {
   sparks: Point[];
 }
 const SIM = '[data-testid="sim-frame"]';
-const ST = "ST-W-012";
-const ROW = WILDFIRE_STATEMENTS.find((r) => r.id === ST)!;
+// The statement posed through the debug handle when the engine has posed none:
+// an approved A2P3 statement (the one the statement row ranks first there).
+const ST = "ST-W-003";
+const A2P3_IDS = WILDFIRE_STATEMENTS.filter((r) => (r.pages as readonly string[]).includes("a2p3")).map((r) => r.id);
 const RUN_LIMIT_MS = 40 * 60_000;
 const BANDS = [3, 8, 15];
 const notes: Record<string, unknown> = {};
@@ -75,19 +93,89 @@ function candidates(s: CellState, zone: number): Point[] {
   return out.sort((a, b) => b.standing - a.standing);
 }
 
-async function boot(page: Page): Promise<FrameLocator> {
-  await page.goto("/?page=a2p5&engine=causal", { waitUntil: "commit" });
+async function boot(page: Page, url = "/?page=a2p3&engine=causal", button = true): Promise<FrameLocator> {
+  await page.goto(url, { waitUntil: "commit" });
   await page.waitForFunction(() => !!(window as any).__hazbot?.statement && !!(window as any).__hazbot?.engine && !!(window as any).__hazbot?.pageChange, undefined, { timeout: 600_000 });
   const sim = page.frameLocator(SIM);
   await expect(sim.locator('[data-testid="start-button"]')).toBeVisible({ timeout: 600_000 });
   await page.waitForFunction(() => (window as any).__hazbot.bridge.ready(), undefined, { timeout: 600_000 });
   await h(page, "hazbotReady");
-  expect(await h<any>(page, "engine.status")).toMatchObject({ page: "a2p5", active: true });
-  // The control is there, between runs, and enabled.
-  await expect(nextButton(page)).toBeVisible();
-  await expect(nextButton(page)).toBeEnabled();
-  expect(await status(page)).toMatchObject({ page: "a2p5", next: "a2p4", shown: true, enabled: true, loading: false, changes: 0 });
+  expect(await h<any>(page, "engine.status")).toMatchObject({ page: "a2p3", active: true });
+  if (button) {
+    // The control is there, between runs, and enabled; outside the thinking region (M5).
+    await expect(nextButton(page)).toBeVisible();
+    await expect(nextButton(page)).toBeEnabled();
+    expect(await page.locator('[data-testid="thinking-region"] [data-testid^="page-change"]').count()).toBe(0);
+    expect(await status(page)).toMatchObject({ page: "a2p3", next: "a2p4", shown: true, enabled: true, loading: false, changes: 0 });
+  } else {
+    // `nextbutton=0`: no button, nothing of the control in the page; the change is there.
+    expect(await page.locator('[data-testid^="page-change"]').count()).toBe(0);
+    expect(await nextButton(page).count()).toBe(0);
+    expect(await status(page)).toMatchObject({ page: "a2p3", next: "a2p4", shown: false, enabled: true, loading: false, changes: 0 });
+  }
   return sim;
+}
+
+// One completed run (amendment 11), then an approved A2P3 statement on the
+// card, answered Wonder. Returns the posing, the answer and the row.
+async function runAndAnswer(page: Page, sim: FrameLocator, label: string, button: boolean) {
+  await placeSpark(page, sim, 0, `${label}.run1.zone0`);
+  await placeSpark(page, sim, 1, `${label}.run1.zone1`);
+  const before = await ends(page);
+  await sim.locator('[data-testid="start-button"]').click();
+  await page.mouse.move(640, 780);
+  if (button) await expect(nextButton(page)).toBeDisabled({ timeout: 60_000 });
+  else await expect.poll(async () => (await status(page)).blocked, { timeout: 60_000 }).toBe("run-open");
+  await waitForEnd(page, before);
+  if (button) await expect(nextButton(page)).toBeEnabled({ timeout: 60_000 });
+
+  // ---- the statement: the engine's own, if it has posed one; else ST through the debug handle
+  const runEnd = (await record(page)).filter((e) => e.kind === "student-event" && e.name === "SimulationEnded").at(-1);
+  const byEngine = (await record(page)).filter((e) => e.kind === "statement" && e.response === null);
+  let posed: { statementId: string; posedSeq: number };
+  if (byEngine.length === 0) {
+    posed = await h<{ statementId: string; posedSeq: number }>(page, "statement.pose", ST);
+    expect(posed.statementId).toBe(ST);
+    notes[`${label}.posedBy`] = "debug";
+  } else {
+    expect(byEngine, "the engine poses at most one statement per page visit").toHaveLength(1);
+    posed = { statementId: byEngine[0].statementId, posedSeq: byEngine[0].seq };
+    notes[`${label}.posedBy`] = "engine";
+  }
+  expect(A2P3_IDS, "an approved A2P3 statement").toContain(posed.statementId);
+  const row = WILDFIRE_STATEMENTS.find((r) => r.id === posed.statementId)!;
+  const card = page.getByTestId("statement-card");
+  await expect(card).toBeVisible();
+  await expect(card).toContainText(row.words);
+  // Awaiting an answer: the control is refused, and says why.
+  if (button) {
+    await expect(nextButton(page)).toBeDisabled();
+    await expect(page.getByTestId("page-change-why")).toHaveText("Answer the statement above before going on.");
+  }
+  expect((await status(page)).blocked).toBe("statement-open");
+  await page.getByTestId("statement-wonder").click();
+  await card.getByRole("textbox", { name: "If I", exact: true }).fill("put the spark at the edge of the zone");
+  await card.getByRole("textbox", { name: "then", exact: true }).fill("the fire");
+  await card.getByRole("textbox", { name: "will", exact: true }).fill("spread the same way");
+  await card.getByRole("textbox", { name: "because", exact: true }).fill("the grass is the same everywhere in the zone");
+  await page.getByTestId("statement-save-prediction").click();
+  await expect(page.getByTestId("statement-status")).toHaveText("Saved. You can answer again.");
+  if (button) await expect(nextButton(page)).toBeEnabled();
+  expect((await status(page)).blocked).toBeNull();
+
+  // The engine's question, if it is on its card, answered as m2.spec.ts answers it.
+  const option = page.getByTestId("engine-card-option-find-out");
+  notes[`${label}.elicitationShown`] = await option.isVisible();
+  if (notes[`${label}.elicitationShown`]) await option.click();
+
+  const rec = await record(page);
+  // The exact account of what was posed on this page: one posing, the one answered, after the run.
+  expect(rec.filter((e) => e.kind === "statement" && e.response === null).map((e) => [e.statementId, e.seq])).toEqual([[posed.statementId, posed.posedSeq]]);
+  expect(posed.posedSeq).toBeGreaterThan(runEnd.seq);
+  const answer = rec.filter((e) => e.kind === "statement" && e.response === "wonder").at(-1);
+  expect(answer).toMatchObject({ kind: "statement", statementId: posed.statementId, posedSeq: posed.posedSeq, response: "wonder", rung: "a2p3" });
+  notes[`${label}.posed`] = [posed.statementId, posed.posedSeq];
+  return { posed, answer, row, card };
 }
 
 interface Projected { x: number; y: number; visible: boolean }
@@ -167,48 +255,18 @@ test.afterAll(() => {
   console.log(`PAGE-CHANGE-NOTES ${JSON.stringify(notes)}`);
 });
 
-test("(a) A2P5: answer a statement, press Next page; A2P4 loads in the same frame and the record and the idea state carry on", async ({ page }) => {
+test("(a) A2P3: answer a statement, press Next page; A2P4 loads in the same frame and the record and the idea state carry on", async ({ page }) => {
   test.setTimeout(2 * RUN_LIMIT_MS);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const sim = await boot(page);
-
-  // ---- one completed run (amendment 11)
-  await placeSpark(page, sim, 0, "a.run1.zone0");
-  await placeSpark(page, sim, 1, "a.run1.zone1");
-  const before = await ends(page);
-  await sim.locator('[data-testid="start-button"]').click();
-  await page.mouse.move(640, 780);
-  await expect(nextButton(page)).toBeDisabled({ timeout: 60_000 });
-  await waitForEnd(page, before);
-  await expect(nextButton(page)).toBeEnabled({ timeout: 60_000 });
-
-  // ---- the statement, posed and answered (Wonder)
-  expect((await record(page)).filter((e) => e.kind === "statement"), "nothing posed before the debug posing").toEqual([]);
-  const posed = await h<{ statementId: string; posedSeq: number }>(page, "statement.pose", ST);
-  expect(posed.statementId).toBe(ST);
-  const card = page.getByTestId("statement-card");
-  await expect(card).toBeVisible();
-  // Awaiting an answer: the control is refused, and says why.
-  await expect(nextButton(page)).toBeDisabled();
-  await expect(page.getByTestId("page-change-why")).toHaveText("Answer the statement above before going on.");
-  await page.getByTestId("statement-wonder").click();
-  await card.getByRole("textbox", { name: "If I", exact: true }).fill("put the spark at the bottom of the slope");
-  await card.getByRole("textbox", { name: "then", exact: true }).fill("the fire");
-  await card.getByRole("textbox", { name: "will", exact: true }).fill("spread faster up the hill");
-  await card.getByRole("textbox", { name: "because", exact: true }).fill("the flames are close to the plants above them");
-  await page.getByTestId("statement-save-prediction").click();
-  await expect(page.getByTestId("statement-status")).toHaveText("Saved. You can answer again.");
-  await expect(nextButton(page)).toBeEnabled();
-
-  const recBefore = await record(page);
-  const answer = recBefore.filter((e) => e.kind === "statement" && e.response === "wonder").at(-1);
-  expect(answer).toMatchObject({ kind: "statement", statementId: ST, posedSeq: posed.posedSeq, response: "wonder", rung: "a2p5" });
+  const { answer, row, card } = await runAndAnswer(page, sim, "a", true);
   const stateBefore = await h<any>(page, "pageChange.learnerState");
-  expect(stateBefore.ideas[ROW.nodeId]).toEqual({
+  expect(stateBefore.ideas[row.nodeId]).toEqual({
     status: "observed",
-    items: [{ seq: answer.seq, page: "a2p5", assistance: "prompted-content", kind: "response", polarity: "prediction", statementId: ST }],
+    items: [{ seq: answer.seq, page: "a2p3", assistance: "prompted-content", kind: "response", polarity: "prediction", statementId: row.id }],
   });
+  const srcBefore = await page.locator(SIM).getAttribute("src");
   const messagesBefore = await h<any[]>(page, "messages");
   const hellosBefore = messagesBefore.filter((m) => m.direction === "in" && m.type === "hello").length;
   const initsBefore = messagesBefore.filter((m) => m.direction === "out" && m.type === "initInteractive").length;
@@ -229,14 +287,16 @@ test("(a) A2P5: answer a statement, press Next page; A2P4 loads in the same fram
 
   // ---- A2P4 loads in the same iframe
   await expect.poll(async () => (await status(page)).loading, { timeout: 600_000 }).toBe(false);
-  await expect.poll(() => page.locator(SIM).getAttribute("src")).toContain("preset=plainsTwoZone");
+  // A2P4's parameters (A2P3 and A2P4 share the preset; the query differs).
+  await expect.poll(() => page.locator(SIM).getAttribute("src")).not.toBe(srcBefore);
+  expect(await page.locator(SIM).getAttribute("src")).toContain("preset=plainsTwoZone");
   expect(await page.locator(SIM).count()).toBe(1);
   await page.waitForFunction(() => (window as any).__hazbot.bridge.ready(), undefined, { timeout: 600_000 });
   await expect(sim.locator('[data-testid="start-button"]')).toBeVisible({ timeout: 600_000 });
   expect(simFrame(page).url()).toContain("preset=plainsTwoZone");
   expect(new URL(page.url()).searchParams.get("page")).toBe("a2p4");
   expect(await h<any>(page, "engine.status")).toMatchObject({ page: "a2p4" });
-  expect(await status(page)).toMatchObject({ page: "a2p4", next: "a2p3", shown: true, enabled: true, loading: false, changes: 1 });
+  expect(await status(page)).toMatchObject({ page: "a2p4", next: "a2p5", shown: true, enabled: true, loading: false, changes: 1 });
   // Leaving closed the card.
   await expect(card).toHaveCount(0);
 
@@ -265,10 +325,12 @@ test("(a) A2P5: answer a statement, press Next page; A2P4 loads in the same fram
   const rung = appended[0];
   expect(rung.seq).toBeGreaterThan(answer.seq);
   expect(rec.filter((e) => e.kind === "rung" && e.seq > answer.seq)).toEqual([rung]);
-  // No action-dispatched entry for the change (none appended by the press, and
-  // none of a type that could change a page: no action type is about pages).
+  // No action-dispatched entry for the BUTTON's change: none appended by the
+  // press; the only action type about pages is `nextPage` (M5), and the record
+  // holds no entry of it (the button dispatches nothing).
   expect(appended.filter((e) => e.kind === "action-dispatched")).toEqual([]);
-  expect(Object.keys(ACTION_SPECS).filter((t) => /page|rung|reload|navigat/i.test(t))).toEqual([]);
+  expect(Object.keys(ACTION_SPECS).filter((t) => /page|rung|reload|navigat/i.test(t))).toEqual(["nextPage"]);
+  expect(rec.filter((e) => (e.kind === "action-dispatched" || e.kind === "action-rejected") && e.action?.type === "nextPage")).toEqual([]);
   // seq strictly increasing across the change, without a gap; one session.
   for (let i = 1; i < rec.length; i++) expect(rec[i].seq, `entry ${i}`).toBe(rec[i - 1].seq + 1);
   expect(rec.filter((e) => e.kind === "session")).toHaveLength(1);
@@ -279,8 +341,8 @@ test("(a) A2P5: answer a statement, press Next page; A2P4 loads in the same fram
 
   // ---- the learner state afterwards still holds the earlier ideas items
   const stateAfter = await h<any>(page, "pageChange.learnerState");
-  expect(stateAfter.pages).toEqual(["a2p5", "a2p4"]);
-  expect(stateAfter.ideas[ROW.nodeId]).toEqual(stateBefore.ideas[ROW.nodeId]);
+  expect(stateAfter.pages).toEqual(["a2p3", "a2p4"]);
+  expect(stateAfter.ideas[row.nodeId]).toEqual(stateBefore.ideas[row.nodeId]);
   for (const [node, st] of Object.entries(stateBefore.ideas)) expect(stateAfter.ideas[node], node).toEqual(st);
 
   // Nothing of tier `operate` was dispatched; every Simulation/Spark event is the student's.
@@ -292,7 +354,7 @@ test("(a) A2P5: answer a statement, press Next page; A2P4 loads in the same fram
   expect(errors).toEqual([]);
 });
 
-test("(b) A2P5: the control is disabled while a run is open and enabled after it ends", async ({ page }) => {
+test("(b) A2P3: the control is disabled while a run is open and enabled after it ends", async ({ page }) => {
   test.setTimeout(2 * RUN_LIMIT_MS);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -305,12 +367,70 @@ test("(b) A2P5: the control is disabled while a run is open and enabled after it
   await expect.poll(async () => (await record(page)).some((e) => e.kind === "student-event" && e.name === "SimulationStarted"), { timeout: 60_000 }).toBe(true);
   await expect(nextButton(page)).toBeDisabled();
   await expect(page.getByTestId("page-change-why")).toHaveText("You can go to the next page when the run is over.");
-  expect(await status(page)).toMatchObject({ page: "a2p5", blocked: "run-open", enabled: false });
+  expect(await status(page)).toMatchObject({ page: "a2p3", blocked: "run-open", enabled: false });
   await waitForEnd(page, before);
   await expect(nextButton(page)).toBeEnabled();
   await expect(page.getByTestId("page-change-why")).toHaveText("");
-  expect(await status(page)).toMatchObject({ page: "a2p5", next: "a2p4", blocked: null, enabled: true, changes: 0 });
-  // Nothing changed page: one rung entry, A2P5.
-  expect((await record(page)).filter((e) => e.kind === "rung").map((e) => e.enteredRung)).toEqual(["a2p5"]);
+  expect(await status(page)).toMatchObject({ page: "a2p3", next: "a2p4", blocked: null, enabled: true, changes: 0 });
+  // Nothing changed page: one rung entry, A2P3.
+  expect((await record(page)).filter((e) => e.kind === "rung").map((e) => e.enteredRung)).toEqual(["a2p3"]);
+  expect(errors).toEqual([]);
+});
+
+test("(c) M5, A2P3 with nextbutton=0: no button; nextPage dispatched as source script moves to A2P4; the record and the idea state carry on", async ({ page }) => {
+  test.setTimeout(2 * RUN_LIMIT_MS);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const sim = await boot(page, "/?page=a2p3&engine=causal&nextbutton=0", false);
+  const { answer, row } = await runAndAnswer(page, sim, "c", false);
+  const stateBefore = await h<any>(page, "pageChange.learnerState");
+  expect(stateBefore.ideas[row.nodeId]).toEqual({
+    status: "observed",
+    items: [{ seq: answer.seq, page: "a2p3", assistance: "prompted-content", kind: "response", polarity: "prediction", statementId: row.id }],
+  });
+  const srcBefore = await page.locator(SIM).getAttribute("src");
+
+  // ---- the change, fired as a script fires it: source script, through the dispatcher
+  const out = await h<{ accepted: any; completed: any }>(page, "dispatch", { source: "script", action: { type: "nextPage" } });
+  notes.c = { out };
+  expect(out.accepted).toMatchObject({ ok: true });
+  expect(out.completed).toMatchObject({ ok: true, seq: out.accepted.seq });
+
+  // ---- A2P4 loads in the same iframe; still no button
+  await expect.poll(async () => (await status(page)).loading, { timeout: 600_000 }).toBe(false);
+  await expect.poll(() => page.locator(SIM).getAttribute("src")).not.toBe(srcBefore);
+  expect(await page.locator(SIM).count()).toBe(1);
+  await page.waitForFunction(() => (window as any).__hazbot.bridge.ready(), undefined, { timeout: 600_000 });
+  await expect(sim.locator('[data-testid="start-button"]')).toBeVisible({ timeout: 600_000 });
+  expect(new URL(page.url()).searchParams.get("page")).toBe("a2p4");
+  expect(await h<any>(page, "engine.status")).toMatchObject({ page: "a2p4" });
+  expect(await status(page)).toMatchObject({ page: "a2p4", next: "a2p5", shown: false, loading: false, changes: 1 });
+  expect(await page.locator('[data-testid^="page-change"]').count()).toBe(0);
+  expect(await nextButton(page).count()).toBe(0);
+
+  // ---- the record: one action-dispatched for nextPage, then at once the one rung entry for A2P4
+  const rec = await record(page);
+  const dispatched = rec.filter((e) => e.kind === "action-dispatched" && e.action.type === "nextPage");
+  expect(dispatched).toEqual([{ seq: out.accepted.seq, at: expect.any(Number), rung: "a2p3", kind: "action-dispatched", source: "script", action: { type: "nextPage" } }]);
+  expect(rec.filter((e) => e.kind === "action-rejected" && e.action?.type === "nextPage")).toEqual([]);
+  const rungs = rec.filter((e) => e.kind === "rung" && e.seq > answer.seq);
+  expect(rungs).toEqual([{ seq: out.accepted.seq + 1, at: expect.any(Number), rung: "a2p4", kind: "rung", enteredRung: "a2p4" }]);
+  expect(out.accepted.seq).toBeGreaterThan(answer.seq);
+  for (let i = 1; i < rec.length; i++) expect(rec[i].seq, `entry ${i}`).toBe(rec[i - 1].seq + 1);
+  expect(rec.filter((e) => e.kind === "session")).toHaveLength(1);
+  expect(rec.filter((e) => e.seq > rungs[0].seq && e.rung !== "a2p4")).toEqual([]);
+
+  // ---- the learner state afterwards still holds the earlier ideas items
+  const stateAfter = await h<any>(page, "pageChange.learnerState");
+  expect(stateAfter.pages).toEqual(["a2p3", "a2p4"]);
+  expect(stateAfter.ideas[row.nodeId]).toEqual(stateBefore.ideas[row.nodeId]);
+  for (const [node, st] of Object.entries(stateBefore.ideas)) expect(stateAfter.ideas[node], node).toEqual(st);
+
+  // Nothing of tier operate; every Simulation/Spark event is the student's.
+  const tiers = rec.filter((e) => e.kind === "action-dispatched").map((e) => ACTION_SPECS[e.action.type as ActionType].tier);
+  notes.cDispatchedTiers = [...new Set(tiers)];
+  expect(tiers).not.toContain("operate");
+  expect(rec.filter((e) => e.kind === "student-event" && e.actor !== "student" && /^Simulation|^Spark/.test(e.name))).toEqual([]);
+  notes.cAroundChange = rec.filter((e) => e.seq >= answer.seq && e.seq <= rungs[0].seq + 4).map((e) => `${e.seq} ${e.rung} ${e.kind}${e.name ? `:${e.name}` : ""}${e.action ? `:${e.action.type}` : ""}`);
   expect(errors).toEqual([]);
 });

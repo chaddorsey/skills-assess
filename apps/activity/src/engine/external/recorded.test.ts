@@ -16,7 +16,8 @@ const proposer = (w: World, items: readonly RecordedProposal[]) =>
 
 describe("the library: recorded files are bundled", () => {
   it("holds the checked-in files by name, and every one parses", () => {
-    expect(Object.keys(RECORDED_PROPOSALS).sort()).toEqual(["graph-notice", "rejections"]);
+    // Plan 009 amendment 11 (the owner's leave, 2026-12-02): "statement-rival" joins the list.
+    expect(Object.keys(RECORDED_PROPOSALS).sort()).toEqual(["graph-notice", "rejections", "statement-rival"]);
     for (const [name, json] of Object.entries(RECORDED_PROPOSALS)) expect(parseRecordedFile(json), name).toMatchObject({ ok: true });
   });
   it("graph-notice.json is one notice on the graph tab at the first run's end", () => {
@@ -152,12 +153,13 @@ describe("replaying rejections.json: each proposal on the nth run's end, and eac
 });
 
 // Plan 009, unit M1: a recorded source chooses WHICH approved statement to
-// pose, by id. The file is read from disk here, not from the page's bundled
-// library (it sits in a subdirectory the library's glob does not take; see
-// docs/completion/M1.md). This file's guardNetwork() covers the path: no
-// fetch was made by anything below.
-describe("replaying proposals/statements/statement-rival.json (plan 009, M1: policy off, the statement table, no network)", () => {
-  const FILE = new URL("../../../../../fixtures/wildfire-model/engine/proposals/statements/statement-rival.json", import.meta.url);
+// pose, by id. Plan 009 amendment 11: the file sits directly under
+// proposals/, so the page's bundled library holds it (model=recorded:
+// statement-rival); it is read from disk here and checked to be the bundled
+// one. This file's guardNetwork() covers the path: no fetch was made by
+// anything below.
+describe("replaying proposals/statement-rival.json (plan 009, M1: policy off, the statement table, no network)", () => {
+  const FILE = new URL("../../../../../fixtures/wildfire-model/engine/proposals/statement-rival.json", import.meta.url);
   const items = async () => {
     const f = parseRecordedFile(JSON.parse((await import("node:fs")).readFileSync(FILE, "utf8")));
     if (!f.ok) throw new Error(f.error);
@@ -166,6 +168,10 @@ describe("replaying proposals/statements/statement-rival.json (plan 009, M1: pol
 
   it("names one statement id, a rival at the ask rung, and carries no words", async () => {
     expect(await items()).toEqual([{ when: "run-ended", index: 1, proposal: { intent: { name: "rival", target: "ST-W-013", rung: 6 } } }]);
+  });
+
+  it("is the file the page's library bundles as statement-rival (amendment 11)", async () => {
+    expect(parseRecordedFile(RECORDED_PROPOSALS["statement-rival"])).toEqual({ ok: true, items: await items() });
   });
 
   it("poses the fixture's statement once after the first run ends: one posing, through a support of source `model`, and nothing else", async () => {

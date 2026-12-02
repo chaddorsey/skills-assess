@@ -80,6 +80,8 @@ const GOOD: Record<string, unknown> = {
   siblingReact: { type: "siblingReact", sibling: "chick", emote: "react-concern" },
   siblingLookAt: { type: "siblingLookAt", sibling: "crocodile", target: anchor("spark-button") },
   siblingPointAt: { type: "siblingPointAt", sibling: "rabbit", target: { kind: "graph", series: "zone1", stretch: "whole" } },
+  // Plan 009, unit M5: the page change (no parameters).
+  nextPage: { type: "nextPage" },
 };
 
 const rejected = (input: unknown) => {

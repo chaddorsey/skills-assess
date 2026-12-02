@@ -260,6 +260,17 @@ export interface SignPick {
   readonly shownSeq: number | null;
 }
 
+// ---- Plan 009, unit M5: the page change ------------------------------------------
+// The page's "next page" change (features/page-change.ts), the same change the
+// student's button makes. `blocked` says, now, why the change is refused, or
+// null; `change` makes it. The realiser asks `blocked` before the record is
+// written and calls `change` from its `recorded` callback, so the
+// `action-dispatched` entry comes before the change's `rung` entry.
+export interface PageChangePort {
+  blocked(): string | null;
+  change(): void;
+}
+
 // What the orchestrator wires. Every port is optional: a realiser whose port
 // is absent refuses with a reason naming it, so a partly-wired surface still
 // runs and the record says exactly what could not be shown.
@@ -307,6 +318,9 @@ export interface RealiserPorts {
   // `family=`. Absent: every family action is refused, "this page has no
   // family" (amendment 9).
   readonly family?: FamilyPort;
+
+  // Plan 009, unit M5: the page change. Absent: `nextPage` is refused.
+  readonly pageChange?: PageChangePort;
 }
 
 // What `pendEcho` returns (record.ts EchoTicket). Both calls are idempotent;

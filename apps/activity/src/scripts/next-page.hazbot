@@ -1,0 +1,10 @@
+# Plan 009, unit M5 (the owner's ruling 13): a recorded script that fires the
+# page change. When a run has burned out, it asks for the next page. The page
+# refuses the change (one action-rejected) while a run is open, while the
+# statement card waits for an answer, and on the last page (A2P5).
+# Not registered as a page script (sims/wildfire-model/scripts.ts): adding it
+# there would change the pinned enumeration in adapter.test.ts. It is run by
+# src/features/page-change-action.test.ts.
+
+wait for sim.runEnded
+nextPage

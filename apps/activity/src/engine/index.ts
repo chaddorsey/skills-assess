@@ -162,6 +162,14 @@ export interface Engine {
   // intent must be the one the row would use for that statement. Nothing is
   // recorded on a refusal; the caller records it. Never throws.
   startStatement(statementId: string, intent: StatementIntent, o: { source: Source }): StatementStartResult;
+  // Plan 009, unit M5 (the owner's ruling 13): an EXPLICIT call that
+  // dispatches `nextPage` as source `rules` (tier `edit`, on for `rules` under
+  // DEFAULT_PERMISSIONS), through the same dispatcher as every action. The
+  // dispatcher records it: `action-dispatched`, or one `action-rejected` when
+  // the page refuses (a run open, a statement card waiting, the last page).
+  // No policy row and no rule of the engine's own calls this: WHEN to move a
+  // student on is the owner's decision, not made. Never throws.
+  nextPage(): LadderDispatchHandle;
   // Evaluate now (the loop normally does this itself).
   evaluate(): void;
   status(): EngineStatus;
@@ -535,6 +543,9 @@ export function createEngine(opts: EngineOptions): Engine {
       } catch (e) {
         return { ok: false, reason: "invalid-request", detail: e instanceof Error ? e.message : "could not start" };
       }
+    },
+    nextPage() {
+      return opts.dispatch({ source: "rules", action: { type: "nextPage" } });
     },
     startStatement(statementId, intent, o) {
       try {

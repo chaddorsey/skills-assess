@@ -33,6 +33,7 @@ import {
   type Dispatcher,
   type DispatchOutcome,
   type FamilyOps,
+  type PageChangePort,
   type SignPick,
   type Realiser,
   type RealiserPorts,
@@ -234,7 +235,14 @@ export interface Actions {
   // "Wiring"). Until it is called — always, without `engine=causal` — every
   // entry is stamped unaided, exactly as before.
   bindAssist(hook: AssistHook): void;
+  // Plan 009, unit M5: gives the dispatcher the page change (the same change
+  // the student's button makes), late, because the control is mounted after
+  // the engine (main.ts). Until it is called — always, without
+  // `engine=causal` on wildfire — `nextPage` is refused with PAGE_CHANGE_ABSENT.
+  bindPageChange(port: PageChangePort): void;
 }
+
+export const PAGE_CHANGE_ABSENT = "this page has no page change (it needs engine=causal on a wildfire page)";
 
 const centre = (r: Rect): Point => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 });
 const inside = (p: Point, r: Rect): boolean =>
@@ -822,7 +830,14 @@ export function mountActions(
     );
   }
 
-  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1, ...unitA2 };
+  // ---- Plan 009, unit M5: the page change, bound late (bindPageChange) -----------
+  let pageChange: PageChangePort | null = null;
+  const pageChangePort: PageChangePort = {
+    blocked: () => (pageChange ? pageChange.blocked() : PAGE_CHANGE_ABSENT),
+    change: () => pageChange?.change(),
+  };
+
+  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1, ...unitA2, pageChange: pageChangePort };
   const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim), vocabulary: sim.vocabulary });
 
   // For tests: issue a request and read the record, as plain data.
@@ -848,6 +863,9 @@ export function mountActions(
     hazbotReady,
     bindAssist(hook) {
       assistHook = hook;
+    },
+    bindPageChange(port) {
+      pageChange = port;
     },
   };
 }
