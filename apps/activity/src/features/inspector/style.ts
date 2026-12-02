@@ -59,6 +59,7 @@ body.hi-docked.hi-collapsed #app { width: calc(100vw - var(--hi-strip)); }
 .hi-rec tr.hi-row[aria-expanded="true"] { background: #eef3fb; }
 .hi-rec tr[data-actor="student"] td.hi-actor { color: #1d5c2e; font-weight: 600; }
 .hi-rec tr[data-actor="hazbot"] td.hi-actor { color: #8a3b00; font-weight: 600; }
+.hi-rec tr[data-actor="sibling"] td.hi-actor { color: #5b2d8a; font-weight: 600; }
 .hi-rec tr[data-kind="support"] td.hi-what, .hi-rec tr[data-kind="elicitation"] td.hi-what { font-weight: 600; }
 .hi-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
 .hi-json { margin: 0; padding: 6px; background: #f6f3ed; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }

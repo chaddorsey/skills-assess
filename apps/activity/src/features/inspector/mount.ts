@@ -290,7 +290,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
     const e = entries().find((x) => x.seq === seq);
     if (e) {
       hiddenKinds.delete(e.kind);
-      for (const a of ["student", "hazbot", "activity"] as const) hiddenActors.delete(a);
+      for (const a of ["student", "hazbot", "activity", "sibling"] as const) hiddenActors.delete(a);
     }
     expanded.add(seq);
     render();
