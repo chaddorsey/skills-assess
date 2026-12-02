@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12, 13, 16 and 17 added by the orchestrator and amendments 9, 10, 11, 14, 15, 18, 19 and 20 ruled by the owner (see "Approval and amendments"); nothing executed yet
+status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12, 13, 16 and 17 added by the orchestrator and amendments 9, 10, 11, 14, 15, 18, 19 and 20 ruled by the owner, and amendment 21 (see "Approval and amendments"); nothing executed yet
 date: 2026-12-01
 ---
 
@@ -377,6 +377,18 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
     now `To think about`. If the owner meant the marks to be spoken, that is a one-line change in
     `apps/activity/src/features/statement-words.ts`. This closes what T3's tick note listed as still
     owed.
+21. **Gate B and `geometry.spec.ts`** (the owner's ruling, 2026-12-02). `apps/activity/e2e/geometry.spec.ts`
+    failed two of its three runs in this plan's gates (on `6ce281d` and on `85c048f`; it passed on
+    `727327a`), each time at line 312: after the Spark button is pressed and the terrain clicked, no
+    spark registers within 10 s. `docs/completion/U10.md` on `main` records the same step failing
+    intermittently weeks earlier, with and without the code then under test (5 of 7 runs), and suggests
+    waiting for spark mode before clicking; that was never done. The spec loads the page with no
+    `engine=` and no `family=`, so none of this plan's code is mounted on it. The orchestrator asked
+    whether one clean rerun is enough to close the plan or the spec should be fixed first. Owner:
+    "Either a single clean pass or slightly changed spec is fine on gate B." So for this plan's gate B
+    a single clean pass of `geometry` on the final commit counts, with its earlier failures recorded;
+    and the spec may be changed slightly to wait on real state before that click, with no assertion
+    removed or loosened, if a clean pass does not come.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test
