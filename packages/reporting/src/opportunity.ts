@@ -1,0 +1,139 @@
+// Opportunity (plan 010, unit C5): whether an activity could have produced
+// evidence for an indicator at all. Decided from the ACTIVITY alone, never from
+// what a learner did there: two learners on the same activity always get the
+// same answer.
+//
+// The caller describes each activity as data (`ActivityOffer`): whether runs
+// can be made, which settings can be changed, whether zones exist, which
+// displays exist, whether the thinking box exists, which statements can be
+// posed and which of them compete. Each descriptor (descriptors.ts) has a need
+// over that offer (`DESCRIPTOR_NEEDS`). An indicator has an opportunity on an
+// activity when at least one descriptor bearing on it can be emitted for that
+// simulation and its need is met by the offer. "Opportunity" here means: an
+// evidence item THIS LAYER can extract could have arisen there. An indicator no
+// descriptor bears on (today 2.1, which needs words or a two-run citation) has
+// no opportunity anywhere until such a descriptor exists.
+
+import { DESCRIPTORS, type Descriptor, type DescriptorId } from "./descriptors";
+import { indicatorKey, type IndicatorRef } from "./frameworks";
+import type { ActivityRef } from "./refs";
+import type { Dimension } from "./runsets";
+import { kindOfStatement } from "./statements";
+
+// The displays and controls a descriptor can be about.
+export const OFFER_DISPLAYS = [
+  "graph",
+  "graph-range",
+  "vegetation-key",
+  "gauge",
+  "time-slider",
+  "pause",
+  "levee",
+  "map-click",
+  "permeability-layer",
+  "map-layer",
+] as const;
+export type OfferDisplay = (typeof OFFER_DISPLAYS)[number];
+
+export interface OfferedSetting {
+  readonly name: string;
+  // Its dimension for the systems profile's S1, or null when it has none (or
+  // none is decided, as wind speed today).
+  readonly dimension: Dimension | null;
+}
+
+export interface OfferedStatement {
+  readonly id: string;
+  // Whether the statement states a common misconception (its idea node's kind).
+  readonly misconception: boolean;
+}
+
+// What one activity offers, as the caller reads it from the activity's page
+// configuration and statement table. Plain data.
+export interface ActivityOffer {
+  readonly activity: ActivityRef;
+  // A run can be made to its end here.
+  readonly runs: boolean;
+  // The settings a student can change between runs.
+  readonly settings: readonly OfferedSetting[];
+  // Settings can differ between the zones of one run (wildfire).
+  readonly zones: boolean;
+  readonly displays: readonly OfferDisplay[];
+  readonly thinkingBox: boolean;
+  // The statements that can be posed here (their claim kind or "about" label
+  // is read from the claim-kinds table).
+  readonly statements: readonly OfferedStatement[];
+  // Pairs of statement ids, both posable here, whose ideas compete.
+  readonly competing: readonly (readonly [string, string])[];
+}
+
+const settingsAtLeast = (o: ActivityOffer, n: number): boolean => o.runs && o.settings.length >= n;
+const zonesAtLeast = (o: ActivityOffer, n: number): boolean => o.runs && o.zones && o.settings.length >= n;
+const hasDimension = (o: ActivityOffer, d: Dimension): boolean => o.runs && o.settings.some((s) => s.dimension === d);
+const shows = (o: ActivityOffer, d: OfferDisplay): boolean => o.displays.includes(d);
+const posable = (o: ActivityOffer): boolean => o.statements.length > 0;
+const withClaimKind = (o: ActivityOffer): boolean => o.statements.some((s) => {
+  const k = kindOfStatement(s.id);
+  return k !== undefined && "claim" in k;
+});
+const aboutModelLimits = (o: ActivityOffer): boolean => o.statements.some((s) => {
+  const k = kindOfStatement(s.id);
+  return k !== undefined && "about" in k && k.about === "model-limits";
+});
+
+// What each descriptor needs from an activity before it could fire there. A
+// test checks every descriptor has an entry.
+export const DESCRIPTOR_NEEDS: Readonly<Record<DescriptorId, (o: ActivityOffer) => boolean>> = {
+  "ran-a-set-up": (o) => o.runs,
+  "ran-pair-differing-in-one-variable": (o) => settingsAtLeast(o, 1),
+  "ran-pair-differing-in-two-variables": (o) => settingsAtLeast(o, 2),
+  "ran-pair-differing-in-several-variables": (o) => settingsAtLeast(o, 3),
+  "repeated-a-set-up": (o) => o.runs,
+  "tried-same-change-under-two-circumstances": (o) => settingsAtLeast(o, 2),
+  "returned-to-an-earlier-set-up": (o) => settingsAtLeast(o, 1),
+  "touched-materials-by-varying-a-setting": (o) => hasDimension(o, "materials"),
+  "touched-space-by-varying-a-setting": (o) => hasDimension(o, "space"),
+  "touched-time-by-varying-a-setting": (o) => hasDimension(o, "time"),
+  "varied-rain-ground-water-and-land-across-runs": (o) => settingsAtLeast(o, 3),
+  "ran-zones-differing-in-one-variable": (o) => zonesAtLeast(o, 1),
+  "ran-zones-differing-in-two-variables": (o) => zonesAtLeast(o, 2),
+  "ran-zones-differing-in-several-variables": (o) => zonesAtLeast(o, 3),
+  "opened-the-graph": (o) => shows(o, "graph"),
+  "toggled-the-graph-range": (o) => shows(o, "graph-range"),
+  "opened-the-vegetation-key": (o) => shows(o, "vegetation-key"),
+  "opened-a-gauge": (o) => shows(o, "gauge"),
+  "opened-a-second-gauge": (o) => shows(o, "gauge"),
+  "moved-the-time-slider": (o) => shows(o, "time-slider"),
+  "paused-a-run-midway": (o) => o.runs && shows(o, "pause"),
+  "placed-or-removed-a-levee": (o) => shows(o, "levee"),
+  "clicked-a-place-on-the-map": (o) => shows(o, "map-click"),
+  "opened-the-permeability-layer": (o) => shows(o, "permeability-layer"),
+  "opened-a-map-layer": (o) => shows(o, "map-layer"),
+  "touched-materials-in-a-framed-idea": (o) => o.thinkingBox,
+  "touched-space-in-a-framed-idea": (o) => o.thinkingBox,
+  "touched-time-in-a-framed-idea": (o) => o.thinkingBox,
+  "wondered-about-a-statement": (o) => posable(o),
+  "ran-after-wondering": (o) => posable(o) && o.runs,
+  "ran-after-framing-an-idea": (o) => o.thinkingBox && o.runs,
+  "cited-runs-for-a-statement": (o) => posable(o) && o.runs,
+  "cited-run-bearing-on-claim": (o) => withClaimKind(o) && o.runs,
+  "tested-statement-before-answering": (o) => posable(o) && o.runs,
+  "answered-competing-statements": (o) => o.competing.length > 0,
+  "disagreed-with-a-misconception-citing-a-run": (o) => o.runs && o.statements.some((s) => s.misconception),
+  "answered-a-statement-about-model-limits": (o) => aboutModelLimits(o),
+  "cited-an-earlier-run": (o) => posable(o) && o.runs,
+  "cited-a-run-in-the-thinking-box": (o) => o.thinkingBox && o.runs,
+};
+
+// The descriptors that could fire on this activity.
+export function possibleDescriptors(offer: ActivityOffer): readonly Descriptor[] {
+  return (DESCRIPTORS as readonly Descriptor[]).filter(
+    (d) => d.sims.includes(offer.activity.sim) && DESCRIPTOR_NEEDS[d.id as DescriptorId](offer),
+  );
+}
+
+// Whether the activity could have produced evidence for the indicator.
+export function hasOpportunity(offer: ActivityOffer, indicator: IndicatorRef): boolean {
+  const key = indicatorKey(indicator);
+  return possibleDescriptors(offer).some((d) => d.bearsOn.some((b) => indicatorKey(b) === key));
+}

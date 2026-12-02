@@ -493,7 +493,20 @@ amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not
     not; running the extractors twice over `fixtures/wildfire-model/evidence-statement.jsonl` and the
     eight `fixtures/wildfire-model/engine/*.jsonl` gives identical bytes; no descriptor reads the text
     of a thinking entry or a prediction (a test over the extractor's inputs).
-- [ ] **C5: Weighing and automatic levels.**
+- [x] **C5: Weighing and automatic levels.**
+  *(Ticked 2026-12-02 as built to its metrics; rule set 1 is a DRAFT until the owner reviews it (K3).
+  The orchestrator read the 18 rules and reran `tsc` and Vitest in `packages/reporting` (69 passed)
+  and the rules document's generator (`59affa85…`, the same on a rerun). Not rerun, to keep the machine
+  quiet: `npm run test:scripts` (the C5 agent reported 81). **A consequence the owner must rule on:**
+  plan 007's card stamps every statement answer `prompted-content`, and this goal's metric caps a
+  packet whose items are all prompted at the first level. Together they mean that on today's records
+  every indicator evidenced through statement answers (1.1, 1.3, 2.2, 3.1, 4.1, 4.2) can only be rated
+  Exploring; only 1.2 (to Integrating) and 3.2 (to Analyzing) can go higher. The cap is the
+  orchestrator's metric, written from the dashboard sketch and the rubric's "with coaching" wording;
+  no rubric cell states it as a blanket rule. It is put to the owner with rule set 1's review. Also for
+  that review: every rule needs "at least one" piece of evidence because the progression gives no
+  counts; nine indicator levels have no rule (listed in the rule set's `notRuled`); no rule reaches
+  Extending. Evidence: `docs/completion/C5.md`, `docs/pedagogy/CT-RULES-1.md`.)*
   - **What:** rule set 1 as data (`packages/reporting/rules/ct-rules-1.json`), and the function that
     applies a rule set to a packet. Assistance moves a level as the progression's wording does.
     `no-opportunity` when the activity never offered the indicator (decided from the activity's

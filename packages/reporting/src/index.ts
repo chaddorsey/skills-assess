@@ -14,3 +14,5 @@ export * from "./descriptors";
 export * from "./extract";
 export * from "./runsets";
 export * from "./statements";
+export * from "./opportunity";
+export * from "./rules";
