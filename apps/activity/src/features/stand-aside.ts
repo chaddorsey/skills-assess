@@ -1,12 +1,15 @@
 // Plan 008, unit A4 (amendment 13): while siblings are on the stage, Hazbot's
 // standing spot avoids every occupied slot: Hazbot's box overlaps no
-// on-stage sibling's box. Pure geometry, so the rule is unit-tested
-// (stand-aside.test.ts); features/actions.ts feeds it Hazbot's extent and the
-// siblings' boxes through the page family's `bodies()` port.
+// on-stage sibling's box. Amendment 18 (owner, 2026-12-02: "yes"): the
+// siblings' sign boards on the stage are obstacles too, alongside their
+// bodies. Pure geometry, so the rule is unit-tested (stand-aside.test.ts);
+// features/actions.ts feeds it Hazbot's extent and the obstacles (the
+// siblings' body boxes and board boxes) through the page family's `bodies()`
+// and `boards()` ports. "A box" below is any obstacle, body or board.
 //
 // The rule, deterministic:
 //  1. Hazbot's box at a foot point is the foot point plus its extent. A spot
-//     whose box, grown by `gap` on every side, meets no sibling's box is kept
+//     whose box, grown by `gap` on every side, meets no obstacle is kept
 //     unchanged (so with no family, or with siblings off stage, nothing moves).
 //  2. Otherwise three candidates are made from it, each by moving in one
 //     direction only, past every box in the way (repeated until clear):
@@ -19,9 +22,10 @@
 //     nearest the original spot (straight-line distance) wins; ties go left,
 //     then right, then up.
 //  4. If none is both inside and clear, each candidate is clamped into
-//     `bounds`, and the one whose box overlaps the siblings' boxes least (in
-//     px²) wins, ties as in 3. This is the only case in which an overlap can
-//     remain; it needs the siblings to fill the screen's width and height.
+//     `bounds`, and the one whose box overlaps the obstacles least (in px²)
+//     wins, ties as in 3. This is the only case in which an overlap can
+//     remain; it needs the obstacles to fill the screen's width and height.
+// A moved spot gives up the pointing reach: avoiding the overlap wins.
 import type { Point } from "@hazbot/contracts";
 
 export interface Box {
@@ -90,21 +94,35 @@ const within = (p: Point, b: Bounds): boolean => p.x >= b.minX && p.x <= b.maxX 
 const clampTo = (p: Point, b: Bounds): Point => ({ x: Math.min(b.maxX, Math.max(b.minX, p.x)), y: Math.min(b.maxY, Math.max(b.minY, p.y)) });
 const dist = (a: Point, b: Point): number => Math.hypot(a.x - b.x, a.y - b.y);
 
-/** Where Hazbot stands instead of `spot` so that its box meets no sibling's box (see the rule above). */
-export function standAside(spot: Point, extent: Extent, occupied: readonly Box[], bounds: Bounds, gap = STAND_ASIDE_GAP): Point {
-  if (occupied.length === 0 || blocking(spot, extent, occupied, gap).length === 0) return spot;
+/** How a spot was placed: kept, a clear candidate (step 3), or the least-overlap fallback (step 4). */
+export type Placement = "kept" | Direction | "fallback";
+
+/** Where Hazbot stands instead of `spot` so that its box meets no obstacle, and which step of the rule placed it. */
+export function placeAside(
+  spot: Point,
+  extent: Extent,
+  occupied: readonly Box[],
+  bounds: Bounds,
+  gap = STAND_ASIDE_GAP,
+): { spot: Point; how: Placement } {
+  if (occupied.length === 0 || blocking(spot, extent, occupied, gap).length === 0) return { spot, how: "kept" };
   const candidates = DIRECTIONS.map((d) => slide(spot, d, extent, occupied, gap));
-  let best: Point | null = null;
-  for (const c of candidates) {
-    if (!within(c, bounds) || blocking(c, extent, occupied, gap).length > 0) continue;
-    if (best === null || dist(c, spot) < dist(best, spot)) best = c;
-  }
-  if (best) return best;
+  let best: number | null = null;
+  candidates.forEach((c, i) => {
+    if (!within(c, bounds) || blocking(c, extent, occupied, gap).length > 0) return;
+    if (best === null || dist(c, spot) < dist(candidates[best]!, spot)) best = i;
+  });
+  if (best !== null) return { spot: candidates[best]!, how: DIRECTIONS[best]! };
   const covered = (p: Point): number => occupied.reduce((s, b) => s + overlapArea(boxAt(p, extent), b), 0);
   let fallback = clampTo(candidates[0]!, bounds);
   for (const c of candidates.slice(1).map((x) => clampTo(x, bounds))) {
     const d = covered(c) - covered(fallback);
     if (d < 0 || (d === 0 && dist(c, spot) < dist(fallback, spot))) fallback = c;
   }
-  return fallback;
+  return { spot: fallback, how: "fallback" };
+}
+
+/** Where Hazbot stands instead of `spot` so that its box meets no obstacle (see the rule above). */
+export function standAside(spot: Point, extent: Extent, occupied: readonly Box[], bounds: Bounds, gap = STAND_ASIDE_GAP): Point {
+  return placeAside(spot, extent, occupied, bounds, gap).spot;
 }

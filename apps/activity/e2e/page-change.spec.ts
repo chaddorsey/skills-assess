@@ -15,9 +15,11 @@
 //     page". The simulation reloads with A2P4's parameters in the same iframe,
 //     the LARA host answers the new document's hello again, and the record
 //     carries on:
-//      - the press appends exactly one entry, the `rung` entry for A2P4, at a
-//        higher seq than the answer, and no `action-dispatched` entry; the
-//        only action type about pages is `nextPage` (M5), and none is recorded;
+//      - the press appends the `rung` entry for A2P4, at a higher seq than
+//        the answer, then one `uptake` of `superseded` (stamped A2P4) for each
+//        engine support open at the press, named by `supportSeq`, and nothing
+//        else: no `action-dispatched` entry; the only action type about pages
+//        is `nextPage` (M5), and none is recorded;
 //      - seq strictly increasing (each the last + 1) across the change;
 //      - the learner state across pages (the inspector's derivation, on the
 //        debug handle) still holds the earlier `ideas` items, unchanged;
@@ -30,7 +32,8 @@
 //     dispatched as source `script` through the page's debug dispatch handle
 //     (as the other specs dispatch actions); the record holds one
 //     `action-dispatched` for it followed at once by the one `rung` entry for
-//     A2P4, seq keeps increasing, the earlier `ideas` items are still in the
+//     A2P4 and then, as in (a), one `uptake` of `superseded` per engine
+//     support open at the change and nothing else; seq keeps increasing, the earlier `ideas` items are still in the
 //     learner state, and the button is still not in the page.
 //
 // Sparks are placed as statement.spec.ts places them: the spec reads the
@@ -251,6 +254,16 @@ async function waitForEnd(page: Page, before: number): Promise<void> {
   expect(ended.data.reason).toBe("ByItself");
 }
 
+// The engine's supports open at `seq`: a `support` entry at or before it with
+// no `uptake` naming it at or before it (every support gets exactly one uptake:
+// engine/ladder/episode.ts).
+function openSupportsAt(rec: any[], seq: number): any[] {
+  return rec.filter((e) => e.kind === "support" && e.seq <= seq && !rec.some((u) => u.kind === "uptake" && u.supportSeq === e.seq && u.seq <= seq));
+}
+// The uptake a page change appends for open support `s`, at `seq`.
+const supersededBy = (s: any, seq: number) => ({ seq, at: expect.any(Number), rung: "a2p4", kind: "uptake", supportSeq: s.seq, outcome: "superseded" });
+const supportNote = (s: any) => ({ seq: s.seq, rung: s.rung, intent: s.intent, target: s.target, ladderRung: s.ladderRung, presenter: s.presenter, source: s.source, words: s.words });
+
 test.afterAll(() => {
   console.log(`PAGE-CHANGE-NOTES ${JSON.stringify(notes)}`);
 });
@@ -319,9 +332,22 @@ test("(a) A2P3: answer a statement, press Next page; A2P4 loads in the same fram
 
   // ---- the record
   const rec = await record(page);
-  // The press appended exactly one entry: the rung entry for A2P4.
+  // What the press appended, exactly: the rung entry for A2P4, then one
+  // `uptake` of `superseded` for each engine support open at the press (a new
+  // page visit ends the open ladder episode: engine/ladder/index.ts, the
+  // `rung` case; "every support gets exactly one uptake"), each naming its
+  // support by `supportSeq`, in the order the supports were given; nothing
+  // else. The uptake is stamped A2P4: an entry carries the page current when
+  // it is appended (contracts `EntryBase.rung`), and it is appended after the
+  // rung entry; `supportSeq` ties it to its A2P3 support.
+  const open = openSupportsAt(rec, around.before);
+  notes.openAtPress = open.map(supportNote);
   const appended = rec.filter((e) => e.seq > around.before && e.seq <= around.after);
-  expect(appended).toEqual([{ seq: around.before + 1, at: expect.any(Number), rung: "a2p4", kind: "rung", enteredRung: "a2p4" }]);
+  expect(appended).toEqual([
+    { seq: around.before + 1, at: expect.any(Number), rung: "a2p4", kind: "rung", enteredRung: "a2p4" },
+    ...open.map((s, i) => supersededBy(s, around.before + 2 + i)),
+  ]);
+  for (const s of open) expect(rec.filter((e) => e.kind === "uptake" && e.supportSeq === s.seq), `support ${s.seq}: one uptake`).toHaveLength(1);
   const rung = appended[0];
   expect(rung.seq).toBeGreaterThan(answer.seq);
   expect(rec.filter((e) => e.kind === "rung" && e.seq > answer.seq)).toEqual([rung]);
@@ -415,6 +441,19 @@ test("(c) M5, A2P3 with nextbutton=0: no button; nextPage dispatched as source s
   expect(rec.filter((e) => e.kind === "action-rejected" && e.action?.type === "nextPage")).toEqual([]);
   const rungs = rec.filter((e) => e.kind === "rung" && e.seq > answer.seq);
   expect(rungs).toEqual([{ seq: out.accepted.seq + 1, at: expect.any(Number), rung: "a2p4", kind: "rung", enteredRung: "a2p4" }]);
+  // What the change appended, exactly, as in (a): the action-dispatched entry,
+  // the rung entry for A2P4, then one `uptake` of `superseded` for each engine
+  // support open when the action was dispatched, each named by `supportSeq`
+  // and stamped A2P4; nothing else in between (the realiser runs the change
+  // synchronously once the action-dispatched entry is written).
+  const openC = openSupportsAt(rec, out.accepted.seq - 1);
+  notes.cOpenAtChange = openC.map(supportNote);
+  expect(rec.filter((e) => e.seq >= out.accepted.seq && e.seq <= out.accepted.seq + 1 + openC.length)).toEqual([
+    dispatched[0],
+    rungs[0],
+    ...openC.map((s, i) => supersededBy(s, out.accepted.seq + 2 + i)),
+  ]);
+  for (const s of openC) expect(rec.filter((e) => e.kind === "uptake" && e.supportSeq === s.seq), `support ${s.seq}: one uptake`).toHaveLength(1);
   expect(out.accepted.seq).toBeGreaterThan(answer.seq);
   for (let i = 1; i < rec.length; i++) expect(rec[i].seq, `entry ${i}`).toBe(rec[i - 1].seq + 1);
   expect(rec.filter((e) => e.kind === "session")).toHaveLength(1);

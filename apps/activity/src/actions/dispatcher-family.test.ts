@@ -15,6 +15,7 @@ import {
   isFamilyAction,
 } from "./dispatcher";
 import type { DispatcherOptions, FamilyOps, FamilyPort, SignOrigin } from "./dispatcher";
+import { DELIBERATE_LAYOUT } from "../realisers/family";
 
 const flush = async () => {
   for (let i = 0; i < 20; i++) await Promise.resolve();
@@ -470,5 +471,102 @@ describe("the family's actions (plan 008, unit A2)", () => {
     expect(queued.outcome()).toMatchObject({ ok: false, code: "expired", reason: "the dispatcher was disposed before this could start" });
     expect(w.ofKind("action-expired")).toHaveLength(1);
     expect(w.dispatcher.familyQueued()).toBe(0);
+  });
+});
+
+// ---- Plan 008 amendment 18: statement signs use the stagger layout -------------------
+
+describe("statement signs use stagger (plan 008, amendment 18)", () => {
+  const ST = [
+    { sibling: "chick", idea: "idea-1", text: "Fire climbs hills." },
+    { sibling: "crocodile", idea: "ST-W-021", text: "A statement." },
+  ];
+  const FREE = [
+    { sibling: "chick", idea: "idea-1", text: "Fire climbs hills." },
+    { sibling: "crocodile", idea: "idea-2", text: "Wind." },
+  ];
+  const ready = () => {
+    const f = fakeFamily();
+    f.mount();
+    for (const s of ["chick", "crocodile", "rabbit"] as const) f.onStage.add(s);
+    return f;
+  };
+  const tail = "and statement signs use the stagger layout (plan 008 amendment 17)";
+
+  it("showSigns with a statement in plain or focus is refused through the gate, naming the sign and the layout, and recorded", () => {
+    for (const layout of ["plain", "focus"] as const) {
+      const f = ready();
+      const w = world(f.port);
+      const action = { type: "showSigns", presenter: "sibling", signs: ST, layout };
+      const reason = `showSigns is refused: sign 2 (crocodile) holds statement ST-W-021 in the ${layout} layout, ${tail}`;
+      expect(w.dispatcher.dispatch(script(action)).outcome(), layout).toMatchObject({ ok: false, code: "refused", reason });
+      expect(w.ofKind("action-rejected").map((e) => [e.source, e.action, e.code, e.reason])).toEqual([["script", action, "refused", reason]]);
+      expect(w.ofKind("action-dispatched")).toEqual([]);
+      expect(f.calls).toEqual([]);
+    }
+  });
+
+  it("showSigns with a statement in stagger is realised", async () => {
+    const f = ready();
+    const w = world(f.port);
+    const h = w.dispatcher.dispatch(script({ type: "showSigns", presenter: "sibling", signs: ST, layout: "stagger" }));
+    expect(h.outcome()).toMatchObject({ ok: true });
+    expect(f.calls).toEqual(["showSigns stagger chick=idea-1:Fire climbs hills.,crocodile=ST-W-021:A statement."]);
+    expect(w.ofKind("action-rejected")).toEqual([]);
+  });
+
+  it("showSigns with free ids only keeps every layout", () => {
+    for (const layout of ["plain", "focus", "stagger"] as const) {
+      const f = ready();
+      const w = world(f.port);
+      expect(w.dispatcher.dispatch(script({ type: "showSigns", presenter: "sibling", signs: FREE, layout })).outcome(), layout).toMatchObject({ ok: true });
+    }
+  });
+
+  it("familyDeliberate always ends in stagger (it has no layout), so a statement is realised", () => {
+    expect(DELIBERATE_LAYOUT).toBe("stagger");
+    for (const signs of [ST, FREE]) {
+      const f = ready();
+      const w = world(f.port);
+      expect(w.dispatcher.dispatch(script({ type: "familyDeliberate", presenter: "sibling", signs })).outcome()).toMatchObject({ ok: true });
+      expect(f.calls).toHaveLength(1);
+    }
+  });
+
+  it("changeSign to a statement is checked against the layout in force: refused in plain or focus (and plain when the family cannot say), realised in stagger", () => {
+    const change = { type: "changeSign", presenter: "sibling", sibling: "rabbit", idea: "ST-W-002", text: "A statement." };
+    for (const layout of ["plain", "focus", undefined] as const) {
+      const f = ready();
+      if (layout) f.ops.signLayout = () => layout;
+      const w = world(f.port);
+      const reason = `changeSign is refused: rabbit's sign would hold statement ST-W-002 in the ${layout ?? "plain"} layout in force, ${tail}`;
+      expect(w.dispatcher.dispatch(script(change)).outcome(), String(layout)).toMatchObject({ ok: false, code: "refused", reason });
+      expect(w.ofKind("action-rejected").map((e) => e.reason)).toEqual([reason]);
+      expect(f.calls).toEqual([]);
+    }
+    const f = ready();
+    f.ops.signLayout = () => "stagger";
+    const w = world(f.port);
+    expect(w.dispatcher.dispatch(script(change)).outcome()).toMatchObject({ ok: true });
+    expect(f.calls).toEqual(["changeSign rabbit=ST-W-002:A statement."]);
+  });
+
+  it("changeSign to a free id is realised whatever the layout in force", () => {
+    for (const layout of ["plain", "focus", "stagger", undefined] as const) {
+      const f = ready();
+      if (layout) f.ops.signLayout = () => layout;
+      const w = world(f.port);
+      const out = w.dispatcher.dispatch(script({ type: "changeSign", presenter: "sibling", sibling: "chick", idea: "idea-9", text: "Slope." })).outcome();
+      expect(out, String(layout)).toMatchObject({ ok: true });
+    }
+  });
+
+  it("the page's own refusals come first: no family, and a sibling off the stage, are reported as before", () => {
+    const action = { type: "showSigns", presenter: "sibling", signs: ST, layout: "plain" };
+    expect(world().dispatcher.dispatch(script(action)).outcome()).toMatchObject({ reason: "this page has no family" });
+    const f = fakeFamily();
+    f.mount();
+    f.onStage.add("chick");
+    expect(world(f.port).dispatcher.dispatch(script(action)).outcome()).toMatchObject({ reason: "crocodile is not on the stage" });
   });
 });

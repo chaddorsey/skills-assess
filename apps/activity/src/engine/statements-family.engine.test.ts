@@ -301,7 +301,7 @@ describe("with the family, a sibling poses the statement the policy chooses (pla
     expect(enter).toMatchObject({ source: "rules", action: { type: "familyEnter", siblings: ["chick"] } });
     expect(show).toMatchObject({
       source: "rules",
-      action: { type: "showSigns", presenter: "sibling", signs: [{ sibling: "chick", idea: "ST-W-012", text: words("ST-W-012") }], layout: "plain" },
+      action: { type: "showSigns", presenter: "sibling", signs: [{ sibling: "chick", idea: "ST-W-012", text: words("ST-W-012") }], layout: "stagger" },
     });
     // The posing, after the sign's entry, with the sibling and that entry's seq.
     expect(posing).toEqual({
@@ -317,7 +317,7 @@ describe("with the family, a sibling poses the statement the policy chooses (pla
       supportSeq: support!.seq,
       shownSeq: show!.seq,
     });
-    expect(w.family!.calls).toEqual(["enter chick", `showSigns plain chick=ST-W-012:${words("ST-W-012")}`]);
+    expect(w.family!.calls).toEqual(["enter chick", `showSigns stagger chick=ST-W-012:${words("ST-W-012")}`]);
     // The card is not shown until the sign is picked.
     expect(card(w)).toBeNull();
     // Every request on the statement's path is the engine's own (`rules`); none is a model's.
@@ -498,7 +498,7 @@ describe("a model never puts words on a sign (plan 008, the owner's 1A)", () => 
     const w = load();
     const out = await w.dispatch({
       source: "model",
-      action: { type: "showSigns", presenter: "sibling", signs: [{ sibling: "chick", idea: "ST-W-012", text: words("ST-W-012") }], layout: "plain" },
+      action: { type: "showSigns", presenter: "sibling", signs: [{ sibling: "chick", idea: "ST-W-012", text: words("ST-W-012") }], layout: "stagger" },
     }).accepted;
     expect(out.ok).toBe(false);
     expect(w.of("action-rejected").at(-1)).toMatchObject({ source: "model", code: "not-permitted" });

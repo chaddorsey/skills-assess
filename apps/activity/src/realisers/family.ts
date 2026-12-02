@@ -14,15 +14,48 @@
 //    raising, holding a sign). While the family loads nobody is on the stage,
 //    so such an action is refused then too, with the same reason.
 //
+// Amendment 18 (owner, 2026-12-02, "go with your recommendation"): a
+// statement sign (a sign whose idea is a statement id, `ST-…`) is shown only
+// in the `stagger` layout, the one every approved statement fits on every
+// sibling (amendment 17). A sign-word action that would put a statement on a
+// board in any other layout is refused, naming the sign and the layout. The
+// rule sits here, with the other refusals that need more than the action's
+// own form, and after them: the page and its siblings are checked first, so
+// an action without a family is still refused "this page has no family".
+//  - showSigns: its own `layout`;
+//  - familyDeliberate: it has no layout parameter; the huddle always ends in
+//    `stagger` (DELIBERATE_LAYOUT; FR-12, `deliberateSigns` passes it), so it
+//    is never refused by this rule;
+//  - changeSign: it has no layout parameter either; the board is produced
+//    afresh in the layout in force for the shown signs (`signLayout()`, the
+//    last showSigns' or huddle's layout; `plain` when none was shown, as
+//    features/family.ts's changeSign falls back), and that is what is checked.
+// Free ids (`idea-<n>`) are shown in any layout.
+//
 // What `done` means (amendment 6): enter/leave, every named sibling's
 // entrance or exit resolved; showSigns/changeSign, every board laid out;
 // lowerSigns/raiseSign, the sign state reached; siblingReact, the clip ended;
 // siblingLookAt, at once; siblingPointAt, the point pose started.
 
-import type { ActionOf, Point, SiblingId, Target } from "@hazbot/contracts";
+import type { ActionOf, Point, SiblingId, Sign, SignLayout, Target } from "@hazbot/contracts";
 import type { FamilyOps, FamilyPort, RealiserContext, RealiserResult, SignOrigin } from "./types";
 
 export const NO_FAMILY = "this page has no family";
+
+// Amendment 18: the layout statement signs use, and the one the huddle ends in.
+export const STATEMENT_LAYOUT: SignLayout = "stagger";
+export const DELIBERATE_LAYOUT: SignLayout = "stagger";
+const isStatement = (idea: string): boolean => idea.startsWith("ST-");
+const AMENDMENT_18 = `statement signs use the ${STATEMENT_LAYOUT} layout (plan 008 amendment 17)`;
+
+// Why these signs may not be shown in `layout`, or null when they may.
+function statementLayoutRefusal(type: string, signs: readonly Sign[], layout: SignLayout): string | null {
+  if (layout === STATEMENT_LAYOUT) return null;
+  const i = signs.findIndex((s) => isStatement(s.idea));
+  if (i < 0) return null;
+  const s = signs[i]!;
+  return `${type} is refused: sign ${i + 1} (${s.sibling}) holds statement ${s.idea} in the ${layout} layout, and ${AMENDMENT_18}`;
+}
 
 type Locate = (target: Target, context: RealiserContext) => { point: Point } | { reason: string };
 
@@ -92,6 +125,8 @@ export function createFamilyRealisers(locate: Locate) {
     familyDeliberate(action: ActionOf<"familyDeliberate">, context: RealiserContext): RealiserResult {
       const port = portOf(context, action.signs.map((s) => s.sibling));
       if ("reason" in port) return refuse(port.reason);
+      const wrong = statementLayoutRefusal("familyDeliberate", action.signs, DELIBERATE_LAYOUT);
+      if (wrong) return refuse(wrong);
       const origin: SignOrigin = { seq: null };
       let cancelled = false;
       const done = whenReady(port, (f) => (cancelled ? Promise.resolve() : f.deliberateSigns(action.signs, origin)));
@@ -107,6 +142,8 @@ export function createFamilyRealisers(locate: Locate) {
       if ("reason" in port) return refuse(port.reason);
       const f = present(port, siblings, false);
       if ("reason" in f) return refuse(f.reason);
+      const wrong = statementLayoutRefusal("showSigns", action.signs, action.layout);
+      if (wrong) return refuse(wrong);
       const origin: SignOrigin = { seq: null };
       return accepted(f.showSigns(action.signs, action.layout, origin), origin);
     },
@@ -116,6 +153,14 @@ export function createFamilyRealisers(locate: Locate) {
       if ("reason" in port) return refuse(port.reason);
       const f = present(port, [action.sibling], false);
       if ("reason" in f) return refuse(f.reason);
+      if (isStatement(action.idea)) {
+        const layout = f.signLayout?.() ?? "plain";
+        if (layout !== STATEMENT_LAYOUT) {
+          return refuse(
+            `changeSign is refused: ${action.sibling}'s sign would hold statement ${action.idea} in the ${layout} layout in force, and ${AMENDMENT_18}`,
+          );
+        }
+      }
       const origin: SignOrigin = { seq: null };
       return accepted(f.changeSign({ sibling: action.sibling, idea: action.idea, text: action.text }, origin), origin);
     },

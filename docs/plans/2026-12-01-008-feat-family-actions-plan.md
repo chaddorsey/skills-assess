@@ -1,7 +1,7 @@
 ---
 title: "feat: family actions in the dispatcher — signs, the sibling presenter, the signPicked event, every page (preparatory for plan 007)"
 type: feat
-status: approved by the owner 2026-12-01 with the answers in amendments 1-16; all units A1-A6 done on branch family-actions
+status: approved by the owner 2026-12-01 with the answers in amendments 1-16; all units A1-A6 done on branch family-actions; amendment 17 (2026-12-02) measures full statements on the signs; amendment 18 (2026-12-02) makes statement signs stagger-only and the signs stand-aside obstacles
 date: 2026-12-01
 ---
 
@@ -317,3 +317,89 @@ leaves a detail open; each says so. The owner may overrule any reading.
       boxes at least 8.9 px above the toolbar.
     - **Check.** `family-pages.spec.ts` now asserts that no control of a page's anchor table is covered by
       a sibling's body box or board, on all six pages.
+
+17. **Signs carry full statements** (dated 2026-12-02; a measurement, not a change of rule). The owner, to
+    the session orchestrating plans 007 and 008, 2026-12-02 (relayed, not verbatim): the family's signs
+    will carry plan 007's approved statements as full sentences; the examples given were 91 and 107
+    characters long. A4 had shown only short texts (`docs/completion/008-A4.md`, "Sign texts": plain boards
+    with about 30 characters overlapped on wildfire). Measured on branch `sign-length` (from `main`
+    `ef90156`); full numbers in `docs/completion/008-sign-length.md`.
+    - **The bank.** 53 `ST-` statements, read from branch `statements` at `c7d8226`
+      (`docs/pedagogy/store/approved-statements.json`; shown text = `new_wording` if non-null, else
+      `original`), snapshotted in `apps/activity/src/features/sign-length.statements.json`. Longest
+      ST-W-021 (118 characters), ST-W-011 (117), ST-W-002 (112).
+    - **Stagger (the owner's layout, FR-12 "Staggered is good"; `familyDeliberate`'s default): every
+      statement fits every sibling**, shown on its own, with no overflow, at 17-18 px (never the 14 px
+      minimum). Largest boards: chick 9 x 6 cells (stagger's cap is 9 wide and, at the 3:2 target shape,
+      `max(4, round(9 / 1.5))` = 6 tall: `sign-text.ts`, owner 2026-11-30; unchanged here), crocodile
+      7 x 4, rabbit 6 x 4. The three longest together share 17 px.
+    - **Plain (C1 alone, 9 x 4 cap): four statements overflow the chick's board at 14 px**: ST-W-021
+      (118), ST-W-011 (117), ST-W-002 (112), ST-W-017 (100). Every statement fits the crocodile and the
+      rabbit at 18 px. The chick's plain board holds typical text (the bank's own words) up to 93-109
+      characters (smallest / median over 52 starts); its stagger board 168-193.
+    - **Reading: statement signs use `stagger`.** A `showSigns` that carries a statement should pass
+      `layout: "stagger"`. Nothing enforces this yet (the validator accepts any `SIGN_LAYOUTS` value);
+      whether to enforce it, or to give the chick a larger plain board, is the owner's.
+    - **Every page.** `apps/activity/e2e/family-pages-long.spec.ts` shows ST-W-021 (chick), ST-W-011
+      (crocodile) and ST-W-002 (rabbit) in stagger on A4's six pages at 1440 x 900 and asserts A4's checks
+      plus every board wholly inside the simulation rectangle and no overflow. **All six pass**: 17 px on
+      every board (chick 8 x 6, crocodile 6 x 4, rabbit 5 x 4), no overlap (smallest gap 31.7 px), every
+      board at least 197 px inside the rectangle, top of the upper row at y 213-258, no control covered.
+      Measured only: after stand-aside moved Hazbot up (Connected Bio A2P1, wildfire), its box overlapped
+      the crocodile's raised board by a 5-7 px strip (amendment 13 covers bodies only). No layout code
+      changed. The check without a browser is `apps/activity/src/features/sign-length.test.ts`, using the
+      page's own stagger rule (`staggerTextOptions`, `sharedSignPx`, moved into
+      `features/sign-length.ts` with no change of behaviour) and the browser's canvas widths, checked
+      against the page itself for all 53 x 3 x 2 layouts (identical cells, lines and overflow).
+
+18. **Statement signs use stagger; Hazbot stands clear of the signs** (dated 2026-12-02; owner decisions on
+    the two questions in `docs/completion/008-sign-length.md`, "For the owner", relayed by the session
+    orchestrating plans 007 and 008). Built on branch `sign-rules` (from `main` `6a35849`). Full numbers
+    are in `docs/completion/008-sign-rules.md`.
+    - **Stagger for statements.** The owner's words: **"go with your recommendation"** (the
+      recommendation was amendment 17's reading, that statement signs use `stagger`).
+      - **The rule.** A sign whose idea is a statement id (`ST-…`) is shown only in `stagger`. A
+        sign-word action that would show one in another layout is refused through the single gate, code
+        `refused`, recorded `action-rejected`. The reason names the sign, the layout and amendment 17,
+        e.g. `showSigns is refused: sign 2 (crocodile) holds statement ST-W-021 in the plain layout, and
+        statement signs use the stagger layout (plan 008 amendment 17)`. Free ids (`idea-<n>`) take any
+        layout.
+      - **Where.** In the family realisers (`realisers/family.ts`), with the other refusals that need
+        the page, and after them, so "this page has no family" still comes first. Not in the validator:
+        the validator checks form only, and `changeSign` needs the page.
+      - **`showSigns`:** its `layout`.
+      - **`familyDeliberate`:** no layout parameter; the huddle always ends in `stagger` (FR-12), now
+        passed explicitly, so it is never refused by this rule.
+      - **`changeSign`:** no layout parameter; its board is produced in the layout of the last
+        `showSigns` or huddle (`plain` if none). The family reports that layout through a new optional
+        `FamilyOps.signLayout()`, and a statement is refused unless it is `stagger`.
+      - **Committed scripts and specs:** none is refused. Every `ST-` sign in them is shown in
+        `stagger`, and `family-demo` uses free ids.
+    - **Boards are stand-aside obstacles.** The owner's word: **"yes"**.
+      - **The rule.** Amendment 13's rule is unchanged (8 px gap, left/right/up candidates, ties left,
+        right, up, least-overlap fallback, no down). Its obstacles are now the on-stage siblings' body
+        boxes and their sign boards (not stowed, sibling on stage). The boards come through the page
+        family's port as the bodies do (`boards()`), for `moveTo`/`stepTo` spots and `goHome`'s home.
+      - **Checked.** `family-pages.spec.ts` and `family-pages-long.spec.ts` assert on all six pages that
+        Hazbot's box overlaps no board after `pointAt` and after `goHome`, and that no spot was placed by
+        the fallback.
+    - **Evidence.**
+      - **Board overlap.** Hazbot over a raised stagger board was 105 x 6.9 px (Connected Bio A2P1,
+        Reset) and 96.6 x 5.1 px (wildfire, Restart) before this change, and is 0 on every page now.
+      - **What moved.** Only those two pages' spots moved again. Flood's and Connected Bio A11P2's spots
+        and home are unchanged.
+      - **Hand gap.** At the two moved spots the hand ends 281-296 px from the control's box (reach
+        given up, as amendment 13 allows). Before, at the bodies-only spots, it was roughly 200-240 px.
+      - **The fallback was never used,** so no bail-out fired.
+    - **Owner rulings on the findings** (2026-12-02, relayed by the coordinating session):
+      - **Hazbot over the Run button.** At Connected Bio A2P1, Hazbot's new spot (left, at the toolbar's
+        level) covers the Run button by 54.4-56.4 x 62.6 px while it points at Reset. The owner: **"This
+        is okay for now; we'll adjust as we go."** Accepted as measured; no code change.
+      - **The hand's gap.** At the moved spots the hand is 281-296 px from the control. The owner:
+        **"Let's leave this as well unless there is a clear and easy alternative."** None was seen, and
+        nothing was implemented. The hand sits at a fixed offset from the feet, so preferring the clear
+        candidate whose hand ends nearest the control picks the same spot as the current rule (nearest
+        the original spot) on both moved pages. The completion note gives the reasoning.
+      - **The placement difference under load.** Once, under load, Connected Bio A2P1 (long statements)
+        placed Hazbot right of the rabbit instead of left of the chick. It was clear of everything and
+        did not reproduce. The owner: **"fine."**
