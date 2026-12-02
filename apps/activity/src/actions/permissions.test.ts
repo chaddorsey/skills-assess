@@ -59,3 +59,35 @@ describe("permissions", () => {
     expect(checkPermission("script", { type: "goHome" }, broken).ok).toBe(true);
   });
 });
+
+// Plan 008, unit A1 (G2 as answered, amendment 2 "1A"; finding 6b).
+describe("permissions — the family", () => {
+  const signs = [{ sibling: "chick", idea: "idea-1", text: "t" }] as const;
+  const signWord: Action[] = [
+    { type: "showSigns", presenter: "sibling", signs, layout: "plain" },
+    { type: "changeSign", presenter: "sibling", sibling: "chick", idea: "idea-1", text: "t" },
+    { type: "familyDeliberate", presenter: "sibling", signs },
+  ];
+  const indicate: Action[] = [
+    { type: "familyEnter", siblings: ["chick"] },
+    { type: "familyLeave", siblings: ["chick"] },
+    { type: "lowerSigns", siblings: ["chick"] },
+    { type: "raiseSign", sibling: "chick", style: "thrust" },
+    { type: "siblingReact", sibling: "chick", emote: "celebrate" },
+    { type: "siblingLookAt", sibling: "chick", target: { kind: "surface", id: "sim" } },
+    { type: "siblingPointAt", sibling: "chick", target: { kind: "surface", id: "sim" } },
+  ];
+  it("a model may not put words on a sign; scripts and rules may", () => {
+    for (const action of signWord) {
+      const p = checkPermission("model", action);
+      expect(p, action.type).toMatchObject({ ok: false, code: "not-permitted" });
+      expect(checkPermission("script", action).ok).toBe(true);
+      expect(checkPermission("rules", action).ok).toBe(true);
+    }
+  });
+  it("a model may use the indicate-tier family actions", () => {
+    for (const action of indicate) {
+      expect(checkPermission("model", action), action.type).toEqual({ ok: true, tier: "indicate" });
+    }
+  });
+});

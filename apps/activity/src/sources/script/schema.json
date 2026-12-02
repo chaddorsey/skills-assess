@@ -46,7 +46,17 @@
         "hold",
         "operate",
         "setPrompt",
-        "clearPrompt"
+        "clearPrompt",
+        "familyEnter",
+        "familyLeave",
+        "familyDeliberate",
+        "showSigns",
+        "changeSign",
+        "lowerSigns",
+        "raiseSign",
+        "siblingReact",
+        "siblingLookAt",
+        "siblingPointAt"
       ]
     },
     "predicate": {
@@ -626,6 +636,337 @@
           "properties": {
             "type": {
               "const": "clearPrompt"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "siblings"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "familyEnter"
+            },
+            "siblings": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "chick",
+                  "crocodile",
+                  "rabbit"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "siblings"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "familyLeave"
+            },
+            "siblings": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "chick",
+                  "crocodile",
+                  "rabbit"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "presenter",
+            "signs"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "familyDeliberate"
+            },
+            "presenter": {
+              "enum": [
+                "sibling"
+              ]
+            },
+            "signs": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": [
+                  "sibling",
+                  "idea",
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "sibling": {
+                    "enum": [
+                      "chick",
+                      "crocodile",
+                      "rabbit"
+                    ]
+                  },
+                  "idea": {
+                    "type": "string",
+                    "pattern": "^(ST-[A-Z]+-\\d{3}|idea-\\d+)$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "presenter",
+            "signs",
+            "layout"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "showSigns"
+            },
+            "presenter": {
+              "enum": [
+                "sibling"
+              ]
+            },
+            "signs": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": [
+                  "sibling",
+                  "idea",
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "sibling": {
+                    "enum": [
+                      "chick",
+                      "crocodile",
+                      "rabbit"
+                    ]
+                  },
+                  "idea": {
+                    "type": "string",
+                    "pattern": "^(ST-[A-Z]+-\\d{3}|idea-\\d+)$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            },
+            "layout": {
+              "enum": [
+                "plain",
+                "stagger",
+                "focus"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "presenter",
+            "sibling",
+            "idea",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "changeSign"
+            },
+            "presenter": {
+              "enum": [
+                "sibling"
+              ]
+            },
+            "sibling": {
+              "enum": [
+                "chick",
+                "crocodile",
+                "rabbit"
+              ]
+            },
+            "idea": {
+              "type": "string",
+              "pattern": "^(ST-[A-Z]+-\\d{3}|idea-\\d+)$"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "pattern": "\\S"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "siblings"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "lowerSigns"
+            },
+            "siblings": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "chick",
+                  "crocodile",
+                  "rabbit"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "sibling",
+            "style"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "raiseSign"
+            },
+            "sibling": {
+              "enum": [
+                "chick",
+                "crocodile",
+                "rabbit"
+              ]
+            },
+            "style": {
+              "enum": [
+                "raise",
+                "thrust"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "sibling",
+            "emote"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "siblingReact"
+            },
+            "sibling": {
+              "enum": [
+                "chick",
+                "crocodile",
+                "rabbit"
+              ]
+            },
+            "emote": {
+              "enum": [
+                "react-positive",
+                "react-concern",
+                "celebrate"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "sibling",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "siblingLookAt"
+            },
+            "sibling": {
+              "enum": [
+                "chick",
+                "crocodile",
+                "rabbit"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "sibling",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "siblingPointAt"
+            },
+            "sibling": {
+              "enum": [
+                "chick",
+                "crocodile",
+                "rabbit"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/target"
             }
           }
         }

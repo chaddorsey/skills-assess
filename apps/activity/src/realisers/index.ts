@@ -43,6 +43,11 @@ const notYet = (type: string, unit: string) => (): RealiserResult =>
 const NO_CHARACTER = "no character is on the stage (character port not wired)";
 const NO_SURFACE = "the surface is not available (surface port not wired)";
 const NO_GATE = "covers and holds are not available (gate port not wired)";
+// Plan 008, amendment 9: without `?family=` every family action is refused
+// with this reason. Until unit A2 gives the page a family port, every page is
+// without one.
+const NO_FAMILY = "this page has no family";
+const noFamily = (): RealiserResult => refuse(NO_FAMILY);
 
 // Resolves a target to viewport pixels, or says why it cannot be reached.
 function locate(target: Target, context: RealiserContext): { point: Point } | { reason: string } {
@@ -125,5 +130,18 @@ export function createRealisers(context: RealiserContext): RealiserTable {
     // In the vocabulary, off for every source by default (D7), so unreachable
     // under DEFAULT_PERMISSIONS. No port drives the simulation's controls.
     operate: () => refuse("operate is not realised: nothing here drives the simulation's controls"),
+
+    // Plan 008, unit A1: the family's actions are in the vocabulary; unit A2
+    // realises them through the page's family.
+    familyEnter: noFamily,
+    familyLeave: noFamily,
+    familyDeliberate: noFamily,
+    showSigns: noFamily,
+    changeSign: noFamily,
+    lowerSigns: noFamily,
+    raiseSign: noFamily,
+    siblingReact: noFamily,
+    siblingLookAt: noFamily,
+    siblingPointAt: noFamily,
   };
 }

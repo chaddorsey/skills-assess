@@ -15,7 +15,7 @@
 //
 // `family=1` means the three built characters.
 import { FamilyCharacter, SIGN_DEFAULTS, type FamilyAssetUrls, type Hand } from "@hazbot/stage";
-import type { Point } from "@hazbot/contracts";
+import { SIBLINGS, type Point, type SiblingId, type SignLayout } from "@hazbot/contracts";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import type { Surface } from "../surface";
@@ -31,8 +31,11 @@ import rabbitManifest from "../../../../assets/family/rabbit/manifest.json?url";
 import rabbitGlb from "../../../../assets/family/rabbit/rabbit.glb?url";
 import rabbitClips from "../../../../assets/family/rabbit/clips.json?url";
 
-export const SIBLINGS = ["chick", "crocodile", "rabbit"] as const;
-export type SiblingId = (typeof SIBLINGS)[number];
+// SIBLINGS and SIGN_LAYOUTS live in `@hazbot/contracts` (plan 008, unit A1:
+// the action vocabulary names them); re-exported here so importers compile
+// unchanged.
+export { SIBLINGS, SIGN_LAYOUTS } from "@hazbot/contracts";
+export type { SiblingId, SignLayout } from "@hazbot/contracts";
 
 const ASSETS: Record<SiblingId, FamilyAssetUrls> = {
   chick: { manifest: chickManifest, glb: chickGlb, clips: chickClips, skeleton },
@@ -87,9 +90,6 @@ export interface DeliberateReport {
 }
 
 type Rect = { x: number; y: number; w: number; h: number };
-/** C2 prototypes (task C2); see the comment at "C2" in mountFamily. */
-export const SIGN_LAYOUTS = ["plain", "stagger", "focus"] as const;
-export type SignLayout = (typeof SIGN_LAYOUTS)[number];
 type LayoutReport = { cols: number; rows: number; px: number; overflow: boolean } | null;
 
 export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazbot>, value: string): Promise<Family> {

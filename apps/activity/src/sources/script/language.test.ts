@@ -238,6 +238,23 @@ function samples(type: ActionType): Action[] {
       case "text": return ['Say "this" \\ # that'];
       case "durationMs": return [1500, 30_000];
       case "enum": return [...spec.values];
+      // Plan 008, unit A1: the family's kinds.
+      case "idea": return ["ST-W-001", "idea-12"];
+      case "record": {
+        let recs: Record<string, unknown>[] = [{}];
+        for (const [n, f] of Object.entries(spec.fields)) recs = recs.flatMap((r) => variants(f).map((v) => ({ ...r, [n]: v })));
+        return recs;
+      }
+      case "list": {
+        // One item, and the longest list whose items keep `unique`.
+        const items = variants(spec.of);
+        const keyOf = (x: unknown) => JSON.stringify(typeof spec.unique === "string" ? (x as Record<string, unknown>)[spec.unique] : x);
+        const longest: unknown[] = [];
+        for (const x of items) {
+          if (longest.length < spec.max && !longest.some((y) => keyOf(y) === keyOf(x))) longest.push(x);
+        }
+        return [items.slice(0, spec.min), longest];
+      }
     }
   };
   let out: Record<string, unknown>[] = [{ type }];
@@ -450,5 +467,140 @@ describe("a simulation's vocabulary", () => {
     const step = { version: 1, steps: [{ kind: "action", line: 1, action: { type: "pulse", anchor: "start-stop-button" } }] };
     expect(validateScript(step, FLOOD_LIKE).ok).toBe(true);
     expect(validateScript(step).ok).toBe(false);
+  });
+});
+
+// ---- Plan 008, unit A1: the family, and list, record and idea arguments ----------------
+
+describe("the family in the notation (plan 008, amendment 4)", () => {
+  const signs = [
+    { sibling: "chick", idea: "ST-W-001", text: "It's uphill # not a comment" },
+    { sibling: "rabbit", idea: "idea-7", text: 'The "wind" [maybe] {really}' },
+  ];
+
+  it("a list or record is one argument holding JSON, written as it is", () => {
+    const text = [
+      'familyEnter ["chick", "rabbit"]',
+      `familyDeliberate sibling ${JSON.stringify(signs)}`,
+      `showSigns sibling [ {"sibling": "crocodile", "idea": "idea-1", "text": "Grass  burns"} ] focus  # trailing`,
+      'changeSign sibling chick ST-W-002 "Fire climbs."',
+      'lowerSigns ["rabbit"]',
+      "raiseSign chick thrust",
+      "siblingReact rabbit react-positive",
+      "siblingLookAt chick anchor:spark-button",
+      "siblingPointAt crocodile graph:zone2:steepest",
+      'familyLeave ["chick","crocodile","rabbit"]',
+    ].join("\n");
+    expect(actionsOf(text)).toEqual([
+      { type: "familyEnter", siblings: ["chick", "rabbit"] },
+      { type: "familyDeliberate", presenter: "sibling", signs },
+      { type: "showSigns", presenter: "sibling", signs: [{ sibling: "crocodile", idea: "idea-1", text: "Grass  burns" }], layout: "focus" },
+      { type: "changeSign", presenter: "sibling", sibling: "chick", idea: "ST-W-002", text: "Fire climbs." },
+      { type: "lowerSigns", siblings: ["rabbit"] },
+      { type: "raiseSign", sibling: "chick", style: "thrust" },
+      { type: "siblingReact", sibling: "rabbit", emote: "react-positive" },
+      { type: "siblingLookAt", sibling: "chick", target: { kind: "anchor", id: "spark-button" } },
+      { type: "siblingPointAt", sibling: "crocodile", target: { kind: "graph", series: "zone2", stretch: "steepest" } },
+      { type: "familyLeave", siblings: ["chick", "crocodile", "rabbit"] },
+    ]);
+  });
+
+  it("formats lists and records as compact JSON, and parses back to the same action", () => {
+    const action = { type: "showSigns", presenter: "sibling", signs, layout: "stagger" } as unknown as Action;
+    const line = formatAction(action);
+    expect(line).toBe(`showSigns sibling ${JSON.stringify(signs)} stagger`);
+    expect(actionsOf(line)).toEqual([action]);
+    expect(formatAction({ type: "familyEnter", siblings: ["chick", "rabbit"] })).toBe('familyEnter ["chick","rabbit"]');
+    expect(formatAction({ type: "changeSign", presenter: "sibling", sibling: "chick", idea: "idea-3", text: "t" }))
+      .toBe('changeSign sibling chick idea-3 "t"');
+  });
+
+  it("a script of family steps round-trips through the notation and through canonical JSON", () => {
+    const text = `familyEnter ["chick","rabbit"]\nshowSigns sibling ${JSON.stringify(signs)} plain\nwait 2s\nfamilyLeave ["chick","rabbit"]\n`;
+    const r = parseScript(text);
+    if (!r.ok) throw new Error(JSON.stringify(r.errors));
+    expect(formatScript(r.script)).toBe(text);
+    expect(validateScript(JSON.parse(JSON.stringify(r.script)))).toEqual(r);
+  });
+
+  it("validateScript accepts the JSON form and rejects it by the same rules", () => {
+    const step = (action: unknown) => ({ version: 1, steps: [{ kind: "action", line: 3, action }] });
+    const good = step({ type: "showSigns", presenter: "sibling", signs, layout: "plain" });
+    expect(validateScript(good)).toEqual({ ok: true, script: good });
+    const dup = validateScript(step({ type: "showSigns", presenter: "sibling", signs: [signs[0], signs[0]], layout: "plain" }));
+    expect(dup).toEqual({
+      ok: false,
+      errors: [{
+        line: 3,
+        kind: "bad-argument",
+        path: "steps[0].action",
+        message: 'showSigns.signs gives sibling "chick" twice (items 0 and 1); each sibling may appear at most once',
+      }],
+    });
+    const extra = validateScript(step({ type: "familyEnter", siblings: ["chick"], layout: "plain" }));
+    expect(extra.ok).toBe(false);
+    const hazbot = validateScript(step({ type: "showSigns", presenter: "hazbot", signs, layout: "plain" }));
+    expect(hazbot.ok).toBe(false);
+  });
+
+  it("bad JSON is a bad-argument error on its own line", () => {
+    const errors = errorsOf('goHome\nfamilyEnter [chick]\nshowSigns sibling [{"sibling":"chick",}] plain\n');
+    expect(errors.map((e) => [e.line, e.kind])).toEqual([[2, "bad-argument"], [3, "bad-argument"]]);
+    expect(errors[0]!.message).toMatch(/^familyEnter siblings is not valid JSON: /);
+    expect(errors[1]!.message).toMatch(/^showSigns signs is not valid JSON: /);
+  });
+
+  it("an unclosed bracket is an unterminated-string error on its line", () => {
+    const errors = errorsOf('goHome\ngoHome\nfamilyEnter ["chick", "rabbit"\n');
+    expect(errors).toEqual([{
+      line: 3,
+      kind: "unterminated-string",
+      message: "a JSON argument is not closed: its opening [ or { has no matching ] or }",
+    }]);
+    expect(errorsOf('familyEnter ["chick"]x')[0]!.kind).toBe("unterminated-string");
+  });
+
+  it("checks the JSON's shape, the arguments' forms and the idea id", () => {
+    const one = (text: string) => errorsOf(text)[0]!;
+    expect(one("familyEnter []")).toMatchObject({ line: 1, kind: "bad-argument", message: "familyEnter.siblings must hold 1 to 3 item(s), got 0" });
+    expect(one('familyEnter ["chick","rabbit","crocodile","chick"]').message).toBe("familyEnter.siblings must hold 1 to 3 item(s), got 4");
+    expect(one('familyEnter ["chick","chick"]').message).toContain("twice");
+    expect(one('familyEnter {"sibling":"chick"}')).toMatchObject({ kind: "bad-argument", message: "familyEnter.siblings must be a list, got [object Object]" });
+    expect(one("familyEnter chick")).toMatchObject({ kind: "bad-argument", message: 'familyEnter siblings must be a JSON list such as [...] in one argument, got "chick"' });
+    expect(one('raiseSign ["chick"] raise')).toMatchObject({ kind: "bad-argument", message: 'raiseSign sibling must not be JSON, got "[\\"chick\\"]"' });
+    expect(one('changeSign sibling chick idea-x "t"')).toMatchObject({ kind: "bad-argument", message: 'changeSign idea must be an idea id such as ST-W-001 or idea-1, got "idea-x"' });
+    expect(one('showSigns hazbot [{"sibling":"chick","idea":"idea-1","text":"t"}] plain').message).toBe('showSigns presenter must be one of sibling; got "hazbot"');
+  });
+
+  it("say and setPrompt do not accept a sibling presenter", () => {
+    expect(errorsOf('say sibling "hi"')[0]!.message).toBe('say presenter must be one of hazbot, activity; got "sibling"');
+    expect(errorsOf('setPrompt sibling "hi"')[0]!.message).toBe('setPrompt presenter must be one of hazbot, activity; got "sibling"');
+  });
+
+  it("the schema states lists, records and idea ids", () => {
+    const d = (schema as unknown as { $defs: Record<string, any> }).$defs;
+    const paramsOf = (type: string) => d.action.oneOf.find((o: any) => o.properties.type.const === type).properties;
+    expect(paramsOf("familyEnter").siblings).toEqual({
+      type: "array", minItems: 1, maxItems: 3, uniqueItems: true, items: { enum: ["chick", "crocodile", "rabbit"] },
+    });
+    expect(paramsOf("showSigns").signs).toEqual({
+      type: "array",
+      minItems: 1,
+      maxItems: 3,
+      items: {
+        type: "object",
+        required: ["sibling", "idea", "text"],
+        additionalProperties: false,
+        properties: {
+          sibling: { enum: ["chick", "crocodile", "rabbit"] },
+          idea: { type: "string", pattern: "^(ST-[A-Z]+-\\d{3}|idea-\\d+)$" },
+          text: { type: "string", minLength: 1, maxLength: 400, pattern: "\\S" },
+        },
+      },
+    });
+    expect(paramsOf("changeSign").idea).toEqual({ type: "string", pattern: "^(ST-[A-Z]+-\\d{3}|idea-\\d+)$" });
+    expect(paramsOf("showSigns").presenter).toEqual({ enum: ["sibling"] });
+    expect(paramsOf("say").presenter).toEqual({ enum: ["hazbot", "activity"] });
+    expect(paramsOf("setPrompt").presenter).toEqual({ enum: ["hazbot", "activity"] });
   });
 });

@@ -71,7 +71,9 @@ export const LADDER_RUNGS = [
   readonly name: string;
   readonly records: AssistanceState;
   readonly wordless: boolean;
-  readonly presenter: "hazbot" | "activity";
+  // `sibling` (plan 008, amendment 5; finding 10): the ask rung's support may
+  // be posed by a sibling. Type only; no rung here names it.
+  readonly presenter: "hazbot" | "activity" | "sibling";
 }[];
 export type LadderRung = (typeof LADDER_RUNGS)[number]["rung"];
 export type LadderRungName = (typeof LADDER_RUNGS)[number]["name"];

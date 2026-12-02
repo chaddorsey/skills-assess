@@ -70,7 +70,10 @@ export function actorOf(e: EvidenceEntry): RowActor {
     case "elicitation":
       return e.response === null ? "activity" : "student";
     case "support":
-      return e.presenter ?? presenterOf(e.ladderRung);
+      // A sibling-presented support (plan 008, amendment 5) has no row actor
+      // of its own until the inspector shows the family (plan 008, unit A6);
+      // nothing writes one yet.
+      return e.presenter === "sibling" ? "activity" : (e.presenter ?? presenterOf(e.ladderRung));
     case "action-dispatched":
     case "action-expired":
     case "action-rejected":

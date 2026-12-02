@@ -33,12 +33,35 @@
 //   enum     := VALUE                     a bare value
 //   text     := '"' chars '"'             \" and \\ are escapes
 //   duration := NUMBER("ms"|"s")          1500ms, 30s
+//   idea     := IDEA                      a bare idea id: ST-W-001, idea-3
+//   list     := json                      (plan 008, amendment 4)
+//   record   := json
+//   json     := ("[" | "{") ... ("]" | "}")
+//                                         ONE argument holding JSON, written
+//                                         as it is (no extra quoting). It
+//                                         starts at a "[" or "{" that begins
+//                                         an argument and runs to the bracket
+//                                         that closes it; spaces, quotes and
+//                                         "#" inside it are part of it (inside
+//                                         JSON strings, "\" escapes as JSON
+//                                         does). Its value is then checked by
+//                                         the same rules as canonical JSON.
+//                                         e.g.
+//     familyEnter ["chick","rabbit"]
+//     showSigns sibling [{"sibling":"chick","idea":"idea-1","text":"It's uphill"}] plain
+//                                         Rejected: JSON inside "double quotes"
+//                                         (every inner quote would need \"),
+//                                         and 'single quotes' (sign text holds
+//                                         apostrophes). An unclosed bracket is
+//                                         an unterminated-string error; JSON
+//                                         that does not parse is bad-argument.
 
 import {
   ACTION_SPECS,
   ACTION_TYPES,
   GRAPH_STRETCHES,
   HOLD_MAX_MS_LIMIT,
+  IDEA_ID_PATTERN,
   SURFACE_IDS,
   TEXT_MAX_LENGTH,
   WILDFIRE_VOCABULARY,
@@ -94,7 +117,8 @@ export type ParseResult =
 
 // ---- Tokens -----------------------------------------------------------------
 
-interface Token { readonly text: string; readonly quoted: boolean }
+// `json`: a list or record argument, its text the JSON as written.
+interface Token { readonly text: string; readonly quoted: boolean; readonly json?: true }
 
 type Tokenised = { ok: true; tokens: Token[] } | { ok: false; message: string };
 
@@ -120,6 +144,16 @@ function tokenise(body: string): Tokenised {
       tokens.push({ text, quoted: true });
       continue;
     }
+    if (c === "[" || c === "{") {
+      const end = jsonEnd(body, i);
+      if (end < 0) return { ok: false, message: "a JSON argument is not closed: its opening [ or { has no matching ] or }" };
+      if (end < body.length && body[end] !== " " && body[end] !== "\t") {
+        return { ok: false, message: "a JSON argument must end at its closing ] or }, followed by a space or the end of the line" };
+      }
+      tokens.push({ text: body.slice(i, end), quoted: false, json: true });
+      i = end;
+      continue;
+    }
     let j = i;
     while (j < body.length && body[j] !== " " && body[j] !== "\t") {
       if (body[j] === '"') return { ok: false, message: 'a quote may not appear inside a word; put whole text in "double quotes"' };
@@ -129,6 +163,28 @@ function tokenise(body: string): Tokenised {
     i = j;
   }
   return { ok: true, tokens };
+}
+
+// The index just past the bracket that closes the one at `start`, or -1 when
+// the line ends first. Brackets inside JSON strings do not count.
+function jsonEnd(body: string, start: number): number {
+  let depth = 0;
+  let inString = false;
+  for (let j = start; j < body.length; j++) {
+    const d = body[j]!;
+    if (inString) {
+      if (d === "\\") j++;
+      else if (d === '"') inString = false;
+      continue;
+    }
+    if (d === '"') inString = true;
+    else if (d === "[" || d === "{") depth++;
+    else if (d === "]" || d === "}") {
+      depth--;
+      if (depth === 0) return j + 1;
+    }
+  }
+  return -1;
 }
 
 // ---- Parameter kinds ---------------------------------------------------------
@@ -229,6 +285,19 @@ function parseEnum(values: readonly string[], name: string, text: string): Parse
 }
 
 function parseParam(lang: Lang, spec: ParamSpec, name: string, tok: Token): Parsed<unknown> {
+  // Plan 008, amendment 4: the JSON is parsed here; its shape is checked by
+  // the validator, with the same rules as canonical JSON (parseLine).
+  if (spec.kind === "list" || spec.kind === "record") {
+    if (!tok.json) {
+      return bad(`${name} must be ${spec.kind === "list" ? "a JSON list such as [...]" : "a JSON record such as {...}"} in one argument, got ${JSON.stringify(tok.text)}`);
+    }
+    try {
+      return good(JSON.parse(tok.text));
+    } catch (e) {
+      return bad(`${name} is not valid JSON: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  if (tok.json) return bad(`${name} must not be JSON, got ${JSON.stringify(tok.text)}`);
   if (spec.kind === "text") {
     if (!tok.quoted) return bad(`${name} must be text in "double quotes"`);
     if (tok.text.trim().length === 0) return bad(`${name} must not be empty`);
@@ -246,6 +315,10 @@ function parseParam(lang: Lang, spec: ParamSpec, name: string, tok: Token): Pars
     case "graphSeries": return parseEnum(lang.graphSeries, name, tok.text);
     case "predicate": return parseEnum(lang.predicates, name, tok.text);
     case "enum": return parseEnum(spec.values, name, tok.text);
+    case "idea":
+      return IDEA_ID_PATTERN.test(tok.text)
+        ? good(tok.text)
+        : bad(`${name} must be an idea id such as ST-W-001 or idea-1, got ${JSON.stringify(tok.text)}`);
   }
 }
 
@@ -399,6 +472,9 @@ export function formatAction(action: Action): string {
       case "region": parts.push(formatRegion(v as RegionRef)); break;
       case "text": parts.push(quote(String(v))); break;
       case "durationMs": parts.push(formatDuration(v as number)); break;
+      // Compact JSON: no spaces outside its strings, one argument.
+      case "list":
+      case "record": parts.push(JSON.stringify(v)); break;
       default: parts.push(String(v));
     }
   }
@@ -529,6 +605,26 @@ function paramSchema(lang: Lang, spec: ParamSpec): Json {
     case "graphSeries": return { enum: [...lang.graphSeries] };
     case "predicate": return { enum: [...lang.predicates] };
     case "enum": return { enum: [...spec.values] };
+    // Plan 008, amendment 4. A list's `unique` on a record field (each sign's
+    // sibling) has no JSON Schema keyword; the validator enforces it.
+    case "idea": return { type: "string", pattern: IDEA_ID_PATTERN.source };
+    case "list":
+      return {
+        type: "array",
+        minItems: spec.min,
+        maxItems: spec.max,
+        ...(spec.unique === true ? { uniqueItems: true } : {}),
+        items: paramSchema(lang, spec.of),
+      };
+    case "record": {
+      const fields = Object.entries(spec.fields);
+      return {
+        type: "object",
+        required: fields.map(([n]) => n),
+        additionalProperties: false,
+        properties: Object.fromEntries(fields.map(([n, f]) => [n, paramSchema(lang, f)])),
+      };
+    }
   }
 }
 

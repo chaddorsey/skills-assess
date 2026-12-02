@@ -189,8 +189,9 @@ export interface SupportEntry extends EntryBase {
   readonly source: Source;
   // Who the student saw giving it (LADDER_RUNGS[rung].presenter), written at
   // the time. Absent on supports written before 2026-11-23; readers then fall
-  // back to the same table.
-  readonly presenter?: "hazbot" | "activity";
+  // back to the same table. `sibling` (plan 008, amendment 5; finding 10): a
+  // sibling posed it. Type only; nothing writes it yet.
+  readonly presenter?: "hazbot" | "activity" | "sibling";
   // The sentence the PAGE showed in its card for a worded rung (6 ask, 7 tell;
   // plan amendment 46: the activity asks, not Hazbot). Present only when the
   // ladder put words in the card; such words pass through no dispatcher
