@@ -1,0 +1,11 @@
+// @hazbot/reporting: the reporting layer above the activities (plan 010).
+// Types and pure functions only: no DOM, no network, nothing from apps/.
+// records -> evidence items -> packets -> ratings -> report.
+
+export * from "./frameworks";
+export * from "./refs";
+export * from "./record";
+export * from "./items";
+export * from "./ratings";
+export * from "./interfaces";
+export * from "./report";
