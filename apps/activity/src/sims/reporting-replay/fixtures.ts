@@ -47,3 +47,33 @@ export function repositoryFixtureInputs(): ReplayInput[] {
 export function ruleSetFile(version: 1 | 2): URL {
   return new URL(`../../../../../packages/reporting/rules/ct-rules-${version}.json`, import.meta.url);
 }
+
+// The same repository fixtures, grouped under three made-up learners so that one
+// learner has several activities (and, for learner-a, two simulations): the
+// input of the report pages' demonstration file (plan 010, unit C9). Nothing is
+// new data; the learner ids are invented.
+const DEMO_LEARNERS: Readonly<Record<string, readonly string[]>> = {
+  "learner-a": [
+    "wildfire-model/evidence-statement.jsonl",
+    "wildfire-model/engine/fair-test-drought.jsonl",
+    "flooding-model/runs-start-end.jsonl",
+  ],
+  "learner-b": ["wildfire-model/engine/confounded.jsonl", "flooding-model/runs-levee-mid-run.jsonl"],
+  "learner-c": ["wildfire-model/engine/never-ran.jsonl"],
+};
+
+export function demoFixtureInputs(): ReplayInput[] {
+  const all = repositoryFixtureInputs();
+  let n = 0;
+  // Session ids are renamed (the fixtures' own names are test labels, one of which holds a word
+  // the report pages must not show); only the session entry names the id.
+  return Object.entries(DEMO_LEARNERS).flatMap(([learner, sources]) =>
+    sources.map((source) => {
+      const found = all.find((i) => i.source === source);
+      if (found === undefined) throw new Error(`no fixture input "${source}"`);
+      const sessionId = `demo-session-${++n}`;
+      const entries = found.entries.map((e) => (e.kind === "session" && e.sessionId === found.sessionId ? { ...e, sessionId } : e));
+      return { ...found, learner, sessionId, entries };
+    }),
+  );
+}

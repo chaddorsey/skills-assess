@@ -1,0 +1,6029 @@
+{
+ "format": "hazbot-ct-report/1",
+ "ruleSet": {
+  "id": "ct-rules",
+  "version": 2,
+  "status": "reviewed",
+  "reviewed": {
+   "by": "owner",
+   "on": "2026-12-02",
+   "answers": "docs/pedagogy/review/answers-2026-12-02-rules/responses.json"
+  }
+ },
+ "frameworks": [
+  {
+   "id": "critical-thinking",
+   "name": "Critical thinking (Carnegie–ETS progression)",
+   "hasLevels": true,
+   "levels": [
+    "Exploring",
+    "Analyzing",
+    "Integrating",
+    "Extending"
+   ],
+   "indicators": [
+    {
+     "id": "1.1",
+     "name": "Formulate relevant questions to address gaps in information (“ask the right questions”)"
+    },
+    {
+     "id": "1.2",
+     "name": "Pursue multiple, credible, relevant sources of information"
+    },
+    {
+     "id": "1.3",
+     "name": "Fact-check claims and ideas"
+    },
+    {
+     "id": "2.1",
+     "name": "Effectively synthesize multiple pieces of information"
+    },
+    {
+     "id": "2.2",
+     "name": "Evaluate the strength of evidence used to form a conclusion"
+    },
+    {
+     "id": "3.1",
+     "name": "Effectively address counterarguments"
+    },
+    {
+     "id": "3.2",
+     "name": "Rely on evidence, data and/or facts over opinions"
+    },
+    {
+     "id": "4.1",
+     "name": "Draw specific conclusions from general statements (i.e., apply deductive reasoning)"
+    },
+    {
+     "id": "4.2",
+     "name": "Recognize and avoid logical fallacies"
+    }
+   ]
+  },
+  {
+   "id": "systems-reasoning",
+   "name": "Systems-reasoning profile (evidence only, no levels)",
+   "hasLevels": false,
+   "levels": [],
+   "indicators": [
+    {
+     "id": "S1",
+     "name": "Materials, space and time touched"
+    },
+    {
+     "id": "S2",
+     "name": "Reasoning across conditions"
+    },
+    {
+     "id": "S3",
+     "name": "Reasoning about interactions"
+    },
+    {
+     "id": "S4",
+     "name": "Reasoning over time, not only from end states"
+    },
+    {
+     "id": "S5",
+     "name": "Reasoning from parts to the whole"
+    },
+    {
+     "id": "S6",
+     "name": "A named limit of the model"
+    }
+   ]
+  }
+ ],
+ "evidenceKinds": [
+  {
+   "id": "E1",
+   "name": "Action traces"
+  },
+  {
+   "id": "E2",
+   "name": "Predictions"
+  },
+  {
+   "id": "E3",
+   "name": "Responses to a posed claim"
+  },
+  {
+   "id": "E4",
+   "name": "Evidence selection"
+  },
+  {
+   "id": "E5",
+   "name": "Written reasoning"
+  },
+  {
+   "id": "E6",
+   "name": "Revision"
+  },
+  {
+   "id": "E7",
+   "name": "Response to others"
+  },
+  {
+   "id": "E8",
+   "name": "Assistance context"
+  },
+  {
+   "id": "E9",
+   "name": "Sequence"
+  },
+  {
+   "id": "E10",
+   "name": "Places consulted"
+  },
+  {
+   "id": "E11",
+   "name": "Time course consulted"
+  },
+  {
+   "id": "E12",
+   "name": "Model state inspected"
+  },
+  {
+   "id": "E13",
+   "name": "Trials accumulated"
+  },
+  {
+   "id": "E14",
+   "name": "A sample carried across levels"
+  },
+  {
+   "id": "E15",
+   "name": "Two cases side by side"
+  }
+ ],
+ "descriptors": [
+  {
+   "id": "ran-a-set-up",
+   "description": "Ran the simulation through to its end with a set-up of their choosing.",
+   "kind": "E1"
+  },
+  {
+   "id": "ran-pair-differing-in-one-variable",
+   "description": "Ran two set-ups that differ in one setting (named on the item).",
+   "kind": "E1"
+  },
+  {
+   "id": "ran-pair-differing-in-two-variables",
+   "description": "Ran two set-ups that differ in two settings together (named on the item).",
+   "kind": "E1"
+  },
+  {
+   "id": "ran-pair-differing-in-several-variables",
+   "description": "Ran two set-ups that differ in three or more settings (named on the item).",
+   "kind": "E1"
+  },
+  {
+   "id": "repeated-a-set-up",
+   "description": "Ran the same set-up again.",
+   "kind": "E13"
+  },
+  {
+   "id": "tried-same-change-under-two-circumstances",
+   "description": "Made the same change in one setting under two different circumstances (both named on the item).",
+   "kind": "E1"
+  },
+  {
+   "id": "returned-to-an-earlier-set-up",
+   "description": "Went back to a set-up run earlier, after trying something else.",
+   "kind": "E13"
+  },
+  {
+   "id": "touched-materials-by-varying-a-setting",
+   "description": "Varied a setting about what the land is made of or holds (materials).",
+   "kind": "E1"
+  },
+  {
+   "id": "touched-space-by-varying-a-setting",
+   "description": "Varied a setting about where things are (space).",
+   "kind": "E1"
+  },
+  {
+   "id": "touched-time-by-varying-a-setting",
+   "description": "Varied a setting about how long something lasts (time).",
+   "kind": "E1"
+  },
+  {
+   "id": "varied-rain-ground-water-and-land-across-runs",
+   "description": "Across their runs, varied the rain, the starting water level and the land (time period's map).",
+   "kind": "E1"
+  },
+  {
+   "id": "ran-zones-differing-in-one-variable",
+   "description": "Ran one set-up whose zones differ in one setting (named on the item).",
+   "kind": "E15"
+  },
+  {
+   "id": "ran-zones-differing-in-two-variables",
+   "description": "Ran one set-up whose zones differ in two settings together (named on the item).",
+   "kind": "E15"
+  },
+  {
+   "id": "ran-zones-differing-in-several-variables",
+   "description": "Ran one set-up whose zones differ in three or more settings (named on the item).",
+   "kind": "E15"
+  },
+  {
+   "id": "opened-the-graph",
+   "description": "Opened the graph of change over time.",
+   "kind": "E11"
+  },
+  {
+   "id": "toggled-the-graph-range",
+   "description": "Switched the graph between the latest run and all the data.",
+   "kind": "E11"
+  },
+  {
+   "id": "opened-the-vegetation-key",
+   "description": "Opened the vegetation key.",
+   "kind": "E12"
+  },
+  {
+   "id": "opened-a-gauge",
+   "description": "Opened a river gauge's chart (which gauge is named on the item).",
+   "kind": "E10"
+  },
+  {
+   "id": "opened-a-second-gauge",
+   "description": "Opened the chart of a second river gauge, at another place on the river.",
+   "kind": "E10"
+  },
+  {
+   "id": "moved-the-time-slider",
+   "description": "Moved the time slider to a day of the run.",
+   "kind": "E11"
+  },
+  {
+   "id": "paused-a-run-midway",
+   "description": "Paused a run before its end.",
+   "kind": "E11"
+  },
+  {
+   "id": "placed-or-removed-a-levee",
+   "description": "Placed or removed a levee on the river.",
+   "kind": "E10"
+  },
+  {
+   "id": "clicked-a-place-on-the-map",
+   "description": "Clicked a place on the map.",
+   "kind": "E10"
+  },
+  {
+   "id": "opened-the-permeability-layer",
+   "description": "Opened the map layer showing how much water the ground lets through.",
+   "kind": "E12"
+  },
+  {
+   "id": "opened-a-map-layer",
+   "description": "Opened a map layer (street, topographic, places or points of interest).",
+   "kind": "E12"
+  },
+  {
+   "id": "touched-materials-in-a-framed-idea",
+   "description": "Built an idea or prediction with the fill-in frame about a setting or outcome of materials.",
+   "kind": "E2"
+  },
+  {
+   "id": "touched-space-in-a-framed-idea",
+   "description": "Built an idea or prediction with the fill-in frame about a setting or outcome of space.",
+   "kind": "E2"
+  },
+  {
+   "id": "touched-time-in-a-framed-idea",
+   "description": "Built an idea or prediction with the fill-in frame about an outcome over time.",
+   "kind": "E2"
+  },
+  {
+   "id": "wondered-about-a-statement",
+   "description": "Answered a posed statement with Wonder and a prediction.",
+   "kind": "E3"
+  },
+  {
+   "id": "ran-after-wondering",
+   "description": "Ran the simulation after wondering about a statement (the first run after it).",
+   "kind": "E9"
+  },
+  {
+   "id": "ran-after-framing-an-idea",
+   "description": "Ran the simulation after writing an idea with the fill-in frame (the first run after it).",
+   "kind": "E9"
+  },
+  {
+   "id": "cited-runs-for-a-statement",
+   "description": "Agreed or disagreed with a posed statement, citing a run.",
+   "kind": "E4"
+  },
+  {
+   "id": "cited-run-bearing-on-claim",
+   "description": "Cited a run whose set-up bears on the kind of claim the statement makes.",
+   "kind": "E4"
+  },
+  {
+   "id": "tested-statement-before-answering",
+   "description": "Wondered about a statement, ran the simulation, then agreed or disagreed with it.",
+   "kind": "E9"
+  },
+  {
+   "id": "answered-competing-statements",
+   "description": "Answered two statements about ideas that compete with each other.",
+   "kind": "E3"
+  },
+  {
+   "id": "disagreed-with-a-misconception-citing-a-run",
+   "description": "Disagreed with a statement of a common misconception, citing a run.",
+   "kind": "E4"
+  },
+  {
+   "id": "answered-a-statement-about-model-limits",
+   "description": "Answered a statement about what the model leaves out or cannot show.",
+   "kind": "E3"
+  },
+  {
+   "id": "cited-an-earlier-run",
+   "description": "Cited a run that was not their latest when they answered.",
+   "kind": "E4"
+  },
+  {
+   "id": "cited-a-run-in-the-thinking-box",
+   "description": "Filled the evidence slot of their own idea with a run, where nothing asked for one.",
+   "kind": "E4"
+  }
+ ],
+ "rules": [
+  {
+   "id": "1.1-analyzing-asked-or-tested-unaided",
+   "indicator": "1.1",
+   "level": "Analyzing",
+   "reason": "Said Wonder, or tested a claim or their own idea against the model, with no help: a question to confirm what is claimed, asked without the coaching the first level names.",
+   "cells": [
+    {
+     "part": "1.1A",
+     "level": "Analyzing",
+     "page": 23,
+     "text": "Ask questions to clarify or confirm pre-existing information."
+    }
+   ]
+  },
+  {
+   "id": "1.2-analyzing-varied-one-setting",
+   "indicator": "1.2",
+   "level": "Analyzing",
+   "reason": "Changed one setting between two runs, or between two zones of a run, to find what it does: a targeted search for a relevant source, Analyzing-level and no higher (ruling S3).",
+   "cells": [
+    {
+     "part": "1.2A",
+     "level": "Analyzing",
+     "page": 23,
+     "text": "Uses basic search terms to locate a relevant source."
+    }
+   ]
+  },
+  {
+   "id": "1.2-exploring-sought-information",
+   "indicator": "1.2",
+   "level": "Exploring",
+   "reason": "Ran the model or opened one of its displays: sought out a source of information.",
+   "cells": [
+    {
+     "part": "1.2A",
+     "level": "Exploring",
+     "page": 23,
+     "text": "Seeks out sources of information."
+    },
+    {
+     "part": "1.2B",
+     "level": "Exploring",
+     "page": 23,
+     "text": "Uses one familiar and/or commonly used source to obtain information."
+    }
+   ]
+  },
+  {
+   "id": "1.3-analyzing-checked-when-unsure",
+   "indicator": "1.3",
+   "level": "Analyzing",
+   "reason": "Said Wonder about a statement (information missing), ran the model, then agreed or disagreed with it: checked a claim when information was missing.",
+   "cells": [
+    {
+     "part": "1.3A",
+     "level": "Analyzing",
+     "page": 23,
+     "text": "Fact-checks claims and ideas only when information is missing."
+    }
+   ]
+  },
+  {
+   "id": "1.3-exploring-checked-against-the-model",
+   "indicator": "1.3",
+   "level": "Exploring",
+   "reason": "Ran the model after stating an idea or a Wonder, or cited a run when answering a statement: checked an idea against the model.",
+   "cells": [
+    {
+     "part": "1.3A",
+     "level": "Exploring",
+     "page": 23,
+     "text": "Fact-checks information randomly."
+    }
+   ]
+  },
+  {
+   "id": "4.1-analyzing-tested-a-statement-unaided",
+   "indicator": "4.1",
+   "level": "Analyzing",
+   "reason": "Predicted from a general statement, ran the model and answered, with no help: applied deductive reasoning independently to a simple relationship.",
+   "cells": [
+    {
+     "part": "4.1A",
+     "level": "Analyzing",
+     "page": 26,
+     "text": "Independently applies deductive reasoning (i.e., draws a specific conclusion from a general statement) to analyze simple and straightforward relationships/arguments (e.g., in familiar contexts)."
+    }
+   ]
+  }
+ ],
+ "noRating": {
+  "no-opportunity": {
+   "id": "ct-rules-no-opportunity",
+   "reason": "Nothing on this activity could have produced evidence for this indicator (decided from the activity, not from the learner)."
+  },
+  "not-enough-evidence": {
+   "id": "ct-rules-no-rule-met",
+   "reason": "The activity offered this indicator, and no rule's evidence is present yet."
+  }
+ },
+ "report": {
+  "ruleSet": {
+   "id": "ct-rules",
+   "version": 2
+  },
+  "frameworks": [
+   "critical-thinking",
+   "systems-reasoning"
+  ],
+  "records": [
+   {
+    "sessionId": "demo-session-1",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    },
+    "from": 1795154101500,
+    "to": 1795154127000
+   },
+   {
+    "sessionId": "demo-session-2",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "from": 1795154101500,
+    "to": 1795154161500
+   },
+   {
+    "sessionId": "demo-session-4",
+    "learner": {
+     "id": "learner-b"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "from": 1795154101500,
+    "to": 1795154137500
+   },
+   {
+    "sessionId": "demo-session-6",
+    "learner": {
+     "id": "learner-c"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "from": 1795154101500,
+    "to": 1795154128500
+   },
+   {
+    "sessionId": "demo-session-3",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a2p1"
+    },
+    "from": 1796084130001,
+    "to": 1796084130014
+   },
+   {
+    "sessionId": "demo-session-5",
+    "learner": {
+     "id": "learner-b"
+    },
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a4p5"
+    },
+    "from": 1796084130001,
+    "to": 1796084130020
+   }
+  ],
+  "items": [
+   {
+    "id": "demo-session-2#touched-materials-in-a-framed-idea@3",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-2",
+    "seqs": [
+     3
+    ],
+    "kind": "E2",
+    "descriptor": "touched-materials-in-a-framed-idea",
+    "assistance": "unaided",
+    "at": 1795154104500,
+    "bearsOn": [
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "materials"
+     ],
+     "frame": [
+      "drought"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-2#touched-time-in-a-framed-idea@3",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-2",
+    "seqs": [
+     3
+    ],
+    "kind": "E2",
+    "descriptor": "touched-time-in-a-framed-idea",
+    "assistance": "unaided",
+    "at": 1795154104500,
+    "bearsOn": [
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "time"
+     ],
+     "frame": [
+      "spread"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-4#touched-materials-in-a-framed-idea@3",
+    "learner": {
+     "id": "learner-b"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-4",
+    "seqs": [
+     3
+    ],
+    "kind": "E2",
+    "descriptor": "touched-materials-in-a-framed-idea",
+    "assistance": "unaided",
+    "at": 1795154104500,
+    "bearsOn": [
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "materials"
+     ],
+     "frame": [
+      "drought"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-4#touched-time-in-a-framed-idea@3",
+    "learner": {
+     "id": "learner-b"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-4",
+    "seqs": [
+     3
+    ],
+    "kind": "E2",
+    "descriptor": "touched-time-in-a-framed-idea",
+    "assistance": "unaided",
+    "at": 1795154104500,
+    "bearsOn": [
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "time"
+     ],
+     "frame": [
+      "spread"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-1#touched-space-in-a-framed-idea@4",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    },
+    "sessionId": "demo-session-1",
+    "seqs": [
+     4
+    ],
+    "kind": "E2",
+    "descriptor": "touched-space-in-a-framed-idea",
+    "assistance": "prompted-content",
+    "at": 1795154106000,
+    "bearsOn": [
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "space"
+     ],
+     "frame": [
+      "terrain"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-1#touched-time-in-a-framed-idea@4",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    },
+    "sessionId": "demo-session-1",
+    "seqs": [
+     4
+    ],
+    "kind": "E2",
+    "descriptor": "touched-time-in-a-framed-idea",
+    "assistance": "prompted-content",
+    "at": 1795154106000,
+    "bearsOn": [
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "time"
+     ],
+     "frame": [
+      "spread"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-1#wondered-about-a-statement@3.4",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    },
+    "sessionId": "demo-session-1",
+    "seqs": [
+     3,
+     4
+    ],
+    "kind": "E3",
+    "descriptor": "wondered-about-a-statement",
+    "assistance": "prompted-content",
+    "at": 1795154106000,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.1"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-1#ran-a-set-up@9.10",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    },
+    "sessionId": "demo-session-1",
+    "seqs": [
+     9,
+     10
+    ],
+    "kind": "E1",
+    "descriptor": "ran-a-set-up",
+    "assistance": "unaided",
+    "at": 1795154124000,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.2"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-1#ran-after-wondering@3.4.9.10",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    },
+    "sessionId": "demo-session-1",
+    "seqs": [
+     3,
+     4,
+     9,
+     10
+    ],
+    "kind": "E9",
+    "descriptor": "ran-after-wondering",
+    "assistance": "unaided",
+    "at": 1795154124000,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.1"
+     },
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.3"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-6#opened-the-graph@9",
+    "learner": {
+     "id": "learner-c"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-6",
+    "seqs": [
+     9
+    ],
+    "kind": "E11",
+    "descriptor": "opened-the-graph",
+    "assistance": "unaided",
+    "at": 1795154124000,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.2"
+     },
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     },
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S4"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "time"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-1#cited-runs-for-a-statement@3.9.10.11",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    },
+    "sessionId": "demo-session-1",
+    "seqs": [
+     3,
+     9,
+     10,
+     11
+    ],
+    "kind": "E4",
+    "descriptor": "cited-runs-for-a-statement",
+    "assistance": "prompted-content",
+    "at": 1795154125500,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.3"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    },
+    "sessionId": "demo-session-1",
+    "seqs": [
+     3,
+     4,
+     9,
+     10,
+     11
+    ],
+    "kind": "E9",
+    "descriptor": "tested-statement-before-answering",
+    "assistance": "unaided",
+    "at": 1795154125500,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.1"
+     },
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.3"
+     },
+     {
+      "framework": "critical-thinking",
+      "indicator": "4.1"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-1#cited-runs-for-a-statement@3.9.10.12",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    },
+    "sessionId": "demo-session-1",
+    "seqs": [
+     3,
+     9,
+     10,
+     12
+    ],
+    "kind": "E4",
+    "descriptor": "cited-runs-for-a-statement",
+    "assistance": "prompted-content",
+    "at": 1795154127000,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.3"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-1#tested-statement-before-answering@3.4.9.10.12",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    },
+    "sessionId": "demo-session-1",
+    "seqs": [
+     3,
+     4,
+     9,
+     10,
+     12
+    ],
+    "kind": "E9",
+    "descriptor": "tested-statement-before-answering",
+    "assistance": "unaided",
+    "at": 1795154127000,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.1"
+     },
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.3"
+     },
+     {
+      "framework": "critical-thinking",
+      "indicator": "4.1"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-6#touched-materials-in-a-framed-idea@11",
+    "learner": {
+     "id": "learner-c"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-6",
+    "seqs": [
+     11
+    ],
+    "kind": "E2",
+    "descriptor": "touched-materials-in-a-framed-idea",
+    "assistance": "unaided",
+    "at": 1795154128500,
+    "bearsOn": [
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "materials"
+     ],
+     "frame": [
+      "drought"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-6#touched-time-in-a-framed-idea@11",
+    "learner": {
+     "id": "learner-c"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-6",
+    "seqs": [
+     11
+    ],
+    "kind": "E2",
+    "descriptor": "touched-time-in-a-framed-idea",
+    "assistance": "unaided",
+    "at": 1795154128500,
+    "bearsOn": [
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "time"
+     ],
+     "frame": [
+      "spread"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-2#ran-a-set-up@13.14",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-2",
+    "seqs": [
+     13,
+     14
+    ],
+    "kind": "E1",
+    "descriptor": "ran-a-set-up",
+    "assistance": "unaided",
+    "at": 1795154137500,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.2"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-2#ran-after-framing-an-idea@3.13.14",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-2",
+    "seqs": [
+     3,
+     13,
+     14
+    ],
+    "kind": "E9",
+    "descriptor": "ran-after-framing-an-idea",
+    "assistance": "unaided",
+    "at": 1795154137500,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.1"
+     },
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.3"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-2#ran-zones-differing-in-one-variable@13.14~zones-a-b",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-2",
+    "seqs": [
+     13,
+     14
+    ],
+    "kind": "E15",
+    "descriptor": "ran-zones-differing-in-one-variable",
+    "assistance": "unaided",
+    "at": 1795154137500,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.2"
+     }
+    ],
+    "facets": {
+     "differsIn": [
+      "drought"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-2#touched-materials-by-varying-a-setting@13.14",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-2",
+    "seqs": [
+     13,
+     14
+    ],
+    "kind": "E1",
+    "descriptor": "touched-materials-by-varying-a-setting",
+    "assistance": "unaided",
+    "at": 1795154137500,
+    "bearsOn": [
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "materials"
+     ],
+     "settings": [
+      "drought"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-4#ran-a-set-up@13.14",
+    "learner": {
+     "id": "learner-b"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-4",
+    "seqs": [
+     13,
+     14
+    ],
+    "kind": "E1",
+    "descriptor": "ran-a-set-up",
+    "assistance": "unaided",
+    "at": 1795154137500,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.2"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-4#ran-after-framing-an-idea@3.13.14",
+    "learner": {
+     "id": "learner-b"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-4",
+    "seqs": [
+     3,
+     13,
+     14
+    ],
+    "kind": "E9",
+    "descriptor": "ran-after-framing-an-idea",
+    "assistance": "unaided",
+    "at": 1795154137500,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.1"
+     },
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.3"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-4#ran-zones-differing-in-two-variables@13.14~zones-a-b",
+    "learner": {
+     "id": "learner-b"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-4",
+    "seqs": [
+     13,
+     14
+    ],
+    "kind": "E15",
+    "descriptor": "ran-zones-differing-in-two-variables",
+    "assistance": "unaided",
+    "at": 1795154137500,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.2"
+     },
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S3"
+     }
+    ],
+    "facets": {
+     "differsIn": [
+      "vegetation",
+      "drought"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-4#touched-materials-by-varying-a-setting@13.14",
+    "learner": {
+     "id": "learner-b"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-4",
+    "seqs": [
+     13,
+     14
+    ],
+    "kind": "E1",
+    "descriptor": "touched-materials-by-varying-a-setting",
+    "assistance": "unaided",
+    "at": 1795154137500,
+    "bearsOn": [
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "materials"
+     ],
+     "settings": [
+      "drought",
+      "vegetation"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-2#opened-the-graph@26",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    },
+    "sessionId": "demo-session-2",
+    "seqs": [
+     26
+    ],
+    "kind": "E11",
+    "descriptor": "opened-the-graph",
+    "assistance": "unaided",
+    "at": 1795154161500,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.2"
+     },
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     },
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S4"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "time"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-3#ran-a-set-up@7.8",
+    "learner": {
+     "id": "learner-a"
+    },
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a2p1"
+    },
+    "sessionId": "demo-session-3",
+    "seqs": [
+     7,
+     8
+    ],
+    "kind": "E1",
+    "descriptor": "ran-a-set-up",
+    "assistance": "unaided",
+    "at": 1796084130014,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.2"
+     }
+    ]
+   },
+   {
+    "id": "demo-session-5#placed-or-removed-a-levee@9",
+    "learner": {
+     "id": "learner-b"
+    },
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a4p5"
+    },
+    "sessionId": "demo-session-5",
+    "seqs": [
+     9
+    ],
+    "kind": "E10",
+    "descriptor": "placed-or-removed-a-levee",
+    "assistance": "unaided",
+    "at": 1796084130016,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.2"
+     },
+     {
+      "framework": "systems-reasoning",
+      "indicator": "S1"
+     }
+    ],
+    "facets": {
+     "dimension": [
+      "space"
+     ]
+    }
+   },
+   {
+    "id": "demo-session-5#ran-a-set-up@7.11",
+    "learner": {
+     "id": "learner-b"
+    },
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a4p5"
+    },
+    "sessionId": "demo-session-5",
+    "seqs": [
+     7,
+     11
+    ],
+    "kind": "E1",
+    "descriptor": "ran-a-set-up",
+    "assistance": "unaided",
+    "at": 1796084130020,
+    "bearsOn": [
+     {
+      "framework": "critical-thinking",
+      "indicator": "1.2"
+     }
+    ]
+   }
+  ],
+  "learners": [
+   {
+    "learner": {
+     "id": "learner-a"
+    },
+    "activities": [
+     {
+      "activity": {
+       "sim": "wildfire-model",
+       "page": "a2p3"
+      },
+      "sessionIds": [
+       "demo-session-2"
+      ],
+      "from": 1795154101500,
+      "to": 1795154161500,
+      "indicators": [
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.1"
+        },
+        "itemIds": [
+         "demo-session-2#ran-after-framing-an-idea@3.13.14"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.1",
+         "rule": "1.1-analyzing-asked-or-tested-unaided",
+         "state": "level",
+         "level": "Analyzing",
+         "basis": [
+          "demo-session-2#ran-after-framing-an-idea@3.13.14"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.2"
+        },
+        "itemIds": [
+         "demo-session-2#ran-a-set-up@13.14",
+         "demo-session-2#ran-zones-differing-in-one-variable@13.14~zones-a-b",
+         "demo-session-2#opened-the-graph@26"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.2",
+         "rule": "1.2-analyzing-varied-one-setting",
+         "state": "level",
+         "level": "Analyzing",
+         "basis": [
+          "demo-session-2#ran-zones-differing-in-one-variable@13.14~zones-a-b"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.3"
+        },
+        "itemIds": [
+         "demo-session-2#ran-after-framing-an-idea@3.13.14"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.3",
+         "rule": "1.3-exploring-checked-against-the-model",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-2#ran-after-framing-an-idea@3.13.14"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S1"
+        },
+        "itemIds": [
+         "demo-session-2#touched-materials-in-a-framed-idea@3",
+         "demo-session-2#touched-time-in-a-framed-idea@3",
+         "demo-session-2#touched-materials-by-varying-a-setting@13.14",
+         "demo-session-2#opened-the-graph@26"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S2"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S3"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S4"
+        },
+        "itemIds": [
+         "demo-session-2#opened-the-graph@26"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S5"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S6"
+        },
+        "itemIds": [],
+        "rating": null
+       }
+      ]
+     },
+     {
+      "activity": {
+       "sim": "wildfire-model",
+       "page": "a2p5"
+      },
+      "sessionIds": [
+       "demo-session-1"
+      ],
+      "from": 1795154101500,
+      "to": 1795154127000,
+      "indicators": [
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.1"
+        },
+        "itemIds": [
+         "demo-session-1#wondered-about-a-statement@3.4",
+         "demo-session-1#ran-after-wondering@3.4.9.10",
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.12"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.1",
+         "rule": "1.1-analyzing-asked-or-tested-unaided",
+         "state": "level",
+         "level": "Analyzing",
+         "basis": [
+          "demo-session-1#ran-after-wondering@3.4.9.10",
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.12"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.2"
+        },
+        "itemIds": [
+         "demo-session-1#ran-a-set-up@9.10"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.2",
+         "rule": "1.2-exploring-sought-information",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-1#ran-a-set-up@9.10"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.3"
+        },
+        "itemIds": [
+         "demo-session-1#ran-after-wondering@3.4.9.10",
+         "demo-session-1#cited-runs-for-a-statement@3.9.10.11",
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+         "demo-session-1#cited-runs-for-a-statement@3.9.10.12",
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.12"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.3",
+         "rule": "1.3-analyzing-checked-when-unsure",
+         "state": "level",
+         "level": "Analyzing",
+         "basis": [
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.12"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.1"
+        },
+        "itemIds": [
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.12"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.1",
+         "rule": "4.1-analyzing-tested-a-statement-unaided",
+         "state": "level",
+         "level": "Analyzing",
+         "basis": [
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.12"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S1"
+        },
+        "itemIds": [
+         "demo-session-1#touched-space-in-a-framed-idea@4",
+         "demo-session-1#touched-time-in-a-framed-idea@4"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S2"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S3"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S4"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S5"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S6"
+        },
+        "itemIds": [],
+        "rating": null
+       }
+      ]
+     },
+     {
+      "activity": {
+       "sim": "flooding-model",
+       "page": "a2p1"
+      },
+      "sessionIds": [
+       "demo-session-3"
+      ],
+      "from": 1796084130001,
+      "to": 1796084130014,
+      "indicators": [
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a2p1"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.2"
+        },
+        "itemIds": [
+         "demo-session-3#ran-a-set-up@7.8"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a2p1"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.2",
+         "rule": "1.2-exploring-sought-information",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-3#ran-a-set-up@7.8"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.3"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a2p1"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.3",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a2p1"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a2p1"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a2p1"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a2p1"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a2p1"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a2p1"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S1"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S2"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S3"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S4"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S5"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S6"
+        },
+        "itemIds": [],
+        "rating": null
+       }
+      ]
+     }
+    ],
+    "simulations": [
+     {
+      "sim": "wildfire-model",
+      "activities": [
+       {
+        "sim": "wildfire-model",
+        "page": "a2p3"
+       },
+       {
+        "sim": "wildfire-model",
+        "page": "a2p5"
+       }
+      ],
+      "from": 1795154101500,
+      "to": 1795154161500,
+      "indicators": [
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.1"
+        },
+        "itemIds": [
+         "demo-session-1#wondered-about-a-statement@3.4",
+         "demo-session-1#ran-after-wondering@3.4.9.10",
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.12",
+         "demo-session-2#ran-after-framing-an-idea@3.13.14"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.1",
+         "rule": "1.1-analyzing-asked-or-tested-unaided",
+         "state": "level",
+         "level": "Analyzing",
+         "basis": [
+          "demo-session-1#ran-after-wondering@3.4.9.10",
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.12",
+          "demo-session-2#ran-after-framing-an-idea@3.13.14"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.2"
+        },
+        "itemIds": [
+         "demo-session-1#ran-a-set-up@9.10",
+         "demo-session-2#ran-a-set-up@13.14",
+         "demo-session-2#ran-zones-differing-in-one-variable@13.14~zones-a-b",
+         "demo-session-2#opened-the-graph@26"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.2",
+         "rule": "1.2-analyzing-varied-one-setting",
+         "state": "level",
+         "level": "Analyzing",
+         "basis": [
+          "demo-session-2#ran-zones-differing-in-one-variable@13.14~zones-a-b"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.3"
+        },
+        "itemIds": [
+         "demo-session-1#ran-after-wondering@3.4.9.10",
+         "demo-session-1#cited-runs-for-a-statement@3.9.10.11",
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+         "demo-session-1#cited-runs-for-a-statement@3.9.10.12",
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.12",
+         "demo-session-2#ran-after-framing-an-idea@3.13.14"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.3",
+         "rule": "1.3-analyzing-checked-when-unsure",
+         "state": "level",
+         "level": "Analyzing",
+         "basis": [
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.12"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.1"
+        },
+        "itemIds": [
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+         "demo-session-1#tested-statement-before-answering@3.4.9.10.12"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.1",
+         "rule": "4.1-analyzing-tested-a-statement-unaided",
+         "state": "level",
+         "level": "Analyzing",
+         "basis": [
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.11",
+          "demo-session-1#tested-statement-before-answering@3.4.9.10.12"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S1"
+        },
+        "itemIds": [
+         "demo-session-2#touched-materials-in-a-framed-idea@3",
+         "demo-session-2#touched-time-in-a-framed-idea@3",
+         "demo-session-1#touched-space-in-a-framed-idea@4",
+         "demo-session-1#touched-time-in-a-framed-idea@4",
+         "demo-session-2#touched-materials-by-varying-a-setting@13.14",
+         "demo-session-2#opened-the-graph@26"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S2"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S3"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S4"
+        },
+        "itemIds": [
+         "demo-session-2#opened-the-graph@26"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S5"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S6"
+        },
+        "itemIds": [],
+        "rating": null
+       }
+      ]
+     },
+     {
+      "sim": "flooding-model",
+      "activities": [
+       {
+        "sim": "flooding-model",
+        "page": "a2p1"
+       }
+      ],
+      "from": 1796084130001,
+      "to": 1796084130014,
+      "indicators": [
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.2"
+        },
+        "itemIds": [
+         "demo-session-3#ran-a-set-up@7.8"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.2",
+         "rule": "1.2-exploring-sought-information",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-3#ran-a-set-up@7.8"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.3"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.3",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-a"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S1"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S2"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S3"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S4"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S5"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S6"
+        },
+        "itemIds": [],
+        "rating": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "learner": {
+     "id": "learner-b"
+    },
+    "activities": [
+     {
+      "activity": {
+       "sim": "wildfire-model",
+       "page": "a2p3"
+      },
+      "sessionIds": [
+       "demo-session-4"
+      ],
+      "from": 1795154101500,
+      "to": 1795154137500,
+      "indicators": [
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.1"
+        },
+        "itemIds": [
+         "demo-session-4#ran-after-framing-an-idea@3.13.14"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.1",
+         "rule": "1.1-analyzing-asked-or-tested-unaided",
+         "state": "level",
+         "level": "Analyzing",
+         "basis": [
+          "demo-session-4#ran-after-framing-an-idea@3.13.14"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.2"
+        },
+        "itemIds": [
+         "demo-session-4#ran-a-set-up@13.14",
+         "demo-session-4#ran-zones-differing-in-two-variables@13.14~zones-a-b"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.2",
+         "rule": "1.2-exploring-sought-information",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-4#ran-a-set-up@13.14",
+          "demo-session-4#ran-zones-differing-in-two-variables@13.14~zones-a-b"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.3"
+        },
+        "itemIds": [
+         "demo-session-4#ran-after-framing-an-idea@3.13.14"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.3",
+         "rule": "1.3-exploring-checked-against-the-model",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-4#ran-after-framing-an-idea@3.13.14"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S1"
+        },
+        "itemIds": [
+         "demo-session-4#touched-materials-in-a-framed-idea@3",
+         "demo-session-4#touched-time-in-a-framed-idea@3",
+         "demo-session-4#touched-materials-by-varying-a-setting@13.14"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S2"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S3"
+        },
+        "itemIds": [
+         "demo-session-4#ran-zones-differing-in-two-variables@13.14~zones-a-b"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S4"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S5"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S6"
+        },
+        "itemIds": [],
+        "rating": null
+       }
+      ]
+     },
+     {
+      "activity": {
+       "sim": "flooding-model",
+       "page": "a4p5"
+      },
+      "sessionIds": [
+       "demo-session-5"
+      ],
+      "from": 1796084130001,
+      "to": 1796084130020,
+      "indicators": [
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a4p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.2"
+        },
+        "itemIds": [
+         "demo-session-5#placed-or-removed-a-levee@9",
+         "demo-session-5#ran-a-set-up@7.11"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a4p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.2",
+         "rule": "1.2-exploring-sought-information",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-5#placed-or-removed-a-levee@9",
+          "demo-session-5#ran-a-set-up@7.11"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.3"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a4p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.3",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a4p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a4p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a4p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a4p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a4p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "flooding-model",
+           "page": "a4p5"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S1"
+        },
+        "itemIds": [
+         "demo-session-5#placed-or-removed-a-levee@9"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S2"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S3"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S4"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S5"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S6"
+        },
+        "itemIds": [],
+        "rating": null
+       }
+      ]
+     }
+    ],
+    "simulations": [
+     {
+      "sim": "wildfire-model",
+      "activities": [
+       {
+        "sim": "wildfire-model",
+        "page": "a2p3"
+       }
+      ],
+      "from": 1795154101500,
+      "to": 1795154137500,
+      "indicators": [
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.1"
+        },
+        "itemIds": [
+         "demo-session-4#ran-after-framing-an-idea@3.13.14"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.1",
+         "rule": "1.1-analyzing-asked-or-tested-unaided",
+         "state": "level",
+         "level": "Analyzing",
+         "basis": [
+          "demo-session-4#ran-after-framing-an-idea@3.13.14"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.2"
+        },
+        "itemIds": [
+         "demo-session-4#ran-a-set-up@13.14",
+         "demo-session-4#ran-zones-differing-in-two-variables@13.14~zones-a-b"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.2",
+         "rule": "1.2-exploring-sought-information",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-4#ran-a-set-up@13.14",
+          "demo-session-4#ran-zones-differing-in-two-variables@13.14~zones-a-b"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.3"
+        },
+        "itemIds": [
+         "demo-session-4#ran-after-framing-an-idea@3.13.14"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.3",
+         "rule": "1.3-exploring-checked-against-the-model",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-4#ran-after-framing-an-idea@3.13.14"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S1"
+        },
+        "itemIds": [
+         "demo-session-4#touched-materials-in-a-framed-idea@3",
+         "demo-session-4#touched-time-in-a-framed-idea@3",
+         "demo-session-4#touched-materials-by-varying-a-setting@13.14"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S2"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S3"
+        },
+        "itemIds": [
+         "demo-session-4#ran-zones-differing-in-two-variables@13.14~zones-a-b"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S4"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S5"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S6"
+        },
+        "itemIds": [],
+        "rating": null
+       }
+      ]
+     },
+     {
+      "sim": "flooding-model",
+      "activities": [
+       {
+        "sim": "flooding-model",
+        "page": "a4p5"
+       }
+      ],
+      "from": 1796084130001,
+      "to": 1796084130020,
+      "indicators": [
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.2"
+        },
+        "itemIds": [
+         "demo-session-5#placed-or-removed-a-levee@9",
+         "demo-session-5#ran-a-set-up@7.11"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.2",
+         "rule": "1.2-exploring-sought-information",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-5#placed-or-removed-a-levee@9",
+          "demo-session-5#ran-a-set-up@7.11"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.3"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.3",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-b"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "flooding-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.2",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S1"
+        },
+        "itemIds": [
+         "demo-session-5#placed-or-removed-a-levee@9"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S2"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S3"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S4"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S5"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S6"
+        },
+        "itemIds": [],
+        "rating": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "learner": {
+     "id": "learner-c"
+    },
+    "activities": [
+     {
+      "activity": {
+       "sim": "wildfire-model",
+       "page": "a2p3"
+      },
+      "sessionIds": [
+       "demo-session-6"
+      ],
+      "from": 1795154101500,
+      "to": 1795154128500,
+      "indicators": [
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.2"
+        },
+        "itemIds": [
+         "demo-session-6#opened-the-graph@9"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.2",
+         "rule": "1.2-exploring-sought-information",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-6#opened-the-graph@9"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.3"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.3",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "activity",
+          "activity": {
+           "sim": "wildfire-model",
+           "page": "a2p3"
+          }
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S1"
+        },
+        "itemIds": [
+         "demo-session-6#opened-the-graph@9",
+         "demo-session-6#touched-materials-in-a-framed-idea@11",
+         "demo-session-6#touched-time-in-a-framed-idea@11"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S2"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S3"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S4"
+        },
+        "itemIds": [
+         "demo-session-6#opened-the-graph@9"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S5"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S6"
+        },
+        "itemIds": [],
+        "rating": null
+       }
+      ]
+     }
+    ],
+    "simulations": [
+     {
+      "sim": "wildfire-model",
+      "activities": [
+       {
+        "sim": "wildfire-model",
+        "page": "a2p3"
+       }
+      ],
+      "from": 1795154101500,
+      "to": 1795154128500,
+      "indicators": [
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.2"
+        },
+        "itemIds": [
+         "demo-session-6#opened-the-graph@9"
+        ],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.2",
+         "rule": "1.2-exploring-sought-information",
+         "state": "level",
+         "level": "Exploring",
+         "basis": [
+          "demo-session-6#opened-the-graph@9"
+         ]
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "1.3"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "1.3",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.1",
+         "rule": "ct-rules-no-opportunity",
+         "state": "no-opportunity",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "2.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "2.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "3.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "3.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.1"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.1",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "critical-thinking",
+         "indicator": "4.2"
+        },
+        "itemIds": [],
+        "rating": {
+         "learner": {
+          "id": "learner-c"
+         },
+         "scope": {
+          "kind": "simulation",
+          "sim": "wildfire-model"
+         },
+         "ruleSet": {
+          "id": "ct-rules",
+          "version": 2
+         },
+         "framework": "critical-thinking",
+         "indicator": "4.2",
+         "rule": "ct-rules-no-rule-met",
+         "state": "not-enough-evidence",
+         "basis": []
+        }
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S1"
+        },
+        "itemIds": [
+         "demo-session-6#opened-the-graph@9",
+         "demo-session-6#touched-materials-in-a-framed-idea@11",
+         "demo-session-6#touched-time-in-a-framed-idea@11"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S2"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S3"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S4"
+        },
+        "itemIds": [
+         "demo-session-6#opened-the-graph@9"
+        ],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S5"
+        },
+        "itemIds": [],
+        "rating": null
+       },
+       {
+        "indicator": {
+         "framework": "systems-reasoning",
+         "indicator": "S6"
+        },
+        "itemIds": [],
+        "rating": null
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "profile": [
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a2p1"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S1",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a2p1"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S2",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a2p1"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S3",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a2p1"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S4",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a2p1"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S5",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a2p1"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S6",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S1",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-2#touched-materials-in-a-framed-idea@3",
+    "demo-session-2#touched-time-in-a-framed-idea@3",
+    "demo-session-2#touched-materials-by-varying-a-setting@13.14",
+    "demo-session-2#opened-the-graph@26"
+   ],
+   "distinctPieces": 4
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S2",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S3",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S4",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-2#opened-the-graph@26"
+   ],
+   "distinctPieces": 1
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S5",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S6",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S1",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-1#touched-space-in-a-framed-idea@4",
+    "demo-session-1#touched-time-in-a-framed-idea@4"
+   ],
+   "distinctPieces": 2
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S2",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S3",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S4",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S5",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S6",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S1",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S2",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S3",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S4",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S5",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S6",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S1",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-2#touched-materials-in-a-framed-idea@3",
+    "demo-session-2#touched-time-in-a-framed-idea@3",
+    "demo-session-1#touched-space-in-a-framed-idea@4",
+    "demo-session-1#touched-time-in-a-framed-idea@4",
+    "demo-session-2#touched-materials-by-varying-a-setting@13.14",
+    "demo-session-2#opened-the-graph@26"
+   ],
+   "distinctPieces": 5
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S2",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S3",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S4",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-2#opened-the-graph@26"
+   ],
+   "distinctPieces": 1
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S5",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-a"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S6",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a4p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S1",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-5#placed-or-removed-a-levee@9"
+   ],
+   "distinctPieces": 1
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a4p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S2",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a4p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S3",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a4p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S4",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a4p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S5",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "flooding-model",
+     "page": "a4p5"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S6",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S1",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-4#touched-materials-in-a-framed-idea@3",
+    "demo-session-4#touched-time-in-a-framed-idea@3",
+    "demo-session-4#touched-materials-by-varying-a-setting@13.14"
+   ],
+   "distinctPieces": 3
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S2",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S3",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-4#ran-zones-differing-in-two-variables@13.14~zones-a-b"
+   ],
+   "distinctPieces": 1
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S4",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S5",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S6",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S1",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-5#placed-or-removed-a-levee@9"
+   ],
+   "distinctPieces": 1
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S2",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S3",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S4",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S5",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "flooding-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S6",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S1",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-4#touched-materials-in-a-framed-idea@3",
+    "demo-session-4#touched-time-in-a-framed-idea@3",
+    "demo-session-4#touched-materials-by-varying-a-setting@13.14"
+   ],
+   "distinctPieces": 3
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S2",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S3",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-4#ran-zones-differing-in-two-variables@13.14~zones-a-b"
+   ],
+   "distinctPieces": 1
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S4",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S5",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-b"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S6",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S1",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-6#opened-the-graph@9",
+    "demo-session-6#touched-materials-in-a-framed-idea@11",
+    "demo-session-6#touched-time-in-a-framed-idea@11"
+   ],
+   "distinctPieces": 3
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S2",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S3",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S4",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-6#opened-the-graph@9"
+   ],
+   "distinctPieces": 1
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S5",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "activity",
+    "activity": {
+     "sim": "wildfire-model",
+     "page": "a2p3"
+    }
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S6",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S1",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-6#opened-the-graph@9",
+    "demo-session-6#touched-materials-in-a-framed-idea@11",
+    "demo-session-6#touched-time-in-a-framed-idea@11"
+   ],
+   "distinctPieces": 3
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S2",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S3",
+   "opportunity": true,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S4",
+   "opportunity": true,
+   "itemIds": [
+    "demo-session-6#opened-the-graph@9"
+   ],
+   "distinctPieces": 1
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S5",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  },
+  {
+   "learner": {
+    "id": "learner-c"
+   },
+   "scope": {
+    "kind": "simulation",
+    "sim": "wildfire-model"
+   },
+   "framework": "systems-reasoning",
+   "indicator": "S6",
+   "opportunity": false,
+   "itemIds": [],
+   "distinctPieces": 0
+  }
+ ]
+}

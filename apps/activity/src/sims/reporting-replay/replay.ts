@@ -67,6 +67,8 @@ export interface ReplayResult {
   readonly ruleSet: CtRuleSet;
   readonly records: readonly RecordResult[];
   readonly report: Report;
+  // The systems-reasoning profile for every learner, activity and simulation (rate()'s second output).
+  readonly profile: readonly ProfileEntry[];
 }
 
 export function replay(inputs: readonly ReplayInput[], ruleSet: CtRuleSet): ReplayResult {
@@ -97,7 +99,7 @@ export function replay(inputs: readonly ReplayInput[], ruleSet: CtRuleSet): Repl
       profile: mine(profile),
     };
   });
-  return { ruleSet, records: results, report };
+  return { ruleSet, records: results, report, profile };
 }
 
 // ---- Printing -------------------------------------------------------------------
