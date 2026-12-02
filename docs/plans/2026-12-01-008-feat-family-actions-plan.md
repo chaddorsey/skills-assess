@@ -87,7 +87,7 @@ dispatcher actions. Today the family is driven only through a debug handle, `win
       family);
     - every family action is written to the record as `action-dispatched` with its presenter and source;
     - existing fixtures are unchanged (`HAZBOT_WRITE_FIXTURES=1`, then `git diff --exit-code -- fixtures/`).
-- [ ] **A3: `family.signPicked` in the stream and the record.**
+- [x] **A3: `family.signPicked` in the stream and the record.**
   - **What:** the `family:signpicked` window event becomes a stream event `family.signPicked { sibling,
     slot, idea, text }`. It is recorded as a student event with actor `student`, and changeable picks each
     record.

@@ -16,7 +16,7 @@
 // `family=1` means the three built characters.
 import { FamilyCharacter, SIGN_DEFAULTS, type FamilyAssetUrls, type Hand } from "@hazbot/stage";
 import { type IdeaId, type Point, type SiblingId, type Sign, type SignLayout } from "@hazbot/contracts";
-import type { FamilyOps, SignOrigin } from "../actions/dispatcher";
+import type { FamilyOps, SignOrigin, SignPick } from "../actions/dispatcher";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import type { Surface } from "../surface";
@@ -62,14 +62,21 @@ export function slotsOver(sim: { x: number; y: number; width: number; height: nu
 }
 
 // Plan 008, unit A2: the family also offers the operations the dispatcher's
-// family realisers call (FamilyOps, realisers/types.ts). None of them changes
-// what the debug handle's calls do.
+// family realisers call (FamilyOps, realisers/types.ts), and unit A3 the
+// picks. None of them changes what the debug handle's calls do.
 export interface Family extends FamilyOps {
   readonly ids: readonly SiblingId[];
   readonly members: readonly FamilyCharacter[];
   slots(): Point[];
   /** FR-16: enter without signs, look, huddle, squabble silently, emerge, show the signs. */
   deliberate(texts: (string | null)[], opts?: DeliberateOptions): Promise<DeliberateReport>;
+  /**
+   * Plan 008, unit A3: called with every pick of a sign, after the
+   * `family:signpicked` window event, in pick order (the page records each as
+   * a `sign-pick` entry; unit A5's page predicate `family.signPicked` can
+   * subscribe here). Returns the unsubscribe.
+   */
+  onPick(listener: (pick: SignPick) => void): () => void;
 }
 
 export interface DeliberateOptions {
@@ -279,6 +286,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   // gave it (SignOrigin's seq is filled in when that action is recorded);
   // null for a sign the debug handle put up, or none.
   let origins: ({ idea: IdeaId; origin: SignOrigin } | null)[] = members.map(() => null);
+  const pickListeners = new Set<(pick: SignPick) => void>();
 
   const pickSign = async (i: number): Promise<void> => {
     const text = shown?.texts[i];
@@ -287,6 +295,15 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     pickHistory.push({ sibling: ids[i]!, slot: i, text });
     pickLayer?.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
     window.dispatchEvent(new CustomEvent("family:signpicked", { detail: { sibling: ids[i], slot: i, text } }));
+    const tag = origins[i] ?? null;
+    const pick: SignPick = { sibling: ids[i]!, slot: i, text, idea: tag?.idea ?? null, shownSeq: tag?.origin.seq ?? null };
+    for (const l of [...pickListeners]) {
+      try {
+        l({ ...pick });
+      } catch (e) {
+        console.warn("a sign-pick listener failed:", e);
+      }
+    }
     restyle();
     // the picked sibling reacts even under the pointer, then holds still again if still hovered
     const c = members[i]!;
@@ -790,5 +807,11 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     slots,
     deliberate: (texts, opts) => deliberate(texts, opts),
     ...ops,
+    onPick(listener) {
+      pickListeners.add(listener);
+      return () => {
+        pickListeners.delete(listener);
+      };
+    },
   };
 }

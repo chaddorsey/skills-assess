@@ -188,8 +188,9 @@ describe("the other closed lists", () => {
 
   // Unit E7 (plan amendments 29, 33).
   it("Unit E7: intent-refused is an evidence kind (the last, fourteen in all); the engine's timing and the graph threshold", () => {
-    expect(EVIDENCE_KINDS.at(-1)).toBe("intent-refused");
-    expect(EVIDENCE_KINDS).toHaveLength(14);
+    // Plan 008, unit A3 appended "sign-pick" after it (fifteen in all).
+    expect(EVIDENCE_KINDS.indexOf("intent-refused")).toBe(13);
+    expect(EVIDENCE_KINDS).toHaveLength(15);
     expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
     expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
   });

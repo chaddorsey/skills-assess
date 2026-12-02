@@ -250,6 +250,16 @@ export interface FamilyPort {
   readonly ready: Promise<FamilyOps>;
 }
 
+// A sign a pick was made on, as the family reports it (unit A3). `idea` and
+// `shownSeq` are null for a sign no action put up (the debug handle).
+export interface SignPick {
+  readonly sibling: SiblingId;
+  readonly slot: number;
+  readonly text: string;
+  readonly idea: IdeaId | null;
+  readonly shownSeq: number | null;
+}
+
 // What the orchestrator wires. Every port is optional: a realiser whose port
 // is absent refuses with a reason naming it, so a partly-wired surface still
 // runs and the record says exactly what could not be shown.

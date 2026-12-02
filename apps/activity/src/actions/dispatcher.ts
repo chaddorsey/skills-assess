@@ -39,6 +39,7 @@ export type {
   RealiserResult,
   RealiserTable,
   SignOrigin,
+  SignPick,
   SurfacePort,
 } from "../realisers/types";
 export type { ActiveHold, EventStreamPort, RecordPort, Timers } from "./holds";

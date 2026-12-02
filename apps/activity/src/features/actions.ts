@@ -32,12 +32,14 @@ import {
   type Dispatcher,
   type DispatchOutcome,
   type FamilyOps,
+  type SignPick,
   type Realiser,
   type RealiserPorts,
   type RealiserTable,
   type SurfacePort,
 } from "../actions/dispatcher";
 import { createRecord, type AssistHook, type EvidenceRecord } from "../evidence/record";
+import { recordSignPick } from "../evidence/sign-pick";
 import { createFamilyPort } from "./family-port";
 import { openStore } from "../evidence/store";
 import type { FeatureContext } from "../main";
@@ -200,7 +202,7 @@ export function capabilityRefusals(sim: SimAdapter): Partial<RealiserTable> {
 // (features/family.ts, mountFamily; loaded on demand by main.ts).
 export interface PageFamily {
   readonly ids: readonly SiblingId[];
-  readonly loading: Promise<FamilyOps>;
+  readonly loading: Promise<FamilyOps & { onPick(listener: (pick: SignPick) => void): () => void }>;
 }
 
 export interface Actions {
@@ -734,10 +736,18 @@ export function mountActions(
     },
   };
 
-  // ---- Plan 008, unit A2: the page's family -------------------------------------
-  // The port the family realisers act through. Without `family=` nothing of
-  // this exists.
+  // ---- Plan 008, units A2 and A3: the page's family ------------------------------
+  // The port the family realisers act through, and every pick of a sign into
+  // the record. Without `family=` nothing of this exists.
   const unitA2: RealiserPorts = family ? { family: createFamilyPort(family.ids, family.loading) } : {};
+  if (family) {
+    family.loading.then(
+      (f) => f.onPick((pick) => void recordSignPick(record, pick)),
+      () => {
+        // The port reports the failure (createFamilyPort).
+      },
+    );
+  }
 
   const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1, ...unitA2 };
   const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim), vocabulary: sim.vocabulary });

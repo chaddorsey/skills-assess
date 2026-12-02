@@ -9,6 +9,7 @@ import type {
   AssistanceStamp,
   EvidenceDraft,
   EvidenceEntry,
+  SignPickEntry,
   StudentEventEntry,
   Target,
   ThinkingEntry,
@@ -66,7 +67,11 @@ export interface LadderCard {
 // What the record shows the `assist` hook: the entry about to be appended,
 // without its stamps (record.ts AssistSubject, restated structurally).
 type Stamped = "seq" | "at" | "rung" | "assistance" | "supportSeq";
-export type LadderSubject = Omit<StudentEventEntry, Stamped> | Omit<ThinkingEntry, Stamped>;
+// Plan 008, unit A3: a `sign-pick` too; no target shows one (UNAIDED).
+export type LadderSubject =
+  | Omit<StudentEventEntry, Stamped>
+  | Omit<ThinkingEntry, Stamped>
+  | Omit<SignPickEntry, Stamped>;
 export type LadderAssistHook = (subject: LadderSubject) => AssistanceStamp;
 
 // The minimum an uptake test reads: a stamped entry or an assist subject.

@@ -181,6 +181,10 @@ export function summaryOf(e: EvidenceEntry): string {
       return `${e.outcome} (support #${e.supportSeq})`;
     case "intent-refused":
       return `${e.intent} → ${e.target} refused: ${e.reason}`;
+    // Plan 008, unit A3: the summary line only; the inspector's view of
+    // family actions and picks is unit A6's.
+    case "sign-pick":
+      return `picked ${e.sibling}'s sign: "${clip(e.text, 50)}"${e.idea !== null ? ` (${e.idea})` : ""}`;
   }
 }
 

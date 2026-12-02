@@ -92,7 +92,7 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // On every simulation page (plan 003 amendment 68, owner ruling 2026-12-01).
   // Plan 008, unit A2: it is also the page's family capability: the dispatcher
   // realises the family actions through it, and without it refuses them
-  // ("this page has no family").
+  // ("this page has no family"). Unit A3: every pick of a sign is recorded.
   // The family is loaded where it always was (below, after the engine); the
   // dispatcher is handed a promise of it now.
   const familyParam = new URLSearchParams(window.location.search).get("family");
