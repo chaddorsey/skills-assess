@@ -227,6 +227,9 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     engine: e,
     dispatch: (request) => actions.dispatcher.dispatch(request),
     now: Date.now,
+    // Plan 009, unit M1: the same table the engine has, so the snapshot
+    // carries `ideas` and a proposal may name an approved statement by id.
+    statements: WILDFIRE_STATEMENT_POLICY,
   });
   // `model=recorded:<name>`: the bundled file's proposals, replayed on their triggers. No network.
   let proposer: RecordedProposer | null = null;

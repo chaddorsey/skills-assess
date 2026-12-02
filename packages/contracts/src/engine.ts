@@ -132,8 +132,10 @@ export const ENGINE_TARGETS: { readonly [T in EngineTargetId]: { readonly kind: 
 
 // Idea targets (plan 007, amendment 15): one per approved statement, the id
 // being the statement's own. A SEPARATE list from ENGINE_TARGET_IDS on purpose:
-// they are not noticing targets, have no ladder realisation, and an external
-// source cannot propose them. Derived from the generated statement table.
+// they are not noticing targets and have no ladder realisation. An external
+// source may propose one (plan 009, unit M1) only when it is given the
+// statement table, and then only by id, at the ask rung, with no words.
+// Derived from the generated statement table.
 export const IDEA_TARGET_IDS = WILDFIRE_STATEMENT_IDS;
 export type IdeaTargetId = (typeof IDEA_TARGET_IDS)[number];
 export const IDEA_TARGET_KIND = "idea" as const satisfies EngineTargetKind;
@@ -1304,8 +1306,13 @@ export interface RecentDecision {
 // written as `event`, so that no key in a snapshot is called `name` (the
 // snapshot's promise is that it holds no name; a key of that name would be
 // indistinguishable, to a checker, from a person's).
+// `ideas` (plan 007 T4's idea state) is present only when the snapshot was
+// taken with a statement table (plan 009, unit M1, under plan 007 amendment
+// 13's pattern): node ids, statuses, and per item a seq, the page, the
+// assistance stamp, kind, polarity and the statement id. No student text.
 export type SnapshotState = Omit<LearnerState, "evidence" | "ideas"> & {
   readonly evidence: readonly (Omit<EvidenceItem, "name"> & { readonly event: string | null })[];
+  readonly ideas?: LearnerState["ideas"];
 };
 
 // The same facts and state the policy reads, plus what is left of the budget
@@ -1376,7 +1383,8 @@ export const PROPOSAL_MAX_ACTIONS = 8;
 // proposal is one `action-rejected` entry, source `model`; the reason text
 // begins with the code). Everything after these is the ladder's refusal
 // (LADDER_START_REFUSALS, recorded as `intent-refused`) or the dispatcher's own
-// RejectionCode.
+// RejectionCode, except for a proposed statement (plan 009, M1), whose every
+// refusal is one `statement-refused` entry.
 export const PROPOSAL_REJECTIONS = {
   "not-an-object": "invalid-parameter",
   "unknown-key": "invalid-parameter",
@@ -1391,6 +1399,15 @@ export const PROPOSAL_REJECTIONS = {
   "too-many-actions": "invalid-parameter",
   // Hazbot does not speak (plan amendment 46): no `say` from a proposal.
   "hazbot-speech": "refused",
+  // Plan 009, unit M1: a proposal on an idea target (an approved statement's
+  // id) names the statement and never its words; one that carries words is
+  // rejected whole.
+  "statement-words": "invalid-parameter",
+  // Plan 009, unit M1: the statement row's rules, the page's budget, the quiet
+  // interval or the ladder refused to pose the proposed statement now. Recorded
+  // here, not as `intent-refused`, whose target stays an engine target (plan
+  // 007 amendment 15).
+  "statement-refused": "refused",
 } as const;
 export type ProposalRejection = keyof typeof PROPOSAL_REJECTIONS;
 

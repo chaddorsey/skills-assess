@@ -15,7 +15,9 @@
 // which are large and change with the policy, and are not restated here. A
 // string cut to the limit is accompanied by `<key>Truncated: true`.
 import {
+  ASSISTANCE_STATES,
   ENGINE_TARGET_IDS,
+  IDEA_TARGET_IDS,
   GRAPH_SERIES,
   INQUIRY_TYPES,
   INTENT_NAMES,
@@ -54,6 +56,42 @@ const obj = (required: readonly string[], properties: Record<string, Json>): Jso
 });
 const keyed = (keys: readonly string[]): Json => obj(keys, Object.fromEntries(keys.map((k) => [k, ref("json")])));
 
+// Plan 009, unit M1: the learner state's optional `ideas` (plan 007, T4),
+// carried only when the snapshot is taken with a statement table. Checked
+// EXACTLY, unlike the rest of the state: per node a status and, when
+// observed, items whose only strings are the page's rung id and an approved
+// statement's id. So no student's words can be in it.
+const IDEA_ITEM_BASE = {
+  seq: { type: "integer", minimum: 1 },
+  page: { type: ["string", "null"], maxLength: SNAPSHOT_TEXT_MAX },
+  assistance: { enum: [...ASSISTANCE_STATES] },
+};
+const IDEAS_SCHEMA: Json = {
+  type: "object",
+  additionalProperties: {
+    anyOf: [
+      obj(["status"], { status: { const: "not-observed" } }),
+      obj(["status", "items"], {
+        status: { const: "observed" },
+        items: {
+          type: "array",
+          items: {
+            anyOf: [
+              obj(["seq", "page", "assistance", "kind", "polarity", "statementId"], {
+                ...IDEA_ITEM_BASE,
+                kind: { const: "response" },
+                polarity: { enum: ["supports", "refutes", "prediction"] },
+                statementId: { enum: [...IDEA_TARGET_IDS] },
+              }),
+              obj(["seq", "page", "assistance", "kind", "polarity"], { ...IDEA_ITEM_BASE, kind: { const: "shown-by" }, polarity: { const: "neither" } }),
+            ],
+          },
+        },
+      }),
+    ],
+  },
+};
+
 export interface SnapshotField {
   readonly key: string;
   readonly schema: Json;
@@ -76,7 +114,11 @@ export const SNAPSHOT_FIELDS: readonly SnapshotField[] = [
     doc: "The page: its simulation rung id (a2p3 is the drought page, a2p5 the terrain page), its inquiry type, and whether the causal policy supports it. Facts and state are null when it does not.",
   },
   { key: "facts", schema: nullable(keyed(FACTS_KEYS)), doc: "The facts the policy reads (type Facts): completed runs and how each was set up, whether each was a fair test, the graph, supports given, questions asked, the thinking box. Null on an unsupported page." },
-  { key: "state", schema: nullable(keyed(STATE_KEYS)), doc: "The learner state (type LearnerState): process, reasoning, the current claim, what has been noticed, help received. No score or level anywhere. Null on an unsupported page." },
+  {
+    key: "state",
+    schema: nullable(obj(STATE_KEYS, { ...Object.fromEntries(STATE_KEYS.map((k) => [k, ref("json")])), ideas: IDEAS_SCHEMA })),
+    doc: "The learner state (type LearnerState): process, reasoning, the current claim, what has been noticed, help received. No score or level anywhere. Null on an unsupported page. With a statement table (plan 009, M1) also `ideas`: per idea node, not observed or the items observed (seq, page, assistance, kind, polarity, statement id), never a student's words.",
+  },
   {
     key: "budget",
     schema: obj(["interventionsRemaining", "interventionsStarted", "maxInterventions", "minQuietIntervalMs", "lastEpisodeEndedAt", "runInProgress"], {

@@ -1,0 +1,7 @@
+[
+  {
+    "when": "run-ended",
+    "index": 1,
+    "proposal": { "intent": { "name": "rival", "target": "ST-W-013", "rung": 6 } }
+  }
+]

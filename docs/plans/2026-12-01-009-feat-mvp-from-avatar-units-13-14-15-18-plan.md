@@ -103,6 +103,24 @@ wins.
    the plan stays open with M2 unticked and its note says so.
 7. **Order as run:** M1, then M4 (each alone, because both change `apps/activity`), then M2 when
    answered.
+8. **Completion notes are `docs/completion/009-M<n>.md`** (2026-12-02). `docs/completion/M1.md` and
+   `M2.md` already exist: they are plan 001's milestone notes. This plan's notes take the `009-`
+   prefix, as plan 008's took `008-`. Wherever this plan or `docs/GOAL-MVP-M1-M4.md` says
+   `docs/completion/M<n>.md`, read `docs/completion/009-M<n>.md`.
+9. **M1 is built; its fixture is not yet loadable by the page** (2026-12-02). The fixture is
+   `fixtures/wildfire-model/engine/proposals/statements/statement-rival.json`, one level below the
+   other proposal fixtures. Reason: `apps/activity/src/engine/external/recorded.test.ts` ("holds the
+   checked-in files by name, and every one parses") pins the bundled library to exactly
+   `["graph-notice","rejections"]`, and `library.ts` bundles `proposals/*.json`; a file directly under
+   `proposals/` would change that test's expected value, which is a bail-out. So M1's metric is met
+   by tests reading the file from disk, and on the live page `model=recorded:statement-rival` finds
+   no such name. **For the owner:** allow moving the file up one level and adding `"statement-rival"`
+   to that pinned list, or leave it. Not decided here.
+   Readings made in M1, each the owner may overrule: a proposal names `rival` or `compare` and must
+   name the intent the policy row would use for that statement; "a posing with source `model`" is the
+   posing's `supportSeq` pointing at a support whose source is `model` (a posing entry has no source
+   field); a refused proposal is one `action-rejected` with reason `statement-refused` or
+   `statement-words` (two new keys in `PROPOSAL_REJECTIONS`).
 
 ## Start here
 
@@ -145,7 +163,7 @@ record or engine policy; Sonnet 5.5 for scripts and fixtures; the orchestrator (
 every claim by running the tests and keeps amendments and bail-outs. Each unit writes
 `docs/completion/M<n>.md` with a "Not verified" section.
 
-- [ ] **M1: A recorded proposal poses an approved statement** (from unit 18).
+- [x] **M1: A recorded proposal poses an approved statement** (from unit 18).
   - **What:** `snapshot()` carries plan 007 T4's `ideas` (the snapshot schema changes on purpose). A
     proposal fixture under `fixtures/engine/proposals/` names an intent (`rival` or `compare`) on an
     `idea` target from plan 007 T1's table. It goes through the same ladder, budget and amendment 11

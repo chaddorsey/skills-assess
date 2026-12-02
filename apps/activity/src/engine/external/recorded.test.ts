@@ -150,3 +150,44 @@ describe("replaying rejections.json: each proposal on the nth run's end, and eac
     expect(w.supports()).toEqual([]);
   });
 });
+
+// Plan 009, unit M1: a recorded source chooses WHICH approved statement to
+// pose, by id. The file is read from disk here, not from the page's bundled
+// library (it sits in a subdirectory the library's glob does not take; see
+// docs/completion/M1.md). This file's guardNetwork() covers the path: no
+// fetch was made by anything below.
+describe("replaying proposals/statements/statement-rival.json (plan 009, M1: policy off, the statement table, no network)", () => {
+  const FILE = new URL("../../../../../fixtures/wildfire-model/engine/proposals/statements/statement-rival.json", import.meta.url);
+  const items = async () => {
+    const f = parseRecordedFile(JSON.parse((await import("node:fs")).readFileSync(FILE, "utf8")));
+    if (!f.ok) throw new Error(f.error);
+    return f.items;
+  };
+
+  it("names one statement id, a rival at the ask rung, and carries no words", async () => {
+    expect(await items()).toEqual([{ when: "run-ended", index: 1, proposal: { intent: { name: "rival", target: "ST-W-013", rung: 6 } } }]);
+  });
+
+  it("poses the fixture's statement once after the first run ends: one posing, through a support of source `model`, and nothing else", async () => {
+    const w = load({ page: "a2p5", policy: false, statements: true });
+    const p = proposer(w, await items());
+    sparks(w);
+    await runFor(w, FAIR, FLAT_1_RESULT);
+    await w.clock.advance(DEBOUNCE + 1);
+    const posings = w.of("statement").filter((e) => e.response === null);
+    expect(posings).toHaveLength(1);
+    const posing = posings[0]!;
+    expect(posing).toMatchObject({ kind: "statement", statementId: "ST-W-013", presenter: "activity", response: null });
+    const support = w.of("support").find((s) => s.seq === posing.supportSeq);
+    expect(support).toMatchObject({ intent: "rival", target: "ST-W-013", ladderRung: 6, source: "model", presenter: "activity" });
+    expect(posing.seq).toBe(support!.seq + 1);
+    expect(p.status()).toMatchObject({ fired: 1, results: [{ when: "run-ended", index: 1, result: { ok: true, form: "intent", statementId: "ST-W-013", rung: 6 } }] });
+    // Nothing else: no rejection, no refusal, nothing dispatched (no say, no setPrompt), and no second posing later.
+    await w.clock.advance(10 * 60_000);
+    expect(w.of("statement").filter((e) => e.response === null)).toHaveLength(1);
+    expect(w.of("action-rejected")).toEqual([]);
+    expect(w.of("intent-refused")).toEqual([]);
+    expect(w.requests).toEqual([]);
+    expect(w.supports().every((s) => s.source === "model")).toBe(true);
+  });
+});

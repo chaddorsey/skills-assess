@@ -709,7 +709,11 @@ export interface StatementPolicyTable {
 // The generated tables (plan 007, T1 and T5): what the live wildfire page supplies.
 export const WILDFIRE_STATEMENT_POLICY: StatementPolicyTable = { statements: WILDFIRE_STATEMENTS, nodes: WILDFIRE_IDEA_NODES };
 
-export type StatementIntent = "rival" | "compare";
+// The intents the statement row poses with (owner decision E5). Plan 009, M1:
+// an external proposal on an idea target names one of these, the one the row
+// would use for that statement.
+export const STATEMENT_INTENTS = ["rival", "compare"] as const;
+export type StatementIntent = (typeof STATEMENT_INTENTS)[number];
 
 // A statement that may be posed on a page whatever the record says (its page
 // and its test), with the partners it would be set beside.
@@ -773,28 +777,53 @@ export const STATEMENT_ROW = {
   source: "docs/pedagogy/FRAMEWORK.md part 7; plan 007 T5, owner decisions E5 and E6, amendments 11, 13 and 15",
 } as const;
 
-// Why nothing is posed now, or null when something would be (for tests and readers).
-export function statementWhyNot(facts: Facts, state: LearnerState, ctx: StatementContext): string | null {
+// The page-level rules of the row (the first five above), or null when they
+// allow a posing now. One copy, read by `statementWhyNot`, `decideStatement`
+// and `decideStatementFor` (plan 009, M1: a proposal is bound exactly as the row).
+function statementGate(facts: Facts, state: LearnerState, ctx: StatementContext): string | null {
   if (state.inquiry !== "causal") return `the page (${facts.rung ?? "none"}) is not a causal page`;
   if (pageHeld(facts)) return "row 7 recorded a page-level hold-back";
   if (facts.inProgress !== null) return "a run is in progress";
   if (ctx.signals.firstCompletedRunSeq === null) return "no run has been completed yet (amendment 11)";
   if (ctx.signals.posedThisVisitSeq !== null) return `a statement was already posed on this page visit (seq ${ctx.signals.posedThisVisitSeq})`;
   if (ctx.fired?.has(keyOf(ctx.signals))) return "already acted on for this page visit";
+  return null;
+}
+
+// Why nothing is posed now, or null when something would be (for tests and readers).
+export function statementWhyNot(facts: Facts, state: LearnerState, ctx: StatementContext): string | null {
+  const gate = statementGate(facts, state, ctx);
+  if (gate !== null) return gate;
   return choose(facts, state, ctx) === null ? "no statement on this page is poseable now" : null;
 }
 
 const keyOf = (signals: StatementSignals): string => `statement:${signals.visitSeq ?? 0}`;
 
 function choose(facts: Facts, state: LearnerState, ctx: StatementContext): StatementDecision | null {
+  return rankStatements(facts, state, ctx).ranked[0] ?? null;
+}
+
+// Every statement the row may pose on this page now, best first, and why each
+// other poseable statement of the page is left out.
+function rankStatements(
+  facts: Facts,
+  state: LearnerState,
+  ctx: StatementContext,
+): { readonly ranked: readonly StatementDecision[]; readonly excluded: ReadonlyMap<string, string> } {
+  const excluded = new Map<string, string>();
   const page = facts.rung;
-  if (page === null) return null;
+  if (page === null) return { ranked: [], excluded };
   const posed = new Set(ctx.signals.posed);
   const all = poseableOn(ctx.table, page);
   // Amendment 18: a procedure statement only after a signalled wish to test.
   const procedure = new Set(ctx.table.nodes.filter((n) => n.procedure).map((n) => n.nodeId));
   const wish = ctx.signals.wishToTestSeq !== null;
-  const open = all.filter((p) => !posed.has(p.statementId) && (wish || !procedure.has(p.nodeId)));
+  const open = all.filter((p) => {
+    if (posed.has(p.statementId)) excluded.set(p.statementId, "it has been posed before in this record");
+    else if (!wish && procedure.has(p.nodeId)) excluded.set(p.statementId, "a statement about procedure waits for a signalled wish to test (amendment 18)");
+    else return true;
+    return false;
+  });
   const ideas = state.ideas ?? {};
   // Amendment 18: a shown-by item never raises a procedure statement.
   const raisedNode = (nodeId: string): boolean => {
@@ -808,7 +837,10 @@ function choose(facts: Facts, state: LearnerState, ctx: StatementContext): State
     if (p.intent === "compare") {
       // Set beside a rival already posed; the lowest such rival id is named.
       const beside = p.partners.filter((r) => posed.has(r)).sort()[0] ?? null;
-      if (beside === null) continue;
+      if (beside === null) {
+        excluded.set(p.statementId, "a knowledge statement is posed only beside a rival already posed");
+        continue;
+      }
       ranked.push({ p, beside, paired: true, raised: raisedNode(p.nodeId) });
     } else {
       ranked.push({ p, beside: null, paired: p.partners.length > 0, raised: raisedNode(p.nodeId) });
@@ -821,31 +853,53 @@ function choose(facts: Facts, state: LearnerState, ctx: StatementContext): State
     for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i]! - y[i]!;
     return a.p.statementId < b.p.statementId ? -1 : a.p.statementId > b.p.statementId ? 1 : 0;
   });
-  const best = ranked[0];
-  if (!best) return null;
   const triggerSeq = ctx.signals.visitSeq ?? 0;
   return {
-    row: "statement",
-    intent: best.p.intent,
-    statementId: best.p.statementId,
-    nodeId: best.p.nodeId,
-    startRung: 6,
-    ceiling: 6,
-    beside: best.beside,
-    paired: best.paired,
-    raised: best.raised,
-    triggerSeq,
-    key: keyOf(ctx.signals),
+    excluded,
+    ranked: ranked.map((best) => ({
+      row: "statement",
+      intent: best.p.intent,
+      statementId: best.p.statementId,
+      nodeId: best.p.nodeId,
+      startRung: 6,
+      ceiling: 6,
+      beside: best.beside,
+      paired: best.paired,
+      raised: best.raised,
+      triggerSeq,
+      key: keyOf(ctx.signals),
+    })),
   };
 }
 
 export function decideStatement(facts: Facts, state: LearnerState, ctx: StatementContext): StatementDecision | null {
-  if (state.inquiry !== "causal" || pageHeld(facts)) return null;
-  if (facts.inProgress !== null) return null;
-  if (ctx.signals.firstCompletedRunSeq === null) return null;
-  if (ctx.signals.posedThisVisitSeq !== null) return null;
-  if (ctx.fired?.has(keyOf(ctx.signals))) return null;
+  if (statementGate(facts, state, ctx) !== null) return null;
   return choose(facts, state, ctx);
+}
+
+// Plan 009, unit M1: the row's decision for ONE statement someone else chose
+// (an external proposal names the id). The same rules as `decideStatement`:
+// the page-level gate, then the statement must be one the row could pose on
+// this page now (its page, its test, not posed before, beside a rival for a
+// knowledge statement, amendment 18 for procedure). The ranking is not
+// applied: the chooser picks among the poseable. `why` says what failed.
+export function decideStatementFor(
+  facts: Facts,
+  state: LearnerState,
+  ctx: StatementContext,
+  statementId: string,
+): { readonly ok: true; readonly decision: StatementDecision } | { readonly ok: false; readonly why: string } {
+  const gate = statementGate(facts, state, ctx);
+  if (gate !== null) return { ok: false, why: gate };
+  const { ranked, excluded } = rankStatements(facts, state, ctx);
+  const decision = ranked.find((d) => d.statementId === statementId);
+  if (decision) return { ok: true, decision };
+  const left = excluded.get(statementId);
+  if (left !== undefined) return { ok: false, why: `${statementId}: ${left}` };
+  const row = ctx.table.statements.find((s) => s.id === statementId);
+  if (!row) return { ok: false, why: `${statementId} is not in the statement table` };
+  if (!row.pages.includes(facts.rung ?? "")) return { ok: false, why: `${statementId} is not a statement of this page (${facts.rung ?? "none"})` };
+  return { ok: false, why: `${statementId}: its test is not possible on this page` };
 }
 
 // What the row needs from the record beyond the page's facts and state: the
