@@ -550,7 +550,7 @@ amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not
     descriptor and per indicator, how often each fires and how often each no-rating state occurs.
   - **Done when:** it runs over the repository's record fixtures twice with identical output; the counts
     are in `docs/completion/C8.md`; depends on K6 for anything beyond the repository's own records.
-- [ ] **C9: The dashboard and learner card from real reports.**
+- [x] **C9: The dashboard and learner card from real reports.**
   - **What:** C2's pages rebuilt on C3 to C5's output, revised by the owner's comments on C2.
   - **Done when:** an end-to-end test makes two records by driving wildfire pages, builds a report and a
     card from them, and finds each rating's evidence items linked to sequence numbers that exist in the
