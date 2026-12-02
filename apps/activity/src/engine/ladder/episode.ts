@@ -72,6 +72,9 @@ export interface EpisodeSpec {
   readonly options: RealiseOptions;
   // Written on every support of the episode (plan amendment 50).
   readonly decisionKey?: string;
+  // Plan 007, unit T6: who the student saw, when not the rung's presenter (a
+  // sibling posing a statement). Absent: `presenterOf(rung)`, as before.
+  readonly presenter?: "sibling";
 }
 
 export interface EpisodeDeps {
@@ -206,7 +209,7 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
       intent: spec.intent,
       target: spec.target.id,
       ladderRung: rung,
-      presenter: presenterOf(rung),
+      presenter: spec.presenter ?? presenterOf(rung),
       source: spec.source,
       ...(words !== null ? { words } : {}),
       ...(spec.decisionKey !== undefined ? { decisionKey: spec.decisionKey } : {}),

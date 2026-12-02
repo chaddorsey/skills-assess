@@ -57,6 +57,29 @@ const GOOD: Record<string, unknown> = {
   operate: { type: "operate", anchor: "start-button" },
   setPrompt: { type: "setPrompt", presenter: "activity", text: "What changed?" },
   clearPrompt: { type: "clearPrompt" },
+  // Plan 008, unit A1: the family.
+  familyEnter: { type: "familyEnter", siblings: ["chick", "rabbit"] },
+  familyLeave: { type: "familyLeave", siblings: ["chick", "crocodile", "rabbit"] },
+  familyDeliberate: {
+    type: "familyDeliberate",
+    presenter: "sibling",
+    signs: [
+      { sibling: "chick", idea: "ST-W-001", text: "Fire spreads faster uphill." },
+      { sibling: "rabbit", idea: "idea-2", text: "The wind matters more." },
+    ],
+  },
+  showSigns: {
+    type: "showSigns",
+    presenter: "sibling",
+    signs: [{ sibling: "crocodile", idea: "idea-1", text: "It's the grass." }],
+    layout: "stagger",
+  },
+  changeSign: { type: "changeSign", presenter: "sibling", sibling: "chick", idea: "ST-FL-012", text: "Water pools low." },
+  lowerSigns: { type: "lowerSigns", siblings: ["crocodile"] },
+  raiseSign: { type: "raiseSign", sibling: "rabbit", style: "thrust" },
+  siblingReact: { type: "siblingReact", sibling: "chick", emote: "react-concern" },
+  siblingLookAt: { type: "siblingLookAt", sibling: "crocodile", target: anchor("spark-button") },
+  siblingPointAt: { type: "siblingPointAt", sibling: "rabbit", target: { kind: "graph", series: "zone1", stretch: "whole" } },
 };
 
 const rejected = (input: unknown) => {
@@ -446,5 +469,133 @@ describe("the dispatcher validates with the vocabulary it is given (plan 004, S7
     const none = dispatcherFor();
     expect(none({ type: "pulse", anchor: "start-stop-button" })).toMatchObject({ ok: false, code: "unknown-target" });
     expect(none({ type: "pulse", anchor: "start-button" })).toMatchObject({ ok: true });
+  });
+});
+
+// ---- Plan 008, unit A1: the family's actions and parameter kinds ---------------------
+
+describe("validateAction — the family (plan 008, unit A1)", () => {
+  const sign = (sibling: string, idea = "idea-1", text = "A claim.") => ({ sibling, idea, text });
+  const showSigns = (signs: unknown, extra: Record<string, unknown> = {}) =>
+    ({ type: "showSigns", presenter: "sibling", signs, layout: "plain", ...extra });
+
+  it("accepts one to three siblings, and one to three signs", () => {
+    for (const siblings of [["chick"], ["chick", "crocodile"], ["rabbit", "crocodile", "chick"]]) {
+      for (const type of ["familyEnter", "familyLeave", "lowerSigns"]) {
+        expect(validateAction({ type, siblings }), `${type} ${siblings}`).toEqual({ ok: true, value: { type, siblings } });
+      }
+    }
+    const three = [sign("chick"), sign("crocodile", "ST-W-002"), sign("rabbit", "idea-30")];
+    expect(validateAction(showSigns(three))).toEqual({ ok: true, value: showSigns(three) });
+    expect(validateAction({ type: "familyDeliberate", presenter: "sibling", signs: three }).ok).toBe(true);
+  });
+
+  it("each family action is rejected when a parameter is missing", () => {
+    for (const type of ACTION_TYPES.filter((t) => /^(family|sibling)|Signs?$/.test(t))) {
+      for (const name of Object.keys(ACTION_SPECS[type].params)) {
+        const input = { ...(GOOD[type] as Record<string, unknown>) };
+        delete input[name];
+        const v = rejected(input);
+        expect(v.code, `${type} without ${name}`).toBe("missing-parameter");
+        expect(v.reason).toBe(`${type} is missing ${name}`);
+      }
+    }
+  });
+
+  it("a sign record missing a field is rejected as a missing parameter", () => {
+    const v = rejected(showSigns([{ sibling: "chick", text: "A claim." }]));
+    expect(v.code).toBe("missing-parameter");
+    expect(v.reason).toBe("showSigns.signs[0] is missing idea");
+  });
+
+  it("an unknown key in a sign record is rejected", () => {
+    const v = rejected(showSigns([{ ...sign("chick"), colour: "red" }]));
+    expect(v.code).toBe("invalid-parameter");
+    expect(v.reason).toBe("showSigns.signs[0] has unknown key(s): colour");
+    expect(rejected(showSigns(["chick"])).reason).toBe('showSigns.signs[0] must be a record, got "chick"');
+  });
+
+  it("a sibling named twice is rejected, in a siblings list and across a signs list", () => {
+    const enter = rejected({ type: "familyEnter", siblings: ["chick", "rabbit", "chick"] });
+    expect(enter.code).toBe("invalid-parameter");
+    expect(enter.reason).toBe('familyEnter.siblings names "chick" twice (items 0 and 2); each may appear at most once');
+    const signs = rejected(showSigns([sign("rabbit", "idea-1"), sign("rabbit", "idea-2", "Another.")]));
+    expect(signs.code).toBe("invalid-parameter");
+    expect(signs.reason).toBe('showSigns.signs gives sibling "rabbit" twice (items 0 and 1); each sibling may appear at most once');
+    expect(rejected({ type: "familyDeliberate", presenter: "sibling", signs: [sign("chick"), sign("chick")] }).code).toBe("invalid-parameter");
+    expect(rejected({ type: "lowerSigns", siblings: ["crocodile", "crocodile"] }).code).toBe("invalid-parameter");
+  });
+
+  it("an empty list, and a list of four, are rejected", () => {
+    expect(rejected({ type: "familyEnter", siblings: [] }).reason).toBe("familyEnter.siblings must hold 1 to 3 item(s), got 0");
+    expect(rejected({ type: "familyLeave", siblings: ["chick", "crocodile", "rabbit", "chick"] }).reason)
+      .toBe("familyLeave.siblings must hold 1 to 3 item(s), got 4");
+    expect(rejected(showSigns([])).reason).toBe("showSigns.signs must hold 1 to 3 item(s), got 0");
+    const four = [sign("chick"), sign("crocodile"), sign("rabbit"), sign("chick")];
+    expect(rejected(showSigns(four)).reason).toBe("showSigns.signs must hold 1 to 3 item(s), got 4");
+    expect(rejected({ type: "familyDeliberate", presenter: "sibling", signs: [] }).code).toBe("invalid-parameter");
+    expect(rejected({ type: "familyEnter", siblings: "chick" }).reason).toBe('familyEnter.siblings must be a list, got "chick"');
+  });
+
+  it("an unknown sibling is rejected", () => {
+    expect(rejected({ type: "familyEnter", siblings: ["chick", "mannequin"] }).reason)
+      .toBe('familyEnter.siblings[1] must be one of chick, crocodile, rabbit; got "mannequin"');
+    expect(rejected({ type: "raiseSign", sibling: "hazbot", style: "raise" }).code).toBe("invalid-parameter");
+  });
+
+  it("checks an idea id's form only", () => {
+    for (const idea of ["ST-W-001", "ST-FLOOD-123", "idea-0", "idea-4567"]) {
+      expect(validateAction({ type: "changeSign", presenter: "sibling", sibling: "chick", idea, text: "t" }).ok, idea).toBe(true);
+    }
+    for (const idea of ["ST-W-1", "st-w-001", "ST-W-0001", "idea-", "idea-x", "idea 1", " idea-1", "W-001", 7, ""]) {
+      const v = rejected({ type: "changeSign", presenter: "sibling", sibling: "chick", idea, text: "t" });
+      expect(v.code, String(idea)).toBe("invalid-parameter");
+      expect(v.reason).toContain("changeSign.idea must be an idea id");
+    }
+    expect(rejected(showSigns([sign("chick", "statement-1")])).reason).toBe(
+      'showSigns.signs[0].idea must be an idea id such as ST-W-001 or idea-1, got "statement-1"',
+    );
+  });
+
+  it("sign text has the same rules as other words", () => {
+    const long = "x".repeat(TEXT_MAX_LENGTH + 1);
+    expect(validateAction(showSigns([sign("chick", "idea-1", "x".repeat(TEXT_MAX_LENGTH))])).ok).toBe(true);
+    expect(rejected(showSigns([sign("chick", "idea-1", long)])).reason)
+      .toBe(`showSigns.signs[0].text is ${TEXT_MAX_LENGTH + 1} characters; the limit is ${TEXT_MAX_LENGTH}`);
+    expect(rejected({ type: "changeSign", presenter: "sibling", sibling: "chick", idea: "idea-1", text: long }).code).toBe("invalid-parameter");
+    expect(rejected(showSigns([sign("chick", "idea-1", "  ")])).reason).toBe("showSigns.signs[0].text must not be empty");
+    expect(rejected(showSigns([sign("chick", "idea-1", 5 as unknown as string)])).code).toBe("invalid-parameter");
+  });
+
+  it("sign-word actions are presented by a sibling only", () => {
+    expect(rejected(showSigns([sign("chick")], { presenter: "hazbot" })).reason)
+      .toBe('showSigns.presenter must be one of sibling; got "hazbot"');
+    expect(rejected({ ...(GOOD.changeSign as object), presenter: "activity" }).code).toBe("invalid-parameter");
+    expect(rejected({ ...(GOOD.familyDeliberate as object), presenter: "hazbot" }).code).toBe("invalid-parameter");
+  });
+
+  it("say and setPrompt are not presented by a sibling (plan 008, amendment 5)", () => {
+    expect(rejected({ type: "say", presenter: "sibling", text: "Hi." }).reason)
+      .toBe('say.presenter must be one of hazbot, activity; got "sibling"');
+    expect(rejected({ type: "setPrompt", presenter: "sibling", text: "Hi." }).reason)
+      .toBe('setPrompt.presenter must be one of hazbot, activity; got "sibling"');
+  });
+
+  it("layouts, raise styles and emotes come from their closed lists", () => {
+    for (const layout of ["plain", "stagger", "focus"]) expect(validateAction(showSigns([sign("chick")], { layout })).ok).toBe(true);
+    expect(rejected(showSigns([sign("chick")], { layout: "grid" })).code).toBe("invalid-parameter");
+    expect(rejected({ type: "raiseSign", sibling: "chick", style: "wave" }).code).toBe("invalid-parameter");
+    expect(rejected({ type: "siblingReact", sibling: "chick", emote: "dance" }).code).toBe("invalid-parameter");
+    expect(rejected({ type: "siblingLookAt", sibling: "chick", target: anchor("nowhere") }).code).toBe("unknown-target");
+  });
+
+  it("returns fresh copies of lists and records", () => {
+    const signs = [sign("chick")];
+    const v = validateAction(showSigns(signs));
+    if (!v.ok) throw new Error(v.reason);
+    const out = (v.value as unknown as { signs: unknown[] }).signs;
+    expect(out).toEqual(signs);
+    expect(out).not.toBe(signs);
+    expect(out[0]).not.toBe(signs[0]);
   });
 });

@@ -321,7 +321,10 @@ describe("the statement row in the engine (plan 007, T5)", () => {
     expect(w.of("support")).toEqual([]);
   });
 
-  it("on the drought page, a confounded set-up raises the confounded-comparison statement", async () => {
+  // Changed by plan 007 amendment 18: this test expected ST-W-005 (the confounded-comparison statement,
+  // raised by the set-up). ST-W-005 is a procedure statement and no wish to test was signalled, so the
+  // set-up brings on ST-W-003; the shown-by item is still recorded.
+  it("on the drought page, a confounded set-up with no wish to test poses no procedure statement; its shown-by item is still recorded", async () => {
     const w = load("a2p3");
     sparks(w);
     await w.clock.advance(1_000);
@@ -329,7 +332,7 @@ describe("the statement row in the engine (plan 007, T5)", () => {
     await w.clock.advance(60_000);
     w.ev("SimulationEnded", endPayload([FLAT_1, FLAT_2]));
     await untilPosed(w, 20 * 60_000);
-    expect(w.posings().map((p) => p.statementId)).toEqual(["ST-W-005"]);
+    expect(w.posings().map((p) => p.statementId)).toEqual(["ST-W-003"]);
     const items = w.engine.state()!.ideas!["MC-X-confounded-comparison"];
     expect(items).toMatchObject({ status: "observed", items: [{ kind: "shown-by", polarity: "neither", page: "a2p3" }] });
   });

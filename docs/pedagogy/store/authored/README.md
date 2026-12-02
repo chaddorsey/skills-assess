@@ -199,3 +199,16 @@ reviewed by the owner.
 - Design rule 2: describe a pair or set of runs by what differs between them and the claim kind it
   bears on, never as a verdict on the set-up. Design rule 4: no string in the file or the generated
   matrix may contain `correct`, `incorrect`, `wrong`, `failed`, `mistake` or `properly` (checked).
+
+## `statement-kinds.json` (plan 007, amendment 18) — read by `node scripts/pedagogy-statement-nodes-table.mjs`
+
+```json
+{ "_about": "…", "date": "2026-12-01", "basis": "inferred", "source": "docs/plans/…", "locator": "…",
+  "inferred_from": "…", "procedure": ["K-LP-W-R1", "MC-X-single-run"] }
+```
+
+- `procedure`: node ids (from `knowledge.json` or `misconceptions.json`) whose statements are about
+  procedure (how to compare, how many runs are enough). The generator writes `procedure: true` for them
+  in `packages/contracts/src/statements/wildfire-nodes.ts` and fails on an id the stores do not have.
+  The statement policy poses such a statement only after the student has signalled a wish to test.
+- Plan 010 will extend the file with a claim kind per statement.

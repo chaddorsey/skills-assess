@@ -72,7 +72,9 @@ export const LADDER_RUNGS = [
   readonly name: string;
   readonly records: AssistanceState;
   readonly wordless: boolean;
-  readonly presenter: "hazbot" | "activity";
+  // `sibling` (plan 008, amendment 5; finding 10): the ask rung's support may
+  // be posed by a sibling. Type only; no rung here names it.
+  readonly presenter: "hazbot" | "activity" | "sibling";
 }[];
 export type LadderRung = (typeof LADDER_RUNGS)[number]["rung"];
 export type LadderRungName = (typeof LADDER_RUNGS)[number]["name"];
@@ -386,6 +388,10 @@ export interface IdeaNodeRow {
   readonly test: IdeaTestStatus;
   // The nodes joined to this one by `competes-with` (either direction), sorted.
   readonly competesWith: readonly string[];
+  // A node about procedure (how to compare, how many runs are enough): plan 007
+  // amendment 18, from docs/pedagogy/store/authored/statement-kinds.json. Its
+  // statements are posed only after the student has signalled a wish to test.
+  readonly procedure: boolean;
   readonly shownBy: readonly ShownByEdgeRow[];
 }
 

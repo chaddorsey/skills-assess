@@ -37,7 +37,7 @@ import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedPro
 import { SOMETHING_ELSE, CARD_WORDS, type QuestionOption } from "../engine/policy/words";
 import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
-import type { StatementCard } from "./statement";
+import type { StatementPoser } from "./statement";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
 
@@ -192,18 +192,19 @@ export function startEngine<E>(
   return mounts.engine();
 }
 
-// `statements` (plan 007, unit T5): the page's statement card (mounted with the
-// thinking box, features/statement.ts). The engine is given the statement
-// table, so its learner state has `ideas`, and poses through this card. Only a
+// `statements` (plan 007, unit T5): who poses a statement, mounted with the
+// thinking box (features/statement.ts): the page's statement card, or (unit
+// T6) a sibling when the page has a family. The engine is given the statement
+// table, so its learner state has `ideas`, and poses through it. Only a
 // simulation with the causal engine (wildfire) reaches here.
-export function mountEngine(ctx: FeatureContext, actions: Actions, statements: StatementCard | null = null): Engine {
+export function mountEngine(ctx: FeatureContext, actions: Actions, statements: StatementPoser | null = null): Engine {
   const model = modelParam(window.location.search);
   let engine: Engine | null = null;
   const card = createCard(ctx.surface.thinking, (questionId, choice, text) => {
     engine?.answer(questionId, { choice, text });
   });
   const ui: EngineUi = statements
-    ? { ...card, poseStatement: (statementId, supportSeq) => statements.pose(statementId, supportSeq) !== null }
+    ? { ...card, poseStatement: (statementId, supportSeq) => statements.pose(statementId, supportSeq), statementPresenter: () => statements.presenter }
     : card;
 
   engine = createEngine({

@@ -1,0 +1,57 @@
+{
+  "idle": {
+    "frames": 96,
+    "tracks": 15,
+    "targets_missing": []
+  },
+  "travel": {
+    "frames": 18,
+    "tracks": 16,
+    "targets_missing": []
+  },
+  "point": {
+    "frames": 24,
+    "tracks": 20,
+    "targets_missing": []
+  },
+  "look-hold": {
+    "frames": 18,
+    "tracks": 19,
+    "targets_missing": []
+  },
+  "speak": {
+    "frames": 60,
+    "tracks": 19,
+    "targets_missing": []
+  },
+  "indicate-region": {
+    "frames": 42,
+    "tracks": 20,
+    "targets_missing": []
+  },
+  "react-positive": {
+    "frames": 24,
+    "tracks": 19,
+    "targets_missing": []
+  },
+  "react-concern": {
+    "frames": 36,
+    "tracks": 19,
+    "targets_missing": []
+  },
+  "celebrate": {
+    "frames": 48,
+    "tracks": 20,
+    "targets_missing": []
+  },
+  "go-home": {
+    "frames": 36,
+    "tracks": 16,
+    "targets_missing": []
+  },
+  "blink": {
+    "frames": 6,
+    "tracks": 2,
+    "targets_missing": []
+  }
+}

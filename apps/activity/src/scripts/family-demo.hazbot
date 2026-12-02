@@ -1,0 +1,15 @@
+# Plan 008, unit A5: the family, driven by a script. Load it on wildfire with
+#   ?family=1&script=family-demo
+# The three siblings come on, huddle, and each holds up an idea; the pick opens
+# and the script waits for the student to pick one. The picked sibling reacts
+# (the pick itself does that), the chick cheers, and the family leaves.
+# The sign words are demo strings, not approved statements.
+
+familyEnter ["chick","crocodile","rabbit"]
+familyDeliberate sibling [{"sibling":"chick","idea":"idea-1","text":"Fire spreads faster uphill"},{"sibling":"crocodile","idea":"idea-2","text":"Wind matters more than slope"},{"sibling":"rabbit","idea":"idea-3","text":"Dry grass burns fastest"}]
+
+# The student answers by picking a sign.
+wait for family.signPicked
+
+siblingReact chick celebrate
+familyLeave ["chick","crocodile","rabbit"]

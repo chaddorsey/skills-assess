@@ -7,14 +7,14 @@
 // Where the plan gives the words they are used as given: the three buttons
 // ("Agree", "Disagree", "Wonder") and the prediction frame ("If I ____, then
 // ____ will ____ because ____", whose four pieces label the four blanks). The
-// rest the plan does not word. These were not part of the owner's wording
-// review (E1); they are listed in docs/completion/T3.md for the owner to review
-// before plan 007 closes.
+// rest the plan does not word. They were not part of the owner's first wording
+// review (E1); the owner reviewed all of them on 2026-12-01 (plan 007 amendment
+// 20): every string approved as written except `cardLabel`, which was edited.
 //
 // No string here says whether an answer is right or wrong.
 export const STATEMENT_CARD_WORDS = {
   // The card as a group, for assistive technology.
-  cardLabel: "A statement to think about",
+  cardLabel: "To think about",
   // The three responses (the plan's words).
   agree: "Agree",
   disagree: "Disagree",

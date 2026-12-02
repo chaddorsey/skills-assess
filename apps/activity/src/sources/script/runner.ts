@@ -18,15 +18,21 @@
 //    one handler run one after another. A handler is disarmed when the run
 //    ends, by finishing its top-level steps or by cancel. A script made only of
 //    `on` blocks has no top-level steps, so it stays armed until cancel().
+//  - Plan 008, amendment 8: a page predicate (PAGE_PREDICATE_NAMES, e.g.
+//    `family.signPicked`) is not fed from the event stream but from the page
+//    (`RunOptions.page`): `wait for` resolves on the first occurrence after the
+//    wait begins, and `on` fires its block on each occurrence. A run given no
+//    page port never sees one come true; the page refuses such a script before
+//    it starts (features/script.ts), so that never happens there.
 //  - cancel() stops at once: disarms handlers and waits, abandons what is in
 //    flight, and calls cancelOwner(owner), so a run cancelled mid-wait leaves
 //    no hold. A run that finishes by itself leaves its holds standing.
 
-import type { Action, PredicateName, StreamEvent } from "@hazbot/contracts";
+import type { Action, PagePredicateName, StreamEvent } from "@hazbot/contracts";
 import { createMatcher } from "../../actions/predicates";
 import { defaultTimers } from "../../actions/holds";
 import type { EventStreamPort, Timers } from "../../actions/holds";
-import type { Script, SimpleStep } from "./language";
+import { isPagePredicate, type Script, type ScriptPredicateName, type SimpleStep } from "./language";
 
 export interface ScriptRequest {
   readonly source: "script";
@@ -39,9 +45,16 @@ export interface DispatchHandleLike {
   readonly completed: Promise<unknown>;
 }
 
+// The page's predicates (plan 008, amendment 8): `listener` is called once per
+// occurrence of `predicate` from now until the returned function is called.
+export interface PagePredicatePort {
+  subscribe(predicate: PagePredicateName, listener: () => void): () => void;
+}
+
 export interface RunOptions {
   dispatch: (request: ScriptRequest) => DispatchHandleLike;
   stream: EventStreamPort;
+  page?: PagePredicatePort;
   cancelOwner: (owner: string) => unknown;
   timers?: Timers;
   owner?: string;
@@ -92,10 +105,9 @@ export function runScript(script: Script, options: RunOptions): ScriptRun {
         await raceHalt(wait.catch(() => undefined));
       }
     } else if (step.kind === "waitFor") {
-      const matcher = createMatcher(step.predicate);
       let unsub: (() => void) | undefined;
       const hit = new Promise<void>((resolve) => {
-        unsub = options.stream.subscribe((e: StreamEvent) => { if (matcher(e)) resolve(); });
+        unsub = occurrences(step.predicate, resolve);
       });
       // Registered with the run so that cancel() releases it synchronously.
       const cleanup = () => unsub?.();
@@ -111,12 +123,22 @@ export function runScript(script: Script, options: RunOptions): ScriptRun {
     if (!halted) steps++;
   };
 
-  const arm = (predicate: PredicateName, block: readonly SimpleStep[]): void => {
+  // Calls `fire` each time `predicate` becomes satisfied (a fresh matcher
+  // after each, for a stream predicate) until the returned function is called.
+  const occurrences = (predicate: ScriptPredicateName, fire: () => void): (() => void) => {
+    if (isPagePredicate(predicate)) return options.page?.subscribe(predicate, fire) ?? (() => {});
     let matcher = createMatcher(predicate);
-    let chain: Promise<void> = Promise.resolve();
-    const unsub = options.stream.subscribe((e: StreamEvent) => {
-      if (halted || !matcher(e)) return;
+    return options.stream.subscribe((e: StreamEvent) => {
+      if (!matcher(e)) return;
       matcher = createMatcher(predicate);
+      fire();
+    });
+  };
+
+  const arm = (predicate: ScriptPredicateName, block: readonly SimpleStep[]): void => {
+    let chain: Promise<void> = Promise.resolve();
+    const unsub = occurrences(predicate, () => {
+      if (halted) return;
       chain = chain.then(async () => {
         for (const s of block) {
           if (halted) return;

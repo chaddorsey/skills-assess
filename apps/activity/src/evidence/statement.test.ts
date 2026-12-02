@@ -126,10 +126,12 @@ describe("append refuses a malformed statement entry, and takes no seq for it", 
     });
   }
 
-  it("a posing with no words, or a presenter that is neither hazbot nor activity", () => {
+  // Plan 008 (merged 2026-12-02) made "sibling" a presenter, so a sibling may pose
+  // a statement (plan 007 T6); the invalid presenter here is one no plan has.
+  it("a posing with no words, or a presenter that is not one of the presenters", () => {
     const r = fresh();
     expect(appendBad(r, { ...posedDraft, words: "" })).toThrow(/words are missing or empty/);
-    expect(appendBad(r, { ...posedDraft, presenter: "sibling" })).toThrow(/presenter is not hazbot or activity/);
+    expect(appendBad(r, { ...posedDraft, presenter: "teacher" })).toThrow(/presenter is not one of the presenters/);
     expect(appendBad(r, { ...posedDraft, assistance: "unaided" })).toThrow(/field "assistance" is not part of a statement posing/);
   });
 });

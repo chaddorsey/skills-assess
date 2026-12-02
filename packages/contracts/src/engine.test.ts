@@ -186,12 +186,14 @@ describe("the other closed lists", () => {
     expect(new Set(EVIDENCE_KINDS).size).toBe(EVIDENCE_KINDS.length);
   });
 
-  // Unit E7 (plan amendments 29, 33). Plan 007 amendment 9: unit T2 appended
-  // `statement`, so the last kind and the count changed (were "intent-refused", 14).
-  it("Unit E7: intent-refused is an evidence kind (statement, from plan 007 T2, is the last, fifteen in all); the engine's timing and the graph threshold", () => {
+  // Unit E7 (plan amendments 29, 33). Two later plans each appended a kind after
+  // `intent-refused`: plan 008 unit A3 appended `sign-pick` (it reached `main`
+  // first), and plan 007 unit T2 appended `statement` (amendment 9). Sixteen in all.
+  it("Unit E7: intent-refused is an evidence kind (fourteenth; sign-pick and statement follow, sixteen in all); the engine's timing and the graph threshold", () => {
+    expect(EVIDENCE_KINDS.indexOf("intent-refused")).toBe(13);
+    expect(EVIDENCE_KINDS.indexOf("sign-pick")).toBe(14);
     expect(EVIDENCE_KINDS.at(-1)).toBe("statement");
-    expect(EVIDENCE_KINDS).toHaveLength(15);
-    expect(EVIDENCE_KINDS.at(-2)).toBe("intent-refused");
+    expect(EVIDENCE_KINDS).toHaveLength(16);
     expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
     expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
   });

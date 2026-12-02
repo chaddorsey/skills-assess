@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12, 13, 16 and 17 added by the orchestrator and amendments 9, 10, 11, 14, 15, 18 and 19 ruled by the owner (see "Approval and amendments"); nothing executed yet
+status: complete — every unit T0 to T7 is ticked and Goal B's gates passed on 2026-12-02 (docs/completion/GOAL-B.md); approved by the owner on 2026-12-01 with amendments 1 to 21 (see "Approval and amendments")
 date: 2026-12-01
 ---
 
@@ -343,8 +343,9 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
     - **Shown-by items are still recorded** as evidence, exactly as built. Nothing about them changes.
     - **A procedure statement** is one whose node is about how to compare or how many runs are enough.
       On 2026-12-01 these nodes are `K-LP-W-R1`, `K-LP-F-R3`, `MC-X-confounded-comparison` and
-      `MC-X-single-run` (seven approved statements: `ST-W-002`, `ST-W-005`, `ST-W-009`, `ST-W-030`,
-      `ST-X-005` and the statements on the other two nodes). The list is authored data
+      `MC-X-single-run`. (Corrected the same day after T5 built it from the generated table: nine
+      approved statements are on these nodes, not the seven first written here: `ST-W-002`, `ST-W-005`,
+      `ST-W-009`, `ST-W-017`, `ST-W-030`, `ST-W-032`, `ST-X-001`, `ST-X-002` and `ST-X-005`.) The list is authored data
       (`docs/pedagogy/store/authored/statement-kinds.json`) and reaches the code through the
       generated node table, not by retyping.
     - **A shown-by item never raises a procedure statement** in the policy's ranking.
@@ -364,6 +365,30 @@ treated as the owner's approval (`docs/HANDOFF-2026-12-01-plans-007-008.md`, sec
     not simply removed. It remains the behaviour of this plan's page by default. The pre-simulation
     opening is designed and sketched under plan 010 (its unit C11), behind a switch; when that switch
     is on, amendment 11 does not apply. Nothing in plan 007 builds the opening.
+20. **The statement card's strings are reviewed** (the owner, 2026-12-01). Amendments 16 and 17 left
+    the card's strings that the plan did not word to be reviewed before the plan closes. They were put
+    to the owner on a private review page with flood's statements ("Flood Statement Review", 21 card
+    strings with ids `CARD-<key>`), and the owner then told the session "statement review completed".
+    Read back from the page's store and saved verbatim on branch `reporting` at
+    `docs/pedagogy/review/answers-2026-12-01-flood/responses.json`. Result: 20 strings `approve`; one
+    `edit`, `cardLabel` (the card's name for screen readers), from "A statement to think about" to the
+    owner's new wording, typed as `"To think about"` with the quotation marks. The orchestrator applied
+    it without the quotation marks, reading them as marking the phrase, not as part of it: the label is
+    now `To think about`. If the owner meant the marks to be spoken, that is a one-line change in
+    `apps/activity/src/features/statement-words.ts`. This closes what T3's tick note listed as still
+    owed.
+21. **Gate B and `geometry.spec.ts`** (the owner's ruling, 2026-12-02). `apps/activity/e2e/geometry.spec.ts`
+    failed two of its three runs in this plan's gates (on `6ce281d` and on `85c048f`; it passed on
+    `727327a`), each time at line 312: after the Spark button is pressed and the terrain clicked, no
+    spark registers within 10 s. `docs/completion/U10.md` on `main` records the same step failing
+    intermittently weeks earlier, with and without the code then under test (5 of 7 runs), and suggests
+    waiting for spark mode before clicking; that was never done. The spec loads the page with no
+    `engine=` and no `family=`, so none of this plan's code is mounted on it. The orchestrator asked
+    whether one clean rerun is enough to close the plan or the spec should be fixed first. Owner:
+    "Either a single clean pass or slightly changed spec is fine on gate B." So for this plan's gate B
+    a single clean pass of `geometry` on the final commit counts, with its earlier failures recorded;
+    and the spec may be changed slightly to wait on real state before that click, with no assertion
+    removed or loosened, if a clean pass does not come.
 
 **The goal in one sentence:** on the wildfire page, let the page pose a short statement drawn from plan
 006's statement bank, let the student agree and support it, disagree and refute it, or wonder and test
@@ -497,7 +522,15 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
     - a fixture with one statement posed and answered three ways replays to identical record bytes;
     - existing fixtures under `fixtures/wildfire-model/` are unchanged with `HAZBOT_WRITE_FIXTURES=1`
       (`git diff --exit-code`).
-- [ ] **T3: The statement card on the wildfire page.**
+- [x] **T3: The statement card on the wildfire page.**
+  *(Ticked 2026-12-01 under amendments 16 and 17. The orchestrator read the card's code and reran the
+  unit checks (activity 1176 tests at the time). `apps/activity/e2e/statement.spec.ts` passed three
+  consecutive counted runs on `0bcdaea`, each taken alone, loads 5.99, 13.28 and 12.68 at the start.
+  Before that it failed two counted runs on `4bb5b4e` at the second run's spark placement; the likely
+  cause, the engine opening the graph and moving the terrain under a click point worked out earlier,
+  was fixed in the spec with no assertion about the record removed or loosened. Still owed before the
+  plan closes: the owner's review of the thirteen card strings in
+  `apps/activity/src/features/statement-words.ts`. Evidence: `docs/completion/T3.md`.)*
   - **What:** a card in the prompt area (presenter `activity`; the page asks, owner decision 15) shows the
     approved words and three buttons.
     - Agree or Disagree opens the thinking box's evidence-slot picker; the student must cite a completed
@@ -529,7 +562,11 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
     - the no-score test is extended to `ideas` and passes;
     - replaying T3's fixture yields the expected `ideas` (a test with the literal expected value);
     - merging across pages keeps the list (a test).
-- [ ] **T5: Shown-by from engine facts, and the choice of what to pose.**
+- [x] **T5: Shown-by from engine facts, and the choice of what to pose.**
+  *(Ticked 2026-12-02. Both open points in the note below are closed: amendment 18 was built, and the
+  end-to-end gate was taken with the policy live on the commit merged with `main`, `727327a`: gate B's
+  twelve specs, `statement` and `inspector-ideas` pass. Evidence: `docs/completion/GOAL-B.md`,
+  `docs/completion/T5.md`.)*
   *(Built and committed 2026-12-01, NOT ticked. The orchestrator read the policy code and reran the
   unit checks on the working tree, load average 27: `tsc --noEmit` exits 0 in four packages; Vitest
   passes contracts 38, stage 29, sim-host 109, activity 1211 with 2 skipped; `npm run test:scripts` 45;
@@ -539,7 +576,10 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
   (2) A ruling is pending from the owner on whether the engine may raise a control-of-variables
   statement in response to a set-up pattern (the review page "Systems Reasoning Rulings", ruling S7,
   published 2026-12-01): as built, the predicate `zones-differ-on-two-or-more` raises `ST-W-005`
-  ahead of other statements on a2p3 after a confounded set-up. Findings for the owner are in
+  ahead of other statements on a2p3 after a confounded set-up. **That ruling came the same day and is
+  amendment 18; T5 was changed to it and the orchestrator reran the checks: activity 1217 tests with 2
+  skipped, script tests 47, fixture, schema and e2e-spec diffs exit 0. Point (2) is closed; point (1)
+  remains.** Findings for the owner are in
   `docs/completion/T5.md`: only a2p3 and a2p5 can pose at all (the causal engine is inactive on the
   other nine pages); 3 of 34 wildfire shown-by edges could be built from facts, 25 need the
   curriculum's questions captured; a first visit always gets a misconception statement, and a
@@ -559,7 +599,18 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
       statements at the same seqs;
     - a test shows no statement is posed while a run is open;
     - a test shows a statement whose `tested_by` is `none_possible` here is never chosen.
-- [ ] **T6: Family holds the sign (gated on plan 002).**
+- [x] **T6: Family holds the sign (gated on plan 002).**
+  *(Ticked 2026-12-02. Its gate opened when plan 008 reached `main` (`ef90156`). The orchestrator
+  reran the unit checks on the working tree (contracts 45, activity 1409 with 2 skipped; fixture,
+  schema and existing-spec diffs exit 0) and took the gate on `85c048f`:
+  `apps/activity/e2e/statement-family.spec.ts` passed there, after two consecutive passes by the T6
+  agent; plan 008's `family-actions` spec still passes. The record names the sibling (`sibling` and
+  `shownSeq` on a sibling's posing; a page posing is written exactly as before). Findings for the
+  owner in `docs/completion/T6.md`: no fallback to the page's card if the sign cannot go up; the
+  ask rung's 30 s wait is short beside a 5.5 s entrance, so a slow answer leaves the support
+  `timed-out` though the answer is recorded and tied to the posing; the engine choosing by itself to
+  pose through a sibling on the live page is unit-tested only. Evidence: `docs/completion/T6.md`,
+  `docs/completion/GOAL-B.md`.)*
   - **What:** when the family's sign calls are dispatcher actions on `main`, the poser of an approved
     statement switches from the page to a family member holding a sign with the words (owner decision D6:
     signs carry words). A student's pick of a sign, `family.signPicked`, is recorded as the statement
@@ -567,7 +618,12 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
   - **Gate:** this unit does not start until plan 002's integration has landed those actions on `main`. If
     it has not by the time T5 is done, the unit is recorded as not started and the plan closes without it.
   - **Done when:** the T3 spec passes with the family as poser and the record names the sibling.
-- [ ] **T7: Teacher-visible summary (read-only).**
+- [x] **T7: Teacher-visible summary (read-only).**
+  *(Ticked 2026-12-02. The orchestrator reran the unit checks when it was built (activity 1223 tests
+  then) and the spec `apps/activity/e2e/inspector-ideas.spec.ts` passed on `6ce281d` and again on the
+  merged commit `727327a`. The existing `inspector.spec.ts` was not edited and passes. Not verified:
+  the tab was not looked at by eye in a browser. Evidence: `docs/completion/T7.md`,
+  `docs/completion/GOAL-B.md`.)*
   - **What:** the inspector (`apps/activity/src/features/inspector/`) gains a tab listing, per idea node, its
     evidence items with assistance states, and the statements posed and answered. It is read-only, with no
     score and no verdict; it is plan 006's FRAMEWORK part 8 ("what stays with the teacher") in its smallest

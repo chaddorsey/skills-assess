@@ -64,6 +64,11 @@ export interface StartOptions {
   readonly tell?: LadderWords;
   // Written on every `support` entry of the episode (plan amendment 50).
   readonly decisionKey?: string;
+  // Plan 007, unit T6 (plan 008's finding 10, the owner's answer: "the same
+  // ask-rung support, with sibling added as who the student saw"): a sibling
+  // poses the statement. Accepted on an idea target only; written as the
+  // support's `presenter`. Absent, the rung's presenter, as before.
+  readonly presenter?: "sibling";
   // Plan amendment 48: this episode is the routed reply to a question. The
   // value is the seq of that question's answering `elicitation` entry (or its
   // asking entry, when it lapsed unanswered). Plan amendment 53 adds a second
@@ -188,6 +193,9 @@ export function createLadder(opts: LadderOptions): Ladder {
       if (isIdea && (intent.rung !== IDEA_RUNG || o.ceiling !== IDEA_RUNG || o.fade || o.ask || o.tell || o.continues !== undefined)) {
         return refuse("invalid-request", `an idea target is started at rung ${IDEA_RUNG} only, ceiling ${IDEA_RUNG}, with no fade, words or continuation`);
       }
+      if (o.presenter !== undefined && (!isIdea || o.presenter !== "sibling")) {
+        return refuse("invalid-request", "only a statement (an idea target) may be presented by a sibling");
+      }
       if (NOT_A_RUNG.has(intent.name)) return refuse("invalid-request", `${intent.name} is not realised on the ladder`);
       for (const [rung, w] of [
         [6, o.ask],
@@ -240,7 +248,7 @@ export function createLadder(opts: LadderOptions): Ladder {
 
       if (isCounted) budget.started();
       const ep = createEpisode(
-        { id: nextId++, intent: intent.name, target, source: o.source ?? "rules", startRung: rung, ceiling, options, decisionKey: o.decisionKey },
+        { id: nextId++, intent: intent.name, target, source: o.source ?? "rules", startRung: rung, ceiling, options, decisionKey: o.decisionKey, ...(o.presenter ? { presenter: o.presenter } : {}) },
         {
           ports,
           waits,

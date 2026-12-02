@@ -4,14 +4,14 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { DEFAULT_APPROVED, DEFAULT_STATEMENTS } from './pedagogy-statements-table.mjs';
-import { run, DEFAULT_MISCONCEPTIONS, DEFAULT_KNOWLEDGE, DEFAULT_OUT, testOf } from './pedagogy-statement-nodes-table.mjs';
+import { run, DEFAULT_MISCONCEPTIONS, DEFAULT_KNOWLEDGE, DEFAULT_OUT, DEFAULT_KINDS, testOf } from './pedagogy-statement-nodes-table.mjs';
 
 // Plan 007, T5: the per-node table of the approved statements.
 const tmp = () => mkdtempSync(path.join(tmpdir(), 'stmt-nodes-'));
 const j = (p) => JSON.parse(readFileSync(p, 'utf8'));
-const gen = (d, name, m = DEFAULT_MISCONCEPTIONS) => {
+const gen = (d, name, m = DEFAULT_MISCONCEPTIONS, kinds = DEFAULT_KINDS) => {
   const out = path.join(d, name);
-  run(DEFAULT_APPROVED, DEFAULT_STATEMENTS, m, DEFAULT_KNOWLEDGE, out);
+  run(DEFAULT_APPROVED, DEFAULT_STATEMENTS, m, DEFAULT_KNOWLEDGE, out, kinds);
   return readFileSync(out);
 };
 
@@ -31,8 +31,8 @@ test('one row per node of the approved statements, with the store\'s competes-wi
   const nodes = new Set(approved.map((r) => { const s = statements.find((x) => x.id === r.id); return s.knowledge || s.misconception; }));
   const listed = [...t.matchAll(/nodeId: "([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual([...listed].sort(), [...nodes].sort());
-  // MC-W-gravity: usable test, competes with K-LP-W-C4 and K-LP-W-R2.
-  assert.match(t, /nodeId: "MC-W-gravity",\n    nodeKind: "misconception",\n    test: "usable",\n    competesWith: \["K-LP-W-C4", "K-LP-W-R2"\],/);
+  // MC-W-gravity: usable test, competes with K-LP-W-C4 and K-LP-W-R2, not procedure.
+  assert.match(t, /nodeId: "MC-W-gravity",\n    nodeKind: "misconception",\n    test: "usable",\n    competesWith: \["K-LP-W-C4", "K-LP-W-R2"\],\n    procedure: false,/);
   // MC-W-wildfire-always-accidental: none_possible.
   assert.match(t, /nodeId: "MC-W-wildfire-always-accidental",\n    nodeKind: "misconception",\n    test: "none_possible",/);
   // A knowledge node: no wildfire tested_by.
@@ -67,4 +67,21 @@ test('a built predicate whose edge left the store fails the generator', () => {
   const bad = path.join(d, 'm.json');
   writeFileSync(bad, JSON.stringify(m));
   assert.throws(() => gen(d, 'o.ts', bad), /wind-above-page-start/);
+});
+
+test('procedure is true exactly for the nodes statement-kinds.json names (plan 007 amendment 18)', () => {
+  const t = gen(tmp(), 'o.ts').toString();
+  const procedure = [...t.matchAll(/nodeId: "([^"]+)",(?:\n[^\n]*){3}\n    procedure: true,/g)].map((m) => m[1]).sort();
+  assert.deepEqual(procedure, [...j(DEFAULT_KINDS).procedure].sort());
+  assert.deepEqual(procedure, ['K-LP-F-R3', 'K-LP-W-R1', 'MC-X-confounded-comparison', 'MC-X-single-run']);
+  assert.equal([...t.matchAll(/procedure: (true|false),/g)].length, [...t.matchAll(/nodeId: /g)].length);
+});
+
+test('statement-kinds.json naming a node the stores do not have fails the generator', () => {
+  const d = tmp();
+  const kinds = j(DEFAULT_KINDS);
+  kinds.procedure.push('MC-X-no-such-node');
+  const bad = path.join(d, 'kinds.json');
+  writeFileSync(bad, JSON.stringify(kinds));
+  assert.throws(() => gen(d, 'o.ts', DEFAULT_MISCONCEPTIONS, bad), /MC-X-no-such-node/);
 });

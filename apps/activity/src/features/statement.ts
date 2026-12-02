@@ -34,18 +34,34 @@
 //    Closing is not recorded (the statement entry has no place for it).
 //  - Reload: the latest posing on this page with no answer yet is shown again,
 //    from the record. An answered posing is not (see T3.md).
+//  - Plan 007, unit T6: with the family on the page, a sibling poses instead,
+//    holding a sign with the words (features/statement-family.ts); the card
+//    is not shown then. It opens when the student PICKS that sign (plan 008's
+//    `sign-pick` entry whose `idea` is the statement and whose `shownSeq` is
+//    the posing's): the pick is the response's opening, not an answer. The
+//    card is then exactly T3's card for that posing. A changed pick to another
+//    posed statement's sign opens the card for that statement instead: an
+//    unanswered card for the earlier pick is replaced (its unsaved frame is
+//    discarded; nothing is recorded for it, as closing is not); picking its
+//    sign again opens it again. A pick of a sign that holds no posed statement
+//    leaves the card as it is. A reload brings back a sibling's posing only
+//    if its sign had been picked.
 //
 // The first half of the file is pure (no DOM) and is what most tests cover.
 import {
   WILDFIRE_STATEMENTS,
   type EvidenceDraft,
   type EvidenceEntry,
+  type SiblingId,
+  type SignPickEntry,
+  type StatementPosedBySiblingEntry,
   type StatementPosedEntry,
   type StatementResponse,
   type StatementRow,
 } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
+import { createFamilyPoser, type FamilyDispatch, type FamilyPosing } from "./statement-family";
 import { runChoices } from "./thinking";
 import { STATEMENT_CARD_WORDS as W } from "./statement-words";
 
@@ -137,9 +153,28 @@ export function restorablePosing(entries: readonly EvidenceEntry[], table: State
   if (page === null || posing.rung !== page) return null;
   if (entries.some((e) => e.seq > posing.seq && e.kind === "rung" && e.enteredRung !== page)) return null;
   if (answersTo(entries, posing.seq).length > 0) return null;
+  // Plan 007, T6: a sibling's posing only once its sign was picked.
+  if (posing.presenter === "sibling" && !pickedSign(entries, posing)) return null;
   const row = findStatement(posing.statementId, table);
   return row && row.words === posing.words ? posing : null;
 }
+
+// Plan 007, unit T6: the sibling's posing a pick of a sign opens, or null.
+// The pick must name the posing's statement (`idea`), its sibling and the
+// action that put that sign up (`shownSeq`): a sign a script or the debug
+// handle put up opens nothing, even with a statement id as its idea.
+export function posingForPick(entries: readonly EvidenceEntry[], pick: Pick<SignPickEntry, "sibling" | "idea" | "shownSeq">): StatementPosedBySiblingEntry | null {
+  if (pick.idea === null || pick.shownSeq === null) return null;
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i]!;
+    if (isPosing(e) && e.presenter === "sibling" && e.shownSeq === pick.shownSeq && e.statementId === pick.idea && e.sibling === pick.sibling) return e;
+  }
+  return null;
+}
+
+// Whether the student has picked the sign of a sibling's posing.
+const pickedSign = (entries: readonly EvidenceEntry[], posing: StatementPosedBySiblingEntry): boolean =>
+  entries.some((e) => e.kind === "sign-pick" && e.seq > posing.shownSeq && posingForPick(entries, e)?.seq === posing.seq);
 
 // ---- The card -----------------------------------------------------------------------------
 
@@ -170,6 +205,11 @@ export interface StatementCard {
   // rung's support the engine posed it through; the posing and every answer to
   // it carry it. Omitted (the debug handle), they carry null.
   pose(id: string, supportSeq?: number | null): { readonly statementId: string; readonly posedSeq: number } | null;
+  // Plan 007, unit T6: shows the card for a posing already in the record
+  // (`posedSeq`), appending nothing. False when that seq is no posing, or the
+  // table no longer holds its statement with the same words. A posing whose
+  // card is already shown is left as it is (an open frame keeps its text).
+  open(posedSeq: number): boolean;
   shown(): CardView | null;
   // Hides the card. Records nothing.
   close(): void;
@@ -382,8 +422,30 @@ export function createStatementCard(region: HTMLElement, record: EvidenceRecord,
     state.update();
   };
 
+  const open = (posedSeq: number): boolean => {
+    const posing = record.entries().find((e): e is StatementPosedEntry => e.seq === posedSeq && isPosing(e));
+    if (!posing) return false;
+    const row = findStatement(posing.statementId, table);
+    if (!row || row.words !== posing.words) return false;
+    if (live?.posing.seq === posing.seq) return true;
+    show(posing, row.words);
+    return true;
+  };
+
   // A run starting discards an unsaved prediction; a run ending can add a choice.
+  // Plan 007, T6: a pick of a sibling's statement sign opens that statement's
+  // card (and a sibling's posing appended after a pick of its sign, which the
+  // family does not allow but a record could hold, opens it then).
   record.subscribe((e) => {
+    if (e.kind === "sign-pick") {
+      const posing = posingForPick(record.entries(), e);
+      if (posing) open(posing.seq);
+      return;
+    }
+    if (e.kind === "statement" && e.response === null && e.presenter === "sibling") {
+      if (pickedSign(record.entries(), e)) open(e.seq);
+      return;
+    }
     if (!live || e.kind !== "student-event") return;
     if (e.name === "SimulationStarted") live.discardFrame();
     else if (e.name === "SimulationEnded") live.update();
@@ -401,6 +463,7 @@ export function createStatementCard(region: HTMLElement, record: EvidenceRecord,
       show(posing, row.words);
       return { statementId: posing.statementId, posedSeq: posing.seq };
     },
+    open,
     shown() {
       if (!live) return null;
       return {
@@ -419,12 +482,48 @@ export function createStatementCard(region: HTMLElement, record: EvidenceRecord,
   };
 }
 
+// Who poses a statement the engine chose (plan 007, T5 and T6): the page on its
+// card, or, with the family on the page, a sibling on a sign. `pose` is true
+// when the posing was made (the page) or set going (a sibling: the sign comes
+// up through the dispatcher and the posing is appended once it is up).
+export interface StatementPoser {
+  readonly presenter: "activity" | "sibling";
+  pose(statementId: string, supportSeq: number | null): boolean;
+  // The card, for the debug handle and tests.
+  readonly card: StatementCard;
+}
+
+// The page's family, for posing (plan 007, T6): its siblings in slot order and
+// the page's dispatcher. Absent without `family=`.
+export interface StatementFamily {
+  readonly siblings: readonly SiblingId[];
+  readonly dispatch: FamilyDispatch;
+}
+
 // Mounted from main.ts with the thinking box (only with `engine=causal`).
-export function mountStatement(ctx: Pick<FeatureContext, "surface" | "debug">, record: EvidenceRecord): StatementCard {
+// Without `family`, exactly T3's and T5's page card. With it, the engine's
+// statements are posed by a sibling (features/statement-family.ts), and the
+// debug handle gains `poseByFamily(id)`, which poses through the same path
+// (the real dispatcher, source `rules`, the real sign action) with no
+// support, as `pose(id)` poses on the card with none.
+export function mountStatement(ctx: Pick<FeatureContext, "surface" | "debug">, record: EvidenceRecord, family?: StatementFamily): StatementPoser {
   const card = createStatementCard(ctx.surface.thinking, record);
+  const poser = family && family.siblings.length > 0 ? createFamilyPoser({ record, dispatch: family.dispatch, siblings: family.siblings }) : null;
   ctx.debug.statement = {
     pose: (id: unknown) => (typeof id === "string" ? card.pose(id) : null),
     card: () => JSON.parse(JSON.stringify(card.shown())) as CardView | null,
+    ...(poser
+      ? { poseByFamily: async (id: unknown): Promise<FamilyPosing | null> => (typeof id === "string" ? poser.pose(id, null) : null) }
+      : {}),
   };
-  return card;
+  if (!poser) return { presenter: "activity", pose: (id, supportSeq) => card.pose(id, supportSeq) !== null, card };
+  return {
+    presenter: "sibling",
+    pose(id, supportSeq) {
+      if (findStatement(id) === null) return false;
+      void poser.pose(id, supportSeq).catch((e: unknown) => console.warn("a sibling could not pose a statement:", e));
+      return true;
+    },
+    card,
+  };
 }

@@ -3,11 +3,12 @@
 // tested beside `decide` (engine/policy/explain.test.ts).
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { EvidenceEntry } from "@hazbot/contracts";
+import { WILDFIRE_STATEMENTS, type EvidenceEntry, type StatementRow } from "@hazbot/contracts";
 import { FIXTURE_NAMES, STATE_FIXTURE_NAMES } from "../../../../../fixtures/wildfire-model/engine/generate";
 import { exportJsonl, parseJsonl } from "../../evidence/export";
 import {
   ASSISTANCE_STYLE,
+  ACTOR_LABEL,
   actorOf,
   assistanceOf,
   budgetFromRecord,
@@ -21,6 +22,8 @@ import {
   explainBefore,
   genericRuns,
   hasEngine,
+  ideasView,
+  IDEAS_NO_TABLE,
   parseFile,
   recordRow,
   runRow,
@@ -81,6 +84,26 @@ describe("record rows", () => {
     const dismissed = ev({ kind: "elicitation", questionId: "q", format: "statements", question: "?", response: { choice: null, text: null }, assistance: "prompted-neutral", supportSeq: null });
     expect(summaryOf(dismissed)).toBe("answered: dismissed");
     expect(recordRow(ev({ kind: "rung", enteredRung: "a2p5", seq: 7, at: 3_500 }), 1_000)).toEqual({ seq: 7, t: "0:02.5", kind: "rung", what: "page a2p5", actor: "activity", assistance: null, source: null });
+  });
+
+  it("labels the family's actions, picks and sibling supports (plan 008, A6)", () => {
+    const show = ev({ kind: "action-dispatched", source: "script", action: { type: "showSigns", presenter: "sibling", layout: "stagger", signs: [{ sibling: "chick", idea: "i1", text: "Uphill is faster." }, { sibling: "rabbit", idea: "i2", text: "Wind." }] } });
+    expect(actorOf(show)).toBe("sibling");
+    expect(summaryOf(show)).toBe('family: showSigns chick: "Uphill is faster."; rabbit: "Wind."');
+    const enter = ev({ kind: "action-dispatched", source: "script", action: { type: "familyEnter", siblings: ["chick", "rabbit"] } });
+    expect(actorOf(enter)).toBe("sibling");
+    expect(summaryOf(enter)).toBe("family: familyEnter chick, rabbit");
+    const react = ev({ kind: "action-dispatched", source: "script", action: { type: "siblingReact", sibling: "chick", emote: "cheer" } });
+    expect(actorOf(react)).toBe("sibling");
+    expect(summaryOf(react)).toBe("family: siblingReact chick");
+    const pick = ev({ kind: "sign-pick", actor: "student", sibling: "rabbit", slot: 2, idea: "ST-W-001", text: "Wind pushes the fire.", shownSeq: 4, assistance: "unaided", supportSeq: null });
+    expect(summaryOf(pick)).toBe('picked rabbit\'s sign: "Wind pushes the fire." (ST-W-001)');
+    expect(actorOf(pick)).toBe("student");
+    const sup = ev({ kind: "support", intent: "notice", target: "graph-tab", ladderRung: 2, presenter: "sibling", source: "rules" });
+    expect(actorOf(sup)).toBe("sibling");
+    expect(ACTOR_LABEL.sibling).toBe("a sibling");
+    // The activity's own actions are unchanged.
+    expect(actorOf(ev({ kind: "action-dispatched", source: "rules", action: { type: "setPrompt", presenter: "activity", text: "hi" } }))).toBe("activity");
   });
 
   it("every fixture entry gets a non-empty row, and every assistance state has a text label", () => {
@@ -259,5 +282,77 @@ describe("the inspector with and without an engine on the adapter", () => {
     } finally {
       g.document = before;
     }
+  });
+});
+
+// ---- The Ideas tab (plan 007, unit T7) ----------------------------------------
+describe("ideasView", () => {
+  const stFile = parseJsonl(readFileSync(new URL("../../../../../fixtures/wildfire-model/evidence-statement.jsonl", import.meta.url), "utf8"));
+  const row: StatementRow = { id: "ST-TEST-1", words: "Test wording, never shown to a student.", nodeId: "TEST-NODE-A", nodeKind: "misconception", pages: ["a2p5"], responses: ["agree", "disagree", "wonder"] };
+  const other: StatementRow = { id: "ST-TEST-2", words: "Other.", nodeId: "TEST-NODE-B", nodeKind: "knowledge", pages: ["a2p5"], responses: ["agree"] };
+  const posing = {
+    seq: 3,
+    statementId: "ST-TEST-1",
+    presenter: "activity",
+    words: "Test wording, never shown to a student.",
+    supportSeq: null,
+    answers: [
+      { seq: 4, response: "wonder", runs: [], predicted: true, assistance: "prompted-content" },
+      { seq: 11, response: "agree", runs: [1], predicted: false, assistance: "prompted-content" },
+      { seq: 12, response: "disagree", runs: [1], predicted: false, assistance: "prompted-content" },
+    ],
+  };
+
+  it("with a one-row table: the node with its three items by seq, an untouched node not observed, the posing with its answers", () => {
+    expect(ideasView(stFile, [row, other])).toStrictEqual({
+      nodes: [
+        {
+          nodeId: "TEST-NODE-A",
+          nodeKind: "misconception",
+          items: [
+            { seq: 4, page: "a2p5", kind: "response", polarity: "prediction", statementId: "ST-TEST-1", assistance: "prompted-content" },
+            { seq: 11, page: "a2p5", kind: "response", polarity: "supports", statementId: "ST-TEST-1", assistance: "prompted-content" },
+            { seq: 12, page: "a2p5", kind: "response", polarity: "refutes", statementId: "ST-TEST-1", assistance: "prompted-content" },
+          ],
+        },
+        { nodeId: "TEST-NODE-B", nodeKind: "knowledge", items: [] },
+      ],
+      nodesNote: null,
+      posings: [posing],
+    });
+  });
+
+  it("with no table: the posed-and-answered list is the same, no nodes, one explanatory line", () => {
+    expect(ideasView(stFile, [])).toStrictEqual({ nodes: [], nodesNote: IDEAS_NO_TABLE, posings: [posing] });
+  });
+
+  it("with a table that does not know the file's statement: the list stays, the nodes are the table's, one line names the statement", () => {
+    const v = ideasView(stFile, [other]);
+    expect(v.posings).toStrictEqual([posing]);
+    expect(v.nodes).toStrictEqual([{ nodeId: "TEST-NODE-B", nodeKind: "knowledge", items: [] }]);
+    expect(v.nodesNote).toBe("Only nodes this page's statement table knows are listed; this statement is not in it, so no answer to it is filed under a node: ST-TEST-1.");
+  });
+
+  it("a posing with no answer lists no answers and adds no item; an empty record is empty", () => {
+    const posedOnly = stFile.filter((e) => e.seq <= 3);
+    const v = ideasView(posedOnly, [row]);
+    expect(v.posings).toStrictEqual([{ ...posing, answers: [] }]);
+    expect(v.nodes).toStrictEqual([{ nodeId: "TEST-NODE-A", nodeKind: "misconception", items: [] }]);
+    expect(ideasView([], [row])).toStrictEqual({ nodes: [{ nodeId: "TEST-NODE-A", nodeKind: "misconception", items: [] }], nodesNote: null, posings: [] });
+  });
+
+  it("a shown-by item is shown with polarity neither and no statement id", () => {
+    // The confounded fixture: zones differing on two or more settings (MC-X-confounded-comparison, from the generated node table).
+    const run = fixture("confounded");
+    const wildfire = ideasView(run, WILDFIRE_STATEMENTS);
+    const shown = wildfire.nodes.flatMap((n) => n.items.filter((i) => i.kind === "shown-by"));
+    expect(shown.length).toBeGreaterThan(0);
+    for (const i of shown) expect(i).toMatchObject({ kind: "shown-by", polarity: "neither", statementId: null });
+  });
+
+  it("a misconception node with a supports item is shown as exactly that, and nothing carries a number but seq", () => {
+    const v = ideasView(stFile, [row]);
+    expect(v.nodes[0]!.items.find((i) => i.polarity === "supports")).toMatchObject({ polarity: "supports", kind: "response" });
+    expect(JSON.stringify(v)).not.toMatch(/holds|score|correct|wrong|level/i);
   });
 });

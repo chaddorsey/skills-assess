@@ -16,6 +16,8 @@
 //   wait-for := "wait" "for" PREDICATE
 //   wait     := "wait" DURATION
 //   on       := "on" PREDICATE NEWLINE (INDENT (action | wait-for | wait))+
+//   PREDICATE := one of the simulation's predicates, or one of the page's
+//               (PAGE_PREDICATE_NAMES, e.g. family.signPicked; plan 008, A5)
 //   arg      := target | region | anchor | enum | text | duration (by param kind)
 //   target   := "anchor:"ANCHOR | "surface:"SURFACE | "region:"region
 //             | "graph:"SERIES":"STRETCH                  e.g. graph:zone1:steepest
@@ -33,17 +35,41 @@
 //   enum     := VALUE                     a bare value
 //   text     := '"' chars '"'             \" and \\ are escapes
 //   duration := NUMBER("ms"|"s")          1500ms, 30s
+//   idea     := IDEA                      a bare idea id: ST-W-001, idea-3
+//   list     := json                      (plan 008, amendment 4)
+//   record   := json
+//   json     := ("[" | "{") ... ("]" | "}")
+//                                         ONE argument holding JSON, written
+//                                         as it is (no extra quoting). It
+//                                         starts at a "[" or "{" that begins
+//                                         an argument and runs to the bracket
+//                                         that closes it; spaces, quotes and
+//                                         "#" inside it are part of it (inside
+//                                         JSON strings, "\" escapes as JSON
+//                                         does). Its value is then checked by
+//                                         the same rules as canonical JSON.
+//                                         e.g.
+//     familyEnter ["chick","rabbit"]
+//     showSigns sibling [{"sibling":"chick","idea":"idea-1","text":"It's uphill"}] plain
+//                                         Rejected: JSON inside "double quotes"
+//                                         (every inner quote would need \"),
+//                                         and 'single quotes' (sign text holds
+//                                         apostrophes). An unclosed bracket is
+//                                         an unterminated-string error; JSON
+//                                         that does not parse is bad-argument.
 
 import {
   ACTION_SPECS,
   ACTION_TYPES,
   GRAPH_STRETCHES,
   HOLD_MAX_MS_LIMIT,
+  IDEA_ID_PATTERN,
+  PAGE_PREDICATE_NAMES,
   SURFACE_IDS,
   TEXT_MAX_LENGTH,
   WILDFIRE_VOCABULARY,
 } from "@hazbot/contracts";
-import type { Action, ActionType, ParamSpec, PredicateName, RegionRef, SimVocabulary, Target } from "@hazbot/contracts";
+import type { Action, ActionType, PagePredicateName, ParamSpec, PredicateName, RegionRef, SimVocabulary, Target } from "@hazbot/contracts";
 import { createValidator, validateAction as validateWildfireAction, type Validator } from "../../actions/validate";
 
 // ---- Canonical JSON ---------------------------------------------------------
@@ -52,14 +78,22 @@ export const SCRIPT_VERSION = 1 as const;
 export const MAX_SCRIPT_LINES = 500;
 export const MAX_WAIT_MS = HOLD_MAX_MS_LIMIT;
 
+// Plan 008, amendment 8: a script's `wait for` and `on` name a simulation's
+// predicate or one of the page's (PAGE_PREDICATE_NAMES), on every simulation.
+// A hold's `until` names only the simulation's (its `predicate` parameter
+// kind is unchanged).
+export type ScriptPredicateName = PredicateName | PagePredicateName;
+export const isPagePredicate = (p: string): p is PagePredicateName =>
+  (PAGE_PREDICATE_NAMES as readonly string[]).includes(p);
+
 export interface ActionStep { readonly kind: "action"; readonly line: number; readonly action: Action }
-export interface WaitForStep { readonly kind: "waitFor"; readonly line: number; readonly predicate: PredicateName }
+export interface WaitForStep { readonly kind: "waitFor"; readonly line: number; readonly predicate: ScriptPredicateName }
 export interface WaitStep { readonly kind: "wait"; readonly line: number; readonly ms: number }
 export type SimpleStep = ActionStep | WaitForStep | WaitStep;
 export interface OnStep {
   readonly kind: "on";
   readonly line: number;
-  readonly predicate: PredicateName;
+  readonly predicate: ScriptPredicateName;
   readonly steps: readonly SimpleStep[];
 }
 export type Step = SimpleStep | OnStep;
@@ -94,7 +128,8 @@ export type ParseResult =
 
 // ---- Tokens -----------------------------------------------------------------
 
-interface Token { readonly text: string; readonly quoted: boolean }
+// `json`: a list or record argument, its text the JSON as written.
+interface Token { readonly text: string; readonly quoted: boolean; readonly json?: true }
 
 type Tokenised = { ok: true; tokens: Token[] } | { ok: false; message: string };
 
@@ -120,6 +155,16 @@ function tokenise(body: string): Tokenised {
       tokens.push({ text, quoted: true });
       continue;
     }
+    if (c === "[" || c === "{") {
+      const end = jsonEnd(body, i);
+      if (end < 0) return { ok: false, message: "a JSON argument is not closed: its opening [ or { has no matching ] or }" };
+      if (end < body.length && body[end] !== " " && body[end] !== "\t") {
+        return { ok: false, message: "a JSON argument must end at its closing ] or }, followed by a space or the end of the line" };
+      }
+      tokens.push({ text: body.slice(i, end), quoted: false, json: true });
+      i = end;
+      continue;
+    }
     let j = i;
     while (j < body.length && body[j] !== " " && body[j] !== "\t") {
       if (body[j] === '"') return { ok: false, message: 'a quote may not appear inside a word; put whole text in "double quotes"' };
@@ -129,6 +174,28 @@ function tokenise(body: string): Tokenised {
     i = j;
   }
   return { ok: true, tokens };
+}
+
+// The index just past the bracket that closes the one at `start`, or -1 when
+// the line ends first. Brackets inside JSON strings do not count.
+function jsonEnd(body: string, start: number): number {
+  let depth = 0;
+  let inString = false;
+  for (let j = start; j < body.length; j++) {
+    const d = body[j]!;
+    if (inString) {
+      if (d === "\\") j++;
+      else if (d === '"') inString = false;
+      continue;
+    }
+    if (d === '"') inString = true;
+    else if (d === "[" || d === "{") depth++;
+    else if (d === "]" || d === "}") {
+      depth--;
+      if (depth === 0) return j + 1;
+    }
+  }
+  return -1;
 }
 
 // ---- Parameter kinds ---------------------------------------------------------
@@ -229,6 +296,19 @@ function parseEnum(values: readonly string[], name: string, text: string): Parse
 }
 
 function parseParam(lang: Lang, spec: ParamSpec, name: string, tok: Token): Parsed<unknown> {
+  // Plan 008, amendment 4: the JSON is parsed here; its shape is checked by
+  // the validator, with the same rules as canonical JSON (parseLine).
+  if (spec.kind === "list" || spec.kind === "record") {
+    if (!tok.json) {
+      return bad(`${name} must be ${spec.kind === "list" ? "a JSON list such as [...]" : "a JSON record such as {...}"} in one argument, got ${JSON.stringify(tok.text)}`);
+    }
+    try {
+      return good(JSON.parse(tok.text));
+    } catch (e) {
+      return bad(`${name} is not valid JSON: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  if (tok.json) return bad(`${name} must not be JSON, got ${JSON.stringify(tok.text)}`);
   if (spec.kind === "text") {
     if (!tok.quoted) return bad(`${name} must be text in "double quotes"`);
     if (tok.text.trim().length === 0) return bad(`${name} must not be empty`);
@@ -246,6 +326,10 @@ function parseParam(lang: Lang, spec: ParamSpec, name: string, tok: Token): Pars
     case "graphSeries": return parseEnum(lang.graphSeries, name, tok.text);
     case "predicate": return parseEnum(lang.predicates, name, tok.text);
     case "enum": return parseEnum(spec.values, name, tok.text);
+    case "idea":
+      return IDEA_ID_PATTERN.test(tok.text)
+        ? good(tok.text)
+        : bad(`${name} must be an idea id such as ST-W-001 or idea-1, got ${JSON.stringify(tok.text)}`);
   }
 }
 
@@ -253,13 +337,16 @@ const paramsOf = (type: ActionType): [string, ParamSpec][] =>
   Object.entries(ACTION_SPECS[type].params as Record<string, ParamSpec>);
 
 // `PredicateName` stays wildfire's (K3); a simulation's predicates are a subset.
-const isPredicate = (lang: Lang, s: string): s is PredicateName => lang.predicates.includes(s);
+// What `wait for` and `on` accept: the simulation's, then the page's.
+const isPredicate = (lang: Lang, s: string): s is ScriptPredicateName => lang.predicates.includes(s) || isPagePredicate(s);
+// The known list in an unknown-predicate message names both tables.
+const knownPredicates = (lang: Lang): string => `(known: ${known(lang.predicates)}) (the page's: ${known(PAGE_PREDICATE_NAMES)})`;
 const isVerb = (s: string): s is ActionType => Object.hasOwn(ACTION_SPECS, s);
 
 // ---- Parsing one line --------------------------------------------------------
 
 type LineResult =
-  | { ok: true; step: SimpleStep | { kind: "on"; predicate: PredicateName } }
+  | { ok: true; step: SimpleStep | { kind: "on"; predicate: ScriptPredicateName } }
   | { ok: false; kind: ScriptErrorKind; message: string };
 const fail = (kind: ScriptErrorKind, message: string): LineResult => ({ ok: false, kind, message });
 
@@ -271,14 +358,14 @@ function parseLine(lang: Lang, tokens: Token[], line: number): LineResult {
   if (word === "on") {
     if (args.length !== 1) return fail("wrong-argument-count", `on takes one predicate, got ${args.length} argument(s)`);
     const p = args[0]!.text;
-    if (args[0]!.quoted || !isPredicate(lang, p)) return fail("unknown-predicate", `unknown predicate ${JSON.stringify(p)} (known: ${known(lang.predicates)})`);
+    if (args[0]!.quoted || !isPredicate(lang, p)) return fail("unknown-predicate", `unknown predicate ${JSON.stringify(p)} ${knownPredicates(lang)}`);
     return { ok: true, step: { kind: "on", predicate: p } };
   }
   if (word === "wait") {
     if (args[0] !== undefined && !args[0].quoted && args[0].text === "for") {
       if (args.length !== 2) return fail("wrong-argument-count", `wait for takes one predicate, got ${args.length - 1} argument(s)`);
       const p = args[1]!.text;
-      if (args[1]!.quoted || !isPredicate(lang, p)) return fail("unknown-predicate", `unknown predicate ${JSON.stringify(p)} (known: ${known(lang.predicates)})`);
+      if (args[1]!.quoted || !isPredicate(lang, p)) return fail("unknown-predicate", `unknown predicate ${JSON.stringify(p)} ${knownPredicates(lang)}`);
       return { ok: true, step: { kind: "waitFor", line, predicate: p } };
     }
     if (args.length !== 1) return fail("wrong-argument-count", `wait takes one duration (or "for PREDICATE"), got ${args.length} argument(s)`);
@@ -326,7 +413,7 @@ function parseUnsafe(lang: Lang, text: string): ParseResult {
   }
   const errors: ScriptError[] = [];
   const steps: Step[] = [];
-  let open: { line: number; predicate: PredicateName; steps: SimpleStep[] } | null = null;
+  let open: { line: number; predicate: ScriptPredicateName; steps: SimpleStep[] } | null = null;
   // After a bad `on` line its indented block is skipped rather than reported as stray indent.
   let skipBlock = false;
 
@@ -399,6 +486,9 @@ export function formatAction(action: Action): string {
       case "region": parts.push(formatRegion(v as RegionRef)); break;
       case "text": parts.push(quote(String(v))); break;
       case "durationMs": parts.push(formatDuration(v as number)); break;
+      // Compact JSON: no spaces outside its strings, one argument.
+      case "list":
+      case "record": parts.push(JSON.stringify(v)); break;
       default: parts.push(String(v));
     }
   }
@@ -461,7 +551,7 @@ export function validateScript(json: unknown, vocabulary?: SimVocabulary): Parse
       if (x.kind === "waitFor") {
         allowed(["kind", "line", "predicate"]);
         if (typeof x.predicate !== "string" || !isPredicate(lang, x.predicate)) {
-          err(ln, `${path}.predicate`, `unknown predicate ${JSON.stringify(x.predicate)}`, "unknown-predicate");
+          err(ln, `${path}.predicate`, `unknown predicate ${JSON.stringify(x.predicate)} ${knownPredicates(lang)}`, "unknown-predicate");
           return null;
         }
         return { kind: "waitFor", line: ln, predicate: x.predicate };
@@ -486,7 +576,7 @@ export function validateScript(json: unknown, vocabulary?: SimVocabulary): Parse
         for (const k of Object.keys(x)) if (!["kind", "line", "predicate", "steps"].includes(k)) err(ln, `${path}.${k}`, `unknown key ${k}`);
         if (ln === 0) err(0, `${path}.line`, "line must be a whole number of at least 1");
         const predOk = typeof x.predicate === "string" && isPredicate(lang, x.predicate);
-        if (!predOk) err(ln, `${path}.predicate`, `unknown predicate ${JSON.stringify(x.predicate)}`, "unknown-predicate");
+        if (!predOk) err(ln, `${path}.predicate`, `unknown predicate ${JSON.stringify(x.predicate)} ${knownPredicates(lang)}`, "unknown-predicate");
         if (!Array.isArray(x.steps) || x.steps.length === 0) {
           err(ln, `${path}.steps`, "an on block needs at least one step", "empty-block");
           return;
@@ -500,7 +590,7 @@ export function validateScript(json: unknown, vocabulary?: SimVocabulary): Parse
           const s = simple(y, `${path}.steps[${j}]`);
           if (s) inner.push(s);
         });
-        if (predOk) steps.push({ kind: "on", line: ln, predicate: x.predicate as PredicateName, steps: inner });
+        if (predOk) steps.push({ kind: "on", line: ln, predicate: x.predicate as ScriptPredicateName, steps: inner });
         return;
       }
       const s = simple(x, path);
@@ -529,6 +619,26 @@ function paramSchema(lang: Lang, spec: ParamSpec): Json {
     case "graphSeries": return { enum: [...lang.graphSeries] };
     case "predicate": return { enum: [...lang.predicates] };
     case "enum": return { enum: [...spec.values] };
+    // Plan 008, amendment 4. A list's `unique` on a record field (each sign's
+    // sibling) has no JSON Schema keyword; the validator enforces it.
+    case "idea": return { type: "string", pattern: IDEA_ID_PATTERN.source };
+    case "list":
+      return {
+        type: "array",
+        minItems: spec.min,
+        maxItems: spec.max,
+        ...(spec.unique === true ? { uniqueItems: true } : {}),
+        items: paramSchema(lang, spec.of),
+      };
+    case "record": {
+      const fields = Object.entries(spec.fields);
+      return {
+        type: "object",
+        required: fields.map(([n]) => n),
+        additionalProperties: false,
+        properties: Object.fromEntries(fields.map(([n, f]) => [n, paramSchema(lang, f)])),
+      };
+    }
   }
 }
 
@@ -549,6 +659,7 @@ export function buildScriptSchema(vocabulary?: SimVocabulary): Json {
     };
   });
   const lineSchema = { type: "integer", minimum: 1 };
+  const scriptPredicate = { anyOf: [{ $ref: "#/$defs/predicate" }, { $ref: "#/$defs/pagePredicate" }] };
   return {
     $schema: "https://json-schema.org/draft/2020-12/schema",
     $id: "hazbot-script.schema.json",
@@ -563,6 +674,9 @@ export function buildScriptSchema(vocabulary?: SimVocabulary): Json {
     $defs: {
       verb: { enum: [...ACTION_TYPES] },
       predicate: { enum: [...lang.predicates] },
+      // Plan 008, amendment 8: the page's predicates, for `wait for` and `on`
+      // only (a hold's `until` is the inline simulation enum above).
+      pagePredicate: { enum: [...PAGE_PREDICATE_NAMES] },
       anchorId: { enum: [...lang.gateAnchors] },
       anyAnchorId: { enum: [...lang.anyAnchors] },
       surfaceId: { enum: [...SURFACE_IDS] },
@@ -597,7 +711,7 @@ export function buildScriptSchema(vocabulary?: SimVocabulary): Json {
         type: "object",
         required: ["kind", "line", "predicate"],
         additionalProperties: false,
-        properties: { kind: { const: "waitFor" }, line: lineSchema, predicate: { $ref: "#/$defs/predicate" } },
+        properties: { kind: { const: "waitFor" }, line: lineSchema, predicate: scriptPredicate },
       },
       waitStep: {
         type: "object",
@@ -613,7 +727,7 @@ export function buildScriptSchema(vocabulary?: SimVocabulary): Json {
         properties: {
           kind: { const: "on" },
           line: lineSchema,
-          predicate: { $ref: "#/$defs/predicate" },
+          predicate: scriptPredicate,
           steps: { type: "array", minItems: 1, items: { $ref: "#/$defs/simpleStep" } },
         },
       },

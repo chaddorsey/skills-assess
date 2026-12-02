@@ -17,10 +17,11 @@ import { createSurface, type Surface } from "./surface";
 import { bootSim, createSimFrame, showStartError } from "./sim-frame";
 import { simByKey } from "./sims/index";
 import { mountHazbot } from "./features/hazbot";
-import { mountActions, surfaceTables } from "./features/actions";
+import { mountActions, surfaceTables, type PageFamily } from "./features/actions";
+import { parseFamily } from "./features/family-port";
 import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
-import { mountStatement, type StatementCard } from "./features/statement";
+import { mountStatement, type StatementPoser } from "./features/statement";
 import { chooseEngine, mountEngine, startEngine } from "./features/engine";
 
 export interface FeatureContext {
@@ -86,10 +87,30 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   });
   // Units 4, 5: Hazbot on the stage. Units 7, 9: the record and the single gate.
   const hazbot = mountHazbot(surface);
-  const actions = mountActions(ctx, bridge, hazbot, page.id);
+  // The family (task D1, plan 2026-11-20-002 "Family-ready pass"), only when the
+  // URL carries family= (family=1, or ids like family=chick,rabbit); loaded on
+  // demand, so without the switch none of it exists. Debug: __hazbot.family.
+  // On every simulation page (plan 003 amendment 68, owner ruling 2026-12-01).
+  // Plan 008, unit A2: it is also the page's family capability: the dispatcher
+  // realises the family actions through it, and without it refuses them
+  // ("this page has no family"). Unit A3: every pick of a sign is recorded.
+  // The family is loaded where it always was (below, after the engine); the
+  // dispatcher is handed a promise of it now.
+  const familyParam = new URLSearchParams(window.location.search).get("family");
+  let familyLoaded: (loading: PageFamily["loading"]) => void = () => {};
+  const family: PageFamily | undefined = familyParam
+    ? {
+        ids: parseFamily(familyParam),
+        loading: new Promise<Awaited<PageFamily["loading"]>>((resolve, reject) => {
+          familyLoaded = (loading) => loading.then(resolve, reject);
+        }),
+      }
+    : undefined;
+  const actions = mountActions(ctx, bridge, hazbot, page.id, family);
   // Unit 11: an authored script, when the URL asks for one (?script=fixture-cross),
-  // from the simulation's own scripts.
-  const script = mountScript(actions.dispatcher, host, adapter);
+  // from the simulation's own scripts. Plan 008, unit A5: and the page's family,
+  // whose picks are the page predicate `family.signPicked`.
+  const script = mountScript(actions.dispatcher, host, adapter, window.location.search, family);
   debug.script = () => ({ name: script.name, running: script.run !== null, errors: script.errors });
   // Unit E4: the thinking box, only when the URL carries engine=causal (plan KE1).
   // Unit E7: the pedagogical engine, under the same switch. Without it nothing
@@ -99,14 +120,23 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // Plan 007, unit T3: the statement card, beside the thinking box and under
   // the same switch (amendment 2); window.__hazbot.statement poses one.
   // Plan 007, unit T5: the engine poses statements through that card.
-  let statementCard: StatementCard | null = null;
+  // Plan 007, unit T6: with the family on the page, a sibling poses them
+  // instead, holding a sign with the words, through the dispatcher.
+  let statementPoser: StatementPoser | null = null;
   const engine = startEngine(chooseEngine(window.location.search, adapter), ctx, {
     thinking: () => {
       mountThinking(ctx, actions.record);
-      statementCard = mountStatement(ctx, actions.record);
+      statementPoser = mountStatement(
+        ctx,
+        actions.record,
+        family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : undefined,
+      );
     },
-    engine: () => mountEngine(ctx, actions, statementCard),
+    engine: () => mountEngine(ctx, actions, statementPoser),
   });
+  if (familyParam) {
+    familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
+  }
   // The inspector (docs/completion/inspector.md), only when the URL carries
   // inspect=1; loaded on demand, so without the switch none of it exists.
   if (new URLSearchParams(window.location.search).get("inspect") === "1") {

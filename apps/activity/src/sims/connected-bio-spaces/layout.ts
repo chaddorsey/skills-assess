@@ -12,7 +12,21 @@
 // away here (measured, docs/completion/S12.md).
 //
 // Every id named here must be in `CBIO_ANCHORS` (K3); there are none.
+//
+// `familyGround` (plan 008 amendment 16, the owner's ruling of 2026-12-01:
+// "Raise the family on CBio"): the family's feet stand 77 % of the way down the
+// frame, not the default 82 % (features/family.ts, `slotsOver`). At 82 % the
+// crocodile's body covered Reset by 65.1 x 31.0 px on A2P1 (008-A4.md). The
+// toolbar's top is y 643.8 on A2P1 and A11P2 (frame y 16, height 802, at
+// 1440 x 900); a sibling's body box ends at most 1.3 px below its feet; with
+// an 8 px margin the feet must be at y <= 634.5, ground <= 0.7712; 0.77 puts
+// them at y 633.5, the body boxes >= 8.9 px above the toolbar.
 
 import type { SimLayout } from "@hazbot/contracts";
 
-export const cbioLayout: SimLayout & { readonly reachControls: true } = { barControls: [], panel: null, reachControls: true };
+export const cbioLayout: SimLayout & { readonly reachControls: true; readonly familyGround: number } = {
+  barControls: [],
+  panel: null,
+  reachControls: true,
+  familyGround: 0.77,
+};

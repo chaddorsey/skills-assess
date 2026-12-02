@@ -12,6 +12,7 @@ import {
   openGraphRealiser,
   setGraphRangeRealiser,
 } from "./graph";
+import { createFamilyRealisers } from "./family";
 import { createHighlighter } from "./highlight";
 import { restoreViewRealiser } from "./restore-view";
 import { createViewDirector } from "./view";
@@ -125,5 +126,11 @@ export function createRealisers(context: RealiserContext): RealiserTable {
     // In the vocabulary, off for every source by default (D7), so unreachable
     // under DEFAULT_PERMISSIONS. No port drives the simulation's controls.
     operate: () => refuse("operate is not realised: nothing here drives the simulation's controls"),
+
+    // Plan 008, unit A2 (family.ts): the family's actions, through the
+    // page's family port. Without one (no `family=` in the URL) each is
+    // refused, "this page has no family" (amendment 9). Pointing and looking
+    // locate their target exactly as Hazbot's pointAt does.
+    ...createFamilyRealisers(locate),
   };
 }
