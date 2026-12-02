@@ -33,6 +33,95 @@ new run.
 M4a is proven and merged before any unit of M4b starts. If replay cannot be made exact,
 M4a stands. Slices 3 (flood) and 4 (Connected Bio) of the requirements are not in this plan.
 
+## Start-of-work assessment (2026-12-02, the orchestrator; draft until the owner answers part B)
+
+**Why this section exists.** This plan was written on 2026-11-30 and no unit has started. Since then
+plan 007 (statements and idea state), plan 008 (family actions), plan 009 (a recorded source choosing
+statements; the student's "Next page" control and the `nextPage` action) and plan 010 (the reporting
+layer, on branch `reporting`) changed the code under it. On 2026-12-02 the owner said: "Yes, start
+plan 005 after 009 closes. We want all: V0-V9. Okay to put into a worktree and merge later as usual.
+And start-of-work assessment is a good approach, agreed." The facts below were gathered read-only
+from branch `mvp` at `a1a8cac` on 2026-12-02. **Where this section differs from the text below it,
+this section wins.** Nothing in this plan starts until plan 009 is closed and part B is answered.
+
+### A. Corrections of fact (made by the orchestrator)
+
+1. **Where the work happens.** Not on `main` (the goal statement `docs/GOAL-SAVED-RUNS-V0-V9.md` says
+   `main`; that is superseded). A new worktree and branch created from `mvp` once plan 009 closes;
+   its name and base commit are written here at that time. A new goal statement replaces the old one.
+2. **Baseline counts** are those in plan 009's last completion note at that time, not plan 004's
+   `b6df0f4`. At `docs/completion/009-M4.md`: Vitest contracts 45, stage 336, sim-host 109, activity
+   1447 passed with 2 skipped; `npm run test:scripts` 47.
+3. **Gates.** Gate A's script command is `npm run test:scripts` (plan 007 amendment 6), and
+   `node scripts/pedagogy-check.mjs` exits 0. Gate B is the twelve specs of plan 007 amendment 3 (`m1`
+   is run and recorded only, plan 004 amendment 96), plus `statement`, `inspector-ideas` and
+   `page-change`. Counted runs follow plan 007 amendments 4, 8 and 17. Plan 007 amendment 21
+   (`geometry`: one clean pass counts) was ruled for plan 007 only; the orchestrator applies it here
+   too unless the owner objects. Gate C's write command includes
+   `src/evidence/statement-fixture.test.ts`.
+4. **The pinned test that V1 and V8 trip** is `packages/contracts/src/engine.test.ts` (the test that
+   pins `EVIDENCE_KINDS` at sixteen, with `statement` last), not `contracts.test.ts`. There are 16
+   kinds now; this plan adds `saved`, `unsaved`, `attachment` (V1) and `replay` (V8). See B1.
+   `sourceOf` in `apps/activity/src/features/inspector/model.ts` is an exhaustive switch and must
+   gain each new kind. Runtime validators live in `apps/activity/src/evidence/`, never in contracts.
+5. **"The idea"** in this plan is the thinking box's `think` box ("Right now, I think … because …").
+   It is not plan 007's idea state (`LearnerState.ideas`, one node per approved statement). The two
+   are separate mechanisms with separate words (`supports`/`against` here; `supports`/`refutes`
+   there). An attachment never becomes an `ideas` item (amendment 73 stands; see B6).
+6. **V3 changes more of `thinking.spec.ts` than "the slot's interaction"**: the combobox "The run that
+   shows it" (test id `thinking-evidence-run`) and the count of enabled controls in the region.
+   Those edits are within V3's exception.
+7. **V4's fixture.** Fixtures are listed by name in `FIXTURE_NAMES`
+   (`fixtures/wildfire-model/engine/generate.ts`). V4 says in its note whether
+   `saved-and-attached` is registered there (and so joins gate C) or has its own test.
+8. **Amendment 75's file list is incomplete.** Waits and timeouts are also computed in
+   `engine/external/recorded.ts`, `engine/replay/simulate.ts`, `features/engine.ts`,
+   `features/actions.ts`, `features/ring.ts`, `engine/ladder/episode.ts`, `actions/holds.ts`, and the
+   statement ask wait (30 s, `docs/completion/T6.md`). V8 checks each and says which exclude the
+   viewer interval.
+9. **The page change (plan 009 M4, M5).** The control and the `nextPage` action keep the same iframe
+   element and set its `src`; the record continues with one `rung` entry; `hello` arrives twice per
+   load. Consequences for this plan, each to be covered by a test in the unit named:
+   - V0 adds a capture scenario after a page change.
+   - V1: a handshake after a completed run is "idle" (K5) but run ids and ordinals are record-wide and
+     continue; the end-count pairing of K8 must not attach the new document's first state to the
+     previous run; registration must be idempotent under two `hello` messages.
+   - V2: an item's page is the page its run happened on, not the page showing when it is saved.
+   - V8: `nextPage`, by button or by action, is refused while the replay viewer is open (a new
+     refusal reason `replay-open`), so no `rung` entry can fall inside a replay interval. This is the
+     orchestrator's reading; it follows amendment 75 ("everything else waits").
+10. **Reporting (plan 010).** The wildfire extractor derives runs from `student-event` entries only,
+    so a replay (which writes none) is not read as a run; V8's test "the run count is unchanged" is
+    extended to assert it through the extractor once the branches meet. V3 removes the slot that the
+    descriptor `cited-a-run-in-the-thinking-box` reads, so that descriptor stops firing for new
+    records. See B4.
+11. **`patches/README.md`** says no fourth patch is planned; V6 corrects that sentence when 0004 lands.
+12. **`packages/sim-host` is changed by this plan** (V1, V2, V7). That is in the plan's file lists and
+    is restated here because other plans forbid it.
+
+### B. Decisions that are the owner's (asked 2026-12-02; answers are written here when given)
+
+- **B1. Leave to edit the pinned `EVIDENCE_KINDS` test** for the four new kinds, as plan 007
+  amendment 9 gave for its two. Without it V1 bails out.
+- **B2. Does the statement card cite only saved runs?** Today it lists every completed run. This plan
+  makes the thinking box cite only saved items. Either the card follows (plan 007's card and tests
+  change) or the two differ.
+- **B3. Is a replay inside the rule "our code never operates a simulation"?** A replay is pressed by
+  the student, runs in a second frame, is not wired to the record, and is stepped by our page through
+  a hook this plan patches into the simulation. The live simulation is never driven.
+- **B4. Reporting.** After V3 the thinking box's run citation is an `attachment` entry. Should plan
+  010 read attachments (a new descriptor replacing `cited-a-run-in-the-thinking-box` for new
+  records), and should saves or replays count as evidence of anything?
+- **B5. The save window after a page change.** Amendment 74 lets a finished run be saved "until the
+  next run starts". Pressing "Next page" reloads the simulation. Does the window close at the page
+  change, or must the run stay saveable from the next page?
+
+Readings the orchestrator makes unless the owner overrules:
+- **B6.** Attachments still feed neither the engine nor plan 007's idea state (amendment 73, "for now").
+- **B7.** The feature appears only with `engine=causal`, like the statement card and the page control.
+- **B8.** The requirements' assumed items R5, R7, R12, R16 and R18 stand. Nothing here reaches
+  students (no deployment), so "M4a before M4b to students" does not arise yet.
+
 ## Start here
 
 Paths are relative to `/Users/chaddorsey/Dropbox/dev/hazbot` (branch `main`, no remote).
