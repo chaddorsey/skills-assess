@@ -14,7 +14,7 @@
 //   slots repeats ids as stand-ins, e.g. `family=chick,crocodile,rabbit,chick,rabbit`.
 //
 // `family=1` means the three built characters.
-import { FamilyCharacter, SIGN_DEFAULTS, type FamilyAssetUrls, type Hand } from "@hazbot/stage";
+import { FamilyCharacter, SIGN_DEFAULTS, posedVertices, type FamilyAssetUrls, type Hand } from "@hazbot/stage";
 import { type IdeaId, type Point, type SiblingId, type Sign, type SignLayout } from "@hazbot/contracts";
 import type { FamilyOps, SignOrigin, SignPick } from "../actions/dispatcher";
 import type { FeatureContext } from "../main";
@@ -77,6 +77,12 @@ export interface Family extends FamilyOps {
    * subscribe here). Returns the unsubscribe.
    */
   onPick(listener: (pick: SignPick) => void): () => void;
+  /**
+   * Plan 008, unit A4 (amendment 13): each sibling's body box on screen
+   * (viewport px, the posed body without its sign), null while off stage.
+   * Hazbot's standing spot keeps clear of these (features/stand-aside.ts).
+   */
+  bodies(): ({ x: number; y: number; width: number; height: number } | null)[];
 }
 
 export interface DeliberateOptions {
@@ -113,7 +119,25 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
       return c;
     }),
   );
-  const slots = () => slotsOver(surface.rectOf("sim"), members.length);
+  // Plan 008 amendment 16: a simulation's layout may set the family's ground
+  // line (`familyGround`, the fraction of the frame's height the feet stand
+  // at; Connected Bio's clears its toolbar). Absent (wildfire, flood), the
+  // default 0.82 of `slotsOver`, unchanged.
+  const familyGround = (ctx.sim.layout as { readonly familyGround?: unknown }).familyGround;
+  const slotOptions = typeof familyGround === "number" ? { ground: familyGround } : {};
+  const slots = () => slotsOver(surface.rectOf("sim"), members.length, slotOptions);
+  // Plan 008, unit A4: a sibling's body is every mesh it loaded with, named by
+  // material (taken now, before any sign exists, so a board and its pole are
+  // never part of the body).
+  const bodyMaterials = members.map((c) => {
+    const names = new Set<string>();
+    c.model.traverse((o) => {
+      const m = (o as unknown as { isMesh?: boolean; material?: { name?: string } | { name?: string }[] }).material;
+      if (!(o as unknown as { isMesh?: boolean }).isMesh || !m) return;
+      for (const x of Array.isArray(m) ? m : [m]) if (x.name) names.add(x.name);
+    });
+    return [...names];
+  });
   // Off-stage until entered: placed at their slots but hidden.
   slots().forEach((p, i) => {
     const c = members[i]!;
@@ -158,6 +182,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     let hand: Hand = layout === "plain" && !addressed ? c.defaultHand : outerHand(i);
     if (layout === "plain" && !addressed) {
       const r = c.produceSign({ text, hand });
+      signLayouts[i] = r.layout ? { cols: r.layout.cols, rows: r.layout.rows, px: r.layout.px, overflow: r.layout.overflow } : null;
       return { done: r.done, layout: r.layout ?? null };
     }
     const g = gap();
@@ -190,6 +215,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     if (hand === "R" && x - reach < 0) hand = "L";
     else if (hand === "L" && x + reach > window.innerWidth) hand = "R";
     const r = c.produceSign({ text, hand, textOptions: addressed ? undefined : textOptions, ...pole });
+    signLayouts[i] = r.layout ? { cols: r.layout.cols, rows: r.layout.rows, px: r.layout.px, overflow: r.layout.overflow } : null;
     return { done: r.done, layout: r.layout ?? null };
   };
   // Owner, 2026-11-30: boards wrap their text and keep roughly a 3:2 landscape
@@ -220,6 +246,14 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     return jobs.map((j) => (j?.layout ? { cols: j.layout.cols, rows: j.layout.rows, px: j.layout.px, overflow: j.layout.overflow } : null));
   };
   const boardRects = () => members.map((c) => (c.sign && c.sign.state !== "stowed" ? project(c.sign.boardCorners()) : null));
+  const bodies = () =>
+    members.map((c, i) => {
+      if (c.offstage) return null;
+      const r = project(posedVertices(c.model, bodyMaterials[i]!));
+      return { x: r.x, y: r.y, width: r.w, height: r.h };
+    });
+  // Plan 008, unit A4: each slot's last sign text layout (its text px), for measuring.
+  const signLayouts: LayoutReport[] = members.map(() => null);
   const overlaps = () => {
     const b = boardRects();
     const out: { a: number; b: number; area: number }[] = [];
@@ -619,6 +653,18 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     offstage: () => members.map((c) => c.offstage),
     visors: () => members.map((c) => c.visorRect()),
     boards: () => boardRects(),
+    /** Plan 008, unit A4: each sibling's body box (no sign), null off stage. */
+    bodies: () => bodies(),
+    /** Plan 008, unit A4: each slot's last sign text layout, null if none was made. */
+    signLayouts: () => signLayouts.map((l) => (l ? { ...l } : null)),
+    /**
+     * Plan 008, unit A4, for measuring only: draw the siblings (and their
+     * signs) or not, so a test can read Hazbot's own pixels off the shared
+     * stage canvas. Nothing else changes.
+     */
+    setDrawn: (on: boolean) => {
+      for (const c of members) c.model.visible = on; // not root: root.visible is "on stage"
+    },
     signText: () => members.map((c) => (c.sign ? c.sign.state : null)),
     /** Every sibling enters onto its slot, 250 ms apart; resolves with each result. */
     enter: async (): Promise<boolean[]> =>
@@ -813,6 +859,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     slots,
     deliberate: (texts, opts) => deliberate(texts, opts),
     ...ops,
+    bodies: () => bodies(),
     onPick(listener) {
       pickListeners.add(listener);
       return () => {

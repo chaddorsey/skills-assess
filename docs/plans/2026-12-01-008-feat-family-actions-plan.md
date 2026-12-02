@@ -93,7 +93,7 @@ dispatcher actions. Today the family is driven only through a debug handle, `win
     record.
   - **Done when:** an activity e2e picks a sign twice and the record holds two `family.signPicked` entries
     with the right ideas, in order.
-- [ ] **A4: Every page.**
+- [x] **A4: Every page.** (done: `docs/completion/008-A4.md`; Connected Bio's ground per amendment 16)
   - **What:** the family's slots are computed over the simulation rectangle (`slotsOver`). Measure them on
     flood (A1P7, A2P1, A4P5) and Connected Bio (A2P1, A11P2) as the wildfire pages were measured:
     - boards at least 14 px text;
@@ -296,3 +296,24 @@ leaves a detail open; each says so. The owner may overrule any reading.
     - Plan 007 amendment 18 (owner ruling S7): a procedure statement is posed only after the student
       signals a wish to test a claim, never out of the blue. That is engine policy (plan 007's T5, T6),
       not a family action rule; this plan adds nothing that would let a sign pose one by itself.
+
+16. **The family stands higher on Connected Bio** (dated 2026-12-01; owner ruling on A4's amendment-14
+    bail-out). The owner's words: **"Raise the family on CBio"**.
+    - **What prompted it.** A4's first measurement (`docs/completion/008-A4.md`, 1440 x 900, slots at the
+      default ground 0.82): on Connected Bio A2P1 the crocodile's body box (x 740.5-840.7, y 545.6-674.7)
+      covered the population toolbar's Reset (`reset-button`, x 774.0, y 643.8, 65.1 x 62.6) by
+      **65.1 x 31.0 px**. No other page had a control covered.
+    - **Rejected options.** (a) Slots that keep clear of every control, on every page: a bigger change, and
+      every page's slots would move and need re-measuring. (b) Allowing the cover, as plan 004 amendment 97
+      allowed Hazbot over flood's bar: rejected by the owner.
+    - **What is built.** A simulation's layout may carry `familyGround`, the fraction of the frame's height
+      at which the family's feet stand (`slotsOver`'s `ground`); `features/family.ts` reads it from the
+      page's layout, table-driven, with no check for any one simulation. Wildfire and flood set none, so
+      their slots stay at 0.82 exactly. Connected Bio sets **0.77**.
+    - **Derivation of 0.77.** Measured on A2P1 and A11P2: the frame is y 16, height 802; the toolbar's top
+      is y 643.8 on both (Run/Reset on A2P1, Breed on A11P2); a sibling's body box ends 0.0-1.3 px below its
+      feet. With an 8 px margin (the stand-aside gap) the feet must be at y <= 643.8 - 8 - 1.3 = 634.5, so
+      ground <= (634.5 - 16) / 802 = 0.7712. 0.77 puts the feet at y 633.5 (inside the frame) and the body
+      boxes at least 8.9 px above the toolbar.
+    - **Check.** `family-pages.spec.ts` now asserts that no control of a page's anchor table is covered by
+      a sibling's body box or board, on all six pages.
