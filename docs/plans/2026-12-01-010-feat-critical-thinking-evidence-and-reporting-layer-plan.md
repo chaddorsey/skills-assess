@@ -137,6 +137,21 @@ reasoning):
     unedited; with it on, an end-to-end test answers an opening statement before any run and the
     record holds the posing and the answer with a later first run; an evidence item made from an
     opening answer is marked as given before any run.
+- [ ] **C14: A name redactor for student text** (the owner, 2026-12-02: "we should build in a name
+  redacter anyway").
+  - **What:** a pure function in `packages/reporting` that withholds likely personal names from a
+    student's typed text before it could go to a scorer, replacing C6's statement that names are not
+    detected. No model and no network: a bundled list of given names and surnames, the cues around a
+    name ("my name is", "I am", "my friend", a capitalised word that is not the first of a sentence and
+    not in the activity's own vocabulary), and the C6 patterns. It errs towards withholding. Its
+    limits are stated in the request (`redaction.note`) exactly as C6 states its own. Local records
+    are not altered: redaction applies only to what a scorer request carries.
+  - **Done when:** tests over a hand-written set of invented sentences show each listed cue withheld
+    and the activity's own vocabulary (for example "Drought", "Zone", "Wind") never withheld; the
+    scorer request for a packet whose excerpt holds a listed name carries the withheld marker and not
+    the name; the request is still byte-identical on two builds; no network request is made; the
+    note says what it does not catch. It does not unlock C7: sending text to a hosted model still
+    needs the owner's K4 answers.
 - [x] **C12: Flood's statements reviewed** (S11).
   *(Ticked 2026-12-01. The owner reviewed all 49 flood rows the same day (31 statements approved, one
   ask wording edited). The orchestrator filled the sheet, ran the reader (exit 0, 49 rows in
