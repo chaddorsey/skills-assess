@@ -473,7 +473,30 @@ def build(spec):
         bones[f"leg_upper_{side}"] = (hip, knee, "hips", False)
         bones[f"leg_lower_{side}"] = (knee, ankle, f"leg_upper_{side}", True)
         bones[f"foot_{side}"] = (ankle, ankle + Vector((4.5, 0, -1.2)), f"leg_lower_{side}", False)
+    # ---- family sockets (Unit F0 of docs/plans/2026-11-20-002-feat-hazbot-
+    # family-rig-plan.md). No geometry, no weights (see SOCKET_BONES), never
+    # keyed by Hazbot's clips. Added AFTER every original bone so nothing
+    # about the original 21 changes.
+    # tele_*: the family's telescoping sleeve. A SIBLING of hand_* under
+    # arm_lower_*, at the wrist, along the forearm -- not inserted between
+    # forearm and hand, because that would change hand_*'s parent and its
+    # local rest translation (0, 0.1939, 0) -> 0, which assets/family/
+    # skeleton.json pins. Same head, direction and roll as hand_*.
+    # grip_*: the sign-pole socket, child of hand_* at the mitten's centre
+    # (the palm); local +Y, the pole axis, points to the front at rest.
+    for s in (1, -1):
+        side = "L" if s > 0 else "R"
+        sh_p, el_p, wr_p, tip = joints[f"arm_{side}"]
+        d = (tip - wr_p).normalized()
+        bones[f"tele_{side}"] = (wr_p, wr_p + d * (SOCKET_LEN / S), f"arm_lower_{side}", False)
+        palm = wr_p + d * (ar["hand_len"] * 0.52)
+        bones[f"grip_{side}"] = (palm, palm + Vector((SOCKET_LEN / S, 0, 0)), f"hand_{side}", False)
     return B, bones
+
+
+# bones that carry no geometry and get no vertex group (Unit F0)
+SOCKET_BONES = ("tele_L", "tele_R", "grip_L", "grip_R")
+SOCKET_LEN = 0.04   # Blender units; a socket's length is arbitrary, only its head and axis matter
 
 
 # ============================================================ into Blender
@@ -549,7 +572,8 @@ def realise(spec):
         eb[name] = b
     bpy.ops.object.mode_set(mode='OBJECT')
 
-    groups = {name: obj.vertex_groups.new(name=name) for name in bones if name not in ("root", "hips")}
+    groups = {name: obj.vertex_groups.new(name=name) for name in bones
+              if name not in ("root", "hips") + SOCKET_BONES}
     by_bone = {}
     for i, bname in enumerate(vbone):
         by_bone.setdefault(bname, []).append(i)

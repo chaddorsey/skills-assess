@@ -1,0 +1,54 @@
+{
+  "description": "Hazbot's clips and durations (seconds, largest sampler input time) in the GLB named by `source`, recorded by tools/extract-skeleton.mjs --clips before Unit F0 added bones.",
+  "source": {
+    "file": "assets/hazbot/hazbot.glb",
+    "sha1": "b077c0c37456ceae2b5fe98ad4a1598bede741ec",
+    "bytes": 728244
+  },
+  "clips": [
+    {
+      "name": "idle",
+      "seconds": 4
+    },
+    {
+      "name": "travel",
+      "seconds": 0.75
+    },
+    {
+      "name": "point",
+      "seconds": 1
+    },
+    {
+      "name": "look-hold",
+      "seconds": 0.75
+    },
+    {
+      "name": "speak",
+      "seconds": 2.5
+    },
+    {
+      "name": "indicate-region",
+      "seconds": 1.75
+    },
+    {
+      "name": "react-positive",
+      "seconds": 1
+    },
+    {
+      "name": "react-concern",
+      "seconds": 1.5
+    },
+    {
+      "name": "celebrate",
+      "seconds": 2
+    },
+    {
+      "name": "go-home",
+      "seconds": 1.5
+    },
+    {
+      "name": "blink",
+      "seconds": 0.25
+    }
+  ]
+}

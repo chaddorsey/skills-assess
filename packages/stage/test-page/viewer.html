@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hazbot clip viewer</title>
+    <style>
+      body { margin: 0; overflow: hidden; background: #eef2f5; font: 13px/1.35 system-ui, sans-serif; color: #1d2433; }
+      #ground { position: absolute; left: 340px; right: 0; top: 700px; height: 1px; background: #c3ccd6; }
+      #panel { position: absolute; left: 0; top: 0; bottom: 0; width: 340px; box-sizing: border-box; padding: 10px; overflow-y: auto; background: #fff; border-right: 1px solid #c3ccd6; z-index: 2000; }
+      h1 { font-size: 16px; margin: 0 0 8px; }
+      fieldset { border: 1px solid #d5dbe2; margin: 0 0 8px; padding: 6px 8px; }
+      legend { font-weight: 600; padding: 0 4px; }
+      button, select { font: inherit; padding: 2px 8px; border: 1px solid #9aa3ad; background: #fff; border-radius: 5px; }
+      button.on { background: #cfe3ff; }
+      button:disabled { opacity: 0.4; }
+      input[type=range] { width: 100%; }
+      label { margin-right: 8px; white-space: nowrap; }
+      .row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 3px 0; }
+      #clips { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+      #clips button { text-align: left; display: flex; justify-content: space-between; }
+      #clips .tag { color: #6a7480; font-size: 11px; }
+      #clips button.own .tag { color: #b3471d; font-weight: 600; }
+      #clips button.replaced .tag { color: #8a4fd0; font-weight: 600; }
+      #status { color: #4c566a; margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="ground"></div>
+    <div id="panel">
+      <h1>Clip viewer</h1>
+      <fieldset>
+        <legend>Character</legend>
+        <div class="row">
+          <select id="character" data-testid="character"></select>
+          <label><input type="checkbox" id="compare" /> compare with</label>
+          <select id="character2"></select>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Clips <span class="tag" id="clipcount"></span></legend>
+        <div id="clips" data-testid="clips"></div>
+        <div class="tag">shared = family clip; <b style="color:#8a4fd0">replaced</b> = own version of a shared clip; <b style="color:#b3471d">own</b> = only this character</div>
+      </fieldset>
+      <fieldset>
+        <legend>Playback</legend>
+        <div class="row">
+          <button id="playpause">pause</button>
+          <button id="stepback" title="one frame back">&lt;|</button>
+          <button id="stepfwd" title="one frame forward">|&gt;</button>
+          <button id="loop">loop</button>
+        </div>
+        <div class="row" id="speeds"></div>
+        <input type="range" id="scrub" min="0" max="1" step="any" value="0" />
+        <div id="time" data-testid="time">0.000 s</div>
+      </fieldset>
+      <fieldset>
+        <legend>Turntable</legend>
+        <input type="range" id="yaw" min="-180" max="180" step="1" value="0" />
+        <div class="row">
+          <span id="yawlabel">yaw 0</span>
+          <button data-yaw="0">front</button>
+          <button data-yaw="45">three-quarter</button>
+          <button data-yaw="90">side</button>
+          <button data-yaw="180">back</button>
+        </div>
+        <label><input type="checkbox" id="auto" /> auto-rotate</label>
+      </fieldset>
+      <fieldset>
+        <legend>Zoom</legend>
+        <div class="row">
+          <button id="zoom-stage" class="on">stage size</button>
+          <button id="zoom-close">close-up</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Props (family characters)</legend>
+        <label><input type="checkbox" id="sign" /> sign</label>
+        <label><input type="checkbox" id="card" /> pictogram card</label>
+      </fieldset>
+      <div id="status" data-testid="status">loading</div>
+    </div>
+    <script type="module" src="./viewer.ts"></script>
+  </body>
+</html>

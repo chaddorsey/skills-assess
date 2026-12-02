@@ -524,6 +524,24 @@ below; later amendments to this plan start at **78**.
     owner's leave. Rejected: lifting the freeze now (a peer session is working on the
     family in that area).
 
+100. **The lost point hold is fixed in `packages/stage` (owner's leave, 2026-12-01).** The owner asked for
+     the fix ("Can you do the point-hold fix so we can push that in as well?"), which lifts this plan's
+     freeze on `packages/stage` for this change only. Cause, found by a unit test that reproduces it
+     (`packages/stage/src/hold.test.ts`), with no browser: a held point that begins while a move is still
+     flying loses its facing to the flight. The flight calls `faceToward` every frame, and within 30 px of
+     the destination that turns Hazbot to face the viewer. The arrival settle then also resets the facing
+     to the front and, for a walk, fades the idle base back in over the held clip. The hand ends near the
+     body, which is the 22.3 px and 48.4 px readings in `docs/completion/M3a.md`. A point can begin
+     mid-flight because the dispatcher abandons a realiser after 20 s (`DEFAULT_MAX_REALISE_MS`), so under
+     a stalled page the next queued action starts while the move still runs, which is why the failures
+     appeared only under load. Fix (`packages/stage/src/character.ts`): while a one-shot is held, the
+     flight does not steer the facing, and the arrival swaps the base to idle underneath the hold without
+     fading it in (`setBaseUnderHold`); `release()` fades idle back in as before. The three new tests failed
+     before the change and pass after it; stage unit tests 336 passed, activity 1121 passed and 2 skipped.
+     The e2e evidence (`flood-actions.spec.ts`, three whole-file runs, gauge-1 and graph-line within the
+     spec's 40 px limit) is recorded in `docs/completion/point-hold.md` after the run. Amendments 98 and 99
+     stand until then.
+
 ## Problem frame
 
 Hazbot was built against one simulation. Of 107 non-test source files, 50 are generic, 4

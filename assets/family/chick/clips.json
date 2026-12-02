@@ -1,0 +1,157 @@
+[
+  {
+    "name": "idle",
+    "seconds": 4.0,
+    "loop": true
+  },
+  {
+    "name": "travel",
+    "seconds": 0.7916666666666666,
+    "loop": true
+  },
+  {
+    "name": "point",
+    "seconds": 0.25,
+    "loop": false
+  },
+  {
+    "name": "look-hold",
+    "seconds": 0.20833333333333334,
+    "loop": false
+  },
+  {
+    "name": "speak",
+    "seconds": 2.5,
+    "loop": true
+  },
+  {
+    "name": "indicate-region",
+    "seconds": 1.5833333333333333,
+    "loop": false
+  },
+  {
+    "name": "react-positive",
+    "seconds": 1.0,
+    "loop": false
+  },
+  {
+    "name": "react-concern",
+    "seconds": 1.2083333333333333,
+    "loop": false
+  },
+  {
+    "name": "celebrate",
+    "seconds": 1.5833333333333333,
+    "loop": false
+  },
+  {
+    "name": "go-home",
+    "seconds": 0.7916666666666666,
+    "loop": false
+  },
+  {
+    "name": "scramble-run",
+    "seconds": 0.5,
+    "loop": true
+  },
+  {
+    "name": "skid-stop",
+    "seconds": 0.25,
+    "loop": false
+  },
+  {
+    "name": "settle-shuffle",
+    "seconds": 0.3333333333333333,
+    "loop": false
+  },
+  {
+    "name": "eager-idle",
+    "seconds": 3.0,
+    "loop": true
+  },
+  {
+    "name": "look-at-neighbour",
+    "seconds": 0.25,
+    "loop": false
+  },
+  {
+    "name": "react-surprise",
+    "seconds": 0.2916666666666667,
+    "loop": false
+  },
+  {
+    "name": "change-of-mind",
+    "seconds": 0.7083333333333334,
+    "loop": false
+  },
+  {
+    "name": "produce-sign",
+    "seconds": 0.2916666666666667,
+    "loop": false
+  },
+  {
+    "name": "sign-hold",
+    "seconds": 3.0,
+    "loop": true
+  },
+  {
+    "name": "raise-sign",
+    "seconds": 0.25,
+    "loop": false
+  },
+  {
+    "name": "rest-sign",
+    "seconds": 0.20833333333333334,
+    "loop": false
+  },
+  {
+    "name": "flip-sign",
+    "seconds": 0.2916666666666667,
+    "loop": false
+  },
+  {
+    "name": "swap-hands",
+    "seconds": 0.5833333333333334,
+    "loop": false
+  },
+  {
+    "name": "thrust-sign",
+    "seconds": 0.9166666666666666,
+    "loop": false
+  },
+  {
+    "name": "blink",
+    "seconds": 0.3333333333333333,
+    "loop": false
+  },
+  {
+    "name": "enter-drop",
+    "seconds": 0.5,
+    "loop": true
+  },
+  {
+    "name": "egg-wobble",
+    "seconds": 0.7916666666666666,
+    "loop": false
+  },
+  {
+    "name": "hatch",
+    "seconds": 1.0,
+    "loop": false
+  },
+  {
+    "name": "squabble-talk",
+    "seconds": 2.0,
+    "loop": true
+  },
+  {
+    "name": "squabble-listen",
+    "seconds": 2.0,
+    "loop": true
+  },
+  {
+    "name": "squabble-interject",
+    "seconds": 0.625,
+    "loop": false
+  }
+]
