@@ -1,0 +1,169 @@
+// The family's realisers (plan 008, unit A2). Imported only by ./index.ts.
+//
+// The family is the page's capability (amendment 9). Each realiser decides,
+// synchronously, from the port:
+//  - no port (no `family=` in the URL): refused, "this page has no family";
+//  - the family failed to load: refused, naming why;
+//  - a sibling the page did not load (`family=chick`, action names `rabbit`):
+//    refused, naming it. The page's siblings are known from the URL at once,
+//    so this never waits for the family to load;
+//  - entering, leaving and the huddle while the family is still loading:
+//    accepted; `done` waits for the family, then acts (the wait counts
+//    against the family queue's realise limit, amendment 6);
+//  - everything else needs the sibling on the stage (and, for lowering and
+//    raising, holding a sign). While the family loads nobody is on the stage,
+//    so such an action is refused then too, with the same reason.
+//
+// What `done` means (amendment 6): enter/leave, every named sibling's
+// entrance or exit resolved; showSigns/changeSign, every board laid out;
+// lowerSigns/raiseSign, the sign state reached; siblingReact, the clip ended;
+// siblingLookAt, at once; siblingPointAt, the point pose started.
+
+import type { ActionOf, Point, SiblingId, Target } from "@hazbot/contracts";
+import type { FamilyOps, FamilyPort, RealiserContext, RealiserResult, SignOrigin } from "./types";
+
+export const NO_FAMILY = "this page has no family";
+
+type Locate = (target: Target, context: RealiserContext) => { point: Point } | { reason: string };
+
+const refuse = (reason: string): RealiserResult => ({ ok: false, reason });
+
+const names = (xs: readonly string[]): string =>
+  xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+
+// The port, or why there is no family to act with.
+function portOf(context: RealiserContext, siblings: readonly SiblingId[]): FamilyPort | { reason: string } {
+  const port = context.family;
+  if (!port) return { reason: NO_FAMILY };
+  const failure = port.failure();
+  if (failure !== null) return { reason: `this page's family could not be loaded: ${failure}` };
+  const missing = [...new Set(siblings)].filter((s) => !port.ids.includes(s));
+  if (missing.length > 0 && port.ids.length === 0) return { reason: "this page's family has no siblings" };
+  if (missing.length > 0) {
+    const verb = missing.length === 1 ? "is" : "are";
+    return { reason: `${names(missing)} ${verb} not in this page's family (${names([...new Set(port.ids)])})` };
+  }
+  return port;
+}
+
+// For enter, leave and the huddle: act now if the family is there, else once it is.
+function whenReady(port: FamilyPort, act: (f: FamilyOps) => Promise<unknown>): Promise<unknown> {
+  const f = port.current();
+  return f ? act(f) : port.ready.then(act);
+}
+
+// For everything else: the family as it is now, with every named sibling on
+// the stage (and holding a sign, when `sign`), or why not.
+function present(port: FamilyPort, siblings: readonly SiblingId[], sign: boolean): FamilyOps | { reason: string } {
+  const f = port.current();
+  const off = f ? siblings.filter((s) => !f.onStage(s)) : [...siblings];
+  if (off.length > 0) {
+    const reason = `${names(off)} ${off.length === 1 ? "is" : "are"} not on the stage`;
+    return { reason: f ? reason : `${reason} (the family is still loading)` };
+  }
+  if (sign) {
+    const bare = siblings.filter((s) => !f!.holdsSign(s));
+    if (bare.length > 0) return { reason: `${names(bare)} ${bare.length === 1 ? "holds" : "hold"} no sign` };
+  }
+  return f!;
+}
+
+const accepted = (done: Promise<unknown> | void, origin?: SignOrigin, cancel?: () => void): RealiserResult => ({
+  ok: true,
+  ...(done ? { done } : {}),
+  ...(origin ? { recorded: (seq: number) => void (origin.seq = seq) } : {}),
+  ...(cancel ? { cancel } : {}),
+});
+
+export function createFamilyRealisers(locate: Locate) {
+  return {
+    familyEnter(action: ActionOf<"familyEnter">, context: RealiserContext): RealiserResult {
+      const port = portOf(context, action.siblings);
+      if ("reason" in port) return refuse(port.reason);
+      return accepted(whenReady(port, (f) => f.enterSiblings(action.siblings)));
+    },
+
+    familyLeave(action: ActionOf<"familyLeave">, context: RealiserContext): RealiserResult {
+      const port = portOf(context, action.siblings);
+      if ("reason" in port) return refuse(port.reason);
+      return accepted(whenReady(port, (f) => f.leaveSiblings(action.siblings)));
+    },
+
+    familyDeliberate(action: ActionOf<"familyDeliberate">, context: RealiserContext): RealiserResult {
+      const port = portOf(context, action.signs.map((s) => s.sibling));
+      if ("reason" in port) return refuse(port.reason);
+      const origin: SignOrigin = { seq: null };
+      let cancelled = false;
+      const done = whenReady(port, (f) => (cancelled ? Promise.resolve() : f.deliberateSigns(action.signs, origin)));
+      return accepted(done, origin, () => {
+        cancelled = true;
+        port.current()?.cancelDeliberation();
+      });
+    },
+
+    showSigns(action: ActionOf<"showSigns">, context: RealiserContext): RealiserResult {
+      const siblings = action.signs.map((s) => s.sibling);
+      const port = portOf(context, siblings);
+      if ("reason" in port) return refuse(port.reason);
+      const f = present(port, siblings, false);
+      if ("reason" in f) return refuse(f.reason);
+      const origin: SignOrigin = { seq: null };
+      return accepted(f.showSigns(action.signs, action.layout, origin), origin);
+    },
+
+    changeSign(action: ActionOf<"changeSign">, context: RealiserContext): RealiserResult {
+      const port = portOf(context, [action.sibling]);
+      if ("reason" in port) return refuse(port.reason);
+      const f = present(port, [action.sibling], false);
+      if ("reason" in f) return refuse(f.reason);
+      const origin: SignOrigin = { seq: null };
+      return accepted(f.changeSign({ sibling: action.sibling, idea: action.idea, text: action.text }, origin), origin);
+    },
+
+    lowerSigns(action: ActionOf<"lowerSigns">, context: RealiserContext): RealiserResult {
+      const port = portOf(context, action.siblings);
+      if ("reason" in port) return refuse(port.reason);
+      const f = present(port, action.siblings, true);
+      if ("reason" in f) return refuse(f.reason);
+      return accepted(f.lowerSigns(action.siblings));
+    },
+
+    raiseSign(action: ActionOf<"raiseSign">, context: RealiserContext): RealiserResult {
+      const port = portOf(context, [action.sibling]);
+      if ("reason" in port) return refuse(port.reason);
+      const f = present(port, [action.sibling], true);
+      if ("reason" in f) return refuse(f.reason);
+      return accepted(f.raiseSign(action.sibling, action.style));
+    },
+
+    siblingReact(action: ActionOf<"siblingReact">, context: RealiserContext): RealiserResult {
+      const port = portOf(context, [action.sibling]);
+      if ("reason" in port) return refuse(port.reason);
+      const f = present(port, [action.sibling], false);
+      if ("reason" in f) return refuse(f.reason);
+      return accepted(f.react(action.sibling, action.emote));
+    },
+
+    siblingLookAt(action: ActionOf<"siblingLookAt">, context: RealiserContext): RealiserResult {
+      const port = portOf(context, [action.sibling]);
+      if ("reason" in port) return refuse(port.reason);
+      const f = present(port, [action.sibling], false);
+      if ("reason" in f) return refuse(f.reason);
+      const where = locate(action.target, context);
+      if ("reason" in where) return refuse(where.reason);
+      f.lookAt(action.sibling, where.point);
+      return { ok: true };
+    },
+
+    siblingPointAt(action: ActionOf<"siblingPointAt">, context: RealiserContext): RealiserResult {
+      const port = portOf(context, [action.sibling]);
+      if ("reason" in port) return refuse(port.reason);
+      const f = present(port, [action.sibling], false);
+      if ("reason" in f) return refuse(f.reason);
+      const where = locate(action.target, context);
+      if ("reason" in where) return refuse(where.reason);
+      f.pointAt(action.sibling, where.point);
+      return { ok: true };
+    },
+  };
+}

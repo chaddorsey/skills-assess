@@ -77,7 +77,7 @@ dispatcher actions. Today the family is driven only through a debug handle, `win
     - `npx tsc --noEmit` exits 0 in four packages;
     - contract tests cover every new action;
     - a test shows `setPrompt` with `presenter: "sibling"` is rejected.
-- [ ] **A2: A `family` capability and its realisers.**
+- [x] **A2: A `family` capability and its realisers.**
   - **What:** the page's family becomes an optional adapter-side capability, in the K7 pattern. With no
     `?family=`, every family action is refused with a reason ("… has no family capability"), not stubbed.
     Realisers call the `Family` API that `mountFamily` returns. That API must be extended from the debug

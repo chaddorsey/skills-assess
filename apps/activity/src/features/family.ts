@@ -15,7 +15,8 @@
 //
 // `family=1` means the three built characters.
 import { FamilyCharacter, SIGN_DEFAULTS, type FamilyAssetUrls, type Hand } from "@hazbot/stage";
-import { SIBLINGS, type Point, type SiblingId, type SignLayout } from "@hazbot/contracts";
+import { type IdeaId, type Point, type SiblingId, type Sign, type SignLayout } from "@hazbot/contracts";
+import type { FamilyOps, SignOrigin } from "../actions/dispatcher";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import type { Surface } from "../surface";
@@ -43,14 +44,10 @@ const ASSETS: Record<SiblingId, FamilyAssetUrls> = {
   rabbit: { manifest: rabbitManifest, glb: rabbitGlb, clips: rabbitClips, skeleton },
 };
 
-/** The siblings a `family=` value asks for, in slot order; unknown ids are dropped. */
-export function parseFamily(value: string): SiblingId[] {
-  if (value === "1" || value === "true") return [...SIBLINGS];
-  return value
-    .split(",")
-    .map((s) => s.trim())
-    .filter((s): s is SiblingId => (SIBLINGS as readonly string[]).includes(s));
-}
+// `parseFamily` lives in ./family-port.ts (plan 008, unit A2: the page knows
+// its siblings from the URL before this module loads); re-exported here.
+import { parseFamily } from "./family-port";
+export { parseFamily };
 
 /**
  * Foot points of `n` slots, centre stage over the simulation frame (FR-9):
@@ -64,7 +61,10 @@ export function slotsOver(sim: { x: number; y: number; width: number; height: nu
   return Array.from({ length: n }, (_, i) => ({ x: cx + (i - (n - 1) / 2) * gap, y }));
 }
 
-export interface Family {
+// Plan 008, unit A2: the family also offers the operations the dispatcher's
+// family realisers call (FamilyOps, realisers/types.ts). None of them changes
+// what the debug handle's calls do.
+export interface Family extends FamilyOps {
   readonly ids: readonly SiblingId[];
   readonly members: readonly FamilyCharacter[];
   slots(): Point[];
@@ -275,6 +275,11 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   };
   let reacting: number | null = null;
 
+  // Plan 008, unit A3: which action put each slot's sign up, and the idea it
+  // gave it (SignOrigin's seq is filled in when that action is recorded);
+  // null for a sign the debug handle put up, or none.
+  let origins: ({ idea: IdeaId; origin: SignOrigin } | null)[] = members.map(() => null);
+
   const pickSign = async (i: number): Promise<void> => {
     const text = shown?.texts[i];
     if (text == null || !members[i]?.sign) return;
@@ -415,9 +420,14 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   const later = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
   const sleep = (ms: number, tok: number) => new Promise<boolean>((r) => later(ms, () => r(tok === deliberation)));
 
-  const deliberate = async (texts: (string | null)[], opts: DeliberateOptions = {}): Promise<DeliberateReport> => {
+  const deliberate = async (
+    texts: (string | null)[],
+    opts: DeliberateOptions = {},
+    tags: ({ idea: IdeaId; origin: SignOrigin } | null)[] | null = null,
+  ): Promise<DeliberateReport> => {
     cancelDeliberation();
     const tok = deliberation;
+    origins = members.map((_, k) => tags?.[k] ?? null);
     const t0 = performance.now();
     const phases: DeliberateReport["phases"] = [];
     const report = (completed: boolean, layouts: LayoutReport[] = []): DeliberateReport => ({ completed, phases, plan: live.plan, layouts });
@@ -610,6 +620,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
      * none. `layout` picks a C2 prototype (see SIGN_LAYOUTS above).
      */
     showSigns: async (texts: (string | null)[], layout: SignLayout = "plain"): Promise<LayoutReport[]> => {
+      origins = members.map(() => null);
       shown = { texts, layout, addressed: null };
       if (layout === "stagger") shown.px = sharedPx(texts);
       return produceAll(texts.map((t, i) => (t == null ? null : signFor(i, t, layout, false))));
@@ -679,5 +690,105 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     });
   });
 
-  return { ids, members, slots, deliberate };
+  // ---------------------------------------------------------------- plan 008
+  // The operations the dispatcher's family realisers call (unit A2). A
+  // sibling id names its first slot. Siblings stand on their slots: looking
+  // and pointing happen from there (amendment 13).
+  const slotOf = (s: SiblingId): number => ids.indexOf(s);
+  const memberOf = (s: SiblingId): FamilyCharacter | undefined => members[slotOf(s)];
+  const holding = (c: FamilyCharacter | undefined): boolean => !!c?.sign && c.sign.state !== "stowed";
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const textsOf = (signs: readonly Sign[]): (string | null)[] =>
+    members.map((_, k) => signs.find((x) => slotOf(x.sibling) === k)?.text ?? null);
+  const tagsOf = (signs: readonly Sign[], origin: SignOrigin) =>
+    members.map((_, k) => {
+      const x = signs.find((y) => slotOf(y.sibling) === k);
+      return x ? { idea: x.idea, origin } : null;
+    });
+  const pickButton = (k: number): HTMLButtonElement | null =>
+    (pickLayer?.querySelectorAll("button")[k] as HTMLButtonElement | undefined) ?? null;
+
+  const ops: FamilyOps = {
+    onStage: (s) => {
+      const c = memberOf(s);
+      return !!c && !c.offstage;
+    },
+    holdsSign: (s) => holding(memberOf(s)),
+    async enterSiblings(siblings) {
+      await Promise.all(
+        siblings.map(async (s, n) => {
+          const i = slotOf(s);
+          const c = members[i];
+          if (!c || !c.offstage) return;
+          await wait(reduced ? 0 : n * 250);
+          const p = slots()[i]!;
+          await c.enter(p.x, p.y);
+        }),
+      );
+    },
+    async leaveSiblings(siblings) {
+      cancelDeliberation();
+      const leaving = new Set(siblings.map(slotOf));
+      for (const i of leaving) {
+        if (shown) shown.texts[i] = null;
+        origins[i] = null;
+        const b = pickButton(i);
+        if (b) b.hidden = true;
+      }
+      if (members.every((c, k) => leaving.has(k) || c.offstage)) closePick();
+      await Promise.all([...leaving].map((i) => (members[i]!.offstage ? true : members[i]!.leave())));
+    },
+    async deliberateSigns(signs, origin) {
+      await deliberate(textsOf(signs), {}, tagsOf(signs, origin));
+    },
+    cancelDeliberation: () => cancelDeliberation(),
+    async showSigns(signs, layout, origin) {
+      closePick();
+      const texts = textsOf(signs);
+      members.forEach((c, k) => {
+        if (texts[k] == null && holding(c)) c.sign!.stow();
+      });
+      origins = tagsOf(signs, origin);
+      shown = { texts, layout, addressed: null };
+      if (layout === "stagger") shown.px = sharedPx(texts);
+      await produceAll(texts.map((t, i) => (t == null ? null : signFor(i, t, layout, false))));
+    },
+    async changeSign(sign, origin) {
+      const i = slotOf(sign.sibling);
+      if (!shown) shown = { texts: members.map(() => null), layout: "plain", addressed: null };
+      shown.texts[i] = sign.text;
+      origins[i] = { idea: sign.idea, origin };
+      const b = pickButton(i);
+      if (b) {
+        b.setAttribute("aria-label", `${ids[i]}'s idea: ${sign.text}`);
+        b.hidden = false;
+      }
+      await signFor(i, sign.text, shown.layout, shown.addressed === i).done;
+    },
+    async lowerSigns(siblings) {
+      await Promise.all(siblings.map((s) => memberOf(s)?.sign?.rest()));
+    },
+    async raiseSign(sibling, style) {
+      const sign = memberOf(sibling)?.sign;
+      if (!sign) return;
+      await (style === "thrust" && !reduced ? sign.thrust() : sign.raise());
+    },
+    async react(sibling, emote) {
+      await memberOf(sibling)?.play(emote);
+    },
+    lookAt(sibling, point) {
+      memberOf(sibling)?.lookAt(point.x, point.y);
+    },
+    pointAt(sibling, point) {
+      void memberOf(sibling)?.pointAt(point.x, point.y);
+    },
+  };
+
+  return {
+    ids,
+    members,
+    slots,
+    deliberate: (texts, opts) => deliberate(texts, opts),
+    ...ops,
+  };
 }

@@ -23,6 +23,7 @@ import type {
   SimAdapter,
   SimLayout,
   SimPanel,
+  SiblingId,
   Target,
 } from "@hazbot/contracts";
 import {
@@ -30,12 +31,14 @@ import {
   type CharacterPort,
   type Dispatcher,
   type DispatchOutcome,
+  type FamilyOps,
   type Realiser,
   type RealiserPorts,
   type RealiserTable,
   type SurfacePort,
 } from "../actions/dispatcher";
 import { createRecord, type AssistHook, type EvidenceRecord } from "../evidence/record";
+import { createFamilyPort } from "./family-port";
 import { openStore } from "../evidence/store";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
@@ -192,6 +195,14 @@ export function capabilityRefusals(sim: SimAdapter): Partial<RealiserTable> {
   return table as Partial<RealiserTable>;
 }
 
+// Plan 008, unit A2: the page's family, when the URL carries `family=`: the
+// siblings it asked for (known at once) and the family being loaded
+// (features/family.ts, mountFamily; loaded on demand by main.ts).
+export interface PageFamily {
+  readonly ids: readonly SiblingId[];
+  readonly loading: Promise<FamilyOps>;
+}
+
 export interface Actions {
   readonly record: EvidenceRecord;
   readonly dispatcher: Dispatcher;
@@ -243,6 +254,9 @@ export function mountActions(
   bridge: Bridge,
   hazbotLoading: Promise<Hazbot>,
   rungId: string,
+  // Plan 008, unit A2: absent without `family=`; every family action is then
+  // refused, "this page has no family".
+  family?: PageFamily,
 ): Actions {
   const { surface, host } = ctx;
   const sim = ctx.sim;
@@ -720,7 +734,12 @@ export function mountActions(
     },
   };
 
-  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1 };
+  // ---- Plan 008, unit A2: the page's family -------------------------------------
+  // The port the family realisers act through. Without `family=` nothing of
+  // this exists.
+  const unitA2: RealiserPorts = family ? { family: createFamilyPort(family.ids, family.loading) } : {};
+
+  const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1, ...unitA2 };
   const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim), vocabulary: sim.vocabulary });
 
   // For tests: issue a request and read the record, as plain data.

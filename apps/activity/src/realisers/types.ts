@@ -23,11 +23,16 @@ import type {
   GraphSeries,
   GraphStretch,
   HighlightRequest,
+  IdeaId,
   HighlightStyle,
   HoldAction,
   Point,
   Region,
+  RaiseStyle,
   RegionRef,
+  SiblingId,
+  Sign,
+  SignLayout,
   Source,
   StreamEvent,
   Target,
@@ -189,6 +194,62 @@ export interface SimGraphPort {
 // "closed" (the panel is closed, nothing pressed); null (no control).
 export type GraphRangeOutcome = "pressed" | "already" | "closed" | null;
 
+// ---- Plan 008, unit A2: the page's family ----------------------------------------
+// The family is the PAGE's capability (amendment 9), not the simulation's: it
+// exists only when the URL carries `family=`. Plain data in and out (K2):
+// sibling ids, sign words, viewport pixels.
+
+// Which action put a sign up: filled in by the sign-up realisers' `recorded`
+// callback with the `seq` of their `action-dispatched` entry (null until
+// then). The family keeps it with the sign, so a pick can name it
+// (`sign-pick.shownSeq`, unit A3).
+export interface SignOrigin {
+  seq: number | null;
+}
+
+// The family once it is on the page (features/family.ts, `mountFamily`). A
+// sibling is addressed by id; on a page whose family repeats an id as a
+// stand-in (`family=chick,rabbit,chick`), the id names its FIRST slot.
+// Promises settle when what was started has finished (the meanings of `done`
+// in plan 008, amendment 6); none rejects to refuse — refusals are decided
+// before a call, from `onStage` and `holdsSign`.
+export interface FamilyOps {
+  onStage(sibling: SiblingId): boolean;
+  holdsSign(sibling: SiblingId): boolean;
+  // Each named sibling that is off stage enters onto its slot.
+  enterSiblings(siblings: readonly SiblingId[]): Promise<void>;
+  // Cancels a deliberation in progress, then each named sibling leaves (its
+  // sign goes with it).
+  leaveSiblings(siblings: readonly SiblingId[]): Promise<void>;
+  // The huddle (FR-16) for the whole family, ending with these signs up.
+  deliberateSigns(signs: readonly Sign[], origin: SignOrigin): Promise<void>;
+  cancelDeliberation(): void;
+  // These signs up in this layout; any other sibling's sign is put away.
+  showSigns(signs: readonly Sign[], layout: SignLayout, origin: SignOrigin): Promise<void>;
+  // One sibling's sign shows this idea and text (produced afresh).
+  changeSign(sign: Sign, origin: SignOrigin): Promise<void>;
+  lowerSigns(siblings: readonly SiblingId[]): Promise<void>;
+  raiseSign(sibling: SiblingId, style: RaiseStyle): Promise<void>;
+  react(sibling: SiblingId, emote: Emote): Promise<void>;
+  // From the sibling's slot (amendment 13); siblings never walk to look or point.
+  lookAt(sibling: SiblingId, point: Point): void;
+  // Starts the point pose; the pose is held.
+  pointAt(sibling: SiblingId, point: Point): void;
+}
+
+// The port the realisers see. `ids` is known at once, from the URL; the
+// family itself loads later (`ready`).
+export interface FamilyPort {
+  // The siblings the page asked for, in slot order.
+  readonly ids: readonly SiblingId[];
+  // The family, once mounted; null while it loads or if it failed to.
+  current(): FamilyOps | null;
+  // Why the family could not be put on the page, once that is known; else null.
+  failure(): string | null;
+  // Settles with the family once mounted; rejects if it could not be.
+  readonly ready: Promise<FamilyOps>;
+}
+
 // What the orchestrator wires. Every port is optional: a realiser whose port
 // is absent refuses with a reason naming it, so a partly-wired surface still
 // runs and the record says exactly what could not be shown.
@@ -231,6 +292,11 @@ export interface RealiserPorts {
   // `recorded` call (it does: the simulation's log comes by postMessage), and
   // is kept on the record for causes already written.
   readonly pendEcho?: (name: string, ttlMs: number) => EchoTicketPort;
+
+  // Plan 008, unit A2: the page's family, only when the URL carries
+  // `family=`. Absent: every family action is refused, "this page has no
+  // family" (amendment 9).
+  readonly family?: FamilyPort;
 }
 
 // What `pendEcho` returns (record.ts EchoTicket). Both calls are idempotent;
@@ -261,6 +327,11 @@ export type RealiserResult =
       // Called by the dispatcher with the `seq` of the `action-dispatched`
       // entry, immediately after it is written.
       readonly recorded?: (seq: number) => void;
+      // Plan 008, unit A2: stops what this realisation started, when a later
+      // request supersedes it while it runs (`familyLeave` over a
+      // `familyDeliberate` in progress). The dispatcher then treats it as
+      // finished at once.
+      readonly cancel?: () => void;
     }
   // Refused at realisation time; recorded as `action-rejected`, code `refused`.
   | { readonly ok: false; readonly reason: string };

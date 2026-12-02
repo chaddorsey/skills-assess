@@ -28,6 +28,8 @@ import { createValidator, validateRequest } from "./validate";
 
 export type {
   CharacterPort,
+  FamilyOps,
+  FamilyPort,
   GatePort,
   PortResult,
   Realiser,
@@ -36,6 +38,7 @@ export type {
   RealiserPorts,
   RealiserResult,
   RealiserTable,
+  SignOrigin,
   SurfacePort,
 } from "../realisers/types";
 export type { ActiveHold, EventStreamPort, RecordPort, Timers } from "./holds";
@@ -44,6 +47,13 @@ export type { ActiveHold, EventStreamPort, RecordPort, Timers } from "./holds";
 // stale, and how long one may run before the queue stops waiting for it.
 export const DEFAULT_QUEUE_LIFETIME_MS = 15_000;
 export const DEFAULT_MAX_REALISE_MS = 20_000;
+
+// Plan 008, unit A2 (amendment 6): the family's own queue and its limits,
+// from docs/completion/FR-H.md (under heavy load an entrance took about
+// 16-18 s, sign production about 19 s, the squabble 3-5 s on top).
+export const FAMILY_QUEUE_LIFETIME_MS = 60_000;
+export const FAMILY_MAX_REALISE_MS = 30_000;
+export const FAMILY_DELIBERATE_MAX_REALISE_MS = 60_000;
 
 // DispatchResult, plus the one ending the contracts' type has no code for.
 export type DispatchOutcome =
@@ -76,6 +86,10 @@ export interface DispatcherOptions {
   readonly shield?: Shield;
   readonly queueLifetimeMs?: number;
   readonly maxRealiseMs?: number;
+  // Plan 008, unit A2: the family queue's limits (defaults above).
+  readonly familyQueueLifetimeMs?: number;
+  readonly familyMaxRealiseMs?: number;
+  readonly familyDeliberateMaxRealiseMs?: number;
   // Plan 004, unit S7 (K3): the page's simulation's vocabulary; requests are
   // validated against it. The page always passes it (features/actions.ts).
   // Without it the dispatcher validates with `validateRequest`, the existing
@@ -97,12 +111,16 @@ export interface Dispatcher {
   readonly shield: Shield;
   // Character actions waiting behind the one in progress.
   queued(): number;
-  // Stops reading the stream, cancels holds, expires what is still queued.
+  // Plan 008, unit A2: family actions waiting behind the one in progress.
+  familyQueued(): number;
+  // Stops reading the stream, cancels holds, expires what is still queued
+  // (in both queues).
   dispose(): void;
 }
 
 // Actions that animate the character run one at a time, in order, so a script
-// reads as choreography. Everything else is realised at once.
+// reads as choreography. The family's actions have a queue of their own
+// (isFamilyAction, below). Everything else is realised at once.
 //
 // Unit E11: `setGraphRange` joins the queue. Pressing the graph's range control
 // updates the data at once but the chart redraws a moment later (measured in
@@ -126,6 +144,24 @@ export function isCharacterAction(action: Action): boolean {
     default:
       return false;
   }
+}
+
+// Plan 008, unit A2 (amendment 6): the family's actions run one at a time, in
+// order, in a queue of their own beside Hazbot's; neither waits for the other.
+export const FAMILY_ACTION_TYPES = [
+  "familyEnter",
+  "familyLeave",
+  "familyDeliberate",
+  "showSigns",
+  "changeSign",
+  "lowerSigns",
+  "raiseSign",
+  "siblingReact",
+  "siblingLookAt",
+  "siblingPointAt",
+] as const satisfies readonly Action["type"][];
+export function isFamilyAction(action: Action): boolean {
+  return (FAMILY_ACTION_TYPES as readonly string[]).includes(action.type);
 }
 
 const RECORDED_ACTION_LIMIT = 2_000;
@@ -191,8 +227,41 @@ export function createDispatcher(options: DispatcherOptions): Dispatcher {
   };
   const table: RealiserTable = { ...createRealisers(context), ...options.realisers };
 
-  const queue: Job[] = [];
-  let busy = false;
+  // A queue: its jobs, and the one in progress (null when idle).
+  interface Slot {
+    readonly job: Job;
+    finish(): void;
+    readonly cancel: (() => void) | undefined;
+    // Set when a later request took the queue over (familyLeave over a
+    // deliberation): its ending then frees nothing.
+    superseded: boolean;
+  }
+  interface Lane {
+    // Words for an expiry reason: "the queue", "the family queue".
+    readonly label: string;
+    readonly jobs: Job[];
+    current: Slot | null;
+    readonly lifetimeMs: number;
+    limitFor(action: Action): number;
+  }
+  const familyMaxRealiseMs = options.familyMaxRealiseMs ?? FAMILY_MAX_REALISE_MS;
+  const familyDeliberateMaxMs = options.familyDeliberateMaxRealiseMs ?? FAMILY_DELIBERATE_MAX_REALISE_MS;
+  const hazbotLane: Lane = {
+    label: "the queue",
+    jobs: [],
+    current: null,
+    lifetimeMs: queueLifetimeMs,
+    limitFor: () => maxRealiseMs,
+  };
+  const familyLane: Lane = {
+    label: "the family queue",
+    jobs: [],
+    current: null,
+    lifetimeMs: options.familyQueueLifetimeMs ?? FAMILY_QUEUE_LIFETIME_MS,
+    limitFor: (action) => (action.type === "familyDeliberate" ? familyDeliberateMaxMs : familyMaxRealiseMs),
+  };
+  // Hazbot's queue, by its old name.
+  const queue = hazbotLane.jobs;
   let disposed = false;
 
   const lastSeq = (): number => {
@@ -206,7 +275,9 @@ export function createDispatcher(options: DispatcherOptions): Dispatcher {
   };
 
   // Runs the realiser and writes the one record entry for the attempt.
-  const realise = (job: Job): { outcome: DispatchOutcome; done: Promise<unknown> | undefined } => {
+  const realise = (
+    job: Job,
+  ): { outcome: DispatchOutcome; done: Promise<unknown> | undefined; cancel?: (() => void) | undefined } => {
     let result: RealiserResult;
     try {
       const realiser = table[job.action.type] as Realiser;
@@ -227,15 +298,16 @@ export function createDispatcher(options: DispatcherOptions): Dispatcher {
     } catch {
       // The entry is written; a failing callback changes nothing about it.
     }
-    return { outcome: { ok: true, seq: entry.seq }, done: result.done };
+    return { outcome: { ok: true, seq: entry.seq }, done: result.done, cancel: result.cancel };
   };
 
   // Calls `then` once: when `done` settles either way, or — if `limitMs` is
-  // given — when that much time has passed, whichever is first.
-  const whenDone = (done: Promise<unknown> | undefined, limitMs: number | null, then: () => void): void => {
+  // given — when that much time has passed, whichever is first. Returns a
+  // function that ends the wait now (as if `done` had settled).
+  const whenDone = (done: Promise<unknown> | undefined, limitMs: number | null, then: () => void): (() => void) => {
     if (!done || typeof done.then !== "function") {
       then();
-      return;
+      return () => {};
     }
     let finished = false;
     let timer: unknown;
@@ -247,6 +319,7 @@ export function createDispatcher(options: DispatcherOptions): Dispatcher {
     };
     if (limitMs !== null) timer = timers.set(finish, limitMs);
     done.then(finish, finish);
+    return finish;
   };
 
   const settle = (job: Job, outcome: DispatchOutcome): void => {
@@ -255,37 +328,92 @@ export function createDispatcher(options: DispatcherOptions): Dispatcher {
   };
 
   // Realises a job now. `after` runs when it has finished (or at once if it
-  // was refused).
-  const run = (job: Job, limitMs: number | null, after: () => void): void => {
-    const { outcome, done } = realise(job);
+  // was refused). Returns how to end the wait early and how to cancel what
+  // the realiser started, or null when it was refused.
+  const run = (
+    job: Job,
+    limitMs: number | null,
+    after: () => void,
+  ): { finish: () => void; cancel: (() => void) | undefined } | null => {
+    const { outcome, done, cancel } = realise(job);
     settle(job, outcome);
     if (!outcome.ok) {
       job.completed.resolve(outcome);
       after();
-      return;
+      return null;
     }
-    whenDone(done, limitMs, () => {
+    const finish = whenDone(done, limitMs, () => {
       job.completed.resolve(outcome);
       after();
     });
+    return { finish, cancel };
   };
 
-  const pump = (): void => {
-    if (busy) return;
-    const job = queue.shift();
+  // Starts the lane's next job unless one is in progress; when it has
+  // finished, the next one starts.
+  const pump = (lane: Lane): void => {
+    if (lane.current) return;
+    const job = lane.jobs.shift();
     if (!job) return;
     timers.clear(job.expiryTimer);
-    busy = true;
-    run(job, maxRealiseMs, () => {
-      busy = false;
-      pump();
+    // Held while the realiser runs, so a refusal's nested pump cannot start
+    // a second job alongside it.
+    const placeholder: Slot = { job, finish: () => {}, cancel: undefined, superseded: false };
+    lane.current = placeholder;
+    let ended = false;
+    const slot: { s: Slot | null } = { s: null };
+    const started = run(job, lane.limitFor(job.action), () => {
+      ended = true;
+      if (slot.s?.superseded) return;
+      lane.current = null;
+      pump(lane);
     });
+    if (!ended && started) {
+      slot.s = { job, finish: started.finish, cancel: started.cancel, superseded: false };
+      lane.current = slot.s;
+    }
   };
 
-  const expire = (job: Job, why: string): void => {
-    const i = queue.indexOf(job);
+  // Plan 008, amendment 6: `familyLeave` cancels a deliberation in progress.
+  // The leave is realised at once, ahead of anything queued; if it is
+  // accepted, the deliberation's realisation is cancelled and its `completed`
+  // settles now (its `action-dispatched` entry stands, nothing more is
+  // recorded for it), and the leave holds the family queue until it is done.
+  // A leave the family refuses changes nothing.
+  const leaveOverDeliberation = (lane: Lane, running: Slot, job: Job): void => {
+    let ended = false;
+    let refused = false;
+    const slot: { s: Slot | null } = { s: null };
+    const started = run(job, lane.limitFor(job.action), () => {
+      ended = true;
+      if (refused || slot.s?.superseded) return;
+      lane.current = null;
+      pump(lane);
+    });
+    if (!started) {
+      refused = true;
+      return;
+    }
+    running.superseded = true;
+    try {
+      running.cancel?.();
+    } catch {
+      // The leave goes ahead whatever the cancel did.
+    }
+    running.finish();
+    if (ended) {
+      lane.current = null;
+      pump(lane);
+      return;
+    }
+    slot.s = { job, finish: started.finish, cancel: started.cancel, superseded: false };
+    lane.current = slot.s;
+  };
+
+  const expire = (lane: Lane, job: Job, why: string): void => {
+    const i = lane.jobs.indexOf(job);
     if (i < 0) return;
-    queue.splice(i, 1);
+    lane.jobs.splice(i, 1);
     timers.clear(job.expiryTimer);
     const entry = record.append({
       kind: "action-expired",
@@ -352,17 +480,23 @@ export function createDispatcher(options: DispatcherOptions): Dispatcher {
       queuedAfterSeq: 0,
       expiryTimer: undefined,
     };
-    if (!isCharacterAction(action)) {
+    const lane = isFamilyAction(action) ? familyLane : isCharacterAction(action) ? hazbotLane : null;
+    if (!lane) {
       run(job, null, () => {});
+      return handleOf(job);
+    }
+    const running = lane.current;
+    if (lane === familyLane && action.type === "familyLeave" && running?.job.action.type === "familyDeliberate") {
+      leaveOverDeliberation(lane, running, job);
       return handleOf(job);
     }
     job.queuedAfterSeq = lastSeq();
     job.expiryTimer = timers.set(
-      () => expire(job, `${action.type} waited ${queueLifetimeMs} ms in the queue without starting`),
-      queueLifetimeMs,
+      () => expire(lane, job, `${action.type} waited ${lane.lifetimeMs} ms in ${lane.label} without starting`),
+      lane.lifetimeMs,
     );
-    queue.push(job);
-    pump();
+    lane.jobs.push(job);
+    pump(lane);
     return handleOf(job);
   };
 
@@ -386,10 +520,13 @@ export function createDispatcher(options: DispatcherOptions): Dispatcher {
     holds: { active: holds.active, covered: holds.covered, subscribe: holds.subscribe },
     shield,
     queued: () => queue.length,
+    familyQueued: () => familyLane.jobs.length,
     dispose() {
       if (disposed) return;
       disposed = true;
-      for (const job of [...queue]) expire(job, "the dispatcher was disposed before this could start");
+      for (const lane of [hazbotLane, familyLane]) {
+        for (const job of [...lane.jobs]) expire(lane, job, "the dispatcher was disposed before this could start");
+      }
       holds.dispose();
     },
   };
