@@ -33,7 +33,7 @@ new run.
 M4a is proven and merged before any unit of M4b starts. If replay cannot be made exact,
 M4a stands. Slices 3 (flood) and 4 (Connected Bio) of the requirements are not in this plan.
 
-## Start-of-work assessment (2026-12-02, the orchestrator; draft until the owner answers part B)
+## Start-of-work assessment (2026-12-02, the orchestrator; part B answered by the owner the same day)
 
 **Why this section exists.** This plan was written on 2026-11-30 and no unit has started. Since then
 plan 007 (statements and idea state), plan 008 (family actions), plan 009 (a recorded source choosing
@@ -116,7 +116,29 @@ this section wins.** Nothing in this plan starts until plan 009 is closed and pa
   next run starts". Pressing "Next page" reloads the simulation. Does the window close at the page
   change, or must the run stay saveable from the next page?
 
-Readings the orchestrator makes unless the owner overrules:
+**The owner's answers (2026-12-02), verbatim:** "1) yes; 2) leave for now; 3) replay is okay; 4) go
+with your recommendation -- we'll work out what replays count for as we proceed later; 5) window
+closes at page change." The numbers are B1 to B5 as asked. What they settle:
+
+- **B1: yes.** V1 and V8 may edit the pinned `EVIDENCE_KINDS` test in
+  `packages/contracts/src/engine.test.ts` to add `saved`, `unsaved`, `attachment` and `replay`, and
+  nothing else in it.
+- **B2: the statement card is left as it is for now.** It keeps listing every completed run, saved or
+  not; `runChoices` keeps serving it unchanged. The thinking box alone moves to saved items. The two
+  differ on purpose until the owner revisits it.
+- **B3: replay is within the rule.** A student-pressed replay in a second frame, not wired to the
+  record, stepped through the patched hook, is allowed. The live simulation is still never driven.
+- **B4: the orchestrator's recommendation is taken.** Plan 010 gets a unit that reads `attachment`
+  entries as the replacement for `cited-a-run-in-the-thinking-box` on new records (to be written into
+  plan 010 on branch `reporting`; it cannot start before V3 exists). What saves and replays count for
+  is not decided: "we'll work out what replays count for as we proceed later". Until then no
+  descriptor reads `saved`, `unsaved` or `replay`.
+- **B5: the save window closes at the page change.** Amendment 74 becomes: a finished run can be
+  saved until the next run starts or the page changes, whichever is first. The page control's status
+  line says so when an unsaved finished run exists (wording to the owner's review); the change is not
+  blocked.
+
+With these answers this section is no longer a draft. Readings the orchestrator makes unless the owner overrules:
 - **B6.** Attachments still feed neither the engine nor plan 007's idea state (amendment 73, "for now").
 - **B7.** The feature appears only with `engine=causal`, like the statement card and the page control.
 - **B8.** The requirements' assumed items R5, R7, R12, R16 and R18 stand. Nothing here reaches
