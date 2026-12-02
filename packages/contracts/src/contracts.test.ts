@@ -16,6 +16,8 @@ import {
   SOURCES,
   TIERS,
   WILDFIRE_VOCABULARY,
+  PAGE_PREDICATE_NAMES,
+  PREDICATE_NEEDS,
   type Action,
   type ActionOf,
   type ActionType,
@@ -23,6 +25,13 @@ import {
 } from "./index";
 
 describe("vocabulary", () => {
+  it("keeps the page's predicates apart from the simulation's (plan 008, amendment 8)", () => {
+    expect([...PAGE_PREDICATE_NAMES]).toEqual(["family.signPicked"]);
+    for (const p of PAGE_PREDICATE_NAMES) {
+      expect(WILDFIRE_VOCABULARY.predicates as readonly string[]).not.toContain(p);
+      expect(Object.keys(PREDICATE_NEEDS)).not.toContain(p);
+    }
+  });
   it("names four places on our own surface, the thinking box among them (Unit E4)", () => {
     expect(contracts.SURFACE_IDS).toEqual(["home", "prompt", "sim", "thinking"]);
   });

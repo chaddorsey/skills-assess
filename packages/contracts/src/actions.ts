@@ -114,6 +114,17 @@ export const PREDICATE_NEEDS: { readonly [P in PredicateName]: readonly AnchorId
   "sim.setupChangedThenRun": ["terrain-button", "start-button"],
 };
 
+// The page's predicates (plan 008, amendment 8; finding 5): things the page
+// itself observes, not a simulation. Separate from every simulation's
+// PREDICATE_NAMES and with no PREDICATE_NEEDS row (no control is needed for
+// one to come true). A script's `wait for` and `on` accept them on every
+// simulation; a hold's `until` does not (a hold waits on the simulation).
+//  - `family.signPicked`: the student picked a sign of the family (each pick
+//    through the family's pick layer; the page needs `?family=`).
+// Plan 007's later page predicates join this table.
+export const PAGE_PREDICATE_NAMES = ["family.signPicked"] as const;
+export type PagePredicateName = (typeof PAGE_PREDICATE_NAMES)[number];
+
 // ---- The actions -----------------------------------------------------------
 
 // indicate — move, look, point, speak, cue. Changes nothing but attention.

@@ -107,8 +107,9 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
     : undefined;
   const actions = mountActions(ctx, bridge, hazbot, page.id, family);
   // Unit 11: an authored script, when the URL asks for one (?script=fixture-cross),
-  // from the simulation's own scripts.
-  const script = mountScript(actions.dispatcher, host, adapter);
+  // from the simulation's own scripts. Plan 008, unit A5: and the page's family,
+  // whose picks are the page predicate `family.signPicked`.
+  const script = mountScript(actions.dispatcher, host, adapter, window.location.search, family);
   debug.script = () => ({ name: script.name, running: script.run !== null, errors: script.errors });
   // Unit E4: the thinking box, only when the URL carries engine=causal (plan KE1).
   // Unit E7: the pedagogical engine, under the same switch. Without it nothing

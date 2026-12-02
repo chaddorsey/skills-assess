@@ -103,7 +103,7 @@ dispatcher actions. Today the family is driven only through a debug handle, `win
       as for Hazbot on flood's bar, plan 004 amendment 97).
   - **Done when:** an e2e per simulation enters the family, shows three signs, picks one and leaves, and the
     measurements are recorded in the completion note.
-- [ ] **A5: Scripts drive the family.**
+- [x] **A5: Scripts drive the family.** (done: `docs/completion/008-A5.md`)
   - **What:** the script parser (`?script=`) accepts the family actions, so demos and fixtures can run
     without the console.
   - **Done when:** an authored script `family-demo` enters, deliberates, shows signs, waits for a pick

@@ -755,8 +755,13 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
       if (members.every((c, k) => leaving.has(k) || c.offstage)) closePick();
       await Promise.all([...leaving].map((i) => (members[i]!.offstage ? true : members[i]!.leave())));
     },
+    // Plan 008, unit A5: signs shown by an action are the student's to
+    // answer (FR-14), so the sign-showing actions open the pick when their
+    // signs are up (a deliberation cancelled by a leave opens nothing). The
+    // debug handle's showSigns/deliberate still leave that to openPick().
     async deliberateSigns(signs, origin) {
-      await deliberate(textsOf(signs), {}, tagsOf(signs, origin));
+      const r = await deliberate(textsOf(signs), {}, tagsOf(signs, origin));
+      if (r.completed) openPick();
     },
     cancelDeliberation: () => cancelDeliberation(),
     async showSigns(signs, layout, origin) {
@@ -769,6 +774,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
       shown = { texts, layout, addressed: null };
       if (layout === "stagger") shown.px = sharedPx(texts);
       await produceAll(texts.map((t, i) => (t == null ? null : signFor(i, t, layout, false))));
+      openPick();
     },
     async changeSign(sign, origin) {
       const i = slotOf(sign.sibling);

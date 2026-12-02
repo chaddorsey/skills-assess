@@ -13,6 +13,8 @@ import {
 } from "./language";
 import type { ScriptError } from "./language";
 import schema from "./schema.json";
+import { floodAdapter } from "../../sims/flooding-model/adapter";
+import { cbioAdapter } from "../../sims/connected-bio-spaces/adapter";
 
 const errorsOf = (text: string): readonly ScriptError[] => {
   const r = parseScript(text);
@@ -602,5 +604,89 @@ describe("the family in the notation (plan 008, amendment 4)", () => {
     expect(paramsOf("showSigns").presenter).toEqual({ enum: ["sibling"] });
     expect(paramsOf("say").presenter).toEqual({ enum: ["hazbot", "activity"] });
     expect(paramsOf("setPrompt").presenter).toEqual({ enum: ["hazbot", "activity"] });
+  });
+});
+
+// ---- Plan 008, unit A5 (amendment 8): the page's predicates -------------------------
+
+describe("page predicates (family.signPicked)", () => {
+  const VOCABS: [string, SimVocabulary | undefined][] = [
+    ["wildfire", undefined],
+    ["flood", floodAdapter.vocabulary],
+    ["Connected Bio", cbioAdapter.vocabulary],
+  ];
+
+  it.each(VOCABS)("wait for and on accept it on %s, in the line form and canonical JSON", (_name, vocabulary) => {
+    const r = parseScript("wait for family.signPicked\non family.signPicked\n  wait 1s\n", vocabulary);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.script.steps).toEqual([
+      { kind: "waitFor", line: 1, predicate: "family.signPicked" },
+      { kind: "on", line: 2, predicate: "family.signPicked", steps: [{ kind: "wait", line: 3, ms: 1000 }] },
+    ]);
+    expect(formatScript(r.script)).toBe("wait for family.signPicked\non family.signPicked\n  wait 1s\n");
+    const v = validateScript(JSON.parse(JSON.stringify(r.script)), vocabulary);
+    expect(v).toEqual(r);
+  });
+
+  it.each(VOCABS)("hold's until refuses it on %s", (_name, vocabulary) => {
+    const anchor = vocabulary === undefined ? "start-button" : Object.keys(vocabulary.anchors)[0]!;
+    const r = parseScript(`hold activity ${anchor} "Pick one." family.signPicked 5s\n`, vocabulary);
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.errors[0]!.kind).toBe("bad-argument");
+    const j = validateScript(
+      { version: 1, steps: [{ kind: "action", line: 1, action: { type: "hold", presenter: "activity", anchor, text: "x", until: "family.signPicked", maxMs: 5000 } }] },
+      vocabulary,
+    );
+    expect(j.ok).toBe(false);
+  });
+
+  it("an unknown predicate's message lists the simulation's and the page's", () => {
+    expect(errorsOf("wait for sim.nope\n")[0]!.message).toBe(
+      `unknown predicate "sim.nope" (known: ${PREDICATE_NAMES.join(", ")}) (the page's: family.signPicked)`,
+    );
+    const flood = parseScript("on family.signpicked\n  wait 1s\n", floodAdapter.vocabulary);
+    expect(flood.ok).toBe(false);
+    if (!flood.ok) expect(flood.errors[0]!.message).toBe(`unknown predicate "family.signpicked" (known: none) (the page's: family.signPicked)`);
+    const json = validateScript({ version: 1, steps: [{ kind: "waitFor", line: 4, predicate: "sim.nope" }] });
+    expect(json.ok).toBe(false);
+    if (!json.ok) expect(json.errors[0]!.message).toContain("(the page's: family.signPicked)");
+  });
+
+  it("the schema emits it for wait for and on, and not for hold's until", () => {
+    const d = (schema as unknown as { $defs: Record<string, any> }).$defs;
+    expect(d.pagePredicate).toEqual({ enum: ["family.signPicked"] });
+    const either = { anyOf: [{ $ref: "#/$defs/predicate" }, { $ref: "#/$defs/pagePredicate" }] };
+    expect(d.waitForStep.properties.predicate).toEqual(either);
+    expect(d.onStep.properties.predicate).toEqual(either);
+    expect(d.predicate.enum).not.toContain("family.signPicked");
+    const paramsOf = (type: string) => d.action.oneOf.find((o: any) => o.properties.type.const === type).properties;
+    expect(paramsOf("hold").until).toEqual({ enum: [...PREDICATE_NAMES] });
+    for (const [, vocabulary] of VOCABS) {
+      const dv = (buildScriptSchema(vocabulary) as { $defs: Record<string, any> }).$defs;
+      expect(dv.pagePredicate).toEqual({ enum: ["family.signPicked"] });
+      expect(dv.waitForStep.properties.predicate).toEqual(either);
+    }
+  });
+
+  it("family-demo.hazbot parses on wildfire: enter, deliberate, wait for a pick, react, leave", () => {
+    const text = readFileSync(new URL("../../scripts/family-demo.hazbot", import.meta.url), "utf8");
+    const r = parseScript(text);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.script.steps.map((s) => (s.kind === "action" ? s.action.type : s.kind === "waitFor" ? `waitFor:${s.predicate}` : s.kind))).toEqual([
+      "familyEnter", "familyDeliberate", "waitFor:family.signPicked", "siblingReact", "familyLeave",
+    ]);
+    const deliberate = r.script.steps[1]!;
+    expect(deliberate.kind === "action" && deliberate.action).toEqual({
+      type: "familyDeliberate",
+      presenter: "sibling",
+      signs: [
+        { sibling: "chick", idea: "idea-1", text: "Fire spreads faster uphill" },
+        { sibling: "crocodile", idea: "idea-2", text: "Wind matters more than slope" },
+        { sibling: "rabbit", idea: "idea-3", text: "Dry grass burns fastest" },
+      ],
+    });
   });
 });
