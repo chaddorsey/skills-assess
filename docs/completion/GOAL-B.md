@@ -117,3 +117,53 @@ passes 47; `node scripts/check-no-notify.mjs` and `node scripts/pedagogy-check.m
 diff exits 0 after the fixture tests ran with `HAZBOT_WRITE_FIXTURES=1`.
 
 Still to do after this merge: the end-to-end gate on this commit, and unit T6, whose gate is open.
+
+## T6, and the gate on the final code commit `85c048f` (2026-12-02)
+
+T6 was built on the merged tree and committed as `85c048f` (`docs/completion/T6.md`). The gate was then
+taken on that commit, 06:11 to 07:37 on 2026-12-02, on a machine with no other end-to-end run, under
+the same rules. Later commits on `statements` are documents only.
+
+| Spec | Result | Start | Duration | Load at start → end |
+|---|---|---|---|---|
+| statement-family | 1 passed | 06:11 | 433 s | 6.61 → 16.06 |
+| statement | 1 passed | 06:18 | 321 s | 11.31 → 12.29 |
+| inspector-ideas | 1 passed | 06:24 | 287 s | 11.95 → 10.90 |
+| sim-boots | 1 passed | 06:29 | 154 s | 10.90 → 6.60 |
+| upstream-contract | 1 passed | 06:31 | 118 s | 6.60 → 6.89 |
+| geometry | **failed** | 06:33 | 229 s | 6.89 → 9.52 |
+| view | 1 passed | 06:37 | 99 s | 9.16 → 8.88 |
+| highlight-burn | 1 passed | 06:39 | 221 s | 8.88 → 17.33 |
+| hazbot-on-surface | 1 passed | 06:43 | 96 s | 12.74 → 7.39 |
+| graph | 1 passed | 06:45 | 256 s | 7.39 → 9.75 |
+| graph-probe | 1 passed | 06:49 | 194 s | 9.45 → 8.83 |
+| thinking | 2 passed | 06:52 | 274 s | 8.52 → 5.16 |
+| engine-smoke | 1 passed | 06:57 | 153 s | 5.47 → 5.68 |
+| inspector | 1 skipped,  4 passed | 06:59 | 450 s | 5.68 → 5.70 |
+| m2 | 2 passed | 07:07 | 895 s | 5.70 → 16.67 |
+| family-actions | 2 passed | 07:22 | 193 s | 11.62 → 7.36 |
+| m1 | 1 passed | 07:25 | 232 s | 7.36 → 12.15 |
+| geometry (rerun) | 1 passed | 07:30 | 229 s | 10.83 → 9.14 |
+| geometry (rerun) | 1 passed | 07:33 | 250 s | 8.57 → 11.05 |
+
+Result: of gate B's twelve specs, eleven passed on their first run and `geometry` failed once and then
+passed twice when rerun alone. By plan 007 amendment 21 (the owner: "Either a single clean pass or
+slightly changed spec is fine on gate B") gate B is met; `geometry`'s history is in that amendment.
+The spec was not changed. `statement`, `inspector-ideas` and T6's `statement-family` passed. Plan 008's
+`family-actions` passed, so T6 did not disturb it. `m1`, which is recorded and not required, passed on
+this run; it had failed on every earlier run on record, including on `727327a` the same morning, so it
+is intermittent and not a fixed failure.
+
+Gate A and gate C on the final commit `d4d4095`, run by the orchestrator at 07:40, load 11:
+`tsc --noEmit` exits 0 in four packages; Vitest passes contracts 45, stage 336, sim-host 109, activity
+1409 with 2 skipped; `npm run test:scripts` passes 47; `node scripts/check-no-notify.mjs` and
+`node scripts/pedagogy-check.mjs` exit 0; the fixture tests with `HAZBOT_WRITE_FIXTURES=1` pass (76)
+and `git diff --exit-code -- fixtures/wildfire-model` exits 0; the no-score test and the
+no-operate-in-fixtures test pass (18). `main` is at `ef90156`, already merged.
+
+## Goal B is complete
+
+Every unit of plan 007 is ticked: T0 to T7. What is not verified, across the plan: nobody has looked at
+the statement card, the sibling's sign or the inspector's Ideas tab by eye in a browser; the engine
+choosing by itself to pose through a sibling on the live page is unit-tested only; no real student
+session has been through any of it.

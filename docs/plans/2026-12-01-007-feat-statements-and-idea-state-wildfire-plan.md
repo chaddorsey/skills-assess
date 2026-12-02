@@ -1,7 +1,7 @@
 ---
 title: "feat: statements students can agree with, refute or test, and idea-level learner state — wildfire first"
 type: feat
-status: approved by the owner on 2026-12-01 with amendments 1 to 7, amendments 8, 12, 13, 16 and 17 added by the orchestrator and amendments 9, 10, 11, 14, 15, 18, 19 and 20 ruled by the owner, and amendment 21 (see "Approval and amendments"); nothing executed yet
+status: complete — every unit T0 to T7 is ticked and Goal B's gates passed on 2026-12-02 (docs/completion/GOAL-B.md); approved by the owner on 2026-12-01 with amendments 1 to 21 (see "Approval and amendments")
 date: 2026-12-01
 ---
 
@@ -599,7 +599,18 @@ the box is ticked, and each unit writes `docs/completion/T<n>.md` with a "Not ve
       statements at the same seqs;
     - a test shows no statement is posed while a run is open;
     - a test shows a statement whose `tested_by` is `none_possible` here is never chosen.
-- [ ] **T6: Family holds the sign (gated on plan 002).**
+- [x] **T6: Family holds the sign (gated on plan 002).**
+  *(Ticked 2026-12-02. Its gate opened when plan 008 reached `main` (`ef90156`). The orchestrator
+  reran the unit checks on the working tree (contracts 45, activity 1409 with 2 skipped; fixture,
+  schema and existing-spec diffs exit 0) and took the gate on `85c048f`:
+  `apps/activity/e2e/statement-family.spec.ts` passed there, after two consecutive passes by the T6
+  agent; plan 008's `family-actions` spec still passes. The record names the sibling (`sibling` and
+  `shownSeq` on a sibling's posing; a page posing is written exactly as before). Findings for the
+  owner in `docs/completion/T6.md`: no fallback to the page's card if the sign cannot go up; the
+  ask rung's 30 s wait is short beside a 5.5 s entrance, so a slow answer leaves the support
+  `timed-out` though the answer is recorded and tied to the posing; the engine choosing by itself to
+  pose through a sibling on the live page is unit-tested only. Evidence: `docs/completion/T6.md`,
+  `docs/completion/GOAL-B.md`.)*
   - **What:** when the family's sign calls are dispatcher actions on `main`, the poser of an approved
     statement switches from the page to a family member holding a sign with the words (owner decision D6:
     signs carry words). A student's pick of a sign, `family.signPicked`, is recorded as the statement
