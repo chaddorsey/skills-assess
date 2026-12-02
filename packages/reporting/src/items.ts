@@ -45,7 +45,13 @@ export interface EvidenceItem {
   // The indicators it bears on, each with its framework. At least one.
   readonly bearsOn: readonly [IndicatorRef, ...IndicatorRef[]];
   readonly claim?: ItemClaim;
+  // What the item is about, as names read from the record (added by unit C4):
+  // for example `differsIn: ["drought"]` or `dimension: ["space"]`. Labels
+  // only: never a level, a count, a verdict or any other number.
+  readonly facets?: ItemFacets;
 }
+
+export type ItemFacets = { readonly [name: string]: readonly string[] };
 
 // Null when an item is well formed by the data (frameworks, kinds, states).
 export function itemProblem(item: EvidenceItem): string | null {
@@ -74,6 +80,13 @@ export function itemProblem(item: EvidenceItem): string | null {
       if (!(ABOUT_LABELS as readonly string[]).includes(c.about)) return `item ${item.id}: unknown "about" label "${c.about}"`;
       if (c.bearsOnClaim !== undefined) return `item ${item.id}: no bearsOnClaim for a statement with an "about" label`;
     } else return `item ${item.id}: a claim needs a claim kind or an "about" label`;
+  }
+  if (item.facets !== undefined) {
+    for (const [name, values] of Object.entries(item.facets)) {
+      if (!Array.isArray(values) || values.some((v) => typeof v !== "string" || v === "" || /^-?\d/.test(v))) {
+        return `item ${item.id}: facet "${name}" must be a list of names (no numbers)`;
+      }
+    }
   }
   return null;
 }

@@ -471,7 +471,20 @@ amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not
   - **Done when:** `npx tsc --noEmit` exits 0 in five packages; a test fails if any file in
     `packages/reporting/src` imports from `apps/`; a test shows a report built from two records of
     different simulations lists both under one learner in time order.
-- [ ] **C4: Wildfire extractors for the indicators that need no text.**
+- [x] **C4: Wildfire extractors for the indicators that need no text.**
+  *(Ticked 2026-12-02, as changed by "Approval and rulings": extractors for wildfire and flood, for
+  both frameworks. The owner's review of the matrix is recorded in `docs/completion/C1.md`. The
+  orchestrator read the rule for when evidence bears on a kind of claim
+  (`packages/reporting/src/runsets.ts`), confirmed no extractor or helper reads a `.text` field, and
+  reran `tsc` and Vitest in `packages/reporting` (37 passed) and the four reporting test files in
+  `apps/activity` (62 passed); 39 descriptors, ids unique, none with a word design rule 4 forbids. Not
+  rerun by the orchestrator, to keep the machine quiet for plan 007's end-to-end gate: the full
+  `apps/activity` suite (the C4 agent reported 1273 passed, 2 skipped) and `npm run test:scripts` (78).
+  Limits to know: an effect claim is checked as "a pair differing in one setting", not "in the setting
+  the statement is about", because no store says which setting a statement is about; flood's fixtures
+  each hold at most one completed run, so its pair and across-conditions descriptors are exercised
+  only on records built in tests; wind speed has no dimension until the owner names one. C3's
+  `EvidenceItem` gained an optional `facets` list of names. Evidence: `docs/completion/C4.md`.)*
   - **What:** descriptors for 1.2, 1.3, 2.2, 3.1, 4.1 and the avoidance half of 4.2, from runs, facts,
     statement entries and sequence. For example: `tested-statement-before-answering` (a wonder answer,
     then a completed run, then an agree or disagree on the same posing);

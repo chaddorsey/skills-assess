@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@hazbot/contracts": "*",
+    "@hazbot/reporting": "*",
     "@hazbot/sim-host": "*",
     "@hazbot/stage": "*"
   }

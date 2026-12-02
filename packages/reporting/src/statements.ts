@@ -1,0 +1,177 @@
+// Items from statement and thinking entries (plan 010, unit C4), for any
+// simulation whose record holds them. Simulation-agnostic: the simulation
+// supplies its completed runs, which statements compete, which state a
+// misconception, and what a set of cited runs shows (for design rule 2).
+//
+// Read: which statement, the response, the posing it answers, the cited runs,
+// the assistance stamp, the order of entries, and a thinking entry's frame and
+// evidence slots. NEVER read: a thinking entry's `text` or `because`, or a
+// prediction's `text`. A prediction's presence is read (a Wonder always has
+// one); whether it "came true" is not computed.
+
+import type { EvidenceEntry, StatementAnsweredEntry, StatementPosedEntry, ThinkingEntry } from "@hazbot/contracts";
+import { STATEMENT_KINDS, type StatementKindRow } from "./claim-kinds.generated";
+import type { ItemDraft } from "./extract";
+import type { ClaimKind } from "./frameworks";
+import type { ItemClaim } from "./items";
+
+// A completed run, numbered as the record's run citations number it (1-based,
+// in order of completion over the whole record).
+export interface CompletedRunRef {
+  readonly run: number;
+  readonly startedSeq: number;
+  readonly endedSeq: number;
+  readonly page: string | null;
+}
+
+export interface StatementContext {
+  // The page whose entries are read (the record's activity page).
+  readonly page: string;
+  readonly runs: readonly CompletedRunRef[];
+  // The claim kind or "about" label of a statement; undefined when unknown.
+  readonly kindOf?: (statementId: string) => StatementKindRow | undefined;
+  // Whether the ideas two statements are about compete (plan 006's competes-with).
+  readonly competes: (a: string, b: string) => boolean;
+  // Whether a statement states a misconception (its node's kind).
+  readonly isMisconception: (statementId: string) => boolean;
+  // Whether runs bear on a kind of claim (design rule 2), given what the
+  // record shows up to `untilSeq` (the answer's seq): the simulation compares
+  // the runs' set-ups and says whether the student opened a display of change
+  // over time during or after them before that seq.
+  readonly bears: (kind: ClaimKind, runs: readonly CompletedRunRef[], untilSeq: number) => boolean;
+}
+
+export const kindOfStatement = (id: string): StatementKindRow | undefined =>
+  Object.prototype.hasOwnProperty.call(STATEMENT_KINDS, id) ? STATEMENT_KINDS[id] : undefined;
+
+type Answer = StatementAnsweredEntry;
+const isPosing = (e: EvidenceEntry): e is StatementPosedEntry => e.kind === "statement" && e.response === null;
+const isAnswer = (e: EvidenceEntry): e is Answer => e.kind === "statement" && e.response !== null;
+const citedRunNumbers = (a: Answer): number[] =>
+  [...new Set(a.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])))].sort((x, y) => x - y);
+
+// The claim an item is offered for, with design rule 2's flag for a claim kind
+// and none for an "about" label (the owner's ruling on C1's 48 statements).
+function claimOf(ctx: StatementContext, statementId: string, runs: readonly CompletedRunRef[], untilSeq: number): ItemClaim | undefined {
+  const row = (ctx.kindOf ?? kindOfStatement)(statementId);
+  if (row === undefined) return undefined;
+  if ("about" in row) return { statementId, about: row.about };
+  return { statementId, claimKind: row.claim, bearsOnClaim: ctx.bears(row.claim, runs, untilSeq) };
+}
+
+const runSeqs = (rs: readonly CompletedRunRef[]): number[] => rs.flatMap((r) => [r.startedSeq, r.endedSeq]);
+
+export function statementDrafts(entries: readonly EvidenceEntry[], ctx: StatementContext): ItemDraft[] {
+  const out: ItemDraft[] = [];
+  const mine = entries.filter((e) => e.rung === ctx.page);
+  const posings = new Map<number, StatementPosedEntry>();
+  for (const e of entries) if (isPosing(e)) posings.set(e.seq, e);
+  const pageRuns = ctx.runs.filter((r) => r.page === ctx.page);
+  const runByNumber = new Map(ctx.runs.map((r) => [r.run, r]));
+  const answers = mine.filter(isAnswer);
+  // The first completed run on the page that starts after `seq` (and, when
+  // given, ends before `before`).
+  const firstRunAfter = (seq: number, before = Infinity): CompletedRunRef | undefined =>
+    pageRuns.find((r) => r.startedSeq > seq && r.endedSeq < before);
+
+  for (const a of answers) {
+    const posedSeqs = posings.has(a.posedSeq) ? [a.posedSeq] : [];
+    const kind = (ctx.kindOf ?? kindOfStatement)(a.statementId);
+
+    if (a.response === "wonder") {
+      out.push({ descriptor: "wondered-about-a-statement", seqs: [...posedSeqs, a.seq], act: a.seq });
+      const r = firstRunAfter(a.seq);
+      if (r) out.push({ descriptor: "ran-after-wondering", seqs: [...posedSeqs, a.seq, ...runSeqs([r])], act: r.startedSeq });
+    } else {
+      const cited = citedRunNumbers(a)
+        .map((n) => runByNumber.get(n))
+        .filter((r): r is CompletedRunRef => r !== undefined);
+      if (cited.length > 0) {
+        const claim = claimOf(ctx, a.statementId, cited, a.seq);
+        const seqs = [...posedSeqs, ...runSeqs(cited), a.seq];
+        out.push({ descriptor: "cited-runs-for-a-statement", seqs, act: a.seq, ...(claim ? { claim } : {}) });
+        if (claim && claim.bearsOnClaim === true) out.push({ descriptor: "cited-run-bearing-on-claim", seqs, act: a.seq, claim });
+        if (a.response === "disagree" && ctx.isMisconception(a.statementId)) {
+          out.push({ descriptor: "disagreed-with-a-misconception-citing-a-run", seqs, act: a.seq, ...(claim ? { claim } : {}) });
+        }
+        // A run that was not the latest completed one when the student answered.
+        const latest = ctx.runs.filter((r) => r.endedSeq < a.seq).at(-1);
+        for (const r of cited) {
+          if (latest !== undefined && r.run !== latest.run) {
+            out.push({
+              descriptor: "cited-an-earlier-run",
+              seqs: [...posedSeqs, ...runSeqs([r]), a.seq],
+              act: a.seq,
+              ...(claim ? { claim } : {}),
+            });
+          }
+        }
+      }
+      // Wonder, then a run, then this answer, on the same posing: the latest
+      // Wonder before it, and the runs between (those cited, else the first).
+      const wonder = answers.filter((w) => w.response === "wonder" && w.posedSeq === a.posedSeq && w.seq < a.seq).at(-1);
+      if (wonder) {
+        const between = pageRuns.filter((r) => r.startedSeq > wonder.seq && r.endedSeq < a.seq);
+        const citedBetween = between.filter((r) => cited.some((c) => c.run === r.run));
+        const chain = citedBetween.length > 0 ? citedBetween : between.slice(0, 1);
+        if (chain.length > 0) {
+          const claim = claimOf(ctx, a.statementId, chain, a.seq);
+          out.push({
+            descriptor: "tested-statement-before-answering",
+            seqs: [...posedSeqs, wonder.seq, ...runSeqs(chain), a.seq],
+            act: a.seq,
+            ...(claim ? { claim } : {}),
+          });
+        }
+      }
+    }
+
+    if (kind !== undefined && "about" in kind && kind.about === "model-limits") {
+      out.push({
+        descriptor: "answered-a-statement-about-model-limits",
+        seqs: [...posedSeqs, a.seq],
+        act: a.seq,
+        claim: { statementId: a.statementId, about: "model-limits" },
+      });
+    }
+
+    // Answers to two statements whose ideas compete: this answer and the
+    // latest earlier answer to each competing statement.
+    const earlier = new Map<string, Answer>();
+    for (const b of answers) {
+      if (b.seq >= a.seq || b.statementId === a.statementId) continue;
+      if (ctx.competes(b.statementId, a.statementId)) earlier.set(b.statementId, b);
+    }
+    for (const [other, b] of [...earlier.entries()].sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0))) {
+      const bPosed = posings.has(b.posedSeq) ? [b.posedSeq] : [];
+      out.push({
+        descriptor: "answered-competing-statements",
+        seqs: [...bPosed, b.seq, ...posedSeqs, a.seq],
+        act: a.seq,
+        key: other,
+      });
+    }
+  }
+  return out;
+}
+
+// Items from the thinking box: a framed idea followed by a run (a prediction
+// tied to the run that tests it), and a run cited in the box's evidence slot.
+export function thinkingDrafts(entries: readonly EvidenceEntry[], ctx: Pick<StatementContext, "page" | "runs">): ItemDraft[] {
+  const out: ItemDraft[] = [];
+  const pageRuns = ctx.runs.filter((r) => r.page === ctx.page);
+  const runByNumber = new Map(ctx.runs.map((r) => [r.run, r]));
+  for (const e of entries) {
+    if (e.kind !== "thinking" || e.rung !== ctx.page) continue;
+    const t = e as ThinkingEntry;
+    if (t.frame !== null) {
+      const r = pageRuns.find((x) => x.startedSeq > t.seq);
+      if (r) out.push({ descriptor: "ran-after-framing-an-idea", seqs: [t.seq, r.startedSeq, r.endedSeq], act: r.startedSeq });
+    }
+    const cited = [...new Set(t.evidence.flatMap((x) => (x.kind === "run" ? [x.run] : [])))]
+      .map((n) => runByNumber.get(n))
+      .filter((r): r is CompletedRunRef => r !== undefined);
+    if (cited.length > 0) out.push({ descriptor: "cited-a-run-in-the-thinking-box", seqs: [...runSeqs(cited), t.seq], act: t.seq });
+  }
+  return out;
+}

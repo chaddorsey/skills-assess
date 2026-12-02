@@ -9,3 +9,8 @@ export * from "./items";
 export * from "./ratings";
 export * from "./interfaces";
 export * from "./report";
+export * from "./claim-kinds.generated";
+export * from "./descriptors";
+export * from "./extract";
+export * from "./runsets";
+export * from "./statements";

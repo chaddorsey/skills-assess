@@ -1,0 +1,320 @@
+// The descriptors of evidence items (plan 010, unit C4): every one the
+// extractors can emit, for every simulation, in one list. A descriptor is a
+// named, deterministic predicate over a record; an extractor emits one item per
+// match. Each names what the student did (design rule 4: never whether a
+// set-up was good or bad), its evidence kind (E1 to E15) and the indicators an
+// item of it bears on, in both frameworks. An item's `bearsOn` is always its
+// descriptor's: the list below is the whole of what an item can bear on.
+//
+// Which simulation emits which descriptor is in `sims`. Wildfire's and flood's
+// extractors live beside their adapters (apps/activity/src/sims/*/reporting/);
+// what is shared lives here (runsets.ts, statements.ts, extract.ts).
+
+import type { EvidenceItemKind, IndicatorRef } from "./frameworks";
+import type { SimKey } from "./refs";
+
+const ct = (indicator: "1.1" | "1.2" | "1.3" | "2.1" | "2.2" | "3.1" | "3.2" | "4.1" | "4.2"): IndicatorRef => ({
+  framework: "critical-thinking",
+  indicator,
+});
+const sr = (indicator: "S1" | "S2" | "S3" | "S4" | "S5" | "S6"): IndicatorRef => ({ framework: "systems-reasoning", indicator });
+
+export interface Descriptor {
+  readonly id: string;
+  // One line a teacher could read.
+  readonly description: string;
+  readonly kind: EvidenceItemKind;
+  readonly bearsOn: readonly [IndicatorRef, ...IndicatorRef[]];
+  readonly sims: readonly SimKey[];
+}
+
+const W = "wildfire-model";
+const F = "flooding-model";
+const BOTH = [W, F] as const;
+
+export const DESCRIPTORS = [
+  // ---- Runs and sets of runs, described by what differs between them --------
+  {
+    id: "ran-a-set-up",
+    description: "Ran the simulation through to its end with a set-up of their choosing.",
+    kind: "E1",
+    bearsOn: [ct("1.2")],
+    sims: BOTH,
+  },
+  {
+    id: "ran-pair-differing-in-one-variable",
+    description: "Ran two set-ups that differ in one setting (named on the item).",
+    kind: "E1",
+    bearsOn: [ct("1.2")],
+    sims: BOTH,
+  },
+  {
+    id: "ran-pair-differing-in-two-variables",
+    description: "Ran two set-ups that differ in two settings together (named on the item).",
+    kind: "E1",
+    bearsOn: [ct("1.2"), sr("S3")],
+    sims: BOTH,
+  },
+  {
+    id: "ran-pair-differing-in-several-variables",
+    description: "Ran two set-ups that differ in three or more settings (named on the item).",
+    kind: "E1",
+    bearsOn: [ct("1.2")],
+    sims: BOTH,
+  },
+  {
+    id: "repeated-a-set-up",
+    description: "Ran the same set-up again.",
+    kind: "E13",
+    bearsOn: [ct("1.2")],
+    sims: BOTH,
+  },
+  {
+    id: "tried-same-change-under-two-circumstances",
+    description: "Made the same change in one setting under two different circumstances (both named on the item).",
+    kind: "E1",
+    bearsOn: [ct("1.2"), sr("S2"), sr("S3")],
+    sims: BOTH,
+  },
+  {
+    id: "returned-to-an-earlier-set-up",
+    description: "Went back to a set-up run earlier, after trying something else.",
+    kind: "E13",
+    bearsOn: [ct("1.2"), sr("S4")],
+    sims: BOTH,
+  },
+  {
+    id: "touched-materials-by-varying-a-setting",
+    description: "Varied a setting about what the land is made of or holds (materials).",
+    kind: "E1",
+    bearsOn: [sr("S1")],
+    sims: BOTH,
+  },
+  {
+    id: "touched-space-by-varying-a-setting",
+    description: "Varied a setting about where things are (space).",
+    kind: "E1",
+    bearsOn: [sr("S1")],
+    sims: BOTH,
+  },
+  {
+    id: "touched-time-by-varying-a-setting",
+    description: "Varied a setting about how long something lasts (time).",
+    kind: "E1",
+    bearsOn: [sr("S1")],
+    sims: [F],
+  },
+  {
+    id: "varied-rain-ground-water-and-land-across-runs",
+    description: "Across their runs, varied the rain, the starting water level and the land (time period's map).",
+    kind: "E1",
+    bearsOn: [ct("1.2"), sr("S5")],
+    sims: [F],
+  },
+  // ---- Two cases side by side within one run (wildfire's zones) -------------
+  {
+    id: "ran-zones-differing-in-one-variable",
+    description: "Ran one set-up whose zones differ in one setting (named on the item).",
+    kind: "E15",
+    bearsOn: [ct("1.2")],
+    sims: [W],
+  },
+  {
+    id: "ran-zones-differing-in-two-variables",
+    description: "Ran one set-up whose zones differ in two settings together (named on the item).",
+    kind: "E15",
+    bearsOn: [ct("1.2"), sr("S3")],
+    sims: [W],
+  },
+  {
+    id: "ran-zones-differing-in-several-variables",
+    description: "Ran one set-up whose zones differ in three or more settings (named on the item).",
+    kind: "E15",
+    bearsOn: [ct("1.2")],
+    sims: [W],
+  },
+  // ---- Displays the student opened or moved ---------------------------------
+  {
+    id: "opened-the-graph",
+    description: "Opened the graph of change over time.",
+    kind: "E11",
+    bearsOn: [ct("1.2"), sr("S1"), sr("S4")],
+    sims: BOTH,
+  },
+  {
+    id: "toggled-the-graph-range",
+    description: "Switched the graph between the latest run and all the data.",
+    kind: "E11",
+    bearsOn: [sr("S4")],
+    sims: [W],
+  },
+  {
+    id: "opened-the-vegetation-key",
+    description: "Opened the vegetation key.",
+    kind: "E12",
+    bearsOn: [ct("1.2")],
+    sims: [W],
+  },
+  {
+    id: "opened-a-gauge",
+    description: "Opened a river gauge's chart (which gauge is named on the item).",
+    kind: "E10",
+    bearsOn: [ct("1.2"), sr("S1"), sr("S4")],
+    sims: [F],
+  },
+  {
+    id: "opened-a-second-gauge",
+    description: "Opened the chart of a second river gauge, at another place on the river.",
+    kind: "E10",
+    bearsOn: [ct("1.2"), sr("S1")],
+    sims: [F],
+  },
+  {
+    id: "moved-the-time-slider",
+    description: "Moved the time slider to a day of the run.",
+    kind: "E11",
+    bearsOn: [sr("S1"), sr("S4")],
+    sims: [F],
+  },
+  {
+    id: "paused-a-run-midway",
+    description: "Paused a run before its end.",
+    kind: "E11",
+    bearsOn: [sr("S4")],
+    sims: [F],
+  },
+  {
+    id: "placed-or-removed-a-levee",
+    description: "Placed or removed a levee on the river.",
+    kind: "E10",
+    bearsOn: [ct("1.2"), sr("S1")],
+    sims: [F],
+  },
+  {
+    id: "clicked-a-place-on-the-map",
+    description: "Clicked a place on the map.",
+    kind: "E10",
+    bearsOn: [ct("1.2"), sr("S1")],
+    sims: [F],
+  },
+  {
+    id: "opened-the-permeability-layer",
+    description: "Opened the map layer showing how much water the ground lets through.",
+    kind: "E12",
+    bearsOn: [ct("1.2"), sr("S1")],
+    sims: [F],
+  },
+  {
+    id: "opened-a-map-layer",
+    description: "Opened a map layer (street, topographic, places or points of interest).",
+    kind: "E12",
+    bearsOn: [ct("1.2")],
+    sims: [F],
+  },
+  // ---- Ideas framed with the fill-in frame (dimension from its choices) ------
+  {
+    id: "touched-materials-in-a-framed-idea",
+    description: "Built an idea or prediction with the fill-in frame about a setting or outcome of materials.",
+    kind: "E2",
+    bearsOn: [sr("S1")],
+    sims: [W],
+  },
+  {
+    id: "touched-space-in-a-framed-idea",
+    description: "Built an idea or prediction with the fill-in frame about a setting or outcome of space.",
+    kind: "E2",
+    bearsOn: [sr("S1")],
+    sims: [W],
+  },
+  {
+    id: "touched-time-in-a-framed-idea",
+    description: "Built an idea or prediction with the fill-in frame about an outcome over time.",
+    kind: "E2",
+    bearsOn: [sr("S1")],
+    sims: [W],
+  },
+  // ---- Statements, answers and runs tied to them ------------------------------
+  {
+    id: "wondered-about-a-statement",
+    description: "Answered a posed statement with Wonder and a prediction.",
+    kind: "E3",
+    bearsOn: [ct("1.1")],
+    sims: BOTH,
+  },
+  {
+    id: "ran-after-wondering",
+    description: "Ran the simulation after wondering about a statement (the first run after it).",
+    kind: "E9",
+    bearsOn: [ct("1.3")],
+    sims: BOTH,
+  },
+  {
+    id: "ran-after-framing-an-idea",
+    description: "Ran the simulation after writing an idea with the fill-in frame (the first run after it).",
+    kind: "E9",
+    bearsOn: [ct("1.3")],
+    sims: BOTH,
+  },
+  {
+    id: "cited-runs-for-a-statement",
+    description: "Agreed or disagreed with a posed statement, citing a run.",
+    kind: "E4",
+    bearsOn: [ct("1.3")],
+    sims: BOTH,
+  },
+  {
+    id: "cited-run-bearing-on-claim",
+    description: "Cited a run whose set-up bears on the kind of claim the statement makes.",
+    kind: "E4",
+    bearsOn: [ct("2.2"), ct("4.2")],
+    sims: BOTH,
+  },
+  {
+    id: "tested-statement-before-answering",
+    description: "Wondered about a statement, ran the simulation, then agreed or disagreed with it.",
+    kind: "E9",
+    bearsOn: [ct("1.3"), ct("4.1")],
+    sims: BOTH,
+  },
+  {
+    id: "answered-competing-statements",
+    description: "Answered two statements about ideas that compete with each other.",
+    kind: "E3",
+    bearsOn: [ct("3.1")],
+    sims: BOTH,
+  },
+  {
+    id: "disagreed-with-a-misconception-citing-a-run",
+    description: "Disagreed with a statement of a common misconception, citing a run.",
+    kind: "E4",
+    bearsOn: [ct("4.2")],
+    sims: BOTH,
+  },
+  {
+    id: "answered-a-statement-about-model-limits",
+    description: "Answered a statement about what the model leaves out or cannot show.",
+    kind: "E3",
+    bearsOn: [sr("S6")],
+    sims: BOTH,
+  },
+  {
+    id: "cited-an-earlier-run",
+    description: "Cited a run that was not their latest when they answered.",
+    kind: "E4",
+    bearsOn: [sr("S4")],
+    sims: BOTH,
+  },
+  {
+    id: "cited-a-run-in-the-thinking-box",
+    description: "Filled the evidence slot of their own idea with a run, where nothing asked for one.",
+    kind: "E4",
+    bearsOn: [ct("3.2")],
+    sims: BOTH,
+  },
+] as const satisfies readonly Descriptor[];
+
+export type DescriptorId = (typeof DESCRIPTORS)[number]["id"];
+
+export function descriptorById(id: string): Descriptor | undefined {
+  return (DESCRIPTORS as readonly Descriptor[]).find((d) => d.id === id);
+}
