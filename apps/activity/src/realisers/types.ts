@@ -228,6 +228,10 @@ export interface FamilyOps {
   showSigns(signs: readonly Sign[], layout: SignLayout, origin: SignOrigin): Promise<void>;
   // One sibling's sign shows this idea and text (produced afresh).
   changeSign(sign: Sign, origin: SignOrigin): Promise<void>;
+  // Plan 008 amendment 18: the layout a changeSign would produce its board in
+  // now (the last showSigns' or huddle's; "plain" when none was shown).
+  // Optional, so a family that cannot say (a test's fake) is read as "plain".
+  signLayout?(): SignLayout;
   lowerSigns(siblings: readonly SiblingId[]): Promise<void>;
   raiseSign(sibling: SiblingId, style: RaiseStyle): Promise<void>;
   react(sibling: SiblingId, emote: Emote): Promise<void>;

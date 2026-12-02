@@ -25,7 +25,9 @@
 //    - no control of the page's anchor table (top controls included: flood's
 //      maps/graph/gauge tabs and zoom, Connected Bio's explore-options and
 //      backpack) covered by a sibling's body box or board;
-//    - Hazbot's box overlaps no sibling's body box after pointAt and goHome.
+//    - Hazbot's box overlaps no sibling's body box after pointAt and goHome;
+//    - amendment 18: nor any sign board, and neither spot is stand-aside's
+//      least-overlap fallback (the hand's gap to the control is measured).
 // Notes are printed as `SIGN-LENGTH-NOTES {json}` lines, attached as
 // annotations and, with HAZBOT_A4_OUT set, written to
 // `$HAZBOT_A4_OUT/long-<page>.json`; docs/completion/008-sign-length.md
@@ -114,6 +116,25 @@ const outside = (a: Rect, r: Rect) => ({
   bottom: r1(Math.max(0, a.y + a.height - (r.y + r.height))),
 });
 
+// Plan 008 amendment 18: how far Hazbot's nearer hand ends from a point and
+// from a control's box (0 inside it), px; HAND_GAP (12) is the reach's aim.
+const dist = (a: Point, b: Point): number => Math.hypot(a.x - b.x, a.y - b.y);
+const toBox = (p: Point, r: Rect): number =>
+  Math.hypot(Math.max(r.x - p.x, 0, p.x - (r.x + r.width)), Math.max(r.y - p.y, 0, p.y - (r.y + r.height)));
+async function handGaps(page: Page, point: Point, control: Rect): Promise<{ toPoint: number; toControl: number }> {
+  const hz = (await page.evaluate(() => (window as any).__hazbot.hazbot())) as { handL: Point; handR: Point };
+  return {
+    toPoint: r1(Math.min(dist(hz.handL, point), dist(hz.handR, point))),
+    toControl: r1(Math.min(toBox(hz.handL, control), toBox(hz.handR, control))),
+  };
+}
+// The board overlap Hazbot's box (its extent about the feet) would have at a stand.
+const boxOverlaps = (foot: Point, e: { left: number; right: number; up: number; down: number }, rects: (Rect | null)[]) =>
+  rects.flatMap((b, i) => {
+    const o = b ? overlap({ x: foot.x - e.left, y: foot.y - e.up, width: e.left + e.right, height: e.up + e.down }, b) : null;
+    return o ? [{ sibling: SIBLINGS[i]!, ...o }] : [];
+  });
+
 const frames = (page: Page): Promise<void> =>
   page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
 
@@ -168,7 +189,7 @@ async function hazbotVsSiblings(page: Page): Promise<{ hazbot: Rect | null; foot
           return o ? [{ sibling: SIBLINGS[i]!, ...o }] : [];
         })
       : [];
-  // boardOverlaps: measured only (amendment 13 is about bodies)
+  // boardOverlaps: asserted since amendment 18 (boards are stand-aside obstacles)
   return { hazbot: hazbot && rr(hazbot), foot: { x: r1(foot.x), y: r1(foot.y) }, overlaps: against(bodies), boardOverlaps: against(boards) };
 }
 
@@ -392,24 +413,49 @@ for (const p of PAGES) {
         ([, a], [, b]) => Math.hypot(a.x + a.width / 2 - mid.x, a.y + a.height / 2 - mid.y) - Math.hypot(b.x + b.width / 2 - mid.x, b.y + b.height / 2 - mid.y),
       )[0]![0];
       const resolved = await page.evaluate((a) => (window as any).__hazbot.resolveTarget({ kind: "anchor", id: a }), near);
+      // Amendment 18: the boards are obstacles now; amendment 13's rule alone
+      // (bodies only) is reported beside it, with the board overlap its box would have had.
+      const boardsNow = (await fam<({ x: number; y: number; w: number; h: number } | null)[]>(page, "boards")).map((b) => (b ? fromWH(b) : null));
+      const placement = {
+        spot: resolved.spot,
+        aside: resolved.aside,
+        bodiesOnly: { ...resolved.bodiesOnly, boardOverlaps: boxOverlaps(resolved.bodiesOnly.stand, resolved.extent, boardsNow) },
+        extent: resolved.extent,
+      };
       const before = (await record(page)).at(-1)?.seq ?? 0;
       const moved = await dispatch(page, { type: "moveTo", target: { kind: "anchor", id: near } });
+      // Where the feet went, and what the rule says at that moment (the boards bob,
+      // so the spot moveTo chose can differ from the one resolved before it).
+      const afterMove = {
+        foot: (await page.evaluate(() => (window as any).__hazbot.hazbot())).foot as Point,
+        resolved: await page.evaluate((a) => (window as any).__hazbot.resolveTarget({ kind: "anchor", id: a }), near),
+        boards: await fam(page, "boards"),
+        bodies: await fam(page, "bodies"),
+      };
       const pointed = await dispatch(page, { type: "pointAt", target: { kind: "anchor", id: near } });
       expect(moved.completed).toMatchObject({ ok: true });
       expect(pointed.completed).toMatchObject({ ok: true });
       await settled(page);
       const atControl = await hazbotVsSiblings(page);
-      notes.pointAt = { control: near, stand: resolved.stand, ...atControl };
+      const hand = await handGaps(page, resolved.point, controls[near]!);
+      notes.pointAt = { control: near, stand: resolved.stand, ...placement, afterMove, hand, ...atControl };
       expect(atControl.hazbot).not.toBeNull();
       expect.soft(atControl.overlaps).toEqual([]);
+      // Amendment 18: clear of the boards too, and placed by a clear candidate
+      // (the least-overlap fallback is a bail-out, not a pass).
+      expect.soft(atControl.boardOverlaps).toEqual([]);
+      expect.soft(resolved.aside).not.toBe("fallback");
 
+      const homeSpot = await page.evaluate(() => (window as any).__hazbot.homeSpot());
       const home = await dispatch(page, { type: "goHome" });
       expect(home.completed).toMatchObject({ ok: true });
       await settled(page);
       const atHome = await hazbotVsSiblings(page);
-      notes.goHome = atHome;
+      notes.goHome = { homeSpot, ...atHome };
       expect(atHome.hazbot).not.toBeNull();
       expect.soft(atHome.overlaps).toEqual([]);
+      expect.soft(atHome.boardOverlaps).toEqual([]);
+      expect.soft(homeSpot.aside).not.toBe("fallback");
       expect((await record(page)).filter((e) => e.seq > before && e.kind === "student-event")).toEqual([]);
 
       // ---- leave ----

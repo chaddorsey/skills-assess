@@ -84,6 +84,12 @@ export interface Family extends FamilyOps {
    * Hazbot's standing spot keeps clear of these (features/stand-aside.ts).
    */
   bodies(): ({ x: number; y: number; width: number; height: number } | null)[];
+  /**
+   * Plan 008 amendment 18: each sibling's sign board on screen (viewport px),
+   * null while off stage or with no board out (stowed). Hazbot's standing spot
+   * keeps clear of these too (features/stand-aside.ts).
+   */
+  boards(): ({ x: number; y: number; width: number; height: number } | null)[];
 }
 
 export interface DeliberateOptions {
@@ -814,7 +820,9 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     // signs are up (a deliberation cancelled by a leave opens nothing). The
     // debug handle's showSigns/deliberate still leave that to openPick().
     async deliberateSigns(signs, origin) {
-      const r = await deliberate(textsOf(signs), {}, tagsOf(signs, origin));
+      // The huddle's default layout (FR-12), named: amendment 18's check
+      // (realisers/family.ts, DELIBERATE_LAYOUT) relies on it.
+      const r = await deliberate(textsOf(signs), { layout: "stagger" }, tagsOf(signs, origin));
       if (r.completed) openPick();
     },
     cancelDeliberation: () => cancelDeliberation(),
@@ -842,6 +850,8 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
       }
       await signFor(i, sign.text, shown.layout, shown.addressed === i).done;
     },
+    // Plan 008 amendment 18: the layout changeSign produces in (its fallback above).
+    signLayout: () => shown?.layout ?? "plain",
     async lowerSigns(siblings) {
       await Promise.all(siblings.map((s) => memberOf(s)?.sign?.rest()));
     },
@@ -868,6 +878,8 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     deliberate: (texts, opts) => deliberate(texts, opts),
     ...ops,
     bodies: () => bodies(),
+    boards: () =>
+      boardRects().map((r, i) => (r && !members[i]!.offstage ? { x: r.x, y: r.y, width: r.w, height: r.h } : null)),
     onPick(listener) {
       pickListeners.add(listener);
       return () => {

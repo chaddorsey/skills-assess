@@ -46,7 +46,7 @@ import { openStore } from "../evidence/store";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import { placeRingWhenPresent } from "./ring";
-import { standAside, type Box, type Extent } from "./stand-aside";
+import { placeAside, type Box, type Extent, type Placement } from "./stand-aside";
 
 // How far Hazbot stands from what it attends to, so it is never on top of it
 // (plan "Interaction defaults": keep-out).
@@ -207,14 +207,17 @@ export function capabilityRefusals(sim: SimAdapter): Partial<RealiserTable> {
 // siblings it asked for (known at once) and the family being loaded
 // (features/family.ts, mountFamily; loaded on demand by main.ts).
 // Unit A4 (amendment 13): `bodies()` is each sibling's body box on screen,
-// null while off stage; Hazbot's standing spot keeps clear of them. Optional,
-// so a family that cannot say (a test's fake) leaves Hazbot's spots as they were.
+// null while off stage; Hazbot's standing spot keeps clear of them. Amendment
+// 18: `boards()`, each sibling's sign board on screen (null off stage or
+// stowed), likewise. Both optional, so a family that cannot say (a test's
+// fake) leaves Hazbot's spots as they were.
 export interface PageFamily {
   readonly ids: readonly SiblingId[];
   readonly loading: Promise<
     FamilyOps & {
       onPick(listener: (pick: SignPick) => void): () => void;
       bodies?(): readonly (Box | null)[];
+      boards?(): readonly (Box | null)[];
     }
   >;
 }
@@ -514,12 +517,15 @@ export function mountActions(
 
   // ---- Plan 008, unit A4 (amendment 13): stand clear of the family -------------
   // The siblings on the stage, once the family has loaded (none before, and
-  // none without `family=`).
-  let familyBodies: () => readonly Box[] = () => [];
+  // none without `family=`): their bodies, and (amendment 18) their boards.
+  let familyObstacles: () => readonly Box[] = () => [];
+  let familyBodiesOnly: () => readonly Box[] = () => []; // for measuring only (debug.resolveTarget)
   if (family) {
     family.loading.then(
       (f) => {
-        if (f.bodies) familyBodies = () => f.bodies!().filter((b): b is Box => b !== null);
+        const present = (xs: readonly (Box | null)[] | undefined): Box[] => (xs ?? []).filter((b): b is Box => b !== null);
+        if (f.bodies || f.boards) familyObstacles = () => [...present(f.bodies?.()), ...present(f.boards?.())];
+        familyBodiesOnly = () => present(f.bodies?.());
       },
       () => {},
     );
@@ -553,12 +559,12 @@ export function mountActions(
     };
   };
   // Where Hazbot's feet go instead of `spot` while siblings are on the stage
-  // (stand-aside.ts has the rule); `spot` itself when nobody is in the way.
-  const clearOfFamily = (spot: Point): Point => {
-    const occupied = familyBodies();
-    if (occupied.length === 0 || !hazbot) return spot;
-    return standAside(spot, hazbotExtent(), occupied, { minX: 40, maxX: window.innerWidth - 40, minY: 120, maxY: window.innerHeight - 8 });
+  // (stand-aside.ts has the rule); `spot` itself when nothing is in the way.
+  const placedClear = (spot: Point, occupied: readonly Box[] = familyObstacles()): { spot: Point; how: Placement } => {
+    if (occupied.length === 0 || !hazbot) return { spot, how: "kept" };
+    return placeAside(spot, hazbotExtent(), occupied, { minX: 40, maxX: window.innerWidth - 40, minY: 120, maxY: window.innerHeight - 8 });
   };
+  const clearOfFamily = (spot: Point): Point => placedClear(spot).spot;
   const placeFor = (point: Point): Point => clearOfFamily(standingSpot(point));
 
   const go = async (point: Point, gait: "float" | "walk"): Promise<void> => {
@@ -832,9 +838,25 @@ export function mountActions(
   };
   ctx.debug.record = (): readonly EvidenceEntry[] => record.entries();
   // For tests (Unit E1): where a target is now, and where Hazbot would stand for it.
-  ctx.debug.resolveTarget = (target: Target): { point: Point | null; stand: Point | null } => {
+  // Plan 008 amendment 18, for measuring: `spot` is the standing spot before
+  // stand-aside, `aside` which step of stand-aside.ts's rule placed `stand`.
+  // `bodiesOnly` is where amendment 13's rule alone (bodies, no boards) would
+  // have put it, and `extent` Hazbot's box about its feet now.
+  ctx.debug.resolveTarget = (target: Target) => {
     const point = resolveTarget(target);
-    return { point, stand: point ? placeFor(point) : null };
+    if (!point) return { point, stand: null };
+    const spot = standingSpot(point);
+    const placed = placedClear(spot);
+    const bodies = familyBodiesOnly();
+    const bodiesOnly = placedClear(spot, bodies);
+    return { point, stand: placed.spot, spot, aside: placed.how, bodiesOnly: { stand: bodiesOnly.spot, aside: bodiesOnly.how }, extent: hazbot ? hazbotExtent() : null };
+  };
+  // Plan 008 amendment 18, for measuring: where goHome would put Hazbot's feet now.
+  ctx.debug.homeSpot = (): { home: Point; stand: Point; aside: Placement } | null => {
+    if (!hazbot) return null;
+    const home = hazbot.homePoint();
+    const placed = placedClear(home);
+    return { home, stand: placed.spot, aside: placed.how };
   };
   ctx.debug.hazbot = () =>
     hazbot
