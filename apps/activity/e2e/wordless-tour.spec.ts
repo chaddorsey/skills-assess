@@ -88,22 +88,6 @@ async function boot(page: Page, url: string, first: string): Promise<FrameLocato
     };
     look();
     new MutationObserver(look).observe(area, { childList: true, subtree: true, characterData: true });
-    // For the notes: zone 1's centroid on screen every 250 ms for the first
-    // 10 minutes (does the view still move when the tour starts?), with the last seq.
-    w.__zoneSamples = [] as unknown[];
-    const t0 = Date.now();
-    const sample = () => {
-      try {
-        const b = w.__hazbot.bridge;
-        const r = b.ready() ? b.region({ name: "zone", index: 1 }) : null;
-        const p = r ? b.projectCell(r.centroid) : null;
-        w.__zoneSamples.push({ ms: Date.now() - t0, seq: w.__hazbot.record().at(-1)?.seq ?? 0, p: p ? { x: Math.round(p.x), y: Math.round(p.y), v: p.visible } : null });
-      } catch (e) {
-        w.__zoneSamples.push({ ms: Date.now() - t0, error: String(e) });
-      }
-      if (Date.now() - t0 < 600_000) window.setTimeout(sample, 250);
-    };
-    sample();
   });
   const sim = page.frameLocator(SIM);
   // The tour starts at the page's rung entry and waits for the page to be ready.
@@ -131,11 +115,6 @@ async function assertWordlessWindow(page: Page, v: Visit, label: string): Promis
   const fromEntry = rec.filter((e) => e.seq >= v.rungSeq && e.seq <= v.endSeq!);
   const inWindow = rec.filter((e) => e.seq > v.startSeq! && e.seq <= v.endSeq!);
   notes[`${label}.window`] = fromEntry.map((e) => `${e.seq} ${e.rung} ${e.kind}${e.name ? `:${e.name}` : ""}${e.action ? `:${e.action.type}:${e.source}` : ""}${e.kind === "uptake" ? `:${e.outcome}:${e.supportSeq}` : ""}`);
-  notes[`${label}.zone1Samples`] = await page.evaluate(() => {
-    // Only the samples where zone 1's centroid moved or changed visibility, to keep the notes short.
-    const all = (window as any).__zoneSamples as any[];
-    return all.filter((x, k) => k === 0 || JSON.stringify(x.p) !== JSON.stringify(all[k - 1].p));
-  });
   // No say, no setPrompt, no statement entry, from page entry to the tour's end.
   expect(fromEntry.filter((e) => e.kind === "statement"), `${label}: no statement`).toEqual([]);
   expect(fromEntry.filter((e) => (e.kind === "action-dispatched" || e.kind === "action-rejected") && ["say", "setPrompt"].includes(e.action?.type)), `${label}: no say or setPrompt`).toEqual([]);
@@ -146,7 +125,11 @@ async function assertWordlessWindow(page: Page, v: Visit, label: string): Promis
     expect(e.source, `${label}: seq ${e.seq} is the tour's`).toBe("script");
     expect(WORDS(e.action.type), `${label}: seq ${e.seq} ${e.action.type} is wordless`).toBe(false);
   }
-  expect(inWindow.filter((e) => e.kind === "action-rejected"), `${label}: every tour target was found`).toEqual([]);
+  // No action rejected from the page's entry to the tour's end: every target
+  // the tour names was found (the tour waits until they are settled on screen:
+  // features/tour-ready.ts). How the wait ended is in the notes (`readiness`).
+  expect(fromEntry.filter((e) => e.kind === "action-rejected"), `${label}: every tour target was found`).toEqual([]);
+  notes[`${label}.readiness`] = ((await tour(page)) as any).readiness;
   // The prompt area: no text while the tour played.
   const texts = await page.evaluate(() => (window as any).__promptTexts as { seq: number; text: string }[]);
   notes[`${label}.promptTexts`] = texts;
@@ -177,16 +160,6 @@ async function actDuringTour(page: Page, sim: FrameLocator, i: number, label: st
   const t = Date.now();
   await page.mouse.click(centre.x, centre.y);
   notes[`${label}.atClick`] = { clickMs: Date.now() - t, under: await under(page, centre), visit: (await tour(page)).visits[i] };
-  // Where the two zones the tours name are now (for the notes): each zone's
-  // centroid cell and its projection (visible or not), and the canvas box.
-  notes[`${label}.zones`] = await page.evaluate(() => {
-    const b = (window as any).__hazbot.bridge;
-    return [0, 1].map((index) => {
-      const r = b.region({ name: "zone", index });
-      return r ? { index, centroid: r.centroid, cells: r.cells.length, projected: b.projectCell(r.centroid) } : { index, region: null };
-    });
-  });
-  notes[`${label}.frame`] = await page.locator(SIM).boundingBox();
   const playing = (await tour(page)).visits[i]!;
   // The premise, read after the act (pressing Spark only arms it; no spark is
   // placed yet): no spark, so Start is disabled, as it was from page entry.

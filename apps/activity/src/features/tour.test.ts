@@ -106,6 +106,14 @@ describe("the tour scripts (plan 009, M2)", () => {
     ]);
   });
 
+  it("what each tour pulses is pinned: A2P3 pulses the Spark button, not Start (disabled until a spark is placed), and its last stop is a look at Start", () => {
+    const pulsed = (name: string) => actionsOf(parsed(name)).filter((a) => a.type === "pulse").map((a) => (a as { anchor: string }).anchor);
+    expect(pulsed("tour-a2p3")).toEqual(["spark-button"]);
+    expect(pulsed("tour-a2p4")).toEqual(["right-panel-tab"]);
+    expect(pulsed("tour-a2p5")).toEqual(["spark-button"]);
+    expect(actionsOf(parsed("tour-a2p3")).slice(-3)).toEqual([{ type: "lookAt", target: { kind: "anchor", id: "start-button" } }, { type: "clearPulse" }, { type: "goHome" }]);
+  });
+
   it("each target a tour names exists on that page when it is entered (and the per-page list is pinned)", () => {
     const expected: Record<string, string[]> = {
       a2p3: ["anchor:terrain-button", "region:zone:0", "region:zone:1", "anchor:spark-button", "anchor:start-button"],

@@ -128,8 +128,10 @@ export interface TourOptions {
   readonly vocabulary?: SimVocabulary;
   readonly dispatch: (request: ScriptRequest) => DispatchHandleLike;
   readonly cancelOwner: (owner: string) => unknown;
-  // Resolves when the page entered can be toured (Hazbot and the simulation ready).
-  readonly ready: () => Promise<void>;
+  // Resolves when the page entered can be toured (Hazbot and the simulation
+  // ready, and the tour's targets settled on screen; features/tour-ready.ts).
+  // Given the tour script's name. It must always resolve, in bounded time.
+  readonly ready: (scriptName: string) => Promise<void>;
   // Called when a tour ends (the engine reads the record again).
   readonly onIdle?: () => void;
   readonly timers?: Timers;
@@ -189,7 +191,7 @@ export function createTour(o: TourOptions): Tour {
     const owner = `tour-${page}-${++tourCounter}`;
     current = { index, token: mine, owner, run: null };
     state = "waiting";
-    o.ready().then(
+    o.ready(name).then(
       () => {
         if (disposed || current?.token !== mine || state !== "waiting") return;
         const parsed = parseScript(text, o.vocabulary);

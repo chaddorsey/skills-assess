@@ -21,13 +21,16 @@ lookAt region:zone:1
 pointAt region:zone:1
 wait 1500ms
 
-# The Spark: one in each zone.
+# The Spark: one in each zone. It is pulsed, not Start: Start is disabled
+# until a spark is placed (upstream simulation.ts, startEnabled), so a pulse
+# on Start would draw the eye to a button that does nothing yet (the
+# orchestrator's reading of 2026-12-02, for the owner; 009-M2.md).
 lookAt anchor:spark-button
 pointAt anchor:spark-button
+pulse spark-button
 wait 1500ms
 
-# Start.
-pulse start-button
+# Start, the last stop: looked at, not pulsed.
 lookAt anchor:start-button
 wait 3s
 

@@ -243,6 +243,12 @@ export interface Actions {
   // the engine (main.ts). Until it is called — always, without
   // `engine=causal` on wildfire — `nextPage` is refused with PAGE_CHANGE_ABSENT.
   bindPageChange(port: PageChangePort): void;
+  // Plan 009, unit M2 (2026-12-02): where a target is on screen now, exactly
+  // as lookAt/pointAt locate it (null when it does not currently exist, or
+  // cannot be located at all), and the simulation frame's box, both in
+  // viewport pixels. Read-only; the tour's readiness uses them.
+  locate(target: Target): Point | null;
+  frameBox(): Rect;
 }
 
 export const PAGE_CHANGE_ABSENT = "this page has no page change (it needs engine=causal on a wildfire page)";
@@ -883,6 +889,14 @@ export function mountActions(
     record,
     dispatcher,
     hazbotReady,
+    locate(target) {
+      try {
+        return resolveTarget(target);
+      } catch {
+        return null; // "cannot exist" (a missing capability): not locatable
+      }
+    },
+    frameBox,
     bindAssist(hook) {
       assistHook = hook;
     },
