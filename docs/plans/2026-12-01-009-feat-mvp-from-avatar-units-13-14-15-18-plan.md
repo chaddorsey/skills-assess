@@ -122,6 +122,53 @@ wins.
    field); a refused proposal is one `action-rejected` with reason `statement-refused` or
    `statement-words` (two new keys in `PROPOSAL_REJECTIONS`).
 
+## The owner's rulings of 2026-12-02 (these win over everything above and below)
+
+The owner answered three questions the orchestrator put, and added one request, in one message:
+"Concord's own sequence. Also, can we have the ability to suppress the buttons and have the engine
+trigger the change as well? and Yes on 1 and the first on 2."
+
+10. **Page order is Concord's own: A2P3, then A2P4, then A2P5.** M4 was first built on plan 007 E4's
+    answer ("A2P5, then A2P4, then A2P3"), which had been asked as a build order. The control's order
+    is reversed to Concord's (`rungs.json`); the control is absent on A2P5, the last page. M4's
+    end-to-end test therefore answers its statement on A2P3 and moves to A2P4, not "on A2P5" as the
+    draft and `docs/GOAL-MVP-M1-M4.md` word it.
+11. **M1's fixture moves** ("Yes on 1"). `statement-rival.json` goes directly under
+    `fixtures/wildfire-model/engine/proposals/`, and `"statement-rival"` is added to the pinned list in
+    `apps/activity/src/engine/external/recorded.test.ts`. That one expected value changes with the
+    owner's leave; amendment 9's open question is closed.
+12. **M2: wordless only while a page's tour plays** ("the first on 2"). After a page's tour, the
+    existing rule alone governs statements (plan 007 amendment 11: none before the session's first
+    completed run). Amendment 6 is closed and M2 may start. M2's "Done when", per page (A2P3, A2P4,
+    A2P5): while that page's tour plays the record gains no `say`, `setPrompt` or `statement` entry and
+    the prompt area has no text; each page's tour introduces what is new on that page compared with
+    the page before; and, unchanged, the first statement posing has a higher seq than the session's
+    first completed run.
+13. **The button can be suppressed, and the engine can trigger the page change** (the owner's
+    request). This overrules, for the page change only, the draft's boundary "let the engine change the
+    page or press a control", its bail-out "a unit would need the engine to change the page", and the
+    rejected option "The engine changes the page when it judges the student ready". What is built
+    (unit M5 below) is the ability, not a judgement:
+    - a page switch that hides the student's button;
+    - a page-change action in the closed action vocabulary that a script, the engine or a recorded
+      proposal can dispatch. It is recorded as `action-dispatched` like every action, moves only to
+      the next page in amendment 10's order, and is refused while a run is open or a statement card
+      is unanswered, exactly as the button is disabled;
+    - **no rule of the engine's own decides when.** No policy row fires it. Which evidence would make
+      the engine move a student on is a decision about the student and is the owner's, not yet made
+      (the orchestrator's reading; the owner may overrule). Until then it is fired by a script or a
+      recorded proposal, which is also where a model will later plug in.
+    - It is not an `operate` action: it presses no control of the simulation. If the action
+      vocabulary offers no tier that fits without calling it `operate`, the unit bails out.
+
+- [ ] **M5: The page change as an action, and the button's switch** (amendment 13). Done when: unit
+  tests show the action moves to the next page in amendment 10's order and writes one
+  `action-dispatched` and one `rung` entry; it is rejected with one `action-rejected` while a run is
+  open, while a statement card is unanswered, and on A2P5; a recorded proposal fixture can fire it;
+  with the switch set the button is not in the page; `apps/activity/e2e/page-change.spec.ts` gains a
+  test in which a script fires the change with the button suppressed and the earlier `ideas` items
+  are still in the learner state.
+
 ## Start here
 
 1. `docs/REPORT-2026-12-01-plan-001-units-12-18-and-plan-007.md`, all of it.
