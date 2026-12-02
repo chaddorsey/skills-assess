@@ -73,6 +73,37 @@ What the answers change in this plan:
 
 The text below is the draft as written; where it differs from this section, this section wins.
 
+## Amendments at the start (2026-12-02, the orchestrator; the owner may overrule any)
+
+Written when plan 007 closed (`c7d8226` on branch `statements`: T0 to T7 ticked, plan 008 merged in
+from `main`). These record what changed under this plan between its draft and its start. The goal
+statement is `docs/GOAL-MVP-M1-M4.md`. Where this section differs from the draft below, this section
+wins.
+
+1. **Where the work happens.** Worktree `~/.hazbot-worktrees/mvp`, branch `mvp`, created from
+   `statements` at `c7d8226`. Counted end-to-end runs are taken as plan 007 amendments 8 and 17 say
+   (one at a time, in a detached worktree, on a port no other session uses).
+2. **The precondition is met.** Plan 007's T1, T3, T4 and T5 are ticked; `docs/completion/T1.md` to
+   `T7.md` say what was built.
+3. **Baseline counts** (plan 007's last unit checks, on `d4d4095`, recorded in
+   `docs/completion/T6.md`): Vitest contracts 45, stage 336, sim-host 109, activity 1409 passed with 2
+   skipped; `npm run test:scripts` 47.
+4. **M1's names.** Plan 007 amendment 15 put idea targets in their own list: a proposal names an id in
+   `IDEA_TARGET_IDS` (`packages/contracts/src/engine.ts`), not in `ENGINE_TARGET_IDS`. The proposal
+   fixtures are under `fixtures/wildfire-model/engine/proposals/`, not `fixtures/engine/proposals/`.
+   Plan 007 amendment 13 applies to the snapshot: `ideas` is present only when a statement table is
+   supplied, so no pinned fixture's bytes change. Plan 007 amendment 18 (no statement about procedure
+   unless the student has signalled a wish to test) and amendment 11 bind a proposal exactly as they
+   bind the policy row.
+5. **M3 is not built** (H1). Its "Risks" entry about page predicates is closed: plan 008 built
+   `family.signPicked` as a page predicate, and nothing in this plan adds another.
+6. **M2 waits for the owner.** "Approval and answers" leaves one reading open (does "wordless" hold on
+   each page until that page's first completed run, or only while that page's tour plays). M2 is not
+   started until the owner answers; M1 and M4 do not depend on it. If the other units finish first,
+   the plan stays open with M2 unticked and its note says so.
+7. **Order as run:** M1, then M4 (each alone, because both change `apps/activity`), then M2 when
+   answered.
+
 ## Start here
 
 1. `docs/REPORT-2026-12-01-plan-001-units-12-18-and-plan-007.md`, all of it.
