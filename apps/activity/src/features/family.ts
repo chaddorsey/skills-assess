@@ -21,6 +21,7 @@ import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import type { Surface } from "../surface";
 import { clampSeconds, planSquabble, seeded, talkersAt, type SquabblePlan } from "./squabble";
+import { sharedSignPx, staggerTextOptions } from "./sign-length";
 import skeleton from "../../../../assets/family/skeleton.json?url";
 import chickManifest from "../../../../assets/family/chick/manifest.json?url";
 import chickGlb from "../../../../assets/family/chick/chick.glb?url";
@@ -221,17 +222,11 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   // Owner, 2026-11-30: boards wrap their text and keep roughly a 3:2 landscape
   // shape (sign-text.ts `aspect`), and the signs shown together share one text
   // size (`px`): the largest size, 18 down to 14, at which every answer fits.
-  const SIGN_ASPECT = 1.5;
-  const staggerOptions = (k: number, px = shown?.px) => ({
-    maxCols: Math.max(1, Math.min(9, Math.floor((1.8 * gap()) / cellPx(members[k]!)))),
-    aspect: SIGN_ASPECT,
-    px,
-  });
-  const sharedPx = (texts: (string | null)[]): number => {
-    for (let px = 18; px > 14; px -= 0.5)
-      if (texts.every((t, k) => t == null || !members[k]!.signTextLayout(t, staggerOptions(k, px)).overflow)) return px;
-    return 14;
-  };
+  // Both live in ./sign-length.ts (plan 008 amendment 17), so the length check
+  // runs the page's own stagger rule.
+  const staggerOptions = (k: number, px = shown?.px) => staggerTextOptions(gap(), cellPx(members[k]!), px);
+  const sharedPx = (texts: (string | null)[]): number =>
+    sharedSignPx((px) => !texts.every((t, k) => t == null || !members[k]!.signTextLayout(t, staggerOptions(k, px)).overflow));
   const compactOptions = (k: number) => ({ maxCols: Math.max(1, Math.min(9, Math.floor((0.95 * gap()) / cellPx(members[k]!)))), maxRows: 2 });
   /** Pole options that lift the board `px` screen pixels above where it would be. */
   const lengthened = (c: FamilyCharacter, px: number) => {
@@ -657,6 +652,19 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     bodies: () => bodies(),
     /** Plan 008, unit A4: each slot's last sign text layout, null if none was made. */
     signLayouts: () => signLayouts.map((l) => (l ? { ...l } : null)),
+    /** Plan 008 amendment 17, for measuring: each slot's on-screen px per board cell. */
+    cellPx: () => members.map((c) => cellPx(c)),
+    /**
+     * Plan 008 amendment 17, for measuring: how slot i would lay `text` out,
+     * without showing it: "stagger" at text size `px` (the page's stagger
+     * options), or "plain" (C1's defaults, as produceSign does).
+     */
+    layoutText: (i: number, text: string, layout: "stagger" | "plain", px?: number) => {
+      const l = members[i]!.signTextLayout(text, layout === "stagger" ? staggerOptions(i, px) : {});
+      return { cols: l.cols, rows: l.rows, px: l.px, lines: l.lines, overflow: l.overflow, cellPx: l.cellPx };
+    },
+    /** Plan 008 amendment 17, for measuring: the shared stagger text size for these texts. */
+    sharedPx: (texts: (string | null)[]) => sharedPx(texts),
     /**
      * Plan 008, unit A4, for measuring only: draw the siblings (and their
      * signs) or not, so a test can read Hazbot's own pixels off the shared

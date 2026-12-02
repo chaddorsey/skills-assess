@@ -1,0 +1,277 @@
+{
+  "provenance": {
+    "source": "branch statements, docs/pedagogy/store/approved-statements.json",
+    "commit": "c7d82260a5f0b4c3e6e8b8a75f299999a3b2a012",
+    "read": "2026-12-02",
+    "rule": "shown text = new_wording if non-null else original; ids starting ST- only",
+    "count": 53,
+    "note": "snapshot for plan 008 amendment 17 (sign length); main does not have the bank"
+  },
+  "statements": [
+    {
+      "id": "ST-W-001",
+      "decision": "edit",
+      "text": "A fire spreads faster in drought than in the same vegetation if it's moist"
+    },
+    {
+      "id": "ST-W-002",
+      "decision": "approve",
+      "text": "To compare two zones fairly I should change only the drought level and keep the terrain and vegetation the same."
+    },
+    {
+      "id": "ST-W-003",
+      "decision": "approve",
+      "text": "Where I put the spark in a zone does not change how the fire spreads."
+    },
+    {
+      "id": "ST-W-004",
+      "decision": "approve",
+      "text": "My answer about which zone spread faster has to match the runs I actually did, and say why."
+    },
+    {
+      "id": "ST-W-005",
+      "decision": "approve",
+      "text": "If I change the terrain and the drought together, I can still tell which one made the difference."
+    },
+    {
+      "id": "ST-W-006",
+      "decision": "approve",
+      "text": "A stronger wind makes a fire burn more acres in the same amount of time."
+    },
+    {
+      "id": "ST-W-007",
+      "decision": "approve",
+      "text": "A fire only needs air to be there; how much air blows past it does not change how it burns."
+    },
+    {
+      "id": "ST-W-008",
+      "decision": "approve",
+      "text": "The fire on a mountain behaves differently only because of the wind, not because of the slope."
+    },
+    {
+      "id": "ST-W-009",
+      "decision": "approve",
+      "text": "When I change only the wind speed I should keep the spark in the same spot."
+    },
+    {
+      "id": "ST-W-010",
+      "decision": "approve",
+      "text": "Wind helps a fire sometimes and not other times, so I cannot say wind makes it spread faster."
+    },
+    {
+      "id": "ST-W-011",
+      "decision": "approve",
+      "text": "A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom."
+    },
+    {
+      "id": "ST-W-012",
+      "decision": "approve",
+      "text": "Fire runs faster downhill because gravity pulls it down."
+    },
+    {
+      "id": "ST-W-013",
+      "decision": "approve",
+      "text": "A fire is like a ball: it goes downhill faster than uphill."
+    },
+    {
+      "id": "ST-W-014",
+      "decision": "approve",
+      "text": "There is more oxygen at the top of a mountain, so a fire that starts there burns faster."
+    },
+    {
+      "id": "ST-W-015",
+      "decision": "approve",
+      "text": "It is hotter at the top of the mountain, so a fire that starts there spreads faster."
+    },
+    {
+      "id": "ST-W-016",
+      "decision": "approve",
+      "text": "Thin, closely spaced vegetation like grass lets a fire spread faster than forest does."
+    },
+    {
+      "id": "ST-W-017",
+      "decision": "approve",
+      "text": "Keeping drought and terrain the same is what makes vegetation the only difference between the zones."
+    },
+    {
+      "id": "ST-W-018",
+      "decision": "approve",
+      "text": "Some kinds of vegetation cannot burn at all."
+    },
+    {
+      "id": "ST-W-019",
+      "decision": "approve",
+      "text": "On the graph, the zone whose line ends highest is the zone where the fire spread fastest."
+    },
+    {
+      "id": "ST-W-020",
+      "decision": "approve",
+      "text": "There is more vegetation at the top of the mountain, so the fire spreads faster from there."
+    },
+    {
+      "id": "ST-W-021",
+      "decision": "approve",
+      "text": "A forest where every fire has been put out for many years has more dead fuel on the ground and can burn a larger area."
+    },
+    {
+      "id": "ST-W-022",
+      "decision": "approve",
+      "text": "Putting out every fire keeps a forest safe, so there is less left to burn later."
+    },
+    {
+      "id": "ST-W-023",
+      "decision": "approve",
+      "text": "When something burns it just disappears, so a burned place has no fuel left in it."
+    },
+    {
+      "id": "ST-W-024",
+      "decision": "approve",
+      "text": "Dry, thick, closely spaced vegetation with high wind gives the most intense fire."
+    },
+    {
+      "id": "ST-W-025",
+      "decision": "approve",
+      "text": "The fire that burns the most acres fastest is also the most intense fire."
+    },
+    {
+      "id": "ST-W-026",
+      "decision": "approve",
+      "text": "A bigger fire is always a hotter fire."
+    },
+    {
+      "id": "ST-W-027",
+      "decision": "approve",
+      "text": "Wind and dryness each add their own part, so together they just add up."
+    },
+    {
+      "id": "ST-W-028",
+      "decision": "approve",
+      "text": "In a forest with less built-up fuel more trees survive a fire."
+    },
+    {
+      "id": "ST-W-029",
+      "decision": "approve",
+      "text": "Once a patch has burned, the fuel is gone and nothing there can burn again."
+    },
+    {
+      "id": "ST-W-030",
+      "decision": "approve",
+      "text": "To compare the forests fairly I need every setting the same except the forest type."
+    },
+    {
+      "id": "ST-W-031",
+      "decision": "approve",
+      "text": "Running the same setup again can give a different fire."
+    },
+    {
+      "id": "ST-W-032",
+      "decision": "approve",
+      "text": "One run of the model is enough to say which town will burn."
+    },
+    {
+      "id": "ST-W-033",
+      "decision": "approve",
+      "text": "A town's risk depends on how likely the fire is to reach it and how much harm it would do there."
+    },
+    {
+      "id": "ST-W-034",
+      "decision": "approve",
+      "text": "Nobody can say which town is more at risk, because a fire can go anywhere."
+    },
+    {
+      "id": "ST-W-035",
+      "decision": "approve",
+      "text": "If the three runs look different, the model must be broken."
+    },
+    {
+      "id": "ST-W-036",
+      "decision": "approve",
+      "text": "Helitack drops and firelines work best when the fire has just started."
+    },
+    {
+      "id": "ST-W-037",
+      "decision": "approve",
+      "text": "A fireline always stops a fire once the fire reaches it."
+    },
+    {
+      "id": "ST-W-038",
+      "decision": "approve",
+      "text": "Water puts a fire out by neutralising the flames."
+    },
+    {
+      "id": "ST-W-039",
+      "decision": "approve",
+      "text": "After a good fire-fighting move the line on the graph gets flatter."
+    },
+    {
+      "id": "ST-W-040",
+      "decision": "edit",
+      "text": "Finding the steepness of a line on the graph doesn't tell me about the fire."
+    },
+    {
+      "id": "ST-W-041",
+      "decision": "approve",
+      "text": "Where I put the firelines and helitacks changes which towns the fire reaches."
+    },
+    {
+      "id": "ST-W-042",
+      "decision": "approve",
+      "text": "If the model shows my town is saved, a real fire would not burn it either."
+    },
+    {
+      "id": "ST-W-043",
+      "decision": "approve",
+      "text": "I can improve my plan by trying different placements and comparing the runs."
+    },
+    {
+      "id": "ST-W-044",
+      "decision": "approve",
+      "text": "Severe drought makes a wildfire harder to contain than a moderate drought does."
+    },
+    {
+      "id": "ST-W-045",
+      "decision": "approve",
+      "text": "Firelines and helitacks will contain a fire even in severe drought."
+    },
+    {
+      "id": "ST-W-046",
+      "decision": "approve",
+      "text": "Wildfires are always started by accident and do nothing good for the land."
+    },
+    {
+      "id": "ST-W-047",
+      "decision": "approve",
+      "text": "The model leaves things out, so what it shows about future fires is a guide, not a prediction."
+    },
+    {
+      "id": "ST-X-001",
+      "decision": "approve",
+      "text": "I can change several settings at once and still tell which one caused the difference."
+    },
+    {
+      "id": "ST-X-002",
+      "decision": "approve",
+      "text": "One run of the model is enough to say what will happen."
+    },
+    {
+      "id": "ST-X-003",
+      "decision": "edit",
+      "text": "The line on the graph is a picture of what happened. If the line goes up, it means the fire went uphill."
+    },
+    {
+      "id": "ST-X-004",
+      "decision": "approve",
+      "text": "What the model shows is what the real world would do."
+    },
+    {
+      "id": "ST-X-005",
+      "decision": "approve",
+      "text": "Change one setting at a time and keep the rest the same, then compare the runs."
+    },
+    {
+      "id": "ST-X-006",
+      "decision": "approve",
+      "text": "Small differences between runs are just chance, and it is the overall trend that matters."
+    }
+  ]
+}

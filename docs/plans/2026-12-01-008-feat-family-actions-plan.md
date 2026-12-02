@@ -1,7 +1,7 @@
 ---
 title: "feat: family actions in the dispatcher — signs, the sibling presenter, the signPicked event, every page (preparatory for plan 007)"
 type: feat
-status: approved by the owner 2026-12-01 with the answers in amendments 1-16; all units A1-A6 done on branch family-actions
+status: approved by the owner 2026-12-01 with the answers in amendments 1-16; all units A1-A6 done on branch family-actions; amendment 17 (2026-12-02) measures full statements on the signs
 date: 2026-12-01
 ---
 
@@ -317,3 +317,37 @@ leaves a detail open; each says so. The owner may overrule any reading.
       boxes at least 8.9 px above the toolbar.
     - **Check.** `family-pages.spec.ts` now asserts that no control of a page's anchor table is covered by
       a sibling's body box or board, on all six pages.
+
+17. **Signs carry full statements** (dated 2026-12-02; a measurement, not a change of rule). The owner, to
+    the session orchestrating plans 007 and 008, 2026-12-02 (relayed, not verbatim): the family's signs
+    will carry plan 007's approved statements as full sentences; the examples given were 91 and 107
+    characters long. A4 had shown only short texts (`docs/completion/008-A4.md`, "Sign texts": plain boards
+    with about 30 characters overlapped on wildfire). Measured on branch `sign-length` (from `main`
+    `ef90156`); full numbers in `docs/completion/008-sign-length.md`.
+    - **The bank.** 53 `ST-` statements, read from branch `statements` at `c7d8226`
+      (`docs/pedagogy/store/approved-statements.json`; shown text = `new_wording` if non-null, else
+      `original`), snapshotted in `apps/activity/src/features/sign-length.statements.json`. Longest
+      ST-W-021 (118 characters), ST-W-011 (117), ST-W-002 (112).
+    - **Stagger (the owner's layout, FR-12 "Staggered is good"; `familyDeliberate`'s default): every
+      statement fits every sibling**, shown on its own, with no overflow, at 17-18 px (never the 14 px
+      minimum). Largest boards: chick 9 x 6 cells (stagger's cap is 9 wide and, at the 3:2 target shape,
+      `max(4, round(9 / 1.5))` = 6 tall: `sign-text.ts`, owner 2026-11-30; unchanged here), crocodile
+      7 x 4, rabbit 6 x 4. The three longest together share 17 px.
+    - **Plain (C1 alone, 9 x 4 cap): four statements overflow the chick's board at 14 px**: ST-W-021
+      (118), ST-W-011 (117), ST-W-002 (112), ST-W-017 (100). Every statement fits the crocodile and the
+      rabbit at 18 px. The chick's plain board holds typical text (the bank's own words) up to 93-109
+      characters (smallest / median over 52 starts); its stagger board 168-193.
+    - **Reading: statement signs use `stagger`.** A `showSigns` that carries a statement should pass
+      `layout: "stagger"`. Nothing enforces this yet (the validator accepts any `SIGN_LAYOUTS` value);
+      whether to enforce it, or to give the chick a larger plain board, is the owner's.
+    - **Every page.** `apps/activity/e2e/family-pages-long.spec.ts` shows ST-W-021 (chick), ST-W-011
+      (crocodile) and ST-W-002 (rabbit) in stagger on A4's six pages at 1440 x 900 and asserts A4's checks
+      plus every board wholly inside the simulation rectangle and no overflow. **All six pass**: 17 px on
+      every board (chick 8 x 6, crocodile 6 x 4, rabbit 5 x 4), no overlap (smallest gap 31.7 px), every
+      board at least 197 px inside the rectangle, top of the upper row at y 213-258, no control covered.
+      Measured only: after stand-aside moved Hazbot up (Connected Bio A2P1, wildfire), its box overlapped
+      the crocodile's raised board by a 5-7 px strip (amendment 13 covers bodies only). No layout code
+      changed. The check without a browser is `apps/activity/src/features/sign-length.test.ts`, using the
+      page's own stagger rule (`staggerTextOptions`, `sharedSignPx`, moved into
+      `features/sign-length.ts` with no change of behaviour) and the browser's canvas widths, checked
+      against the page itself for all 53 x 3 x 2 layouts (identical cells, lines and overflow).
