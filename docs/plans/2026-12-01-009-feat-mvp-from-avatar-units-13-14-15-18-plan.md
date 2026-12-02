@@ -160,6 +160,11 @@ trigger the change as well? and Yes on 1 and the first on 2."
       recorded proposal, which is also where a model will later plug in.
     - It is not an `operate` action: it presses no control of the simulation. If the action
       vocabulary offers no tier that fits without calling it `operate`, the unit bails out.
+14. **The recorded script that fires the page change is registered with the page** (the owner,
+    2026-12-02: "and you may register it, yes"). `apps/activity/src/scripts/next-page.hazbot` joins the
+    wildfire adapter's script list, so `?script=next-page` works; its name is added to the pinned list
+    in `apps/activity/src/sims/wildfire-model/adapter.test.ts`. Done with M2, which adds its tour
+    scripts to the same list.
 
 - [ ] **M5: The page change as an action, and the button's switch** (amendment 13). Done when: unit
   tests show the action moves to the next page in amendment 10's order and writes one
