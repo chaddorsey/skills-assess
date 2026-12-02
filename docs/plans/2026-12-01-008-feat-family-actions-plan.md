@@ -1,7 +1,7 @@
 ---
 title: "feat: family actions in the dispatcher — signs, the sibling presenter, the signPicked event, every page (preparatory for plan 007)"
 type: feat
-status: approved by the owner 2026-12-01 with the answers in amendments 1-14; executing on branch family-actions
+status: approved by the owner 2026-12-01 with the answers in amendments 1-16; all units A1-A6 done on branch family-actions
 date: 2026-12-01
 ---
 
@@ -108,7 +108,7 @@ dispatcher actions. Today the family is driven only through a debug handle, `win
     without the console.
   - **Done when:** an authored script `family-demo` enters, deliberates, shows signs, waits for a pick
     (predicate `family.signPicked`) and leaves; its e2e passes on wildfire.
-- [ ] **A6: Inspector and demo note.**
+- [x] **A6: Inspector and demo note.** (done: commit `017fa07`; `e2e/inspector-family.spec.ts`; "How to demo the family" in `docs/sims/README.md`)
   - **What:** the inspector shows family actions and picks. `docs/sims/README.md` (or the activity README)
     gains a short "how to demo the family" section: URL flags and the `family-demo` script.
   - **Done when:** the inspector spec shows a pick, and the section exists.
