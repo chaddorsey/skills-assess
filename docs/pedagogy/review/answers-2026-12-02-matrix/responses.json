@@ -1,0 +1,500 @@
+{
+ "ST-W-001": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:26:26.179Z"
+ },
+ "ST-W-002": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:26:35.237Z"
+ },
+ "ST-W-003": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:26:45.212Z"
+ },
+ "ST-W-004": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:26:53.937Z"
+ },
+ "ST-W-005": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:27:08.487Z"
+ },
+ "ST-W-006": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:27:18.012Z"
+ },
+ "ST-W-007": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:27:34.683Z"
+ },
+ "ST-W-008": {
+  "decision": "agree",
+  "change": "claim:mechanism",
+  "note": "",
+  "at": "2026-12-02T00:28:25.614Z"
+ },
+ "ST-W-009": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:28:43.655Z"
+ },
+ "ST-W-010": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:28:51.438Z"
+ },
+ "ST-W-011": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:29:03.638Z"
+ },
+ "ST-W-012": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:29:10.587Z"
+ },
+ "ST-W-013": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:29:32.371Z"
+ },
+ "ST-W-014": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:29:36.580Z"
+ },
+ "ST-W-015": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:29:43.296Z"
+ },
+ "ST-W-016": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:29:56.537Z"
+ },
+ "ST-W-017": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:30:04.612Z"
+ },
+ "ST-W-018": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:30:17.747Z"
+ },
+ "ST-W-019": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:30:24.504Z"
+ },
+ "ST-W-020": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:30:31.430Z"
+ },
+ "ST-W-021": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:30:36.377Z"
+ },
+ "ST-W-022": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:30:40.738Z"
+ },
+ "ST-W-023": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:30:43.580Z"
+ },
+ "ST-W-024": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:30:51.538Z"
+ },
+ "ST-W-025": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:31:06.509Z"
+ },
+ "ST-W-026": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:31:15.880Z"
+ },
+ "ST-W-027": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:31:21.221Z"
+ },
+ "ST-W-028": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:31:29.004Z"
+ },
+ "ST-W-029": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:31:36.654Z"
+ },
+ "ST-W-030": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:31:40.604Z"
+ },
+ "ST-W-031": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:31:44.383Z"
+ },
+ "ST-W-032": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:31:48.008Z"
+ },
+ "ST-W-033": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:31:54.816Z"
+ },
+ "ST-W-034": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:31:58.612Z"
+ },
+ "ST-W-035": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:32:02.679Z"
+ },
+ "ST-W-036": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:32:18.087Z"
+ },
+ "ST-W-037": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:32:31.246Z"
+ },
+ "ST-W-038": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:32:37.112Z"
+ },
+ "ST-W-039": {
+  "decision": "agree",
+  "change": "about:representation",
+  "note": "Also representation, but at its heart, an effect statement.",
+  "at": "2026-12-02T00:33:22.927Z"
+ },
+ "ST-W-040": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:33:36.637Z"
+ },
+ "ST-W-041": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:33:41.595Z"
+ },
+ "ST-W-042": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:33:45.103Z"
+ },
+ "ST-W-043": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:33:49.286Z"
+ },
+ "ST-W-044": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:34:00.578Z"
+ },
+ "ST-W-045": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:34:13.345Z"
+ },
+ "ST-W-046": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:34:16.861Z"
+ },
+ "ST-W-047": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:34:23.786Z"
+ },
+ "ST-X-001": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:34:36.911Z"
+ },
+ "ST-X-002": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:34:39.295Z"
+ },
+ "ST-X-003": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:34:46.794Z"
+ },
+ "ST-X-004": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:34:50.402Z"
+ },
+ "ST-X-005": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:34:53.027Z"
+ },
+ "ST-X-006": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:34:56.919Z"
+ },
+ "flooding:1.1": {
+  "decision": "agree",
+  "change": "",
+  "note": "Need to fix this -- probably this is addressed in the new builds but if not, we need to revisit.",
+  "at": "2026-12-02T05:00:55.277Z"
+ },
+ "flooding:1.2": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T05:01:06.349Z"
+ },
+ "flooding:1.3": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T05:01:43.474Z"
+ },
+ "flooding:2.1": {
+  "decision": "agree",
+  "change": "",
+  "note": "When we develop the opportunity to add words, predictions, responses, etc. as part of this, the fit will be relatively good.",
+  "at": "2026-12-02T05:02:45.351Z"
+ },
+ "flooding:2.2": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T05:02:58.717Z"
+ },
+ "flooding:3.1": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T05:03:07.382Z"
+ },
+ "flooding:3.2": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T05:03:12.058Z"
+ },
+ "flooding:4.1": {
+  "decision": "agree",
+  "change": "",
+  "note": "Need to capture more data from the runs to enable this.",
+  "at": "2026-12-02T05:03:40.164Z"
+ },
+ "flooding:4.2": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T05:03:44.326Z"
+ },
+ "flooding:S1": {
+  "decision": "agree",
+  "change": "",
+  "note": "Need to know the student looked at the information to count it as actions/evidence.",
+  "at": "2026-12-02T05:04:19.105Z"
+ },
+ "flooding:S2": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T05:04:25.975Z"
+ },
+ "flooding:S3": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T05:04:36.242Z"
+ },
+ "flooding:S4": {
+  "decision": "agree",
+  "change": "",
+  "note": "May be looking back at a run, making connections from one run to another with changes noted, viewing a run as a time evolution event, etc.",
+  "at": "2026-12-02T05:05:42.023Z"
+ },
+ "flooding:S5": {
+  "decision": "agree",
+  "change": "",
+  "note": "Could be more than weak if all of these elements including words were included and tied together",
+  "at": "2026-12-02T05:06:12.868Z"
+ },
+ "flooding:S6": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T05:06:19.859Z"
+ },
+ "wildfire:1.1": {
+  "decision": "agree",
+  "change": "",
+  "note": "There could well be instigated questions generated in the family interaction and other places like explanation or arguments",
+  "at": "2026-12-02T00:44:44.737Z"
+ },
+ "wildfire:1.2": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:45:06.768Z"
+ },
+ "wildfire:1.3": {
+  "decision": "agree",
+  "change": "",
+  "note": "May need verification that a run is intended for / linked to testing or investigating a claim, or else later verification that the student reviews and recognizes that a run provides evidence for it.",
+  "at": "2026-12-02T00:47:12.277Z"
+ },
+ "wildfire:2.1": {
+  "decision": "agree",
+  "change": "",
+  "note": "We're changing this to make multiple runs possible",
+  "at": "2026-12-02T00:47:38.927Z"
+ },
+ "wildfire:2.2": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:50:09.576Z"
+ },
+ "wildfire:3.1": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T00:50:29.609Z"
+ },
+ "wildfire:3.2": {
+  "decision": "agree",
+  "change": "",
+  "note": "We may not always force a cited run? Or definitely need to be able to have opinions in the mix (and not necessarily weigh thinking down with citations of runs at every turn?)",
+  "at": "2026-12-02T00:51:38.273Z"
+ },
+ "wildfire:4.1": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T04:54:49.270Z"
+ },
+ "wildfire:4.2": {
+  "decision": "agree",
+  "change": "",
+  "note": "It's possible these are correct; however, I'm not sure whether they fill the bill as fully as we'd like for the logical fallacy side of things — we may want to think through how that is presented and/or checked and how rigorous we want to be with that notion at different levels of consideration for the rubric.",
+  "at": "2026-12-02T04:56:30.717Z"
+ },
+ "wildfire:S1": {
+  "decision": "agree",
+  "change": "",
+  "note": "Wind speed should map somehow as well",
+  "at": "2026-12-02T04:57:11.359Z"
+ },
+ "wildfire:S2": {
+  "decision": "agree",
+  "change": "",
+  "note": "This may be subtle or complex -- deserves some ongoing consideration",
+  "at": "2026-12-02T04:57:39.158Z"
+ },
+ "wildfire:S3": {
+  "decision": "agree",
+  "change": "",
+  "note": "",
+  "at": "2026-12-02T04:57:43.666Z"
+ },
+ "wildfire:S4": {
+  "decision": "agree",
+  "change": "",
+  "note": "This may not only be time as across a single run -- in Earth science, it may be several different observations or metrics at significantly different points in time.",
+  "at": "2026-12-02T04:58:32.481Z"
+ },
+ "wildfire:S5": {
+  "decision": "agree",
+  "change": "",
+  "note": "True, though we may be able to find better examples across this or other topic areas where \"parts\" are more solidly represented and composable.",
+  "at": "2026-12-02T04:59:13.894Z"
+ },
+ "wildfire:S6": {
+  "decision": "agree",
+  "change": "",
+  "note": "Things (materials, conditions, etc.) that aren't available fit this, as would predictions or scenarios that outstrip the parameter boundaries of the model. These do need voicing to be understood and sensed, yes.",
+  "at": "2026-12-02T05:00:08.418Z"
+ }
+}
