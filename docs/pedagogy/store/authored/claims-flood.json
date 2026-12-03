@@ -1,0 +1,1931 @@
+{
+  "_about": "Plan 012, unit G1, 2026-12-02: one claim record per approved flood statement that states a claim (decision D1: a statement with a claim kind in claim-kinds.json), and the approved statements with no claim kind ('about' statements) listed apart. Drafted by the G1 agent (Claude Opus 5.5) for the orchestrator from the stores; NOT REVIEWED by the owner. Checked by scripts/pedagogy-claims.mjs (run by scripts/pedagogy-check.mjs); printed for review by node scripts/pedagogy-claims.mjs into docs/pedagogy/review/claims-flood.md. Conventions below.",
+  "date": "2026-12-02",
+  "sim": "flooding-model",
+  "approved": "docs/pedagogy/store/approved-statements-flood.json",
+  "reviewed_by_owner": false,
+  "conventions": [
+    "relation.causes, relation.outcome and relation.condition.variable are ids from the simulation's own settings and outcomes (the vocabulary is read from the code by scripts/pedagogy-claims.mjs); where the wording names something with no id, the field is null or the list is empty and a note says why.",
+    "relation.direction is increases, decreases, no effect or depends (the outcome changes with the cause, in a direction the wording does not fix), or null with a note. A misconception statement's relation is what the statement says, not what is true.",
+    "relation.compare lists the values of a cause (or a condition) compared, from first to second, in the simulation's labels; mechanism is the process the wording names, free text, not a variable.",
+    "trueInModel is whether the claim as worded holds in the simulation: true, false or \"unknown\". It is never taken from knowledge of fires or floods. A knowledge statement is true as science and a misconception statement false by construction; that settles the science, not the model. The model is settled only by an evidence item with settles \"model\": a tested_by entry for this simulation with no needs (an experiment in this simulation that tells the idea apart from the competing one: authored/README.md, tested_by), a tested_by text that states what the model shows, or a teacher-edition quote that reports what a run or the simulation showed (it names the simulation, a run or an investigation, the graph, a zone, a map or a gauge, or one of the simulation's own setting labels). A quote that states the idea without tying it to the simulation settles the science only. settles \"model-cannot-show\" quotes a tested_by needs or none_possible.",
+    "counterpart (misconception statements only): competesWith is data; statements is our reading of which knowledge statement states the true claim the statement denies, with onCompetingNode saying whether it sits on a node the misconception competes with; statements null means the true claim is stated nowhere as an approved statement of this simulation (a gap for unit G2), and gap says what is missing.",
+    "learningPoint is the group the claim is reviewed under (decision D1): a knowledge statement's own learning point; for a misconception statement, the learning point of its first counterpart statement's node, else of its first competing node in this simulation.",
+    "dimensions: data where the simulation's mapping gives it (wildfire FRAME_VARIABLE_DIMENSION and FRAME_OUTCOME_DIMENSION in engine.ts; flood FLOOD_SETTING_DIMENSION); every other entry is our reading. Wildfire maps wind-speed and intensity to no dimension.",
+    "systems: S1 to S6 of the systems-reasoning profile (ct-evidence.json frameworks.systems-reasoning; plan 010 Move 4). data where a ct-evidence.json cell of this simulation names the statement; otherwise our reading, with the reason."
+  ],
+  "claims": [
+    {
+      "id": "ST-F-001",
+      "node": "K-LP-F-C2",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [],
+        "outcome": null,
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Places next to the river and lower than it are the ones that flood.",
+        "notes": [
+          "A place on the map is not a setting (the map is fixed by the page): cause left null.",
+          "Which places are under water is read on the map; no outcome id names a place other than the three gauges: left null."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17861:1",
+            "quote": "The other areas that flooded had similar topography to the area that I chose. They were all low-lying flat areas next to the river.",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-F-one-place-floods",
+            "quote": "every low-lying area near the river floods, not one spot",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C2",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "next to and lower than the river",
+          "basis": "reading",
+          "reason": "Where a place is."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-001].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-001].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C2].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-F-002",
+      "node": "MC-F-one-place-floods",
+      "nodeKind": "misconception",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [],
+        "outcome": null,
+        "direction": null,
+        "condition": null,
+        "mechanism": null,
+        "plain": "Only the spot I picked floods; the rest of the map stays dry (as the statement says).",
+        "notes": [
+          "The claim is about how far the water reaches; no setting is named: cause left null.",
+          "Which places are under water is read on the map; no outcome id names a place other than the three gauges: left null."
+        ]
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-F-one-place-floods",
+            "quote": "every low-lying area near the river floods, not one spot",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-F-C2",
+            "statementsOnNode": [
+              "ST-F-001"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-F-001",
+            "onCompetingNode": true,
+            "why": "Places next to and lower than the river flood."
+          }
+        ]
+      },
+      "learningPoint": "LP-F-C2",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "which places flood",
+          "basis": "reading",
+          "reason": "Where the water reaches."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-002].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-002].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-F-C2)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-F-004",
+      "node": "K-LP-F-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "interaction",
+      "relation": {
+        "causes": [
+          "rain-amount"
+        ],
+        "outcome": null,
+        "direction": "depends",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Where the flood goes depends on the rain and the lie of the land together.",
+        "notes": [
+          "The lie of the land is fixed by the map, not a setting: the second factor has no id.",
+          "Which places are under water is read on the map; no outcome id names a place other than the three gauges: left null."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17861:1",
+            "quote": "They were all low-lying flat areas next to the river.",
+            "settles": "model",
+            "note": "Reports that the land decides where; says nothing of rain with it."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "rain-amount",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "the lie of the land; where the flood goes",
+          "basis": "reading",
+          "reason": "Where."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S3",
+          "basis": "reading",
+          "reason": "An interaction claim (claim-kinds.json kinds.interaction: several runs varying both)."
+        }
+      ],
+      "flags": [
+        "No source reports a run showing rain and the land deciding together where the water goes."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-004].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-004].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does"
+      }
+    },
+    {
+      "id": "ST-F-005",
+      "node": "MC-F-heavy-rain-always-floods",
+      "nodeKind": "misconception",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "rain-amount"
+        ],
+        "outcome": "flood-area",
+        "direction": "increases",
+        "condition": {
+          "variable": "storm-length",
+          "text": "even if the storm is short"
+        },
+        "mechanism": null,
+        "plain": "Heavy rain always floods the town, even in a short storm (as the statement says).",
+        "notes": []
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "teacher-edition",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17881:1",
+            "quote": "Heavy rain does not cause flooding unless it continues for a medium to long Storm Duration",
+            "settles": "model",
+            "note": "The same answer opens \"From the investigations in the model\"."
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-F-heavy-rain-always-floods",
+            "quote": "Set heavy rain, keep the starting water level at medium, and run short, medium and long storms; compare flooded acres on the graph.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-F-C4",
+            "statementsOnNode": [
+              "ST-F-004",
+              "ST-F-008",
+              "ST-F-011"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-F-008",
+            "onCompetingNode": true,
+            "why": "Rain amount and storm length work together."
+          }
+        ]
+      },
+      "learningPoint": "LP-F-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "rain-amount",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "storm-length",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "reading",
+          "reason": "A condition claim (claim-kinds.json kinds.condition: the same change tried under two or more circumstances)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-005].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-005].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-F-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-F-006",
+      "node": "MC-F-long-storm-always-floods",
+      "nodeKind": "misconception",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "storm-length"
+        ],
+        "outcome": "flood-area",
+        "direction": "increases",
+        "condition": {
+          "variable": "rain-amount",
+          "text": "even if the rain is light"
+        },
+        "mechanism": null,
+        "plain": "A long storm floods the town even if the rain is light (as the statement says).",
+        "notes": []
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "teacher-edition",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17881:1",
+            "quote": "a long Storm Duration doesn't cause flooding if there is only a light rain falling",
+            "settles": "model",
+            "note": "The same answer opens \"From the investigations in the model\"."
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-F-long-storm-always-floods",
+            "quote": "Set a long storm duration and run light, medium and heavy rain with starting water level at medium; compare the graphs.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-F-C4",
+            "statementsOnNode": [
+              "ST-F-004",
+              "ST-F-008",
+              "ST-F-011"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-F-008",
+            "onCompetingNode": true,
+            "why": "Rain amount and storm length work together."
+          }
+        ]
+      },
+      "learningPoint": "LP-F-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "rain-amount",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "storm-length",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "reading",
+          "reason": "A condition claim (claim-kinds.json kinds.condition: the same change tried under two or more circumstances)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-006].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-006].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-F-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-F-008",
+      "node": "K-LP-F-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "interaction",
+      "relation": {
+        "causes": [
+          "rain-amount",
+          "storm-length"
+        ],
+        "outcome": "flood-area",
+        "direction": "depends",
+        "condition": null,
+        "mechanism": null,
+        "plain": "How much it rains and how long it rains together decide how big the flood is.",
+        "notes": []
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17880:1",
+            "quote": "A long duration storm with a medium amount of rain will produce a flood in the Flood Explorer model. The other scenarios will not.",
+            "settles": "model"
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17881:1",
+            "quote": "From the investigations in the model, I found that the Storm Duration and Amount of Rain are connected",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "rain-amount",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "storm-length",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S3",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.flooding-model.matrix.systems-reasoning.S3.example"
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-008].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-008].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-F-009",
+      "node": "MC-F-floods-stop-with-rain",
+      "nodeKind": "misconception",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "storm-length"
+        ],
+        "outcome": "flood-area",
+        "direction": null,
+        "condition": null,
+        "mechanism": "the flood ends when the rain ends",
+        "plain": "When the rain stops, the flood is over (as the statement says).",
+        "notes": [
+          "The claim is about the time course after the storm; read as the flooded area over time."
+        ]
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-F-floods-stop-with-rain",
+            "quote": "watch the flooded-acres line on the graph keep rising or hold after the rain has ended",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-F-C1",
+            "statementsOnNode": []
+          },
+          {
+            "node": "K-LP-F-C4",
+            "statementsOnNode": [
+              "ST-F-004",
+              "ST-F-008",
+              "ST-F-011"
+            ]
+          }
+        ],
+        "statements": null,
+        "gap": "That a flood goes on after the rain stops is stated nowhere as its own statement."
+      },
+      "learningPoint": "LP-F-C1",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "storm-length",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.flooding-model.matrix.systems-reasoning.S4.example"
+        }
+      ],
+      "flags": [
+        "The record cannot show it: run-data.ts keeps the flooded area only at the end of a run (0 on every natural end captured) and nothing between Start and End."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-009].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-009].kind",
+        "learningPoint": "reading: the learning point of its first competing node in this simulation (K-LP-F-C1)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-F-010",
+      "node": "MC-F-start-water-irrelevant",
+      "nodeKind": "misconception",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "starting-water-level"
+        ],
+        "outcome": "flood-area",
+        "direction": "no effect",
+        "condition": null,
+        "mechanism": null,
+        "plain": "How wet the ground already is does not matter; only the storm does (as the statement says).",
+        "notes": []
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "teacher-edition",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17907:1",
+            "quote": "The graph and simulator show my claim, that lower levels of water decrease the risk of a flood.",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-F-start-water-irrelevant",
+            "quote": "Run the same heavy, long storm at low, medium and high starting water level and compare the three gauges and the graph.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-F-C4",
+            "statementsOnNode": [
+              "ST-F-004",
+              "ST-F-008",
+              "ST-F-011"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-F-011",
+            "onCompetingNode": true,
+            "why": "A high starting water level lets a smaller storm flood the land."
+          }
+        ]
+      },
+      "learningPoint": "LP-F-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "starting-water-level",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-010].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-010].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-F-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-F-011",
+      "node": "K-LP-F-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "starting-water-level"
+        ],
+        "outcome": "flood-area",
+        "direction": "increases",
+        "condition": {
+          "variable": null,
+          "text": "even a smaller storm"
+        },
+        "mechanism": null,
+        "plain": "When the water table starts high, even a smaller storm can flood the land.",
+        "notes": [
+          "'a smaller storm' may be less rain or a shorter storm: the condition variable is left null."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17907:1",
+            "quote": "The graph and simulator show my claim, that lower levels of water decrease the risk of a flood.",
+            "settles": "model",
+            "note": "Settles the effect of the water level, not the smaller storm."
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17907:1",
+            "quote": "a flood will occur with even a shorter or less severe storm",
+            "settles": "science",
+            "note": "States the condition; reports no run."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "starting-water-level",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.flooding-model.matrix.systems-reasoning.S2.example"
+        }
+      ],
+      "flags": [
+        "The effect of the starting water level is reported for the model; that a smaller storm then floods is not."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-011].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-011].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does"
+      }
+    },
+    {
+      "id": "ST-F-014",
+      "node": "K-LP-F-C7",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "time-period"
+        ],
+        "outcome": "flood-area",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Building on farmland and paving it (the Past map to the Present map) makes floods bigger.",
+        "notes": [
+          "Building and paving are not settings of their own: they come with the map (time period); the permeability layer shows them."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17933:1",
+            "quote": "The flood covers more acres in the present.",
+            "settles": "model",
+            "note": "Names the Present map."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C7",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "time-period",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-014].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-014].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C7].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-F-015",
+      "node": "MC-F-flood-size-fixed-by-storm",
+      "nodeKind": "misconception",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "time-period"
+        ],
+        "outcome": "flood-area",
+        "direction": "no effect",
+        "condition": {
+          "variable": null,
+          "text": "the same storm, any map"
+        },
+        "mechanism": null,
+        "plain": "The same storm makes the same flood on any map (as the statement says).",
+        "notes": [
+          "The condition holds every storm setting the same; it is no single variable: condition.variable left null."
+        ]
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "teacher-edition",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:18001:1",
+            "quote": "Both experienced flooding but the Silver Metropolis map experienced more acres flooded than Silver City.",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-F-flood-size-fixed-by-storm",
+            "quote": "Hold rain amount, storm duration and starting water level fixed; run Silverton, then Silver City, then Silver Metropolis, and compare acres and days flooded.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-F-C4",
+            "statementsOnNode": [
+              "ST-F-004",
+              "ST-F-008",
+              "ST-F-011"
+            ]
+          },
+          {
+            "node": "K-LP-F-R4",
+            "statementsOnNode": [
+              "ST-F-027"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-F-027",
+            "onCompetingNode": true,
+            "why": "The same storm floods the future map worse."
+          },
+          {
+            "id": "ST-F-014",
+            "onCompetingNode": false,
+            "why": "Building and paving make floods bigger."
+          }
+        ]
+      },
+      "learningPoint": "LP-F-R4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "time-period",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "reading",
+          "reason": "A condition claim (claim-kinds.json kinds.condition: the same change tried under two or more circumstances)."
+        }
+      ],
+      "flags": [
+        "Claim kind: claim-kinds.json gives condition (an outcome said to hold on every map); its own convention also gives a denied effect the kind of the effect. For the owner."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-015].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-015].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-F-R4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-F-019",
+      "node": "K-LP-F-C7",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "levees"
+        ],
+        "outcome": null,
+        "direction": "decreases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "A levee can keep water away from the place it protects.",
+        "notes": [
+          "Water at the protected place: no outcome id names it (leveeWaterLevels is the depth at the levee segments): left null."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17969:1",
+            "quote": "From the snapshot, you can see that the levees blocked water from reaching the hospital.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C7",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "levees",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "the protected place",
+          "basis": "reading",
+          "reason": "Where."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-019].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-019].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C7].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-F-020",
+      "node": "MC-F-levee-no-side-effect",
+      "nodeKind": "misconception",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "levees"
+        ],
+        "outcome": null,
+        "direction": "no effect",
+        "condition": null,
+        "mechanism": null,
+        "plain": "A levee only helps; it makes nothing worse anywhere else (as the statement says).",
+        "notes": [
+          "Water on the other bank or farther down the river: no outcome id names those places: left null."
+        ]
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "teacher-edition",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17970:1",
+            "quote": "It looked as though flooding across the river got a little worse.",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-F-levee-no-side-effect",
+            "quote": "Place levees on one bank, run the storm, and compare gauge 1 and the far bank with a run without levees.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-F-R6",
+            "statementsOnNode": [
+              "ST-F-023",
+              "ST-F-030"
+            ]
+          },
+          {
+            "node": "K-LP-F-C7",
+            "statementsOnNode": [
+              "ST-F-014",
+              "ST-F-019"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-F-023",
+            "onCompetingNode": true,
+            "why": "Protecting one side can push water onto the other."
+          },
+          {
+            "id": "ST-F-030",
+            "onCompetingNode": true,
+            "why": "A levee can mean more water downstream."
+          }
+        ]
+      },
+      "learningPoint": "LP-F-R6",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "levees",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "elsewhere on the river",
+          "basis": "reading",
+          "reason": "Where."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-020].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-020].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-F-R6)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-F-021",
+      "node": "K-LP-F-P5",
+      "nodeKind": "knowledge",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "levees"
+        ],
+        "outcome": null,
+        "direction": "depends",
+        "condition": null,
+        "mechanism": "water goes around the end of a levee",
+        "plain": "Where a levee is placed matters, because water can go around its end.",
+        "notes": [
+          "Water at the protected place: no outcome id names it: left null."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17969:1",
+            "quote": "The levees needed to be placed far enough up and down stream to block water or else it could go around and still reach the hospital.",
+            "settles": "model",
+            "note": "The same answer opens \"From the snapshot, you can see\"."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-P5",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "levees",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "levee placement",
+          "basis": "reading",
+          "reason": "Where."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [
+        "Its node K-LP-F-P5 is a practice (design under constraint), not this content."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-021].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-021].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-P5].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-F-023",
+      "node": "K-LP-F-R6",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "levees"
+        ],
+        "outcome": null,
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Protecting one side of the river can push more water onto the other side.",
+        "notes": [
+          "Water on the other bank: no outcome id names it: left null."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17970:1",
+            "quote": "It looked as though flooding across the river got a little worse.",
+            "settles": "model",
+            "note": "On A4P5; the statement is posed on A4P7."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-R6",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "levees",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "the two banks",
+          "basis": "reading",
+          "reason": "Where."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-023].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-023].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-R6].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-F-026",
+      "node": "K-LP-F-C8",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "rain-amount"
+        ],
+        "outcome": "flood-area",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "A heavier storm makes floods bigger and longer.",
+        "notes": [
+          "'bigger and longer' is read as more acres and more days on the flood-area line.",
+          "'from a warmer climate' is where the storm comes from, not a setting."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17990:1",
+            "quote": "In the extreme case, there is flooding for more than 11 days.",
+            "settles": "model"
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17989:1",
+            "quote": "The answers are approximately 1800 and 3250 acres respectively.",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-R-climate-only-warming-or-weird",
+            "quote": "the flood simulation has no climate or tectonic model",
+            "settles": "model-cannot-show",
+            "note": "The climate part of the wording."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C8",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "rain-amount",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        },
+        {
+          "dimension": "time",
+          "via": "longer floods",
+          "basis": "reading",
+          "reason": "How long the land is under water."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "How long a flood lasts is read over time."
+        }
+      ],
+      "flags": [
+        "The warmer climate is not in the model (tested_by of MC-R-climate-only-warming-or-weird); true here is for the heavier storm only."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-026].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-026].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C8].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-F-027",
+      "node": "K-LP-F-R4",
+      "nodeKind": "knowledge",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "time-period"
+        ],
+        "outcome": "flood-area",
+        "direction": "increases",
+        "condition": {
+          "variable": null,
+          "text": "the same storm"
+        },
+        "mechanism": null,
+        "plain": "The same storm floods the future map (Silver Metropolis) worse than today's (Silver City).",
+        "notes": [
+          "The condition holds every storm setting the same; it is no single variable: condition.variable left null."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:18001:1",
+            "quote": "Both experienced flooding but the Silver Metropolis map experienced more acres flooded than Silver City.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-R4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "time-period",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "reading",
+          "reason": "A condition claim (claim-kinds.json kinds.condition: the same change tried under two or more circumstances)."
+        }
+      ],
+      "flags": [
+        "Claim kind: claim-kinds.json gives condition; the same storm is held fixed, so it can also read as an effect of the map. For the owner."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-027].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-027].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-R4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-F-028",
+      "node": "K-LP-F-R5",
+      "nodeKind": "knowledge",
+      "claimKind": "whole",
+      "relation": {
+        "causes": [
+          "rain-amount",
+          "starting-water-level",
+          "time-period"
+        ],
+        "outcome": "flood-area",
+        "direction": "depends",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Rain, the shape of the land, the ground and the water table all decide the flood together.",
+        "notes": [
+          "The shape of the land has no setting (the map is fixed by the page); the ground is read as the map's land (time period)."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:18006:1",
+            "quote": "Extreme precipitation from climate change and low permeability from land development together increase risk.",
+            "settles": "science",
+            "note": "States the idea; reports no run."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-R5",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "rain-amount",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "materials",
+          "via": "starting-water-level",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "materials",
+          "via": "time-period",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "space",
+          "via": "the shape of the land",
+          "basis": "reading",
+          "reason": "Where water runs."
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S5",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.flooding-model.matrix.systems-reasoning.S5.example"
+        }
+      ],
+      "flags": [
+        "Each factor's effect is reported for the model on its own page; that they decide the flood together is not reported as a model result."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-028].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-028].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-R5].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does"
+      }
+    },
+    {
+      "id": "ST-F-029",
+      "node": "MC-F-levees-stop-all",
+      "nodeKind": "misconception",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "levees"
+        ],
+        "outcome": "flood-area",
+        "direction": "decreases",
+        "condition": {
+          "variable": "rain-amount",
+          "text": "even in extreme rain"
+        },
+        "mechanism": null,
+        "plain": "Enough levees in the right places keep the city dry, even in extreme rain (as the statement says).",
+        "notes": []
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "teacher-edition",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:18002:1",
+            "quote": "Students will likely find that no matter where they put the levees, the city still flooded in an extreme rainstorm.",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-F-levees-stop-all",
+            "quote": "Set extreme rain, long storm, medium starting level, place all 10 levees, run, and read all three gauges.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-F-C7",
+            "statementsOnNode": [
+              "ST-F-014",
+              "ST-F-019"
+            ]
+          },
+          {
+            "node": "K-LP-F-C8",
+            "statementsOnNode": [
+              "ST-F-026",
+              "ST-F-031"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-F-031",
+            "onCompetingNode": true,
+            "why": "Extreme rain and more pavement make the city harder to protect."
+          }
+        ]
+      },
+      "learningPoint": "LP-F-C8",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "rain-amount",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "levees",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "reading",
+          "reason": "A condition claim (claim-kinds.json kinds.condition: the same change tried under two or more circumstances)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-029].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-029].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-F-C8)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-F-030",
+      "node": "K-LP-F-R6",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "levees"
+        ],
+        "outcome": null,
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "A levee that protects one place can mean more water farther down the river.",
+        "notes": [
+          "Water farther down the river: no outcome id names the place (the gauges are not said to be downstream): left null."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:18004:1",
+            "quote": "If I try to protect areas farther up river, there is more water down river.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-R6",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "levees",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "up and down the river",
+          "basis": "reading",
+          "reason": "Where."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-030].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-030].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-R6].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-F-031",
+      "node": "K-LP-F-C8",
+      "nodeKind": "knowledge",
+      "claimKind": "interaction",
+      "relation": {
+        "causes": [
+          "rain-amount",
+          "time-period"
+        ],
+        "outcome": null,
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Extreme rain and more pavement together make the city harder to protect.",
+        "notes": [
+          "'harder to protect' names no outcome id: left null.",
+          "More pavement comes with the future map (time period)."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:18002:1",
+            "quote": "There is too much water and the ground is impermeable.",
+            "settles": "model",
+            "note": "Follows \"Students will likely find that no matter where they put the levees, the city still flooded in an extreme rainstorm\"; it names both factors but not how they combine."
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:18006:1",
+            "quote": "Extreme precipitation from climate change and low permeability from land development together increase risk.",
+            "settles": "science"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C8",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "rain-amount",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "materials",
+          "via": "time-period",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S3",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.flooding-model.matrix.systems-reasoning.S3.example"
+        }
+      ],
+      "flags": [
+        "No source reports runs that vary both extreme rain and the map, so whether they work together in the model is not settled."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-031].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-031].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C8].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does"
+      }
+    }
+  ],
+  "about": [
+    {
+      "id": "ST-F-003",
+      "node": "K-LP-F-P3",
+      "nodeKind": "knowledge",
+      "about": "representation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-003].about"
+    },
+    {
+      "id": "ST-F-007",
+      "node": "K-LP-F-R3",
+      "nodeKind": "knowledge",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-007].about"
+    },
+    {
+      "id": "ST-F-012",
+      "node": "MC-R-risk-is-flood-size-only",
+      "nodeKind": "misconception",
+      "about": "risk-and-consequence",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-012].about"
+    },
+    {
+      "id": "ST-F-013",
+      "node": "K-LP-F-R1",
+      "nodeKind": "knowledge",
+      "about": "risk-and-consequence",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-013].about"
+    },
+    {
+      "id": "ST-F-016",
+      "node": "MC-R-risk-is-people-only",
+      "nodeKind": "misconception",
+      "about": "risk-and-consequence",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-016].about"
+    },
+    {
+      "id": "ST-F-017",
+      "node": "MC-F-only-flooded-places-affected",
+      "nodeKind": "misconception",
+      "about": "risk-and-consequence",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-017].about"
+    },
+    {
+      "id": "ST-F-018",
+      "node": "K-LP-F-R2",
+      "nodeKind": "knowledge",
+      "about": "certainty-and-decision",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-018].about"
+    },
+    {
+      "id": "ST-F-022",
+      "node": "K-LP-F-C3",
+      "nodeKind": "knowledge",
+      "about": "risk-and-consequence",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-022].about"
+    },
+    {
+      "id": "ST-F-024",
+      "node": "MC-R-wait-for-certainty",
+      "nodeKind": "misconception",
+      "about": "certainty-and-decision",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-024].about"
+    },
+    {
+      "id": "ST-F-025",
+      "node": "K-LP-F-C5",
+      "nodeKind": "knowledge",
+      "about": "model-limits",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-025].about"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { ROOT } from './pedagogy/lib.mjs';
+import { SIMS, checkClaims, loadContext, renderSheet, run, vocabularyOf } from './pedagogy-claims.mjs';
+
+const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+const docOf = (sim) => JSON.parse(readRoot(SIMS[sim].claims));
+const W = 'wildfire-model', F = 'flooding-model';
+const ctxW = loadContext(W), ctxF = loadContext(F);
+const has = (errs, re) => assert.ok(errs.some((e) => re.test(e)), errs.join('\n') || '(no errors)');
+
+test('the repository claim files pass the check', () => {
+  assert.deepEqual(checkClaims(docOf(W), ctxW), []);
+  assert.deepEqual(checkClaims(docOf(F), ctxF), []);
+});
+
+test('every approved statement is in exactly one of the two lists, and the counts are those of the data', () => {
+  for (const [sim, ctx, claims, about] of [[W, ctxW, 28, 25], [F, ctxF, 21, 10]]) {
+    const d = docOf(sim);
+    const ids = [...d.claims, ...d.about].map((r) => r.id);
+    assert.equal(new Set(ids).size, ids.length);
+    assert.deepEqual([...ids].sort(), [...ctx.approved].sort());
+    assert.equal(d.claims.length, claims);
+    assert.equal(d.about.length, about);
+  }
+});
+
+test('a statement dropped from both lists, or listed twice, fails', () => {
+  const d = docOf(W);
+  const gone = d.claims.shift();
+  has(checkClaims(d, ctxW), new RegExp(`${gone.id} is approved but in neither list`));
+  const d2 = docOf(W);
+  d2.about.push({ ...d2.about[0] });
+  has(checkClaims(d2, ctxW), new RegExp(`${d2.about[0].id} appears 2 times`));
+});
+
+test('a claim kind that differs from claim-kinds.json, or a claim filed as about, fails', () => {
+  const d = docOf(F);
+  d.claims[0].claimKind = 'whole';
+  has(checkClaims(d, ctxF), /claimKind "whole" differs from claim-kinds.json/);
+  const d2 = docOf(F);
+  const r = d2.claims.pop();
+  d2.about.push({ id: r.id, node: r.node, nodeKind: r.nodeKind, about: 'procedure', basis: 'data' });
+  has(checkClaims(d2, ctxF), new RegExp(`about ${r.id} has the claim kind`));
+});
+
+test('a statement that is not in the generated table fails', () => {
+  const ctx = { ...ctxW, table: new Map([...ctxW.table].filter(([id]) => id !== 'ST-W-001')) };
+  has(checkClaims(docOf(W), ctx), /ST-W-001 is not in the generated statement table/);
+});
+
+test('a relation naming a variable the simulation does not have fails', () => {
+  const d = docOf(W);
+  d.claims.find((r) => r.id === 'ST-W-012').relation.causes = ['gravity'];
+  has(checkClaims(d, ctxW), /ST-W-012 relation names "gravity", which is not in the wildfire vocabulary/);
+  const f = docOf(F);
+  f.claims.find((r) => r.id === 'ST-F-008').relation.outcome = 'spread';
+  has(checkClaims(f, ctxF), /ST-F-008 relation names "spread", which is not in the flood vocabulary/);
+});
+
+test('the vocabulary is read from the code: a setting removed from the source is no longer allowed', () => {
+  const readFile = (f) => {
+    const t = readRoot(f);
+    if (f === 'packages/contracts/src/engine.ts') return t.replace(/("drought",\s*)(?="wind-speed")/, '');
+    if (f === 'apps/activity/src/sims/flooding-model/reporting/dimensions.ts') return t.replace('"storm-length", ', '');
+    return t;
+  };
+  const vw = vocabularyOf(W, readFile), vf = vocabularyOf(F, readFile);
+  assert.ok(!vw.ids.has('drought') && vw.ids.has('wind-speed'));
+  assert.ok(!vf.ids.has('storm-length') && vf.ids.has('rain-amount'));
+  has(checkClaims(docOf(W), { ...ctxW, vocab: vw }), /ST-W-001 relation names "drought"/);
+  has(checkClaims(docOf(F), { ...ctxF, vocab: vf }), /ST-F-008 relation names "storm-length"/);
+  // and the unmodified sources give the ids the files use
+  assert.ok(vocabularyOf(W).ids.has('drought') && vocabularyOf(F).ids.has('storm-length'));
+});
+
+test('a compared value outside the code\'s labels fails', () => {
+  const d = docOf(W);
+  d.claims.find((r) => r.id === 'ST-W-016').relation.compare = ['Forest', 'Prairie'];
+  has(checkClaims(d, ctxW), /value "Prairie" is not one of vegetation's/);
+});
+
+test('a counterpart that does not exist, or a wrong onCompetingNode, fails', () => {
+  const d = docOf(W);
+  const r = d.claims.find((x) => x.id === 'ST-W-022');
+  r.counterpart.statements[0].id = 'ST-W-999';
+  has(checkClaims(d, ctxW), /ST-W-022 counterpart ST-W-999 is not an approved knowledge statement/);
+  const d2 = docOf(W);
+  d2.claims.find((x) => x.id === 'ST-W-010').counterpart.statements[0].onCompetingNode = true;
+  has(checkClaims(d2, ctxW), /ST-W-010 counterpart ST-W-006 onCompetingNode is true, the data says false/);
+  const d3 = docOf(F);
+  d3.claims.find((x) => x.id === 'ST-F-020').counterpart.competesWith.pop();
+  has(checkClaims(d3, ctxF), /ST-F-020 counterpart.competesWith/);
+});
+
+test('trueInModel must be true, false or "unknown", and true or false needs evidence that settles the model', () => {
+  const d = docOf(W);
+  d.claims[0].trueInModel = 'yes';
+  has(checkClaims(d, ctxW), /trueInModel "yes" is not true, false or "unknown"/);
+  const d2 = docOf(W);
+  const r = d2.claims.find((x) => x.id === 'ST-W-001');
+  r.truth.evidence.forEach((x) => { x.settles = 'science'; });
+  has(checkClaims(d2, ctxW), /ST-W-001 trueInModel is true with no evidence that settles the model/);
+  const d3 = docOf(W);
+  const u = d3.claims.find((x) => x.trueInModel === 'unknown');
+  u.flags = [];
+  has(checkClaims(d3, ctxW), new RegExp(`${u.id} is unknown in the model with no flag`));
+});
+
+test('an evidence quote not found in its source, or a needs entry said to settle the model, fails', () => {
+  const d = docOf(F);
+  d.claims.find((x) => x.id === 'ST-F-014').truth.evidence[0].quote = 'The flood covers fewer acres in the present.';
+  has(checkClaims(d, ctxF), /ST-F-014 evidence quote is not in tg:F:17933:1/);
+  const d2 = docOf(W);
+  d2.claims.find((x) => x.id === 'ST-W-023').truth.evidence[0].settles = 'model';
+  has(checkClaims(d2, ctxW), /ST-W-023 evidence from MC-W-fuel-used-up settles the model, but that tested_by entry is needs/);
+});
+
+test('a dimension marked data must agree with the code\'s mapping', () => {
+  const d = docOf(W);
+  d.claims.find((x) => x.id === 'ST-W-001').dimensions[0].dimension = 'space';
+  has(checkClaims(d, ctxW), /ST-W-001 dimension space via drought is marked data, but the mapping gives materials/);
+});
+
+test('a systems entry marked data must be named by the ct-evidence cell', () => {
+  const d = docOf(W);
+  d.claims.find((x) => x.id === 'ST-W-001').systems.push({ entry: 'S5', basis: 'data', ref: 'x' });
+  has(checkClaims(d, ctxW), /ST-W-001 systems S5 is marked data, but the wildfire-model S5 cell does not name it/);
+});
+
+test('none of the forbidden words appears in an authored string', () => {
+  const d = docOf(F);
+  d.claims[0].flags = ['This reading is wrong.'];
+  has(checkClaims(d, ctxF), /forbidden word "wrong"/);
+});
+
+test('the review sheets: identical bytes on two runs, one Owner line per claim and per about statement, every flag printed', () => {
+  const a = mkdtempSync(path.join(tmpdir(), 'claims-a-')), b = mkdtempSync(path.join(tmpdir(), 'claims-b-'));
+  run({ outDir: a });
+  run({ outDir: b });
+  for (const [sim, ctx] of [[W, ctxW], [F, ctxF]]) {
+    const name = path.basename(SIMS[sim].sheet);
+    const x = readFileSync(path.join(a, name));
+    assert.deepEqual(x, readFileSync(path.join(b, name)));
+    const md = x.toString();
+    assert.ok(!md.includes('\r'));
+    assert.equal(md, renderSheet(docOf(sim), ctx));
+    const d = docOf(sim);
+    assert.equal((md.match(/^- Owner: approve \| change:$/gm) || []).length, d.claims.length);
+    assert.equal((md.match(/^\| ST-[A-Z]-\d{3} \| [a-z-]+ \|.*\| \|$/gm) || []).length, d.about.length);
+    for (const r of d.claims) for (const f of r.flags) assert.ok(md.includes(`**Flag:** ${f}`), `${r.id} flag missing`);
+    assert.match(md, /also settles plan 010's ruling S6/);
+  }
+});
+
+test('the sheets are new files, not one of the existing review sheets', () => {
+  for (const s of Object.values(SIMS)) assert.ok(!['wildfire-statements.md', 'flood-statements.md'].includes(path.basename(s.sheet)));
+});

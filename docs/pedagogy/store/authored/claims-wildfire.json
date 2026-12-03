@@ -1,0 +1,2720 @@
+{
+  "_about": "Plan 012, unit G1, 2026-12-02: one claim record per approved wildfire statement that states a claim (decision D1: a statement with a claim kind in claim-kinds.json), and the approved statements with no claim kind ('about' statements) listed apart. Drafted by the G1 agent (Claude Opus 5.5) for the orchestrator from the stores; NOT REVIEWED by the owner. Checked by scripts/pedagogy-claims.mjs (run by scripts/pedagogy-check.mjs); printed for review by node scripts/pedagogy-claims.mjs into docs/pedagogy/review/claims-wildfire.md. Conventions below.",
+  "date": "2026-12-02",
+  "sim": "wildfire-model",
+  "approved": "docs/pedagogy/store/approved-statements.json",
+  "reviewed_by_owner": false,
+  "conventions": [
+    "relation.causes, relation.outcome and relation.condition.variable are ids from the simulation's own settings and outcomes (the vocabulary is read from the code by scripts/pedagogy-claims.mjs); where the wording names something with no id, the field is null or the list is empty and a note says why.",
+    "relation.direction is increases, decreases, no effect or depends (the outcome changes with the cause, in a direction the wording does not fix), or null with a note. A misconception statement's relation is what the statement says, not what is true.",
+    "relation.compare lists the values of a cause (or a condition) compared, from first to second, in the simulation's labels; mechanism is the process the wording names, free text, not a variable.",
+    "trueInModel is whether the claim as worded holds in the simulation: true, false or \"unknown\". It is never taken from knowledge of fires or floods. A knowledge statement is true as science and a misconception statement false by construction; that settles the science, not the model. The model is settled only by an evidence item with settles \"model\": a tested_by entry for this simulation with no needs (an experiment in this simulation that tells the idea apart from the competing one: authored/README.md, tested_by), a tested_by text that states what the model shows, or a teacher-edition quote that reports what a run or the simulation showed (it names the simulation, a run or an investigation, the graph, a zone, a map or a gauge, or one of the simulation's own setting labels). A quote that states the idea without tying it to the simulation settles the science only. settles \"model-cannot-show\" quotes a tested_by needs or none_possible.",
+    "counterpart (misconception statements only): competesWith is data; statements is our reading of which knowledge statement states the true claim the statement denies, with onCompetingNode saying whether it sits on a node the misconception competes with; statements null means the true claim is stated nowhere as an approved statement of this simulation (a gap for unit G2), and gap says what is missing.",
+    "learningPoint is the group the claim is reviewed under (decision D1): a knowledge statement's own learning point; for a misconception statement, the learning point of its first counterpart statement's node, else of its first competing node in this simulation.",
+    "dimensions: data where the simulation's mapping gives it (wildfire FRAME_VARIABLE_DIMENSION and FRAME_OUTCOME_DIMENSION in engine.ts; flood FLOOD_SETTING_DIMENSION); every other entry is our reading. Wildfire maps wind-speed and intensity to no dimension.",
+    "systems: S1 to S6 of the systems-reasoning profile (ct-evidence.json frameworks.systems-reasoning; plan 010 Move 4). data where a ct-evidence.json cell of this simulation names the statement; otherwise our reading, with the reason."
+  ],
+  "claims": [
+    {
+      "id": "ST-W-001",
+      "node": "K-LP-W-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "drought"
+        ],
+        "outcome": "spread",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "More drought (drier vegetation) makes the fire spread faster.",
+        "notes": [
+          "'moist' has no label of its own; read as No Drought (the drought labels are setup.ts DROUGHTS).",
+          "'the same vegetation' is a setting held the same."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27661:1",
+            "quote": "Wildfire spreads faster in Zone 1 (drought) than in Zone 2 (no drought), as shown in the simulation visualization.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "drought",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-001].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-001].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-W-003",
+      "node": "MC-W-spark-location-irrelevant",
+      "nodeKind": "misconception",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "spark-position"
+        ],
+        "outcome": "spread",
+        "direction": "no effect",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Moving the spark within a zone does not change how the fire spreads (as the statement says).",
+        "notes": [
+          "'how the fire spreads' names no single outcome; read as spread."
+        ]
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-spark-location-irrelevant",
+            "quote": "Run the same setup twice, spark in a different zone place each time, and compare which towns or zones burn first",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-W-wind-not-slope",
+            "quote": "the base-start fire is still faster with no wind",
+            "settles": "model",
+            "note": "Where the spark sits on a slope changes spread."
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C4",
+            "statementsOnNode": [
+              "ST-W-001",
+              "ST-W-006",
+              "ST-W-011",
+              "ST-W-016"
+            ]
+          },
+          {
+            "node": "K-LP-W-R1",
+            "statementsOnNode": [
+              "ST-W-002",
+              "ST-W-009",
+              "ST-W-017",
+              "ST-W-030"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-011",
+            "onCompetingNode": true,
+            "why": "Where the spark starts on a hill changes how fast the fire crosses it."
+          }
+        ],
+        "note": "No statement says it for a spark moved within a flat zone."
+      },
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "spark-position",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-003].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-003].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-006",
+      "node": "K-LP-W-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "wind-speed"
+        ],
+        "outcome": "burned-area",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "A stronger wind makes the fire burn more acres in the same time.",
+        "notes": [
+          "'in the same amount of time' is held the same; acres in a fixed time is also a rate (spread)."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27664:1",
+            "quote": "The student should see that more area is burned with a 20 mph windspeed.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "burned-area",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "in the same amount of time",
+          "basis": "reading",
+          "reason": "Acres in a fixed time is a rate."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-006].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-006].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-W-007",
+      "node": "MC-W-oxygen-role-unclear",
+      "nodeKind": "misconception",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "wind-speed"
+        ],
+        "outcome": null,
+        "direction": "no effect",
+        "condition": null,
+        "mechanism": null,
+        "plain": "How much air blows past the fire does not change how it burns (as the statement says).",
+        "notes": [
+          "'how much air blows past it' is read as wind speed.",
+          "'how it burns' names no outcome in the vocabulary: left null."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "teacher-edition",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27664:1",
+            "quote": "The student should see that more area is burned with a 20 mph windspeed.",
+            "settles": "model",
+            "note": "Settles it only if the air blowing past is read as the wind."
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-W-oxygen-role-unclear",
+            "quote": "an oxygen variable independent of wind",
+            "settles": "model-cannot-show"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-R2",
+            "statementsOnNode": [
+              "ST-W-004"
+            ]
+          },
+          {
+            "node": "K-LP-W-C4",
+            "statementsOnNode": [
+              "ST-W-001",
+              "ST-W-006",
+              "ST-W-011",
+              "ST-W-016"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-006",
+            "onCompetingNode": true,
+            "why": "Wind changes how the fire burns."
+          }
+        ],
+        "gap": "What air (oxygen) does in a fire is stated nowhere as its own statement."
+      },
+      "learningPoint": "LP-W-C4",
+      "dimensions": [],
+      "systems": [
+        {
+          "entry": "S6",
+          "basis": "reading",
+          "reason": "Answering it meets something the model cannot show (tested_by: needs an oxygen variable independent of wind)."
+        }
+      ],
+      "flags": [
+        "Two readings: as a claim about wind, the model contradicts it; as a claim about oxygen (its node's idea), the model cannot show it (tested_by needs). Left unknown for the owner."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-007].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-007].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-008",
+      "node": "MC-W-wind-not-slope",
+      "nodeKind": "misconception",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "terrain"
+        ],
+        "outcome": null,
+        "direction": "no effect",
+        "condition": null,
+        "mechanism": null,
+        "plain": "The slope makes no difference on a mountain; only the wind does (as the statement says).",
+        "notes": [
+          "'behaves differently' names no single outcome: left null.",
+          "The wording credits the wind but does not say its speed or its direction."
+        ]
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-wind-not-slope",
+            "quote": "Set wind to 0 mph in both zones, then place one spark at the bottom and one at the top of the same mountain and compare spread; the base-start fire is still faster with no wind",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C4",
+            "statementsOnNode": [
+              "ST-W-001",
+              "ST-W-006",
+              "ST-W-011",
+              "ST-W-016"
+            ]
+          },
+          {
+            "node": "K-LP-W-R2",
+            "statementsOnNode": [
+              "ST-W-004"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-011",
+            "onCompetingNode": true,
+            "why": "The slope changes spread with no wind."
+          }
+        ]
+      },
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "terrain",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-008].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-008].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-010",
+      "node": "MC-X-causes-dont-add",
+      "nodeKind": "misconception",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "wind-speed"
+        ],
+        "outcome": "spread",
+        "direction": "depends",
+        "condition": {
+          "variable": null,
+          "text": "unnamed circumstances ('sometimes and not other times')"
+        },
+        "mechanism": null,
+        "plain": "Wind helps sometimes and not at other times, so no effect of wind can be stated (as the statement says).",
+        "notes": [
+          "The wording names no circumstance under which wind would not help."
+        ]
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-X-causes-dont-add",
+            "quote": "Run wind only, dryness only, then both on the same terrain and vegetation and check whether the effects line up the same way each time",
+            "settles": "model"
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27664:1",
+            "quote": "The student should see that more area is burned with a 20 mph windspeed.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-R5",
+            "statementsOnNode": [
+              "ST-W-024"
+            ]
+          },
+          {
+            "node": "K-LP-F-R5",
+            "statementsOnNode": []
+          },
+          {
+            "node": "K-LP-W-R1",
+            "statementsOnNode": [
+              "ST-W-002",
+              "ST-W-009",
+              "ST-W-017",
+              "ST-W-030"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-006",
+            "onCompetingNode": false,
+            "why": "A stronger wind makes the fire burn more acres in the same time."
+          }
+        ],
+        "note": "ST-W-006 is on K-LP-W-C4, which MC-X-causes-dont-add does not compete with in misconceptions.json."
+      },
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.wildfire-model.matrix.systems-reasoning.S2.note"
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
+        }
+      ],
+      "flags": [
+        "The true claim this denies (ST-W-006) is not on a node its misconception competes with: a competes-with edge from MC-X-causes-dont-add to K-LP-W-C4 may be missing."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-010].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-010].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-011",
+      "node": "K-LP-W-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "spark-position"
+        ],
+        "compare": [
+          "top",
+          "bottom"
+        ],
+        "outcome": "spread",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "A spark at the bottom of a hill, rather than the top, makes the fire cross the hill faster.",
+        "notes": []
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-gravity",
+            "quote": "the base-start fire is the faster one",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-W-wind-not-slope",
+            "quote": "the base-start fire is still faster with no wind",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "spark-position",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-011].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-011].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-W-012",
+      "node": "MC-W-gravity",
+      "nodeKind": "misconception",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "spark-position"
+        ],
+        "compare": [
+          "bottom",
+          "top"
+        ],
+        "outcome": "spread",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": "gravity pulls the fire down",
+        "plain": "A spark at the top rather than the bottom makes the fire faster, because gravity pulls it down (as the statement says).",
+        "notes": []
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-gravity",
+            "quote": "the model has no gravity setting, and the base-start fire is the faster one",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C4",
+            "statementsOnNode": [
+              "ST-W-001",
+              "ST-W-006",
+              "ST-W-011",
+              "ST-W-016"
+            ]
+          },
+          {
+            "node": "K-LP-W-R2",
+            "statementsOnNode": [
+              "ST-W-004"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-011",
+            "onCompetingNode": true,
+            "why": "The bottom-start fire is the faster one."
+          }
+        ],
+        "gap": "The mechanism the curriculum gives for uphill spread is stated nowhere as an approved statement (the teacher edition gives it on A2P5, te:W:26826)."
+      },
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "spark-position",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
+        },
+        {
+          "entry": "S6",
+          "basis": "reading",
+          "reason": "The wildfire S6 cell's example is 'the model has no gravity setting, so how would I know?' (ct-evidence.json, sims.wildfire-model.matrix.systems-reasoning.S6.example)."
+        }
+      ],
+      "flags": [
+        "The named cause, gravity, is not in the model (tested_by)."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-012].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-012].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-013",
+      "node": "MC-W-ball-rolling",
+      "nodeKind": "misconception",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "spark-position"
+        ],
+        "compare": [
+          "bottom",
+          "top"
+        ],
+        "outcome": "spread",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": "a fire moves like a ball rolling",
+        "plain": "Like a ball, a fire goes faster downhill than uphill (as the statement says).",
+        "notes": []
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-ball-rolling",
+            "quote": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-W-gravity",
+            "quote": "the base-start fire is the faster one",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C4",
+            "statementsOnNode": [
+              "ST-W-001",
+              "ST-W-006",
+              "ST-W-011",
+              "ST-W-016"
+            ]
+          },
+          {
+            "node": "K-LP-W-R2",
+            "statementsOnNode": [
+              "ST-W-004"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-011",
+            "onCompetingNode": true,
+            "why": "The bottom-start fire is the faster one."
+          }
+        ],
+        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement."
+      },
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "spark-position",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-013].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-013].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-014",
+      "node": "MC-W-more-oxygen-at-top",
+      "nodeKind": "misconception",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "spark-position"
+        ],
+        "compare": [
+          "bottom",
+          "top"
+        ],
+        "outcome": "spread",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": "more oxygen at the top of a mountain",
+        "plain": "A fire that starts at the top burns faster because there is more oxygen there (as the statement says).",
+        "notes": []
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-more-oxygen-at-top",
+            "quote": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-W-gravity",
+            "quote": "the base-start fire is the faster one",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C4",
+            "statementsOnNode": [
+              "ST-W-001",
+              "ST-W-006",
+              "ST-W-011",
+              "ST-W-016"
+            ]
+          },
+          {
+            "node": "K-LP-W-R2",
+            "statementsOnNode": [
+              "ST-W-004"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-011",
+            "onCompetingNode": true,
+            "why": "The bottom-start fire is the faster one."
+          }
+        ],
+        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement."
+      },
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "spark-position",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
+        }
+      ],
+      "flags": [
+        "The named cause, oxygen, has no setting in the model (tested_by of MC-W-oxygen-role-unclear: needs an oxygen variable independent of wind)."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-014].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-014].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-015",
+      "node": "MC-W-warmer-at-top",
+      "nodeKind": "misconception",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "spark-position"
+        ],
+        "compare": [
+          "bottom",
+          "top"
+        ],
+        "outcome": "spread",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": "it is hotter at the top of the mountain",
+        "plain": "A fire that starts at the top spreads faster because it is hotter there (as the statement says).",
+        "notes": []
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-warmer-at-top",
+            "quote": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-W-gravity",
+            "quote": "the base-start fire is the faster one",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C4",
+            "statementsOnNode": [
+              "ST-W-001",
+              "ST-W-006",
+              "ST-W-011",
+              "ST-W-016"
+            ]
+          },
+          {
+            "node": "K-LP-W-R2",
+            "statementsOnNode": [
+              "ST-W-004"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-011",
+            "onCompetingNode": true,
+            "why": "The bottom-start fire is the faster one."
+          }
+        ],
+        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement."
+      },
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "spark-position",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
+        }
+      ],
+      "flags": [
+        "No setting for air temperature is in the vocabulary; no source says whether the model has one."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-015].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-015].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-016",
+      "node": "K-LP-W-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "vegetation"
+        ],
+        "compare": [
+          "Forest",
+          "Grass"
+        ],
+        "outcome": "spread",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Grass rather than forest makes the fire spread faster.",
+        "notes": [
+          "'thin, closely spaced' is the reason offered, not a setting."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:26843:1",
+            "quote": "students may also notice that the shrubs burn for a longer time than the grass. Even with the longer burn time, the amount of area burnt by the grass is higher.",
+            "settles": "model",
+            "note": "Reports burned area; the same entry opens with \"The grass burns the fastest.\""
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "vegetation",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-016].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-016].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-W-018",
+      "node": "MC-W-some-fuels-wont-burn",
+      "nodeKind": "misconception",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "vegetation"
+        ],
+        "outcome": "burned-area",
+        "direction": null,
+        "condition": null,
+        "mechanism": null,
+        "plain": "For some kinds of vegetation nothing burns (as the statement says).",
+        "notes": [
+          "The claim is that the burned area stays at zero for some vegetation; none of the four directions fits: left null."
+        ]
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-some-fuels-wont-burn",
+            "quote": "Set grass, shrub and forest in three zones with identical drought, terrain and wind and run to the end; check whether every zone burns, even if the rate differs",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C4",
+            "statementsOnNode": [
+              "ST-W-001",
+              "ST-W-006",
+              "ST-W-011",
+              "ST-W-016"
+            ]
+          }
+        ],
+        "statements": null,
+        "note": "Nearest: ST-W-016 compares grass and forest and so takes both to burn.",
+        "gap": "That every vegetation in the model burns is stated nowhere as its own statement."
+      },
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "vegetation",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "burned-area",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-018].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-018].kind",
+        "learningPoint": "reading: the learning point of its first competing node in this simulation (K-LP-W-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-020",
+      "node": "MC-W-more-fuel-at-top",
+      "nodeKind": "misconception",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "spark-position"
+        ],
+        "compare": [
+          "bottom",
+          "top"
+        ],
+        "outcome": "spread",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": "more vegetation at the top of the mountain",
+        "plain": "A fire that starts at the top spreads faster because there is more vegetation there (as the statement says).",
+        "notes": []
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-more-fuel-at-top",
+            "quote": "with the same vegetation type in both zones, so fuel is equal and only the slope differs",
+            "settles": "model"
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-W-gravity",
+            "quote": "the base-start fire is the faster one",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C4",
+            "statementsOnNode": [
+              "ST-W-001",
+              "ST-W-006",
+              "ST-W-011",
+              "ST-W-016"
+            ]
+          },
+          {
+            "node": "K-LP-W-R2",
+            "statementsOnNode": [
+              "ST-W-004"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-011",
+            "onCompetingNode": true,
+            "why": "The bottom-start fire is the faster one."
+          }
+        ],
+        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement."
+      },
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "spark-position",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-020].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-020].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C4)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-021",
+      "node": "K-LP-W-C7",
+      "nodeKind": "knowledge",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "vegetation"
+        ],
+        "compare": [
+          "Forest",
+          "Forest With Suppression"
+        ],
+        "outcome": "burned-area",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": "years of putting out every fire leave more dead fuel on the ground",
+        "plain": "A forest where fires have long been put out (Forest With Suppression) has more dead fuel and burns a larger area than Forest.",
+        "notes": []
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27676:1",
+            "quote": "The simulation shows that the fire spreads farther in the forest with suppression than in the forest without suppression.",
+            "settles": "model"
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:28005:1",
+            "quote": "Make sure the students observe the dead vegetation at the bottom of the forest with suppression.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-C7",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "vegetation",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "burned-area",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "many years",
+          "basis": "reading",
+          "reason": "The build-up of fuel over years."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "A chain over years (claim-kinds.json gives the reason \"a chain over time\")."
+        }
+      ],
+      "flags": [
+        "The years of putting fires out are the history behind the label Forest With Suppression; the model runs no years (reading)."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-021].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-021].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C7].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-W-022",
+      "node": "MC-W-suppression-means-less-fuel",
+      "nodeKind": "misconception",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "vegetation"
+        ],
+        "compare": [
+          "Forest",
+          "Forest With Suppression"
+        ],
+        "outcome": "burned-area",
+        "direction": "decreases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Putting out every fire leaves less to burn later (as the statement says).",
+        "notes": []
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-suppression-means-less-fuel",
+            "quote": "One zone forest and one forest with suppression, same drought, terrain and wind; compare burned area on the graph",
+            "settles": "model"
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27676:1",
+            "quote": "The simulation shows that the fire spreads farther in the forest with suppression than in the forest without suppression.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C7",
+            "statementsOnNode": [
+              "ST-W-021",
+              "ST-W-028",
+              "ST-W-041"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-021",
+            "onCompetingNode": true,
+            "why": "Suppression leaves more fuel and a larger burned area."
+          }
+        ]
+      },
+      "learningPoint": "LP-W-C7",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "vegetation",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "burned-area",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-022].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-022].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C7)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-023",
+      "node": "MC-W-fuel-used-up",
+      "nodeKind": "misconception",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [],
+        "outcome": null,
+        "direction": null,
+        "condition": null,
+        "mechanism": "burning makes fuel disappear",
+        "plain": "What burns disappears, so a burned place has no fuel left (as the statement says).",
+        "notes": [
+          "Fuel left after a burn has no id in the vocabulary: cause and outcome left null."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-fuel-used-up",
+            "quote": "a fuel-remaining view after the burn",
+            "settles": "model-cannot-show"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C7",
+            "statementsOnNode": [
+              "ST-W-021",
+              "ST-W-028",
+              "ST-W-041"
+            ]
+          },
+          {
+            "node": "K-LP-W-C4",
+            "statementsOnNode": [
+              "ST-W-001",
+              "ST-W-006",
+              "ST-W-011",
+              "ST-W-016"
+            ]
+          }
+        ],
+        "statements": null,
+        "gap": "What burning leaves behind is stated nowhere as its own statement."
+      },
+      "learningPoint": "LP-W-C7",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "fuel",
+          "basis": "reading",
+          "reason": "Fuel is a material."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S6",
+          "basis": "reading",
+          "reason": "Answering it meets something the model cannot show (tested_by: needs a fuel-remaining view after the burn)."
+        }
+      ],
+      "flags": [
+        "The model has no fuel-remaining view (tested_by needs), so no source says what it holds after a burn."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-023].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-023].kind",
+        "learningPoint": "reading: the learning point of its first competing node in this simulation (K-LP-W-C7)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-024",
+      "node": "K-LP-W-R5",
+      "nodeKind": "knowledge",
+      "claimKind": "interaction",
+      "relation": {
+        "causes": [
+          "drought",
+          "vegetation",
+          "wind-speed"
+        ],
+        "outcome": "intensity",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Dry, thick, closely spaced vegetation together with a high wind gives the most intense fire.",
+        "notes": [
+          "Whether the three work together or only add up is not said by the wording."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:28222:1",
+            "quote": "A combination of factors (dry vegetation, high winds) will produce the most intense fires.",
+            "settles": "science",
+            "note": "States the learning goal; reports no run."
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27804:1",
+            "quote": "I made the largest fire that I could by making all the factors to their most extreme level.",
+            "settles": "model",
+            "note": "Reports a run, but about the largest fire, not the most intense one (ST-W-025 is the misconception that the two are the same)."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-R5",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "drought",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "materials",
+          "via": "vegetation",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S3",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.wildfire-model.matrix.systems-reasoning.S3.example"
+        }
+      ],
+      "flags": [
+        "engine.ts says intensity is not in the simulation's outcome and maps it to no dimension; A3P4 shows a burn index (rungs.json a3p4 showBurnIndex \"true\"). No source reports what the burn index showed for this combination."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-024].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-024].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-R5].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does"
+      }
+    },
+    {
+      "id": "ST-W-027",
+      "node": "MC-X-causes-dont-add",
+      "nodeKind": "misconception",
+      "claimKind": "interaction",
+      "relation": {
+        "causes": [
+          "wind-speed",
+          "drought"
+        ],
+        "outcome": null,
+        "direction": null,
+        "condition": null,
+        "mechanism": null,
+        "plain": "Wind and dryness each add their own part, so together they just add up (as the statement says).",
+        "notes": [
+          "The claim is that the two effects add with no interaction; the outcome is not named: left null."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-X-causes-dont-add",
+            "quote": "Run wind only, dryness only, then both on the same terrain and vegetation and check whether the effects line up the same way each time",
+            "settles": "model",
+            "note": "Tests its node's idea (a factor's effect is not steady), not whether the two effects add."
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-R5",
+            "statementsOnNode": [
+              "ST-W-024"
+            ]
+          },
+          {
+            "node": "K-LP-F-R5",
+            "statementsOnNode": []
+          },
+          {
+            "node": "K-LP-W-R1",
+            "statementsOnNode": [
+              "ST-W-002",
+              "ST-W-009",
+              "ST-W-017",
+              "ST-W-030"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-024",
+            "onCompetingNode": true,
+            "why": "Dry vegetation with high wind gives the most intense fire."
+          }
+        ],
+        "note": "ST-W-024 does not say the two work together beyond adding.",
+        "gap": "That wind and dryness work together, more than adding, is stated nowhere for wildfire."
+      },
+      "learningPoint": "LP-W-R5",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "drought",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S3",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.wildfire-model.matrix.systems-reasoning.S3.example"
+        }
+      ],
+      "flags": [
+        "The wording (effects just add up) differs from its node's idea (MC-X-causes-dont-add: a factor's effect is not steady). No source says whether the model's wind and dryness effects add or work together."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-027].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-027].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-R5)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-028",
+      "node": "K-LP-W-C7",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "vegetation"
+        ],
+        "compare": [
+          "Forest With Suppression",
+          "Forest"
+        ],
+        "outcome": null,
+        "direction": "increases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Less built-up fuel (Forest rather than Forest With Suppression) lets more trees survive a fire.",
+        "notes": [
+          "Trees surviving (unburnt islands inside the burned area) have no id in the vocabulary: outcome left null; the nearest is the region `burned`."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:28223:1",
+            "quote": "Students should see small unburnt islands in the regular forest.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-C7",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "vegetation",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "unburnt islands",
+          "basis": "reading",
+          "reason": "Where, inside the burned area, trees are left."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-028].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-028].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C7].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-W-029",
+      "node": "MC-W-fuel-used-up",
+      "nodeKind": "misconception",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [],
+        "outcome": null,
+        "direction": null,
+        "condition": null,
+        "mechanism": "burning uses the fuel up",
+        "plain": "A burned patch has no fuel left and cannot burn again (as the statement says).",
+        "notes": [
+          "Fuel left after a burn, and burning again, have no id in the vocabulary: cause and outcome left null."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-fuel-used-up",
+            "quote": "a fuel-remaining view after the burn",
+            "settles": "model-cannot-show"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C7",
+            "statementsOnNode": [
+              "ST-W-021",
+              "ST-W-028",
+              "ST-W-041"
+            ]
+          },
+          {
+            "node": "K-LP-W-C4",
+            "statementsOnNode": [
+              "ST-W-001",
+              "ST-W-006",
+              "ST-W-011",
+              "ST-W-016"
+            ]
+          }
+        ],
+        "statements": null,
+        "gap": "What burning leaves behind is stated nowhere as its own statement."
+      },
+      "learningPoint": "LP-W-C7",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "fuel",
+          "basis": "reading",
+          "reason": "Fuel is a material."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S6",
+          "basis": "reading",
+          "reason": "Answering it meets something the model cannot show (tested_by: needs a fuel-remaining view after the burn)."
+        }
+      ],
+      "flags": [
+        "The model has no fuel-remaining view (tested_by needs); no source says whether a burned cell can burn again in the model."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-029].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-029].kind",
+        "learningPoint": "reading: the learning point of its first competing node in this simulation (K-LP-W-C7)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-036",
+      "node": "K-LP-W-R6",
+      "nodeKind": "knowledge",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "fireline-button",
+          "helitack-button"
+        ],
+        "outcome": "spread",
+        "direction": "decreases",
+        "condition": {
+          "variable": null,
+          "text": "the fire has just started"
+        },
+        "mechanism": null,
+        "plain": "Firelines and helitack drops slow the fire most when used just after it starts.",
+        "notes": [
+          "Time since the spark has no id in the vocabulary: the condition variable is left null.",
+          "The controls stand for the moves they make (a fireline, a helitack drop)."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27815:1",
+            "quote": "Firelines and helitacks work best when they are applied quickly.",
+            "settles": "science",
+            "note": "States the idea; reports no run."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-R6",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "fireline and helitack placement",
+          "basis": "reading",
+          "reason": "Where the moves are made."
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "when the fire has just started",
+          "basis": "reading",
+          "reason": "A time in the fire's course."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.wildfire-model.matrix.systems-reasoning.S2.note"
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "The condition is a time in the course of the fire."
+        }
+      ],
+      "flags": [
+        "Its node K-LP-W-R6 is a practice (refining strategies by trial and error), not this content."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-036].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-036].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-R6].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does"
+      }
+    },
+    {
+      "id": "ST-W-037",
+      "node": "MC-W-mitigation-always-works",
+      "nodeKind": "misconception",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "fireline-button"
+        ],
+        "outcome": "spread",
+        "direction": "decreases",
+        "condition": {
+          "variable": null,
+          "text": "always: in any wind or drought"
+        },
+        "mechanism": null,
+        "plain": "A fireline always stops the fire once the fire reaches it (as the statement says).",
+        "notes": [
+          "\"Stops\" is read as spread falling to zero at the line."
+        ]
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-mitigation-always-works",
+            "quote": "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it",
+            "settles": "model"
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27814:1",
+            "quote": "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-R6",
+            "statementsOnNode": [
+              "ST-W-036",
+              "ST-W-043"
+            ]
+          },
+          {
+            "node": "K-LP-W-C7",
+            "statementsOnNode": [
+              "ST-W-021",
+              "ST-W-028",
+              "ST-W-041"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-044",
+            "onCompetingNode": false,
+            "why": "Severe drought makes a fire harder to contain."
+          }
+        ],
+        "note": "ST-W-044 covers drought only.",
+        "gap": "That a strong wind can carry a fire across a fireline is stated nowhere as its own statement."
+      },
+      "learningPoint": "LP-W-C8",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "fireline placement",
+          "basis": "reading",
+          "reason": "Where the line is."
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.wildfire-model.matrix.systems-reasoning.S2.note"
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-037].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-037].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C8)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-038",
+      "node": "MC-W-water-neutralises",
+      "nodeKind": "misconception",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "helitack-button"
+        ],
+        "outcome": null,
+        "direction": null,
+        "condition": null,
+        "mechanism": "water neutralises flames",
+        "plain": "Water puts a fire out by neutralising the flames (as the statement says).",
+        "notes": [
+          "What water does to the fuel or the flames has no id in the vocabulary: outcome left null."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-water-neutralises",
+            "quote": "a display of fuel moisture under a helitack drop",
+            "settles": "model-cannot-show"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-C7",
+            "statementsOnNode": [
+              "ST-W-021",
+              "ST-W-028",
+              "ST-W-041"
+            ]
+          }
+        ],
+        "statements": null,
+        "gap": "How water slows a fire is stated nowhere as its own statement."
+      },
+      "learningPoint": "LP-W-C7",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "water and fuel",
+          "basis": "reading",
+          "reason": "Water and fuel are materials."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S6",
+          "basis": "reading",
+          "reason": "Answering it meets something the model cannot show (tested_by: needs a display of fuel moisture under a helitack drop)."
+        }
+      ],
+      "flags": [
+        "The model does not show what a helitack drop does to the fuel (tested_by needs)."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-038].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-038].kind",
+        "learningPoint": "reading: the learning point of its first competing node in this simulation (K-LP-W-C7)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-039",
+      "node": "K-LP-W-P2",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "fireline-button",
+          "helitack-button"
+        ],
+        "outcome": "spread",
+        "direction": "decreases",
+        "condition": null,
+        "mechanism": null,
+        "plain": "A fire-fighting move that works makes the graph line flatter (slower spread).",
+        "notes": [
+          "'good' move is not defined by the wording; read as one that slows the fire."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:26901:1",
+            "quote": "The fire line causes a greater decrease in the slope of the line when used",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-P2",
+      "dimensions": [
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "Read from the graph line over time (claim-kinds.json reason: \"read through the graph\")."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-039].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-039].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-P2].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-W-041",
+      "node": "K-LP-W-C7",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "fireline-button",
+          "helitack-button"
+        ],
+        "outcome": "town",
+        "direction": "depends",
+        "condition": null,
+        "mechanism": null,
+        "plain": "Where firelines and helitack drops are placed changes which towns the fire reaches.",
+        "notes": []
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:26911:1",
+            "quote": "I protected the town by placing firelines near where the wildfire started.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-C7",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "placement and towns",
+          "basis": "reading",
+          "reason": "Where the moves are made and which towns are reached."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-041].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-041].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C7].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-W-044",
+      "node": "K-LP-W-C8",
+      "nodeKind": "knowledge",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "fireline-button",
+          "helitack-button"
+        ],
+        "outcome": "spread",
+        "direction": "decreases",
+        "condition": {
+          "variable": "drought",
+          "compare": [
+            "Medium Drought",
+            "Severe Drought"
+          ],
+          "text": "severe rather than moderate drought"
+        },
+        "mechanism": null,
+        "plain": "Firelines and helitack drops hold a fire back less in severe drought than in a moderate one.",
+        "notes": [
+          "'moderate' has no label of its own; read as Medium Drought.",
+          "'harder to contain' is read as the moves slowing spread less."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27818:1",
+            "quote": "In a Severe Drought condition, the land is very dry and there is a lot of fuel, so the fire gets intense and moves quickly. When this occurs, the firelines and helitacks struggle to keep up with the intensity and speed of the fire.",
+            "settles": "model"
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:26911:1",
+            "quote": "I protected the town by placing firelines near where the wildfire started.",
+            "settles": "model",
+            "note": "On A4P6, where the drought is medium (tg:W:26910:1)."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-C8",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "drought",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "fireline placement",
+          "basis": "reading",
+          "reason": "Where the moves are made."
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.wildfire-model.matrix.systems-reasoning.S2.example"
+        }
+      ],
+      "flags": [
+        "The comparison with a moderate drought rests on A4P6 answers (medium drought) set beside A5P5 answers (severe drought); no source reports both on one page."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-044].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-044].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C8].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-W-045",
+      "node": "MC-W-mitigation-always-works",
+      "nodeKind": "misconception",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "fireline-button",
+          "helitack-button"
+        ],
+        "outcome": "spread",
+        "direction": "decreases",
+        "condition": {
+          "variable": "drought",
+          "compare": [
+            "Severe Drought"
+          ],
+          "text": "even in severe drought"
+        },
+        "mechanism": null,
+        "plain": "Firelines and helitack drops contain a fire even in severe drought (as the statement says).",
+        "notes": []
+      },
+      "trueInModel": false,
+      "truth": {
+        "from": [
+          "misconception-statement",
+          "tested_by",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-mitigation-always-works",
+            "quote": "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it",
+            "settles": "model"
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:26930:1",
+            "quote": "I was not able to contain the fire.",
+            "settles": "model"
+          }
+        ]
+      },
+      "counterpart": {
+        "competesWith": [
+          {
+            "node": "K-LP-W-R6",
+            "statementsOnNode": [
+              "ST-W-036",
+              "ST-W-043"
+            ]
+          },
+          {
+            "node": "K-LP-W-C7",
+            "statementsOnNode": [
+              "ST-W-021",
+              "ST-W-028",
+              "ST-W-041"
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "id": "ST-W-044",
+            "onCompetingNode": false,
+            "why": "Severe drought makes a fire harder to contain."
+          }
+        ]
+      },
+      "learningPoint": "LP-W-C8",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "drought",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "fireline placement",
+          "basis": "reading",
+          "reason": "Where the moves are made."
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "data",
+          "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.wildfire-model.matrix.systems-reasoning.S2.example"
+        }
+      ],
+      "flags": [],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-045].misconception",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-045].kind",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C8)",
+        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)",
+        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
+        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    }
+  ],
+  "about": [
+    {
+      "id": "ST-W-002",
+      "node": "K-LP-W-R1",
+      "nodeKind": "knowledge",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-002].about"
+    },
+    {
+      "id": "ST-W-004",
+      "node": "K-LP-W-R2",
+      "nodeKind": "knowledge",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-004].about"
+    },
+    {
+      "id": "ST-W-005",
+      "node": "MC-X-confounded-comparison",
+      "nodeKind": "misconception",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-005].about"
+    },
+    {
+      "id": "ST-W-009",
+      "node": "K-LP-W-R1",
+      "nodeKind": "knowledge",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-009].about"
+    },
+    {
+      "id": "ST-W-017",
+      "node": "K-LP-W-R1",
+      "nodeKind": "knowledge",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-017].about"
+    },
+    {
+      "id": "ST-W-019",
+      "node": "MC-X-slope-height-confusion",
+      "nodeKind": "misconception",
+      "about": "representation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-019].about"
+    },
+    {
+      "id": "ST-W-025",
+      "node": "MC-W-spread-equals-intensity",
+      "nodeKind": "misconception",
+      "about": "definition-or-structure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-025].about"
+    },
+    {
+      "id": "ST-W-026",
+      "node": "MC-W-bigger-is-hotter",
+      "nodeKind": "misconception",
+      "about": "definition-or-structure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-026].about"
+    },
+    {
+      "id": "ST-W-030",
+      "node": "K-LP-W-R1",
+      "nodeKind": "knowledge",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-030].about"
+    },
+    {
+      "id": "ST-W-031",
+      "node": "K-LP-W-C5",
+      "nodeKind": "knowledge",
+      "about": "variation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-031].about"
+    },
+    {
+      "id": "ST-W-032",
+      "node": "MC-X-single-run",
+      "nodeKind": "misconception",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-032].about"
+    },
+    {
+      "id": "ST-W-033",
+      "node": "K-LP-W-C6",
+      "nodeKind": "knowledge",
+      "about": "risk-and-consequence",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-033].about"
+    },
+    {
+      "id": "ST-W-034",
+      "node": "MC-X-outcome-approach",
+      "nodeKind": "misconception",
+      "about": "variation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-034].about"
+    },
+    {
+      "id": "ST-W-035",
+      "node": "MC-X-variation-as-error",
+      "nodeKind": "misconception",
+      "about": "variation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-035].about"
+    },
+    {
+      "id": "ST-W-040",
+      "node": "MC-X-slope-not-in-science",
+      "nodeKind": "misconception",
+      "about": "representation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-040].about"
+    },
+    {
+      "id": "ST-W-042",
+      "node": "MC-X-model-is-world",
+      "nodeKind": "misconception",
+      "about": "model-limits",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-042].about"
+    },
+    {
+      "id": "ST-W-043",
+      "node": "K-LP-W-R6",
+      "nodeKind": "knowledge",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-043].about"
+    },
+    {
+      "id": "ST-W-046",
+      "node": "MC-W-wildfire-always-accidental",
+      "nodeKind": "misconception",
+      "about": "outside-the-model",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-046].about"
+    },
+    {
+      "id": "ST-W-047",
+      "node": "K-LP-W-R4",
+      "nodeKind": "knowledge",
+      "about": "model-limits",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-W-047].about"
+    },
+    {
+      "id": "ST-X-001",
+      "node": "MC-X-confounded-comparison",
+      "nodeKind": "misconception",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-X-001].about"
+    },
+    {
+      "id": "ST-X-002",
+      "node": "MC-X-single-run",
+      "nodeKind": "misconception",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-X-002].about"
+    },
+    {
+      "id": "ST-X-003",
+      "node": "MC-X-graph-as-picture",
+      "nodeKind": "misconception",
+      "about": "representation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-X-003].about"
+    },
+    {
+      "id": "ST-X-004",
+      "node": "MC-X-model-is-world",
+      "nodeKind": "misconception",
+      "about": "model-limits",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-X-004].about"
+    },
+    {
+      "id": "ST-X-005",
+      "node": "K-LP-F-R3",
+      "nodeKind": "knowledge",
+      "about": "procedure",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-X-005].about"
+    },
+    {
+      "id": "ST-X-006",
+      "node": "K-LP-C-R5",
+      "nodeKind": "knowledge",
+      "about": "variation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-X-006].about"
+    }
+  ]
+}

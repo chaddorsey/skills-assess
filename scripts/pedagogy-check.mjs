@@ -12,6 +12,7 @@ import {
   FORBIDDEN as CT_FORBIDDEN, SIMS as CT_SIMS, KINDS as CT_KINDS, FITS as CT_FITS, OBTAINED as CT_OBTAINED,
   STATUSES as CT_STATUSES, FRAMEWORK_ORDER as CT_FRAMEWORKS, closingNeeds as ctClosingNeeds, render as ctRender,
 } from './pedagogy-ct-evidence.mjs';
+import { SIMS as CLAIM_SIMS, checkClaims, loadContext as loadClaimsContext } from './pedagogy-claims.mjs';
 
 const REG_BEGIN = '<!-- BEGIN URL REGISTER';
 const REG_END = '<!-- END URL REGISTER -->';
@@ -499,6 +500,15 @@ add('C1 ct-evidence.json: every cell names entry kinds in evidence.ts or is mark
   const ck = path.join(STORE, 'authored', 'claim-kinds.json');
   const rendered = existsSync(ck) ? ctRender({ ev, claimKinds: readJson(ck), statements: readJson(path.join(STORE, 'statements.json')) }) : null;
   return checkCtEvidence(ev, evidenceKindsOf(readFile('packages/contracts/src/evidence.ts')), md, rendered, readFile);
+});
+
+add('G1 claims-wildfire.json and claims-flood.json: every approved statement once; kinds, nodes, vocabulary, counterparts and evidence match the data', () => has(STORE, 'authored', 'claims-wildfire.json') || has(STORE, 'authored', 'claims-flood.json'), () => {
+  const errs = [];
+  for (const [sim, s] of Object.entries(CLAIM_SIMS)) {
+    if (!has(ROOT, s.claims)) { errs.push(`G1: ${s.claims} is missing`); continue; }
+    errs.push(...checkClaims(readJson(path.join(ROOT, s.claims)), loadClaimsContext(sim)));
+  }
+  return errs;
 });
 
 export function runAll() {

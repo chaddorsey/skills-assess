@@ -1,0 +1,451 @@
+#!/usr/bin/env node
+// Plan 012, unit G1: the claim records of wildfire and flood (authored data in
+// docs/pedagogy/store/authored/claims-wildfire.json and claims-flood.json), their
+// check, and the owner's review sheet for each.
+//   node scripts/pedagogy-claims.mjs            write docs/pedagogy/review/claims-wildfire.md and claims-flood.md
+//   node scripts/pedagogy-claims.mjs --check    print the check's errors and exit 1 if any
+// `checkClaims` is also run by scripts/pedagogy-check.mjs, as every authored file there is.
+//
+// The vocabulary a relation may name is read from the code, never listed here:
+//  - wildfire: FRAME_VARIABLES and FRAME_OUTCOMES (packages/contracts/src/engine.ts),
+//    REGION_NAMES and ANCHOR_IDS (packages/contracts/src/sims/wildfire-model.ts); the values a
+//    cause may compare are TERRAINS, VEGETATIONS, DROUGHTS (apps/activity/src/engine/facts/setup.ts)
+//    and the SparkPosition type (engine.ts);
+//  - flood: FLOOD_SETTINGS (apps/activity/src/sims/flooding-model/reporting/dimensions.ts),
+//    FLOOD_GRAPH_SERIES and FLOOD_REGION_NAMES (packages/contracts/src/sims/flooding-model.ts)
+//    and the fields of FloodOutcome (apps/activity/src/sims/flooding-model/run-data.ts).
+// Output bytes depend on the inputs only.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ROOT } from './pedagogy/lib.mjs';
+import { constBody, arrayStrings } from './pedagogy/ts-tables.mjs';
+import { FORBIDDEN } from './pedagogy-ct-evidence.mjs';
+
+export const SIMS = {
+  'wildfire-model': {
+    short: 'wildfire', name: 'Wildfire',
+    claims: 'docs/pedagogy/store/authored/claims-wildfire.json',
+    approved: 'docs/pedagogy/store/approved-statements.json',
+    table: 'packages/contracts/src/statements/wildfire.ts',
+    sheet: 'docs/pedagogy/review/claims-wildfire.md',
+  },
+  'flooding-model': {
+    short: 'flood', name: 'Flood',
+    claims: 'docs/pedagogy/store/authored/claims-flood.json',
+    approved: 'docs/pedagogy/store/approved-statements-flood.json',
+    table: 'packages/contracts/src/statements/flood.ts',
+    sheet: 'docs/pedagogy/review/claims-flood.md',
+  },
+};
+export const DIRECTIONS = ['increases', 'decreases', 'no effect', 'depends'];
+export const TRUTH = [true, false, 'unknown'];
+export const SETTLES = ['model', 'science', 'model-cannot-show'];
+export const DIMENSIONS_ORDER = ['materials', 'space', 'time'];
+
+const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+const readJsonRoot = (f) => JSON.parse(readRoot(f));
+const strip = (t) => t.replace(/\/\/[^\n]*/g, '');
+
+// `{ key: "value" | null, … }` pairs of an object literal body.
+function pairs(body) {
+  const out = {};
+  for (const m of (body || '').matchAll(/(?:"([^"]+)"|([A-Za-z_$][\w$-]*))\s*:\s*(?:"([^"]*)"|(null))/g)) out[m[1] ?? m[2]] = m[3] ?? null;
+  return out;
+}
+const unionStrings = (text, name) => {
+  const m = new RegExp(`export type ${name}\\s*=\\s*([^;]+);`).exec(strip(text));
+  return m ? [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : [];
+};
+const interfaceFields = (text, name) => {
+  const m = new RegExp(`export interface ${name}\\s*\\{([^}]*)\\}`).exec(strip(text));
+  return m ? [...m[1].matchAll(/readonly\s+([A-Za-z_$][\w$]*)\s*:/g)].map((x) => x[1]) : [];
+};
+
+// What a relation may name in each simulation, and the dimension mappings the data gives.
+export function vocabularyOf(sim, readFile = readRoot) {
+  if (sim === 'wildfire-model') {
+    const engine = readFile('packages/contracts/src/engine.ts');
+    const model = readFile('packages/contracts/src/sims/wildfire-model.ts');
+    const setup = readFile('apps/activity/src/engine/facts/setup.ts');
+    const settings = arrayStrings(constBody(engine, 'FRAME_VARIABLES'));
+    const outcomes = arrayStrings(constBody(engine, 'FRAME_OUTCOMES'));
+    const regions = arrayStrings(constBody(model, 'REGION_NAMES'));
+    const controls = arrayStrings(constBody(model, 'ANCHOR_IDS'));
+    return {
+      sources: {
+        'FRAME_VARIABLES (packages/contracts/src/engine.ts)': settings,
+        'FRAME_OUTCOMES (packages/contracts/src/engine.ts)': outcomes,
+        'REGION_NAMES (packages/contracts/src/sims/wildfire-model.ts)': regions,
+        'ANCHOR_IDS (packages/contracts/src/sims/wildfire-model.ts)': controls,
+      },
+      ids: new Set([...settings, ...outcomes, ...regions, ...controls]),
+      values: {
+        terrain: arrayStrings(constBody(setup, 'TERRAINS')),
+        vegetation: arrayStrings(constBody(setup, 'VEGETATIONS')),
+        drought: arrayStrings(constBody(setup, 'DROUGHTS')),
+        'spark-position': unionStrings(engine, 'SparkPosition'),
+      },
+      dimension: {
+        ...pairs(constBody(engine, 'FRAME_VARIABLE_DIMENSION')),
+        ...pairs(constBody(engine, 'FRAME_OUTCOME_DIMENSION')),
+      },
+      dimensionRefs: ['packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION', 'packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION'],
+    };
+  }
+  if (sim === 'flooding-model') {
+    const dims = readFile('apps/activity/src/sims/flooding-model/reporting/dimensions.ts');
+    const model = readFile('packages/contracts/src/sims/flooding-model.ts');
+    const runData = readFile('apps/activity/src/sims/flooding-model/run-data.ts');
+    const settings = arrayStrings(constBody(dims, 'FLOOD_SETTINGS'));
+    const series = arrayStrings(constBody(model, 'FLOOD_GRAPH_SERIES'));
+    const regions = arrayStrings(constBody(model, 'FLOOD_REGION_NAMES'));
+    const outcome = interfaceFields(runData, 'FloodOutcome');
+    return {
+      sources: {
+        'FLOOD_SETTINGS (apps/activity/src/sims/flooding-model/reporting/dimensions.ts)': settings,
+        'FLOOD_GRAPH_SERIES (packages/contracts/src/sims/flooding-model.ts)': series,
+        'FLOOD_REGION_NAMES (packages/contracts/src/sims/flooding-model.ts)': regions,
+        'FloodOutcome fields (apps/activity/src/sims/flooding-model/run-data.ts)': outcome,
+      },
+      ids: new Set([...settings, ...series, ...regions, ...outcome]),
+      values: {},
+      dimension: pairs(constBody(dims, 'FLOOD_SETTING_DIMENSION')),
+      dimensionRefs: ['apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION'],
+    };
+  }
+  throw new Error(`no vocabulary for ${sim}`);
+}
+
+// The generated statement table (packages/contracts/src/statements/<sim>.ts), as rows.
+export function tableRows(text) {
+  const rows = new Map();
+  const re = /\{\s*id: "([^"]+)",\s*words: ("(?:[^"\\]|\\.)*"),\s*nodeId: "([^"]+)",\s*nodeKind: "([^"]+)",\s*pages: \[([^\]]*)\]/g;
+  for (const m of text.matchAll(re)) rows.set(m[1], { id: m[1], words: JSON.parse(m[2]), nodeId: m[3], nodeKind: m[4], pages: [...m[5].matchAll(/"([^"]+)"/g)].map((x) => x[1]) });
+  return rows;
+}
+
+export function loadContext(sim, readFile = readRoot) {
+  const s = SIMS[sim];
+  const json = (f) => JSON.parse(readFile(f));
+  const approved = json(s.approved).rows.filter((r) => r.id.startsWith('ST-') && (r.decision === 'approve' || r.decision === 'edit')).map((r) => r.id);
+  return {
+    sim,
+    approved,
+    table: tableRows(readFile(s.table)),
+    claimKinds: json('docs/pedagogy/store/authored/claim-kinds.json'),
+    misconceptions: json('docs/pedagogy/store/misconceptions.json'),
+    knowledge: json('docs/pedagogy/store/knowledge.json'),
+    lesson: json('docs/pedagogy/store/lesson.json'),
+    guidance: json('docs/pedagogy/store/teacher-guidance.json'),
+    ctEvidence: json('docs/pedagogy/store/authored/ct-evidence.json'),
+    vocab: vocabularyOf(sim, readFile),
+  };
+}
+
+function strings(x, out = []) {
+  if (typeof x === 'string') out.push(x);
+  else if (Array.isArray(x)) for (const y of x) strings(y, out);
+  else if (x && typeof x === 'object') for (const v of Object.values(x)) strings(v, out);
+  return out;
+}
+
+// Every check of unit G1 on one simulation's authored file. Returns a list of errors.
+export function checkClaims(doc, ctx) {
+  const errs = [];
+  const sim = ctx.sim;
+  const e = (m) => errs.push(`G1 ${SIMS[sim].short}: ${m}`);
+  if (doc.sim !== sim) e(`sim is "${doc.sim}", want "${sim}"`);
+  const claims = doc.claims || [], about = doc.about || [];
+  const count = new Map();
+  for (const r of [...claims, ...about]) count.set(r.id, (count.get(r.id) || 0) + 1);
+  for (const [id, n] of count) if (n > 1) e(`${id} appears ${n} times across claims and about`);
+  for (const id of ctx.approved) if (!count.has(id)) e(`${id} is approved but in neither list`);
+  const approved = new Set(ctx.approved);
+  for (const id of count.keys()) if (!approved.has(id)) e(`${id} is not an approved statement of this simulation`);
+
+  const ck = ctx.claimKinds;
+  const mcNodes = new Map(ctx.misconceptions.nodes.map((n) => [n.id, n]));
+  const kNodes = new Map(ctx.knowledge.nodes.map((n) => [n.id, n]));
+  const lps = new Set(ctx.lesson.learning_points.map((l) => l.id));
+  const tg = new Map(ctx.guidance.entries.map((x) => [x.id, x]));
+  const cells = ctx.ctEvidence.sims?.[sim]?.matrix?.['systems-reasoning'] || {};
+  const knowledgeIds = new Set([...ctx.table.values()].filter((r) => r.nodeKind === 'knowledge').map((r) => r.id));
+
+  for (const a of about) {
+    const row = ctx.table.get(a.id);
+    if (!row) { e(`about ${a.id} is not in the generated statement table`); continue; }
+    if (ck.classified?.[a.id]) e(`about ${a.id} has the claim kind "${ck.classified[a.id].kind}" in claim-kinds.json: it belongs in claims`);
+    if (ck.unclassified?.[a.id]?.about !== a.about) e(`about ${a.id} is "${a.about}", claim-kinds.json says "${ck.unclassified?.[a.id]?.about}"`);
+    if (row.nodeId !== a.node || row.nodeKind !== a.nodeKind) e(`about ${a.id} node ${a.node}/${a.nodeKind} differs from the table (${row.nodeId}/${row.nodeKind})`);
+  }
+
+  for (const r of claims) {
+    const id = r.id, row = ctx.table.get(id);
+    if (!row) { e(`${id} is not in the generated statement table`); continue; }
+    if (row.nodeId !== r.node || row.nodeKind !== r.nodeKind) e(`${id} node ${r.node}/${r.nodeKind} differs from the table (${row.nodeId}/${row.nodeKind})`);
+    const kind = ck.classified?.[id]?.kind;
+    if (!kind) e(`${id} has no claim kind in claim-kinds.json: it belongs in about`);
+    else if (r.claimKind !== kind) e(`${id} claimKind "${r.claimKind}" differs from claim-kinds.json ("${kind}")`);
+    if (!lps.has(r.learningPoint)) e(`${id} learningPoint "${r.learningPoint}" is not in lesson.json`);
+    if (r.nodeKind === 'knowledge' && !(kNodes.get(r.node)?.learning_points || []).includes(r.learningPoint)) e(`${id} learningPoint ${r.learningPoint} is not its node's (${r.node})`);
+
+    // relation
+    const rel = r.relation || {};
+    const vars = [...(rel.causes || []), rel.outcome, rel.condition?.variable].filter((v) => v !== null && v !== undefined);
+    if (!Array.isArray(rel.causes)) e(`${id} relation.causes is not a list`);
+    for (const v of vars) if (!ctx.vocab.ids.has(v)) e(`${id} relation names "${v}", which is not in the ${SIMS[sim].short} vocabulary`);
+    if (rel.direction !== null && !DIRECTIONS.includes(rel.direction)) e(`${id} direction "${rel.direction}" is not one of ${DIRECTIONS.join(', ')} or null`);
+    const nullFields = [rel.causes?.length ? null : 'causes', rel.outcome == null ? 'outcome' : null, rel.direction == null ? 'direction' : null, rel.condition && rel.condition.variable == null ? 'condition.variable' : null].filter(Boolean);
+    if (nullFields.length && !(rel.notes || []).length) e(`${id} leaves ${nullFields.join(', ')} empty with no note`);
+    const checkCompare = (variable, list, where) => {
+      const allowed = ctx.vocab.values[variable];
+      if (!allowed) { e(`${id} ${where} compares values of "${variable}", for which the code lists no values`); return; }
+      for (const v of list) if (!allowed.includes(v)) e(`${id} ${where} value "${v}" is not one of ${variable}'s (${allowed.join(', ')})`);
+    };
+    if (rel.compare) checkCompare(rel.causes?.[0], rel.compare, 'relation.compare');
+    if (rel.condition?.compare) checkCompare(rel.condition.variable, rel.condition.compare, 'relation.condition.compare');
+    if (['condition'].includes(r.claimKind) && !rel.condition) e(`${id} is a condition claim with no condition`);
+    if (['interaction', 'whole'].includes(r.claimKind) && (rel.causes || []).length < 2 && !(rel.notes || []).length) e(`${id} is an ${r.claimKind} claim naming fewer than two variables with no note`);
+    if (!rel.plain || !String(rel.plain).trim()) e(`${id} has no plain wording of its relation`);
+
+    // trueInModel and its evidence
+    if (!TRUTH.includes(r.trueInModel)) e(`${id} trueInModel ${JSON.stringify(r.trueInModel)} is not true, false or "unknown"`);
+    const evidence = r.truth?.evidence || [];
+    const settled = evidence.some((x) => x.settles === 'model');
+    if (r.trueInModel !== 'unknown' && !settled) e(`${id} trueInModel is ${r.trueInModel} with no evidence that settles the model`);
+    if (r.trueInModel === 'unknown' && !(r.flags || []).length) e(`${id} is unknown in the model with no flag`);
+    if ((r.nodeKind === 'knowledge' && r.trueInModel === false) || (r.nodeKind === 'misconception' && r.trueInModel === true)) {
+      if (!(r.flags || []).length) e(`${id} is a ${r.nodeKind} statement marked ${r.trueInModel} with no flag`);
+    }
+    for (const x of evidence) {
+      if (!SETTLES.includes(x.settles)) e(`${id} evidence settles "${x.settles}", not one of ${SETTLES.join(', ')}`);
+      if (x.source === 'tested_by') {
+        const n = mcNodes.get(x.node);
+        const entries = (n?.tested_by || []).filter((t) => t.sim === sim);
+        if (!n) { e(`${id} evidence names the node ${x.node}, which misconceptions.json does not have`); continue; }
+        if (!entries.length) { e(`${id} evidence: ${x.node} has no tested_by entry for ${sim}`); continue; }
+        const hit = entries.find((t) => [t.experiment, t.needs, t.none_possible].some((s) => typeof s === 'string' && s.includes(x.quote)));
+        if (!hit) e(`${id} evidence quote is not in ${x.node}'s ${sim} tested_by: "${x.quote}"`);
+        else if (x.settles === 'model' && (hit.needs || hit.none_possible)) e(`${id} evidence from ${x.node} settles the model, but that tested_by entry is needs or none_possible`);
+        else if (x.settles === 'model-cannot-show' && !(hit.needs || hit.none_possible)) e(`${id} evidence from ${x.node} says the model cannot show it, but that tested_by entry has neither needs nor none_possible`);
+      } else if (x.source === 'teacher-edition') {
+        const t = tg.get(x.entry);
+        if (!t) { e(`${id} evidence names ${x.entry}, which teacher-guidance.json does not have`); continue; }
+        if (t.module !== sim) e(`${id} evidence ${x.entry} is from ${t.module}, not ${sim}`);
+        if (!Object.values(t.expects || {}).some((v) => String(v).includes(x.quote))) e(`${id} evidence quote is not in ${x.entry}'s expects: "${x.quote}"`);
+        if (x.settles === 'model-cannot-show') e(`${id} evidence ${x.entry}: a teacher-edition quote cannot say the model cannot show it`);
+      } else e(`${id} evidence source "${x.source}" is not tested_by or teacher-edition`);
+    }
+
+    // counterpart
+    if (r.nodeKind === 'knowledge') { if (r.counterpart !== null) e(`${id} is a knowledge statement with a counterpart`); }
+    else {
+      const comp = ctx.misconceptions.edges.filter((x) => x.from === r.node && x.type === 'competes-with').map((x) => x.to);
+      const c = r.counterpart;
+      if (!c) e(`${id} is a misconception statement with no counterpart`);
+      else {
+        const got = (c.competesWith || []).map((x) => x.node);
+        if (JSON.stringify(got) !== JSON.stringify(comp)) e(`${id} counterpart.competesWith ${got.join(', ')} differs from misconceptions.json (${comp.join(', ')})`);
+        for (const x of c.competesWith || []) {
+          const onNode = ctx.approved.filter((sid) => ctx.table.get(sid)?.nodeId === x.node && ctx.table.get(sid)?.nodeKind === 'knowledge');
+          if (JSON.stringify(onNode) !== JSON.stringify(x.statementsOnNode)) e(`${id} counterpart ${x.node} statementsOnNode differs from the table (${onNode.join(', ') || 'none'})`);
+        }
+        if (c.statements !== null) {
+          if (!Array.isArray(c.statements) || !c.statements.length) e(`${id} counterpart.statements is neither null nor a non-empty list`);
+          for (const x of c.statements || []) {
+            if (!knowledgeIds.has(x.id) || !approved.has(x.id)) { e(`${id} counterpart ${x.id} is not an approved knowledge statement of this simulation`); continue; }
+            const on = comp.includes(ctx.table.get(x.id).nodeId);
+            if (x.onCompetingNode !== on) e(`${id} counterpart ${x.id} onCompetingNode is ${x.onCompetingNode}, the data says ${on}`);
+          }
+        } else if (!c.gap) e(`${id} has no counterpart statement and no gap saying what is missing`);
+        for (const n of comp) if (!kNodes.has(n)) e(`${id} competes with ${n}, which knowledge.json does not have`);
+      }
+    }
+
+    // dimensions
+    for (const d of r.dimensions || []) {
+      if (!DIMENSIONS_ORDER.includes(d.dimension)) e(`${id} dimension "${d.dimension}" is not one of ${DIMENSIONS_ORDER.join(', ')}`);
+      if (d.basis === 'data') {
+        if (ctx.vocab.dimension[d.via] !== d.dimension) e(`${id} dimension ${d.dimension} via ${d.via} is marked data, but the mapping gives ${ctx.vocab.dimension[d.via] ?? 'nothing'}`);
+        if (!ctx.vocab.dimensionRefs.includes(d.ref)) e(`${id} dimension ref "${d.ref}" is not one of the mappings`);
+      } else if (d.basis !== 'reading' || !d.reason) e(`${id} dimension ${d.dimension} via ${d.via} is neither data nor a reading with a reason`);
+    }
+    // a data mapping that applies must be listed
+    for (const v of vars) {
+      const dim = ctx.vocab.dimension[v];
+      if (dim && !(r.dimensions || []).some((d) => d.via === v && d.dimension === dim)) e(`${id} names ${v}, which the data maps to ${dim}, but does not list it`);
+    }
+
+    // systems
+    for (const s of r.systems || []) {
+      const cell = cells[s.entry];
+      if (!cell) { e(`${id} systems entry "${s.entry}" has no cell for ${sim} in ct-evidence.json`); continue; }
+      const named = [cell.example, cell.note].some((t) => t && new RegExp(`\\b${id}\\b`).test(t));
+      if (s.basis === 'data' && !named) e(`${id} systems ${s.entry} is marked data, but the ${sim} ${s.entry} cell does not name it`);
+      if (s.basis === 'reading' && !s.reason) e(`${id} systems ${s.entry} is a reading with no reason`);
+      if (s.basis !== 'data' && s.basis !== 'reading') e(`${id} systems ${s.entry} basis "${s.basis}"`);
+    }
+    for (const [entry, cell] of Object.entries(cells)) {
+      if ([cell.example, cell.note].some((t) => t && new RegExp(`\\b${id}\\b`).test(t)) && !(r.systems || []).some((s) => s.entry === entry && s.basis === 'data'))
+        e(`${id} is named by the ${sim} ${entry} cell, but its systems do not list ${entry} as data`);
+    }
+    if (!r.basis || !['node', 'claimKind', 'learningPoint', 'relation', 'trueInModel'].every((k) => typeof r.basis[k] === 'string' && /^(data|reading)\b/.test(r.basis[k]))) e(`${id} basis does not say data or reading for every field`);
+  }
+
+  for (const s of strings(doc)) for (const w of FORBIDDEN) if (s.toLowerCase().includes(w)) e(`forbidden word "${w}" in "${s.slice(0, 80)}"`);
+  return errs;
+}
+
+// ---- The review sheet -------------------------------------------------------------
+const truthWord = (t) => (t === true ? 'true' : t === false ? 'false' : 'unknown');
+const fmtVar = (v) => `\`${v}\``;
+
+export function renderSheet(doc, ctx) {
+  const sim = ctx.sim, S = SIMS[sim];
+  const lpText = new Map(ctx.lesson.learning_points.map((l) => [l.id, l.text]));
+  const nodeText = new Map([...ctx.knowledge.nodes, ...ctx.misconceptions.nodes].map((n) => [n.id, n.text]));
+  const claims = doc.claims;
+  const L = [];
+  L.push(`# ${S.name}: claim records for review (plan 012, unit G1)`);
+  L.push('');
+  L.push(`GENERATED by \`node scripts/pedagogy-claims.mjs\` from \`${S.claims}\`, the approved statement table`);
+  L.push(`\`${S.table}\` and the stores in \`docs/pedagogy/store/\`. Do not edit except the \`Owner:\` lines.`);
+  L.push('');
+  L.push('**What this is.** Every approved statement that states a claim about how the simulation behaves, one block each,');
+  L.push('grouped under the learning point it belongs to (decision D1). For each: the approved wording, its claim kind,');
+  L.push('the relation in plain words and in the simulation\'s own setting and outcome names, whether it holds in the');
+  L.push('simulation and on what evidence, the true claim a misconception statement competes with, and the dimensions');
+  L.push('(materials, space, time) and systems-profile entries (S1 to S6) it can evidence. "data" means a repository file');
+  L.push('says it; "reading" means the drafting agent concluded it. Nothing here is shown to a student.');
+  L.push('');
+  L.push('**Reviewing the claim kinds here also settles plan 010\'s ruling S6** (the owner reviews the systems lens:');
+  L.push('`docs/pedagogy/store/authored/claim-kinds.json`, `reviewed_by_owner: false`) for this simulation\'s approved');
+  L.push('statements, the claims below and the "about" labels at the end; Connected Bio\'s are not in plan 012. Ruling S6');
+  L.push('is the sixth of plan 010\'s owner rulings; it is not the profile entry S6 ("a named limit of the model") used below.');
+  L.push('');
+  L.push('**How to answer.** On each `Owner:` line keep `approve`, or write `change:` and what to change. A claim marked');
+  L.push('`unknown` in the model is one the sources do not settle; say what the model does if you know, or leave it.');
+  L.push('');
+  // summary
+  const byKind = {}, byTruth = { true: 0, false: 0, unknown: 0 };
+  for (const r of claims) { byKind[r.claimKind] = (byKind[r.claimKind] || 0) + 1; byTruth[truthWord(r.trueInModel)]++; }
+  const kinds = ['effect', 'condition', 'interaction', 'mechanism', 'whole'];
+  const noCounterpart = claims.filter((r) => r.counterpart && r.counterpart.statements === null).map((r) => r.id);
+  const offNode = claims.filter((r) => r.counterpart?.statements?.some((x) => !x.onCompetingNode)).map((r) => r.id);
+  const flagged = claims.filter((r) => (r.flags || []).length);
+  const nulls = claims.filter((r) => !(r.relation.causes || []).length || r.relation.outcome == null || r.relation.direction == null);
+  L.push('## Summary');
+  L.push('');
+  L.push('| | Count |');
+  L.push('|---|---|');
+  L.push(`| Approved statements | ${ctx.approved.length} |`);
+  L.push(`| Claims (this sheet) | ${claims.length} |`);
+  L.push(`| "About" statements (not claims; listed at the end) | ${doc.about.length} |`);
+  for (const k of kinds) L.push(`| Claims of kind ${k} | ${byKind[k] || 0} |`);
+  L.push(`| Knowledge / misconception statements | ${claims.filter((r) => r.nodeKind === 'knowledge').length} / ${claims.filter((r) => r.nodeKind === 'misconception').length} |`);
+  L.push(`| True in the model / false / unknown | ${byTruth.true} / ${byTruth.false} / ${byTruth.unknown} |`);
+  L.push(`| Misconception statements whose true claim is stated nowhere (counterpart: none) | ${noCounterpart.length}${noCounterpart.length ? ': ' + noCounterpart.join(', ') : ''} |`);
+  L.push(`| Misconception statements whose counterpart is on a node they do not compete with | ${offNode.length}${offNode.length ? ': ' + offNode.join(', ') : ''} |`);
+  const gaps = claims.filter((r) => r.counterpart?.gap).map((r) => r.id);
+  L.push(`| Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | ${gaps.length}${gaps.length ? ': ' + gaps.join(', ') : ''} |`);
+  L.push(`| Claims with a cause, outcome or direction left empty | ${nulls.length} |`);
+  L.push(`| Claims with at least one flag | ${flagged.length} |`);
+  L.push('');
+  L.push('**The vocabulary** a relation may name (read from the code by the script):');
+  L.push('');
+  for (const [src, ids] of Object.entries(ctx.vocab.sources)) L.push(`- ${src}: ${ids.map(fmtVar).join(', ')}`);
+  L.push('');
+  L.push('**When evidence settles the model.** A tested_by entry for this simulation with no `needs` (an experiment in this');
+  L.push('simulation that tells the idea apart from the competing one), a tested_by text that says what the model shows, or');
+  L.push('a teacher-edition answer that reports what a run or the simulation showed. A teacher-edition answer that states the');
+  L.push('idea without tying it to the simulation settles the science only, and the claim stays `unknown`.');
+  L.push('');
+  // groups
+  const order = [];
+  for (const r of claims) if (!order.includes(r.learningPoint)) order.push(r.learningPoint);
+  order.sort((a, b) => ctx.lesson.learning_points.findIndex((l) => l.id === a) - ctx.lesson.learning_points.findIndex((l) => l.id === b));
+  const rivalsOf = (id) => claims.filter((r) => r.counterpart?.statements?.some((x) => x.id === id)).map((r) => r.id);
+  for (const lp of order) {
+    L.push(`## ${lp}`);
+    L.push('');
+    L.push(`> ${lpText.get(lp)}`);
+    L.push('');
+    for (const r of claims.filter((x) => x.learningPoint === lp)) {
+      const row = ctx.table.get(r.id);
+      const rel = r.relation;
+      L.push(`### ${r.id} · ${r.claimKind} · ${r.nodeKind} statement`);
+      L.push('');
+      L.push(`> ${row.words}`);
+      L.push('');
+      const ownLp = ctx.knowledge.nodes.find((n) => n.id === r.node)?.learning_points?.[0];
+      L.push(`- **Node:** ${r.node}${ownLp === lp ? ' (the learning point above)' : ': ' + nodeText.get(r.node)}`);
+      L.push(`- **Pages:** ${row.pages.join(', ') || 'none'}`);
+      const causes = (rel.causes || []).length ? rel.causes.map(fmtVar).join(' + ') : '(none: see notes)';
+      const cmp = rel.compare ? ` (${rel.compare.join(' → ')})` : '';
+      const cond = rel.condition ? `; condition: ${rel.condition.variable ? fmtVar(rel.condition.variable) + ' ' : ''}${rel.condition.compare ? '(' + rel.condition.compare.join(' → ') + ') ' : ''}${rel.condition.text}` : '';
+      const mech = rel.mechanism ? `; mechanism named: ${rel.mechanism}` : '';
+      L.push(`- **Relation:** ${rel.plain}`);
+      L.push(`  - ${causes}${cmp} → ${rel.outcome ? fmtVar(rel.outcome) : '(none: see notes)'}: ${rel.direction ?? '(none: see notes)'}${cond}${mech}`);
+      for (const n of rel.notes || []) L.push(`  - Note: ${n}`);
+      L.push(`- **In the model: ${truthWord(r.trueInModel)}** (${r.truth.from.join(', ')})`);
+      for (const x of r.truth.evidence) {
+        const where = x.source === 'tested_by' ? `tested_by of ${x.node}` : `teacher edition ${x.entry} (${ctx.guidance.entries.find((t) => t.id === x.entry)?.page ?? '?'})`;
+        L.push(`  - ${where}, settles ${x.settles}: "${x.quote}"${x.note ? ` (${x.note})` : ''}`);
+      }
+      if (r.counterpart) {
+        const c = r.counterpart;
+        const comp = c.competesWith.map((x) => `${x.node} (${x.statementsOnNode.join(', ') || 'no statement here'})`).join('; ');
+        L.push(`- **Competes with (data):** ${comp}`);
+        if (c.statements) L.push(`- **Counterpart (reading):** ${c.statements.map((x) => `${x.id}${x.onCompetingNode ? '' : ' (not on a competing node)'}: ${x.why}`).join('; ')}`);
+        else L.push('- **Counterpart (reading): none.** The true claim is stated nowhere as an approved statement.');
+        if (c.note) L.push(`  - Note: ${c.note}`);
+        if (c.gap) L.push(`  - Gap (for unit G2): ${c.gap}`);
+      } else {
+        const rv = rivalsOf(r.id);
+        L.push(`- **Misconception statements that name it as their counterpart:** ${rv.join(', ') || 'none'}`);
+      }
+      L.push(`- **Dimensions:** ${(r.dimensions || []).map((d) => `${d.dimension} (${d.via}; ${d.basis === 'data' ? 'data: ' + d.ref.split(' ').pop() : 'reading: ' + d.reason})`).join('; ') || 'none'}`);
+      L.push(`- **Systems:** ${(r.systems || []).map((s) => `${s.entry} (${s.basis === 'data' ? 'data: ct-evidence.json ' + s.ref.split('.').slice(-2).join(' ') + ' names it' : 'reading: ' + s.reason})`).join('; ') || 'none'}`);
+      for (const f of r.flags || []) L.push(`- **Flag:** ${f}`);
+      L.push('- Owner: approve | change:');
+      L.push('');
+    }
+  }
+  L.push('## The "about" statements (not claims)');
+  L.push('');
+  L.push('Approved statements with no claim kind in `claim-kinds.json`: they are about inquiry, representation, the');
+  L.push('model\'s limits and so on, and are kept apart from the claims (decision D1). Listed as they stand; the label is');
+  L.push('`claim-kinds.json`\'s `unclassified.<id>.about`.');
+  L.push('');
+  L.push('| Id | About | Node | Wording | Owner: approve \\| change: |');
+  L.push('|---|---|---|---|---|');
+  for (const a of doc.about) L.push(`| ${a.id} | ${a.about} | ${a.node} | ${ctx.table.get(a.id)?.words.replace(/\|/g, '\\|') ?? ''} | |`);
+  L.push('');
+  return L.join('\n');
+}
+
+export function run({ check = false, readFile = readRoot, write = true, outDir = null } = {}) {
+  const errs = [], sheets = {};
+  for (const sim of Object.keys(SIMS)) {
+    const ctx = loadContext(sim, readFile);
+    const doc = JSON.parse(readFile(SIMS[sim].claims));
+    errs.push(...checkClaims(doc, ctx));
+    if (!check) sheets[sim] = renderSheet(doc, ctx);
+  }
+  if (check || errs.length) return { errs, sheets };
+  if (write) for (const [sim, md] of Object.entries(sheets)) {
+    const out = outDir ? path.join(outDir, path.basename(SIMS[sim].sheet)) : path.join(ROOT, SIMS[sim].sheet);
+    mkdirSync(path.dirname(out), { recursive: true });
+    writeFileSync(out, md);
+  }
+  return { errs, sheets };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const check = process.argv.includes('--check');
+  const { errs } = run({ check });
+  for (const x of errs) console.error(x);
+  if (errs.length) { console.error(`${errs.length} problem(s)`); process.exit(1); }
+  console.log(check ? 'pedagogy-claims: check passed' : `pedagogy-claims: wrote ${Object.values(SIMS).map((s) => s.sheet).join(', ')}`);
+}
