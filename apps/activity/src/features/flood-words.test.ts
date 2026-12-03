@@ -11,7 +11,7 @@ import { createMemoryStore } from "../evidence/store";
 import { floodThinkingFact } from "../sims/flooding-model/facts/thinking";
 import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import { createSurface } from "../surface";
-import { FLOOD_WORDS_UNREVIEWED, mountFloodWords } from "./flood-words";
+import { FLOOD_WORDS, mountFloodWords } from "./flood-words";
 
 const PAGE = "a2p1";
 const ev = (name: string, data: unknown = null): StreamEvent => ({ name, data, at: 0 });
@@ -86,7 +86,7 @@ describe("mountFloodWords", () => {
     expect(floodThinkingFact(r.entries(), PAGE)).toEqual({ versionSeqs: [], latestSeq: null, latestVersion: null });
 
     save.click();
-    expect(status.textContent).toBe(FLOOD_WORDS_UNREVIEWED.nothingYet);
+    expect(status.textContent).toBe(FLOOD_WORDS.nothingYet);
     expect(thinking(r)).toHaveLength(0);
 
     area.value = "More rain makes a bigger flood.";
@@ -95,7 +95,7 @@ describe("mountFloodWords", () => {
     area.dispatchEvent(new Event("input", { bubbles: true }));
     save.click();
     save.click();
-    expect(status.textContent).toBe(FLOOD_WORDS_UNREVIEWED.alreadySaved);
+    expect(status.textContent).toBe(FLOOD_WORDS.alreadySaved);
 
     const v = thinking(r);
     expect(v.map((e) => [e.version, e.previousSeq, e.text])).toEqual([

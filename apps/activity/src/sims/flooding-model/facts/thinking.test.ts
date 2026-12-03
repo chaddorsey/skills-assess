@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { createRecord } from "../../../evidence/record";
 import { createMemoryStore } from "../../../evidence/store";
 import { floodRunLifecycle } from "../run-lifecycle";
+import { deriveFloodFacts } from "./fold";
 import { floodThinkingFact } from "./thinking";
 
 const draft = (text: string, version: number, previousSeq: number | null) =>
@@ -33,6 +34,14 @@ describe("floodThinkingFact", () => {
     expect(floodThinkingFact(entries, "a2p1")).toEqual(expected["a2p1"]);
     expect(floodThinkingFact(entries, "a2p6")).toEqual(expected["a2p6"]);
     expect(floodThinkingFact(entries, "a4p5")).toEqual(expected["a4p5"]);
+  });
+  it("is the `thinking` field of the fold's facts, equal to the committed expected value", () => {
+    const entries = record();
+    const expected = JSON.parse(readFileSync(new URL("thinking.expected.json", import.meta.url), "utf8"));
+    expect(deriveFloodFacts(entries, "a2p1").thinking).toEqual(expected["a2p1"]);
+    expect(deriveFloodFacts(entries, "a2p6").thinking).toEqual(expected["a2p6"]);
+    expect(deriveFloodFacts(entries, "a4p5").thinking).toEqual(expected["a4p5"]);
+    expect(deriveFloodFacts(entries, "a2p1").thinking.latestSeq).toBe(6);
   });
   it("holds no words", () => {
     expect(JSON.stringify(floodThinkingFact(record(), "a2p1"))).not.toMatch(/one|two|three|elsewhere/);

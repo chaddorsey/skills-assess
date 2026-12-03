@@ -172,12 +172,18 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
 
 ### Tier 3: the student's words on flood
 
-- [ ] **F8: A place for words.** A free-text box on flood with no sentence frame (the existing
+- [x] **F8: A place for words.** A free-text box on flood with no sentence frame (the existing
   `thinking` entry allows a null frame), behind the same switch as F4. Wildfire's framed box and
   `FRAME_VARIABLES` are untouched.
   **Done when:** an end-to-end test writes and revises a thought on a flood page and the record holds
   the versions; the fold's `thinking` fact carries the latest version's seq; the reporting extractor's
   thinking items fire on flood.
+  **Amendment 2026-12-03 (orchestrator):** the `thinking` fact is a field of `FloodFacts` and so of the
+  flood snapshot (`facts.thinking`: `versionSeqs`, `latestSeq`, `latestVersion`; seqs and a version
+  number only, never words). F8 first shipped it as a separate reader because F4 had pinned "no
+  `thinking` under `facts`" (`snapshot.test.ts`), the snapshot schema, `no-score.test.ts`'s numeric table
+  and seven expected-facts files; the plan's wording "the fold's `thinking` fact" governs, so exactly
+  those pins were changed (see `docs/completion/011-F8.md`, "Follow-up"). `floodOffer.thinkingBox` is unchanged.
 
 **Order:** owner decisions → F1 → F2 → F3 · F5 → F4; then F6 → F7; F8 at any point after F4. The plan
 may be stopped after tier 1 or tier 2.

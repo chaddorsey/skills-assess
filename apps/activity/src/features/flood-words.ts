@@ -28,10 +28,11 @@ import { latestVersions, planSave, runLabel } from "./thinking";
 
 const FLOOD_KEY = "flooding-model";
 
-// UNREVIEWED student-facing wording (plan 011, F8): kept minimal and in one
-// place so the owner can review or replace it. Nothing here is a score, level
-// or verdict.
-export const FLOOD_WORDS_UNREVIEWED = {
+// Student-facing wording of the box. Approved as written by the owner,
+// 2026-12-03: "Also accept the wording to review and leave the reporting on
+// flood for now." Kept minimal and in one place. Nothing here is a score,
+// level or verdict.
+export const FLOOD_WORDS = {
   legend: "What I think",
   label: "Write what you think.",
   runSlot: "The run that shows it",
@@ -64,7 +65,7 @@ export function mountFloodWords(
   if (!floodFactsOn(search)) return null;
   if (ctx.sim.key !== FLOOD_KEY) return null; // `factsRefused` is already set by mountFloodFacts
   ctx.surface.root.dataset.words = "flood";
-  const W = FLOOD_WORDS_UNREVIEWED;
+  const W = FLOOD_WORDS;
   const pageEntries = (): EvidenceEntry[] => record.entries().filter((e) => e.rung === page);
 
   const set = el("fieldset", { class: "thinking-box", "data-testid": "flood-words" });

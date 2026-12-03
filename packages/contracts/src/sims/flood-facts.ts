@@ -117,7 +117,7 @@ export const FLOOD_FACTS_NOT_OBSERVABLE = [
   },
   {
     what: "statements-and-thinking",
-    reason: "Not part of this fold: statement answers are read from their own entries by the flood snapshot (plan 011, F4); flood has no thinking box yet (F8).",
+    reason: "Statement answers are not in these facts (the flood snapshot reads them from their own entries, F4). Nor are the student's words: `thinking` holds only the seqs and version numbers of the versions written (F8).",
   },
 ] as const satisfies readonly FloodNotObservable[];
 
@@ -370,17 +370,18 @@ export interface FloodFacts {
   readonly inProgress: FloodOpenRunFacts | null;
   readonly coverage: FloodCoverageFacts;
   readonly consulted: readonly FloodConsultedFact[];
+  // Plan 011, F8: the versions written in the free-text box, as seqs (see FloodThinkingFact).
+  readonly thinking: FloodThinkingFact;
   readonly notObservable: readonly FloodNotObservable[];
 }
 
 // ---- The student's words on one flood page (plan 011, unit F8).
 //
-// Derived from the record's `thinking` entries (box "think", frame null) of
-// the page, by floodThinkingFact (apps/activity/src/sims/flooding-model/facts/
-// thinking.ts). It holds seqs and a version number only: never the words. It
-// is a separate reader and NOT a field of FloodFacts: FloodFacts is pinned
-// exactly by the flood snapshot's schema, its test and seven expected-facts
-// files (see docs/completion/011-F8.md).
+// Derived from the record's `thinking` entries (box "think") of the page, by
+// floodThinkingFact (apps/activity/src/sims/flooding-model/facts/thinking.ts),
+// which the fold calls. It holds seqs and a version number only: never the
+// words. It is the `thinking` field of FloodFacts (the owner's amendment to
+// plan 011 unit F8; docs/completion/011-F8.md, "Follow-up").
 export interface FloodThinkingFact {
   // Seqs of the page's written or revised versions, oldest first.
   readonly versionSeqs: readonly number[];

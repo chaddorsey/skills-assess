@@ -476,6 +476,11 @@
       "whileRunOpenFromSeq": 7
     }
   ],
+  "thinking": {
+    "versionSeqs": [],
+    "latestSeq": null,
+    "latestVersion": null
+  },
   "notObservable": [
     {
       "what": "time-course",
@@ -499,7 +504,7 @@
     },
     {
       "what": "statements-and-thinking",
-      "reason": "Not part of this fold: statement answers are read from their own entries by the flood snapshot (plan 011, F4); flood has no thinking box yet (F8)."
+      "reason": "Statement answers are not in these facts (the flood snapshot reads them from their own entries, F4). Nor are the student's words: `thinking` holds only the seqs and version numbers of the versions written (F8)."
     }
   ]
 }

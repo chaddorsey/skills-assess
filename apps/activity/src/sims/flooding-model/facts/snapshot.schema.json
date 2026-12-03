@@ -285,6 +285,7 @@
         "inProgress",
         "coverage",
         "consulted",
+        "thinking",
         "notObservable"
       ],
       "additionalProperties": false,
@@ -359,6 +360,38 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/consulted"
+          }
+        },
+        "thinking": {
+          "type": "object",
+          "required": [
+            "versionSeqs",
+            "latestSeq",
+            "latestVersion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "versionSeqs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "latestSeq": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "latestVersion": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
           }
         },
         "notObservable": {

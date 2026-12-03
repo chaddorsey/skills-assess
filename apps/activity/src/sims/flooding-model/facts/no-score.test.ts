@@ -81,6 +81,9 @@ export const NUMERIC_FIELDS: ReadonlyMap<string, string> = new Map<string, strin
   ["consulted[].seqs[]", "seq of a student's event that consulted it"],
   ["consulted[].followsRun", "run number of the last completed run before it"],
   ["consulted[].whileRunOpenFromSeq", "seq of the SimulationStarted of the run open then"],
+  ["thinking.versionSeqs[]", "seq of a version of the student's words written on the page (never the words)"],
+  ["thinking.latestSeq", "seq of the latest version of the student's words written on the page"],
+  ["thinking.latestVersion", "count: the version number of the latest version (versions count from 1 on the page)"],
   // Plan 011, unit F7: a run's time course (facts/time-course.ts), where the
   // record holds one. Each is an area, a depth, hours (as a count), days,
   // counts or a seq; none is a score.
@@ -141,8 +144,19 @@ const syntheticStream = (): SyntheticStream => {
     .restart()
     .start({ rain: "extreme", storm: 3, period: "future", levees: ten.slice(0, 3) });
 };
+// Plan 011, F8: words written on the page (two versions), so the thinking fact's numbers are reached.
+const withWords = (entries: EvidenceEntry[], page: string): EvidenceEntry[] => {
+  let seq = entries.at(-1)!.seq;
+  let previousSeq: number | null = null;
+  for (const version of [1, 2]) {
+    const e = { seq: ++seq, at: 0, rung: page, kind: "thinking", box: "think", version, previousSeq, text: "w", because: "", frame: null, evidence: [], ideaSource: "student", kept: false, assistance: "unaided", supportSeq: null } as unknown as EvidenceEntry;
+    entries.push(e);
+    previousSeq = e.seq;
+  }
+  return entries;
+};
 function synthetic(): FloodFacts {
-  return factsOfStream(syntheticStream().events, "no-score", "a5p5");
+  return deriveFloodFacts(withWords(floodPageEntries(syntheticStream().events, "no-score", "a5p5"), "a5p5"), "a5p5");
 }
 
 // Plan 011, F7: the real captured record with its measured series (the only
@@ -234,6 +248,7 @@ function snapshotsOf(): { name: string; snapshot: FloodSnapshot }[] {
   streams.push({ name: `${CAPTURED_FIXTURE} with series`, page: "a1p7", stream: [], entries: capturedWithSeriesEntries() });
   return streams.map(({ name, stream, page, entries: given }) => {
     const entries = given ?? floodPageEntries(stream, `no-score-${name}`, page);
+    if (name === "synthetic") withWords(entries, page);
     let seq = entries.at(-1)!.seq;
     const add = (draft: object) => {
       const e = { seq: ++seq, at: 0, rung: page, ...draft } as EvidenceEntry;

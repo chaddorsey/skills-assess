@@ -188,6 +188,7 @@ const FACTS_SCHEMA: Json = obj({
   inProgress: nullable(obj({ startedSeq: seq, settings: ref("settings") })),
   coverage: ref("coverage"),
   consulted: arr(ref("consulted")),
+  thinking: obj({ versionSeqs: arr(seq), latestSeq: seqOrNull, latestVersion: seqOrNull }),
   notObservable: arr(obj({ what: str, reason: str }, {}, ["reason"])),
 });
 

@@ -127,7 +127,13 @@ describe("the flood snapshot's schema", () => {
     fail({ ...good, statements: [{ ...st[0], words: row(st[0].id).words }, ...st.slice(1)] }, "unknown key words");
     const runs = good.facts.runs as any[];
     fail({ ...good, facts: { ...good.facts, runs: [{ ...runs[0], sessionId: "s" }, ...runs.slice(1)] } }, "unknown key sessionId");
-    fail({ ...good, facts: { ...good.facts, thinking: { text: "t" } } }, "unknown key thinking");
+    // Plan 011, F8 (the owner's amendment): `facts.thinking` is the seqs and a version
+    // number of the versions written. Any key carrying the student's words still fails.
+    expect(checkSchema(schema, good)).toEqual([]);
+    fail({ ...good, facts: { ...good.facts, thinking: { ...good.facts.thinking, text: "t" } } }, "unknown key text");
+    fail({ ...good, facts: { ...good.facts, thinking: { ...good.facts.thinking, words: "t" } } }, "unknown key words");
+    fail({ ...good, facts: { ...good.facts, thinking: { ...good.facts.thinking, latestSeq: "a thought" } } }, "latestSeq");
+    fail({ ...good, facts: { ...good.facts, thinkingText: "t" } }, "unknown key thinkingText");
     fail({ ...good, conditions: { ...good.conditions, thinkingText: "t" } }, "unknown key thinkingText");
     fail({ ...good, pageRow: { ...good.pageRow, askSources: [] } }, "unknown key askSources");
     const node = Object.keys(good.ideas).find((k) => good.ideas[k].status === "observed")!;

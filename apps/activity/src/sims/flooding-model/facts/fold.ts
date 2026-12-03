@@ -44,6 +44,7 @@ import { floodRunData, type FloodOutcome } from "../run-data";
 import { floodConsulted } from "./consulted";
 import { floodDifferences } from "./difference";
 import { FLOOD_SETTINGS, floodRunSettings, leveeKey } from "./settings";
+import { floodThinkingFact } from "./thinking";
 import { compareTimeCourses, timeCourseFacts } from "./time-course";
 
 const TABLE: readonly FloodPageRow[] = FLOOD_PAGE_TABLE;
@@ -143,6 +144,7 @@ export function deriveFloodFacts(entries: readonly EvidenceEntry[], page: string
       events,
       runs.map((r) => [r.run, r.endedSeq] as const),
     ),
+    thinking: floodThinkingFact(mine, page),
     notObservable: FLOOD_FACTS_NOT_OBSERVABLE,
   };
 }
