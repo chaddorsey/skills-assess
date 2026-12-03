@@ -1,0 +1,253 @@
+{
+ "env": {
+  "at": "2026-12-03T14:12:22.101Z",
+  "load1": 11.466796875
+ },
+ "loadMs": 19107,
+ "iframeSrc": "/sim/wildfire-model/index.html?preset=shrubThreeZone&helitackAvailable=false&fireLineAvailable=false&showBurnIndex=true&severeDroughtAvailable=false&showZoneLines",
+ "model": {
+  "preset": "shrubThreeZone",
+  "zonesCount": 3,
+  "zones": [
+   {
+    "terrain": "Mountains",
+    "vegetation": "Shrub",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Foothills",
+    "vegetation": "Shrub",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Plains",
+    "vegetation": "Shrub",
+    "drought": "Mild Drought"
+   }
+  ],
+  "wind": {
+   "speed": 0,
+   "direction": 0,
+   "mph": 0
+  },
+  "sparks": [],
+  "remainingSparks": 3,
+  "townsDrawn": [],
+  "townsInConfig": [],
+  "config": {
+   "fireLineAvailable": false,
+   "helitackAvailable": false,
+   "showBurnIndex": true,
+   "severeDroughtAvailable": false,
+   "forestWithSuppressionAvailable": true,
+   "droughtIndexLocked": false,
+   "showZoneLines": true,
+   "showVegetationKey": false,
+   "elevation": null,
+   "windScaleFactor": 0.2,
+   "fireSurvivalProbability": 0.1,
+   "unburntIslandProbability": 0.5,
+   "maxFireLineLength": 15000,
+   "fireLineDelay": 1440,
+   "helitackDelay": 240
+  },
+  "started": false,
+  "running": false,
+  "ended": false,
+  "time": 0,
+  "speedMultiplier": 1,
+  "speedLabel": "1x"
+ },
+ "bar": {
+  "buttons": {
+   "spark-button": {
+    "present": true,
+    "disabled": false,
+    "text": "Spark"
+   },
+   "start-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Start"
+   },
+   "restart-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Restart"
+   },
+   "clear-all-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Clear All"
+   },
+   "terrain-button": {
+    "present": true,
+    "disabled": false,
+    "text": "Setup"
+   },
+   "fireline-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Fireline"
+   },
+   "helitack-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Helitack"
+   }
+  },
+  "displays": {
+   "fireIntensityScale": 1,
+   "fireIntensitySwatches": 3,
+   "graphTab": 1,
+   "vegetationKeySwitch": 1,
+   "speedControl": 1,
+   "speedMarks": [
+    "0.5x",
+    "1x",
+    "2x"
+   ],
+   "zoneInfo": [
+    "Zone 1\n·\nMountains\nShrub\nMild Drought",
+    "Zone 2\n·\nHills\nShrub\nMild Drought",
+    "Zone 3\n·\nPlains\nShrub\nMild Drought"
+   ],
+   "windMeter": [
+    "0 MPH from the N"
+   ]
+  }
+ },
+ "setup": {
+  "zones": [
+   {
+    "zone": 1,
+    "vegetation": [
+     "Shrub",
+     "Forest",
+     "Forest with Suppression"
+    ],
+    "drought": [
+     "No Drought",
+     "Mild Drought",
+     "Medium Drought"
+    ],
+    "droughtDisabled": false,
+    "terrainSelector": false,
+    "terrainLabels": []
+   },
+   {
+    "zone": 2,
+    "vegetation": [
+     "Grass",
+     "Shrub",
+     "Forest"
+    ],
+    "drought": [
+     "No Drought",
+     "Mild Drought",
+     "Medium Drought"
+    ],
+    "droughtDisabled": false,
+    "terrainSelector": false,
+    "terrainLabels": []
+   },
+   {
+    "zone": 3,
+    "vegetation": [
+     "Grass",
+     "Shrub",
+     "Forest"
+    ],
+    "drought": [
+     "No Drought",
+     "Mild Drought",
+     "Medium Drought"
+    ],
+    "droughtDisabled": false,
+    "terrainSelector": false,
+    "terrainLabels": []
+   }
+  ],
+  "wind": {
+   "min": "0",
+   "max": "30",
+   "step": "1",
+   "value": "0",
+   "marks": [
+    "0",
+    "10",
+    "20",
+    "30"
+   ]
+  },
+  "windText": "Wind Direction Wind Speed 0 MPH from the N 0 10 20 30"
+ },
+ "cellsAtLoad": {
+  "W": 240,
+  "H": 160,
+  "time": 0,
+  "islands": 4850,
+  "zones": {
+   "0": {
+    "cells": 12960,
+    "unburnt": 12960,
+    "burning": 0,
+    "burnt": 0,
+    "island": 1767,
+    "river": 138,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ],
+    "maxSpreadRate": 0,
+    "fireLine": 0
+   },
+   "1": {
+    "cells": 12800,
+    "unburnt": 12800,
+    "burning": 0,
+    "burnt": 0,
+    "island": 2302,
+    "river": 166,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ],
+    "maxSpreadRate": 0,
+    "fireLine": 0
+   },
+   "2": {
+    "cells": 12640,
+    "unburnt": 12640,
+    "burning": 0,
+    "burnt": 0,
+    "island": 781,
+    "river": 194,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ],
+    "maxSpreadRate": 0,
+    "fireLine": 0
+   }
+  },
+  "byVeg": {
+   "Shrub": {
+    "burned": 0,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "line": []
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "env": {
+  "at": "2026-12-03T14:10:19.825Z",
+  "load1": 9.46728515625
+ },
+ "loadMs": 26879,
+ "iframeSrc": "/sim/wildfire-model/index.html?preset=mountainTwoZoneFixedTerrain&helitackAvailable=false&fireLineAvailable=false&showBurnIndex=false&severeDroughtAvailable=false&forestWithSuppressionAvailable=false&showZoneLines",
+ "model": {
+  "preset": "mountainTwoZoneFixedTerrain",
+  "zonesCount": 2,
+  "zones": [
+   {
+    "terrain": "Mountains",
+    "vegetation": "Shrub",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Mountains",
+    "vegetation": "Shrub",
+    "drought": "Mild Drought"
+   }
+  ],
+  "wind": {
+   "speed": 0,
+   "direction": 0,
+   "mph": 0
+  },
+  "sparks": [],
+  "remainingSparks": 2,
+  "townsDrawn": [],
+  "townsInConfig": [],
+  "config": {
+   "fireLineAvailable": false,
+   "helitackAvailable": false,
+   "showBurnIndex": false,
+   "severeDroughtAvailable": false,
+   "forestWithSuppressionAvailable": false,
+   "droughtIndexLocked": false,
+   "showZoneLines": true,
+   "showVegetationKey": false,
+   "elevation": "data/mountains-mountains-heightmap.png",
+   "windScaleFactor": 0.2,
+   "fireSurvivalProbability": 0.1,
+   "unburntIslandProbability": 0.5,
+   "maxFireLineLength": 15000,
+   "fireLineDelay": 1440,
+   "helitackDelay": 240
+  },
+  "started": false,
+  "running": false,
+  "ended": false,
+  "time": 0,
+  "speedMultiplier": 1,
+  "speedLabel": "1x"
+ },
+ "bar": {
+  "buttons": {
+   "spark-button": {
+    "present": true,
+    "disabled": false,
+    "text": "Spark"
+   },
+   "start-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Start"
+   },
+   "restart-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Restart"
+   },
+   "clear-all-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Clear All"
+   },
+   "terrain-button": {
+    "present": true,
+    "disabled": false,
+    "text": "Setup"
+   },
+   "fireline-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Fireline"
+   },
+   "helitack-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Helitack"
+   }
+  },
+  "displays": {
+   "fireIntensityScale": 0,
+   "fireIntensitySwatches": 0,
+   "graphTab": 1,
+   "vegetationKeySwitch": 1,
+   "speedControl": 1,
+   "speedMarks": [
+    "0.5x",
+    "1x",
+    "2x"
+   ],
+   "zoneInfo": [
+    "Zone 1\n·\nMountains\nShrub\nMild Drought",
+    "Zone 2\n·\nMountains\nShrub\nMild Drought"
+   ],
+   "windMeter": [
+    "0 MPH from the N"
+   ]
+  }
+ },
+ "setup": {
+  "zones": [
+   {
+    "zone": 1,
+    "vegetation": [
+     "Shrub",
+     "Forest"
+    ],
+    "drought": [
+     "No Drought",
+     "Mild Drought",
+     "Medium Drought"
+    ],
+    "droughtDisabled": false,
+    "terrainSelector": false,
+    "terrainLabels": []
+   },
+   {
+    "zone": 2,
+    "vegetation": [
+     "Shrub",
+     "Forest"
+    ],
+    "drought": [
+     "No Drought",
+     "Mild Drought",
+     "Medium Drought"
+    ],
+    "droughtDisabled": false,
+    "terrainSelector": false,
+    "terrainLabels": []
+   }
+  ],
+  "wind": {
+   "min": "0",
+   "max": "30",
+   "step": "1",
+   "value": "0",
+   "marks": [
+    "0",
+    "10",
+    "20",
+    "30"
+   ]
+  },
+  "windText": "Wind Direction Wind Speed 0 MPH from the N 0 10 20 30"
+ },
+ "cellsAtLoad": {
+  "W": 240,
+  "H": 160,
+  "time": 0,
+  "islands": 2703,
+  "zones": {
+   "0": {
+    "cells": 19360,
+    "unburnt": 19360,
+    "burning": 0,
+    "burnt": 0,
+    "island": 1545,
+    "river": 196,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ],
+    "maxSpreadRate": 0,
+    "fireLine": 0
+   },
+   "1": {
+    "cells": 19040,
+    "unburnt": 19040,
+    "burning": 0,
+    "burnt": 0,
+    "island": 1158,
+    "river": 302,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ],
+    "maxSpreadRate": 0,
+    "fireLine": 0
+   }
+  },
+  "byVeg": {
+   "Shrub": {
+    "burned": 0,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "line": []
+ }
+}

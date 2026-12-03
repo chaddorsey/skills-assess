@@ -1,0 +1,202 @@
+{
+ "env": {
+  "at": "2026-12-03T14:31:04.799Z",
+  "load1": 15.72314453125
+ },
+ "zones": [
+  {
+   "terrain": "Mountains",
+   "vegetation": "Forest",
+   "drought": "Mild Drought"
+  },
+  {
+   "terrain": "Mountains",
+   "vegetation": "Forest With Suppression",
+   "drought": "Mild Drought"
+  }
+ ],
+ "sparks": [
+  {
+   "x": 30125.519398403037,
+   "y": 40251.57180079665
+  },
+  {
+   "x": 90376.56872097348,
+   "y": 40251.57374980888
+  }
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "realMs": 40649,
+   "outcome": {
+    "reason": "ByItself",
+    "durationHours": 114.3243,
+    "zones": [
+     {
+      "zone": 0,
+      "burnPercentage": 0.3306,
+      "burnedAcres": 367.3095,
+      "maxBurnRate": 0.0342,
+      "timeOfMaxBurnRate": 16
+     },
+     {
+      "zone": 1,
+      "burnPercentage": 1.8487,
+      "burnedAcres": 2020.202,
+      "maxBurnRate": 0.3125,
+      "timeOfMaxBurnRate": 26
+     }
+    ],
+    "towns": []
+   },
+   "cells": {
+    "W": 240,
+    "H": 160,
+    "time": 6859.460800000001,
+    "islands": 5837,
+    "zones": {
+     "0": {
+      "cells": 19360,
+      "unburnt": 19296,
+      "burning": 0,
+      "burnt": 64,
+      "island": 3636,
+      "river": 196,
+      "survivors": 6,
+      "burnedBI": [
+       64,
+       0,
+       0
+      ],
+      "maxSpreadRate": 3.0222172801251963,
+      "fireLine": 0
+     },
+     "1": {
+      "cells": 19040,
+      "unburnt": 18688,
+      "burning": 0,
+      "burnt": 352,
+      "island": 2201,
+      "river": 302,
+      "survivors": 0,
+      "burnedBI": [
+       309,
+       43,
+       0
+      ],
+      "maxSpreadRate": 24.35888728140097,
+      "fireLine": 0
+     }
+    },
+    "byVeg": {
+     "Forest": {
+      "burned": 64,
+      "survivors": 6,
+      "burnedBI": [
+       64,
+       0,
+       0
+      ]
+     },
+     "Forest With Suppression": {
+      "burned": 352,
+      "survivors": 0,
+      "burnedBI": [
+       309,
+       43,
+       0
+      ]
+     }
+    },
+    "line": []
+   }
+  },
+  {
+   "run": 2,
+   "realMs": 32182,
+   "outcome": {
+    "reason": "ByItself",
+    "durationHours": 168.9841,
+    "zones": [
+     {
+      "zone": 0,
+      "burnPercentage": 0.6612,
+      "burnedAcres": 734.6189,
+      "maxBurnRate": 0.0455,
+      "timeOfMaxBurnRate": 21
+     },
+     {
+      "zone": 1,
+      "burnPercentage": 5.8298,
+      "burnedAcres": 6370.5234,
+      "maxBurnRate": 0.7061,
+      "timeOfMaxBurnRate": 45
+     }
+    ],
+    "towns": []
+   },
+   "cells": {
+    "W": 240,
+    "H": 160,
+    "time": 10139.046400000005,
+    "islands": 5837,
+    "zones": {
+     "0": {
+      "cells": 19360,
+      "unburnt": 19232,
+      "burning": 0,
+      "burnt": 128,
+      "island": 3636,
+      "river": 196,
+      "survivors": 8,
+      "burnedBI": [
+       128,
+       0,
+       0
+      ],
+      "maxSpreadRate": 3.0222172801251963,
+      "fireLine": 0
+     },
+     "1": {
+      "cells": 19040,
+      "unburnt": 17930,
+      "burning": 0,
+      "burnt": 1110,
+      "island": 2201,
+      "river": 302,
+      "survivors": 0,
+      "burnedBI": [
+       843,
+       267,
+       0
+      ],
+      "maxSpreadRate": 35.78735576909416,
+      "fireLine": 0
+     }
+    },
+    "byVeg": {
+     "Forest": {
+      "burned": 128,
+      "survivors": 8,
+      "burnedBI": [
+       128,
+       0,
+       0
+      ]
+     },
+     "Forest With Suppression": {
+      "burned": 1110,
+      "survivors": 0,
+      "burnedBI": [
+       843,
+       267,
+       0
+      ]
+     }
+    },
+    "line": []
+   }
+  }
+ ]
+}

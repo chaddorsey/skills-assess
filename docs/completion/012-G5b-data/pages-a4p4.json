@@ -1,0 +1,542 @@
+{
+ "env": {
+  "at": "2026-12-03T14:15:56.664Z",
+  "load1": 12.51513671875
+ },
+ "loadMs": 19213,
+ "iframeSrc": "/sim/wildfire-model/index.html?preset=townsThreeZone&windSpeed=4&windDirection=100&sparks=[[50000,40000],[50000,40000],[50000,40000]]&severeDroughtAvailable=false&showBurnIndex=false&showZoneLines",
+ "model": {
+  "preset": "townsThreeZone",
+  "zonesCount": 3,
+  "zones": [
+   {
+    "terrain": "Mountains",
+    "vegetation": "Shrub",
+    "drought": "No Drought"
+   },
+   {
+    "terrain": "Foothills",
+    "vegetation": "Shrub",
+    "drought": "No Drought"
+   },
+   {
+    "terrain": "Plains",
+    "vegetation": "Shrub",
+    "drought": "No Drought"
+   }
+  ],
+  "wind": {
+   "speed": 4,
+   "direction": 100,
+   "mph": 20
+  },
+  "sparks": [
+   {
+    "x": 50000,
+    "y": 40000
+   },
+   {
+    "x": 50000,
+    "y": 40000
+   },
+   {
+    "x": 50000,
+    "y": 40000
+   }
+  ],
+  "remainingSparks": 0,
+  "townsDrawn": [
+   "Skyview",
+   "Rolling Rock",
+   "Evensville"
+  ],
+  "townsInConfig": [
+   "Skyview",
+   "Rolling Rock",
+   "Evensville"
+  ],
+  "config": {
+   "fireLineAvailable": true,
+   "helitackAvailable": true,
+   "showBurnIndex": false,
+   "severeDroughtAvailable": false,
+   "forestWithSuppressionAvailable": true,
+   "droughtIndexLocked": false,
+   "showZoneLines": true,
+   "showVegetationKey": false,
+   "elevation": null,
+   "windScaleFactor": 0.2,
+   "fireSurvivalProbability": 0.1,
+   "unburntIslandProbability": 0.5,
+   "maxFireLineLength": 15000,
+   "fireLineDelay": 1440,
+   "helitackDelay": 240
+  },
+  "started": false,
+  "running": false,
+  "ended": false,
+  "time": 0,
+  "speedMultiplier": 1,
+  "speedLabel": "1x"
+ },
+ "bar": {
+  "buttons": {
+   "spark-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Spark"
+   },
+   "start-button": {
+    "present": true,
+    "disabled": false,
+    "text": "Start"
+   },
+   "restart-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Restart"
+   },
+   "clear-all-button": {
+    "present": true,
+    "disabled": false,
+    "text": "Clear All"
+   },
+   "terrain-button": {
+    "present": true,
+    "disabled": false,
+    "text": "Setup"
+   },
+   "fireline-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Fireline"
+   },
+   "helitack-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Helitack"
+   }
+  },
+  "displays": {
+   "fireIntensityScale": 0,
+   "fireIntensitySwatches": 0,
+   "graphTab": 1,
+   "vegetationKeySwitch": 1,
+   "speedControl": 1,
+   "speedMarks": [
+    "0.5x",
+    "1x",
+    "2x"
+   ],
+   "zoneInfo": [
+    "Zone 1\n·\nMountains\nShrub\nNo Drought",
+    "Zone 2\n·\nHills\nShrub\nNo Drought",
+    "Zone 3\n·\nPlains\nShrub\nNo Drought"
+   ],
+   "windMeter": [
+    "20 MPH from the E"
+   ]
+  }
+ },
+ "setup": {
+  "zones": [
+   {
+    "zone": 1,
+    "vegetation": [
+     "Shrub",
+     "Forest",
+     "Forest with Suppression"
+    ],
+    "drought": [
+     "No Drought",
+     "Mild Drought",
+     "Medium Drought"
+    ],
+    "droughtDisabled": false,
+    "terrainSelector": false,
+    "terrainLabels": []
+   },
+   {
+    "zone": 2,
+    "vegetation": [
+     "Grass",
+     "Shrub",
+     "Forest"
+    ],
+    "drought": [
+     "No Drought",
+     "Mild Drought",
+     "Medium Drought"
+    ],
+    "droughtDisabled": false,
+    "terrainSelector": false,
+    "terrainLabels": []
+   },
+   {
+    "zone": 3,
+    "vegetation": [
+     "Grass",
+     "Shrub",
+     "Forest"
+    ],
+    "drought": [
+     "No Drought",
+     "Mild Drought",
+     "Medium Drought"
+    ],
+    "droughtDisabled": false,
+    "terrainSelector": false,
+    "terrainLabels": []
+   }
+  ],
+  "wind": {
+   "min": "0",
+   "max": "30",
+   "step": "1",
+   "value": "20",
+   "marks": [
+    "0",
+    "10",
+    "20",
+    "30"
+   ]
+  },
+  "windText": "Wind Direction Wind Speed 20 MPH from the E 0 10 20 30"
+ },
+ "cellsAtLoad": {
+  "W": 240,
+  "H": 160,
+  "time": 0,
+  "islands": 4821,
+  "zones": {
+   "0": {
+    "cells": 12960,
+    "unburnt": 12960,
+    "burning": 0,
+    "burnt": 0,
+    "island": 2625,
+    "river": 138,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ],
+    "maxSpreadRate": 0,
+    "fireLine": 0
+   },
+   "1": {
+    "cells": 12800,
+    "unburnt": 12800,
+    "burning": 0,
+    "burnt": 0,
+    "island": 1568,
+    "river": 166,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ],
+    "maxSpreadRate": 0,
+    "fireLine": 0
+   },
+   "2": {
+    "cells": 12640,
+    "unburnt": 12640,
+    "burning": 0,
+    "burnt": 0,
+    "island": 628,
+    "river": 194,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ],
+    "maxSpreadRate": 0,
+    "fireLine": 0
+   }
+  },
+  "byVeg": {
+   "Shrub": {
+    "burned": 0,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "line": []
+ },
+ "presetSparkDrag": {
+  "moved": false,
+  "dy": null,
+  "markerHeightPx": 45.72226089421679,
+  "before": [
+   {
+    "x": 50000,
+    "y": 40000
+   },
+   {
+    "x": 50000,
+    "y": 40000
+   },
+   {
+    "x": 50000,
+    "y": 40000
+   }
+  ],
+  "after": [
+   {
+    "x": 50000,
+    "y": 40000
+   },
+   {
+    "x": 50000,
+    "y": 40000
+   },
+   {
+    "x": 50000,
+    "y": 40000
+   }
+  ],
+  "attempts": [
+   {
+    "dy": 22.861130447108394,
+    "top": "iframe[data-testid=sim-frame].sim-frame",
+    "pressAt": {
+     "x": 651.8693140538992,
+     "y": 319.7350596553482
+    },
+    "releaseAt": {
+     "x": 683.6835233803373,
+     "y": 318.80059745114403
+    },
+    "fromVisible": true,
+    "moved": [],
+    "after": [
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     }
+    ]
+   },
+   {
+    "dy": 11.430565223554197,
+    "top": "iframe[data-testid=sim-frame].sim-frame",
+    "pressAt": {
+     "x": 651.8693140538992,
+     "y": 331.1656248789024
+    },
+    "releaseAt": {
+     "x": 683.6835233803373,
+     "y": 330.2311626746982
+    },
+    "fromVisible": true,
+    "moved": [],
+    "after": [
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     }
+    ]
+   },
+   {
+    "dy": 34.29169567066259,
+    "top": "iframe[data-testid=sim-frame].sim-frame",
+    "pressAt": {
+     "x": 651.8693140538992,
+     "y": 308.304494431794
+    },
+    "releaseAt": {
+     "x": 683.6835233803373,
+     "y": 307.37003222758983
+    },
+    "fromVisible": true,
+    "moved": [],
+    "after": [
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     }
+    ]
+   },
+   {
+    "dy": 6,
+    "top": "iframe[data-testid=sim-frame].sim-frame",
+    "pressAt": {
+     "x": 651.8693140538992,
+     "y": 336.5961901024566
+    },
+    "releaseAt": {
+     "x": 683.6835233803373,
+     "y": 335.6617278982524
+    },
+    "fromVisible": true,
+    "moved": [],
+    "after": [
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     }
+    ]
+   },
+   {
+    "dy": 14,
+    "top": "iframe[data-testid=sim-frame].sim-frame",
+    "pressAt": {
+     "x": 651.8693140538992,
+     "y": 328.5961901024566
+    },
+    "releaseAt": {
+     "x": 683.6835233803373,
+     "y": 327.6617278982524
+    },
+    "fromVisible": true,
+    "moved": [],
+    "after": [
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     }
+    ]
+   },
+   {
+    "dy": 24,
+    "top": "iframe[data-testid=sim-frame].sim-frame",
+    "pressAt": {
+     "x": 651.8693140538992,
+     "y": 318.5961901024566
+    },
+    "releaseAt": {
+     "x": 683.6835233803373,
+     "y": 317.6617278982524
+    },
+    "fromVisible": true,
+    "moved": [],
+    "after": [
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     }
+    ]
+   },
+   {
+    "dy": 36,
+    "top": "iframe[data-testid=sim-frame].sim-frame",
+    "pressAt": {
+     "x": 651.8693140538992,
+     "y": 306.5961901024566
+    },
+    "releaseAt": {
+     "x": 683.6835233803373,
+     "y": 305.6617278982524
+    },
+    "fromVisible": true,
+    "moved": [],
+    "after": [
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     }
+    ]
+   },
+   {
+    "dy": 50,
+    "top": "iframe[data-testid=sim-frame].sim-frame",
+    "pressAt": {
+     "x": 651.8693140538992,
+     "y": 292.5961901024566
+    },
+    "releaseAt": {
+     "x": 683.6835233803373,
+     "y": 291.6617278982524
+    },
+    "fromVisible": true,
+    "moved": [],
+    "after": [
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     },
+     {
+      "x": 50000,
+      "y": 40000
+     }
+    ]
+   }
+  ]
+ },
+ "eventsAfterDrag": [
+  "SimulationMouseEnter",
+  "TerrainPanelButtonClicked",
+  "TerrainPanelZoneChanged",
+  "TerrainPanelZoneChanged",
+  "TerrainPanelNextButtonClicked",
+  "TerrainPanelClosed",
+  "SimulationMouseLeave"
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "env": {
+  "at": "2026-12-03T14:34:01.167Z",
+  "load1": 10.03271484375
+ },
+ "setup": {
+  "zones": [
+   {
+    "terrain": "Mountains",
+    "vegetation": "Shrub",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Foothills",
+    "vegetation": "Shrub",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Plains",
+    "vegetation": "Shrub",
+    "drought": "Mild Drought"
+   }
+  ],
+  "wind": {
+   "speed": 0,
+   "direction": 0,
+   "mph": 0
+  }
+ },
+ "sparks": [
+  {
+   "x": 20083.684107460966,
+   "y": 40251.574294217426
+  },
+  {
+   "x": 60251.044301807786,
+   "y": 40251.569718520164
+  },
+  {
+   "x": 100418.41066703803,
+   "y": 40251.57297833017
+  }
+ ],
+ "run": {
+  "realMs": 36210,
+  "outcome": {
+   "reason": "ByItself",
+   "durationHours": 51.477,
+   "zones": [
+    {
+     "zone": 0,
+     "burnPercentage": 6.0262,
+     "burnedAcres": 4482.3232,
+     "maxBurnRate": 0.7822,
+     "timeOfMaxBurnRate": 28
+    },
+    {
+     "zone": 1,
+     "burnPercentage": 2.0781,
+     "burnedAcres": 1526.6299,
+     "maxBurnRate": 0.241,
+     "timeOfMaxBurnRate": 28
+    },
+    {
+     "zone": 2,
+     "burnPercentage": 2.4684,
+     "burnedAcres": 1790.6336,
+     "maxBurnRate": 0.5231,
+     "timeOfMaxBurnRate": 28
+    }
+   ],
+   "towns": []
+  },
+  "cells": {
+   "W": 240,
+   "H": 160,
+   "time": 3088.619199999986,
+   "islands": 4817,
+   "zones": {
+    "0": {
+     "cells": 12960,
+     "unburnt": 12179,
+     "burning": 0,
+     "burnt": 781,
+     "island": 2829,
+     "river": 138,
+     "survivors": 0,
+     "burnedBI": [
+      470,
+      309,
+      2
+     ],
+     "maxSpreadRate": 62.67485779116862,
+     "fireLine": 0
+    },
+    "1": {
+     "cells": 12800,
+     "unburnt": 12534,
+     "burning": 0,
+     "burnt": 266,
+     "island": 1360,
+     "river": 166,
+     "survivors": 0,
+     "burnedBI": [
+      264,
+      2,
+      0
+     ],
+     "maxSpreadRate": 14.081366269532134,
+     "fireLine": 0
+    },
+    "2": {
+     "cells": 12640,
+     "unburnt": 12328,
+     "burning": 0,
+     "burnt": 312,
+     "island": 628,
+     "river": 194,
+     "survivors": 0,
+     "burnedBI": [
+      312,
+      0,
+      0
+     ],
+     "maxSpreadRate": 4.045549234647352,
+     "fireLine": 0
+    }
+   },
+   "byVeg": {
+    "Shrub": {
+     "burned": 1359,
+     "survivors": 0,
+     "burnedBI": [
+      1046,
+      311,
+      2
+     ]
+    }
+   },
+   "line": []
+  }
+ }
+}

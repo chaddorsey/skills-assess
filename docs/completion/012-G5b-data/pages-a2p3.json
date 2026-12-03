@@ -1,0 +1,367 @@
+{
+ "env": {
+  "at": "2026-12-03T14:06:37.623Z",
+  "load1": 13.72509765625
+ },
+ "loadMs": 102251,
+ "iframeSrc": "/sim/wildfire-model/index.html?preset=plainsTwoZone&helitackAvailable=false&fireLineAvailable=false&severeDroughtAvailable=false&showBurnIndex=false&forestWithSuppressionAvailable=false&showZoneLines",
+ "model": {
+  "preset": "plainsTwoZone",
+  "zonesCount": 2,
+  "zones": [
+   {
+    "terrain": "Plains",
+    "vegetation": "Shrub",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Plains",
+    "vegetation": "Shrub",
+    "drought": "Mild Drought"
+   }
+  ],
+  "wind": {
+   "speed": 0,
+   "direction": 0,
+   "mph": 0
+  },
+  "sparks": [],
+  "remainingSparks": 2,
+  "townsDrawn": [],
+  "townsInConfig": [],
+  "config": {
+   "fireLineAvailable": false,
+   "helitackAvailable": false,
+   "showBurnIndex": false,
+   "severeDroughtAvailable": false,
+   "forestWithSuppressionAvailable": false,
+   "droughtIndexLocked": false,
+   "showZoneLines": true,
+   "showVegetationKey": false,
+   "elevation": null,
+   "windScaleFactor": 0.2,
+   "fireSurvivalProbability": 0.1,
+   "unburntIslandProbability": 0.5,
+   "maxFireLineLength": 15000,
+   "fireLineDelay": 1440,
+   "helitackDelay": 240
+  },
+  "started": false,
+  "running": false,
+  "ended": false,
+  "time": 0,
+  "speedMultiplier": 1,
+  "speedLabel": "1x"
+ },
+ "bar": {
+  "buttons": {
+   "spark-button": {
+    "present": true,
+    "disabled": false,
+    "text": "Spark"
+   },
+   "start-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Start"
+   },
+   "restart-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Restart"
+   },
+   "clear-all-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Clear All"
+   },
+   "terrain-button": {
+    "present": true,
+    "disabled": false,
+    "text": "Setup"
+   },
+   "fireline-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Fireline"
+   },
+   "helitack-button": {
+    "present": true,
+    "disabled": true,
+    "text": "Helitack"
+   }
+  },
+  "displays": {
+   "fireIntensityScale": 0,
+   "fireIntensitySwatches": 0,
+   "graphTab": 1,
+   "vegetationKeySwitch": 1,
+   "speedControl": 1,
+   "speedMarks": [
+    "0.5x",
+    "1x",
+    "2x"
+   ],
+   "zoneInfo": [
+    "Zone 1\n·\nPlains\nShrub\nMild Drought",
+    "Zone 2\n·\nPlains\nShrub\nMild Drought"
+   ],
+   "windMeter": [
+    "0 MPH from the N"
+   ]
+  }
+ },
+ "setup": {
+  "zones": [
+   {
+    "zone": 1,
+    "vegetation": [
+     "Grass",
+     "Shrub",
+     "Forest"
+    ],
+    "drought": [
+     "No Drought",
+     "Mild Drought",
+     "Medium Drought"
+    ],
+    "droughtDisabled": false,
+    "terrainSelector": true,
+    "terrainLabels": [
+     "Plains",
+     "Hills",
+     "Mountains"
+    ],
+    "vegetationByTerrain": {
+     "Plains": [
+      "Grass",
+      "Shrub",
+      "Forest"
+     ],
+     "Hills": [
+      "Grass",
+      "Shrub",
+      "Forest"
+     ],
+     "Mountains": [
+      "Shrub",
+      "Forest"
+     ]
+    }
+   },
+   {
+    "zone": 2,
+    "vegetation": [
+     "Grass",
+     "Shrub",
+     "Forest"
+    ],
+    "drought": [
+     "No Drought",
+     "Mild Drought",
+     "Medium Drought"
+    ],
+    "droughtDisabled": false,
+    "terrainSelector": true,
+    "terrainLabels": [
+     "Plains",
+     "Hills",
+     "Mountains"
+    ],
+    "vegetationByTerrain": {
+     "Plains": [
+      "Grass",
+      "Shrub",
+      "Forest"
+     ],
+     "Hills": [
+      "Grass",
+      "Shrub",
+      "Forest"
+     ],
+     "Mountains": [
+      "Shrub",
+      "Forest"
+     ]
+    }
+   }
+  ],
+  "wind": {
+   "min": "0",
+   "max": "30",
+   "step": "1",
+   "value": "0",
+   "marks": [
+    "0",
+    "10",
+    "20",
+    "30"
+   ]
+  },
+  "windText": "Wind Direction Wind Speed 0 MPH from the N 0 10 20 30"
+ },
+ "cellsAtLoad": {
+  "W": 240,
+  "H": 160,
+  "time": 0,
+  "islands": 1584,
+  "zones": {
+   "0": {
+    "cells": 19360,
+    "unburnt": 19360,
+    "burning": 0,
+    "burnt": 0,
+    "island": 796,
+    "river": 196,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ],
+    "maxSpreadRate": 0,
+    "fireLine": 0
+   },
+   "1": {
+    "cells": 19040,
+    "unburnt": 19040,
+    "burning": 0,
+    "burnt": 0,
+    "island": 788,
+    "river": 302,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ],
+    "maxSpreadRate": 0,
+    "fireLine": 0
+   }
+  },
+  "byVeg": {
+   "Shrub": {
+    "burned": 0,
+    "survivors": 0,
+    "burnedBI": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "line": []
+ },
+ "placedSpark": [
+  {
+   "x": 30125.518777729925,
+   "y": 40251.571310875785
+  }
+ ],
+ "placedSparkDrag": {
+  "moved": true,
+  "dy": 22.20206491485169,
+  "markerHeightPx": 44.40412982970338,
+  "before": [
+   {
+    "x": 30125.518777729925,
+    "y": 40251.571310875785
+   }
+  ],
+  "after": [
+   {
+    "x": 35146.446579326635,
+    "y": 40251.575193451616
+   }
+  ],
+  "attempts": [
+   {
+    "dy": 22.20206491485169,
+    "top": "iframe[data-testid=sim-frame].sim-frame",
+    "pressAt": {
+     "x": 529.7569234631726,
+     "y": 337.0885785449041
+    },
+    "releaseAt": {
+     "x": 560.6613567103273,
+     "y": 336.8599314526387
+    },
+    "fromVisible": true,
+    "moved": [
+     0
+    ],
+    "after": [
+     {
+      "x": 35146.446579326635,
+      "y": 40251.575193451616
+     }
+    ]
+   }
+  ]
+ },
+ "sparkButtonAfterOne": false,
+ "coincidentSparks": [
+  {
+   "x": 35146.446579326635,
+   "y": 40251.575193451616
+  },
+  {
+   "x": 35146.446607035796,
+   "y": 40251.57511416845
+  }
+ ],
+ "coincidentDrag": {
+  "moved": true,
+  "dy": 22.210869980168866,
+  "markerHeightPx": 44.42173996033773,
+  "before": [
+   {
+    "x": 35146.446579326635,
+    "y": 40251.575193451616
+   },
+   {
+    "x": 35146.446607035796,
+    "y": 40251.57511416845
+   }
+  ],
+  "after": [
+   {
+    "x": 35146.446579326635,
+    "y": 40251.575193451616
+   },
+   {
+    "x": 35146.44052952465,
+    "y": 45283.02601482209
+   }
+  ],
+  "attempts": [
+   {
+    "dy": 22.210869980168866,
+    "top": "iframe[data-testid=sim-frame].sim-frame",
+    "pressAt": {
+     "x": 560.6613567103273,
+     "y": 336.85112638732153
+    },
+    "releaseAt": {
+     "x": 562.7398223910036,
+     "y": 309.8664383647881
+    },
+    "fromVisible": true,
+    "moved": [
+     1
+    ],
+    "after": [
+     {
+      "x": 35146.446579326635,
+      "y": 40251.575193451616
+     },
+     {
+      "x": 35146.44052952465,
+      "y": 45283.02601482209
+     }
+    ]
+   }
+  ]
+ },
+ "sparkButtonAfterTwo": true
+}

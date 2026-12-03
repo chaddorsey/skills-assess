@@ -1,0 +1,2229 @@
+{
+ "env": {
+  "at": "2026-12-03T14:35:35.981Z",
+  "load1": 6.7451171875
+ },
+ "setup": {
+  "zones": [
+   {
+    "terrain": "Mountains",
+    "vegetation": "Forest",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Foothills",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   },
+   {
+    "terrain": "Plains",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   }
+  ],
+  "wind": {
+   "speed": 6,
+   "direction": 265,
+   "mph": 30
+  },
+  "sparks": [
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   }
+  ],
+  "sparkCell": {
+   "x": 70,
+   "y": 62
+  }
+ },
+ "A-baseline": {
+  "label": "A-baseline",
+  "pre": null,
+  "realMs": 47033,
+  "zones": [
+   {
+    "terrain": "Mountains",
+    "vegetation": "Forest",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Foothills",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   },
+   {
+    "terrain": "Plains",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   }
+  ],
+  "sparks": [
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   }
+  ],
+  "drawn": null,
+  "outcome": {
+   "reason": "ByItself",
+   "durationHours": 96.2974,
+   "zones": [
+    {
+     "zone": 0,
+     "burnPercentage": 1.1034,
+     "burnedAcres": 820.7071,
+     "maxBurnRate": 0.119,
+     "timeOfMaxBurnRate": 14
+    },
+    {
+     "zone": 1,
+     "burnPercentage": 58.3047,
+     "burnedAcres": 42831.7264,
+     "maxBurnRate": 7.2658,
+     "timeOfMaxBurnRate": 40
+    },
+    {
+     "zone": 2,
+     "burnPercentage": 72.5316,
+     "burnedAcres": 52617.0799,
+     "maxBurnRate": 10.0778,
+     "timeOfMaxBurnRate": 69
+    }
+   ],
+   "towns": [
+    {
+     "name": "Peaksburg",
+     "burned": false
+    },
+    {
+     "name": "Hillsboro",
+     "burned": true
+    },
+    {
+     "name": "Meadowland",
+     "burned": true
+    }
+   ]
+  },
+  "lineTable": {},
+  "burnedBeyond": null,
+  "cells": {
+   "W": 240,
+   "H": 160,
+   "time": 5777.846199999915,
+   "islands": 4706,
+   "zones": {
+    "0": {
+     "cells": 12960,
+     "unburnt": 12817,
+     "burning": 0,
+     "burnt": 143,
+     "island": 2142,
+     "river": 138,
+     "survivors": 16,
+     "burnedBI": [
+      143,
+      0,
+      0
+     ],
+     "maxSpreadRate": 9.902461780442627,
+     "fireLine": 0
+    },
+    "1": {
+     "cells": 12800,
+     "unburnt": 5337,
+     "burning": 0,
+     "burnt": 7463,
+     "island": 1783,
+     "river": 166,
+     "survivors": 0,
+     "burnedBI": [
+      458,
+      1396,
+      5609
+     ],
+     "maxSpreadRate": 117.13527294047432,
+     "fireLine": 0
+    },
+    "2": {
+     "cells": 12640,
+     "unburnt": 3472,
+     "burning": 0,
+     "burnt": 9168,
+     "island": 781,
+     "river": 194,
+     "survivors": 0,
+     "burnedBI": [
+      10,
+      182,
+      8976
+     ],
+     "maxSpreadRate": 81.19428596458275,
+     "fireLine": 0
+    }
+   },
+   "byVeg": {
+    "Forest": {
+     "burned": 143,
+     "survivors": 16,
+     "burnedBI": [
+      143,
+      0,
+      0
+     ]
+    },
+    "Shrub": {
+     "burned": 16631,
+     "survivors": 0,
+     "burnedBI": [
+      468,
+      1578,
+      14585
+     ]
+    }
+   },
+   "line": []
+  },
+  "burnedBeyondForestCol": 4442
+ },
+ "C-line-in-forest": {
+  "label": "C-line-in-forest",
+  "pre": null,
+  "realMs": 17300,
+  "zones": [
+   {
+    "terrain": "Mountains",
+    "vegetation": "Forest",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Foothills",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   },
+   {
+    "terrain": "Plains",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   }
+  ],
+  "sparks": [
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   }
+  ],
+  "drawn": {
+   "a": {
+    "x": 73,
+    "y": 48
+   },
+   "b": {
+    "x": 73,
+    "y": 76
+   },
+   "pressA": {
+    "x": 558.9966007564446,
+    "y": 436.67318986186666,
+    "visible": true
+   },
+   "pressB": {
+    "x": 565.552553122703,
+    "y": 355.9799310059375,
+    "visible": true
+   },
+   "added": {
+    "x1": 0.30543930694847793,
+    "y1": 0.30188679715907124,
+    "elevation1": 6147.708187245846,
+    "x2": 0.30543932772747423,
+    "y2": 0.47798744339963567,
+    "elevation2": 5640.152916512517
+   },
+   "timeAtDraw": 33.18039999999947,
+   "builtAt": 49.88989999999999,
+   "lineCells": 29,
+   "lineCellsAlreadyBurnedAtBuild": 0
+  },
+  "outcome": {
+   "reason": "ByItself",
+   "durationHours": 103.1395,
+   "zones": [
+    {
+     "zone": 0,
+     "burnPercentage": 0.6404,
+     "burnedAcres": 476.3545,
+     "maxBurnRate": 0.051,
+     "timeOfMaxBurnRate": 33
+    },
+    {
+     "zone": 1,
+     "burnPercentage": 0,
+     "burnedAcres": 0,
+     "maxBurnRate": 0,
+     "timeOfMaxBurnRate": 0
+    },
+    {
+     "zone": 2,
+     "burnPercentage": 0,
+     "burnedAcres": 0,
+     "maxBurnRate": 0,
+     "timeOfMaxBurnRate": 0
+    }
+   ],
+   "towns": [
+    {
+     "name": "Peaksburg",
+     "burned": false
+    },
+    {
+     "name": "Hillsboro",
+     "burned": false
+    },
+    {
+     "name": "Meadowland",
+     "burned": false
+    }
+   ]
+  },
+  "lineTable": {
+   "none": {
+    "cells": 9,
+    "burned": 0
+   },
+   "Low": {
+    "cells": 20,
+    "burned": 0
+   }
+  },
+  "burnedBeyond": 0,
+  "cells": {
+   "W": 240,
+   "H": 160,
+   "time": 6188.372300000074,
+   "islands": 4706,
+   "zones": {
+    "0": {
+     "cells": 12960,
+     "unburnt": 12877,
+     "burning": 0,
+     "burnt": 83,
+     "island": 2142,
+     "river": 138,
+     "survivors": 7,
+     "burnedBI": [
+      83,
+      0,
+      0
+     ],
+     "maxSpreadRate": 8.45131767584388,
+     "fireLine": 29
+    },
+    "1": {
+     "cells": 12800,
+     "unburnt": 12800,
+     "burning": 0,
+     "burnt": 0,
+     "island": 1783,
+     "river": 166,
+     "survivors": 0,
+     "burnedBI": [
+      0,
+      0,
+      0
+     ],
+     "maxSpreadRate": 0,
+     "fireLine": 0
+    },
+    "2": {
+     "cells": 12640,
+     "unburnt": 12640,
+     "burning": 0,
+     "burnt": 0,
+     "island": 781,
+     "river": 194,
+     "survivors": 0,
+     "burnedBI": [
+      0,
+      0,
+      0
+     ],
+     "maxSpreadRate": 0,
+     "fireLine": 0
+    }
+   },
+   "byVeg": {
+    "Forest": {
+     "burned": 83,
+     "survivors": 7,
+     "burnedBI": [
+      83,
+      0,
+      0
+     ]
+    },
+    "Shrub": {
+     "burned": 0,
+     "survivors": 0,
+     "burnedBI": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "line": [
+    {
+     "x": 73,
+     "y": 48,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 49,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 50,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 51,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 52,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 53,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 1
+    },
+    {
+     "x": 73,
+     "y": 54,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 3
+    },
+    {
+     "x": 73,
+     "y": 55,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 5
+    },
+    {
+     "x": 73,
+     "y": 56,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 7
+    },
+    {
+     "x": 73,
+     "y": 57,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 58,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 59,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 60,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 61,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 62,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 63,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 64,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 65,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 66,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 67,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 68,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 69,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 7
+    },
+    {
+     "x": 73,
+     "y": 70,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 5
+    },
+    {
+     "x": 73,
+     "y": 71,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 3
+    },
+    {
+     "x": 73,
+     "y": 72,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 1
+    },
+    {
+     "x": 73,
+     "y": 73,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 74,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 75,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 76,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    }
+   ]
+  }
+ },
+ "B-line-in-shrub": {
+  "label": "B-line-in-shrub",
+  "pre": {
+   "drag": {
+    "moved": false,
+    "dy": null,
+    "markerHeightPx": 46.88624494274404,
+    "before": [
+     {
+      "x": 35000,
+      "y": 31000
+     },
+     {
+      "x": 35000,
+      "y": 31000
+     },
+     {
+      "x": 35000,
+      "y": 31000
+     }
+    ],
+    "after": [
+     {
+      "x": 35000,
+      "y": 31000
+     },
+     {
+      "x": 35000,
+      "y": 31000
+     },
+     {
+      "x": 35000,
+      "y": 31000
+     }
+    ],
+    "attempts": [
+     {
+      "dy": 23.44312247137202,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 552.2450824086875,
+       "y": 370.9535802797889
+      },
+      "releaseAt": {
+       "x": 634.0264408699804,
+       "y": 371.5416239214215
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       }
+      ]
+     },
+     {
+      "dy": 11.72156123568601,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 552.2450824086875,
+       "y": 382.67514151547493
+      },
+      "releaseAt": {
+       "x": 634.0264408699804,
+       "y": 383.2631851571075
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       }
+      ]
+     },
+     {
+      "dy": 35.16468370705803,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 552.2450824086875,
+       "y": 359.2320190441029
+      },
+      "releaseAt": {
+       "x": 634.0264408699804,
+       "y": 359.8200626857355
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       }
+      ]
+     },
+     {
+      "dy": 6,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 552.2450824086875,
+       "y": 388.39670275116094
+      },
+      "releaseAt": {
+       "x": 634.0264408699804,
+       "y": 388.9847463927935
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       }
+      ]
+     },
+     {
+      "dy": 14,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 552.2450824086875,
+       "y": 380.39670275116094
+      },
+      "releaseAt": {
+       "x": 634.0264408699804,
+       "y": 380.9847463927935
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       }
+      ]
+     },
+     {
+      "dy": 24,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 552.2450824086875,
+       "y": 370.39670275116094
+      },
+      "releaseAt": {
+       "x": 634.0264408699804,
+       "y": 370.9847463927935
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       }
+      ]
+     },
+     {
+      "dy": 36,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 553.2113984844448,
+       "y": 360.3340846012575
+      },
+      "releaseAt": {
+       "x": 635.0998778069111,
+       "y": 359.9439121613972
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       }
+      ]
+     },
+     {
+      "dy": 50,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 554.665590206097,
+       "y": 349.1046511896059
+      },
+      "releaseAt": {
+       "x": 636.6814390928851,
+       "y": 347.29355229723006
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       },
+       {
+        "x": 35000,
+        "y": 31000
+       }
+      ]
+     }
+    ]
+   },
+   "baselineBurnedBeyondShrubCol": 3672
+  },
+  "realMs": 22571,
+  "zones": [
+   {
+    "terrain": "Mountains",
+    "vegetation": "Forest",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Foothills",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   },
+   {
+    "terrain": "Plains",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   }
+  ],
+  "sparks": [
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   }
+  ],
+  "drawn": {
+   "a": {
+    "x": 105,
+    "y": 48
+   },
+   "b": {
+    "x": 105,
+    "y": 76
+   },
+   "pressA": {
+    "x": 719.9833198385176,
+    "y": 444.566754159123,
+    "visible": true
+   },
+   "pressB": {
+    "x": 684.9505846317378,
+    "y": 364.6055311715221,
+    "visible": true
+   },
+   "added": {
+    "x1": 0.4388733124771346,
+    "y1": 0.3019667148041882,
+    "elevation1": 5756.8515998805,
+    "x2": 0.438365463368539,
+    "y2": 0.47987961002114254,
+    "elevation2": 6987.29806387964
+   },
+   "timeAtDraw": 19.701100000000523,
+   "builtAt": 30.42740000000104,
+   "lineCells": 29,
+   "lineCellsAlreadyBurnedAtBuild": 0
+  },
+  "outcome": {
+   "reason": "ByItself",
+   "durationHours": 95.814,
+   "zones": [
+    {
+     "zone": 0,
+     "burnPercentage": 1.1034,
+     "burnedAcres": 820.7071,
+     "maxBurnRate": 0.119,
+     "timeOfMaxBurnRate": 13
+    },
+    {
+     "zone": 1,
+     "burnPercentage": 58.3281,
+     "burnedAcres": 42848.944,
+     "maxBurnRate": 6.2328,
+     "timeOfMaxBurnRate": 37
+    },
+    {
+     "zone": 2,
+     "burnPercentage": 72.5316,
+     "burnedAcres": 52617.0799,
+     "maxBurnRate": 10.8101,
+     "timeOfMaxBurnRate": 65
+    }
+   ],
+   "towns": [
+    {
+     "name": "Peaksburg",
+     "burned": false
+    },
+    {
+     "name": "Hillsboro",
+     "burned": true
+    },
+    {
+     "name": "Meadowland",
+     "burned": true
+    }
+   ]
+  },
+  "lineTable": {
+   "High": {
+    "cells": 29,
+    "burned": 29
+   }
+  },
+  "burnedBeyond": 3675,
+  "cells": {
+   "W": 240,
+   "H": 160,
+   "time": 5748.84200000001,
+   "islands": 4706,
+   "zones": {
+    "0": {
+     "cells": 12960,
+     "unburnt": 12817,
+     "burning": 0,
+     "burnt": 143,
+     "island": 2142,
+     "river": 138,
+     "survivors": 18,
+     "burnedBI": [
+      143,
+      0,
+      0
+     ],
+     "maxSpreadRate": 9.902461780442627,
+     "fireLine": 0
+    },
+    "1": {
+     "cells": 12800,
+     "unburnt": 5334,
+     "burning": 0,
+     "burnt": 7466,
+     "island": 1783,
+     "river": 166,
+     "survivors": 0,
+     "burnedBI": [
+      480,
+      1397,
+      5589
+     ],
+     "maxSpreadRate": 1298.4580963843835,
+     "fireLine": 29
+    },
+    "2": {
+     "cells": 12640,
+     "unburnt": 3472,
+     "burning": 0,
+     "burnt": 9168,
+     "island": 781,
+     "river": 194,
+     "survivors": 0,
+     "burnedBI": [
+      16,
+      173,
+      8979
+     ],
+     "maxSpreadRate": 81.19428596458275,
+     "fireLine": 0
+    }
+   },
+   "byVeg": {
+    "Forest": {
+     "burned": 143,
+     "survivors": 18,
+     "burnedBI": [
+      143,
+      0,
+      0
+     ]
+    },
+    "Shrub": {
+     "burned": 16634,
+     "survivors": 0,
+     "burnedBI": [
+      496,
+      1570,
+      14568
+     ]
+    }
+   },
+   "line": [
+    {
+     "x": 105,
+     "y": 48,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 18
+    },
+    {
+     "x": 105,
+     "y": 49,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 17
+    },
+    {
+     "x": 105,
+     "y": 50,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 51,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 52,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 53,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 54,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 55,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 56,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 57,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 58,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 59,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 60,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 61,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 62,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 63,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 64,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 65,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 66,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 67,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 68,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 69,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 70,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 71,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 72,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 73,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 74,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 16
+    },
+    {
+     "x": 105,
+     "y": 75,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 17
+    },
+    {
+     "x": 105,
+     "y": 76,
+     "burned": true,
+     "ownBI": 0,
+     "nbMaxBI": 2,
+     "nbBurned": 18
+    }
+   ]
+  }
+ },
+ "D-line-in-forest-with-suppression": {
+  "label": "D-line-in-forest-with-suppression",
+  "pre": {
+   "zones": [
+    {
+     "terrain": "Mountains",
+     "vegetation": "Forest With Suppression",
+     "drought": "Mild Drought"
+    },
+    {
+     "terrain": "Foothills",
+     "vegetation": "Shrub",
+     "drought": "Medium Drought"
+    },
+    {
+     "terrain": "Plains",
+     "vegetation": "Shrub",
+     "drought": "Medium Drought"
+    }
+   ]
+  },
+  "realMs": 12650,
+  "zones": [
+   {
+    "terrain": "Mountains",
+    "vegetation": "Forest With Suppression",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Foothills",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   },
+   {
+    "terrain": "Plains",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   }
+  ],
+  "sparks": [
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   }
+  ],
+  "drawn": {
+   "a": {
+    "x": 73,
+    "y": 48
+   },
+   "b": {
+    "x": 73,
+    "y": 76
+   },
+   "pressA": {
+    "x": 628.5966813130365,
+    "y": 486.0483233662067,
+    "visible": true
+   },
+   "pressB": {
+    "x": 592.338757836352,
+    "y": 409.6830633060367,
+    "visible": true
+   },
+   "added": {
+    "x1": 0.3054393347824721,
+    "y1": 0.3018868143502318,
+    "elevation1": 6147.708187245846,
+    "x2": 0.30543930823202914,
+    "y2": 0.47798741081312235,
+    "elevation2": 5640.152916512517
+   },
+   "timeAtDraw": 32.424399999997384,
+   "builtAt": 50.62789999999842,
+   "lineCells": 29,
+   "lineCellsAlreadyBurnedAtBuild": 0
+  },
+  "outcome": {
+   "reason": "ByItself",
+   "durationHours": 45.6819,
+   "zones": [
+    {
+     "zone": 0,
+     "burnPercentage": 0.9799,
+     "burnedAcres": 728.8797,
+     "maxBurnRate": 0.119,
+     "timeOfMaxBurnRate": 21
+    },
+    {
+     "zone": 1,
+     "burnPercentage": 0,
+     "burnedAcres": 0,
+     "maxBurnRate": 0,
+     "timeOfMaxBurnRate": 0
+    },
+    {
+     "zone": 2,
+     "burnPercentage": 0,
+     "burnedAcres": 0,
+     "maxBurnRate": 0,
+     "timeOfMaxBurnRate": 0
+    }
+   ],
+   "towns": [
+    {
+     "name": "Peaksburg",
+     "burned": false
+    },
+    {
+     "name": "Hillsboro",
+     "burned": false
+    },
+    {
+     "name": "Meadowland",
+     "burned": false
+    }
+   ]
+  },
+  "lineTable": {
+   "none": {
+    "cells": 5,
+    "burned": 0
+   },
+   "Low": {
+    "cells": 18,
+    "burned": 0
+   },
+   "Medium": {
+    "cells": 6,
+    "burned": 0
+   }
+  },
+  "burnedBeyond": 0,
+  "cells": {
+   "W": 240,
+   "H": 160,
+   "time": 2740.916900000019,
+   "islands": 3766,
+   "zones": {
+    "0": {
+     "cells": 12960,
+     "unburnt": 12833,
+     "burning": 0,
+     "burnt": 127,
+     "island": 1192,
+     "river": 138,
+     "survivors": 0,
+     "burnedBI": [
+      124,
+      3,
+      0
+     ],
+     "maxSpreadRate": 27.325584088402042,
+     "fireLine": 29
+    },
+    "1": {
+     "cells": 12800,
+     "unburnt": 12800,
+     "burning": 0,
+     "burnt": 0,
+     "island": 1946,
+     "river": 166,
+     "survivors": 0,
+     "burnedBI": [
+      0,
+      0,
+      0
+     ],
+     "maxSpreadRate": 0,
+     "fireLine": 0
+    },
+    "2": {
+     "cells": 12640,
+     "unburnt": 12640,
+     "burning": 0,
+     "burnt": 0,
+     "island": 628,
+     "river": 194,
+     "survivors": 0,
+     "burnedBI": [
+      0,
+      0,
+      0
+     ],
+     "maxSpreadRate": 0,
+     "fireLine": 0
+    }
+   },
+   "byVeg": {
+    "Forest With Suppression": {
+     "burned": 127,
+     "survivors": 0,
+     "burnedBI": [
+      124,
+      3,
+      0
+     ]
+    },
+    "Shrub": {
+     "burned": 0,
+     "survivors": 0,
+     "burnedBI": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "line": [
+    {
+     "x": 73,
+     "y": 48,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 49,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 50,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 51,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 1
+    },
+    {
+     "x": 73,
+     "y": 52,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 3
+    },
+    {
+     "x": 73,
+     "y": 53,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 5
+    },
+    {
+     "x": 73,
+     "y": 54,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 7
+    },
+    {
+     "x": 73,
+     "y": 55,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 56,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 57,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 58,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 59,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 60,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 1,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 61,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 1,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 62,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 1,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 63,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 1,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 64,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 1,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 65,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 1,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 66,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 67,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 68,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 69,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 70,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 71,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 7
+    },
+    {
+     "x": 73,
+     "y": 72,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 5
+    },
+    {
+     "x": 73,
+     "y": 73,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 3
+    },
+    {
+     "x": 73,
+     "y": 74,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 1
+    },
+    {
+     "x": 73,
+     "y": 75,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 76,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    }
+   ]
+  }
+ },
+ "E-line-in-shrub-calm": {
+  "label": "E-line-in-shrub-calm",
+  "pre": {
+   "zones": [
+    {
+     "terrain": "Mountains",
+     "vegetation": "Forest",
+     "drought": "Mild Drought"
+    },
+    {
+     "terrain": "Foothills",
+     "vegetation": "Shrub",
+     "drought": "Medium Drought"
+    },
+    {
+     "terrain": "Plains",
+     "vegetation": "Shrub",
+     "drought": "Medium Drought"
+    }
+   ],
+   "wind": {
+    "speed": 0,
+    "direction": 265,
+    "mph": 0
+   },
+   "lineCol": 73
+  },
+  "realMs": 38253,
+  "zones": [
+   {
+    "terrain": "Mountains",
+    "vegetation": "Forest",
+    "drought": "Mild Drought"
+   },
+   {
+    "terrain": "Foothills",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   },
+   {
+    "terrain": "Plains",
+    "vegetation": "Shrub",
+    "drought": "Medium Drought"
+   }
+  ],
+  "sparks": [
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   },
+   {
+    "x": 35000,
+    "y": 31000
+   }
+  ],
+  "drawn": {
+   "a": {
+    "x": 73,
+    "y": 48
+   },
+   "b": {
+    "x": 73,
+    "y": 76
+   },
+   "pressA": {
+    "x": 628.5966899201287,
+    "y": 486.0483269033767,
+    "visible": true
+   },
+   "pressB": {
+    "x": 592.3387618930991,
+    "y": 409.6830680026024,
+    "visible": true
+   },
+   "added": {
+    "x1": 0.30543931305587807,
+    "y1": 0.30188678047167866,
+    "elevation1": 6147.708187245846,
+    "x2": 0.30543930729239593,
+    "y2": 0.47798742005062367,
+    "elevation2": 5640.152916512517
+   },
+   "timeAtDraw": 22.68819999999895,
+   "builtAt": 34.9174999999979,
+   "lineCells": 29,
+   "lineCellsAlreadyBurnedAtBuild": 0
+  },
+  "outcome": {
+   "reason": "ByItself",
+   "durationHours": 199.8561,
+   "zones": [
+    {
+     "zone": 0,
+     "burnPercentage": 0.4552,
+     "burnedAcres": 338.6134,
+     "maxBurnRate": 0.068,
+     "timeOfMaxBurnRate": 99
+    },
+    {
+     "zone": 1,
+     "burnPercentage": 0,
+     "burnedAcres": 0,
+     "maxBurnRate": 0,
+     "timeOfMaxBurnRate": 0
+    },
+    {
+     "zone": 2,
+     "burnPercentage": 0,
+     "burnedAcres": 0,
+     "maxBurnRate": 0,
+     "timeOfMaxBurnRate": 0
+    }
+   ],
+   "towns": [
+    {
+     "name": "Peaksburg",
+     "burned": false
+    },
+    {
+     "name": "Hillsboro",
+     "burned": false
+    },
+    {
+     "name": "Meadowland",
+     "burned": false
+    }
+   ]
+  },
+  "lineTable": {
+   "none": {
+    "cells": 16,
+    "burned": 0
+   },
+   "Low": {
+    "cells": 13,
+    "burned": 0
+   }
+  },
+  "burnedBeyond": 0,
+  "cells": {
+   "W": 240,
+   "H": 160,
+   "time": 11991.367099999808,
+   "islands": 5124,
+   "zones": {
+    "0": {
+     "cells": 12960,
+     "unburnt": 12901,
+     "burning": 0,
+     "burnt": 59,
+     "island": 2614,
+     "river": 138,
+     "survivors": 8,
+     "burnedBI": [
+      59,
+      0,
+      0
+     ],
+     "maxSpreadRate": 0.7589665961640482,
+     "fireLine": 29
+    },
+    "1": {
+     "cells": 12800,
+     "unburnt": 12800,
+     "burning": 0,
+     "burnt": 0,
+     "island": 1882,
+     "river": 166,
+     "survivors": 0,
+     "burnedBI": [
+      0,
+      0,
+      0
+     ],
+     "maxSpreadRate": 0,
+     "fireLine": 0
+    },
+    "2": {
+     "cells": 12640,
+     "unburnt": 12640,
+     "burning": 0,
+     "burnt": 0,
+     "island": 628,
+     "river": 194,
+     "survivors": 0,
+     "burnedBI": [
+      0,
+      0,
+      0
+     ],
+     "maxSpreadRate": 0,
+     "fireLine": 0
+    }
+   },
+   "byVeg": {
+    "Forest": {
+     "burned": 59,
+     "survivors": 8,
+     "burnedBI": [
+      59,
+      0,
+      0
+     ]
+    },
+    "Shrub": {
+     "burned": 0,
+     "survivors": 0,
+     "burnedBI": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "line": [
+    {
+     "x": 73,
+     "y": 48,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 49,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 50,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 51,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 52,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 53,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 54,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 55,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 56,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 2
+    },
+    {
+     "x": 73,
+     "y": 57,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 4
+    },
+    {
+     "x": 73,
+     "y": 58,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 6
+    },
+    {
+     "x": 73,
+     "y": 59,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 7
+    },
+    {
+     "x": 73,
+     "y": 60,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 61,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 62,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 63,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 64,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 8
+    },
+    {
+     "x": 73,
+     "y": 65,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 7
+    },
+    {
+     "x": 73,
+     "y": 66,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 5
+    },
+    {
+     "x": 73,
+     "y": 67,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 3
+    },
+    {
+     "x": 73,
+     "y": 68,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": 0,
+     "nbBurned": 1
+    },
+    {
+     "x": 73,
+     "y": 69,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 70,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 71,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 72,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 73,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 74,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 75,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    },
+    {
+     "x": 73,
+     "y": 76,
+     "burned": false,
+     "ownBI": 0,
+     "nbMaxBI": -1,
+     "nbBurned": 0
+    }
+   ]
+  }
+ }
+}

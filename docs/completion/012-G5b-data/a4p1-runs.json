@@ -1,0 +1,2209 @@
+{
+ "checks": {
+  "env": {
+   "at": "2026-12-03T14:21:21.611Z",
+   "load1": 7.43603515625
+  },
+  "setup": {
+   "preset": "defaultTwoZoneFixedTerrain",
+   "zonesCount": 2,
+   "zones": [
+    {
+     "terrain": "Foothills",
+     "vegetation": "Grass",
+     "drought": "Medium Drought"
+    },
+    {
+     "terrain": "Foothills",
+     "vegetation": "Shrub",
+     "drought": "Mild Drought"
+    }
+   ],
+   "wind": {
+    "speed": 2,
+    "direction": 270.5,
+    "mph": 10
+   },
+   "sparks": [
+    {
+     "x": 74500,
+     "y": 34420
+    },
+    {
+     "x": 74500,
+     "y": 34420
+    }
+   ],
+   "remainingSparks": 0,
+   "townsDrawn": [
+    "Sunrise",
+    "Hillsboro",
+    "Rolling Rock"
+   ],
+   "townsInConfig": [
+    "Skyview",
+    "Peaksburg",
+    "Happy Valley",
+    "Sunrise",
+    "Hillsboro",
+    "Rolling Rock",
+    "Evensville",
+    "Meadowland",
+    "Greenfield"
+   ],
+   "config": {
+    "fireLineAvailable": false,
+    "helitackAvailable": false,
+    "showBurnIndex": false,
+    "severeDroughtAvailable": false,
+    "forestWithSuppressionAvailable": true,
+    "droughtIndexLocked": false,
+    "showZoneLines": true,
+    "showVegetationKey": false,
+    "elevation": "data/foothills-foothills-heightmap.png",
+    "windScaleFactor": 0.2,
+    "fireSurvivalProbability": 0.1,
+    "unburntIslandProbability": 0.5,
+    "maxFireLineLength": 15000,
+    "fireLineDelay": 1440,
+    "helitackDelay": 240
+   },
+   "started": false,
+   "running": false,
+   "ended": false,
+   "time": 0,
+   "speedMultiplier": 1,
+   "speedLabel": "1x"
+  },
+  "whilePaused": {
+   "flags": {
+    "started": true,
+    "running": false,
+    "ended": false,
+    "time": 410.86360000000224,
+    "speed": 1
+   },
+   "sparkButtonDisabled": true,
+   "drag": {
+    "moved": false,
+    "dy": null,
+    "markerHeightPx": 46.05004523902505,
+    "before": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ],
+    "after": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ],
+    "attempts": [
+     {
+      "dy": 23.025022619512526,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 808.7886825258275,
+       "y": 358.46092888358754
+      },
+      "releaseAt": {
+       "x": 840.4590502991662,
+       "y": 360.47604766161226
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     },
+     {
+      "dy": 11.512511309756263,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 814.6584597997623,
+       "y": 360.7646933242313
+      },
+      "releaseAt": {
+       "x": 845.7434805419954,
+       "y": 359.59947491153366
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     },
+     {
+      "dy": 34.53753392926879,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 820.1388347567423,
+       "y": 324.6893084265654
+      },
+      "releaseAt": {
+       "x": 849.9845797716215,
+       "y": 319.39848682322634
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     },
+     {
+      "dy": 6,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 823.4133896054693,
+       "y": 338.62130360130067
+      },
+      "releaseAt": {
+       "x": 851.2848178854872,
+       "y": 329.5329454370308
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     },
+     {
+      "dy": 14,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 824.3192115184903,
+       "y": 314.2723415444602
+      },
+      "releaseAt": {
+       "x": 849.4920179062054,
+       "y": 302.80024508598984
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     },
+     {
+      "dy": 24,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 823.0655377981767,
+       "y": 290.85449555803774
+      },
+      "releaseAt": {
+       "x": 845.5786404291174,
+       "y": 277.78969256116835
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     }
+    ]
+   },
+   "burnedSoFar": 90
+  },
+  "atEnd": {
+   "flags": {
+    "started": true,
+    "running": false,
+    "ended": true,
+    "time": 5080.977199999992,
+    "speed": 4
+   },
+   "sparkButtonDisabled": true,
+   "startButtonDisabled": true,
+   "terrainButtonDisabled": true,
+   "drag": {
+    "moved": false,
+    "dy": null,
+    "markerHeightPx": 44.017680144900766,
+    "before": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ],
+    "after": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ],
+    "attempts": [
+     {
+      "dy": 22.008840072450383,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 820.0166733157264,
+       "y": 279.8234812769214
+      },
+      "releaseAt": {
+       "x": 828.002494308406,
+       "y": 274.3139991889307
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     },
+     {
+      "dy": 11.004420036225191,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 819.9206017150534,
+       "y": 290.3196222584264
+      },
+      "releaseAt": {
+       "x": 827.888859816552,
+       "y": 284.94093608899834
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     },
+     {
+      "dy": 33.013260108675574,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 819.7911767585113,
+       "y": 267.6619876173028
+      },
+      "releaseAt": {
+       "x": 827.7363220872853,
+       "y": 262.46010680513956
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     },
+     {
+      "dy": 6,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 819.6506442927385,
+       "y": 294.015974159438
+      },
+      "releaseAt": {
+       "x": 827.5674810974363,
+       "y": 288.99632608553935
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     },
+     {
+      "dy": 14,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 819.5069534218798,
+       "y": 285.3888788482228
+      },
+      "releaseAt": {
+       "x": 827.4034599027958,
+       "y": 280.5775594959929
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     },
+     {
+      "dy": 24,
+      "top": "iframe[data-testid=sim-frame].sim-frame",
+      "pressAt": {
+       "x": 819.373976396925,
+       "y": 274.84952575726294
+      },
+      "releaseAt": {
+       "x": 827.2486796634657,
+       "y": 270.2219314168598
+      },
+      "fromVisible": true,
+      "moved": [],
+      "after": [
+       {
+        "x": 74500,
+        "y": 34420
+       },
+       {
+        "x": 74500,
+        "y": 34420
+       }
+      ]
+     }
+    ]
+   },
+   "burnedCells": 3038
+  },
+  "afterRestart": {
+   "zones": {
+    "0": {
+     "cells": 19360,
+     "unburnt": 19360,
+     "burning": 0,
+     "burnt": 0,
+     "island": 2284,
+     "river": 196,
+     "survivors": 0,
+     "burnedBI": [
+      0,
+      0,
+      0
+     ],
+     "maxSpreadRate": 0,
+     "fireLine": 0
+    },
+    "1": {
+     "cells": 19040,
+     "unburnt": 19040,
+     "burning": 0,
+     "burnt": 0,
+     "island": 2973,
+     "river": 302,
+     "survivors": 0,
+     "burnedBI": [
+      0,
+      0,
+      0
+     ],
+     "maxSpreadRate": 0,
+     "fireLine": 0
+    }
+   },
+   "burnedCells": 0,
+   "sparkButtonDisabled": true,
+   "sparks": [
+    {
+     "x": 74500,
+     "y": 34420
+    },
+    {
+     "x": 74500,
+     "y": 34420
+    }
+   ],
+   "remainingSparks": 0
+  },
+  "dragAfterRestart": {
+   "moved": false,
+   "dy": null,
+   "markerHeightPx": 43.67368664651917,
+   "before": [
+    {
+     "x": 74500,
+     "y": 34420
+    },
+    {
+     "x": 74500,
+     "y": 34420
+    }
+   ],
+   "after": [
+    {
+     "x": 74500,
+     "y": 34420
+    },
+    {
+     "x": 74500,
+     "y": 34420
+    }
+   ],
+   "attempts": [
+    {
+     "dy": 21.836843323259586,
+     "top": "iframe[data-testid=sim-frame].sim-frame",
+     "pressAt": {
+      "x": 819.1835352980116,
+      "y": 276.3066374230331
+     },
+     "releaseAt": {
+      "x": 838.5337738238927,
+      "y": 266.15723526726293
+     },
+     "fromVisible": true,
+     "moved": [],
+     "after": [
+      {
+       "x": 74500,
+       "y": 34420
+      },
+      {
+       "x": 74500,
+       "y": 34420
+      }
+     ]
+    },
+    {
+     "dy": 10.918421661629793,
+     "top": "iframe[data-testid=sim-frame].sim-frame",
+     "pressAt": {
+      "x": 819.1835352980116,
+      "y": 287.2250590846629
+     },
+     "releaseAt": {
+      "x": 838.5337738238927,
+      "y": 277.0756569288927
+     },
+     "fromVisible": true,
+     "moved": [],
+     "after": [
+      {
+       "x": 74500,
+       "y": 34420
+      },
+      {
+       "x": 74500,
+       "y": 34420
+      }
+     ]
+    },
+    {
+     "dy": 32.75526498488938,
+     "top": "iframe[data-testid=sim-frame].sim-frame",
+     "pressAt": {
+      "x": 819.1835352980116,
+      "y": 265.38821576140333
+     },
+     "releaseAt": {
+      "x": 838.5337738238927,
+      "y": 255.23881360563314
+     },
+     "fromVisible": true,
+     "moved": [],
+     "after": [
+      {
+       "x": 74500,
+       "y": 34420
+      },
+      {
+       "x": 74500,
+       "y": 34420
+      }
+     ]
+    },
+    {
+     "dy": 6,
+     "top": "iframe[data-testid=sim-frame].sim-frame",
+     "pressAt": {
+      "x": 819.1835352980116,
+      "y": 292.1434807462927
+     },
+     "releaseAt": {
+      "x": 838.5337738238927,
+      "y": 281.9940785905225
+     },
+     "fromVisible": true,
+     "moved": [],
+     "after": [
+      {
+       "x": 74500,
+       "y": 34420
+      },
+      {
+       "x": 74500,
+       "y": 34420
+      }
+     ]
+    },
+    {
+     "dy": 14,
+     "top": "iframe[data-testid=sim-frame].sim-frame",
+     "pressAt": {
+      "x": 819.1835352980116,
+      "y": 284.1434807462927
+     },
+     "releaseAt": {
+      "x": 838.5337738238927,
+      "y": 273.9940785905225
+     },
+     "fromVisible": true,
+     "moved": [],
+     "after": [
+      {
+       "x": 74500,
+       "y": 34420
+      },
+      {
+       "x": 74500,
+       "y": 34420
+      }
+     ]
+    },
+    {
+     "dy": 24,
+     "top": "iframe[data-testid=sim-frame].sim-frame",
+     "pressAt": {
+      "x": 819.1835352980116,
+      "y": 274.1434807462927
+     },
+     "releaseAt": {
+      "x": 838.5337738238927,
+      "y": 263.9940785905225
+     },
+     "fromVisible": true,
+     "moved": [],
+     "after": [
+      {
+       "x": 74500,
+       "y": 34420
+      },
+      {
+       "x": 74500,
+       "y": 34420
+      }
+     ]
+    },
+    {
+     "dy": 36,
+     "top": "iframe[data-testid=sim-frame].sim-frame",
+     "pressAt": {
+      "x": 819.1835352980116,
+      "y": 262.1434807462927
+     },
+     "releaseAt": {
+      "x": 838.5337738238927,
+      "y": 251.99407859052252
+     },
+     "fromVisible": true,
+     "moved": [],
+     "after": [
+      {
+       "x": 74500,
+       "y": 34420
+      },
+      {
+       "x": 74500,
+       "y": 34420
+      }
+     ]
+    },
+    {
+     "dy": 50,
+     "top": "iframe[data-testid=sim-frame].sim-frame",
+     "pressAt": {
+      "x": 819.1739205164085,
+      "y": 248.10986277954913
+     },
+     "releaseAt": {
+      "x": 838.5203973271754,
+      "y": 237.9944578799366
+     },
+     "fromVisible": true,
+     "moved": [],
+     "after": [
+      {
+       "x": 74500,
+       "y": 34420
+      },
+      {
+       "x": 74500,
+       "y": 34420
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "run": 1,
+   "via": "load",
+   "realMs": 27295,
+   "speed": 4,
+   "setupAtStart": {
+    "zones": [
+     {
+      "terrain": "Foothills",
+      "vegetation": "Grass",
+      "drought": "Medium Drought"
+     },
+     {
+      "terrain": "Foothills",
+      "vegetation": "Shrub",
+      "drought": "Mild Drought"
+     }
+    ],
+    "wind": {
+     "speed": 2,
+     "direction": 270.5,
+     "mph": 10
+    },
+    "sparks": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ]
+   },
+   "islandsAtStart": 5257,
+   "outcome": {
+    "reason": "ByItself",
+    "durationHours": 84.683,
+    "zones": [
+     {
+      "zone": 0,
+      "burnPercentage": 0,
+      "burnedAcres": 0,
+      "maxBurnRate": 0,
+      "timeOfMaxBurnRate": 0
+     },
+     {
+      "zone": 1,
+      "burnPercentage": 15.9559,
+      "burnedAcres": 17435.7208,
+      "maxBurnRate": 1.47,
+      "timeOfMaxBurnRate": 25
+     }
+    ],
+    "towns": [
+     {
+      "name": "Skyview",
+      "burned": false
+     },
+     {
+      "name": "Peaksburg",
+      "burned": true
+     },
+     {
+      "name": "Happy Valley",
+      "burned": false
+     },
+     {
+      "name": "Sunrise",
+      "burned": true
+     },
+     {
+      "name": "Hillsboro",
+      "burned": false
+     },
+     {
+      "name": "Rolling Rock",
+      "burned": false
+     },
+     {
+      "name": "Evensville",
+      "burned": true
+     },
+     {
+      "name": "Meadowland",
+      "burned": false
+     },
+     {
+      "name": "Greenfield",
+      "burned": false
+     }
+    ]
+   },
+   "cells": {
+    "W": 240,
+    "H": 160,
+    "time": 5080.977199999992,
+    "islands": 5257,
+    "zones": {
+     "0": {
+      "cells": 19360,
+      "unburnt": 19360,
+      "burning": 0,
+      "burnt": 0,
+      "island": 2284,
+      "river": 196,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ],
+      "maxSpreadRate": 0,
+      "fireLine": 0
+     },
+     "1": {
+      "cells": 19040,
+      "unburnt": 16002,
+      "burning": 0,
+      "burnt": 3038,
+      "island": 2973,
+      "river": 302,
+      "survivors": 0,
+      "burnedBI": [
+       816,
+       2210,
+       12
+      ],
+      "maxSpreadRate": 65.45343839040865,
+      "fireLine": 0
+     }
+    },
+    "byVeg": {
+     "Grass": {
+      "burned": 0,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ]
+     },
+     "Shrub": {
+      "burned": 3038,
+      "survivors": 0,
+      "burnedBI": [
+       816,
+       2210,
+       12
+      ]
+     }
+    },
+    "line": []
+   }
+  },
+  {
+   "run": 2,
+   "via": "Restart",
+   "realMs": 15325,
+   "speed": 4,
+   "setupAtStart": {
+    "zones": [
+     {
+      "terrain": "Foothills",
+      "vegetation": "Grass",
+      "drought": "Medium Drought"
+     },
+     {
+      "terrain": "Foothills",
+      "vegetation": "Shrub",
+      "drought": "Mild Drought"
+     }
+    ],
+    "wind": {
+     "speed": 2,
+     "direction": 270.5,
+     "mph": 10
+    },
+    "sparks": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ]
+   },
+   "islandsAtStart": 5257,
+   "outcome": {
+    "reason": "ByItself",
+    "durationHours": 85.0031,
+    "zones": [
+     {
+      "zone": 0,
+      "burnPercentage": 0,
+      "burnedAcres": 0,
+      "maxBurnRate": 0,
+      "timeOfMaxBurnRate": 0
+     },
+     {
+      "zone": 1,
+      "burnPercentage": 16.0714,
+      "burnedAcres": 17561.9835,
+      "maxBurnRate": 1.5163,
+      "timeOfMaxBurnRate": 23
+     }
+    ],
+    "towns": [
+     {
+      "name": "Skyview",
+      "burned": false
+     },
+     {
+      "name": "Peaksburg",
+      "burned": true
+     },
+     {
+      "name": "Happy Valley",
+      "burned": false
+     },
+     {
+      "name": "Sunrise",
+      "burned": true
+     },
+     {
+      "name": "Hillsboro",
+      "burned": false
+     },
+     {
+      "name": "Rolling Rock",
+      "burned": false
+     },
+     {
+      "name": "Evensville",
+      "burned": true
+     },
+     {
+      "name": "Meadowland",
+      "burned": false
+     },
+     {
+      "name": "Greenfield",
+      "burned": false
+     }
+    ]
+   },
+   "cells": {
+    "W": 240,
+    "H": 160,
+    "time": 5100.184000000073,
+    "islands": 5257,
+    "zones": {
+     "0": {
+      "cells": 19360,
+      "unburnt": 19360,
+      "burning": 0,
+      "burnt": 0,
+      "island": 2284,
+      "river": 196,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ],
+      "maxSpreadRate": 0,
+      "fireLine": 0
+     },
+     "1": {
+      "cells": 19040,
+      "unburnt": 15980,
+      "burning": 0,
+      "burnt": 3060,
+      "island": 2973,
+      "river": 302,
+      "survivors": 0,
+      "burnedBI": [
+       830,
+       2218,
+       12
+      ],
+      "maxSpreadRate": 68.04636156723672,
+      "fireLine": 0
+     }
+    },
+    "byVeg": {
+     "Grass": {
+      "burned": 0,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ]
+     },
+     "Shrub": {
+      "burned": 3060,
+      "survivors": 0,
+      "burnedBI": [
+       830,
+       2218,
+       12
+      ]
+     }
+    },
+    "line": []
+   }
+  },
+  {
+   "run": 3,
+   "via": "Restart",
+   "realMs": 14762,
+   "speed": 4,
+   "setupAtStart": {
+    "zones": [
+     {
+      "terrain": "Foothills",
+      "vegetation": "Grass",
+      "drought": "Medium Drought"
+     },
+     {
+      "terrain": "Foothills",
+      "vegetation": "Shrub",
+      "drought": "Mild Drought"
+     }
+    ],
+    "wind": {
+     "speed": 2,
+     "direction": 270.5,
+     "mph": 10
+    },
+    "sparks": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ]
+   },
+   "islandsAtStart": 5257,
+   "outcome": {
+    "reason": "ByItself",
+    "durationHours": 84.7971,
+    "zones": [
+     {
+      "zone": 0,
+      "burnPercentage": 0,
+      "burnedAcres": 0,
+      "maxBurnRate": 0,
+      "timeOfMaxBurnRate": 0
+     },
+     {
+      "zone": 1,
+      "burnPercentage": 16.0977,
+      "burnedAcres": 17590.6795,
+      "maxBurnRate": 1.4469,
+      "timeOfMaxBurnRate": 25
+     }
+    ],
+    "towns": [
+     {
+      "name": "Skyview",
+      "burned": false
+     },
+     {
+      "name": "Peaksburg",
+      "burned": true
+     },
+     {
+      "name": "Happy Valley",
+      "burned": false
+     },
+     {
+      "name": "Sunrise",
+      "burned": true
+     },
+     {
+      "name": "Hillsboro",
+      "burned": false
+     },
+     {
+      "name": "Rolling Rock",
+      "burned": false
+     },
+     {
+      "name": "Evensville",
+      "burned": true
+     },
+     {
+      "name": "Meadowland",
+      "burned": false
+     },
+     {
+      "name": "Greenfield",
+      "burned": false
+     }
+    ]
+   },
+   "cells": {
+    "W": 240,
+    "H": 160,
+    "time": 5087.828799999965,
+    "islands": 5257,
+    "zones": {
+     "0": {
+      "cells": 19360,
+      "unburnt": 19360,
+      "burning": 0,
+      "burnt": 0,
+      "island": 2284,
+      "river": 196,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ],
+      "maxSpreadRate": 0,
+      "fireLine": 0
+     },
+     "1": {
+      "cells": 19040,
+      "unburnt": 15975,
+      "burning": 0,
+      "burnt": 3065,
+      "island": 2973,
+      "river": 302,
+      "survivors": 0,
+      "burnedBI": [
+       818,
+       2234,
+       13
+      ],
+      "maxSpreadRate": 68.24993359194778,
+      "fireLine": 0
+     }
+    },
+    "byVeg": {
+     "Grass": {
+      "burned": 0,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ]
+     },
+     "Shrub": {
+      "burned": 3065,
+      "survivors": 0,
+      "burnedBI": [
+       818,
+       2234,
+       13
+      ]
+     }
+    },
+    "line": []
+   }
+  },
+  {
+   "run": 4,
+   "via": "Restart",
+   "realMs": 22032,
+   "speed": 4,
+   "setupAtStart": {
+    "zones": [
+     {
+      "terrain": "Foothills",
+      "vegetation": "Grass",
+      "drought": "Medium Drought"
+     },
+     {
+      "terrain": "Foothills",
+      "vegetation": "Shrub",
+      "drought": "Mild Drought"
+     }
+    ],
+    "wind": {
+     "speed": 2,
+     "direction": 270.5,
+     "mph": 10
+    },
+    "sparks": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ]
+   },
+   "islandsAtStart": 5257,
+   "outcome": {
+    "reason": "ByItself",
+    "durationHours": 113.1409,
+    "zones": [
+     {
+      "zone": 0,
+      "burnPercentage": 0,
+      "burnedAcres": 0,
+      "maxBurnRate": 0,
+      "timeOfMaxBurnRate": 0
+     },
+     {
+      "zone": 1,
+      "burnPercentage": 42.3529,
+      "burnedAcres": 46280.9917,
+      "maxBurnRate": 3.5882,
+      "timeOfMaxBurnRate": 58
+     }
+    ],
+    "towns": [
+     {
+      "name": "Skyview",
+      "burned": false
+     },
+     {
+      "name": "Peaksburg",
+      "burned": true
+     },
+     {
+      "name": "Happy Valley",
+      "burned": false
+     },
+     {
+      "name": "Sunrise",
+      "burned": true
+     },
+     {
+      "name": "Hillsboro",
+      "burned": false
+     },
+     {
+      "name": "Rolling Rock",
+      "burned": true
+     },
+     {
+      "name": "Evensville",
+      "burned": true
+     },
+     {
+      "name": "Meadowland",
+      "burned": false
+     },
+     {
+      "name": "Greenfield",
+      "burned": false
+     }
+    ]
+   },
+   "cells": {
+    "W": 240,
+    "H": 160,
+    "time": 6788.454399999923,
+    "islands": 5257,
+    "zones": {
+     "0": {
+      "cells": 19360,
+      "unburnt": 19360,
+      "burning": 0,
+      "burnt": 0,
+      "island": 2284,
+      "river": 196,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ],
+      "maxSpreadRate": 0,
+      "fireLine": 0
+     },
+     "1": {
+      "cells": 19040,
+      "unburnt": 10976,
+      "burning": 0,
+      "burnt": 8064,
+      "island": 2973,
+      "river": 302,
+      "survivors": 0,
+      "burnedBI": [
+       2346,
+       5678,
+       40
+      ],
+      "maxSpreadRate": 129.2358080544316,
+      "fireLine": 0
+     }
+    },
+    "byVeg": {
+     "Grass": {
+      "burned": 0,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ]
+     },
+     "Shrub": {
+      "burned": 8064,
+      "survivors": 0,
+      "burnedBI": [
+       2346,
+       5678,
+       40
+      ]
+     }
+    },
+    "line": []
+   }
+  },
+  {
+   "run": 5,
+   "via": "Restart",
+   "realMs": 18543,
+   "speed": 4,
+   "setupAtStart": {
+    "zones": [
+     {
+      "terrain": "Foothills",
+      "vegetation": "Grass",
+      "drought": "Medium Drought"
+     },
+     {
+      "terrain": "Foothills",
+      "vegetation": "Shrub",
+      "drought": "Mild Drought"
+     }
+    ],
+    "wind": {
+     "speed": 2,
+     "direction": 270.5,
+     "mph": 10
+    },
+    "sparks": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ]
+   },
+   "islandsAtStart": 5257,
+   "outcome": {
+    "reason": "ByItself",
+    "durationHours": 107.5355,
+    "zones": [
+     {
+      "zone": 0,
+      "burnPercentage": 0,
+      "burnedAcres": 0,
+      "maxBurnRate": 0,
+      "timeOfMaxBurnRate": 0
+     },
+     {
+      "zone": 1,
+      "burnPercentage": 30.4569,
+      "burnedAcres": 33281.6804,
+      "maxBurnRate": 2.5002,
+      "timeOfMaxBurnRate": 47
+     }
+    ],
+    "towns": [
+     {
+      "name": "Skyview",
+      "burned": false
+     },
+     {
+      "name": "Peaksburg",
+      "burned": true
+     },
+     {
+      "name": "Happy Valley",
+      "burned": false
+     },
+     {
+      "name": "Sunrise",
+      "burned": true
+     },
+     {
+      "name": "Hillsboro",
+      "burned": false
+     },
+     {
+      "name": "Rolling Rock",
+      "burned": false
+     },
+     {
+      "name": "Evensville",
+      "burned": true
+     },
+     {
+      "name": "Meadowland",
+      "burned": false
+     },
+     {
+      "name": "Greenfield",
+      "burned": false
+     }
+    ]
+   },
+   "cells": {
+    "W": 240,
+    "H": 160,
+    "time": 6452.127999999876,
+    "islands": 5257,
+    "zones": {
+     "0": {
+      "cells": 19360,
+      "unburnt": 19360,
+      "burning": 0,
+      "burnt": 0,
+      "island": 2284,
+      "river": 196,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ],
+      "maxSpreadRate": 0,
+      "fireLine": 0
+     },
+     "1": {
+      "cells": 19040,
+      "unburnt": 13241,
+      "burning": 0,
+      "burnt": 5799,
+      "island": 2973,
+      "river": 302,
+      "survivors": 0,
+      "burnedBI": [
+       1708,
+       4075,
+       16
+      ],
+      "maxSpreadRate": 68.24993359194778,
+      "fireLine": 0
+     }
+    },
+    "byVeg": {
+     "Grass": {
+      "burned": 0,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ]
+     },
+     "Shrub": {
+      "burned": 5799,
+      "survivors": 0,
+      "burnedBI": [
+       1708,
+       4075,
+       16
+      ]
+     }
+    },
+    "line": []
+   }
+  },
+  {
+   "run": 6,
+   "via": "Clear All",
+   "realMs": 8707,
+   "speed": 4,
+   "setupAtStart": {
+    "zones": [
+     {
+      "terrain": "Foothills",
+      "vegetation": "Grass",
+      "drought": "Medium Drought"
+     },
+     {
+      "terrain": "Foothills",
+      "vegetation": "Shrub",
+      "drought": "Mild Drought"
+     }
+    ],
+    "wind": {
+     "speed": 2,
+     "direction": 270.5,
+     "mph": 10
+    },
+    "sparks": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ]
+   },
+   "islandsAtStart": 6231,
+   "outcome": {
+    "reason": "ByItself",
+    "durationHours": 59.4702,
+    "zones": [
+     {
+      "zone": 0,
+      "burnPercentage": 0,
+      "burnedAcres": 0,
+      "maxBurnRate": 0,
+      "timeOfMaxBurnRate": 0
+     },
+     {
+      "zone": 1,
+      "burnPercentage": 6.6439,
+      "burnedAcres": 7260.101,
+      "maxBurnRate": 1.0649,
+      "timeOfMaxBurnRate": 22
+     }
+    ],
+    "towns": [
+     {
+      "name": "Skyview",
+      "burned": false
+     },
+     {
+      "name": "Peaksburg",
+      "burned": false
+     },
+     {
+      "name": "Happy Valley",
+      "burned": false
+     },
+     {
+      "name": "Sunrise",
+      "burned": false
+     },
+     {
+      "name": "Hillsboro",
+      "burned": false
+     },
+     {
+      "name": "Rolling Rock",
+      "burned": false
+     },
+     {
+      "name": "Evensville",
+      "burned": false
+     },
+     {
+      "name": "Meadowland",
+      "burned": false
+     },
+     {
+      "name": "Greenfield",
+      "burned": false
+     }
+    ]
+   },
+   "cells": {
+    "W": 240,
+    "H": 160,
+    "time": 3568.2112000000375,
+    "islands": 6231,
+    "zones": {
+     "0": {
+      "cells": 19360,
+      "unburnt": 19360,
+      "burning": 0,
+      "burnt": 0,
+      "island": 3566,
+      "river": 196,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ],
+      "maxSpreadRate": 0,
+      "fireLine": 0
+     },
+     "1": {
+      "cells": 19040,
+      "unburnt": 17775,
+      "burning": 0,
+      "burnt": 1265,
+      "island": 2665,
+      "river": 302,
+      "survivors": 0,
+      "burnedBI": [
+       580,
+       681,
+       4
+      ],
+      "maxSpreadRate": 59.13662846519058,
+      "fireLine": 0
+     }
+    },
+    "byVeg": {
+     "Grass": {
+      "burned": 0,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ]
+     },
+     "Shrub": {
+      "burned": 1265,
+      "survivors": 0,
+      "burnedBI": [
+       580,
+       681,
+       4
+      ]
+     }
+    },
+    "line": []
+   }
+  },
+  {
+   "run": 7,
+   "via": "Clear All",
+   "realMs": 12665,
+   "speed": 4,
+   "setupAtStart": {
+    "zones": [
+     {
+      "terrain": "Foothills",
+      "vegetation": "Grass",
+      "drought": "Medium Drought"
+     },
+     {
+      "terrain": "Foothills",
+      "vegetation": "Shrub",
+      "drought": "Mild Drought"
+     }
+    ],
+    "wind": {
+     "speed": 2,
+     "direction": 270.5,
+     "mph": 10
+    },
+    "sparks": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ]
+   },
+   "islandsAtStart": 6227,
+   "outcome": {
+    "reason": "ByItself",
+    "durationHours": 79.0139,
+    "zones": [
+     {
+      "zone": 0,
+      "burnPercentage": 0,
+      "burnedAcres": 0,
+      "maxBurnRate": 0,
+      "timeOfMaxBurnRate": 0
+     },
+     {
+      "zone": 1,
+      "burnPercentage": 11.7805,
+      "burnedAcres": 12873.0487,
+      "maxBurnRate": 1.1922,
+      "timeOfMaxBurnRate": 26
+     }
+    ],
+    "towns": [
+     {
+      "name": "Skyview",
+      "burned": false
+     },
+     {
+      "name": "Peaksburg",
+      "burned": false
+     },
+     {
+      "name": "Happy Valley",
+      "burned": false
+     },
+     {
+      "name": "Sunrise",
+      "burned": false
+     },
+     {
+      "name": "Hillsboro",
+      "burned": false
+     },
+     {
+      "name": "Rolling Rock",
+      "burned": false
+     },
+     {
+      "name": "Evensville",
+      "burned": false
+     },
+     {
+      "name": "Meadowland",
+      "burned": false
+     },
+     {
+      "name": "Greenfield",
+      "burned": false
+     }
+    ]
+   },
+   "cells": {
+    "W": 240,
+    "H": 160,
+    "time": 4740.832000000107,
+    "islands": 6227,
+    "zones": {
+     "0": {
+      "cells": 19360,
+      "unburnt": 19360,
+      "burning": 0,
+      "burnt": 0,
+      "island": 4013,
+      "river": 196,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ],
+      "maxSpreadRate": 0,
+      "fireLine": 0
+     },
+     "1": {
+      "cells": 19040,
+      "unburnt": 16797,
+      "burning": 0,
+      "burnt": 2243,
+      "island": 2214,
+      "river": 302,
+      "survivors": 0,
+      "burnedBI": [
+       871,
+       1346,
+       26
+      ],
+      "maxSpreadRate": 92.58826735254495,
+      "fireLine": 0
+     }
+    },
+    "byVeg": {
+     "Grass": {
+      "burned": 0,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ]
+     },
+     "Shrub": {
+      "burned": 2243,
+      "survivors": 0,
+      "burnedBI": [
+       871,
+       1346,
+       26
+      ]
+     }
+    },
+    "line": []
+   }
+  },
+  {
+   "run": 8,
+   "via": "Clear All",
+   "realMs": 18871,
+   "speed": 4,
+   "setupAtStart": {
+    "zones": [
+     {
+      "terrain": "Foothills",
+      "vegetation": "Grass",
+      "drought": "Medium Drought"
+     },
+     {
+      "terrain": "Foothills",
+      "vegetation": "Shrub",
+      "drought": "Mild Drought"
+     }
+    ],
+    "wind": {
+     "speed": 2,
+     "direction": 270.5,
+     "mph": 10
+    },
+    "sparks": [
+     {
+      "x": 74500,
+      "y": 34420
+     },
+     {
+      "x": 74500,
+      "y": 34420
+     }
+    ]
+   },
+   "islandsAtStart": 5533,
+   "outcome": {
+    "reason": "ByItself",
+    "durationHours": 117.3183,
+    "zones": [
+     {
+      "zone": 0,
+      "burnPercentage": 0,
+      "burnedAcres": 0,
+      "maxBurnRate": 0,
+      "timeOfMaxBurnRate": 0
+     },
+     {
+      "zone": 1,
+      "burnPercentage": 44.9632,
+      "burnedAcres": 49133.3792,
+      "maxBurnRate": 3.2294,
+      "timeOfMaxBurnRate": 40
+     }
+    ],
+    "towns": [
+     {
+      "name": "Skyview",
+      "burned": false
+     },
+     {
+      "name": "Peaksburg",
+      "burned": true
+     },
+     {
+      "name": "Happy Valley",
+      "burned": false
+     },
+     {
+      "name": "Sunrise",
+      "burned": true
+     },
+     {
+      "name": "Hillsboro",
+      "burned": false
+     },
+     {
+      "name": "Rolling Rock",
+      "burned": true
+     },
+     {
+      "name": "Evensville",
+      "burned": true
+     },
+     {
+      "name": "Meadowland",
+      "burned": false
+     },
+     {
+      "name": "Greenfield",
+      "burned": false
+     }
+    ]
+   },
+   "cells": {
+    "W": 240,
+    "H": 160,
+    "time": 7039.100800000001,
+    "islands": 5533,
+    "zones": {
+     "0": {
+      "cells": 19360,
+      "unburnt": 19360,
+      "burning": 0,
+      "burnt": 0,
+      "island": 3153,
+      "river": 196,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ],
+      "maxSpreadRate": 0,
+      "fireLine": 0
+     },
+     "1": {
+      "cells": 19040,
+      "unburnt": 10479,
+      "burning": 0,
+      "burnt": 8561,
+      "island": 2380,
+      "river": 302,
+      "survivors": 0,
+      "burnedBI": [
+       2452,
+       6007,
+       102
+      ],
+      "maxSpreadRate": 126.19479987503566,
+      "fireLine": 0
+     }
+    },
+    "byVeg": {
+     "Grass": {
+      "burned": 0,
+      "survivors": 0,
+      "burnedBI": [
+       0,
+       0,
+       0
+      ]
+     },
+     "Shrub": {
+      "burned": 8561,
+      "survivors": 0,
+      "burnedBI": [
+       2452,
+       6007,
+       102
+      ]
+     }
+    },
+    "line": []
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": 1,
+   "b": 2,
+   "both": 3038,
+   "onlyA": 0,
+   "onlyB": 22,
+   "identical": false,
+   "jaccard": 0.9928104575163399
+  },
+  {
+   "a": 1,
+   "b": 3,
+   "both": 3038,
+   "onlyA": 0,
+   "onlyB": 27,
+   "identical": false,
+   "jaccard": 0.9911908646003262
+  },
+  {
+   "a": 1,
+   "b": 4,
+   "both": 3038,
+   "onlyA": 0,
+   "onlyB": 5026,
+   "identical": false,
+   "jaccard": 0.3767361111111111
+  },
+  {
+   "a": 1,
+   "b": 5,
+   "both": 3038,
+   "onlyA": 0,
+   "onlyB": 2761,
+   "identical": false,
+   "jaccard": 0.523883428177272
+  },
+  {
+   "a": 1,
+   "b": 6,
+   "both": 1241,
+   "onlyA": 1797,
+   "onlyB": 24,
+   "identical": false,
+   "jaccard": 0.4052906596995428
+  },
+  {
+   "a": 1,
+   "b": 7,
+   "both": 1243,
+   "onlyA": 1795,
+   "onlyB": 1000,
+   "identical": false,
+   "jaccard": 0.307825656265478
+  },
+  {
+   "a": 1,
+   "b": 8,
+   "both": 3038,
+   "onlyA": 0,
+   "onlyB": 5523,
+   "identical": false,
+   "jaccard": 0.35486508585445625
+  },
+  {
+   "a": 2,
+   "b": 3,
+   "both": 3051,
+   "onlyA": 9,
+   "onlyB": 14,
+   "identical": false,
+   "jaccard": 0.9925178919973975
+  },
+  {
+   "a": 2,
+   "b": 4,
+   "both": 3060,
+   "onlyA": 0,
+   "onlyB": 5004,
+   "identical": false,
+   "jaccard": 0.3794642857142857
+  },
+  {
+   "a": 2,
+   "b": 5,
+   "both": 3060,
+   "onlyA": 0,
+   "onlyB": 2739,
+   "identical": false,
+   "jaccard": 0.5276771857216761
+  },
+  {
+   "a": 2,
+   "b": 6,
+   "both": 1251,
+   "onlyA": 1809,
+   "onlyB": 14,
+   "identical": false,
+   "jaccard": 0.4069616135328562
+  },
+  {
+   "a": 2,
+   "b": 7,
+   "both": 1249,
+   "onlyA": 1811,
+   "onlyB": 994,
+   "identical": false,
+   "jaccard": 0.3080907745436606
+  },
+  {
+   "a": 2,
+   "b": 8,
+   "both": 3060,
+   "onlyA": 0,
+   "onlyB": 5501,
+   "identical": false,
+   "jaccard": 0.35743487910290855
+  },
+  {
+   "a": 3,
+   "b": 4,
+   "both": 3065,
+   "onlyA": 0,
+   "onlyB": 4999,
+   "identical": false,
+   "jaccard": 0.3800843253968254
+  },
+  {
+   "a": 3,
+   "b": 5,
+   "both": 3065,
+   "onlyA": 0,
+   "onlyB": 2734,
+   "identical": false,
+   "jaccard": 0.5285394033454044
+  },
+  {
+   "a": 3,
+   "b": 6,
+   "both": 1261,
+   "onlyA": 1804,
+   "onlyB": 4,
+   "identical": false,
+   "jaccard": 0.4108830237862496
+  },
+  {
+   "a": 3,
+   "b": 7,
+   "both": 1263,
+   "onlyA": 1802,
+   "onlyB": 980,
+   "identical": false,
+   "jaccard": 0.3122373300370828
+  },
+  {
+   "a": 3,
+   "b": 8,
+   "both": 3065,
+   "onlyA": 0,
+   "onlyB": 5496,
+   "identical": false,
+   "jaccard": 0.3580189230230113
+  },
+  {
+   "a": 4,
+   "b": 5,
+   "both": 5799,
+   "onlyA": 2265,
+   "onlyB": 0,
+   "identical": false,
+   "jaccard": 0.7191220238095238
+  },
+  {
+   "a": 4,
+   "b": 6,
+   "both": 1265,
+   "onlyA": 6799,
+   "onlyB": 0,
+   "identical": false,
+   "jaccard": 0.15687003968253968
+  },
+  {
+   "a": 4,
+   "b": 7,
+   "both": 1919,
+   "onlyA": 6145,
+   "onlyB": 324,
+   "identical": false,
+   "jaccard": 0.2287792083929423
+  },
+  {
+   "a": 4,
+   "b": 8,
+   "both": 7721,
+   "onlyA": 343,
+   "onlyB": 840,
+   "identical": false,
+   "jaccard": 0.8671383647798742
+  },
+  {
+   "a": 5,
+   "b": 6,
+   "both": 1265,
+   "onlyA": 4534,
+   "onlyB": 0,
+   "identical": false,
+   "jaccard": 0.21814105880324194
+  },
+  {
+   "a": 5,
+   "b": 7,
+   "both": 1454,
+   "onlyA": 4345,
+   "onlyB": 789,
+   "identical": false,
+   "jaccard": 0.2207043108682453
+  },
+  {
+   "a": 5,
+   "b": 8,
+   "both": 5553,
+   "onlyA": 246,
+   "onlyB": 3008,
+   "identical": false,
+   "jaccard": 0.6305211763370047
+  },
+  {
+   "a": 6,
+   "b": 7,
+   "both": 1261,
+   "onlyA": 4,
+   "onlyB": 982,
+   "identical": false,
+   "jaccard": 0.5611927013796173
+  },
+  {
+   "a": 6,
+   "b": 8,
+   "both": 1265,
+   "onlyA": 0,
+   "onlyB": 7296,
+   "identical": false,
+   "jaccard": 0.14776311178600632
+  },
+  {
+   "a": 7,
+   "b": 8,
+   "both": 2243,
+   "onlyA": 0,
+   "onlyB": 6318,
+   "identical": false,
+   "jaccard": 0.26200210255811235
+  }
+ ]
+}
