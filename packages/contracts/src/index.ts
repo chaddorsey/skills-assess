@@ -14,4 +14,5 @@ export * from "./statements/wildfire";
 export * from "./statements/wildfire-nodes";
 export * from "./statements/flood";
 export * from "./statements/flood-nodes";
+export * from "./statements/sign-wordings";
 export * from "./rubrics/critical-thinking";

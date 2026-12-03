@@ -448,6 +448,11 @@ describe("with the family, a sibling poses the statement the policy chooses (pla
     await run(w, 60_000, confounded as unknown as StartOptions);
     await untilPosed(w, 1, 20 * 60_000);
     expect(w.posings().map((p) => p.statementId)).toEqual(["ST-W-003"]);
+    // Plan 012 G13c: ST-W-003's card wording is first person; the sign and the posing carry its approved
+    // sign wording (the real dispatcher and the record's validators accepted both).
+    expect(signRequests(w).map((r) => (r.action as unknown as { signs: { text: string }[] }).signs[0]!.text)).toEqual(["Where the spark is put in a zone does not change how the fire spreads."]);
+    expect(w.posings()[0]).toMatchObject({ presenter: "sibling", words: "Where the spark is put in a zone does not change how the fire spreads." });
+    expect(words("ST-W-003")).toBe("Where I put the spark in a zone does not change how the fire spreads.");
     // ST-W-003 then ST-W-001 (its knowledge partner) on the next visit; after
     // that only procedure statements are left on a2p3.
     w.engine.dispose();

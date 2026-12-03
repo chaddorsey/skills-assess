@@ -434,10 +434,13 @@ export function createEngine(opts: EngineOptions): Engine {
     if (until !== null) return { ok: false, reason: "quiet-interval", detail: `the quiet interval runs until ${until}`, until };
     if (decisionKey !== undefined) fired.add(decisionKey);
     // Plan 007, T6: a sibling poses it when the page has a family. The words
-    // are always the approved table's, shown by the engine (plan 008, the
+    // are always an approved table's, shown by the engine (plan 008, the
     // owner's 1A: the model picks by id and the engine shows); a model never
-    // puts words on a sign. The policy's posing is source `rules`; a
-    // proposal's is `model` (plan 009, M1).
+    // puts words on a sign. Plan 012 G13c: on the sign, the statement's
+    // approved sign wording where it has one (contracts' generated
+    // WILDFIRE_SIGN_WORDINGS, also an approved table), else the statement
+    // table's words (features/statement-family.ts, signWordsFor). The
+    // policy's posing is source `rules`; a proposal's is `model` (plan 009, M1).
     const bySibling = ui.statementPresenter?.() === "sibling";
     const started = ladder.start(
       { name: s.intent, target, rung: IDEA_RUNG },

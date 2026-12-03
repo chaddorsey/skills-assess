@@ -107,9 +107,10 @@ test('proposed wording with a forbidden word fails, and an approval must be reco
     has(checkTriads(d, ctxF), new RegExp(`wording uses ${w}`));
   }
   // Plan 012 G13b (2026-12-03): the owner approved seven proposals as drafted, and on the same day PROP-F-O3 (edited) and
-  // PROP-W-C1; the one new sentence, PROP-W-C2 (TR-W-10's rework), is proposed.
+  // PROP-W-C1; the one new sentence, PROP-W-C2 (TR-W-10's rework), was approved by the owner later that day ("1) approve").
+  // Nothing in either bank is still proposed.
   const state = (sim) => docOf(sim).proposals.map((p) => `${p.id} ${p.approved}`);
-  assert.deepEqual(state(W), ['PROP-W-R1 true', 'PROP-W-O1 true', 'PROP-W-O2 true', 'PROP-W-O3 true', 'PROP-W-C1 true', 'PROP-W-C2 false']);
+  assert.deepEqual(state(W), ['PROP-W-R1 true', 'PROP-W-O1 true', 'PROP-W-O2 true', 'PROP-W-O3 true', 'PROP-W-C1 true', 'PROP-W-C2 true']);
   assert.deepEqual(state(F), ['PROP-F-R1 true', 'PROP-F-O1 true', 'PROP-F-O2 true', 'PROP-F-O3 true']);
   const o3 = docOf(F).proposals.find((p) => p.id === 'PROP-F-O3');
   assert.match(o3.words, /^It's better to sit through /);
@@ -124,7 +125,7 @@ test('proposed wording with a forbidden word fails, and an approval must be reco
   for (const sim of [W, F]) for (const p of docOf(sim).proposals) assert.equal(p.shownToStudents, false, p.id);
   const d = docOf(W);
   const c2 = d.proposals.find((p) => p.id === 'PROP-W-C2');
-  c2.approved = true;
+  delete c2.approval;
   has(checkTriads(d, ctxW), /PROP-W-C2 is approved, so it needs approval/);
   const d2 = docOf(W);
   d2.proposals[0].status = 'APPROVED 2026-12-03';
@@ -300,7 +301,7 @@ test('a retired triad is checked, kept, listed at the end of the sheet, and left
     const s2 = summarize(dd, ctx);
     assert.equal(s2.allTable.length + s2.usingApprovedNotInTable.length + s2.usingProposed.length, s2.triads.length);
   }
-  assert.deepEqual(sum.usingProposed.map((t) => t.id), ['TR-W-10']);
+  assert.deepEqual(sum.usingProposed.map((t) => t.id), []);
   assert.deepEqual(summarize(docOf(F), ctxF).usingProposed, []);
   // a retired triad needs its record, lists no alternatives, and nobody lists it as an alternative
   const d2 = docOf(W);

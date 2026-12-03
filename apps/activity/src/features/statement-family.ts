@@ -13,17 +13,32 @@
 //     (T5's rule; the sign would come up mid-run). The support, if any, then
 //     times out with no posing, as for a statement the page could not show;
 //  3. `showSigns` with ONE sign: that sibling, `idea` the statement's id
-//     (plan 008's G1), `text` the generated table's words (never any other
-//     words), layout `stagger` (plan 008 amendment 18: a statement sign is
-//     shown only in `stagger`; the realiser refuses any other layout). Plan
-//     008's A5 opens the pick when the sign is up;
+//     (plan 008's G1), `text` the sign's words (`signWordsFor`: never any
+//     words but an approved table's), layout `stagger` (plan 008 amendment
+//     18: a statement sign is shown only in `stagger`; the realiser refuses
+//     any other layout). Plan 008's A5 opens the pick when the sign is up;
 //  4. once that action is in the record (`action-dispatched`), append the
-//     posing: `presenter: "sibling"`, `sibling`, the words, `supportSeq` (the
-//     ask rung's support, or null from the debug handle) and `shownSeq` (the
-//     `showSigns` entry). Any refusal or expiry on the way: nothing is posed,
-//     and the dispatcher's own entry says why.
+//     posing: `presenter: "sibling"`, `sibling`, the words shown on the sign,
+//     `supportSeq` (the ask rung's support, or null from the debug handle)
+//     and `shownSeq` (the `showSigns` entry). Any refusal or expiry on the
+//     way: nothing is posed, and the dispatcher's own entry says why.
 // The statement card opens only when the student picks the sign
 // (features/statement.ts, `posingForPick`).
+//
+// The sign's words (plan 012 G13c; the owner, 2026-12-03, "2) yes"): a
+// statement with an approved SIGN WORDING (contracts' generated
+// `WILDFIRE_SIGN_WORDINGS`, from the triad bank's approved `signWordings`
+// only: an owner-approved wording with no first person) is shown on the sign
+// in that wording; every other statement in the statement table's words, as
+// before. Plan 008's rule that sign words come only from approved tables
+// holds: both are generated, approved tables, chosen here by the statement's
+// id, never by a model. The posing's `words` are the words shown on the sign
+// (the record's validator requires the sign's text to equal them); the card
+// that opens on the pick shows the statement table's card wording, in which
+// the student then speaks for themselves (features/statement.ts). The poser
+// has no sign-fit check (as before): a sign wording the committed length
+// metrics cannot yet measure is shown like any statement
+// (src/features/sign-wording-length.test.ts; docs/completion/012-G13c.md).
 //
 // Which sibling: the page's siblings take turns, in the family's order, by the
 // number of sibling posings already in the record (any page): the first
@@ -33,6 +48,7 @@
 // or more. One sign at a time: a second posing (only the debug handle makes
 // one on a visit) replaces the sign that was up.
 import {
+  WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENTS,
   type ActionRequest,
   type EvidenceDraft,
@@ -86,11 +102,21 @@ export function runOpen(entries: readonly EvidenceEntry[]): boolean {
   return tracker.openSeq !== null;
 }
 
-// The `showSigns` request that puts statement `row` on `sibling`'s sign.
-export function signRequest(sibling: SiblingId, row: { readonly id: string; readonly words: string }): ActionRequest {
+// Statement id -> approved sign wording (contracts' generated tables).
+export type SignWordings = Readonly<Record<string, string>>;
+
+// The words a sibling's sign shows for statement `row` (plan 012 G13c): its
+// approved sign wording if it has one, else the table's words.
+export function signWordsFor(row: { readonly id: string; readonly words: string }, signWordings: SignWordings = WILDFIRE_SIGN_WORDINGS): string {
+  return Object.prototype.hasOwnProperty.call(signWordings, row.id) ? signWordings[row.id]! : row.words;
+}
+
+// The `showSigns` request that puts statement `row` on `sibling`'s sign, in
+// the sign's words (`signWordsFor`).
+export function signRequest(sibling: SiblingId, row: { readonly id: string; readonly words: string }, signWordings: SignWordings = WILDFIRE_SIGN_WORDINGS): ActionRequest {
   return {
     source: "rules",
-    action: { type: "showSigns", presenter: "sibling", signs: [{ sibling, idea: row.id, text: row.words }], layout: "stagger" },
+    action: { type: "showSigns", presenter: "sibling", signs: [{ sibling, idea: row.id, text: signWordsFor(row, signWordings) }], layout: "stagger" },
   };
 }
 
@@ -101,8 +127,11 @@ export function createFamilyPoser(o: {
   readonly dispatch: FamilyDispatch;
   readonly siblings: readonly SiblingId[];
   readonly table?: StatementTableLike;
+  // Plan 012 G13c: the sign wordings for `table`'s statements (default wildfire's).
+  readonly signWordings?: SignWordings;
 }): FamilyPoser {
   const table = o.table ?? WILDFIRE_STATEMENTS;
+  const signWordings = o.signWordings ?? WILDFIRE_SIGN_WORDINGS;
   return {
     siblings: [...o.siblings],
     async pose(id, supportSeq) {
@@ -112,14 +141,14 @@ export function createFamilyPoser(o: {
       const enter = await o.dispatch({ source: "rules", action: { type: "familyEnter", siblings: [sibling] } }).completed;
       if (!enter.ok) return null;
       if (runOpen(o.record.entries())) return null;
-      const shown = await o.dispatch(signRequest(sibling, row)).accepted;
+      const shown = await o.dispatch(signRequest(sibling, row, signWordings)).accepted;
       if (!shown.ok) return null;
       const posing = o.record.append({
         kind: "statement",
         statementId: row.id,
         presenter: "sibling",
         sibling,
-        words: row.words,
+        words: signWordsFor(row, signWordings),
         response: null,
         supportSeq,
         shownSeq: shown.seq,

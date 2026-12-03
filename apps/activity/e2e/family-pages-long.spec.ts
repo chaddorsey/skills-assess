@@ -36,7 +36,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { Page, TestInfo } from "@playwright/test";
 import { PNG } from "pngjs";
-import { ANY_ANCHOR_IDS, CBIO_ANCHORS, FLOOD_ANCHORS, FLOOD_BAR_ANCHORS } from "@hazbot/contracts";
+import { ANY_ANCHOR_IDS, CBIO_ANCHORS, FLOOD_ANCHORS, FLOOD_BAR_ANCHORS, FLOOD_SIGN_WORDINGS, WILDFIRE_SIGN_WORDINGS } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
 import { signFits, tableMeasure, type SignMetrics } from "../src/features/sign-length";
 
@@ -238,6 +238,10 @@ test("the bank in the browser: the page lays every statement out as the Node che
     // (packages/stage/src/sign-text.ts canvasMeasure). Characters: every one in the
     // bank, plus the space, the hyphen and the ellipsis the layout adds. Pairs: every
     // adjacent pair in the bank, and every character before a hyphen or an ellipsis.
+    // Plan 012 G13c: the bank here also takes the approved sign wordings (contracts'
+    // sign-wordings.ts), so their characters and pairs are captured too and the Node
+    // check can measure them (src/features/sign-wording-length.test.ts). Capture only:
+    // the browser comparison below still covers the statement snapshot alone.
     const sizes = await page.evaluate((all: string[]) => {
       const ctx = document.createElement("canvas").getContext("2d")!;
       const m = (t: string, px: number) => {
@@ -259,7 +263,7 @@ test("the bank in the browser: the page lays every statement out as the Node che
         out[String(px)] = { adv, kern };
       }
       return out;
-    }, texts);
+    }, [...texts, ...Object.values(WILDFIRE_SIGN_WORDINGS), ...Object.values(FLOOD_SIGN_WORDINGS)]);
     const browser = await page.evaluate(() => navigator.userAgent);
     const written: SignMetrics = {
       provenance: {
@@ -270,6 +274,8 @@ test("the bank in the browser: the page lays every statement out as the Node che
         font: "600 <px>px system-ui, sans-serif (canvasMeasure)",
         page: "/?family=1 (wildfire), viewport 1440 x 900",
         statements: bank.provenance.commit,
+        // Plan 012 G13c: the sign wordings captured with the bank (their pairs are captured).
+        signWordings: [...Object.values(WILDFIRE_SIGN_WORDINGS), ...Object.values(FLOOD_SIGN_WORDINGS)],
       },
       cellPx: Object.fromEntries(SIBLINGS.map((s, i) => [s, cellPx[i]!])),
       gap,

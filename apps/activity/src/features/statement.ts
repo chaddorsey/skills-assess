@@ -66,6 +66,7 @@
 // The first half of the file is pure (no DOM) and is what most tests cover.
 import {
   CERTAINTIES,
+  WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENTS,
   type Certainty,
   type EvidenceDraft,
@@ -79,7 +80,7 @@ import {
 } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
-import { createFamilyPoser, type FamilyDispatch, type FamilyPosing } from "./statement-family";
+import { createFamilyPoser, signWordsFor, type FamilyDispatch, type FamilyPosing, type SignWordings } from "./statement-family";
 import { runChoices as wildfireRunChoices } from "./thinking";
 import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
 
@@ -194,11 +195,23 @@ export function currentPage(entries: readonly EvidenceEntry[]): string | null {
   return null;
 }
 
+// Whether `posing` posed `row` in words the page shows for it: the table's
+// words or, for a sibling's posing only (plan 012 G13c), the statement's
+// approved sign wording, which is what the sign showed and so what the posing
+// recorded. (A sibling's posing recorded before G13c holds the table's words.)
+export function posedWordsMatch(row: Pick<StatementRow, "id" | "words">, posing: StatementPosedEntry, signWordings: SignWordings = WILDFIRE_SIGN_WORDINGS): boolean {
+  return posing.words === row.words || (posing.presenter === "sibling" && posing.words === signWordsFor(row, signWordings));
+}
+
 // The posing whose card a fresh load shows again: the LATEST posing in the
 // record, if it was posed on the page the record is on now, no other page was
 // entered since, it has no answer, and the table still holds its id with the
-// same words. Otherwise null.
-export function restorablePosing(entries: readonly EvidenceEntry[], table: StatementTableLike = WILDFIRE_STATEMENTS): StatementPosedEntry | null {
+// same words (`posedWordsMatch`). Otherwise null.
+export function restorablePosing(
+  entries: readonly EvidenceEntry[],
+  table: StatementTableLike = WILDFIRE_STATEMENTS,
+  signWordings: SignWordings = WILDFIRE_SIGN_WORDINGS,
+): StatementPosedEntry | null {
   let posing: StatementPosedEntry | null = null;
   for (const e of entries) if (isPosing(e)) posing = e;
   if (!posing) return null;
@@ -209,7 +222,7 @@ export function restorablePosing(entries: readonly EvidenceEntry[], table: State
   // Plan 007, T6: a sibling's posing only once its sign was picked.
   if (posing.presenter === "sibling" && !pickedSign(entries, posing)) return null;
   const row = findStatement(posing.statementId, table);
-  return row && row.words === posing.words ? posing : null;
+  return row && posedWordsMatch(row, posing, signWordings) ? posing : null;
 }
 
 // Plan 007, unit T6: the sibling's posing a pick of a sign opens, or null.
@@ -299,6 +312,9 @@ export interface StatementCardOptions {
   // card passes flood's (features/flood-statement.ts), read from the record
   // through flood's existing run lifecycle.
   readonly runChoices?: (entries: readonly EvidenceEntry[]) => RunChoice[];
+  // Plan 012 G13c: the sign wordings a sibling's posing of `table`'s
+  // statements may have shown. Absent, wildfire's.
+  readonly signWordings?: SignWordings;
 }
 
 // One completed run the picker offers.
@@ -345,6 +361,7 @@ export function createStatementCard(
 ): StatementCard {
   let live: Live | null = null;
   const runChoices = options.runChoices ?? wildfireRunChoices;
+  const signWordings = options.signWordings ?? WILDFIRE_SIGN_WORDINGS;
 
   const remove = (): void => {
     if (!live) return;
@@ -571,8 +588,9 @@ export function createStatementCard(
     const posing = record.entries().find((e): e is StatementPosedEntry => e.seq === posedSeq && isPosing(e));
     if (!posing) return false;
     const row = findStatement(posing.statementId, table);
-    if (!row || row.words !== posing.words) return false;
+    if (!row || !posedWordsMatch(row, posing, signWordings)) return false;
     if (live?.posing.seq === posing.seq) return true;
+    // The card wording (the table's words), whatever the sign showed (plan 012 G13c).
     show(posing, row.words);
     return true;
   };
@@ -597,7 +615,7 @@ export function createStatementCard(
   });
 
   // A reload brings back the latest posing on this page that has no answer yet.
-  const restored = restorablePosing(record.entries(), table);
+  const restored = restorablePosing(record.entries(), table, signWordings);
   if (restored) show(restored, findStatement(restored.statementId, table)!.words);
 
   return {

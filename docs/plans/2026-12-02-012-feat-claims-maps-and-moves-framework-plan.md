@@ -70,7 +70,7 @@ mapping these for flood and wildfire?"
 
 This adds a unit to part C, started the same day as a first mapping run:
 
-- [ ] **G13: A bank of family dispute triads, mapped to the claims.** For each simulation, authored
+- [x] **G13: A bank of family dispute triads, mapped to the claims.** For each simulation, authored
   data: triads of statements, one per sibling, that a family dispute can put up at a claim, such
   that choosing any one of the three and then bolstering or refuting it with runs leads back to the
   target claim. Each triad names its target claim; its three statements with the role of each (the
