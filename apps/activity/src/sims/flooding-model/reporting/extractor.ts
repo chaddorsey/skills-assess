@@ -17,6 +17,7 @@ import { FLOOD_STATEMENTS, type EvidenceEntry, type StudentEventEntry } from "@h
 import {
   bearsOnClaimKind,
   itemsFromDrafts,
+  openingDrafts,
   runSetDrafts,
   statementDrafts,
   summarise,
@@ -184,6 +185,10 @@ function extract(record: RecordRead): EvidenceItem[] {
     },
   };
   drafts.push(...statementDrafts(entries, ctx), ...thinkingDrafts(entries, ctx));
+
+  // Plan 010, C11: the opening's answers (shared helper), each marked whether
+  // it was given before any run; bearing on no indicator.
+  drafts.push(...openingDrafts(entries, { page, runs }));
 
   return itemsFromDrafts(record, drafts);
 }

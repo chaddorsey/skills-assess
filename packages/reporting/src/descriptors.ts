@@ -318,6 +318,39 @@ export const DESCRIPTORS = [
 
 export type DescriptorId = (typeof DESCRIPTORS)[number]["id"];
 
+// Looks in DESCRIPTORS only: a rule set can name no recorded descriptor (below).
 export function descriptorById(id: string): Descriptor | undefined {
   return (DESCRIPTORS as readonly Descriptor[]).find((d) => d.id === id);
+}
+
+// ---- Recorded, read by no rule (plan 010, unit C11) --------------------------
+// A descriptor whose items bear on NO indicator of any framework: the item is
+// recorded and shown to the teacher as written, and feeds nothing else (no
+// packet, no rating, no profile entry) until a model reads it (C11.md, "The
+// owner's answers to the four open points", point 2). Kept out of DESCRIPTORS
+// so that every rule-facing list (the rule sets' check, the activity offers,
+// the replay's descriptor table, the report file's descriptor list) is
+// unchanged.
+export interface RecordedDescriptor {
+  readonly id: string;
+  readonly description: string;
+  readonly kind: EvidenceItemKind;
+  readonly bearsOn: readonly [];
+  readonly sims: readonly SimKey[];
+}
+
+export const RECORDED_DESCRIPTORS = [
+  {
+    id: "answered-an-opening-question",
+    description: "Answered one of the opening's two questions in their own words (shown as written; no rule reads it).",
+    kind: "E5",
+    bearsOn: [],
+    sims: BOTH,
+  },
+] as const satisfies readonly RecordedDescriptor[];
+
+export type RecordedDescriptorId = (typeof RECORDED_DESCRIPTORS)[number]["id"];
+
+export function recordedDescriptorById(id: string): RecordedDescriptor | undefined {
+  return (RECORDED_DESCRIPTORS as readonly RecordedDescriptor[]).find((d) => d.id === id);
 }

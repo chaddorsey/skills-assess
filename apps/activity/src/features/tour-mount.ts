@@ -7,6 +7,11 @@
 // features/tour-ready.ts, polled), and the debug handle
 // `window.__hazbot.tour.status()` (with `readiness`: how each visit's wait
 // ended).
+//
+// Plan 010, unit C11: `after`, when given, is the pre-simulation opening's
+// dismissal (features/opening.ts). A tour's wait begins only once it has
+// resolved, so the opening comes first and the tour after it (the owner's Q7).
+// Without it (the opening's switch off) the wait is exactly as before.
 import type { Bridge } from "@hazbot/sim-host";
 import type { Target } from "@hazbot/contracts";
 import type { FeatureContext } from "../main";
@@ -22,6 +27,7 @@ export function mountTour(
   loading: () => boolean,
   onIdle: () => void,
   search: string = window.location.search,
+  after?: Promise<void>,
 ): Tour | null {
   if (!tourOn(search)) return null;
   const scripts = ctx.sim.scripts ?? {};
@@ -40,7 +46,7 @@ export function mountTour(
   // Always resolves: on "settled", or at a limit (tour-ready.ts). The clock
   // starts now, not at Hazbot's arrival, so a Hazbot that never loads cannot
   // hold it either.
-  const ready = (name: string): Promise<void> =>
+  const readyNow = (name: string): Promise<void> =>
     new Promise<void>((resolve) => {
       const targets = targetsOf(name);
       let state = startReady(Date.now());
@@ -70,6 +76,7 @@ export function mountTour(
       };
       setTimeout(check, 0);
     });
+  const ready = after ? (name: string): Promise<void> => after.then(() => readyNow(name)) : readyNow;
   const tour = createTour({
     record: actions.record,
     stream: ctx.host,

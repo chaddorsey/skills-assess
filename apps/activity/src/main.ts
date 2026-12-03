@@ -25,6 +25,7 @@ import { mountStatement, type StatementPoser } from "./features/statement";
 import { chooseEngine, mountEngine, startEngine } from "./features/engine";
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
 import { mountTour } from "./features/tour-mount";
+import { busyOf, mountOpening } from "./features/opening";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -132,7 +133,17 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // again. Without the switch nothing of it exists. Debug: __hazbot.tour.
   let pageChangeControl: PageChange | null = null;
   let engineForTour: { evaluate(): void } | null = null;
-  const tour = mountTour(ctx, actions, bridge, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate());
+  // Plan 010, unit C11: the pre-simulation opening, only when the URL carries
+  // opening=modal or opening=beside, on the first page of the simulation's
+  // first activity (features/opening.ts). It comes first (the owner's Q7):
+  // while it is up the engine does nothing (its `busy`, with the tour's) and
+  // the tour waits for its dismissal; on dismissal the engine reads the record
+  // again. It is put on the page once every feature below is mounted. Without
+  // the switch nothing of it exists and the tour and engine are as before.
+  // Debug: __hazbot.opening.
+  const opening = mountOpening(ctx, actions.record, page.id, () => engineForTour?.evaluate());
+  const tour = mountTour(ctx, actions, bridge, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), window.location.search, opening?.whenDismissed);
+  const busy = busyOf(tour, opening);
   const engine = startEngine(chooseEngine(window.location.search, adapter), ctx, {
     thinking: () => {
       mountThinking(ctx, actions.record);
@@ -142,7 +153,7 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
         family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : undefined,
       );
     },
-    engine: () => mountEngine(ctx, actions, statementPoser, tour ? () => tour.busy() : undefined),
+    engine: () => mountEngine(ctx, actions, statementPoser, busy),
   });
   // Plan 009, unit M4: the student's "Next page" control (A2P3, A2P4, A2P5,
   // Concord's order: amendment 10), under the same switch, in its own cell of
@@ -164,4 +175,5 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   if (new URLSearchParams(window.location.search).get("inspect") === "1") {
     void import("./features/inspector/mount").then((m) => m.mountInspector({ record: actions.record, engine, debug, sim: key }));
   }
+  opening?.attach();
 });

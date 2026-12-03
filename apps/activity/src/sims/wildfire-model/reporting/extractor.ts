@@ -8,7 +8,9 @@
 // set-up (engine/facts/setup.ts readSetup), what differs between two runs
 // (engine/facts/compare.ts differsBetween) and the graph's open intervals
 // (engine/facts/view.ts foldView). A pair of runs is described by what differs
-// between them, never as good or bad. Thinking and prediction text is never read.
+// between them, never as good or bad. Thinking and prediction text is never read;
+// an opening answer's text (plan 010, C11) is carried onto its item as written,
+// for the teacher, and read by no rule.
 
 import {
   FRAME_OUTCOME_DIMENSION,
@@ -23,6 +25,7 @@ import {
 import {
   bearsOnClaimKind,
   itemsFromDrafts,
+  openingDrafts,
   runSetDrafts,
   statementDrafts,
   summarise,
@@ -214,6 +217,10 @@ function extract(record: RecordRead): EvidenceItem[] {
     },
   };
   drafts.push(...statementDrafts(entries, ctx), ...thinkingDrafts(entries, ctx));
+
+  // Plan 010, C11: the opening's answers (shared helper), each marked whether
+  // it was given before any run; bearing on no indicator.
+  drafts.push(...openingDrafts(entries, { page, runs }));
 
   return itemsFromDrafts(record, drafts);
 }

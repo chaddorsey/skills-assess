@@ -13,6 +13,7 @@ import {
   type EvidenceItemKind,
   type IndicatorRef,
 } from "./frameworks";
+import { recordedDescriptorById, type RecordedDescriptorId } from "./descriptors";
 import { activityKey, type ActivityRef, type LearnerRef, type SimKey } from "./refs";
 
 // The statement an item was offered for, when it was. A statement with a claim
@@ -26,7 +27,7 @@ export type ItemClaim =
 
 // One piece of evidence, as an extractor finds it in one record. It carries no
 // level and no number other than record sequence numbers and its time.
-export interface EvidenceItem {
+interface ItemCore {
   // Unique within a report.
   readonly id: string;
   readonly learner: LearnerRef;
@@ -42,14 +43,36 @@ export interface EvidenceItem {
   readonly assistance: AssistanceState;
   // Milliseconds since the epoch: the `at` of the latest entry it rests on.
   readonly at: number;
-  // The indicators it bears on, each with its framework. At least one.
-  readonly bearsOn: readonly [IndicatorRef, ...IndicatorRef[]];
   readonly claim?: ItemClaim;
   // What the item is about, as names read from the record (added by unit C4):
   // for example `differsIn: ["drought"]` or `dimension: ["space"]`. Labels
   // only: never a level, a count, a verdict or any other number.
   readonly facets?: ItemFacets;
 }
+
+// An item a rule may weigh: it bears on at least one indicator.
+export interface RatedItem extends ItemCore {
+  // The indicators it bears on, each with its framework. At least one.
+  readonly bearsOn: readonly [IndicatorRef, ...IndicatorRef[]];
+  readonly beforeAnyRun?: never;
+  readonly text?: never;
+}
+
+// Plan 010, unit C11: an item of a recorded descriptor (descriptors.ts,
+// RECORDED_DESCRIPTORS: an opening answer). It bears on no indicator, so it is
+// in no packet and weighed by no rule; it is shown to the teacher as written.
+export interface RecordedItem extends ItemCore {
+  readonly descriptor: RecordedDescriptorId;
+  readonly bearsOn: readonly [];
+  // Whether it was given before any run of the record started (no completed
+  // or abandoned run began before it).
+  readonly beforeAnyRun: boolean;
+  // The learner's words as written. No rule reads it, and no scorer request
+  // carries it (scorer.ts reads only packets' items, and this item is in none).
+  readonly text: string;
+}
+
+export type EvidenceItem = RatedItem | RecordedItem;
 
 export type ItemFacets = { readonly [name: string]: readonly string[] };
 
@@ -65,7 +88,13 @@ export function itemProblem(item: EvidenceItem): string | null {
   if (!EVIDENCE_ITEM_KINDS.some((k) => k.id === item.kind)) return `item ${item.id}: unknown evidence kind "${item.kind}"`;
   if (!(ASSISTANCE_STATES as readonly string[]).includes(item.assistance)) return `item ${item.id}: unknown assistance state "${item.assistance}"`;
   if (item.descriptor === "") return `item ${item.id}: needs a descriptor id`;
-  if (item.bearsOn.length === 0) return `item ${item.id}: bears on no indicator`;
+  const recorded = recordedDescriptorById(item.descriptor) !== undefined;
+  if (item.bearsOn.length === 0 && !recorded) return `item ${item.id}: bears on no indicator`;
+  if (item.bearsOn.length > 0 && recorded) return `item ${item.id}: a recorded descriptor's item bears on no indicator`;
+  const extra = item as { beforeAnyRun?: unknown; text?: unknown };
+  if (!recorded && (extra.beforeAnyRun !== undefined || extra.text !== undefined)) return `item ${item.id}: only a recorded descriptor's item carries beforeAnyRun or text`;
+  if (recorded && typeof extra.beforeAnyRun !== "boolean") return `item ${item.id}: beforeAnyRun is not true or false`;
+  if (recorded && (typeof extra.text !== "string" || extra.text.trim() === "")) return `item ${item.id}: text is missing or empty`;
   for (const ref of item.bearsOn) {
     const p = indicatorProblem(ref);
     if (p !== null) return `item ${item.id}: ${p}`;

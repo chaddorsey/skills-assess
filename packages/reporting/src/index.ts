@@ -14,6 +14,7 @@ export * from "./descriptors";
 export * from "./extract";
 export * from "./runsets";
 export * from "./statements";
+export * from "./opening";
 export * from "./opportunity";
 export * from "./rules";
 export * from "./scorer";

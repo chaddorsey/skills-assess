@@ -125,7 +125,7 @@ reasoning):
 
 **Units added.**
 
-- [ ] **C11: A pre-simulation opening, as a switch** (S8).
+- [x] **C11: A pre-simulation opening, as a switch** (S8).
   - **What:** first a sketch, for the owner's reaction: what a student sees before the simulation (an
     introduction or overlay that sets the phenomenon and poses one or two statements about it), how
     their answers are recorded, and how those answers reach later choices of what to pose and the

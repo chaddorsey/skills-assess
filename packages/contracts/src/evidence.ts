@@ -21,6 +21,7 @@ import type {
   UptakeOutcome,
 } from "./engine";
 import type { IdeaId, SiblingId } from "./family";
+import type { OpeningForm, OpeningId, OpeningQuestionId } from "./opening";
 import type { SimRunCore } from "./sim";
 
 export const EVIDENCE_KINDS = [
@@ -44,6 +45,8 @@ export const EVIDENCE_KINDS = [
   "sign-pick",
   // Added by plan 007, unit T2 (amendment 9).
   "statement",
+  // Added by plan 010, unit C11 (the owner's Q6: "Its own kind, yes").
+  "opening",
 ] as const;
 export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
 
@@ -317,6 +320,48 @@ export interface StatementWonderEntry extends StatementAnswerBase, AssistanceSta
 export type StatementAnsweredEntry = StatementCitedEntry | StatementWonderEntry;
 export type StatementEntry = StatementPosedEntry | StatementAnsweredEntry;
 
+// The pre-simulation opening (plan 010, unit C11; opening.ts), its own kind
+// (the owner's Q6). Only written with the page switch `opening=modal|beside`
+// on, so a record made without it holds none. Three phases, each one entry:
+//  - `shown`: the opening was put up, in which form. Evidence of nothing the
+//    student did (no assistance stamp), as a statement posing is not.
+//  - `answer`: one saved version of the student's answer to one of the two
+//    questions, written when the student leaves the field or presses "Start
+//    Exploring", and only when the text (trimmed) is not empty and differs
+//    from that question's latest version. Versions count from 1 per opening
+//    and question; `previousSeq` is the entry holding the version before, null
+//    for version 1. `question` is the words shown, frozen as asked. The text is
+//    the student's own, unredacted, kept only in the local record (the
+//    owner's point 4) and never interpreted. `shownSeq` is the `shown` entry
+//    it answers. The stamp is supplied by the page: `prompted-neutral` (a
+//    question the activity asked that names no content; no support entry
+//    asked it, so `supportSeq` is null).
+//  - `dismissed`: the student pressed "Start Exploring" (or closed the modal
+//    with Escape), or left the page with the opening still up.
+// No field here is a score, a verdict or a rating.
+interface OpeningBase extends EntryBase {
+  readonly kind: "opening";
+  readonly openingId: OpeningId;
+}
+export interface OpeningShownEntry extends OpeningBase {
+  readonly phase: "shown";
+  readonly form: OpeningForm;
+}
+export interface OpeningAnswerEntry extends OpeningBase, AssistanceStamp {
+  readonly phase: "answer";
+  readonly shownSeq: number;
+  readonly questionId: OpeningQuestionId;
+  readonly question: string;
+  readonly text: string;
+  readonly version: number;
+  readonly previousSeq: number | null;
+}
+export interface OpeningDismissedEntry extends OpeningBase {
+  readonly phase: "dismissed";
+  readonly shownSeq: number;
+}
+export type OpeningEntry = OpeningShownEntry | OpeningAnswerEntry | OpeningDismissedEntry;
+
 export type EvidenceEntry =
   | SessionEntry
   | StudentEventEntry
@@ -333,7 +378,8 @@ export type EvidenceEntry =
   | UptakeEntry
   | IntentRefusedEntry
   | SignPickEntry
-  | StatementEntry;
+  | StatementEntry
+  | OpeningEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a
 // stream event (default student / null), and the assistance stamp of a

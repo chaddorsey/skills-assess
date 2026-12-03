@@ -90,6 +90,10 @@ export function actorOf(e: EvidenceEntry): RowActor {
       return actionActor(e.action);
     case "sign-pick":
       return "student";
+    // Plan 010, C11: an answer to the opening is the student's; its showing
+    // and dismissal are the activity's bookkeeping.
+    case "opening":
+      return e.phase === "answer" ? "student" : "activity";
     default:
       return "activity";
   }
@@ -103,6 +107,9 @@ export function sourceOf(e: EvidenceEntry): string | null {
     case "action-rejected":
     case "support":
       return e.source;
+    // Plan 010, C11: the opening has no source (no script, rule or model put it up).
+    case "opening":
+      return null;
     default:
       return null;
   }
@@ -112,6 +119,7 @@ export function sourceOf(e: EvidenceEntry): string | null {
 export function assistanceOf(e: EvidenceEntry): AssistanceState | null {
   if (e.kind === "student-event" || e.kind === "thinking") return e.assistance;
   if (e.kind === "elicitation") return e.response === null ? null : e.assistance;
+  if (e.kind === "opening") return e.phase === "answer" ? e.assistance : null;
   return null;
 }
 
@@ -213,6 +221,11 @@ export function summaryOf(e: EvidenceEntry): string {
     // inspector's statement view is unit T7's.
     case "statement":
       return e.response === null ? `statement ${e.statementId} posed` : `statement ${e.statementId} answered (#${e.posedSeq})`;
+    // Plan 010, C11: the opening, its answers (as written) and its dismissal.
+    case "opening":
+      if (e.phase === "shown") return `opening ${e.openingId} shown (${e.form})`;
+      if (e.phase === "dismissed") return `opening ${e.openingId} dismissed (#${e.shownSeq})`;
+      return `opening ${e.questionId} v${e.version}: "${clip(e.text, 50)}"`;
   }
 }
 

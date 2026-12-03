@@ -1,4 +1,5 @@
 import type { EvidenceEntry } from "@hazbot/contracts";
+import { openingLinkProblem, openingProblem } from "./opening";
 import { statementLinkProblem, statementProblem } from "./statement";
 import { upgradeEntry } from "./upgrade";
 
@@ -13,7 +14,8 @@ export function exportJsonl(entries: readonly EvidenceEntry[]): string {
 // A `statement` entry (plan 007, T2) is checked as it is read: a malformed
 // one, or an answer whose `posedSeq` is not an earlier posing of the same
 // statement in the file, throws, naming its line. Other kinds are not checked
-// here and read exactly as before.
+// here and read exactly as before. Plan 010, C11: an `opening` entry is
+// checked the same way (opening.ts).
 export function parseJsonl(text: string): EvidenceEntry[] {
   const out: EvidenceEntry[] = [];
   const lines = text.split("\n");
@@ -23,6 +25,8 @@ export function parseJsonl(text: string): EvidenceEntry[] {
     const entry = upgradeEntry(JSON.parse(line) as EvidenceEntry);
     const problem = statementProblem(entry) ?? statementLinkProblem(entry, out);
     if (problem !== null) throw new Error(`line ${i + 1}: statement entry refused: ${problem}`);
+    const opening = openingProblem(entry) ?? openingLinkProblem(entry, out);
+    if (opening !== null) throw new Error(`line ${i + 1}: opening entry refused: ${opening}`);
     out.push(entry);
   }
   return out;

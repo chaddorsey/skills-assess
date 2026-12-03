@@ -9,6 +9,7 @@ import type {
   SimRunLifecycle,
 } from "@hazbot/contracts";
 import { createRunTracker, trackerOf } from "./runs";
+import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
 import { orderedStatement, statementLinkProblem, statementProblem } from "./statement";
 import type { EvidenceStore } from "./store";
 import { upgradeEntry } from "./upgrade";
@@ -174,6 +175,14 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = statementProblem(draft) ?? statementLinkProblem(draft, log);
       if (problem !== null) throw new Error(`statement entry refused: ${problem}`);
       return orderedStatement(draft);
+    }
+    if (draft.kind === "opening") {
+      // Plan 010, C11: a malformed opening entry, or one naming no earlier
+      // showing (or version) of the same opening, is refused before it takes a
+      // seq (opening.ts). The appender supplies an answer's assistance stamp.
+      const problem = openingProblem(draft) ?? openingLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`opening entry refused: ${problem}`);
+      return orderedOpening(draft);
     }
     if (draft.kind === "sign-pick") {
       const { assistance, supportSeq, ...rest } = draft;
