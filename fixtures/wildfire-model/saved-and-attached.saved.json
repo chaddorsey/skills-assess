@@ -1,0 +1,172 @@
+{
+  "items": [
+    {
+      "item": "run:fixture-saved-and-attached:12",
+      "itemKind": "run",
+      "page": "a2p3",
+      "startedSeq": 12,
+      "pausedSeq": null,
+      "savedSeq": 14,
+      "onShelf": false,
+      "reproducible": false,
+      "reason": "saved before replay existed",
+      "everAttached": true
+    },
+    {
+      "item": "moment:fixture-saved-and-attached:22:23",
+      "itemKind": "moment",
+      "page": "a2p3",
+      "startedSeq": 22,
+      "pausedSeq": 23,
+      "savedSeq": 24,
+      "onShelf": true,
+      "reproducible": false,
+      "reason": "saved before replay existed",
+      "everAttached": true
+    },
+    {
+      "item": "run:fixture-saved-and-attached:41",
+      "itemKind": "run",
+      "page": "a2p3",
+      "startedSeq": 41,
+      "pausedSeq": null,
+      "savedSeq": 43,
+      "onShelf": true,
+      "reproducible": false,
+      "reason": "saved before replay existed",
+      "everAttached": false
+    }
+  ],
+  "wordings": [
+    {
+      "seq": 27,
+      "version": 1,
+      "page": "a2p3",
+      "frame": {
+        "variable": "drought",
+        "outcome": "spread",
+        "direction": "increase"
+      },
+      "current": false,
+      "attachments": [
+        {
+          "item": "run:fixture-saved-and-attached:12",
+          "itemKind": "run",
+          "stance": "supports",
+          "seq": 28,
+          "page": "a2p3",
+          "fromAnotherPage": false,
+          "onShelf": false,
+          "run": {
+            "runOnPage": 1,
+            "startedSeq": 12,
+            "endedSeq": 13
+          },
+          "bearing": {
+            "variable": "drought",
+            "bears": true,
+            "within": {
+              "alsoVaried": [],
+              "observed": "increase",
+              "agrees": true,
+              "undetermined": null
+            }
+          },
+          "noBearing": null
+        },
+        {
+          "item": "moment:fixture-saved-and-attached:22:23",
+          "itemKind": "moment",
+          "stance": "against",
+          "seq": 31,
+          "page": "a2p3",
+          "fromAnotherPage": false,
+          "onShelf": true,
+          "run": {
+            "runOnPage": 2,
+            "startedSeq": 22,
+            "endedSeq": 26
+          },
+          "bearing": {
+            "variable": "drought",
+            "bears": false,
+            "within": null
+          },
+          "noBearing": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "version": 2,
+      "page": "a2p3",
+      "frame": {
+        "variable": "drought",
+        "outcome": "burned-area",
+        "direction": "increase"
+      },
+      "current": false,
+      "attachments": [
+        {
+          "item": "run:fixture-saved-and-attached:12",
+          "itemKind": "run",
+          "stance": "supports",
+          "seq": 45,
+          "page": "a2p3",
+          "fromAnotherPage": false,
+          "onShelf": false,
+          "run": {
+            "runOnPage": 1,
+            "startedSeq": 12,
+            "endedSeq": 13
+          },
+          "bearing": {
+            "variable": "drought",
+            "bears": true,
+            "within": {
+              "alsoVaried": [],
+              "observed": "increase",
+              "agrees": true,
+              "undetermined": null
+            }
+          },
+          "noBearing": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "version": 3,
+      "page": "a2p3",
+      "frame": null,
+      "current": true,
+      "attachments": [
+        {
+          "item": "moment:fixture-saved-and-attached:22:23",
+          "itemKind": "moment",
+          "stance": "against",
+          "seq": 49,
+          "page": "a2p3",
+          "fromAnotherPage": false,
+          "onShelf": true,
+          "run": {
+            "runOnPage": 2,
+            "startedSeq": 22,
+            "endedSeq": 26
+          },
+          "bearing": null,
+          "noBearing": "the idea has no frame, so it names no variable"
+        }
+      ]
+    }
+  ],
+  "current": {
+    "thinkingSeq": 48,
+    "wording": 48,
+    "hasEvidenceFor": false,
+    "hasEvidenceAgainst": true
+  },
+  "neverAttached": [
+    "run:fixture-saved-and-attached:41"
+  ]
+}

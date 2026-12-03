@@ -10,11 +10,13 @@ import {
   ENGINE_TIMING,
   LADDER_RUNGS,
   type AssistanceState,
+  type AttachmentStance,
   type EvidenceEntry,
   type Facts,
   type LadderRung,
   type LearnerState,
   type RunFacts,
+  type SavedItemKind,
   type SimAdapter,
   type SimRunCore,
   type SimRunLine,
@@ -23,12 +25,14 @@ import {
   type StatementRow,
   type SupportEntry,
   type Target,
+  type ThinkingFrame,
   type UptakeOutcome,
 } from "@hazbot/contracts";
 import type { ContentLine } from "../../evidence/content";
 import { isContentLine, parseExport } from "../../evidence/export";
 import { deriveRunCores, trackerOf } from "../../evidence/runs";
 import { deriveFacts } from "../../engine/facts/index";
+import { deriveSavedFacts, type AttachmentFacts } from "../../engine/facts/saved";
 import { deriveState, mergeAcrossPages } from "../../engine/state/index";
 import { candidates, explain, firedFromRecord, policySignals, type PolicyExplanation, type PolicySignals } from "../../engine/policy/causal";
 import { inquiryOf } from "../../engine/state/pages";
@@ -606,6 +610,112 @@ export function parseFile(text: string): { ok: true; entries: EvidenceEntry[]; c
   const { entries, content } = parseExport(text);
   if (entries.length === 0) return { ok: false, error: "the file has no entries" };
   return { ok: true, entries, content };
+}
+
+// ---- Saved items and attachments (plan 005, unit V4) --------------------------
+// Read-only, from the saved facts (engine/facts/saved.ts), a fold of its own
+// over the whole record that nothing in the engine reads (amendment 73). Shown
+// in the Runs view, for the live record and a loaded file alike. No count is
+// shown as quality: an attachment is the student's statement of how an item
+// bears on their idea, and "bears on" says only whether the item's run varied
+// the idea's variable between its zones.
+export interface SavedItemRow {
+  readonly item: string;
+  readonly kind: SavedItemKind;
+  readonly page: string;
+  readonly savedSeq: number;
+  readonly onShelf: boolean;
+  // "reproducible", or "not reproducible: <reason>".
+  readonly reproducible: string;
+  readonly attached: boolean;
+}
+export interface AttachmentRow {
+  readonly item: string;
+  readonly kind: SavedItemKind | null;
+  readonly stance: AttachmentStance;
+  readonly seq: number;
+  // The item's page, with "(another page)" when it is not the wording's.
+  readonly page: string;
+  readonly fromAnotherPage: boolean;
+  readonly onShelf: boolean;
+  // "run 1 on a2p3 (#12–#13)", or "none".
+  readonly run: string;
+  readonly bears: boolean | null;
+  readonly bearing: string;
+}
+export interface WordingRow {
+  readonly seq: number;
+  readonly version: number;
+  readonly page: string;
+  readonly frame: string;
+  readonly current: boolean;
+  readonly attachments: readonly AttachmentRow[];
+}
+export interface SavedView {
+  readonly items: readonly SavedItemRow[];
+  readonly wordings: readonly WordingRow[];
+  // One line about the current idea, or null when the think box has no version.
+  readonly current: string | null;
+  readonly neverAttached: readonly string[];
+}
+
+export const SAVED_NONE = "No item saved in this record.";
+export const SAVED_NO_ATTACHMENTS = "No item has been attached to any wording of the idea.";
+export const SAVED_NOTE =
+  "From the saved facts (a fold over the whole record; not part of the engine's facts, and nothing in the engine reads it). The idea is the think box. An item bears on a wording when its run's zones differ on the wording's variable (the within-run comparison only); a moment bears as its run does.";
+
+const frameText = (f: ThinkingFrame | null): string => (f === null ? "free text (no frame)" : `${f.variable} → ${f.outcome} will ${f.direction}`);
+
+function bearingText(a: AttachmentFacts): string {
+  if (a.bearing === null) return `no bearing: ${a.noBearing ?? "unknown"}`;
+  const b = a.bearing;
+  if (!b.bears) return `does not bear on ${b.variable}: its zones do not differ in it`;
+  const w = b.within!;
+  return `bears on ${b.variable}: observed ${w.observed ?? "undetermined"}${w.undetermined ? ` (${w.undetermined})` : ""}${w.alsoVaried.length ? `; also varied ${w.alsoVaried.join(", ")}` : ""}`;
+}
+
+export function savedView(entries: readonly EvidenceEntry[]): SavedView {
+  const f = deriveSavedFacts(entries);
+  const items = f.items.map(
+    (i): SavedItemRow => ({
+      item: i.item,
+      kind: i.itemKind,
+      page: i.page ?? "none",
+      savedSeq: i.savedSeq,
+      onShelf: i.onShelf,
+      reproducible: i.reproducible ? "reproducible" : `not reproducible: ${i.reason ?? "no reason given"}`,
+      attached: i.everAttached,
+    }),
+  );
+  const wordings = f.wordings.map(
+    (w): WordingRow => ({
+      seq: w.seq,
+      version: w.version,
+      page: w.page ?? "none",
+      frame: frameText(w.frame),
+      current: w.current,
+      attachments: w.attachments.map(
+        (a): AttachmentRow => ({
+          item: a.item,
+          kind: a.itemKind,
+          stance: a.stance,
+          seq: a.seq,
+          page: `${a.page ?? "none"}${a.fromAnotherPage ? " (another page)" : ""}`,
+          fromAnotherPage: a.fromAnotherPage,
+          onShelf: a.onShelf,
+          run: a.run === null ? "none" : `run ${a.run.runOnPage} on ${a.page ?? "none"} (#${a.run.startedSeq}–#${a.run.endedSeq})`,
+          bears: a.bearing === null ? null : a.bearing.bears,
+          bearing: bearingText(a),
+        }),
+      ),
+    }),
+  );
+  const yes = (b: boolean) => (b ? "yes" : "no");
+  const current =
+    f.current === null
+      ? null
+      : `The current idea (#${f.current.thinkingSeq}, wording of #${f.current.wording}): an item attached as supporting it: ${yes(f.current.hasEvidenceFor)}; an item attached as against it: ${yes(f.current.hasEvidenceAgainst)}.`;
+  return { items, wordings, current, neverAttached: f.neverAttached };
 }
 
 // ---- The Ideas tab (plan 007, unit T7) --------------------------------------

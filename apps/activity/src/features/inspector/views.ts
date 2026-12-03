@@ -21,7 +21,11 @@ import {
   questionClosedAt,
   recordRow,
   runRow,
+  savedView,
   IDEAS_NO_STATEMENTS,
+  SAVED_NO_ATTACHMENTS,
+  SAVED_NONE,
+  SAVED_NOTE,
   RUNS_EMPTY_NO_LIFECYCLE,
   RUNS_EMPTY_NONE_YET,
   ACTOR_LABEL,
@@ -33,6 +37,7 @@ import {
   type Explained,
   type InspectedEngine,
   type RowActor,
+  type SavedView,
 } from "./model";
 
 export interface ViewCtx {
@@ -201,7 +206,76 @@ export function renderRuns(panel: HTMLElement, ctx: ViewCtx): void {
       ["target values used", `${f.coverage.targetValuesUsed.join(", ") || "none"}${f.coverage.targetValuesAvailable ? ` (the page offers ${f.coverage.targetValuesAvailable.join(", ")})` : ""}`],
     ),
   );
+  out.push(...savedSection(ctx, savedView(ctx.entries)));
   panel.replaceChildren(...(out.filter(Boolean) as Node[]));
+}
+
+// Plan 005, unit V4: saved items and, per wording of the idea, its
+// attachments, at the foot of the Runs view (the whole record, every page).
+export function savedSection(ctx: ViewCtx, view: SavedView): HTMLElement[] {
+  const out: HTMLElement[] = [h("h3", {}, "Saved items and attachments"), h("p", { class: "hi-note" }, SAVED_NOTE)];
+  if (view.items.length === 0) out.push(h("p", { "data-testid": "inspector-saved-none" }, SAVED_NONE));
+  else
+    out.push(
+      h(
+        "table",
+        { class: "hi-table", "aria-label": "Saved items", "data-testid": "inspector-saved-items" },
+        h("thead", {}, h("tr", {}, ...["item", "kind", "page", "saved", "shelf", "replay", "attached"].map((c) => h("th", { scope: "col" }, c)))),
+        h(
+          "tbody",
+          {},
+          ...view.items.map((i) =>
+            h(
+              "tr",
+              { "data-testid": "inspector-saved-item", "data-item": i.item, "data-on-shelf": String(i.onShelf) },
+              h("td", { class: "hi-mono" }, i.item),
+              h("td", {}, i.kind),
+              h("td", {}, i.page),
+              h("td", {}, ctx.seqLink(i.savedSeq)),
+              h("td", {}, i.onShelf ? "on the shelf" : "removed"),
+              h("td", {}, i.reproducible),
+              h("td", {}, i.attached ? "attached" : "never attached"),
+            ),
+          ),
+        ),
+      ),
+    );
+  if (view.current !== null) out.push(h("p", { "data-testid": "inspector-saved-current" }, view.current));
+  if (view.wordings.length === 0) {
+    if (view.items.length > 0) out.push(h("p", { class: "hi-note", "data-testid": "inspector-saved-no-attachments" }, SAVED_NO_ATTACHMENTS));
+    return out;
+  }
+  for (const w of view.wordings) {
+    const list =
+      w.attachments.length === 0
+        ? h("p", { class: "hi-note" }, "nothing attached now")
+        : h(
+            "ul",
+            { class: "hi-list" },
+            ...w.attachments.map((a) =>
+              h(
+                "li",
+                { "data-testid": "inspector-saved-attachment", "data-item": a.item, "data-stance": a.stance, "data-bears": a.bears === null ? "absent" : String(a.bears) },
+                h("strong", {}, a.stance),
+                " ",
+                h("span", { class: "hi-mono" }, a.item),
+                ` (${a.kind ?? "?"}${a.onShelf ? "" : ", removed from the shelf"}), by `,
+                ctx.seqLink(a.seq),
+                `; page ${a.page}; ${a.run}; ${a.bearing}`,
+              ),
+            ),
+          );
+    out.push(
+      h(
+        "div",
+        { class: "hi-card", "data-testid": "inspector-saved-wording", "data-seq": w.seq, "data-current": String(w.current) },
+        h("h4", {}, `Wording v${w.version} `, ctx.seqLink(w.seq), `${w.current ? " (the current idea)" : ""}`),
+        kv(["page", w.page], ["frame", w.frame]),
+        list,
+      ),
+    );
+  }
+  return out;
 }
 
 // The generic Runs view (plan 004, K5, K9): for a simulation whose adapter has
@@ -272,7 +346,7 @@ export function renderLearner(panel: HTMLElement, ctx: ViewCtx): void {
   }
   out.push(h("h3", {}, "Process observed"));
   for (const [phase, obs] of Object.entries(s.process.phases)) {
-    out.push(h("p", {}, h("strong", {}, `${phase}: `), obs.length === 0 ? h("span", { class: "hi-note" }, "nothing observed") : h("span", {}, ...obs.flatMap((o, i) => [i ? "; " : "", `${o.fact} `, seqs(ctx, o.seqs)]))));
+    out.push(h("p", {}, h("strong", {}, `${phase}: `), obs.length === 0 ? h("span", { class: "hi-note" }, "nothing observed") : h("span", {}, ...obs.flatMap((o, i) => [i ? "; " : "", `${o.fact}${o.fact === "run-cited" ? " (old run slot)" : ""} `, seqs(ctx, o.seqs)]))));
   }
 
   out.push(h("h3", {}, "Noticing, per target"));
@@ -319,8 +393,10 @@ export function renderLearner(panel: HTMLElement, ctx: ViewCtx): void {
         ["version", h("span", {}, `${c.current.version}${c.history.length > 1 ? ` of ${c.history.length}` : ""} `, ctx.seqLink(c.current.seq))],
         ["frame", c.current.frame ? `${c.current.frame.variable} → ${c.current.frame.outcome} will ${c.current.frame.direction}` : "free text (no frame)"],
         ["help", assistChip(c.current.assistance)],
-        ["cites runs", c.current.citedRuns.join(", ") || "none"],
-        ["latest bearing run", c.latestRelevantRun ? `run ${c.latestRelevantRun.run} (${c.latestRelevantRun.comparison}, ${c.latestRelevantRun.controlled ? "controlled" : "not controlled"}; observed ${c.latestRelevantRun.observed ?? "?"}; agrees ${c.latestRelevantRun.agrees ?? "?"})` : "none"],
+        // Plan 005, V4: these read the old run slot and the latest run, never
+        // an attached item (attachments are in the Runs view).
+        ["cites runs (old run slot)", c.current.citedRuns.join(", ") || "none"],
+        ["latest bearing run (the latest run, not an attached item)", c.latestRelevantRun ? `run ${c.latestRelevantRun.run} (${c.latestRelevantRun.comparison}, ${c.latestRelevantRun.controlled ? "controlled" : "not controlled"}; observed ${c.latestRelevantRun.observed ?? "?"}; agrees ${c.latestRelevantRun.agrees ?? "?"})` : "none"],
         ["since this version", between(ctx, c.sinceCurrent)],
       ),
     );
