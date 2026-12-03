@@ -601,7 +601,7 @@
           {
             "id": "ST-F-032",
             "onCompetingNode": true,
-            "why": "A flood can keep going after the rain stops (approved 2026-12-03, plan 012 G2b)."
+            "why": "A flood can go on after the rain stops (approved 2026-12-03, plan 012 G2b; shortened 2026-12-03, plan 012 G13b)."
           }
         ]
       },
@@ -1883,7 +1883,7 @@
       "id": "ST-F-032",
       "node": "K-LP-F-C4",
       "nodeKind": "knowledge",
-      "claimKind": "mechanism",
+      "claimKind": "effect",
       "relation": {
         "causes": [
           "storm-length"
@@ -1891,14 +1891,15 @@
         "outcome": "flood-area",
         "direction": null,
         "condition": null,
-        "mechanism": "water still flowing down the river from upstream",
-        "plain": "A flood can go on after the rain has stopped, because water is still coming down the river from upstream.",
+        "mechanism": null,
+        "plain": "A flood can go on after the rain has stopped.",
         "notes": [
           "The claim is about the time course after the storm; read as the flooded area over time, as ST-F-009's.",
-          "Water from upstream has no setting or outcome id; it is the mechanism named."
+          "Direction is null: the claim says the flood can outlast the rain, not that a longer or shorter storm raises or lowers it.",
+          "Edited on 2026-12-03 (plan 012 G13b, docs/pedagogy/review/flood-statements-revisions-2026-12-03.md): the reason the approved sentence gave, water still flowing down the river from upstream, was taken out at the owner's direction on TR-F-05, so the relation names no mechanism (it was \"water still flowing down the river from upstream\" until then)."
         ]
       },
-      "trueInModel": "unknown",
+      "trueInModel": true,
       "truth": {
         "from": [
           "knowledge-statement",
@@ -1911,14 +1912,14 @@
             "node": "MC-F-floods-stop-with-rain",
             "quote": "watch the flooded-acres line on the graph keep rising or hold after the rain has ended",
             "settles": "model",
-            "note": "The time course only (G1's evidence that ST-F-009 is false in the model)."
+            "note": "The time course: G1's evidence that ST-F-009 is false in the model. Since the edit of 2026-12-03 this time course is the whole of the claim."
           },
           {
             "source": "teacher-edition",
             "entry": "tg:F:17959:1",
             "quote": "Even after the rain has stopped, water from upstream can cause flooding for a long time as it flows down the river.",
             "settles": "science",
-            "note": "On A4P3, not a simulation page; states the reason without tying it to the simulation."
+            "note": "On A4P3, not a simulation page; states the reason the edit took out, without tying it to the simulation. Kept as the science of the claim."
           }
         ]
       },
@@ -1957,15 +1958,15 @@
         }
       ],
       "flags": [
-        "Unknown in the model: the time course holds there (tested_by of MC-F-floods-stop-with-rain), but the reason given, water still flowing down the river from upstream, is stated only by tg:F:17959:1 (A4P3, not a simulation page), which settles the science. No source says the model routes water down the river from upstream. For the owner: true in the model?",
+        "Measured, not counted as G1 evidence: plan 011 unit F6 (branch flood-facts, docs/completion/011-F6.md and docs/completion/011-F6-data/run1-series.json on that branch; not on this branch) read the simulation's own hourly series on flood page a1p7. One run, heavy rain, a Long storm (3 days: rainDurationInDays 3, F6 section 6(b)) and medium starting level, was flooded above 1 acre from day 2.5 to day 5.875, peaking at day 3.958; a second run with medium rain was above 1 acre from day 3.25 to day 4.958. If the rain falls from the start of the run (F6 does not say when in the run it falls), the flood went on after the rain stopped in both. Measured on one page with one set-up per run; G1's rule for trueInModel counts tested_by and teacher-edition evidence only, so this measurement does not by itself set it.",
         "The record cannot show it: run-data.ts keeps the flooded area only at the end of a run (G1's flag on ST-F-009)."
       ],
       "basis": {
         "node": "data: docs/pedagogy/store/statements.json statements[ST-F-032].knowledge",
         "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-032].kind",
         "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C4].learning_points",
-        "relation": "reading: drafted from the approved wording, the node text and ST-F-009's relation; the variable ids are the simulation's own",
-        "trueInModel": "reading: the evidence settles the time course in the model and the reason as science only (truth.evidence), so unknown"
+        "relation": "reading: drafted from the approved wording, the node text and ST-F-009's relation; the variable ids are the simulation's own; the mechanism removed with the edit of 2026-12-03",
+        "trueInModel": "data: the evidence listed (truth.evidence): the tested_by of MC-F-floods-stop-with-rain settles the time course in the model, which since the edit of 2026-12-03 is the whole claim. Unknown from 2026-12-03 (plan 012 G2b) until the edit, while the claim also gave a reason no source settles in the model"
       }
     }
   ],

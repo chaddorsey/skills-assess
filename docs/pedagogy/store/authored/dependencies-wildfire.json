@@ -5,7 +5,8 @@
   "claims": "docs/pedagogy/store/authored/claims-wildfire.json",
   "reveal": "docs/pedagogy/store/authored/reveal-wildfire.json",
   "gaps": "docs/pedagogy/store/authored/gaps-wildfire.json",
-  "reviewed_by_owner": false,
+  "reviewed_by_owner": true,
+  "review": { "date": "2026-12-03", "by": "the owner", "how": "Eight questions put by the orchestrator with a recommendation on each, a condensed form of the nine in docs/completion/012-G4.md; the sheet was not marked line by line. Recorded in docs/completion/012-G4.md, The owner's review (2026-12-03).", "answer": "1) yes; 2) agree; 3) approve; 4) approve; 5) keep -- and explain further; 6) accept; 7) keep; 8) add to the facts unit, yes.", "applied": "The review lists stand: every listed requires edge is kept as requires (flood's DE-F-05 became order-only). Prerequisite met by produced runs or stated or agreed, not a prediction alone; a rival does not inherit its counterpart's edges; derived display and tool needs never gate; the helitack stays a second route to the containment claims (owner answer 7). Applied in plan 012 G13b. Not established: whether the answer covers DE-W-26 (ST-W-050 requires ST-W-006, inferred), which entered the review list with unit G2b on the same day; it is still in the sheet's review list." },
   "conventions": [
     "kind: conceptual (a claim whose content presupposes another claim's), needs-experience, needs-display-or-skill, curricular-order (the usual order only). basis: stated (a source says the later idea rests on the earlier; the quote is checked against the file), implied-by-order (only the page order), inferred (the drafting agent's reading, with the reasoning). strength: requires (would gate in unit G8, once the owner keeps it) or order-only (never gates).",
     "A conceptual edge is written only where the claim's own content presupposes the other claim's content: a mechanism presupposes its effect; a condition or interaction presupposes each single effect it combines; a whole presupposes the factors. A rival idea (misconception statement) is not given its counterpart's edges: a student may bring it at any time, and weighing it is an entry point; it gets an edge only where its own content presupposes another claim.",
@@ -13,7 +14,7 @@
     "Every claim with reveal conditions needs a completed run (EXP-W-ran); that is not written as an edge per claim.",
     "The displays and tools a claim's reveal conditions use (G3) are derived by the script as order-only edges: unit G14 offers a tour for an affordance that a within-reach claim needs and the student has not used, so such a need does not take the claim out of reach. The map, on screen on every page, is not listed.",
     "Curricular-order edges join each true claim to the true claim of the simulation page before it, unless a conceptual edge already joins them; stated where the page text recalls the earlier page.",
-    "Provisional edges (ids PE-W-NN) are keyed by the gap id of a statement the owner has marked to author and that has no statement id yet. On 2026-12-03 (plan 012 G2b, docs/completion/012-G2b.md) the three such statements were entered as ST-W-048 (GAP-W-10), ST-W-049 (GAP-W-12) and ST-W-050 (GAP-W-15), and PE-W-01, PE-W-02 and PE-W-03 became DE-W-25, DE-W-26 and DE-W-27: the same kind, basis, strength and far end, with the statement id in place of the gap id. No edge is provisional now.",
+    "Provisional edges (ids PE-W-NN) are keyed by the gap id of a statement the owner has marked to author and that has no statement id yet. On 2026-12-03 (plan 012 G2b, docs/completion/012-G2b.md) the three such statements were entered as ST-W-048 (GAP-W-10), ST-W-049 (GAP-W-12) and ST-W-050 (GAP-W-15), and PE-W-01, PE-W-02 and PE-W-03 became DE-W-25, DE-W-26 and DE-W-27: the same kind, basis, strength and far end, with the statement id in place of the gap id. No edge is provisional now. On 2026-12-03 (plan 012 G13b, docs/completion/012-G13b.md) ST-W-048 was withdrawn at the owner's direction (decision drop, docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md), so DE-W-25 (ST-W-048 requires ST-W-011, inferred; PE-W-01 before) was removed with it; DE-W-26 and DE-W-27 stand.",
     "ST-W-049 (every kind of vegetation in the model can burn, the true side of ST-W-018; GAP-W-12) has no authored edge: its content presupposes no other claim, and it is an entry claim."
   ],
   "picture": [
@@ -313,11 +314,6 @@
     {
       "id": "DE-W-24", "from": "ST-W-041", "to": "ST-W-039", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
       "reasoning": "As DE-W-23, for the other true claim on a4p4."
-    },
-    {
-      "id": "DE-W-25", "from": "ST-W-048", "to": "ST-W-011", "kind": "conceptual", "basis": "inferred", "strength": "requires",
-      "reasoning": "PE-W-01 until 2026-12-03, keyed by GAP-W-10. ST-W-048 is the true mechanism of uphill spread (the teacher edition's preheating); a mechanism presupposes the effect it explains, ST-W-011 (uphill is faster, a2p5). The source puts the mechanism after the effect but says only the order, so the basis is inferred.",
-      "support": [{ "file": "docs/research/pedagogy/4-activity-sequence.md", "locator": "4.3 Teacher Edition target (A2.P5)", "quote": "The mechanism is then taught explicitly on the next page (A2.P6 matchstick video)." }]
     },
     {
       "id": "DE-W-26", "from": "ST-W-050", "to": "ST-W-006", "kind": "conceptual", "basis": "inferred", "strength": "requires",

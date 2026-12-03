@@ -15,10 +15,10 @@ comparison is the counterpart's, the block points there.
 
 | | Count | Claims |
 |---|---|---|
-| Claim records | 31 | |
-| Revealable (conditions written, own or the counterpart's) | 27 | |
+| Claim records | 30 | |
+| Revealable (conditions written, own or the counterpart's) | 26 | |
 | Not showable in this simulation (cannotShow) | 4 | ST-W-007, ST-W-023, ST-W-029, ST-W-038 |
-| Unknown in the model (with what would settle it) | 8 | ST-W-007, ST-W-023, ST-W-024, ST-W-027, ST-W-029, ST-W-036, ST-W-038, ST-W-048 |
+| Unknown in the model (with what would settle it) | 7 | ST-W-007, ST-W-023, ST-W-024, ST-W-027, ST-W-029, ST-W-036, ST-W-038 |
 | Revealable, but no page offers everything | 0 |  |
 
 **By page.** "All": the page offers every setting, value, tool and display the claim's comparison needs. "Part": it lacks
@@ -26,17 +26,17 @@ exactly one of them; the claim's block says which.
 
 | Page | All: count | All: claims | Part: count |
 |---|---|---|---|
-| a2p3 | 15 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-027, ST-W-048 | 6 |
-| a2p4 | 15 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-027, ST-W-048 | 6 |
-| a2p5 | 13 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-020, ST-W-027, ST-W-048 | 7 |
-| a3p2 | 6 | ST-W-001, ST-W-006, ST-W-010, ST-W-016, ST-W-018, ST-W-027 | 12 |
-| a3p3 | 19 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-027, ST-W-028, ST-W-048, ST-W-049 | 2 |
-| a3p4 | 20 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-048, ST-W-049 | 1 |
-| a3p5 | 20 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-048, ST-W-049 | 1 |
-| a4p1 | 6 | ST-W-001, ST-W-006, ST-W-010, ST-W-016, ST-W-018, ST-W-027 | 12 |
-| a4p4 | 23 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-027, ST-W-028, ST-W-036, ST-W-039, ST-W-041, ST-W-048, ST-W-049, ST-W-050 | 4 |
-| a4p6 | 24 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-039, ST-W-041, ST-W-048, ST-W-049, ST-W-050 | 3 |
-| a5p5 | 27 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-037, ST-W-039, ST-W-041, ST-W-044, ST-W-045, ST-W-048, ST-W-049, ST-W-050 | 0 |
+| a2p3 | 14 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-027 | 6 |
+| a2p4 | 14 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-027 | 6 |
+| a2p5 | 12 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-020, ST-W-027 | 7 |
+| a3p2 | 6 | ST-W-001, ST-W-006, ST-W-010, ST-W-016, ST-W-018, ST-W-027 | 11 |
+| a3p3 | 18 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-027, ST-W-028, ST-W-049 | 2 |
+| a3p4 | 19 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-049 | 1 |
+| a3p5 | 19 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-049 | 1 |
+| a4p1 | 6 | ST-W-001, ST-W-006, ST-W-010, ST-W-016, ST-W-018, ST-W-027 | 11 |
+| a4p4 | 22 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-027, ST-W-028, ST-W-036, ST-W-039, ST-W-041, ST-W-049, ST-W-050 | 4 |
+| a4p6 | 23 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-039, ST-W-041, ST-W-049, ST-W-050 | 3 |
+| a5p5 | 26 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-037, ST-W-039, ST-W-041, ST-W-044, ST-W-045, ST-W-049, ST-W-050 | 0 |
 
 **Named places and times** (no id in the code; G1's question 8, the owner's ruling):
 
@@ -52,7 +52,7 @@ exactly one of them; the claim's block says which.
 - `fire-line` (place): the cells of a fire line the student drew, and the land on its far side (data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "see whether the fire crosses it")
 - `ahead-of-fire` (place): a place in the fire's path that is not yet burning (data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "Place a fireline ahead of the fire")
 
-**Flags:** 11 claims carry at least one (ST-W-008, ST-W-011, ST-W-021, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-037, ST-W-044, ST-W-048, ST-W-050); each is in its block.
+**Flags:** 10 claims carry at least one (ST-W-008, ST-W-011, ST-W-021, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-037, ST-W-044, ST-W-050); each is in its block.
 
 ## Claims
 
@@ -447,27 +447,6 @@ exactly one of them; the claim's block says which.
 
 - **Revealed by the counterpart's comparison:** see ST-W-044. Telling it from ST-W-044 takes the severe-drought half of ST-W-044's comparison: runs with and without the tools at Severe Drought.
 - Note: Its node's tested_by ("Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it") is ST-W-037's entry.
-- Owner: approve | change:
-
-### ST-W-048 · mechanism · knowledge · in the model: unknown
-
-> Fire climbs a hill fast because the flames below heat and dry the plants above them.
-
-- **Compare:** between zones in one run or between runs
-- **Change:** `spark-position`: top against bottom
-  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 694, "In Zone 1, place a spark at the bottom of a mountain."; data: docs/pedagogy/wildfire-model/PAGES.md line 696, "In Zone 2, place a spark at the top of a mountain."
-- **Hold:** `terrain` at Mountains; `vegetation` the same; `drought` the same; `wind-speed` the same; `wind-direction` the same
-  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-ball-rolling].tested_by[wildfire-model], "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind"
-- **Read:** which zone's line on the graph is steeper (display `graph`, outcome `spread`, at `zone`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
-- **Read:** how far across the mountain each fire has burned (display `map`, at `burned`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
-  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-ball-rolling].tested_by[wildfire-model], "compare which zone's line on the graph is steeper"; reading: The wording is about reaching the far side; the map shows where each fire has burned.
-- **Runs or zones:** 2. One spark at the bottom and one at the top: two zones on mountain terrain, or two runs.
-- **Offered in full on:** a2p3, a2p4, a2p5, a3p3, a3p4, a3p5, a4p4, a4p6, a5p5
-  - in part on a3p2: missing terrain at Mountains
-  - in part on a4p1: missing terrain at Mountains
-- **Would settle it (a measurement, not a prediction):** No observation in the running simulation settles the mechanism: none of the page table's displays (graph, vegetation key, zone lines, burn index, town markers) or the map shows the plants above the fire heating or drying. What can be observed is the effect, by ST-W-011's comparison (above). Whether the model's spread computation stands for the heating and drying is a question about its code, which docs/research/pedagogy/12-presets.md 5.2 reads only as "Slope raises these". (data: docs/research/pedagogy/12-presets.md line 558, "Slope raises these."; reading: The displays are the WildfireDisplay union of packages/contracts/src/sims/wildfire-page-table.ts; none is a view of fuel heat or moisture ahead of the fire.)
-- Note: The conditions are ST-W-011's (the effect the mechanism explains). Claim record: unknown in the model (the mechanism is stated by the teacher edition, not shown by a run).
-- **Flag:** The page table records that a run does not keep the words top and bottom: the reporting layer classes each spark as top, bottom, neither or unknown from its position (packages/contracts/src/sims/wildfire-page-table.ts, a2p5: "a spark the student places 'at the bottom' may be classified otherwise").
 - Owner: approve | change:
 
 ### ST-W-049 · effect · knowledge · in the model: true

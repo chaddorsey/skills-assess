@@ -8,7 +8,8 @@
     "wouldNeed counts the new statements the entry would need if the owner marked it author; 0 where the entry is covered by another entry or is not a statement gap.",
     "recommendation is the drafting agent's (Claude Opus 5.5, unit G2), not a decision; owner stays null until the owner marks the entry.",
     "ST-X statements are not approved flood statements (approved-statements-flood.json holds only ST-F rows; G1 found this against the inventory report, section 2.3), so LP-F-P1 has no statement at all.",
-    "closed (plan 012 G2b, 2026-12-03): a gap closed by statements approved since it was listed; its text and evidence stay as they were when listed. The owner's marks of 2026-12-03 (docs/completion/012-G2.md, The owner's marks: the recommendations taken in bulk) are recorded there, not in owner, which stays null."
+    "closed (plan 012 G2b, 2026-12-03): a gap closed by statements approved since it was listed; its text and evidence stay as they were when listed. The owner's marks of 2026-12-03 (docs/completion/012-G2.md, The owner's marks: the recommendations taken in bulk) are recorded there, not in owner, which stays null.",
+    "reopened (plan 012 G13b, 2026-12-03): a gap that was closed and is open again because the statement that closed it was withdrawn or no longer closes it; closedBefore keeps the closing record as it was, and why says what changed. An open gap's lists are compared with the data again."
   ],
   "gaps": [
     {
@@ -77,7 +78,7 @@
       "authoring": "One true mechanism statement about water after the rain, to go through the statement wording review.",
       "wouldNeed": 1,
       "recommendation": { "mark": "author", "why": "A source and the node's test both state it, it is flood's only gap record, and it would give flood a true claim about change over time (GAP-F-10)." },
-      "closed": { "by": ["ST-F-032"], "date": "2026-12-03", "how": "The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-F-032 (plan 012 G2b, docs/completion/012-G2b.md). ST-F-009 now names ST-F-032 as its counterpart; its claim record leaves it unknown in the model (the upstream reason is not settled for the model)." },
+      "closed": { "by": ["ST-F-032"], "date": "2026-12-03", "how": "The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-F-032 (plan 012 G2b, docs/completion/012-G2b.md). ST-F-009 now names ST-F-032 as its counterpart; its claim record leaves it unknown in the model (the upstream reason is not settled for the model). Still closed after 2026-12-03 (plan 012 G13b): ST-F-032 was shortened to its first clause at the owner's direction, is still ST-F-009's counterpart, and is now true in the model (the node's tested_by); it is now an effect claim, not the mechanism the authoring line named (GAP-F-07 is open again for that)." },
       "owner": null
     },
     {
@@ -92,7 +93,7 @@
       "authoring": "Nothing beyond GAP-F-06.",
       "wouldNeed": 0,
       "recommendation": { "mark": "leave out", "why": "Not a gap of its own: GAP-F-06 is the missing mechanism." },
-      "closed": { "by": ["ST-F-032"], "date": "2026-12-03", "how": "Closed by GAP-F-06's statement: ST-F-032 is a second mechanism claim on a knowledge node (beside ST-F-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model." },
+      "reopened": { "date": "2026-12-03", "closedBefore": { "by": ["ST-F-032"], "date": "2026-12-03", "how": "Closed by GAP-F-06's statement: ST-F-032 is a second mechanism claim on a knowledge node (beside ST-F-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model." }, "why": "Plan 012 G13b: ST-F-032, which closed it, was shortened at the owner's direction on TR-F-05 (quoted in docs/pedagogy/review/flood-statements-revisions-2026-12-03.md) and is now an effect claim, so ST-F-021 is again flood's only mechanism claim on a knowledge node, and the check requires an open entry for a kind with at most one." },
       "owner": null
     },
     {
@@ -137,7 +138,7 @@
       "authoring": "Nothing beyond GAP-F-06, which is the true claim over time.",
       "wouldNeed": 0,
       "recommendation": { "mark": "leave out", "why": "Covered by GAP-F-06." },
-      "closed": { "by": ["ST-F-032"], "date": "2026-12-03", "how": "Closed by GAP-F-06's statement, as this entry's authoring line foresaw: ST-F-032 is a knowledge claim about how a flood goes on after the rain, and its claim record carries S4 (a reading). It is unknown in the model, and the record cannot show the time course yet (G1's flag)." },
+      "closed": { "by": ["ST-F-032"], "date": "2026-12-03", "how": "Closed by GAP-F-06's statement, as this entry's authoring line foresaw: ST-F-032 is a knowledge claim about how a flood goes on after the rain, and its claim record carries S4 (a reading). It is unknown in the model, and the record cannot show the time course yet (G1's flag). Still closed after 2026-12-03 (plan 012 G13b): the shortened ST-F-032 is still a knowledge claim carrying S4, and is now true in the model." },
       "owner": null
     },
     {

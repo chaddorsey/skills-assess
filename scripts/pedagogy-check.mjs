@@ -543,6 +543,17 @@ add('G4 dependencies-wildfire.json and dependencies-flood.json: both ends of eve
   return errs;
 });
 
+// Plan 012, unit G13 (self-contained block, wired in G13b): the triad files, checked by scripts/pedagogy-triads.mjs.
+const G13 = await import('./pedagogy-triads.mjs');
+add('G13 triads-wildfire.json and triads-flood.json: every claim record served or given a reason; approved ids in the table and never copied; the disagree rule; truth as G1; no sign in the first person; the mechanism rule; proposals and sign wordings shown to no student', () => has(STORE, 'authored', 'triads-wildfire.json') || has(STORE, 'authored', 'triads-flood.json'), () => {
+  const errs = [];
+  for (const [sim, s] of Object.entries(G13.SIMS)) {
+    if (!has(ROOT, s.triads)) { errs.push(`G13: ${s.triads} is missing`); continue; }
+    errs.push(...G13.checkTriads(readJson(path.join(ROOT, s.triads)), G13.loadContext(sim)));
+  }
+  return errs;
+});
+
 export function runAll() {
   const results = [];
   for (const c of CHECKS) {

@@ -3401,32 +3401,16 @@
       "kind": "derived",
       "from": "apps/activity/src/sims/flooding-model/pages.json and the defaults in docs/sims/flooding-model/INVENTORY.md (FLOOD_SOURCES) by floodPagesFromPagesJson and deriveAvailability in scripts/pedagogy-reveal.mjs, until FLOOD_PAGE_TABLE (branch flood-facts) is on this branch"
      }
-    ],
-    "settles": [
-     {
-      "kind": "data",
-      "file": "docs/pedagogy/store/teacher-guidance.json",
-      "key": "entries[tg:F:17959:1].expects",
-      "quote": "water from upstream can cause flooding for a long time as it flows down the river."
-     },
-     {
-      "kind": "data",
-      "file": "docs/sims/flooding-model/INVENTORY.md",
-      "key": "line 314",
-      "quote": "a \"River Stage vs. Time\" chart"
-     }
     ]
    },
    "notes": [
-    "The conditions are its rival ST-F-009's tested_by: the time course after the rain ends. Claim record: unknown in the model (the upstream reason is stated by the teacher edition, not shown by a source on the model)."
+    "The conditions are its rival ST-F-009's tested_by: the time course after the rain ends. Claim record: true in the model since the edit of 2026-12-03 (plan 012 G13b), which took out the reason the approved sentence gave (water still flowing down the river from upstream); while it gave that reason the record was unknown and this entry carried a measurement that would settle it (three gauge tabs read after the rain ends), dropped with the edit.",
+    "Measured on another branch, not counted as G1 evidence: plan 011 F6 (branch flood-facts, docs/completion/011-F6.md) read this run's time course on a1p7 (heavy rain, Long storm, medium level): flooded above 1 acre from day 2.5 to day 5.875 with a 3-day storm. One page, one set-up."
    ],
    "flags": [
     "G1: the record cannot show it (run-data.ts keeps the flooded area only at the end of a run); the simulation's graph and time slider can. Reading it from a record waits on plan 011 F7.",
     "The days of a short storm are not established (plan 011 F1: null until measured in F6)."
-   ],
-   "settles": {
-    "measure": "In one run, after the rain ends, read the three gauge tabs' River Stage vs. Time charts and record, at each gauge, whether the river stage keeps rising or holds after the rain has ended and the time of its peak. Which gauge is farther up the river is not established here."
-   }
+   ]
   }
  ]
 }

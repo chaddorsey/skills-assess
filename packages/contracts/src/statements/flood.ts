@@ -262,7 +262,7 @@ export const FLOOD_STATEMENTS = [
   },
   {
     id: "ST-F-032",
-    words: "A flood can keep going after the rain stops, because water is still flowing down the river from upstream.",
+    words: "A flood can keep going after the rain stops.",
     nodeId: "K-LP-F-C4",
     nodeKind: "knowledge",
     pages: ["a1p7", "a2p1", "a5p2"],
@@ -304,5 +304,5 @@ export const FLOOD_STATEMENT_KIND: Readonly<Record<string, FloodStatementKind>> 
   "ST-F-029": { claim: "condition" },
   "ST-F-030": { claim: "effect" },
   "ST-F-031": { claim: "interaction" },
-  "ST-F-032": { claim: "mechanism" },
+  "ST-F-032": { claim: "effect" },
 };

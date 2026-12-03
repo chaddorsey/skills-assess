@@ -90,7 +90,7 @@
     "ST-F-029": { "kind": "condition", "reason": "Says enough levees keep the city dry whatever the rain; levees tried under different rain bear on it." },
     "ST-F-030": { "kind": "effect", "reason": "A levee in one place as the cause, more water farther down the river as the outcome; needs more than one place read." },
     "ST-F-031": { "kind": "interaction", "reason": "Extreme rain and more pavement together." },
-    "ST-F-032": { "kind": "mechanism", "reason": "A because claim: water still flowing down the river from upstream, over the time after the rain stops; the time course of a run bears on it (as on its rival ST-F-009). Added 2026-12-03 (plan 012, G2b)." },
+    "ST-F-032": { "kind": "effect", "reason": "As edited on 2026-12-03 (plan 012, G13b; the owner on TR-F-05: \"Take out mechanism that can't be proven correct.\"), \"A flood can keep going after the rain stops.\" gives no reason and names no process, so by convention 4 it is no longer a mechanism. It says the outcome (the flood) can go on after a change (the rain stopping): filed as an effect, since the five kinds have no kind for change over time. What bears on it is one run read before and after the rain ends, the evidence the kinds table lists under mechanism; its rival ST-F-009 stays a mechanism. Mechanism from 2026-12-03 (plan 012, G2b) until the edit. For the owner." },
     "ST-W-001": { "kind": "effect", "reason": "Drought level as the cause, spread as the outcome; a pair of runs differing in drought bears on it." },
     "ST-W-003": { "kind": "effect", "reason": "Denies an effect of spark position within a zone; a pair differing only in spark position bears on it." },
     "ST-W-006": { "kind": "effect", "reason": "The section 5 example of an effect." },
@@ -119,7 +119,7 @@
     "ST-W-041": { "kind": "effect", "reason": "Placement of firelines and helitacks as the cause, towns reached as the outcome." },
     "ST-W-044": { "kind": "condition", "reason": "Containment depends on a circumstance (how severe the drought is)." },
     "ST-W-045": { "kind": "condition", "reason": "Says containment holds whatever the drought; the same moves under different droughts bear on it." },
-    "ST-W-048": { "kind": "mechanism", "reason": "A because claim: the flames below heat and dry the plants above. Added 2026-12-03 (plan 012, G2b)." },
+    "ST-W-048": { "kind": "mechanism", "reason": "A because claim: the flames below heat and dry the plants above. Added 2026-12-03 (plan 012, G2b). Withdrawn the same day (plan 012, G13b: decision drop in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md), so it is in no table; kept here because this file covers statements.json exactly, and the store keeps the withdrawn statement." },
     "ST-W-049": { "kind": "effect", "reason": "Vegetation type as the cause of burning or not; runs across vegetation types bear on it (the kind of its rival ST-W-018, whose denial it states). Added 2026-12-03 (plan 012, G2b)." },
     "ST-W-050": { "kind": "condition", "reason": "Whether a fireline holds depends on a circumstance (how strong the wind is); the same fireline under different winds bears on it. Added 2026-12-03 (plan 012, G2b)." }
   },

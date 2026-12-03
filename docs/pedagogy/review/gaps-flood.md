@@ -40,7 +40,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 | GAP-F-04 | rival-only | leave out | 1 |  |
 | GAP-F-05 | rival-only | leave out | 1 |  |
 | GAP-F-06 | false-only | author | 1 | ST-F-032 (2026-12-03) |
-| GAP-F-07 | claim-kind | leave out | 0 | ST-F-032 (2026-12-03) |
+| GAP-F-07 | claim-kind | leave out | 0 | reopened 2026-12-03 (was ST-F-032) |
 | GAP-F-08 | claim-kind | leave out | 1 |  |
 | GAP-F-09 | three-factors | leave out | 1 |  |
 | GAP-F-10 | over-time | leave out | 0 | ST-F-032 (2026-12-03) |
@@ -143,7 +143,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** One true mechanism statement about water after the rain, to go through the statement wording review.
 - **New statements if authored:** 1
 - **Recommendation: author.** A source and the node's test both state it, it is flood's only gap record, and it would give flood a true claim about change over time (GAP-F-10).
-- **Closed on 2026-12-03 by ST-F-032.** The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-F-032 (plan 012 G2b, docs/completion/012-G2b.md). ST-F-009 now names ST-F-032 as its counterpart; its claim record leaves it unknown in the model (the upstream reason is not settled for the model).
+- **Closed on 2026-12-03 by ST-F-032.** The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-F-032 (plan 012 G2b, docs/completion/012-G2b.md). ST-F-009 now names ST-F-032 as its counterpart; its claim record leaves it unknown in the model (the upstream reason is not settled for the model). Still closed after 2026-12-03 (plan 012 G13b): ST-F-032 was shortened to its first clause at the owner's direction, is still ST-F-009's counterpart, and is now true in the model (the node's tested_by); it is now an effect claim, not the mechanism the authoring line named (GAP-F-07 is open again for that).
 - Owner: author | leave out | later
 
 ## c. A claim kind with at most one true claim
@@ -158,7 +158,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** Nothing beyond GAP-F-06.
 - **New statements if authored:** 0
 - **Recommendation: leave out.** Not a gap of its own: GAP-F-06 is the missing mechanism.
-- **Closed on 2026-12-03 by ST-F-032.** Closed by GAP-F-06's statement: ST-F-032 is a second mechanism claim on a knowledge node (beside ST-F-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model.
+- **Reopened on 2026-12-03.** Plan 012 G13b: ST-F-032, which closed it, was shortened at the owner's direction on TR-F-05 (quoted in docs/pedagogy/review/flood-statements-revisions-2026-12-03.md) and is now an effect claim, so ST-F-021 is again flood's only mechanism claim on a knowledge node, and the check requires an open entry for a kind with at most one. (It had been closed on 2026-12-03 by ST-F-032: Closed by GAP-F-06's statement: ST-F-032 is a second mechanism claim on a knowledge node (beside ST-F-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model.)
 - Owner: author | leave out | later
 
 ### GAP-F-08 · claim-kind
@@ -200,7 +200,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** Nothing beyond GAP-F-06, which is the true claim over time.
 - **New statements if authored:** 0
 - **Recommendation: leave out.** Covered by GAP-F-06.
-- **Closed on 2026-12-03 by ST-F-032.** Closed by GAP-F-06's statement, as this entry's authoring line foresaw: ST-F-032 is a knowledge claim about how a flood goes on after the rain, and its claim record carries S4 (a reading). It is unknown in the model, and the record cannot show the time course yet (G1's flag).
+- **Closed on 2026-12-03 by ST-F-032.** Closed by GAP-F-06's statement, as this entry's authoring line foresaw: ST-F-032 is a knowledge claim about how a flood goes on after the rain, and its claim record carries S4 (a reading). It is unknown in the model, and the record cannot show the time course yet (G1's flag). Still closed after 2026-12-03 (plan 012 G13b): the shortened ST-F-032 is still a knowledge claim carrying S4, and is now true in the model.
 - Owner: author | leave out | later
 
 ## c. The model's limits

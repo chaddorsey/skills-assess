@@ -378,7 +378,9 @@ Each has the orchestrator's recommendation first.
   **Amended 2026-12-03:** `snapshot.schema.json` is taken out of this check. Its list of idea
   targets is the list of approved wildfire statements, and the owner approved three new ones in unit
   G2 (ST-W-048, 049, 050), so its bytes changed on purpose (sha1 `e5d4a62d29e2…` to
-  `92da849dbc33…`; `docs/completion/012-G2b.md`). The check that remains: `git diff --exit-code --
+  `92da849dbc33…`; `docs/completion/012-G2b.md`; then to `73fa543106a1…` when ST-W-048 was withdrawn
+  the same day, `docs/completion/012-G13b.md`: the schema now differs from the original by exactly
+  ST-W-049 and ST-W-050). The check that remains: `git diff --exit-code --
   fixtures/wildfire-model` exits 0, the schema regenerates to identical bytes on two runs, and the
   replay's default output is byte-identical.
 - No field in any new type is a score, level, percentage or average (a no-score test per type).

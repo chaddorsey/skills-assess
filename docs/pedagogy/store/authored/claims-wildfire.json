@@ -137,7 +137,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           },
@@ -315,7 +314,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           }
@@ -394,7 +392,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           },
@@ -511,7 +508,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           }
@@ -674,7 +670,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           },
@@ -690,13 +685,9 @@
             "id": "ST-W-011",
             "onCompetingNode": true,
             "why": "The bottom-start fire is the faster one."
-          },
-          {
-            "id": "ST-W-048",
-            "onCompetingNode": true,
-            "why": "The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b)."
           }
-        ]
+        ],
+        "gap": "The mechanism the curriculum gives for uphill spread is stated nowhere as an approved statement (the teacher edition gives it on A2P5, te:W:26826). The owner left it out on purpose: ST-W-048, drafted for it and approved on 2026-12-03, was withdrawn the same day at the owner's direction, because the model cannot test the mechanism and a student could not deny it (the owner's words on GAP-W-10 are quoted in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md; plan 012 G13b, docs/completion/012-G13b.md)."
       },
       "learningPoint": "LP-W-C4",
       "dimensions": [
@@ -788,7 +779,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           },
@@ -804,13 +794,9 @@
             "id": "ST-W-011",
             "onCompetingNode": true,
             "why": "The bottom-start fire is the faster one."
-          },
-          {
-            "id": "ST-W-048",
-            "onCompetingNode": true,
-            "why": "The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b)."
           }
-        ]
+        ],
+        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement. The owner left it out on purpose: ST-W-048, drafted for it and approved on 2026-12-03, was withdrawn the same day at the owner's direction, because the model cannot test the mechanism and a student could not deny it (the owner's words on GAP-W-10 are quoted in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md; plan 012 G13b, docs/completion/012-G13b.md)."
       },
       "learningPoint": "LP-W-C4",
       "dimensions": [
@@ -895,7 +881,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           },
@@ -911,13 +896,9 @@
             "id": "ST-W-011",
             "onCompetingNode": true,
             "why": "The bottom-start fire is the faster one."
-          },
-          {
-            "id": "ST-W-048",
-            "onCompetingNode": true,
-            "why": "The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b)."
           }
-        ]
+        ],
+        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement. The owner left it out on purpose: ST-W-048, drafted for it and approved on 2026-12-03, was withdrawn the same day at the owner's direction, because the model cannot test the mechanism and a student could not deny it (the owner's words on GAP-W-10 are quoted in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md; plan 012 G13b, docs/completion/012-G13b.md)."
       },
       "learningPoint": "LP-W-C4",
       "dimensions": [
@@ -1004,7 +985,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           },
@@ -1020,13 +1000,9 @@
             "id": "ST-W-011",
             "onCompetingNode": true,
             "why": "The bottom-start fire is the faster one."
-          },
-          {
-            "id": "ST-W-048",
-            "onCompetingNode": true,
-            "why": "The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b)."
           }
-        ]
+        ],
+        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement. The owner left it out on purpose: ST-W-048, drafted for it and approved on 2026-12-03, was withdrawn the same day at the owner's direction, because the model cannot test the mechanism and a student could not deny it (the owner's words on GAP-W-10 are quoted in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md; plan 012 G13b, docs/completion/012-G13b.md)."
       },
       "learningPoint": "LP-W-C4",
       "dimensions": [
@@ -1175,7 +1151,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           }
@@ -1272,7 +1247,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           },
@@ -1288,13 +1262,9 @@
             "id": "ST-W-011",
             "onCompetingNode": true,
             "why": "The bottom-start fire is the faster one."
-          },
-          {
-            "id": "ST-W-048",
-            "onCompetingNode": true,
-            "why": "The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b)."
           }
-        ]
+        ],
+        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement. The owner left it out on purpose: ST-W-048, drafted for it and approved on 2026-12-03, was withdrawn the same day at the owner's direction, because the model cannot test the mechanism and a student could not deny it (the owner's words on GAP-W-10 are quoted in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md; plan 012 G13b, docs/completion/012-G13b.md)."
       },
       "learningPoint": "LP-W-C4",
       "dimensions": [
@@ -1559,7 +1529,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           }
@@ -1746,7 +1715,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           }
@@ -1913,7 +1881,6 @@
               "ST-W-006",
               "ST-W-011",
               "ST-W-016",
-              "ST-W-048",
               "ST-W-049"
             ]
           }
@@ -2583,93 +2550,6 @@
         "trueInModel": "data: the evidence listed (truth.evidence)",
         "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
         "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
-      }
-    },
-    {
-      "id": "ST-W-048",
-      "node": "K-LP-W-C4",
-      "nodeKind": "knowledge",
-      "claimKind": "mechanism",
-      "relation": {
-        "causes": [
-          "spark-position"
-        ],
-        "compare": [
-          "top",
-          "bottom"
-        ],
-        "outcome": "spread",
-        "direction": "increases",
-        "condition": null,
-        "mechanism": "the flames below heat and dry the plants above them",
-        "plain": "A spark at the bottom of a hill, rather than the top, makes the fire climb faster, because the flames below heat and dry the plants above them.",
-        "notes": [
-          "The effect is ST-W-011's (bottom start faster); the mechanism is the reason the statement gives, and names no setting."
-        ]
-      },
-      "trueInModel": "unknown",
-      "truth": {
-        "from": [
-          "knowledge-statement",
-          "tested_by",
-          "teacher-edition"
-        ],
-        "evidence": [
-          {
-            "source": "tested_by",
-            "node": "MC-W-gravity",
-            "quote": "the base-start fire is the faster one",
-            "settles": "model",
-            "note": "The effect only (as for ST-W-011), not the heating and drying."
-          },
-          {
-            "source": "teacher-edition",
-            "entry": "tg:W:26826:1",
-            "quote": "Fire moves more quickly uphill because the trees and other vegetation burning at the base of the hill preheat and dry out the trees right above them.",
-            "settles": "science",
-            "note": "States the mechanism without tying it to a run or to the simulation."
-          },
-          {
-            "source": "teacher-edition",
-            "entry": "tg:W:27668:1",
-            "quote": "When the spark is at the bottom of a mountain, the fire will preheat the vegetation above.",
-            "settles": "science",
-            "note": "Names the simulation's spark, but gives the mechanism as an explanation, not as something a run showed."
-          }
-        ]
-      },
-      "counterpart": null,
-      "learningPoint": "LP-W-C4",
-      "dimensions": [
-        {
-          "dimension": "space",
-          "via": "spark-position",
-          "basis": "data",
-          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
-        },
-        {
-          "dimension": "time",
-          "via": "spread",
-          "basis": "data",
-          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
-        }
-      ],
-      "systems": [
-        {
-          "entry": "S1",
-          "basis": "reading",
-          "reason": "It touches a dimension (above)."
-        }
-      ],
-      "flags": [
-        "Unknown in the model: the sources state the mechanism (tg:W:26826:1, tg:W:27668:1) and the model shows the effect (ST-W-011), but no source says the model represents the plants above the fire heating or drying. docs/research/pedagogy/12-presets.md 5.2 reads the model's spread rate (from its code) only as \"Slope raises these\". For the owner: does the model's slope term count as this mechanism?"
-      ],
-      "basis": {
-        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-048].knowledge",
-        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-048].kind",
-        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C4].learning_points",
-        "relation": "reading: drafted from the approved wording, the node text and the teacher edition; the variable ids are the simulation's own",
-        "trueInModel": "reading: the evidence settles the effect in the model and the mechanism as science only (truth.evidence), so unknown"
       }
     },
     {

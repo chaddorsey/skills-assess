@@ -116,9 +116,30 @@ test('addenda: the filled sheet and its addenda are read together, each row date
   assert.equal(r.status, 0, r.stderr);
   assert.equal(readFileSync(path.join(d, 'o2.json'), 'utf8'), readFileSync(out, 'utf8'));
 });
+// Plan 012 G13b (2026-12-03): a later decision on a decided row, from a file that names the earlier one in `Revises:`.
+test('revisions: a file with a Revises line decides a row again, the earlier decision kept in previous', () => {
+  const ids = buildRows().statements.map((s) => s.id), late = ids.slice(-2);
+  const main = fill(renderSheet(), () => ['approve', '']).split('\n').filter((l) => !late.some((id) => l.startsWith(`| ${id} `))).join('\n');
+  const add = { ...parseSheet(ADD(late, '2026-12-04')), file: 'a.md' };
+  const rev = (date, revises) => ({ ...parseSheet((revises ? `Revises: ${revises}\n` : '') + ADD([late[0]], date).replace('| approve |  | Owner |', '| drop |  | Owner |')), file: 'r.md' });
+  const o = validate(mergeSheets([{ ...parseSheet(main), file: 's.md' }, add, rev('2026-12-05', 'a.md')]));
+  const row = o.rows.find((r) => r.id === late[0]);
+  assert.equal(row.decision, 'drop');
+  assert.equal(row.date, '2026-12-05');
+  assert.deepEqual(row.previous, [{ decision: 'approve', new_wording: null, reviewer: 'Owner', date: '2026-12-04' }]);
+  assert.equal(o.rows.find((r) => r.id === late[1]).previous, undefined);
+  assert.throws(() => validate(mergeSheets([{ ...parseSheet(main), file: 's.md' }, add, rev('2026-12-05', null)])), new RegExp(`${late[0]}: row appears twice`));
+  assert.throws(() => validate(mergeSheets([{ ...parseSheet(main), file: 's.md' }, add, rev('2026-12-05', 'other.md')])), new RegExp(`${late[0]}: row appears twice`));
+  assert.throws(() => validate(mergeSheets([{ ...parseSheet(main), file: 's.md' }, add, rev('2026-12-01', 'a.md')])), new RegExp(`${late[0]}: a revision is dated before the decision it revises`));
+  // the repository: ST-W-048 dropped after its approval, the approval kept
+  const w = JSON.parse(readFileSync(path.join(DIR, '..', 'docs', 'pedagogy', 'store', 'approved-statements.json'), 'utf8')).rows.find((r) => r.id === 'ST-W-048');
+  assert.equal(w.decision, 'drop');
+  assert.deepEqual(w.previous.map((p) => p.decision), ['approve']);
+});
 test('addenda: the repository sheet and its addenda give the committed approved-statements files', () => {
-  assert.deepEqual(defaultAddenda('wildfire').map((f) => path.basename(f)), ['wildfire-statements-additions-2026-12-03.md']);
-  assert.deepEqual(defaultAddenda('flood').map((f) => path.basename(f)), ['flood-statements-additions-2026-12-03.md']);
+  // Plan 012 G13b (2026-12-03): + the revisions files (ST-W-048 dropped, ST-F-032 edited), read after the additions.
+  assert.deepEqual(defaultAddenda('wildfire').map((f) => path.basename(f)), ['wildfire-statements-additions-2026-12-03.md', 'wildfire-statements-revisions-2026-12-03.md']);
+  assert.deepEqual(defaultAddenda('flood').map((f) => path.basename(f)), ['flood-statements-additions-2026-12-03.md', 'flood-statements-revisions-2026-12-03.md']);
   const review = path.join(DIR, '..', 'docs', 'pedagogy', 'review'), store = path.join(DIR, '..', 'docs', 'pedagogy', 'store');
   for (const [mod, sheet, file] of [['wildfire', 'wildfire-statements.md', 'approved-statements.json'], ['flood', 'flood-statements.md', 'approved-statements-flood.json']]) {
     const d = tmp(), out = path.join(d, 'o.json');

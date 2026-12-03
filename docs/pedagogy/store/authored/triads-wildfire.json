@@ -1,16 +1,28 @@
 {
-  "_about": "Plan 012, unit G13, 2026-12-03: a first mapping run of family dispute triads for wildfire, one or more per claim record (G1) or a stated reason for none. Drafted by the G13 agent (Claude Opus 5.5) for the orchestrator; NOT REVIEWED by the owner. Nothing here is shown to a student or read by the page; no rule chooses a triad. Checked and printed by scripts/pedagogy-triads.mjs into docs/pedagogy/review/triads-wildfire.md.",
+  "_about": "Plan 012, unit G13, 2026-12-03: a first mapping run of family dispute triads for wildfire, one or more per claim record (G1) or a stated reason for none. Drafted by the G13 agent (Claude Opus 5.5) for the orchestrator; Reviewed by the owner on 2026-12-03 (review, below); changed after that review in plan 012 G13b. Nothing here is shown to a student or read by the page; no rule chooses a triad. Checked and printed by scripts/pedagogy-triads.mjs into docs/pedagogy/review/triads-wildfire.md.",
   "date": "2026-12-03",
   "sim": "wildfire-model",
-  "reviewed_by_owner": false,
+  "reviewed_by_owner": true,
+  "review": {
+    "date": "2026-12-03",
+    "by": "the owner",
+    "how": "Marked on a private review page (38 triads, 8 proposals, 6 questions); the marks are saved verbatim in docs/pedagogy/review/answers-2026-12-03-triads/responses.json with the questions in questions.json beside it, and recorded in docs/completion/012-G13.md, The owner's marks (2026-12-03).",
+    "applied": "Plan 012 G13b (docs/completion/012-G13b.md). The proposals and sign wordings G13b drafted (status PROPOSED, NOT APPROVED) await the owner."
+  },
   "owner_rulings": [
     "The owner, 2026-12-03: \"yes, we'll need a 'Can't test -- this statement is an opinion.' option\" (unit G15, not built): a triad with an untestable sign has needs [\"G15\"].",
     "The owner, 2026-12-03: \"triads don't absolutely have to include the claim, but often should so we don't cause overt confusion as students gain confidence\": the target is on a sign by default; a triad without it carries a withoutTarget note.",
-    "The owner, 2026-12-03: \"not sure about detectable signals of interest or flood statements -- we'll need to test as we go\": interest signals are split into detectable (in the record) and needsReader; sign fit is \"unmeasured\" where no measurement exists; both are things to test."
+    "The owner, 2026-12-03: \"not sure about detectable signals of interest or flood statements -- we'll need to test as we go\": interest signals are split into detectable (in the record) and needsReader; sign fit is \"unmeasured\" where no measurement exists; both are things to test.",
+    "The owner, 2026-12-03, on the questions (all six answered with the first option, the recommendation): Q1, one to three triads per claim (\"Keep one to three per claim, dropping TR-W-07 or TR-W-19 if five is too many\"); the owner also marked TR-W-07 and TR-W-19 keep, so no triad is dropped here, and where a claim has more than three the triads to retire are put to the owner (docs/completion/012-G13b.md).",
+    "Q2: the card's fourth answer, \"Can't test -- this statement is an opinion.\" (unit G15, not built), is for opinions only; a separate \"this model cannot test it\" answer is kept in mind and not built.",
+    "Q3: the bank stays free of pages; a chooser (a script or a model) combines it with the page the student is on. The owner's note: \"Ideally we'll get to the open page for this; for other sequential cases, it will likely be tied\".",
+    "Q4: ST-F-024 gets no Agree; TR-F-11 stays only as the example of an untestable sign. Q5: the eight proposed rivals and opinions were reviewed in one batch (the proposals below carry the result). Q6: no triad for the four wildfire claims the model cannot show (ST-W-007, 023, 029, 038); ST-W-023 and 029 are revisited after the G5b measurement.",
+    "No first person on a family sign. The owner on TR-F-13: \"\\\"Where levees are…\\\" \\\"Where levees are located/placed\\\" -- not \\\"I\\\" since the student is refuting the family member but taking on the claim\"; on TR-F-01 and TR-F-02: \"\\\"I picked\\\" doesn't work for family signs\". Every position's signWords says what its sign reads; a statement written in the first person reads on the sign in a sign wording (signWordings), proposed for the owner's approval; the statement card keeps the approved wording.",
+    "The mechanism rule. The owner on TR-W-04: \"Mechanism stuff is something we need to think about differently -- we need to identify ways to refute or test mechanisms if we're going to put them on cards\"; on TR-W-05: \"This last one is refutable in this case -- incorrect statements that pose a mechanism are okay, because they can be proven wrong so the mechanism must also be flawed\"; on the gap statement GAP-W-10 (ST-W-048, withdrawn): \"I'd take this out -- too tied to untestable mechanism so it confuses and carries the potential of reinforcing the wrong mechanism without any chance to deny it\". So a sign may carry a statement that names a mechanism only if (a) it is false in the model and a named run or comparison refutes it (the sign records which G3 entry: mechanism.refutedBy), or (b) it is true and a run can show the mechanism itself (mechanism.shownBy and the G3 read). A true mechanism the model cannot test is never on a sign; one the owner kept before this rule is marked awaiting-owner with the question."
   ],
   "conventions": [
     "A triad is three positions, one per sibling sign, that a family dispute could put up at a claim. The student picks one sign and tries to bolster or refute it with runs (plan 007 T6: picking a sign opens the statement card for that statement; Agree and Disagree cite runs, Wonder takes a prediction). Every position is built so that its path leads back to the target claim: by confirming it, or by refuting a rival of it. An untestable position (an opinion, a decision, or a statement about the world this simulation cannot settle) is the exception: its path ends at seeing that no run can settle it.",
-    "Approved wording is never copied here. A position names an approved statement by id (statement, proposed: false); the sheet quotes its words from packages/contracts/src/statements/wildfire.ts at render time. A position that needs wording no table holds names a proposal (proposal, proposed: true); the proposal's words are in proposals, marked PROPOSED, NOT APPROVED, approved: false and shownToStudents: false. Opinion statements are proposals by definition: none is approved today.",
+    "Approved wording is never copied here. A position names an approved statement by id (statement, proposed: false); the sheet quotes its words from packages/contracts/src/statements/wildfire.ts at render time. A position that needs wording no table holds names a proposal (proposal, proposed: true); the proposal's words are in proposals, marked PROPOSED, NOT APPROVED, approved: false and shownToStudents: false. Opinion statements are proposals by definition: none is in a statement table (the owner approved three on 2026-12-03, below).",
     "truth is G1's record (docs/pedagogy/store/authored/claims-wildfire.json, trueInModel: true, false or \"unknown\") for a claim statement, copied so the sheet can show it and checked against G1 by the script; \"not-a-claim\" for an approved statement G1 lists as an \"about\" statement (procedure, representation, variation, risk, model limits); \"not-testable\" for a position no run can settle. A proposal's truth is reasoned from G1 in its truthNote. Nothing here says what the model does beyond G1's records and the quoted sources.",
     "stance is the position's relation to the target: target (the target claim itself), against (a rival: if it held, the target would not), beside (true or open, and compatible with the target: a narrower or broader version, a condition, a procedure whose run is the target's run), untestable (no run can settle it). endsAt follows the stance: target and beside end at confirms-target, against at refutes-rival, untestable at cannot-be-tested.",
     "established is true when G1's records (or the teacher-edition answers G1 quotes) settle what the runs on this path show; false when G1 leaves the claim on the path unknown, or the path rests on an \"about\" statement whose result no record holds. An untestable position has established false: there is no run result to establish.",
@@ -19,7 +31,10 @@
     "signFit per position: \"measured: fits stagger\" when the statement's exact words are among those plan 008 amendment 17 measured (apps/activity/src/features/sign-length.statements.json; all fit every sibling in the stagger layout, docs/completion/008-sign-length.md); \"unmeasured\" when they are not; \"proposed: unmeasured\" for a proposal. Derived from the data and checked.",
     "responses.missing lists any position whose approved statement does not allow agree or disagree on the statement card (the table's responses); bolstering and refuting need both, so such a triad is flagged (affected: true). Derived from the table and checked.",
     "serves lists the claim records this triad is an entry point for: its target and any claim statement on its signs that the triad lets a student work on. Every claim record of wildfire is served by a triad or listed in noTriad with a reason.",
-    "No rule chooses a triad and nothing on the page reads this file. Which sibling holds which sign is left open (T6 gives signs to siblings in turn)."
+    "No rule chooses a triad and nothing on the page reads this file. Which sibling holds which sign is left open (T6 gives signs to siblings in turn).",
+    "signWords (plan 012 G13b) says what the sibling's sign reads: {\"source\": \"table\"} is the approved wording, by reference; {\"source\": \"proposal\"} is the proposal's words; {\"source\": \"signWording\", \"id\"} is an entry of signWordings, a draft of the same statement for a sign (no first person: I, me, my, we, our, us as whole words). Impersonal where possible; second person where the statement is about the reader's own act or judgement; the meaning and as many of the approved words as possible kept. A sign wording is PROPOSED, NOT APPROVED and shown to no student until the owner approves it, and the statement card is not changed by it. Checked by the script: no sign reads in the first person.",
+    "mechanism (plan 012 G13b) is required on every sign whose statement names a mechanism (G1 claimKind \"mechanism\", or a proposal with namesMechanism: true): rule \"refutable\" (false in the model; refutedBy is the sign's own G3 comparison, run says what it shows), \"shown\" (true in the model; shownBy and read name the G3 read that shows the mechanism itself) or \"awaiting-owner\" (true, no run shows the mechanism, and the owner kept the triad before the rule: question puts it to the owner). Checked by the script.",
+    "Proposals the owner has approved (plan 012 G13b, from the marks of 2026-12-03) have approved: true, an approval record, and a status beginning APPROVED that says NOT IN ANY TABLE: they are still shown to no student until they are in a statement table. A proposal that is a claim says whether it names a mechanism (namesMechanism)."
   ],
   "kinds": {
     "rival-pair-plus-third": "the target, a rival of it, and a third position of another sort (a narrower or broader version, a condition, a procedure whose run is the target's run); the rival and the target disagree, the third pulls toward one of them.",
@@ -72,9 +87,15 @@
       "id": "PROP-W-R1",
       "kind": "claim",
       "words": "How dry the plants are makes no difference to how fast a fire spreads.",
-      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
-      "approved": false,
+      "status": "APPROVED 2026-12-03 as drafted, NOT IN ANY TABLE: shown to no student until it is entered in a statement table through the statement review (an opinion needs a statement kind the tables do not have, unit G15)",
+      "approved": true,
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved as drafted on the triad review page (docs/pedagogy/review/answers-2026-12-03-triads/responses.json, PROP-W-R1: approve); recorded in docs/completion/012-G13.md, The owner's marks."
+      },
       "shownToStudents": false,
+      "namesMechanism": false,
       "truth": false,
       "truthNote": "It denies ST-W-001, which G1 records true in the model (tg:W:27661:1: \"Wildfire spreads faster in Zone 1 (drought) than in Zone 2 (no drought), as shown in the simulation visualization\").",
       "why": "No approved misconception denies the drought effect, so a drought dispute for a student who has not thought about fair tests has no rival without it."
@@ -83,8 +104,13 @@
       "id": "PROP-W-O1",
       "kind": "opinion",
       "words": "The green hills look like a nicer place to live than the dry hills.",
-      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
-      "approved": false,
+      "status": "APPROVED 2026-12-03 as drafted, NOT IN ANY TABLE: shown to no student until it is entered in a statement table through the statement review (an opinion needs a statement kind the tables do not have, unit G15)",
+      "approved": true,
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved as drafted on the triad review page (docs/pedagogy/review/answers-2026-12-03-triads/responses.json, PROP-W-O1: approve); recorded in docs/completion/012-G13.md, The owner's marks."
+      },
       "shownToStudents": false,
       "truth": "not-testable",
       "truthNote": "A preference about a place; no run can settle it.",
@@ -94,8 +120,13 @@
       "id": "PROP-W-O2",
       "kind": "opinion",
       "words": "A fire on a mountain is scarier than a fire on flat land.",
-      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
-      "approved": false,
+      "status": "APPROVED 2026-12-03 as drafted, NOT IN ANY TABLE: shown to no student until it is entered in a statement table through the statement review (an opinion needs a statement kind the tables do not have, unit G15)",
+      "approved": true,
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved as drafted on the triad review page (docs/pedagogy/review/answers-2026-12-03-triads/responses.json, PROP-W-O2: approve); recorded in docs/completion/012-G13.md, The owner's marks."
+      },
       "shownToStudents": false,
       "truth": "not-testable",
       "truthNote": "A feeling about fires; no run can settle it (runs can show which spreads faster, not which is scarier).",
@@ -105,12 +136,86 @@
       "id": "PROP-W-O3",
       "kind": "opinion",
       "words": "Living near the forest is worth it, even if fires come sometimes.",
-      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
-      "approved": false,
+      "status": "APPROVED 2026-12-03 as drafted, NOT IN ANY TABLE: shown to no student until it is entered in a statement table through the statement review (an opinion needs a statement kind the tables do not have, unit G15)",
+      "approved": true,
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved as drafted on the triad review page (docs/pedagogy/review/answers-2026-12-03-triads/responses.json, PROP-W-O3: approve); recorded in docs/completion/012-G13.md, The owner's marks."
+      },
       "shownToStudents": false,
       "truth": "not-testable",
       "truthNote": "A value judgement; no run can settle it.",
       "why": "Sits beside a5p5, where the teacher edition asks students to \"share their ideas on how people and their communities can prepare for more frequent or intense wildfires\" (tg:W:26932:2)."
+    },
+    {
+      "id": "PROP-W-C1",
+      "kind": "claim",
+      "words": "The drier the plants are, the faster a fire spreads through them.",
+      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
+      "approved": false,
+      "shownToStudents": false,
+      "namesMechanism": false,
+      "truth": "unknown",
+      "truthNote": "G1 records ST-W-001 true for No Drought against a drier level (tg:W:27661:1); no record compares the drier levels with each other, so whether each step of drought makes the fire faster is not established.",
+      "why": "TR-W-01's third sign, rebuilt on the owner's mark (\"make them about testing something the main claim is stating or trying rather than general\"): it says more than the target (every step of drought, not one), and the drought runs that test the target also test it."
+    }
+  ],
+  "signWordings": [
+    {
+      "id": "SW-W-003",
+      "for": "ST-W-003",
+      "words": "Where the spark is put in a zone does not change how the fire spreads.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "ST-W-003 is in the first person (\"Where I put the spark\"): impersonal on the sign; the meaning and the other words unchanged."
+    },
+    {
+      "id": "SW-W-009",
+      "for": "ST-W-009",
+      "words": "When you change only the wind speed, you should keep the spark in the same spot, because moving the spark can change how the fire spreads.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "ST-W-009 is in the first person (\"When I change\", \"I should\"): second person, since it is about the reader's own act. The reason is added on the owner's mark on TR-W-03 (\"for the third, I should __ because ____ -- see if we can add a rationale that will allow this to be confirmed or refuted instead of just a \\\"should\\\"\"): runs that move only the spark confirm or refute it (G1 records ST-W-003, which says the spark's place does not change the spread, false in the model).",
+      "changesMeaning": "Adds a reason the approved card wording does not have. If the owner approves it, the card for this sign (ST-W-009) would show the approved wording without the reason, unless the statement itself is edited to match or the sign becomes a new statement: for the owner."
+    },
+    {
+      "id": "SW-W-010",
+      "for": "ST-W-010",
+      "words": "Wind helps a fire sometimes and not other times, so no one can say wind makes it spread faster.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "ST-W-010 is in the first person (\"I cannot say\"): impersonal on the sign; the meaning and the other words unchanged."
+    },
+    {
+      "id": "SW-W-040",
+      "for": "ST-W-040",
+      "words": "Finding the steepness of a line on the graph doesn't tell you about the fire.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "ST-W-040 is in the first person (\"tell me\"): second person, since it is about what the reader can learn from the graph."
+    },
+    {
+      "id": "SW-W-041",
+      "for": "ST-W-041",
+      "words": "Where the firelines and helitacks are put changes which towns the fire reaches.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "ST-W-041 is in the first person (\"Where I put\"): impersonal on the sign, as the owner's \"Where levees are placed\"; the other words unchanged."
+    },
+    {
+      "id": "SW-W-043",
+      "for": "ST-W-043",
+      "words": "You can improve your plan by trying different placements and comparing the runs.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "ST-W-043 is in the first person (\"I can improve my plan\"): second person, since it is about the reader's own plan."
     }
   ],
   "triads": [
@@ -123,7 +228,7 @@
       "serves": [
         "ST-W-001"
       ],
-      "kind": "fair-test",
+      "kind": "rival-pair-plus-third",
       "needs": [],
       "positions": [
         {
@@ -135,29 +240,38 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-001",
-          "leadsTo": "Bolstering it means two zones or runs that differ only in drought (G3: No Drought against a drier level), reading which spreads faster. G1 records the drier one faster (tg:W:27661:1)."
+          "leadsTo": "Bolstering it means two zones or runs that differ only in drought (G3: No Drought against a drier level), reading which spreads faster. G1 records the drier one faster (tg:W:27661:1).",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
-          "statement": "ST-W-005",
-          "proposed": false,
-          "role": "a rival procedure: a comparison that changes terrain and drought together",
+          "proposal": "PROP-W-R1",
+          "proposed": true,
+          "role": "a rival that denies the drought effect (approved 2026-12-03, not in any table)",
           "stance": "against",
-          "truth": "not-a-claim",
+          "truth": false,
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-001",
-          "leadsTo": "Refuting it means seeing that a run changing both cannot say which made the difference. The run that can is drought alone with the rest held, which is the target's comparison."
+          "leadsTo": "Refuting it means two zones or runs that differ only in drought, the rest held (G3 ST-W-001). G1 records the drier one faster, so how dry the plants are does make a difference.",
+          "signWords": {
+            "source": "proposal"
+          }
         },
         {
-          "statement": "ST-W-002",
-          "proposed": false,
-          "role": "a fair-test procedure whose run is the target's run",
+          "proposal": "PROP-W-C1",
+          "proposed": true,
+          "role": "a broader version of the target: every step of drought makes the fire faster, not only one (proposed)",
           "stance": "beside",
-          "truth": "not-a-claim",
+          "truth": "unknown",
           "endsAt": "confirms-target",
-          "established": true,
+          "established": false,
           "reveal": "ST-W-001",
-          "leadsTo": "Bolstering it means changing only the drought level and keeping terrain and vegetation the same. That run is the target's comparison and ends at the drier zone spreading faster."
+          "leadsTo": "Bolstering it means runs at No Drought and at more than one drier level, the rest held (G3 ST-W-001 offers each level). G1 records only no drought against a drier level, so whether each step is faster is not established.",
+          "signWords": {
+            "source": "proposal"
+          }
         }
       ],
       "fits": {
@@ -174,9 +288,9 @@
             "words": [
               "dry",
               "drought",
-              "fair",
-              "same",
-              "compare"
+              "drier",
+              "faster",
+              "moist"
             ]
           }
         },
@@ -190,9 +304,7 @@
           "statements": [
             "ST-W-001"
           ],
-          "experiences": [
-            "held-other-settings"
-          ],
+          "experiences": [],
           "note": "has not yet made a comparison that changes only drought"
         },
         "basis": "reading: page order (a2p3 introduces Setup, zones, spark and Start; inventory 8.5) and G3's comparison for ST-W-001.",
@@ -209,7 +321,7 @@
           "a4p6",
           "a5p5"
         ],
-        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-wildfire.json availableOn, offers all) for ST-W-001; the signs' statements are posed today on a2p3 (the table's pages)"
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-wildfire.json availableOn, offers all) for ST-W-001; the target is posed today on a2p3 (the table's pages); the two proposals are in no table"
       },
       "systems": [
         {
@@ -220,26 +332,28 @@
       "alternativeTo": [
         {
           "triad": "TR-W-02",
-          "differs": "TR-W-02 is for a student with no interest in how to test; it sets a plain rival and an opinion instead of two procedures."
+          "differs": "TR-W-02 has the same rival (PROP-W-R1) and an opinion where this triad has a broader drought claim."
         }
       ],
       "signFit": {
         "ST-W-001": "measured: fits stagger",
-        "ST-W-005": "measured: fits stagger",
-        "ST-W-002": "measured: fits stagger"
+        "PROP-W-R1": "proposed: unmeasured",
+        "PROP-W-C1": "proposed: unmeasured"
       },
       "responses": {
         "missing": [],
         "affected": false
       },
-      "flags": [],
+      "flags": [
+        "PROP-W-R1 is approved wording not yet in any table and PROP-W-C1 is a proposal: the triad cannot be put up until both are in the table."
+      ],
       "basis": [
         "G1 ST-W-001 (true, tg:W:27661:1).",
-        "Statement table: ST-W-002 and ST-W-005 are posed on a2p3 with ST-W-001.",
-        "G3 reveal ST-W-001."
+        "G3 reveal ST-W-001.",
+        "The owner's mark on TR-W-01 (docs/completion/012-G13.md)."
       ],
       "notes": [
-        "ST-W-002 and ST-W-005 are \"about\" statements (procedure) in G1; their own truth is not a model result."
+        "Rebuilt on 2026-12-03 (plan 012 G13b) on the owner's mark (change: \"These are pretty different in nature; make them about testing something the main claim is stating or trying rather than general\"). Its second and third signs were ST-W-005 and ST-W-002, two procedure statements; they are now PROP-W-R1 (no difference) and PROP-W-C1 (every step of drought), both about drought and spread and both settled by the drought runs that test the target. Kind fair-test until then."
       ]
     },
     {
@@ -265,7 +379,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-001",
-          "leadsTo": "Bolstering it means two zones that differ only in drought, reading which spreads faster. G1 records the drier one faster."
+          "leadsTo": "Bolstering it means two zones that differ only in drought, reading which spreads faster. G1 records the drier one faster.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "proposal": "PROP-W-R1",
@@ -276,7 +393,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-001",
-          "leadsTo": "Refuting it is the same comparison: drought changed, everything else held. It ends where the drier zone spreads faster."
+          "leadsTo": "Refuting it is the same comparison: drought changed, everything else held. It ends where the drier zone spreads faster.",
+          "signWords": {
+            "source": "proposal"
+          }
         },
         {
           "proposal": "PROP-W-O1",
@@ -287,7 +407,10 @@
           "endsAt": "cannot-be-tested",
           "established": false,
           "reveal": null,
-          "leadsTo": "A student who picks it can neither bolster nor refute it with runs; the path ends at choosing \"Can't test -- this statement is an opinion.\" on the card."
+          "leadsTo": "A student who picks it can neither bolster nor refute it with runs; the path ends at choosing \"Can't test -- this statement is an opinion.\" on the card.",
+          "signWords": {
+            "source": "proposal"
+          }
         }
       ],
       "fits": {
@@ -347,7 +470,7 @@
       "alternativeTo": [
         {
           "triad": "TR-W-01",
-          "differs": "TR-W-01 is for a student already thinking about how to compare fairly; this one is for a student reacting to the photos."
+          "differs": "TR-W-01 has the same rival (PROP-W-R1) and a broader drought claim (PROP-W-C1) where this triad has an opinion."
         }
       ],
       "signFit": {
@@ -390,7 +513,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-006",
-          "leadsTo": "Bolstering it means runs at 0 and 20 mph with the rest held (G3), reading the acres burned at the same time. G1 records more area burned at 20 mph."
+          "leadsTo": "Bolstering it means runs at 0 and 20 mph with the rest held (G3), reading the acres burned at the same time. G1 records more area burned at 20 mph.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-010",
@@ -401,7 +527,11 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-010",
-          "leadsTo": "Refuting it means running wind alone, drought alone and both (its tested_by, G3) and seeing whether the wind effect shows each time. The 0 against 20 mph pair is the target's comparison."
+          "leadsTo": "Refuting it means running wind alone, drought alone and both (its tested_by, G3) and seeing whether the wind effect shows each time. The 0 against 20 mph pair is the target's comparison.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-W-010"
+          }
         },
         {
           "statement": "ST-W-009",
@@ -412,7 +542,11 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-006",
-          "leadsTo": "Bolstering it means two runs that differ only in wind speed with the spark in one place. That pair is the target's comparison."
+          "leadsTo": "Bolstering it means two runs that differ only in wind speed with the spark in one place, which is the target's comparison. The reason on its sign wording (moving the spark can change how the fire spreads) is settled by runs that move only the spark, where G1 records ST-W-003 false.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-W-009"
+          }
         }
       ],
       "fits": {
@@ -491,7 +625,9 @@
         "G2 rival link MC-X-causes-dont-add to K-LP-W-C4.",
         "G3 reveal ST-W-006 and ST-W-010."
       ],
-      "notes": []
+      "notes": [
+        "Changed on 2026-12-03 (plan 012 G13b) on the owner's mark (change: \"for the third, I should __ because ____ -- see if we can add a rationale that will allow this to be confirmed or refuted instead of just a \\\"should\\\"\"): the third sign reads in sign wording SW-W-009 (proposed), which adds a reason a run can confirm or refute and drops the first person. Its truth stays G1's for ST-W-009 (not-a-claim, a procedure); the reason it adds is a claim, which the card wording does not carry (a conflict for the owner)."
+      ]
     },
     {
       "id": "TR-W-04",
@@ -516,7 +652,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Bolstering it means a spark at the bottom and one at the top of the same mountain with everything else held (G3), comparing which line is steeper. G1 records the base-start fire faster."
+          "leadsTo": "Bolstering it means a spark at the bottom and one at the top of the same mountain with everything else held (G3), comparing which line is steeper. G1 records the base-start fire faster.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-012",
@@ -527,7 +666,15 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Refuting it is the same bottom-against-top comparison, which shows the base-start fire faster. G3 notes the model has no gravity setting, so the gravity part itself cannot be shown."
+          "leadsTo": "Refuting it is the same bottom-against-top comparison, which shows the base-start fire faster. G3 notes the model has no gravity setting, so the gravity part itself cannot be shown.",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-W-011",
+            "run": "a spark at the bottom and one at the top of the same mountain, everything else held: the bottom-start fire reaches the top first, so fire does not run faster downhill (gravity itself has no setting; the statement as a whole is refuted)"
+          }
         },
         {
           "statement": "ST-W-013",
@@ -538,7 +685,15 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Refuting it is the same comparison: the fire that starts at the bottom climbs faster than the one at the top comes down."
+          "leadsTo": "Refuting it is the same comparison: the fire that starts at the bottom climbs faster than the one at the top comes down.",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-W-011",
+            "run": "the same bottom-against-top comparison: the fire climbs faster than it comes down, which a rolling ball would not do"
+          }
         }
       ],
       "fits": {
@@ -603,19 +758,23 @@
       "alternativeTo": [
         {
           "triad": "TR-W-05",
-          "differs": "TR-W-05 is for a student who already has wind evidence and thinks the wind, not the slope, decides."
+          "differs": "TR-W-05: wind instead of slope, and more oxygen at the top."
         },
         {
           "triad": "TR-W-06",
-          "differs": "TR-W-06 is for a student who has moved sparks around and talks about fuel."
+          "differs": "TR-W-06: the spark's place making no difference, and more vegetation at the top."
         },
         {
           "triad": "TR-W-07",
-          "differs": "TR-W-07 adds an opinion sign, for probing whether a feeling can be tested."
+          "differs": "TR-W-07: heat at the top, and an opinion (G15)."
         },
         {
           "triad": "TR-W-19",
-          "differs": "TR-W-19 leaves the target off the signs, for a student who has already run the hill once."
+          "differs": "TR-W-19: gravity and oxygen with the target off the signs, and an opinion (G15)."
+        },
+        {
+          "triad": "TR-W-20",
+          "differs": "TR-W-20: more fuel at the top and gravity, each refuted by a named comparison."
         }
       ],
       "signFit": {
@@ -633,7 +792,9 @@
         "misconceptions.json often-with: MC-W-gravity with MC-W-ball-rolling.",
         "G3 reveal ST-W-011 (ST-W-012 and 013 point at it)."
       ],
-      "notes": []
+      "notes": [
+        "Checked on 2026-12-03 (plan 012 G13b) against the mechanism rule, on the owner's mark (change: \"Mechanism stuff is something we need to think about differently -- we need to identify ways to refute or test mechanisms if we're going to put them on cards\"). Both rival mechanisms are false in the model and refuted by the bottom-against-top comparison (G3 ST-W-011), which each sign now names (mechanism.refutedBy, run); the causes they name (gravity, a rolling ball) are not in the model, so the statement as a whole is what the run refutes. No sign failed the rule, so none was dropped."
+      ]
     },
     {
       "id": "TR-W-05",
@@ -658,7 +819,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Bolstering it means the bottom-against-top comparison on one mountain with everything else held. G1 records the base-start fire faster."
+          "leadsTo": "Bolstering it means the bottom-against-top comparison on one mountain with everything else held. G1 records the base-start fire faster.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-008",
@@ -669,7 +833,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-008",
-          "leadsTo": "Refuting it means the same comparison with the wind at 0 mph (its tested_by, G3 hold). G1 records the base-start fire still faster with no wind."
+          "leadsTo": "Refuting it means the same comparison with the wind at 0 mph (its tested_by, G3 hold). G1 records the base-start fire still faster with no wind.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-014",
@@ -680,7 +847,15 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Refuting it is the same comparison, which shows the top start is not the faster one. G3 notes oxygen has no setting, so that part itself cannot be shown."
+          "leadsTo": "Refuting it is the same comparison, which shows the top start is not the faster one. G3 notes oxygen has no setting, so that part itself cannot be shown.",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-W-011",
+            "run": "the bottom-against-top comparison: the top-start fire is not the faster one, so more oxygen at the top is not making it faster (oxygen itself has no setting; the statement as a whole is refuted)"
+          }
         }
       ],
       "fits": {
@@ -742,19 +917,23 @@
       "alternativeTo": [
         {
           "triad": "TR-W-04",
-          "differs": "TR-W-04 needs no wind evidence."
+          "differs": "TR-W-04: two downhill intuitions, gravity and a rolling ball."
         },
         {
           "triad": "TR-W-06",
-          "differs": "TR-W-06 is for fuel talk."
+          "differs": "TR-W-06: the spark's place making no difference, and more vegetation at the top."
         },
         {
           "triad": "TR-W-07",
-          "differs": "TR-W-07 adds an opinion sign."
+          "differs": "TR-W-07: heat at the top, and an opinion (G15)."
         },
         {
           "triad": "TR-W-19",
-          "differs": "TR-W-19 leaves the target off."
+          "differs": "TR-W-19: gravity and oxygen with the target off the signs, and an opinion (G15)."
+        },
+        {
+          "triad": "TR-W-20",
+          "differs": "TR-W-20: more fuel at the top and gravity, each refuted by a named comparison."
         }
       ],
       "signFit": {
@@ -771,7 +950,9 @@
         "G1 ST-W-011, ST-W-008 (false), ST-W-014 (false).",
         "G3 reveal ST-W-008 and ST-W-011."
       ],
-      "notes": []
+      "notes": [
+        "Kept by the owner (2026-12-03: \"This last one is refutable in this case -- incorrect statements that pose a mechanism are okay, because they can be proven wrong so the mechanism must also be flawed\"). Plan 012 G13b: ST-W-014's sign names its refuting run (mechanism, G3 ST-W-011); ST-W-008 (an effect claim, not a mechanism) is refuted by the same comparison with the wind at 0 mph (its reveal, G3 ST-W-008)."
+      ]
     },
     {
       "id": "TR-W-06",
@@ -796,7 +977,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Bolstering it means the bottom-against-top comparison on one mountain. G1 records the base-start fire faster."
+          "leadsTo": "Bolstering it means the bottom-against-top comparison on one mountain. G1 records the base-start fire faster.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-003",
@@ -807,7 +991,11 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Refuting it means two sparks in different places in otherwise matched zones; on a mountain that is the bottom-against-top comparison. It ends at the target."
+          "leadsTo": "Refuting it means two sparks in different places in otherwise matched zones; on a mountain that is the bottom-against-top comparison. It ends at the target.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-W-003"
+          }
         },
         {
           "statement": "ST-W-020",
@@ -818,7 +1006,15 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Refuting it means the comparison with the same vegetation in both zones, so fuel is equal and only the slope differs (its tested_by). G1 records the base-start fire faster."
+          "leadsTo": "Refuting it means the comparison with the same vegetation in both zones, so fuel is equal and only the slope differs (its tested_by). G1 records the base-start fire faster.",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-W-011",
+            "run": "the bottom-against-top comparison with the same vegetation in both zones, so the fuel is equal: the base start is still faster, so more vegetation at the top is not the reason"
+          }
         }
       ],
       "fits": {
@@ -878,19 +1074,23 @@
       "alternativeTo": [
         {
           "triad": "TR-W-04",
-          "differs": "TR-W-04 is for downhill and gravity talk."
+          "differs": "TR-W-04: two downhill intuitions, gravity and a rolling ball."
         },
         {
           "triad": "TR-W-05",
-          "differs": "TR-W-05 is for a student with wind evidence."
+          "differs": "TR-W-05: wind instead of slope, and more oxygen at the top."
         },
         {
           "triad": "TR-W-07",
-          "differs": "TR-W-07 adds an opinion sign."
+          "differs": "TR-W-07: heat at the top, and an opinion (G15)."
         },
         {
           "triad": "TR-W-19",
-          "differs": "TR-W-19 leaves the target off."
+          "differs": "TR-W-19: gravity and oxygen with the target off the signs, and an opinion (G15)."
+        },
+        {
+          "triad": "TR-W-20",
+          "differs": "TR-W-20: more fuel at the top and gravity, each refuted by a named comparison."
         }
       ],
       "signFit": {
@@ -908,7 +1108,10 @@
         "ST-W-003 and ST-W-020 also disagree with each other (no effect against a top start faster).",
         "G3 reveal ST-W-011."
       ],
-      "notes": []
+      "notes": [
+        "Plan 012 G13b: its rival mechanism signs name the G3 comparison that refutes them (mechanism).",
+        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a proposed sign wording (signWords)."
+      ]
     },
     {
       "id": "TR-W-07",
@@ -934,7 +1137,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Bolstering it means the bottom-against-top comparison on one mountain. G1 records the base-start fire faster."
+          "leadsTo": "Bolstering it means the bottom-against-top comparison on one mountain. G1 records the base-start fire faster.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-015",
@@ -945,7 +1151,15 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Refuting it is the same comparison, which shows the top start is not the faster one. No setting for air temperature is in the vocabulary (G1 flag)."
+          "leadsTo": "Refuting it is the same comparison, which shows the top start is not the faster one. No setting for air temperature is in the vocabulary (G1 flag).",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-W-011",
+            "run": "the bottom-against-top comparison: the top-start fire is not the faster one, so heat at the top is not making it faster (air temperature has no setting; the statement as a whole is refuted)"
+          }
         },
         {
           "proposal": "PROP-W-O2",
@@ -956,7 +1170,10 @@
           "endsAt": "cannot-be-tested",
           "established": false,
           "reveal": null,
-          "leadsTo": "Runs can show which fire spreads faster but not which is scarier; the path ends at choosing \"Can't test -- this statement is an opinion.\""
+          "leadsTo": "Runs can show which fire spreads faster but not which is scarier; the path ends at choosing \"Can't test -- this statement is an opinion.\"",
+          "signWords": {
+            "source": "proposal"
+          }
         }
       ],
       "fits": {
@@ -1013,19 +1230,23 @@
       "alternativeTo": [
         {
           "triad": "TR-W-04",
-          "differs": "TR-W-04 has no opinion sign."
+          "differs": "TR-W-04: two downhill intuitions, gravity and a rolling ball."
         },
         {
           "triad": "TR-W-05",
-          "differs": "TR-W-05 has no opinion sign."
+          "differs": "TR-W-05: wind instead of slope, and more oxygen at the top."
         },
         {
           "triad": "TR-W-06",
-          "differs": "TR-W-06 has no opinion sign."
+          "differs": "TR-W-06: the spark's place making no difference, and more vegetation at the top."
         },
         {
           "triad": "TR-W-19",
-          "differs": "TR-W-19 leaves the target off."
+          "differs": "TR-W-19: gravity and oxygen with the target off the signs, and an opinion (G15)."
+        },
+        {
+          "triad": "TR-W-20",
+          "differs": "TR-W-20: more fuel at the top and gravity, each refuted by a named comparison."
         }
       ],
       "signFit": {
@@ -1042,7 +1263,9 @@
         "G1 ST-W-011, ST-W-015 (false).",
         "The owner, 2026-12-03 (unit G15)."
       ],
-      "notes": []
+      "notes": [
+        "Plan 012 G13b: its rival mechanism signs name the G3 comparison that refutes them (mechanism)."
+      ]
     },
     {
       "id": "TR-W-19",
@@ -1069,7 +1292,15 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Refuting it means the bottom-against-top comparison, which G1 records with the base-start fire faster. That result is the target, ST-W-011."
+          "leadsTo": "Refuting it means the bottom-against-top comparison, which G1 records with the base-start fire faster. That result is the target, ST-W-011.",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-W-011",
+            "run": "a spark at the bottom and one at the top of the same mountain, everything else held: the bottom-start fire reaches the top first, so fire does not run faster downhill (gravity itself has no setting; the statement as a whole is refuted)"
+          }
         },
         {
           "statement": "ST-W-014",
@@ -1080,7 +1311,15 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Refuting it is the same comparison; a top start is not the faster one, which is the target."
+          "leadsTo": "Refuting it is the same comparison; a top start is not the faster one, which is the target.",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-W-011",
+            "run": "the bottom-against-top comparison: the top-start fire is not the faster one, so more oxygen at the top is not making it faster (oxygen itself has no setting; the statement as a whole is refuted)"
+          }
         },
         {
           "proposal": "PROP-W-O2",
@@ -1091,7 +1330,10 @@
           "endsAt": "cannot-be-tested",
           "established": false,
           "reveal": null,
-          "leadsTo": "The path ends at choosing \"Can't test -- this statement is an opinion.\""
+          "leadsTo": "The path ends at choosing \"Can't test -- this statement is an opinion.\"",
+          "signWords": {
+            "source": "proposal"
+          }
         }
       ],
       "fits": {
@@ -1152,19 +1394,23 @@
       "alternativeTo": [
         {
           "triad": "TR-W-04",
-          "differs": "the target is on a sign there."
+          "differs": "TR-W-04: two downhill intuitions, gravity and a rolling ball."
         },
         {
           "triad": "TR-W-05",
-          "differs": "the target is on a sign there."
+          "differs": "TR-W-05: wind instead of slope, and more oxygen at the top."
         },
         {
           "triad": "TR-W-06",
-          "differs": "the target is on a sign there."
+          "differs": "TR-W-06: the spark's place making no difference, and more vegetation at the top."
         },
         {
           "triad": "TR-W-07",
-          "differs": "the target is on a sign there."
+          "differs": "TR-W-07: heat at the top, and an opinion (G15)."
+        },
+        {
+          "triad": "TR-W-20",
+          "differs": "TR-W-20: more fuel at the top and gravity, each refuted by a named comparison."
         }
       ],
       "signFit": {
@@ -1181,17 +1427,19 @@
         "G1 ST-W-012 and ST-W-014 (false; counterpart ST-W-011).",
         "The owner, 2026-12-03."
       ],
-      "notes": []
+      "notes": [
+        "Plan 012 G13b: its rival mechanism signs name the G3 comparison that refutes them (mechanism)."
+      ]
     },
     {
       "id": "TR-W-20",
       "learningPoint": "LP-W-C4",
       "target": {
-        "statement": "ST-W-048",
-        "note": "A mechanism triad, for a student who already holds ST-W-011 and asks why."
+        "statement": "ST-W-011",
+        "note": "Retargeted on 2026-12-03 (plan 012 G13b) from ST-W-048, withdrawn, to the effect it explained, on the owner's mark: \"The effect is detectable -- we should modify this triad to target that effect (faster uphill) instead.\""
       },
       "serves": [
-        "ST-W-048",
+        "ST-W-011",
         "ST-W-020",
         "ST-W-012"
       ],
@@ -1199,37 +1447,56 @@
       "needs": [],
       "positions": [
         {
-          "statement": "ST-W-048",
+          "statement": "ST-W-011",
           "proposed": false,
-          "role": "the target: the mechanism the teacher edition gives for uphill spread (ST-W-048, approved 2026-12-03 from G2 gap GAP-W-10)",
+          "role": "the target claim (spark position on a hill against spread: uphill is faster)",
           "stance": "target",
-          "truth": "unknown",
+          "truth": true,
           "endsAt": "confirms-target",
-          "established": false,
+          "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Bolstering it starts from the bottom-against-top comparison, but no G3 entry shows plants above the flames heating and drying. Whether the model shows the mechanism is not established."
+          "leadsTo": "Bolstering it means a spark at the bottom and one at the top of the same mountain with everything else held (G3), comparing which line is steeper. G1 records the base-start fire faster.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-020",
           "proposed": false,
-          "role": "a rival mechanism: more fuel at the top",
+          "role": "a rival explanation of the effect: more fuel at the top",
           "stance": "against",
           "truth": false,
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Refuting it means the comparison with the same vegetation in both zones, so fuel is equal; the base start is still faster (G1). That leaves the slope itself, not fuel, as what differs."
+          "leadsTo": "Refuting it means the bottom-against-top comparison with the same vegetation in both zones, so fuel is equal; the base start is still faster (G1). That leaves the slope, not fuel, as what differs.",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-W-011",
+            "run": "the bottom-against-top comparison with the same vegetation in both zones, so the fuel is equal: the base start is still faster, so more vegetation at the top is not the reason"
+          }
         },
         {
           "statement": "ST-W-012",
           "proposed": false,
-          "role": "a rival mechanism: gravity",
+          "role": "a rival explanation that reverses the effect: gravity pulls fire downhill",
           "stance": "against",
           "truth": false,
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-011",
-          "leadsTo": "Refuting it is the same comparison; a fire that climbs faster is not pulled down. Gravity itself is not in the model (G3)."
+          "leadsTo": "Refuting it is the same comparison: the bottom-start fire reaches the top first, so fire does not run faster downhill. Gravity itself is not in the model (G3).",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-W-011",
+            "run": "a spark at the bottom and one at the top of the same mountain, everything else held: the bottom-start fire reaches the top first, so fire does not run faster downhill (gravity itself has no setting; the statement as a whole is refuted)"
+          }
         }
       ],
       "fits": {
@@ -1244,25 +1511,26 @@
           },
           "needsReader": {
             "words": [
-              "why",
-              "because",
-              "heat",
-              "climb"
+              "uphill",
+              "downhill",
+              "climb",
+              "faster",
+              "why"
             ]
           }
         },
         "holds": {
-          "statements": [
-            "ST-W-011"
-          ],
+          "statements": [],
           "experiences": [
-            "compared-two-zones-or-runs"
+            "placed-spark-and-ran"
           ]
         },
         "notYet": {
-          "statements": [],
+          "statements": [
+            "ST-W-011"
+          ],
           "experiences": [],
-          "note": ""
+          "note": "has not yet compared a bottom and a top start"
         },
         "basis": "reading.",
         "pages": [
@@ -1288,9 +1556,30 @@
           "why": "the named causes are partly outside the model (G1 S6 on ST-W-012)."
         }
       ],
-      "alternativeTo": [],
+      "alternativeTo": [
+        {
+          "triad": "TR-W-04",
+          "differs": "TR-W-04: two downhill intuitions, gravity and a rolling ball."
+        },
+        {
+          "triad": "TR-W-05",
+          "differs": "TR-W-05: wind instead of slope, and more oxygen at the top."
+        },
+        {
+          "triad": "TR-W-06",
+          "differs": "TR-W-06: the spark's place making no difference, and more vegetation at the top."
+        },
+        {
+          "triad": "TR-W-07",
+          "differs": "TR-W-07: heat at the top, and an opinion (G15)."
+        },
+        {
+          "triad": "TR-W-19",
+          "differs": "TR-W-19: gravity and oxygen with the target off the signs, and an opinion (G15)."
+        }
+      ],
       "signFit": {
-        "ST-W-048": "unmeasured",
+        "ST-W-011": "measured: fits stagger",
         "ST-W-020": "measured: fits stagger",
         "ST-W-012": "measured: fits stagger"
       },
@@ -1300,12 +1589,13 @@
       },
       "flags": [],
       "basis": [
-        "G2 gap GAP-W-10, entered as ST-W-048 on 2026-12-03 (plan 012 G2b; node K-LP-W-C4; wording approved by the owner).",
-        "G1 ST-W-020 and ST-W-012 (false).",
-        "G3 reveal ST-W-011."
+        "G1 ST-W-011 (true), ST-W-020 and ST-W-012 (false).",
+        "G3 reveal ST-W-011.",
+        "The owner's mark on TR-W-20 (docs/completion/012-G13.md)."
       ],
       "notes": [
-        "Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-W-10; it is now the approved statement ST-W-048, with G1's truth for it (unknown)."
+        "Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-W-10, then the approved statement ST-W-048.",
+        "Retargeted on 2026-12-03 (plan 012 G13b) on the owner's mark (change: \"Statement 1 is not the mechanism -- and this mechanism is difficult to infer from the model itself. The effect is detectable -- we should modify this triad to target that effect (faster uphill) instead.\"). ST-W-048 was withdrawn the same day. The target is now the effect, ST-W-011; the two rival explanations the triad already had stay, each refuted by a named G3 comparison (mechanism). ST-W-011 now has six triads (TR-W-04, 05, 06, 07, 19, 20): which to retire is a question for the owner (Q1)."
       ]
     },
     {
@@ -1329,7 +1619,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-016",
-          "leadsTo": "Bolstering it means zones that differ only in vegetation, Forest against Grass (G3), reading spread. G1 records the grass burning more area (tg answer quoted in G1)."
+          "leadsTo": "Bolstering it means zones that differ only in vegetation, Forest against Grass (G3), reading spread. G1 records the grass burning more area (tg answer quoted in G1).",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-019",
@@ -1340,7 +1633,10 @@
           "endsAt": "refutes-rival",
           "established": false,
           "reveal": "ST-W-016",
-          "leadsTo": "Refuting it means setting how high a line ends beside how steep it is in the same vegetation runs. Whether the two readings differ in these runs is not in any record."
+          "leadsTo": "Refuting it means setting how high a line ends beside how steep it is in the same vegetation runs. Whether the two readings differ in these runs is not in any record.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-017",
@@ -1351,7 +1647,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-016",
-          "leadsTo": "Bolstering it means keeping drought and terrain the same so vegetation is the only difference. That run is the target's comparison."
+          "leadsTo": "Bolstering it means keeping drought and terrain the same so vegetation is the only difference. That run is the target's comparison.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -1425,7 +1724,8 @@
         "G3 reveal ST-W-016."
       ],
       "notes": [
-        "No approved misconception denies the vegetation effect; ST-W-019 is a graph-reading rival, so this triad tests the reading as much as the claim."
+        "No approved misconception denies the vegetation effect; ST-W-019 is a graph-reading rival, so this triad tests the reading as much as the claim.",
+        "Kept by the owner (2026-12-03: \"Interesting triad -- not sure what to think about these; maybe all good. the first one is an inherent mechanism that might not be right; but the point is to agree or disagree with a family member, not to get all the aspects right, maybe\"). Plan 012 G13b: G1 files ST-W-016 as an effect (grass against forest), not a mechanism, so the mechanism rule does not apply to it; its run is Forest against Grass, the rest held (G3 ST-W-016), which confirms it, and \"thin, closely spaced\" is the reason the wording gives, which no G3 read shows. ST-W-019 (a graph reading) and ST-W-017 (a procedure) are about statements; their runs are named in their paths."
       ]
     },
     {
@@ -1451,7 +1751,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-018",
-          "leadsTo": "Bolstering it means Grass, Shrub and Forest in three zones with the rest held, run to the end (G3 ST-W-018). G1 records ST-W-018 false, so every zone burns."
+          "leadsTo": "Bolstering it means Grass, Shrub and Forest in three zones with the rest held, run to the end (G3 ST-W-018). G1 records ST-W-018 false, so every zone burns.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-018",
@@ -1462,7 +1765,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-018",
-          "leadsTo": "Refuting it is the same three-zone run, checking whether every zone burns even if the rate differs (its tested_by)."
+          "leadsTo": "Refuting it is the same three-zone run, checking whether every zone burns even if the rate differs (its tested_by).",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-016",
@@ -1473,7 +1779,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-016",
-          "leadsTo": "Bolstering it means a grass and a forest zone side by side; both burn, at different rates, which is the target."
+          "leadsTo": "Bolstering it means a grass and a forest zone side by side; both burn, at different rates, which is the target.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -1569,7 +1878,14 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-021",
-          "leadsTo": "Bolstering it means Forest against Forest With Suppression with the rest held (G3), comparing burned area. G1 records the fire spreading farther in the forest with suppression."
+          "leadsTo": "Bolstering it means Forest against Forest With Suppression with the rest held (G3), comparing burned area. G1 records the fire spreading farther in the forest with suppression.",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "awaiting-owner",
+            "question": "ST-W-021 is a true mechanism (years of putting out every fire leave more dead fuel on the ground). The run shows the larger burned area; no G3 read shows the dead fuel itself (G3 flags that whether the simulation's map draws the dead vegetation is not established). By the mechanism rule a true mechanism no run can show is not on a sign, but you kept TR-W-10. Keep it on the sign, take it off, or first measure whether the map shows the dead fuel (G5b)?"
+          }
         },
         {
           "statement": "ST-W-022",
@@ -1580,7 +1896,15 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-021",
-          "leadsTo": "Refuting it is the same comparison on the graph (its tested_by). It ends at the suppression forest burning more."
+          "leadsTo": "Refuting it is the same comparison on the graph (its tested_by). It ends at the suppression forest burning more.",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-W-021",
+            "run": "Forest against Forest With Suppression, the rest held: the forest with suppression burns the larger area, so putting out every fire does not leave less to burn"
+          }
         },
         {
           "statement": "ST-W-028",
@@ -1591,7 +1915,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-028",
-          "leadsTo": "Bolstering it means the same two forests, zoomed in after the burn. G1 records small unburnt islands in the regular forest, and G3 sends whether suppression forest ever shows survivors to G5b."
+          "leadsTo": "Bolstering it means the same two forests, zoomed in after the burn. G1 records small unburnt islands in the regular forest, and G3 sends whether suppression forest ever shows survivors to G5b.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -1666,7 +1993,9 @@
         "G1 ST-W-021 (true), ST-W-022 (false), ST-W-028 (true).",
         "G3 reveal ST-W-021 and ST-W-028."
       ],
-      "notes": []
+      "notes": [
+        "Plan 012 G13b: fails the mechanism rule on its target (a true mechanism whose mechanism no G3 read shows); kept as the owner marked it, with the question on the sign (mechanism awaiting-owner)."
+      ]
     },
     {
       "id": "TR-W-11",
@@ -1692,7 +2021,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-028",
-          "leadsTo": "Bolstering it means Forest against Forest With Suppression, zoomed in after the burn (G3). G1 records unburnt islands in the regular forest."
+          "leadsTo": "Bolstering it means Forest against Forest With Suppression, zoomed in after the burn (G3). G1 records unburnt islands in the regular forest.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-022",
@@ -1703,7 +2035,15 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-021",
-          "leadsTo": "Refuting it means the same two forests; G1 records the suppression forest burning more. That ends at more fuel and fewer survivors there."
+          "leadsTo": "Refuting it means the same two forests; G1 records the suppression forest burning more. That ends at more fuel and fewer survivors there.",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-W-021",
+            "run": "Forest against Forest With Suppression, the rest held: the forest with suppression burns the larger area, so putting out every fire does not leave less to burn"
+          }
         },
         {
           "statement": "ST-W-046",
@@ -1714,7 +2054,10 @@
           "endsAt": "cannot-be-tested",
           "established": false,
           "reveal": null,
-          "leadsTo": "The model has no causes of fire, so runs cannot bolster or refute it; the path ends at \"Can't test\". The owner's wording of that answer says \"opinion\", which this statement is not (a flag)."
+          "leadsTo": "The model has no causes of fire, so runs cannot bolster or refute it; the path ends at \"Can't test\". The owner's wording of that answer says \"opinion\", which this statement is not (a flag).",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -1787,7 +2130,9 @@
         "G1 ST-W-028 (true), ST-W-022 (false); ST-W-046 is G1 \"about: outside-the-model\".",
         "G3 reveal ST-W-028 and ST-W-021."
       ],
-      "notes": []
+      "notes": [
+        "Plan 012 G13b: its rival mechanism signs name the G3 comparison that refutes them (mechanism)."
+      ]
     },
     {
       "id": "TR-W-12",
@@ -1810,7 +2155,11 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-041",
-          "leadsTo": "Bolstering it means runs with the tools used at one place and at another (G3), reading which towns burn. G1 records a town protected by firelines near the start."
+          "leadsTo": "Bolstering it means runs with the tools used at one place and at another (G3), reading which towns burn. G1 records a town protected by firelines near the start.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-W-041"
+          }
         },
         {
           "statement": "ST-W-034",
@@ -1821,7 +2170,10 @@
           "endsAt": "refutes-rival",
           "established": false,
           "reveal": "ST-W-041",
-          "leadsTo": "Refuting it means runs that differ only in where the tools go, showing the towns reached change with placement. Whether repeats of one set-up agree is G5b's question, so this path is not established."
+          "leadsTo": "Refuting it means runs that differ only in where the tools go, showing the towns reached change with placement. Whether repeats of one set-up agree is G5b's question, so this path is not established.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-043",
@@ -1832,7 +2184,11 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-041",
-          "leadsTo": "Bolstering it is trying different placements and comparing the runs, which is the target's comparison."
+          "leadsTo": "Bolstering it is trying different placements and comparing the runs, which is the target's comparison.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-W-043"
+          }
         }
       ],
       "fits": {
@@ -1898,7 +2254,8 @@
         "G3 reveal ST-W-041."
       ],
       "notes": [
-        "ST-W-034 pulls against the target only loosely: it is about risk and variation (posed on a4p1)."
+        "ST-W-034 pulls against the target only loosely: it is about risk and variation (posed on a4p1).",
+        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a proposed sign wording (signWords)."
       ]
     },
     {
@@ -1923,7 +2280,10 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-W-024",
-          "leadsTo": "Bolstering it means G3's eight set-ups on a page with the burn index, reading the intensity. G1 leaves it unknown, so the result is not established."
+          "leadsTo": "Bolstering it means G3's eight set-ups on a page with the burn index, reading the intensity. G1 leaves it unknown, so the result is not established.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-027",
@@ -1934,7 +2294,10 @@
           "endsAt": "refutes-rival",
           "established": false,
           "reveal": "ST-W-027",
-          "leadsTo": "Refuting it means G3's four set-ups (neither, wind only, drought only, both), reading acres at the same hour. G1 leaves it unknown."
+          "leadsTo": "Refuting it means G3's four set-ups (neither, wind only, drought only, both), reading acres at the same hour. G1 leaves it unknown.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-025",
@@ -1945,7 +2308,10 @@
           "endsAt": "refutes-rival",
           "established": false,
           "reveal": "ST-W-024",
-          "leadsTo": "Refuting it means setting the burn index beside the burned area in the same runs. No record says whether they differ."
+          "leadsTo": "Refuting it means setting the burn index beside the burned area in the same runs. No record says whether they differ.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -2055,7 +2421,10 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-W-024",
-          "leadsTo": "Bolstering it means G3's eight set-ups with the burn index. G1 leaves it unknown."
+          "leadsTo": "Bolstering it means G3's eight set-ups with the burn index. G1 leaves it unknown.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-027",
@@ -2066,7 +2435,10 @@
           "endsAt": "refutes-rival",
           "established": false,
           "reveal": "ST-W-027",
-          "leadsTo": "Refuting it means G3's four set-ups and acres at the same hour. G1 leaves it unknown."
+          "leadsTo": "Refuting it means G3's four set-ups and acres at the same hour. G1 leaves it unknown.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-010",
@@ -2077,7 +2449,11 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-010",
-          "leadsTo": "Refuting it means running wind only, dryness only, then both (its tested_by), which are the interaction runs. G1 records ST-W-010 false; what the interaction shows is not established."
+          "leadsTo": "Refuting it means running wind only, dryness only, then both (its tested_by), which are the interaction runs. G1 records ST-W-010 false; what the interaction shows is not established.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-W-010"
+          }
         }
       ],
       "fits": {
@@ -2158,7 +2534,9 @@
         "G1 ST-W-024, ST-W-027 (unknown), ST-W-010 (false).",
         "G3 reveal ST-W-024, 027, 010."
       ],
-      "notes": []
+      "notes": [
+        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a proposed sign wording (signWords)."
+      ]
     },
     {
       "id": "TR-W-15",
@@ -2181,7 +2559,10 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-W-036",
-          "leadsTo": "Bolstering it means G3's runs with the tools used just after the start and later in the fire. G1 leaves it unknown, so the result is not established."
+          "leadsTo": "Bolstering it means G3's runs with the tools used just after the start and later in the fire. G1 leaves it unknown, so the result is not established.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-037",
@@ -2192,7 +2573,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-037",
-          "leadsTo": "Refuting it means a fireline at 0 mph and again at the strongest wind with severe drought (G3, a5p5). G1 records the fire crossing in strong wind."
+          "leadsTo": "Refuting it means a fireline at 0 mph and again at the strongest wind with severe drought (G3, a5p5). G1 records the fire crossing in strong wind.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-039",
@@ -2203,7 +2587,10 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-W-039",
-          "leadsTo": "Bolstering it means reading the slope before and after a move in one run (G3). That reading is how early and late moves would be compared."
+          "leadsTo": "Bolstering it means reading the slope before and after a move in one run (G3). That reading is how early and late moves would be compared.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -2301,7 +2688,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-044",
-          "leadsTo": "Bolstering it means Medium against Severe Drought with and without the tools (G3), reading acres and towns. G1 records the tools holding the fire back less in severe drought."
+          "leadsTo": "Bolstering it means Medium against Severe Drought with and without the tools (G3), reading acres and towns. G1 records the tools holding the fire back less in severe drought.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-045",
@@ -2312,7 +2702,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-044",
-          "leadsTo": "Refuting it means the severe-drought runs with the tools; G1 records a teacher-edition answer \"I was not able to contain the fire\"."
+          "leadsTo": "Refuting it means the severe-drought runs with the tools; G1 records a teacher-edition answer \"I was not able to contain the fire\".",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-037",
@@ -2323,7 +2716,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-037",
-          "leadsTo": "Refuting it means the calm run and the strongest-wind, severe-drought run (G3). G1 records the fire crossing."
+          "leadsTo": "Refuting it means the calm run and the strongest-wind, severe-drought run (G3). G1 records the fire crossing.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "cannotAllHold": "ST-W-045 says the tools contain a fire even in severe drought; ST-W-044 says severe drought makes it harder to contain than moderate drought; ST-W-037 says a fireline always stops a fire. If the tools always held, severe drought could not make the fire harder to contain.",
@@ -2427,7 +2823,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-044",
-          "leadsTo": "Bolstering it means Medium against Severe Drought with and without the tools (G3). G1 records the tools holding back less in severe drought."
+          "leadsTo": "Bolstering it means Medium against Severe Drought with and without the tools (G3). G1 records the tools holding back less in severe drought.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-045",
@@ -2438,7 +2837,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-044",
-          "leadsTo": "Refuting it means the severe-drought runs with the tools; G1 records the fire not contained."
+          "leadsTo": "Refuting it means the severe-drought runs with the tools; G1 records the fire not contained.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "proposal": "PROP-W-O3",
@@ -2449,7 +2851,10 @@
           "endsAt": "cannot-be-tested",
           "established": false,
           "reveal": null,
-          "leadsTo": "No run can say whether it is worth it; the path ends at choosing \"Can't test -- this statement is an opinion.\""
+          "leadsTo": "No run can say whether it is worth it; the path ends at choosing \"Can't test -- this statement is an opinion.\"",
+          "signWords": {
+            "source": "proposal"
+          }
         }
       ],
       "fits": {
@@ -2542,7 +2947,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-037",
-          "leadsTo": "Bolstering it means a fireline ahead of the fire at 0 mph and again at the strongest wind with severe drought (G3 ST-W-037). G1 records the fire crossing in strong wind."
+          "leadsTo": "Bolstering it means a fireline ahead of the fire at 0 mph and again at the strongest wind with severe drought (G3 ST-W-037). G1 records the fire crossing in strong wind.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-037",
@@ -2553,7 +2961,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-037",
-          "leadsTo": "Refuting it is the same pair of runs; the fire crossing in strong wind refutes it."
+          "leadsTo": "Refuting it is the same pair of runs; the fire crossing in strong wind refutes it.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-045",
@@ -2564,7 +2975,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-W-044",
-          "leadsTo": "Refuting it means the severe-drought runs with the tools (G3 ST-W-044); G1 records the fire not contained."
+          "leadsTo": "Refuting it means the severe-drought runs with the tools (G3 ST-W-044); G1 records the fire not contained.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -2655,7 +3069,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-039",
-          "leadsTo": "Bolstering it means one run with a move made partway, reading the line's slope before and after (G3). G1 records the fire line decreasing the slope."
+          "leadsTo": "Bolstering it means one run with a move made partway, reading the line's slope before and after (G3). G1 records the fire line decreasing the slope.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-W-040",
@@ -2666,7 +3083,11 @@
           "endsAt": "refutes-rival",
           "established": false,
           "reveal": "ST-W-039",
-          "leadsTo": "Refuting it is the same run: the steepness changes when the move is made, so it says how fast the fire grows."
+          "leadsTo": "Refuting it is the same run: the steepness changes when the move is made, so it says how fast the fire grows.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-W-040"
+          }
         },
         {
           "statement": "ST-X-003",
@@ -2677,7 +3098,10 @@
           "endsAt": "refutes-rival",
           "established": false,
           "reveal": null,
-          "leadsTo": "Refuting it means seeing the line rise for a fire on flat land too, so the line is acres over time. Reading it that way is how the target is read."
+          "leadsTo": "Refuting it means seeing the line rise for a fire on flat land too, so the line is acres over time. Reading it that way is how the target is read.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -2749,7 +3173,8 @@
         "G3 reveal ST-W-039."
       ],
       "notes": [
-        "ST-X-003 is posed on a2p5 and ST-W-040 on a4p4; their own results are not model records."
+        "ST-X-003 is posed on a2p5 and ST-W-040 on a4p4; their own results are not model records.",
+        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a proposed sign wording (signWords)."
       ]
     }
   ],

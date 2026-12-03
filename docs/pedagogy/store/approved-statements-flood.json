@@ -425,12 +425,20 @@
   },
   {
    "id": "ST-F-032",
-   "decision": "approve",
+   "decision": "edit",
    "original": "A flood can keep going after the rain stops, because water is still flowing down the river from upstream.",
-   "new_wording": null,
-   "reviewer": "Chad Dorsey",
+   "new_wording": "A flood can keep going after the rain stops.",
+   "reviewer": "Chad Dorsey (the owner's direction on TR-F-05; the shortened wording to be confirmed by the owner)",
    "date": "2026-12-03",
-   "claim": "mechanism"
+   "claim": "effect",
+   "previous": [
+    {
+     "decision": "approve",
+     "new_wording": null,
+     "reviewer": "Chad Dorsey",
+     "date": "2026-12-03"
+    }
+   ]
   }
  ]
 }

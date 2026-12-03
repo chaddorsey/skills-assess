@@ -25,13 +25,13 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 | Approved statements | 32 |
 | Claims (this sheet) | 22 |
 | "About" statements (not claims; listed at the end) | 10 |
-| Claims of kind effect | 9 |
+| Claims of kind effect | 10 |
 | Claims of kind condition | 6 |
 | Claims of kind interaction | 3 |
-| Claims of kind mechanism | 3 |
+| Claims of kind mechanism | 2 |
 | Claims of kind whole | 1 |
 | Knowledge / misconception statements | 14 / 8 |
-| True in the model / false / unknown | 9 / 8 / 5 |
+| True in the model / false / unknown | 10 / 8 / 4 |
 | Misconception statements whose true claim is stated nowhere (counterpart: none) | 0 |
 | Misconception statements whose counterpart is on a node they do not compete with | 0 |
 | Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 0 |
@@ -174,7 +174,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by)
   - tested_by of MC-F-floods-stop-with-rain, settles model: "watch the flooded-acres line on the graph keep rising or hold after the rain has ended"
 - **Competes with (data):** K-LP-F-C1 (no statement here); K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011, ST-F-032)
-- **Counterpart (reading):** ST-F-032: A flood can keep going after the rain stops (approved 2026-12-03, plan 012 G2b).
+- **Counterpart (reading):** ST-F-032: A flood can go on after the rain stops (approved 2026-12-03, plan 012 G2b; shortened 2026-12-03, plan 012 G13b).
 - **Dimensions:** space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (storm-length; data: FLOOD_SETTING_DIMENSION); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
 - **Systems:** S1 (reading: It touches a dimension (above).); S4 (data: ct-evidence.json S4 example names it)
 - **Flag:** The record cannot show it: run-data.ts keeps the flooded area only at the end of a run (0 on every natural end captured) and nothing between Start and End.
@@ -215,23 +215,24 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Flag:** The effect of the starting water level is reported for the model; that a smaller storm then floods is not.
 - Owner: approve | change:
 
-### ST-F-032 · mechanism · knowledge statement
+### ST-F-032 · effect · knowledge statement
 
-> A flood can keep going after the rain stops, because water is still flowing down the river from upstream.
+> A flood can keep going after the rain stops.
 
 - **Node:** K-LP-F-C4 (the learning point above)
 - **Pages:** a1p7, a2p1, a5p2
-- **Relation:** A flood can go on after the rain has stopped, because water is still coming down the river from upstream.
-  - `storm-length` → `flood-area`: (none: see notes); mechanism named: water still flowing down the river from upstream
+- **Relation:** A flood can go on after the rain has stopped.
+  - `storm-length` → `flood-area`: (none: see notes)
   - Note: The claim is about the time course after the storm; read as the flooded area over time, as ST-F-009's.
-  - Note: Water from upstream has no setting or outcome id; it is the mechanism named.
-- **In the model: unknown** (knowledge-statement, tested_by, teacher-edition)
-  - tested_by of MC-F-floods-stop-with-rain, settles model: "watch the flooded-acres line on the graph keep rising or hold after the rain has ended" (The time course only (G1's evidence that ST-F-009 is false in the model).)
-  - teacher edition tg:F:17959:1 (a4p3), settles science: "Even after the rain has stopped, water from upstream can cause flooding for a long time as it flows down the river." (On A4P3, not a simulation page; states the reason without tying it to the simulation.)
+  - Note: Direction is null: the claim says the flood can outlast the rain, not that a longer or shorter storm raises or lowers it.
+  - Note: Edited on 2026-12-03 (plan 012 G13b, docs/pedagogy/review/flood-statements-revisions-2026-12-03.md): the reason the approved sentence gave, water still flowing down the river from upstream, was taken out at the owner's direction on TR-F-05, so the relation names no mechanism (it was "water still flowing down the river from upstream" until then).
+- **In the model: true** (knowledge-statement, tested_by, teacher-edition)
+  - tested_by of MC-F-floods-stop-with-rain, settles model: "watch the flooded-acres line on the graph keep rising or hold after the rain has ended" (The time course: G1's evidence that ST-F-009 is false in the model. Since the edit of 2026-12-03 this time course is the whole of the claim.)
+  - teacher edition tg:F:17959:1 (a4p3), settles science: "Even after the rain has stopped, water from upstream can cause flooding for a long time as it flows down the river." (On A4P3, not a simulation page; states the reason the edit took out, without tying it to the simulation. Kept as the science of the claim.)
 - **Misconception statements that name it as their counterpart:** ST-F-009
 - **Dimensions:** space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (storm-length; data: FLOOD_SETTING_DIMENSION); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
 - **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: It is about how a flood goes on after the rain, over time (its rival ST-F-009 carries S4 from the data).)
-- **Flag:** Unknown in the model: the time course holds there (tested_by of MC-F-floods-stop-with-rain), but the reason given, water still flowing down the river from upstream, is stated only by tg:F:17959:1 (A4P3, not a simulation page), which settles the science. No source says the model routes water down the river from upstream. For the owner: true in the model?
+- **Flag:** Measured, not counted as G1 evidence: plan 011 unit F6 (branch flood-facts, docs/completion/011-F6.md and docs/completion/011-F6-data/run1-series.json on that branch; not on this branch) read the simulation's own hourly series on flood page a1p7. One run, heavy rain, a Long storm (3 days: rainDurationInDays 3, F6 section 6(b)) and medium starting level, was flooded above 1 acre from day 2.5 to day 5.875, peaking at day 3.958; a second run with medium rain was above 1 acre from day 3.25 to day 4.958. If the rain falls from the start of the run (F6 does not say when in the run it falls), the flood went on after the rain stopped in both. Measured on one page with one set-up per run; G1's rule for trueInModel counts tested_by and teacher-edition evidence only, so this measurement does not by itself set it.
 - **Flag:** The record cannot show it: run-data.ts keeps the flooded area only at the end of a run (G1's flag on ST-F-009).
 - Owner: approve | change:
 

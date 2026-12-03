@@ -5,7 +5,8 @@
   "claims": "docs/pedagogy/store/authored/claims-flood.json",
   "reveal": "docs/pedagogy/store/authored/reveal-flood.json",
   "gaps": "docs/pedagogy/store/authored/gaps-flood.json",
-  "reviewed_by_owner": false,
+  "reviewed_by_owner": true,
+  "review": { "date": "2026-12-03", "by": "the owner", "how": "Eight questions put by the orchestrator with a recommendation on each, a condensed form of the nine in docs/completion/012-G4.md; the sheet was not marked line by line. Recorded in docs/completion/012-G4.md, The owner's review (2026-12-03).", "answer": "1) yes; 2) agree; 3) approve; 4) approve; 5) keep -- and explain further; 6) accept; 7) keep; 8) add to the facts unit, yes.", "applied": "The review lists stand: every listed requires edge is kept as requires, except DE-F-05 (the whole claim ST-F-028 requiring the map claim ST-F-027), which is now order-only. Prerequisite met by produced runs (including per-page evidence) or stated or agreed, not a prediction alone; a rival does not inherit its counterpart's edges; derived display and tool needs never gate; the connections-first route to ST-F-028 is kept (owner answer 5); ST-F-008 stands for the rain factor (owner answer 6). Applied in plan 012 G13b." },
   "conventions": [
     "As dependencies-wildfire.json: kinds, bases and strengths; conceptual edges only where a claim's own content presupposes another claim's; rival ideas (misconception statements) are not given their counterpart's edges; pushedDown marks a statement-level mapping that is the drafting agent's reading; displays and tools a reveal uses are derived (order-only); curricular-order edges join each true claim to a true claim of an earlier simulation page.",
     "Flood's page-side facts (plan 011 F3) are on branch flood-facts, not here. An experience is 'today' when the record holds the student's event and a report descriptor already derives it from the record (packages/reporting/src/descriptors.ts, flood's extractor); the note says what F3's page-side fold would add.",
@@ -192,9 +193,9 @@
       "pushedDown": { "note": "That ST-F-014 (on node LP-F-C7, human actions) stands for the permeability factor is a reading; the source's word is 'each factor'." }
     },
     {
-      "id": "DE-F-05", "from": "ST-F-028", "to": "ST-F-027", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "id": "DE-F-05", "from": "ST-F-028", "to": "ST-F-027", "kind": "conceptual", "basis": "inferred", "strength": "order-only",
       "route": { "group": "ANY-F-028-routes", "route": "each-factor-first" },
-      "reasoning": "On a5p4 the whole claim is posed beside the same storm on the future map; the store reads the whole as built from reading one change at a time against the diamond.",
+      "reasoning": "On a5p4 the whole claim is posed beside the same storm on the future map; the store reads the whole as built from reading one change at a time against the diamond. Order-only since the owner's review of 2026-12-03 (docs/completion/012-G4.md, The owner's review, item 1: every listed requires edge kept, except this one); requires until then.",
       "pushedDown": { "lpEdge": "K-LP-F-R5 requires K-LP-F-R4", "note": "R4 holds ST-F-027 alone among claim records (ST-F-015 is its rival)." }
     },
     {

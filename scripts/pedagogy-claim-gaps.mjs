@@ -27,6 +27,10 @@
 //                 is closed by statements approved since it was listed. Its text and evidence stay as they
 //                 were when it was listed (a record of what was missing); the check no longer compares its
 //                 lists with the data, and instead checks that the data shows it closed (CLOSABLE below).
+//   reopened      (optional; plan 012 G13b, 2026-12-03) { date, closedBefore: { by, date, how }, why }: a gap
+//                 that was closed and is open again (the closing statement was withdrawn, or no longer closes
+//                 it). closedBefore keeps the closing record as it was; the gap is open, so its lists are
+//                 compared with the data again. Never together with closed.
 // Output bytes depend on the inputs only.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -178,6 +182,13 @@ export function checkGaps(doc, ctx) {
     for (const x of ev.cells || []) if (!d.cells[x]) e(`${id}: cell ${x} is not a ${sim} systems-reasoning cell in ct-evidence.json`);
     for (const x of ev.teacherGuidance || []) if (!tgIds.has(x)) e(`${id}: ${x} is not in teacher-guidance.json`);
     if (!g.closed) for (const x of ev.g1Gaps || []) if (!(x in d.g1Gaps)) e(`${id}: ${x} has no G1 gap record (counterpart.gap) in ${S.claims}`);
+    if (g.reopened) {
+      const r = g.reopened, cb = r.closedBefore || {};
+      if (g.closed) e(`${id}: both closed and reopened`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date || '')) e(`${id}: reopened with no date`);
+      if (!r.why || !String(r.why).trim()) e(`${id}: reopened with no "why"`);
+      if (!(cb.by || []).length || !/^\d{4}-\d{2}-\d{2}$/.test(cb.date || '') || !cb.how) e(`${id}: reopened without the closing record it replaces (closedBefore: { by, date, how })`);
+    }
     if (g.closed) {
       const c = g.closed, by = c.by || [];
       if (!CLOSABLE.includes(g.kind)) e(`${id}: a gap of kind ${g.kind} cannot be closed (only ${CLOSABLE.join(', ')})`);
@@ -336,7 +347,7 @@ export function renderSheet(doc, ctx) {
   L.push('');
   L.push('| Gap | Kind | Recommendation | New statements if authored | Closed by |');
   L.push('|---|---|---|---|---|');
-  for (const g of gaps) L.push(`| ${g.id} | ${g.kind} | ${g.recommendation.mark} | ${g.wouldNeed} | ${g.closed ? `${g.closed.by.join(', ')} (${g.closed.date})` : ''} |`);
+  for (const g of gaps) L.push(`| ${g.id} | ${g.kind} | ${g.recommendation.mark} | ${g.wouldNeed} | ${g.closed ? `${g.closed.by.join(', ')} (${g.closed.date})` : g.reopened ? `reopened ${g.reopened.date} (was ${g.reopened.closedBefore.by.join(', ')})` : ''} |`);
   L.push('');
   L.push('**How each kind is found in the data** (the check, `checkGaps`, re-derives every list and count):');
   L.push('');
@@ -370,6 +381,7 @@ export function renderSheet(doc, ctx) {
       L.push(`- **New statements if authored:** ${g.wouldNeed}`);
       L.push(`- **Recommendation: ${g.recommendation.mark}.** ${g.recommendation.why}`);
       if (g.closed) L.push(`- **Closed on ${g.closed.date} by ${g.closed.by.join(', ')}.** ${g.closed.how}`);
+      if (g.reopened) L.push(`- **Reopened on ${g.reopened.date}.** ${g.reopened.why} (It had been closed on ${g.reopened.closedBefore.date} by ${g.reopened.closedBefore.by.join(', ')}: ${g.reopened.closedBefore.how})`);
       L.push(`- Owner: ${g.owner ?? 'author | leave out | later'}`);
       L.push('');
     }

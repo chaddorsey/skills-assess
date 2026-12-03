@@ -28,6 +28,26 @@
 // snapshot (apps/activity/src/features/sign-length.statements.json: the statements
 // plan 008 amendment 17 measured in the stagger layout). Output bytes depend on the
 // inputs only.
+//
+// Plan 012 G13b (2026-12-03), after the owner's marks on the bank:
+// - Sign wording. Every position says what its sibling's sign reads (`signWords`):
+//   { source: "table" } (the approved wording, by reference), { source: "proposal" } (the
+//   proposal's words) or { source: "signWording", id } (an entry of the file's
+//   `signWordings`). No sign reads in the first person (I, me, my, we, our, us as whole
+//   words): "the student is refuting the family member but taking on the claim" (the
+//   owner). A statement or proposal written in the first person must use a sign wording.
+//   Sign wordings are drafts (PROPOSED, NOT APPROVED, shown to no student); the statement
+//   card keeps the approved wording.
+// - The mechanism rule. A sign whose statement names a mechanism (G1 claimKind
+//   "mechanism", or a proposal with namesMechanism: true) must say how a run settles it
+//   (`mechanism`): { rule: "refutable", refutedBy, run } when it is false in the model and
+//   the named G3 comparison refutes it (refutedBy is the sign's reveal); { rule: "shown",
+//   shownBy, read } when it is true and a G3 read shows the mechanism itself (read is one of
+//   that entry's read texts); or { rule: "awaiting-owner", question } when it is true, no run
+//   shows the mechanism, and the owner kept the triad (a question for the owner, listed on
+//   the sheet). A mechanism that is unknown in the model is never on a sign.
+// - Proposals the owner approved carry approved: true and an approval record; their status
+//   says APPROVED and NOT IN ANY TABLE, and they are still shown to no student.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -62,6 +82,10 @@ export const TRUTHS = [true, false, 'unknown', 'not-a-claim', 'not-testable'];
 export const ENDS = { target: 'confirms-target', beside: 'confirms-target', against: 'refutes-rival', untestable: 'cannot-be-tested' };
 export const SYSTEMS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'];
 export const SIGN_FIT = { measured: 'measured: fits stagger', unmeasured: 'unmeasured', proposed: 'proposed: unmeasured' };
+export const SIGN_SOURCES = ['table', 'proposal', 'signWording'];
+export const MECHANISM_RULES = ['refutable', 'shown', 'awaiting-owner'];
+// First person on a sign: I, me, my, we, our, us as whole words ("I" only as a capital; the others in any case).
+export const firstPersonIn = (t) => [...new Set([...String(t).matchAll(/\b(I|[Mm][Ee]|[Mm][Yy]|[Ww][Ee]|[Oo][Uu][Rr]|[Uu][Ss])\b/g)].map((m) => m[1]))];
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 const strip = (t) => t.replace(/\/\/[^\n]*/g, '');
@@ -153,9 +177,14 @@ export function checkTriads(doc, ctx) {
     if (!new RegExp(`^(PROP-${S.prefix}-[A-Z]\\d+|GAP-${S.prefix}-\\d{2})$`).test(p.id || '')) e(`proposal id "${p.id}" is not PROP-${S.prefix}-<letter><n> or GAP-${S.prefix}-<nn>`);
     if (/^GAP-/.test(p.id || '') && !p.gapSource) e(`proposal ${p.id} is a G2 gap statement and must cite gapSource`);
     if (typeof p.words !== 'string' || !p.words.trim()) e(`proposal ${p.id} has no words`);
-    if (p.approved !== false) e(`proposal ${p.id} must have approved: false`);
     if (p.shownToStudents !== false) e(`proposal ${p.id} must have shownToStudents: false`);
-    if (!/PROPOSED, NOT APPROVED/.test(p.status || '')) e(`proposal ${p.id} status must say PROPOSED, NOT APPROVED`);
+    if (p.approved === true) {
+      const a = p.approval || {};
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date || '') || !a.by || !a.how) e(`proposal ${p.id} is approved, so it needs approval: { date, by, how }`);
+      if (!/^APPROVED/.test(p.status || '') || !/NOT IN ANY TABLE/.test(p.status || '')) e(`proposal ${p.id} is approved: its status must begin APPROVED and say NOT IN ANY TABLE`);
+    } else if (p.approved !== false) e(`proposal ${p.id} must have approved: true or false`);
+    else if (!/PROPOSED, NOT APPROVED/.test(p.status || '')) e(`proposal ${p.id} status must say PROPOSED, NOT APPROVED`);
+    if (p.kind === 'claim' && typeof p.namesMechanism !== 'boolean') e(`proposal ${p.id} is a claim, so it must say namesMechanism: true or false`);
     const bad = forbiddenIn(p.words || '');
     if (bad.length) e(`proposal ${p.id} wording uses ${bad.join(', ')}`);
     if (!TRUTHS.includes(p.truth)) e(`proposal ${p.id} truth ${JSON.stringify(p.truth)} is not one of ${TRUTHS.join(', ')}`);
@@ -163,6 +192,27 @@ export function checkTriads(doc, ctx) {
     if (p.kind === 'opinion' && p.truth !== 'not-testable') e(`proposal ${p.id} is an opinion, so its truth must be not-testable`);
   }
   const used = new Set();
+
+  // Sign wordings: drafts of how a statement or proposal reads on a sibling's sign.
+  const sws = new Map(), swFor = new Map(), swUsed = new Set();
+  for (const w of doc.signWordings || []) {
+    const we = (m) => e(`sign wording ${w.id}: ${m}`);
+    if (sws.has(w.id)) we('listed twice');
+    sws.set(w.id, w);
+    if (!new RegExp(`^SW-${S.prefix}-(\\d{3}|[A-Z]\\d+)$`).test(w.id || '')) we(`id is not SW-${S.prefix}-<nnn> or SW-${S.prefix}-<letter><n>`);
+    if (!w.for || !(ctx.table.has(w.for) || props.has(w.for))) we(`for "${w.for}" is neither an approved ${S.short} statement nor a proposal`);
+    if (swFor.has(w.for)) we(`${w.for} already has sign wording ${swFor.get(w.for)}`);
+    swFor.set(w.for, w.id);
+    if (typeof w.words !== 'string' || !w.words.trim()) we('has no words');
+    const fp = firstPersonIn(w.words || '');
+    if (fp.length) we(`words are in the first person (${fp.join(', ')})`);
+    const bad = forbiddenIn(w.words || '');
+    if (bad.length) we(`words use ${bad.join(', ')}`);
+    const card = ctx.table.get(w.for)?.words ?? props.get(w.for)?.words;
+    if (card && card === w.words) we('words equal the card wording; use source table or proposal instead');
+    if (w.approved !== false || w.shownToStudents !== false || !/PROPOSED, NOT APPROVED/.test(w.status || '')) we('must have approved: false, shownToStudents: false and a status saying PROPOSED, NOT APPROVED');
+    if (!w.why) we('has no why');
+  }
 
   const ids = new Set();
   const byId = new Map(triads.map((t) => [t.id, t]));
@@ -209,6 +259,40 @@ export function checkTriads(doc, ctx) {
       if (!('reveal' in p)) pe('reveal must name the G3 entry its path uses, or be null');
       else if (p.reveal !== null && !ctx.reveal.has(p.reveal)) pe(`reveal ${p.reveal} is not an entry of ${S.reveal}`);
       else if (p.reveal && ctx.reveal.get(p.reveal).seeCounterpart) pe(`reveal ${p.reveal} only points at ${ctx.reveal.get(p.reveal).seeCounterpart}; name that entry`);
+
+      // What the sign reads: never the first person.
+      const key = posKey(p), sw = p.signWords || {};
+      const card = p.statement ? ctx.table.get(p.statement)?.words : props.get(p.proposal)?.words;
+      let signText = null;
+      if (!SIGN_SOURCES.includes(sw.source)) pe(`signWords.source "${sw.source}" is not one of ${SIGN_SOURCES.join(', ')}`);
+      else if (sw.source === 'table') { if (!p.statement) pe('signWords table needs an approved statement'); else signText = card; }
+      else if (sw.source === 'proposal') { if (!p.proposal) pe('signWords proposal needs a proposal'); else signText = card; }
+      else if (!sws.has(sw.id)) pe(`signWords names ${sw.id}, not a sign wording`);
+      else if (sws.get(sw.id).for !== key) pe(`sign wording ${sw.id} is for ${sws.get(sw.id).for}, not ${key}`);
+      else { swUsed.add(sw.id); signText = sws.get(sw.id).words; }
+      if (signText !== null && firstPersonIn(signText).length) pe(`the sign reads in the first person (${firstPersonIn(signText).join(', ')}): ${key} needs a sign wording`);
+      if (sw.source !== 'signWording' && swFor.has(key)) pe(`${key} has sign wording ${swFor.get(key)}, but this sign does not use it`);
+
+      // The mechanism rule.
+      const names = p.statement ? ctx.claims.get(p.statement)?.claimKind === 'mechanism' : props.get(p.proposal)?.namesMechanism === true;
+      const m = p.mechanism;
+      if (!names && m) pe(`${key} names no mechanism (G1 claim kind or namesMechanism), so it carries no mechanism record`);
+      if (names) {
+        if (!m || !MECHANISM_RULES.includes(m.rule)) pe(`${key} names a mechanism: the sign must say how a run settles it (mechanism.rule one of ${MECHANISM_RULES.join(', ')})`);
+        else if (m.rule === 'refutable') {
+          if (p.truth !== false) pe(`mechanism rule refutable needs a statement false in the model, not ${JSON.stringify(p.truth)}`);
+          if (!m.refutedBy || m.refutedBy !== p.reveal) pe(`mechanism.refutedBy must name the sign's own G3 comparison (${p.reveal})`);
+          if (!m.run || !String(m.run).trim()) pe('mechanism.run must say the run that refutes it');
+        } else if (m.rule === 'shown') {
+          if (p.truth !== true) pe(`mechanism rule shown needs a statement true in the model, not ${JSON.stringify(p.truth)}`);
+          const r = ctx.reveal.get(m.shownBy);
+          if (!r) pe(`mechanism.shownBy ${m.shownBy} is not a G3 entry`);
+          else if (!(r.read || []).some((x) => x.what === m.read)) pe(`mechanism.read is not one of ${m.shownBy}'s reads in G3`);
+        } else if (m.rule === 'awaiting-owner') {
+          if (p.truth !== true) pe('only a mechanism true in the model may await the owner; one unknown or untestable is never on a sign');
+          if (!m.question || !String(m.question).trim()) pe('mechanism.question must put the question to the owner');
+        }
+      }
     }
 
     // The target.
@@ -296,6 +380,7 @@ export function checkTriads(doc, ctx) {
   }
 
   for (const p of proposals) if (!used.has(p.id)) e(`proposal ${p.id} is on no triad`);
+  for (const w of sws.values()) if (!swUsed.has(w.id)) e(`sign wording ${w.id} is on no sign`);
   const noneIds = new Set();
   for (const n of none) {
     if (!ctx.claims.has(n.claim)) e(`noTriad names ${n.claim}, not a claim record`);
@@ -327,7 +412,10 @@ export function summarize(doc, ctx) {
   const affected = triads.filter((t) => t.responses?.affected);
   const without = triads.filter((t) => t.withoutTarget);
   const g15 = triads.filter((t) => (t.needs || []).includes('G15'));
-  return { triads, allApproved, needing, per, byTarget, opinion, stmts, unmeasured, affected, without, g15 };
+  const swSigns = triads.filter((t) => t.positions.some((p) => p.signWords?.source === 'signWording'));
+  const mech = triads.filter((t) => t.positions.some((p) => p.mechanism));
+  const awaiting = triads.filter((t) => t.positions.some((p) => p.mechanism?.rule === 'awaiting-owner'));
+  return { triads, allApproved, needing, per, byTarget, opinion, stmts, unmeasured, affected, without, g15, swSigns, mech, awaiting };
 }
 
 export function renderSheet(doc, ctx) {
@@ -336,12 +424,20 @@ export function renderSheet(doc, ctx) {
   const props = new Map((doc.proposals || []).map((p) => [p.id, p]));
   const sum = summarize(doc, ctx);
   const L = [];
-  const label = (p) => (p.statement ? p.statement : `${p.proposal} (PROPOSED, NOT APPROVED)`);
-  const signText = (p) => (p.statement ? q(words(p.statement)) : `PROPOSED, NOT APPROVED: ${q(props.get(p.proposal)?.words ?? '?')}`);
+  const label = (p) => (p.statement ? p.statement : `${p.proposal} (${props.get(p.proposal)?.approved ? 'APPROVED, NOT IN ANY TABLE' : 'PROPOSED, NOT APPROVED'})`);
+  const sws = new Map((doc.signWordings || []).map((w) => [w.id, w]));
+  const propState = (pr) => (pr?.approved ? `APPROVED ${pr.approval.date}, NOT IN ANY TABLE` : 'PROPOSED, NOT APPROVED');
+  const cardText = (p) => (p.statement ? q(words(p.statement)) : `${propState(props.get(p.proposal))}: ${q(props.get(p.proposal)?.words ?? '?')}`);
+  const signText = (p) => {
+    const w = p.signWords?.source === 'signWording' ? sws.get(p.signWords.id) : null;
+    return w ? `Card: ${cardText(p)} **On the sign (${w.id}, PROPOSED, NOT APPROVED):** ${q(w.words)}` : cardText(p);
+  };
+  const mechText = (m) => (!m ? '' : m.rule === 'refutable' ? ` Mechanism named, false in the model: refuted by ${m.refutedBy}, ${m.run}.` : m.rule === 'shown' ? ` Mechanism named, true in the model: shown by ${m.shownBy} ("${m.read}").` : ` Mechanism named, true in the model, shown by no run: AWAITING THE OWNER. ${m.question}`);
   const tKey = (t) => t.target.statement ?? t.target.proposal;
 
   L.push(`# Family dispute triads: ${S.name} (plan 012, unit G13)`, '');
-  L.push(`Generated by \`node scripts/pedagogy-triads.mjs\` from \`${S.triads}\`. Do not edit by hand. Approved wording is quoted from \`${S.table}\` at render time; wording marked PROPOSED, NOT APPROVED is a draft that no student is shown. Nothing here is on the page, and no rule chooses a triad. Not reviewed by the owner.`, '');
+  L.push(`Generated by \`node scripts/pedagogy-triads.mjs\` from \`${S.triads}\`. Do not edit by hand. Approved wording is quoted from \`${S.table}\` at render time; wording marked PROPOSED, NOT APPROVED is a draft that no student is shown, and wording marked APPROVED, NOT IN ANY TABLE is approved but shown to no student until it is in a table. Nothing here is on the page, and no rule chooses a triad. ${doc.review ? `Reviewed by ${doc.review.by} on ${doc.review.date}: ${doc.review.how} ${doc.review.applied}` : 'Not reviewed by the owner.'}`, '');
+  L.push('**On the sign.** A sibling holds the sign, so no sign reads in the first person (I, me, my, we, our, us). Where the approved statement is in the first person, the Wording cell gives the card wording and then what the sign would read, a sign wording marked PROPOSED, NOT APPROVED. **Mechanisms.** A sign that names a mechanism says how a run settles it: refuted by a named comparison (false in the model) or shown by a named read (true); one that no run shows is marked AWAITING THE OWNER.', '');
   L.push('A triad is three signs, one per sibling. The student picks one sign and tries to bolster or refute it with runs; every sign is meant to lead back to the target claim, by confirming it or by refuting a rival of it. "True in the model" is G1\'s record (`' + S.claims + '`), never a reading of our own.', '');
 
   L.push('## Summary', '');
@@ -360,7 +456,11 @@ export function renderSheet(doc, ctx) {
   L.push(`| Triads with a sign no run can settle (opinion or outside the model) | ${list(sum.opinion.map((t) => `${t.id} (${t.kind})`))} |`);
   L.push(`| Statements on a sign, unmeasured for stagger sign fit | ${sum.unmeasured.length} of ${sum.stmts.length}${sum.unmeasured.length ? `: ${sum.unmeasured.join(', ')}` : ''} |`);
   L.push(`| Triads with a sign whose statement lacks agree or disagree | ${list(sum.affected.map((t) => `${t.id} (${t.responses.missing.map((m) => `${m.statement} has no ${m.lacks.join(' or ')}`).join('; ')})`))} |`);
-  L.push(`| Proposed statements | ${(doc.proposals || []).length}: ${list((doc.proposals || []).map((p) => `${p.id} (${p.kind})`))} |`, '');
+  L.push(`| Proposed statements | ${(doc.proposals || []).length}: ${list((doc.proposals || []).map((p) => `${p.id} (${p.kind}; ${p.approved ? 'approved, not in any table' : 'proposed'})`))} |`);
+  L.push(`| Triads with a sign in a sign wording (first person on the card) | ${sum.swSigns.length}: ${list(sum.swSigns.map((t) => t.id))} |`);
+  L.push(`| Sign wordings (PROPOSED, NOT APPROVED) | ${(doc.signWordings || []).length}: ${list((doc.signWordings || []).map((w) => `${w.id} (${w.for})`))} |`);
+  L.push(`| Triads with a sign that names a mechanism | ${sum.mech.length}: ${list(sum.mech.map((t) => t.id))} |`);
+  L.push(`| Of those, a mechanism no run shows, AWAITING THE OWNER | ${list(sum.awaiting.map((t) => t.id))} |`, '');
 
   L.push('How to mark: on each triad\'s `Owner:` line keep one of `keep`, `change:` (say what) or `drop`. Proposed wording is marked again in the list at the end.', '');
 
@@ -380,7 +480,7 @@ export function renderSheet(doc, ctx) {
         L.push('| Sign | Wording | Role | In the model | Picking it leads to | G3 comparison |', '|---|---|---|---|---|---|');
         for (const [i, p] of t.positions.entries()) {
           const est = p.established || p.stance === 'untestable' ? '' : ' (result not established)';
-          L.push(`| ${i + 1}. ${label(p)} | ${cell(signText(p))} | ${cell(p.role)} | ${cell(truthWords(p.truth))} | ${cell(p.leadsTo)} Ends at: ${p.endsAt}${est}. | ${p.reveal ?? 'none'} |`);
+          L.push(`| ${i + 1}. ${label(p)} | ${cell(signText(p))} | ${cell(p.role)} | ${cell(truthWords(p.truth))} | ${cell(p.leadsTo)} Ends at: ${p.endsAt}${est}.${cell(mechText(p.mechanism))} | ${p.reveal ?? 'none'} |`);
         }
         L.push('');
         if (t.cannotAllHold) L.push(`Why these cannot all hold: ${t.cannotAllHold}`, '');
@@ -419,13 +519,26 @@ export function renderSheet(doc, ctx) {
   }
   L.push('');
 
-  L.push('## Proposed statements, for wording review (PROPOSED, NOT APPROVED; shown to no student)', '');
-  L.push('| Id | Kind | Wording | In the model | Why | On triads | Owner |', '|---|---|---|---|---|---|---|');
+  L.push('## Proposed statements (shown to no student)', '');
+  L.push('| Id | Kind | State | Wording | In the model | Why | On triads | Owner |', '|---|---|---|---|---|---|---|---|');
   for (const p of doc.proposals || []) {
     const on = sum.triads.filter((t) => t.positions.some((x) => x.proposal === p.id)).map((t) => t.id);
-    L.push(`| ${p.id} | ${p.kind} | PROPOSED, NOT APPROVED: ${cell(q(p.words))} | ${cell(truthWords(p.truth))}${p.truthNote ? `: ${cell(p.truthNote)}` : ''} | ${cell(p.why)} | ${on.join(', ')} | approve \\| change: \\| drop |`);
+    const hist = (p.history || []).map((h) => ` Earlier: ${q(h.words)} (${h.decision}, ${h.date}).`).join('');
+    L.push(`| ${p.id} | ${p.kind} | ${cell(p.status)} | ${propState(p)}: ${cell(q(p.words))}${cell(hist)} | ${cell(truthWords(p.truth))}${p.truthNote ? `: ${cell(p.truthNote)}` : ''} | ${cell(p.why)} | ${on.join(', ')} | ${p.approved ? 'approved' : 'approve \\| change: \\| drop'} |`);
   }
   L.push('');
+  L.push('## Sign wordings, for wording review (PROPOSED, NOT APPROVED; shown to no student; the card keeps its approved wording)', '');
+  if (!(doc.signWordings || []).length) L.push('None.', '');
+  else {
+    L.push('| Id | For | Card wording | On the sign | Why | On triads | Owner |', '|---|---|---|---|---|---|---|');
+    for (const w of doc.signWordings) {
+      const on = sum.triads.filter((t) => t.positions.some((x) => x.signWords?.id === w.id)).map((t) => t.id);
+      const card = ctx.table.get(w.for)?.words ?? props.get(w.for)?.words ?? '?';
+      const extra = [w.changesMeaning ? ` CHANGES THE MEANING: ${w.changesMeaning}` : '', w.needsOwnersEye ? ` NEEDS THE OWNER'S EYE: ${w.needsOwnersEye}` : ''].join('');
+      L.push(`| ${w.id} | ${w.for} | ${cell(q(card))} | PROPOSED, NOT APPROVED: ${cell(q(w.words))} | ${cell(w.why + extra)} | ${on.join(', ')} | approve \\| change: \\| drop |`);
+    }
+    L.push('');
+  }
 
   L.push('## Kinds, roles and terms', '');
   for (const [k, v] of Object.entries(doc.kinds || {})) L.push(`- **${k}**: ${v}`);

@@ -13,6 +13,15 @@
 // reads only that sheet and the files named by `--addendum`. Each row takes the date of the file it is
 // in. Validation is over the rows of all files together: every store row exactly once, each with its
 // original wording, a decision and a reviewer.
+//
+// Revisions (plan 012, G13b, 2026-12-03). A later decision on a row already decided (the owner withdrawing
+// or rewording an approved statement) is recorded in a revisions file,
+// `docs/pedagogy/review/<module>-statements-revisions-*.md`, read after the addenda (name order), in the same
+// format plus a line `Revises: <file name>` for each earlier file whose rows it decides again. A row whose id
+// an earlier file already gave is accepted only from a file that names that earlier file in a `Revises:` line,
+// and only with a date on or after the earlier row's; the later row is the decision, and the earlier ones are
+// kept in the output row's `previous` list (oldest first), so no decision is erased. Without a `Revises:` line
+// a second row for an id is still rejected ("row appears twice").
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,17 +34,21 @@ export const defaultOut = (mod = 'wildfire') => (mod === 'flood' ? DEFAULT_OUT_F
 export const DECISIONS = ['approve', 'edit', 'drop'];
 export const REVIEW_DIR = path.join(ROOT, 'docs', 'pedagogy', 'review');
 // The default addenda of a module, in name order (none is an empty list).
+// Revisions files follow the addenda: additions first, then revisions, each group in name order.
 export function defaultAddenda(mod = 'wildfire', dir = REVIEW_DIR) {
-  const re = new RegExp(`^${mod}-statements-additions-.+\\.md$`);
-  return readdirSync(dir).filter((f) => re.test(f)).sort().map((f) => path.join(dir, f));
+  const of = (kind) => readdirSync(dir).filter((f) => new RegExp(`^${mod}-statements-${kind}-.+\\.md$`).test(f)).sort().map((f) => path.join(dir, f));
+  return [...of('additions'), ...of('revisions')];
 }
 
-// Sheet text -> { date, rows: [{ id, original, decision, newWording, reviewer }] } in sheet order.
+// Sheet text -> { date, revises, rows: [{ id, original, decision, newWording, reviewer }] } in sheet order.
+// `revises` lists the file names given on `Revises:` lines (none in a filled sheet or an addendum).
 export function parseSheet(text) {
-  const rows = []; let date = null;
+  const rows = [], revises = []; let date = null;
   for (const line of text.split('\n')) {
     const d = /^Date:(.*)$/.exec(line);
     if (d) { date = d[1].trim(); continue; }
+    const rv = /^Revises:(.*)$/.exec(line);
+    if (rv) { revises.push(rv[1].trim()); continue; }
     if (!line.startsWith('|')) continue;
     const c = splitRow(line);
     if (c[0] === 'id' || /^-+$/.test(c[0])) continue;
@@ -43,14 +56,17 @@ export function parseSheet(text) {
     const n = c.length;
     rows.push({ id: c[0], original: c[1], decision: c[n - 3], newWording: c[n - 2], reviewer: c[n - 1] });
   }
-  return { date, rows };
+  return { date, revises, rows };
 }
 
 // Parsed sheets (the filled sheet first, then its addenda) -> one parsed sheet whose rows each carry
-// the date of their own file. A file with rows and no date line leaves its rows dated null, which
-// `validate` rejects.
+// the date of their own file, the file's name (`file`, when the parsed sheet has one) and the files it
+// revises. A file with rows and no date line leaves its rows dated null, which `validate` rejects.
 export function mergeSheets(parsed) {
-  return { date: parsed[0]?.date ?? null, rows: parsed.flatMap((p) => p.rows.map((r) => ({ ...r, date: p.date || null }))) };
+  return {
+    date: parsed[0]?.date ?? null,
+    rows: parsed.flatMap((p, i) => p.rows.map((r) => ({ ...r, date: p.date || null, file: p.file ?? `#${i}`, revises: p.revises || [] }))),
+  };
 }
 
 // Throws an Error naming the first offending row id. Returns the output object when valid.
@@ -58,13 +74,20 @@ export function validate(parsed, mod = 'wildfire') {
   const { statements, asks } = buildRows(mod);
   const claims = new Map(statements.map((s) => [s.id, s.claim]));
   const expected = new Map([...statements, ...asks].map((r) => [r.id, r.words]));
-  const seen = new Set();
+  const dateOf = (r) => ('date' in r ? r.date : parsed.date);
+  // id -> the rows deciding it, oldest first; a later row is accepted only from a file that revises the earlier one's
+  const decided = new Map();
   for (const r of parsed.rows) {
     if (!expected.has(r.id)) throw new Error(`${r.id}: row id is not in the stores`);
-    if (seen.has(r.id)) throw new Error(`${r.id}: row appears twice`);
-    seen.add(r.id);
+    const before = decided.get(r.id);
+    if (before) {
+      const last = before[before.length - 1];
+      if (!last.file || last.file === r.file || !(r.revises || []).includes(last.file)) throw new Error(`${r.id}: row appears twice`);
+      if (!dateOf(r) || !dateOf(last) || dateOf(r) < dateOf(last)) throw new Error(`${r.id}: a revision is dated before the decision it revises`);
+      before.push(r);
+    } else decided.set(r.id, [r]);
   }
-  for (const id of expected.keys()) if (!seen.has(id)) throw new Error(`${id}: store row is missing from the sheet`);
+  for (const id of expected.keys()) if (!decided.has(id)) throw new Error(`${id}: store row is missing from the sheet`);
   for (const r of parsed.rows) {
     const want = expected.get(r.id) ?? NO_ASK;
     if (r.original !== want.trim()) throw new Error(`${r.id}: original wording in the sheet differs from the store`);
@@ -73,20 +96,24 @@ export function validate(parsed, mod = 'wildfire') {
     if (r.decision === 'edit' && r.newWording === '') throw new Error(`${r.id}: decision is edit but there is no new wording`);
     if (r.reviewer === '') throw new Error(`${r.id}: reviewer is missing`);
   }
-  const dateOf = (r) => ('date' in r ? r.date : parsed.date);
   if (!parsed.date || parsed.rows.some((r) => !dateOf(r))) throw new Error('the date line is missing');
-  const rows = parsed.rows.map((r) => ({
-    id: r.id, decision: r.decision, original: expected.get(r.id) ?? null,
-    new_wording: r.decision === 'edit' ? r.newWording : null, reviewer: r.reviewer, date: dateOf(r),
-    ...(mod === 'flood' && claims.has(r.id) ? (([k, v]) => ({ [k]: v }))(claims.get(r.id).split(': ')) : {}),
-  })).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const decision = (r) => ({ decision: r.decision, new_wording: r.decision === 'edit' ? r.newWording : null, reviewer: r.reviewer, date: dateOf(r) });
+  const rows = [...decided.values()].map((rs) => {
+    const r = rs[rs.length - 1];
+    return {
+      id: r.id, decision: r.decision, original: expected.get(r.id) ?? null,
+      new_wording: r.decision === 'edit' ? r.newWording : null, reviewer: r.reviewer, date: dateOf(r),
+      ...(mod === 'flood' && claims.has(r.id) ? (([k, v]) => ({ [k]: v }))(claims.get(r.id).split(': ')) : {}),
+      ...(rs.length > 1 ? { previous: rs.slice(0, -1).map(decision) } : {}),
+    };
+  }).sort((a, b) => (a.id < b.id ? -1 : 1));
   return { rows };
 }
 
 export const render = (o) => JSON.stringify(o, null, 1) + '\n';
 
 export function readSheet(sheet = defaultSheet(), out = DEFAULT_OUT, mod = 'wildfire', addenda = []) {
-  const parsed = [sheet, ...addenda].map((f) => parseSheet(readFileSync(f, 'utf8')));
+  const parsed = [sheet, ...addenda].map((f) => ({ ...parseSheet(readFileSync(f, 'utf8')), file: path.basename(f) }));
   const o = validate(addenda.length ? mergeSheets(parsed) : parsed[0], mod);
   mkdirSync(path.dirname(out), { recursive: true });
   writeFileSync(out, render(o));

@@ -1,16 +1,28 @@
 {
-  "_about": "Plan 012, unit G13, 2026-12-03: a first mapping run of family dispute triads for flood, one or more per claim record (G1) or a stated reason for none. Drafted by the G13 agent (Claude Opus 5.5) for the orchestrator; NOT REVIEWED by the owner. Nothing here is shown to a student or read by the page; no rule chooses a triad. Checked and printed by scripts/pedagogy-triads.mjs into docs/pedagogy/review/triads-flood.md.",
+  "_about": "Plan 012, unit G13, 2026-12-03: a first mapping run of family dispute triads for flood, one or more per claim record (G1) or a stated reason for none. Drafted by the G13 agent (Claude Opus 5.5) for the orchestrator; Reviewed by the owner on 2026-12-03 (review, below); changed after that review in plan 012 G13b. Nothing here is shown to a student or read by the page; no rule chooses a triad. Checked and printed by scripts/pedagogy-triads.mjs into docs/pedagogy/review/triads-flood.md.",
   "date": "2026-12-03",
   "sim": "flooding-model",
-  "reviewed_by_owner": false,
+  "reviewed_by_owner": true,
+  "review": {
+    "date": "2026-12-03",
+    "by": "the owner",
+    "how": "Marked on a private review page (38 triads, 8 proposals, 6 questions); the marks are saved verbatim in docs/pedagogy/review/answers-2026-12-03-triads/responses.json with the questions in questions.json beside it, and recorded in docs/completion/012-G13.md, The owner's marks (2026-12-03).",
+    "applied": "Plan 012 G13b (docs/completion/012-G13b.md). The proposals and sign wordings G13b drafted (status PROPOSED, NOT APPROVED) await the owner."
+  },
   "owner_rulings": [
     "The owner, 2026-12-03: \"yes, we'll need a 'Can't test -- this statement is an opinion.' option\" (unit G15, not built): a triad with an untestable sign has needs [\"G15\"].",
     "The owner, 2026-12-03: \"triads don't absolutely have to include the claim, but often should so we don't cause overt confusion as students gain confidence\": the target is on a sign by default; a triad without it carries a withoutTarget note.",
-    "The owner, 2026-12-03: \"not sure about detectable signals of interest or flood statements -- we'll need to test as we go\": interest signals are split into detectable (in the record) and needsReader; flood's statements are \"unmeasured\" for sign fit; both are things to test."
+    "The owner, 2026-12-03: \"not sure about detectable signals of interest or flood statements -- we'll need to test as we go\": interest signals are split into detectable (in the record) and needsReader; flood's statements are \"unmeasured\" for sign fit; both are things to test.",
+    "The owner, 2026-12-03, on the questions (all six answered with the first option, the recommendation): Q1, one to three triads per claim (\"Keep one to three per claim, dropping TR-W-07 or TR-W-19 if five is too many\"); the owner also marked TR-W-07 and TR-W-19 keep, so no triad is dropped here, and where a claim has more than three the triads to retire are put to the owner (docs/completion/012-G13b.md).",
+    "Q2: the card's fourth answer, \"Can't test -- this statement is an opinion.\" (unit G15, not built), is for opinions only; a separate \"this model cannot test it\" answer is kept in mind and not built.",
+    "Q3: the bank stays free of pages; a chooser (a script or a model) combines it with the page the student is on. The owner's note: \"Ideally we'll get to the open page for this; for other sequential cases, it will likely be tied\".",
+    "Q4: ST-F-024 gets no Agree; TR-F-11 stays only as the example of an untestable sign. Q5: the eight proposed rivals and opinions were reviewed in one batch (the proposals below carry the result). Q6: no triad for the four wildfire claims the model cannot show (ST-W-007, 023, 029, 038); ST-W-023 and 029 are revisited after the G5b measurement.",
+    "No first person on a family sign. The owner on TR-F-13: \"\\\"Where levees are…\\\" \\\"Where levees are located/placed\\\" -- not \\\"I\\\" since the student is refuting the family member but taking on the claim\"; on TR-F-01 and TR-F-02: \"\\\"I picked\\\" doesn't work for family signs\". Every position's signWords says what its sign reads; a statement written in the first person reads on the sign in a sign wording (signWordings), proposed for the owner's approval; the statement card keeps the approved wording.",
+    "The mechanism rule. The owner on TR-W-04: \"Mechanism stuff is something we need to think about differently -- we need to identify ways to refute or test mechanisms if we're going to put them on cards\"; on TR-W-05: \"This last one is refutable in this case -- incorrect statements that pose a mechanism are okay, because they can be proven wrong so the mechanism must also be flawed\"; on the gap statement GAP-W-10 (ST-W-048, withdrawn): \"I'd take this out -- too tied to untestable mechanism so it confuses and carries the potential of reinforcing the wrong mechanism without any chance to deny it\". So a sign may carry a statement that names a mechanism only if (a) it is false in the model and a named run or comparison refutes it (the sign records which G3 entry: mechanism.refutedBy), or (b) it is true and a run can show the mechanism itself (mechanism.shownBy and the G3 read). A true mechanism the model cannot test is never on a sign; one the owner kept before this rule is marked awaiting-owner with the question."
   ],
   "conventions": [
     "A triad is three positions, one per sibling sign, that a family dispute could put up at a claim. The student picks one sign and tries to bolster or refute it with runs (plan 007 T6: picking a sign opens the statement card for that statement; Agree and Disagree cite runs, Wonder takes a prediction). Every position is built so that its path leads back to the target claim: by confirming it, or by refuting a rival of it. An untestable position (an opinion, a decision, or a statement about the world this simulation cannot settle) is the exception: its path ends at seeing that no run can settle it.",
-    "Approved wording is never copied here. A position names an approved statement by id (statement, proposed: false); the sheet quotes its words from packages/contracts/src/statements/flood.ts at render time. A position that needs wording no table holds names a proposal (proposal, proposed: true); the proposal's words are in proposals, marked PROPOSED, NOT APPROVED, approved: false and shownToStudents: false. Opinion statements are proposals by definition: none is approved today.",
+    "Approved wording is never copied here. A position names an approved statement by id (statement, proposed: false); the sheet quotes its words from packages/contracts/src/statements/flood.ts at render time. A position that needs wording no table holds names a proposal (proposal, proposed: true); the proposal's words are in proposals, marked PROPOSED, NOT APPROVED, approved: false and shownToStudents: false. Opinion statements are proposals by definition: none is in a statement table (the owner approved two on 2026-12-03 and began an edit of a third, below).",
     "truth is G1's record (docs/pedagogy/store/authored/claims-flood.json, trueInModel: true, false or \"unknown\") for a claim statement, copied so the sheet can show it and checked against G1 by the script; \"not-a-claim\" for an approved statement G1 lists as an \"about\" statement (procedure, representation, variation, risk, model limits); \"not-testable\" for a position no run can settle. A proposal's truth is reasoned from G1 in its truthNote. Nothing here says what the model does beyond G1's records and the quoted sources.",
     "stance is the position's relation to the target: target (the target claim itself), against (a rival: if it held, the target would not), beside (true or open, and compatible with the target: a narrower or broader version, a condition, a procedure whose run is the target's run), untestable (no run can settle it). endsAt follows the stance: target and beside end at confirms-target, against at refutes-rival, untestable at cannot-be-tested.",
     "established is true when G1's records (or the teacher-edition answers G1 quotes) settle what the runs on this path show; false when G1 leaves the claim on the path unknown, or the path rests on an \"about\" statement whose result no record holds. An untestable position has established false: there is no run result to establish.",
@@ -19,7 +31,10 @@
     "signFit per position: \"measured: fits stagger\" when the statement's exact words are among those plan 008 amendment 17 measured (apps/activity/src/features/sign-length.statements.json; all fit every sibling in the stagger layout, docs/completion/008-sign-length.md); \"unmeasured\" when they are not; \"proposed: unmeasured\" for a proposal. Derived from the data and checked.",
     "responses.missing lists any position whose approved statement does not allow agree or disagree on the statement card (the table's responses); bolstering and refuting need both, so such a triad is flagged (affected: true). Derived from the table and checked.",
     "serves lists the claim records this triad is an entry point for: its target and any claim statement on its signs that the triad lets a student work on. Every claim record of flood is served by a triad or listed in noTriad with a reason.",
-    "No rule chooses a triad and nothing on the page reads this file. Which sibling holds which sign is left open (T6 gives signs to siblings in turn)."
+    "No rule chooses a triad and nothing on the page reads this file. Which sibling holds which sign is left open (T6 gives signs to siblings in turn).",
+    "signWords (plan 012 G13b) says what the sibling's sign reads: {\"source\": \"table\"} is the approved wording, by reference; {\"source\": \"proposal\"} is the proposal's words; {\"source\": \"signWording\", \"id\"} is an entry of signWordings, a draft of the same statement for a sign (no first person: I, me, my, we, our, us as whole words). Impersonal where possible; second person where the statement is about the reader's own act or judgement; the meaning and as many of the approved words as possible kept. A sign wording is PROPOSED, NOT APPROVED and shown to no student until the owner approves it, and the statement card is not changed by it. Checked by the script: no sign reads in the first person.",
+    "mechanism (plan 012 G13b) is required on every sign whose statement names a mechanism (G1 claimKind \"mechanism\", or a proposal with namesMechanism: true): rule \"refutable\" (false in the model; refutedBy is the sign's own G3 comparison, run says what it shows), \"shown\" (true in the model; shownBy and read name the G3 read that shows the mechanism itself) or \"awaiting-owner\" (true, no run shows the mechanism, and the owner kept the triad before the rule: question puts it to the owner). Checked by the script.",
+    "Proposals the owner has approved (plan 012 G13b, from the marks of 2026-12-03) have approved: true, an approval record, and a status beginning APPROVED that says NOT IN ANY TABLE: they are still shown to no student until they are in a statement table. A proposal that is a claim says whether it names a mechanism (namesMechanism)."
   ],
   "kinds": {
     "rival-pair-plus-third": "the target, a rival of it, and a third position of another sort (a narrower or broader version, a condition, a procedure whose run is the target's run); the rival and the target disagree, the third pulls toward one of them.",
@@ -76,9 +91,15 @@
       "id": "PROP-F-R1",
       "kind": "claim",
       "words": "Where I put a levee along the river does not matter.",
-      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
-      "approved": false,
+      "status": "APPROVED 2026-12-03 as drafted, NOT IN ANY TABLE: shown to no student until it is entered in a statement table through the statement review (an opinion needs a statement kind the tables do not have, unit G15)",
+      "approved": true,
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved as drafted on the triad review page (docs/pedagogy/review/answers-2026-12-03-triads/responses.json, PROP-F-R1: approve); recorded in docs/completion/012-G13.md, The owner's marks."
+      },
       "shownToStudents": false,
+      "namesMechanism": false,
       "truth": false,
       "truthNote": "It denies ST-F-021, which G1 records true in the model (te answer: \"The levees needed to be placed far enough up and down stream to block water or else it could go around and still reach the hospital\").",
       "why": "No approved misconception denies that placement matters, so ST-F-021 has no rival without it."
@@ -87,8 +108,13 @@
       "id": "PROP-F-O1",
       "kind": "opinion",
       "words": "A home right by the river is worth it, even if it floods sometimes.",
-      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
-      "approved": false,
+      "status": "APPROVED 2026-12-03 as drafted, NOT IN ANY TABLE: shown to no student until it is entered in a statement table through the statement review (an opinion needs a statement kind the tables do not have, unit G15)",
+      "approved": true,
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved as drafted on the triad review page (docs/pedagogy/review/answers-2026-12-03-triads/responses.json, PROP-F-O1: approve); recorded in docs/completion/012-G13.md, The owner's marks."
+      },
       "shownToStudents": false,
       "truth": "not-testable",
       "truthNote": "A value judgement; no run can settle it.",
@@ -98,8 +124,13 @@
       "id": "PROP-F-O2",
       "kind": "opinion",
       "words": "If the city can only protect one place, it should be the school.",
-      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
-      "approved": false,
+      "status": "APPROVED 2026-12-03 as drafted, NOT IN ANY TABLE: shown to no student until it is entered in a statement table through the statement review (an opinion needs a statement kind the tables do not have, unit G15)",
+      "approved": true,
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved as drafted on the triad review page (docs/pedagogy/review/answers-2026-12-03-triads/responses.json, PROP-F-O2: approve); recorded in docs/completion/012-G13.md, The owner's marks."
+      },
       "shownToStudents": false,
       "truth": "not-testable",
       "truthNote": "A choice of what matters most; no run can settle it.",
@@ -108,13 +139,79 @@
     {
       "id": "PROP-F-O3",
       "kind": "opinion",
-      "words": "I would rather sit through one short, heavy storm than a long, light one.",
-      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
+      "words": "It's better to sit through one short, heavy storm than a long, light one.",
+      "status": "PROPOSED, NOT APPROVED: edited by the owner, completion by the orchestrating session, to be confirmed. The owner began the sentence \"It's better to sit through...\"; the rest is the fewest words taken from the earlier draft (history).",
       "approved": false,
       "shownToStudents": false,
       "truth": "not-testable",
-      "truthNote": "A preference; runs can say which storm floods more, not which one a person would rather have.",
-      "why": "Sits beside the amount-and-length interaction (ST-F-008) in the owner's own example."
+      "truthNote": "A judgement of which storm is better to live through; runs can say which floods more, not which is better to sit through. Flag: \"better\" could be read as \"floods less\", which runs can settle (G1 records neither a short heavy storm nor a long light one flooding the town: ST-F-005 and ST-F-006 false), so whether the sign stays an opinion is for the owner to confirm with the wording.",
+      "why": "Sits beside the amount-and-length interaction (ST-F-008) in the owner's own example.",
+      "history": [
+        {
+          "words": "I would rather sit through one short, heavy storm than a long, light one.",
+          "date": "2026-12-03",
+          "decision": "edit",
+          "by": "the owner",
+          "note": "The owner marked it edit and began the new wording \"It's better to sit through...\" (docs/pedagogy/review/answers-2026-12-03-triads/responses.json, PROP-F-O3; on TR-F-04: \"\\\"It's better to sit through…\\\"\"; on TR-F-17: \"see above\")."
+        }
+      ]
+    }
+  ],
+  "signWordings": [
+    {
+      "id": "SW-F-002",
+      "for": "ST-F-002",
+      "words": "Only one spot on the map will flood; the rest of the map stays dry.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "ST-F-002 is in the first person (\"the spot I picked\"). On the owner's marks on TR-F-01 and TR-F-02 (\"\\\"I picked\\\" doesn't work for family signs\").",
+      "needsOwnersEye": "On the card, \"the spot I picked\" is the prediction the student made on the page before (A1P6, a page with no simulation). On a sibling's sign that pick is not the sibling's, so the sign says \"one spot\": it keeps the claim (water stays in one place) and loses the tie to the student's own pick. Whether the sign should point back to the student's pick, or a sibling should name a spot of their own, is for the owner."
+    },
+    {
+      "id": "SW-F-007",
+      "for": "ST-F-007",
+      "words": "To see what the rain does, you should change only one setting at a time.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "ST-F-007 is in the first person (\"I should\"): second person, since it is about the reader's own act; the other words unchanged."
+    },
+    {
+      "id": "SW-F-021",
+      "for": "ST-F-021",
+      "words": "Where levees are placed matters, because water can go around the end of them.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "ST-F-021 is in the first person (\"Where I put a levee\"). The owner's direction on TR-F-13 (\"\\\"Where levees are…\\\" \\\"Where levees are located/placed\\\" -- not \\\"I\\\" since the student is refuting the family member but taking on the claim\"); the wording is the one the orchestrating session drew from it, to be confirmed."
+    },
+    {
+      "id": "SW-F-024",
+      "for": "ST-F-024",
+      "words": "If you can't be completely sure the levees work, it is better to wait than to build them.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "ST-F-024 is in the first person (\"If I cannot be completely sure\"): second person, since it is about the reader's own judgement. The opening is the owner's, from the mark on TR-F-11 (\"\\\"If you can't be completely sure…\\\"\"); the rest is the approved wording."
+    },
+    {
+      "id": "SW-F-029",
+      "for": "ST-F-029",
+      "words": "With enough levees in the right places, the city can be kept dry, even in extreme rain.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "ST-F-029 is in the first person (\"I can keep the city dry\"): impersonal on the sign; the meaning and the other words unchanged."
+    },
+    {
+      "id": "SW-F-R1",
+      "for": "PROP-F-R1",
+      "words": "Where levees are placed along the river does not matter.",
+      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
+      "approved": false,
+      "shownToStudents": false,
+      "why": "PROP-F-R1 was approved as drafted (\"Where I put a levee along the river does not matter.\") in the proposals list, and the owner's comment on TR-F-13, the triad it is on, asks for no \"I\" (\"Where levees are located/placed\"): this sign wording is that direction, to be confirmed. The approved card wording of PROP-F-R1 is in the first person; which the owner wants on the card is a conflict for the owner."
     }
   ],
   "triads": [
@@ -142,7 +239,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-001",
-          "leadsTo": "Bolstering it means one large storm and the map at the peak (G3), reading which places are under water. G1 records every low-lying area near the river flooding."
+          "leadsTo": "Bolstering it means one large storm and the map at the peak (G3), reading which places are under water. G1 records every low-lying area near the river flooding.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-002",
@@ -153,7 +253,11 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-001",
-          "leadsTo": "Refuting it is the same run: the map shows water along all the low land by the river, not one spot."
+          "leadsTo": "Refuting it is the same run: the map shows water along all the low land by the river, not one spot.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-F-002"
+          }
         },
         {
           "proposal": "PROP-F-O1",
@@ -164,7 +268,10 @@
           "endsAt": "cannot-be-tested",
           "established": false,
           "reveal": null,
-          "leadsTo": "No run can say whether it is worth it; the path ends at choosing \"Can't test -- this statement is an opinion.\""
+          "leadsTo": "No run can say whether it is worth it; the path ends at choosing \"Can't test -- this statement is an opinion.\"",
+          "signWords": {
+            "source": "proposal"
+          }
         }
       ],
       "fits": {
@@ -237,7 +344,9 @@
         "G3 reveal ST-F-001.",
         "The owner, 2026-12-03 (unit G15)."
       ],
-      "notes": []
+      "notes": [
+        "Changed on 2026-12-03 (plan 012 G13b) on the owner's mark (change: \"\\\"I picked\\\" doesn't work for family signs\"): ST-F-002 reads on its sign in sign wording SW-F-002 (proposed; needs the owner's eye)."
+      ]
     },
     {
       "id": "TR-F-02",
@@ -261,7 +370,10 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-F-004",
-          "leadsTo": "Bolstering it means two storms that differ only in rain amount, reading at the peak which places flood (G3). G1 leaves it unknown, so the result is not established."
+          "leadsTo": "Bolstering it means two storms that differ only in rain amount, reading at the peak which places flood (G3). G1 leaves it unknown, so the result is not established.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-001",
@@ -272,7 +384,10 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-F-001",
-          "leadsTo": "Bolstering it means one storm and the map at the peak; it gives the land half of the target. The rain half needs a second storm, which G1 leaves unknown."
+          "leadsTo": "Bolstering it means one storm and the map at the peak; it gives the land half of the target. The rain half needs a second storm, which G1 leaves unknown.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-002",
@@ -283,7 +398,11 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-001",
-          "leadsTo": "Refuting it is one storm and the map: water along all the low land. That ends at the land's part in where water goes."
+          "leadsTo": "Refuting it is one storm and the map: water along all the low land. That ends at the land's part in where water goes.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-F-002"
+          }
         }
       ],
       "fits": {
@@ -357,7 +476,9 @@
         "G1 ST-F-004 (unknown), ST-F-001 (true), ST-F-002 (false).",
         "G3 reveal ST-F-004 (settles: a measurement) and ST-F-001."
       ],
-      "notes": []
+      "notes": [
+        "Changed on 2026-12-03 (plan 012 G13b) on the owner's mark (change: \"\\\"I picked\\\" doesn't work for family signs\"): ST-F-002 reads on its sign in sign wording SW-F-002 (proposed; needs the owner's eye)."
+      ]
     },
     {
       "id": "TR-F-03",
@@ -382,7 +503,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-008",
-          "leadsTo": "Bolstering it means four runs, light and heavy rain each with a short and a long storm, starting level medium, reading the flooded acres at the peak (G3). G1 records a flood only where both are large enough (a teacher-edition answer: a long storm with a medium amount of rain floods, the other set-ups do not)."
+          "leadsTo": "Bolstering it means four runs, light and heavy rain each with a short and a long storm, starting level medium, reading the flooded acres at the peak (G3). G1 records a flood only where both are large enough (a teacher-edition answer: a long storm with a medium amount of rain floods, the other set-ups do not).",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-005",
@@ -393,7 +517,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-005",
-          "leadsTo": "Refuting it means heavy rain in a short, a medium and a long storm (G3). G1 records no flood unless the heavy rain lasts a medium to long time, so length matters too."
+          "leadsTo": "Refuting it means heavy rain in a short, a medium and a long storm (G3). G1 records no flood unless the heavy rain lasts a medium to long time, so length matters too.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-006",
@@ -404,7 +531,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-006",
-          "leadsTo": "Refuting it means a long storm with light, medium and heavy rain (G3). G1 records no flood with only light rain, so amount matters too."
+          "leadsTo": "Refuting it means a long storm with light, medium and heavy rain (G3). G1 records no flood with only light rain, so amount matters too.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -523,7 +653,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-008",
-          "leadsTo": "Bolstering it means the four runs crossing light and heavy rain with a short and a long storm (G3). G1 records a flood only where both are large enough."
+          "leadsTo": "Bolstering it means the four runs crossing light and heavy rain with a short and a long storm (G3). G1 records a flood only where both are large enough.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-005",
@@ -534,18 +667,24 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-005",
-          "leadsTo": "Refuting it means heavy rain in a short, a medium and a long storm; G1 records no flood in the short one."
+          "leadsTo": "Refuting it means heavy rain in a short, a medium and a long storm; G1 records no flood in the short one.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "proposal": "PROP-F-O3",
           "proposed": true,
-          "role": "a preference about storms (proposed)",
+          "role": "a judgement about which storm is better to sit through (edited by the owner, to be confirmed)",
           "stance": "untestable",
           "truth": "not-testable",
           "endsAt": "cannot-be-tested",
           "established": false,
           "reveal": null,
-          "leadsTo": "Runs can say which storm floods more, not which one a person would rather sit through; the path ends at choosing \"Can't test -- this statement is an opinion.\""
+          "leadsTo": "Runs can say which storm floods more, not which one is better to sit through; the path ends at choosing \"Can't test -- this statement is an opinion.\"",
+          "signWords": {
+            "source": "proposal"
+          }
         }
       ],
       "fits": {
@@ -629,7 +768,9 @@
         "G1 ST-F-008, ST-F-005.",
         "The owner, 2026-12-03 (unit G15)."
       ],
-      "notes": []
+      "notes": [
+        "Changed on 2026-12-03 (plan 012 G13b) on the owner's mark (change: \"\\\"It's better to sit through…\\\"\"): PROP-F-O3 now begins with the owner's words; the rest is completed from the earlier draft, to be confirmed."
+      ]
     },
     {
       "id": "TR-F-17",
@@ -656,7 +797,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-005",
-          "leadsTo": "Refuting it means heavy rain in a short, a medium and a long storm; G1 records no flood in the short one, so length matters as well as amount, which is the target."
+          "leadsTo": "Refuting it means heavy rain in a short, a medium and a long storm; G1 records no flood in the short one, so length matters as well as amount, which is the target.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-006",
@@ -667,18 +811,24 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-006",
-          "leadsTo": "Refuting it means a long storm with light, medium and heavy rain; G1 records no flood with light rain, so amount matters as well as length, which is the target."
+          "leadsTo": "Refuting it means a long storm with light, medium and heavy rain; G1 records no flood with light rain, so amount matters as well as length, which is the target.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "proposal": "PROP-F-O3",
           "proposed": true,
-          "role": "a preference about storms (proposed)",
+          "role": "a judgement about which storm is better to sit through (edited by the owner, to be confirmed)",
           "stance": "untestable",
           "truth": "not-testable",
           "endsAt": "cannot-be-tested",
           "established": false,
           "reveal": null,
-          "leadsTo": "The path ends at choosing \"Can't test -- this statement is an opinion.\""
+          "leadsTo": "Runs can say which storm floods more, not which is better to sit through; the path ends at choosing \"Can't test -- this statement is an opinion.\"",
+          "signWords": {
+            "source": "proposal"
+          }
         }
       ],
       "fits": {
@@ -756,7 +906,9 @@
         "G1 ST-F-005 and ST-F-006 (false; counterpart ST-F-008).",
         "The owner, 2026-12-03."
       ],
-      "notes": []
+      "notes": [
+        "Changed on 2026-12-03 (plan 012 G13b) on the owner's mark (change: \"see above\"): the same change as TR-F-04, PROP-F-O3 edited."
+      ]
     },
     {
       "id": "TR-F-05",
@@ -775,13 +927,16 @@
         {
           "statement": "ST-F-032",
           "proposed": false,
-          "role": "the target: a flood goes on after the rain stops (ST-F-032, approved 2026-12-03 from G2 gap GAP-F-06)",
+          "role": "the target: a flood goes on after the rain stops (ST-F-032, approved 2026-12-03 from G2 gap GAP-F-06; shortened the same day at the owner's direction)",
           "stance": "target",
-          "truth": "unknown",
+          "truth": true,
           "endsAt": "confirms-target",
-          "established": false,
+          "established": true,
           "reveal": "ST-F-009",
-          "leadsTo": "Bolstering it means one storm and the flooded-acres line from the moment the rain ends (G3 ST-F-009). The record keeps the flooded area only at the end of a run (G1 flag), and the upstream reason is not in G1, so the result is not established."
+          "leadsTo": "Bolstering it means one storm and the flooded-acres line from the moment the rain ends (G3 ST-F-009). G1 records the line keeping on or holding after the rain ends (the node's tested_by); the record keeps the flooded area only at the end of a run (G1 flag).",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-009",
@@ -792,7 +947,15 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-009",
-          "leadsTo": "Refuting it means watching the graph and the time slider after the rain ends (its tested_by, G3). G1 records it false."
+          "leadsTo": "Refuting it means watching the graph and the time slider after the rain ends (its tested_by, G3). G1 records it false.",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-F-009",
+            "run": "one storm, the flooded-acres line read from the moment the rain ends, with the map beside it on the time slider: the flood keeps on or holds after the rain, so it is not over when the rain stops"
+          }
         },
         {
           "statement": "ST-F-026",
@@ -803,7 +966,10 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-F-026",
-          "leadsTo": "Bolstering it means heavy against extreme rain, reading how long the flood lasts (G3). G1 quotes \"flooding for more than 11 days\" in the extreme case; the days of a Very Long storm are not established (FLOOD_STORM_LENGTHS), so whether this alone shows flooding after the rain is not established."
+          "leadsTo": "Bolstering it means heavy against extreme rain, reading how long the flood lasts (G3). G1 quotes \"flooding for more than 11 days\" in the extreme case; the days of a Very Long storm are not established (FLOOD_STORM_LENGTHS), so whether this alone shows flooding after the rain is not established.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -871,12 +1037,13 @@
         "The record cannot show a flood after the rain today (G1 flag on ST-F-009: run-data.ts keeps the flooded area only at the end of a run)."
       ],
       "basis": [
-        "G2 gap GAP-F-06, entered as ST-F-032 on 2026-12-03 (plan 012 G2b; node K-LP-F-C4; wording approved by the owner).",
-        "G1 ST-F-009 (false), ST-F-026 (true).",
+        "G2 gap GAP-F-06, entered as ST-F-032 on 2026-12-03 (plan 012 G2b; node K-LP-F-C4; wording approved by the owner, then shortened at the owner's direction, plan 012 G13b).",
+        "G1 ST-F-032 (true), ST-F-009 (false), ST-F-026 (true).",
         "G3 reveal ST-F-009 and ST-F-026."
       ],
       "notes": [
-        "Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-F-06; it is now the approved statement ST-F-032, with G1's truth for it (unknown)."
+        "Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-F-06; it is now the approved statement ST-F-032, with G1's truth for it (unknown until plan 012 G13b).",
+        "Changed on 2026-12-03 (plan 012 G13b) on the owner's mark (change: \"Take out mechanism that can't be proven correct.\"): ST-F-032 was edited to its first clause (the reason, water still flowing down the river from upstream, taken out; the shortened sentence is to be confirmed by the owner), so G1 now records it true in the model and the target path is established. Its rival ST-F-009, a mechanism, is false and names its refuting run (mechanism)."
       ]
     },
     {
@@ -901,7 +1068,10 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-F-011",
-          "leadsTo": "Bolstering it means a smaller and a larger rain at the low and the high starting level (G3). G1 records the starting level's effect but leaves \"a smaller storm then floods\" unknown, so the result is not established."
+          "leadsTo": "Bolstering it means a smaller and a larger rain at the low and the high starting level (G3). G1 records the starting level's effect but leaves \"a smaller storm then floods\" unknown, so the result is not established.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-010",
@@ -912,7 +1082,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-010",
-          "leadsTo": "Refuting it means one heavy, long storm at low, medium and high starting level, reading the gauges and the graph (G3). G1 records lower levels lowering the flood."
+          "leadsTo": "Refuting it means one heavy, long storm at low, medium and high starting level, reading the gauges and the graph (G3). G1 records lower levels lowering the flood.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-007",
@@ -923,7 +1096,11 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-F-010",
-          "leadsTo": "Bolstering it means changing only the starting level, which is ST-F-010's comparison and the first half of the target's."
+          "leadsTo": "Bolstering it means changing only the starting level, which is ST-F-010's comparison and the first half of the target's.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-F-007"
+          }
         }
       ],
       "fits": {
@@ -1001,7 +1178,9 @@
         "G1 ST-F-011 (unknown), ST-F-010 (false); ST-F-007 is a procedure (\"about\").",
         "G3 reveal ST-F-011 and ST-F-010."
       ],
-      "notes": []
+      "notes": [
+        "Plan 012 G13b: ST-F-007 reads on its sign in a proposed sign wording."
+      ]
     },
     {
       "id": "TR-F-07",
@@ -1025,7 +1204,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-014",
-          "leadsTo": "Bolstering it means the same storm on the past and the present map, comparing flooded acres (G3). G1 records the flood covering more acres in the present."
+          "leadsTo": "Bolstering it means the same storm on the past and the present map, comparing flooded acres (G3). G1 records the flood covering more acres in the present.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-015",
@@ -1036,7 +1218,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-015",
-          "leadsTo": "Refuting it means the same storm on two or three maps (G3). G1 records more acres flooded on the later maps."
+          "leadsTo": "Refuting it means the same storm on two or three maps (G3). G1 records more acres flooded on the later maps.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-027",
@@ -1047,7 +1232,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-027",
-          "leadsTo": "Bolstering it means the same storm on the present and the future map; it extends the target's pattern forward. G1 records it true."
+          "leadsTo": "Bolstering it means the same storm on the present and the future map; it extends the target's pattern forward. G1 records it true.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -1141,7 +1329,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-027",
-          "leadsTo": "Bolstering it means the same storm on the present and the future map (G3). G1 records Silver Metropolis flooding more acres."
+          "leadsTo": "Bolstering it means the same storm on the present and the future map (G3). G1 records Silver Metropolis flooding more acres.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-015",
@@ -1152,7 +1343,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-015",
-          "leadsTo": "Refuting it is the same pair of maps; G1 records the future map flooding more."
+          "leadsTo": "Refuting it is the same pair of maps; G1 records the future map flooding more.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "proposal": "PROP-F-O1",
@@ -1163,7 +1357,10 @@
           "endsAt": "cannot-be-tested",
           "established": false,
           "reveal": null,
-          "leadsTo": "No run can say whether it is worth it; the path ends at choosing \"Can't test -- this statement is an opinion.\""
+          "leadsTo": "No run can say whether it is worth it; the path ends at choosing \"Can't test -- this statement is an opinion.\"",
+          "signWords": {
+            "source": "proposal"
+          }
         }
       ],
       "fits": {
@@ -1250,7 +1447,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-023",
-          "leadsTo": "Bolstering it means a run without levees and one with levees on one bank, reading the far bank at the peak (G3). G1 records flooding across the river getting a little worse."
+          "leadsTo": "Bolstering it means a run without levees and one with levees on one bank, reading the far bank at the peak (G3). G1 records flooding across the river getting a little worse.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-020",
@@ -1261,7 +1461,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-020",
-          "leadsTo": "Refuting it is the same pair of runs, comparing gauge 1 and the far bank (its tested_by). G1 records it false."
+          "leadsTo": "Refuting it is the same pair of runs, comparing gauge 1 and the far bank (its tested_by). G1 records it false.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-019",
@@ -1272,7 +1475,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-019",
-          "leadsTo": "Bolstering it means the same pair of runs reading the protected place; a4p5 also asks about the area across the river, which ends at the target."
+          "leadsTo": "Bolstering it means the same pair of runs reading the protected place; a4p5 also asks about the area across the river, which ends at the target.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -1370,7 +1576,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-023",
-          "leadsTo": "Bolstering it means runs without and with levees on one bank, reading the far bank (G3). G1 records it a little worse."
+          "leadsTo": "Bolstering it means runs without and with levees on one bank, reading the far bank (G3). G1 records it a little worse.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-020",
@@ -1381,7 +1590,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-020",
-          "leadsTo": "Refuting it is the same pair of runs; G1 records it false."
+          "leadsTo": "Refuting it is the same pair of runs; G1 records it false.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "proposal": "PROP-F-O2",
@@ -1392,7 +1604,10 @@
           "endsAt": "cannot-be-tested",
           "established": false,
           "reveal": null,
-          "leadsTo": "No run can say which place should be protected; the path ends at choosing \"Can't test -- this statement is an opinion.\""
+          "leadsTo": "No run can say which place should be protected; the path ends at choosing \"Can't test -- this statement is an opinion.\"",
+          "signWords": {
+            "source": "proposal"
+          }
         }
       ],
       "fits": {
@@ -1487,7 +1702,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-030",
-          "leadsTo": "Bolstering it means runs without and with levees, reading the land farther down the river at the peak (G3). G1 records more water down river."
+          "leadsTo": "Bolstering it means runs without and with levees, reading the land farther down the river at the peak (G3). G1 records more water down river.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-020",
@@ -1498,7 +1716,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-020",
-          "leadsTo": "Refuting it is the same pair of runs; G1 records it false."
+          "leadsTo": "Refuting it is the same pair of runs; G1 records it false.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-024",
@@ -1509,7 +1730,11 @@
           "endsAt": "cannot-be-tested",
           "established": false,
           "reveal": null,
-          "leadsTo": "No run can say whether waiting is better; the path ends at \"Can't test\". The card offers only Disagree and Wonder on it today (a flag)."
+          "leadsTo": "No run can say whether waiting is better; the path ends at \"Can't test\". The card offers only Disagree and Wonder on it today (a flag).",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-F-024"
+          }
         }
       ],
       "fits": {
@@ -1584,7 +1809,9 @@
         "G1 ST-F-030 (true), ST-F-020 (false); ST-F-024 is an \"about\" statement.",
         "G3 reveal ST-F-030 and 020."
       ],
-      "notes": []
+      "notes": [
+        "Changed on 2026-12-03 (plan 012 G13b) on the owner's mark (change: \"\\\"If you can't be completely sure…\\\"\"): ST-F-024 reads on its sign in sign wording SW-F-024 (proposed). Kept as the example of an untestable sign; ST-F-024 gets no Agree (Q4)."
+      ]
     },
     {
       "id": "TR-F-12",
@@ -1608,7 +1835,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-019",
-          "leadsTo": "Bolstering it means runs without and with levees, reading the protected place (G3). G1 records the levees blocking water from the hospital."
+          "leadsTo": "Bolstering it means runs without and with levees, reading the protected place (G3). G1 records the levees blocking water from the hospital.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-021",
@@ -1619,7 +1849,16 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-021",
-          "leadsTo": "Bolstering it means levees at one place and at another (G3); a well-placed levee keeps the place dry, which is the target."
+          "leadsTo": "Bolstering it means levees at one place and at another (G3); a well-placed levee keeps the place dry, which is the target.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-F-021"
+          },
+          "mechanism": {
+            "rule": "shown",
+            "shownBy": "ST-F-021",
+            "read": "the path the water takes as it reaches the protected place"
+          }
         },
         {
           "statement": "ST-F-029",
@@ -1630,7 +1869,11 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-029",
-          "leadsTo": "Refuting it means extreme rain with all ten levees placed, reading the gauges and protected places (G3). G1 records the city still flooding, so levees can help but not always."
+          "leadsTo": "Refuting it means extreme rain with all ten levees placed, reading the gauges and protected places (G3). G1 records the city still flooding, so levees can help but not always.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-F-029"
+          }
         }
       ],
       "fits": {
@@ -1696,7 +1939,9 @@
         "G1 ST-F-019 (true), ST-F-021 (true), ST-F-029 (false; counterpart ST-F-031, competes with K-LP-F-C7).",
         "G3 reveal ST-F-019, 021, 029."
       ],
-      "notes": []
+      "notes": [
+        "Plan 012 G13b: ST-F-021 is a true mechanism that a G3 read shows itself (the path the water takes, on the time slider), so it may be on a sign (mechanism shown); ST-F-021 and ST-F-029 read on their signs in proposed sign wordings."
+      ]
     },
     {
       "id": "TR-F-13",
@@ -1719,7 +1964,16 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-021",
-          "leadsTo": "Bolstering it means levees at one place and at another, reading the protected place (G3). G1 records water going round levees not placed far enough up and down stream."
+          "leadsTo": "Bolstering it means levees at one place and at another, reading the protected place (G3). G1 records water going round levees not placed far enough up and down stream.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-F-021"
+          },
+          "mechanism": {
+            "rule": "shown",
+            "shownBy": "ST-F-021",
+            "read": "the path the water takes as it reaches the protected place"
+          }
         },
         {
           "proposal": "PROP-F-R1",
@@ -1730,7 +1984,11 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-021",
-          "leadsTo": "Refuting it is the same pair of placements; G1 records one keeping the hospital dry and the other not."
+          "leadsTo": "Refuting it is the same pair of placements; G1 records one keeping the hospital dry and the other not.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-F-R1"
+          }
         },
         {
           "statement": "ST-F-019",
@@ -1741,7 +1999,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-021",
-          "leadsTo": "Bolstering it needs a placement that works, and trying placements shows some do not, which is the target."
+          "leadsTo": "Bolstering it needs a placement that works, and trying placements shows some do not, which is the target.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -1807,7 +2068,9 @@
         "G1 ST-F-021 and ST-F-019 (true).",
         "G3 reveal ST-F-021."
       ],
-      "notes": []
+      "notes": [
+        "Changed on 2026-12-03 (plan 012 G13b) on the owner's comment (no mark: \"\\\"Where levees are…\\\" \\\"Where levees are located/placed\\\" -- not \\\"I\\\" since the student is refuting the family member but taking on the claim\"): ST-F-021 and PROP-F-R1 read on their signs in sign wordings SW-F-021 and SW-F-R1, the owner's direction, to be confirmed. ST-F-021 names a mechanism a G3 read shows (mechanism shown)."
+      ]
     },
     {
       "id": "TR-F-14",
@@ -1831,7 +2094,10 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-F-031",
-          "leadsTo": "Bolstering it means heavy and extreme rain on the present and the future map with the same levees (G3). G1 leaves it unknown, and no page offers both maps, so the result is not established."
+          "leadsTo": "Bolstering it means heavy and extreme rain on the present and the future map with the same levees (G3). G1 leaves it unknown, and no page offers both maps, so the result is not established.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-029",
@@ -1842,7 +2108,11 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-029",
-          "leadsTo": "Refuting it means extreme rain with all ten levees (G3, a5p5). G1 records the city still flooding, which is the \"harder to protect\" half of the target."
+          "leadsTo": "Refuting it means extreme rain with all ten levees (G3, a5p5). G1 records the city still flooding, which is the \"harder to protect\" half of the target.",
+          "signWords": {
+            "source": "signWording",
+            "id": "SW-F-029"
+          }
         },
         {
           "statement": "ST-F-026",
@@ -1853,7 +2123,10 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-F-026",
-          "leadsTo": "Bolstering it means heavy against extreme rain on one map (G3); it gives the rain half of the target. The pavement half needs a second map."
+          "leadsTo": "Bolstering it means heavy against extreme rain on one map (G3); it gives the rain half of the target. The pavement half needs a second map.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {
@@ -1924,7 +2197,9 @@
         "G1 ST-F-031 (unknown), ST-F-029 (false; counterpart ST-F-031), ST-F-026 (true).",
         "G3 reveal ST-F-031, 029, 026."
       ],
-      "notes": []
+      "notes": [
+        "Plan 012 G13b: ST-F-029 reads on its sign in a proposed sign wording."
+      ]
     },
     {
       "id": "TR-F-15",
@@ -1947,7 +2222,10 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-F-026",
-          "leadsTo": "Bolstering it means heavy against extreme rain, reading the peak acres and how long the flood lasts (G3). G1 records it true for the heavier storm only (about 1800 against 3250 acres); the warmer climate is not in the model."
+          "leadsTo": "Bolstering it means heavy against extreme rain, reading the peak acres and how long the flood lasts (G3). G1 records it true for the heavier storm only (about 1800 against 3250 acres); the warmer climate is not in the model.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-006",
@@ -1958,7 +2236,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-006",
-          "leadsTo": "Refuting it means a long storm with light, medium and heavy rain; G1 records no flood with light rain, so more rain makes more flood."
+          "leadsTo": "Refuting it means a long storm with light, medium and heavy rain; G1 records no flood with light rain, so more rain makes more flood.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-009",
@@ -1969,7 +2250,15 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-009",
-          "leadsTo": "Refuting it means watching the flooded-acres line after the rain ends (G3). G1 records it false; the record cannot show this today (G1 flag)."
+          "leadsTo": "Refuting it means watching the flooded-acres line after the rain ends (G3). G1 records it false; the record cannot show this today (G1 flag).",
+          "signWords": {
+            "source": "table"
+          },
+          "mechanism": {
+            "rule": "refutable",
+            "refutedBy": "ST-F-009",
+            "run": "one storm, the flooded-acres line read from the moment the rain ends, with the map beside it on the time slider: the flood keeps on or holds after the rain, so it is not over when the rain stops"
+          }
         }
       ],
       "fits": {
@@ -2043,7 +2332,9 @@
         "G1 ST-F-026 (true), ST-F-006 and ST-F-009 (false).",
         "G3 reveal ST-F-026, 006, 009."
       ],
-      "notes": []
+      "notes": [
+        "Plan 012 G13b: its rival mechanism ST-F-009 names the G3 comparison that refutes it (mechanism)."
+      ]
     },
     {
       "id": "TR-F-16",
@@ -2066,7 +2357,10 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-F-028",
-          "leadsTo": "Bolstering it means G3's eight combinations of rain, starting level and map. G1 leaves it unknown and no page offers both maps, so the result is not established."
+          "leadsTo": "Bolstering it means G3's eight combinations of rain, starting level and map. G1 leaves it unknown and no page offers both maps, so the result is not established.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-015",
@@ -2077,7 +2371,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-015",
-          "leadsTo": "Refuting it means the same storm on two maps (G3); G1 records the later map flooding more."
+          "leadsTo": "Refuting it means the same storm on two maps (G3); G1 records the later map flooding more.",
+          "signWords": {
+            "source": "table"
+          }
         },
         {
           "statement": "ST-F-010",
@@ -2088,7 +2385,10 @@
           "endsAt": "refutes-rival",
           "established": true,
           "reveal": "ST-F-010",
-          "leadsTo": "Refuting it means one storm at low, medium and high starting level (G3); G1 records lower levels lowering the flood."
+          "leadsTo": "Refuting it means one storm at low, medium and high starting level (G3); G1 records lower levels lowering the flood.",
+          "signWords": {
+            "source": "table"
+          }
         }
       ],
       "fits": {

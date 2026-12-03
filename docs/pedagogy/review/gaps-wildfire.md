@@ -44,7 +44,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 | GAP-W-07 | rival-only | leave out | 1 |  |
 | GAP-W-08 | rival-only | leave out | 1 |  |
 | GAP-W-09 | rival-only | leave out | 1 |  |
-| GAP-W-10 | false-only | author | 1 | ST-W-048 (2026-12-03) |
+| GAP-W-10 | false-only | author | 1 | reopened 2026-12-03 (was ST-W-048) |
 | GAP-W-11 | false-only | later | 1 |  |
 | GAP-W-12 | false-only | author | 1 | ST-W-049 (2026-12-03) |
 | GAP-W-13 | false-only | later | 1 |  |
@@ -53,7 +53,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 | GAP-W-16 | false-only | later | 1 |  |
 | GAP-W-17 | node-question | later | 0 |  |
 | GAP-W-18 | claim-kind | later | 1 |  |
-| GAP-W-19 | claim-kind | leave out | 0 | ST-W-048 (2026-12-03) |
+| GAP-W-19 | claim-kind | leave out | 0 | reopened 2026-12-03 (was ST-W-048) |
 | GAP-W-20 | claim-kind | leave out | 0 |  |
 | GAP-W-21 | three-factors | later | 1 |  |
 | GAP-W-22 | over-time | later | 1 |  |
@@ -201,19 +201,19 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Five misconception statements give a mechanism for uphill spread (gravity, a rolling ball, more oxygen, warmer air, more fuel at the top); the mechanism the teacher edition gives is not an approved statement.
 - **Evidence:**
   - ST-W-011 (K-LP-W-C4, knowledge; pages a2p5): "A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom."
-  - G1 gap record ST-W-012 (mechanism; in the model: false; node MC-W-gravity): "Fire runs faster downhill because gravity pulls it down." Gap closed: its counterpart is now ST-W-011, ST-W-048.
-  - G1 gap record ST-W-013 (mechanism; in the model: false; node MC-W-ball-rolling): "A fire is like a ball: it goes downhill faster than uphill." Gap closed: its counterpart is now ST-W-011, ST-W-048.
-  - G1 gap record ST-W-014 (mechanism; in the model: false; node MC-W-more-oxygen-at-top): "There is more oxygen at the top of a mountain, so a fire that starts there burns faster." Gap closed: its counterpart is now ST-W-011, ST-W-048.
-  - G1 gap record ST-W-015 (mechanism; in the model: false; node MC-W-warmer-at-top): "It is hotter at the top of the mountain, so a fire that starts there spreads faster." Gap closed: its counterpart is now ST-W-011, ST-W-048.
-  - G1 gap record ST-W-020 (mechanism; in the model: false; node MC-W-more-fuel-at-top): "There is more vegetation at the top of the mountain, so the fire spreads faster from there." Gap closed: its counterpart is now ST-W-011, ST-W-048.
+  - G1 gap record ST-W-012 (mechanism; in the model: false; node MC-W-gravity): "Fire runs faster downhill because gravity pulls it down." Gap: "The mechanism the curriculum gives for uphill spread is stated nowhere as an approved statement (the teacher edition gives it on A2P5, te:W:26826). The owner left it out on purpose: ST-W-048, drafted for it and approved on 2026-12-03, was withdrawn the same day at the owner's direction, because the model cannot test the mechanism and a student could not deny it (the owner's words on GAP-W-10 are quoted in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md; plan 012 G13b, docs/completion/012-G13b.md)."
+  - G1 gap record ST-W-013 (mechanism; in the model: false; node MC-W-ball-rolling): "A fire is like a ball: it goes downhill faster than uphill." Gap: "The mechanism for uphill spread is stated nowhere as an approved statement. The owner left it out on purpose: ST-W-048, drafted for it and approved on 2026-12-03, was withdrawn the same day at the owner's direction, because the model cannot test the mechanism and a student could not deny it (the owner's words on GAP-W-10 are quoted in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md; plan 012 G13b, docs/completion/012-G13b.md)."
+  - G1 gap record ST-W-014 (mechanism; in the model: false; node MC-W-more-oxygen-at-top): "There is more oxygen at the top of a mountain, so a fire that starts there burns faster." Gap: "The mechanism for uphill spread is stated nowhere as an approved statement. The owner left it out on purpose: ST-W-048, drafted for it and approved on 2026-12-03, was withdrawn the same day at the owner's direction, because the model cannot test the mechanism and a student could not deny it (the owner's words on GAP-W-10 are quoted in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md; plan 012 G13b, docs/completion/012-G13b.md)."
+  - G1 gap record ST-W-015 (mechanism; in the model: false; node MC-W-warmer-at-top): "It is hotter at the top of the mountain, so a fire that starts there spreads faster." Gap: "The mechanism for uphill spread is stated nowhere as an approved statement. The owner left it out on purpose: ST-W-048, drafted for it and approved on 2026-12-03, was withdrawn the same day at the owner's direction, because the model cannot test the mechanism and a student could not deny it (the owner's words on GAP-W-10 are quoted in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md; plan 012 G13b, docs/completion/012-G13b.md)."
+  - G1 gap record ST-W-020 (mechanism; in the model: false; node MC-W-more-fuel-at-top): "There is more vegetation at the top of the mountain, so the fire spreads faster from there." Gap: "The mechanism for uphill spread is stated nowhere as an approved statement. The owner left it out on purpose: ST-W-048, drafted for it and approved on 2026-12-03, was withdrawn the same day at the owner's direction, because the model cannot test the mechanism and a student could not deny it (the owner's words on GAP-W-10 are quoted in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md; plan 012 G13b, docs/completion/012-G13b.md)."
   - Teacher guidance tg:W:26826:1 (a2p5)
   - Quote, tg:W:26826:1: "Fire moves more quickly uphill because the trees and other vegetation burning at the base of the hill preheat and dry out the trees right above them."
 - **Note:** ST-W-011 states the effect (uphill is faster), not the mechanism. The model shows the effect; whether it shows the preheating itself is for unit G3 (ST-W-012 carries S6 in its claim record).
 - **Authoring it would involve:** One true mechanism statement taken from the teacher edition's explanation on a2p5, to go through the statement wording review, with G3 saying what in the model can show it.
 - **New statements if authored:** 1
 - **Recommendation: author.** A source states it (quote above), five rival statements wait for it, and it is the second true mechanism claim wildfire would have (GAP-W-19).
-- **Closed on 2026-12-03 by ST-W-048.** The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-W-048 (plan 012 G2b, docs/completion/012-G2b.md). ST-W-012, 013, 014, 015 and 020 now name ST-W-048 as a counterpart; its claim record leaves the mechanism unknown in the model.
-- Owner: author | leave out | later
+- **Reopened on 2026-12-03.** Plan 012 G13b (docs/completion/012-G13b.md): ST-W-048, which closed it, was withdrawn the same day (decision drop in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03.md). Seeing it on a sign in the triad bank, the owner wrote on this gap: "I'd take this out -- too tied to untestable mechanism so it confuses and carries the potential of reinforcing the [...] mechanism without any chance to deny it" (one word elided here, because these files keep judgement words out; the full sentence is in that revisions file and in docs/pedagogy/review/answers-2026-12-03-triads/responses.json). The owner's mark is now leave out: the true mechanism of uphill spread is left out on purpose, because the model cannot test it; the effect it explains, ST-W-011, stays. ST-W-012, 013, 014, 015 and 020 again carry G1 gap records that say so. (It had been closed on 2026-12-03 by ST-W-048: The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-W-048 (plan 012 G2b, docs/completion/012-G2b.md). ST-W-012, 013, 014, 015 and 020 now name ST-W-048 as a counterpart; its claim record leaves the mechanism unknown in the model.)
+- Owner: leave out
 
 ### GAP-W-11 · false-only
 
@@ -308,7 +308,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Wildfire has no claim of kind whole: no approved statement says how the factors together decide a fire. The systems profile's S5 cell is rated weak for that reason.
 - **Evidence:**
   - LP-W-C4: "W4. Factors influencing wildfire formation and progression are drought, vegetation type, topography, wind strength & direction, and so on."
-    - Pages that list it: a2p3, a2p4, a2p5, a3p2, a3p3, a3p4, a3p5. Statements on its node: ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049. Misconception statements that compete with its node: ST-W-003, ST-W-007, ST-W-008, ST-W-010, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-023, ST-W-025, ST-W-027, ST-W-029.
+    - Pages that list it: a2p3, a2p4, a2p5, a3p2, a3p3, a3p4, a3p5. Statements on its node: ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-049. Misconception statements that compete with its node: ST-W-003, ST-W-007, ST-W-008, ST-W-010, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-023, ST-W-025, ST-W-027, ST-W-029.
   - ct-evidence.json wildfire-model S5 (Reasoning from parts to the whole): fit **weak**. Note: "No wildfire statement is classified `whole` in claim-kinds.json, so no answer to a posed statement evidences this; only words can."
   - Claim kind: whole
   - Counts: claims 0; knowledge 0; trueInModel 0
@@ -331,7 +331,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** Nothing beyond the false-only entries that name a missing mechanism (GAP-W-10, GAP-W-11, GAP-W-13, GAP-W-16).
 - **New statements if authored:** 0
 - **Recommendation: leave out.** Not a gap of its own: the missing mechanisms are each listed above, and GAP-W-10 is the one recommended for authoring.
-- **Closed on 2026-12-03 by ST-W-048.** Closed by GAP-W-10's statement: ST-W-048 is a second mechanism claim on a knowledge node (beside ST-W-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model, so wildfire still has one mechanism claim true in the model.
+- **Reopened on 2026-12-03.** Plan 012 G13b: ST-W-048, which closed it, was withdrawn (GAP-W-10, owner: leave out), so ST-W-021 is again wildfire's only mechanism claim on a knowledge node, and the check requires an open entry for a kind with at most one. Its text, evidence and counts are again the data's. (It had been closed on 2026-12-03 by ST-W-048: Closed by GAP-W-10's statement: ST-W-048 is a second mechanism claim on a knowledge node (beside ST-W-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model, so wildfire still has one mechanism claim true in the model.)
 - Owner: author | leave out | later
 
 ### GAP-W-20 · claim-kind

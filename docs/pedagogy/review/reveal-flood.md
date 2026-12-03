@@ -18,7 +18,7 @@ comparison is the counterpart's, the block points there.
 | Claim records | 22 | |
 | Revealable (conditions written, own or the counterpart's) | 22 | |
 | Not showable in this simulation (cannotShow) | 0 |  |
-| Unknown in the model (with what would settle it) | 5 | ST-F-004, ST-F-011, ST-F-028, ST-F-031, ST-F-032 |
+| Unknown in the model (with what would settle it) | 4 | ST-F-004, ST-F-011, ST-F-028, ST-F-031 |
 | Revealable, but no page offers everything | 5 | ST-F-014, ST-F-015, ST-F-027, ST-F-028, ST-F-031 |
 
 **By page.** "All": the page offers every setting, value, tool and display the claim's comparison needs. "Part": it lacks
@@ -491,9 +491,9 @@ exactly one of them; the claim's block says which.
 - **Flag:** No page offers two time periods: each page's preset fixes its map (INVENTORY: "Time period only comes from the preset."). The comparison needs runs on two pages, or a page that offers both maps.
 - Owner: approve | change:
 
-### ST-F-032 · mechanism · knowledge · in the model: unknown
+### ST-F-032 · effect · knowledge · in the model: true
 
-> A flood can keep going after the rain stops, because water is still flowing down the river from upstream.
+> A flood can keep going after the rain stops.
 
 - **Compare:** within one run
 - **Change:** nothing; the comparison is between places or times in one run
@@ -505,8 +505,8 @@ exactly one of them; the claim's block says which.
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model], "keep the run going and watch the flooded-acres line on the graph"; data: docs/pedagogy/store/misconceptions.json nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model], "drag the time slider to the end of the rain and compare the map with the graph"
 - **Runs or zones:** 1. One run, read before and after the rain ends.
 - **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (present), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (future), a5p5 (future)
-- **Would settle it (a measurement, not a prediction):** In one run, after the rain ends, read the three gauge tabs' River Stage vs. Time charts and record, at each gauge, whether the river stage keeps rising or holds after the rain has ended and the time of its peak. Which gauge is farther up the river is not established here. (data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:17959:1].expects, "water from upstream can cause flooding for a long time as it flows down the river."; data: docs/sims/flooding-model/INVENTORY.md line 314, "a "River Stage vs. Time" chart")
-- Note: The conditions are its rival ST-F-009's tested_by: the time course after the rain ends. Claim record: unknown in the model (the upstream reason is stated by the teacher edition, not shown by a source on the model).
+- Note: The conditions are its rival ST-F-009's tested_by: the time course after the rain ends. Claim record: true in the model since the edit of 2026-12-03 (plan 012 G13b), which took out the reason the approved sentence gave (water still flowing down the river from upstream); while it gave that reason the record was unknown and this entry carried a measurement that would settle it (three gauge tabs read after the rain ends), dropped with the edit.
+- Note: Measured on another branch, not counted as G1 evidence: plan 011 F6 (branch flood-facts, docs/completion/011-F6.md) read this run's time course on a1p7 (heavy rain, Long storm, medium level): flooded above 1 acre from day 2.5 to day 5.875 with a 3-day storm. One page, one set-up.
 - **Flag:** G1: the record cannot show it (run-data.ts keeps the flooded area only at the end of a run); the simulation's graph and time slider can. Reading it from a record waits on plan 011 F7.
 - **Flag:** The days of a short storm are not established (plan 011 F1: null until measured in F6).
 - Owner: approve | change:

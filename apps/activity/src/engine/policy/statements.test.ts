@@ -91,8 +91,9 @@ describe("which statements each wildfire page can pose (FRAMEWORK part 7 rules 1
       a2p3: { statements: 6, poseable: ["ST-W-001 compare", "ST-W-002 compare", "ST-W-003 rival", "ST-W-005 rival", "ST-X-001 rival"] },
       a2p4: { statements: 5, poseable: ["ST-W-006 compare", "ST-W-008 rival", "ST-W-009 compare", "ST-W-010 rival"] },
       // Plan 012 G2b (2026-12-03): ST-W-048 (a2p5), ST-W-049 (a3p2) and ST-W-050 (a4p4), approved by the owner, each a
-      // knowledge statement beside testable rivals on its page.
-      a2p5: { statements: 7, poseable: ["ST-W-011 compare", "ST-W-012 rival", "ST-W-013 rival", "ST-W-014 rival", "ST-W-015 rival", "ST-W-048 compare", "ST-X-003 rival"] },
+      // knowledge statement beside testable rivals on its page. Plan 012 G13b (2026-12-03): ST-W-048 withdrawn by the
+      // owner, so a2p5 is back to its six.
+      a2p5: { statements: 6, poseable: ["ST-W-011 compare", "ST-W-012 rival", "ST-W-013 rival", "ST-W-014 rival", "ST-W-015 rival", "ST-X-003 rival"] },
       a3p2: { statements: 6, poseable: ["ST-W-016 compare", "ST-W-018 rival", "ST-W-019 rival", "ST-W-020 rival", "ST-W-049 compare"] },
       a3p3: { statements: 3, poseable: ["ST-W-021 compare", "ST-W-022 rival"] },
       a3p4: { statements: 4, poseable: ["ST-W-024 compare", "ST-W-025 rival", "ST-W-026 rival", "ST-W-027 rival"] },
@@ -382,7 +383,8 @@ describe("procedure statements (plan 007, amendment 18)", () => {
       a2p3: ["ST-W-001", "ST-W-003"],
       a2p4: ["ST-W-006", "ST-W-008", "ST-W-010"],
       // Plan 012 G2b (2026-12-03): ST-W-048, ST-W-049 and ST-W-050 added (approved by the owner; none is on a procedure node).
-      a2p5: ["ST-W-011", "ST-W-012", "ST-W-013", "ST-W-014", "ST-W-015", "ST-W-048", "ST-X-003"],
+      // Plan 012 G13b (2026-12-03): ST-W-048 withdrawn by the owner.
+      a2p5: ["ST-W-011", "ST-W-012", "ST-W-013", "ST-W-014", "ST-W-015", "ST-X-003"],
       a3p2: ["ST-W-016", "ST-W-018", "ST-W-019", "ST-W-020", "ST-W-049"],
       a3p3: ["ST-W-021", "ST-W-022"],
       a3p4: ["ST-W-024", "ST-W-025", "ST-W-026", "ST-W-027"],

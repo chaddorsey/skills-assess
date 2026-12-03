@@ -554,11 +554,19 @@
   },
   {
    "id": "ST-W-048",
-   "decision": "approve",
+   "decision": "drop",
    "original": "Fire climbs a hill fast because the flames below heat and dry the plants above them.",
    "new_wording": null,
    "reviewer": "Chad Dorsey",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "previous": [
+    {
+     "decision": "approve",
+     "new_wording": null,
+     "reviewer": "Chad Dorsey",
+     "date": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "ST-W-049",
