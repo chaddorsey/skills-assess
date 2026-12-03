@@ -143,6 +143,38 @@ signals of interest or flood statements -- we'll need to test as we go."
 - **Unit G2's sheets were marked by the owner on 2026-12-03** (`docs/completion/012-G2.md`): four
   statements are to be authored and reviewed; the rest are left out or deferred as recommended.
 
+## Addition (2026-12-03): the system-first route by asking (unit G16)
+
+Unit G4 kept on record a second route to flood's whole-system claim, "connections first" (the teacher
+edition has students explain how the four factors connect before investigating each), and noted that
+the record can never detect it. The owner, 2026-12-03, verbatim: "the system-first pass could very
+well be provided for by simply asking that same question of students at the beginning of their open
+exploration; the model should be able to take in their responses and parse them into multi-claim
+statements and react/nudge from there as well as ask for individual relationship discoveries and
+break-downs as they explore."
+
+- [ ] **G16: Ask for the system view at the start of open exploration, and read the answer into
+  claims.** At the start of open exploration the student is asked how the factors connect (wording
+  for the owner's approval; the pre-simulation opening of plan 010 C11 already asks open questions
+  and records answers as their own kind of entry, and is the natural place). A model reads the answer
+  and returns which claims of the map it states, in whole or in part: several claims from one answer
+  where the student relates several factors. Those become "stated" evidence under each claim (unit
+  G6), marked as given in answer to an open question and before any run, so the connections-first
+  route becomes detectable; what is within reach (G8) and the menu (G10) then start from what the
+  student said. As the student explores, the same reading applies to further asks: for a single
+  relationship they have found, or for a breakdown of a connection they stated into its parts.
+  What can be built before a model is available: the question and its record entry; the request a
+  model would be sent and the reply it must give (a closed list of claim ids with the quoted words
+  each rests on, on the pattern of plan 010's recorded scorer, with unit C14's name redactor applied
+  to what is sent); a recorded reader that returns canned replies; and the fold from a reply into
+  per-claim evidence. Calling a real model waits on the owner's API (plan 010 K4) and its terms.
+  **Done when:** with recorded replies, an answer that relates two factors yields "stated" evidence
+  under two claims and under the interaction claim only if the reply names it; a reply naming a
+  claim id not in the map is refused; the request holds no session id and nothing but the answer's
+  text and the claim list; no network request is made; nothing is posed or nudged by rule.
+  **Depends on:** G6 (per-claim state), G8, G10; the open-exploration page itself is still a later
+  plan.
+
 ## Why this plan exists (the owner, 2026-12-02)
 
 - "Is part of the fold/pedagogical work extracting the learning goals/acknowledgments/claims we
