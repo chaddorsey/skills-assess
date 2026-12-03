@@ -34,7 +34,7 @@ import { RUNGS, rungQuery } from "../../rungs/rungs";
 import { SIM_TITLE } from "../../sim-frame";
 import { wildfireLayout, wildfireSurface, type WildfireLayout } from "./layout";
 import { wildfireRunData } from "./run-data";
-import { wildfireRunLifecycle } from "./run-lifecycle";
+import { wildfireRunLifecycle, wildfireRunPhases } from "./run-lifecycle";
 import { wildfireScripts } from "./scripts";
 
 export const WILDFIRE_KEY = "wildfire-model";
@@ -70,6 +70,9 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   pages: { list: RUNGS, query: rungQuery },
   layout: wildfireLayout,
   runLifecycle: wildfireRunLifecycle,
+  // Plan 005, V1 (K5): the run's phase and the save window. `runCapture`
+  // (K8) is V2's, behind the bridge.
+  runPhase: wildfireRunPhases,
   runData: wildfireRunData,
   graphRead: wildfireGraphRead,
   graphControl: wildfireSurface.graphControl,

@@ -7,12 +7,15 @@
 import type {
   ActionRequest,
   AssistanceStamp,
+  AttachmentEntry,
   EvidenceDraft,
   EvidenceEntry,
+  SavedEntry,
   SignPickEntry,
   StudentEventEntry,
   Target,
   ThinkingEntry,
+  UnsavedEntry,
 } from "@hazbot/contracts";
 
 // What `dispatch` settles with: the dispatcher's DispatchOutcome, widened.
@@ -68,10 +71,15 @@ export interface LadderCard {
 // without its stamps (record.ts AssistSubject, restated structurally).
 type Stamped = "seq" | "at" | "rung" | "assistance" | "supportSeq";
 // Plan 008, unit A3: a `sign-pick` too; no target shows one (UNAIDED).
+// Plan 005, unit V1 (type only; "Exceptions to plan 004"): `saved`, `unsaved`
+// and `attachment` too; no target shows any of them (UNAIDED).
 export type LadderSubject =
   | Omit<StudentEventEntry, Stamped>
   | Omit<ThinkingEntry, Stamped>
-  | Omit<SignPickEntry, Stamped>;
+  | Omit<SignPickEntry, Stamped>
+  | Omit<SavedEntry, Stamped>
+  | Omit<UnsavedEntry, Stamped>
+  | Omit<AttachmentEntry, Stamped>;
 export type LadderAssistHook = (subject: LadderSubject) => AssistanceStamp;
 
 // The minimum an uptake test reads: a stamped entry or an assist subject.

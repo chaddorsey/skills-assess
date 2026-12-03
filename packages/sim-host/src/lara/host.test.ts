@@ -247,3 +247,96 @@ describe("iframePhoneEndpoint", () => {
     expect(host.events()).toHaveLength(1);
   });
 });
+
+// Plan 005, unit V1 (K8; assessment A9): each stored state is reported with
+// the count of end events before it and that count at the latest hello, so the
+// page can pair it with the run whose end preceded it, and never pair the
+// first state of a NEW document (after the simulation's Reload or a page
+// change) with the previous document's run.
+describe("state reports with the end count (plan 005, V1)", () => {
+  it("reports a state with the end events before it; a state after the second end counts two", () => {
+    const { host, sim, tick } = setup();
+    const seen: unknown[] = [];
+    host.subscribeState((r) => seen.push(r));
+    sim.load();
+    expect(host.stateReport()).toBeNull();
+    sim.log("SimulationStarted", {});
+    sim.log("SimulationEnded", { reason: "ByItself" });
+    tick(3);
+    sim.send("interactiveState", { run: 1 });
+    sim.log("SimulationRestarted", {});
+    sim.log("SimulationStarted", {});
+    sim.log("SimulationEnded", { reason: "ByItself" });
+    sim.send("interactiveState", { run: 2 });
+    expect(seen).toEqual([
+      { state: { run: 1 }, at: 1003, ends: 1, endsAtHello: 0 },
+      { state: { run: 2 }, at: 1003, ends: 2, endsAtHello: 0 },
+    ]);
+    expect(host.stateReport()).toEqual(seen[1]);
+    expect(host.state()).toEqual({ run: 2 });
+  });
+
+  it("marks the document at each hello: a state from a new document that has logged no end has ends === endsAtHello", () => {
+    const { host, sim } = setup();
+    sim.load();
+    sim.log("SimulationStarted", {});
+    sim.log("SimulationEnded", { reason: "ByItself" });
+    sim.send("interactiveState", { run: 1 });
+    expect(host.stateReport()).toMatchObject({ ends: 1, endsAtHello: 0 });
+    // A page change (same iframe, new src) or the simulation's own Reload: a new document says hello.
+    sim.hello();
+    sim.send("interactiveState", { questionsUnlocked: true });
+    expect(host.stateReport()).toMatchObject({ ends: 1, endsAtHello: 1 });
+    sim.log("SimulationStarted", {});
+    sim.log("SimulationEnded", { reason: "ByItself" });
+    sim.send("interactiveState", { run: 2 });
+    expect(host.stateReport()).toMatchObject({ ends: 2, endsAtHello: 1 });
+  });
+
+  it("is idempotent under one or two hellos per document", () => {
+    const one = setup();
+    const two = setup();
+    for (const { sim } of [one, two]) {
+      sim.load();
+      sim.log("SimulationEnded", { reason: "ByItself" });
+    }
+    one.sim.hello();
+    two.sim.hello();
+    two.sim.hello();
+    for (const { sim } of [one, two]) sim.send("interactiveState", { s: 1 });
+    expect(one.host.stateReport()).toEqual(two.host.stateReport());
+    expect(one.host.stateReport()).toMatchObject({ ends: 1, endsAtHello: 1 });
+  });
+
+  it("counts the end event named by the option; a signal is not a state and makes no report", () => {
+    let clock = 0;
+    const phone = fakePhone();
+    const host = createLaraHost({ iframe, now: () => clock, endpointFactory: phone.factory, endEvent: "RunEnded" });
+    phone.sim.load();
+    phone.sim.log("SimulationEnded", {});
+    phone.sim.log("RunEnded", {});
+    phone.sim.send("interactiveState", "touch");
+    expect(host.stateReport()).toBeNull();
+    phone.sim.send("interactiveState", { s: 1 });
+    expect(host.stateReport()).toEqual({ state: { s: 1 }, at: 0, ends: 1, endsAtHello: 0 });
+  });
+
+  it("tells hello subscribers after each hello is answered; unsubscribing and disposing stop them", () => {
+    const { host, sim, posted } = setup();
+    const calls: number[] = [];
+    const off = host.subscribeHello(() => calls.push(inits(posted).length));
+    sim.load();
+    expect(calls).toEqual([1, 2]);
+    off();
+    sim.hello();
+    expect(calls).toEqual([1, 2]);
+    const states: unknown[] = [];
+    host.subscribeState((r) => states.push(r));
+    host.subscribeHello(() => calls.push(-1));
+    host.dispose();
+    sim.hello();
+    sim.send("interactiveState", { s: 1 });
+    expect(calls).toEqual([1, 2]);
+    expect(states).toEqual([]);
+  });
+});

@@ -14,9 +14,15 @@
 // READ ONLY. The inspector reads the record and the engine; it never appends,
 // dispatches or answers. Nothing is sent over the network: export is a local
 // download (a blob: URL), load reads a local file.
+//
+// Plan 005, unit V1 (K14): the export appends, after the entries, one line per
+// content piece of the saved items (evidence/content.ts); Load accepts those
+// lines and holds them in memory only; "Start over" removes this simulation's
+// content, waits for that, then erases its record and reloads.
 import { WILDFIRE_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
-import { exportJsonl } from "../../evidence/export";
-import { clearEvidence, DEFAULT_STORE_SIM, refuseOtherSim } from "../../evidence/store";
+import { openContentStore, startOver, type ContentLine, type ContentStore } from "../../evidence/content";
+import { exportWithContent } from "../../evidence/export";
+import { DEFAULT_STORE_SIM, refuseOtherSim } from "../../evidence/store";
 import { h } from "./dom";
 import { simByKey } from "../../sims/index";
 import {
@@ -54,6 +60,9 @@ export interface InspectorDeps {
   // The page's simulation key (plan 004, K8); absent means wildfire-model.
   // "Start over" erases only its record; Load refuses another simulation's file.
   readonly sim?: string;
+  // Plan 005, V1: the saved items' content. Absent: this simulation's
+  // IndexedDB store, opened on the first export or "Start over".
+  readonly content?: ContentStore;
 }
 
 type Tab = InspectorTab;
@@ -83,7 +92,9 @@ export function mountInspector(deps: InspectorDeps): Inspector {
   let open = true;
   let width = clampWidth(Number(sessionStorage.getItem(WIDTH_KEY)) || DEFAULT_W);
   let tab: Tab = "record";
-  let loaded: { name: string; entries: EvidenceEntry[] } | null = null;
+  let loaded: { name: string; entries: EvidenceEntry[]; content: ContentLine[] } | null = null;
+  let contentStore: ContentStore | null = deps.content ?? null;
+  const content = (): ContentStore => (contentStore ??= openContentStore(deps.sim ?? DEFAULT_STORE_SIM));
   const hiddenKinds = new Set<string>();
   const hiddenActors = new Set<RowActor>();
   // Owner, 2026-11-23: mouse enter/leave events are hidden until asked for.
@@ -220,9 +231,17 @@ export function mountInspector(deps: InspectorDeps): Inspector {
   }
 
   // ---- export / load ----
-  exportBtn.addEventListener("click", () => {
-    const es = deps.record.entries();
-    const text = exportJsonl(es);
+  exportBtn.addEventListener("click", async () => {
+    // The entries as they are at the press; then the content (K14).
+    const es = deps.record.entries().slice();
+    let pieces: ContentLine[] = [];
+    let contentNote = "";
+    try {
+      pieces = await content().list();
+    } catch (error) {
+      contentNote = ` The saved items' content could not be read (${String((error as Error)?.message ?? error)}), so none is in the file.`;
+    }
+    const text = exportWithContent(es, pieces);
     const url = URL.createObjectURL(new Blob([text], { type: "application/x-ndjson" }));
     const a = h("a", { href: url, download: `hazbot-record-${deps.record.sessionId.slice(0, 8)}-${es.length}.jsonl` });
     document.body.append(a);
@@ -230,7 +249,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
     a.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
     exported = es.length;
-    say(`Exported the live record: ${es.length} entries, one per line.`);
+    say(`Exported the live record: ${es.length} entries, one per line${pieces.length > 0 ? `, then ${pieces.length} content piece${pieces.length === 1 ? "" : "s"} of saved items` : ""}.${contentNote}`);
   });
   // Start over: erases this simulation's record (every key under its evidence
   // prefix; another simulation's record stays) and reloads, so the engine
@@ -247,8 +266,17 @@ export function mountInspector(deps: InspectorDeps): Inspector {
       return;
     }
     window.clearTimeout(resetArmed);
-    clearEvidence(localStorage, deps.sim ?? DEFAULT_STORE_SIM);
-    location.reload();
+    resetArmed = null;
+    resetBtn.disabled = true;
+    // The content first, and only once it is gone the record, then reload.
+    startOver(localStorage, content(), deps.sim ?? DEFAULT_STORE_SIM).then(
+      () => location.reload(),
+      (error: unknown) => {
+        resetBtn.disabled = false;
+        resetBtn.textContent = "Start over";
+        say(`Start over erased nothing: the saved items' content could not be removed (${String((error as Error)?.message ?? error)}).`, true);
+      },
+    );
   });
   loadBtn.addEventListener("click", () => fileInput.click());
   fileInput.addEventListener("change", async () => {
@@ -266,7 +294,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
       say(`Could not load ${file.name}: ${refused}`, true);
       return;
     }
-    loaded = { name: file.name, entries: parsed.entries };
+    loaded = { name: file.name, entries: parsed.entries, content: parsed.content };
     expanded.clear();
     evalChoice = "auto";
     say("");
@@ -332,7 +360,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
     if (loaded) {
       const back = h("button", { type: "button", class: "hi-btn", "data-testid": "inspector-back-live" }, "Back to live");
       back.addEventListener("click", backToLive);
-      banner.replaceChildren(`LOADED FILE: ${loaded.name} (${loaded.entries.length} entries) — not the live session. ${simHasEngine ? "Facts, state and the policy are recomputed from the file." : "Runs are recomputed from the file."}`, back);
+      banner.replaceChildren(`LOADED FILE: ${loaded.name} (${loaded.entries.length} entries${loaded.content.length > 0 ? `, ${loaded.content.length} content pieces` : ""}) — not the live session. ${simHasEngine ? "Facts, state and the policy are recomputed from the file." : "Runs are recomputed from the file."}`, back);
     }
     for (const t of TABS) {
       const b = tabButtons.get(t.id)!;
@@ -443,6 +471,8 @@ export function mountInspector(deps: InspectorDeps): Inspector {
       entries: entries().length,
       rows: panel.querySelectorAll('[data-testid="inspector-record-row"]').length,
       exported,
+      // Plan 005, V1: content lines of the loaded file, held in memory.
+      loadedContent: loaded?.content.length ?? null,
     });
   }
 

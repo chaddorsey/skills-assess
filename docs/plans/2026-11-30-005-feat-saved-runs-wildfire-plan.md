@@ -489,7 +489,7 @@ Gate A passes.
 
 ### Wave 1
 
-- [ ] **V1: Entries, identity, content, phase, end-state pairing** — Model: Opus 5.5
+- [x] **V1: Entries, identity, content, phase, end-state pairing** — Model: Opus 5.5
 
 **Goal:** K1–K6, K8 and K14 beneath the interface.
 

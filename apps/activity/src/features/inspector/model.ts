@@ -25,7 +25,8 @@ import {
   type Target,
   type UptakeOutcome,
 } from "@hazbot/contracts";
-import { parseJsonl } from "../../evidence/export";
+import type { ContentLine } from "../../evidence/content";
+import { isContentLine, parseExport } from "../../evidence/export";
 import { deriveRunCores, trackerOf } from "../../evidence/runs";
 import { deriveFacts } from "../../engine/facts/index";
 import { deriveState, mergeAcrossPages } from "../../engine/state/index";
@@ -90,6 +91,11 @@ export function actorOf(e: EvidenceEntry): RowActor {
       return actionActor(e.action);
     case "sign-pick":
       return "student";
+    // Plan 005, V1: saving, removing and attaching are the student's.
+    case "saved":
+    case "unsaved":
+    case "attachment":
+      return "student";
     default:
       return "activity";
   }
@@ -103,6 +109,12 @@ export function sourceOf(e: EvidenceEntry): string | null {
     case "action-rejected":
     case "support":
       return e.source;
+    // Plan 005, V1 (assessment A4): the student's own acts on our page; no
+    // source chose them.
+    case "saved":
+    case "unsaved":
+    case "attachment":
+      return null;
     default:
       return null;
   }
@@ -111,6 +123,7 @@ export function sourceOf(e: EvidenceEntry): string | null {
 // The assistance stamp; for a question being asked, null (its stamp describes the answer).
 export function assistanceOf(e: EvidenceEntry): AssistanceState | null {
   if (e.kind === "student-event" || e.kind === "thinking") return e.assistance;
+  if (e.kind === "saved" || e.kind === "unsaved" || e.kind === "attachment") return e.assistance;
   if (e.kind === "elicitation") return e.response === null ? null : e.assistance;
   return null;
 }
@@ -213,6 +226,13 @@ export function summaryOf(e: EvidenceEntry): string {
     // inspector's statement view is unit T7's.
     case "statement":
       return e.response === null ? `statement ${e.statementId} posed` : `statement ${e.statementId} answered (#${e.posedSeq})`;
+    // Plan 005, V1: a plain label; the saved items' view is V4's.
+    case "saved":
+      return `saved the ${e.itemKind} started at #${e.startedSeq}${e.pausedSeq !== null ? `, paused at #${e.pausedSeq}` : ""} (page ${e.page ?? "none"})`;
+    case "unsaved":
+      return `removed ${e.item} from the saved items`;
+    case "attachment":
+      return `${e.op} ${e.item} as ${e.stance} (idea #${e.thinkingSeq})`;
   }
 }
 
@@ -564,8 +584,10 @@ export function seconds(ms: number): string {
   return `${Math.max(0, Math.ceil(ms / 1000))} s`;
 }
 
-// A JSONL file as record entries, or the first line that is not one.
-export function parseFile(text: string): { ok: true; entries: EvidenceEntry[] } | { ok: false; error: string } {
+// A JSONL file as record entries, or the first line that is not one. Plan
+// 005, K14: content lines (each beginning with a `content` key) are accepted
+// and returned apart, held in memory by the caller; nothing is written.
+export function parseFile(text: string): { ok: true; entries: EvidenceEntry[]; content: ContentLine[] } | { ok: false; error: string } {
   const lines = text.split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]!;
@@ -576,13 +598,14 @@ export function parseFile(text: string): { ok: true; entries: EvidenceEntry[] } 
     } catch {
       return { ok: false, error: `line ${i + 1} is not JSON` };
     }
+    if (isContentLine(v)) continue;
     const o = v as { seq?: unknown; kind?: unknown; at?: unknown };
     if (!o || typeof o !== "object" || typeof o.seq !== "number" || typeof o.kind !== "string" || typeof o.at !== "number")
       return { ok: false, error: `line ${i + 1} is not a record entry (needs seq, at and kind)` };
   }
-  const entries = parseJsonl(text);
+  const { entries, content } = parseExport(text);
   if (entries.length === 0) return { ok: false, error: "the file has no entries" };
-  return { ok: true, entries };
+  return { ok: true, entries, content };
 }
 
 // ---- The Ideas tab (plan 007, unit T7) --------------------------------------

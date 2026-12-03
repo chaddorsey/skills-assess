@@ -192,8 +192,8 @@ describe("the other closed lists", () => {
   it("Unit E7: intent-refused is an evidence kind (fourteenth; sign-pick and statement follow, sixteen in all); the engine's timing and the graph threshold", () => {
     expect(EVIDENCE_KINDS.indexOf("intent-refused")).toBe(13);
     expect(EVIDENCE_KINDS.indexOf("sign-pick")).toBe(14);
-    expect(EVIDENCE_KINDS.at(-1)).toBe("statement");
-    expect(EVIDENCE_KINDS).toHaveLength(16);
+    expect(EVIDENCE_KINDS.at(-1)).toBe("attachment");
+    expect(EVIDENCE_KINDS).toHaveLength(19);
     expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
     expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
   });

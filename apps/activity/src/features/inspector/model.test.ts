@@ -358,3 +358,36 @@ describe("ideasView", () => {
     expect(JSON.stringify(v)).not.toMatch(/holds|score|correct|wrong|level/i);
   });
 });
+
+// Plan 005, unit V1 (K14; assessment A4): the three new kinds as rows, and a
+// file whose content lines follow its entries.
+describe("saved runs in the inspector (plan 005, V1)", () => {
+  const base = { at: 5, rung: "a2p3", assistance: "unaided", supportSeq: null } as const;
+  const saved = { ...base, seq: 10, kind: "saved", item: "moment:s1:3:4", itemKind: "moment", sessionId: "s1", startedSeq: 3, pausedSeq: 4, page: "a2p3", pieces: ["picture"], reproducible: false, reason: "saved before replay existed" } as EvidenceEntry;
+  const unsaved = { ...base, seq: 11, kind: "unsaved", item: "moment:s1:3:4" } as EvidenceEntry;
+  const attachment = { ...base, seq: 12, kind: "attachment", op: "attach", item: "moment:s1:3:4", stance: "against", thinkingSeq: 9 } as EvidenceEntry;
+
+  it("shows each as the student's, unaided, with no source, in one line", () => {
+    for (const e of [saved, unsaved, attachment]) {
+      expect(actorOf(e)).toBe("student");
+      expect(sourceOf(e)).toBeNull();
+      expect(assistanceOf(e)).toBe("unaided");
+    }
+    expect(summaryOf(saved)).toBe("saved the moment started at #3, paused at #4 (page a2p3)");
+    expect(summaryOf(unsaved)).toBe("removed moment:s1:3:4 from the saved items");
+    expect(summaryOf(attachment)).toBe("attach moment:s1:3:4 as against (idea #9)");
+  });
+
+  it("loads a file with content lines after its entries, and holds them apart", () => {
+    const es = parseJsonl(readFileSync(new URL("../../../../../fixtures/wildfire-model/evidence-two-runs.jsonl", import.meta.url), "utf8"));
+    const text = exportJsonl(es) + '{"content":"run:s1:3","piece":"picture","value":"data:image/jpeg;base64,AA"}\n';
+    const r = parseFile(text);
+    expect(r.ok && r.entries).toEqual(es);
+    expect(r.ok && r.content).toEqual([{ content: "run:s1:3", piece: "picture", value: "data:image/jpeg;base64,AA" }]);
+    // A file before this plan: no content.
+    const old = parseFile(exportJsonl(es));
+    expect(old.ok && old.content).toEqual([]);
+    // Content alone is not a record.
+    expect(parseFile('{"content":"run:s1:3","piece":"picture","value":1}\n')).toEqual({ ok: false, error: "the file has no entries" });
+  });
+});

@@ -1,14 +1,18 @@
 import type {
   AssistanceStamp,
+  AttachmentEntry,
   EvidenceDraft,
   EvidenceEntry,
+  SavedEntry,
   SignPickEntry,
   StreamEvent,
   StudentEventEntry,
   ThinkingEntry,
   SimRunLifecycle,
+  UnsavedEntry,
 } from "@hazbot/contracts";
 import { createRunTracker, trackerOf } from "./runs";
+import { orderedSavedRun, savedRunLinkProblem, savedRunProblem } from "./saved";
 import { orderedStatement, statementLinkProblem, statementProblem } from "./statement";
 import type { EvidenceStore } from "./store";
 import { upgradeEntry } from "./upgrade";
@@ -21,11 +25,15 @@ type Stamped = "seq" | "at" | "rung" | "assistance" | "supportSeq";
 // already decided, so the hook can tell a Hazbot-opened graph from a
 // student-opened one. Plan 008, unit A3: a `sign-pick` is stamped the same
 // way (amendment 7); no ladder target shows one, so the ladder's hook stamps
-// it unaided.
+// it unaided. Plan 005, unit V1 (K3): so are `saved`, `unsaved` and
+// `attachment`, for the same reason.
 export type AssistSubject =
   | Omit<StudentEventEntry, Stamped>
   | Omit<ThinkingEntry, Stamped>
-  | Omit<SignPickEntry, Stamped>;
+  | Omit<SignPickEntry, Stamped>
+  | Omit<SavedEntry, Stamped>
+  | Omit<UnsavedEntry, Stamped>
+  | Omit<AttachmentEntry, Stamped>;
 export type AssistHook = (subject: AssistSubject) => AssistanceStamp;
 
 const UNAIDED: AssistanceStamp = { assistance: "unaided", supportSeq: null };
@@ -174,6 +182,22 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = statementProblem(draft) ?? statementLinkProblem(draft, log);
       if (problem !== null) throw new Error(`statement entry refused: ${problem}`);
       return orderedStatement(draft);
+    }
+    if (draft.kind === "saved" || draft.kind === "unsaved" || draft.kind === "attachment") {
+      // Plan 005, V1: a malformed entry, or one not linked to this record (a
+      // save of a run the record never opened, a removal or attachment of an
+      // item never saved, an attachment to no version of the think box), is
+      // refused before it takes a seq (saved.ts).
+      const problem = savedRunProblem(draft) ?? savedRunLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`${draft.kind} entry refused: ${problem}`);
+      const { assistance, supportSeq } = draft;
+      const subject = orderedSavedRun(draft) as AssistSubject;
+      const stamp = assistance !== undefined && supportSeq !== undefined ? UNAIDED : assistFor(subject);
+      return {
+        ...subject,
+        assistance: assistance ?? stamp.assistance,
+        supportSeq: supportSeq !== undefined ? supportSeq : stamp.supportSeq,
+      };
     }
     if (draft.kind === "sign-pick") {
       const { assistance, supportSeq, ...rest } = draft;
