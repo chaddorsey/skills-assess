@@ -80,7 +80,7 @@ import {
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 import { createFamilyPoser, type FamilyDispatch, type FamilyPosing } from "./statement-family";
-import { runChoices } from "./thinking";
+import { runChoices as wildfireRunChoices } from "./thinking";
 import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
 
 export type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
@@ -294,6 +294,18 @@ interface Live {
 // certainty question; absent or false, the card is exactly as before.
 export interface StatementCardOptions {
   readonly certainty?: boolean;
+  // Plan 010, unit C13: where the picker's completed runs come from. Absent,
+  // wildfire's (`runChoices` of the thinking box), exactly as before; flood's
+  // card passes flood's (features/flood-statement.ts), read from the record
+  // through flood's existing run lifecycle.
+  readonly runChoices?: (entries: readonly EvidenceEntry[]) => RunChoice[];
+}
+
+// One completed run the picker offers.
+export interface RunChoice {
+  readonly run: number;
+  readonly label: string;
+  readonly description: string;
 }
 
 // One certainty question (plan 010, C10): a radio group with nothing chosen.
@@ -332,6 +344,7 @@ export function createStatementCard(
   options: StatementCardOptions = {},
 ): StatementCard {
   let live: Live | null = null;
+  const runChoices = options.runChoices ?? wildfireRunChoices;
 
   const remove = (): void => {
     if (!live) return;
@@ -418,7 +431,7 @@ export function createStatementCard(
     // Plan 010, C10: the second select offers every completed run but the one
     // chosen first (keeping its own choice when still offered), and the
     // confirm button says "runs" while a second run is chosen.
-    const updateSecond = (choices: ReturnType<typeof runChoices>): void => {
+    const updateSecond = (choices: readonly RunChoice[]): void => {
       secondRow.hidden = choices.length < MAX_CITED_RUNS;
       const first = runSelect.value;
       const chosen = secondSelect.value;

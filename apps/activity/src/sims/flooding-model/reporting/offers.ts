@@ -8,12 +8,20 @@
 //    [maps,graph,gauge1,gauge2,gauge3]. `maxLevees` is "0" on a2p1 (no levee can
 //    be placed) and "10" on a4p5. So: graph on both, gauge only where a gauge tab
 //    is listed, levee (and the `levees` setting) only where maxLevees is above 0.
-//  - statements: none, and no thinking box. Flood has no statement card and no
-//    thinking box today: the card and the box are mounted by main.ts for the
-//    wildfire engine only, and FLOOD_STATEMENTS (packages/contracts/src/statements/flood.ts)
-//    is "data only: nothing reads it yet" (its own header). So the offer lists
-//    no statement, no competing pair, and no thinking box, although
-//    FLOOD_STATEMENTS names these pages.
+//  - statements: plan 010, unit C13 puts plan 007's statement card on flood
+//    pages, but ONLY with the page switch `statements=1` (features/flood-statement.ts;
+//    off by default). So the offer depends on the switch, as wildfire's
+//    thinking box depends on `engine=causal`:
+//      - `floodOffer(page)` (switch off, the default) lists no statement, as
+//        before C13. Every flood record fixture was recorded with no card (the
+//        switch did not exist), so this is the offer the C8 replay uses, and its
+//        output is unchanged.
+//      - `floodOffer(page, { statements: true })` lists "statements poseable
+//        here": the rows of FLOOD_STATEMENTS whose `pages` name the page (the
+//        page's posing rule, flood-statement.ts `floodPoseProblem`), with
+//        `misconception` from the row's `nodeKind`.
+//    Either way: no competing pair (no table on this branch says which flood
+//    ideas compete) and no thinking box (flood has none).
 //  - settings: rain amount, storm length, starting water level and the time
 //    period, with their dimensions from ./dimensions.ts. NOT ESTABLISHED per
 //    page: which of these the student can change on that page (they are the
@@ -26,7 +34,8 @@
 //    TimeSliderChanged, SimulationStopped); the offer says they are on every page.
 //  - zones: false (flood has one map, no zones).
 
-import type { ActivityOffer, OfferDisplay } from "@hazbot/reporting";
+import { FLOOD_STATEMENTS } from "@hazbot/contracts";
+import type { ActivityOffer, OfferDisplay, OfferedStatement } from "@hazbot/reporting";
 import { FLOOD_SETTING_DIMENSION, FLOOD_SETTINGS } from "./dimensions";
 import { FLOOD_SIM } from "./extractor";
 
@@ -36,7 +45,18 @@ const PAGES: Readonly<Record<string, { readonly gauges: boolean; readonly maxLev
   a4p5: { gauges: true, maxLevees: 10 },
 };
 
-export function floodOffer(page: string): ActivityOffer {
+// What the page's URL switched on. Absent: the switch is off.
+export interface FloodOfferSwitches {
+  // `statements=1`: plan 007's card is on the page (plan 010, C13).
+  readonly statements?: boolean;
+}
+
+// The approved flood statements whose `pages` name `page`.
+export function floodStatementsOffered(page: string): OfferedStatement[] {
+  return FLOOD_STATEMENTS.filter((s) => (s.pages as readonly string[]).includes(page)).map((s) => ({ id: s.id, misconception: s.nodeKind === "misconception" }));
+}
+
+export function floodOffer(page: string, switches: FloodOfferSwitches = {}): ActivityOffer {
   const p = PAGES[page];
   if (p === undefined) throw new Error(`no flood offer is written for page "${page}"`);
   const levees = p.maxLevees > 0;
@@ -50,7 +70,7 @@ export function floodOffer(page: string): ActivityOffer {
     zones: false,
     displays,
     thinkingBox: false,
-    statements: [],
+    statements: switches.statements === true ? floodStatementsOffered(page) : [],
     competing: [],
   };
 }

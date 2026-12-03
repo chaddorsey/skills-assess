@@ -7,6 +7,7 @@
 //
 import type { GraphSeries, Source } from "./actions";
 import type { EvidenceKind } from "./evidence";
+import { FLOOD_STATEMENT_IDS } from "./statements/flood";
 import { WILDFIRE_STATEMENT_IDS } from "./statements/wildfire";
 
 // TWO THINGS ARE CALLED "RUNG" IN THIS REPOSITORY. `Rung` (rung.ts) and the
@@ -139,6 +140,16 @@ export const ENGINE_TARGETS: { readonly [T in EngineTargetId]: { readonly kind: 
 export const IDEA_TARGET_IDS = WILDFIRE_STATEMENT_IDS;
 export type IdeaTargetId = (typeof IDEA_TARGET_IDS)[number];
 export const IDEA_TARGET_KIND = "idea" as const satisfies EngineTargetKind;
+
+// Flood's idea targets (plan 010, unit C13): one per approved flood statement
+// (unit C12's generated table), the id being the statement's own. A SEPARATE
+// list again, following amendment 15: IDEA_TARGET_IDS stays wildfire's (its
+// tests pin it to the wildfire table, and the external proposer and snapshot
+// schema read it), so nothing that reads it changes. Flood has no engine, no
+// ladder and no external proposer: nothing proposes these; they name what a
+// flood posing is about.
+export const FLOOD_IDEA_TARGET_IDS = FLOOD_STATEMENT_IDS;
+export type FloodIdeaTargetId = (typeof FLOOD_IDEA_TARGET_IDS)[number];
 
 // What the policy chooses and the ladder realises (REQ §4.4: "every intent
 // takes a target and a starting rung"). `rung` here is a LADDER rung.
