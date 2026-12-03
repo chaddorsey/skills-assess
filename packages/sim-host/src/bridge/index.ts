@@ -3,7 +3,8 @@
 //
 // K2: every value returned is plain data — numbers, strings, booleans, arrays,
 // plain objects — and survives `structuredClone` unchanged. The one exception
-// is `block()`, which returns the function that releases the block.
+// is `block()`, which returns the function that releases the block, and (plan
+// 005, V2) `capture.take()`, whose promise resolves with plain data.
 //
 // Not ready (simulation not loaded, data not ready, camera missing, frame not
 // readable) is never thrown: reads return `null` (or `{found:false}`, or an
@@ -53,6 +54,7 @@ import {
   type GraphTabOutcome,
   type SimGraphReader,
 } from "./graph";
+import { createCapture, type CaptureResult } from "./capture";
 import { createPointerWatch } from "./pointer";
 import { projectCell, projectCells } from "./projection";
 import { createReachIn, type NotReadyReason, type ReachIn, type SimStatus } from "./reach-in";
@@ -141,6 +143,15 @@ export interface Bridge {
     setRange(range: GraphRange): GraphRangeOutcome;
   };
 
+  // PLAN 005, UNIT V2 ADDITION (capture.ts; K7, V0's method): the
+  // simulation's picture. `register()` on every hello (once per document,
+  // idempotent); `take()` from a task, never from a frame callback: a 480 px
+  // JPEG data URL of the drawing canvas, or why not.
+  readonly capture: {
+    register(): boolean;
+    take(): Promise<CaptureResult>;
+  };
+
   // True while blocking has an observer or load listener installed.
   watching(): boolean;
 
@@ -202,6 +213,7 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
     Object.hasOwn(parts.anchors, id) ? parts.anchors[id] : undefined;
   const blocking = createBlocking(reach);
   const pointer = createPointerWatch(reach);
+  const capture = createCapture(reach);
 
   // The regions cache holds plain data only (never anything from the frame).
   let cache: { key: string; regions: readonly Region[] } | null = null;
@@ -263,6 +275,10 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
       range: () => readGraphRange(reach),
       setRange: (range) => setGraphRange(reach, graphRead, range),
     },
+    capture: {
+      register: () => capture.register(),
+      take: () => capture.take(),
+    },
     watching: () => blocking.watching(),
     dispose() {
       blocking.releaseAll();
@@ -278,6 +294,8 @@ export { createReachIn } from "./reach-in";
 export type { CameraLimits, SimCamera, WorldBox } from "./camera";
 export { framePoseForBox } from "./camera";
 export type { HighlightState } from "./highlight";
+export type { Capture, CaptureFailure, CaptureResult } from "./capture";
+export { BLANK_BELOW, CAPTURE_QUALITY, CAPTURE_WIDTH, differingFraction, isBlank, scaledSize } from "./capture";
 export type { GraphRangeOutcome, GraphTabOutcome, SimGraphReader, Stretch } from "./graph";
 export { drawnSeries, largestRisePx, pointOnGraph, steepestStretch, wholeLinePoint } from "./graph";
 export { cellToWorld, projectWorld } from "./projection";

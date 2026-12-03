@@ -539,7 +539,7 @@ survive a reload. Reading content that is absent is an ordinary result, not an e
 
 ### Wave 2
 
-- [ ] **V2: Save, the shelf, and cards** — Model: Opus 5.5
+- [x] **V2: Save, the shelf, and cards** — Model: Opus 5.5
 
 **Goal:** The student can save a run or a paused moment, browse the shelf, open a card and
 remove an item.

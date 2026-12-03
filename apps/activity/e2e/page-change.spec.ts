@@ -396,7 +396,9 @@ test("(b) A2P3: the control is disabled while a run is open and enabled after it
   expect(await status(page)).toMatchObject({ page: "a2p3", blocked: "run-open", enabled: false });
   await waitForEnd(page, before);
   await expect(nextButton(page)).toBeEnabled();
-  await expect(page.getByTestId("page-change-why")).toHaveText("");
+  // Plan 005, V2 (B5): the run has ended and is not saved, so the status line
+  // says it cannot be saved after the change; the control is enabled.
+  await expect(page.getByTestId("page-change-why")).toHaveText("Once you go to the next page, this run can no longer be saved.");
   expect(await status(page)).toMatchObject({ page: "a2p3", next: "a2p4", blocked: null, enabled: true, changes: 0 });
   // Nothing changed page: one rung entry, A2P3.
   expect((await record(page)).filter((e) => e.kind === "rung").map((e) => e.enteredRung)).toEqual(["a2p3"]);

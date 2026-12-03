@@ -174,6 +174,23 @@ export interface ReachIn {
   // handlers. Only listens; never prevents or stops anything. Returns the
   // function that stops listening. A reload makes a new document: listen again.
   onPointer(callback: (phase: "down" | "up") => void): Reach<() => void>;
+  // PLAN 005, UNIT V2 ADDITION (K7; docs/completion/V0.md, "What this means
+  // for V1 and V2"): what `capture.ts` needs, and nothing else.
+  // Marks the frame's CURRENT window as a document that has said hello. True
+  // the first time for that window, false after (one or two hellos arrive per
+  // load; nothing counts them). The mark is held here, in a WeakSet keyed by
+  // the window object, never written into the simulation's window.
+  registerDocument(): Reach<boolean>;
+  // One callback from the CURRENT window's own requestAnimationFrame, only if
+  // that window is registered (else `ok(null)`: nothing is requested). The
+  // callback is handed the drawing canvas found afresh in that document when
+  // the callback runs (the terrain's `canvas[data-engine^="three.js"]`, else
+  // the first canvas), or null. Call it from a task, never from inside a frame
+  // callback, and never from a frame loop: a request made from a task is
+  // queued after the renderer's own request for the same frame, so the
+  // callback runs after the draw and before the cleared buffer is presented.
+  // Returns the function that cancels the request.
+  onNextFrame(callback: (canvas: HTMLCanvasElement | null) => void): Reach<(() => void) | null>;
 }
 
 // The range control's two labels (upstream line-chart-controls.tsx,
@@ -243,6 +260,8 @@ const bool = (v: unknown): boolean => v === true;
 const num = (v: unknown): number => (typeof v === "number" ? v : Number(v));
 
 export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
+  // Plan 005, V2: the windows that have said hello (registerDocument).
+  const registered = new WeakSet<object>();
   // Fresh on every call; never stored.
   const win = (): Reach<any> => {
     try {
@@ -446,6 +465,41 @@ export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
       const listener = (): void => callback();
       iframe.addEventListener("load", listener);
       return () => iframe.removeEventListener("load", listener);
+    },
+
+    // PLAN 005, UNIT V2 ADDITION. Keyed on the window object, which the
+    // simulation's own Reload and a page change (same iframe, new `src`)
+    // replace; a WeakSet so an old window is not kept alive by its mark.
+    registerDocument() {
+      const w = win();
+      if (!w.ok) return w;
+      if (registered.has(w.value)) return ok(false);
+      registered.add(w.value);
+      return ok(true);
+    },
+
+    onNextFrame(callback) {
+      const w = win();
+      if (!w.ok) return w;
+      const target = w.value;
+      if (!registered.has(target) || typeof target.requestAnimationFrame !== "function") return ok(null);
+      const id = target.requestAnimationFrame(() => {
+        let canvas: HTMLCanvasElement | null = null;
+        try {
+          const d = target.document as Document;
+          canvas = (d.querySelector('canvas[data-engine^="three.js"]') ?? d.querySelector("canvas")) as HTMLCanvasElement | null;
+        } catch {
+          canvas = null;
+        }
+        callback(canvas);
+      });
+      return ok(() => {
+        try {
+          target.cancelAnimationFrame(id);
+        } catch {
+          // The document has gone; its frame callbacks with it.
+        }
+      });
     },
 
     // UNIT 10 ADDITION. The document is resolved now, held only by the
