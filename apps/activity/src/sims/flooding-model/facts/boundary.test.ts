@@ -84,6 +84,12 @@ describe("flood's facts module is page code", () => {
         "sims/flooding-model/run-lifecycle.ts",
         "evidence/runs.ts",
         "evidence/upgrade.ts",
+        // Plan 011, F4: the snapshot, its schema table, and the wildfire
+        // helpers it reuses (truncateStrings; ideaState).
+        "sims/flooding-model/facts/snapshot.ts",
+        "sims/flooding-model/facts/snapshot-schema.ts",
+        "engine/truncate.ts",
+        "engine/state/ideas.ts",
       ]),
     );
   });

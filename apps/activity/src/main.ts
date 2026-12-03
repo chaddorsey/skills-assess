@@ -27,6 +27,7 @@ import { mountPageChange, pageChangePort, type PageChange } from "./features/pag
 import { mountTour } from "./features/tour-mount";
 import { busyOf, mountOpening } from "./features/opening";
 import { mountFloodStatement } from "./features/flood-statement";
+import { mountFloodFacts } from "./features/flood-facts";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -173,6 +174,10 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // engine: a statement is posed only through window.__hazbot.statement.pose,
   // within the page's rules. Without the switch nothing of it is created.
   mountFloodStatement(ctx, actions.record, page.id, window.location.search);
+  // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
+  // only when the URL carries facts=1 (features/flood-facts.ts). Read-only:
+  // nothing reads it to act. Without the switch nothing of it is created.
+  mountFloodFacts(ctx, actions.record, page.id, window.location.search);
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }

@@ -11,9 +11,10 @@
 //  - if a listed path is never reached (the table must not go stale).
 // Paths: object keys joined by ".", an array element as "[]".
 import { readdirSync, readFileSync } from "node:fs";
-import type { FloodFacts } from "@hazbot/contracts";
+import { FLOOD_STATEMENTS, type EvidenceEntry, type FloodFacts, type FloodSnapshot, type StreamEvent } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
-import { FACTS_FIXTURE_NAMES, SyntheticStream, factsOfStream, pageOf, streamOf } from "../facts-fixtures.testkit";
+import { FACTS_FIXTURE_NAMES, SyntheticStream, factsOfStream, floodPageEntries, pageOf, streamOf } from "../facts-fixtures.testkit";
+import { buildFloodSnapshot } from "./snapshot";
 
 const POSITION = (p: string): [string, string][] => [
   [`${p}.segmentIndex`, "levee position: flood's river-bank segment index, as recorded"],
@@ -138,5 +139,94 @@ describe("no field of FloodFacts is a score, level, percentage, average or verdi
     const f = all[0]!.facts as unknown as Record<string, unknown>;
     const bad = { ...f, coverage: { ...(f.coverage as object), score: 3 } };
     expect([...numericPaths(bad)].filter((p) => !NUMERIC_FIELDS.has(p))).toEqual(["coverage.score"]);
+  });
+});
+
+// Plan 011, unit F4: the same check over FloodSnapshot. Its `facts` are
+// FloodFacts (NUMERIC_FIELDS under "facts."); the snapshot's own numbers are
+// listed below. Idea-node keys are written "ideas.*". Walked over every
+// fixture stream and the synthetic a5p5 record above, each with statement
+// answers appended as the page's card appends them.
+const SNAPSHOT_OWN_NUMERIC_FIELDS: ReadonlyMap<string, string> = new Map<string, string>([
+  ["schemaVersion", "count: the snapshot's version number (a constant)"],
+  ["throughSeq", "seq of the last record entry read"],
+  ["pageRow.prescribed[].days[]", "days of a storm word the page names (from the page table)"],
+  ["pageRow.prescribed[].leveeCount", "count of levees the page names (from the page table)"],
+  ["pageRow.leveesMax", "count of levees the page allows at most (from the page table)"],
+  ["ideas.*.items[].seq", "seq of the answering statement entry"],
+  ["statements[].posedSeqs[]", "seq of a posing of the statement"],
+  ["statements[].answers[].seq", "seq of the answer"],
+  ["statements[].answers[].posedSeq", "seq of the posing it answers"],
+  ["statements[].answers[].citedRuns[]", "run number cited"],
+  ["conditions.posingAwaitingAnswer.posedSeq", "seq of the posing awaiting an answer"],
+]);
+const SNAPSHOT_NUMERIC_FIELDS: ReadonlyMap<string, string> = new Map([
+  ...[...NUMERIC_FIELDS].map(([k, v]) => [`facts.${k}`, v] as [string, string]),
+  ...SNAPSHOT_OWN_NUMERIC_FIELDS,
+]);
+const snapshotPaths = (s: FloodSnapshot): Set<string> => new Set([...numericPaths(s)].map((p) => p.replace(/^ideas\.[^.]+\./, "ideas.*.")));
+
+function snapshotsOf(): { name: string; snapshot: FloodSnapshot }[] {
+  const ten = Array.from({ length: 10 }, (_, i) => [i / 10, 0.5, i] as const);
+  const streams: { name: string; stream: StreamEvent[]; page: string }[] = readdirSync(DIR)
+    .filter((f) => f.endsWith(".jsonl"))
+    .sort()
+    .map((f) => ({ name: f, stream: streamOf(readFileSync(new URL(f, DIR), "utf8")), page: f.startsWith("facts-") ? pageOf(f) : f === "runs-levee-mid-run.jsonl" ? "a4p5" : "a2p1" }));
+  streams.push({
+    name: "synthetic",
+    page: "a5p5",
+    stream: new SyntheticStream()
+      .run({ rain: "extreme", storm: 3, period: "future", levees: ten })
+      .run({ rain: "extreme", storm: 2, period: "future", levees: ten })
+      .start({ rain: "extreme", storm: 3, period: "future", levees: ten.slice(0, 2) })
+      .restart()
+      .start({ rain: "extreme", storm: 3, period: "future", levees: ten.slice(0, 3) }).events,
+  });
+  return streams.map(({ name, stream, page }) => {
+    const entries = floodPageEntries(stream, `no-score-${name}`, page);
+    let seq = entries.at(-1)!.seq;
+    const add = (draft: object) => {
+      const e = { seq: ++seq, at: 0, rung: page, ...draft } as EvidenceEntry;
+      entries.push(e);
+      return e;
+    };
+    const id = FLOOD_STATEMENTS.find((s) => (s.pages as readonly string[]).includes(page))!.id;
+    const posing = add({ kind: "statement", statementId: id, presenter: "activity", words: "w", response: null, supportSeq: null });
+    add({ kind: "statement", statementId: id, posedSeq: posing.seq, response: "disagree", evidence: [{ kind: "run", run: 1 }], prediction: null, assistance: "prompted-content", supportSeq: null });
+    add({ kind: "statement", statementId: id, presenter: "activity", words: "w", response: null, supportSeq: null });
+    return { name, snapshot: buildFloodSnapshot(entries, page) };
+  });
+}
+
+describe("no field of FloodSnapshot is a score, level, percentage, average or verdict", () => {
+  const all = snapshotsOf();
+
+  it("every numeric field of every FloodSnapshot is listed, with its meaning", () => {
+    const unlisted: string[] = [];
+    for (const { name, snapshot } of all) for (const p of snapshotPaths(snapshot)) if (!SNAPSHOT_NUMERIC_FIELDS.has(p)) unlisted.push(`${name}: ${p}`);
+    expect(unlisted).toEqual([]);
+  });
+
+  it("every listed field is reached by some FloodSnapshot (the table is not stale)", () => {
+    const reached = new Set(all.flatMap(({ snapshot }) => [...snapshotPaths(snapshot)]));
+    expect([...SNAPSHOT_NUMERIC_FIELDS.keys()].filter((k) => !reached.has(k))).toEqual([]);
+  });
+
+  it("every meaning of the snapshot's own numbers is a seq, a run number, a count or days, and names no score", () => {
+    for (const meaning of SNAPSHOT_OWN_NUMERIC_FIELDS.values()) {
+      expect(meaning).toMatch(/^(seq|run number|count|days)/);
+      expect(meaning).not.toMatch(/score|percent|average|\bmean\b|level|proficien|competen|verdict|rating/i);
+    }
+  });
+
+  it("no key is a verdict word, and nothing names a next move", () => {
+    const text = JSON.stringify(all.map((o) => o.snapshot));
+    expect(text).not.toMatch(/"(score|level|percent|percentage|average|grade|correct|incorrect|good|bad|should|next|nextMove|recommended|recommendation|rank|priority)"\s*:/i);
+  });
+
+  it("the check bites: an added score or rank is caught", () => {
+    const s = all[0]!.snapshot as unknown as Record<string, unknown>;
+    const bad = { ...s, conditions: { ...(s.conditions as object), score: 3 }, statements: [{ rank: 1 }] } as unknown as FloodSnapshot;
+    expect([...snapshotPaths(bad)].filter((p) => !SNAPSHOT_NUMERIC_FIELDS.has(p)).sort()).toEqual(["conditions.score", "statements[].rank"]);
   });
 });

@@ -10,6 +10,7 @@ export * from "./sim";
 export * from "./sims/flooding-model";
 export * from "./sims/flood-page-table";
 export * from "./sims/flood-facts";
+export * from "./sims/flood-snapshot";
 export * from "./sims/connected-bio-spaces";
 export * from "./statements/wildfire";
 export * from "./statements/wildfire-nodes";
