@@ -1,0 +1,195 @@
+{
+ "runSeconds": 761,
+ "started": {
+  "rainIntensity": "heavy",
+  "stormDuration": 3,
+  "startingWaterLevel": "medium",
+  "simulationLength": 14,
+  "presetName": "past",
+  "activeTimePeriod": "past",
+  "levees": []
+ },
+ "endedOutcomeFloodAreaAcres": 0,
+ "endedOutcomeTimeInHours": 336,
+ "atEndMessage": {
+  "ms": 5.200000047683716,
+  "timeInHours": 336,
+  "currentLength": 337,
+  "outcomeAcres": 0,
+  "summary": {
+   "length": 337,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 14,
+    "y": 0
+   },
+   "peakAcres": 1361.0740466187385,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 2.5,
+   "lastDayAbove1Acre": 5.875
+  },
+  "gauges": [
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 5.468333333333333
+    },
+    "last": {
+     "x": 14,
+     "y": 7.765033333333334
+    },
+    "peakAcres": 17.78910054313655,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   },
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 5.468333333333333
+    },
+    "last": {
+     "x": 14,
+     "y": 7.765033333333334
+    },
+    "peakAcres": 15.506631850577758,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   },
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 9.843
+    },
+    "last": {
+     "x": 14,
+     "y": 14.7645
+    },
+    "peakAcres": 30.49969464775368,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   }
+  ],
+  "identicalToLaterRead": true
+ },
+ "later": {
+  "ms": 0.6000001430511475,
+  "timeInHours": 336,
+  "running": false,
+  "started": true,
+  "tab": "graph",
+  "maxDay": 14,
+  "snapshots": 57,
+  "raw": {
+   "length": 337,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 14,
+    "y": 0
+   },
+   "peakAcres": 1361.0740466187385,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 2.5,
+   "lastDayAbove1Acre": 5.875
+  },
+  "current": {
+   "length": 337,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 14,
+    "y": 0
+   },
+   "peakAcres": 1361.0740466187385,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 2.5,
+   "lastDayAbove1Acre": 5.875
+  },
+  "rawEqualsCurrent": true,
+  "gauges": [
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 5.468333333333333
+    },
+    "last": {
+     "x": 14,
+     "y": 7.765033333333334
+    },
+    "peakAcres": 17.78910054313655,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   },
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 5.468333333333333
+    },
+    "last": {
+     "x": 14,
+     "y": 7.765033333333334
+    },
+    "peakAcres": 15.506631850577758,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   },
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 9.843
+    },
+    "last": {
+     "x": 14,
+     "y": 14.7645
+    },
+    "peakAcres": 30.49969464775368,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   }
+  ],
+  "jsonBytesArea": 10607,
+  "jsonBytesGauges": 40947
+ },
+ "graph": {
+  "graphOpen": true,
+  "graphPoints": 337,
+  "seriesPoints": 337,
+  "compared": 337,
+  "maxDayDiff": 0,
+  "maxAcreDiff": 0
+ },
+ "s3": {
+  "peakAcres": 1376,
+  "peakDay": 3.96,
+  "firstDayAbove1Acre": 2.54,
+  "lastDayAbove1Acre": 5.88
+ }
+}

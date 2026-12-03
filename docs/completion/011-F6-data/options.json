@@ -1,0 +1,245 @@
+{
+ "a1p7": {
+  "iframeSrc": "/sim/flooding-model/index.html?permeabilityValues=[0.002,0.002,0.0008]&maxLevees=0&tabs=[maps,graph]&mapType=topo&activeTab=graph&extremeRain=false&preset=past&view3d=true&veryLongStorm=false",
+  "config": {
+   "preset": "past",
+   "extremeRain": false,
+   "veryLongStorm": false,
+   "rainStrength": [
+    0.0025,
+    0.005,
+    0.0075,
+    0.02
+   ],
+   "rainIntensity": "medium",
+   "rainDuration": 2,
+   "startingWaterLevel": "medium",
+   "maxLevees": 0,
+   "tabs": [
+    "maps",
+    "graph"
+   ],
+   "activeTab": "graph",
+   "mapType": "topo",
+   "view3d": true,
+   "permeabilityValues": [
+    0.002,
+    0.002,
+    0.0008
+   ],
+   "simulationLength": 14,
+   "rainStartDay": 1
+  },
+  "locationSearch": "?permeabilityValues=[0.002,0.002,0.0008]&maxLevees=0&tabs=[maps,graph]&mapType=topo&activeTab=graph&extremeRain=false&preset=past&view3d=true&veryLongStorm=false",
+  "inputs": {
+   "rainIntensity": 1,
+   "rainDurationInDays": 2
+  },
+  "rainMarks": [
+   "Light",
+   "Med",
+   "Heavy"
+  ],
+  "levelMarks": [
+   "Low",
+   "Med",
+   "High"
+  ],
+  "stormOptions": [
+   "Short",
+   "Medium",
+   "Long"
+  ],
+  "stormValues": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ "a2p6": {
+  "iframeSrc": "/sim/flooding-model/index.html?permeabilityValues=[0.001,0.001,0.0008]&maxLevees=0&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=topo&activeTab=graph&extremeRain=false&veryLongStorm=false&view3d=true&preset=past&rainStrength=%20%5B0.0025%2C%200.005%2C%200.009%2C%200.02%5D",
+  "config": {
+   "preset": "past",
+   "extremeRain": false,
+   "veryLongStorm": false,
+   "rainStrength": [
+    0.0025,
+    0.005,
+    0.009,
+    0.02
+   ],
+   "rainIntensity": "medium",
+   "rainDuration": 2,
+   "startingWaterLevel": "medium",
+   "maxLevees": 0,
+   "tabs": [
+    "maps",
+    "graph",
+    "gauge1",
+    "gauge2",
+    "gauge3"
+   ],
+   "activeTab": "graph",
+   "mapType": "topo",
+   "view3d": true,
+   "permeabilityValues": [
+    0.001,
+    0.001,
+    0.0008
+   ],
+   "simulationLength": 14,
+   "rainStartDay": 1
+  },
+  "locationSearch": "?permeabilityValues=[0.001,0.001,0.0008]&maxLevees=0&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=topo&activeTab=graph&extremeRain=false&veryLongStorm=false&view3d=true&preset=past&rainStrength=%20%5B0.0025%2C%200.005%2C%200.009%2C%200.02%5D",
+  "inputs": {
+   "rainIntensity": 1,
+   "rainDurationInDays": 2
+  },
+  "rainMarks": [
+   "Light",
+   "Med",
+   "Heavy"
+  ],
+  "levelMarks": [
+   "Low",
+   "Med",
+   "High"
+  ],
+  "stormOptions": [
+   "Short",
+   "Medium",
+   "Long"
+  ],
+  "stormValues": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ "a5p4": {
+  "iframeSrc": "/sim/flooding-model/index.html?permeabilityValues=[0.009,0.0009,0.0001]&maxLevees=0&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=perm&activeTab=graph&extremeRain=true&preset=future&view3d=true&rainStrength=[0.0025,0.005,0.0125,0.01]",
+  "config": {
+   "preset": "future",
+   "extremeRain": true,
+   "veryLongStorm": true,
+   "rainStrength": [
+    0.0025,
+    0.005,
+    0.0125,
+    0.01
+   ],
+   "rainIntensity": "medium",
+   "rainDuration": 2,
+   "startingWaterLevel": "medium",
+   "maxLevees": 0,
+   "tabs": [
+    "maps",
+    "graph",
+    "gauge1",
+    "gauge2",
+    "gauge3"
+   ],
+   "activeTab": "graph",
+   "mapType": "perm",
+   "view3d": true,
+   "permeabilityValues": [
+    0.009,
+    0.0009,
+    0.0001
+   ],
+   "simulationLength": 14,
+   "rainStartDay": 1
+  },
+  "locationSearch": "?permeabilityValues=[0.009,0.0009,0.0001]&maxLevees=0&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=perm&activeTab=graph&extremeRain=true&preset=future&view3d=true&rainStrength=[0.0025,0.005,0.0125,0.01]",
+  "inputs": {
+   "rainIntensity": 1,
+   "rainDurationInDays": 2
+  },
+  "rainMarks": [
+   "Light",
+   "Med",
+   "Heavy",
+   "Ext"
+  ],
+  "levelMarks": [
+   "Low",
+   "Med",
+   "High"
+  ],
+  "stormOptions": [
+   "Short",
+   "Medium",
+   "Long",
+   "Very Long"
+  ],
+  "stormValues": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ]
+ },
+ "a5p5": {
+  "iframeSrc": "/sim/flooding-model/index.html?permeabilityValues=[0.009,0.0009,0.0001]&maxLevees=10&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=street&activeTab=graph&extremeRain=true&preset=future&view3d=true&rainStrength=[0.0025,0.005,0.0125,0.01]",
+  "config": {
+   "preset": "future",
+   "extremeRain": true,
+   "veryLongStorm": true,
+   "rainStrength": [
+    0.0025,
+    0.005,
+    0.0125,
+    0.01
+   ],
+   "rainIntensity": "medium",
+   "rainDuration": 2,
+   "startingWaterLevel": "medium",
+   "maxLevees": 10,
+   "tabs": [
+    "maps",
+    "graph",
+    "gauge1",
+    "gauge2",
+    "gauge3"
+   ],
+   "activeTab": "graph",
+   "mapType": "street",
+   "view3d": true,
+   "permeabilityValues": [
+    0.009,
+    0.0009,
+    0.0001
+   ],
+   "simulationLength": 14,
+   "rainStartDay": 1
+  },
+  "locationSearch": "?permeabilityValues=[0.009,0.0009,0.0001]&maxLevees=10&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=street&activeTab=graph&extremeRain=true&preset=future&view3d=true&rainStrength=[0.0025,0.005,0.0125,0.01]",
+  "inputs": {
+   "rainIntensity": 1,
+   "rainDurationInDays": 2
+  },
+  "rainMarks": [
+   "Light",
+   "Med",
+   "Heavy",
+   "Ext"
+  ],
+  "levelMarks": [
+   "Low",
+   "Med",
+   "High"
+  ],
+  "stormOptions": [
+   "Short",
+   "Medium",
+   "Long",
+   "Very Long"
+  ],
+  "stormValues": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ]
+ }
+}

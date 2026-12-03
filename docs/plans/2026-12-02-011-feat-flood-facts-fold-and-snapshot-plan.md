@@ -156,7 +156,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
 
 ### Tier 2: what a run showed
 
-- [ ] **F6: Probe the simulation's own dataset** (as plan 005's V0 probed the canvas). At a run's
+- [x] **F6: Probe the simulation's own dataset** (as plan 005's V0 probed the canvas). At a run's
   natural end, read `window.stores.floodAreaDataset` and the gauge dataset from our page, with the
   Graph tab open and with another tab open, after a scrub, and after Restart. No press of anything.
   **Done when:** `011-F6.md` states "the time course can be read at a run's end without operating the

@@ -1,0 +1,21 @@
+{
+ "timeInHours": 0,
+ "raw": {
+  "length": 0,
+  "holes": 0,
+  "first": null,
+  "last": null,
+  "peakAcres": null,
+  "peakDay": null,
+  "firstDayAbove1Acre": null,
+  "lastDayAbove1Acre": null
+ },
+ "gaugeLengths": [
+  0,
+  0,
+  0
+ ],
+ "endMessagesSoFar": [
+  "ByItself"
+ ]
+}
