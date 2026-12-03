@@ -44,7 +44,9 @@ export const STATEMENT_CARD_WORDS = {
   close: "Close",
 } as const;
 
-// Plan 010, unit C10: the card's NEW strings, NOT REVIEWED BY THE OWNER. They
+// Plan 010, unit C10: the card's new strings. APPROVED BY THE OWNER on
+// 2026-12-02 as drafted (plan 010, "Approval and rulings"); the table's name
+// is kept from before that review. They
 // are kept apart from the reviewed table above so that table stays exactly as
 // the owner approved it (plan 007 amendment 20), and they are listed for review
 // in docs/completion/C10.md.

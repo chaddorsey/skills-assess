@@ -259,6 +259,14 @@ plan needs. The claim kind of each statement is authored in
 18 creates on `statements` for its list of procedure nodes; one file per plan avoids a merge
 conflict). The goal statement for goal one is `docs/GOAL-REPORTING-C0-C12.md`.
 
+**The owner approved C10's three review items on 2026-12-02** ("Go with your recommendations on all
+three review items."), after the orchestrator listed them: (1) the picker wording "A second run, if
+you want to use two", "No second run", "Use these runs"; (2) the certainty wording and scale "How
+sure are you?", "You can skip this.", "Not sure", "A little sure", "Fairly sure", "Very sure"; (3) the
+record amendment below. All three stand as built, and the amendment below is approved, whatever its
+heading says. The switch `certainty=1` stays, off by default: the plan lets a page suppress the
+question, and the owner has not said to turn it on anywhere.
+
 **C10's amendment: the optional `certainty` field (ORCHESTRATOR'S DRAFT, 2026-12-02, NOT YET
 APPROVED BY THE OWNER).** This is the "own amendment" the Boundaries allow ("Change plan 007's record
 shapes, except the certainty field in C10 under its own amendment"); it is written by unit C10's
