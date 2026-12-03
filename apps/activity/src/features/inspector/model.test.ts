@@ -32,11 +32,13 @@ import {
   RUNS_EMPTY_NO_LIFECYCLE,
   RUNS_EMPTY_NONE_YET,
   tabAvailable,
+  savedView,
+  SAVED_NONE,
 } from "./model";
 import { createRequire } from "node:module";
 import { floodAdapter } from "../../sims/flooding-model/adapter";
 import { wildfireAdapter } from "../../sims/wildfire-model/adapter";
-import { renderGenericRuns } from "./views";
+import { renderGenericRuns, renderRuns } from "./views";
 
 const DIR = new URL("../../../../../fixtures/wildfire-model/engine/", import.meta.url);
 const fixture = (name: string): EvidenceEntry[] => parseJsonl(readFileSync(new URL(`${name}.jsonl`, DIR), "utf8"));
@@ -389,5 +391,119 @@ describe("saved runs in the inspector (plan 005, V1)", () => {
     expect(old.ok && old.content).toEqual([]);
     // Content alone is not a record.
     expect(parseFile('{"content":"run:s1:3","piece":"picture","value":1}\n')).toEqual({ ok: false, error: "the file has no entries" });
+  });
+});
+
+// Plan 005, unit V4: the saved items and, per wording of the idea, its
+// attachments, from the saved facts; shown at the foot of the Runs view.
+describe("saved items and attachments in the inspector (plan 005, V4)", () => {
+  const savedFile = parseJsonl(readFileSync(new URL("../../../../../fixtures/wildfire-model/engine/saved-and-attached.jsonl", import.meta.url), "utf8"));
+  const twoRunsOld = parseJsonl(readFileSync(new URL("../../../../../fixtures/wildfire-model/evidence-two-runs.jsonl", import.meta.url), "utf8"));
+  const RUN1 = "run:fixture-saved-and-attached:12";
+  const MOMENT = "moment:fixture-saved-and-attached:22:23";
+  const RUN3 = "run:fixture-saved-and-attached:41";
+
+  // jsdom ships no types; only its window is used here.
+  function withDom<T>(f: (window: Window & typeof globalThis) => T): T {
+    const { JSDOM } = createRequire(import.meta.url)("jsdom") as { JSDOM: new (html: string) => { window: Window & typeof globalThis } };
+    const { window } = new JSDOM("<!doctype html><body></body>");
+    const g = globalThis as { document?: Document };
+    const before = g.document;
+    g.document = window.document;
+    try {
+      return f(window);
+    } finally {
+      g.document = before;
+    }
+  }
+  const runsPanel = (entries: readonly EvidenceEntry[]) =>
+    withDom((window) => {
+      const ctx = { entries, derived: () => derive(entries), now: entries.at(-1)!.at, live: false, engine: null, seqLink: (s: number) => window.document.createElement("span").appendChild(window.document.createTextNode(`#${s}`)).parentElement!, waitSince: () => null };
+      const panel = window.document.createElement("div");
+      renderRuns(panel, ctx);
+      const q = (id: string) => [...panel.querySelectorAll(`[data-testid="${id}"]`)];
+      return {
+        text: panel.textContent ?? "",
+        items: q("inspector-saved-item").map((r) => [r.getAttribute("data-item"), r.getAttribute("data-on-shelf"), [...r.querySelectorAll("td")].map((td) => td.textContent)]),
+        wordings: q("inspector-saved-wording").map((w) => [
+          w.getAttribute("data-seq"),
+          w.getAttribute("data-current"),
+          [...w.querySelectorAll('[data-testid="inspector-saved-attachment"]')].map((a) => [a.getAttribute("data-item"), a.getAttribute("data-stance"), a.getAttribute("data-bears")]),
+        ]),
+        none: q("inspector-saved-none").map((p) => p.textContent),
+        current: q("inspector-saved-current").map((p) => p.textContent),
+        runCards: q("inspector-run").length,
+      };
+    });
+
+  it("lists the saved items (id, page, shelf, reproducible or the reason) and, per wording, its attachments with stance", () => {
+    const v = savedView(savedFile);
+    expect(v.items).toStrictEqual([
+      { item: RUN1, kind: "run", page: "a2p3", savedSeq: 14, onShelf: false, reproducible: "not reproducible: saved before replay existed", attached: true },
+      { item: MOMENT, kind: "moment", page: "a2p3", savedSeq: 24, onShelf: true, reproducible: "not reproducible: saved before replay existed", attached: true },
+      { item: RUN3, kind: "run", page: "a2p3", savedSeq: 43, onShelf: true, reproducible: "not reproducible: saved before replay existed", attached: false },
+    ]);
+    expect(v.neverAttached).toEqual([RUN3]);
+    expect(v.wordings.map((w) => [w.seq, w.version, w.frame, w.current, w.attachments.map((a) => [a.item, a.stance, a.bears])])).toStrictEqual([
+      [27, 1, "drought → spread will increase", false, [[RUN1, "supports", true], [MOMENT, "against", false]]],
+      [44, 2, "drought → burned-area will increase", false, [[RUN1, "supports", true]]],
+      [48, 3, "free text (no frame)", true, [[MOMENT, "against", null]]],
+    ]);
+    const [v1, , v3] = v.wordings;
+    expect(v1!.attachments[0]).toStrictEqual({
+      item: RUN1,
+      kind: "run",
+      stance: "supports",
+      seq: 28,
+      page: "a2p3",
+      fromAnotherPage: false,
+      onShelf: false,
+      run: "run 1 on a2p3 (#12–#13)",
+      bears: true,
+      bearing: "bears on drought: observed increase",
+    });
+    expect(v1!.attachments[1]!.bearing).toBe("does not bear on drought: its zones do not differ in it");
+    expect(v3!.attachments[0]!.bearing).toBe("no bearing: the idea has no frame, so it names no variable");
+    expect(v.current).toBe("The current idea (#48, wording of #48): an item attached as supporting it: no; an item attached as against it: yes.");
+  });
+
+  it("marks an item from another page", () => {
+    const moved = savedFile.map((e) => (e.kind === "thinking" && e.seq === 27 ? { ...e, rung: "a2p4" } : e));
+    const [a] = savedView(moved).wordings[0]!.attachments;
+    expect([a!.page, a!.fromAnotherPage]).toEqual(["a2p3 (another page)", true]);
+  });
+
+  it("the Runs view shows the rows: three items, three wordings, the current idea's line", () => {
+    const p = runsPanel(savedFile);
+    expect(p.items.map(([id, shelf]) => [id, shelf])).toEqual([
+      [RUN1, "false"],
+      [MOMENT, "true"],
+      [RUN3, "true"],
+    ]);
+    expect(p.items[2]![2]).toEqual([RUN3, "run", "a2p3", "#43", "on the shelf", "not reproducible: saved before replay existed", "never attached"]);
+    expect(p.wordings).toEqual([
+      ["27", "false", [[RUN1, "supports", "true"], [MOMENT, "against", "false"]]],
+      ["44", "false", [[RUN1, "supports", "true"]]],
+      ["48", "true", [[MOMENT, "against", "absent"]]],
+    ]);
+    expect(p.current).toHaveLength(1);
+    expect(p.none).toEqual([]);
+    // The page's own runs are still there (three completed on A2P3).
+    expect(p.runCards).toBe(3);
+  });
+
+  it("an old export loads unchanged and shows no saved item; nothing is counted as quality", () => {
+    const r = parseFile(exportJsonl(twoRunsOld));
+    expect(r.ok && r.entries).toEqual(twoRunsOld);
+    expect(savedView(twoRunsOld)).toStrictEqual({ items: [], wordings: [], current: null, neverAttached: [] });
+    for (const name of ALL) {
+      const v = savedView(fixture(name));
+      expect([v.items, v.wordings, v.neverAttached], name).toEqual([[], [], []]);
+    }
+    const p = runsPanel(fixture("fair-test-drought"));
+    expect(p.none).toEqual([SAVED_NONE]);
+    expect(p.items).toEqual([]);
+    expect(p.wordings).toEqual([]);
+    expect(JSON.stringify(savedView(savedFile))).not.toMatch(/score|correct|wrong|level|quality/i);
   });
 });
