@@ -125,7 +125,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
   Authored from "The nine pages"; the owner reviews it before F3.
   **Done when:** a test checks every page in `pages.json` has a row and every offered value agrees
   with that page's parameters; the table is printed as a review sheet for the owner.
-- [ ] **F2: Shared set-up and difference code.** Move `FLOOD_SETTINGS`, `floodCase` and the setting
+- [x] **F2: Shared set-up and difference code.** Move `FLOOD_SETTINGS`, `floodCase` and the setting
   dimension table from `reporting/` to a page-side module `sims/flooding-model/facts/`; add the
   pairwise difference there (per owner decision D1 to D3); the extractor imports it.
   **Done when:** the extractor's tests pass unedited; the C8 replay output is identical (sha1 of the

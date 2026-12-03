@@ -32,29 +32,19 @@ import {
 } from "@hazbot/reporting";
 import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
-import { floodRunData } from "../run-data";
 import { createFloodRunTracker, floodRunLifecycle } from "../run-lifecycle";
-import { FLOOD_SETTINGS, floodDimensionOf } from "./dimensions";
+import { FLOOD_SETTINGS, floodCase, floodDimensionOf, type FloodCase } from "../facts/settings";
+
+export { floodCase };
 
 export const FLOOD_SIM = "flooding-model";
 
-type FloodCase = Readonly<Record<string, string>>;
+// Plan 011, F2: a run's case (its set-up AT START as five strings) now comes
+// from the page-side module. The extractor keeps comparing set-ups at Start,
+// as it always has: levees are the Start list only, so a levee placed mid-run
+// is not a levee difference here (the page-side difference, decision D3, also
+// counts it). Changing that would change the extractor's items.
 export const FLOOD_RUN_COMPARATOR = valuesComparator(FLOOD_SETTINGS);
-
-const text = (v: string | number | null): string => (v === null ? "?" : String(v));
-
-// A run's set-up at Start, as settings to compare. Levees are compared by
-// where they stand.
-export function floodCase(startData: unknown): FloodCase {
-  const s = floodRunData.readSetup(startData);
-  return {
-    "rain-amount": text(s.rainIntensity),
-    "storm-length": text(s.stormDuration),
-    "starting-water-level": text(s.startingWaterLevel),
-    "time-period": text(s.activeTimePeriod),
-    levees: JSON.stringify(s.levees.map((l) => [l.x, l.y]).sort()),
-  };
-}
 
 // The parts ST-F-028 names that a student can set: the rain (amount or length),
 // the water already in the ground, and the land (the time period's map).

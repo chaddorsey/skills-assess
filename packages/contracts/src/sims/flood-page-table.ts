@@ -19,9 +19,9 @@
 import type { FloodPageId } from "./flooding-model";
 
 // Page ids are `FloodPageId` in ./flooding-model.
-// The five settings, spelled as the reporting layer names them
-// (apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTINGS).
-// A test in apps/activity checks the two lists are equal.
+// The five settings, spelled as the reporting layer names them. Since plan 011
+// unit F2 this is the one list: apps/activity/src/sims/flooding-model/facts/settings.ts
+// FLOOD_SETTINGS is this constant, and the reporting layer re-exports that.
 export const FLOOD_PAGE_SETTING_IDS = ["rain-amount", "storm-length", "starting-water-level", "time-period", "levees"] as const;
 export type FloodPageSettingId = (typeof FLOOD_PAGE_SETTING_IDS)[number];
 
