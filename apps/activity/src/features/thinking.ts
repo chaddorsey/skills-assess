@@ -402,9 +402,10 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
   picker.append(pickerEmpty, pickerList, pickerRow);
   attached.append(attachedHeading, attachedNone, attachedList, oldCitations, openPicker, needIdea, picker);
   const placeholders = el("div", { class: "thinking-placeholders", role: "group", "aria-label": "Other kinds of evidence, not available yet" });
-  // Design pass (the owner, 2026-12-02: "fix that too"): a saved moment is a point in a run and
-  // can be attached now; what is still to come is a point in a run that was not paused there.
-  for (const text of ["A point in a finished run", "A graph", "A snapshot"]) {
+  // The owner, 2026-12-03: "Remove the placeholder" ("A point in a finished run (soon)", the
+  // design pass's rewording of "A point in a run (soon)"). A saved moment is a point in a run and
+  // can be attached now.
+  for (const text of ["A graph", "A snapshot"]) {
     const b = el("button", { type: "button", disabled: "", title: "Coming later" }, `${text} (soon)`);
     placeholders.append(b);
   }

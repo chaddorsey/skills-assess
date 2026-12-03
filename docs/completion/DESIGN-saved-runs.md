@@ -383,3 +383,197 @@ six end-to-end runs are the agent's and were not rerun.
 For the owner: the panel is still 120 by 208 px, because every larger place moves something other
 specs measure; the two wider layouts described above need the owner's choice. The placeholder now
 reads "A point in a finished run (soon)"; removing it instead needs one more spec line changed.
+
+## Layout A and the placeholder removed (owner, 2026-12-03)
+
+Worktree `~/.hazbot-worktrees/saved-runs-v4`, branch `saved-runs-shelf`, on `34bd6f0`. Done by Opus 5.5 for the
+orchestrator, who commits. No git state changed. No network, model API, new dependency or money was used.
+
+**Status:**
+
+- The layout, the placeholder removal, the font fix and the re-measure of Hazbot's home are DONE.
+- The e2e gate is INCOMPLETE:
+  - 5 of the 8 counted specs passed;
+  - `geometry` and `m4a` failed once each, at steps this change does not reach (see below);
+  - `page-change` found no gap in 3 hours;
+  - `m2` was not run.
+
+The owner's words (2026-12-03): "1) Layout A; 2) Remove the placeholder". "Layout A" is "With a freer hand"
+above: shrink Hazbot's home to about 120 px and widen the shelf. The brief also asked for the "Next page" status
+line's font to match the page's other status text.
+
+### First pass: bailed out, then the orchestrator's ruling
+
+The first pass set the home to 120 px. Hazbot still rested at the old home's centre, as measured in the shots run
+started 08:38:06:
+
+- Hazbot's foot was at x = 84, its hand at x = 124, against a panel starting at x = 128.
+- Its hat overlapped the shelf.
+
+The cause:
+
+- `main.ts:92` mounts Hazbot and measures its home before `thinking.ts:348` sets `data-engine="causal"`, which
+  narrows the home.
+- `hazbot.ts` re-measured the home only on a window resize.
+
+The pass bailed out. The orchestrator then ruled (2026-12-03, not the owner):
+
+- Re-measure the home whenever its box changes, with a `ResizeObserver` on `.surface-home` in `hazbot.ts`. Reuse
+  the window-resize path, disconnect on teardown, and guard against a missing `ResizeObserver`.
+- Keep the two-column 168 px strip.
+- The orchestrator will put the smaller-thumbnail trade-off (below) to the owner.
+
+### The re-measure (`apps/activity/src/features/home-watch.ts`, new; `hazbot.ts`)
+
+- `rehome(character, point)` sets the new resting place. A character whose foot is within 1 px of its old home is
+  put at the new one at once, with `setPosition`. A character elsewhere keeps its place, and goes to the new home
+  when next sent there.
+- The window-resize handler and the new observer both call `rehome`, as `follow()`.
+- `watchHome(el, onChange)` wraps the `ResizeObserver` and returns its disconnect. Where `ResizeObserver` is
+  absent (jsdom), it does nothing.
+- `Hazbot` gains `dispose()`, which removes the resize listener and disconnects the observer. Nothing called a
+  teardown before, and nothing calls `dispose()` yet.
+- Behaviour change, recorded: before, a window resize changed only the stored home. Now a Hazbot resting at home
+  also moves to the new home.
+- Unit test: `apps/activity/src/features/home-watch.test.ts`, 4 tests. `hazbot.ts` itself is not unit-testable
+  (it loads the glTF model).
+- Result in the after-shots run, every panel shot:
+  - Hazbot's foot is at x = 60, the 120 px home's centre;
+  - its hands are at x ≈ 20 and ≈ 100;
+  - the panel starts at x = 128.
+  In the pictures, Hazbot spans about x 5–115. Hazbot fits at its normal size (150 px tall), so the home was not
+  widened.
+
+### Sizes at 1280 x 800, with `engine=causal`
+
+| | Before | After |
+|---|---|---|
+| Hazbot's home (`.surface-home`) | 0,510, 168 x 208 | 0,510, 120 x 208 |
+| Hazbot's resting foot | x 84, y 690 | x 60, y 690 |
+| Shelf panel (`.saved-runs`) | 176,510, 120 x 208 | 128,510, 168 x 208 |
+| Thinking region | 12,16, 288 x 484 | unchanged (`saved-runs.spec.ts` layout notes) |
+| Simulation | 300,16, 960 x 702 | unchanged |
+| Cards to a row | 1 | 2; an opened card takes the whole row |
+| Closed thumbnail | 100 x 57 (static harness) | 67 x 38 |
+| Opened thumbnail | full width, 403:229 | 148 x 60, cropped |
+| Opened card's outcome line | cut by the panel's bottom | fully inside the list |
+| Closed cards in view | about 1.7 | about 3 to 4 (rows of 101–140 px in a list 161–178 px tall) |
+
+**The trade-off, for the owner (via the orchestrator).** The note's "130 px thumbnails, two to a row" needs the
+full-width 288 px band. That band cannot share the bottom band with Hazbot's home: `saved-runs.spec.ts` asserts
+that the panel never meets the home. So the closed thumbnails are SMALLER than before, 67 x 38 against about
+100 x 57, while more cards show at once.
+
+### Every file changed
+
+`apps/activity/index.html`:
+
+- `.surface[data-engine="causal"] .surface-home`: width 168 → 120 px.
+- `.saved-runs`: width 120 → 168 px; gap 6 → 4; padding `8px 6px 6px` → `6px 6px 4px`.
+- `.saved-runs-shelf`:
+  - `grid-template-columns: repeat(2, minmax(0, 1fr))`;
+  - `align-items: start`;
+  - padding `4px 6px 6px` → `2px 6px 4px`.
+- New: `.saved-card:has(> .saved-card-details[open]) { grid-column: 1 / -1; }`.
+- `.saved-card-thumb`: height 50px → `auto` with `aspect-ratio: 403 / 229`. When opened: `height: 60px`.
+- `.saved-card-words`: line-height 1.25 → 1.2. `.saved-card-body`: padding-top 6 → 5.
+- `.page-change-why`: `font: 400 11px/1.2 system-ui, sans-serif`, which replaces `font-size: 11px;
+  line-height: 1.2`. It rendered in Times before.
+- The block comment gains a "Layout A" paragraph.
+
+`apps/activity/src/features/thinking.ts`: the placeholders are `["A graph", "A snapshot"]`. "A point in a finished
+run (soon)" is removed, and its comment is updated. No other wording changed.
+
+`apps/activity/src/features/hazbot.ts`, `home-watch.ts` (new) and `home-watch.test.ts` (new): see above.
+
+`apps/activity/e2e/design-shots.skip.ts` (a tool, not a spec):
+
+- `DESIGN_PREFIX` and `DESIGN_ONLY` select the file names.
+- Each panel shot logs a `MEASURE` line: panel, list, home, Hazbot's points, cards, pictures, and whether an
+  opened card's outcome is fully visible.
+- The panel shot's clip is clamped at x ≥ 0.
+
+### Every changed spec assertion
+
+| File:line | Old | New | Reason |
+|---|---|---|---|
+| `apps/activity/e2e/thinking.spec.ts:60` | `toHaveCount(3)` | `toHaveCount(2)` | one placeholder removed (owner) |
+| `apps/activity/e2e/thinking.spec.ts:62` | `toHaveText("A point in a finished run (soon)")` | `toHaveText("A graph (soon)")` | the first placeholder is now "A graph (soon)" |
+
+No other spec or test line changed. No pinned geometry value moved: every home and panel check is relational
+(inside, left of, not meeting).
+
+### Screenshots (`docs/completion/DESIGN-shots/`)
+
+**After:** `layoutA-*.jpg`, 11 files, retaken after the re-measure:
+
+- Run started 11:04:48, load 11.77, no other Playwright run.
+- Result: `1 passed (12.9m)`, exit 0.
+- Port 5451, with the config given above.
+
+**Before:** `layoutA-before-*.jpg` are COPIES of this design pass's own shots, with the same names after the
+prefix. `git diff a799031 34bd6f0 -- apps/activity` is empty, so they show the same code. A fresh before-run
+waited about an hour with no gap (load 23–37), and I stopped it.
+
+Looked at, and measured:
+
+- **The opened card's outcome line is fully visible.**
+  - `09-card-open-panel`, with "Saved." showing: "Burned 677 acres before it stopped" is at y 669.7–698.3; the
+    list runs 553.3–714.0.
+  - `16-moment-open-panel`: "Burned 677 acres by the pause" is at y 665.3–693.9; the list runs 535.6–714.0.
+  - Both measure `burnedFullyVisible: true`.
+- **Nothing overlaps.** Hazbot (about x 5–115, hand at most x 100.2) is clear of the panel (x ≥ 128). The panel
+  is clear of the thinking region, which ends at y 500, and of "Next page". The cards do not overlap each other.
+- The thinking box shows two placeholders, "A graph (soon)" and "A snapshot (soon)" (`layoutA-12-attached-two.jpg`).
+- The graph, the set-up and "Remove from shelf" of an opened card still need a scroll inside the list.
+
+### End-to-end runs (`--workers=1`, port 5451, unedited except `thinking.spec.ts` lines 60 and 62)
+
+Each run was started by a script that waited until `pgrep -f "node .*bin/playwrigh[t] test"` was empty and the
+1-minute load was at most 15, checked twice 5 s apart. No run started under a collision.
+
+| Spec | Start (load) | Literal summary | Exit |
+|---|---|---|---|
+| `thinking` | 11:18:31 (13.72) | `2 passed (8.2m)` | 0 |
+| `hazbot-on-surface` | 11:27:35 (12.98) | `1 passed (3.1m)` | 0 |
+| `geometry` | 11:54:34 (12.42) | `1 failed`, line 312: after Spark and a terrain click, no spark within 10 s | 1 |
+| `saved-runs` | 12:44:29 (7.30) | `2 passed (12.0m)`; layout notes: panel `{"x":128,"y":510,"width":168,"height":208}`, home `{"x":0,"y":510,"width":120,"height":208}`, thinking `{"x":12,"y":16,"width":288,"height":484}` | 0 |
+| `attach` | 12:57:57 (12.47) | `1 passed (8.0m)`; the load reached 166 by its end | 0 |
+| `m4a` (1440 x 900) | 13:10:33 (12.94) | `1 failed` (31.7m), line 572: `inspector-loaded-banner` not visible within 15 s after loading the exported JSONL in a fresh profile | 1 |
+| `page-change` | not started | **no gap**: the gate waited 13:43 to 16:43 (one other agent's `replay-exact.spec.ts` ran throughout, load 17–30) | — |
+| `m2` | not started | stopped after `page-change`'s no-gap | — |
+
+On the two failures (diagnosis, not proven):
+
+- **`geometry`** loads `/` with no `engine=`, so none of the Layout A CSS applies. Its home is the plain 168 px
+  column, and its box never changes after mount. Line 312 is the same intermittent step recorded in
+  `docs/completion/GOAL-B.md` ("no spark registered within 10 s"); the load rose to 19 during the run.
+- **`m4a`** passed every save, reload, page-change and attach step and the export. It failed only at the fresh
+  profile's file load, a step in the inspector that this change does not touch. In the design pass the same spec
+  took 11.9 minutes; this run took 31.7, with the load at 38–166 around it.
+- Reruns of both were queued, then stopped with the rest at the 3-hour limit.
+
+### Gates (rerun on the final tree)
+
+- `npx tsc --noEmit`: exit 0 in `packages/contracts`, `packages/sim-host` and `apps/activity`.
+- `npx vitest run`:
+  - contracts: `Tests 46 passed (46)`;
+  - sim-host: `Tests 122 passed (122)`;
+  - activity: `Test Files 83 passed (83)`, `Tests 1638 passed | 2 skipped (1640)`. The baseline was 1634; the
+    4 new tests are in `home-watch.test.ts`.
+- `npm run test:scripts`: `tests 47`, `pass 47`, `fail 0`.
+- `node scripts/check-no-notify.mjs`: `check-no-notify: ok (1 git repo(s) checked)`.
+- `node scripts/pedagogy-check.mjs`: `pedagogy-check: 11 check(s) passed, 0 skipped`.
+- `HAZBOT_WRITE_FIXTURES=1 npx vitest run` in `apps/activity`: `1638 passed | 2 skipped`. Then
+  `git diff --exit-code -- fixtures/wildfire-model`, run from the worktree root (the folder is at the root): exit 0.
+
+### Not verified
+
+- `page-change` and `m2`: not run (no gap).
+- `geometry` and `m4a`: each failed once, and neither was rerun.
+- Hazbot's re-placement on a window resize, and the case where the home changes while Hazbot is away from it.
+- 1440 x 900 and 1024 x 768 after-shots: not retaken.
+- Hazbot pointing or standing aside next to the wider panel.
+- The "before" thumbnail size (100 x 57) comes from a static model of the panel's DOM in my scratch directory, not
+  from the page.
+- Not seen by a person; only Playwright screenshots (Chrome, SwiftShader), read by me.
