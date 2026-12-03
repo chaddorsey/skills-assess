@@ -457,7 +457,7 @@ a unit's agent runs the specs its Verification names; the orchestrator additiona
 
 ### Wave 0
 
-- [ ] **V0: Can our page take the picture?** — Model: Opus 5.5
+- [x] **V0: Can our page take the picture?** — Model: Opus 5.5
 
 **Goal:** Settle K7 before anything is built on it.
 
