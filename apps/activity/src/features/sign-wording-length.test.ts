@@ -52,24 +52,10 @@ const uncaptured = (t: string): string[] => {
 const row = (id: string, chars: number, s: string, f: SignFit) =>
   `${id.padEnd(9)} ${String(chars).padStart(3)}  ${s.padEnd(9)} ${f.layout.padEnd(7)} ${`${f.cols}x${f.rows}`.padEnd(5)} ${f.px.toFixed(1).padStart(4)} px ${String(f.lines).padStart(2)} lines  ${`${f.boardPx.w}x${f.boardPx.h}`.padEnd(13)} ${f.overflow ? "OVERFLOW" : "fits"}`;
 
-// Plan 012 G13d: nineteen wordings (eleven, then the owner's eight); fourteen unmeasured, five measured.
-// Pinned: the sign wordings the committed metrics cannot measure, each with what was not captured.
-const UNMEASURED: Record<string, string[]> = {
-  "ST-W-002": ["yo", "u "],
-  "ST-W-004": ["An"],
-  "ST-W-005": ["yo", "u "],
-  "ST-W-009": ["yo", "u "],
-  "ST-W-030": ["yo", "u "],
-  "ST-W-040": ["yo", "u "],
-  "ST-W-043": ["Y", "Yo", "u ", "yo"],
-  "ST-X-001": ["Y", "Yo", "u "],
-  "ST-F-002": ["d;"],
-  "ST-F-007": ["yo", "u "],
-  "ST-F-018": ["Y", "Yo", "u ", "yo", "xp"],
-  "ST-F-024": ["yo", "u "],
-  "ST-F-025": ["Y", "Yo", "u "],
-  "ST-F-029": ["xt"],
-};
+// Plan 012 G13d: nineteen wordings (eleven, then the owner's eight). After the capture of 2026-12-03
+// (`HAZBOT_WRITE_SIGN_METRICS=1`, `family-pages-long.spec.ts` on 9c42d46, 7 passed) the committed metrics
+// measure every one of them, so none is unmeasured and every fit is asserted.
+const UNMEASURED: Record<string, string[]> = {};
 
 describe("plan 012 G13c: approved sign wordings on the family's signs (plan 008 amendment 17's check)", () => {
   it("nineteen sign wordings; the ones the committed metrics cannot measure are pinned (unmeasured)", () => {
@@ -80,7 +66,8 @@ describe("plan 012 G13c: approved sign wordings on the family's signs (plan 008 
 
   it("stagger: every MEASURED sign wording fits every sibling's board at >= 14 px, no overflow", () => {
     const measured = Object.entries(WORDINGS).filter(([id]) => !(id in UNMEASURED));
-    expect(measured.map(([id]) => id)).toEqual(["ST-W-003", "ST-W-010", "ST-W-041", "ST-W-042", "ST-F-021"]);
+    expect(measured.map(([id]) => id)).toEqual(Object.keys(WORDINGS));
+    expect(measured).toHaveLength(19);
     const lines: string[] = [];
     const over: string[] = [];
     for (const [id, text] of measured)
@@ -104,6 +91,6 @@ describe("plan 012 G13c: approved sign wordings on the family's signs (plan 008 
       for (const sib of SIBLINGS) lines.push(`${row(id, text.length, sib, signFits(text, metrics.cellPx[sib]!, measure, "stagger", metrics.gap))}  (estimate)`);
     }
     console.log(`SIGN-WORDING-LENGTH stagger, unmeasured (estimates)\n${lines.join("\n")}`);
-    expect(lines.length).toBeGreaterThan(0);
+    expect(lines).toEqual([]);
   });
 });
