@@ -1568,7 +1568,7 @@
     "reason": "The model has no view of the fuel left after a burn."
    },
    "settles": {
-    "measure": "No observation in the running simulation settles what a burned cell holds: it would need a fuel-remaining view after the burn. One part could be observed: after a run ends, without Restart or Clear All, place a spark inside the burned area, Start, and record whether any burned cell burns again. Whether the simulation lets a spark be placed and a run started there without a reset is not established."
+    "measure": "No observation in the running simulation settles what a burned cell holds: it would need a fuel-remaining view after the burn. Measured (012-G5b, docs/completion/012-G5b.md section 3, a4p1): it cannot be observed. A run's end disables Spark, Start and Setup; Restart and Clear All return every burned cell to unburnt before a spark can be placed. No observation in the running simulation settles it."
    },
    "basis": {
     "cannotShow": [
@@ -2115,7 +2115,7 @@
     "reason": "The model has no view of the fuel left after a burn."
    },
    "settles": {
-    "measure": "No observation in the running simulation settles what a burned cell holds: it would need a fuel-remaining view after the burn. One part could be observed: after a run ends, without Restart or Clear All, place a spark inside the burned area, Start, and record whether any burned cell burns again. Whether the simulation lets a spark be placed and a run started there without a reset is not established."
+    "measure": "No observation in the running simulation settles what a burned cell holds: it would need a fuel-remaining view after the burn. Measured (012-G5b, docs/completion/012-G5b.md section 3, a4p1): it cannot be observed. A run's end disables Spark, Start and Setup; Restart and Clear All return every burned cell to unburnt before a spark can be placed. No observation in the running simulation settles it."
    },
    "basis": {
     "cannotShow": [

@@ -1558,7 +1558,8 @@
         }
       ],
       "flags": [
-        "The model has no fuel-remaining view (tested_by needs), so no source says what it holds after a burn."
+        "The model has no fuel-remaining view (tested_by needs), so no source says what it holds after a burn.",
+        "Measured (012-G5b, docs/completion/012-G5b.md section 3): no student action can put fire on burned ground (see the reveal entry's settles); by the engine code, only unburnt cells ignite (a code reading, not observable)."
       ],
       "basis": {
         "node": "data: docs/pedagogy/store/statements.json statements[ST-W-023].misconception",
@@ -1823,7 +1824,9 @@
           "reason": "It touches a dimension (above)."
         }
       ],
-      "flags": [],
+      "flags": [
+        "Measured (012-G5b, docs/completion/012-G5b.md section 5, data in docs/completion/012-G5b-data/a3p5-runs.json and a4p6-firelines.json): Forest With Suppression showed 0 survivors in 1,589 burned cells (3 runs); Forest 63 of 620 (about 10%, upstream's fireSurvivalProbability 0.1). In the model only Forest cells at Low burn index are drawn as survivors: the difference shows on the map, by a rule in the model, not through the fuel."
+      ],
       "basis": {
         "node": "data: docs/pedagogy/store/statements.json statements[ST-W-028].knowledge",
         "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-028].kind",
@@ -1910,7 +1913,7 @@
         }
       ],
       "flags": [
-        "The model has no fuel-remaining view (tested_by needs); no source says whether a burned cell can burn again in the model."
+        "Measured (012-G5b, docs/completion/012-G5b.md section 3): no student action can put fire on burned ground (see the reveal entry's settles); by the engine code, only unburnt cells ignite (a code reading, not observable)."
       ],
       "basis": {
         "node": "data: docs/pedagogy/store/statements.json statements[ST-W-029].misconception",

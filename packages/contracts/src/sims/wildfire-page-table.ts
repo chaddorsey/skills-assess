@@ -164,14 +164,13 @@ const PAGES = "docs/pedagogy/wildfire-model/PAGES.md";
 const PRESETS = "docs/research/pedagogy/12-presets.md";
 
 export const WILDFIRE_PAGE_TABLE_UNKNOWNS = [
-  "Nothing in this table was measured in the running simulation. What each page offers, starts from and draws is read from upstream's source through docs/research/pedagogy/12-presets.md, which says of itself that nothing in it was run in a browser (lines 3-5) and marks the values it computed.",
-  "Whether the preset sparks on a4p1, a4p4 and a4p6 can be dragged apart before the first Start is not established: by the code each marker is draggable, upstream's own spec lists it as something to confirm by hand, and docs/research/pedagogy/12-presets.md lines 317-326 did not confirm it either way.",
+  "Measured in the running simulation on 2026-12-03 (docs/completion/012-G5b.md; data in docs/completion/012-G5b-data/): zones, wind, preset sparks, Setup's vegetation, drought, terrain and wind offers, tools, displays and drawn towns equal this table on all eleven pages (13 fields each, 0 differences). Outcomes, colours and the graph's drawing were not measured.",
 ] as const;
 
-const SPARK_UNKNOWN: WildfirePageFlag = {
-  kind: "unknown",
+const SPARK_NOTE: WildfirePageFlag = {
+  kind: "note",
   field: "offered",
-  text: `The page's preset places every spark it allows, so the Spark button is disabled; whether the student can still drag a spark marker before the first Start is not established (${PRESETS}:322-326). The table records the sparks as the preset's.`,
+  text: "Measured with a mouse (012-G5b, docs/completion/012-G5b.md section 2): the preset sparks could not be dragged, before Start or after Restart (8 press points per page); a spark the student places can be dragged before Start. Why the preset sparks do not move is not established; the code gives both kinds of marker the same drag handler.",
 };
 
 const WIND_DEFAULTS = { min: 0, max: 30, step: 1, unit: "mph" } as const;
@@ -530,7 +529,8 @@ export const WILDFIRE_PAGE_TABLE = [
       { kind: "disagreement", field: "asks", text: "The page says each of the three towns is a similar distance from the spark (PAGES.md:1566). " + PRESETS + ":352-354 computes (not measured in a browser) 14,635 ft to Rolling Rock, 26,452 ft to Sunrise and 32,733 ft to Hillsboro. Both are recorded; nothing here resolves them." },
       { kind: "note", field: "start", text: `The preset is defaultTwoZoneFixedTerrain with sparks [[74500,34420],[74500,34420]] from RUNGS; upstream's own URL table gives preset defaultTwoZone with no sparks, which ${PRESETS}:425-431 reads as stale. The embed URL in PAGES.md:1588 agrees with RUNGS. Zone 1 is Foothills/Grass/Medium Drought and zone 2 Foothills/Shrub/Mild Drought; wind is 10 mph from the west (model 2, 270.5 degrees).` },
       { kind: "note", field: "displays", text: `Nine towns are in the preset's set; only the three whose terrain type matches a zone (Foothills) are drawn: Rolling Rock, Sunrise, Hillsboro. A run's outcome still reports all nine (${PRESETS}:362-365).` },
-      SPARK_UNKNOWN,
+      { kind: "note", field: "asks", text: "Measured (012-G5b section 4): eight runs of this page as it loads, nothing changed, did not agree. Sunrise was reached in 6 of 8 runs, Rolling Rock in 2, Hillsboro in 0; Zone 2 burned between 7,260 and 49,133 acres. A run's outcome also reports undrawn towns burned: Peaksburg and Evensville in 6 of 8." },
+      SPARK_NOTE,
     ],
   },
   {
@@ -569,7 +569,7 @@ export const WILDFIRE_PAGE_TABLE = [
       { kind: "note", field: "targets", text: "Fire lines and helitack are not frame variables. They are listed as named extras because the page's investigation is to use them. The page's text compares nothing explicitly; it asks the student to run several times trying the different features, so runs are listed as the comparison." },
       { kind: "note", field: "tools", text: `The fire line and the helitack become clickable after Start. One fire line at a time (1,500 to 15,000 ft), then a one-day wait; one helitack drop at a time, then a 240-minute wait (${PRESETS}:328-336). The page's last question is about that limitation (PAGES.md:1929).` },
       { kind: "note", field: "start", text: "The page says not to change the setup; the simulation does not enforce it (" + PRESETS + ":317-326). Wind is 20 mph from 100 degrees (model 4); three sparks at one point in the Foothills zone; all zones No Drought." },
-      SPARK_UNKNOWN,
+      SPARK_NOTE,
     ],
   },
   {
@@ -613,7 +613,7 @@ export const WILDFIRE_PAGE_TABLE = [
       { kind: "disagreement", field: "start", text: PRESETS + ":317-318 says that on rungs 8, 9 and 10 the page tells the student not to change the setup. The page text read here (PAGES.md:1977-2050) has no such instruction on a4p6; its instructions say only to run the model, then run it again with firelines and helitacks. The table records leaveAlone as empty. Both are recorded; nothing here resolves them." },
       { kind: "note", field: "displays", text: "The burn index is shown because the page's URL does not set showBurnIndex and the upstream default is on (" + PRESETS + ":311). Of the nine towns in the preset's set, three are drawn: Hillsboro, Peaksburg, Meadowland." },
       { kind: "note", field: "start", text: "Wind is 30 mph from 265 degrees (model 6), the top of the slider; three sparks at one point in the Mountains zone; zone 1 Mountains/Forest/Mild Drought, zone 2 Foothills/Shrub/Medium Drought, zone 3 Plains/Shrub/Medium Drought." },
-      SPARK_UNKNOWN,
+      SPARK_NOTE,
     ],
   },
   {

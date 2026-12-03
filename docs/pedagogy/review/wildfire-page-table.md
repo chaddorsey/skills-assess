@@ -10,11 +10,7 @@ How to fill it in. Each section ends with an `Owner: approve | change:` line, an
 
 ## What was not measured
 
-Unknown: Nothing in this table was measured in the running simulation. What each page offers, starts from and draws is read from upstream's source through docs/research/pedagogy/12-presets.md, which says of itself that nothing in it was run in a browser (lines 3-5) and marks the values it computed.
-
-Owner: approve | change:
-
-Unknown: Whether the preset sparks on a4p1, a4p4 and a4p6 can be dragged apart before the first Start is not established: by the code each marker is draggable, upstream's own spec lists it as something to confirm by hand, and docs/research/pedagogy/12-presets.md lines 317-326 did not confirm it either way.
+Unknown: Measured in the running simulation on 2026-12-03 (docs/completion/012-G5b.md; data in docs/completion/012-G5b-data/): zones, wind, preset sparks, Setup's vegetation, drought, terrain and wind offers, tools, displays and drawn towns equal this table on all eleven pages (13 fields each, 0 differences). Outcomes, colours and the graph's drawing were not measured.
 
 Owner: approve | change:
 
@@ -652,7 +648,11 @@ Owner: approve | change:
 
 Owner: approve | change:
 
-6. unknown (about offered): The page's preset places every spark it allows, so the Spark button is disabled; whether the student can still drag a spark marker before the first Start is not established (docs/research/pedagogy/12-presets.md:322-326). The table records the sparks as the preset's.
+6. note (about asks): Measured (012-G5b section 4): eight runs of this page as it loads, nothing changed, did not agree. Sunrise was reached in 6 of 8 runs, Rolling Rock in 2, Hillsboro in 0; Zone 2 burned between 7,260 and 49,133 acres. A run's outcome also reports undrawn towns burned: Peaksburg and Evensville in 6 of 8.
+
+Owner: approve | change:
+
+7. note (about offered): Measured with a mouse (012-G5b, docs/completion/012-G5b.md section 2): the preset sparks could not be dragged, before Start or after Restart (8 press points per page); a spark the student places can be dragged before Start. Why the preset sparks do not move is not established; the code gives both kinds of marker the same drag handler.
 
 Owner: approve | change:
 
@@ -734,7 +734,7 @@ Owner: approve | change:
 
 Owner: approve | change:
 
-4. unknown (about offered): The page's preset places every spark it allows, so the Spark button is disabled; whether the student can still drag a spark marker before the first Start is not established (docs/research/pedagogy/12-presets.md:322-326). The table records the sparks as the preset's.
+4. note (about offered): Measured with a mouse (012-G5b, docs/completion/012-G5b.md section 2): the preset sparks could not be dragged, before Start or after Restart (8 press points per page); a spark the student places can be dragged before Start. Why the preset sparks do not move is not established; the code gives both kinds of marker the same drag handler.
 
 Owner: approve | change:
 
@@ -820,7 +820,7 @@ Owner: approve | change:
 
 Owner: approve | change:
 
-5. unknown (about offered): The page's preset places every spark it allows, so the Spark button is disabled; whether the student can still drag a spark marker before the first Start is not established (docs/research/pedagogy/12-presets.md:322-326). The table records the sparks as the preset's.
+5. note (about offered): Measured with a mouse (012-G5b, docs/completion/012-G5b.md section 2): the preset sparks could not be dragged, before Start or after Restart (8 press points per page); a spark the student places can be dragged before Start. Why the preset sparks do not move is not established; the code gives both kinds of marker the same drag handler.
 
 Owner: approve | change:
 

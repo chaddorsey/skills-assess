@@ -16,7 +16,7 @@
     "The owner, 2026-12-03, on the questions (all six answered with the first option, the recommendation): Q1, one to three triads per claim (\"Keep one to three per claim, dropping TR-W-07 or TR-W-19 if five is too many\"); the owner also marked TR-W-07 and TR-W-19 keep, so no triad is dropped here, and where a claim has more than three the triads to retire are put to the owner (docs/completion/012-G13b.md).",
     "Q2: the card's fourth answer, \"Can't test -- this statement is an opinion.\" (unit G15, not built), is for opinions only; a separate \"this model cannot test it\" answer is kept in mind and not built.",
     "Q3: the bank stays free of pages; a chooser (a script or a model) combines it with the page the student is on. The owner's note: \"Ideally we'll get to the open page for this; for other sequential cases, it will likely be tied\".",
-    "Q4: ST-F-024 gets no Agree; TR-F-11 stays only as the example of an untestable sign. Q5: the eight proposed rivals and opinions were reviewed in one batch (the proposals below carry the result). Q6: no triad for the four wildfire claims the model cannot show (ST-W-007, 023, 029, 038); ST-W-023 and 029 are revisited after the G5b measurement.",
+    "Q4: ST-F-024 gets no Agree; TR-F-11 stays only as the example of an untestable sign. Q5: the eight proposed rivals and opinions were reviewed in one batch (the proposals below carry the result). Q6: no triad for the four wildfire claims the model cannot show (ST-W-007, 023, 029, 038); ST-W-023 and 029 were to be revisited after the G5b measurement; answered by measurement (012-G5b, 2026-12-03): no student action can place fire on burned ground, so there is no route to a triad, and they stay without one.",
     "No first person on a family sign. The owner on TR-F-13: \"\\\"Where levees are…\\\" \\\"Where levees are located/placed\\\" -- not \\\"I\\\" since the student is refuting the family member but taking on the claim\"; on TR-F-01 and TR-F-02: \"\\\"I picked\\\" doesn't work for family signs\". Every position's signWords says what its sign reads; a statement written in the first person reads on the sign in a sign wording (signWordings), proposed for the owner's approval; the statement card keeps the approved wording.",
     "The mechanism rule. The owner on TR-W-04: \"Mechanism stuff is something we need to think about differently -- we need to identify ways to refute or test mechanisms if we're going to put them on cards\"; on TR-W-05: \"This last one is refutable in this case -- incorrect statements that pose a mechanism are okay, because they can be proven wrong so the mechanism must also be flawed\"; on the gap statement GAP-W-10 (ST-W-048, withdrawn): \"I'd take this out -- too tied to untestable mechanism so it confuses and carries the potential of reinforcing the wrong mechanism without any chance to deny it\". So a sign may carry a statement that names a mechanism only if (a) it is false in the model and a named run or comparison refutes it (the sign records which G3 entry: mechanism.refutedBy), or (b) it is true and a run can show the mechanism itself (mechanism.shownBy and the G3 read). A true mechanism the model cannot test is never on a sign; one the owner kept before this rule was reworked (TR-W-10, 2026-12-03) so that it meets the rule.",
     "The owner, 2026-12-03, on the fifteen wordings and four decisions: \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\". 1 to 15 approved as worded (ST-F-032's card wording confirmed; PROP-F-O3, PROP-W-C1 and the twelve sign wordings approved); A, PROP-F-R1's card wording is the impersonal form too; B, TR-W-19 retired (ST-W-011 keeps TR-W-04, 05, 06, 07, 20); C, TR-W-10 reworked to meet the mechanism rule (one new sentence, PROP-W-C2, proposed); D, PROP-F-O3 stays an opinion. Applied in docs/completion/012-G13b.md, \"The owner's answers applied\".",
@@ -2023,7 +2023,7 @@
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-028",
-          "leadsTo": "Bolstering it means the same two forests, zoomed in after the burn. G1 records small unburnt islands in the regular forest, and G3 sends whether suppression forest ever shows survivors to G5b.",
+          "leadsTo": "Bolstering it means the same two forests, zoomed in after the burn. Measured (012-G5b, data in docs/completion/012-G5b-data/a3p5-runs.json): Forest With Suppression is never drawn with survivors (0 of 1,589 burned cells) and Forest about 10%, by a model rule, not the fuel.",
           "signWords": {
             "source": "table"
           }
@@ -2234,7 +2234,7 @@
       },
       "flags": [
         "ST-W-046 is not an opinion: whether the card's fourth answer (\"this statement is an opinion\") fits a statement the model cannot test is open (see the completion note).",
-        "G3 owner review 6: whether Forest With Suppression is ever drawn with surviving trees goes to G5b."
+        "Measured (012-G5b, docs/completion/012-G5b.md): Forest With Suppression is never drawn with survivors (0 of 1,589 burned cells, 3 runs); Forest about 10% (63 of 620, 6 runs). In the model only Forest cells at Low burn index can be drawn as survivors: a model rule, not the fuel."
       ],
       "basis": [
         "G1 ST-W-028 (true), ST-W-022 (false); ST-W-046 is G1 \"about: outside-the-model\".",
@@ -2280,7 +2280,7 @@
           "endsAt": "refutes-rival",
           "established": false,
           "reveal": "ST-W-041",
-          "leadsTo": "Refuting it means runs that differ only in where the tools go, showing the towns reached change with placement. Whether repeats of one set-up agree is G5b's question, so this path is not established.",
+          "leadsTo": "Refuting it means runs that differ only in where the tools go, showing the towns reached change with placement. Measured (012-G5b, a4p1, 8 runs): repeats of one set-up disagree on the towns reached (Sunrise 6 of 8, Rolling Rock 2, Hillsboro 0), so each placement needs repeated runs and the path is not established until a comparison with repeats is run.",
           "signWords": {
             "source": "table"
           }
@@ -3297,12 +3297,12 @@
     {
       "claim": "ST-W-023",
       "reason": "The model has no view of the fuel left after a burn (G3 cannotShow), and its true counterpart is stated nowhere (G1). No run could settle any sign built on it.",
-      "needs": "G5b's measurement of whether a spark in a burned area tests part of it (G3 owner review 6); then a triad with a proposed counterpart."
+      "needs": "G5b measured that no student action can place fire on burned ground (012-G5b.md section 3); no triad (stays as owner ruling Q6)."
     },
     {
       "claim": "ST-W-029",
       "reason": "As ST-W-023: no fuel-remaining view (G3 cannotShow); counterpart stated nowhere.",
-      "needs": "As ST-W-023."
+      "needs": "G5b measured that no student action can place fire on burned ground (012-G5b.md section 3); no triad (stays as owner ruling Q6)."
     },
     {
       "claim": "ST-W-038",

@@ -36,7 +36,7 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 | Misconception statements whose counterpart is on a node they do not compete with | 0 |
 | Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 10: ST-W-007, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-020, ST-W-023, ST-W-027, ST-W-029, ST-W-038 |
 | Claims with a cause, outcome or direction left empty | 9 |
-| Claims with at least one flag | 14 |
+| Claims with at least one flag | 15 |
 
 **The vocabulary** a relation may name (read from the code by the script):
 
@@ -381,6 +381,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Dimensions:** materials (fuel; reading: Fuel is a material.)
 - **Systems:** S1 (reading: It touches a dimension (above).); S6 (reading: Answering it meets something the model cannot show (tested_by: needs a fuel-remaining view after the burn).)
 - **Flag:** The model has no fuel-remaining view (tested_by needs), so no source says what it holds after a burn.
+- **Flag:** Measured (012-G5b, docs/completion/012-G5b.md section 3): no student action can put fire on burned ground (see the reveal entry's settles); by the engine code, only unburnt cells ignite (a code reading, not observable).
 - Owner: approve | change:
 
 ### ST-W-028 · effect · knowledge statement
@@ -397,6 +398,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Misconception statements that name it as their counterpart:** none
 - **Dimensions:** materials (vegetation; data: FRAME_VARIABLE_DIMENSION); space (unburnt islands; reading: Where, inside the burned area, trees are left.)
 - **Systems:** S1 (reading: It touches a dimension (above).)
+- **Flag:** Measured (012-G5b, docs/completion/012-G5b.md section 5, data in docs/completion/012-G5b-data/a3p5-runs.json and a4p6-firelines.json): Forest With Suppression showed 0 survivors in 1,589 burned cells (3 runs); Forest 63 of 620 (about 10%, upstream's fireSurvivalProbability 0.1). In the model only Forest cells at Low burn index are drawn as survivors: the difference shows on the map, by a rule in the model, not through the fuel.
 - Owner: approve | change:
 
 ### ST-W-029 · mechanism · misconception statement
@@ -415,7 +417,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - Gap (for unit G2): What burning leaves behind is stated nowhere as its own statement.
 - **Dimensions:** materials (fuel; reading: Fuel is a material.)
 - **Systems:** S1 (reading: It touches a dimension (above).); S6 (reading: Answering it meets something the model cannot show (tested_by: needs a fuel-remaining view after the burn).)
-- **Flag:** The model has no fuel-remaining view (tested_by needs); no source says whether a burned cell can burn again in the model.
+- **Flag:** Measured (012-G5b, docs/completion/012-G5b.md section 3): no student action can put fire on burned ground (see the reveal entry's settles); by the engine code, only unburnt cells ignite (a code reading, not observable).
 - Owner: approve | change:
 
 ### ST-W-038 · mechanism · misconception statement
