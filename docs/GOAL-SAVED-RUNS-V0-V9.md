@@ -2,7 +2,7 @@
 
 On the wildfire page with `engine=causal`, let a student save a run or a paused moment, browse saved items as cards, and attach them to their idea as supporting or going against it (M4a); then replay a saved item exactly, not counted as a new run (M4b).
 
-Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, no remote. Work only in worktree `~/.hazbot-worktrees/saved-runs`, branch `saved-runs` (from `mvp` at `8fc9d72`) Never edit or commit anywhere else. Precondition, else bail out: plan 009's status line says "complete".
+Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, no remote. Work only in worktree `~/.hazbot-worktrees/saved-runs`, branch `saved-runs` (from `mvp` at `8fc9d72`) Never edit or commit anywhere else. Precondition, else bail out: plan 009's status says "complete".
 
 **Read before starting:** `docs/plans/2026-11-30-005-feat-saved-runs-wildfire-plan.md`: "Start-of-work assessment" (it wins over the text below it and holds the owner's answers B1 to B5), then "Start here". The plan governs; where the two differ, the plan wins. Gates A, B and C are as the assessment's item A3 defines them.
 
@@ -31,4 +31,4 @@ Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, no remote. Work only in worktree `~
 
 **Bail out and report — do not decide:** an unnamed patch seems necessary or a named one will not apply; exact replay needs a fixed timestep or a change to the live loop; attaching changes the characterised learner state or policy decision; an existing fixture or `schema.json` would change; an existing test passes only by changing an expected value, other than the `EVIDENCE_KINDS` test (B1); anything would cost money, contact Concord or move student data.
 
-Anything else that fails: diagnose it in the completion note and continue. If V7's digests cannot be made equal, V8 and V9 are not started and M4b is recorded as not reached. An honest failure is a written reason with evidence, never a loosened metric.
+Anything else that fails: diagnose it in the unit's note and continue. If V7's digests cannot be made equal, V8 and V9 do not start and M4b is recorded as not reached. An honest failure is a written reason with evidence, never a loosened metric.
