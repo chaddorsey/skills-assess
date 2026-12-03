@@ -170,7 +170,7 @@ rule).
   each entry marked as detectable from the record today, after plan 011, or not at all.
   **Done when:** a test finds no cycle among "requires" edges; every edge's two ends exist; every
   inferred edge is flagged on the sheet; the owner has reviewed the sheet.
-- [ ] **G5: Flood's node table in code.** Generate flood's rivals and tests from the store, as
+- [x] **G5: Flood's node table in code.** Generate flood's rivals and tests from the store, as
   wildfire's `wildfire-nodes.ts` is generated, so the page and the reports can tell which flood
   statements compete. Corrects plan 011's finding 5 in that plan's text.
   **Done when:** the generator run twice gives identical bytes; the reporting descriptor for

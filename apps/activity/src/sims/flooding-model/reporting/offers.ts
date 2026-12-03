@@ -20,8 +20,10 @@
 //        here": the rows of FLOOD_STATEMENTS whose `pages` name the page (the
 //        page's posing rule, flood-statement.ts `floodPoseProblem`), with
 //        `misconception` from the row's `nodeKind`.
-//    Either way: no competing pair (no table on this branch says which flood
-//    ideas compete) and no thinking box (flood has none).
+//    With the switch off: no competing pair. With it on: the pairs of those
+//    statements whose idea nodes compete, by `floodStatementsCompete`
+//    (FLOOD_IDEA_NODES `competesWith`, plan 012 G5; the extractor's function).
+//    Either way: no thinking box (flood has none).
 //  - settings: rain amount, storm length, starting water level and the time
 //    period, with their dimensions from ./dimensions.ts. NOT ESTABLISHED per
 //    page: which of these the student can change on that page (they are the
@@ -37,7 +39,7 @@
 import { FLOOD_STATEMENTS } from "@hazbot/contracts";
 import type { ActivityOffer, OfferDisplay, OfferedStatement } from "@hazbot/reporting";
 import { FLOOD_SETTING_DIMENSION, FLOOD_SETTINGS } from "./dimensions";
-import { FLOOD_SIM } from "./extractor";
+import { FLOOD_SIM, floodStatementsCompete } from "./extractor";
 
 // From pages.json: [tabs, maxLevees] of the pages the fixtures are replayed on.
 const PAGES: Readonly<Record<string, { readonly gauges: boolean; readonly maxLevees: number }>> = {
@@ -63,6 +65,13 @@ export function floodOffer(page: string, switches: FloodOfferSwitches = {}): Act
   const displays: OfferDisplay[] = ["graph", "time-slider", "pause", "map-click", "map-layer", "permeability-layer"];
   if (p.gauges) displays.push("gauge");
   if (levees) displays.push("levee");
+  const statements = switches.statements === true ? floodStatementsOffered(page) : [];
+  const competing: [string, string][] = [];
+  for (let i = 0; i < statements.length; i++) {
+    for (let j = i + 1; j < statements.length; j++) {
+      if (floodStatementsCompete(statements[i]!.id, statements[j]!.id)) competing.push([statements[i]!.id, statements[j]!.id]);
+    }
+  }
   return {
     activity: { sim: FLOOD_SIM, page },
     runs: true,
@@ -70,7 +79,7 @@ export function floodOffer(page: string, switches: FloodOfferSwitches = {}): Act
     zones: false,
     displays,
     thinkingBox: false,
-    statements: switches.statements === true ? floodStatementsOffered(page) : [],
-    competing: [],
+    statements,
+    competing,
   };
 }

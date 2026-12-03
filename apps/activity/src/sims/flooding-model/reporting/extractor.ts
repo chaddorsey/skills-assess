@@ -13,7 +13,7 @@
 // state (C1, needs:flood-time-course). Flood has no statement entries yet; the
 // shared statement helper is applied and finds none.
 
-import { FLOOD_STATEMENTS, type EvidenceEntry, type StudentEventEntry } from "@hazbot/contracts";
+import { FLOOD_IDEA_NODES, FLOOD_STATEMENTS, type EvidenceEntry, type StudentEventEntry } from "@hazbot/contracts";
 import {
   bearsOnClaimKind,
   itemsFromDrafts,
@@ -61,6 +61,18 @@ export function floodCase(startData: unknown): FloodCase {
 const WHOLE_PARTS: readonly (readonly string[])[] = [["rain-amount", "storm-length"], ["starting-water-level"], ["time-period"]];
 
 const MISCONCEPTION_STATEMENTS = new Set<string>(FLOOD_STATEMENTS.filter((s) => s.nodeKind === "misconception").map((s) => s.id));
+
+// Which flood statements compete: their nodes are joined by `competes-with` in
+// the store (packages/contracts/src/statements/flood-nodes.ts, plan 012 G5).
+// Reports only: no page or chooser reads this.
+const NODE_OF = new Map<string, string>(FLOOD_STATEMENTS.map((s) => [s.id, s.nodeId]));
+const COMPETES = new Map<string, readonly string[]>(FLOOD_IDEA_NODES.map((n) => [n.nodeId, n.competesWith]));
+export function floodStatementsCompete(a: string, b: string): boolean {
+  const na = NODE_OF.get(a);
+  const nb = NODE_OF.get(b);
+  if (na === undefined || nb === undefined || na === nb) return false;
+  return (COMPETES.get(na) ?? []).includes(nb) || (COMPETES.get(nb) ?? []).includes(na);
+}
 
 interface FloodRun extends RunView<FloodCase>, CompletedRunRef {}
 
@@ -171,13 +183,13 @@ function extract(record: RecordRead): EvidenceItem[] {
     }
   }
 
-  // Statements (none on flood today) through the shared helper. Which flood
-  // statements compete is not in any table on this branch, so none do.
+  // Statements through the shared helper. Which flood statements compete is
+  // read from FLOOD_IDEA_NODES (plan 012, G5).
   const setupOf = new Map(runs.map((r) => [r.run, r.setup]));
   const ctx = {
     page,
     runs,
-    competes: () => false,
+    competes: floodStatementsCompete,
     isMisconception: (id: string) => MISCONCEPTION_STATEMENTS.has(id),
     bears: (kind: Parameters<typeof bearsOnClaimKind>[0], rs: readonly CompletedRunRef[], untilSeq: number) => {
       const seenOverTime = rs.some((r) => timeCourse.some((s) => s > r.startedSeq && s < untilSeq));

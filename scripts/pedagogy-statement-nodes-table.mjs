@@ -2,10 +2,11 @@
 // Plan 007, T5: write what plan 006's stores say about each node of the approved
 // statement table, as a contracts table the statement policy and the shown-by
 // predicates read.
-//   node scripts/pedagogy-statement-nodes-table.mjs [approved.json] [statements.json] [misconceptions.json] [knowledge.json] [out.ts] [statement-kinds.json]
+//   node scripts/pedagogy-statement-nodes-table.mjs [--module wildfire|flood] [approved.json] [statements.json] [misconceptions.json] [knowledge.json] [out.ts] [statement-kinds.json]
 // Defaults: the four files in docs/pedagogy/store/,
 // packages/contracts/src/statements/wildfire-nodes.ts and
-// docs/pedagogy/store/authored/statement-kinds.json.
+// docs/pedagogy/store/authored/statement-kinds.json. With `--module flood` (plan 012, G5):
+// approved-statements-flood.json -> flood-nodes.ts; see renderFlood for what a flood row holds.
 //
 // For every node an approved statement is about (T1's table, built by
 // scripts/pedagogy-statements-table.mjs from the same inputs) it writes:
@@ -24,7 +25,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT, STORE } from './pedagogy/lib.mjs';
-import { buildTable, rungOf, DEFAULT_APPROVED, DEFAULT_STATEMENTS } from './pedagogy-statements-table.mjs';
+import { buildTable, rungOf, floodPageOf, DEFAULT_APPROVED, DEFAULT_STATEMENTS, FLOOD_APPROVED } from './pedagogy-statements-table.mjs';
 
 export const DEFAULT_MISCONCEPTIONS = path.join(STORE, 'misconceptions.json');
 export const DEFAULT_KNOWLEDGE = path.join(STORE, 'knowledge.json');
@@ -32,6 +33,9 @@ export const DEFAULT_OUT = path.join(ROOT, 'packages', 'contracts', 'src', 'stat
 export const DEFAULT_KINDS = path.join(STORE, 'authored', 'statement-kinds.json');
 const RUNGS_JSON = path.join(ROOT, 'apps', 'activity', 'src', 'rungs', 'rungs.json');
 const SIM = 'wildfire-model';
+const FLOOD_SIM = 'flooding-model';
+export const FLOOD_OUT = path.join(ROOT, 'packages', 'contracts', 'src', 'statements', 'flood-nodes.ts');
+const FLOOD_PAGES_JSON = path.join(ROOT, 'apps', 'activity', 'src', 'sims', 'flooding-model', 'pages.json');
 
 // The shown-by edges whose observable is a set-up pattern the engine's facts can
 // see (apps/activity/src/engine/state/shown-by.ts implements each name). Matched
@@ -97,6 +101,21 @@ export const SKIPPED = [
   },
 ];
 
+// Flood (plan 012, G5): no flood shown-by predicate is written; the table carries each
+// observable as text and says so. Nothing here is a claim that any is evaluable.
+export const FLOOD_NOT_EVALUABLE = 'no flood predicate is written yet: the observable is carried as text and is not evaluable from the record';
+
+// The node's `tested_by` entries for the flood simulation, as data (text kept whole).
+export function testedByOf(node) {
+  return (node?.tested_by ?? []).filter((t) => t.sim === FLOOD_SIM).map((t) => ({
+    experiment: t.experiment ?? null,
+    needs: t.needs ?? null,
+    nonePossible: t.none_possible ?? null,
+    actions: t.actions ?? [],
+    targets: t.targets ?? [],
+  }));
+}
+
 const matches = (rule, node, page, observable) => rule.node === node && rule.page === page && observable.startsWith(rule.starts);
 
 export function shownByRow(node, page, observable) {
@@ -109,15 +128,16 @@ export function shownByRow(node, page, observable) {
   throw new Error(`${node} on ${page}: shown-by edge neither built nor skipped: "${observable}"`);
 }
 
-export function testOf(node) {
-  const tb = (node?.tested_by ?? []).filter((t) => t.sim === SIM);
+export function testOf(node, sim = SIM) {
+  const tb = (node?.tested_by ?? []).filter((t) => t.sim === sim);
   if (tb.some((t) => Array.isArray(t.actions) && t.actions.length > 0 && !('needs' in t) && !('none_possible' in t))) return 'usable';
   if (tb.some((t) => 'none_possible' in t)) return 'none_possible';
   if (tb.some((t) => 'needs' in t)) return 'needs';
   return 'none';
 }
 
-export function buildNodes(statementRows, misconceptions, knowledge, rungIds, kinds = { procedure: [] }) {
+export function buildNodes(statementRows, misconceptions, knowledge, rungIds, kinds = { procedure: [] }, mod = 'wildfire') {
+  const flood = mod === 'flood';
   const mcById = new Map(misconceptions.nodes.map((n) => [n.id, n]));
   const kById = new Map(knowledge.nodes.map((n) => [n.id, n]));
   const procedure = new Set(kinds.procedure ?? []);
@@ -138,20 +158,22 @@ export function buildNodes(statementRows, misconceptions, knowledge, rungIds, ki
     }
     const shownBy = misconceptions.edges
       .filter((e) => e.type === 'shown-by' && e.from === nodeId)
-      .map((e) => ({ page: rungOf(e.page, rungIds), observable: e.observable }))
+      .map((e) => ({ page: (flood ? floodPageOf : rungOf)(e.page, rungIds), observable: e.observable }))
       .filter((e) => e.page !== null)
-      .map((e) => shownByRow(nodeId, e.page, e.observable))
+      // Flood has no predicates in code: every edge is carried as text and marked not evaluable.
+      .map((e) => (flood ? { page: e.page, observable: e.observable, predicate: null, skipped: FLOOD_NOT_EVALUABLE } : shownByRow(nodeId, e.page, e.observable)))
       .sort((a, b) => (a.page !== b.page ? (a.page < b.page ? -1 : 1) : a.observable < b.observable ? -1 : a.observable > b.observable ? 1 : 0));
     rows.push({
       nodeId,
       nodeKind,
-      test: testOf(node),
+      test: testOf(node, flood ? FLOOD_SIM : SIM),
+      ...(flood ? { testedBy: testedByOf(node) } : {}),
       competesWith: [...partners].sort(),
       procedure: procedure.has(nodeId),
       shownBy,
     });
   }
-  for (const r of BUILT) {
+  for (const r of flood ? [] : BUILT) {
     const row = rows.find((x) => x.nodeId === r.node);
     if (!row || !row.shownBy.some((e) => e.predicate === r.predicate && e.page === r.page)) {
       throw new Error(`built predicate ${r.predicate} (${r.node}, ${r.page}) matches no shown-by edge of a statement node`);
@@ -197,6 +219,63 @@ export function render(rows) {
   return L.join('\n');
 }
 
+export function renderFlood(rows) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-statement-nodes-table.mjs --module flood` from',
+    '// `docs/pedagogy/store/approved-statements-flood.json`, `statements.json`, `misconceptions.json`,',
+    '// `knowledge.json` and `docs/pedagogy/store/authored/statement-kinds.json`. Do not edit by hand:',
+    '// change the inputs and rerun the script.',
+    '//',
+    '// One row per node an approved flood statement is about: its flooding-model `tested_by`',
+    '// (status as in IdeaNodeRow, and the entries\' text as data), its `competes-with` partners,',
+    '// whether statement-kinds.json names it a procedure node, and its `shown-by` edges on flood',
+    '// pages. Flood has no shown-by predicates in code: every edge has `predicate: null` and a',
+    '// `skipped` text saying it is not evaluable yet. Edges with no flood page id are left out, as',
+    '// in wildfire\'s table. Data only: nothing on the page or any chooser reads it. Plan 012, unit G5.',
+    '',
+    'import type { IdeaNodeRow } from "../engine";',
+    '',
+    'export interface FloodTestedByRow {',
+    '  readonly experiment: string | null;',
+    '  readonly needs: string | null;',
+    '  readonly nonePossible: string | null;',
+    '  readonly actions: readonly string[];',
+    '  readonly targets: readonly string[];',
+    '}',
+    '',
+    'export interface FloodIdeaNodeRow extends IdeaNodeRow {',
+    '  readonly testedBy: readonly FloodTestedByRow[];',
+    '}',
+    '',
+    'export const FLOOD_IDEA_NODES = [',
+  ];
+  const q = (v) => JSON.stringify(v);
+  for (const r of rows) {
+    L.push('  {', `    nodeId: ${q(r.nodeId)},`, `    nodeKind: ${q(r.nodeKind)},`, `    test: ${q(r.test)},`);
+    if (r.testedBy.length === 0) L.push('    testedBy: [],');
+    else {
+      L.push('    testedBy: [');
+      for (const t of r.testedBy) {
+        L.push('      {', `        experiment: ${q(t.experiment)},`, `        needs: ${q(t.needs)},`, `        nonePossible: ${q(t.nonePossible)},`,
+          `        actions: ${arr(t.actions)},`, `        targets: ${arr(t.targets)},`, '      },');
+      }
+      L.push('    ],');
+    }
+    L.push(`    competesWith: ${arr(r.competesWith)},`, `    procedure: ${r.procedure},`);
+    if (r.shownBy.length === 0) L.push('    shownBy: [],');
+    else {
+      L.push('    shownBy: [');
+      for (const e of r.shownBy) {
+        L.push('      {', `        page: ${q(e.page)},`, `        observable: ${q(e.observable)},`, `        predicate: ${q(e.predicate)},`, `        skipped: ${q(e.skipped)},`, '      },');
+      }
+      L.push('    ],');
+    }
+    L.push('  },');
+  }
+  L.push('] as const satisfies readonly FloodIdeaNodeRow[];', '');
+  return L.join('\n');
+}
+
 export function run(
   approvedPath = DEFAULT_APPROVED,
   statementsPath = DEFAULT_STATEMENTS,
@@ -204,11 +283,14 @@ export function run(
   knowledgePath = DEFAULT_KNOWLEDGE,
   out = DEFAULT_OUT,
   kindsPath = DEFAULT_KINDS,
+  mod = 'wildfire',
 ) {
   const j = (p) => JSON.parse(readFileSync(p, 'utf8'));
-  const rungIds = new Set(j(RUNGS_JSON).map((r) => r.id));
-  const statements = buildTable(j(approvedPath), j(statementsPath), rungIds);
-  const text = render(buildNodes(statements, j(misconceptionsPath), j(knowledgePath), rungIds, j(kindsPath)));
+  const flood = mod === 'flood';
+  const rungIds = new Set(j(flood ? FLOOD_PAGES_JSON : RUNGS_JSON).map((r) => r.id));
+  const statements = buildTable(j(approvedPath), j(statementsPath), rungIds, mod);
+  const nodes = buildNodes(statements, j(misconceptionsPath), j(knowledgePath), rungIds, j(kindsPath), mod);
+  const text = flood ? renderFlood(nodes) : render(nodes);
   mkdirSync(path.dirname(out), { recursive: true });
   writeFileSync(out, text);
   return out;
@@ -216,8 +298,13 @@ export function run(
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    const [a, s, m, k, o, kinds] = process.argv.slice(2);
-    console.log(`wrote ${path.relative(ROOT, run(a, s, m, k, o, kinds))}`);
+    const args = process.argv.slice(2);
+    const i = args.indexOf('--module');
+    const mod = i >= 0 ? args.splice(i, 2)[1] : 'wildfire';
+    if (mod !== 'wildfire' && mod !== 'flood') throw new Error(`unknown module "${mod}" (wildfire or flood)`);
+    const flood = mod === 'flood';
+    const [a, s, m, k, o, kinds] = args;
+    console.log(`wrote ${path.relative(ROOT, run(a || (flood ? FLOOD_APPROVED : DEFAULT_APPROVED), s, m, k, o || (flood ? FLOOD_OUT : DEFAULT_OUT), kinds, mod))}`);
   } catch (e) {
     console.error(`pedagogy-statement-nodes-table: ${e.message}`);
     process.exit(1);

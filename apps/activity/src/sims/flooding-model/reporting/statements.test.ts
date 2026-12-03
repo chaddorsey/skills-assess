@@ -11,7 +11,7 @@ import { DESCRIPTOR_NEEDS, DESCRIPTORS, itemProblem, readRecord, type Descriptor
 import { createRecord, type EvidenceRecord } from "../../../evidence/record";
 import { createMemoryStore } from "../../../evidence/store";
 import { floodRunLifecycle } from "../run-lifecycle";
-import { floodExtractor } from "./extractor";
+import { floodExtractor, floodStatementsCompete } from "./extractor";
 import { floodOffer, floodStatementsOffered } from "./offers";
 
 type Posing = Extract<EvidenceEntry, { kind: "statement"; response: null }>;
@@ -64,7 +64,8 @@ const THINKING_BOX_DESCRIPTORS: readonly DescriptorId[] = [
 // a2p1: ST-F-005 (misconception, condition) wondered, tested by a run, then
 // disagreed citing two runs; ST-F-008 (interaction) agreed citing an earlier
 // run and a pair differing in two settings; ST-F-006 (misconception) agreed
-// after ST-F-005 (flood has no competes-with table, so nothing competes).
+// after ST-F-005 (ST-F-005 and ST-F-006 each compete with the idea of ST-F-008, by
+// FLOOD_IDEA_NODES, plan 012 G5; ST-F-005 and ST-F-006 do not compete with each other).
 function a2p1Record(): EvidenceRecord {
   const r = newRecord("a2p1");
   run(r); // run 1
@@ -91,12 +92,11 @@ function a4p7Record(): EvidenceRecord {
 const firedIn = (items: readonly EvidenceItem[]) => new Set(items.map((i) => i.descriptor as DescriptorId));
 
 describe("flood's extractor reads statement answers (plan 010, C13)", () => {
-  it("every statement descriptor but answered-competing-statements fires on flood records, each item well formed", () => {
+  it("every statement descriptor fires on flood records, each item well formed", () => {
     const items = [...extract(a2p1Record(), "a2p1"), ...extract(a4p7Record(), "a4p7")];
     for (const i of items) expect(itemProblem(i), i.id).toBeNull();
     const fired = firedIn(items);
-    expect(STATEMENT_DESCRIPTORS.filter((d) => fired.has(d))).toEqual(STATEMENT_DESCRIPTORS.filter((d) => d !== "answered-competing-statements"));
-    expect(fired.has("answered-competing-statements")).toBe(false);
+    expect(STATEMENT_DESCRIPTORS.filter((d) => fired.has(d))).toEqual([...STATEMENT_DESCRIPTORS]);
     for (const d of THINKING_BOX_DESCRIPTORS) expect(fired.has(d), d).toBe(false);
   });
 
@@ -126,6 +126,37 @@ describe("flood's extractor reads statement answers (plan 010, C13)", () => {
   });
 });
 
+describe("flood's competing statements (plan 012, G5)", () => {
+  const competing = (r: EvidenceRecord, page: string) =>
+    extract(r, page).filter((i) => i.descriptor === "answered-competing-statements");
+
+  it("answering ST-F-005 then ST-F-008 (nodes MC-F-heavy-rain-always-floods and K-LP-F-C4, joined by competes-with) fires it", () => {
+    expect(floodStatementsCompete("ST-F-005", "ST-F-008")).toBe(true);
+    expect(floodStatementsCompete("ST-F-008", "ST-F-005")).toBe(true);
+    const r = newRecord("a2p1");
+    run(r);
+    cite(r, pose(r, "ST-F-005"), "disagree", [1]);
+    cite(r, pose(r, "ST-F-008"), "agree", [1]);
+    const items = competing(r, "a2p1");
+    expect(items.length).toBe(1);
+    for (const i of items) expect(itemProblem(i), i.id).toBeNull();
+  });
+
+  it("answering ST-F-005 and ST-F-006 (nodes that do not compete) does not fire it", () => {
+    expect(floodStatementsCompete("ST-F-005", "ST-F-006")).toBe(false);
+    const r = newRecord("a2p1");
+    run(r);
+    cite(r, pose(r, "ST-F-005"), "disagree", [1]);
+    cite(r, pose(r, "ST-F-006"), "disagree", [1]);
+    expect(competing(r, "a2p1")).toEqual([]);
+  });
+
+  it("a statement does not compete with itself or with an unknown id", () => {
+    expect(floodStatementsCompete("ST-F-005", "ST-F-005")).toBe(false);
+    expect(floodStatementsCompete("ST-F-005", "ST-F-999")).toBe(false);
+  });
+});
+
 describe("flood's offer and the statements switch", () => {
   it("without the switch the offer is as before C13: no statements, no competing pair, no thinking box", () => {
     for (const page of ["a2p1", "a4p5"]) {
@@ -147,9 +178,13 @@ describe("flood's offer and the statements switch", () => {
       { id: "ST-F-009", misconception: true },
     ]);
     expect(floodOffer("a4p5", { statements: true }).statements.map((s) => s.id)).toEqual(["ST-F-019", "ST-F-020", "ST-F-021", "ST-F-022"]);
-    const { statements: _a, ...restOn } = floodOffer("a4p5", { statements: true });
-    const { statements: _b, ...restOff } = floodOffer("a4p5");
+    const { statements: _a, competing: competingOn, ...restOn } = floodOffer("a4p5", { statements: true });
+    const { statements: _b, competing: competingOff, ...restOff } = floodOffer("a4p5");
     expect(restOn).toEqual(restOff);
+    // Plan 012 G5: with the switch the offer also lists the competing pairs among them (ST-F-019 and
+    // ST-F-020 sit on the nodes K-LP-F-C7 and MC-F-levee-no-side-effect, joined by competes-with).
+    expect(competingOn).toEqual([["ST-F-019", "ST-F-020"]]);
+    expect(competingOff).toEqual([]);
     // Every page of the table has its statements.
     for (const s of FLOOD_STATEMENTS) for (const p of s.pages) expect(floodStatementsOffered(p).map((x) => x.id)).toContain(s.id);
   });
