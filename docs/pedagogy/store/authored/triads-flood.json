@@ -1,0 +1,2180 @@
+{
+  "_about": "Plan 012, unit G13, 2026-12-03: a first mapping run of family dispute triads for flood, one or more per claim record (G1) or a stated reason for none. Drafted by the G13 agent (Claude Opus 5.5) for the orchestrator; NOT REVIEWED by the owner. Nothing here is shown to a student or read by the page; no rule chooses a triad. Checked and printed by scripts/pedagogy-triads.mjs into docs/pedagogy/review/triads-flood.md.",
+  "date": "2026-12-03",
+  "sim": "flooding-model",
+  "reviewed_by_owner": false,
+  "owner_rulings": [
+    "The owner, 2026-12-03: \"yes, we'll need a 'Can't test -- this statement is an opinion.' option\" (unit G15, not built): a triad with an untestable sign has needs [\"G15\"].",
+    "The owner, 2026-12-03: \"triads don't absolutely have to include the claim, but often should so we don't cause overt confusion as students gain confidence\": the target is on a sign by default; a triad without it carries a withoutTarget note.",
+    "The owner, 2026-12-03: \"not sure about detectable signals of interest or flood statements -- we'll need to test as we go\": interest signals are split into detectable (in the record) and needsReader; flood's statements are \"unmeasured\" for sign fit; both are things to test."
+  ],
+  "conventions": [
+    "A triad is three positions, one per sibling sign, that a family dispute could put up at a claim. The student picks one sign and tries to bolster or refute it with runs (plan 007 T6: picking a sign opens the statement card for that statement; Agree and Disagree cite runs, Wonder takes a prediction). Every position is built so that its path leads back to the target claim: by confirming it, or by refuting a rival of it. An untestable position (an opinion, a decision, or a statement about the world this simulation cannot settle) is the exception: its path ends at seeing that no run can settle it.",
+    "Approved wording is never copied here. A position names an approved statement by id (statement, proposed: false); the sheet quotes its words from packages/contracts/src/statements/flood.ts at render time. A position that needs wording no table holds names a proposal (proposal, proposed: true); the proposal's words are in proposals, marked PROPOSED, NOT APPROVED, approved: false and shownToStudents: false. Opinion statements are proposals by definition: none is approved today.",
+    "truth is G1's record (docs/pedagogy/store/authored/claims-flood.json, trueInModel: true, false or \"unknown\") for a claim statement, copied so the sheet can show it and checked against G1 by the script; \"not-a-claim\" for an approved statement G1 lists as an \"about\" statement (procedure, representation, variation, risk, model limits); \"not-testable\" for a position no run can settle. A proposal's truth is reasoned from G1 in its truthNote. Nothing here says what the model does beyond G1's records and the quoted sources.",
+    "stance is the position's relation to the target: target (the target claim itself), against (a rival: if it held, the target would not), beside (true or open, and compatible with the target: a narrower or broader version, a condition, a procedure whose run is the target's run), untestable (no run can settle it). endsAt follows the stance: target and beside end at confirms-target, against at refutes-rival, untestable at cannot-be-tested.",
+    "established is true when G1's records (or the teacher-edition answers G1 quotes) settle what the runs on this path show; false when G1 leaves the claim on the path unknown, or the path rests on an \"about\" statement whose result no record holds. An untestable position has established false: there is no run result to establish.",
+    "fits keeps apart: interest (settings the student varied, by setting id; a Wonder on a named statement; words in an answer to an open prompt, which NEED A READER, human or model, and are never matched by code here), holds (approved statements the student should already have evidence for, and experiences by id from this file's experiences), notYet (what they should not have done yet), pages (where the simulation offers what the paths need, from the page table) and openExploration (when only a page with more settings would do, which settings). These are drafts for units G3 (reveal conditions) and G4 (dependencies and experiences), which make them exact.",
+    "systems lists only S1 to S6 entries that G1 records on the triad's approved claim statements (the script checks this), each with why working through the triad can evidence it.",
+    "signFit per position: \"measured: fits stagger\" when the statement's exact words are among those plan 008 amendment 17 measured (apps/activity/src/features/sign-length.statements.json; all fit every sibling in the stagger layout, docs/completion/008-sign-length.md); \"unmeasured\" when they are not; \"proposed: unmeasured\" for a proposal. Derived from the data and checked.",
+    "responses.missing lists any position whose approved statement does not allow agree or disagree on the statement card (the table's responses); bolstering and refuting need both, so such a triad is flagged (affected: true). Derived from the table and checked.",
+    "serves lists the claim records this triad is an entry point for: its target and any claim statement on its signs that the triad lets a student work on. Every claim record of flood is served by a triad or listed in noTriad with a reason.",
+    "No rule chooses a triad and nothing on the page reads this file. Which sibling holds which sign is left open (T6 gives signs to siblings in turn)."
+  ],
+  "kinds": {
+    "rival-pair-plus-third": "the target, a rival of it, and a third position of another sort (a narrower or broader version, a condition, a procedure whose run is the target's run); the rival and the target disagree, the third pulls toward one of them.",
+    "two-rivals": "the target and two rivals that disagree with it (and often with each other on why); every sign is settled by the same comparison.",
+    "three-conditions": "three statements about when something holds (always; even under a hard condition; less under a hard condition) that cannot all hold together; cannotAllHold says why.",
+    "interaction": "the target is an interaction claim, and the other signs each say one factor alone decides the outcome; refuting either needs the runs that show the interaction.",
+    "whole-and-parts": "the target is a whole claim (several factors decide the outcome together) and each rival denies one of the parts.",
+    "fair-test": "the target claim with two procedure statements that disagree about how to test it; every path ends in the controlled comparison that shows the target.",
+    "opinion": "one sign is a value, a preference or a decision that no run can settle; the other two are the target and a rival, or two rivals when the triad leaves the target off (withoutTarget). Picking the untestable sign is meant to end in the card's fourth answer, \"Can't test -- this statement is an opinion.\" (unit G15, not built).",
+    "cannot-be-tested-here": "like opinion, but the untestable sign is a claim about the real world that this simulation cannot settle (an approved statement G1 lists as outside the model or about the model's limits)."
+  },
+  "stances": {
+    "target": "the target claim itself; its path confirms it (or, where G1 leaves it unknown, would test it).",
+    "against": "a rival of the target: if it held, the target would not; its path refutes it.",
+    "beside": "compatible with the target (narrower, broader, a condition, or a procedure whose run is the target's run); its path ends at the target.",
+    "untestable": "no run can settle it; its path ends at seeing that."
+  },
+  "experiences": {
+    "made-prediction-then-ran": {
+      "words": "has made a prediction, then run",
+      "detectable": "no on flood (no fold; thinking box absent)"
+    },
+    "compared-two-runs": {
+      "words": "has compared two runs that differ in one setting",
+      "detectable": "no until plan 011 F3"
+    },
+    "read-the-graph": {
+      "words": "has opened and read the graph",
+      "detectable": "events only"
+    },
+    "read-a-gauge": {
+      "words": "has read a gauge",
+      "detectable": "events only (SidePanelTabChanged)"
+    },
+    "compared-with-given-picture": {
+      "words": "has compared a run with a given picture of another map",
+      "detectable": "no: the picture is outside the record (decision D7)"
+    },
+    "placed-levees": {
+      "words": "has placed levees and run",
+      "detectable": "levee positions are in the record; no fact derives this yet"
+    },
+    "saw-levee-worsen-other-bank": {
+      "words": "has seen levees make the other bank worse",
+      "detectable": "no (levee positions only, no per-bank outcome)"
+    },
+    "saw-flood-continue-after-rain": {
+      "words": "has seen a flood continue after the rain",
+      "detectable": "no (no time course)"
+    }
+  },
+  "proposals": [
+    {
+      "id": "GAP-F-06",
+      "kind": "claim",
+      "words": "A flood can keep going after the rain stops, because water is still flowing down the river from upstream.",
+      "status": "PROPOSED, NOT APPROVED: a G2 gap statement the owner marked \"author\" (docs/completion/012-G2.md, \"The owner's marks\"); the wording is the orchestrator's draft, approved by no one yet, and shown to no student",
+      "approved": false,
+      "shownToStudents": false,
+      "gapSource": "docs/completion/012-G2.md, The owner's marks (draft; source tg:F:17959:1)",
+      "truth": "unknown",
+      "truthNote": "Its first half is the negation of ST-F-009, which G1 records false in the model (tested_by text). Its reason (water from upstream) comes from tg:F:17959:1 and no G1 record says the model shows it, so the statement as worded is unknown in the model.",
+      "why": "ST-F-009 has no true counterpart among approved statements (G1 counterpart null)."
+    },
+    {
+      "id": "PROP-F-R1",
+      "kind": "claim",
+      "words": "Where I put a levee along the river does not matter.",
+      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
+      "approved": false,
+      "shownToStudents": false,
+      "truth": false,
+      "truthNote": "It denies ST-F-021, which G1 records true in the model (te answer: \"The levees needed to be placed far enough up and down stream to block water or else it could go around and still reach the hospital\").",
+      "why": "No approved misconception denies that placement matters, so ST-F-021 has no rival without it."
+    },
+    {
+      "id": "PROP-F-O1",
+      "kind": "opinion",
+      "words": "A home right by the river is worth it, even if it floods sometimes.",
+      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
+      "approved": false,
+      "shownToStudents": false,
+      "truth": "not-testable",
+      "truthNote": "A value judgement; no run can settle it.",
+      "why": "The teacher edition asks for \"an initial claim about the value of development next to rivers\" and says \"no claim is wrong\" (te:F:17952, TEACHER-EDITION.md line 1103)."
+    },
+    {
+      "id": "PROP-F-O2",
+      "kind": "opinion",
+      "words": "If the city can only protect one place, it should be the school.",
+      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
+      "approved": false,
+      "shownToStudents": false,
+      "truth": "not-testable",
+      "truthNote": "A choice of what matters most; no run can settle it.",
+      "why": "The teacher edition poses this choice on a4p5: \"There is no correct answer to this question. It is a thought exercise.\" (te:F:17966) and groups students by their selections (te:F:17971)."
+    },
+    {
+      "id": "PROP-F-O3",
+      "kind": "opinion",
+      "words": "I would rather sit through one short, heavy storm than a long, light one.",
+      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
+      "approved": false,
+      "shownToStudents": false,
+      "truth": "not-testable",
+      "truthNote": "A preference; runs can say which storm floods more, not which one a person would rather have.",
+      "why": "Sits beside the amount-and-length interaction (ST-F-008) in the owner's own example."
+    }
+  ],
+  "triads": [
+    {
+      "id": "TR-F-01",
+      "learningPoint": "LP-F-C2",
+      "target": {
+        "statement": "ST-F-001"
+      },
+      "serves": [
+        "ST-F-001",
+        "ST-F-002"
+      ],
+      "kind": "opinion",
+      "needs": [
+        "G15"
+      ],
+      "positions": [
+        {
+          "statement": "ST-F-001",
+          "proposed": false,
+          "role": "the target claim (which places flood)",
+          "stance": "target",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-001",
+          "leadsTo": "Bolstering it means one large storm and the map at the peak (G3), reading which places are under water. G1 records every low-lying area near the river flooding."
+        },
+        {
+          "statement": "ST-F-002",
+          "proposed": false,
+          "role": "a rival: only the spot I picked floods",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-001",
+          "leadsTo": "Refuting it is the same run: the map shows water along all the low land by the river, not one spot."
+        },
+        {
+          "proposal": "PROP-F-O1",
+          "proposed": true,
+          "role": "a value judgement about living by the river (proposed)",
+          "stance": "untestable",
+          "truth": "not-testable",
+          "endsAt": "cannot-be-tested",
+          "established": false,
+          "reveal": null,
+          "leadsTo": "No run can say whether it is worth it; the path ends at choosing \"Can't test -- this statement is an opinion.\""
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "rain-amount"
+            ],
+            "wonders": [
+              "ST-F-001",
+              "ST-F-002"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "my spot",
+              "house",
+              "river",
+              "live"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": [
+            "made-prediction-then-ran"
+          ],
+          "note": "has predicted where it would flood (the a1p7 row of the flood page table: the page compares the run with the prediction made on the previous page)"
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-001"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "basis": "reading: a1p7 asks to compare the run with the prediction made on the previous page (flood page table).",
+        "pages": [
+          "a1p7",
+          "a2p1",
+          "a2p6",
+          "a3p4",
+          "a4p5",
+          "a4p7",
+          "a5p2",
+          "a5p4",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-001; the signs' statements are posed today on a1p7 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S1",
+          "why": "where water goes is space (G1)."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "ST-F-001": "unmeasured",
+        "ST-F-002": "unmeasured",
+        "PROP-F-O1": "proposed: unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [],
+      "basis": [
+        "G1 ST-F-001 (true), ST-F-002 (false).",
+        "G3 reveal ST-F-001.",
+        "The owner, 2026-12-03 (unit G15)."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-02",
+      "learningPoint": "LP-F-C4",
+      "target": {
+        "statement": "ST-F-004"
+      },
+      "serves": [
+        "ST-F-004",
+        "ST-F-002"
+      ],
+      "kind": "rival-pair-plus-third",
+      "needs": [],
+      "positions": [
+        {
+          "statement": "ST-F-004",
+          "proposed": false,
+          "role": "the target claim (an interaction: rain and the land decide together where water goes)",
+          "stance": "target",
+          "truth": "unknown",
+          "endsAt": "confirms-target",
+          "established": false,
+          "reveal": "ST-F-004",
+          "leadsTo": "Bolstering it means two storms that differ only in rain amount, reading at the peak which places flood (G3). G1 leaves it unknown, so the result is not established."
+        },
+        {
+          "statement": "ST-F-001",
+          "proposed": false,
+          "role": "a narrower true claim: the land alone (low places by the river flood)",
+          "stance": "beside",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": false,
+          "reveal": "ST-F-001",
+          "leadsTo": "Bolstering it means one storm and the map at the peak; it gives the land half of the target. The rain half needs a second storm, which G1 leaves unknown."
+        },
+        {
+          "statement": "ST-F-002",
+          "proposed": false,
+          "role": "a rival: only the picked spot floods",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-001",
+          "leadsTo": "Refuting it is one storm and the map: water along all the low land. That ends at the land's part in where water goes."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "rain-amount"
+            ],
+            "wonders": [
+              "ST-F-004"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "where",
+              "which places",
+              "low",
+              "more rain"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": []
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-004"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "basis": "reading.",
+        "pages": [
+          "a1p7",
+          "a2p1",
+          "a2p6",
+          "a3p4",
+          "a4p5",
+          "a4p7",
+          "a5p2",
+          "a5p4",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-004, ST-F-001; the signs' statements are posed today on a1p7 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S3",
+          "why": "an interaction claim (G1 S3 on ST-F-004)."
+        },
+        {
+          "entry": "S1",
+          "why": "rain (material) and place (space), G1."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "ST-F-004": "unmeasured",
+        "ST-F-001": "unmeasured",
+        "ST-F-002": "unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [
+        "The target is unknown in the model; G3 lists the measurement that would settle it."
+      ],
+      "basis": [
+        "G1 ST-F-004 (unknown), ST-F-001 (true), ST-F-002 (false).",
+        "G3 reveal ST-F-004 (settles: a measurement) and ST-F-001."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-03",
+      "learningPoint": "LP-F-C4",
+      "target": {
+        "statement": "ST-F-008"
+      },
+      "serves": [
+        "ST-F-008",
+        "ST-F-005",
+        "ST-F-006"
+      ],
+      "kind": "interaction",
+      "needs": [],
+      "positions": [
+        {
+          "statement": "ST-F-008",
+          "proposed": false,
+          "role": "the target claim (an interaction of rain amount and storm length)",
+          "stance": "target",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-008",
+          "leadsTo": "Bolstering it means four runs, light and heavy rain each with a short and a long storm, starting level medium, reading the flooded acres at the peak (G3). G1 records a flood only where both are large enough (a teacher-edition answer: a long storm with a medium amount of rain floods, the other set-ups do not)."
+        },
+        {
+          "statement": "ST-F-005",
+          "proposed": false,
+          "role": "a rival: heavy rain alone is enough, even in a short storm",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-005",
+          "leadsTo": "Refuting it means heavy rain in a short, a medium and a long storm (G3). G1 records no flood unless the heavy rain lasts a medium to long time, so length matters too."
+        },
+        {
+          "statement": "ST-F-006",
+          "proposed": false,
+          "role": "a rival: a long storm alone is enough, even with light rain",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-006",
+          "leadsTo": "Refuting it means a long storm with light, medium and heavy rain (G3). G1 records no flood with only light rain, so amount matters too."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "storm-length"
+            ],
+            "wonders": [
+              "ST-F-008",
+              "ST-F-005",
+              "ST-F-006"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "how long",
+              "longer",
+              "length",
+              "duration",
+              "days",
+              "keeps raining"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": [
+            "compared-two-runs"
+          ],
+          "note": "has evidence about rain amount: runs that differ in Amount of Rain (no approved statement states rain amount's effect alone on a2p1; ST-F-026 is posed only on a5p2)"
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-008"
+          ],
+          "experiences": [],
+          "note": "has not yet compared runs that differ in storm length"
+        },
+        "basis": "The owner's example (plan 012, G13): \"a student may know something about floods and rain intensity, but not have looked at the combination of intensity and length\". Flood TE:113 (single factors first, then together).",
+        "pages": [
+          "a1p7",
+          "a2p1",
+          "a2p6",
+          "a3p4",
+          "a4p5",
+          "a4p7",
+          "a5p2",
+          "a5p4",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-008, ST-F-005, ST-F-006; the signs' statements are posed today on a2p1 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S3",
+          "why": "the target is an interaction (G1 S3 on ST-F-008)."
+        },
+        {
+          "entry": "S2",
+          "why": "each rival is a condition claim (\"even if\"), refuted across conditions (G1 S2 on ST-F-005 and 006)."
+        },
+        {
+          "entry": "S1",
+          "why": "rain amount is a material and storm length is time (FLOOD_SETTING_DIMENSION), so the triad links two dimensions."
+        }
+      ],
+      "alternativeTo": [
+        {
+          "triad": "TR-F-04",
+          "differs": "TR-F-04 puts an opinion sign in place of ST-F-006, to probe whether a preference can be tested."
+        },
+        {
+          "triad": "TR-F-17",
+          "differs": "TR-F-17 leaves the target off, for a student who has varied both settings separately and gained confidence."
+        }
+      ],
+      "signFit": {
+        "ST-F-008": "unmeasured",
+        "ST-F-005": "unmeasured",
+        "ST-F-006": "unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [],
+      "basis": [
+        "G1 ST-F-008 (true), ST-F-005 and ST-F-006 (false; counterpart ST-F-008).",
+        "misconceptions.json often-with: MC-F-heavy-rain-always-floods with MC-F-long-storm-always-floods.",
+        "G3 reveal ST-F-008, 005, 006."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-04",
+      "learningPoint": "LP-F-C4",
+      "target": {
+        "statement": "ST-F-008"
+      },
+      "serves": [
+        "ST-F-008",
+        "ST-F-005"
+      ],
+      "kind": "opinion",
+      "needs": [
+        "G15"
+      ],
+      "positions": [
+        {
+          "statement": "ST-F-008",
+          "proposed": false,
+          "role": "the target claim",
+          "stance": "target",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-008",
+          "leadsTo": "Bolstering it means the four runs crossing light and heavy rain with a short and a long storm (G3). G1 records a flood only where both are large enough."
+        },
+        {
+          "statement": "ST-F-005",
+          "proposed": false,
+          "role": "a rival: heavy rain alone is enough",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-005",
+          "leadsTo": "Refuting it means heavy rain in a short, a medium and a long storm; G1 records no flood in the short one."
+        },
+        {
+          "proposal": "PROP-F-O3",
+          "proposed": true,
+          "role": "a preference about storms (proposed)",
+          "stance": "untestable",
+          "truth": "not-testable",
+          "endsAt": "cannot-be-tested",
+          "established": false,
+          "reveal": null,
+          "leadsTo": "Runs can say which storm floods more, not which one a person would rather sit through; the path ends at choosing \"Can't test -- this statement is an opinion.\""
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "storm-length"
+            ],
+            "wonders": [
+              "ST-F-005"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "rather",
+              "worse",
+              "storm",
+              "short"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": [
+            "compared-two-runs"
+          ],
+          "note": "has evidence about rain amount"
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-008"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "basis": "reading.",
+        "pages": [
+          "a1p7",
+          "a2p1",
+          "a2p6",
+          "a3p4",
+          "a4p5",
+          "a4p7",
+          "a5p2",
+          "a5p4",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-008, ST-F-005; the signs' statements are posed today on a2p1 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S3",
+          "why": "interaction (G1)."
+        },
+        {
+          "entry": "S2",
+          "why": "ST-F-005 is a condition claim (G1)."
+        }
+      ],
+      "alternativeTo": [
+        {
+          "triad": "TR-F-03",
+          "differs": "TR-F-03 has three testable signs."
+        },
+        {
+          "triad": "TR-F-17",
+          "differs": "TR-F-17 leaves the target off."
+        }
+      ],
+      "signFit": {
+        "ST-F-008": "unmeasured",
+        "ST-F-005": "unmeasured",
+        "PROP-F-O3": "proposed: unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [],
+      "basis": [
+        "G1 ST-F-008, ST-F-005.",
+        "The owner, 2026-12-03 (unit G15)."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-17",
+      "learningPoint": "LP-F-C4",
+      "target": {
+        "statement": "ST-F-008"
+      },
+      "serves": [
+        "ST-F-005",
+        "ST-F-006"
+      ],
+      "kind": "opinion",
+      "withoutTarget": "For a student who has varied rain amount and storm length one at a time and gained confidence (the owner, 2026-12-03); refuting either rival needs the runs that show the interaction, so the target is reached without being on a sign.",
+      "needs": [
+        "G15"
+      ],
+      "positions": [
+        {
+          "statement": "ST-F-005",
+          "proposed": false,
+          "role": "a rival: heavy rain alone is enough",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-005",
+          "leadsTo": "Refuting it means heavy rain in a short, a medium and a long storm; G1 records no flood in the short one, so length matters as well as amount, which is the target."
+        },
+        {
+          "statement": "ST-F-006",
+          "proposed": false,
+          "role": "a rival: a long storm alone is enough",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-006",
+          "leadsTo": "Refuting it means a long storm with light, medium and heavy rain; G1 records no flood with light rain, so amount matters as well as length, which is the target."
+        },
+        {
+          "proposal": "PROP-F-O3",
+          "proposed": true,
+          "role": "a preference about storms (proposed)",
+          "stance": "untestable",
+          "truth": "not-testable",
+          "endsAt": "cannot-be-tested",
+          "established": false,
+          "reveal": null,
+          "leadsTo": "The path ends at choosing \"Can't test -- this statement is an opinion.\""
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "rain-amount",
+              "storm-length"
+            ],
+            "wonders": []
+          },
+          "needsReader": {
+            "words": [
+              "both",
+              "together",
+              "depends"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": [
+            "compared-two-runs"
+          ],
+          "note": "has compared runs that differ in rain amount and, separately, in storm length"
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-008"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "basis": "reading.",
+        "pages": [
+          "a1p7",
+          "a2p1",
+          "a2p6",
+          "a3p4",
+          "a4p5",
+          "a4p7",
+          "a5p2",
+          "a5p4",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-005, ST-F-006; the signs' statements are posed today on a2p1 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S2",
+          "why": "both rivals are condition claims (G1)."
+        }
+      ],
+      "alternativeTo": [
+        {
+          "triad": "TR-F-03",
+          "differs": "the target is on a sign there."
+        },
+        {
+          "triad": "TR-F-04",
+          "differs": "the target is on a sign there."
+        }
+      ],
+      "signFit": {
+        "ST-F-005": "unmeasured",
+        "ST-F-006": "unmeasured",
+        "PROP-F-O3": "proposed: unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [],
+      "basis": [
+        "G1 ST-F-005 and ST-F-006 (false; counterpart ST-F-008).",
+        "The owner, 2026-12-03."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-05",
+      "learningPoint": "LP-F-C1",
+      "target": {
+        "proposal": "GAP-F-06",
+        "node": "none approved (G1: the true counterpart of ST-F-009 is stated nowhere; G2 gap GAP-F-06; ST-F-009 competes with K-LP-F-C1 and K-LP-F-C4)",
+        "note": "The true counterpart of ST-F-009."
+      },
+      "serves": [
+        "ST-F-009"
+      ],
+      "kind": "rival-pair-plus-third",
+      "needs": [],
+      "positions": [
+        {
+          "proposal": "GAP-F-06",
+          "proposed": true,
+          "role": "the target: a flood goes on after the rain stops (proposed, G2 gap)",
+          "stance": "target",
+          "truth": "unknown",
+          "endsAt": "confirms-target",
+          "established": false,
+          "reveal": "ST-F-009",
+          "leadsTo": "Bolstering it means one storm and the flooded-acres line from the moment the rain ends (G3 ST-F-009). The record keeps the flooded area only at the end of a run (G1 flag), and the upstream reason is not in G1, so the result is not established."
+        },
+        {
+          "statement": "ST-F-009",
+          "proposed": false,
+          "role": "a rival: when the rain stops the flood is over",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-009",
+          "leadsTo": "Refuting it means watching the graph and the time slider after the rain ends (its tested_by, G3). G1 records it false."
+        },
+        {
+          "statement": "ST-F-026",
+          "proposed": false,
+          "role": "a true neighbour: a heavier storm makes floods bigger and longer",
+          "stance": "beside",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": false,
+          "reveal": "ST-F-026",
+          "leadsTo": "Bolstering it means heavy against extreme rain, reading how long the flood lasts (G3). G1 quotes \"flooding for more than 11 days\" in the extreme case; the days of a Very Long storm are not established (FLOOD_STORM_LENGTHS), so whether this alone shows flooding after the rain is not established."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "storm-length"
+            ],
+            "wonders": [
+              "ST-F-009"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "stops",
+              "after",
+              "still",
+              "keeps going",
+              "days"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": [
+            "read-the-graph"
+          ]
+        },
+        "notYet": {
+          "statements": [],
+          "experiences": [
+            "saw-flood-continue-after-rain"
+          ],
+          "note": ""
+        },
+        "basis": "inventory 8.5: ST-F-009 needs the time course (graph, time slider), inferred.",
+        "pages": [
+          "a5p2",
+          "a5p4",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-009, ST-F-026; in part only on a1p7 (ST-F-026: rain-amount extreme), a2p1 (ST-F-026: rain-amount extreme), a2p6 (ST-F-026: rain-amount extreme), a3p4 (ST-F-026: rain-amount extreme), a4p5 (ST-F-026: rain-amount extreme), a4p7 (ST-F-026: rain-amount extreme); the signs' statements are posed today on a1p7, a2p1, a5p2 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S4",
+          "why": "change over time, not only the end state (G1 S4 on ST-F-009 and ST-F-026)."
+        },
+        {
+          "entry": "S1",
+          "why": "G1."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "GAP-F-06": "proposed: unmeasured",
+        "ST-F-009": "unmeasured",
+        "ST-F-026": "unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [
+        "Target is a proposed statement (GAP-F-06), not yet approved.",
+        "The record cannot show a flood after the rain today (G1 flag on ST-F-009: run-data.ts keeps the flooded area only at the end of a run)."
+      ],
+      "basis": [
+        "G2 gap GAP-F-06.",
+        "G1 ST-F-009 (false), ST-F-026 (true).",
+        "G3 reveal ST-F-009 and ST-F-026."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-06",
+      "learningPoint": "LP-F-C4",
+      "target": {
+        "statement": "ST-F-011"
+      },
+      "serves": [
+        "ST-F-011",
+        "ST-F-010"
+      ],
+      "kind": "rival-pair-plus-third",
+      "needs": [],
+      "positions": [
+        {
+          "statement": "ST-F-011",
+          "proposed": false,
+          "role": "the target claim (a condition: a high water table lets a smaller storm flood)",
+          "stance": "target",
+          "truth": "unknown",
+          "endsAt": "confirms-target",
+          "established": false,
+          "reveal": "ST-F-011",
+          "leadsTo": "Bolstering it means a smaller and a larger rain at the low and the high starting level (G3). G1 records the starting level's effect but leaves \"a smaller storm then floods\" unknown, so the result is not established."
+        },
+        {
+          "statement": "ST-F-010",
+          "proposed": false,
+          "role": "a rival: how wet the ground already is does not matter",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-010",
+          "leadsTo": "Refuting it means one heavy, long storm at low, medium and high starting level, reading the gauges and the graph (G3). G1 records lower levels lowering the flood."
+        },
+        {
+          "statement": "ST-F-007",
+          "proposed": false,
+          "role": "a procedure: change only one setting at a time",
+          "stance": "beside",
+          "truth": "not-a-claim",
+          "endsAt": "confirms-target",
+          "established": false,
+          "reveal": "ST-F-010",
+          "leadsTo": "Bolstering it means changing only the starting level, which is ST-F-010's comparison and the first half of the target's."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "starting-water-level"
+            ],
+            "wonders": [
+              "ST-F-010",
+              "ST-F-011"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "ground",
+              "wet",
+              "water table",
+              "already",
+              "gauge"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": [
+            "compared-two-runs"
+          ]
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-011"
+          ],
+          "experiences": [
+            "read-a-gauge"
+          ],
+          "note": ""
+        },
+        "basis": "inventory 8.5: ST-F-011 needs the water level setting and the gauges (a2p6 adds both; stated).",
+        "pages": [
+          "a2p6",
+          "a3p4",
+          "a4p5",
+          "a4p7",
+          "a5p2",
+          "a5p4",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-011, ST-F-010; the signs' statements are posed today on a2p1, a2p6 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S2",
+          "why": "the target is a condition claim (G1 S2 on ST-F-011)."
+        },
+        {
+          "entry": "S1",
+          "why": "G1."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "ST-F-011": "unmeasured",
+        "ST-F-010": "unmeasured",
+        "ST-F-007": "unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [
+        "The target is unknown in the model in its \"smaller storm\" part; G3 lists the measurement."
+      ],
+      "basis": [
+        "G1 ST-F-011 (unknown), ST-F-010 (false); ST-F-007 is a procedure (\"about\").",
+        "G3 reveal ST-F-011 and ST-F-010."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-07",
+      "learningPoint": "LP-F-C7",
+      "target": {
+        "statement": "ST-F-014"
+      },
+      "serves": [
+        "ST-F-014",
+        "ST-F-015"
+      ],
+      "kind": "rival-pair-plus-third",
+      "needs": [],
+      "positions": [
+        {
+          "statement": "ST-F-014",
+          "proposed": false,
+          "role": "the target claim (building and paving: the past map against the present one)",
+          "stance": "target",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-014",
+          "leadsTo": "Bolstering it means the same storm on the past and the present map, comparing flooded acres (G3). G1 records the flood covering more acres in the present."
+        },
+        {
+          "statement": "ST-F-015",
+          "proposed": false,
+          "role": "a rival: the same storm makes the same flood on any map",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-015",
+          "leadsTo": "Refuting it means the same storm on two or three maps (G3). G1 records more acres flooded on the later maps."
+        },
+        {
+          "statement": "ST-F-027",
+          "proposed": false,
+          "role": "a broader true claim: the future map floods worse than today's",
+          "stance": "beside",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-027",
+          "leadsTo": "Bolstering it means the same storm on the present and the future map; it extends the target's pattern forward. G1 records it true."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [],
+            "wonders": [
+              "ST-F-014",
+              "ST-F-015"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "city",
+              "buildings",
+              "paved",
+              "roads",
+              "map"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": [
+            "compared-with-given-picture"
+          ]
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-014"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-014, ST-F-015, ST-F-027; in part only on a1p7 (ST-F-014: time-period present, ST-F-015: time-period present; future, ST-F-027: time-period present; future), a2p1 (ST-F-014: time-period present, ST-F-015: time-period present; future, ST-F-027: time-period present; future), a2p6 (ST-F-014: time-period present, ST-F-015: time-period present; future, ST-F-027: time-period present; future), a3p4 (ST-F-014: time-period past, ST-F-015: time-period past; future, ST-F-027: time-period future), a4p5 (ST-F-014: time-period past, ST-F-015: time-period past; future, ST-F-027: time-period future), a4p7 (ST-F-014: time-period past, ST-F-015: time-period past; future, ST-F-027: time-period future), a5p2 (ST-F-014: time-period past, ST-F-015: time-period past; future, ST-F-027: time-period future), a5p4 (ST-F-014: time-period past; present, ST-F-015: time-period past; present, ST-F-027: time-period present), a5p5 (ST-F-014: time-period past; present, ST-F-015: time-period past; present, ST-F-027: time-period present); the signs' statements are posed today on a3p4, a5p4 (the table's pages). No flood page offers two maps: each page fixes its time period (G3; flood page table on branch flood-facts). By the owner's G3 ruling 3, runs on two pages are kept as separate pieces of evidence for a map claim, never joined into one revealing comparison",
+        "openExploration": "a page that offers time-period past, present and future with the storm settings held (no such page exists; a3p4 and a5p4 compare one run with a given picture of the other map)",
+        "basis": "inventory 8.5: the map claims need the past or present map (different pages).",
+        "pages": []
+      },
+      "systems": [
+        {
+          "entry": "S1",
+          "why": "time period (the map) is a material (G1)."
+        },
+        {
+          "entry": "S2",
+          "why": "ST-F-015 is a condition claim (G1 S2)."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "ST-F-014": "unmeasured",
+        "ST-F-015": "unmeasured",
+        "ST-F-027": "unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [
+        "No single page offers what the paths need (open exploration only)."
+      ],
+      "basis": [
+        "G1 ST-F-014 (true), ST-F-015 (false), ST-F-027 (true).",
+        "G3 reveal ST-F-014, 015, 027 (offered only in part on every page).",
+        "G3 owner ruling 3."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-08",
+      "learningPoint": "LP-F-R4",
+      "target": {
+        "statement": "ST-F-027"
+      },
+      "serves": [
+        "ST-F-027",
+        "ST-F-015"
+      ],
+      "kind": "opinion",
+      "needs": [
+        "G15"
+      ],
+      "positions": [
+        {
+          "statement": "ST-F-027",
+          "proposed": false,
+          "role": "the target claim (the future map floods worse)",
+          "stance": "target",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-027",
+          "leadsTo": "Bolstering it means the same storm on the present and the future map (G3). G1 records Silver Metropolis flooding more acres."
+        },
+        {
+          "statement": "ST-F-015",
+          "proposed": false,
+          "role": "a rival: the same storm makes the same flood on any map",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-015",
+          "leadsTo": "Refuting it is the same pair of maps; G1 records the future map flooding more."
+        },
+        {
+          "proposal": "PROP-F-O1",
+          "proposed": true,
+          "role": "a value judgement about building by the river (proposed)",
+          "stance": "untestable",
+          "truth": "not-testable",
+          "endsAt": "cannot-be-tested",
+          "established": false,
+          "reveal": null,
+          "leadsTo": "No run can say whether it is worth it; the path ends at choosing \"Can't test -- this statement is an opinion.\""
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [],
+            "wonders": [
+              "ST-F-027"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "future",
+              "new homes",
+              "build",
+              "worth"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [
+            "ST-F-014"
+          ],
+          "experiences": [
+            "compared-with-given-picture"
+          ]
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-027"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-027, ST-F-015; in part only on a1p7 (ST-F-027: time-period present; future, ST-F-015: time-period present; future), a2p1 (ST-F-027: time-period present; future, ST-F-015: time-period present; future), a2p6 (ST-F-027: time-period present; future, ST-F-015: time-period present; future), a3p4 (ST-F-027: time-period future, ST-F-015: time-period past; future), a4p5 (ST-F-027: time-period future, ST-F-015: time-period past; future), a4p7 (ST-F-027: time-period future, ST-F-015: time-period past; future), a5p2 (ST-F-027: time-period future, ST-F-015: time-period past; future), a5p4 (ST-F-027: time-period present, ST-F-015: time-period past; present), a5p5 (ST-F-027: time-period present, ST-F-015: time-period past; present); the signs' statements are posed today on a3p4, a5p4 (the table's pages). No flood page offers two maps: each page fixes its time period (G3; flood page table on branch flood-facts). By the owner's G3 ruling 3, runs on two pages are kept as separate pieces of evidence for a map claim, never joined into one revealing comparison",
+        "openExploration": "a page that offers time-period present and future with the storm settings held (a5p4 compares one run with a given picture)",
+        "basis": "reading: te:F:17952 (a4p1 value of development).",
+        "pages": []
+      },
+      "systems": [
+        {
+          "entry": "S2",
+          "why": "condition claims (G1 S2 on 027 and 015)."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "ST-F-027": "unmeasured",
+        "ST-F-015": "unmeasured",
+        "PROP-F-O1": "proposed: unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [
+        "No single page offers what the paths need (open exploration only)."
+      ],
+      "basis": [
+        "G1 ST-F-027 (true), ST-F-015 (false).",
+        "The owner, 2026-12-03 (unit G15)."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-09",
+      "learningPoint": "LP-F-R6",
+      "target": {
+        "statement": "ST-F-023"
+      },
+      "serves": [
+        "ST-F-023",
+        "ST-F-020"
+      ],
+      "kind": "rival-pair-plus-third",
+      "needs": [],
+      "positions": [
+        {
+          "statement": "ST-F-023",
+          "proposed": false,
+          "role": "the target claim (levees on one bank can push water onto the other)",
+          "stance": "target",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-023",
+          "leadsTo": "Bolstering it means a run without levees and one with levees on one bank, reading the far bank at the peak (G3). G1 records flooding across the river getting a little worse."
+        },
+        {
+          "statement": "ST-F-020",
+          "proposed": false,
+          "role": "a rival: a levee only helps",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-020",
+          "leadsTo": "Refuting it is the same pair of runs, comparing gauge 1 and the far bank (its tested_by). G1 records it false."
+        },
+        {
+          "statement": "ST-F-019",
+          "proposed": false,
+          "role": "a true neighbour: a levee keeps water from the place it protects",
+          "stance": "beside",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-019",
+          "leadsTo": "Bolstering it means the same pair of runs reading the protected place; a4p5 also asks about the area across the river, which ends at the target."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "levees"
+            ],
+            "wonders": [
+              "ST-F-020",
+              "ST-F-023"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "other side",
+              "across",
+              "worse",
+              "levee"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": [
+            "placed-levees"
+          ]
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-023"
+          ],
+          "experiences": [
+            "saw-levee-worsen-other-bank"
+          ],
+          "note": ""
+        },
+        "basis": "inventory 8.5: ST-F-023 needs levees placed and a gauge read (tested_by, read as a prerequisite).",
+        "pages": [
+          "a4p5",
+          "a4p7",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-023, ST-F-020, ST-F-019; in part only on a2p6 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed), a3p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed), a5p2 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed), a5p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed); the signs' statements are posed today on a4p5, a4p7 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S1",
+          "why": "levees and banks are space (G1)."
+        }
+      ],
+      "alternativeTo": [
+        {
+          "triad": "TR-F-10",
+          "differs": "TR-F-10 puts the teacher edition's \"which place to protect\" choice on a sign as an opinion."
+        }
+      ],
+      "signFit": {
+        "ST-F-023": "unmeasured",
+        "ST-F-020": "unmeasured",
+        "ST-F-019": "unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [],
+      "basis": [
+        "G1 ST-F-023 (true), ST-F-020 (false), ST-F-019 (true).",
+        "G3 reveal ST-F-023, 020, 019."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-10",
+      "learningPoint": "LP-F-R6",
+      "target": {
+        "statement": "ST-F-023"
+      },
+      "serves": [
+        "ST-F-023",
+        "ST-F-020"
+      ],
+      "kind": "opinion",
+      "needs": [
+        "G15"
+      ],
+      "positions": [
+        {
+          "statement": "ST-F-023",
+          "proposed": false,
+          "role": "the target claim",
+          "stance": "target",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-023",
+          "leadsTo": "Bolstering it means runs without and with levees on one bank, reading the far bank (G3). G1 records it a little worse."
+        },
+        {
+          "statement": "ST-F-020",
+          "proposed": false,
+          "role": "a rival: a levee only helps",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-020",
+          "leadsTo": "Refuting it is the same pair of runs; G1 records it false."
+        },
+        {
+          "proposal": "PROP-F-O2",
+          "proposed": true,
+          "role": "a choice of which place matters most (proposed; the teacher edition calls it a thought exercise)",
+          "stance": "untestable",
+          "truth": "not-testable",
+          "endsAt": "cannot-be-tested",
+          "established": false,
+          "reveal": null,
+          "leadsTo": "No run can say which place should be protected; the path ends at choosing \"Can't test -- this statement is an opinion.\""
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "levees"
+            ],
+            "wonders": [
+              "ST-F-020"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "school",
+              "hospital",
+              "protect",
+              "most important"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": [
+            "placed-levees"
+          ]
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-023"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "basis": "te:F:17966 and te:F:17971 (a4p5).",
+        "pages": [
+          "a4p5",
+          "a4p7",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-023, ST-F-020; in part only on a2p6 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank), a3p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank), a5p2 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank), a5p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank); the signs' statements are posed today on a4p5, a4p7 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S1",
+          "why": "G1."
+        }
+      ],
+      "alternativeTo": [
+        {
+          "triad": "TR-F-09",
+          "differs": "TR-F-09 has three testable signs."
+        }
+      ],
+      "signFit": {
+        "ST-F-023": "unmeasured",
+        "ST-F-020": "unmeasured",
+        "PROP-F-O2": "proposed: unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [],
+      "basis": [
+        "G1 ST-F-023, ST-F-020.",
+        "The owner, 2026-12-03 (unit G15)."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-11",
+      "learningPoint": "LP-F-R6",
+      "target": {
+        "statement": "ST-F-030"
+      },
+      "serves": [
+        "ST-F-030",
+        "ST-F-020"
+      ],
+      "kind": "opinion",
+      "needs": [
+        "G15"
+      ],
+      "positions": [
+        {
+          "statement": "ST-F-030",
+          "proposed": false,
+          "role": "the target claim (protecting one place can mean more water downstream)",
+          "stance": "target",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-030",
+          "leadsTo": "Bolstering it means runs without and with levees, reading the land farther down the river at the peak (G3). G1 records more water down river."
+        },
+        {
+          "statement": "ST-F-020",
+          "proposed": false,
+          "role": "a rival: a levee only helps",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-020",
+          "leadsTo": "Refuting it is the same pair of runs; G1 records it false."
+        },
+        {
+          "statement": "ST-F-024",
+          "proposed": false,
+          "role": "a decision under uncertainty that no run can settle (approved; G1 \"about: certainty-and-decision\", on the misconception node MC-R-wait-for-certainty)",
+          "stance": "untestable",
+          "truth": "not-testable",
+          "endsAt": "cannot-be-tested",
+          "established": false,
+          "reveal": null,
+          "leadsTo": "No run can say whether waiting is better; the path ends at \"Can't test\". The card offers only Disagree and Wonder on it today (a flag)."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "levees"
+            ],
+            "wonders": [
+              "ST-F-024"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "sure",
+              "wait",
+              "downstream",
+              "farther"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [
+            "ST-F-019"
+          ],
+          "experiences": [
+            "placed-levees"
+          ]
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-030"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "basis": "reading.",
+        "pages": [
+          "a4p5",
+          "a4p7",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-030, ST-F-020; in part only on a2p6 (ST-F-030: levees placed, ST-F-020: levees placed on one bank), a3p4 (ST-F-030: levees placed, ST-F-020: levees placed on one bank), a5p2 (ST-F-030: levees placed, ST-F-020: levees placed on one bank), a5p4 (ST-F-030: levees placed, ST-F-020: levees placed on one bank); the signs' statements are posed today on a4p5, a4p7, a5p5 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S1",
+          "why": "downstream is space (G1)."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "ST-F-030": "unmeasured",
+        "ST-F-020": "unmeasured",
+        "ST-F-024": "unmeasured"
+      },
+      "responses": {
+        "missing": [
+          {
+            "statement": "ST-F-024",
+            "lacks": [
+              "agree"
+            ]
+          }
+        ],
+        "affected": true
+      },
+      "flags": [
+        "ST-F-024 sits on a misconception node: the curriculum treats waiting for certainty as an idea to move past, so it is a decision, not a free preference. Whether the card's fourth answer (\"this statement is an opinion\") fits it is open."
+      ],
+      "basis": [
+        "G1 ST-F-030 (true), ST-F-020 (false); ST-F-024 is an \"about\" statement.",
+        "G3 reveal ST-F-030 and 020."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-12",
+      "learningPoint": "LP-F-C7",
+      "target": {
+        "statement": "ST-F-019"
+      },
+      "serves": [
+        "ST-F-019",
+        "ST-F-029"
+      ],
+      "kind": "rival-pair-plus-third",
+      "needs": [],
+      "positions": [
+        {
+          "statement": "ST-F-019",
+          "proposed": false,
+          "role": "the target claim (a levee can keep water away)",
+          "stance": "target",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-019",
+          "leadsTo": "Bolstering it means runs without and with levees, reading the protected place (G3). G1 records the levees blocking water from the hospital."
+        },
+        {
+          "statement": "ST-F-021",
+          "proposed": false,
+          "role": "a true mechanism: placement matters because water goes round the end",
+          "stance": "beside",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-021",
+          "leadsTo": "Bolstering it means levees at one place and at another (G3); a well-placed levee keeps the place dry, which is the target."
+        },
+        {
+          "statement": "ST-F-029",
+          "proposed": false,
+          "role": "a rival that overreaches: enough levees keep the city dry even in extreme rain",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-029",
+          "leadsTo": "Refuting it means extreme rain with all ten levees placed, reading the gauges and protected places (G3). G1 records the city still flooding, so levees can help but not always."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "levees",
+              "rain-amount"
+            ],
+            "wonders": [
+              "ST-F-019",
+              "ST-F-029"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "enough",
+              "dry",
+              "protect",
+              "extreme"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": [
+            "placed-levees"
+          ]
+        },
+        "notYet": {
+          "statements": [],
+          "experiences": [],
+          "note": ""
+        },
+        "basis": "inventory 8.5: levees from a4p5; extreme rain from a5p2.",
+        "pages": [
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-019, ST-F-021, ST-F-029; in part only on a4p5 (ST-F-029: rain-amount at extreme), a4p7 (ST-F-029: rain-amount at extreme), a5p2 (ST-F-019: levees placed, ST-F-021: levees placed; placed at another place, ST-F-029: levees at placed), a5p4 (ST-F-019: levees placed, ST-F-021: levees placed; placed at another place, ST-F-029: levees at placed); the signs' statements are posed today on a4p5, a5p5 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S2",
+          "why": "ST-F-029 is a condition claim (G1 S2)."
+        },
+        {
+          "entry": "S1",
+          "why": "G1."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "ST-F-019": "unmeasured",
+        "ST-F-021": "unmeasured",
+        "ST-F-029": "unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [],
+      "basis": [
+        "G1 ST-F-019 (true), ST-F-021 (true), ST-F-029 (false; counterpart ST-F-031, competes with K-LP-F-C7).",
+        "G3 reveal ST-F-019, 021, 029."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-13",
+      "learningPoint": "LP-F-P5",
+      "target": {
+        "statement": "ST-F-021"
+      },
+      "serves": [
+        "ST-F-021"
+      ],
+      "kind": "rival-pair-plus-third",
+      "needs": [],
+      "positions": [
+        {
+          "statement": "ST-F-021",
+          "proposed": false,
+          "role": "the target claim (placement matters; water goes round the end)",
+          "stance": "target",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-021",
+          "leadsTo": "Bolstering it means levees at one place and at another, reading the protected place (G3). G1 records water going round levees not placed far enough up and down stream."
+        },
+        {
+          "proposal": "PROP-F-R1",
+          "proposed": true,
+          "role": "a rival: placement does not matter (proposed)",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-021",
+          "leadsTo": "Refuting it is the same pair of placements; G1 records one keeping the hospital dry and the other not."
+        },
+        {
+          "statement": "ST-F-019",
+          "proposed": false,
+          "role": "a true neighbour: a levee can keep water away",
+          "stance": "beside",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-021",
+          "leadsTo": "Bolstering it needs a placement that works, and trying placements shows some do not, which is the target."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "levees"
+            ],
+            "wonders": [
+              "ST-F-021"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "where",
+              "end",
+              "around",
+              "place"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [],
+          "experiences": [
+            "placed-levees"
+          ]
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-021"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "basis": "reading; G1 question 7: ST-F-021 sits on a practice node (K-LP-F-P5).",
+        "pages": [
+          "a4p5",
+          "a4p7",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-021; in part only on a1p7 (ST-F-021: levees placed; placed at another place), a2p1 (ST-F-021: levees placed; placed at another place), a2p6 (ST-F-021: levees placed; placed at another place), a3p4 (ST-F-021: levees placed; placed at another place), a5p2 (ST-F-021: levees placed; placed at another place), a5p4 (ST-F-021: levees placed; placed at another place); the signs' statements are posed today on a4p5 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S1",
+          "why": "placement is space (G1)."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "ST-F-021": "unmeasured",
+        "PROP-F-R1": "proposed: unmeasured",
+        "ST-F-019": "unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [
+        "Needs one proposal (PROP-F-R1)."
+      ],
+      "basis": [
+        "G1 ST-F-021 and ST-F-019 (true).",
+        "G3 reveal ST-F-021."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-14",
+      "learningPoint": "LP-F-C8",
+      "target": {
+        "statement": "ST-F-031"
+      },
+      "serves": [
+        "ST-F-031",
+        "ST-F-029"
+      ],
+      "kind": "rival-pair-plus-third",
+      "needs": [],
+      "positions": [
+        {
+          "statement": "ST-F-031",
+          "proposed": false,
+          "role": "the target claim (an interaction: extreme rain and more pavement)",
+          "stance": "target",
+          "truth": "unknown",
+          "endsAt": "confirms-target",
+          "established": false,
+          "reveal": "ST-F-031",
+          "leadsTo": "Bolstering it means heavy and extreme rain on the present and the future map with the same levees (G3). G1 leaves it unknown, and no page offers both maps, so the result is not established."
+        },
+        {
+          "statement": "ST-F-029",
+          "proposed": false,
+          "role": "a rival: enough levees keep the city dry even in extreme rain",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-029",
+          "leadsTo": "Refuting it means extreme rain with all ten levees (G3, a5p5). G1 records the city still flooding, which is the \"harder to protect\" half of the target."
+        },
+        {
+          "statement": "ST-F-026",
+          "proposed": false,
+          "role": "a true part: a heavier storm makes floods bigger",
+          "stance": "beside",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": false,
+          "reveal": "ST-F-026",
+          "leadsTo": "Bolstering it means heavy against extreme rain on one map (G3); it gives the rain half of the target. The pavement half needs a second map."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "rain-amount",
+              "levees"
+            ],
+            "wonders": [
+              "ST-F-031"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "future",
+              "pavement",
+              "extreme",
+              "harder"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [
+            "ST-F-014"
+          ],
+          "experiences": [
+            "placed-levees"
+          ]
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-031"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-031, ST-F-029, ST-F-026; in part only on a5p5 (ST-F-031: time-period present); the signs' statements are posed today on a5p2, a5p5 (the table's pages). No flood page offers two maps: each page fixes its time period (G3; flood page table on branch flood-facts). By the owner's G3 ruling 3, runs on two pages are kept as separate pieces of evidence for a map claim, never joined into one revealing comparison",
+        "openExploration": "a page that offers extreme rain, levees and both the present and future maps (G3: only a5p5, in part, missing the present map)",
+        "basis": "inventory 8.5: extreme rain from a5p2.",
+        "pages": []
+      },
+      "systems": [
+        {
+          "entry": "S3",
+          "why": "interaction (G1 S3 on ST-F-031)."
+        },
+        {
+          "entry": "S2",
+          "why": "ST-F-029 is a condition claim (G1)."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "ST-F-031": "unmeasured",
+        "ST-F-029": "unmeasured",
+        "ST-F-026": "unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [
+        "No single page offers what the paths need (open exploration only).",
+        "The target is unknown in the model."
+      ],
+      "basis": [
+        "G1 ST-F-031 (unknown), ST-F-029 (false; counterpart ST-F-031), ST-F-026 (true).",
+        "G3 reveal ST-F-031, 029, 026."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-15",
+      "learningPoint": "LP-F-C8",
+      "target": {
+        "statement": "ST-F-026"
+      },
+      "serves": [
+        "ST-F-026"
+      ],
+      "kind": "two-rivals",
+      "needs": [],
+      "positions": [
+        {
+          "statement": "ST-F-026",
+          "proposed": false,
+          "role": "the target claim (a heavier storm makes floods bigger and longer)",
+          "stance": "target",
+          "truth": true,
+          "endsAt": "confirms-target",
+          "established": true,
+          "reveal": "ST-F-026",
+          "leadsTo": "Bolstering it means heavy against extreme rain, reading the peak acres and how long the flood lasts (G3). G1 records it true for the heavier storm only (about 1800 against 3250 acres); the warmer climate is not in the model."
+        },
+        {
+          "statement": "ST-F-006",
+          "proposed": false,
+          "role": "a rival for the \"bigger\" half: a long storm floods even with light rain, so amount would not matter",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-006",
+          "leadsTo": "Refuting it means a long storm with light, medium and heavy rain; G1 records no flood with light rain, so more rain makes more flood."
+        },
+        {
+          "statement": "ST-F-009",
+          "proposed": false,
+          "role": "a rival for the \"longer\" half: the flood ends when the rain does",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-009",
+          "leadsTo": "Refuting it means watching the flooded-acres line after the rain ends (G3). G1 records it false; the record cannot show this today (G1 flag)."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "rain-amount",
+              "storm-length"
+            ],
+            "wonders": [
+              "ST-F-026"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "extreme",
+              "climate",
+              "longer",
+              "bigger"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [
+            "ST-F-008"
+          ],
+          "experiences": [
+            "read-the-graph"
+          ]
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-026"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "basis": "inventory 8.5: extreme rain from a5p2.",
+        "pages": [
+          "a5p2",
+          "a5p4",
+          "a5p5"
+        ],
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-026, ST-F-006, ST-F-009; in part only on a1p7 (ST-F-026: rain-amount extreme), a2p1 (ST-F-026: rain-amount extreme), a2p6 (ST-F-026: rain-amount extreme), a3p4 (ST-F-026: rain-amount extreme), a4p5 (ST-F-026: rain-amount extreme), a4p7 (ST-F-026: rain-amount extreme); the signs' statements are posed today on a1p7, a2p1, a5p2 (the table's pages)"
+      },
+      "systems": [
+        {
+          "entry": "S4",
+          "why": "\"longer\" is change over time (G1 S4 on ST-F-026 and ST-F-009)."
+        },
+        {
+          "entry": "S2",
+          "why": "ST-F-006 is a condition claim (G1)."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "ST-F-026": "unmeasured",
+        "ST-F-006": "unmeasured",
+        "ST-F-009": "unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [
+        "ST-F-006 and ST-F-009 do not compete with ST-F-026's node in the store; they are rivals of its two halves by reading.",
+        "ST-F-026 names a warmer climate, which the model has no setting for (G1, G3 partCannotShow)."
+      ],
+      "basis": [
+        "G1 ST-F-026 (true), ST-F-006 and ST-F-009 (false).",
+        "G3 reveal ST-F-026, 006, 009."
+      ],
+      "notes": []
+    },
+    {
+      "id": "TR-F-16",
+      "learningPoint": "LP-F-R5",
+      "target": {
+        "statement": "ST-F-028"
+      },
+      "serves": [
+        "ST-F-028"
+      ],
+      "kind": "whole-and-parts",
+      "needs": [],
+      "positions": [
+        {
+          "statement": "ST-F-028",
+          "proposed": false,
+          "role": "the target claim (a whole: rain, land, ground and water table decide together)",
+          "stance": "target",
+          "truth": "unknown",
+          "endsAt": "confirms-target",
+          "established": false,
+          "reveal": "ST-F-028",
+          "leadsTo": "Bolstering it means G3's eight combinations of rain, starting level and map. G1 leaves it unknown and no page offers both maps, so the result is not established."
+        },
+        {
+          "statement": "ST-F-015",
+          "proposed": false,
+          "role": "a rival that denies the land part: the same storm, the same flood on any map",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-015",
+          "leadsTo": "Refuting it means the same storm on two maps (G3); G1 records the later map flooding more."
+        },
+        {
+          "statement": "ST-F-010",
+          "proposed": false,
+          "role": "a rival that denies the ground part: wetness does not matter, only the storm",
+          "stance": "against",
+          "truth": false,
+          "endsAt": "refutes-rival",
+          "established": true,
+          "reveal": "ST-F-010",
+          "leadsTo": "Refuting it means one storm at low, medium and high starting level (G3); G1 records lower levels lowering the flood."
+        }
+      ],
+      "fits": {
+        "interest": {
+          "detectable": {
+            "settingsVaried": [
+              "rain-amount",
+              "starting-water-level"
+            ],
+            "wonders": [
+              "ST-F-028"
+            ]
+          },
+          "needsReader": {
+            "words": [
+              "all",
+              "together",
+              "everything",
+              "diamond"
+            ]
+          }
+        },
+        "holds": {
+          "statements": [
+            "ST-F-008",
+            "ST-F-014"
+          ],
+          "experiences": [
+            "compared-two-runs"
+          ]
+        },
+        "notYet": {
+          "statements": [
+            "ST-F-028"
+          ],
+          "experiences": [],
+          "note": ""
+        },
+        "pagesNote": "From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-028, ST-F-015, ST-F-010; in part only on a5p2 (ST-F-028: time-period future, ST-F-015: time-period past; future), a5p4 (ST-F-028: time-period present, ST-F-015: time-period past; present), a5p5 (ST-F-028: time-period present, ST-F-015: time-period past; present); the signs' statements are posed today on a2p6, a3p4, a5p4, a5p5 (the table's pages). No flood page offers two maps: each page fixes its time period (G3; flood page table on branch flood-facts). By the owner's G3 ruling 3, runs on two pages are kept as separate pieces of evidence for a map claim, never joined into one revealing comparison",
+        "openExploration": "a page that offers rain amount, starting level and two maps together (G3: a5p2, a5p4 and a5p5 each offer it in part)",
+        "basis": "inventory 8.4: TE:113 (each factor alone, then together); TE:135 points the other way (connections first).",
+        "pages": []
+      },
+      "systems": [
+        {
+          "entry": "S5",
+          "why": "from parts to the whole (G1 S5 on ST-F-028)."
+        },
+        {
+          "entry": "S2",
+          "why": "ST-F-015 is a condition claim (G1)."
+        }
+      ],
+      "alternativeTo": [],
+      "signFit": {
+        "ST-F-028": "unmeasured",
+        "ST-F-015": "unmeasured",
+        "ST-F-010": "unmeasured"
+      },
+      "responses": {
+        "missing": [],
+        "affected": false
+      },
+      "flags": [
+        "No single page offers what the paths need (open exploration only).",
+        "The target is unknown in the model."
+      ],
+      "basis": [
+        "G1 ST-F-028 (unknown), ST-F-015 and ST-F-010 (false).",
+        "G3 reveal ST-F-028, 015, 010."
+      ],
+      "notes": [
+        "The teacher edition's alternative route (TE:135, connections first) would suit a student before the single factors; this bank has no second triad for it, because every path here needs each factor's comparison anyway."
+      ]
+    }
+  ],
+  "noTriad": []
+}
