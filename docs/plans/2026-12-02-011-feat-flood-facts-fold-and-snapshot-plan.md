@@ -1,7 +1,7 @@
 ---
 title: "feat: a page-side facts fold and snapshot for flood, with no rule of ours deciding anything"
 type: feat
-status: draft, not approved; nothing executed
+status: approved by the owner on 2026-12-02 with every recommendation in "Owner decisions" taken; execution started the same day
 date: 2026-12-02
 ---
 
@@ -16,6 +16,26 @@ executed.**
 varied and consulted (and, in a second tier, what each run showed), exposed as a snapshot that a
 script or a model can read to choose an approved flood statement, without any rule of ours deciding
 when or which.
+
+## Approval (2026-12-02)
+
+The orchestrator put the eleven decisions D1 to D11 to the owner with a recommendation on each and
+said that "go with your recommendations" would approve them all. The owner answered: "Go with your
+recommendations on the flood fold." So:
+
+- **The plan is approved**, and each of D1 to D11 is decided as its recommendation reads in "Owner
+  decisions needed first" below: the first option stated in each. In particular D8 gives leave to add
+  one evidence kind for the time course and to change the pinned `EVIDENCE_KINDS` test for it, and
+  D10 says reading the simulation's own dataset at a run's end, pressing nothing, is within "our code
+  never operates a simulation".
+- **D4 still needs the owner once more:** the page table (F1) is drafted by the orchestrator and
+  reviewed by the owner as a sheet before F3 starts.
+- **Where the work happens:** worktree `~/.hazbot-worktrees/flood-facts`, branch `flood-facts`,
+  created from `reporting`. Unit C13 of plan 010 (statements on flood) was still uncommitted on
+  `reporting` when this plan started; F4 reads C13's entries, so `reporting` is merged into
+  `flood-facts` before F4.
+- The words "Draft" and "governs nothing until the owner approves it" in the header below are
+  superseded by this section.
 
 ## Why this plan exists
 
