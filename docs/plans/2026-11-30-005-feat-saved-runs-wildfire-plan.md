@@ -674,7 +674,7 @@ old slot; the inspector labels them so.
 
 ### Wave 4
 
-- [ ] **V5: M4a end to end** — Model: Fable 5.2 (the orchestrator)
+- [x] **V5: M4a end to end** — Model: Fable 5.2 (the orchestrator)
 
 **Goal:** Prove slice 1, and merge it, before any replay work begins.
 

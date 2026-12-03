@@ -1,11 +1,11 @@
-# M4a: slice 1 end to end (plan 005, unit V5) — DRAFT
+# M4a: slice 1 end to end (plan 005, unit V5)
 
 Plan: `docs/plans/2026-11-30-005-feat-saved-runs-wildfire-plan.md`, unit V5 (Wave 4), as corrected by the
 start-of-work assessment (A9: an item's page is the page its run happened on; B2: the statement card is
 unchanged and was not touched; B5: the save window closes at the next run or a page change; B7: only with
 `engine=causal`). Goal statement: `docs/GOAL-SAVED-RUNS-V0-V9.md` (V5: `m4a.spec.ts` passes; full gate B;
 no patch beyond 0003, or 0006). Worktree `~/.hazbot-worktrees/saved-runs`, branch `saved-runs`, on
-`6631669`. Spec written by Opus 5.5 for the orchestrator, who commits and runs the final gates. This draft
+`6631669`. Spec written by Opus 5.5 for the orchestrator, who commits and runs the final gates. The spec-writing unit
 changed no git state, used no network, no model API, no new dependency and no money. Files written:
 `apps/activity/e2e/m4a.spec.ts` and this note. No product code, fixture, other spec or `tools/e2e/` file
 was changed.
@@ -217,5 +217,41 @@ What that run's `M4A-NOTES` line recorded (not asserted beyond what is said abov
 
 ## Final gates (the orchestrator)
 
-_Empty: to be filled by the orchestrator (counted runs of `m4a.spec.ts` and `saved-runs.spec.ts`, gates A
-and C, full gate B, the patch series check)._
+Taken by the orchestrator on commit `a799031` (branch `saved-runs`), 2026-12-03. E2E runs were in
+`~/.hazbot-worktrees/statements-e2e` detached at that commit, port 5302, one worker, one Playwright run
+at a time, each started with the 1-minute load at or below 15.
+
+| Check | Result |
+|---|---|
+| `m4a.spec.ts` | exit 0, `1 passed (11.4m)`, load at start 14.69 |
+| `saved-runs.spec.ts` | exit 0, `2 passed (12.8m)`, load 14.90 |
+| `attach.spec.ts` | exit 0, `1 passed (3.5m)`, load 9.46 |
+| Gate A: `tsc --noEmit` in contracts, sim-host, activity | exit 0 each |
+| Gate A: vitest | contracts 46 passed; sim-host 122 passed; activity 1634 passed, 2 skipped |
+| Gate A: `npm run test:scripts` | 47 passed, 0 failed |
+| Gate A: `check-no-notify`, `pedagogy-check` | exit 0; `11 check(s) passed, 0 skipped` |
+| Gate C: `HAZBOT_WRITE_FIXTURES=1` vitest, then `git diff --exit-code -- fixtures/wildfire-model` | 1634 passed, 2 skipped; exit 0 |
+| Patch series | `patches/wildfire-model/` holds 0001, 0002, 0003 only (V0 did not need 0006) |
+
+Gate B, each spec once, all exit 0:
+
+| Spec | Result | Load at start |
+|---|---|---|
+| sim-boots | 1 passed (2.5m) | 10.14 |
+| upstream-contract | 1 passed (2.0m) | 7.49 |
+| geometry | 1 passed (3.7m) | 10.81 |
+| view | 1 passed (1.7m) | 10.35 |
+| highlight-burn | 1 passed (3.9m) | 8.13 |
+| hazbot-on-surface | 1 passed (1.6m) | 14.75 |
+| graph | 1 passed (4.8m) | 10.45 |
+| graph-probe | 1 passed (3.8m) | 13.56 |
+| thinking | 2 passed (4.7m) | 9.35 |
+| engine-smoke | 1 passed (2.4m) | 5.89 |
+| inspector | 4 passed, 1 skipped (7.9m) | 6.41 |
+| m2 | 2 passed (15.3m) | 5.42 |
+
+Also run once, outside gate B, all exit 0: statement 1 passed; statement-family 1 passed;
+inspector-ideas 1 passed; page-change 3 passed; wordless-tour 2 passed.
+
+Not verified here: each spec was run once, not three times; highlight-burn ended with the load at 16.50
+(it started at 8.13). The `reporting` package does not exist on this branch.
