@@ -1,7 +1,7 @@
 ---
 title: "feat: claims maps for wildfire and flood (claims, what reveals them, dependencies, systems reasoning), per-claim states, and a framework of monitoring, moves and nudges"
 type: feat
-status: draft, not approved; nothing executed
+status: approved by the owner on 2026-12-02 with every recommendation in "Owner decisions" taken; execution started the same day
 date: 2026-12-02
 ---
 
@@ -17,6 +17,28 @@ student should come to hold, what in the simulation reveals each, what each depe
 relates to systems reasoning; derive from the record which of those a student has approached by
 their own work; and define, as data, the moves by which Hazbot and the family can help a student
 get from one state to another, as a menu that a script or a model chooses from.
+
+## Approval (2026-12-02)
+
+The orchestrator put the ten decisions D1 to D10 to the owner with a recommendation on each and said
+that "go with your recommendations" would approve the plan. The owner answered: "plan 012: yes on
+the 10 as you recommend." So the plan is approved, and each of D1 to D10 is decided as its
+recommendation reads in "Owner decisions needed first" below (the first option stated in each):
+
+- D1: a map entry is an approved statement that states a claim, with its true counterpart as the
+  target. D2: a gap sheet first; only what the owner marks is authored. D3: the four headings
+  (predicted; produced runs that could reveal it; consulted what shows it; stated or agreed), never
+  merged. D4: "requires" edges gate, order-only edges never do, alternative routes are "any of", and
+  no inferred edge gates anything before the owner has reviewed it. D5: plan 010's systems frame as
+  it stands; gaps are listed, not filled. D6: no baseline chooser. D7: a wildfire page table for its
+  other simulation pages, reviewed as a sheet. D8: non-simulation pages out of scope. D9: the outside
+  knowledge graph deferred, ids kept plain. D10: its own worktree.
+- **Where the work happens:** worktree `~/.hazbot-worktrees/claims-map`, branch `claims-map`, created
+  from `reporting` at the commit that records this approval.
+- The owner still reviews each sheet (G1, G2, G3, G4, G9 and D7's page table) before the unit that
+  depends on it.
+- The words "Draft" and "governs nothing until the owner approves it" in the header are superseded
+  by this section.
 
 ## Why this plan exists (the owner, 2026-12-02)
 
