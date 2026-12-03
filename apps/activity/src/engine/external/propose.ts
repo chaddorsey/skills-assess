@@ -31,6 +31,19 @@
 //  - Words with an intent are shown BY THE PAGE, in its card (amendment 46),
 //    at the ladder's rung 6 (ask) or, for a start at rung 7, rung 7 (tell).
 //    They are checked first against rules.ts.
+//
+// A STATEMENT, CHOSEN BY ID (plan 009, unit M1). Only when the external is
+// given the statement table (`statements`, as the live wildfire page does), an
+// intent may name an IDEA target: an approved statement's id from
+// IDEA_TARGET_IDS, with the intent the statement row poses it with (`rival`
+// for a misconception statement, `compare` for a knowledge one; policy/causal.ts
+// STATEMENT_INTENTS) at the ask rung (6), no series and NO words: the page
+// shows the approved table's words, never a proposal's. A proposal carrying
+// words for a statement is rejected whole (`statement-words`). An accepted one
+// goes to `engine.startStatement`, which binds it by the statement row's own
+// checks and starts it as the row does, as source `model`. Every refusal
+// there is ONE `action-rejected` entry, code `statement-refused`. Without the
+// table, an idea target is an `unknown-target`, as before M1.
 import {
   DEFAULT_PERMISSIONS,
   ENGINE_TARGET_IDS,
@@ -49,11 +62,15 @@ import {
   type ProposalForm,
   type ProposalRejection,
   type WordsRule,
+  IDEA_TARGET_IDS,
+  type IdeaTargetId,
 } from "@hazbot/contracts";
 import { checkPermission } from "../../actions/permissions";
 import { validateAction } from "../../actions/validate";
 import type { Engine } from "../index";
+import { IDEA_RUNG } from "../ladder/targets";
 import type { LadderDispatchHandle } from "../ladder/ports";
+import { STATEMENT_INTENTS, type StatementIntent, type StatementPolicyTable } from "../policy/causal";
 import { checkWords } from "./rules";
 import { buildSnapshot } from "./snapshot";
 
@@ -64,14 +81,18 @@ export type ProposalResult =
       readonly ok: false;
       readonly form: ProposalForm | null;
       // proposal: the proposal's own checks; ladder: the ladder or the budget refused an intent;
-      // dispatcher: the dispatcher rejected an action.
-      readonly stage: "proposal" | "ladder" | "dispatcher";
+      // dispatcher: the dispatcher rejected an action; statement: a proposed
+      // statement was refused by the statement row's rules, the budget, the
+      // quiet interval or the ladder (plan 009, M1).
+      readonly stage: "proposal" | "ladder" | "dispatcher" | "statement";
       // A ProposalRejection, a LadderStartRefusal or a RejectionCode.
       readonly code: string;
       readonly reason: string;
       // For code `invalid-words`, the rule that was broken.
       readonly rule?: WordsRule;
-    };
+    }
+  // Plan 009, M1: a statement posed by id.
+  | { readonly ok: true; readonly form: "intent"; readonly statementId: IdeaTargetId; readonly episode: number; readonly rung: LadderRung };
 
 // ---- Pure validation -------------------------------------------------------------------
 
@@ -95,6 +116,8 @@ interface ActionsRejected {
 }
 export type Validated =
   | { readonly ok: true; readonly form: "intent"; readonly intent: Intent; readonly words: string | null }
+  // Plan 009, M1: an approved statement, by id; no words.
+  | { readonly ok: true; readonly form: "intent"; readonly statement: { readonly id: IdeaTargetId; readonly intent: StatementIntent } }
   | { readonly ok: true; readonly form: "actions"; readonly actions: readonly Action[] }
   | Rejected
   | ActionsRejected;
@@ -117,7 +140,13 @@ const rejected = (code: ProposalRejection, reason: string, form: ProposalForm | 
 });
 
 // `steering`: whether the before-comparison ban on words applies (rules.ts).
-export function validateProposal(input: unknown, opts: { readonly steering: boolean }): Validated {
+// `ideas` (plan 009, M1): whether an idea target may be named (the external
+// was given the statement table). Absent, it may not, as before M1.
+export interface ValidateOptions {
+  readonly steering: boolean;
+  readonly ideas?: boolean;
+}
+export function validateProposal(input: unknown, opts: ValidateOptions): Validated {
   try {
     return validateUnsafe(input, opts);
   } catch {
@@ -125,7 +154,9 @@ export function validateProposal(input: unknown, opts: { readonly steering: bool
   }
 }
 
-function validateUnsafe(input: unknown, opts: { readonly steering: boolean }): Validated {
+const isIdeaTargetId = (t: unknown): t is IdeaTargetId => typeof t === "string" && (IDEA_TARGET_IDS as readonly string[]).includes(t);
+
+function validateUnsafe(input: unknown, opts: ValidateOptions): Validated {
   if (!isPlain(input)) return rejected("not-an-object", `a proposal must be an object, got ${shown(input)}`);
   const extra = Object.keys(input).filter((k) => k !== "intent" && k !== "words" && k !== "actions");
   if (extra.length > 0) return rejected("unknown-key", `unknown key(s): ${extra.map((k) => shown(k)).join(", ")}`);
@@ -142,6 +173,7 @@ function validateUnsafe(input: unknown, opts: { readonly steering: boolean }): V
     if (typeof i.name !== "string" || !(INTENT_NAMES as readonly string[]).includes(i.name)) {
       return rejected("unknown-intent", `no such intent ${shown(i.name)} (known: ${INTENT_NAMES.join(", ")})`, "intent");
     }
+    if (opts.ideas === true && isIdeaTargetId(i.target)) return validateStatement(input, i);
     if (typeof i.target !== "string" || !(ENGINE_TARGET_IDS as readonly string[]).includes(i.target)) {
       return rejected("unknown-target", `no such target ${shown(i.target)} (known: ${ENGINE_TARGET_IDS.join(", ")})`, "intent");
     }
@@ -167,6 +199,26 @@ function validateUnsafe(input: unknown, opts: { readonly steering: boolean }): V
   }
 
   if (input.words !== undefined) return rejected("words-without-intent", "words go with an intent, not with actions", "actions");
+  return validateActions(input);
+}
+
+// Plan 009, M1: an intent on an idea target. The id names an approved
+// statement; the page shows that statement's approved words, so a proposal
+// may carry none (any `words`, whatever they say, rejects it whole).
+function validateStatement(input: Record<string, unknown>, i: Record<string, unknown>): Validated {
+  const id = i.target as IdeaTargetId;
+  if (input.words !== undefined) {
+    return rejected("statement-words", `${shown(id)} is an approved statement: the page shows its approved words, and a proposal may not carry words for it`, "intent");
+  }
+  if (!(STATEMENT_INTENTS as readonly string[]).includes(i.name as string)) {
+    return rejected("invalid-intent", `a statement is posed with intent ${STATEMENT_INTENTS.join(" or ")}, not ${shown(i.name)}`, "intent");
+  }
+  if (i.rung !== IDEA_RUNG) return rejected("invalid-intent", `a statement is posed at the ask rung (${IDEA_RUNG}) only, got ${shown(i.rung)}`, "intent");
+  if (i.series !== undefined) return rejected("invalid-intent", "a statement takes no series", "intent");
+  return { ok: true, form: "intent", statement: { id, intent: i.name as StatementIntent } };
+}
+
+function validateActions(input: Record<string, unknown>): Validated {
   const list = input.actions;
   if (!Array.isArray(list)) return rejected("no-actions", `actions must be a list, got ${shown(list)}`, "actions");
   if (list.length === 0) return rejected("no-actions", "actions is empty", "actions");
@@ -204,7 +256,12 @@ export interface ExternalOptions {
     entries(): readonly EvidenceEntry[];
     append(draft: EvidenceDraft): EvidenceEntry;
   };
-  readonly engine: Pick<Engine, "status" | "facts" | "state" | "ladder" | "startIntent">;
+  readonly engine: Pick<Engine, "status" | "facts" | "state" | "ladder" | "startIntent" | "startStatement">;
+  // Plan 009, unit M1 (plan 007 amendment 13's pattern): the statement table
+  // the engine was given. Given, the snapshot carries the state's `ideas` and
+  // a proposal may name an approved statement by id. Absent (every caller
+  // before M1), the snapshot and the proposals are exactly what they were.
+  readonly statements?: StatementPolicyTable;
   // The single gate (dispatcher.dispatch). Every action a proposal carries goes here, as source `model`.
   dispatch(request: ActionRequest): LadderDispatchHandle;
   // The record's clock.
@@ -246,6 +303,7 @@ export function createExternal(opts: ExternalOptions): External {
       questionsAsked: status.questionsAsked,
       openQuestion: status.openQuestion,
       entries: record.entries(),
+      ...(opts.statements ? { ideas: true } : {}),
     });
   };
 
@@ -267,7 +325,7 @@ export function createExternal(opts: ExternalOptions): External {
   };
 
   async function proposeUnsafe(input: unknown): Promise<ProposalResult> {
-    const v = validateProposal(input, { steering: steering() });
+    const v = validateProposal(input, { steering: steering(), ideas: opts.statements !== undefined });
 
     if (!v.ok) {
       if ("failing" in v) {
@@ -287,6 +345,17 @@ export function createExternal(opts: ExternalOptions): External {
       }
       recordRejection(v, input);
       return { ok: false, form: v.form, stage: "proposal", code: v.code, reason: v.reason, ...(v.rule ? { rule: v.rule } : {}) };
+    }
+
+    if (v.form === "intent" && "statement" in v) {
+      const { id, intent } = v.statement;
+      const started = engine.startStatement(id, intent, { source: "model" });
+      if (!started.ok) {
+        const reason = `statement-refused: ${started.reason}: ${started.detail}`;
+        record.append({ kind: "action-rejected", source: "model", action: { proposal: recordable(input) }, code: PROPOSAL_REJECTIONS["statement-refused"], reason });
+        return { ok: false, form: "intent", stage: "statement", code: started.reason, reason };
+      }
+      return { ok: true, form: "intent", statementId: id, episode: started.episode, rung: started.rung };
     }
 
     if (v.form === "intent") {

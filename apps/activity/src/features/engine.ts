@@ -197,7 +197,9 @@ export function startEngine<E>(
 // T6) a sibling when the page has a family. The engine is given the statement
 // table, so its learner state has `ideas`, and poses through it. Only a
 // simulation with the causal engine (wildfire) reaches here.
-export function mountEngine(ctx: FeatureContext, actions: Actions, statements: StatementPoser | null = null): Engine {
+// `busy` (plan 009, unit M2): true while the page's wordless tour waits or
+// plays (features/tour.ts); the engine does nothing while it is.
+export function mountEngine(ctx: FeatureContext, actions: Actions, statements: StatementPoser | null = null, busy?: () => boolean): Engine {
   const model = modelParam(window.location.search);
   let engine: Engine | null = null;
   const card = createCard(ctx.surface.thinking, (questionId, choice, text) => {
@@ -220,6 +222,7 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     statements: WILDFIRE_STATEMENT_POLICY,
     // Unit E8: with `model=` in the URL only proposals act; the policy is off.
     policy: model.kind === "none",
+    ...(busy ? { busy } : {}),
   });
   const e = engine;
   const external = createExternal({
@@ -227,6 +230,9 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     engine: e,
     dispatch: (request) => actions.dispatcher.dispatch(request),
     now: Date.now,
+    // Plan 009, unit M1: the same table the engine has, so the snapshot
+    // carries `ideas` and a proposal may name an approved statement by id.
+    statements: WILDFIRE_STATEMENT_POLICY,
   });
   // `model=recorded:<name>`: the bundled file's proposals, replayed on their triggers. No network.
   let proposer: RecordedProposer | null = null;

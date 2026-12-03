@@ -199,6 +199,13 @@ export interface SetPromptAction {
   readonly text: string;
 }
 export interface ClearPromptAction { readonly type: "clearPrompt" }
+// Plan 009, unit M5 (the owner's ruling 13): move the page to the NEXT page in
+// the page order (wildfire: A2P3, then A2P4, then A2P5; plan 009 amendment
+// 10). No parameter: it can never name a page. Tier `edit` (R16: "edit the
+// page — change questions and content"); it presses no control of the
+// simulation, so it is not `operate`. The realiser refuses it while a run is
+// open, while a statement card waits for an answer, and on the last page.
+export interface NextPageAction { readonly type: "nextPage" }
 
 // ---- The family (plan 008, unit A1; amendment 3) -----------------------------
 // The family never blocks, operates or changes the simulation: no family
@@ -260,6 +267,7 @@ export type Action =
   | OperateAction
   | SetPromptAction
   | ClearPromptAction
+  | NextPageAction
   | FamilyEnterAction
   | FamilyLeaveAction
   | FamilyDeliberateAction
@@ -299,6 +307,7 @@ export const ACTION_TYPES = [
   "operate",
   "setPrompt",
   "clearPrompt",
+  "nextPage",
   "familyEnter",
   "familyLeave",
   "familyDeliberate",
@@ -416,6 +425,8 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
     params: { presenter: { kind: "enum", values: SPEECH_PRESENTERS }, text: { kind: "text" } },
   },
   clearPrompt: { tier: "edit", words: false, params: {} },
+  // Plan 009, unit M5: the page change (edit the page, R16).
+  nextPage: { tier: "edit", words: false, params: {} },
 
   // The family (plan 008, amendment 3).
   familyEnter: { tier: "indicate", words: false, params: { siblings: SIBLING_LIST } },

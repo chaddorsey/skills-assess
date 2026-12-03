@@ -1,0 +1,258 @@
+// Plan 009, unit M2 (from plan 001's unit 15; the owner's H5 "every page" and
+// ruling 12 "wordless only while a page's tour plays"): a WORDLESS TOUR when a
+// page is entered, introducing what is new on that page compared with the
+// page before (docs/completion/009-M2.md has the per-page list).
+//
+// The switch: `tour=1` in the page's URL (the style of `inspect=1` and
+// `family=1`). Without it nothing here is created, so the page is exactly what
+// it was.
+//
+// How a tour starts. A page is entered at each `rung` entry of the record: the
+// one the page writes at load (features/actions.ts) and the one a page change
+// writes (features/page-change.ts). For the page entered, the simulation's
+// script named `tour-<page>` (sims/wildfire-model/scripts.ts: `tour-a2p3`,
+// `tour-a2p4`, `tour-a2p5`) is WAITING from the `rung` entry until the page is
+// ready (`ready()`: Hazbot on the stage, the bridge ready, the next page not
+// still loading), then PLAYS through the script runner, every action a
+// dispatcher request with source `script`. A page with no such script has no
+// tour.
+//
+// How it ends:
+//  - `finished`: the script ran to its end (it ends with clearPulse, goHome);
+//  - `stopped`: the student acted on the simulation (`isStudentAct`: any
+//    press, a run started or paused, a spark placed, a setup value changed, the
+//    graph opened...). The tour STOPS rather than yields: once the student is
+//    acting, what the tour points at is in their hands, and pointing on during
+//    a run would compete with the run for their attention (the reading is in
+//    the completion note). Hazbot's pulse is cleared and it goes home;
+//  - `left`: another page was entered while it waited or played;
+//  - `failed`: the script did not parse (nothing was dispatched).
+// A stop never blocks anything: the tour holds nothing and covers nothing, so
+// the student can act at any moment, and the act itself is what stops it.
+//
+// Words: a tour script has only wordless actions (a test asserts it against
+// ACTION_SPECS' `words` flag). While a tour waits or plays, `busy()` is true,
+// and the engine (engine/index.ts, option `busy`) starts nothing, asks nothing
+// and poses nothing, and refuses a proposal's start; when it ends `onIdle`
+// lets the engine read the record again, and the existing rule alone governs
+// statements (plan 007 amendment 11: none before the session's first completed
+// run).
+//
+// The reward (plan 001 unit 15, R24): at the start of the sitting, when the
+// record holds no completed run yet, the script `first-run-reward` is armed:
+// at the first run that burns out by itself Hazbot emotes `celebrate`. It is
+// not part of any page's tour (it does not make the page busy), and it stays
+// armed across a page change until it fires.
+//
+// Debug: window.__hazbot.tour.status() (plain data).
+import { ACTION_SPECS, type SimScripts, type SimVocabulary, type StreamEvent, type EvidenceEntry } from "@hazbot/contracts";
+import type { EventStreamPort, Timers } from "../actions/holds";
+import { statementSignals } from "../engine/facts/statements";
+import { parseScript, type Script } from "../sources/script/language";
+import { runScript, type DispatchHandleLike, type ScriptRequest, type ScriptRun } from "../sources/script/runner";
+
+export const TOUR_PARAM = "tour";
+export const tourOn = (search: string): boolean => new URLSearchParams(search).get(TOUR_PARAM) === "1";
+export const tourScriptName = (page: string): string => `tour-${page}`;
+export const REWARD_SCRIPT = "first-run-reward";
+
+// The simulation's events that are the student acting on it (wildfire's, from
+// upstream LOGGED-EVENTS.md). Every press is logged as `…Clicked`; the rest
+// are acts logged under their effect. Not acts: the pointer entering or
+// leaving the model, a run ending by itself, the simulation's own engine and
+// coach-mark notices.
+const ACT_EVENTS: ReadonlySet<string> = new Set([
+  "SimulationStarted",
+  "SimulationStopped",
+  "SimulationRestarted",
+  "SimulationReloaded",
+  "SparkPlaced",
+  "ZoneUpdated",
+  "WindUpdated",
+  "ZonesCountChanged",
+  "TerrainPanelZoneChanged",
+  "TerrainPanelSettingsSaved",
+  "TerrainPanelClosed",
+  "ChartTabShown",
+  "ChartTabHidden",
+  "GraphDataRangeToggled",
+  "SpeedChanged",
+  "FireLineAdded",
+  "FireLineFirstEndPlaced",
+  "FireLineUpdated",
+  "FireLineCanceled",
+  "Helitack",
+  "VegetationKeyShown",
+  "VegetationKeyHidden",
+  "FullscreenEnabled",
+  "FullscreenDisabled",
+  "AboutDialogOpened",
+  "ShareDialogOpened",
+]);
+export const isStudentAct = (name: string): boolean => name.endsWith("Clicked") || ACT_EVENTS.has(name);
+
+// True when every action of the script is wordless (ACTION_SPECS `words`).
+export function wordlessOnly(script: Script): boolean {
+  return script.steps.every((s) =>
+    s.kind === "on" ? s.steps.every((t) => t.kind !== "action" || !ACTION_SPECS[t.action.type].words) : s.kind !== "action" || !ACTION_SPECS[s.action.type].words,
+  );
+}
+
+export type TourEnd = "finished" | "stopped" | "left" | "failed";
+export interface TourVisit {
+  readonly page: string;
+  readonly script: string;
+  // The `rung` entry that entered the page.
+  readonly rungSeq: number;
+  // The record's last seq when the tour began to play (its window is the
+  // entries after it, up to and including `endSeq`); null if it never played.
+  readonly startSeq: number | null;
+  readonly endSeq: number | null;
+  readonly end: TourEnd | null;
+  // The simulation event that stopped it (`stopped` only).
+  readonly stoppedBy: string | null;
+}
+export interface TourStatus {
+  readonly state: "idle" | "waiting" | "playing";
+  readonly visits: readonly TourVisit[];
+  readonly reward: { readonly armed: boolean; readonly fired: boolean };
+}
+
+export interface TourOptions {
+  readonly record: {
+    entries(): readonly EvidenceEntry[];
+    subscribe(listener: (entry: EvidenceEntry) => void): () => void;
+  };
+  readonly stream: EventStreamPort;
+  readonly scripts: SimScripts;
+  readonly vocabulary?: SimVocabulary;
+  readonly dispatch: (request: ScriptRequest) => DispatchHandleLike;
+  readonly cancelOwner: (owner: string) => unknown;
+  // Resolves when the page entered can be toured (Hazbot and the simulation
+  // ready, and the tour's targets settled on screen; features/tour-ready.ts).
+  // Given the tour script's name. It must always resolve, in bounded time.
+  readonly ready: (scriptName: string) => Promise<void>;
+  // Called when a tour ends (the engine reads the record again).
+  readonly onIdle?: () => void;
+  readonly timers?: Timers;
+  // How work started from a record or stream listener is deferred (tests may pass a synchronous one).
+  readonly defer?: (fn: () => void) => void;
+}
+
+export interface Tour {
+  // True while a tour waits for its page or plays.
+  busy(): boolean;
+  status(): TourStatus;
+  dispose(): void;
+}
+
+let tourCounter = 0;
+
+export function createTour(o: TourOptions): Tour {
+  const defer = o.defer ?? ((fn: () => void) => queueMicrotask(fn));
+  const lastSeq = (): number => o.record.entries().at(-1)?.seq ?? 0;
+  const visits: TourVisit[] = [];
+  let state: TourStatus["state"] = "idle";
+  let current: { index: number; token: number; owner: string; run: ScriptRun | null } | null = null;
+  let token = 0;
+  let disposed = false;
+
+  const patch = (index: number, p: Partial<TourVisit>) => {
+    visits[index] = { ...visits[index]!, ...p };
+  };
+  const tidy = (owner: string) => {
+    o.dispatch({ source: "script", action: { type: "clearPulse" }, owner });
+    o.dispatch({ source: "script", action: { type: "goHome" }, owner });
+  };
+  // Ends the current tour, if any.
+  const end = (how: TourEnd, by: string | null = null, notify = true) => {
+    const c = current;
+    if (!c) return;
+    current = null;
+    const wasPlaying = state === "playing";
+    if (c.run && how !== "finished") {
+      c.run.cancel();
+      if (wasPlaying) tidy(c.owner);
+    }
+    state = "idle";
+    patch(c.index, { end: how, stoppedBy: by, endSeq: visits[c.index]!.startSeq === null ? null : lastSeq() });
+    if (notify) o.onIdle?.();
+  };
+
+  const enter = (page: string, rungSeq: number) => {
+    if (disposed) return;
+    const name = tourScriptName(page);
+    const text = Object.hasOwn(o.scripts, name) ? o.scripts[name] : undefined;
+    // The page left ends its tour; the engine hears of it only if no tour follows.
+    if (current) end("left", null, text === undefined);
+    if (text === undefined) return;
+    const index = visits.push({ page, script: name, rungSeq, startSeq: null, endSeq: null, end: null, stoppedBy: null }) - 1;
+    const mine = ++token;
+    const owner = `tour-${page}-${++tourCounter}`;
+    current = { index, token: mine, owner, run: null };
+    state = "waiting";
+    o.ready(name).then(
+      () => {
+        if (disposed || current?.token !== mine || state !== "waiting") return;
+        const parsed = parseScript(text, o.vocabulary);
+        if (!parsed.ok || !wordlessOnly(parsed.script)) {
+          end("failed");
+          return;
+        }
+        patch(index, { startSeq: lastSeq() });
+        state = "playing";
+        const run = runScript(parsed.script, { dispatch: o.dispatch, stream: o.stream, cancelOwner: o.cancelOwner, owner, ...(o.timers ? { timers: o.timers } : {}) });
+        current.run = run;
+        void run.done.then((r) => {
+          if (r.completed && current?.token === mine) end("finished");
+        });
+      },
+      () => {
+        if (current?.token === mine) end("failed");
+      },
+    );
+  };
+
+  // The student's first act on the simulation stops the tour (waiting or playing).
+  const unsubStream = o.stream.subscribe((e: StreamEvent) => {
+    if (disposed || !current || !isStudentAct(e.name)) return;
+    const mine = current.token;
+    defer(() => {
+      if (current?.token === mine) end("stopped", e.name);
+    });
+  });
+
+  // Every page entry; the page already entered at mount first.
+  const unsubRecord = o.record.subscribe((e) => {
+    if (e.kind === "rung") defer(() => enter(e.enteredRung, e.seq));
+  });
+  const entered = [...o.record.entries()].reverse().find((e) => e.kind === "rung");
+  if (entered && entered.kind === "rung") defer(() => enter(entered.enteredRung, entered.seq));
+
+  // The reward, armed once per sitting when no run has completed yet.
+  let reward: ScriptRun | null = null;
+  let rewardFired = false;
+  const rewardText = Object.hasOwn(o.scripts, REWARD_SCRIPT) ? o.scripts[REWARD_SCRIPT] : undefined;
+  if (rewardText !== undefined && statementSignals(o.record.entries(), null).firstCompletedRunSeq === null) {
+    const parsed = parseScript(rewardText, o.vocabulary);
+    if (parsed.ok && wordlessOnly(parsed.script)) {
+      reward = runScript(parsed.script, { dispatch: o.dispatch, stream: o.stream, cancelOwner: o.cancelOwner, owner: `tour-reward-${++tourCounter}`, ...(o.timers ? { timers: o.timers } : {}) });
+      void reward.done.then((r) => {
+        rewardFired = r.completed;
+      });
+    }
+  }
+
+  return {
+    busy: () => state !== "idle",
+    status: () => ({ state, visits: visits.map((v) => ({ ...v })), reward: { armed: reward !== null && !rewardFired, fired: rewardFired } }),
+    dispose() {
+      if (disposed) return;
+      end("left");
+      disposed = true;
+      unsubStream();
+      unsubRecord();
+      reward?.cancel();
+    },
+  };
+}

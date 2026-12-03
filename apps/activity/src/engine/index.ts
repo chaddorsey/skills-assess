@@ -64,11 +64,14 @@ import {
   candidates,
   decide,
   decideStatement,
+  decideStatementFor,
   firedFromRecord,
   nextLapseAt,
   policySignals,
   SOMETHING_ELSE,
   type Decision,
+  type StatementDecision,
+  type StatementIntent,
   type StatementPolicyTable,
 } from "./policy/causal";
 import { statementSignals } from "./facts/statements";
@@ -116,10 +119,21 @@ export interface EngineOptions {
   // statement per page visit. Absent (every existing caller and test), the
   // engine is exactly what it was.
   readonly statements?: StatementPolicyTable;
+  // Plan 009, unit M2: true while the page is busy with a wordless tour
+  // (features/tour.ts). While it is, the engine starts nothing, asks nothing
+  // and poses nothing (evaluate does nothing), and refuses an external start
+  // (`startIntent`, `startStatement`) as `episode-open`; the page calls
+  // `evaluate()` when the tour ends. Absent: never busy, as before.
+  readonly busy?: () => boolean;
   // Overrides, for tests.
   readonly timing?: Partial<{ debounceMs: number; elicitTimeoutMs: number }>;
   readonly ladder?: Pick<LadderOptions, "budget" | "waits" | "graceMs">;
 }
+
+export type StatementStartResult =
+  | StartResult
+  // `not-poseable`: the statement row's own rules refuse this statement now (`detail` says which).
+  | { readonly ok: false; readonly reason: "not-poseable"; readonly detail: string };
 
 export interface EngineStatus {
   // The page (simulation rung) the record is on now.
@@ -144,6 +158,24 @@ export interface Engine {
   // rung-0 support; `elicit` is refused (the ladder realises neither). The
   // caller records a refusal (`intent-refused`). Never throws.
   startIntent(intent: Intent, o: { source: Source; ask?: LadderWords; tell?: LadderWords }): StartResult;
+  // Plan 009, unit M1: pose an approved statement chosen by someone other than
+  // the policy (an external proposer names its id; never its words). Bound by
+  // the SAME checks as the statement row (`decideStatementFor` in
+  // policy/causal.ts: causal page, no run open, not before the first completed
+  // run, one posing per page visit, the statement poseable here, amendment 18)
+  // and started the same way (`startStatement` below: budget, quiet interval,
+  // the ladder at the ask rung, then the page poses the approved words). The
+  // intent must be the one the row would use for that statement. Nothing is
+  // recorded on a refusal; the caller records it. Never throws.
+  startStatement(statementId: string, intent: StatementIntent, o: { source: Source }): StatementStartResult;
+  // Plan 009, unit M5 (the owner's ruling 13): an EXPLICIT call that
+  // dispatches `nextPage` as source `rules` (tier `edit`, on for `rules` under
+  // DEFAULT_PERMISSIONS), through the same dispatcher as every action. The
+  // dispatcher records it: `action-dispatched`, or one `action-rejected` when
+  // the page refuses (a run open, a statement card waiting, the last page).
+  // No policy row and no rule of the engine's own calls this: WHEN to move a
+  // student on is the owner's decision, not made. Never throws.
+  nextPage(): LadderDispatchHandle;
   // Evaluate now (the loop normally does this itself).
   evaluate(): void;
   status(): EngineStatus;
@@ -373,38 +405,49 @@ export function createEngine(opts: EngineOptions): Engine {
     if (!table || !ui.poseStatement) return false;
     const s = decideStatement(r.facts, r.state, { table, signals: statementSignals(r.entries, page), fired });
     if (!s) return false;
-    const target = s.statementId;
-    if (!isIdeaTarget(target)) {
-      // Not an idea target of the generated table (a test table): nothing to pose.
-      fired.add(s.key);
-      return false;
-    }
-    // With the page's interventions spent nothing is posed on this visit. It is
-    // not recorded as `intent-refused`: that entry's target stays an engine
+    const started = startStatement(s, "rules", s.key);
+    // Waiting out the quiet interval, as for every start; any other refusal
+    // (not an idea target of the generated table, the page's interventions
+    // spent, the ladder) leaves nothing posed on this visit. It is not
+    // recorded as `intent-refused`: that entry's target stays an engine
     // target (amendment 15 widens only the support's).
-    if (interventions() >= maxInterventions) {
-      fired.add(s.key);
-      return false;
-    }
+    if (!started.ok && started.reason === "quiet-interval" && "until" in started) wakeAt(started.until);
+    else fired.add(s.key);
+    return false;
+  };
+
+  // The start of a decided statement, shared by the row (source `rules`) and
+  // a proposal (plan 009, M1; source `model`): the page's budget and the quiet
+  // interval, then the ladder at the ask rung, then the page poses the
+  // approved words naming that support.
+  const startStatement = (
+    s: StatementDecision,
+    source: Source,
+    decisionKey?: string,
+  ): StartResult | { readonly ok: false; readonly reason: "quiet-interval"; readonly detail: string; readonly until: number } => {
+    const target = s.statementId;
+    // Not an idea target of the generated table (a test table): nothing to pose.
+    if (!isIdeaTarget(target)) return { ok: false, reason: "invalid-request", detail: `${target} is not an idea target` };
+    // With the page's interventions spent nothing is posed on this visit.
+    if (interventions() >= maxInterventions) return { ok: false, reason: "budget", detail: `${interventions()} interventions already on this page visit` };
     const until = quietUntil({ intent: s.intent, continues: false });
-    if (until !== null) {
-      wakeAt(until);
-      return false;
-    }
-    fired.add(s.key);
-    // Plan 007, T6: a sibling poses it when the page has a family. The source
-    // is always `rules`: the engine itself shows the approved words (plan 008,
-    // the owner's 1A); a model never puts words on a sign.
+    if (until !== null) return { ok: false, reason: "quiet-interval", detail: `the quiet interval runs until ${until}`, until };
+    if (decisionKey !== undefined) fired.add(decisionKey);
+    // Plan 007, T6: a sibling poses it when the page has a family. The words
+    // are always the approved table's, shown by the engine (plan 008, the
+    // owner's 1A: the model picks by id and the engine shows); a model never
+    // puts words on a sign. The policy's posing is source `rules`; a
+    // proposal's is `model` (plan 009, M1).
     const bySibling = ui.statementPresenter?.() === "sibling";
     const started = ladder.start(
       { name: s.intent, target, rung: IDEA_RUNG },
-      { ceiling: IDEA_RUNG, source: "rules", decisionKey: s.key, ...(bySibling ? { presenter: "sibling" as const } : {}) },
+      { ceiling: IDEA_RUNG, source, ...(decisionKey !== undefined ? { decisionKey } : {}), ...(bySibling ? { presenter: "sibling" as const } : {}) },
     );
-    if (!started.ok) return false;
+    if (!started.ok) return started;
     const ep = ladder.state().open ?? ladder.state().last;
     const supportSeq = ep?.supportSeqs[0];
-    if (supportSeq !== undefined) ui.poseStatement(target, supportSeq);
-    return false;
+    if (supportSeq !== undefined) ui.poseStatement?.(target, supportSeq);
+    return started;
   };
 
   // Plan amendment 40: after an episode in which Hazbot looked, went or
@@ -421,8 +464,12 @@ export function createEngine(opts: EngineOptions): Engine {
   };
 
   const policyOn = opts.policy !== false;
+  const busy = (): boolean => opts.busy?.() === true;
+  const BUSY = { ok: false, reason: "episode-open", detail: "a wordless tour is playing" } as const;
   function evaluate(): void {
     if (disposed) return;
+    // Plan 009, M2: nothing while a wordless tour plays; the page evaluates again when it ends.
+    if (busy()) return;
     if (!policyOn) {
       goHomeIfDue();
       return;
@@ -488,6 +535,7 @@ export function createEngine(opts: EngineOptions): Engine {
     startIntent(intent, o) {
       try {
         if (disposed) return { ok: false, reason: "invalid-request", detail: "the engine is disposed" };
+        if (busy()) return BUSY;
         if (intent.name === "holdBack") {
           record.append({ kind: "support", intent: "holdBack", target: intent.target, ladderRung: 0, presenter: "activity", source: o.source });
           return { ok: true, episode: 0, rung: 0 };
@@ -503,6 +551,32 @@ export function createEngine(opts: EngineOptions): Engine {
           ...(o.ask ? { ask: o.ask } : {}),
           ...(o.tell ? { tell: o.tell } : {}),
         });
+      } catch (e) {
+        return { ok: false, reason: "invalid-request", detail: e instanceof Error ? e.message : "could not start" };
+      }
+    },
+    nextPage() {
+      return opts.dispatch({ source: "rules", action: { type: "nextPage" } });
+    },
+    startStatement(statementId, intent, o) {
+      try {
+        const table = opts.statements;
+        if (disposed || !table || !ui.poseStatement) {
+          return { ok: false, reason: "not-poseable", detail: "this page poses no statements (no statement table)" };
+        }
+        if (!active()) return { ok: false, reason: "not-poseable", detail: `the causal engine does not act on this page (${page ?? "no page"})` };
+        if (busy()) return BUSY;
+        // A start while an episode or a question is open is refused as for any proposal.
+        if (openQuestion !== null) return { ok: false, reason: "episode-open", detail: "a question card is open" };
+        const r = read();
+        const d = decideStatementFor(r.facts, r.state, { table, signals: statementSignals(r.entries, page), fired }, statementId);
+        if (!d.ok) return { ok: false, reason: "not-poseable", detail: d.why };
+        if (d.decision.intent !== intent) {
+          return { ok: false, reason: "not-poseable", detail: `${statementId} is posed with intent ${d.decision.intent}, not ${intent}` };
+        }
+        const started = startStatement(d.decision, o.source);
+        if (started.ok) return started;
+        return { ok: false, reason: started.reason, detail: started.detail };
       } catch (e) {
         return { ok: false, reason: "invalid-request", detail: e instanceof Error ? e.message : "could not start" };
       }

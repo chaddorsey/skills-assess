@@ -56,8 +56,9 @@ const FAMILY_ACTIONS = new Set([
 
 // Actions the activity (our page) performs in its own name; every other
 // dispatched action is done on Hazbot's behalf. A `presenter` field, where an
-// action has one, decides instead.
-const ACTIVITY_ACTIONS = new Set(["setPrompt", "clearPrompt", "cover", "uncover", "hold"]);
+// action has one, decides instead. Plan 009, M5: the page change (`nextPage`)
+// is the page's own, not Hazbot's.
+const ACTIVITY_ACTIONS = new Set(["setPrompt", "clearPrompt", "cover", "uncover", "hold", "nextPage"]);
 
 const actionActor = (action: unknown): RowActor => {
   if (!action || typeof action !== "object") return "activity";

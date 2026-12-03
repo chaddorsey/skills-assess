@@ -67,6 +67,8 @@ describe("record rows", () => {
     expect(actorOf(ev({ kind: "action-dispatched", source: "rules", action: { type: "lookAt", target: { kind: "surface", id: "thinking" } } }))).toBe("hazbot");
     expect(actorOf(ev({ kind: "action-dispatched", source: "rules", action: { type: "setPrompt", presenter: "activity", text: "hi" } }))).toBe("activity");
     expect(actorOf(ev({ kind: "action-rejected", source: "model", action: 42, code: "unknown-type", reason: "x" }))).toBe("activity");
+    // Plan 009, M5: the page change is the page's own act.
+    expect(actorOf(ev({ kind: "action-dispatched", source: "script", action: { type: "nextPage" } }))).toBe("activity");
     expect(actorOf(ev({ kind: "uptake", supportSeq: 1, outcome: "taken" }))).toBe("activity");
     expect(actorOf(ev({ kind: "rung", enteredRung: "a2p3" }))).toBe("activity");
   });

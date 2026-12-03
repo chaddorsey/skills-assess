@@ -14,7 +14,9 @@
 //     times out with no posing, as for a statement the page could not show;
 //  3. `showSigns` with ONE sign: that sibling, `idea` the statement's id
 //     (plan 008's G1), `text` the generated table's words (never any other
-//     words), layout `plain`. Plan 008's A5 opens the pick when the sign is up;
+//     words), layout `stagger` (plan 008 amendment 18: a statement sign is
+//     shown only in `stagger`; the realiser refuses any other layout). Plan
+//     008's A5 opens the pick when the sign is up;
 //  4. once that action is in the record (`action-dispatched`), append the
 //     posing: `presenter: "sibling"`, `sibling`, the words, `supportSeq` (the
 //     ask rung's support, or null from the debug handle) and `shownSeq` (the
@@ -88,7 +90,7 @@ export function runOpen(entries: readonly EvidenceEntry[]): boolean {
 export function signRequest(sibling: SiblingId, row: { readonly id: string; readonly words: string }): ActionRequest {
   return {
     source: "rules",
-    action: { type: "showSigns", presenter: "sibling", signs: [{ sibling, idea: row.id, text: row.words }], layout: "plain" },
+    action: { type: "showSigns", presenter: "sibling", signs: [{ sibling, idea: row.id, text: row.words }], layout: "stagger" },
   };
 }
 

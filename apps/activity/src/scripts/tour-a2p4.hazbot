@@ -1,0 +1,27 @@
+# Plan 009, unit M2 (the owner's H5 and ruling 12): A2P4's wordless tour,
+# played when the page is entered with ?tour=1 (features/tour.ts). Only
+# wordless actions; it presses nothing, holds nothing and covers nothing. The
+# student's first act on the simulation stops it.
+#
+# What is new on A2P4 compared with A2P3 (the simulation's parameters are the
+# same on both pages; what is new is what the page asks the student to use):
+#  - the wind (speed slider and direction compass). They are on the SECOND
+#    step of Setup (`terrain-wind`), not on screen until Setup and Next are
+#    pressed; the tour cannot open Setup without operating the simulation, so
+#    it points at Setup, the way in.
+#  - the Graph tab (acres burned in each zone), which the page's text
+#    introduces here.
+
+# Setup, the way to the wind.
+lookAt anchor:terrain-button
+pointAt anchor:terrain-button
+wait 2s
+
+# The Graph tab.
+lookAt anchor:right-panel-tab
+pointAt anchor:right-panel-tab
+pulse right-panel-tab
+wait 3s
+
+clearPulse
+goHome

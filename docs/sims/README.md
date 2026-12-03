@@ -115,7 +115,10 @@ asks for it.
   runs a family action the way a script or the rules would, and records it, for example
   `__hazbot.dispatch({ source: "script", action: { type: "familyEnter", siblings: ["chick", "rabbit"] } })`.
   Sign-word actions (`showSigns`, `changeSign`, `familyDeliberate`) also need `presenter: "sibling"`
-  and `signs: [{ sibling, idea, text }]`.
+  and `signs: [{ sibling, idea, text }]`. A sign whose `idea` is a statement id (`ST-…`) is shown
+  only in the `stagger` layout (plan 008 amendment 18): `showSigns` with a statement in `plain` or
+  `focus`, or a `changeSign` to a statement while the shown signs are not in `stagger`, is
+  recorded `action-rejected` with the reason. Free ids (`idea-<n>`) take any layout.
 - **Seeing it in the record.** Add `&inspect=1` (with `engine=causal`): family actions show
   with actor "a sibling" and their sign words, and each pick shows as
   "picked <sibling>'s sign: <text>" with its idea.

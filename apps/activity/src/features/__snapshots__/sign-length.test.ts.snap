@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`plan 008 amendment 17: approved statements on the family's signs > plain (measured): which statements overflow a plain board, per sibling 1`] = `
+{
+  "chick": [
+    "ST-W-002",
+    "ST-W-011",
+    "ST-W-017",
+    "ST-W-021",
+  ],
+  "crocodile": [],
+  "rabbit": [],
+}
+`;

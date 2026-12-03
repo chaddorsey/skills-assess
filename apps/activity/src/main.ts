@@ -23,6 +23,8 @@ import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
 import { mountStatement, type StatementPoser } from "./features/statement";
 import { chooseEngine, mountEngine, startEngine } from "./features/engine";
+import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
+import { mountTour } from "./features/tour-mount";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -123,6 +125,14 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // Plan 007, unit T6: with the family on the page, a sibling poses them
   // instead, holding a sign with the words, through the dispatcher.
   let statementPoser: StatementPoser | null = null;
+  // Plan 009, unit M2: the page's wordless tour, only when the URL carries
+  // tour=1 (features/tour.ts). It plays at each page entry, for a page whose
+  // simulation has a `tour-<page>` script; while it waits or plays the engine
+  // does nothing (its `busy`), and when it ends the engine reads the record
+  // again. Without the switch nothing of it exists. Debug: __hazbot.tour.
+  let pageChangeControl: PageChange | null = null;
+  let engineForTour: { evaluate(): void } | null = null;
+  const tour = mountTour(ctx, actions, bridge, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate());
   const engine = startEngine(chooseEngine(window.location.search, adapter), ctx, {
     thinking: () => {
       mountThinking(ctx, actions.record);
@@ -132,8 +142,20 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
         family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : undefined,
       );
     },
-    engine: () => mountEngine(ctx, actions, statementPoser),
+    engine: () => mountEngine(ctx, actions, statementPoser, tour ? () => tour.busy() : undefined),
   });
+  // Plan 009, unit M4: the student's "Next page" control (A2P3, A2P4, A2P5,
+  // Concord's order: amendment 10), under the same switch, in its own cell of
+  // the surface below Hazbot's home. It reloads the simulation with the next
+  // page's parameters between runs; the record carries on. Debug:
+  // window.__hazbot.pageChange. Unit M5: `nextbutton=0` hides the button, and
+  // the same change is the action `nextPage`, realised through it.
+  if (engine) {
+    const pageChange = mountPageChange(ctx, actions.record, (statementPoser as StatementPoser | null)?.card ?? null);
+    if (pageChange) actions.bindPageChange(pageChangePort(pageChange));
+    pageChangeControl = pageChange;
+  }
+  engineForTour = engine;
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }

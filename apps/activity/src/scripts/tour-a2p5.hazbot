@@ -1,0 +1,26 @@
+# Plan 009, unit M2 (the owner's H5 and ruling 12): A2P5's wordless tour,
+# played when the page is entered with ?tour=1 (features/tour.ts). Only
+# wordless actions; it presses nothing, holds nothing and covers nothing. The
+# student's first act on the simulation stops it.
+#
+# What is new on A2P5 compared with A2P4: both zones are mountain terrain,
+# fixed (preset mountainTwoZoneFixedTerrain), and the investigation is WHERE
+# the spark starts (the bottom of a mountain in one zone, the top in the
+# other). The tour shows the two mountain zones, then the Spark.
+
+# The two mountain zones.
+lookAt region:zone:0
+pointAt region:zone:0
+wait 1500ms
+lookAt region:zone:1
+pointAt region:zone:1
+wait 1500ms
+
+# The Spark: where it starts is the investigation.
+lookAt anchor:spark-button
+pointAt anchor:spark-button
+pulse spark-button
+wait 3s
+
+clearPulse
+goHome

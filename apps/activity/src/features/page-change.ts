@@ -1,0 +1,352 @@
+// Plan 009, unit M4 (from plan 001's unit 14; the owner's H4: "Yes"): a
+// control on OUR page that the STUDENT presses to move to the next of the
+// three wildfire pages, in Concord's own order (plan 009 amendment 10, the
+// owner's ruling of 2026-12-02: A2P3, then A2P4, then A2P5). It reloads the
+// simulation's iframe with the next page's parameters, only between runs (plan
+// 001, K4). The record carries on: its seq continues and one `rung` entry
+// marks the new page, so every per-visit rule (one statement posing per page
+// visit, the engine's per-visit budget) starts again as the existing code
+// already defines a visit, and amendment 11 (the first completed run of the
+// session) does not.
+//
+// Plan 009, unit M5 (the owner's ruling 13): the same change is also the
+// action `nextPage` in the closed vocabulary (tier `edit`). The dispatcher
+// realises it through `pageChangePort(control)`: `blocked()` before the record
+// is written (a refusal is one `action-rejected`), then `change()` from the
+// realiser's `recorded` callback, so `action-dispatched` precedes the `rung`
+// entry. There is ONE copy of the change (`change` below), shared by the
+// button and the action. No policy row and no rule of the engine's own fires
+// it: a script, an explicit engine call (`Engine.nextPage`, source `rules`)
+// or a dispatch through the debug handle does.
+//
+// What the BUTTON is not:
+//  - not an action: a press dispatches nothing, so no `action-dispatched` (or
+//    `action-rejected`) entry is written for it;
+//  - no hold and no cover: it blocks nothing; it only refuses ITSELF while a
+//    run is open, while the page's statement card waits for an answer, and
+//    while the next page is loading.
+//
+// Readings (docs/completion/009-M4.md and 009-M5.md, for the owner to change):
+//  - Mounted only with `engine=causal` on wildfire (main.ts). The button sits
+//    in its own container on the surface, in the gutter's bottom cell below
+//    Hazbot's home (grid column 1, row 2; index.html `.page-change`), OUTSIDE
+//    the thinking region, so the region's controls and rectangle are what they
+//    were (plan 009 M5, orchestrator reading 1). On the last page in the order
+//    (A2P5) there is no control at all, since there is no next page.
+//  - `nextbutton=0` in the page's URL hides the button entirely (no element);
+//    the change itself is still there for `nextPage` (M5).
+//  - Disabled while the statement card shows a posing with no answer yet, or
+//    with its picker or prediction frame open: leaving would close the card
+//    (it is closed on leaving, as T3 says: "until the student closes it or
+//    leaves the page"), and T3's reload rule never brings back a posing once
+//    another page has been entered, so that answer would be lost.
+//  - The page's URL is updated (history.replaceState) to the new page, so a
+//    browser reload after the change opens the page the student is on.
+import {
+  WILDFIRE_STATEMENTS,
+  WILDFIRE_IDEA_NODES,
+  type CarriedState,
+  type EvidenceEntry,
+  type IdeaNodeRow,
+  type StatementRow,
+} from "@hazbot/contracts";
+import type { EvidenceRecord } from "../evidence/record";
+import { createRunTracker } from "../evidence/runs";
+import { deriveFacts } from "../engine/facts/index";
+import { deriveState, mergeAcrossPages } from "../engine/state/index";
+import type { FeatureContext } from "../main";
+import { simUrl } from "../sim-frame";
+import type { PageChangePort } from "../actions/dispatcher";
+import type { StatementCard } from "./statement";
+
+// The order of the three wildfire pages: Concord's own (src/rungs/rungs.json),
+// plan 009 amendment 10 (the owner, 2026-12-02: "Concord's own sequence").
+// M4 was first built on plan 007 E4's "A2P5, then A2P4, then A2P3", which had
+// been asked as a build order.
+export const WILDFIRE_PAGE_ORDER = ["a2p3", "a2p4", "a2p5"] as const;
+export const PAGE_CHANGE_SIM = "wildfire-model";
+
+// Every string the control shows (for the owner's review; not reviewed yet).
+export const PAGE_CHANGE_WORDS = {
+  next: "Next page",
+  runOpen: "You can go to the next page when the run is over.",
+  statementOpen: "Answer the statement above before going on.",
+  loading: "Loading the next page…",
+} as const;
+
+// Why `nextPage` is refused, as the `action-rejected` reason says it (M5).
+export const PAGE_CHANGE_REFUSALS: { readonly [B in PageChangeBlock | "no-next-page"]: string } = {
+  "no-next-page": "no-next-page: this page is the last in the page order (or not in it)",
+  loading: "loading: the next page is still loading",
+  "run-open": "run-open: a run is open; the page changes only between runs",
+  "statement-open": "statement-open: the statement card waits for an answer (or its picker is open)",
+};
+
+// The URL switch that hides the student's button (M5): `nextbutton=0`.
+export const NEXT_BUTTON_PARAM = "nextbutton";
+export function nextButtonShown(search: string): boolean {
+  return new URLSearchParams(search).get(NEXT_BUTTON_PARAM) !== "0";
+}
+
+// The page after `page` in the owner's order, or null: on the last page, on a
+// page not in the order, or on another simulation.
+export function nextPage(sim: string, page: string | null): string | null {
+  if (sim !== PAGE_CHANGE_SIM || page === null) return null;
+  const i = (WILDFIRE_PAGE_ORDER as readonly string[]).indexOf(page);
+  if (i < 0) return null;
+  return WILDFIRE_PAGE_ORDER[i + 1] ?? null;
+}
+
+// The page the record is on: its latest `rung` entry's page.
+export function recordPage(entries: readonly EvidenceEntry[]): string | null {
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i]!;
+    if (e.kind === "rung") return e.enteredRung;
+  }
+  return null;
+}
+
+// Whether a run is open, by the same tracker the record uses to abandon runs
+// (evidence/runs.ts: SimulationStarted opens; SimulationEnded of any reason,
+// SimulationRestarted and SimulationReloaded close). A paused run is open.
+export function runOpen(entries: readonly EvidenceEntry[]): boolean {
+  const tracker = createRunTracker();
+  for (const e of entries) if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+  return tracker.openSeq !== null;
+}
+
+export type PageChangeBlock = "loading" | "run-open" | "statement-open";
+
+export interface PageChangeInput {
+  readonly next: string | null;
+  readonly loading: boolean;
+  readonly runOpen: boolean;
+  // The statement card shows a posing with no answer, or its picker or frame is open.
+  readonly statementOpen: boolean;
+}
+
+// Why the control is refused now (the first that applies), or null when it may
+// be pressed. With no next page there is nothing to press.
+export function pageChangeBlock(s: PageChangeInput): PageChangeBlock | "no-next-page" | null {
+  if (s.next === null) return "no-next-page";
+  if (s.loading) return "loading";
+  if (s.runOpen) return "run-open";
+  if (s.statementOpen) return "statement-open";
+  return null;
+}
+
+// The learner state across every page of the record (what carries from page
+// to page; engine/state/merge.ts), with the statement table, so `ideas` is
+// present. The same derivation as the inspector's ideas view.
+export function learnerStateAcrossPages(
+  entries: readonly EvidenceEntry[],
+  table: readonly StatementRow[] = WILDFIRE_STATEMENTS,
+  nodes: readonly IdeaNodeRow[] = WILDFIRE_IDEA_NODES,
+): CarriedState {
+  const rungs = [...new Set(entries.flatMap((e) => (e.rung === null ? [] : [e.rung])))];
+  const pages = rungs.length === 0 ? [null] : rungs;
+  return mergeAcrossPages(pages.map((r) => deriveState(entries, deriveFacts(entries, r), r, table, nodes)));
+}
+
+export interface PageChangeStatus {
+  readonly page: string | null;
+  readonly next: string | null;
+  readonly shown: boolean;
+  readonly enabled: boolean;
+  readonly blocked: PageChangeBlock | "no-next-page" | null;
+  readonly loading: boolean;
+  // How many page changes this control has made since the page was opened.
+  readonly changes: number;
+}
+
+export interface PageChange {
+  status(): PageChangeStatus;
+  // What a press does (the button's click handler). False when refused.
+  press(): boolean;
+  // Why the change is refused now, or null (M5: the `nextPage` realiser asks).
+  blocked(): PageChangeBlock | "no-next-page" | null;
+  // The change itself, the one copy (button and action). Does nothing when
+  // refused; true when it changed the page.
+  change(): boolean;
+  dispose(): void;
+}
+
+export interface PageChangeOptions {
+  readonly record: EvidenceRecord;
+  // The page's statement card, when there is one (engine=causal).
+  readonly card: StatementCard | null;
+  // The thinking region: the statement card lives there, and its clicks and
+  // input re-render the control. The control is NOT put in it (M5, reading 1).
+  readonly region: HTMLElement;
+  // Where the control goes: its own place on the surface (main.ts: the
+  // surface's root, placed by CSS in the gutter's bottom cell).
+  readonly host: HTMLElement;
+  // False hides the button entirely (`nextbutton=0`); the change stays. Default true.
+  readonly showButton?: boolean;
+  readonly frame: HTMLIFrameElement;
+  readonly sim: Pick<FeatureContext["sim"], "key" | "pages">;
+  // Updates the page's address to the new page; defaults to history.replaceState.
+  readonly setAddress?: (page: string) => void;
+}
+
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+
+const replaceAddress = (page: string): void => {
+  const url = new URL(window.location.href);
+  url.searchParams.set("page", page);
+  window.history.replaceState(window.history.state, "", url);
+};
+
+export function createPageChange(o: PageChangeOptions): PageChange {
+  const { record, card, region, host, frame, sim } = o;
+  const showButton = o.showButton !== false;
+  const setAddress = o.setAddress ?? replaceAddress;
+  let loading = false;
+  let changes = 0;
+  let root: HTMLElement | null = null;
+  let button: HTMLButtonElement | null = null;
+  let why: HTMLElement | null = null;
+
+  const statementOpen = (): boolean => {
+    const shown = card?.shown() ?? null;
+    return shown !== null && (!shown.answered || shown.mode !== "ask");
+  };
+  const input = (): PageChangeInput => {
+    const entries = record.entries();
+    return { next: nextPage(sim.key, recordPage(entries)), loading, runOpen: runOpen(entries), statementOpen: statementOpen() };
+  };
+
+  const render = (): void => {
+    const s = input();
+    const blocked = pageChangeBlock(s);
+    if (blocked === "no-next-page" || !showButton) {
+      // The last page in the order, or the button switched off: no control at all.
+      root?.remove();
+      root = button = why = null;
+      return;
+    }
+    if (!root) {
+      root = el("div", { class: "page-change", "data-testid": "page-change" });
+      button = el("button", { type: "button", class: "page-change-next", "data-testid": "page-change-next", "aria-describedby": "page-change-why" }, PAGE_CHANGE_WORDS.next);
+      why = el("p", { id: "page-change-why", class: "page-change-why", role: "status", "aria-live": "polite", "data-testid": "page-change-why" });
+      root.append(button, why);
+      button.addEventListener("click", () => void press());
+    }
+    // In its own place on the surface, outside the thinking region.
+    if (root.parentElement !== host) host.append(root);
+    button!.disabled = blocked !== null;
+    why!.textContent = blocked === "loading" ? PAGE_CHANGE_WORDS.loading : blocked === "run-open" ? PAGE_CHANGE_WORDS.runOpen : blocked === "statement-open" ? PAGE_CHANGE_WORDS.statementOpen : "";
+  };
+
+  // After the entry's other listeners (the card shows a posing only after the
+  // posing is appended), and after a click on the card has changed its mode.
+  let queued = false;
+  const later = (): void => {
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      render();
+    });
+  };
+
+  const onLoad = (): void => {
+    if (!loading) return;
+    loading = false;
+    render();
+  };
+  frame.addEventListener("load", onLoad);
+
+  const blocked = (): PageChangeBlock | "no-next-page" | null => pageChangeBlock(input());
+
+  // The change: the ONE copy, for the button and for `nextPage`.
+  function change(): boolean {
+    const s = input();
+    if (pageChangeBlock(s) !== null) return false;
+    const target = sim.pages.list.find((p) => p.id === s.next);
+    if (!target) return false;
+    loading = true;
+    changes++;
+    // Leaving the page closes the card (T3: it stays "until the student closes
+    // it or leaves the page"). Records nothing.
+    card?.close();
+    // The new page's visit begins here, before the new document can log
+    // anything, so every entry it makes is stamped with the new page.
+    record.setRung(target.id);
+    setAddress(target.id);
+    frame.src = simUrl(sim.pages.query(target), sim.key);
+    render();
+    return true;
+  }
+
+  // The button's press: the change, nothing dispatched.
+  const press = (): boolean => change();
+
+  const unsubscribe = record.subscribe(later);
+  region.addEventListener("click", later);
+  region.addEventListener("input", later);
+  render();
+
+  return {
+    status() {
+      const s = input();
+      const blocked = pageChangeBlock(s);
+      return { page: recordPage(record.entries()), next: s.next, shown: root !== null && root.isConnected, enabled: blocked === null, blocked, loading, changes };
+    },
+    press,
+    blocked,
+    change,
+    dispose() {
+      unsubscribe();
+      frame.removeEventListener("load", onLoad);
+      region.removeEventListener("click", later);
+      region.removeEventListener("input", later);
+      root?.remove();
+    },
+  };
+}
+
+// The port the dispatcher realises `nextPage` through (M5): the same change.
+export function pageChangePort(control: Pick<PageChange, "blocked" | "change">): PageChangePort {
+  return {
+    blocked() {
+      const b = control.blocked();
+      return b === null ? null : PAGE_CHANGE_REFUSALS[b];
+    },
+    change() {
+      control.change();
+    },
+  };
+}
+
+// Mounted from main.ts with `engine=causal`, after the thinking box and the
+// statement card. Nothing outside a wildfire page in the order gets a control.
+// The control goes on the surface's root (its own grid cell, index.html), not
+// in the thinking region. Debug: window.__hazbot.pageChange (plain data).
+export function mountPageChange(
+  ctx: FeatureContext,
+  record: EvidenceRecord,
+  card: StatementCard | null,
+  search: string = window.location.search,
+): PageChange | null {
+  if (ctx.sim.key !== PAGE_CHANGE_SIM) return null;
+  const control = createPageChange({
+    record,
+    card,
+    region: ctx.surface.thinking,
+    host: ctx.surface.root,
+    frame: ctx.frame,
+    sim: ctx.sim,
+    showButton: nextButtonShown(search),
+  });
+  ctx.debug.pageChange = {
+    status: () => control.status(),
+    learnerState: () => JSON.parse(JSON.stringify(learnerStateAcrossPages(record.entries()))) as CarriedState,
+  };
+  return control;
+}

@@ -1,7 +1,7 @@
 ---
 title: "feat: an MVP from what is left of avatar-plan units 13, 14, 15 and 18, built on plan 007 — wildfire only"
 type: feat
-status: approved by the owner on 2026-12-01 with the answers in "Approval and answers"; M3 is not to be built (H1: no holds); nothing executed
+status: complete on 2026-12-02 (M1, M2, M4, M5 done; M3 not built, H1: no holds); see docs/completion/009-CLOSE.md
 date: 2026-12-01
 ---
 
@@ -73,6 +73,107 @@ What the answers change in this plan:
 
 The text below is the draft as written; where it differs from this section, this section wins.
 
+## Amendments at the start (2026-12-02, the orchestrator; the owner may overrule any)
+
+Written when plan 007 closed (`c7d8226` on branch `statements`: T0 to T7 ticked, plan 008 merged in
+from `main`). These record what changed under this plan between its draft and its start. The goal
+statement is `docs/GOAL-MVP-M1-M4.md`. Where this section differs from the draft below, this section
+wins.
+
+1. **Where the work happens.** Worktree `~/.hazbot-worktrees/mvp`, branch `mvp`, created from
+   `statements` at `c7d8226`. Counted end-to-end runs are taken as plan 007 amendments 8 and 17 say
+   (one at a time, in a detached worktree, on a port no other session uses).
+2. **The precondition is met.** Plan 007's T1, T3, T4 and T5 are ticked; `docs/completion/T1.md` to
+   `T7.md` say what was built.
+3. **Baseline counts** (plan 007's last unit checks, on `d4d4095`, recorded in
+   `docs/completion/T6.md`): Vitest contracts 45, stage 336, sim-host 109, activity 1409 passed with 2
+   skipped; `npm run test:scripts` 47.
+4. **M1's names.** Plan 007 amendment 15 put idea targets in their own list: a proposal names an id in
+   `IDEA_TARGET_IDS` (`packages/contracts/src/engine.ts`), not in `ENGINE_TARGET_IDS`. The proposal
+   fixtures are under `fixtures/wildfire-model/engine/proposals/`, not `fixtures/engine/proposals/`.
+   Plan 007 amendment 13 applies to the snapshot: `ideas` is present only when a statement table is
+   supplied, so no pinned fixture's bytes change. Plan 007 amendment 18 (no statement about procedure
+   unless the student has signalled a wish to test) and amendment 11 bind a proposal exactly as they
+   bind the policy row.
+5. **M3 is not built** (H1). Its "Risks" entry about page predicates is closed: plan 008 built
+   `family.signPicked` as a page predicate, and nothing in this plan adds another.
+6. **M2 waits for the owner.** "Approval and answers" leaves one reading open (does "wordless" hold on
+   each page until that page's first completed run, or only while that page's tour plays). M2 is not
+   started until the owner answers; M1 and M4 do not depend on it. If the other units finish first,
+   the plan stays open with M2 unticked and its note says so.
+7. **Order as run:** M1, then M4 (each alone, because both change `apps/activity`), then M2 when
+   answered.
+8. **Completion notes are `docs/completion/009-M<n>.md`** (2026-12-02). `docs/completion/M1.md` and
+   `M2.md` already exist: they are plan 001's milestone notes. This plan's notes take the `009-`
+   prefix, as plan 008's took `008-`. Wherever this plan or `docs/GOAL-MVP-M1-M4.md` says
+   `docs/completion/M<n>.md`, read `docs/completion/009-M<n>.md`.
+9. **M1 is built; its fixture is not yet loadable by the page** (2026-12-02). The fixture is
+   `fixtures/wildfire-model/engine/proposals/statements/statement-rival.json`, one level below the
+   other proposal fixtures. Reason: `apps/activity/src/engine/external/recorded.test.ts` ("holds the
+   checked-in files by name, and every one parses") pins the bundled library to exactly
+   `["graph-notice","rejections"]`, and `library.ts` bundles `proposals/*.json`; a file directly under
+   `proposals/` would change that test's expected value, which is a bail-out. So M1's metric is met
+   by tests reading the file from disk, and on the live page `model=recorded:statement-rival` finds
+   no such name. **For the owner:** allow moving the file up one level and adding `"statement-rival"`
+   to that pinned list, or leave it. Not decided here.
+   Readings made in M1, each the owner may overrule: a proposal names `rival` or `compare` and must
+   name the intent the policy row would use for that statement; "a posing with source `model`" is the
+   posing's `supportSeq` pointing at a support whose source is `model` (a posing entry has no source
+   field); a refused proposal is one `action-rejected` with reason `statement-refused` or
+   `statement-words` (two new keys in `PROPOSAL_REJECTIONS`).
+
+## The owner's rulings of 2026-12-02 (these win over everything above and below)
+
+The owner answered three questions the orchestrator put, and added one request, in one message:
+"Concord's own sequence. Also, can we have the ability to suppress the buttons and have the engine
+trigger the change as well? and Yes on 1 and the first on 2."
+
+10. **Page order is Concord's own: A2P3, then A2P4, then A2P5.** M4 was first built on plan 007 E4's
+    answer ("A2P5, then A2P4, then A2P3"), which had been asked as a build order. The control's order
+    is reversed to Concord's (`rungs.json`); the control is absent on A2P5, the last page. M4's
+    end-to-end test therefore answers its statement on A2P3 and moves to A2P4, not "on A2P5" as the
+    draft and `docs/GOAL-MVP-M1-M4.md` word it.
+11. **M1's fixture moves** ("Yes on 1"). `statement-rival.json` goes directly under
+    `fixtures/wildfire-model/engine/proposals/`, and `"statement-rival"` is added to the pinned list in
+    `apps/activity/src/engine/external/recorded.test.ts`. That one expected value changes with the
+    owner's leave; amendment 9's open question is closed.
+12. **M2: wordless only while a page's tour plays** ("the first on 2"). After a page's tour, the
+    existing rule alone governs statements (plan 007 amendment 11: none before the session's first
+    completed run). Amendment 6 is closed and M2 may start. M2's "Done when", per page (A2P3, A2P4,
+    A2P5): while that page's tour plays the record gains no `say`, `setPrompt` or `statement` entry and
+    the prompt area has no text; each page's tour introduces what is new on that page compared with
+    the page before; and, unchanged, the first statement posing has a higher seq than the session's
+    first completed run.
+13. **The button can be suppressed, and the engine can trigger the page change** (the owner's
+    request). This overrules, for the page change only, the draft's boundary "let the engine change the
+    page or press a control", its bail-out "a unit would need the engine to change the page", and the
+    rejected option "The engine changes the page when it judges the student ready". What is built
+    (unit M5 below) is the ability, not a judgement:
+    - a page switch that hides the student's button;
+    - a page-change action in the closed action vocabulary that a script, the engine or a recorded
+      proposal can dispatch. It is recorded as `action-dispatched` like every action, moves only to
+      the next page in amendment 10's order, and is refused while a run is open or a statement card
+      is unanswered, exactly as the button is disabled;
+    - **no rule of the engine's own decides when.** No policy row fires it. Which evidence would make
+      the engine move a student on is a decision about the student and is the owner's, not yet made
+      (the orchestrator's reading; the owner may overrule). Until then it is fired by a script or a
+      recorded proposal, which is also where a model will later plug in.
+    - It is not an `operate` action: it presses no control of the simulation. If the action
+      vocabulary offers no tier that fits without calling it `operate`, the unit bails out.
+14. **The recorded script that fires the page change is registered with the page** (the owner,
+    2026-12-02: "and you may register it, yes"). `apps/activity/src/scripts/next-page.hazbot` joins the
+    wildfire adapter's script list, so `?script=next-page` works; its name is added to the pinned list
+    in `apps/activity/src/sims/wildfire-model/adapter.test.ts`. Done with M2, which adds its tour
+    scripts to the same list.
+
+- [x] **M5: The page change as an action, and the button's switch** (amendment 13). Done when: unit
+  tests show the action moves to the next page in amendment 10's order and writes one
+  `action-dispatched` and one `rung` entry; it is rejected with one `action-rejected` while a run is
+  open, while a statement card is unanswered, and on A2P5; a recorded proposal fixture can fire it;
+  with the switch set the button is not in the page; `apps/activity/e2e/page-change.spec.ts` gains a
+  test in which a script fires the change with the button suppressed and the earlier `ideas` items
+  are still in the learner state.
+
 ## Start here
 
 1. `docs/REPORT-2026-12-01-plan-001-units-12-18-and-plan-007.md`, all of it.
@@ -114,7 +215,7 @@ record or engine policy; Sonnet 5.5 for scripts and fixtures; the orchestrator (
 every claim by running the tests and keeps amendments and bail-outs. Each unit writes
 `docs/completion/M<n>.md` with a "Not verified" section.
 
-- [ ] **M1: A recorded proposal poses an approved statement** (from unit 18).
+- [x] **M1: A recorded proposal poses an approved statement** (from unit 18).
   - **What:** `snapshot()` carries plan 007 T4's `ideas` (the snapshot schema changes on purpose). A
     proposal fixture under `fixtures/engine/proposals/` names an intent (`rival` or `compare`) on an
     `idea` target from plan 007 T1's table. It goes through the same ladder, budget and amendment 11
@@ -124,7 +225,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
     `action-rejected`; a proposal carrying statement words is rejected; the snapshot schema bytes
     regenerate identically on two runs; no network request is made (the existing recorded-mode test's
     assertion, extended).
-- [ ] **M2: A wordless start** (from unit 15).
+- [x] **M2: A wordless start** (from unit 15).
   - **What:** one authored script for the first page of a sitting, using only wordless actions (look,
     point, pulse, emote), ending at the first completed run with an emote as the reward (R24).
   - **Done when:** an e2e asserts that before the first `sim.runEnded` the record holds zero `say`,
@@ -140,7 +241,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
     and sees the reason again and no run start, saves the prediction, and finds Start usable; the record
     holds the hold, the prediction and `hold-released` in that order; a test shows the hold releases by
     itself at its maximum duration; on flood the same action is still refused.
-- [ ] **M4: Student-pressed page change** (from unit 14; needs H4).
+- [x] **M4: Student-pressed page change** (from unit 14; needs H4).
   - **What:** a control on our page moves to the next of the three pages by reloading the simulation
     with that page's parameters, only between runs (K4). The record's seq continues, a `rung` entry
     marks the page, and plan 007 T4's idea state is still there after the change.

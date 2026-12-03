@@ -13,6 +13,8 @@ import { createRecord, type AssistHook, type EvidenceRecord } from "../../eviden
 import { createMemoryStore, type EvidenceStore } from "../../evidence/store";
 import { createEngine, type Engine, type EngineOptions } from "../index";
 import type { LadderDispatchHandle, LadderDispatchOutcome } from "../ladder/index";
+import { findStatement, posingDraft } from "../../features/statement";
+import { WILDFIRE_STATEMENT_POLICY } from "../policy/causal";
 import { createExternal, type External } from "./propose";
 
 export { DEFAULT_ZONE, RESULTS, SPARK_A, SPARK_B, endPayload, startPayload };
@@ -69,7 +71,13 @@ export interface World {
   card: ({ question: string } | { sentence: string } | null)[];
 }
 
-export function load(opts: { page?: string; policy?: boolean; shared?: { store: EvidenceStore; clock: FakeClock }; extra?: Partial<EngineOptions> } = {}): World {
+// `statements` (plan 009, unit M1): the engine and the external are given the
+// generated statement table, as features/engine.ts gives them, and the page
+// poses a statement as T3's card records it (features/statement.ts
+// `posingDraft`, the card's own entry, without the DOM).
+export function load(
+  opts: { page?: string; policy?: boolean; shared?: { store: EvidenceStore; clock: FakeClock }; extra?: Partial<EngineOptions>; statements?: boolean } = {},
+): World {
   const page = opts.page ?? "a2p3";
   const clock = opts.shared?.clock ?? fakeClock();
   const store = opts.shared?.store ?? createMemoryStore();
@@ -127,13 +135,24 @@ export function load(opts: { page?: string; policy?: boolean; shared?: { store: 
       hideQuestion: () => card.push(null),
       showSentence: (sentence) => card.push({ sentence }),
       hideSentence: () => card.push(null),
+      ...(opts.statements
+        ? {
+            poseStatement: (id: string, supportSeq: number) => {
+              const row = findStatement(id);
+              if (!row) return false;
+              record.append(posingDraft(row, supportSeq));
+              return true;
+            },
+          }
+        : {}),
     },
     places: { thinkingBox: { kind: "surface", id: "thinking" } },
     policy: opts.policy,
+    ...(opts.statements ? { statements: WILDFIRE_STATEMENT_POLICY } : {}),
     ...opts.extra,
   });
   assist = (s) => engine.assist(s);
-  const external = createExternal({ record, engine, dispatch, now: clock.now });
+  const external = createExternal({ record, engine, dispatch, now: clock.now, ...(opts.statements ? { statements: WILDFIRE_STATEMENT_POLICY } : {}) });
 
   const of = <K extends EvidenceEntry["kind"]>(k: K) =>
     record.entries().filter((e): e is Extract<EvidenceEntry, { kind: K }> => e.kind === k);

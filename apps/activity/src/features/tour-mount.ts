@@ -1,0 +1,85 @@
+// Plan 009, unit M2: the wordless tour on the page (features/tour.ts has the
+// rules). Mounted from main.ts; does nothing and creates nothing unless the
+// URL carries `tour=1` and the page's simulation has at least one `tour-…`
+// script. This file holds the page's side only: the switch, "ready" (Hazbot on
+// the stage, the bridge ready, the next page not still loading, and then the
+// tour's targets settled on screen inside the simulation frame, with limits:
+// features/tour-ready.ts, polled), and the debug handle
+// `window.__hazbot.tour.status()` (with `readiness`: how each visit's wait
+// ended).
+import type { Bridge } from "@hazbot/sim-host";
+import type { Target } from "@hazbot/contracts";
+import type { FeatureContext } from "../main";
+import { parseScript } from "../sources/script/language";
+import type { Actions } from "./actions";
+import { createTour, tourOn, type Tour } from "./tour";
+import { checkReady, placed, READY_POLL_MS, startReady, tourTargets, type ReadyVerdict } from "./tour-ready";
+
+export function mountTour(
+  ctx: FeatureContext,
+  actions: Pick<Actions, "record" | "dispatcher" | "hazbotReady" | "locate" | "frameBox">,
+  bridge: Pick<Bridge, "ready">,
+  loading: () => boolean,
+  onIdle: () => void,
+  search: string = window.location.search,
+): Tour | null {
+  if (!tourOn(search)) return null;
+  const scripts = ctx.sim.scripts ?? {};
+  if (!Object.keys(scripts).some((n) => n.startsWith("tour-"))) {
+    ctx.debug.tourRefused = `tour=1 is refused: the simulation "${ctx.sim.key}" has no tour scripts`;
+    return null;
+  }
+  // How each wait ended (for the debug handle): the script, the verdict, and
+  // how long it waited.
+  const readiness: { script: string; verdict: ReadyVerdict | "error"; waitedMs: number }[] = [];
+  const targetsOf = (name: string): Target[] => {
+    const text = Object.hasOwn(scripts, name) ? scripts[name] : undefined;
+    const parsed = text === undefined ? null : parseScript(text, ctx.sim.vocabulary);
+    return parsed && parsed.ok ? tourTargets(parsed.script) : [];
+  };
+  // Always resolves: on "settled", or at a limit (tour-ready.ts). The clock
+  // starts now, not at Hazbot's arrival, so a Hazbot that never loads cannot
+  // hold it either.
+  const ready = (name: string): Promise<void> =>
+    new Promise<void>((resolve) => {
+      const targets = targetsOf(name);
+      let state = startReady(Date.now());
+      let hazbotIn = false;
+      void actions.hazbotReady.then(
+        () => (hazbotIn = true),
+        () => (hazbotIn = true),
+      );
+      const check = () => {
+        let verdict: ReadyVerdict | "error";
+        try {
+          const r = checkReady(state, Date.now(), hazbotIn && bridge.ready() && !loading(), () =>
+            placed(targets, targets.map((t) => actions.locate(t)), actions.frameBox()),
+          );
+          state = r.state;
+          verdict = r.verdict;
+        } catch {
+          // A check that throws must not leave the tour (and the engine) waiting for ever: start it.
+          verdict = "error";
+        }
+        if (verdict === "wait") {
+          setTimeout(check, READY_POLL_MS);
+          return;
+        }
+        readiness.push({ script: name, verdict, waitedMs: Date.now() - state.since });
+        resolve();
+      };
+      setTimeout(check, 0);
+    });
+  const tour = createTour({
+    record: actions.record,
+    stream: ctx.host,
+    scripts,
+    vocabulary: ctx.sim.vocabulary,
+    dispatch: (request) => actions.dispatcher.dispatch(request),
+    cancelOwner: (owner) => actions.dispatcher.cancelOwner(owner),
+    ready,
+    onIdle,
+  });
+  ctx.debug.tour = { status: () => JSON.parse(JSON.stringify({ ...tour.status(), readiness })) as unknown };
+  return tour;
+}

@@ -404,7 +404,7 @@ test("A2P5 with the family: the chick poses ST-W-012 on a sign; the pick opens t
     rung: "a2p5",
     kind: "action-dispatched",
     source: "rules",
-    action: { type: "showSigns", presenter: "sibling", signs: [{ sibling: "chick", idea: ST, text: WORDS }], layout: "plain" },
+    action: { type: "showSigns", presenter: "sibling", signs: [{ sibling: "chick", idea: ST, text: WORDS }], layout: "stagger" },
   });
   const statements = rec.filter((e) => e.kind === "statement");
   expect(statements).toHaveLength(3);

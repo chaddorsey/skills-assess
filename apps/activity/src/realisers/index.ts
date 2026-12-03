@@ -44,6 +44,7 @@ const notYet = (type: string, unit: string) => (): RealiserResult =>
 const NO_CHARACTER = "no character is on the stage (character port not wired)";
 const NO_SURFACE = "the surface is not available (surface port not wired)";
 const NO_GATE = "covers and holds are not available (gate port not wired)";
+const NO_PAGE_CHANGE = "the page change is not available (page change port not wired)";
 
 // Resolves a target to viewport pixels, or says why it cannot be reached.
 function locate(target: Target, context: RealiserContext): { point: Point } | { reason: string } {
@@ -132,5 +133,18 @@ export function createRealisers(context: RealiserContext): RealiserTable {
     // refused, "this page has no family" (amendment 9). Pointing and looking
     // locate their target exactly as Hazbot's pointAt does.
     ...createFamilyRealisers(locate),
+
+    // Plan 009, unit M5: the page change, through the page's own change (the
+    // one the student's button makes). Refused now, with the page's reason,
+    // when the change is refused; otherwise the change runs once the
+    // `action-dispatched` entry is written, so that entry precedes the
+    // change's `rung` entry.
+    nextPage: (_action, context) => {
+      const port = context.pageChange;
+      if (!port) return refuse(NO_PAGE_CHANGE);
+      const why = port.blocked();
+      if (why !== null) return refuse(why);
+      return { ok: true, recorded: () => port.change() };
+    },
   };
 }

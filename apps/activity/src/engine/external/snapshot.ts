@@ -47,6 +47,10 @@ export interface SnapshotInput {
   readonly questionsAsked: number;
   readonly openQuestion: string | null;
   readonly entries: readonly EvidenceEntry[];
+  // Plan 009, unit M1: true when the snapshot is taken with a statement table
+  // (createExternal's `statements`); the state's `ideas` is then carried.
+  // Absent or false (every caller before M1), the snapshot is what it was.
+  readonly ideas?: boolean;
   // Overrides, for tests.
   readonly limits?: Partial<{ maxInterventions: number; minQuietIntervalMs: number }>;
 }
@@ -112,10 +116,14 @@ export function recentDecisions(entries: readonly EvidenceEntry[], page: string 
 }
 
 // The learner state with each evidence item's `name` written as `event`.
-export function snapshotState(state: LearnerState): SnapshotState {
-  // `ideas` (plan 007) is never emitted: the snapshot's schema is pinned.
-  const { ideas: _ideas, ...kept } = state;
-  return { ...kept, evidence: state.evidence.map(({ name, ...rest }) => ({ ...rest, event: name })) };
+// `ideas` (plan 007, T4) is dropped unless `withIdeas` (plan 009, unit M1:
+// the snapshot was taken with a statement table), and then written last. It
+// holds ids, statuses, seqs, pages, stamps, kinds and polarities: no
+// student's words (a Wonder's prediction text stays in the record).
+export function snapshotState(state: LearnerState, withIdeas = false): SnapshotState {
+  const { ideas, ...kept } = state;
+  const out = { ...kept, evidence: state.evidence.map(({ name, ...rest }) => ({ ...rest, event: name })) };
+  return withIdeas && ideas !== undefined ? { ...out, ideas } : out;
 }
 
 export function buildSnapshot(input: SnapshotInput): EngineSnapshot {
@@ -129,7 +137,7 @@ export function buildSnapshot(input: SnapshotInput): EngineSnapshot {
     takenAt: input.now,
     page: { rung: input.page, inquiry: inquiryOf(input.page), supported: input.supported },
     facts: input.facts,
-    state: input.state === null ? null : snapshotState(input.state),
+    state: input.state === null ? null : snapshotState(input.state, input.ideas === true),
     budget: {
       interventionsRemaining: Math.max(0, maxInterventions - started),
       interventionsStarted: started,

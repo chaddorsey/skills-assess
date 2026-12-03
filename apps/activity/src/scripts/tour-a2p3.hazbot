@@ -1,0 +1,38 @@
+# Plan 009, unit M2 (the owner's H5 and ruling 12): A2P3's wordless tour,
+# played when the page is entered with ?tour=1 (features/tour.ts). Only
+# wordless actions (ACTION_SPECS words: false); it presses nothing, holds
+# nothing and covers nothing. The student can act at any moment: the first
+# act on the simulation stops the tour (Hazbot then goes home).
+#
+# What is new on A2P3: it is the first page of the three, so the whole set-up
+# a student needs for the drought investigation (Concord's instructions:
+# Setup, the two zones, the Spark, Start). See docs/completion/009-M2.md.
+
+# Setup: where the zones' drought, vegetation and terrain are set.
+lookAt anchor:terrain-button
+pointAt anchor:terrain-button
+wait 1500ms
+
+# The two zones the investigation compares.
+lookAt region:zone:0
+pointAt region:zone:0
+wait 1s
+lookAt region:zone:1
+pointAt region:zone:1
+wait 1500ms
+
+# The Spark: one in each zone. It is pulsed, not Start: Start is disabled
+# until a spark is placed (upstream simulation.ts, startEnabled), so a pulse
+# on Start would draw the eye to a button that does nothing yet (the
+# orchestrator's reading of 2026-12-02, for the owner; 009-M2.md).
+lookAt anchor:spark-button
+pointAt anchor:spark-button
+pulse spark-button
+wait 1500ms
+
+# Start, the last stop: looked at, not pulsed.
+lookAt anchor:start-button
+wait 3s
+
+clearPulse
+goHome

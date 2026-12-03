@@ -47,6 +47,7 @@
         "operate",
         "setPrompt",
         "clearPrompt",
+        "nextPage",
         "familyEnter",
         "familyLeave",
         "familyDeliberate",
@@ -641,6 +642,18 @@
           "properties": {
             "type": {
               "const": "clearPrompt"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "nextPage"
             }
           }
         },

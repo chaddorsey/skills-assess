@@ -179,6 +179,49 @@
         font: 600 13px/1.2 system-ui, sans-serif;
         cursor: pointer;
       }
+      /* Plan 009, unit M4: the student's "Next page" control (engine=causal;
+         A2P3 and A2P4 only, Concord's order). Unit M5: in its own place, the
+         gutter's bottom cell below Hazbot's home (column 1, row 2, left of the
+         prompt band), OUTSIDE the thinking region, so the region's controls and
+         rectangle are unchanged; never over the simulation. Above the stage
+         canvas, as "Back to my view" is. */
+      .page-change {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: center;
+        justify-self: start;
+        position: relative;
+        z-index: 20;
+        max-width: 140px;
+        margin-left: 12px;
+      }
+      /* With the control on the page, "Back to my view" (same cell) moves to the
+         cell's right end, so the two never overlap. */
+      .surface:has(> .page-change) > .restore-view {
+        justify-self: end;
+      }
+      .page-change-next {
+        padding: 6px 14px;
+        border: 1px solid rgba(52, 44, 34, 0.45);
+        border-radius: 999px;
+        background: #fff;
+        color: #2f2a24;
+        font: 600 13px/1.2 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      .page-change-next:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+      .page-change-why {
+        margin: 4px 0 0;
+        font-size: 11px;
+        line-height: 1.2;
+        color: #5a5147;
+      }
+      .page-change-why:empty {
+        display: none;
+      }
       .thinking-status {
         margin-left: 8px;
         font-size: 12px;

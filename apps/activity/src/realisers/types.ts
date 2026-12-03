@@ -228,6 +228,10 @@ export interface FamilyOps {
   showSigns(signs: readonly Sign[], layout: SignLayout, origin: SignOrigin): Promise<void>;
   // One sibling's sign shows this idea and text (produced afresh).
   changeSign(sign: Sign, origin: SignOrigin): Promise<void>;
+  // Plan 008 amendment 18: the layout a changeSign would produce its board in
+  // now (the last showSigns' or huddle's; "plain" when none was shown).
+  // Optional, so a family that cannot say (a test's fake) is read as "plain".
+  signLayout?(): SignLayout;
   lowerSigns(siblings: readonly SiblingId[]): Promise<void>;
   raiseSign(sibling: SiblingId, style: RaiseStyle): Promise<void>;
   react(sibling: SiblingId, emote: Emote): Promise<void>;
@@ -258,6 +262,17 @@ export interface SignPick {
   readonly text: string;
   readonly idea: IdeaId | null;
   readonly shownSeq: number | null;
+}
+
+// ---- Plan 009, unit M5: the page change ------------------------------------------
+// The page's "next page" change (features/page-change.ts), the same change the
+// student's button makes. `blocked` says, now, why the change is refused, or
+// null; `change` makes it. The realiser asks `blocked` before the record is
+// written and calls `change` from its `recorded` callback, so the
+// `action-dispatched` entry comes before the change's `rung` entry.
+export interface PageChangePort {
+  blocked(): string | null;
+  change(): void;
 }
 
 // What the orchestrator wires. Every port is optional: a realiser whose port
@@ -307,6 +322,9 @@ export interface RealiserPorts {
   // `family=`. Absent: every family action is refused, "this page has no
   // family" (amendment 9).
   readonly family?: FamilyPort;
+
+  // Plan 009, unit M5: the page change. Absent: `nextPage` is refused.
+  readonly pageChange?: PageChangePort;
 }
 
 // What `pendEcho` returns (record.ts EchoTicket). Both calls are idempotent;

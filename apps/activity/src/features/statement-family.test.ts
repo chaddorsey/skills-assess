@@ -93,7 +93,7 @@ describe("pure parts", () => {
   it("signRequest: one sign, source rules, the statement's id as idea and the table's words as text", () => {
     expect(signRequest("crocodile", { id: A, words: words(A) })).toEqual({
       source: "rules",
-      action: { type: "showSigns", presenter: "sibling", signs: [{ sibling: "crocodile", idea: A, text: words(A) }], layout: "plain" },
+      action: { type: "showSigns", presenter: "sibling", signs: [{ sibling: "crocodile", idea: A, text: words(A) }], layout: "stagger" },
     });
   });
 
@@ -232,7 +232,7 @@ describe("the family poser", () => {
     const out = await poser.pose(A, 7);
     expect(d.requests).toEqual([
       { source: "rules", action: { type: "familyEnter", siblings: ["rabbit"] } },
-      { source: "rules", action: { type: "showSigns", presenter: "sibling", signs: [{ sibling: "rabbit", idea: A, text: words(A) }], layout: "plain" } },
+      { source: "rules", action: { type: "showSigns", presenter: "sibling", signs: [{ sibling: "rabbit", idea: A, text: words(A) }], layout: "stagger" } },
     ]);
     const shown = record.entries().find((e) => e.kind === "action-dispatched" && e.action.type === "showSigns")!;
     expect(out).toEqual({ statementId: A, posedSeq: shown.seq + 1, sibling: "rabbit", shownSeq: shown.seq });
