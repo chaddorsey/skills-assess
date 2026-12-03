@@ -1,0 +1,139 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { ROOT } from './pedagogy/lib.mjs';
+import { SIMS, checkGaps, derive, loadContext, renderSheet, run } from './pedagogy-claim-gaps.mjs';
+import { FORBIDDEN } from './pedagogy-ct-evidence.mjs';
+
+const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+const docOf = (sim) => JSON.parse(readRoot(SIMS[sim].gaps));
+const W = 'wildfire-model', F = 'flooding-model';
+const ctxW = loadContext(W), ctxF = loadContext(F);
+const has = (errs, re) => assert.ok(errs.some((e) => re.test(e)), errs.join('\n') || '(no errors)');
+
+test('the repository gap files pass the check', () => {
+  assert.deepEqual(checkGaps(docOf(W), ctxW), []);
+  assert.deepEqual(checkGaps(docOf(F), ctxF), []);
+});
+
+test('every id a gap names exists in the stores', () => {
+  for (const [sim, ctx] of [[W, ctxW], [F, ctxF]]) {
+    const lps = new Set(ctx.lesson.learning_points.map((l) => l.id));
+    const nodes = new Set([...ctx.knowledge.nodes, ...ctx.misconceptions.nodes].map((n) => n.id));
+    const tg = new Set(ctx.guidance.entries.map((e) => e.id));
+    const cells = ctx.ctEvidence.sims[sim].matrix['systems-reasoning'];
+    for (const g of docOf(sim).gaps) {
+      const ev = g.evidence;
+      for (const x of ev.learningPoints || []) assert.ok(lps.has(x), `${g.id} ${x}`);
+      for (const x of ev.statements || []) assert.ok(ctx.approved.includes(x) && ctx.table.has(x), `${g.id} ${x}`);
+      for (const x of ev.nodes || []) assert.ok(nodes.has(x), `${g.id} ${x}`);
+      for (const x of ev.teacherGuidance || []) assert.ok(tg.has(x), `${g.id} ${x}`);
+      for (const x of ev.cells || []) assert.ok(cells[x], `${g.id} ${x}`);
+    }
+  }
+  const d = docOf(W);
+  d.gaps[0].evidence.statements = ['ST-W-999'];
+  d.gaps[1].evidence.learningPoints = ['LP-W-C99'];
+  d.gaps[2].evidence.nodes = ['MC-W-nothing'];
+  const errs = checkGaps(d, ctxW);
+  has(errs, /ST-W-999 is not an approved statement/);
+  has(errs, /learning point LP-W-C99 is not in lesson.json/);
+  has(errs, /node MC-W-nothing is in neither/);
+  const f = docOf(F);
+  f.gaps[0].evidence.statements = ['ST-X-004'];
+  has(checkGaps(f, ctxF), /ST-X-004 is not an approved statement of this simulation/);
+});
+
+test('every G1 gap record appears exactly once', () => {
+  for (const [sim, ctx, n] of [[W, ctxW, 12], [F, ctxF, 1]]) {
+    const g1 = ctx.claims.claims.filter((r) => r.counterpart?.gap).map((r) => r.id);
+    assert.equal(g1.length, n);
+    const carried = docOf(sim).gaps.flatMap((g) => g.evidence.g1Gaps || []);
+    assert.deepEqual([...carried].sort(), [...g1].sort());
+  }
+  const d = docOf(W);
+  const g = d.gaps.find((x) => (x.evidence.g1Gaps || []).includes('ST-W-013'));
+  g.evidence.g1Gaps = g.evidence.g1Gaps.filter((x) => x !== 'ST-W-013');
+  has(checkGaps(d, ctxW), /G1 gap record ST-W-013 appears 0 times/);
+  const d2 = docOf(W);
+  d2.gaps.find((x) => x.kind === 'false-only' && !(x.evidence.g1Gaps || []).includes('ST-W-007')).evidence.g1Gaps.push('ST-W-007');
+  has(checkGaps(d2, ctxW), /G1 gap record ST-W-007 appears 2 times/);
+});
+
+test('every learning point with no statement, derived here from the stores, appears', () => {
+  for (const [sim, ctx] of [[W, ctxW], [F, ctxF]]) {
+    const rows = ctx.approved.map((id) => ctx.table.get(id));
+    const cw = ctx.misconceptions.edges.filter((e) => e.type === 'competes-with');
+    const none = [], rivalOnly = [];
+    for (const lp of ctx.lesson.learning_points.filter((l) => l.module === sim)) {
+      const k = `K-${lp.id}`;
+      const direct = rows.filter((r) => r.nodeId === k);
+      const rival = rows.filter((r) => r.nodeKind === 'misconception' && cw.some((e) => e.from === r.nodeId && e.to === k));
+      if (!direct.length && !rival.length) none.push(lp.id);
+      if (!direct.length && rival.length) rivalOnly.push(lp.id);
+    }
+    const listed = (kind) => docOf(sim).gaps.filter((g) => g.kind === kind).flatMap((g) => g.evidence.learningPoints);
+    assert.deepEqual([...listed('no-statement')].sort(), none);
+    assert.deepEqual([...listed('rival-only')].sort(), rivalOnly);
+  }
+  // The lists as the inventory report gives them, with G1's finding that ST-X statements are not flood's.
+  assert.deepEqual(derive(ctxW).noStatement, ['LP-W-C2', 'LP-W-C3', 'LP-W-P1', 'LP-W-P4', 'LP-W-P5', 'LP-W-P6']);
+  assert.deepEqual(derive(ctxW).rivalOnly, ['LP-W-C1', 'LP-W-P3', 'LP-W-R3']);
+  assert.deepEqual(derive(ctxF).noStatement, ['LP-F-P1', 'LP-F-P2', 'LP-F-P4']);
+  assert.deepEqual(derive(ctxF).rivalOnly, ['LP-F-C1', 'LP-F-C6']);
+  const d = docOf(F);
+  d.gaps = d.gaps.filter((g) => !(g.evidence.learningPoints || []).includes('LP-F-P2'));
+  has(checkGaps(d, ctxF), /LP-F-P2 is a no-statement learning point by the data and appears 0 times/);
+});
+
+test('ST-W-027 has its own node-question entry; low claim kinds, weak cells and the about list are all carried', () => {
+  const d = docOf(W);
+  d.gaps = d.gaps.filter((g) => g.kind !== 'node-question');
+  has(checkGaps(d, ctxW), /ST-W-027: its node question/);
+  const d2 = docOf(W);
+  d2.gaps = d2.gaps.filter((g) => g.evidence.claimKind !== 'whole');
+  const errs = checkGaps(d2, ctxW);
+  has(errs, /claim kind whole has 0 true claim/);
+  has(errs, /cell S5 is rated weak and no gap cites it/);
+  const f = docOf(F);
+  f.gaps.find((g) => g.kind === 'about-group').evidence.statements.pop();
+  has(checkGaps(f, ctxF), /statements differ from the about list/);
+  const f2 = docOf(F);
+  f2.gaps.find((g) => g.evidence.scope === 'non-simulation-pages').evidence.counts.teacherGuidance = 1;
+  has(checkGaps(f2, ctxF), /counts .* differ from the data/);
+});
+
+test('a quote not found where its ref points fails', () => {
+  const d = docOf(W);
+  d.gaps.find((g) => (g.evidence.quotes || []).length).evidence.quotes[0].text = 'words that are in no source';
+  has(checkGaps(d, ctxW), /quote is not in/);
+});
+
+test('none of the forbidden words appears in the files or the sheets, and the check catches one', () => {
+  for (const sim of [W, F]) {
+    const text = (readRoot(SIMS[sim].gaps) + renderSheet(docOf(sim), loadContext(sim))).toLowerCase();
+    for (const w of FORBIDDEN) assert.ok(!text.includes(w), `${sim}: ${w}`);
+  }
+  assert.deepEqual(FORBIDDEN, ['correct', 'incorrect', 'wrong', 'failed', 'mistake', 'properly']);
+  const d = docOf(W);
+  d.gaps[0].missing = 'The statement is wrong.';
+  has(checkGaps(d, ctxW), /forbidden word "wrong"/);
+});
+
+test('no gap carries statement wording of its own: the fields are the listed ones', () => {
+  const allowed = new Set(['id', 'kind', 'missing', 'evidence', 'note', 'authoring', 'wouldNeed', 'recommendation', 'owner']);
+  for (const sim of [W, F]) for (const g of docOf(sim).gaps) {
+    for (const k of Object.keys(g)) assert.ok(allowed.has(k), `${g.id} has field ${k}`);
+    assert.equal(g.owner, null);
+  }
+});
+
+test('the sheets are generated twice to identical bytes and equal the committed files', () => {
+  const a = run({ write: false }), b = run({ write: false });
+  assert.deepEqual(a.errs, []);
+  for (const sim of [W, F]) {
+    assert.equal(a.sheets[sim], b.sheets[sim]);
+    assert.equal(a.sheets[sim], readRoot(SIMS[sim].gapSheet));
+  }
+});

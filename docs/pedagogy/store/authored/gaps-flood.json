@@ -1,0 +1,198 @@
+{
+  "_about": "Plan 012, unit G2: the gaps in flood's approved statements, for the owner to mark author, leave out or later (decision D2). Lists gaps only: no entry holds new claim wording, and no claim is invented for a gap (decision D5). Checked and rendered to docs/pedagogy/review/gaps-flood.md by scripts/pedagogy-claim-gaps.mjs; the check re-derives every list and count from the stores. Connected Bio's scope entries are on the wildfire sheet only.",
+  "date": "2026-12-03",
+  "sim": "flooding-model",
+  "reviewed_by_owner": false,
+  "conventions": [
+    "evidence ids are checked against the stores; quotes are checked to occur verbatim in what their ref names.",
+    "wouldNeed counts the new statements the entry would need if the owner marked it author; 0 where the entry is covered by another entry or is not a statement gap.",
+    "recommendation is the drafting agent's (Claude Opus 5.5, unit G2), not a decision; owner stays null until the owner marks the entry.",
+    "ST-X statements are not approved flood statements (approved-statements-flood.json holds only ST-F rows; G1 found this against the inventory report, section 2.3), so LP-F-P1 has no statement at all."
+  ],
+  "gaps": [
+    {
+      "id": "GAP-F-01",
+      "kind": "no-statement",
+      "missing": "Practice LP-F-P1 (using the Flood Explorer as a model) has no approved flood statement. The inventory report counted ST-X-004 for it, but ST-X-004 is not an approved flood statement.",
+      "evidence": { "learningPoints": ["LP-F-P1"] },
+      "authoring": "One statement about using the simulation as a model of a river area, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "A practice, shown by the runs a student makes; ST-F-025 (a4p7) already reaches the model-versus-world idea." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-02",
+      "kind": "no-statement",
+      "missing": "Practice LP-F-P2 (argument from evidence about flood risk) has no approved statement.",
+      "evidence": { "learningPoints": ["LP-F-P2"] },
+      "authoring": "One statement about arguing from model evidence, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "Argument is shown when a student cites runs for or against a statement, which the flood statement card (plan 010, C12 and C13) would allow; a sentence about arguing adds nothing a student can test." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-03",
+      "kind": "no-statement",
+      "missing": "Practice LP-F-P4 (planning and running several storm scenarios) has no approved statement.",
+      "evidence": { "learningPoints": ["LP-F-P4"], "statements": ["ST-F-007"] },
+      "authoring": "One statement about planning a set of runs, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "A practice shown by the runs themselves; its one page, a2p1, already carries ST-F-007 (procedure, control of variables)." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-04",
+      "kind": "rival-only",
+      "missing": "Learning point LP-F-C1 (what a flood is and its hazards) is reached only through the misconception statement ST-F-009, and no simulation page lists it.",
+      "evidence": { "learningPoints": ["LP-F-C1"], "statements": ["ST-F-009"] },
+      "authoring": "One true statement about what a flood is, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "A definition with no simulation page; the relation ST-F-009 denies is GAP-F-06, recommended for authoring." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-05",
+      "kind": "rival-only",
+      "missing": "Learning point LP-F-C6 (risk involves uncertainty and impact at a place and time) is reached only through the misconception statements ST-F-012 and ST-F-016.",
+      "evidence": { "learningPoints": ["LP-F-C6"], "statements": ["ST-F-012", "ST-F-016"], "nodes": ["K-LP-F-R1"] },
+      "authoring": "One true statement about risk as uncertainty and impact, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "ST-F-013 on K-LP-F-R1, on the same page a2p6, says risk is higher where a flood is likely and there is more to lose (the drafting agent's reading: the true side of both rivals)." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-06",
+      "kind": "false-only",
+      "missing": "That a flood goes on after the rain stops is not an approved statement; ST-F-009 has no true counterpart.",
+      "evidence": {
+        "g1Gaps": ["ST-F-009"],
+        "nodes": ["MC-F-floods-stop-with-rain"],
+        "teacherGuidance": ["tg:F:17959:1"],
+        "quotes": [
+          { "ref": "tg:F:17959:1", "text": "water from upstream can cause flooding for a long time as it flows down the river." }
+        ]
+      },
+      "note": "The node's tested_by says what the model shows (the flooded-acres line keeps rising or holds after the rain has ended). The record cannot show it yet: run-data.ts keeps the flooded area only at the end of a run (G1's flag on ST-F-009); plan 011's time course (F6, F7) would.",
+      "authoring": "One true mechanism statement about water after the rain, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "author", "why": "A source and the node's test both state it, it is flood's only gap record, and it would give flood a true claim about change over time (GAP-F-10)." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-07",
+      "kind": "claim-kind",
+      "missing": "Flood has one true mechanism claim, ST-F-021 (water goes round the end of a levee); its other mechanism claim is ST-F-009, a misconception statement.",
+      "evidence": {
+        "claimKind": "mechanism",
+        "statements": ["ST-F-021"],
+        "counts": { "claims": 2, "knowledge": 1, "trueInModel": 1 }
+      },
+      "authoring": "Nothing beyond GAP-F-06.",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "leave out", "why": "Not a gap of its own: GAP-F-06 is the missing mechanism." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-08",
+      "kind": "claim-kind",
+      "missing": "Flood has one whole claim, ST-F-028 (rain, land, ground and water table decide the flood together), unknown in the model. The S5 cell is rated weak because the record has nowhere for a student's own whole claim.",
+      "evidence": {
+        "claimKind": "whole",
+        "statements": ["ST-F-028"],
+        "counts": { "claims": 1, "knowledge": 1, "trueInModel": 0 },
+        "cells": ["S5"],
+        "quotes": [
+          { "ref": "S5", "text": "bringing them together is a claim, and flood has nowhere for one." }
+        ]
+      },
+      "authoring": "A second whole statement, to go through the statement wording review, if a source states one.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "A whole claim exists; S5 is weak for a reason a statement cannot fix (where the student's words go: plan 011 and plan 010's flood statement card)." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-09",
+      "kind": "three-factors",
+      "missing": "No flood interaction claim names three or more settings: ST-F-004, ST-F-008 and ST-F-031 each vary rain with at most one other setting. Only the whole claim ST-F-028 brings more factors together.",
+      "evidence": {
+        "statements": [],
+        "teacherGuidance": ["tg:F:18006:1"],
+        "quotes": [
+          { "ref": "tg:F:18006:1", "text": "Extreme precipitation from climate change and low permeability from land development together increase risk." }
+        ]
+      },
+      "authoring": "One interaction statement involving three settings, to go through the statement wording review, if a source states one.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "ST-F-028 already says the factors decide the flood together; the teacher-edition line names two factors, not three." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-10",
+      "kind": "over-time",
+      "missing": "Two claims carry S4: ST-F-009 (from the data; a misconception statement) and ST-F-026 (a reading). No true flood claim is about how a flood changes over its course.",
+      "evidence": { "statements": ["ST-F-009", "ST-F-026"], "cells": ["S4"] },
+      "authoring": "Nothing beyond GAP-F-06, which is the true claim over time.",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "leave out", "why": "Covered by GAP-F-06." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-11",
+      "kind": "model-limits",
+      "missing": "The model's limits have one approved \"about\" statement, ST-F-025, and no claim; the S6 cell is rated none. The cell's example names a limit (the model's levees never breach) that no statement says.",
+      "evidence": {
+        "statements": ["ST-F-025"],
+        "cells": ["S6"],
+        "quotes": [
+          { "ref": "S6", "text": "noting that the model's levees never breach" }
+        ]
+      },
+      "note": "S6 is rated none mainly because flood has no statement card to record an answer (ct-evidence.json needs flood-statements: not built), not only for want of a statement.",
+      "authoring": "One statement naming a limit of the flood model, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "later", "why": "Until flood can record an answer to a statement, a new one cannot change the S6 cell; revisit after plan 011 and plan 010's flood statement card." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-12",
+      "kind": "not-in-sources",
+      "missing": "Not in the sources: feedback, stocks and flows, scale and loops are named by no approved flood statement and no flood learning point. The teacher guidance says water \"flows\" (downhill, down the river) in six entries, as movement, not as stocks and flows.",
+      "evidence": {
+        "search": { "feedback": 0, "stocks and flows": 0, "scale": 0, "loop": 0 },
+        "teacherGuidance": ["tg:F:17849:1"],
+        "quotes": [
+          { "ref": "tg:F:17849:1", "text": "students should understand that water flows downhill." }
+        ]
+      },
+      "authoring": "None in this plan: decision D5 says a systems aspect the sources do not cover is listed, not filled.",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "leave out", "why": "Decision D5." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-13",
+      "kind": "about-group",
+      "missing": "Not a gap in itself: 10 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits). The question is whether any should become a claim.",
+      "evidence": {
+        "statements": ["ST-F-003", "ST-F-007", "ST-F-012", "ST-F-013", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-022", "ST-F-024", "ST-F-025"]
+      },
+      "authoring": "No new statement: a claim kind given in authored/claim-kinds.json and a claim record added in authored/claims-flood.json for any the owner names.",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "leave out", "why": "G1's review kept them apart (decision D1). The nearest to claims are the risk statements (ST-F-012, ST-F-013, ST-F-016), which are about judging risk rather than how the model behaves." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-14",
+      "kind": "scope",
+      "missing": "Flood's pages that do not run the simulation have no claims mapped; they hold about two thirds of flood's teacher guidance.",
+      "evidence": {
+        "scope": "non-simulation-pages",
+        "counts": { "teacherGuidance": 165, "pages": 26, "teacherGuidanceOnSimulationPages": 83, "simulationPages": 9 }
+      },
+      "authoring": "A later plan: claims for those pages and their reveal conditions outside a simulation.",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "leave out", "why": "Decision D8: out of scope here, recorded as a gap." },
+      "owner": null
+    }
+  ]
+}

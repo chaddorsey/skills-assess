@@ -66,7 +66,7 @@ export const FLOOD_IDEA_NODES = [
     nodeKind: "knowledge",
     test: "none",
     testedBy: [],
-    competesWith: ["MC-F-levee-no-side-effect", "MC-F-levees-stop-all"],
+    competesWith: ["MC-F-flood-size-fixed-by-storm", "MC-F-levee-no-side-effect", "MC-F-levees-stop-all"],
     procedure: false,
     shownBy: [],
   },
@@ -164,7 +164,7 @@ export const FLOOD_IDEA_NODES = [
         targets: ["maps-tab", "graph-tab", "rain-intensity", "rain-duration", "starting-water-level", "start-stop-button"],
       },
     ],
-    competesWith: ["K-LP-F-C4", "K-LP-F-R4"],
+    competesWith: ["K-LP-F-C4", "K-LP-F-C7", "K-LP-F-R4"],
     procedure: false,
     shownBy: [
       {

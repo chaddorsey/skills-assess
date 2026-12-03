@@ -958,6 +958,13 @@
             "statementsOnNode": [
               "ST-F-027"
             ]
+          },
+          {
+            "node": "K-LP-F-C7",
+            "statementsOnNode": [
+              "ST-F-014",
+              "ST-F-019"
+            ]
           }
         ],
         "statements": [
@@ -968,7 +975,7 @@
           },
           {
             "id": "ST-F-014",
-            "onCompetingNode": false,
+            "onCompetingNode": true,
             "why": "Building and paving make floods bigger."
           }
         ]

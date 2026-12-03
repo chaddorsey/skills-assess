@@ -3568,6 +3568,11 @@
   },
   {
    "from": "MC-F-flood-size-fixed-by-storm",
+   "type": "competes-with",
+   "to": "K-LP-F-C7"
+  },
+  {
+   "from": "MC-F-flood-size-fixed-by-storm",
    "type": "often-with",
    "to": "MC-R-risk-is-people-only"
   },
@@ -3796,6 +3801,11 @@
    "to": "K-LP-W-C7"
   },
   {
+   "from": "MC-W-mitigation-always-works",
+   "type": "competes-with",
+   "to": "K-LP-W-C8"
+  },
+  {
    "from": "MC-W-some-fuels-wont-burn",
    "type": "competes-with",
    "to": "K-LP-W-C4"
@@ -3854,6 +3864,11 @@
    "from": "MC-X-causes-dont-add",
    "type": "competes-with",
    "to": "K-LP-W-R1"
+  },
+  {
+   "from": "MC-X-causes-dont-add",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
   },
   {
    "from": "MC-X-slope-height-confusion",

@@ -89,8 +89,9 @@ test('a counterpart that does not exist, or a wrong onCompetingNode, fails', () 
   r.counterpart.statements[0].id = 'ST-W-999';
   has(checkClaims(d, ctxW), /ST-W-022 counterpart ST-W-999 is not an approved knowledge statement/);
   const d2 = docOf(W);
-  d2.claims.find((x) => x.id === 'ST-W-010').counterpart.statements[0].onCompetingNode = true;
-  has(checkClaims(d2, ctxW), /ST-W-010 counterpart ST-W-006 onCompetingNode is true, the data says false/);
+  // Plan 012 G2: with the edge MC-X-causes-dont-add -> K-LP-W-C4 the data says true (it said false before).
+  d2.claims.find((x) => x.id === 'ST-W-010').counterpart.statements[0].onCompetingNode = false;
+  has(checkClaims(d2, ctxW), /ST-W-010 counterpart ST-W-006 onCompetingNode is false, the data says true/);
   const d3 = docOf(F);
   d3.claims.find((x) => x.id === 'ST-F-020').counterpart.competesWith.pop();
   has(checkClaims(d3, ctxF), /ST-F-020 counterpart.competesWith/);

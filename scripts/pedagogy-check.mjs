@@ -13,6 +13,7 @@ import {
   STATUSES as CT_STATUSES, FRAMEWORK_ORDER as CT_FRAMEWORKS, closingNeeds as ctClosingNeeds, render as ctRender,
 } from './pedagogy-ct-evidence.mjs';
 import { SIMS as CLAIM_SIMS, checkClaims, loadContext as loadClaimsContext } from './pedagogy-claims.mjs';
+import { REVEAL_SIMS, checkReveal, loadContext as loadRevealContext } from './pedagogy-reveal.mjs';
 
 const REG_BEGIN = '<!-- BEGIN URL REGISTER';
 const REG_END = '<!-- END URL REGISTER -->';
@@ -507,6 +508,26 @@ add('G1 claims-wildfire.json and claims-flood.json: every approved statement onc
   for (const [sim, s] of Object.entries(CLAIM_SIMS)) {
     if (!has(ROOT, s.claims)) { errs.push(`G1: ${s.claims} is missing`); continue; }
     errs.push(...checkClaims(readJson(path.join(ROOT, s.claims)), loadClaimsContext(sim)));
+  }
+  return errs;
+});
+
+add('G3 reveal-wildfire.json and reveal-flood.json: one entry per claim record; vocabulary, page offers, quotes and settles match the data', () => has(STORE, 'authored', 'reveal-wildfire.json') || has(STORE, 'authored', 'reveal-flood.json'), () => {
+  const errs = [];
+  for (const [sim, s] of Object.entries(REVEAL_SIMS)) {
+    if (!has(ROOT, s.reveal)) { errs.push(`G3: ${s.reveal} is missing`); continue; }
+    errs.push(...checkReveal(readJson(path.join(ROOT, s.reveal)), loadRevealContext(sim)));
+  }
+  return errs;
+});
+
+// Plan 012, unit G2 (self-contained block): the gap files, checked by scripts/pedagogy-claim-gaps.mjs.
+const G2 = await import('./pedagogy-claim-gaps.mjs');
+add('G2 gaps-wildfire.json and gaps-flood.json: every gap id exists; every G1 gap record once; every learning point with no statement; no forbidden word', () => has(STORE, 'authored', 'gaps-wildfire.json') || has(STORE, 'authored', 'gaps-flood.json'), () => {
+  const errs = [];
+  for (const [sim, s] of Object.entries(G2.SIMS)) {
+    if (!has(ROOT, s.gaps)) { errs.push(`G2: ${s.gaps} is missing`); continue; }
+    errs.push(...G2.checkGaps(readJson(path.join(ROOT, s.gaps)), G2.loadContext(sim)));
   }
   return errs;
 });

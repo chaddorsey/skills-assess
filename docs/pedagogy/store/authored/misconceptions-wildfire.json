@@ -8,7 +8,8 @@
   "Task 25 codebook (n = 500 coded responses; one response can carry several codes). The plan's four families map as follows. 'Gravity pulls fire downhill' is MC-W-gravity (Gravity, 15) with MC-W-ball-rolling (Teacher Edition exemplar). 'More oxygen, fuel or sun at the top' is MC-W-more-oxygen-at-top (Oxygen Access, 22), MC-W-more-fuel-at-top (Veg Access, 88) and MC-W-warmer-at-top (Air temperature, 9); the codebook has no 'sun' code, so the heat family is Air temperature. 'Wind not slope' is MC-W-wind-not-slope (Wind, 72). Two more type-B families from the same codebook are included: MC-W-more-space-at-top (Space to move, 24) and MC-W-smoke-falls-or-top-burns-more (Smoke/Fire rises, 34), plus MC-W-terrain-geography-reversed (Terrain, 13). The counts are of code use, not of wrong answers: the codebook's accuracy coding failed (the coder abandoned it after about 150 responses) and its type A/B/C split has no per-code counts. Heat Rises (44) and Slope (22) are mostly correct-leaning and are knowledge, not misconceptions, so they are not nodes; Dryness (15), Direction (39), Speed (9), Altitude (8), Other (21) and No Idea/Blank (196) are not misconceptions.",
   "How the codebook relates to the literature. Veg Access, Oxygen Access and Air temperature are the three sides of the Fire Triangle; the literature (MW-01, MW-04) treats the triangle's ingredients as largely known and the role as the gap, while the codebook shows students applying the sides to the wrong place (top versus base). The literature has no counterpart to the 'wind not slope' family (wind is not an MW topic), and no counterpart for gravity, space or geography errors. The Wind code and the A2P4 key 'wind adds oxygen' agree; the Wind code type A is technically correct yet does not explain the zone difference because wind is constant.",
   "Lesson-specific misconceptions the literature does not cover: MC-W-ball-rolling (Teacher Edition exemplar, te:W:26829), MC-W-spark-location-irrelevant (Task 43 coverage 38% and the 'help placing sparks' notes), MC-W-spread-equals-intensity (A3 objective that spread is distinct from intensity), MC-W-suppression-means-less-fuel (the A3P3 key that suppression builds fuel) and MC-W-mitigation-always-works (Teacher Edition note that firelines and helitacks fail under strong wind or dry fuel). The last three are inferred from the key or objective, not observed.",
-  "tested_by honesty. Wildfire supports every action except operate: the student always runs the model, so every experiment is something the student does while Hazbot points, highlights or opens the graph. Flood allows only look, point, pulse, say and setPrompt, with its few targets (rain-intensity, rain-duration, graph-tab, flood-area and others); Connected Bio has only run-button, reset-button, breed-button, explore-options and backpack-items and no graph or region targets, so graph and model-level tests there are marked needs. MW-01 to MW-04 and MW-08 are marked needs for the wildfire model because it has no oxygen variable apart from wind, no flame or heat display and no fuel-moisture display; MW-06, MW-07 and MW-10 are none_possible."
+  "tested_by honesty. Wildfire supports every action except operate: the student always runs the model, so every experiment is something the student does while Hazbot points, highlights or opens the graph. Flood allows only look, point, pulse, say and setPrompt, with its few targets (rain-intensity, rain-duration, graph-tab, flood-area and others); Connected Bio has only run-button, reset-button, breed-button, explore-options and backpack-items and no graph or region targets, so graph and model-level tests there are marked needs. MW-01 to MW-04 and MW-08 are marked needs for the wildfire model because it has no oxygen variable apart from wind, no flame or heat display and no fuel-moisture display; MW-06, MW-07 and MW-10 are none_possible.",
+  "Plan 012, unit G2 (2026-12-03): two competes-with edges added, MC-X-causes-dont-add -> K-LP-W-C4 and MC-W-mitigation-always-works -> K-LP-W-C8. Basis: unit G1 found that the approved statements on these nodes (ST-W-010; ST-W-037, ST-W-045) are best answered by knowledge statements on nodes they did not compete with (ST-W-006 on K-LP-W-C4; ST-W-044 on K-LP-W-C8); the owner agreed to add the edges in G1's review, item 5 (docs/completion/012-G1.md, \"The owner's review\")."
  ],
  "disagreements": [
   {
@@ -1497,6 +1498,11 @@
    "to": "K-LP-W-C7"
   },
   {
+   "from": "MC-W-mitigation-always-works",
+   "type": "competes-with",
+   "to": "K-LP-W-C8"
+  },
+  {
    "from": "MC-W-some-fuels-wont-burn",
    "type": "competes-with",
    "to": "K-LP-W-C4"
@@ -1555,6 +1561,11 @@
    "from": "MC-X-causes-dont-add",
    "type": "competes-with",
    "to": "K-LP-W-R1"
+  },
+  {
+   "from": "MC-X-causes-dont-add",
+   "type": "competes-with",
+   "to": "K-LP-W-C4"
   },
   {
    "from": "MC-X-slope-height-confusion",

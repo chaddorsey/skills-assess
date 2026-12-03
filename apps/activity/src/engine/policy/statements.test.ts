@@ -98,15 +98,21 @@ describe("which statements each wildfire page can pose (FRAMEWORK part 7 rules 1
       a4p1: { statements: 6, poseable: ["ST-W-031 compare", "ST-W-032 rival", "ST-W-033 compare", "ST-W-034 rival", "ST-W-035 rival", "ST-X-002 rival"] },
       a4p4: { statements: 5, poseable: ["ST-W-036 compare", "ST-W-037 rival", "ST-W-039 compare", "ST-W-040 rival"] },
       a4p6: { statements: 3, poseable: [] },
-      a5p5: { statements: 5, poseable: ["ST-W-045 rival"] },
+      // Plan 012 G2: ST-W-044 compare, since MC-W-mitigation-always-works competes with K-LP-W-C8 (owner, G1 review item 5).
+      a5p5: { statements: 5, poseable: ["ST-W-044 compare", "ST-W-045 rival"] },
     });
   });
 
   it("a statement whose test here is none_possible is never poseable, nor a knowledge statement whose only rival is", () => {
-    // ST-W-046 (MC-W-wildfire-always-accidental, none_possible) and ST-W-044 (its only rival) on a5p5.
-    const ids = poseableOn(WILDFIRE_STATEMENT_POLICY, "a5p5").map((x) => x.statementId);
+    // ST-W-046 (MC-W-wildfire-always-accidental, none_possible) on a5p5. Plan 012 G2: ST-W-044's node
+    // K-LP-W-C8 now also competes with MC-W-mitigation-always-works (ST-W-045, usable), so ST-W-044 is
+    // poseable beside ST-W-045 only; the none_possible ST-W-046 is never its partner.
+    const poseable = poseableOn(WILDFIRE_STATEMENT_POLICY, "a5p5");
+    const ids = poseable.map((x) => x.statementId);
     expect(ids).not.toContain("ST-W-046");
-    expect(ids).not.toContain("ST-W-044");
+    expect(poseable.find((x) => x.statementId === "ST-W-044")?.partners).toEqual(["ST-W-045"]);
+    // A knowledge statement whose only rival on its page is untestable: ST-W-028 on a3p5 (rival ST-W-029, needs).
+    expect(poseableOn(WILDFIRE_STATEMENT_POLICY, "a3p5").map((x) => x.statementId)).not.toContain("ST-W-028");
     // `needs` too (ST-W-007, ST-W-023, ST-W-029, ST-W-038, ST-W-042, ST-X-004).
     for (const p of ["a2p4", "a3p3", "a3p5", "a4p4", "a4p6", "a5p5"]) {
       const got = poseableOn(WILDFIRE_STATEMENT_POLICY, p).map((x) => x.statementId);
@@ -381,7 +387,7 @@ describe("procedure statements (plan 007, amendment 18)", () => {
       a4p1: ["ST-W-031", "ST-W-033", "ST-W-034", "ST-W-035"],
       a4p4: ["ST-W-036", "ST-W-037", "ST-W-039", "ST-W-040"],
       a4p6: [],
-      a5p5: ["ST-W-045"],
+      a5p5: ["ST-W-044", "ST-W-045"], // ST-W-044 added by plan 012 G2's edge MC-W-mitigation-always-works -> K-LP-W-C8
     });
   });
 

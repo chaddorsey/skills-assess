@@ -32,7 +32,7 @@ export const WILDFIRE_IDEA_NODES = [
     nodeId: "K-LP-W-C4",
     nodeKind: "knowledge",
     test: "none",
-    competesWith: ["MC-W-ball-rolling", "MC-W-fire-is-matter", "MC-W-flames-seek-oxygen", "MC-W-fuel-used-up", "MC-W-gravity", "MC-W-heat-is-a-substance", "MC-W-more-fuel-at-top", "MC-W-more-oxygen-at-top", "MC-W-more-space-at-top", "MC-W-oxygen-role-unclear", "MC-W-smoke-falls-or-top-burns-more", "MC-W-some-fuels-wont-burn", "MC-W-spark-location-irrelevant", "MC-W-spread-equals-intensity", "MC-W-terrain-geography-reversed", "MC-W-warmer-at-top", "MC-W-wind-not-slope"],
+    competesWith: ["MC-W-ball-rolling", "MC-W-fire-is-matter", "MC-W-flames-seek-oxygen", "MC-W-fuel-used-up", "MC-W-gravity", "MC-W-heat-is-a-substance", "MC-W-more-fuel-at-top", "MC-W-more-oxygen-at-top", "MC-W-more-space-at-top", "MC-W-oxygen-role-unclear", "MC-W-smoke-falls-or-top-burns-more", "MC-W-some-fuels-wont-burn", "MC-W-spark-location-irrelevant", "MC-W-spread-equals-intensity", "MC-W-terrain-geography-reversed", "MC-W-warmer-at-top", "MC-W-wind-not-slope", "MC-X-causes-dont-add"],
     procedure: false,
     shownBy: [],
   },
@@ -64,7 +64,7 @@ export const WILDFIRE_IDEA_NODES = [
     nodeId: "K-LP-W-C8",
     nodeKind: "knowledge",
     test: "none",
-    competesWith: ["MC-W-wildfire-always-accidental"],
+    competesWith: ["MC-W-mitigation-always-works", "MC-W-wildfire-always-accidental"],
     procedure: false,
     shownBy: [],
   },
@@ -186,7 +186,7 @@ export const WILDFIRE_IDEA_NODES = [
     nodeId: "MC-W-mitigation-always-works",
     nodeKind: "misconception",
     test: "usable",
-    competesWith: ["K-LP-W-C7", "K-LP-W-R6"],
+    competesWith: ["K-LP-W-C7", "K-LP-W-C8", "K-LP-W-R6"],
     procedure: false,
     shownBy: [
       {
@@ -390,7 +390,7 @@ export const WILDFIRE_IDEA_NODES = [
     nodeId: "MC-X-causes-dont-add",
     nodeKind: "misconception",
     test: "usable",
-    competesWith: ["K-LP-F-R5", "K-LP-W-R1", "K-LP-W-R5"],
+    competesWith: ["K-LP-F-R5", "K-LP-W-C4", "K-LP-W-R1", "K-LP-W-R5"],
     procedure: false,
     shownBy: [
       {

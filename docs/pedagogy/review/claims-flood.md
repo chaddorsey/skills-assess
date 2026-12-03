@@ -33,7 +33,7 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 | Knowledge / misconception statements | 13 / 8 |
 | True in the model / false / unknown | 9 / 8 / 4 |
 | Misconception statements whose true claim is stated nowhere (counterpart: none) | 1: ST-F-009 |
-| Misconception statements whose counterpart is on a node they do not compete with | 1: ST-F-015 |
+| Misconception statements whose counterpart is on a node they do not compete with | 0 |
 | Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 1: ST-F-009 |
 | Claims with a cause, outcome or direction left empty | 10 |
 | Claims with at least one flag | 9 |
@@ -353,8 +353,8 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, teacher-edition, tested_by)
   - teacher edition tg:F:18001:1 (a5p4), settles model: "Both experienced flooding but the Silver Metropolis map experienced more acres flooded than Silver City."
   - tested_by of MC-F-flood-size-fixed-by-storm, settles model: "Hold rain amount, storm duration and starting water level fixed; run Silverton, then Silver City, then Silver Metropolis, and compare acres and days flooded."
-- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011); K-LP-F-R4 (ST-F-027)
-- **Counterpart (reading):** ST-F-027: The same storm floods the future map worse.; ST-F-014 (not on a competing node): Building and paving make floods bigger.
+- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011); K-LP-F-R4 (ST-F-027); K-LP-F-C7 (ST-F-014, ST-F-019)
+- **Counterpart (reading):** ST-F-027: The same storm floods the future map worse.; ST-F-014: Building and paving make floods bigger.
 - **Dimensions:** materials (time-period; data: FLOOD_SETTING_DIMENSION); space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
 - **Systems:** S1 (reading: It touches a dimension (above).); S2 (reading: A condition claim (claim-kinds.json kinds.condition: the same change tried under two or more circumstances).)
 - **Flag:** Claim kind: claim-kinds.json gives condition (an outcome said to hold on every map); its own convention also gives a denied effect the kind of the effect. For the owner.

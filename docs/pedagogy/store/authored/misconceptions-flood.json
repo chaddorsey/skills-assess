@@ -998,6 +998,11 @@
   },
   {
    "from": "MC-F-flood-size-fixed-by-storm",
+   "type": "competes-with",
+   "to": "K-LP-F-C7"
+  },
+  {
+   "from": "MC-F-flood-size-fixed-by-storm",
    "type": "often-with",
    "to": "MC-R-risk-is-people-only"
   },
@@ -1063,7 +1068,8 @@
   "MR-08 maps to K-LP-F-R2 (move from personal uncertainty to evidence); MR-09 to K-LP-F-C8 (climate and extreme rain wording); MR-01, MR-02, MR-03, MR-04, MR-10 and MR-11 bear on the flood lesson only through K-LP-F-C8 and the A5P1/A5P2 explanation of why rain is heavier; all are none_possible in the flood simulation because it has no atmosphere, carbon or multi-year weather model.",
   "No literature entry covers risk = likelihood x impact (the P7 file searched and found none), so MC-R-risk-is-flood-size-only and MC-R-risk-is-people-only are lesson-specific, from te:F:17910, te:F:17934 and the 'Consider both' wording.",
   "Lesson-specific misconceptions the literature does not cover: MC-F-floods-stop-with-rain (TEACHER-RESOURCES.md names it), MC-F-one-place-floods, MC-F-heavy-rain-always-floods, MC-F-long-storm-always-floods, MC-F-start-water-irrelevant, MC-F-flood-size-fixed-by-storm, MC-F-levee-no-side-effect, MC-F-levees-stop-all, MC-F-only-flooded-places-affected. The Teacher Edition has no distractorsExplanation naming what students think on the flood simulation pages; these are inferred from exemplars and correct explanations that state what students should find, so each is basis inferred and needs a teacher's eye.",
-  "Not given a statement: MC-F-groundwater-lake, MC-F-sand-more-pore-space and the 100-year, format and climate-cause nodes, because the flood simulation cannot support agree/refute/test on them. No statement offers a response the simulation cannot support."
+  "Not given a statement: MC-F-groundwater-lake, MC-F-sand-more-pore-space and the 100-year, format and climate-cause nodes, because the flood simulation cannot support agree/refute/test on them. No statement offers a response the simulation cannot support.",
+  "Plan 012, unit G2 (2026-12-03): one competes-with edge added, MC-F-flood-size-fixed-by-storm -> K-LP-F-C7. Basis: unit G1 found that ST-F-015 on this node is answered in part by ST-F-014 on K-LP-F-C7, a node it did not compete with; the owner agreed to add the edge in G1's review, item 5 (docs/completion/012-G1.md, \"The owner's review\")."
  ],
  "disagreements": [
   {

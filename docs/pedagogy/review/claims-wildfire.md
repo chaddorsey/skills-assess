@@ -33,10 +33,10 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 | Knowledge / misconception statements | 11 / 17 |
 | True in the model / false / unknown | 9 / 12 / 7 |
 | Misconception statements whose true claim is stated nowhere (counterpart: none) | 4: ST-W-018, ST-W-023, ST-W-029, ST-W-038 |
-| Misconception statements whose counterpart is on a node they do not compete with | 3: ST-W-010, ST-W-037, ST-W-045 |
+| Misconception statements whose counterpart is on a node they do not compete with | 0 |
 | Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 12: ST-W-007, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-023, ST-W-027, ST-W-029, ST-W-037, ST-W-038 |
 | Claims with a cause, outcome or direction left empty | 8 |
-| Claims with at least one flag | 13 |
+| Claims with at least one flag | 12 |
 
 **The vocabulary** a relation may name (read from the code by the script):
 
@@ -157,12 +157,11 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by, teacher-edition)
   - tested_by of MC-X-causes-dont-add, settles model: "Run wind only, dryness only, then both on the same terrain and vegetation and check whether the effects line up the same way each time"
   - teacher edition tg:W:27664:1 (a2p4), settles model: "The student should see that more area is burned with a 20 mph windspeed."
-- **Competes with (data):** K-LP-W-R5 (ST-W-024); K-LP-F-R5 (no statement here); K-LP-W-R1 (ST-W-002, ST-W-009, ST-W-017, ST-W-030)
-- **Counterpart (reading):** ST-W-006 (not on a competing node): A stronger wind makes the fire burn more acres in the same time.
-  - Note: ST-W-006 is on K-LP-W-C4, which MC-X-causes-dont-add does not compete with in misconceptions.json.
+- **Competes with (data):** K-LP-W-R5 (ST-W-024); K-LP-F-R5 (no statement here); K-LP-W-R1 (ST-W-002, ST-W-009, ST-W-017, ST-W-030); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016)
+- **Counterpart (reading):** ST-W-006: A stronger wind makes the fire burn more acres in the same time.
+  - Note: ST-W-006 is on K-LP-W-C4. The competes-with edge from MC-X-causes-dont-add to K-LP-W-C4 was added in plan 012 unit G2, on the owner's agreement in G1's review (item 5).
 - **Dimensions:** time (spread; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).); S2 (data: ct-evidence.json S2 note names it)
-- **Flag:** The true claim this denies (ST-W-006) is not on a node its misconception competes with: a competes-with edge from MC-X-causes-dont-add to K-LP-W-C4 may be missing.
 - Owner: approve | change:
 
 ### ST-W-011 · effect · knowledge statement
@@ -450,8 +449,8 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by, teacher-edition)
   - tested_by of MC-W-mitigation-always-works, settles model: "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it"
   - teacher edition tg:W:27814:1 (a4p4), settles model: "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction."
-- **Competes with (data):** K-LP-W-R6 (ST-W-036, ST-W-043); K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041)
-- **Counterpart (reading):** ST-W-044 (not on a competing node): Severe drought makes a fire harder to contain.
+- **Competes with (data):** K-LP-W-R6 (ST-W-036, ST-W-043); K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041); K-LP-W-C8 (ST-W-044)
+- **Counterpart (reading):** ST-W-044: Severe drought makes a fire harder to contain.
   - Note: ST-W-044 covers drought only.
   - Gap (for unit G2): That a strong wind can carry a fire across a fireline is stated nowhere as its own statement.
 - **Dimensions:** space (fireline placement; reading: Where the line is.); time (spread; data: FRAME_OUTCOME_DIMENSION)
@@ -488,8 +487,8 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by, teacher-edition)
   - tested_by of MC-W-mitigation-always-works, settles model: "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it"
   - teacher edition tg:W:26930:1 (a5p5), settles model: "I was not able to contain the fire."
-- **Competes with (data):** K-LP-W-R6 (ST-W-036, ST-W-043); K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041)
-- **Counterpart (reading):** ST-W-044 (not on a competing node): Severe drought makes a fire harder to contain.
+- **Competes with (data):** K-LP-W-R6 (ST-W-036, ST-W-043); K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041); K-LP-W-C8 (ST-W-044)
+- **Counterpart (reading):** ST-W-044: Severe drought makes a fire harder to contain.
 - **Dimensions:** materials (drought; data: FRAME_VARIABLE_DIMENSION); space (fireline placement; reading: Where the moves are made.); time (spread; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).); S2 (data: ct-evidence.json S2 example names it)
 - Owner: approve | change:
@@ -547,7 +546,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - Note: The claim is that the two effects add with no interaction; the outcome is not named: left null.
 - **In the model: unknown** (misconception-statement, tested_by)
   - tested_by of MC-X-causes-dont-add, settles model: "Run wind only, dryness only, then both on the same terrain and vegetation and check whether the effects line up the same way each time" (Tests its node's idea (a factor's effect is not steady), not whether the two effects add.)
-- **Competes with (data):** K-LP-W-R5 (ST-W-024); K-LP-F-R5 (no statement here); K-LP-W-R1 (ST-W-002, ST-W-009, ST-W-017, ST-W-030)
+- **Competes with (data):** K-LP-W-R5 (ST-W-024); K-LP-F-R5 (no statement here); K-LP-W-R1 (ST-W-002, ST-W-009, ST-W-017, ST-W-030); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016)
 - **Counterpart (reading):** ST-W-024: Dry vegetation with high wind gives the most intense fire.
   - Note: ST-W-024 does not say the two work together beyond adding.
   - Gap (for unit G2): That wind and dryness work together, more than adding, is stated nowhere for wildfire.

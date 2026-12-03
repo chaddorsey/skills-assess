@@ -1,0 +1,358 @@
+{
+  "_about": "Plan 012, unit G2: the gaps in wildfire's approved statements, for the owner to mark author, leave out or later (decision D2). Lists gaps only: no entry holds new claim wording, and no claim is invented for a gap (decision D5). Checked and rendered to docs/pedagogy/review/gaps-wildfire.md by scripts/pedagogy-claim-gaps.mjs; the check re-derives every list and count from the stores. Connected Bio's two scope entries are kept here only, so each is marked once.",
+  "date": "2026-12-03",
+  "sim": "wildfire-model",
+  "reviewed_by_owner": false,
+  "conventions": [
+    "evidence ids are checked against the stores; quotes are checked to occur verbatim in what their ref names.",
+    "wouldNeed counts the new statements the entry would need if the owner marked it author; 0 where the entry is covered by another entry or is not a statement gap.",
+    "recommendation is the drafting agent's (Claude Opus 5.5, unit G2), not a decision; owner stays null until the owner marks the entry."
+  ],
+  "gaps": [
+    {
+      "id": "GAP-W-01",
+      "kind": "no-statement",
+      "missing": "Learning point LP-W-C2 has no approved statement, true or false. It is listed on one simulation page, a4p1.",
+      "evidence": { "learningPoints": ["LP-W-C2"] },
+      "authoring": "One true statement about when a wildfire becomes a hazard to people, to go through the statement wording review, after unit G3 says whether the model's towns on a4p1 can show it.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "later", "why": "It reads as a definition more than a relation the model shows; whether a4p1's towns can reveal it is unit G3's question." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-02",
+      "kind": "no-statement",
+      "missing": "Learning point LP-W-C3 (damages and losses) has no approved statement, and no simulation page lists it.",
+      "evidence": { "learningPoints": ["LP-W-C3"] },
+      "authoring": "One true statement about damages and losses, to go through the statement wording review, placed on a page that does not run the simulation.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "No simulation page lists it; non-simulation pages are out of scope (decision D8, GAP-W-26)." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-03",
+      "kind": "no-statement",
+      "missing": "Practice LP-W-P1 (planning an investigation) has no approved statement.",
+      "evidence": { "learningPoints": ["LP-W-P1"], "nodes": ["K-LP-W-R1"] },
+      "authoring": "One statement about planning an investigation, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "A practice is shown by the runs a student makes (plan 010's profile), not by agreeing to a sentence; control of variables already has four statements on K-LP-W-R1." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-04",
+      "kind": "no-statement",
+      "missing": "Practice LP-W-P4 (constructing an explanation) has no approved statement.",
+      "evidence": { "learningPoints": ["LP-W-P4"] },
+      "authoring": "One statement about explanation, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "An explanation is shown in the student's own words, not by a response to a statement." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-05",
+      "kind": "no-statement",
+      "missing": "Practice LP-W-P5 (argument from evidence) has no approved statement.",
+      "evidence": { "learningPoints": ["LP-W-P5"] },
+      "authoring": "One statement about argument from evidence, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "Argument is shown when a student cites runs for or against a statement (plan 010's indicators), which the existing statements already allow." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-06",
+      "kind": "no-statement",
+      "missing": "Practice LP-W-P6 (a design project) has no approved statement.",
+      "evidence": { "learningPoints": ["LP-W-P6"], "statements": ["ST-W-036", "ST-W-043"] },
+      "authoring": "One statement about the design cycle, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "Two of its three pages already carry ST-W-036 (a4p4) and ST-W-043 (a4p6) on K-LP-W-R6 (trial and error); the design practice itself is shown by the attempts a student makes." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-07",
+      "kind": "rival-only",
+      "missing": "Learning point LP-W-C1 (what a wildfire is) is reached only through a misconception statement, ST-W-046; no true statement states it, and no simulation page lists it.",
+      "evidence": { "learningPoints": ["LP-W-C1"], "statements": ["ST-W-046"] },
+      "authoring": "One true statement about what a wildfire is, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "A definition with no simulation page; ST-W-046 is an \"outside-the-model\" statement the model cannot test (its node's wildfire test is none_possible)." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-08",
+      "kind": "rival-only",
+      "missing": "Practice LP-W-P3 (using a model with uncertain factors) is reached only through the misconception statements ST-W-042 and ST-X-004 (the model is the world).",
+      "evidence": { "learningPoints": ["LP-W-P3"], "statements": ["ST-W-042", "ST-X-004"], "nodes": ["K-LP-W-R4"] },
+      "authoring": "One true statement about what a model with uncertain factors can and cannot tell, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "ST-W-047 on K-LP-W-R4 already states that the model leaves things out (the drafting agent's reading: it is the true side of both rivals), though on a5p5, not a4p1." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-09",
+      "kind": "rival-only",
+      "missing": "Learning point LP-W-R3 (including uncertainty in predictions) is reached only through the misconception statements ST-W-032, ST-W-035 and ST-X-002.",
+      "evidence": { "learningPoints": ["LP-W-R3"], "statements": ["ST-W-032", "ST-W-035", "ST-X-002"], "nodes": ["K-LP-W-C5"] },
+      "authoring": "One true statement about uncertainty in a prediction, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "ST-W-031 on K-LP-W-C5, on the same page a4p1, says the same setup can give a different fire (the drafting agent's reading: the true side of all three rivals)." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-10",
+      "kind": "false-only",
+      "missing": "Five misconception statements give a mechanism for uphill spread (gravity, a rolling ball, more oxygen, warmer air, more fuel at the top); the mechanism the teacher edition gives is not an approved statement.",
+      "evidence": {
+        "g1Gaps": ["ST-W-012", "ST-W-013", "ST-W-014", "ST-W-015", "ST-W-020"],
+        "statements": ["ST-W-011"],
+        "teacherGuidance": ["tg:W:26826:1"],
+        "quotes": [
+          { "ref": "tg:W:26826:1", "text": "Fire moves more quickly uphill because the trees and other vegetation burning at the base of the hill preheat and dry out the trees right above them." }
+        ]
+      },
+      "note": "ST-W-011 states the effect (uphill is faster), not the mechanism. The model shows the effect; whether it shows the preheating itself is for unit G3 (ST-W-012 carries S6 in its claim record).",
+      "authoring": "One true mechanism statement taken from the teacher edition's explanation on a2p5, to go through the statement wording review, with G3 saying what in the model can show it.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "author", "why": "A source states it (quote above), five rival statements wait for it, and it is the second true mechanism claim wildfire would have (GAP-W-19)." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-11",
+      "kind": "false-only",
+      "missing": "What air (oxygen) does in a fire is not an approved statement; ST-W-007 is read as about oxygen (G1 review item 3).",
+      "evidence": { "g1Gaps": ["ST-W-007"], "nodes": ["MC-W-oxygen-role-unclear"] },
+      "authoring": "One true statement about the role of air in burning, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "later", "why": "The model has no oxygen view apart from wind (tested_by needs \"an oxygen variable independent of wind\"), so no run could reveal it." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-12",
+      "kind": "false-only",
+      "missing": "That every vegetation in the model burns is not an approved statement; ST-W-018 has no true counterpart.",
+      "evidence": { "g1Gaps": ["ST-W-018"], "nodes": ["MC-W-some-fuels-wont-burn"] },
+      "authoring": "One true statement about every vegetation burning in the model, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "author", "why": "The node's tested_by settles it in the model (three zones of grass, shrub and forest, run to the end), and ST-W-018 is posed on a3p2 with nothing true beside it." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-13",
+      "kind": "false-only",
+      "missing": "What burning leaves behind (fuel used up) is not an approved statement; ST-W-023 and ST-W-029 have no true counterpart.",
+      "evidence": { "g1Gaps": ["ST-W-023", "ST-W-029"], "nodes": ["MC-W-fuel-used-up"] },
+      "authoring": "One true statement about the fuel left after a fire, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "later", "why": "The model has no fuel-remaining view (tested_by needs \"a fuel-remaining view after the burn\"); both claims are unknown in the model." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-14",
+      "kind": "false-only",
+      "missing": "That wind and dryness work together, more than adding, is not stated for wildfire; ST-W-027 says they just add up.",
+      "evidence": { "g1Gaps": ["ST-W-027"], "statements": ["ST-W-024"] },
+      "authoring": "One true interaction statement, to go through the statement wording review, once it is known whether the model's wind and dryness effects add or work together.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "later", "why": "No source says what the model does here (ST-W-027 is unknown in the model); unit G3's reveal conditions should settle it first. Decide with GAP-W-17." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-15",
+      "kind": "false-only",
+      "missing": "That a strong wind can carry a fire across a fireline is not an approved statement; ST-W-037's counterpart ST-W-044 covers drought only.",
+      "evidence": {
+        "g1Gaps": ["ST-W-037"],
+        "statements": ["ST-W-044"],
+        "teacherGuidance": ["tg:W:27814:1"],
+        "quotes": [
+          { "ref": "tg:W:27814:1", "text": "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction." }
+        ]
+      },
+      "authoring": "One true condition statement about wind and firelines, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "author", "why": "Both the node's tested_by and a teacher-edition answer from a run (quote above) say the model shows it; ST-W-037 is posed on a4p4 with only a drought claim beside it." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-16",
+      "kind": "false-only",
+      "missing": "How water slows a fire is not an approved statement; ST-W-038 has no true counterpart.",
+      "evidence": { "g1Gaps": ["ST-W-038"], "nodes": ["MC-W-water-neutralises"] },
+      "authoring": "One true mechanism statement about water on a fire, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "later", "why": "The model has no fuel-moisture display under a helitack drop (tested_by needs it); the claim is unknown in the model." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-17",
+      "kind": "node-question",
+      "missing": "ST-W-027 (effects just add up) sits on MC-X-causes-dont-add, whose idea is that a factor's effect is not steady. A misconception node for \"causes just add up\" may be missing (G1 review item 4).",
+      "evidence": {
+        "statements": ["ST-W-027", "ST-W-010"],
+        "nodes": ["MC-X-causes-dont-add"]
+      },
+      "note": "ST-W-010 is the other statement on this node and fits its idea. Moving ST-W-027 would change its competes-with partners, so wildfire-nodes.ts and the statement policy tests for a3p4 would be regenerated or rechecked.",
+      "authoring": "No new statement: a new misconception node in docs/pedagogy/store/authored/misconceptions-wildfire.json with a source, its competes-with edges and a tested_by, and ST-W-027 moved to it in authored/statements-wildfire.json with its approved wording unchanged; then the generated stores and tables regenerated.",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "later", "why": "Decide together with GAP-W-14, after unit G3 says whether the model's wind and dryness add or work together; the node's source would need to be found, not written." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-18",
+      "kind": "claim-kind",
+      "missing": "Wildfire has no claim of kind whole: no approved statement says how the factors together decide a fire. The systems profile's S5 cell is rated weak for that reason.",
+      "evidence": {
+        "claimKind": "whole",
+        "statements": [],
+        "cells": ["S5"],
+        "counts": { "claims": 0, "knowledge": 0, "trueInModel": 0 },
+        "learningPoints": ["LP-W-C4"],
+        "quotes": [
+          { "ref": "S5", "text": "No wildfire statement is classified `whole` in claim-kinds.json, so no answer to a posed statement evidences this; only words can." },
+          { "ref": "tg:W:26912:1", "text": "The challenge on this page is intended to pull together all that students have been learning in one place!" }
+        ]
+      },
+      "authoring": "One whole-system statement, to go through the statement wording review, grounded in a source that states the factors together (LP-W-C4 lists them; the a4p6 challenge pulls them together).",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "later", "why": "The sources list the factors and ask students to pull them together, but none states a whole-system relation for wildfire in words a statement could rest on; D5 says list, not invent. The owner may know a source." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-19",
+      "kind": "claim-kind",
+      "missing": "Wildfire has one true mechanism claim (ST-W-021, suppression builds fuel); its other nine mechanism claims are misconception statements.",
+      "evidence": {
+        "claimKind": "mechanism",
+        "statements": ["ST-W-021"],
+        "counts": { "claims": 10, "knowledge": 1, "trueInModel": 1 },
+        "teacherGuidance": ["tg:W:27676:1"],
+        "quotes": [
+          { "ref": "tg:W:27676:1", "text": "The simulation indicates that wildfire spreads more rapidly and farther in forests with suppression due to increased fuel accumulation." }
+        ]
+      },
+      "authoring": "Nothing beyond the false-only entries that name a missing mechanism (GAP-W-10, GAP-W-11, GAP-W-13, GAP-W-16).",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "leave out", "why": "Not a gap of its own: the missing mechanisms are each listed above, and GAP-W-10 is the one recommended for authoring." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-20",
+      "kind": "claim-kind",
+      "missing": "Wildfire has one interaction claim on a knowledge node (ST-W-024) and it is unknown in the model; the other interaction claim is ST-W-027, a misconception statement. Both are on a3p4 and both are about wind and dryness.",
+      "evidence": {
+        "claimKind": "interaction",
+        "statements": ["ST-W-024"],
+        "counts": { "claims": 2, "knowledge": 1, "trueInModel": 0 },
+        "cells": ["S3"],
+        "teacherGuidance": ["tg:W:27804:1"],
+        "quotes": [
+          { "ref": "tg:W:27804:1", "text": "I made the largest fire that I could by making all the factors to their most extreme level." }
+        ]
+      },
+      "authoring": "Nothing beyond GAP-W-14 (wind and dryness working together).",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "leave out", "why": "Covered by GAP-W-14; whether ST-W-024 holds in the model is unit G3's question (the quote reports the largest fire, not that the factors interact)." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-21",
+      "kind": "three-factors",
+      "missing": "One interaction claim names three or more variables: ST-W-024 (dry, thick, closely spaced vegetation with high wind), unknown in the model. No interaction claim involves the fire-fighting moves with drought or wind.",
+      "evidence": { "statements": ["ST-W-024"], "nodes": ["K-LP-W-R5"] },
+      "note": "The inventory report (section 9.4) says wildfire has nothing on three factors; by G1's relation ST-W-024 names drought, vegetation and wind speed.",
+      "authoring": "One interaction statement involving a fire-fighting move and a condition, to go through the statement wording review, if a source states one.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "later", "why": "First let unit G3 say whether the model shows ST-W-024; no source in the store states a three-factor interaction with a fire-fighting move." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-22",
+      "kind": "over-time",
+      "missing": "Three claims carry S4 (reasoning over time) after the owner struck S4 from the spread claims: ST-W-021 (a chain over years), ST-W-036 (the time in the fire's course) and ST-W-039 (the graph line over time). No claim is about how a single fire changes over its course.",
+      "evidence": { "statements": ["ST-W-021", "ST-W-036", "ST-W-039"], "cells": ["S4"] },
+      "note": "G1's review left these three as drafted for the owner to strike if wanted (docs/completion/012-G1.md, The owner's review, item 9).",
+      "authoring": "One statement about a fire's course over time, to go through the statement wording review, if a source states one.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "later", "why": "First settle whether the three keep S4 (question for the owner); the S4 cell is rated partial, so this is not urgent." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-23",
+      "kind": "model-limits",
+      "missing": "The model's limits have three approved \"about\" statements and no claim; the S6 cell is rated partial.",
+      "evidence": { "statements": ["ST-W-042", "ST-W-047", "ST-X-004"], "cells": ["S6"] },
+      "authoring": "One statement naming a specific limit of the model, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "leave out", "why": "Three statements already reach the model's limits, and the five claim records that carry S6 (ST-W-007, ST-W-012, ST-W-023, ST-W-029, ST-W-038) already name a view the model lacks." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-24",
+      "kind": "not-in-sources",
+      "missing": "Not in the sources: feedback, stocks and flows, scale and loops are named by no approved wildfire statement and no wildfire learning point. The teacher guidance uses \"time scale\" once (a3p7, not a simulation page) and \"fuel accumulation\" once (the suppression claim, GAP-W-19).",
+      "evidence": {
+        "search": { "feedback": 0, "stocks and flows": 0, "scale": 0, "loop": 0 },
+        "teacherGuidance": ["tg:W:26876:3", "tg:W:27676:1"],
+        "quotes": [
+          { "ref": "tg:W:26876:3", "text": "the time scale students think about will affect their answer." }
+        ]
+      },
+      "authoring": "None in this plan: decision D5 says a systems aspect the sources do not cover is listed, not filled.",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "leave out", "why": "Decision D5." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-25",
+      "kind": "about-group",
+      "missing": "Not a gap in itself: 25 approved statements have no claim kind (procedure, representation, definition or structure, variation, risk and consequence, the model's limits, outside the model). The question is whether any should become a claim.",
+      "evidence": {
+        "statements": ["ST-W-002", "ST-W-004", "ST-W-005", "ST-W-009", "ST-W-017", "ST-W-019", "ST-W-025", "ST-W-026", "ST-W-030", "ST-W-031", "ST-W-032", "ST-W-033", "ST-W-034", "ST-W-035", "ST-W-040", "ST-W-042", "ST-W-043", "ST-W-046", "ST-W-047", "ST-X-001", "ST-X-002", "ST-X-003", "ST-X-004", "ST-X-005", "ST-X-006"]
+      },
+      "authoring": "No new statement: a claim kind given in authored/claim-kinds.json and a claim record added in authored/claims-wildfire.json for any the owner names.",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "leave out", "why": "They are about how to inquire and what the model is, and G1's review kept them apart (decision D1); the closest to a claim is ST-W-031 (the same setup can give a different fire), a variation statement." },
+      "owner": null
+    },
+    {
+      "id": "GAP-W-26",
+      "kind": "scope",
+      "missing": "Wildfire's pages that do not run the simulation have no claims mapped; they hold over half of wildfire's teacher guidance.",
+      "evidence": {
+        "scope": "non-simulation-pages",
+        "counts": { "teacherGuidance": 147, "pages": 22, "teacherGuidanceOnSimulationPages": 140, "simulationPages": 11 }
+      },
+      "authoring": "A later plan: claims for those pages and their reveal conditions outside a simulation.",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "leave out", "why": "Decision D8: out of scope here, recorded as a gap." },
+      "owner": null
+    },
+    {
+      "id": "GAP-C-01",
+      "kind": "scope",
+      "missing": "Connected Bio has no claim records, gap sheet or map in plan 012.",
+      "evidence": {
+        "scope": "connected-bio",
+        "counts": { "teacherGuidance": 326, "simulationPages": 21, "learningPoints": 25 }
+      },
+      "authoring": "A later plan, on the pattern of units G1 to G4.",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "leave out", "why": "Plan 012, \"What this plan does not do\": nothing for Connected Bio." },
+      "owner": null
+    },
+    {
+      "id": "GAP-C-02",
+      "kind": "scope",
+      "missing": "The claim kinds of Connected Bio's statements are unreviewed: claim-kinds.json keeps reviewed_by_owner false because that one flag covers them (plan 010's ruling S6 is settled for wildfire and flood only).",
+      "evidence": {
+        "scope": "connected-bio-claim-kinds",
+        "counts": { "classified": 38, "unclassified": 13 }
+      },
+      "authoring": "No new statement: the owner reviews 51 claim kinds, as G1's review did for wildfire and flood.",
+      "wouldNeed": 0,
+      "recommendation": { "mark": "later", "why": "Needed before Connected Bio's statements feed the systems profile; not needed by plan 012." },
+      "owner": null
+    }
+  ]
+}
