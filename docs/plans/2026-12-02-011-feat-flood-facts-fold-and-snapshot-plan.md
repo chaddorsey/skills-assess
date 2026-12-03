@@ -37,6 +37,20 @@ recommendations on the flood fold." So:
 - The words "Draft" and "governs nothing until the owner approves it" in the header below are
   superseded by this section.
 
+## Correction (2026-12-02): finding 5 below is wrong
+
+Finding 5 says flood's statements have no `tested_by`, `shown-by` or `competes-with` data. They do.
+`docs/pedagogy/store/misconceptions.json` holds 26 flood misconception nodes, each with `tested_by`,
+and 32 `competes-with` and 26 `shown-by` edges on them (counted by the orchestrator from the JSON on
+2026-12-02, after the claims-map inventory reported it:
+`docs/REPORT-2026-12-02-claims-map-inventory.md`, headline finding 4). What flood lacks is the
+generated code table and the predicates that wildfire has in
+`packages/contracts/src/statements/wildfire-nodes.ts`. The original finding came from the facts-fold
+assessment, which looked in the code and not in the store. Consequences: this plan's exclusion "no
+node table for flood statements" still stands as scope (that table is unit G5 of plan 012, a draft),
+but its stated reason, that the data would have to be authored, does not; and D11's "a ranking needs
+a flood node table, which this plan does not build" is true only of the code table.
+
 ## Why this plan exists
 
 On 2026-12-02 the owner asked what "flood has no engine" means, how wildfire derives its facts, what

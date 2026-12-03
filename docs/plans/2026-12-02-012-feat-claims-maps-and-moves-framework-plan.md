@@ -1,0 +1,293 @@
+---
+title: "feat: claims maps for wildfire and flood (claims, what reveals them, dependencies, systems reasoning), per-claim states, and a framework of monitoring, moves and nudges"
+type: feat
+status: draft, not approved; nothing executed
+date: 2026-12-02
+---
+
+# feat: claims maps and a moves framework, wildfire and flood
+
+**Draft, written 2026-12-02 by the session orchestrating plans 005, 010 and 011 (Fable 5.2), in repo
+`/Users/chaddorsey/Dropbox/dev/hazbot`, worktree `~/.hazbot-worktrees/reporting`, branch `reporting`.
+It governs nothing until the owner approves it and answers "Owner decisions". Nothing in it has been
+executed.**
+
+**The goal in one sentence:** for wildfire and for flood, write down as reviewed data the claims a
+student should come to hold, what in the simulation reveals each, what each depends on, and how each
+relates to systems reasoning; derive from the record which of those a student has approached by
+their own work; and define, as data, the moves by which Hazbot and the family can help a student
+get from one state to another, as a menu that a script or a model chooses from.
+
+## Why this plan exists (the owner, 2026-12-02)
+
+- "Is part of the fold/pedagogical work extracting the learning goals/acknowledgments/claims we
+  expect a student to make if successfully completing the full range of activities? Ultimately we
+  will want a 'non-activity mode' in which the student is able to explore more broadly, but in which
+  our goal is to nudge them to ultimately uncover all or as many of these relationships/claims as
+  feasible via their own experimentation and discovery path."
+- "And for wildfire as well -- we want both maps and then want to develop a framework of pedagogical
+  monitoring, moves, and nudges (including with hazbot and the family) that we can use to encourage
+  the user to progress from any given state to another given state. We may ultimately consider
+  mappings such as the knowledge graph from the Learning Commons in doing this, but can probably (?)
+  start with what we already have in the units and teacher guides and surface gaps for ourselves as
+  we go."
+- "This map should also involve any dependency mapping needed--i.e., what claims or experiences are
+  necessary in order to understand or approach other claims or understandings--as well as any
+  mappings to systems reasoning aspects or elements that are relevant/applicable."
+
+## What we start from
+
+A read-only inventory was taken the same day and is saved whole at
+`docs/REPORT-2026-12-02-claims-map-inventory.md` (the delegated agent's report; it marks what is in
+the data and what is its own reading; the orchestrator checked one of its findings against the store
+and did not re-verify the rest line by line). Its findings that shape this plan:
+
+1. **The claims exist only as approved statements.** The mined learning points are coarse: one
+   wildfire learning point says the factors "are drought, vegetation type, topography, wind strength
+   and direction"; four approved statements sit on it, one per factor. Per simulation the store
+   holds 20 (wildfire) and 19 (flood) learning points, 23 and 26 misconception nodes, and 53 and 31
+   approved statements.
+2. **Half the statements are misconceptions**, false claims for the student to weigh (wildfire 31 of
+   53; flood 12 of 31). The true claim behind several of them is stated nowhere as its own
+   statement.
+3. **Coverage has holes both ways.** Learning points with no statement (wildfire W-C2, W-C3, W-P1,
+   W-P4, W-P5, W-P6, and no true statement for W-C1, W-P3, W-R3; flood F-P2, F-P4, F-C1, F-C6,
+   F-P1). Every statement traces to a node.
+4. **What reveals a claim is written only as free text** (`tested_by.experiment` in
+   `docs/pedagogy/store/misconceptions.json`), per simulation, tied to pages. The "shown by" data is
+   a detector of a misconception in a student's behaviour, not a condition under which a
+   relationship shows; 3 of wildfire's 33 such edges can be evaluated from the record.
+5. **Flood's node data is in the store** (26 flood misconception nodes, each with `tested_by`; 32
+   `competes-with` and 26 `shown-by` edges; checked by the orchestrator on 2026-12-02). What flood
+   lacks is the generated code table and predicates. **This corrects plan 011's finding 5**, which
+   said flood has no such data.
+6. **State is kept per node, not per claim.** Several statements share a node, so the idea state
+   cannot tell a claim about wind from one about slope. The record can tell: posed, answered, runs
+   cited, a prediction. It cannot tell: that a student's own runs revealed a relationship with no
+   statement posed; that they looked at what shows it (wildfire: the graph only; flood: nothing
+   until plan 011's fold); or what their own words say.
+7. **Dependencies are thin.** The store has 45 `requires` and `part-of` edges between learning points
+   (wildfire 20, flood 25), all inferred by an earlier agent and unreviewed. Nothing relates
+   statements to each other, and nothing records an experience as a prerequisite. The teacher
+   editions state the main route (each factor alone, then together: wildfire TE lines 602 and 835,
+   flood TE line 113) and one alternative (flood TE line 135: ask how the four factors connect
+   *before* investigating each).
+8. **Systems reasoning is tagged only by claim kind**, unreviewed by the owner (plan 010 ruling S6
+   still open). Wildfire has no `whole` claim and one true mechanism claim; flood has one of each.
+   Interactions: wildfire 2 (both about wind and dryness), flood 3. Change over time: one statement
+   each, and flood's record cannot show it. Nothing on feedback, scale, or stocks and flows in
+   either bank.
+9. **The moves exist.** The closed action vocabulary, the six-rung ladder, eight policy rows on two
+   wildfire pages, the family's signs and picks, the wordless tour, statement posing, the opening.
+   Concord's teacher guidance is already typed in the store: 861 entries against 14 kinds of move
+   with controlled triggers.
+10. **Only simulation pages are mapped** (wildfire 11, flood 9). Over half the teacher guidance is on
+    pages with no simulation, and no claim is mapped there.
+
+## What this plan does not do
+
+- It does not decide, by a rule of ours, which nudge to give when. It produces a tested menu of
+  candidate moves for a state; a script or a model chooses (as the owner directed for model-driven
+  action). A baseline chooser is an owner decision (D6).
+- It does not build the open-exploration page itself ("non-activity mode"): which controls, presets
+  and displays such a page offers is a product decision and a later plan. This plan makes the maps
+  and states page-independent so that mode can use them.
+- It does not bring in an outside knowledge graph. The owner named the Learning Commons graph as a
+  possible later mapping; the map's ids and edge types are kept plain so such a mapping can be
+  added without reshaping (see "Rejected and deferred").
+- No rating, level or score of a student; no verdict; no change to plan 010's rule sets.
+- Nothing that operates a simulation; no new action in the vocabulary; no wording shown to a
+  student that the owner has not approved.
+- No claims for non-simulation pages, and nothing for Connected Bio.
+
+## Units
+
+Models as in plans 007 to 011: Opus 5.5 for code that changes contracts, the record or shared
+modules; Sonnet 5.5 for generated tables and sheets; the orchestrator (Fable 5.2) verifies every
+claim by running the tests, and keeps amendments and bail-outs. Each unit writes
+`docs/completion/012-G<n>.md` with a "Not verified" section. Authored data goes in
+`docs/pedagogy/store/authored/` and generated stores are regenerated, never edited (the standing
+rule).
+
+### Part A: the two maps (authored data, each reviewed by the owner as a sheet)
+
+- [ ] **G1: Claim records.** One record per approved statement that states a claim, per simulation:
+  the relation (which variables, which direction, under what condition), whether it is true in the
+  model, its rival or rivals, its claim kind, the dimensions it touches (materials, space, time) and
+  the systems-profile entries it can evidence (S1 to S6). Drafted from the store (node, page, claim
+  kind, `competes-with`); the owner reviews it, which also settles plan 010's open ruling S6 on
+  claim kinds. Statements that are about inquiry or the model's limits are kept in a separate list.
+  **Done when:** every approved statement is in exactly one of the two lists; a test fails if a
+  record names a variable the simulation's settings do not have; the sheet for each simulation is
+  printed and the owner's answers are recorded.
+- [ ] **G2: The gap sheet.** For each simulation: learning points with no statement; relationships
+  that exist only as a false statement; systems aspects with no claim behind them (a wildfire whole
+  claim, true mechanisms, interactions among three factors, change over time, the model's limits).
+  The owner marks each: author a statement, leave out, or later. Statements to author go through
+  the same wording review as the approved tables; none is shown before approval.
+  **Done when:** the sheet is printed, the owner's marks are recorded, and any newly approved
+  statement is in the generated table by the existing generator with its tests passing.
+- [ ] **G3: What reveals each claim, free of pages.** For each claim record: the settings to vary and
+  to hold, the display to read, the presets or pages on which the simulation offers that, and what
+  the model cannot show (taken from `tested_by` and the page tables: wildfire's
+  `apps/activity/src/engine/facts/pages.ts`, flood's `flood-page-table.ts`). Typed, so code can test
+  "these runs could reveal claim X".
+  **Done when:** every true claim has reveal conditions or a stated reason it cannot be shown; a
+  test checks each condition's settings and displays exist on at least one named page; the owner
+  has reviewed the sheet.
+- [ ] **G4: Dependencies.** A typed edge list per simulation: from a claim to another claim, to an
+  experience (for example "has compared two runs", "has seen a run flood", "has read a gauge"), or
+  to a display or skill; each edge with its kind (conceptual prerequisite, needs an experience,
+  needs a display or skill, curricular order only), its basis (stated by a source with the quote,
+  implied by page order, or inferred), and "any of" groups for alternative routes. Starts from the
+  45 existing edges and the teacher editions' statements on sequence. An experience vocabulary,
+  each entry marked as detectable from the record today, after plan 011, or not at all.
+  **Done when:** a test finds no cycle among "requires" edges; every edge's two ends exist; every
+  inferred edge is flagged on the sheet; the owner has reviewed the sheet.
+- [ ] **G5: Flood's node table in code.** Generate flood's rivals and tests from the store, as
+  wildfire's `wildfire-nodes.ts` is generated, so the page and the reports can tell which flood
+  statements compete. Corrects plan 011's finding 5 in that plan's text.
+  **Done when:** the generator run twice gives identical bytes; the reporting descriptor for
+  answering competing statements can fire on a flood record in a test; no existing expected value
+  changes other than those that say flood has no such table.
+
+### Part B: where a student stands (derived from the record)
+
+- [ ] **G6: Per-claim state.** A pure fold giving, for each claim record, the evidence under each of
+  these headings, kept apart and never combined: predicted about it; produced runs that could
+  reveal it (G3's conditions over the runs); consulted what shows it; stated or agreed to it (and
+  disagreed, wondered), with the assistance state of each piece of evidence. "Not observed" is an
+  empty list. Wildfire needs its page table extended to its other nine simulation pages; flood needs
+  plan 011's fold (F3) and, for claims about what a run showed, its time course (F7).
+  **Done when:** literal expected states for fixtures of both simulations; a no-score test covers
+  the type; with no claim table supplied nothing changes in existing output.
+- [ ] **G7: Experiences.** Facts for the experiences in G4's vocabulary that the record can show,
+  each marked not observable, with the reason, where it cannot.
+  **Done when:** each detectable experience has a test on a fixture; the others are listed with
+  their reason and the plan or capture that would make them detectable.
+- [ ] **G8: What is within reach.** A pure function from the map and a student's state to the claims
+  not yet evidenced whose dependencies are met (or met by an alternative route) and whose reveal
+  conditions are available where the student is. Returns a list with reasons, in a fixed order that
+  is not a ranking of the student.
+  **Done when:** tests on fixtures give literal expected lists; a claim with an unmet dependency is
+  never returned; an "any of" group is satisfied by either route.
+
+### Part C: monitoring, moves and nudges (a framework as data, using existing moves only)
+
+- [ ] **G9: The moves, typed.** One table of every move Hazbot and the family can make today: who
+  performs it, what it must know to be used, which change of state it aims at (for example from
+  "produced runs" to "consulted what shows it"), the least help it gives (its ladder rung), and its
+  limits. Concord's 14 kinds of teacher move are mapped onto it, with those the avatar cannot make
+  (whole-class moves) marked.
+  **Done when:** every action type, ladder rung, policy row and family action appears; every row
+  names a transition from G6's headings or says it aims at none; the owner has reviewed the sheet.
+- [ ] **G10: The transition menu.** A pure function from a student's state and a claim within reach
+  to the candidate moves, least help first, with the guard rules that already bind every move
+  (never operates the simulation, no hold, approved wording only, not while a run is open, the
+  page's budget). It returns a menu and never a choice.
+  **Done when:** tests give literal menus for fixture states; no candidate is of tier `operate`; no
+  candidate carries words outside the approved tables.
+- [ ] **G11: The snapshot carries it.** The claim states, what is within reach and the menu are added
+  to what a script or a model is shown (wildfire's snapshot when a claim table is supplied; flood's
+  snapshot from plan 011 F4), with no typed student text.
+  **Done when:** schemas regenerate to identical bytes twice; wildfire's existing snapshot bytes are
+  unchanged when no claim table is supplied; a recorded proposal that picks from the menu is
+  carried out in a test and one that picks outside it is rejected.
+- [ ] **G12: A worked demonstration.** A recorded sitting on one wildfire page and one flood page in
+  which a script picks from the menu at three moments, shown end to end in a test and described in
+  the note in plain words, for the owner to react to.
+  **Done when:** the end-to-end test passes three times, one at a time; the note walks through each
+  moment: the state, the menu, the pick, what the student saw.
+
+**Order:** owner decisions → G1 → G2 · G3 · G5 → G4 → G6 · G7 → G8 → G9 → G10 → G11 → G12. Part A can
+be reviewed and stopped at on its own. Part B's flood half waits on plan 011 (F3, and F7 for
+outcomes).
+
+## Owner decisions needed first
+
+Each has the orchestrator's recommendation first.
+
+- **D1. What is one entry of the map?** Recommended: an approved statement that states a claim, with
+  its true counterpart as the target; learning points stay as the groups above them. Alternative:
+  author a new, separate list of relationships and link statements to it.
+- **D2. Author the missing statements now (G2), or map only what is approved?** Recommended: print
+  the gap sheet first and let the owner mark each gap; author only what is marked.
+- **D3. The headings a claim's evidence is kept under (G6).** Recommended: predicted; produced runs
+  that could reveal it; consulted what shows it; stated or agreed. Never merged into one status.
+- **D4. Dependencies: how strict?** Recommended: "requires" edges gate what G8 returns; "curricular
+  order only" edges never gate; alternative routes are allowed as "any of". Every inferred edge is
+  reviewed by the owner before it gates anything.
+- **D5. Systems reasoning tags.** Recommended: use plan 010's frame as it is (claim kinds;
+  materials, space, time; S1 to S6), reviewed per claim in G1; list the aspects with no claim (G2)
+  rather than invent claims for them.
+- **D6. A baseline chooser?** Recommended: none in this plan; the menu is the product, and a script
+  or the model the owner is providing chooses. Alternative: a simple deterministic rule (least help
+  first, oldest unmet claim first) for demonstrations only.
+- **D7. Wildfire's other nine simulation pages.** G6 needs to know what each asks. Recommended: a
+  wildfire page table like flood's (plan 011 F1), drafted from the mined curriculum and reviewed as
+  a sheet.
+- **D8. Non-simulation pages.** Recommended: out of scope here; recorded as a gap.
+- **D9. The outside knowledge graph.** Recommended: deferred; keep ids and edge types plain so a
+  mapping can be added.
+- **D10. Where this runs.** Recommended: its own worktree and branch from `reporting`, merged later.
+
+## Completion metrics (checkable without judgement)
+
+- Gate A as plan 010 runs it (five packages), counts not below the last completion note on the base
+  branch when the plan starts; `npm run test:scripts`, `node scripts/check-no-notify.mjs` and
+  `node scripts/pedagogy-check.mjs` exit 0.
+- Every generator in this plan, run twice, leaves identical bytes.
+- `git diff --exit-code -- fixtures/wildfire-model apps/activity/src/engine/external/snapshot.schema.json`
+  exits 0 on the final commit, and the C8 replay's default output is byte-identical.
+- No field in any new type is a score, level, percentage or average (a no-score test per type).
+- Every sheet the owner reviews has the owner's answers recorded in its unit's completion note.
+- Each new end-to-end spec passes three times, one at a time.
+
+## Boundaries — do not
+
+- Show a student wording the owner has not approved; reword an approved statement.
+- Add a rule that fires a move, or rank, rate or score a student.
+- Operate a simulation; add a hold or a cover; add an action to the vocabulary.
+- Treat an inferred dependency as settled before the owner has reviewed it.
+- Invent a claim for a systems aspect the sources do not cover; list the gap instead.
+- Change plan 010's rule sets or what a report says.
+- Copy student data in; call a model; spend money.
+
+**Bail out and report — do not decide:**
+- a claim's reveal conditions cannot be written without asserting what the model does beyond what
+  the sources or a measurement show;
+- the "requires" edges contain a cycle that only a judgement about pedagogy can break;
+- a state cannot be derived without a rule about what the student should have done;
+- an existing test passes only with a changed expected value (other than G5's, as described);
+- any spending.
+
+An honest failure is a completion note that says what was tried and what happened.
+
+## Rejected and deferred
+
+- **Use the learning points as the map's entries.** Rejected: they are too coarse (finding 1); one
+  node stands for several distinct relationships.
+- **Keep state per node, as the idea state does.** Rejected for the map: it cannot tell claims on
+  the same node apart (finding 6). The idea state is left as it is; the per-claim fold is beside it.
+- **Read "shown by" as what reveals a claim.** Rejected: it detects a misconception in behaviour
+  (finding 4).
+- **Build the nudging policy as engine rules.** Rejected for now: the owner has said a model will
+  drive language and actions, and which nudge to give is a judgement about the student. The menu is
+  built so either a model or a later rule can use it.
+- **Map to the Learning Commons knowledge graph first.** Deferred by the owner's own suggestion to
+  start from the units and teacher guides. Nothing in the repository holds that graph today.
+- **Derive dependencies from a dataset of earlier student sessions.** Deferred: the owner raised
+  such a dataset on 2026-12-02; its contents are not known to this session. If made available, an
+  in-place aggregate reading could test the edges (do students who state an interaction claim show
+  the single-factor ones first?).
+
+## Risks
+
+- **Most of part A is authored pedagogy.** Its quality depends on the owner's review of four or
+  five sheets; that is the plan's real pace.
+- **Flood's half of part B waits on plan 011**, and claims about what a run showed wait on its
+  untried time-course probe (F6).
+- **Wildfire's facts cover two pages today.** Extending them to the other nine is real work hidden
+  inside G6; if it grows, it becomes its own unit by amendment.
+- **Three branches are in flight** (`reporting`, `saved-runs`, `flood-facts`). This plan adds a
+  fourth unless it waits for one of them to merge.
