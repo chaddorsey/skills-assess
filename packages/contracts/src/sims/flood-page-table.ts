@@ -1,0 +1,396 @@
+// Flood's page table: one row per Flood Explorer page, authored from the mined
+// curriculum, as facts about what each page asks and offers. Plan 011, unit F1.
+// Types and const data only (the package exports no function).
+//
+// What this table is not: it holds no rule about what a student should have
+// done. `prescribed` is what the page's own text tells the student to set,
+// recorded as a fact (plan 011, decision D5), never as a requirement. `targets`
+// is what the page's text asks the student to vary. Both are authored by the
+// orchestrator and are for the owner to review as a sheet
+// (docs/pedagogy/review/flood-page-table.md) before unit F3 reads them (D4).
+//
+// Sources, cited per row as `file:line` (line of the item's heading line):
+//   PAGES  = docs/pedagogy/flooding-model/PAGES.md
+//   PAGEJ  = apps/activity/src/sims/flooding-model/pages.json (the parameters)
+//   INV    = docs/sims/flooding-model/INVENTORY.md (what each parameter does)
+//   LESSON = docs/pedagogy/store/lesson.json (inquiry type, per page)
+// Where two sources disagree, both are recorded in the row's `flags`.
+
+import type { FloodPageId } from "./flooding-model";
+
+// Page ids are `FloodPageId` in ./flooding-model.
+// The five settings, spelled as the reporting layer names them
+// (apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTINGS).
+// A test in apps/activity checks the two lists are equal.
+export const FLOOD_PAGE_SETTING_IDS = ["rain-amount", "storm-length", "starting-water-level", "time-period", "levees"] as const;
+export type FloodPageSettingId = (typeof FLOOD_PAGE_SETTING_IDS)[number];
+
+
+// Value spellings as a run's set-up carries them (`SimulationStarted.data`, INV
+// lines 187-192): rainIntensity light/medium/heavy/extreme; startingWaterLevel
+// low/medium/high; activeTimePeriod past/present/future; stormDuration is a
+// number of days. Levees are recorded as positions, not as a count.
+export type FloodRainAmount = "light" | "medium" | "heavy" | "extreme";
+export type FloodWaterLevel = "low" | "medium" | "high";
+export type FloodTimePeriod = "past" | "present" | "future";
+// The page's word for a storm length (the menu's Short / Medium / Long / Very Long).
+export type FloodStormWord = "short" | "medium" | "long" | "very long";
+export type FloodDisplay = "maps" | "graph" | "gauge1" | "gauge2" | "gauge3";
+export type FloodInquiry = "causal" | "forecasting" | "mitigation";
+
+// D1: the order of each ordered setting, lowest first. A direction ("more
+// rain") may be said only along these lists. Levees have no order here (D3:
+// any change in positions is a difference). Storm length is ordered by days;
+// the words' order below is the menu's order, and only medium (2) and long (3)
+// have a days value established (see FLOOD_STORM_LENGTHS).
+export const FLOOD_SETTING_ORDER = {
+  "rain-amount": ["light", "medium", "heavy", "extreme"],
+  "storm-length": ["short", "medium", "long", "very long"],
+  "starting-water-level": ["low", "medium", "high"],
+  "time-period": ["past", "present", "future"],
+} as const satisfies { readonly [S in Exclude<FloodPageSettingId, "levees">]: readonly string[] };
+
+// A storm length's days, as a run's set-up records it (`stormDuration`).
+// Established: medium is 2 (INV line 82: `rainDuration` default 2 days, and INV
+// line 213 calls the default "medium storm"); long is 3 (captured records:
+// fixtures/flooding-model/log-stream-a2p1.jsonl lines 3 and 5, a
+// `StormDurationUpdated` of "Long" followed by a `SimulationStarted` with
+// `stormDuration` 3). Not established: short and very long. INV line 82 says
+// the value is "clamped 1..4" and the menu has four items, which suggests 1 and
+// 4, but no source states it; they are `null`, not guessed.
+export const FLOOD_STORM_LENGTHS = [
+  { word: "short", days: null, daysNote: "not established: INV:82 gives only the clamp 1..4 days; no source maps the word Short to a number" },
+  { word: "medium", days: 2, daysNote: "INV:82 (default rainDuration 2) and INV:213 (default is the medium storm)" },
+  { word: "long", days: 3, daysNote: "fixtures/flooding-model/log-stream-a2p1.jsonl:3,5 (Long, then stormDuration 3); docs/completion/S3.md:360-361" },
+  { word: "very long", days: null, daysNote: "not established: INV:82 gives only the clamp 1..4 days; no source maps the word Very Long to a number" },
+] as const satisfies readonly { readonly word: FloodStormWord; readonly days: number | null; readonly daysNote: string }[];
+
+export interface FloodPageSource {
+  // `file:line (item)` of where the page's text says it.
+  readonly ref: string;
+  // A short verbatim passage from that item (checked against PAGES.md by a test).
+  readonly quote: string;
+}
+
+export interface FloodPrescribed {
+  readonly setting: FloodPageSettingId;
+  // Values the page tells the student to set, in a run's spelling (storm
+  // length: the page's word). More than one when the page names several (a2p6's
+  // three water levels; a5p2's two runs). Empty for levees.
+  readonly values: readonly string[];
+  // storm-length only: the days for each word in `values`, same order; null where not established.
+  readonly days?: readonly (number | null)[];
+  // levees only: the number of levees the page tells the student to place. A run records positions.
+  readonly leveeCount?: number;
+  readonly source: string;
+}
+
+export type FloodFlagKind = "disagreement" | "unknown" | "note";
+export interface FloodPageFlag {
+  readonly kind: FloodFlagKind;
+  // The row field the flag is about.
+  readonly field: "asks" | "targets" | "prescribed" | "offered" | "leveesAvailable" | "displays" | "comparesWith" | "inquiry";
+  readonly text: string;
+}
+
+export interface FloodPageOffered {
+  // Values available on the page, from its parameters and the upstream defaults.
+  readonly "rain-amount": readonly FloodRainAmount[];
+  readonly "storm-length": readonly FloodStormWord[];
+  readonly "starting-water-level": readonly FloodWaterLevel[];
+  readonly "time-period": readonly FloodTimePeriod[];
+}
+
+export interface FloodPageRow {
+  readonly id: FloodPageId;
+  readonly title: string;
+  // What the page asks the student to investigate, paraphrased from `askSources`.
+  readonly asks: string;
+  readonly askSources: readonly FloodPageSource[];
+  // Settings the page asks the student to vary. May be empty.
+  readonly targets: readonly FloodPageSettingId[];
+  // Settings the page tells the student to set, and the values (a fact, D5).
+  readonly prescribed: readonly FloodPrescribed[];
+  readonly offered: FloodPageOffered;
+  readonly leveesAvailable: boolean;
+  readonly leveesMax: number;
+  readonly displays: readonly FloodDisplay[];
+  // D7: "a-given-picture" means the comparison target is a picture the page
+  // shows, outside the record; its numbers are not typed in anywhere here.
+  readonly comparesWith: "runs" | "a-given-picture";
+  readonly inquiry: FloodInquiry;
+  readonly flags: readonly FloodPageFlag[];
+}
+
+const PAGES = "docs/pedagogy/flooding-model/PAGES.md";
+
+export const FLOOD_PAGE_TABLE_UNKNOWNS = [
+  "The days for the words Short and Very Long are not established by any source read (FLOOD_STORM_LENGTHS); a record stores days, so a fact that needs the days for those two words has none.",
+] as const;
+
+export const FLOOD_PAGE_TABLE = [
+  {
+    id: "a1p7",
+    title: "Flood Explorer",
+    asks: "Set up one large storm (Amount of Rain heavy, Storm Duration long, Starting Water Level medium), start the run, and watch the area along the river; the questions then compare the run with the prediction made on the previous page and read the graph.",
+    askSources: [
+      { ref: `${PAGES}:381 (Text 161031)`, quote: "adjusting the Amount of Rain to heavy and the Storm Duration to long. The Starting Water Level should stay set at medium." },
+      { ref: `${PAGES}:361 (Text 161030)`, quote: "On the previous page, you made a prediction about which areas would flood first" },
+    ],
+    targets: [],
+    prescribed: [
+      { setting: "rain-amount", values: ["heavy"], source: `${PAGES}:381` },
+      { setting: "storm-length", values: ["long"], days: [3], source: `${PAGES}:381` },
+      { setting: "starting-water-level", values: ["medium"], source: `${PAGES}:381` },
+    ],
+    offered: {
+      "rain-amount": ["light", "medium", "heavy"],
+      "storm-length": ["short", "medium", "long"],
+      "starting-water-level": ["low", "medium", "high"],
+      "time-period": ["past"],
+    },
+    leveesAvailable: false,
+    leveesMax: 0,
+    displays: ["maps", "graph"],
+    comparesWith: "runs",
+    inquiry: "causal",
+    flags: [
+      { kind: "disagreement", field: "offered", text: "pages.json has veryLongStorm=false, so Very Long is not offered. The embed URL in PAGES.md:387 spells it `&?veryLongStorm=false` (a question mark inside the name). INV:70 says only keys in the upstream default config are read, so the key `?veryLongStorm` would be ignored and Very Long would be offered. Recorded from pages.json; not measured in the running simulation." },
+    ],
+  },
+  {
+    id: "a2p1",
+    title: "Let it Rain",
+    asks: "Run the model with several different rain storms, adjusting both Amount of Rain and Storm Duration, with Starting Water Level kept at medium, and keep track of the runs; the size of flooding is the total flooded area on the graph.",
+    askSources: [
+      { ref: `${PAGES}:567 (Text 161035)`, quote: "run the model with several different types of rain storms. You can adjust both the Amount of Rain and the Storm Duration. (The Starting Water Level should stay set at medium.)" },
+    ],
+    targets: ["rain-amount", "storm-length"],
+    prescribed: [{ setting: "starting-water-level", values: ["medium"], source: `${PAGES}:567` }],
+    offered: {
+      "rain-amount": ["light", "medium", "heavy"],
+      "storm-length": ["short", "medium", "long"],
+      "starting-water-level": ["low", "medium", "high"],
+      "time-period": ["past"],
+    },
+    leveesAvailable: false,
+    leveesMax: 0,
+    displays: ["maps", "graph"],
+    comparesWith: "runs",
+    inquiry: "causal",
+    flags: [
+      { kind: "note", field: "prescribed", text: "One question on this page (PAGES.md:587, Multiple Choice 22266) says to run heavy rain and a long storm with the water level at medium. The page's own investigation asks for several different storms, so heavy and long are not recorded as prescribed; the owner may want them recorded as a second, question-level set of values." },
+    ],
+  },
+  {
+    id: "a2p6",
+    title: "Starting Water Level",
+    asks: "Set Amount of Rain to heavy and Storm Duration to medium, run the model three times with a different Starting Water Level for each run (low, medium, high), and examine the three stream gauges under all three conditions.",
+    askSources: [
+      { ref: `${PAGES}:917 (Text 161043)`, quote: "set the Amount of Rain to heavy and the Storm Duration to medium." },
+      { ref: `${PAGES}:917 (Text 161043)`, quote: "run the model three times with a different Starting Water Level for each run: low, medium, and high." },
+    ],
+    targets: ["starting-water-level"],
+    prescribed: [
+      { setting: "rain-amount", values: ["heavy"], source: `${PAGES}:917` },
+      { setting: "storm-length", values: ["medium"], days: [2], source: `${PAGES}:917` },
+      { setting: "starting-water-level", values: ["low", "medium", "high"], source: `${PAGES}:917` },
+    ],
+    offered: {
+      "rain-amount": ["light", "medium", "heavy"],
+      "storm-length": ["short", "medium", "long"],
+      "starting-water-level": ["low", "medium", "high"],
+      "time-period": ["past"],
+    },
+    leveesAvailable: false,
+    leveesMax: 0,
+    displays: ["maps", "graph", "gauge1", "gauge2", "gauge3"],
+    comparesWith: "runs",
+    inquiry: "causal",
+    flags: [
+      { kind: "disagreement", field: "offered", text: "pages.json has veryLongStorm=false and rainStrength=[0.0025, 0.005, 0.009, 0.02]. The embed URL in PAGES.md:927 spells them `&?veryLongStorm=false`, `&?view3d=true` and `&?rainStrength= [...]` (question marks inside the names). Under INV:70 those keys would be ignored, so Very Long would be offered and the default river rise per rain level would apply. Recorded from pages.json; not measured." },
+      { kind: "note", field: "offered", text: "rainStrength is the river rise per rain level (INV:94, default [0.0025,0.005,0.0075,0.02]); this page's value for the third level (heavy) is 0.009 instead of 0.0075. It changes what heavy does, not which values are offered." },
+    ],
+  },
+  {
+    id: "a3p4",
+    title: "Local effects",
+    asks: "Look at a given snapshot of a flood in Silverton (past map) for a heavy, long storm with a high starting water level; then run the Flood Explorer for Silver City (present map) under the same conditions (rain heavy, storm long, water level high) and compare the two floods using the map and the graph.",
+    askSources: [
+      { ref: `${PAGES}:1213 (Text 161052)`, quote: "Set the Amount of Rain to heavy, the Storm Duration to long, and the Starting Water Level to high." },
+      { ref: `${PAGES}:1213 (Text 161052)`, quote: "run the Flood Explorer for Silver City under the same conditions." },
+    ],
+    targets: [],
+    prescribed: [
+      { setting: "rain-amount", values: ["heavy"], source: `${PAGES}:1213` },
+      { setting: "storm-length", values: ["long"], days: [3], source: `${PAGES}:1213` },
+      { setting: "starting-water-level", values: ["high"], source: `${PAGES}:1213` },
+    ],
+    offered: {
+      "rain-amount": ["light", "medium", "heavy"],
+      "storm-length": ["short", "medium", "long"],
+      "starting-water-level": ["low", "medium", "high"],
+      "time-period": ["present"],
+    },
+    leveesAvailable: false,
+    leveesMax: 0,
+    displays: ["maps", "graph", "gauge1", "gauge2", "gauge3"],
+    comparesWith: "a-given-picture",
+    inquiry: "causal",
+    flags: [
+      { kind: "note", field: "comparesWith", text: "The page's comparison is with a given snapshot of Silverton in the past (D7). That picture is outside the record; no number from it is typed into this table. The page's questions name its conditions as heavy, long, high (PAGES.md:1193, Text 161050)." },
+      { kind: "note", field: "offered", text: "Time period is fixed to present by the page's preset (INV:108-117: the present preset has no time-period buttons)." },
+    ],
+  },
+  {
+    id: "a4p5",
+    title: "Levees",
+    asks: "Find which areas flood when the model is set for heavy rain, a long storm and a high starting water level; then place levees along the river (up to 10) to protect the hospital, run the model, and explain how the levees' location affected the hospital and the area across the river.",
+    askSources: [
+      { ref: `${PAGES}:1655 (Text 165708)`, quote: "investigate which areas are prone to flood when the Flood Explorer is set for a heavy rain, long duration storm when the starting water level is high." },
+      { ref: `${PAGES}:1663 (Text 161062)`, quote: "The Mayor of Silver City is planning to build levees to protect the hospital." },
+    ],
+    targets: ["levees"],
+    prescribed: [
+      { setting: "rain-amount", values: ["heavy"], source: `${PAGES}:1655` },
+      { setting: "storm-length", values: ["long"], days: [3], source: `${PAGES}:1655` },
+      { setting: "starting-water-level", values: ["high"], source: `${PAGES}:1655` },
+    ],
+    offered: {
+      "rain-amount": ["light", "medium", "heavy"],
+      "storm-length": ["short", "medium", "long"],
+      "starting-water-level": ["low", "medium", "high"],
+      "time-period": ["present"],
+    },
+    leveesAvailable: true,
+    leveesMax: 10,
+    displays: ["maps", "graph", "gauge1", "gauge2", "gauge3"],
+    comparesWith: "runs",
+    inquiry: "mitigation",
+    flags: [
+      { kind: "note", field: "targets", text: "The page does not use the word vary for levees; it asks the student to place them. Levees are listed as the target because placing them is the page's investigation (the inquiry type is mitigation). The owner may rule it is not a target." },
+    ],
+  },
+  {
+    id: "a4p7",
+    title: "Can you protect everyone?",
+    asks: "Run several experiments with Amount of Rain heavy, Storm Duration long and Starting Water Level medium, placing levees around the river (on one or both banks) to minimize flood damage risks.",
+    askSources: [
+      { ref: `${PAGES}:1789 (Text 161066)`, quote: "Run several experiments with the Amount of Rain set to heavy, the Storm Duration to long, and the Starting Water Level at medium." },
+      { ref: `${PAGES}:1789 (Text 161066)`, quote: "Place levees around the river to minimize flood damage risks." },
+    ],
+    targets: ["levees"],
+    prescribed: [
+      { setting: "rain-amount", values: ["heavy"], source: `${PAGES}:1789` },
+      { setting: "storm-length", values: ["long"], days: [3], source: `${PAGES}:1789` },
+      { setting: "starting-water-level", values: ["medium"], source: `${PAGES}:1789` },
+    ],
+    offered: {
+      "rain-amount": ["light", "medium", "heavy"],
+      "storm-length": ["short", "medium", "long"],
+      "starting-water-level": ["low", "medium", "high"],
+      "time-period": ["present"],
+    },
+    leveesAvailable: true,
+    leveesMax: 10,
+    displays: ["maps", "graph", "gauge1", "gauge2", "gauge3"],
+    comparesWith: "runs",
+    inquiry: "mitigation",
+    flags: [
+      { kind: "note", field: "targets", text: "As on a4p5, levees are listed as the target because the page asks for several experiments that place levees; the page does not say vary." },
+    ],
+  },
+  {
+    id: "a5p2",
+    title: "Extreme Rainfall",
+    asks: "Run two experiments and record the maximum acres flooded in each: first Amount of Rain heavy, Storm Duration long, Starting Water Level high; then Amount of Rain extreme, Storm Duration very long, Starting Water Level high.",
+    askSources: [
+      { ref: `${PAGES}:1907 (Text 161069)`, quote: "Set the Amount of Rain to heavy, the Storm Duration to long, and the Starting Water Level to high." },
+      { ref: `${PAGES}:1907 (Text 161069)`, quote: "Now, set the Amount of Rain to extreme, the Storm Duration to very long, and the Starting Water Level to high." },
+    ],
+    targets: ["rain-amount", "storm-length"],
+    prescribed: [
+      { setting: "rain-amount", values: ["heavy", "extreme"], source: `${PAGES}:1907` },
+      { setting: "storm-length", values: ["long", "very long"], days: [3, null], source: `${PAGES}:1907` },
+      { setting: "starting-water-level", values: ["high"], source: `${PAGES}:1907` },
+    ],
+    offered: {
+      "rain-amount": ["light", "medium", "heavy", "extreme"],
+      "storm-length": ["short", "medium", "long", "very long"],
+      "starting-water-level": ["low", "medium", "high"],
+      "time-period": ["present"],
+    },
+    leveesAvailable: false,
+    leveesMax: 0,
+    displays: ["maps", "graph", "gauge1", "gauge2", "gauge3"],
+    comparesWith: "runs",
+    inquiry: "forecasting",
+    flags: [
+      { kind: "unknown", field: "prescribed", text: "The page prescribes the storm length Very Long; its days value is not established by any source read, so it is null here (FLOOD_STORM_LENGTHS)." },
+      { kind: "note", field: "targets", text: "The page's two experiments differ in both rain amount and storm length at once (heavy and long, then extreme and very long), with the water level held at high. Both are listed as targets; the page itself changes them together." },
+      { kind: "note", field: "offered", text: "pages.json has no extremeRain or veryLongStorm for this page; the upstream defaults are true for both (INV:84-85), so Extreme and Very Long are offered. They are derived from the defaults, not from a stated parameter." },
+    ],
+  },
+  {
+    id: "a5p4",
+    title: "Future problems",
+    asks: "Look at a given snapshot of a flood in Silver City (present map) for a heavy, long storm with a high starting water level; then run the Flood Explorer for the Silver Metropolis map (future) with the same conditions (rain heavy, storm long, water level high) and compare using the graphs.",
+    askSources: [
+      { ref: `${PAGES}:2031 (Text 161072)`, quote: "It shows a flood in Silver City for a heavy, long rainstorm with a high starting water level." },
+      { ref: `${PAGES}:2031 (Text 161072)`, quote: "Set the Amount of Rain to heavy, the Storm Duration to long, and the Starting Water Level to high." },
+    ],
+    targets: [],
+    prescribed: [
+      { setting: "rain-amount", values: ["heavy"], source: `${PAGES}:2031` },
+      { setting: "storm-length", values: ["long"], days: [3], source: `${PAGES}:2031` },
+      { setting: "starting-water-level", values: ["high"], source: `${PAGES}:2031` },
+    ],
+    offered: {
+      "rain-amount": ["light", "medium", "heavy", "extreme"],
+      "storm-length": ["short", "medium", "long", "very long"],
+      "starting-water-level": ["low", "medium", "high"],
+      "time-period": ["future"],
+    },
+    leveesAvailable: false,
+    leveesMax: 0,
+    displays: ["maps", "graph", "gauge1", "gauge2", "gauge3"],
+    comparesWith: "a-given-picture",
+    inquiry: "forecasting",
+    flags: [
+      { kind: "note", field: "comparesWith", text: "The page's comparison is with a given snapshot of Silver City now (D7). That picture is outside the record; no number from it is typed into this table." },
+      { kind: "note", field: "offered", text: "pages.json has extremeRain=true and no veryLongStorm; the upstream default for veryLongStorm is true (INV:85), so Very Long is offered. It is derived from the default, not from a stated parameter." },
+      { kind: "disagreement", field: "offered", text: "pages.json has rainStrength=[0.0025,0.005,0.0125,0.01]; PAGES.md:2093 spells it `&?rainStrength=...` (a question mark inside the name), which INV:70 implies would be ignored. If the value applies, its third level (heavy, 0.0125) raises the river more than its fourth (extreme, 0.01), against the order by name that D1 uses (rain light < medium < heavy < extreme). Not measured." },
+    ],
+  },
+  {
+    id: "a5p5",
+    title: "Future floods",
+    asks: "Place 10 levees on the future map to minimize the impacts of flooding for as many people as possible, with Amount of Rain extreme, Storm Duration long and Starting Water Level medium, run the model, and say whether the levees were effective for the most people.",
+    askSources: [
+      { ref: `${PAGES}:2099 (Text 161075)`, quote: "Add 10 levees to minimize the impacts of flooding for as many people as possible. Set the Amount of Rain to extreme, the Storm Duration to long, and the Starting Water level to medium." },
+    ],
+    targets: ["levees"],
+    prescribed: [
+      { setting: "rain-amount", values: ["extreme"], source: `${PAGES}:2099` },
+      { setting: "storm-length", values: ["long"], days: [3], source: `${PAGES}:2099` },
+      { setting: "starting-water-level", values: ["medium"], source: `${PAGES}:2099` },
+      { setting: "levees", values: [], leveeCount: 10, source: `${PAGES}:2099` },
+    ],
+    offered: {
+      "rain-amount": ["light", "medium", "heavy", "extreme"],
+      "storm-length": ["short", "medium", "long", "very long"],
+      "starting-water-level": ["low", "medium", "high"],
+      "time-period": ["future"],
+    },
+    leveesAvailable: true,
+    leveesMax: 10,
+    displays: ["maps", "graph", "gauge1", "gauge2", "gauge3"],
+    comparesWith: "runs",
+    inquiry: "mitigation",
+    flags: [
+      { kind: "note", field: "targets", text: "The page asks the student to place 10 levees in one scenario; levees are listed as the target because placing them is the page's investigation. The number 10 is recorded in prescribed as a count; a run records levee positions, so the count compares with the number of positions at Start (plus any placed mid-run)." },
+      { kind: "note", field: "offered", text: "pages.json has no veryLongStorm; the upstream default is true (INV:85), so Very Long is offered (derived from the default)." },
+      { kind: "disagreement", field: "offered", text: "pages.json has rainStrength=[0.0025,0.005,0.0125,0.01]; PAGES.md:2119 spells it `&?rainStrength=...`, which INV:70 implies would be ignored. If it applies, heavy (0.0125) raises the river more than extreme (0.01). Not measured." },
+    ],
+  },
+] as const satisfies readonly FloodPageRow[];

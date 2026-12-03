@@ -114,7 +114,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
 
 ### Tier 1: what the student ran, varied and consulted (no new capture)
 
-- [ ] **F1: The flood page table.** A const table in contracts, one row per flood page: the settings
+- [x] **F1: The flood page table.** A const table in contracts, one row per flood page: the settings
   the page asks the student to vary, the settings it prescribes and at what values, the values each
   setting offers on that page (from `pages.json`), whether levees are available, which displays
   exist, and whether the page's comparison is with a run or with a given picture (a3p4, a5p4).

@@ -1,0 +1,251 @@
+import { readFileSync } from "node:fs";
+import {
+  FLOOD_PAGE_SETTING_IDS,
+  FLOOD_PAGE_TABLE,
+  FLOOD_PAGE_TABLE_UNKNOWNS,
+  FLOOD_SETTING_ORDER,
+  FLOOD_STORM_LENGTHS,
+  type FloodPageRow,
+} from "@hazbot/contracts";
+import { describe, expect, it } from "vitest";
+import pages from "./pages.json";
+import { FLOOD_SETTINGS } from "./reporting/dimensions";
+
+// Plan 011, unit F1: the flood page table in contracts, checked against the
+// page parameters (pages.json) and the curriculum text. This test lives in
+// apps/activity because it has to read pages.json, which belongs to the flood
+// adapter; contracts holds only types and const data and cannot import it. The
+// page side may import contracts (packages/reporting is the side it may not).
+
+const ROOT = new URL("../../../../../", import.meta.url);
+const PAGES_MD = readFileSync(new URL("docs/pedagogy/flooding-model/PAGES.md", ROOT), "utf8");
+const MD_LINES = PAGES_MD.split("\n");
+const LESSON = JSON.parse(readFileSync(new URL("docs/pedagogy/store/lesson.json", ROOT), "utf8")) as {
+  pages: { id: string; module: string; page: string; inquiry: { type: string } }[];
+};
+
+const rows: readonly FloodPageRow[] = FLOOD_PAGE_TABLE;
+const rowOf = (id: string) => rows.find((r) => r.id === id)!;
+
+// The upstream default for a list-valued URL parameter: `[a,b]` is split on commas (INV:70).
+function list(v: string | undefined, dflt: string[]): string[] {
+  if (v === undefined) return dflt;
+  return v.replace(/^\s*\[|\]\s*$/g, "").split(",").map((s) => s.trim()).filter(Boolean);
+}
+
+// What a page offers, derived from its parameters and the upstream defaults
+// (INV:81-89,108-117): extremeRain and veryLongStorm default true, maxLevees
+// 10, tabs all five; the three water levels are always offered; the time
+// period is the preset's (the page's presets have no time-period buttons).
+function derive(params: Record<string, string>) {
+  const rain = ["light", "medium", "heavy", ...(params.extremeRain === "false" ? [] : ["extreme"])];
+  const storm = ["short", "medium", "long", ...(params.veryLongStorm === "false" ? [] : ["very long"])];
+  const max = params.maxLevees === undefined ? 10 : Number(params.maxLevees);
+  return {
+    rain,
+    storm,
+    level: ["low", "medium", "high"],
+    period: [params.preset!],
+    leveesMax: max,
+    leveesAvailable: max > 0,
+    displays: list(params.tabs, ["maps", "graph", "gauge1", "gauge2", "gauge3"]),
+  };
+}
+
+describe("the flood page table covers pages.json, no more and no fewer", () => {
+  it("has exactly one row for each page, in pages.json's order", () => {
+    expect(rows.map((r) => r.id)).toEqual(pages.map((p) => p.id));
+    expect(new Set(rows.map((r) => r.id)).size).toBe(rows.length);
+    expect(rows).toHaveLength(9);
+    for (const p of pages) expect(rowOf(p.id).title, p.id).toBe(p.title);
+  });
+});
+
+describe("what each page offers agrees with its parameters", () => {
+  for (const p of pages) {
+    it(`${p.id}: offered values, levees and displays are derived from pages.json`, () => {
+      const row = rowOf(p.id);
+      const d = derive(p.params as Record<string, string>);
+      expect([...row.offered["rain-amount"]]).toEqual(d.rain);
+      expect([...row.offered["storm-length"]]).toEqual(d.storm);
+      expect([...row.offered["starting-water-level"]]).toEqual(d.level);
+      expect([...row.offered["time-period"]]).toEqual(d.period);
+      expect(row.leveesAvailable).toBe(d.leveesAvailable);
+      expect(row.leveesMax).toBe(d.leveesMax);
+      expect([...row.displays]).toEqual(d.displays);
+    });
+  }
+
+  it("offered lists follow the order table (a subsequence of it)", () => {
+    for (const r of rows) {
+      const check = (setting: keyof typeof FLOOD_SETTING_ORDER, offered: readonly string[]) => {
+        const order: readonly string[] = FLOOD_SETTING_ORDER[setting];
+        expect(offered.map((v) => order.indexOf(v)), `${r.id} ${setting}`).toEqual(
+          offered.map((v) => order.indexOf(v)).sort((a, b) => a - b),
+        );
+        for (const v of offered) expect(order, `${r.id} ${setting}`).toContain(v);
+      };
+      check("rain-amount", r.offered["rain-amount"]);
+      check("storm-length", r.offered["storm-length"]);
+      check("starting-water-level", r.offered["starting-water-level"]);
+      check("time-period", r.offered["time-period"]);
+    }
+  });
+
+  it("the page's embed URL in PAGES.md has the same parameters as pages.json, except where a flag says otherwise", () => {
+    for (const p of pages) {
+      const line = MD_LINES.find((l) => l.startsWith("- Embed") && l.includes(`(\`${p.embedRef}-MwInteractive\`)`))!;
+      expect(line, p.id).toBeDefined();
+      const url = line.split("URL:")[1]!.replace(/`|\\n/g, "");
+      const raw = url.slice(url.indexOf("?") + 1).split("&").filter(Boolean);
+      const fromMd: Record<string, string> = {};
+      let malformed = false;
+      for (const kv of raw) {
+        const eq = kv.indexOf("=");
+        let k = kv.slice(0, eq).trim();
+        if (k.startsWith("?")) { malformed = true; k = k.slice(1); }
+        fromMd[k] = kv.slice(eq + 1).trim();
+      }
+      const fromJson = Object.fromEntries(Object.entries(p.params).map(([k, v]) => [k, String(v).trim()]));
+      expect(fromMd, p.id).toEqual(fromJson);
+      const hasDisagreement = rowOf(p.id).flags.some((f) => f.kind === "disagreement" && f.field === "offered");
+      expect(hasDisagreement, `${p.id}: a "?"-prefixed key in the embed URL needs a disagreement flag`).toBe(malformed);
+    }
+  });
+});
+
+describe("targets and prescribed settings", () => {
+  it("name only the five settings, and the id list equals the reporting layer's", () => {
+    expect([...FLOOD_PAGE_SETTING_IDS]).toEqual([...FLOOD_SETTINGS]);
+    const ids = new Set<string>(FLOOD_SETTINGS);
+    for (const r of rows) {
+      for (const t of r.targets) expect(ids.has(t), `${r.id} target ${t}`).toBe(true);
+      for (const s of r.prescribed) expect(ids.has(s.setting), `${r.id} prescribed ${s.setting}`).toBe(true);
+      expect(new Set(r.prescribed.map((s) => s.setting)).size, r.id).toBe(r.prescribed.length);
+    }
+  });
+
+  it("every prescribed value is among the page's offered values; levee counts fit the page's maximum", () => {
+    for (const r of rows) {
+      for (const s of r.prescribed) {
+        if (s.setting === "levees") {
+          expect(r.leveesAvailable, r.id).toBe(true);
+          expect(s.leveeCount!, r.id).toBeLessThanOrEqual(r.leveesMax);
+          continue;
+        }
+        const offered: readonly string[] = r.offered[s.setting];
+        for (const v of s.values) expect(offered, `${r.id} ${s.setting}`).toContain(v);
+      }
+      if (r.leveesAvailable === false) expect(r.targets, r.id).not.toContain("levees");
+    }
+  });
+
+  it("a targeted setting has more than one value offered on the page", () => {
+    for (const r of rows) {
+      for (const t of r.targets) {
+        if (t === "levees") continue;
+        expect(r.offered[t].length, `${r.id} ${t}`).toBeGreaterThan(1);
+      }
+    }
+  });
+
+  it("storm-length prescriptions carry days that match the established table; unestablished days are flagged on the row", () => {
+    const days = new Map<string, number | null>(FLOOD_STORM_LENGTHS.map((s) => [s.word, s.days]));
+    expect(FLOOD_STORM_LENGTHS.map((s) => s.word)).toEqual([...FLOOD_SETTING_ORDER["storm-length"]]);
+    expect(days.get("medium")).toBe(2);
+    expect(days.get("long")).toBe(3);
+    expect(days.get("short")).toBeNull();
+    expect(days.get("very long")).toBeNull();
+    expect(FLOOD_PAGE_TABLE_UNKNOWNS.length).toBeGreaterThan(0);
+    for (const r of rows) {
+      for (const s of r.prescribed) {
+        if (s.setting === "storm-length") {
+          expect(s.days, r.id).toBeDefined();
+          expect(s.days, r.id).toEqual(s.values.map((v) => days.get(v)));
+          if (s.days!.includes(null)) {
+            expect(r.flags.some((f) => f.kind === "unknown" && f.field === "prescribed"), r.id).toBe(true);
+          }
+        } else {
+          expect(s.days, `${r.id} ${s.setting}`).toBeUndefined();
+        }
+      }
+    }
+  });
+});
+
+describe("comparison target and inquiry", () => {
+  it("only a3p4 and a5p4 compare with a given picture (D7)", () => {
+    expect(rows.filter((r) => r.comparesWith === "a-given-picture").map((r) => r.id)).toEqual(["a3p4", "a5p4"]);
+    for (const id of ["a3p4", "a5p4"]) {
+      expect(rowOf(id).flags.some((f) => f.field === "comparesWith"), id).toBe(true);
+    }
+  });
+
+  it("each page's inquiry type is the one in lesson.json", () => {
+    for (const r of rows) {
+      const l = LESSON.pages.find((x) => x.module === "flooding-model" && x.page === r.id);
+      expect(l, r.id).toBeDefined();
+      expect(r.inquiry, r.id).toBe(l!.inquiry.type);
+    }
+  });
+});
+
+describe("every row traces to the curriculum text", () => {
+  // The quote with the blockquote marker removed, as one text.
+  const body = MD_LINES.map((l) => l.replace(/^> ?/, "")).join("\n");
+
+  it("each ask quote is verbatim in PAGES.md and each ref line is that item's heading line", () => {
+    for (const r of rows) {
+      expect(r.askSources.length, r.id).toBeGreaterThan(0);
+      for (const s of r.askSources) {
+        expect(body, `${r.id}: ${s.quote}`).toContain(s.quote);
+        const m = /^(.+PAGES\.md):(\d+) \((Text|Multiple Choice) (\d+)\)$/.exec(s.ref);
+        expect(m, `${r.id}: ${s.ref}`).not.toBeNull();
+        const line = MD_LINES[Number(m![2]) - 1]!;
+        expect(line, `${r.id}: ${s.ref}`).toContain(`(\`${m![4]}-`);
+      }
+    }
+  });
+
+  it("each prescribed source line lies inside the page's own section of PAGES.md", () => {
+    for (const r of rows) {
+      const start = MD_LINES.findIndex((l) => l.startsWith(`### ${r.id.toUpperCase()} `)) + 1;
+      expect(start, r.id).toBeGreaterThan(0);
+      const next = MD_LINES.findIndex((l, i) => i >= start && l.startsWith("### ") || i >= start && l.startsWith("## "));
+      const end = next < 0 ? MD_LINES.length : next + 1;
+      for (const s of r.prescribed) {
+        const n = Number(/PAGES\.md:(\d+)/.exec(s.source)![1]);
+        expect(n, `${r.id} ${s.setting}`).toBeGreaterThanOrEqual(start);
+        expect(n, `${r.id} ${s.setting}`).toBeLessThanOrEqual(end);
+      }
+    }
+  });
+
+  it("the page's prescribed words appear in a quoted passage for that page", () => {
+    for (const r of rows) {
+      const quoted = r.askSources.map((s) => s.quote.toLowerCase()).join(" ");
+      for (const s of r.prescribed) {
+        if (s.setting === "levees") continue;
+        for (const v of s.values) expect(quoted, `${r.id} ${s.setting} ${v}`).toContain(v);
+      }
+    }
+  });
+});
+
+describe("the table states facts and holds no verdict words", () => {
+  it("contains none of: correct, incorrect, wrong, failed, mistake, properly", () => {
+    const text = JSON.stringify({ rows, FLOOD_SETTING_ORDER, FLOOD_STORM_LENGTHS, FLOOD_PAGE_TABLE_UNKNOWNS });
+    for (const w of ["correct", "incorrect", "wrong", "failed", "mistake", "properly"]) {
+      expect(text, w).not.toMatch(new RegExp(`\\b${w}\\b`, "i"));
+    }
+  });
+
+  it("every flag has a kind, a field and some text", () => {
+    for (const r of rows) {
+      for (const f of r.flags) {
+        expect(["disagreement", "unknown", "note"]).toContain(f.kind);
+        expect(f.text.length, r.id).toBeGreaterThan(20);
+      }
+    }
+  });
+});
