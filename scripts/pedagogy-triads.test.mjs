@@ -151,11 +151,18 @@ test('no sign reads in the first person: first-person statements use a proposed 
     for (const w of d.signWordings) {
       assert.equal(w.approved, true, w.id);
       assert.equal(w.approval.date, '2026-12-03', w.id);
-      assert.equal(w.shownToStudents, false, w.id);
+      // Plan 012 G13d: shown by the sibling poser where a page has the family (wildfire: true); the flood page does not use the poser yet (false)
+      assert.equal(w.shownToStudents, sim === W, w.id);
       assert.match(w.status, /^APPROVED 2026-12-03, NOT IN ANY TABLE/, w.id);
+      assert.match(w.status, /sign-wordings table/, w.id);
     }
   }
-  assert.equal(docOf(W).signWordings.length + docOf(F).signWordings.length, 11);
+  // Plan 012 G13d: the owner's "3) accept the wordings." added eight (ST-X-001 with wildfire): wildfire 6 + 6, flood 5 + 2.
+  assert.equal(docOf(W).signWordings.length, 12);
+  assert.equal(docOf(F).signWordings.length, 7);
+  assert.deepEqual(docOf(W).signWordings.filter((w) => w.forSiblingPoser).map((w) => w.for), ['ST-W-002', 'ST-W-005', 'ST-X-001', 'ST-W-004', 'ST-W-030', 'ST-W-042']);
+  assert.deepEqual(docOf(F).signWordings.filter((w) => w.forSiblingPoser).map((w) => w.for), ['ST-F-018', 'ST-F-025']);
+  assert.equal(docOf(W).signWordings.length + docOf(F).signWordings.length, 19);
   assert.equal(docOf(F).signWordings.some((w) => w.id === 'SW-F-R1'), false);
   assert.deepEqual(find(docOf(F), 'TR-F-13').positions[1].signWords, { source: 'proposal' });
   assert.equal(ctxF.table.get('ST-F-021').words, 'Where I put a levee matters, because water can go around the end of it.');
@@ -172,6 +179,41 @@ test('no sign reads in the first person: first-person statements use a proposed 
   const d3 = docOf(W);
   d3.signWordings.push({ ...d3.signWordings[0], id: 'SW-W-099', for: 'ST-W-002' });
   has(checkTriads(d3, ctxW), /sign wording SW-W-099 is on no sign/);
+});
+
+// Plan 012 G13d: an approved sign wording may be on no triad's sign only when it says forSiblingPoser: true.
+test('an approved sign wording on no sign needs forSiblingPoser: true; nothing else lets it through', () => {
+  for (const [sim, ctx] of [[W, ctxW], [F, ctxF]]) assert.deepEqual(checkTriads(docOf(sim), ctx), [], 'the data as committed is clean');
+  // accept: the committed unused wordings carry the field and pass; so does a new approved one
+  const d = docOf(W);
+  const sw = d.signWordings.find((w) => w.id === 'SW-W-002');
+  assert.equal(sw.forSiblingPoser, true);
+  assert.deepEqual(checkTriads(d, ctxW), []);
+  // reject: the same wording without the field is on no sign
+  const d2 = docOf(W);
+  delete d2.signWordings.find((w) => w.id === 'SW-W-002').forSiblingPoser;
+  has(checkTriads(d2, ctxW), /sign wording SW-W-002 is on no sign/);
+  // reject: a bad value of the field
+  for (const bad of [false, 'yes', 1, null]) {
+    const d3 = docOf(W);
+    d3.signWordings.find((w) => w.id === 'SW-W-002').forSiblingPoser = bad;
+    has(checkTriads(d3, ctxW), /sign wording SW-W-002: forSiblingPoser must be true when present/);
+  }
+  // reject: a proposed (not approved) wording on no sign, even with the field
+  const d4 = docOf(W);
+  const p = d4.signWordings.find((w) => w.id === 'SW-W-002');
+  Object.assign(p, { approved: false, shownToStudents: false, status: 'PROPOSED, NOT APPROVED' });
+  delete p.approval;
+  const e4 = checkTriads(d4, ctxW);
+  has(e4, /sign wording SW-W-002: forSiblingPoser is only for an approved sign wording/);
+  has(e4, /sign wording SW-W-002 is on no sign/);
+  // shownToStudents: a proposed wording must be false; an approved one must be a boolean
+  const d5 = docOf(W);
+  d5.signWordings.find((w) => w.id === 'SW-W-002').shownToStudents = 'yes';
+  has(checkTriads(d5, ctxW), /sign wording SW-W-002: is approved: shownToStudents must be true or false/);
+  const d6 = docOf(W);
+  Object.assign(d6.signWordings.find((w) => w.id === 'SW-W-002'), { approved: false, status: 'PROPOSED, NOT APPROVED', shownToStudents: true });
+  has(checkTriads(d6, ctxW), /sign wording SW-W-002: is not approved, so it must have shownToStudents: false/);
 });
 
 // Plan 012 G13b (2026-12-03): the mechanism rule.
