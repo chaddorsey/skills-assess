@@ -106,18 +106,26 @@ test('proposed wording with a forbidden word fails, and an approval must be reco
     d.proposals[0].words = `That would be ${w} to say.`;
     has(checkTriads(d, ctxF), new RegExp(`wording uses ${w}`));
   }
-  // Plan 012 G13b (2026-12-03): the owner approved seven proposals as drafted; PROP-F-O3 was edited and is proposed again.
+  // Plan 012 G13b (2026-12-03): the owner approved seven proposals as drafted, and on the same day PROP-F-O3 (edited) and
+  // PROP-W-C1; the one new sentence, PROP-W-C2 (TR-W-10's rework), is proposed.
   const state = (sim) => docOf(sim).proposals.map((p) => `${p.id} ${p.approved}`);
-  assert.deepEqual(state(W), ['PROP-W-R1 true', 'PROP-W-O1 true', 'PROP-W-O2 true', 'PROP-W-O3 true', 'PROP-W-C1 false']);
-  assert.deepEqual(state(F), ['PROP-F-R1 true', 'PROP-F-O1 true', 'PROP-F-O2 true', 'PROP-F-O3 false']);
+  assert.deepEqual(state(W), ['PROP-W-R1 true', 'PROP-W-O1 true', 'PROP-W-O2 true', 'PROP-W-O3 true', 'PROP-W-C1 true', 'PROP-W-C2 false']);
+  assert.deepEqual(state(F), ['PROP-F-R1 true', 'PROP-F-O1 true', 'PROP-F-O2 true', 'PROP-F-O3 true']);
   const o3 = docOf(F).proposals.find((p) => p.id === 'PROP-F-O3');
   assert.match(o3.words, /^It's better to sit through /);
-  assert.match(o3.status, /edited by the owner, completion by the orchestrating session, to be confirmed/);
+  assert.match(o3.status, /^APPROVED 2026-12-03 as edited by the owner, NOT IN ANY TABLE/);
+  assert.doesNotMatch(o3.truthNote, /Flag/);
+  assert.match(o3.truthNote, /ruled on 2026-12-03 \(D: keep\) that it stays an opinion/);
+  // answer A: PROP-F-R1 is impersonal, the first-person wording kept in previous
+  const r1 = docOf(F).proposals.find((p) => p.id === 'PROP-F-R1');
+  assert.equal(r1.words, 'Where levees are placed along the river does not matter.');
+  assert.equal(r1.previous[0].words, 'Where I put a levee along the river does not matter.');
+  assert.equal(r1.previous[0].date, '2026-12-03');
   for (const sim of [W, F]) for (const p of docOf(sim).proposals) assert.equal(p.shownToStudents, false, p.id);
   const d = docOf(W);
-  const c1 = d.proposals.find((p) => p.id === 'PROP-W-C1');
-  c1.approved = true;
-  has(checkTriads(d, ctxW), /PROP-W-C1 is approved, so it needs approval/);
+  const c2 = d.proposals.find((p) => p.id === 'PROP-W-C2');
+  c2.approved = true;
+  has(checkTriads(d, ctxW), /PROP-W-C2 is approved, so it needs approval/);
   const d2 = docOf(W);
   d2.proposals[0].status = 'APPROVED 2026-12-03';
   has(checkTriads(d2, ctxW), /PROP-W-R1 is approved: its status must begin APPROVED and say NOT IN ANY TABLE/);
@@ -138,8 +146,17 @@ test('no sign reads in the first person: first-person statements use a proposed 
       const text = p.signWords.source === 'signWording' ? sws.get(p.signWords.id).words : p.statement ? ctx.table.get(p.statement).words : props.get(p.proposal).words;
       assert.deepEqual(firstPersonIn(text), [], `${t.id} ${p.statement ?? p.proposal}`);
     }
-    for (const w of d.signWordings) assert.equal(w.approved, false, w.id);
+    // the owner approved all twelve sign wordings on 2026-12-03 (SW-F-R1 became PROP-F-R1's own wording); none is in a table
+    for (const w of d.signWordings) {
+      assert.equal(w.approved, true, w.id);
+      assert.equal(w.approval.date, '2026-12-03', w.id);
+      assert.equal(w.shownToStudents, false, w.id);
+      assert.match(w.status, /^APPROVED 2026-12-03, NOT IN ANY TABLE/, w.id);
+    }
   }
+  assert.equal(docOf(W).signWordings.length + docOf(F).signWordings.length, 11);
+  assert.equal(docOf(F).signWordings.some((w) => w.id === 'SW-F-R1'), false);
+  assert.deepEqual(find(docOf(F), 'TR-F-13').positions[1].signWords, { source: 'proposal' });
   assert.equal(ctxF.table.get('ST-F-021').words, 'Where I put a levee matters, because water can go around the end of it.');
   // a first-person statement put back on its card wording fails
   const d = docOf(F);
@@ -159,8 +176,19 @@ test('no sign reads in the first person: first-person statements use a proposed 
 // Plan 012 G13b (2026-12-03): the mechanism rule.
 test('the mechanism rule: a sign naming a mechanism says how a run settles it', () => {
   const count = (sim, rule) => docOf(sim).triads.flatMap((t) => t.positions).filter((p) => p.mechanism?.rule === rule).length;
-  assert.deepEqual([count(W, 'refutable'), count(W, 'shown'), count(W, 'awaiting-owner')], [11, 0, 1]);
+  // Plan 012 G13b (2026-12-03, the owner's answer C): TR-W-10 reworked; the awaiting-owner exception is gone.
+  assert.deepEqual([count(W, 'refutable'), count(W, 'shown'), count(W, 'awaiting-owner')], [11, 0, 0]);
   assert.deepEqual([count(F, 'refutable'), count(F, 'shown'), count(F, 'awaiting-owner')], [2, 2, 0]);
+  const t10 = find(docOf(W), 'TR-W-10');
+  assert.equal(t10.target.statement, 'ST-W-021');
+  assert.deepEqual(t10.positions.map((p) => p.statement ?? p.proposal), ['PROP-W-C2', 'ST-W-022', 'ST-W-028']);
+  assert.ok(t10.withoutTarget);
+  assert.equal(ctxW.claims.get('ST-W-021').claimKind, 'mechanism');
+  const d7 = docOf(W);
+  Object.assign(find(d7, 'TR-W-10').positions[0], { proposal: undefined, statement: 'ST-W-021', proposed: false, signWords: { source: 'table' }, stance: 'target', truth: true, mechanism: { rule: 'awaiting-owner', question: 'x' } });
+  delete find(d7, 'TR-W-10').positions[0].proposal;
+  find(d7, 'TR-W-10').withoutTarget = '';
+  has(checkTriads(d7, ctxW), /ST-W-021 names a mechanism: the sign must say how a run settles it/);
   const d = docOf(W);
   delete find(d, 'TR-W-04').positions[1].mechanism;
   has(checkTriads(d, ctxW), /TR-W-04: sign 2: ST-W-012 names a mechanism: the sign must say how a run settles it/);
@@ -178,8 +206,8 @@ test('the mechanism rule: a sign naming a mechanism says how a run settles it', 
   has(checkTriads(d5, ctxW), /ST-W-001 names no mechanism/);
   // a mechanism unknown in the model is never on a sign: ST-W-023 (unknown) put on a sign
   const d6 = docOf(W);
-  Object.assign(find(d6, 'TR-W-10').positions[1], { statement: 'ST-W-023', truth: 'unknown', mechanism: { rule: 'awaiting-owner', question: 'x' } });
-  has(checkTriads(d6, ctxW), /only a mechanism true in the model may await the owner/);
+  Object.assign(find(d6, 'TR-W-10').positions[1], { statement: 'ST-W-023', truth: 'unknown', mechanism: { rule: 'refutable', refutedBy: 'ST-W-021', run: 'x' } });
+  has(checkTriads(d6, ctxW), /mechanism rule refutable needs a statement false in the model, not "unknown"/);
 });
 
 // Plan 012 G13b (2026-12-03): the owner's marks on particular triads.
@@ -188,7 +216,11 @@ test('the owner\'s marks: ST-W-048 is on no triad, TR-W-20 targets the effect, T
   const w = docOf(W);
   assert.equal(find(w, 'TR-W-20').target.statement, 'ST-W-011');
   assert.deepEqual(find(w, 'TR-W-20').positions.map((p) => p.statement), ['ST-W-011', 'ST-W-020', 'ST-W-012']);
-  assert.deepEqual(w.triads.filter((t) => t.target.statement === 'ST-W-011').map((t) => t.id), ['TR-W-04', 'TR-W-05', 'TR-W-06', 'TR-W-07', 'TR-W-19', 'TR-W-20']);
+  // answer B (2026-12-03): TR-W-19 retired, five stay
+  assert.deepEqual(w.triads.filter((t) => t.target.statement === 'ST-W-011' && !t.retired).map((t) => t.id), ['TR-W-04', 'TR-W-05', 'TR-W-06', 'TR-W-07', 'TR-W-20']);
+  assert.deepEqual(w.triads.filter((t) => t.retired).map((t) => t.id), ['TR-W-19']);
+  assert.equal(find(w, 'TR-W-19').retired.date, '2026-12-03');
+  for (const t of w.triads) for (const a of t.alternativeTo || []) assert.notEqual(a.triad, 'TR-W-19', t.id);
   assert.deepEqual(find(w, 'TR-W-01').positions.map((p) => p.statement ?? p.proposal), ['ST-W-001', 'PROP-W-R1', 'PROP-W-C1']);
   assert.deepEqual(find(w, 'TR-W-03').positions[2].signWords, { source: 'signWording', id: 'SW-W-009' });
   assert.match(w.signWordings.find((x) => x.id === 'SW-W-009').words, /, because /);
@@ -228,7 +260,7 @@ test('the sheet quotes the table\'s wording at render time and marks proposals',
   assert.match(sheet, /"CHANGED WORDS FOR THE TEST\."/);
   // Plan 012 G13b (2026-12-03): proposals the owner approved are marked APPROVED, NOT IN ANY TABLE; the rest PROPOSED.
   for (const p of docOf(F).proposals) assert.ok(sheet.includes(`${p.approved ? `APPROVED ${p.approval.date}, NOT IN ANY TABLE` : 'PROPOSED, NOT APPROVED'}: "${p.words}"`), p.id);
-  for (const w of docOf(F).signWordings) assert.ok(sheet.includes(`PROPOSED, NOT APPROVED: "${w.words}"`), w.id);
+  for (const w of docOf(F).signWordings) assert.ok(sheet.includes(`${w.approved ? `APPROVED ${w.approval.date}, NOT IN ANY TABLE` : 'PROPOSED, NOT APPROVED'}: "${w.words}"`), w.id);
   assert.match(sheet, /Owner: keep \| change: \| drop/);
 });
 
@@ -248,4 +280,38 @@ test('two renders are identical and the summary counts match the data', () => {
   // Plan 012 G2b (2026-12-03): 0 -> 3, ST-W-048, 049 and 050 (approved after the sign-length snapshot).
   // Plan 012 G13b (2026-12-03): 3 -> 2, ST-W-048 withdrawn.
   assert.deepEqual(sw.unmeasured, ['ST-W-049', 'ST-W-050']);
+});
+
+// Plan 012 G13b (2026-12-03, the owner's answer B): a retired triad stays in the file and is left out of the counts.
+test('a retired triad is checked, kept, listed at the end of the sheet, and left out of every count', () => {
+  const d = docOf(W), sum = summarize(d, ctxW);
+  assert.equal(d.triads.length, 21);
+  assert.equal(sum.triads.length, 20);
+  assert.deepEqual(sum.retired.map((t) => t.id), ['TR-W-19']);
+  assert.ok(!sum.triads.some((t) => t.id === 'TR-W-19'));
+  assert.ok(!(sum.per.get('ST-W-011') || []).includes('TR-W-19'));
+  assert.deepEqual(sum.byTarget.get('ST-W-011'), ['TR-W-04', 'TR-W-05', 'TR-W-06', 'TR-W-07', 'TR-W-20']);
+  const sheet = renderSheet(d, ctxW);
+  const tail = sheet.slice(sheet.indexOf('## Retired'));
+  assert.match(tail, /\*\*TR-W-19\*\* \(opinion; target ST-W-011/);
+  assert.ok(!sheet.slice(0, sheet.indexOf('## Retired')).includes('#### TR-W-19'));
+  // the three kinds of wording, mutually exclusive, add up to the active triads
+  for (const [dd, ctx] of [[d, ctxW], [docOf(F), ctxF]]) {
+    const s2 = summarize(dd, ctx);
+    assert.equal(s2.allTable.length + s2.usingApprovedNotInTable.length + s2.usingProposed.length, s2.triads.length);
+  }
+  assert.deepEqual(sum.usingProposed.map((t) => t.id), ['TR-W-10']);
+  assert.deepEqual(summarize(docOf(F), ctxF).usingProposed, []);
+  // a retired triad needs its record, lists no alternatives, and nobody lists it as an alternative
+  const d2 = docOf(W);
+  delete find(d2, 'TR-W-19').retired.how;
+  has(checkTriads(d2, ctxW), /TR-W-19: is retired, so it needs retired/);
+  const d3 = docOf(W);
+  find(d3, 'TR-W-04').alternativeTo.push({ triad: 'TR-W-19', differs: 'x' });
+  has(checkTriads(d3, ctxW), /alternativeTo names TR-W-19, which is retired/);
+  // a retired triad serves nothing: a claim only it served has no triad
+  const d4 = docOf(W);
+  find(d4, 'TR-W-04').serves = find(d4, 'TR-W-04').serves.filter((x) => x !== 'ST-W-013');
+  find(d4, 'TR-W-19').serves.push('ST-W-013');
+  has(checkTriads(d4, ctxW), /claim record ST-W-013 has no triad/);
 });

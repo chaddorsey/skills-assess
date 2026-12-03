@@ -32,3 +32,14 @@ Date: 2026-12-03
 | id | words | node | pages | responses | leads-to | claim | decision | new wording | reviewer |
 |---|---|---|---|---|---|---|---|---|---|
 | ST-F-032 | A flood can keep going after the rain stops, because water is still flowing down the river from upstream. | K-LP-F-C4 | lesson:F:a1p7, lesson:F:a2p1, lesson:F:a5p2 | agree and support, disagree and refute, wonder and test | none | claim: effect | edit | A flood can keep going after the rain stops. | Chad Dorsey (the owner's direction on TR-F-05; the shortened wording to be confirmed by the owner) |
+
+## Confirmed by the owner (2026-12-03)
+
+The owner has now confirmed the shortened wording. The orchestrator put the fifteen wordings to the owner
+(`docs/completion/012-G13b.md`, "Wording awaiting the owner"; item 1 is ST-F-032's card wording, "A flood can keep
+going after the rain stops."), and the owner answered, verbatim: "Approve 1-15; A) yes; B) retire TR-W-19; C) rework;
+D) keep" (`docs/completion/012-G13b.md`, "The owner's answers (2026-12-03)"). The row above is therefore the owner's
+decision, not only his direction applied by the orchestrating session; the parenthesis in its reviewer cell ("the
+shortened wording to be confirmed by the owner") is satisfied. The row, and so the reader's output and the generated
+table, are left exactly as they were: the confirmation is recorded here in prose, which the reader ignores (it reads
+only the lines that begin with a pipe).

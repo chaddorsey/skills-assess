@@ -7,7 +7,7 @@
     "date": "2026-12-03",
     "by": "the owner",
     "how": "Marked on a private review page (38 triads, 8 proposals, 6 questions); the marks are saved verbatim in docs/pedagogy/review/answers-2026-12-03-triads/responses.json with the questions in questions.json beside it, and recorded in docs/completion/012-G13.md, The owner's marks (2026-12-03).",
-    "applied": "Plan 012 G13b (docs/completion/012-G13b.md). The proposals and sign wordings G13b drafted (status PROPOSED, NOT APPROVED) await the owner."
+    "applied": "Plan 012 G13b (docs/completion/012-G13b.md). The owner's answers of 2026-12-03 (\"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\") are applied in that note's last section: the fifteen wordings are approved, TR-W-19 is retired, TR-W-10 is reworked, PROP-F-O3 stays an opinion. Wording still PROPOSED, NOT APPROVED: only what that section lists."
   },
   "owner_rulings": [
     "The owner, 2026-12-03: \"yes, we'll need a 'Can't test -- this statement is an opinion.' option\" (unit G15, not built): a triad with an untestable sign has needs [\"G15\"].",
@@ -18,11 +18,12 @@
     "Q3: the bank stays free of pages; a chooser (a script or a model) combines it with the page the student is on. The owner's note: \"Ideally we'll get to the open page for this; for other sequential cases, it will likely be tied\".",
     "Q4: ST-F-024 gets no Agree; TR-F-11 stays only as the example of an untestable sign. Q5: the eight proposed rivals and opinions were reviewed in one batch (the proposals below carry the result). Q6: no triad for the four wildfire claims the model cannot show (ST-W-007, 023, 029, 038); ST-W-023 and 029 are revisited after the G5b measurement.",
     "No first person on a family sign. The owner on TR-F-13: \"\\\"Where levees are…\\\" \\\"Where levees are located/placed\\\" -- not \\\"I\\\" since the student is refuting the family member but taking on the claim\"; on TR-F-01 and TR-F-02: \"\\\"I picked\\\" doesn't work for family signs\". Every position's signWords says what its sign reads; a statement written in the first person reads on the sign in a sign wording (signWordings), proposed for the owner's approval; the statement card keeps the approved wording.",
-    "The mechanism rule. The owner on TR-W-04: \"Mechanism stuff is something we need to think about differently -- we need to identify ways to refute or test mechanisms if we're going to put them on cards\"; on TR-W-05: \"This last one is refutable in this case -- incorrect statements that pose a mechanism are okay, because they can be proven wrong so the mechanism must also be flawed\"; on the gap statement GAP-W-10 (ST-W-048, withdrawn): \"I'd take this out -- too tied to untestable mechanism so it confuses and carries the potential of reinforcing the wrong mechanism without any chance to deny it\". So a sign may carry a statement that names a mechanism only if (a) it is false in the model and a named run or comparison refutes it (the sign records which G3 entry: mechanism.refutedBy), or (b) it is true and a run can show the mechanism itself (mechanism.shownBy and the G3 read). A true mechanism the model cannot test is never on a sign; one the owner kept before this rule is marked awaiting-owner with the question."
+    "The mechanism rule. The owner on TR-W-04: \"Mechanism stuff is something we need to think about differently -- we need to identify ways to refute or test mechanisms if we're going to put them on cards\"; on TR-W-05: \"This last one is refutable in this case -- incorrect statements that pose a mechanism are okay, because they can be proven wrong so the mechanism must also be flawed\"; on the gap statement GAP-W-10 (ST-W-048, withdrawn): \"I'd take this out -- too tied to untestable mechanism so it confuses and carries the potential of reinforcing the wrong mechanism without any chance to deny it\". So a sign may carry a statement that names a mechanism only if (a) it is false in the model and a named run or comparison refutes it (the sign records which G3 entry: mechanism.refutedBy), or (b) it is true and a run can show the mechanism itself (mechanism.shownBy and the G3 read). A true mechanism the model cannot test is never on a sign; one the owner kept before this rule was reworked (TR-W-10, 2026-12-03) so that it meets the rule.",
+    "The owner, 2026-12-03, on the fifteen wordings and four decisions: \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\". 1 to 15 approved as worded (ST-F-032's card wording confirmed; PROP-F-O3, PROP-W-C1 and the twelve sign wordings approved); A, PROP-F-R1's card wording is the impersonal form too; B, TR-W-19 retired (ST-W-011 keeps TR-W-04, 05, 06, 07, 20); C, TR-W-10 reworked to meet the mechanism rule (one new sentence, PROP-W-C2, proposed); D, PROP-F-O3 stays an opinion. Applied in docs/completion/012-G13b.md, \"The owner's answers applied\"."
   ],
   "conventions": [
     "A triad is three positions, one per sibling sign, that a family dispute could put up at a claim. The student picks one sign and tries to bolster or refute it with runs (plan 007 T6: picking a sign opens the statement card for that statement; Agree and Disagree cite runs, Wonder takes a prediction). Every position is built so that its path leads back to the target claim: by confirming it, or by refuting a rival of it. An untestable position (an opinion, a decision, or a statement about the world this simulation cannot settle) is the exception: its path ends at seeing that no run can settle it.",
-    "Approved wording is never copied here. A position names an approved statement by id (statement, proposed: false); the sheet quotes its words from packages/contracts/src/statements/wildfire.ts at render time. A position that needs wording no table holds names a proposal (proposal, proposed: true); the proposal's words are in proposals, marked PROPOSED, NOT APPROVED, approved: false and shownToStudents: false. Opinion statements are proposals by definition: none is in a statement table (the owner approved three on 2026-12-03, below).",
+    "Approved wording is never copied here. A position names an approved statement by id (statement, proposed: false); the sheet quotes its words from packages/contracts/src/statements/wildfire.ts at render time. A position that needs wording no table holds names a proposal (proposal, proposed: true); the proposal's words are in proposals, marked PROPOSED, NOT APPROVED (approved: false) or, once the owner approves them, APPROVED, NOT IN ANY TABLE (approved: true with an approval record); shownToStudents is false either way. Opinion statements are proposals by definition: none is in a statement table (the owner approved the opinions as drafted on 2026-12-03, PROP-F-O3 as he edited it).",
     "truth is G1's record (docs/pedagogy/store/authored/claims-wildfire.json, trueInModel: true, false or \"unknown\") for a claim statement, copied so the sheet can show it and checked against G1 by the script; \"not-a-claim\" for an approved statement G1 lists as an \"about\" statement (procedure, representation, variation, risk, model limits); \"not-testable\" for a position no run can settle. A proposal's truth is reasoned from G1 in its truthNote. Nothing here says what the model does beyond G1's records and the quoted sources.",
     "stance is the position's relation to the target: target (the target claim itself), against (a rival: if it held, the target would not), beside (true or open, and compatible with the target: a narrower or broader version, a condition, a procedure whose run is the target's run), untestable (no run can settle it). endsAt follows the stance: target and beside end at confirms-target, against at refutes-rival, untestable at cannot-be-tested.",
     "established is true when G1's records (or the teacher-edition answers G1 quotes) settle what the runs on this path show; false when G1 leaves the claim on the path unknown, or the path rests on an \"about\" statement whose result no record holds. An untestable position has established false: there is no run result to establish.",
@@ -32,9 +33,10 @@
     "responses.missing lists any position whose approved statement does not allow agree or disagree on the statement card (the table's responses); bolstering and refuting need both, so such a triad is flagged (affected: true). Derived from the table and checked.",
     "serves lists the claim records this triad is an entry point for: its target and any claim statement on its signs that the triad lets a student work on. Every claim record of wildfire is served by a triad or listed in noTriad with a reason.",
     "No rule chooses a triad and nothing on the page reads this file. Which sibling holds which sign is left open (T6 gives signs to siblings in turn).",
-    "signWords (plan 012 G13b) says what the sibling's sign reads: {\"source\": \"table\"} is the approved wording, by reference; {\"source\": \"proposal\"} is the proposal's words; {\"source\": \"signWording\", \"id\"} is an entry of signWordings, a draft of the same statement for a sign (no first person: I, me, my, we, our, us as whole words). Impersonal where possible; second person where the statement is about the reader's own act or judgement; the meaning and as many of the approved words as possible kept. A sign wording is PROPOSED, NOT APPROVED and shown to no student until the owner approves it, and the statement card is not changed by it. Checked by the script: no sign reads in the first person.",
-    "mechanism (plan 012 G13b) is required on every sign whose statement names a mechanism (G1 claimKind \"mechanism\", or a proposal with namesMechanism: true): rule \"refutable\" (false in the model; refutedBy is the sign's own G3 comparison, run says what it shows), \"shown\" (true in the model; shownBy and read name the G3 read that shows the mechanism itself) or \"awaiting-owner\" (true, no run shows the mechanism, and the owner kept the triad before the rule: question puts it to the owner). Checked by the script.",
-    "Proposals the owner has approved (plan 012 G13b, from the marks of 2026-12-03) have approved: true, an approval record, and a status beginning APPROVED that says NOT IN ANY TABLE: they are still shown to no student until they are in a statement table. A proposal that is a claim says whether it names a mechanism (namesMechanism)."
+    "signWords (plan 012 G13b) says what the sibling's sign reads: {\"source\": \"table\"} is the approved wording, by reference; {\"source\": \"proposal\"} is the proposal's words; {\"source\": \"signWording\", \"id\"} is an entry of signWordings, a draft of the same statement for a sign (no first person: I, me, my, we, our, us as whole words). Impersonal where possible; second person where the statement is about the reader's own act or judgement; the meaning and as many of the approved words as possible kept. A sign wording is approved (the owner, 2026-12-03: all twelve of the first pass) or, if a later one is drafted, PROPOSED, NOT APPROVED; either way it is shown to no student until the feature that shows signs is built and approved, and the statement card is not changed by it. Checked by the script: no sign reads in the first person.",
+    "mechanism (plan 012 G13b) is required on every sign whose statement names a mechanism (G1 claimKind \"mechanism\", or a proposal with namesMechanism: true): rule \"refutable\" (false in the model; refutedBy is the sign's own G3 comparison, run says what it shows), \"shown\" (true in the model; shownBy and read name the G3 read that shows the mechanism itself). A true mechanism no run shows is on no sign (the check allows no other rule; \"awaiting-owner\" existed until 2026-12-03). Checked by the script.",
+    "Proposals the owner has approved (plan 012 G13b, from the marks of 2026-12-03) have approved: true, an approval record, and a status beginning APPROVED that says NOT IN ANY TABLE: they are still shown to no student until they are in a statement table. A proposal that is a claim says whether it names a mechanism (namesMechanism).",
+    "Approved sign wordings and approved proposals (the owner, 2026-12-03) carry approved: true, an approval record and a status beginning APPROVED that says NOT IN ANY TABLE; they are shown to no student until the feature that shows signs is built and approved. A sign wording that equals the card wording is not kept (use source table or proposal). A retired triad (the owner, 2026-12-03) has retired: { date, by, how, why }: it stays in the file and is checked, and is left out of every count, of the claims served and of the alternatives; the sheet lists it at the end. An opinion has no kind in the statement tables: an approved opinion proposal stays in this file until unit G15."
   ],
   "kinds": {
     "rival-pair-plus-third": "the target, a rival of it, and a third position of another sort (a narrower or broader version, a condition, a procedure whose run is the target's run); the rival and the target disagree, the third pulls toward one of them.",
@@ -152,13 +154,30 @@
       "id": "PROP-W-C1",
       "kind": "claim",
       "words": "The drier the plants are, the faster a fire spreads through them.",
-      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
-      "approved": false,
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: shown to no student until it is entered in a statement table through the statement review (a claim unknown in the model; it needs the sim's drought levels compared with each other, G1)",
+      "approved": true,
       "shownToStudents": false,
       "namesMechanism": false,
       "truth": "unknown",
       "truthNote": "G1 records ST-W-001 true for No Drought against a drier level (tg:W:27661:1); no record compares the drier levels with each other, so whether each step of drought makes the fire faster is not established.",
-      "why": "TR-W-01's third sign, rebuilt on the owner's mark (\"make them about testing something the main claim is stating or trying rather than general\"): it says more than the target (every step of drought, not one), and the drought runs that test the target also test it."
+      "why": "TR-W-01's third sign, rebuilt on the owner's mark (\"make them about testing something the main claim is stating or trying rather than general\"): it says more than the target (every step of drought, not one), and the drought runs that test the target also test it.",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03, item 3 of the fifteen wordings, in the answer \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\" (docs/completion/012-G13b.md, \"The owner's answers (2026-12-03)\")."
+      }
+    },
+    {
+      "id": "PROP-W-C2",
+      "kind": "claim",
+      "words": "A forest where every fire has been put out for many years can burn a larger area.",
+      "status": "PROPOSED, NOT APPROVED: shown to no student until the owner approves its wording through the same review as the statement tables",
+      "approved": false,
+      "shownToStudents": false,
+      "namesMechanism": false,
+      "truth": true,
+      "truthNote": "It is ST-W-021 without its reason. G1 records ST-W-021 true in the model on the teacher edition's tg:W:27676:1 (\"The simulation shows that the fire spreads farther in the forest with suppression than in the forest without suppression.\", settles: model); that evidence is about the larger burn, which is all this sentence says.",
+      "why": "Plan 012 G13b, owner's answer C (rework TR-W-10) of 2026-12-03: ST-W-021 names a mechanism (more dead fuel on the ground) that no G3 read shows (G3 flags that whether the map draws the dead vegetation is not established) and no run refutes, so by the mechanism rule it cannot be on a sign. No approved statement states the larger burn without the dead fuel (ST-W-022 and ST-W-028 are already on the triad; ST-W-023, 029 and 038 are unknown mechanisms; ST-W-050 is about firelines), so one sentence is proposed: the same shortening the owner directed for ST-F-032 (\"Take out mechanism that can't be proven correct.\")."
     }
   ],
   "signWordings": [
@@ -166,56 +185,86 @@
       "id": "SW-W-003",
       "for": "ST-W-003",
       "words": "Where the spark is put in a zone does not change how the fire spreads.",
-      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
-      "approved": false,
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "approved": true,
       "shownToStudents": false,
-      "why": "ST-W-003 is in the first person (\"Where I put the spark\"): impersonal on the sign; the meaning and the other words unchanged."
+      "why": "ST-W-003 is in the first person (\"Where I put the spark\"): impersonal on the sign; the meaning and the other words unchanged.",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03, item 5 of the fifteen wordings, in the answer \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\" (docs/completion/012-G13b.md, \"The owner's answers (2026-12-03)\")."
+      }
     },
     {
       "id": "SW-W-009",
       "for": "ST-W-009",
       "words": "When you change only the wind speed, you should keep the spark in the same spot, because moving the spark can change how the fire spreads.",
-      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
-      "approved": false,
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "approved": true,
       "shownToStudents": false,
       "why": "ST-W-009 is in the first person (\"When I change\", \"I should\"): second person, since it is about the reader's own act. The reason is added on the owner's mark on TR-W-03 (\"for the third, I should __ because ____ -- see if we can add a rationale that will allow this to be confirmed or refuted instead of just a \\\"should\\\"\"): runs that move only the spark confirm or refute it (G1 records ST-W-003, which says the spark's place does not change the spread, false in the model).",
-      "changesMeaning": "Adds a reason the approved card wording does not have. If the owner approves it, the card for this sign (ST-W-009) would show the approved wording without the reason, unless the statement itself is edited to match or the sign becomes a new statement: for the owner."
+      "changesMeaning": "Approved 2026-12-03 as worded. It still adds a reason the approved card wording does not have, so the card for this sign (ST-W-009) shows the wording without the reason; whether to edit ST-W-009 to match, make the reasoned sentence a new statement, or leave the difference was not answered and stays open.",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03, item 4 of the fifteen wordings, in the answer \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\" (docs/completion/012-G13b.md, \"The owner's answers (2026-12-03)\")."
+      }
     },
     {
       "id": "SW-W-010",
       "for": "ST-W-010",
       "words": "Wind helps a fire sometimes and not other times, so no one can say wind makes it spread faster.",
-      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
-      "approved": false,
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "approved": true,
       "shownToStudents": false,
-      "why": "ST-W-010 is in the first person (\"I cannot say\"): impersonal on the sign; the meaning and the other words unchanged."
+      "why": "ST-W-010 is in the first person (\"I cannot say\"): impersonal on the sign; the meaning and the other words unchanged.",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03, item 6 of the fifteen wordings, in the answer \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\" (docs/completion/012-G13b.md, \"The owner's answers (2026-12-03)\")."
+      }
     },
     {
       "id": "SW-W-040",
       "for": "ST-W-040",
       "words": "Finding the steepness of a line on the graph doesn't tell you about the fire.",
-      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
-      "approved": false,
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "approved": true,
       "shownToStudents": false,
-      "why": "ST-W-040 is in the first person (\"tell me\"): second person, since it is about what the reader can learn from the graph."
+      "why": "ST-W-040 is in the first person (\"tell me\"): second person, since it is about what the reader can learn from the graph.",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03, item 7 of the fifteen wordings, in the answer \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\" (docs/completion/012-G13b.md, \"The owner's answers (2026-12-03)\")."
+      }
     },
     {
       "id": "SW-W-041",
       "for": "ST-W-041",
       "words": "Where the firelines and helitacks are put changes which towns the fire reaches.",
-      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
-      "approved": false,
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "approved": true,
       "shownToStudents": false,
-      "why": "ST-W-041 is in the first person (\"Where I put\"): impersonal on the sign, as the owner's \"Where levees are placed\"; the other words unchanged."
+      "why": "ST-W-041 is in the first person (\"Where I put\"): impersonal on the sign, as the owner's \"Where levees are placed\"; the other words unchanged.",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03, item 8 of the fifteen wordings, in the answer \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\" (docs/completion/012-G13b.md, \"The owner's answers (2026-12-03)\")."
+      }
     },
     {
       "id": "SW-W-043",
       "for": "ST-W-043",
       "words": "You can improve your plan by trying different placements and comparing the runs.",
-      "status": "PROPOSED, NOT APPROVED: a sign wording, shown to no student until the owner approves it; the statement card keeps the approved wording",
-      "approved": false,
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "approved": true,
       "shownToStudents": false,
-      "why": "ST-W-043 is in the first person (\"I can improve my plan\"): second person, since it is about the reader's own plan."
+      "why": "ST-W-043 is in the first person (\"I can improve my plan\"): second person, since it is about the reader's own plan.",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03, item 9 of the fifteen wordings, in the answer \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\" (docs/completion/012-G13b.md, \"The owner's answers (2026-12-03)\")."
+      }
     }
   ],
   "triads": [
@@ -345,7 +394,7 @@
         "affected": false
       },
       "flags": [
-        "PROP-W-R1 is approved wording not yet in any table and PROP-W-C1 is a proposal: the triad cannot be put up until both are in the table."
+        "PROP-W-R1 and PROP-W-C1 are approved wording not yet in any table: the triad cannot be put up until both are."
       ],
       "basis": [
         "G1 ST-W-001 (true, tg:W:27661:1).",
@@ -626,7 +675,7 @@
         "G3 reveal ST-W-006 and ST-W-010."
       ],
       "notes": [
-        "Changed on 2026-12-03 (plan 012 G13b) on the owner's mark (change: \"for the third, I should __ because ____ -- see if we can add a rationale that will allow this to be confirmed or refuted instead of just a \\\"should\\\"\"): the third sign reads in sign wording SW-W-009 (proposed), which adds a reason a run can confirm or refute and drops the first person. Its truth stays G1's for ST-W-009 (not-a-claim, a procedure); the reason it adds is a claim, which the card wording does not carry (a conflict for the owner)."
+        "Changed on 2026-12-03 (plan 012 G13b) on the owner's mark (change: \"for the third, I should __ because ____ -- see if we can add a rationale that will allow this to be confirmed or refuted instead of just a \\\"should\\\"\"): the third sign reads in sign wording SW-W-009 (approved 2026-12-03), which adds a reason a run can confirm or refute and drops the first person. Its truth stays G1's for ST-W-009 (not-a-claim, a procedure); the reason it adds is a claim, which the card wording does not carry (a conflict for the owner)."
       ]
     },
     {
@@ -767,10 +816,6 @@
         {
           "triad": "TR-W-07",
           "differs": "TR-W-07: heat at the top, and an opinion (G15)."
-        },
-        {
-          "triad": "TR-W-19",
-          "differs": "TR-W-19: gravity and oxygen with the target off the signs, and an opinion (G15)."
         },
         {
           "triad": "TR-W-20",
@@ -928,10 +973,6 @@
           "differs": "TR-W-07: heat at the top, and an opinion (G15)."
         },
         {
-          "triad": "TR-W-19",
-          "differs": "TR-W-19: gravity and oxygen with the target off the signs, and an opinion (G15)."
-        },
-        {
           "triad": "TR-W-20",
           "differs": "TR-W-20: more fuel at the top and gravity, each refuted by a named comparison."
         }
@@ -1085,10 +1126,6 @@
           "differs": "TR-W-07: heat at the top, and an opinion (G15)."
         },
         {
-          "triad": "TR-W-19",
-          "differs": "TR-W-19: gravity and oxygen with the target off the signs, and an opinion (G15)."
-        },
-        {
           "triad": "TR-W-20",
           "differs": "TR-W-20: more fuel at the top and gravity, each refuted by a named comparison."
         }
@@ -1110,7 +1147,7 @@
       ],
       "notes": [
         "Plan 012 G13b: its rival mechanism signs name the G3 comparison that refutes them (mechanism).",
-        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a proposed sign wording (signWords)."
+        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a sign wording (signWords; approved 2026-12-03, in no table)."
       ]
     },
     {
@@ -1239,10 +1276,6 @@
         {
           "triad": "TR-W-06",
           "differs": "TR-W-06: the spark's place making no difference, and more vegetation at the top."
-        },
-        {
-          "triad": "TR-W-19",
-          "differs": "TR-W-19: gravity and oxygen with the target off the signs, and an opinion (G15)."
         },
         {
           "triad": "TR-W-20",
@@ -1391,28 +1424,7 @@
           "why": "gravity is not in the model (G1 S6 on ST-W-012)."
         }
       ],
-      "alternativeTo": [
-        {
-          "triad": "TR-W-04",
-          "differs": "TR-W-04: two downhill intuitions, gravity and a rolling ball."
-        },
-        {
-          "triad": "TR-W-05",
-          "differs": "TR-W-05: wind instead of slope, and more oxygen at the top."
-        },
-        {
-          "triad": "TR-W-06",
-          "differs": "TR-W-06: the spark's place making no difference, and more vegetation at the top."
-        },
-        {
-          "triad": "TR-W-07",
-          "differs": "TR-W-07: heat at the top, and an opinion (G15)."
-        },
-        {
-          "triad": "TR-W-20",
-          "differs": "TR-W-20: more fuel at the top and gravity, each refuted by a named comparison."
-        }
-      ],
+      "alternativeTo": [],
       "signFit": {
         "ST-W-012": "measured: fits stagger",
         "ST-W-014": "measured: fits stagger",
@@ -1428,8 +1440,15 @@
         "The owner, 2026-12-03."
       ],
       "notes": [
-        "Plan 012 G13b: its rival mechanism signs name the G3 comparison that refutes them (mechanism)."
-      ]
+        "Plan 012 G13b: its rival mechanism signs name the G3 comparison that refutes them (mechanism).",
+        "Retired 2026-12-03 by the owner (answer B). Kept on file, not deleted; the check still validates it."
+      ],
+      "retired": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Retired by the owner on 2026-12-03 (answer B, \"retire TR-W-19\", in the answer \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\"; docs/completion/012-G13b.md, \"The owner's answers (2026-12-03)\").",
+        "why": "ST-W-011 had six triads against the one to three the owner asked for (Q1); five stay (TR-W-04, 05, 06, 07, 20). Its rivals ST-W-012 and ST-W-014 and its opinion PROP-W-O2 are each on another active triad. The record is kept in this file; it is left out of every count, of the claims served and of the alternatives."
+      }
     },
     {
       "id": "TR-W-20",
@@ -1572,10 +1591,6 @@
         {
           "triad": "TR-W-07",
           "differs": "TR-W-07: heat at the top, and an opinion (G15)."
-        },
-        {
-          "triad": "TR-W-19",
-          "differs": "TR-W-19: gravity and oxygen with the target off the signs, and an opinion (G15)."
         }
       ],
       "signFit": {
@@ -1870,21 +1885,17 @@
       "needs": [],
       "positions": [
         {
-          "statement": "ST-W-021",
-          "proposed": false,
-          "role": "the target claim (suppression history against burned area)",
-          "stance": "target",
+          "proposal": "PROP-W-C2",
+          "proposed": true,
+          "role": "the target's effect without its reason: a forest with every fire put out burns a larger area (proposed)",
+          "stance": "beside",
           "truth": true,
           "endsAt": "confirms-target",
           "established": true,
           "reveal": "ST-W-021",
           "leadsTo": "Bolstering it means Forest against Forest With Suppression with the rest held (G3), comparing burned area. G1 records the fire spreading farther in the forest with suppression.",
           "signWords": {
-            "source": "table"
-          },
-          "mechanism": {
-            "rule": "awaiting-owner",
-            "question": "ST-W-021 is a true mechanism (years of putting out every fire leave more dead fuel on the ground). The run shows the larger burned area; no G3 read shows the dead fuel itself (G3 flags that whether the simulation's map draws the dead vegetation is not established). By the mechanism rule a true mechanism no run can show is not on a sign, but you kept TR-W-10. Keep it on the sign, take it off, or first measure whether the map shows the dead fuel (G5b)?"
+            "source": "proposal"
           }
         },
         {
@@ -1980,7 +1991,7 @@
       ],
       "alternativeTo": [],
       "signFit": {
-        "ST-W-021": "measured: fits stagger",
+        "PROP-W-C2": "proposed: unmeasured",
         "ST-W-022": "measured: fits stagger",
         "ST-W-028": "measured: fits stagger"
       },
@@ -1991,11 +2002,13 @@
       "flags": [],
       "basis": [
         "G1 ST-W-021 (true), ST-W-022 (false), ST-W-028 (true).",
-        "G3 reveal ST-W-021 and ST-W-028."
+        "G3 reveal ST-W-021 and ST-W-028.",
+        "The owner, 2026-12-03 (answer C)."
       ],
       "notes": [
-        "Plan 012 G13b: fails the mechanism rule on its target (a true mechanism whose mechanism no G3 read shows); kept as the owner marked it, with the question on the sign (mechanism awaiting-owner)."
-      ]
+        "Reworked 2026-12-03 (plan 012 G13b, owner's answer C). Before: ST-W-021 was the target sign and failed the mechanism rule (a true mechanism whose dead fuel no G3 read shows; G3 flags that whether the map draws it is not established); it was marked awaiting the owner. Now: the first sign is PROP-W-C2, ST-W-021 without its reason (PROPOSED, to be reviewed); ST-W-022 and ST-W-028 are unchanged; the target stays ST-W-021, off the signs. The check passes with no exception."
+      ],
+      "withoutTarget": "ST-W-021 is the triad's target but is not on a sign: it names a mechanism (more dead fuel on the ground) that no G3 read shows and no run refutes, which the mechanism rule keeps off a sign. Its effect without the reason (PROP-W-C2), its false rival ST-W-022 and its true neighbour ST-W-028 are the three signs; the owner's rule is that a triad need not include the claim (\"triads don't absolutely have to include the claim, but often should\"), and every path here ends at ST-W-021's comparison."
     },
     {
       "id": "TR-W-11",
@@ -2255,7 +2268,7 @@
       ],
       "notes": [
         "ST-W-034 pulls against the target only loosely: it is about risk and variation (posed on a4p1).",
-        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a proposed sign wording (signWords)."
+        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a sign wording (signWords; approved 2026-12-03, in no table)."
       ]
     },
     {
@@ -2535,7 +2548,7 @@
         "G3 reveal ST-W-024, 027, 010."
       ],
       "notes": [
-        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a proposed sign wording (signWords)."
+        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a sign wording (signWords; approved 2026-12-03, in no table)."
       ]
     },
     {
@@ -3174,7 +3187,7 @@
       ],
       "notes": [
         "ST-X-003 is posed on a2p5 and ST-W-040 on a4p4; their own results are not model records.",
-        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a proposed sign wording (signWords)."
+        "Plan 012 G13b: a statement on its signs is in the first person; the sign reads in a sign wording (signWords; approved 2026-12-03, in no table)."
       ]
     }
   ],
