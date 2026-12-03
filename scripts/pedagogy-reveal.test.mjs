@@ -1,0 +1,224 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { ROOT } from './pedagogy/lib.mjs';
+import { REVEAL_SIMS, FLOOD_TABLE_FILE, checkReveal, loadContext, pagesOf, floodPagesFromPagesJson, run, summarise } from './pedagogy-reveal.mjs';
+
+const W = 'wildfire-model', F = 'flooding-model';
+const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+const docOf = (sim) => JSON.parse(readRoot(REVEAL_SIMS[sim].reveal));
+const ctxW = loadContext(W), ctxF = loadContext(F);
+const ctxOf = (sim) => (sim === W ? ctxW : ctxF);
+const has = (errs, re) => assert.ok(errs.some((e) => re.test(e)), errs.join('\n') || '(no errors)');
+const entry = (doc, id) => doc.entries.find((x) => x.id === id);
+const fullOn = (doc, id) => entry(doc, id).availableOn.filter((a) => a.offers === 'all').map((a) => a.page);
+const { WILDFIRE_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/wildfire-page-table.ts')).href);
+
+test('the repository reveal files pass the check', () => {
+  assert.deepEqual(checkReveal(docOf(W), ctxW), []);
+  assert.deepEqual(checkReveal(docOf(F), ctxF), []);
+});
+
+test('every claim record has exactly one reveal entry, and every entry is a claim record', () => {
+  for (const sim of [W, F]) {
+    const ids = docOf(sim).entries.map((x) => x.id);
+    assert.equal(new Set(ids).size, ids.length);
+    assert.deepEqual([...ids].sort(), ctxOf(sim).claims.claims.map((r) => r.id).sort());
+  }
+  const d = docOf(W);
+  const gone = d.entries.splice(1, 1)[0];
+  has(checkReveal(d, ctxW), new RegExp(`${gone.id} is a claim record with no reveal entry`));
+  const d2 = docOf(W);
+  d2.entries.push({ ...d2.entries[0] });
+  has(checkReveal(d2, ctxW), new RegExp(`${d2.entries[0].id} has 2 entries`));
+  const d3 = docOf(F);
+  d3.entries.push({ ...d3.entries[0], id: 'ST-F-999' });
+  has(checkReveal(d3, ctxF), /ST-F-999 has a reveal entry but is not a claim record/);
+});
+
+test('settings, tools, values, displays, outcomes, places and times must be in the vocabulary or the named list', () => {
+  const d = docOf(W);
+  entry(d, 'ST-W-001').vary[0].setting = 'humidity';
+  entry(d, 'ST-W-006').read[0].display = 'smoke-plume';
+  entry(d, 'ST-W-016').read[0].outcome = 'flame-height';
+  entry(d, 'ST-W-018').read[0].at = ['canyon'];
+  entry(d, 'ST-W-021').read[0].when = 'sunset';
+  entry(d, 'ST-W-008').hold[1].values = ['Desert'];
+  entry(d, 'ST-W-041').vary[0].tool = 'bulldozer-button';
+  const errs = checkReveal(d, ctxW);
+  has(errs, /ST-W-001 vary\[0\]: setting "humidity" is not in the wildfire vocabulary/);
+  has(errs, /ST-W-006 read\[0\]: display "smoke-plume" is neither/);
+  has(errs, /ST-W-016 read\[0\]: outcome "flame-height" is not in the wildfire vocabulary/);
+  has(errs, /ST-W-018 read\[0\]: place "canyon"/);
+  has(errs, /ST-W-021 read\[0\]: when "sunset" is not a named time/);
+  has(errs, /ST-W-008 hold\[1\]: "Desert" is not one of terrain's values/);
+  has(errs, /ST-W-041 vary\[0\]: tool "bulldozer-button" is not a control/);
+  const f = docOf(F);
+  entry(f, 'ST-F-005').vary[0].compare[0] = ['instant'];
+  has(checkReveal(f, ctxF), /ST-F-005 vary\[0\]: "instant" is not one of storm-length's values/);
+  const n = docOf(F);
+  n.named.push({ id: 'gauge-1', kind: 'place', plain: 'x', basis: [{ kind: 'reading', reason: 'x' }] });
+  has(checkReveal(n, ctxF), /named "gauge-1" is already in the vocabulary/);
+});
+
+// A second derivation, written apart from the script's: read the page table rows directly.
+test('every page an entry lists as offering all has every setting value, tool and display it names (wildfire, from the table)', () => {
+  const rows = new Map(WILDFIRE_PAGE_TABLE.map((r) => [r.id, r]));
+  const d = docOf(W);
+  let checked = 0;
+  for (const x of d.entries) for (const a of (x.availableOn || []).filter((a) => a.offers === 'all')) {
+    const r = rows.get(a.page);
+    assert.ok(r, `${x.id}: ${a.page} is not in WILDFIRE_PAGE_TABLE`);
+    const tools = [...(r.tools.fireLine ? ['fireline-button'] : []), ...(r.tools.helitack ? ['helitack-button'] : [])];
+    const offered = (s, v) => (s === 'wind-speed' ? v >= r.offered['wind-speed'].min && v <= r.offered['wind-speed'].max : ['drought', 'vegetation', 'terrain'].includes(s) ? r.offered[s].includes(v) : true);
+    for (const v of x.vary || []) {
+      if (v.tool) { if (v.compare.flat().some((y) => y !== 'not used')) assert.ok(tools.includes(v.tool), `${x.id} on ${a.page}: no ${v.tool}`); }
+      else for (const g of v.compare) assert.ok(g.some((y) => offered(v.setting, y)), `${x.id} on ${a.page}: ${v.setting} offers none of ${g}`);
+    }
+    for (const h of x.hold || []) for (const y of h.values || []) assert.ok(h.tool ? tools.includes(h.tool) : offered(h.setting, y), `${x.id} on ${a.page}: hold ${h.setting ?? h.tool} at ${y}`);
+    for (const rd of x.read) assert.ok(rd.display === 'map' || r.displays.includes(rd.display), `${x.id} on ${a.page}: no display ${rd.display}`);
+    checked++;
+  }
+  assert.ok(checked > 100, `only ${checked} page listings checked`);
+});
+
+test('every page an entry lists as offering all has every value, levee and display it names (flood, from pages.json and the documented defaults)', () => {
+  const pages = new Map(floodPagesFromPagesJson(JSON.parse(readRoot('apps/activity/src/sims/flooding-model/pages.json'))).map((p) => [p.id, p]));
+  for (const x of docOf(F).entries) for (const a of (x.availableOn || []).filter((a) => a.offers === 'all')) {
+    const p = pages.get(a.page);
+    for (const v of x.vary || []) for (const g of v.compare) assert.ok(g.some((y) => p.values[v.setting].includes(y)), `${x.id} on ${a.page}: ${v.setting}`);
+    for (const h of x.hold || []) for (const y of h.values || []) assert.ok(p.values[h.setting].includes(y), `${x.id} on ${a.page}: hold ${h.setting} ${y}`);
+    for (const rd of x.read) assert.ok(['map', 'time-slider', 'time-display'].includes(rd.display) || p.displays.includes(rd.display), `${x.id} on ${a.page}: ${rd.display}`);
+  }
+});
+
+test('availability is what the tables give: literal pages for claims that need a rare value, tool or display', () => {
+  const w = docOf(W), f = docOf(F);
+  assert.deepEqual(fullOn(w, 'ST-W-037'), ['a5p5']); // severe drought and a fire line
+  assert.deepEqual(fullOn(w, 'ST-W-044'), ['a5p5']);
+  assert.deepEqual(fullOn(w, 'ST-W-041'), ['a4p4', 'a4p6', 'a5p5']); // tools and towns
+  assert.deepEqual(fullOn(w, 'ST-W-024'), ['a3p4', 'a3p5', 'a4p6', 'a5p5']); // burn index
+  assert.deepEqual(fullOn(w, 'ST-W-021'), ['a3p3', 'a3p4', 'a3p5', 'a4p4', 'a4p6', 'a5p5']); // Forest With Suppression
+  assert.deepEqual(entry(w, 'ST-W-037').availableOn.filter((a) => a.offers === 'part').map((a) => [a.page, a.missing]), [['a4p4', ['drought Severe Drought']], ['a4p6', ['drought Severe Drought']]]);
+  assert.deepEqual(fullOn(f, 'ST-F-010'), ['a2p6', 'a3p4', 'a4p5', 'a4p7', 'a5p2', 'a5p4', 'a5p5']); // gauges
+  assert.deepEqual(fullOn(f, 'ST-F-019'), ['a4p5', 'a4p7', 'a5p5']); // levees
+  assert.deepEqual(fullOn(f, 'ST-F-029'), ['a5p5']); // extreme rain and levees
+  for (const id of ['ST-F-014', 'ST-F-015', 'ST-F-027', 'ST-F-028', 'ST-F-031']) assert.deepEqual(fullOn(f, id), [], `${id}: no page offers two maps`);
+  const d = docOf(W);
+  entry(d, 'ST-W-037').availableOn.push({ page: 'a2p3', offers: 'all' });
+  has(checkReveal(d, ctxW), /ST-W-037 availableOn differs from the page tables/);
+});
+
+test('summary counts and the claims no page can reveal', () => {
+  const sw = summarise(docOf(W), ctxW), sf = summarise(docOf(F), ctxF);
+  assert.deepEqual([sw.revealable.length, sw.cannot.length, sw.unknown.length, sw.nowhere.length], [24, 4, 7, 0]);
+  assert.deepEqual(sw.cannot, ['ST-W-007', 'ST-W-023', 'ST-W-029', 'ST-W-038']);
+  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [21, 0, 4, 5]);
+  assert.deepEqual(sf.nowhere, ['ST-F-014', 'ST-F-015', 'ST-F-027', 'ST-F-028', 'ST-F-031']);
+});
+
+test('a true claim needs conditions or cannotShow; an unknown claim needs settles; a known one has none', () => {
+  const d = docOf(W);
+  const x = entry(d, 'ST-W-006');
+  delete x.vary; delete x.read; delete x.hold; delete x.availableOn; delete x.minimumRuns; x.basis = {};
+  has(checkReveal(d, ctxW), /ST-W-006 is true in the model with neither reveal conditions nor cannotShow/);
+  const d2 = docOf(W);
+  delete entry(d2, 'ST-W-024').settles;
+  entry(d2, 'ST-W-001').settles = { measure: 'x' };
+  const errs = checkReveal(d2, ctxW);
+  has(errs, /ST-W-024 is unknown in the model with no "settles"/);
+  has(errs, /ST-W-001 is true in the model but has "settles"/);
+});
+
+test('minimumRuns is a positive integer, no fewer than the combinations the entry varies', () => {
+  const d = docOf(F);
+  entry(d, 'ST-F-008').minimumRuns = 0;
+  entry(d, 'ST-F-019').minimumRuns = 1.5;
+  entry(d, 'ST-F-028').minimumRuns = 4;
+  const errs = checkReveal(d, ctxF);
+  has(errs, /ST-F-008 minimumRuns 0 is not a positive integer/);
+  has(errs, /ST-F-019 minimumRuns 1.5 is not a positive integer/);
+  has(errs, /ST-F-028 minimumRuns 4 is fewer than the 8 combinations/);
+});
+
+test('a comparison between zones cannot vary wind or a tool; flood has no zones', () => {
+  const d = docOf(W);
+  entry(d, 'ST-W-006').comparison = 'zones';
+  has(checkReveal(d, ctxW), /ST-W-006 compares zones but varies wind-speed/);
+  const f = docOf(F);
+  entry(f, 'ST-F-008').comparison = 'zones-or-runs';
+  has(checkReveal(f, ctxF), /ST-F-008: flood has no zones/);
+});
+
+test('quotes must be in their sources, at the line the key names', () => {
+  const d = docOf(W);
+  entry(d, 'ST-W-001').basis.read[0].quote = 'A steep slope means nothing at all.';
+  entry(d, 'ST-W-018').basis.vary[0].quote = 'Set grass and cactus';
+  entry(d, 'ST-W-036').basis.vary[0].quote = 'Firelines work any time.';
+  const k = entry(d, 'ST-W-016').basis.read[0];
+  k.key = 'line 5';
+  const errs = checkReveal(d, ctxW);
+  has(errs, /ST-W-001 basis.read: quote not in docs\/pedagogy\/wildfire-model\/PAGES.md/);
+  has(errs, /ST-W-018 basis.vary: quote not in MC-W-some-fuels-wont-burn's wildfire-model tested_by/);
+  has(errs, /ST-W-036 basis.vary: quote not in tg:W:27815:1's expects/);
+  has(errs, /ST-W-016 basis.read: quote is not at docs\/pedagogy\/wildfire-model\/PAGES.md line 5/);
+});
+
+test('cannotShow must quote a source; a pointer must name the counterpart G1 gives', () => {
+  const d = docOf(W);
+  entry(d, 'ST-W-038').basis.cannotShow = [{ kind: 'reading', reason: 'it seems so' }];
+  entry(d, 'ST-W-012').seeCounterpart = 'ST-W-021';
+  const errs = checkReveal(d, ctxW);
+  has(errs, /ST-W-038 cannotShow is not quoted from a source/);
+  has(errs, /ST-W-012 points at ST-W-021, which is not its counterpart/);
+});
+
+test('none of the forbidden words appears', () => {
+  const d = docOf(F);
+  entry(d, 'ST-F-019').read[0].what = 'whether the levee works properly';
+  has(checkReveal(d, ctxF), /forbidden word "properly"/);
+});
+
+test('flood offers are derived from pages.json and the documented defaults', () => {
+  const p = new Map(pagesOf(F).map((x) => [x.id, x]));
+  assert.deepEqual(p.get('a1p7').values['rain-amount'], ['light', 'medium', 'heavy']);
+  assert.deepEqual(p.get('a1p7').values['storm-length'], ['short', 'medium', 'long']);
+  assert.deepEqual(p.get('a1p7').values['time-period'], ['past']);
+  assert.deepEqual(p.get('a1p7').displays, ['maps', 'graph']);
+  assert.equal(p.get('a1p7').leveesMax, 0);
+  assert.deepEqual(p.get('a5p2').values['rain-amount'], ['light', 'medium', 'heavy', 'extreme']); // default extremeRain true
+  assert.deepEqual(p.get('a5p2').values['storm-length'], ['short', 'medium', 'long', 'very long']); // default veryLongStorm true
+  assert.deepEqual(p.get('a5p4').values['time-period'], ['future']);
+  assert.equal(p.get('a4p5').leveesMax, 10);
+  assert.deepEqual([...p.values()].map((x) => x.timePeriod), ['past', 'past', 'past', 'present', 'present', 'present', 'present', 'future', 'future']);
+});
+
+const floodTable = path.join(ROOT, FLOOD_TABLE_FILE);
+test('the flood derivation agrees with FLOOD_PAGE_TABLE', { skip: existsSync(floodTable) ? false : `${FLOOD_TABLE_FILE} is on branch flood-facts, not on this branch; until the branches meet the offers come from pages.json and the INVENTORY defaults` }, async () => {
+  const { FLOOD_PAGE_TABLE } = await import(pathToFileURL(floodTable).href);
+  const mine = new Map(pagesOf(F).map((x) => [x.id, x]));
+  for (const row of FLOOD_PAGE_TABLE) {
+    const m = mine.get(row.id);
+    for (const s of ['rain-amount', 'storm-length', 'starting-water-level', 'time-period']) assert.deepEqual(m.values[s], [...row.offered[s]], `${row.id} ${s}`);
+    assert.equal(m.leveesMax, row.leveesMax, `${row.id} leveesMax`);
+    assert.deepEqual(m.displays, [...row.displays], `${row.id} displays`);
+  }
+});
+
+test('the sheets: one block and one Owner line per claim, and two runs give identical bytes', () => {
+  const a = mkdtempSync(path.join(tmpdir(), 'reveal-a-')), b = mkdtempSync(path.join(tmpdir(), 'reveal-b-'));
+  const r1 = run({ outDir: a }), r2 = run({ outDir: b });
+  assert.deepEqual(r1.errs, []);
+  for (const sim of [W, F]) {
+    const f = path.basename(REVEAL_SIMS[sim].sheet);
+    const x = readFileSync(path.join(a, f), 'utf8'), y = readFileSync(path.join(b, f), 'utf8');
+    assert.equal(x, y);
+    const n = ctxOf(sim).claims.claims.length;
+    assert.equal((x.match(/^### ST-/gm) || []).length, n);
+    assert.equal((x.match(/^- Owner: approve \| change:$/gm) || []).length, n);
+  }
+  assert.equal(r2.errs.length, 0);
+});

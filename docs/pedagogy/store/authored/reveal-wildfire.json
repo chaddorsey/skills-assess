@@ -1,0 +1,2880 @@
+{
+ "_about": "Plan 012, unit G3: what in the simulation reveals each claim record of docs/pedagogy/store/authored/claims-wildfire.json, free of pages. Authored; checked by scripts/pedagogy-reveal.mjs (also run by scripts/pedagogy-check.mjs); the owner's sheet is docs/pedagogy/review/reveal-wildfire.md.",
+ "date": "2026-12-03",
+ "sim": "wildfire-model",
+ "claims": "docs/pedagogy/store/authored/claims-wildfire.json",
+ "reviewed_by_owner": false,
+ "conventions": [
+  "One entry per claim record of the claims file (by statement id). An entry holds reveal conditions (comparison, vary, hold, read, minimumRuns, availableOn), or cannotShow, or, for a misconception statement whose distinguishing comparison is its counterpart's, seeCounterpart with why.",
+  "Nothing here says what a run will show. The conditions are what would be compared; where a source states an outcome, it is only quoted in a basis. trueInModel stays in the claims file.",
+  "vary: each item names a setting (the simulation's own id) or a tool (a control id) and compare, two or more groups of values in the simulation's spelling (wind speed in mph on the screen; flood levees: none, placed, placed on one bank, placed at another place; tool values: not used, used, used at another place, or a named time). A group with several values means any one of them. An item marked together changes with the item before it and is not crossed with it.",
+  "hold: settings held the same between the things compared (same: true), or at a value the condition needs (values).",
+  "read: a display (wildfire: the page table's WildfireDisplay; flood: the side tabs in pages.json; or a named display on every page), optionally an outcome or region id, places (at) and a time (when) from the named list, and what to read in plain words.",
+  "comparison: zones (one run, two or more zones), runs, zones-or-runs, or within-run (places or times in one run). minimumRuns counts the runs or zones the comparison needs, with minimumRunsReason.",
+  "availableOn is derived from the page tables by scripts/pedagogy-reveal.mjs and checked to be equal: offers all where the page offers every value, tool, display and zone arrangement needed; offers part where exactly one of them is missing (missing names it).",
+  "cannotShow quotes the source that says the model lacks the view (a tested_by needs or none_possible). settles (unknown claims only, the owner's ruling on G1's question 2) is a measurement someone could take in the running simulation, never a prediction.",
+  "basis per field: data (file, key and a quote that the check finds in the file), reading (with a reason), or derived (availableOn only)."
+ ],
+ "named": [
+  {
+   "id": "map",
+   "kind": "display",
+   "everyPage": true,
+   "plain": "the simulation's map, on which zones, sparks, burning and burned cells, fire lines and towns are drawn (the code names its regions burned, burning, zone, spark and town)",
+   "basis": [
+    {
+     "kind": "reading",
+     "reason": "Every Wildfire Explorer page is this map; the region ids are REGION_NAMES in packages/contracts/src/sims/wildfire-model.ts."
+    },
+    {
+     "kind": "data",
+     "file": "docs/pedagogy/wildfire-model/PAGES.md",
+     "key": "line 1340",
+     "quote": "Zoom in and examine the burned areas closely."
+    }
+   ]
+  },
+  {
+   "id": "same-time-after-spark",
+   "kind": "time",
+   "plain": "the same number of hours after the spark in each zone or run being compared",
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/completion/012-G1.md",
+     "key": "The owner's review (2026-12-02)",
+     "quote": "Time since the spark, other places on the flood map, trees surviving and fuel left are named as places and times in G3"
+    },
+    {
+     "kind": "data",
+     "file": "docs/research/pedagogy/12-presets.md",
+     "key": "line 273",
+     "quote": "thousands of acres per zone, rounded up, against hours"
+    }
+   ]
+  },
+  {
+   "id": "fire-burned-out",
+   "kind": "time",
+   "plain": "when the run ends by itself, no cell burning or due to burn",
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/research/pedagogy/12-presets.md",
+     "key": "line 267",
+     "quote": "A run ends when no cell is burning or due to burn"
+    }
+   ]
+  },
+  {
+   "id": "just-after-start",
+   "kind": "time",
+   "plain": "as soon as the tools can be used after the fire starts",
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/pedagogy/store/teacher-guidance.json",
+     "key": "entries[tg:W:27815:1].expects",
+     "quote": "Firelines and helitacks work best when they are applied quickly."
+    },
+    {
+     "kind": "data",
+     "file": "packages/contracts/src/sims/wildfire-page-table.ts",
+     "key": "a4p4 flags (tools)",
+     "quote": "The fire line and the helitack become clickable after Start."
+    }
+   ]
+  },
+  {
+   "id": "later-in-fire",
+   "kind": "time",
+   "plain": "a later moment in the same fire, after it has spread for a time the measurer chooses and records",
+   "basis": [
+    {
+     "kind": "reading",
+     "reason": "The other side of \"when the fire has just started\" (ST-W-036); no source names a time."
+    }
+   ]
+  },
+  {
+   "id": "before-move",
+   "kind": "time",
+   "plain": "the stretch of the graph line before a fire line or helitack drop is used",
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/pedagogy/wildfire-model/PAGES.md",
+     "key": "line 2039",
+     "quote": "The graph in your snapshot will show when firelines and helitacks were used."
+    }
+   ]
+  },
+  {
+   "id": "after-move",
+   "kind": "time",
+   "plain": "the stretch of the graph line after a fire line or helitack drop is used",
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/pedagogy/wildfire-model/PAGES.md",
+     "key": "line 2039",
+     "quote": "The graph in your snapshot will show when firelines and helitacks were used."
+    }
+   ]
+  },
+  {
+   "id": "trees-surviving",
+   "kind": "place",
+   "plain": "cells drawn as surviving trees inside the burned area",
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/completion/012-G1.md",
+     "key": "The owner's review (2026-12-02)",
+     "quote": "Time since the spark, other places on the flood map, trees surviving and fuel left are named as places and times in G3"
+    },
+    {
+     "kind": "data",
+     "file": "docs/pedagogy/wildfire-model/PAGES.md",
+     "key": "line 1356",
+     "quote": "Circle the places in the model that have trees that survived the wildfire."
+    },
+    {
+     "kind": "data",
+     "file": "docs/research/pedagogy/12-presets.md",
+     "key": "line 596",
+     "quote": "it is drawn as surviving with probability 0.1. Display only: the cell still counts as burnt."
+    }
+   ]
+  },
+  {
+   "id": "fuel-left",
+   "kind": "place",
+   "plain": "what a burned cell still holds that could burn",
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/completion/012-G1.md",
+     "key": "The owner's review (2026-12-02)",
+     "quote": "Time since the spark, other places on the flood map, trees surviving and fuel left are named as places and times in G3"
+    },
+    {
+     "kind": "data",
+     "file": "docs/pedagogy/store/misconceptions.json",
+     "key": "nodes[MC-W-fuel-used-up].tested_by[wildfire-model]",
+     "quote": "a fuel-remaining view after the burn"
+    }
+   ]
+  },
+  {
+   "id": "fire-line",
+   "kind": "place",
+   "plain": "the cells of a fire line the student drew, and the land on its far side",
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/pedagogy/store/misconceptions.json",
+     "key": "nodes[MC-W-mitigation-always-works].tested_by[wildfire-model]",
+     "quote": "see whether the fire crosses it"
+    }
+   ]
+  },
+  {
+   "id": "ahead-of-fire",
+   "kind": "place",
+   "plain": "a place in the fire's path that is not yet burning",
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/pedagogy/store/misconceptions.json",
+     "key": "nodes[MC-W-mitigation-always-works].tested_by[wildfire-model]",
+     "quote": "Place a fireline ahead of the fire"
+    }
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "ST-W-001",
+   "comparison": "zones-or-runs",
+   "vary": [
+    {
+     "setting": "drought",
+     "compare": [
+      [
+       "No Drought"
+      ],
+      [
+       "Mild Drought",
+       "Medium Drought",
+       "Severe Drought"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "spread",
+     "at": [
+      "zone"
+     ],
+     "when": "same-time-after-spark",
+     "what": "the slope of each zone's line on the Acres Burned vs. Time graph"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "One zone (or run) at No Drought and one at a drier level.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "all"
+    },
+    {
+     "page": "a2p4",
+     "offers": "all"
+    },
+    {
+     "page": "a2p5",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p1",
+     "offers": "all"
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 501",
+      "quote": "Your first investigation with Wildfire Explorer will compare how drought level, like in the photos above, may affect wildfire spread."
+     },
+     {
+      "kind": "reading",
+      "reason": "\"moist\" is read as No Drought (G1's note on ST-W-001); any drier level is the other side."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/authored/claims-wildfire.json",
+      "key": "claims[ST-W-001].relation.notes",
+      "quote": "'the same vegetation' is a setting held the same."
+     },
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 540",
+      "quote": "The student must change drought in one zone and nothing else. Terrain and vegetation are also editable here, so confounds are available."
+     },
+     {
+      "kind": "reading",
+      "reason": "Wind and the sparks' places held alike so that only drought differs."
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1044",
+      "quote": "Scroll back in the graph and look at the slope of the line for each zone. A steep slope indicates that the fire is spreading faster."
+     },
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 273",
+      "quote": "The graph is \"Acres Burned vs. Time\""
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "An effect is one setting compared at two values: two zones or two runs."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-W-003",
+   "seeCounterpart": "ST-W-011",
+   "why": "The statement says the spark's place makes no difference to the spread; ST-W-011's comparison (a spark at the bottom against one at the top of a mountain, all else the same) is the one that tells it from ST-W-011.",
+   "notes": [
+    "Its own tested_by (MC-W-spark-location-irrelevant) names a looser comparison: \"Run the same setup twice, spark in a different zone place each time, and compare which towns or zones burn first\". It is not used here because it names no places to compare; question 3 of docs/completion/012-G3.md asks the owner."
+   ]
+  },
+  {
+   "id": "ST-W-006",
+   "comparison": "runs",
+   "vary": [
+    {
+     "setting": "wind-speed",
+     "compare": [
+      [
+       0
+      ],
+      [
+       20
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "drought",
+     "same": true
+    },
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "burned-area",
+     "at": [
+      "zone"
+     ],
+     "when": "same-time-after-spark",
+     "what": "acres burned (the height of each zone's line) at the same number of hours after the spark"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "Wind is one value for the whole map, so the two wind speeds are two runs.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "all"
+    },
+    {
+     "page": "a2p4",
+     "offers": "all"
+    },
+    {
+     "page": "a2p5",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p1",
+     "offers": "all"
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 612",
+      "quote": "a wildfire that burned with no wind (0 mph)"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 618",
+      "quote": "set the wind speed to 20 mph"
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 618",
+      "quote": "place a spark in the same area as the snapshot"
+     },
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 541",
+      "quote": "each run gives two replicates of one wind condition, provided the sparks are placed alike"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/authored/claims-wildfire.json",
+      "key": "claims[ST-W-006].relation.notes",
+      "quote": "'in the same amount of time' is held the same"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 610",
+      "quote": "It shows you the number of acres burned in each zone."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/authored/claims-wildfire.json",
+      "key": "claims[ST-W-006].relation.notes",
+      "quote": "'in the same amount of time' is held the same"
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 535",
+      "quote": "so wind can never be compared between zones in a single run"
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "notes": [
+    "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"Final burned area for such fires varies run to run even with an identical setup; rate of spread early in the run does not.\" A burned-area reading may need more than one run per value; nothing here says how many."
+   ]
+  },
+  {
+   "id": "ST-W-007",
+   "cannotShow": {
+    "reason": "The model has no oxygen setting separate from wind. Read as its node's idea (oxygen), as the owner ruled on G1's question 3."
+   },
+   "settles": {
+    "measure": "No observation in the running simulation settles it: it would need an oxygen variable independent of wind. Read as a claim about wind speed instead, it is ST-W-006's comparison."
+   },
+   "basis": {
+    "cannotShow": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-oxygen-role-unclear].tested_by[wildfire-model]",
+      "quote": "an oxygen variable independent of wind"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-oxygen-role-unclear].tested_by[wildfire-model]",
+      "quote": "the model has no oxygen setting separate from wind, so the role of oxygen as a reactant cannot be isolated"
+     },
+     {
+      "kind": "data",
+      "file": "docs/completion/012-G1.md",
+      "key": "The owner's review (2026-12-02)",
+      "quote": "ST-W-007 is read as about oxygen and stays unknown."
+     }
+    ],
+    "settles": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-oxygen-role-unclear].tested_by[wildfire-model]",
+      "quote": "an oxygen variable independent of wind"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-W-008",
+   "comparison": "zones-or-runs",
+   "vary": [
+    {
+     "setting": "spark-position",
+     "compare": [
+      [
+       "bottom"
+      ],
+      [
+       "top"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "wind-speed",
+     "values": [
+      0
+     ]
+    },
+    {
+     "setting": "terrain",
+     "values": [
+      "Mountains"
+     ]
+    },
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "drought",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "spread",
+     "at": [
+      "zone"
+     ],
+     "when": "same-time-after-spark",
+     "what": "which zone's line on the graph is steeper"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "One spark at the bottom and one at the top: two zones on mountain terrain, or two runs.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "all"
+    },
+    {
+     "page": "a2p4",
+     "offers": "all"
+    },
+    {
+     "page": "a2p5",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "part",
+     "missing": [
+      "terrain at Mountains"
+     ]
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p1",
+     "offers": "part",
+     "missing": [
+      "terrain at Mountains"
+     ]
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-wind-not-slope].tested_by[wildfire-model]",
+      "quote": "place one spark at the bottom and one at the top of the same mountain and compare spread"
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-wind-not-slope].tested_by[wildfire-model]",
+      "quote": "Set wind to 0 mph in both zones"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-gravity].tested_by[wildfire-model]",
+      "quote": "with identical terrain, vegetation, drought and wind"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-gravity].tested_by[wildfire-model]",
+      "quote": "compare which zone's line on the graph is steeper"
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "An effect is one setting compared at two values: two zones or two runs."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "notes": [
+    "Not pointed at ST-W-011: what tells this statement apart is the same comparison with the wind held at 0 mph, a value ST-W-011 does not set."
+   ],
+   "flags": [
+    "The page table records that a run does not keep the words top and bottom: the reporting layer classes each spark as top, bottom, neither or unknown from its position (packages/contracts/src/sims/wildfire-page-table.ts, a2p5: \"a spark the student places 'at the bottom' may be classified otherwise\")."
+   ]
+  },
+  {
+   "id": "ST-W-010",
+   "comparison": "runs",
+   "vary": [
+    {
+     "setting": "wind-speed",
+     "compare": [
+      [
+       0
+      ],
+      [
+       20
+      ]
+     ]
+    },
+    {
+     "setting": "drought",
+     "compare": [
+      [
+       "No Drought"
+      ],
+      [
+       "Mild Drought",
+       "Medium Drought",
+       "Severe Drought"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "spread",
+     "at": [
+      "zone"
+     ],
+     "when": "same-time-after-spark",
+     "what": "for each drought level, the change in a zone's line from 0 to 20 mph"
+    }
+   ],
+   "minimumRuns": 4,
+   "minimumRunsReason": "The wind's effect read under two drought levels: two wind speeds at each of two drought levels. Wind is one value per run and drought one per zone, so two runs of two zones each give the four.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "all"
+    },
+    {
+     "page": "a2p4",
+     "offers": "all"
+    },
+    {
+     "page": "a2p5",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p1",
+     "offers": "all"
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-X-causes-dont-add].tested_by[wildfire-model]",
+      "quote": "Run wind only, dryness only, then both"
+     },
+     {
+      "kind": "reading",
+      "reason": "The wind speeds are ST-W-006's; \"dryness\" is drought."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-X-causes-dont-add].tested_by[wildfire-model]",
+      "quote": "on the same terrain and vegetation"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-X-causes-dont-add].tested_by[wildfire-model]",
+      "quote": "check whether the effects line up the same way each time"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1044",
+      "quote": "Scroll back in the graph and look at the slope of the line for each zone. A steep slope indicates that the fire is spreading faster."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "A claim that an effect is not steady is read as the effect under two conditions: two by two."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "notes": [
+    "Its counterpart is ST-W-006 (G1). Not pointed there: the statement says the wind's effect is not steady, which takes the wind comparison under more than one condition."
+   ]
+  },
+  {
+   "id": "ST-W-011",
+   "comparison": "zones-or-runs",
+   "vary": [
+    {
+     "setting": "spark-position",
+     "compare": [
+      [
+       "top"
+      ],
+      [
+       "bottom"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "terrain",
+     "values": [
+      "Mountains"
+     ]
+    },
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "drought",
+     "same": true
+    },
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "spread",
+     "at": [
+      "zone"
+     ],
+     "when": "same-time-after-spark",
+     "what": "which zone's line on the graph is steeper"
+    },
+    {
+     "display": "map",
+     "at": [
+      "burned"
+     ],
+     "when": "same-time-after-spark",
+     "what": "how far across the mountain each fire has burned"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "One spark at the bottom and one at the top: two zones on mountain terrain, or two runs.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "all"
+    },
+    {
+     "page": "a2p4",
+     "offers": "all"
+    },
+    {
+     "page": "a2p5",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "part",
+     "missing": [
+      "terrain at Mountains"
+     ]
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p1",
+     "offers": "part",
+     "missing": [
+      "terrain at Mountains"
+     ]
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 694",
+      "quote": "In Zone 1, place a spark at the bottom of a mountain."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 696",
+      "quote": "In Zone 2, place a spark at the top of a mountain."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-ball-rolling].tested_by[wildfire-model]",
+      "quote": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-ball-rolling].tested_by[wildfire-model]",
+      "quote": "compare which zone's line on the graph is steeper"
+     },
+     {
+      "kind": "reading",
+      "reason": "The wording is about reaching the far side; the map shows where each fire has burned."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "An effect is one setting compared at two values: two zones or two runs."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "flags": [
+    "The page table records that a run does not keep the words top and bottom: the reporting layer classes each spark as top, bottom, neither or unknown from its position (packages/contracts/src/sims/wildfire-page-table.ts, a2p5: \"a spark the student places 'at the bottom' may be classified otherwise\")."
+   ]
+  },
+  {
+   "id": "ST-W-012",
+   "seeCounterpart": "ST-W-011",
+   "why": "It claims the top start is faster; ST-W-011's comparison (bottom against top on one mountain, all else the same) tells them apart.",
+   "partCannotShow": {
+    "what": "the cause it names (gravity)",
+    "reason": "the model has no gravity setting",
+    "basis": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-gravity].tested_by[wildfire-model]",
+      "quote": "the model has no gravity setting"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-W-013",
+   "seeCounterpart": "ST-W-011",
+   "why": "It claims a fire goes faster downhill; ST-W-011's comparison tells them apart. Its own tested_by (MC-W-ball-rolling) is that comparison."
+  },
+  {
+   "id": "ST-W-014",
+   "seeCounterpart": "ST-W-011",
+   "why": "It claims the top start is faster; ST-W-011's comparison tells them apart. Its own tested_by (MC-W-more-oxygen-at-top) is that comparison.",
+   "partCannotShow": {
+    "what": "the cause it names (oxygen)",
+    "reason": "the model has no oxygen variable separate from wind",
+    "basis": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-oxygen-role-unclear].tested_by[wildfire-model]",
+      "quote": "an oxygen variable independent of wind"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-W-015",
+   "seeCounterpart": "ST-W-011",
+   "why": "It claims the top start is faster; ST-W-011's comparison tells them apart. Its own tested_by (MC-W-warmer-at-top) is that comparison.",
+   "notes": [
+    "The cause it names, air temperature, has no setting in the vocabulary; no source says whether the model has one (G1's flag), so no part is marked as not showable."
+   ]
+  },
+  {
+   "id": "ST-W-016",
+   "comparison": "zones-or-runs",
+   "vary": [
+    {
+     "setting": "vegetation",
+     "compare": [
+      [
+       "Forest"
+      ],
+      [
+       "Grass"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "drought",
+     "same": true
+    },
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "spread",
+     "at": [
+      "zone"
+     ],
+     "when": "same-time-after-spark",
+     "what": "the slope of each zone's line"
+    },
+    {
+     "display": "graph",
+     "outcome": "burned-area",
+     "at": [
+      "zone"
+     ],
+     "when": "fire-burned-out",
+     "what": "acres burned in each zone"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "One zone (or run) of Forest and one of Grass.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "all"
+    },
+    {
+     "page": "a2p4",
+     "offers": "all"
+    },
+    {
+     "page": "a2p5",
+     "offers": "part",
+     "missing": [
+      "vegetation Grass"
+     ]
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p1",
+     "offers": "all"
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1016",
+      "quote": "set each zone to a different vegetation type: Grass, Forest or Shrub."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1016",
+      "quote": "Leaving all other conditions the same"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1042",
+      "quote": "After you run the model, open the graph to compare the acres burned in each zone."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1044",
+      "quote": "Scroll back in the graph and look at the slope of the line for each zone. A steep slope indicates that the fire is spreading faster."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "An effect is one setting compared at two values: two zones or two runs."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-W-018",
+   "comparison": "zones-or-runs",
+   "vary": [
+    {
+     "setting": "vegetation",
+     "compare": [
+      [
+       "Grass"
+      ],
+      [
+       "Shrub"
+      ],
+      [
+       "Forest"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "drought",
+     "same": true
+    },
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "map",
+     "at": [
+      "burned",
+      "zone"
+     ],
+     "when": "fire-burned-out",
+     "what": "whether some cells of each zone have burned"
+    },
+    {
+     "display": "graph",
+     "outcome": "burned-area",
+     "at": [
+      "zone"
+     ],
+     "when": "fire-burned-out",
+     "what": "whether each zone's line rises above zero"
+    }
+   ],
+   "minimumRuns": 3,
+   "minimumRunsReason": "Three kinds of vegetation, one zone or run each.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "all"
+    },
+    {
+     "page": "a2p4",
+     "offers": "all"
+    },
+    {
+     "page": "a2p5",
+     "offers": "part",
+     "missing": [
+      "vegetation Grass"
+     ]
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p1",
+     "offers": "all"
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model]",
+      "quote": "Set grass, shrub and forest in three zones"
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model]",
+      "quote": "with identical drought, terrain and wind"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model]",
+      "quote": "run to the end; check whether every zone burns, even if the rate differs"
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model]",
+      "quote": "Set grass, shrub and forest in three zones"
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "notes": [
+    "Forest With Suppression is a fourth kind; the tested_by does not name it.",
+    "Its true counterpart is stated nowhere (G1: counterpart none, a gap for G2), so the conditions are its own tested_by's."
+   ]
+  },
+  {
+   "id": "ST-W-020",
+   "seeCounterpart": "ST-W-011",
+   "why": "It claims the top start is faster; ST-W-011's comparison tells them apart. Its own tested_by (MC-W-more-fuel-at-top) adds \"with the same vegetation type in both zones, so fuel is equal and only the slope differs\", which ST-W-011 already holds (vegetation the same)."
+  },
+  {
+   "id": "ST-W-021",
+   "comparison": "zones-or-runs",
+   "vary": [
+    {
+     "setting": "vegetation",
+     "compare": [
+      [
+       "Forest"
+      ],
+      [
+       "Forest With Suppression"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "terrain",
+     "values": [
+      "Mountains"
+     ]
+    },
+    {
+     "setting": "drought",
+     "same": true
+    },
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "burned-area",
+     "at": [
+      "zone"
+     ],
+     "when": "fire-burned-out",
+     "what": "acres burned in each zone"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "One zone (or run) of each forest.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "part",
+     "missing": [
+      "vegetation Forest With Suppression"
+     ]
+    },
+    {
+     "page": "a2p4",
+     "offers": "part",
+     "missing": [
+      "vegetation Forest With Suppression"
+     ]
+    },
+    {
+     "page": "a2p5",
+     "offers": "part",
+     "missing": [
+      "vegetation Forest With Suppression"
+     ]
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1138",
+      "quote": "Set up one zone to Forest with Suppression and the other zone to regular Forest."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-suppression-means-less-fuel].tested_by[wildfire-model]",
+      "quote": "One zone forest and one forest with suppression, same drought, terrain and wind"
+     },
+     {
+      "kind": "data",
+      "file": "packages/contracts/src/sims/wildfire-page-table.ts",
+      "key": "a3p3 flags (offered)",
+      "quote": "Forest With Suppression is offered only while a zone is Mountains"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-suppression-means-less-fuel].tested_by[wildfire-model]",
+      "quote": "compare burned area on the graph"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1168",
+      "quote": "in which type of forest did the wildfire burn a larger area?"
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "An effect is one setting compared at two values: two zones or two runs."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "notes": [
+    "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"Final burned area for such fires varies run to run even with an identical setup; rate of spread early in the run does not.\" A burned-area reading may need more than one run per value; nothing here says how many."
+   ],
+   "flags": [
+    "A teacher-edition line (tg:W:28005:1) asks students to observe \"the dead vegetation at the bottom of the forest with suppression\". Whether that is drawn on the simulation's map or only in the page's pictures is not established, so it is not a read here."
+   ]
+  },
+  {
+   "id": "ST-W-022",
+   "seeCounterpart": "ST-W-021",
+   "why": "Its tested_by (MC-W-suppression-means-less-fuel: \"One zone forest and one forest with suppression, same drought, terrain and wind; compare burned area on the graph\") is ST-W-021's comparison."
+  },
+  {
+   "id": "ST-W-023",
+   "cannotShow": {
+    "reason": "The model has no view of the fuel left after a burn."
+   },
+   "settles": {
+    "measure": "No observation in the running simulation settles what a burned cell holds: it would need a fuel-remaining view after the burn. One part could be observed: after a run ends, without Restart or Clear All, place a spark inside the burned area, Start, and record whether any burned cell burns again. Whether the simulation lets a spark be placed and a run started there without a reset is not established."
+   },
+   "basis": {
+    "cannotShow": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-fuel-used-up].tested_by[wildfire-model]",
+      "quote": "a fuel-remaining view after the burn"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-fuel-used-up].tested_by[wildfire-model]",
+      "quote": "the model has no fuel-remaining display"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-fuel-used-up].tested_by[wildfire-model]",
+      "quote": "whether it could burn again"
+     },
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 594",
+      "quote": "which only resets each cell's fire state"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-W-024",
+   "comparison": "runs",
+   "vary": [
+    {
+     "setting": "drought",
+     "compare": [
+      [
+       "No Drought"
+      ],
+      [
+       "Medium Drought",
+       "Severe Drought"
+      ]
+     ]
+    },
+    {
+     "setting": "vegetation",
+     "compare": [
+      [
+       "Grass"
+      ],
+      [
+       "Shrub",
+       "Forest",
+       "Forest With Suppression"
+      ]
+     ]
+    },
+    {
+     "setting": "wind-speed",
+     "compare": [
+      [
+       0
+      ],
+      [
+       30
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "burn-index",
+     "outcome": "intensity",
+     "at": [
+      "burning",
+      "zone"
+     ],
+     "when": "same-time-after-spark",
+     "what": "the burn-index colour (the Fire Intensity scale, Low to High) of the burning cells in each zone, with the run paused and the map zoomed in"
+    }
+   ],
+   "minimumRuns": 8,
+   "minimumRunsReason": "The combination against every other combination of the three at two levels each: 2 × 2 × 2. Drought and vegetation can differ between zones, so three-zone pages need fewer runs, but wind needs at least two.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "part",
+     "missing": [
+      "display burn-index"
+     ]
+    },
+    {
+     "page": "a2p4",
+     "offers": "part",
+     "missing": [
+      "display burn-index"
+     ]
+    },
+    {
+     "page": "a3p2",
+     "offers": "part",
+     "missing": [
+      "display burn-index"
+     ]
+    },
+    {
+     "page": "a3p3",
+     "offers": "part",
+     "missing": [
+      "display burn-index"
+     ]
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p1",
+     "offers": "part",
+     "missing": [
+      "display burn-index"
+     ]
+    },
+    {
+     "page": "a4p4",
+     "offers": "part",
+     "missing": [
+      "display burn-index"
+     ]
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "settles": {
+    "measure": "On a page that shows the burn index, run the eight set-ups (drought No Drought or a drier level; vegetation Grass or a thicker one; wind 0 or 30 mph), with terrain, spark place and wind direction the same; pause each at the same number of hours after the spark and record the highest burn-index colour among the burning cells of each zone. Whether the all-high set-up records the highest colour, and how it compares with the set-ups that raise one or two factors, is then read from the eight records."
+   },
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/teacher-guidance.json",
+      "key": "entries[tg:W:28222:1].expects",
+      "quote": "A combination of factors (dry vegetation, high winds) will produce the most intense fires."
+     },
+     {
+      "kind": "reading",
+      "reason": "\"Thick, closely spaced\" has no label; it is read as any vegetation other than Grass, which ST-W-016 calls thin. 30 mph is the top of the wind slider (page table: wind-speed max 30)."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "reading",
+      "reason": "Everything not named in the wording held the same."
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 139",
+      "quote": "Shows the Fire Intensity Scale and colours burning cells by burn index instead of plain red"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1266",
+      "quote": "Pause the model and Zoom into the landscape to see the different fire intensity."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "Three settings at two levels each."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "reading",
+      "reason": "The measurement the conditions above describe; it records colours and states no result."
+     }
+    ]
+   },
+   "flags": [
+    "G1: intensity is not in a run's outcome (engine.ts); it is shown only by the burn index on pages that show it.",
+    "docs/research/pedagogy/12-presets.md 4.5 (read from code, not run) gives the burn-index bands per vegetation, with \"never\" for High under Grass and under Forest. It bears on which vegetation can show a High colour; it is a code reading, not a run."
+   ]
+  },
+  {
+   "id": "ST-W-027",
+   "comparison": "runs",
+   "vary": [
+    {
+     "setting": "wind-speed",
+     "compare": [
+      [
+       0
+      ],
+      [
+       20
+      ]
+     ]
+    },
+    {
+     "setting": "drought",
+     "compare": [
+      [
+       "No Drought"
+      ],
+      [
+       "Mild Drought",
+       "Medium Drought",
+       "Severe Drought"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "burned-area",
+     "at": [
+      "zone"
+     ],
+     "when": "same-time-after-spark",
+     "what": "acres burned in each zone in the four set-ups"
+    }
+   ],
+   "minimumRuns": 4,
+   "minimumRunsReason": "Neither, wind only, dryness only, both.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "all"
+    },
+    {
+     "page": "a2p4",
+     "offers": "all"
+    },
+    {
+     "page": "a2p5",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p1",
+     "offers": "all"
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "settles": {
+    "measure": "Record acres burned per zone from the graph at the same hour after the spark in the four set-ups (neither, wind only, drought only, both), the rest held; compare the change from neither to both with the sum of the two single changes. The graph shows thousands of acres rounded up, so a small difference may not be readable on it."
+   },
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-X-causes-dont-add].tested_by[wildfire-model]",
+      "quote": "Run wind only, dryness only, then both on the same terrain and vegetation"
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-X-causes-dont-add].tested_by[wildfire-model]",
+      "quote": "on the same terrain and vegetation"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 610",
+      "quote": "It shows you the number of acres burned in each zone."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-X-causes-dont-add].tested_by[wildfire-model]",
+      "quote": "Run wind only, dryness only, then both"
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 273",
+      "quote": "thousands of acres per zone, rounded up, against hours"
+     }
+    ]
+   },
+   "flags": [
+    "G1: the wording (effects just add up) differs from its node's idea; the owner sent it to G2's gap sheet."
+   ]
+  },
+  {
+   "id": "ST-W-028",
+   "comparison": "zones-or-runs",
+   "vary": [
+    {
+     "setting": "vegetation",
+     "compare": [
+      [
+       "Forest With Suppression"
+      ],
+      [
+       "Forest"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "terrain",
+     "values": [
+      "Mountains"
+     ]
+    },
+    {
+     "setting": "drought",
+     "same": true
+    },
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "map",
+     "at": [
+      "trees-surviving",
+      "zone"
+     ],
+     "when": "fire-burned-out",
+     "what": "the cells drawn as surviving trees inside each zone's burned area, zoomed in"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "One zone (or run) of each forest.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "part",
+     "missing": [
+      "vegetation Forest With Suppression"
+     ]
+    },
+    {
+     "page": "a2p4",
+     "offers": "part",
+     "missing": [
+      "vegetation Forest With Suppression"
+     ]
+    },
+    {
+     "page": "a2p5",
+     "offers": "part",
+     "missing": [
+      "vegetation Forest With Suppression"
+     ]
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1336",
+      "quote": "Set one zone to Forest with Suppression. Set the other zone to Forest."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "packages/contracts/src/sims/wildfire-page-table.ts",
+      "key": "a3p3 flags (offered)",
+      "quote": "Forest With Suppression is offered only while a zone is Mountains"
+     },
+     {
+      "kind": "reading",
+      "reason": "All else the same, as in ST-W-021."
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1340",
+      "quote": "Zoom in and examine the burned areas closely."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1362",
+      "quote": "Which forest type has more areas where trees survived the fire?"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/teacher-guidance.json",
+      "key": "entries[tg:W:28223:1].expects",
+      "quote": "Students should see small unburnt islands in the regular forest."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "An effect is one setting compared at two values: two zones or two runs."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "flags": [
+    "docs/research/pedagogy/12-presets.md (read from code, not run): \"Only `Forest` cells can be drawn as survivors; `ForestWithSuppression` cells never are\", and a surviving cell is drawn \"with probability 0.1. Display only\". If so, what the map shows here is set by a drawing rule, not by the fuel; for the owner."
+   ]
+  },
+  {
+   "id": "ST-W-029",
+   "cannotShow": {
+    "reason": "The model has no view of the fuel left after a burn."
+   },
+   "settles": {
+    "measure": "No observation in the running simulation settles what a burned cell holds: it would need a fuel-remaining view after the burn. One part could be observed: after a run ends, without Restart or Clear All, place a spark inside the burned area, Start, and record whether any burned cell burns again. Whether the simulation lets a spark be placed and a run started there without a reset is not established."
+   },
+   "basis": {
+    "cannotShow": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-fuel-used-up].tested_by[wildfire-model]",
+      "quote": "a fuel-remaining view after the burn"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-fuel-used-up].tested_by[wildfire-model]",
+      "quote": "whether it could burn again"
+     },
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 594",
+      "quote": "which only resets each cell's fire state"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-W-036",
+   "comparison": "runs",
+   "vary": [
+    {
+     "tool": "fireline-button",
+     "compare": [
+      [
+       "just-after-start"
+      ],
+      [
+       "later-in-fire"
+      ]
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "compare": [
+      [
+       "just-after-start"
+      ],
+      [
+       "later-in-fire"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "drought",
+     "same": true
+    },
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "burned-area",
+     "at": [
+      "zone"
+     ],
+     "when": "fire-burned-out",
+     "what": "acres burned in each zone at the end of each run"
+    }
+   ],
+   "minimumRuns": 4,
+   "minimumRunsReason": "Two times for each of the two tools, one tool per run, so that each tool's timing is read alone.",
+   "availableOn": [
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "settles": {
+    "measure": "On a page with both tools, run the same set-up four times: a fire line of the same length at the same distance ahead of the fire front, drawn once as soon as the tools can be used and once a recorded number of model hours later; then the same with one helitack drop. Record acres burned per zone at the end of each run and the hour each tool was used (the graph marks it)."
+   },
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/teacher-guidance.json",
+      "key": "entries[tg:W:27815:1].expects",
+      "quote": "Firelines and helitacks work best when they are applied quickly."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 548",
+      "quote": "The fair test is tool against no tool across runs, same setup."
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 2039",
+      "quote": "The graph in your snapshot will show when firelines and helitacks were used."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 610",
+      "quote": "It shows you the number of acres burned in each zone."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "Each tool's timing is an effect of its own: two runs per tool."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "data",
+      "file": "packages/contracts/src/sims/wildfire-page-table.ts",
+      "key": "a4p4 flags (tools)",
+      "quote": "One fire line at a time (1,500 to 15,000 ft), then a one-day wait"
+     }
+    ]
+   },
+   "notes": [
+    "Where the move is made relative to the fire is held by the measurer (same place relative to the front); no setting records it."
+   ],
+   "flags": [
+    "G1: its node K-LP-W-R6 is a practice, not this content."
+   ]
+  },
+  {
+   "id": "ST-W-037",
+   "comparison": "runs",
+   "vary": [
+    {
+     "setting": "wind-speed",
+     "compare": [
+      [
+       0
+      ],
+      [
+       30
+      ]
+     ]
+    },
+    {
+     "setting": "drought",
+     "compare": [
+      [
+       "No Drought",
+       "Mild Drought",
+       "Medium Drought"
+      ],
+      [
+       "Severe Drought"
+      ]
+     ],
+     "together": true
+    }
+   ],
+   "hold": [
+    {
+     "tool": "fireline-button",
+     "values": [
+      "used"
+     ]
+    },
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "map",
+     "at": [
+      "fire-line",
+      "ahead-of-fire"
+     ],
+     "when": "fire-burned-out",
+     "what": "whether the fire burns on the far side of the fire line"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "Two runs: calm, and the strongest wind with severe drought, changed together as the tested_by does.",
+   "availableOn": [
+    {
+     "page": "a4p4",
+     "offers": "part",
+     "missing": [
+      "drought Severe Drought"
+     ]
+    },
+    {
+     "page": "a4p6",
+     "offers": "part",
+     "missing": [
+      "drought Severe Drought"
+     ]
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-mitigation-always-works].tested_by[wildfire-model]",
+      "quote": "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought"
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-mitigation-always-works].tested_by[wildfire-model]",
+      "quote": "Place a fireline ahead of the fire"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-mitigation-always-works].tested_by[wildfire-model]",
+      "quote": "see whether the fire crosses it"
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-mitigation-always-works].tested_by[wildfire-model]",
+      "quote": "then repeat at the strongest wind and severe drought"
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "notes": [
+    "Its counterpart is ST-W-044 (G1). Not pointed there: its own tested_by sets out this comparison."
+   ],
+   "flags": [
+    "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"A fire-line cell blocks spread unless the burning source cell's burn index is High\", and \"Grass and Forest never reach High, so lines always hold against them\". The tested_by names no vegetation; which vegetation is held may decide what this comparison can show. For the owner."
+   ]
+  },
+  {
+   "id": "ST-W-038",
+   "cannotShow": {
+    "reason": "The model does not show what a helitack drop does to the fuel."
+   },
+   "settles": {
+    "measure": "No observation in the running simulation settles it: it would need a display of fuel moisture under a helitack drop."
+   },
+   "basis": {
+    "cannotShow": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-water-neutralises].tested_by[wildfire-model]",
+      "quote": "a display of fuel moisture under a helitack drop"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-water-neutralises].tested_by[wildfire-model]",
+      "quote": "the helitack's effect on fuel moisture is not shown"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-water-neutralises].tested_by[wildfire-model]",
+      "quote": "a display of fuel moisture under a helitack drop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-W-039",
+   "comparison": "within-run",
+   "vary": [
+    {
+     "tool": "fireline-button",
+     "compare": [
+      [
+       "not used"
+      ],
+      [
+       "used"
+      ]
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "compare": [
+      [
+       "not used"
+      ],
+      [
+       "used"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "spread",
+     "at": [
+      "zone"
+     ],
+     "when": "before-move",
+     "what": "the slope of the line of the zone where the move is made, before the move"
+    },
+    {
+     "display": "graph",
+     "outcome": "spread",
+     "at": [
+      "zone"
+     ],
+     "when": "after-move",
+     "what": "the slope of the same line after the move"
+    }
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run in which a move is made; the line is read before and after it. Either tool may be the move; each can be read in a run of its own.",
+   "availableOn": [
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/teacher-guidance.json",
+      "key": "entries[tg:W:26901:1].expects",
+      "quote": "The fire line causes a greater decrease in the slope of the line when used"
+     }
+    ],
+    "hold": [
+     {
+      "kind": "reading",
+      "reason": "No setting changed during the run, so that the move is the only change between the two stretches of line."
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 2039",
+      "quote": "The graph in your snapshot will show when firelines and helitacks were used."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1044",
+      "quote": "Scroll back in the graph and look at the slope of the line for each zone. A steep slope indicates that the fire is spreading faster."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "A before-and-after reading inside one run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "notes": [
+    "A run with the move and a run without it, all else the same, is the other way to read it (two runs)."
+   ]
+  },
+  {
+   "id": "ST-W-041",
+   "comparison": "runs",
+   "vary": [
+    {
+     "tool": "fireline-button",
+     "compare": [
+      [
+       "used"
+      ],
+      [
+       "used at another place"
+      ]
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "compare": [
+      [
+       "used"
+      ],
+      [
+       "used at another place"
+      ]
+     ],
+     "together": true
+    }
+   ],
+   "hold": [
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "drought",
+     "same": true
+    },
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "town-markers",
+     "at": [
+      "town"
+     ],
+     "when": "fire-burned-out",
+     "what": "which towns the fire reaches (the cell under the town burning or burned)"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "The moves placed in one place, then in another, the rest the same.",
+   "availableOn": [
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1993",
+      "quote": "Run the model again using firelines and helitacks, to find the best way to protect one of the towns."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/teacher-guidance.json",
+      "key": "entries[tg:W:26911:1].expects",
+      "quote": "I protected the town by placing firelines near where the wildfire started."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 548",
+      "quote": "The fair test is tool against no tool across runs, same setup."
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1991",
+      "quote": "Run the model to see which towns the wildfire will reach."
+     },
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 641",
+      "quote": "`burned` is true when the cell under the town is burning or burnt at the moment of the event"
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "An effect is one setting compared at two values: two zones or two runs."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-W-044",
+   "comparison": "runs",
+   "vary": [
+    {
+     "setting": "drought",
+     "compare": [
+      [
+       "Medium Drought"
+      ],
+      [
+       "Severe Drought"
+      ]
+     ]
+    },
+    {
+     "tool": "fireline-button",
+     "compare": [
+      [
+       "not used"
+      ],
+      [
+       "used"
+      ]
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "compare": [
+      [
+       "not used"
+      ],
+      [
+       "used"
+      ]
+     ],
+     "together": true
+    }
+   ],
+   "hold": [
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "burned-area",
+     "at": [
+      "zone"
+     ],
+     "when": "fire-burned-out",
+     "what": "acres burned in each zone"
+    },
+    {
+     "display": "town-markers",
+     "at": [
+      "town"
+     ],
+     "when": "fire-burned-out",
+     "what": "which towns burn"
+    }
+   ],
+   "minimumRuns": 4,
+   "minimumRunsReason": "With and without the tools at each of two drought levels.",
+   "availableOn": [
+    {
+     "page": "a4p4",
+     "offers": "part",
+     "missing": [
+      "drought Severe Drought"
+     ]
+    },
+    {
+     "page": "a4p6",
+     "offers": "part",
+     "missing": [
+      "drought Severe Drought"
+     ]
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 2295",
+      "quote": "Set all the zones to the new drought setting: Severe Drought."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 2299",
+      "quote": "Run the model once without firelines and helitacks and observe the towns that are impacted by the fire."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 1993",
+      "quote": "Run the model again using firelines and helitacks to try to save the towns."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/authored/claims-wildfire.json",
+      "key": "claims[ST-W-044].relation.notes",
+      "quote": "'moderate' has no label of its own; read as Medium Drought."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 550",
+      "quote": "Spark position is free and must match between the two runs for the comparison to hold."
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 2321",
+      "quote": "which towns were burned in the wildfire?"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 610",
+      "quote": "It shows you the number of acres burned in each zone."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "A condition claim: the tools' effect read under two drought levels, two by two."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "notes": [
+    "Where and when the moves are made is held by the measurer; no setting records it."
+   ],
+   "flags": [
+    "G1: the comparison with a moderate drought rests on answers from two pages (a4p6 and a5p5); only a5p5 offers Severe Drought."
+   ]
+  },
+  {
+   "id": "ST-W-045",
+   "seeCounterpart": "ST-W-044",
+   "why": "Telling it from ST-W-044 takes the severe-drought half of ST-W-044's comparison: runs with and without the tools at Severe Drought.",
+   "notes": [
+    "Its node's tested_by (\"Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it\") is ST-W-037's entry."
+   ]
+  }
+ ]
+}

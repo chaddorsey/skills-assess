@@ -1,0 +1,540 @@
+#!/usr/bin/env node
+// Plan 012, unit G3: what in the simulation reveals each claim record, free of pages.
+// Authored data: docs/pedagogy/store/authored/reveal-wildfire.json and reveal-flood.json (one
+// entry per claim record of docs/pedagogy/store/authored/claims-<sim>.json); this file holds their
+// check and the owner's review sheet for each.
+//   node scripts/pedagogy-reveal.mjs            write docs/pedagogy/review/reveal-wildfire.md and reveal-flood.md
+//   node scripts/pedagogy-reveal.mjs --check    print the check's errors and exit 1 if any
+// `checkReveal` is also run by scripts/pedagogy-check.mjs, as every authored file there is.
+//
+// Vocabulary. Settings, outcomes, regions and controls are read from the code by
+// `vocabularyOf` (scripts/pedagogy-claims.mjs, unit G1). Displays: wildfire's are the
+// `WildfireDisplay` union of packages/contracts/src/sims/wildfire-page-table.ts; flood's are the
+// side tabs the pages name (`tabs` in apps/activity/src/sims/flooding-model/pages.json). Places
+// and times with no id in the code are declared in each reveal file's `named` list (the owner's
+// ruling on G1's question 8: they are places and times in reveal conditions, not new settings).
+//
+// What each page offers. Wildfire: WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/
+// wildfire-page-table.ts, read through Node's type stripping). Flood: the page table
+// (`FLOOD_PAGE_TABLE`, plan 011 unit F1) is on branch `flood-facts`, not in this worktree, so until
+// the branches meet the offers are derived from pages.json and the defaults documented in
+// docs/sims/flooding-model/INVENTORY.md (`floodPagesFromPagesJson`); every default used is quoted
+// below and checked against that file. A test compares the derivation with FLOOD_PAGE_TABLE when
+// that file is present.
+// Output bytes depend on the inputs only.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { ROOT } from './pedagogy/lib.mjs';
+import { vocabularyOf, SIMS as CLAIM_SIMS } from './pedagogy-claims.mjs';
+import { FORBIDDEN } from './pedagogy-ct-evidence.mjs';
+
+export const REVEAL_SIMS = {
+  'wildfire-model': { short: 'wildfire', name: 'Wildfire', reveal: 'docs/pedagogy/store/authored/reveal-wildfire.json', sheet: 'docs/pedagogy/review/reveal-wildfire.md' },
+  'flooding-model': { short: 'flood', name: 'Flood', reveal: 'docs/pedagogy/store/authored/reveal-flood.json', sheet: 'docs/pedagogy/review/reveal-flood.md' },
+};
+export const COMPARISONS = ['zones', 'runs', 'zones-or-runs', 'within-run'];
+export const NAMED_KINDS = ['place', 'time', 'display'];
+export const TOOL_VALUES = ['not used', 'used', 'used at another place'];
+export const LEVEE_VALUES = ['none', 'placed', 'placed on one bank', 'placed at another place'];
+// Wildfire settings a run records as one value for the whole map (docs/research/pedagogy/12-presets.md 5.1).
+export const PER_RUN_SETTINGS = ['wind-speed', 'wind-direction'];
+
+const INV = 'docs/sims/flooding-model/INVENTORY.md';
+// Flood's value spellings and the defaults the derivation uses, each with the INVENTORY passage that states it.
+export const FLOOD_VALUES = {
+  'rain-amount': ['light', 'medium', 'heavy', 'extreme'],
+  'storm-length': ['short', 'medium', 'long', 'very long'],
+  'starting-water-level': ['low', 'medium', 'high'],
+  'time-period': ['past', 'present', 'future'],
+};
+export const FLOOD_SOURCES = [
+  { what: 'rain amount, starting water level and time period spellings', file: INV, quote: 'light/medium/heavy/extreme; `startingWaterLevel` low/medium/high; `activeTimePeriod` is past/present/future' },
+  { what: 'storm length words (lowercased here)', file: INV, quote: 'MUI Select, Short/Medium/Long/Very Long' },
+  { what: 'extremeRain: default true; false removes Extreme', file: INV, quote: '| `extremeRain` | `true` | `false` removes the "Ext" mark' },
+  { what: 'veryLongStorm: default true; false removes Very Long', file: INV, quote: '| `veryLongStorm` | `true` | `false` removes the "Very Long" menu item' },
+  { what: 'maxLevees: default 10; 0 hides the levee control', file: INV, quote: '| `maxLevees` | `10` | levee budget; `0` hides the Levee control entirely' },
+  { what: 'tabs: default all five side tabs', file: INV, quote: '| `tabs` | `["maps","graph","gauge1","gauge2","gauge3"]` | which side tabs exist' },
+  { what: 'time period: only from the preset; past, present and future presets have no time-period buttons', file: INV, quote: 'Time period only comes from the preset.' },
+  { what: 'the present preset turns the time-period buttons off', file: INV, quote: '| `present` | same map, `timePeriodButtons: false`' },
+  { what: 'the past preset has no levees', file: INV, quote: '| `past` | past map, buttons off, **`maxLevees: 0`**' },
+  { what: 'the future preset turns the buttons off', file: INV, quote: '| `future` | future map, buttons off |' },
+];
+
+const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
+const strip = (t) => t.replace(/\/\/[^\n]*/g, '');
+const unionStrings = (text, name) => {
+  const m = new RegExp(`export type ${name}\\s*=\\s*([^;]+);`).exec(strip(text));
+  return m ? [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : [];
+};
+const parseList = (s) => String(s ?? '').replace(/^\s*\[|\]\s*$/g, '').split(',').map((x) => x.trim()).filter(Boolean);
+
+// ---- What each page offers -------------------------------------------------------
+const WILDFIRE_TABLE_FILE = 'packages/contracts/src/sims/wildfire-page-table.ts';
+export const FLOOD_TABLE_FILE = 'packages/contracts/src/sims/flood-page-table.ts';
+const { WILDFIRE_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, WILDFIRE_TABLE_FILE)).href);
+
+// One shape for both simulations: settings → offered values; tools; displays; zones.
+export function wildfirePages(table = WILDFIRE_PAGE_TABLE) {
+  return table.map((r) => ({
+    id: r.id,
+    title: r.title,
+    values: {
+      drought: [...r.offered.drought],
+      vegetation: [...r.offered.vegetation],
+      terrain: [...r.offered.terrain],
+      'wind-speed': { min: r.offered['wind-speed'].min, max: r.offered['wind-speed'].max },
+      'wind-direction': 'any',
+      'spark-position': 'any',
+    },
+    tools: [...(r.tools.fireLine ? ['fireline-button'] : []), ...(r.tools.helitack ? ['helitack-button'] : [])],
+    displays: [...r.displays],
+    zoneCount: r.zoneCount,
+    terrainEditable: r.offered.terrainEditable,
+    zoneTerrains: r.start.zones.map((z) => z.terrain),
+    towns: [...r.towns],
+  }));
+}
+
+export function floodPagesFromPagesJson(pagesJson) {
+  return pagesJson.map((p) => {
+    const q = p.params || {};
+    const preset = q.preset ?? 'default';
+    const tp = ['past', 'present', 'future'].includes(preset) ? [preset] : ['past', 'present', 'future'];
+    const maxLevees = q.maxLevees === undefined ? 10 : Number(q.maxLevees);
+    return {
+      id: p.id,
+      title: p.title,
+      timePeriod: tp.join(', '),
+      values: {
+        'rain-amount': FLOOD_VALUES['rain-amount'].filter((v) => v !== 'extreme' || q.extremeRain !== 'false'),
+        'storm-length': FLOOD_VALUES['storm-length'].filter((v) => v !== 'very long' || q.veryLongStorm !== 'false'),
+        'starting-water-level': [...FLOOD_VALUES['starting-water-level']],
+        'time-period': tp,
+        levees: maxLevees > 0 ? [...LEVEE_VALUES] : ['none'],
+      },
+      leveesMax: maxLevees,
+      tools: [],
+      displays: q.tabs === undefined ? ['maps', 'graph', 'gauge1', 'gauge2', 'gauge3'] : parseList(q.tabs),
+      zoneCount: 0,
+    };
+  });
+}
+
+export function pagesOf(sim, readFile = readRoot) {
+  if (sim === 'wildfire-model') return wildfirePages();
+  return floodPagesFromPagesJson(JSON.parse(readFile('apps/activity/src/sims/flooding-model/pages.json')));
+}
+
+export function displaysOf(sim, readFile = readRoot) {
+  if (sim === 'wildfire-model') return unionStrings(readFile(WILDFIRE_TABLE_FILE), 'WildfireDisplay');
+  const pages = JSON.parse(readFile('apps/activity/src/sims/flooding-model/pages.json'));
+  const out = [];
+  for (const p of pages) for (const t of parseList(p.params?.tabs)) if (!out.includes(t)) out.push(t);
+  return out;
+}
+
+// ---- Availability: which pages offer everything an entry needs ----------------------
+const label = (x) => x.setting ?? x.tool;
+function offersValue(page, setting, v) {
+  const o = page.values[setting];
+  if (o === undefined) return false;
+  if (o === 'any') return true;
+  if (o && typeof o === 'object' && !Array.isArray(o)) return typeof v === 'number' && v >= o.min && v <= o.max;
+  return o.includes(v);
+}
+
+// Requirements of one entry on one page: [{ kind: 'vary' | 'hold' | 'read' | 'comparison', ok, what }].
+export function requirements(entry, page, named) {
+  const out = [];
+  const namedDisplay = new Map(named.filter((n) => n.kind === 'display').map((n) => [n.id, n]));
+  for (const v of entry.vary || []) {
+    if (v.tool) {
+      const needsTool = v.compare.some((g) => g.some((x) => x !== 'not used'));
+      out.push({ kind: 'vary', ok: !needsTool || page.tools.includes(v.tool), what: `tool ${v.tool}` });
+    } else {
+      const missing = v.compare.filter((g) => !g.some((x) => offersValue(page, v.setting, x)));
+      out.push({ kind: 'vary', ok: missing.length === 0, what: `${v.setting} ${missing.map((g) => g.join(' or ')).join('; ') || ''}`.trim() });
+    }
+  }
+  for (const h of entry.hold || []) {
+    if (!h.values) continue;
+    if (h.tool) { out.push({ kind: 'hold', ok: h.values.every((x) => x === 'not used') || page.tools.includes(h.tool), what: `tool ${h.tool}` }); continue; }
+    const missing = h.values.filter((x) => !offersValue(page, h.setting, x));
+    out.push({ kind: 'hold', ok: missing.length === 0, what: `${h.setting} at ${missing.join(', ')}` });
+  }
+  for (const r of entry.read || []) {
+    const ok = namedDisplay.has(r.display) ? true : page.displays.includes(r.display);
+    out.push({ kind: 'read', ok, what: `display ${r.display}` });
+  }
+  if (page.zoneCount && entry.comparison && entry.comparison !== 'within-run') {
+    const modes = entry.comparison === 'zones-or-runs' ? ['zones', 'runs'] : [entry.comparison];
+    const zonesOk = () => {
+      if ((entry.vary || []).some((v) => v.tool || PER_RUN_SETTINGS.includes(v.setting))) return false;
+      const groups = combinations(entry.vary);
+      if (page.zoneCount < groups) return false;
+      const terrainHold = (entry.hold || []).find((h) => h.setting === 'terrain');
+      if (terrainHold && !page.terrainEditable) {
+        const counts = {};
+        for (const t of page.zoneTerrains) if (!terrainHold.values || terrainHold.values.includes(t)) counts[t] = (counts[t] || 0) + 1;
+        if (!Object.values(counts).some((n) => n >= groups)) return false;
+      }
+      return true;
+    };
+    const ok = modes.some((m) => (m === 'runs' ? true : zonesOk()));
+    out.push({ kind: 'comparison', ok, what: `a comparison between zones in one run (${page.zoneCount} zones${page.terrainEditable ? '' : ', terrain locked: ' + page.zoneTerrains.join('/')})` });
+  }
+  return out;
+}
+
+// How many set-ups a vary list names: the product of each item's groups, where an item marked
+// `together` changes with the item before it (same number of groups) and adds no factor.
+export function combinations(vary = []) {
+  return vary.reduce((n, v) => (v.together ? n : n * (v.compare?.length || 1)), 1);
+}
+
+// The availability an entry should list: every page that offers all ("all"), and every page that
+// lacks exactly one of the things needed ("part", with what is missing).
+export function deriveAvailability(entry, pages, named) {
+  const out = [];
+  if (!(entry.vary || []).length && !(entry.read || []).length) return out;
+  for (const p of pages) {
+    const reqs = requirements(entry, p, named);
+    const miss = reqs.filter((r) => !r.ok).map((r) => r.what);
+    const base = p.timePeriod !== undefined ? { page: p.id, timePeriod: p.timePeriod } : { page: p.id };
+    if (!miss.length) out.push({ ...base, offers: 'all' });
+    else if (miss.length === 1) out.push({ ...base, offers: 'part', missing: miss });
+  }
+  return out;
+}
+
+// ---- Sources and quotes -------------------------------------------------------------
+// A data basis item: { kind: 'data', file, key, quote }. The quote must be in the file: for
+// misconceptions.json, in the tested_by entry the key names (nodes[<id>].tested_by[<sim>]); for
+// teacher-guidance.json, in the expects of the entry the key names (entries[<id>].expects);
+// otherwise anywhere in the file, with runs of white space read as one space.
+export function quoteError(b, sim, readFile, cache) {
+  if (!b.file || !b.quote) return 'a data basis without a file or a quote';
+  const get = (f) => { if (!cache.has(f)) { try { cache.set(f, readFile(f)); } catch { cache.set(f, null); } } return cache.get(f); };
+  const text = get(b.file);
+  if (text === null) return `${b.file} does not exist`;
+  if (b.file.endsWith('misconceptions.json')) {
+    const m = /^nodes\[([^\]]+)\]\.tested_by\[([^\]]+)\]$/.exec(b.key || '');
+    if (!m) return `key "${b.key}" is not nodes[<id>].tested_by[<sim>]`;
+    const node = JSON.parse(text).nodes.find((n) => n.id === m[1]);
+    if (!node) return `${m[1]} is not a node of misconceptions.json`;
+    const hit = (node.tested_by || []).filter((t) => t.sim === m[2]).some((t) => [t.experiment, t.needs, t.none_possible].some((s) => typeof s === 'string' && norm(s).includes(norm(b.quote))));
+    return hit ? null : `quote not in ${m[1]}'s ${m[2]} tested_by: "${b.quote}"`;
+  }
+  if (b.file.endsWith('teacher-guidance.json')) {
+    const m = /^entries\[([^\]]+)\]\.expects$/.exec(b.key || '');
+    if (!m) return `key "${b.key}" is not entries[<id>].expects`;
+    const e = JSON.parse(text).entries.find((x) => x.id === m[1]);
+    if (!e) return `${m[1]} is not an entry of teacher-guidance.json`;
+    if (e.module !== sim) return `${m[1]} is from ${e.module}, not ${sim}`;
+    return Object.values(e.expects || {}).some((v) => norm(v).includes(norm(b.quote))) ? null : `quote not in ${m[1]}'s expects: "${b.quote}"`;
+  }
+  if (!norm(text).includes(norm(b.quote))) return `quote not in ${b.file}: "${b.quote}"`;
+  // A key "line N" must point at the line where the quote starts (or a line just before, for a wrapped passage).
+  const ln = /^line (\d+)$/.exec(b.key || '');
+  if (ln) {
+    const lines = text.split('\n');
+    const n = Number(ln[1]);
+    const near = norm(lines.slice(Math.max(0, n - 1), n + 3).join(' '));
+    if (!near.includes(norm(b.quote).slice(0, 20))) return `quote is not at ${b.file} line ${n}: "${b.quote}"`;
+  }
+  return null;
+}
+
+function strings(x, out = []) {
+  if (typeof x === 'string') out.push(x);
+  else if (Array.isArray(x)) for (const y of x) strings(y, out);
+  else if (x && typeof x === 'object') for (const v of Object.values(x)) strings(v, out);
+  return out;
+}
+
+export function loadContext(sim, readFile = readRoot) {
+  const vocab = vocabularyOf(sim, readFile);
+  const claims = JSON.parse(readFile(CLAIM_SIMS[sim].claims));
+  const table = new Map();
+  const tableText = readFile(CLAIM_SIMS[sim].table);
+  for (const m of tableText.matchAll(/\{\s*id: "([^"]+)",\s*words: ("(?:[^"\\]|\\.)*")/g)) table.set(m[1], JSON.parse(m[2]));
+  return { sim, vocab, claims, words: table, pages: pagesOf(sim, readFile), displays: displaysOf(sim, readFile), misconceptions: JSON.parse(readFile('docs/pedagogy/store/misconceptions.json')), readFile };
+}
+
+// ---- The check ---------------------------------------------------------------------
+const FIELDS = ['vary', 'hold', 'read', 'minimumRuns', 'availableOn', 'cannotShow', 'settles'];
+
+export function checkReveal(doc, ctx) {
+  const errs = [];
+  const sim = ctx.sim, S = REVEAL_SIMS[sim];
+  const e = (m) => errs.push(`G3 ${S.short}: ${m}`);
+  const cache = new Map();
+  const checkBasis = (where, b) => {
+    if (!b || typeof b !== 'object') { e(`${where}: no basis item`); return; }
+    if (b.kind === 'data') { const q = quoteError(b, sim, ctx.readFile, cache); if (q) e(`${where}: ${q}`); }
+    else if (b.kind === 'reading') { if (!b.reason || !String(b.reason).trim()) e(`${where}: a reading with no reason`); }
+    else if (b.kind === 'derived') { if (!b.from) e(`${where}: derived with no "from"`); }
+    else e(`${where}: basis kind "${b.kind}" is not data, reading or derived`);
+  };
+  if (doc.sim !== sim) e(`sim is "${doc.sim}", want "${sim}"`);
+  if (doc.claims !== CLAIM_SIMS[sim].claims) e(`claims is "${doc.claims}", want "${CLAIM_SIMS[sim].claims}"`);
+  for (const s of FLOOD_SOURCES) if (sim === 'flooding-model') { const q = quoteError({ file: s.file, quote: s.quote }, sim, ctx.readFile, cache); if (q) e(`flood default (${s.what}): ${q}`); }
+
+  // named places, times and displays
+  const named = doc.named || [];
+  const namedIds = new Map();
+  for (const n of named) {
+    if (namedIds.has(n.id)) e(`named "${n.id}" is declared twice`);
+    namedIds.set(n.id, n);
+    if (!NAMED_KINDS.includes(n.kind)) e(`named "${n.id}" kind "${n.kind}" is not one of ${NAMED_KINDS.join(', ')}`);
+    if (ctx.vocab.ids.has(n.id) || ctx.displays.includes(n.id)) e(`named "${n.id}" is already in the vocabulary: use it, do not declare it`);
+    if (!n.plain) e(`named "${n.id}" has no plain wording`);
+    if (!Array.isArray(n.basis) || !n.basis.length) e(`named "${n.id}" has no basis`);
+    for (const b of n.basis || []) checkBasis(`named "${n.id}"`, b);
+  }
+  const isNamed = (id, kind) => namedIds.get(id)?.kind === kind;
+
+  // one entry per claim record and back
+  const records = new Map(ctx.claims.claims.map((r) => [r.id, r]));
+  const entries = doc.entries || [];
+  const count = new Map();
+  for (const x of entries) count.set(x.id, (count.get(x.id) || 0) + 1);
+  for (const [id, n] of count) if (n > 1) e(`${id} has ${n} entries`);
+  for (const id of records.keys()) if (!count.has(id)) e(`${id} is a claim record with no reveal entry`);
+  for (const id of count.keys()) if (!records.has(id)) e(`${id} has a reveal entry but is not a claim record of ${CLAIM_SIMS[sim].claims}`);
+  const byId = new Map(entries.map((x) => [x.id, x]));
+  const settings = new Set([...Object.values(ctx.vocab.sources)][0]);
+  const controls = new Set(sim === 'wildfire-model' ? [...ctx.vocab.sources['ANCHOR_IDS (packages/contracts/src/sims/wildfire-model.ts)']] : []);
+
+  const checkValue = (id, where, setting, v) => {
+    if (sim === 'wildfire-model') {
+      if (setting === 'wind-speed') { if (typeof v !== 'number' || v < 0 || v > 30) e(`${id} ${where}: wind-speed value ${JSON.stringify(v)} is not a number of mph from 0 to 30`); return; }
+      const allowed = ctx.vocab.values[setting];
+      if (!allowed) { e(`${id} ${where}: ${setting} has no list of values in the code; use "same"`); return; }
+      if (!allowed.includes(v)) e(`${id} ${where}: "${v}" is not one of ${setting}'s values (${allowed.join(', ')})`);
+    } else {
+      const allowed = setting === 'levees' ? LEVEE_VALUES : FLOOD_VALUES[setting];
+      if (!allowed.includes(v)) e(`${id} ${where}: "${v}" is not one of ${setting}'s values (${allowed.join(', ')})`);
+    }
+  };
+  const checkToolValue = (id, where, v) => { if (!TOOL_VALUES.includes(v) && !isNamed(v, 'time')) e(`${id} ${where}: tool value "${v}" is neither one of ${TOOL_VALUES.join(', ')} nor a named time`); };
+  const checkItemName = (id, where, x) => {
+    if (x.setting && x.tool) e(`${id} ${where}: names both a setting and a tool`);
+    else if (x.setting) { if (!settings.has(x.setting)) e(`${id} ${where}: setting "${x.setting}" is not in the ${S.short} vocabulary`); }
+    else if (x.tool) { if (!controls.has(x.tool)) e(`${id} ${where}: tool "${x.tool}" is not a control of the ${S.short} vocabulary`); }
+    else e(`${id} ${where}: names no setting or tool`);
+  };
+
+  for (const x of entries) {
+    const id = x.id, r = records.get(id);
+    if (!r) continue;
+    const basis = x.basis || {};
+    const hasConditions = (x.vary || []).length || (x.read || []).length;
+    if (x.seeCounterpart) {
+      const c = byId.get(x.seeCounterpart);
+      if (r.nodeKind !== 'misconception') e(`${id} points at a counterpart but is not a misconception statement`);
+      if (!(r.counterpart?.statements || []).some((s) => s.id === x.seeCounterpart)) e(`${id} points at ${x.seeCounterpart}, which is not its counterpart in ${CLAIM_SIMS[sim].claims}`);
+      if (!c) e(`${id} points at ${x.seeCounterpart}, which has no reveal entry`);
+      else if (c.seeCounterpart) e(`${id} points at ${x.seeCounterpart}, which itself points elsewhere`);
+      if (hasConditions || x.minimumRuns != null || (x.availableOn || []).length || x.cannotShow) e(`${id} points at its counterpart and also has conditions of its own`);
+      if (!x.why) e(`${id} points at its counterpart with no "why"`);
+    } else if (x.cannotShow) {
+      if (hasConditions) e(`${id} cannot be shown but has vary or read`);
+      if (!x.cannotShow.reason) e(`${id} cannotShow has no reason`);
+      if (!(basis.cannotShow || []).some((b) => b.kind === 'data')) e(`${id} cannotShow is not quoted from a source (basis.cannotShow has no data item)`);
+      if ((x.availableOn || []).length) e(`${id} cannot be shown but lists pages`);
+    } else {
+      if (!(x.read || []).length) e(`${id} has no read`);
+      if (!COMPARISONS.includes(x.comparison)) e(`${id} comparison "${x.comparison}" is not one of ${COMPARISONS.join(', ')}`);
+      if (!Number.isInteger(x.minimumRuns) || x.minimumRuns < 1) e(`${id} minimumRuns ${JSON.stringify(x.minimumRuns)} is not a positive integer`);
+      else {
+        if (x.comparison !== 'within-run' && x.minimumRuns < 2) e(`${id} compares ${x.comparison} but minimumRuns is ${x.minimumRuns}`);
+        if (x.comparison !== 'within-run' && !(x.vary || []).length) e(`${id} compares ${x.comparison} with nothing to vary`);
+        const groups = combinations(x.vary);
+        if (x.comparison !== 'within-run' && x.minimumRuns < groups) e(`${id} minimumRuns ${x.minimumRuns} is fewer than the ${groups} combinations its vary names`);
+      }
+      if (!x.minimumRunsReason) e(`${id} gives no reason for minimumRuns`);
+      if (sim === 'flooding-model' && ['zones', 'zones-or-runs'].includes(x.comparison)) e(`${id}: flood has no zones`);
+      if (x.comparison === 'zones' && (x.vary || []).some((v) => v.tool || PER_RUN_SETTINGS.includes(v.setting))) e(`${id} compares zones but varies ${x.vary.filter((v) => v.tool || PER_RUN_SETTINGS.includes(v.setting)).map(label).join(', ')}, which a run holds one value of for the whole map`);
+    }
+    if (r.trueInModel === true && !x.seeCounterpart && !hasConditions && !x.cannotShow) e(`${id} is true in the model with neither reveal conditions nor cannotShow`);
+    if (r.trueInModel === 'unknown' && !(x.settles && x.settles.measure)) e(`${id} is unknown in the model with no "settles"`);
+    if (r.trueInModel !== 'unknown' && x.settles) e(`${id} is ${r.trueInModel} in the model but has "settles"`);
+
+    for (const [i, v] of (x.vary || []).entries()) {
+      checkItemName(id, `vary[${i}]`, v);
+      if (!Array.isArray(v.compare) || v.compare.length < 2 || v.compare.some((g) => !Array.isArray(g) || !g.length)) { e(`${id} vary[${i}] compare is not two or more non-empty groups`); continue; }
+      if (v.together && (i === 0 || x.vary[i - 1].compare?.length !== v.compare.length)) e(`${id} vary[${i}] changes together with the item before it, which has a different number of groups or is missing`);
+      for (const g of v.compare) for (const val of g) v.tool ? checkToolValue(id, `vary[${i}]`, val) : checkValue(id, `vary[${i}]`, v.setting, val);
+    }
+    for (const [i, h] of (x.hold || []).entries()) {
+      checkItemName(id, `hold[${i}]`, h);
+      if (!!h.same === !!h.values) e(`${id} hold[${i}] must have exactly one of same or values`);
+      for (const val of h.values || []) h.tool ? checkToolValue(id, `hold[${i}]`, val) : checkValue(id, `hold[${i}]`, h.setting, val);
+      if ((x.vary || []).some((v) => label(v) === label(h))) e(`${id} holds ${label(h)}, which it also varies`);
+    }
+    for (const [i, rd] of (x.read || []).entries()) {
+      if (!ctx.displays.includes(rd.display) && !isNamed(rd.display, 'display')) e(`${id} read[${i}]: display "${rd.display}" is neither a display of the page table nor a named display`);
+      if (rd.outcome != null && !ctx.vocab.ids.has(rd.outcome)) e(`${id} read[${i}]: outcome "${rd.outcome}" is not in the ${S.short} vocabulary`);
+      for (const a of rd.at || []) if (!ctx.vocab.ids.has(a) && !isNamed(a, 'place')) e(`${id} read[${i}]: place "${a}" is neither in the vocabulary nor a named place`);
+      if (rd.when != null && !isNamed(rd.when, 'time')) e(`${id} read[${i}]: when "${rd.when}" is not a named time`);
+      if (!rd.what) e(`${id} read[${i}] says nothing about what to read`);
+    }
+    // availability: what is listed is what the page tables give
+    if (!x.seeCounterpart && !x.cannotShow) {
+      const want = deriveAvailability(x, ctx.pages, named);
+      const got = (x.availableOn || []).filter((a) => !a.authored).map(({ page, timePeriod, offers, missing }) => (offers === 'part' ? { page, ...(timePeriod !== undefined ? { timePeriod } : {}), offers, missing } : { page, ...(timePeriod !== undefined ? { timePeriod } : {}), offers }));
+      if (JSON.stringify(got) !== JSON.stringify(want)) e(`${id} availableOn differs from the page tables: listed ${JSON.stringify(got)}, derived ${JSON.stringify(want)}`);
+      for (const a of (x.availableOn || []).filter((a) => a.authored)) {
+        if (!ctx.pages.some((p) => p.id === a.page)) e(`${id} availableOn names ${a.page}, which is not a page`);
+        if (a.offers !== 'part' || !a.why) e(`${id} availableOn ${a.page}: an authored entry must be offers "part" with a why`);
+        if (want.some((w) => w.page === a.page)) e(`${id} availableOn ${a.page} is authored but the tables already list it`);
+      }
+    }
+    for (const f of Object.keys(basis)) if (!FIELDS.includes(f)) e(`${id} basis names "${f}", not one of ${FIELDS.join(', ')}`);
+    for (const f of FIELDS) {
+      const present = f === 'minimumRuns' ? x.minimumRuns != null : f === 'availableOn' ? (x.availableOn || []).length > 0 : f === 'vary' || f === 'hold' || f === 'read' ? (x[f] || []).length > 0 : !!x[f];
+      if (present && !(basis[f] || []).length) e(`${id} has ${f} with no basis`);
+      for (const b of basis[f] || []) checkBasis(`${id} basis.${f}`, b);
+    }
+    if (x.partCannotShow) { if (!x.partCannotShow.what || !x.partCannotShow.reason) e(`${id} partCannotShow needs what and reason`); for (const b of x.partCannotShow.basis || []) checkBasis(`${id} partCannotShow`, b); if (!(x.partCannotShow.basis || []).some((b) => b.kind === 'data')) e(`${id} partCannotShow is not quoted from a source`); }
+  }
+  for (const s of strings(doc)) for (const w of FORBIDDEN) if (s.toLowerCase().includes(w)) e(`forbidden word "${w}" in "${s.slice(0, 80)}"`);
+  return errs;
+}
+
+// ---- The review sheet -----------------------------------------------------------------
+const tv = (t) => (t === true ? 'true' : t === false ? 'false' : 'unknown');
+const fmtGroup = (g) => g.map((v) => (typeof v === 'number' ? `${v} mph` : v)).join(' or ');
+const fmtItem = (x) => (x.setting ? `\`${x.setting}\`` : `the \`${x.tool}\` tool`);
+const fmtBasis = (bs) => (bs || []).map((b) => (b.kind === 'data' ? `data: ${b.file}${b.key ? ' ' + b.key : ''}, "${b.quote}"` : b.kind === 'reading' ? `reading: ${b.reason}` : `derived: ${b.from}`)).join('; ');
+
+export function summarise(doc, ctx) {
+  const byId = new Map(doc.entries.map((x) => [x.id, x]));
+  const resolve = (x) => (x.seeCounterpart ? byId.get(x.seeCounterpart) : x);
+  const out = { revealable: [], cannot: [], unknown: [], nowhere: [], byPage: new Map(ctx.pages.map((p) => [p.id, []])), partByPage: new Map(ctx.pages.map((p) => [p.id, []])) };
+  for (const r of ctx.claims.claims) {
+    const x = byId.get(r.id); if (!x) continue;
+    if (r.trueInModel === 'unknown') out.unknown.push(r.id);
+    const c = resolve(x);
+    if (!c || c.cannotShow) { out.cannot.push(r.id); continue; }
+    out.revealable.push(r.id);
+    const all = (c.availableOn || []).filter((a) => a.offers === 'all');
+    if (!all.length) out.nowhere.push(r.id);
+    for (const a of all) out.byPage.get(a.page).push(r.id);
+    for (const a of (c.availableOn || []).filter((a) => a.offers === 'part')) out.partByPage.get(a.page).push(r.id);
+  }
+  return out;
+}
+
+export function renderSheet(doc, ctx) {
+  const sim = ctx.sim, S = REVEAL_SIMS[sim];
+  const recs = new Map(ctx.claims.claims.map((r) => [r.id, r]));
+  const sum = summarise(doc, ctx);
+  const named = new Map(doc.named.map((n) => [n.id, n]));
+  const L = [];
+  L.push(`# ${S.name}: what reveals each claim, for review (plan 012, unit G3)`);
+  L.push('');
+  L.push(`GENERATED by \`node scripts/pedagogy-reveal.mjs\` from \`${S.reveal}\`, the claim records \`${CLAIM_SIMS[sim].claims}\``);
+  L.push(`and the page table (${sim === 'wildfire-model' ? '`' + WILDFIRE_TABLE_FILE + '`' : '`apps/activity/src/sims/flooding-model/pages.json` with the defaults in `' + INV + '`, until `' + FLOOD_TABLE_FILE + '` is on this branch'}). Do not edit except the \`Owner:\` lines.`);
+  L.push('');
+  L.push('**What this is.** For every claim record: what to change, what to hold the same, what to read and when, how many runs');
+  L.push('(or zones) the comparison needs, and the pages that offer all of it; or why the simulation cannot show it. Nothing here');
+  L.push('says what a run will show: the conditions are what would be compared. "data" quotes a file; "reading" is the drafting');
+  L.push('agent\'s. A misconception statement is revealed by the comparison that tells it from its true counterpart; where that');
+  L.push('comparison is the counterpart\'s, the block points there.');
+  L.push('');
+  L.push('**How to answer.** On each `Owner:` line keep `approve`, or write `change:` and what to change.');
+  L.push('');
+  L.push('## Summary');
+  L.push('');
+  L.push('| | Count | Claims |');
+  L.push('|---|---|---|');
+  L.push(`| Claim records | ${ctx.claims.claims.length} | |`);
+  L.push(`| Revealable (conditions written, own or the counterpart's) | ${sum.revealable.length} | |`);
+  L.push(`| Not showable in this simulation (cannotShow) | ${sum.cannot.length} | ${sum.cannot.join(', ')} |`);
+  L.push(`| Unknown in the model (with what would settle it) | ${sum.unknown.length} | ${sum.unknown.join(', ')} |`);
+  L.push(`| Revealable, but no page offers everything | ${sum.nowhere.length} | ${sum.nowhere.join(', ')} |`);
+  L.push('');
+  L.push('**By page.** "All": the page offers every setting, value, tool and display the claim\'s comparison needs. "Part": it lacks');
+  L.push('exactly one of them; the claim\'s block says which.');
+  L.push('');
+  L.push(`| Page | ${sim === 'flooding-model' ? 'Time period | ' : ''}All: count | All: claims | Part: count |`);
+  L.push(`|---|${sim === 'flooding-model' ? '---|' : ''}---|---|---|`);
+  for (const p of ctx.pages) L.push(`| ${p.id} | ${sim === 'flooding-model' ? p.timePeriod + ' | ' : ''}${sum.byPage.get(p.id).length} | ${sum.byPage.get(p.id).join(', ')} | ${sum.partByPage.get(p.id).length} |`);
+  L.push('');
+  L.push('**Named places and times** (no id in the code; G1\'s question 8, the owner\'s ruling):');
+  L.push('');
+  for (const n of doc.named) L.push(`- \`${n.id}\` (${n.kind}${n.everyPage ? ', on every page' : ''}): ${n.plain} (${fmtBasis(n.basis)})`);
+  L.push('');
+  const flagged = doc.entries.filter((x) => (x.flags || []).length);
+  L.push(`**Flags:** ${flagged.length} claims carry at least one (${flagged.map((x) => x.id).join(', ') || 'none'}); each is in its block.`);
+  L.push('');
+  L.push('## Claims');
+  L.push('');
+  for (const r of ctx.claims.claims) {
+    const x = doc.entries.find((y) => y.id === r.id);
+    if (!x) continue;
+    L.push(`### ${r.id} · ${r.claimKind} · ${r.nodeKind} · in the model: ${tv(r.trueInModel)}`);
+    L.push('');
+    L.push(`> ${ctx.words.get(r.id) ?? ''}`);
+    L.push('');
+    if (x.seeCounterpart) {
+      L.push(`- **Revealed by the counterpart's comparison:** see ${x.seeCounterpart}. ${x.why}`);
+    } else if (x.cannotShow) {
+      L.push(`- **The simulation cannot show it:** ${x.cannotShow.reason} (${fmtBasis(x.basis.cannotShow)})`);
+    } else {
+      const cmp = { zones: 'between zones in one run', runs: 'between runs', 'zones-or-runs': 'between zones in one run or between runs', 'within-run': 'within one run' }[x.comparison];
+      L.push(`- **Compare:** ${cmp}`);
+      for (const v of x.vary || []) L.push(`- **Change:** ${fmtItem(v)}: ${v.compare.map(fmtGroup).join(' against ')}${v.together ? ' (changed together with the item above, not crossed with it)' : ''}${v.note ? ` (${v.note})` : ''}`);
+      if (!(x.vary || []).length) L.push('- **Change:** nothing; the comparison is between places or times in one run');
+      L.push(`  - basis: ${fmtBasis(x.basis.vary) || 'none'}`);
+      L.push(`- **Hold:** ${(x.hold || []).map((h) => `${fmtItem(h)} ${h.same ? 'the same' : 'at ' + fmtGroup(h.values)}`).join('; ') || 'nothing named'}`);
+      if ((x.hold || []).length) L.push(`  - basis: ${fmtBasis(x.basis.hold)}`);
+      for (const rd of x.read) {
+        const at = (rd.at || []).map((a) => `\`${a}\``).join(', ');
+        L.push(`- **Read:** ${rd.what} (display \`${rd.display}\`${rd.outcome ? `, outcome \`${rd.outcome}\`` : ''}${at ? `, at ${at}` : ''}${rd.when ? `, when \`${rd.when}\`: ${named.get(rd.when)?.plain}` : ''})`);
+      }
+      L.push(`  - basis: ${fmtBasis(x.basis.read)}`);
+      L.push(`- **Runs or zones:** ${x.minimumRuns}. ${x.minimumRunsReason}`);
+      const all = (x.availableOn || []).filter((a) => a.offers === 'all');
+      const part = (x.availableOn || []).filter((a) => a.offers === 'part');
+      L.push(`- **Offered in full on:** ${all.map((a) => a.page + (a.timePeriod ? ` (${a.timePeriod})` : '')).join(', ') || 'no page'}`);
+      for (const a of part) L.push(`  - in part on ${a.page}${a.timePeriod ? ` (${a.timePeriod})` : ''}: ${a.authored ? a.why : 'missing ' + a.missing.join('; ')}`);
+    }
+    if (x.partCannotShow) L.push(`- **Part the simulation cannot show:** ${x.partCannotShow.what}: ${x.partCannotShow.reason} (${fmtBasis(x.partCannotShow.basis)})`);
+    if (x.settles) L.push(`- **Would settle it (a measurement, not a prediction):** ${x.settles.measure}${x.basis.settles ? ` (${fmtBasis(x.basis.settles)})` : ''}`);
+    for (const n of x.notes || []) L.push(`- Note: ${n}`);
+    for (const f of x.flags || []) L.push(`- **Flag:** ${f}`);
+    L.push('- Owner: approve | change:');
+    L.push('');
+  }
+  return L.join('\n');
+}
+
+export function run({ check = false, readFile = readRoot, write = true, outDir = null } = {}) {
+  const errs = [], sheets = {};
+  for (const sim of Object.keys(REVEAL_SIMS)) {
+    const ctx = loadContext(sim, readFile);
+    const doc = JSON.parse(readFile(REVEAL_SIMS[sim].reveal));
+    errs.push(...checkReveal(doc, ctx));
+    if (!check) sheets[sim] = renderSheet(doc, ctx);
+  }
+  if (check || errs.length) return { errs, sheets };
+  if (write) for (const [sim, md] of Object.entries(sheets)) {
+    const out = outDir ? path.join(outDir, path.basename(REVEAL_SIMS[sim].sheet)) : path.join(ROOT, REVEAL_SIMS[sim].sheet);
+    mkdirSync(path.dirname(out), { recursive: true });
+    writeFileSync(out, md);
+  }
+  return { errs, sheets };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const check = process.argv.includes('--check');
+  const { errs } = run({ check });
+  for (const x of errs) console.error(x);
+  if (errs.length) { console.error(`${errs.length} problem(s)`); process.exit(1); }
+  console.log(check ? 'pedagogy-reveal: check passed' : `pedagogy-reveal: wrote ${Object.values(REVEAL_SIMS).map((s) => s.sheet).join(', ')}`);
+}
