@@ -13,15 +13,23 @@ plausible upstream pull request.
 | `0001-expose-camera.patch` | `window.hazbotCamera` (the live three.js camera) and `window.hazbotCameraControls` (the OrbitControls), set unconditionally, without `?cameraSettings=true` | `src/components/view-3d/view-3d.tsx` |
 | `0002-highlight-hook.patch` | `window.hazbotHighlight {set, clear, get}`: a per-cell colour override the terrain consults in both render paths | `src/components/view-3d/terrain-highlight.ts` (new), `terrain.tsx`, `terrain-shader.ts` |
 | `0003-graph-hook.patch` | `window.hazbotGraph {get, highlight}`: the graph's own geometry (panel open, all data shown, canvas, plot area, axis ranges, per series zone/colour/drawn points) and a halo under a line drawn by a chart.js plugin | `src/components/graph-hook.ts` (new), `graph.tsx`, `src/charts/components/line-chart.tsx` |
+| `0004-seeded-draws.patch` | The model's five random draws (four sites: active unburnt islands, the end of low intensity fire, fire survival, a random wind change's direction and speed) come from a keyed generator: a draw depends on a seed and on what is decided, not on call order. Two seeds as config keys: `islandSeed`, drawn each time the cells are built and recorded with the cells that build writes; `runSeed`, drawn at load and at every Restart, kept by a resume. A seed in the URL is used as given and never redrawn. `Math.random` is not replaced; chart downsampling and the Hazbot button's blink stay on it. With its own Jest tests | `src/models/utils/keyed-random.ts` (new), `keyed-random.test.ts` (new), `src/models/simulation-seeds.test.ts` (new), `src/config.ts`, `src/models/simulation.ts`, `src/models/utils/data-loaders.ts`, `src/models/engine/fire-engine.ts`, `fire-engine.test.ts` |
 
 The third patch was approved by the owner on 2026-11-20 and is governed by
 `docs/plans/2026-11-20-003-feat-pedagogical-engine-plan.md` (Unit E1; API in
-`docs/completion/E1.md`). No fourth patch is planned: if one seems needed, bail out
-and report.
+`docs/completion/E1.md`). The fourth is named by plan 005's K10
+(`docs/plans/2026-11-30-005-feat-saved-runs-wildfire-plan.md`) and was written in unit
+V6 (`docs/completion/V6.md`). K10 also names `0005-run-record-and-replay.patch` (unit V7)
+and `0006-frame-capture.patch`, which was to be written only if V0 failed (it did not).
+No other wildfire patch is planned: if one seems needed, bail out and report.
+
+HEAD with the series applied: `88136e35caa29149b2fb9685bee5b4c2389e89da` (two syncs on
+2026-12-03 gave this sha both times).
 
 `0001` and `0002` were formatted when the series had two patches, so their subjects
-read `[PATCH 1/2]`, `[PATCH 2/2]`; `0003` reads `[PATCH 3/3]`. `git am` drops the
-bracket, so the commits (and the HEAD sha) do not depend on it.
+read `[PATCH 1/2]`, `[PATCH 2/2]`; `0003` reads `[PATCH 3/3]`; `0004` was formatted on
+its own with `-N` and reads `[PATCH]`. `git am` drops the bracket, so the commits (and
+the HEAD sha) do not depend on it.
 
 ## flooding-model (pin `083868bb416cecada72e7ca829cf8085a10b8b98`)
 

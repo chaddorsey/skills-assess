@@ -1,0 +1,521 @@
+From 88136e35caa29149b2fb9685bee5b4c2389e89da Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Draw the model's random numbers from seeded, keyed generators
+
+The model makes five random draws at four sites: which unburnt islands are
+active, whether a day ends the low intensity fire, whether a burnt forest
+cell survives, and the direction and speed of a random wind change. Each
+now comes from a keyed generator (src/models/utils/keyed-random.ts): a draw
+depends on a seed and on what is being decided (an island's shade, a day, a
+cell's index), never on how many draws came before it. One cell's survival
+no longer changes because another cell burned out first.
+
+There are two seeds, both config keys. islandSeed is drawn each time the
+cells are built (load, Reload, Setup's OK) and recorded with the cells that
+build writes, so when two builds overlap the config names the seed of the
+cells that exist. runSeed is drawn when the model loads and at every
+Restart, so it is in the config before Start logs SimulationStarted; a
+resume keeps it. A seed given in the URL (?islandSeed=, ?runSeed=) is used
+as given and never redrawn, which makes a run repeatable.
+
+How a live run advances time is unchanged, and Math.random is not replaced:
+it still serves chart downsampling and the Hazbot button's blink, and draws
+the seeds.
+
+diff --git a/src/config.ts b/src/config.ts
+index 9bafcc1..85e0640 100644
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -110,6 +110,14 @@ export interface ISimulationConfig {
+   // Number between 0 and 1 which decides how likely is for a cells to survive fire. Note that there are other factors
+   // too. The only vegetation that can survive fire low and medium intensity fire is `Forest`.
+   fireSurvivalProbability: number;
++  // Seeds of the model's random draws (unsigned 32-bit integers). `islandSeed` decides which unburnt
++  // islands are active; it is drawn each time the cells are built (load, Reload, Setup's OK) and is
++  // the seed of the cells that exist. `runSeed` decides every draw a run makes (fire survival, the
++  // end of low intensity fire, a random wind change); it is drawn when the model loads and at every
++  // Restart, so it is in place before Start, and a resume keeps it. Either one given in the URL
++  // (?islandSeed=, ?runSeed=) is used as given and never redrawn, which makes a run repeatable.
++  islandSeed: number | undefined;
++  runSeed: number | undefined;
+   // Locks drought index slider in Terrain Setup dialog.
+   droughtIndexLocked: boolean;
+   // Makes severe drought option available in Terrain Setup dialog.
+@@ -234,6 +242,8 @@ export const getDefaultConfig: () => IUrlConfig = () => ({
+   showCoordsOnClick: false,
+   unburntIslandProbability: 0.5, // [0, 1]
+   fireSurvivalProbability: 0.1, // [0, 1]
++  islandSeed: undefined, // drawn by the model unless given
++  runSeed: undefined, // drawn by the model unless given
+   droughtIndexLocked: false,
+   severeDroughtAvailable: true,
+   riverColor: [0.067, 0.529, 0.882, 1],
+diff --git a/src/models/engine/fire-engine.test.ts b/src/models/engine/fire-engine.test.ts
+index 37cc2d2..861357a 100644
+--- a/src/models/engine/fire-engine.test.ts
++++ b/src/models/engine/fire-engine.test.ts
+@@ -162,5 +162,43 @@ describe("FireEngine", () => {
+     it("should not mark any forest with suppression cells as fire survivors", () => {
+       expect(testVegetationAndGetNumberOfFireSurvivors(Vegetation.ForestWithSuppression)).toEqual(0);
+     });
++
++    it("decides a cell's survival from the run seed and the cell, not from which cells burned out first", () => {
++      const zone = new Zone({ vegetation: Vegetation.Forest });
++      const seeded = { ...config, fireSurvivalProbability: 0.5, runSeed: 20260101 };
++      // Ignites the given cells at the given times (forest at this drought does not spread on
++      // this grid, so only they burn) and runs until the fire is out.
++      const burnOut = (ignite: Array<[number, number]>, cfg = seeded) => {
++        const cells = generateCells(zone);
++        ignite.forEach(([i, t]) => { cells[i].ignitionTime = t; });
++        const engine = new FireEngine(cells, wind, [], cfg);
++        runUntilFireStops(engine, 0);
++        return engine;
++      };
++      const all = Array.from({ length: 25 }, (_, i) => i);
++      // Every cell burns out in the same tick, the lower indices drawing first.
++      const one = burnOut(all.map(i => [i, 0] as [number, number]));
++      // Only the odd cells burn, and in reverse order of index, a day apart in pairs.
++      const odd = all.filter(i => i % 2 === 1);
++      const two = burnOut(odd.map(i => [i, (24 - i) * 1440] as [number, number]));
++      const burntInBoth = odd.filter(i => one.cells[i].fireState === FireState.Burnt && two.cells[i].fireState === FireState.Burnt);
++      expect(burntInBoth).toEqual(odd);
++      const survivors = burntInBoth.filter(i => one.cells[i].isFireSurvivor);
++      // Both outcomes occur, so the comparison below can fail.
++      expect(survivors.length).toBeGreaterThan(0);
++      expect(survivors.length).toBeLessThan(burntInBoth.length);
++      burntInBoth.forEach(i => expect(two.cells[i].isFireSurvivor).toBe(one.cells[i].isFireSurvivor));
++      // The same seed gives the same survivors; another seed gives others.
++      const survivorsOf = (e: FireEngine) => e.cells.map(c => c.isFireSurvivor);
++      expect(survivorsOf(burnOut(all.map(i => [i, 0] as [number, number])))).toEqual(survivorsOf(one));
++      expect(survivorsOf(burnOut(all.map(i => [i, 0] as [number, number]), { ...seeded, runSeed: 7 })))
++        .not.toEqual(survivorsOf(one));
++    });
++
++    it("keeps the run seed it is given and draws one when it is given none", () => {
++      expect(new FireEngine(generateCells(), wind, sparks, { ...config, runSeed: 99 }).runSeed).toBe(99);
++      const drawn = new FireEngine(generateCells(), wind, sparks, config).runSeed;
++      expect(Number.isInteger(drawn) && drawn >= 0 && drawn <= 0xffffffff).toBe(true);
++    });
+   });
+ });
+diff --git a/src/models/engine/fire-engine.ts b/src/models/engine/fire-engine.ts
+index 9c45d49..dc9cf8f 100644
+--- a/src/models/engine/fire-engine.ts
++++ b/src/models/engine/fire-engine.ts
+@@ -2,6 +2,7 @@ import { Vector2 } from "three";
+ import { BurnIndex, Cell, FireState } from "../cell";
+ import { getFireSpreadRate } from "./get-fire-spread-rate";
+ import { IWindProps } from "../../types";
++import { KeyedSite, drawSeed, isSeed, keyedRandom } from "../utils/keyed-random";
+ import { dist, withinDist, getGridIndexForLocation, forEachPointBetween, directNeighbours, } from "../utils/grid-utils";
+ 
+ const modelDay = 1440; // minutes
+@@ -77,6 +78,8 @@ export interface IFireEngineConfig {
+   minCellBurnTime: number;
+   neighborsDist: number;
+   fireSurvivalProbability: number;
++  // Seeds this run's draws. Without one the engine draws its own.
++  runSeed?: number;
+ }
+ 
+ // Lightweight helper that is responsible only for math calculations. It's not bound to MobX or any UI state
+@@ -91,6 +94,7 @@ export class FireEngine {
+   public minCellBurnTime: number;
+   public neighborsDist: number;
+   public fireSurvivalProbability: number;
++  public runSeed: number;
+   public endOfLowIntensityFire = false;
+   // Read via `simulation.simulationEnded` for reactivity. Direct reads on
+   // this field do not participate in MobX observation — see the
+@@ -111,6 +115,7 @@ export class FireEngine {
+     this.minCellBurnTime = config.minCellBurnTime;
+     this.neighborsDist = config.neighborsDist;
+     this.fireSurvivalProbability = config.fireSurvivalProbability;
++    this.runSeed = isSeed(config.runSeed) ? config.runSeed : drawSeed();
+ 
+     // Use sparks to start the simulation.
+     sparks.forEach(spark => {
+@@ -152,7 +157,7 @@ export class FireEngine {
+     const newDay = Math.floor(time / modelDay);
+     if (newDay !== this.day) {
+       this.day = newDay;
+-      if (Math.random() <= endOfLowIntensityFireProbability[newDay]) {
++      if (keyedRandom(this.runSeed, KeyedSite.EndOfLowIntensityFire, newDay) <= endOfLowIntensityFireProbability[newDay]) {
+         this.endOfLowIntensityFire = true;
+       }
+     }
+@@ -180,7 +185,7 @@ export class FireEngine {
+       const ignitionErased = ignitionTime === Infinity;
+       if (cell.fireState === FireState.Burning && (ignitionErased || time - ignitionTime > cell.burnTime)) {
+         newFireStateData[i] = FireState.Burnt;
+-        if (cell.canSurviveFire && Math.random() < this.fireSurvivalProbability) {
++        if (cell.canSurviveFire && keyedRandom(this.runSeed, KeyedSite.FireSurvival, i) < this.fireSurvivalProbability) {
+           cell.isFireSurvivor = true;
+         }
+       } else if (cell.fireState === FireState.Unburnt && time > ignitionTime ) {
+diff --git a/src/models/simulation-seeds.test.ts b/src/models/simulation-seeds.test.ts
+new file mode 100644
+index 0000000..7917442
+--- /dev/null
++++ b/src/models/simulation-seeds.test.ts
+@@ -0,0 +1,113 @@
++import { SimulationModel } from "./simulation";
++import { getUnburntIslandsData } from "./utils/data-loaders";
++import { isSeed } from "./utils/keyed-random";
++
++jest.mock("./utils/data-loaders", () => {
++  const actual = jest.requireActual("./utils/data-loaders");
++  return { ...actual, getUnburntIslandsData: jest.fn(actual.getUnburntIslandsData) };
++});
++const islandsLoader = getUnburntIslandsData as jest.MockedFunction<typeof getUnburntIslandsData>;
++
++const SMALL = {
++  modelWidth: 100000,
++  modelHeight: 100000,
++  gridWidth: 5,
++  sparks: [[50000, 50000]],
++  zoneIndex: [[0]],
++  elevation: [[0]],
++  unburntIslands: [[0]],
++  riverData: null,
++  fillTerrainEdges: false
++};
++const CENTRE = 12; // the one cell of the 5x5 grid that is not next to an edge
++
++describe("SimulationModel seeds", () => {
++  afterEach(() => {
++    jest.restoreAllMocks();
++    islandsLoader.mockImplementation(jest.requireActual("./utils/data-loaders").getUnburntIslandsData);
++  });
++
++  it("draws a run seed at load, keeps it through a pause and resume, and redraws it at Restart", async () => {
++    const sim = new SimulationModel(SMALL);
++    await sim.dataReadyPromise;
++    const first = sim.config.runSeed;
++    expect(isSeed(first)).toBe(true);
++    jest.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
++    sim.start();
++    expect(sim.engine?.runSeed).toBe(first);
++    sim.stop();
++    sim.start(); // a resume
++    expect(sim.config.runSeed).toBe(first);
++    expect(sim.engine?.runSeed).toBe(first);
++    jest.spyOn(Math, "random").mockReturnValueOnce(0.25);
++    sim.restart();
++    expect(sim.config.runSeed).toBe(0x40000000);
++    sim.start();
++    expect(sim.engine?.runSeed).toBe(0x40000000);
++  });
++
++  it("records the island seed of each build with its cells; Restart keeps it, a rebuild draws another", async () => {
++    const sim = new SimulationModel(SMALL);
++    await sim.dataReadyPromise;
++    const first = sim.config.islandSeed;
++    expect(isSeed(first)).toBe(true);
++    expect(islandsLoader.mock.calls[islandsLoader.mock.calls.length - 1][2]).toBe(first);
++    sim.restart();
++    expect(sim.config.islandSeed).toBe(first);
++    jest.spyOn(Math, "random").mockReturnValueOnce(0.5);
++    sim.updateZones(sim.zones); // what Setup's OK does
++    await sim.dataReadyPromise;
++    expect(sim.config.islandSeed).toBe(0x80000000);
++  });
++
++  it("keeps the seed of the cells that exist when two builds overlap and finish in reverse order", async () => {
++    const sim = new SimulationModel(SMALL);
++    await sim.dataReadyPromise;
++    const pending: { seed: number; resolve: (v: number[]) => void }[] = [];
++    islandsLoader.mockImplementation((config, zones, seed) =>
++      new Promise(resolve => pending.push({ seed, resolve })));
++    sim.updateZones(sim.zones);
++    const firstBuild = sim.dataReadyPromise;
++    sim.updateZones(sim.zones);
++    const secondBuild = sim.dataReadyPromise;
++    expect(pending.length).toBe(2);
++    expect(pending[0].seed).not.toBe(pending[1].seed);
++    // Each build marks the centre cell its own way: the first as an island, the second not.
++    pending[1].resolve(new Array(25).fill(0));
++    await secondBuild;
++    expect(sim.config.islandSeed).toBe(pending[1].seed);
++    pending[0].resolve(new Array(25).fill(1));
++    await firstBuild;
++    // The first build finished last, so its cells are the ones that exist, and so is its seed.
++    expect(sim.cells[CENTRE].isUnburntIsland).toBe(true);
++    expect(sim.config.islandSeed).toBe(pending[0].seed);
++  });
++
++  it("uses seeds given in the config as given and never redraws them", async () => {
++    const sim = new SimulationModel({ ...SMALL, islandSeed: 11, runSeed: 22 });
++    await sim.dataReadyPromise;
++    expect(sim.config.islandSeed).toBe(11);
++    expect(sim.config.runSeed).toBe(22);
++    sim.restart();
++    sim.updateZones(sim.zones);
++    await sim.dataReadyPromise;
++    sim.reload();
++    await sim.dataReadyPromise;
++    expect(sim.config.islandSeed).toBe(11);
++    expect(sim.config.runSeed).toBe(22);
++    expect(islandsLoader.mock.calls.slice(-3).map(c => c[2])).toEqual([11, 11, 11]);
++  });
++
++  it("draws a random wind change from the run seed", async () => {
++    const wind = async (runSeed: number) => {
++      const sim = new SimulationModel({ ...SMALL, runSeed, changeWindOnDay: 0, windSpeed: 10 });
++      await sim.dataReadyPromise;
++      jest.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
++      sim.start();
++      sim.tick(1);
++      return { ...sim.wind };
++    };
++    expect(await wind(5)).toEqual(await wind(5));
++    expect(await wind(5)).not.toEqual(await wind(6));
++  });
++});
+diff --git a/src/models/simulation.ts b/src/models/simulation.ts
+index 210a7a0..f6c4a60 100644
+--- a/src/models/simulation.ts
++++ b/src/models/simulation.ts
+@@ -8,6 +8,7 @@ import { getElevationData, getRiverData, getUnburntIslandsData, getZoneIndex } f
+ import { Zone } from "./zone";
+ import { FireEngine } from "./engine/fire-engine";
+ import { getGridIndexForLocation, forEachPointBetween, dist } from "./utils/grid-utils";
++import { KeyedSite, drawSeed, isSeed, keyedRandom } from "./utils/keyed-random";
+ 
+ export interface ICoords {
+   x: number;
+@@ -124,6 +125,10 @@ export class SimulationModel {
+   public fireLineSegments: Array<[number, number, number, number]> = [];
+   public helitackDrops: Array<{ x: number; y: number; time: number }> = [];
+ 
++  // Seeds the config was given (by the URL or an injected config): used as given, never redrawn.
++  private givenIslandSeed: number | undefined;
++  private givenRunSeed: number | undefined;
++
+   constructor(presetConfig?: Partial<ISimulationConfig>) {
+     makeObservable(this);
+     this.load(presetConfig);
+@@ -403,17 +408,35 @@ export class SimulationModel {
+     // getResolvedConfig(). `presetConfig` is retained only so tests can inject a
+     // config; when omitted the helper resolves the preset from the URL.
+     this.config = getResolvedConfig(presetConfig);
++    this.givenIslandSeed = isSeed(this.config.islandSeed) ? this.config.islandSeed : undefined;
++    this.givenRunSeed = isSeed(this.config.runSeed) ? this.config.runSeed : undefined;
++    this.config.islandSeed = this.givenIslandSeed;
+     this.setInputParamsFromConfig();
+     this.populateCellsData();
++    // restart() above ran before there was a config, so the first run's seed is drawn here.
++    this.drawRunSeed();
++  }
++
++  // The seed of the next run's draws, in the config before Start logs it. A resume does not
++  // come through here, so a paused run keeps its seed.
++  private drawRunSeed() {
++    if (this.config) {
++      this.config.runSeed = this.givenRunSeed ?? drawSeed();
++    }
+   }
+ 
+   @action.bound public populateCellsData() {
+     this.dataReady = false;
+     const config = this.config;
+     const zones = this.zones;
++    // Each build draws its own island seed and records it with the cells it writes. Builds can
++    // overlap (two quick Setup OKs) and finish in either order, so the seed in the config is
++    // always the one the existing cells were built from.
++    const islandSeed = this.givenIslandSeed ?? drawSeed();
+     this.totalCellCountByZone = {};
+     this.dataReadyPromise = Promise.all([
+-      getZoneIndex(config, this.zoneIndex), getElevationData(config, zones), getRiverData(config), getUnburntIslandsData(config, zones)
++      getZoneIndex(config, this.zoneIndex), getElevationData(config, zones), getRiverData(config),
++      getUnburntIslandsData(config, zones, islandSeed)
+     ]).then(values => {
+       const zoneIndex = values[0];
+       const elevation = values[1];
+@@ -421,6 +444,7 @@ export class SimulationModel {
+       const unburntIsland = values[3];
+ 
+       this.cells.length = 0;
++      this.config.islandSeed = islandSeed;
+ 
+       for (let y = 0; y < this.gridHeight; y++) {
+         for (let x = 0; x < this.gridWidth; x++) {
+@@ -499,6 +523,7 @@ export class SimulationModel {
+     this.updateCellsElevationFlag();
+     this.time = 0;
+     this.engine = null;
++    this.drawRunSeed();
+     this.windDidChange = false;
+     if (this.userDefinedWind) {
+       this.wind.speed = this.userDefinedWind.speed;
+@@ -583,8 +608,11 @@ export class SimulationModel {
+ 
+   @action.bound public changeWindIfNecessary() {
+     if (this.config.changeWindOnDay !== undefined && this.timeInDays >= this.config.changeWindOnDay && this.windDidChange === false) {
+-      const newDirection = this.config.newWindDirection !== undefined ? this.config.newWindDirection : Math.random() * 360;
+-      const newSpeed = (this.config.newWindSpeed !== undefined ? this.config.newWindSpeed : Math.random() * NEW_WIND_MAX_SPEED) * this.config.windScaleFactor;
++      const seed = this.engine?.runSeed ?? this.config.runSeed ?? drawSeed();
++      const newDirection = this.config.newWindDirection !== undefined ? this.config.newWindDirection
++        : keyedRandom(seed, KeyedSite.NewWindDirection) * 360;
++      const newSpeed = (this.config.newWindSpeed !== undefined ? this.config.newWindSpeed
++        : keyedRandom(seed, KeyedSite.NewWindSpeed) * NEW_WIND_MAX_SPEED) * this.config.windScaleFactor;
+       // Save user defined values that will be restored when model is reset or reloaded.
+       this.userDefinedWind = {
+         speed: this.wind.speed,
+diff --git a/src/models/utils/data-loaders.ts b/src/models/utils/data-loaders.ts
+index 6fb1d90..fe520be 100644
+--- a/src/models/utils/data-loaders.ts
++++ b/src/models/utils/data-loaders.ts
+@@ -2,6 +2,7 @@ import { TerrainType } from "../../types";
+ import { ISimulationConfig } from "../../config";
+ import { getInputData } from "./image-utils";
+ import { Zone } from "../zone";
++import { KeyedSite, keyedRandom } from "./keyed-random";
+ 
+ // Maps zones config to image data files (see data dir). E.g. it can generate file names like:
+ // - data/plains-plains
+@@ -46,7 +47,11 @@ export const getElevationData = (config: ISimulationConfig, zones: Zone[]): Prom
+   );
+ };
+ 
+-export const getUnburntIslandsData = (config: ISimulationConfig, zones: Zone[]): Promise<number[] | undefined> => {
++// `islandSeed` decides which islands are active: each island's draw is keyed by its shade, so
++// the same seed and the same image give the same islands.
++export const getUnburntIslandsData = (
++  config: ISimulationConfig, zones: Zone[], islandSeed: number
++): Promise<number[] | undefined> => {
+   // Unburnt islands can be specified directly using unburntIslands property or they'll be generated automatically
+   // using zones terrain type.
+   let unburntIslands: number[][] | string | undefined = config.unburntIslands;
+@@ -61,7 +66,7 @@ export const getUnburntIslandsData = (config: ISimulationConfig, zones: Zone[]):
+       const r = rgba[0];
+       if (r < 255) {
+         if (islandActive[r] === undefined) {
+-          if (Math.random() < config.unburntIslandProbability) {
++          if (keyedRandom(islandSeed, KeyedSite.UnburntIsland, r) < config.unburntIslandProbability) {
+             islandActive[r] = 1;
+           } else {
+             islandActive[r] = 0;
+diff --git a/src/models/utils/keyed-random.test.ts b/src/models/utils/keyed-random.test.ts
+new file mode 100644
+index 0000000..b1b8136
+--- /dev/null
++++ b/src/models/utils/keyed-random.test.ts
+@@ -0,0 +1,65 @@
++import { KeyedSite, drawSeed, isSeed, keyedRandom } from "./keyed-random";
++
++describe("keyedRandom", () => {
++  it("gives the same number for the same seed and key, in [0, 1)", () => {
++    for (let i = 0; i < 1000; i++) {
++      const a = keyedRandom(123456789, KeyedSite.FireSurvival, i);
++      expect(a).toBeGreaterThanOrEqual(0);
++      expect(a).toBeLessThan(1);
++      expect(keyedRandom(123456789, KeyedSite.FireSurvival, i)).toBe(a);
++    }
++  });
++
++  it("does not change one cell's draw when another cell's draw is made first", () => {
++    const seed = 4242;
++    const forward = new Map<number, number>();
++    for (let i = 0; i < 500; i++) forward.set(i, keyedRandom(seed, KeyedSite.FireSurvival, i));
++    // The same cells in reverse, with draws for other sites in between.
++    const shuffled = new Map<number, number>();
++    for (let i = 499; i >= 0; i--) {
++      keyedRandom(seed, KeyedSite.EndOfLowIntensityFire, i % 6);
++      keyedRandom(seed, KeyedSite.FireSurvival, (i * 7) % 500);
++      shuffled.set(i, keyedRandom(seed, KeyedSite.FireSurvival, i));
++    }
++    expect(shuffled).toEqual(forward);
++    // One cell alone, with no other draw made at all.
++    expect(keyedRandom(seed, KeyedSite.FireSurvival, 250)).toBe(forward.get(250));
++  });
++
++  it("gives different draws for different seeds, sites and keys", () => {
++    const draws = (seed: number, site: number) => Array.from({ length: 50 }, (_, i) => keyedRandom(seed, site, i));
++    expect(draws(1, KeyedSite.FireSurvival)).not.toEqual(draws(2, KeyedSite.FireSurvival));
++    expect(draws(1, KeyedSite.FireSurvival)).not.toEqual(draws(1, KeyedSite.UnburntIsland));
++    expect(new Set(draws(1, KeyedSite.FireSurvival)).size).toBe(50);
++    expect(keyedRandom(9, KeyedSite.NewWindDirection)).not.toBe(keyedRandom(9, KeyedSite.NewWindSpeed));
++  });
++
++  it("is close to uniform", () => {
++    const n = 20000;
++    let sum = 0;
++    let below10 = 0;
++    for (let i = 0; i < n; i++) {
++      const v = keyedRandom(777, KeyedSite.FireSurvival, i);
++      sum += v;
++      if (v < 0.1) below10++;
++    }
++    expect(Math.abs(sum / n - 0.5)).toBeLessThan(0.01);
++    expect(Math.abs(below10 / n - 0.1)).toBeLessThan(0.01);
++  });
++});
++
++describe("seeds", () => {
++  it("accepts unsigned 32-bit integers only", () => {
++    expect(isSeed(0)).toBe(true);
++    expect(isSeed(0xffffffff)).toBe(true);
++    expect(isSeed(-1)).toBe(false);
++    expect(isSeed(0x100000000)).toBe(false);
++    expect(isSeed(1.5)).toBe(false);
++    expect(isSeed("12")).toBe(false);
++    expect(isSeed(undefined)).toBe(false);
++  });
++
++  it("draws seeds that are seeds", () => {
++    for (let i = 0; i < 100; i++) expect(isSeed(drawSeed())).toBe(true);
++  });
++});
+diff --git a/src/models/utils/keyed-random.ts b/src/models/utils/keyed-random.ts
+new file mode 100644
+index 0000000..8b277d7
+--- /dev/null
++++ b/src/models/utils/keyed-random.ts
+@@ -0,0 +1,45 @@
++// A keyed random generator for the model's own draws.
++//
++// A draw depends only on a seed and on what is being decided (the key), never on how many
++// draws were made before it or in what order. So one cell's survival does not change because
++// another cell burned out first in the same tick, and a run can be made again from its seeds.
++// The global Math.random is not replaced; it still serves everything that is not the model
++// (chart downsampling, button animations) and draws the seeds themselves.
++
++// What is being decided. Each site has its own number, so two sites never share a draw.
++export const KeyedSite = {
++  UnburntIsland: 1, // key: the island's shade in the islands image
++  EndOfLowIntensityFire: 2, // key: the model day
++  FireSurvival: 3, // key: the cell's index
++  NewWindDirection: 4, // no further key: once per run
++  NewWindSpeed: 5 // no further key: once per run
++} as const;
++
++// A seed is an unsigned 32-bit integer, so it survives a URL and a log as an exact number.
++export const isSeed = (value: unknown): value is number =>
++  typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 0xffffffff;
++
++// A fresh seed. Seeds are the one place the model still takes from Math.random.
++export const drawSeed = (): number => Math.floor(Math.random() * 0x100000000);
++
++/* eslint-disable no-bitwise -- a 32-bit hash is made of bit operations */
++// The 32-bit finaliser of MurmurHash3: every input bit affects every output bit.
++const fmix32 = (h: number) => {
++  h ^= h >>> 16;
++  h = Math.imul(h, 0x85ebca6b);
++  h ^= h >>> 13;
++  h = Math.imul(h, 0xc2b2ae35);
++  h ^= h >>> 16;
++  return h >>> 0;
++};
++
++// A number in [0, 1), the same for the same seed and key on every call and every browser.
++// Key parts are taken as 32-bit integers.
++export const keyedRandom = (seed: number, ...key: number[]): number => {
++  let h = fmix32(seed ^ 0x9e3779b9);
++  for (const part of key) {
++    h = fmix32((h ^ fmix32(Math.imul(part | 0, 0xcc9e2d51) ^ 0x1b873593)) + 0xe6546b64);
++  }
++  return h / 0x100000000;
++};
++/* eslint-enable no-bitwise */
