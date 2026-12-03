@@ -49,6 +49,11 @@ this section wins.** Nothing in this plan starts until plan 009 is closed and pa
 1. **Where the work happens.** Not on `main` (the goal statement `docs/GOAL-SAVED-RUNS-V0-V9.md` says
    `main`; that is superseded). A new worktree and branch created from `mvp` once plan 009 closes;
    its name and base commit are written here at that time. A new goal statement replaces the old one.
+   **Written 2026-12-02:** worktree `~/.hazbot-worktrees/saved-runs`, branch `saved-runs`, from `mvp` at
+   `8fc9d72` (plan 009 complete, `main` merged in at `f356453`). Baseline at that commit: Vitest
+   contracts 45, stage 336, sim-host 109, activity 1523 passed with 2 skipped; `npm run test:scripts`
+   47 (`docs/completion/009-CLOSE.md`). These replace the counts in item 2. The goal statement
+   `docs/GOAL-SAVED-RUNS-V0-V9.md` was rewritten the same day.
 2. **Baseline counts** are those in plan 009's last completion note at that time, not plan 004's
    `b6df0f4`. At `docs/completion/009-M4.md`: Vitest contracts 45, stage 336, sim-host 109, activity
    1447 passed with 2 skipped; `npm run test:scripts` 47.
