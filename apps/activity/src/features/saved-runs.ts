@@ -396,17 +396,25 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       el("span", { class: "saved-card-page", "data-testid": "saved-card-page" }, model.pageLabel),
     );
     summary.append(thumb, words);
+    // Design pass: an opened card grows its own thumbnail to the picture's full
+    // shape (index.html), so the body holds no second copy of the picture. The
+    // outcome and graph come before the setup, so they show first in the
+    // panel's small box; the setup and "Remove from shelf" follow.
     const body = el("div", { class: "saved-card-body" });
-    if (picture) body.append(el("img", { class: "saved-card-picture", src: picture, alt: W.pictureAlt }));
+    if (model.burned) body.append(el("p", { class: "saved-card-burned", "data-testid": "saved-card-burned" }, model.burned));
+    if (model.graph) body.append(graphSvg(model.graph));
     const setup = el("p", { class: "saved-card-setup", "data-testid": "saved-card-setup" });
     model.setup.forEach((line, i) => {
       if (i > 0) setup.append(el("br"));
       setup.append(document.createTextNode(line));
     });
     body.append(setup);
-    if (model.burned) body.append(el("p", { class: "saved-card-burned", "data-testid": "saved-card-burned" }, model.burned));
-    if (model.graph) body.append(graphSvg(model.graph));
-    const remove = el("button", { type: "button", class: "saved-runs-remove", "data-testid": "saved-card-remove" }, W.remove);
+    // Opened: the shelf's list scrolls so the card's top is at the list's top
+    // (no animation). Presentation only; nothing is recorded.
+    details.addEventListener("toggle", () => {
+      if (details.open) list.scrollTop = li.offsetTop;
+    });
+    const remove = el("button", { type: "button", class: "saved-card-remove", "data-testid": "saved-card-remove" }, W.remove);
     remove.addEventListener("click", () => {
       // The student's act: one `unsaved` entry; the content is kept (K1).
       if (shelf(record.entries()).some((e) => e.item === saved.item)) record.append({ kind: "unsaved", item: saved.item });

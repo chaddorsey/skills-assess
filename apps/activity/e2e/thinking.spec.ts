@@ -59,7 +59,7 @@ test("with engine=causal: versions, the frame, restore on reload, keyboard, name
   const placeholders = region.getByRole("group", { name: "Other kinds of evidence, not available yet" }).getByRole("button");
   await expect(placeholders).toHaveCount(3);
   for (const b of await placeholders.all()) await expect(b).toBeDisabled();
-  await expect(placeholders.nth(0)).toHaveText("A point in a run (soon)");
+  await expect(placeholders.nth(0)).toHaveText("A point in a finished run (soon)");
 
   // ---- keyboard: from the first box, Tab visits every enabled control, in order
   await page.getByTestId("thinking-text").focus();

@@ -179,6 +179,243 @@
         font: 600 13px/1.2 system-ui, sans-serif;
         cursor: pointer;
       }
+      /* Plan 005, unit V3: the saved items attached to the idea, inside the
+         think box. Design pass (docs/completion/DESIGN-saved-runs.md): the
+         thinking box's own tokens; rows are small white cards like the
+         statement card once answered; the stance is a compact select with a
+         +/− mark beside it (shape, not colour); Detach and Remove are quiet
+         underlined buttons like the statement card's "Close"; the ask uses the
+         statement card's "the page asks you" look. No animation. */
+      .surface-thinking [hidden] {
+        display: none;
+      }
+      .thinking-attached {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(52, 44, 34, 0.12);
+      }
+      .thinking-attached-heading {
+        margin: 0 0 4px;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .thinking-attached-none,
+      .thinking-attached-hint,
+      .thinking-picker-empty {
+        margin: 0 0 4px;
+        font-size: 12.5px;
+        color: #5a5147;
+      }
+      .thinking-attached-hint {
+        margin: 4px 0 0;
+      }
+      .thinking-attached-list {
+        display: grid;
+        gap: 4px;
+        margin: 0 0 4px;
+        padding: 0;
+        list-style: none;
+      }
+      .thinking-attached-list:empty {
+        display: none;
+      }
+      .thinking-attached-item {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr);
+        align-items: center;
+        gap: 4px 6px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 0 0 1px var(--frame-edge);
+      }
+      .thinking-attached-title {
+        grid-column: 1 / -1;
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      /* The stance mark: "+" in a filled disc for "supports it", "−" in an
+         open ring for "goes against it". The words are in the select. */
+      .thinking-attached-item[data-stance]::before {
+        grid-row: 2;
+        grid-column: 1;
+        content: "+" / "";
+        display: grid;
+        place-items: center;
+        box-sizing: border-box;
+        width: 18px;
+        height: 18px;
+        border: 1.5px solid #2f2a24;
+        border-radius: 50%;
+        background: #2f2a24;
+        color: #fff;
+        font: 700 13px/1 system-ui, sans-serif;
+      }
+      .thinking-attached-item[data-stance="against"]::before {
+        content: "\2212" / "";
+        background: #fff;
+        color: #2f2a24;
+      }
+      .thinking-box select.thinking-stance {
+        width: auto;
+        max-width: 100%;
+        min-width: 0;
+        padding: 3px 6px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .thinking-attached-item .thinking-stance {
+        grid-row: 2;
+        grid-column: 2;
+      }
+      .thinking-quiet {
+        justify-self: end;
+        padding: 2px 0;
+        border: 0;
+        background: transparent;
+        color: #5a5147;
+        font: 500 12.5px/1.2 system-ui, sans-serif;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .thinking-quiet:hover {
+        color: #2f2a24;
+      }
+      .thinking-attached-item > .thinking-quiet {
+        grid-row: 2;
+        grid-column: 3;
+      }
+      /* "Chosen earlier: Run N" with Remove: the same row, on one line. */
+      .thinking-citation {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .thinking-citation > .thinking-attached-title {
+        grid-column: 1;
+        font-weight: 500;
+      }
+      .thinking-citation > .thinking-quiet {
+        grid-row: 1;
+        grid-column: 2;
+      }
+      .thinking-attach-open,
+      .thinking-secondary {
+        padding: 5px 12px;
+        border: 1px solid rgba(52, 44, 34, 0.45);
+        border-radius: 999px;
+        background: #fff;
+        color: #2f2a24;
+        font: 600 13px/1.2 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      .thinking-attach-open {
+        margin-top: 2px;
+      }
+      .thinking-attach-open[aria-expanded="true"] {
+        background: #f3efe8;
+      }
+      .thinking-attach-open:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .thinking-primary {
+        padding: 5px 14px;
+        border: 1px solid #2f2a24;
+        border-radius: 999px;
+        background: #2f2a24;
+        color: #fff;
+        font: 600 13px/1.2 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      .thinking-primary:hover {
+        background: #4a4238;
+      }
+      .thinking-primary:disabled {
+        border-color: rgba(52, 44, 34, 0.2);
+        background: #fff;
+        color: #8a8178;
+        cursor: default;
+      }
+      /* The picker: a bounded white panel below its button. */
+      .thinking-picker {
+        margin-top: 6px;
+        padding: 6px 8px 8px;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow:
+          0 0 0 1px var(--frame-edge),
+          0 1px 2px rgba(52, 44, 34, 0.06);
+      }
+      .thinking-picker-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .thinking-picker-item {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+        gap: 4px 8px;
+        padding: 6px 0;
+        border-top: 1px solid rgba(52, 44, 34, 0.1);
+      }
+      .thinking-picker-item:first-child {
+        border-top: 0;
+      }
+      .thinking-picker-item input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin: 1px 0 0;
+        accent-color: #2f2a24;
+      }
+      .thinking-box .thinking-picker-name {
+        margin: 0;
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+      }
+      .thinking-picker-item .thinking-stance {
+        grid-column: 2;
+        justify-self: start;
+      }
+      .thinking-picker-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      /* The ask (amendment 76): the statement card's "the page asks you". */
+      .thinking-ask {
+        display: grid;
+        gap: 6px;
+        margin: 10px 0 0;
+        padding: 8px 10px 10px;
+        border-radius: 8px;
+        background: #fff6dc;
+        box-shadow: 0 0 0 1px rgba(150, 105, 0, 0.35);
+      }
+      .thinking-ask-question {
+        margin: 0 0 2px;
+        font: 600 13.5px/1.35 system-ui, sans-serif;
+      }
+      .thinking-ask-button {
+        padding: 6px 10px;
+        border: 1px solid rgba(52, 44, 34, 0.45);
+        border-radius: 8px;
+        background: #fff;
+        color: #2f2a24;
+        font: 500 13px/1.3 system-ui, sans-serif;
+        text-align: left;
+        cursor: pointer;
+      }
+      .thinking-history-attached {
+        color: #5a5147;
+        font-size: 12px;
+      }
       /* Plan 009, unit M4: the student's "Next page" control (engine=causal;
          A2P3 and A2P4 only, Concord's order). Unit M5: in its own place, the
          gutter's bottom cell below Hazbot's home (column 1, row 2, left of the
@@ -227,18 +464,26 @@
          right of Hazbot's home (column 1, row 1, bottom), OUTSIDE the thinking
          region (its controls and rectangle are unchanged), above the row of
          "Next page" and "Back to my view" (row 2), never over the
-         simulation (column 2). It scrolls within its own box. */
+         simulation (column 2).
+         Design pass (docs/completion/DESIGN-saved-runs.md): the heading, the
+         save control and the status line stay put at the top; the list of
+         cards scrolls below them, so the save control is never scrolled out
+         of sight. Same tokens as the thinking box and the statement card. No
+         animation. */
       .saved-runs {
         grid-column: 1;
         grid-row: 1;
         align-self: end;
         justify-self: end;
         box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
         width: 120px;
         height: min(var(--home-height), 100%);
         margin-right: 4px;
-        padding: 6px 5px;
-        overflow-y: auto;
+        padding: 8px 6px 6px;
+        overflow: hidden;
         border-radius: 10px;
         background: #faf8f4;
         box-shadow:
@@ -248,86 +493,154 @@
         color: #2f2a24;
       }
       .saved-runs-heading {
-        margin: 0 0 4px;
-        font: 700 12.5px/1.2 system-ui, sans-serif;
+        flex: none;
+        margin: 0 2px;
+        font: 700 13px/1.2 system-ui, sans-serif;
       }
       .saved-runs-save {
+        flex: none;
         display: grid;
         gap: 4px;
-        margin: 0 0 4px;
       }
       .saved-runs [hidden] {
         display: none;
       }
-      .saved-runs-button,
-      .saved-runs-remove {
-        padding: 4px 6px;
-        border: 1px solid rgba(52, 44, 34, 0.45);
+      /* The save control: the panel's one primary action, filled in the
+         page's ink colour. When nothing can be saved it is not shown at all
+         (V2's rule); while a save is in progress it is disabled and quiet. */
+      .saved-runs-button {
+        width: 100%;
+        padding: 6px 2px;
+        border: 1px solid #2f2a24;
         border-radius: 999px;
-        background: #fff;
-        color: #2f2a24;
-        font: 600 11.5px/1.2 system-ui, sans-serif;
+        background: #2f2a24;
+        color: #fff;
+        font: 600 11px/1.2 system-ui, sans-serif;
+        white-space: nowrap;
         cursor: pointer;
       }
-      .saved-runs-button:disabled {
-        cursor: default;
-        opacity: 0.55;
+      .saved-runs-button:hover {
+        background: #4a4238;
       }
-      .saved-runs-status,
-      .saved-runs-empty {
-        margin: 0 0 4px;
+      .saved-runs-button:disabled {
+        border-color: rgba(52, 44, 34, 0.2);
+        background: #fff;
+        color: #8a8178;
+        cursor: default;
+      }
+      .saved-runs-status {
+        flex: none;
+        margin: 0 2px;
         color: #5a5147;
         font-size: 11px;
+        line-height: 1.25;
       }
       .saved-runs-status:empty {
         display: none;
       }
-      .saved-runs-shelf {
+      /* Empty: the page's dashed "not yet" outline (as the placeholders). */
+      .saved-runs-empty {
         margin: 0;
-        padding: 0;
-        list-style: none;
+        padding: 12px 6px;
+        border: 1px dashed rgba(52, 44, 34, 0.35);
+        border-radius: 6px;
+        color: #5a5147;
+        font-size: 11.5px;
+        text-align: center;
+      }
+      .saved-runs-shelf {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
         display: grid;
-        gap: 4px;
+        align-content: start;
+        gap: 6px;
+        margin: 0 -6px;
+        padding: 4px 6px 6px;
+        list-style: none;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
       }
       .saved-card {
         border-radius: 6px;
         background: #fff;
-        box-shadow: 0 0 0 1px var(--frame-edge);
+        box-shadow:
+          0 0 0 1px var(--frame-edge),
+          0 1px 2px rgba(52, 44, 34, 0.06);
       }
       .saved-card-summary {
-        display: grid;
-        grid-template-columns: 40px minmax(0, 1fr);
-        gap: 4px;
-        align-items: start;
-        padding: 3px;
+        position: relative;
+        display: block;
+        padding: 4px;
+        border-radius: 6px;
         cursor: pointer;
         list-style: none;
       }
       .saved-card-summary::-webkit-details-marker {
         display: none;
       }
+      .saved-card-summary:hover {
+        background: #f6f2ec;
+      }
+      /* The disclosure mark: a small chevron in a white disc on the picture's
+         corner, pointing down when closed and up when open. Decorative (the
+         summary is announced as expandable). */
+      .saved-card-summary::after {
+        content: "";
+        position: absolute;
+        top: 7px;
+        right: 7px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5' fill='none' stroke='%232f2a24' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+          center / 16px 16px no-repeat;
+        box-shadow: 0 0 0 1px var(--frame-edge);
+      }
+      .saved-card-details[open] > .saved-card-summary::after {
+        transform: rotate(180deg);
+      }
+      /* The picture is cropped to the terrain (the capture's empty margins
+         are left out where the browser supports object-view-box), so runs
+         can be told apart by their burn scars at a glance. */
       .saved-card-thumb {
         display: block;
-        width: 40px;
-        height: 27px;
+        box-sizing: border-box;
+        width: 100%;
+        height: 50px;
         object-fit: cover;
-        border-radius: 3px;
+        object-view-box: inset(17% 7% 11% 7%);
+        border-radius: 4px;
         background: #e4ded4;
       }
+      .saved-card-details[open] .saved-card-thumb {
+        height: auto;
+        aspect-ratio: 403 / 229;
+      }
       .saved-card-nopicture {
-        font-size: 8px;
-        line-height: 1.1;
+        display: grid;
+        place-items: center;
+        padding: 0 18px 0 4px;
+        border: 1px dashed rgba(52, 44, 34, 0.35);
+        background: #faf8f4;
         color: #5a5147;
-        overflow: hidden;
+        font-size: 10.5px;
+        line-height: 1.15;
+        text-align: center;
       }
       .saved-card-words {
         display: grid;
         min-width: 0;
+        margin-top: 4px;
+        padding: 0 2px;
         font-size: 10.5px;
-        line-height: 1.2;
+        line-height: 1.25;
         overflow-wrap: anywhere;
       }
       .saved-card-title {
+        font-size: 11px;
         font-weight: 700;
       }
       .saved-card-kind,
@@ -335,42 +648,67 @@
         color: #5a5147;
       }
       .saved-card-body {
-        padding: 0 3px 4px;
         font-size: 10.5px;
+        line-height: 1.3;
         overflow-wrap: anywhere;
+        border-top: 1px solid rgba(52, 44, 34, 0.1);
+        margin: 0 4px;
+        padding: 6px 2px 6px;
       }
-      .saved-card-picture {
-        display: block;
-        width: 100%;
-        height: auto;
-        margin: 0 0 3px;
-        border-radius: 3px;
-      }
-      .saved-card-setup,
       .saved-card-burned {
-        margin: 0 0 3px;
+        margin: 0 0 4px;
+        font-size: 11px;
+        font-weight: 600;
       }
       .saved-card-graph {
         display: block;
+        box-sizing: border-box;
         width: 100%;
-        height: 30px;
-        margin: 0 0 4px;
+        height: 40px;
+        margin: 0 0 6px;
+        padding: 2px 0;
+        border-radius: 3px;
         background: #f3efe8;
       }
       .saved-card-line {
         fill: none;
-        stroke-width: 1.5;
+        stroke-width: 1.75;
         stroke: #b3541e;
       }
+      /* Zones differ by line pattern as well as colour. */
       .saved-card-line-1 {
         stroke: #1a5fb4;
+        stroke-dasharray: 4 2;
       }
       .saved-card-line-2 {
         stroke: #3f7d20;
+        stroke-dasharray: 1 2;
+      }
+      .saved-card-setup {
+        margin: 0 0 4px;
+        color: #5a5147;
+      }
+      /* "Remove from shelf": present, not prominent (the statement card's
+         quiet "Close"). */
+      .saved-card-remove {
+        padding: 2px 0;
+        border: 0;
+        background: transparent;
+        color: #5a5147;
+        font: 500 11px/1.2 system-ui, sans-serif;
+        text-decoration: underline;
+        text-align: left;
+        cursor: pointer;
+      }
+      .saved-card-remove:hover {
+        color: #2f2a24;
       }
       .saved-runs :focus-visible {
         outline: 3px solid #1a5fb4;
         outline-offset: 1px;
+      }
+      .saved-card-summary:focus-visible {
+        outline-offset: -1px;
       }
       .thinking-status {
         margin-left: 8px;

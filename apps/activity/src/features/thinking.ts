@@ -388,21 +388,23 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
   const attachedHeading = el("p", { id: "thinking-attached-heading", class: "thinking-attached-heading" }, A.heading);
   const attachedNone = el("p", { class: "thinking-attached-none", "data-testid": "thinking-attached-none" }, A.none);
   const attachedList = el("ul", { class: "thinking-attached-list", "data-testid": "thinking-attached-list" });
-  const oldCitations = el("ul", { class: "thinking-attached-list", "data-testid": "thinking-old-citations" });
-  const openPicker = el("button", { type: "button", "data-testid": "thinking-attach-open", "aria-expanded": "false", "aria-controls": "thinking-picker" }, A.open);
+  const oldCitations = el("ul", { class: "thinking-attached-list thinking-citation-list", "data-testid": "thinking-old-citations" });
+  const openPicker = el("button", { type: "button", class: "thinking-attach-open", "data-testid": "thinking-attach-open", "aria-expanded": "false", "aria-controls": "thinking-picker" }, A.open);
   const needIdea = el("p", { class: "thinking-attached-hint", "data-testid": "thinking-attach-hint" }, A.needIdea);
   const picker = el("div", { id: "thinking-picker", class: "thinking-picker", role: "group", "aria-label": A.picker, "data-testid": "thinking-picker" });
   picker.hidden = true;
-  const pickerEmpty = el("p", { "data-testid": "thinking-picker-empty" });
-  const pickerList = el("ul", { class: "thinking-attached-list", "data-testid": "thinking-picker-list" });
-  const pickerAttach = el("button", { type: "button", "data-testid": "thinking-picker-attach" }, A.attach);
-  const pickerCancel = el("button", { type: "button", "data-testid": "thinking-picker-cancel" }, A.cancel);
-  const pickerRow = el("div");
+  const pickerEmpty = el("p", { class: "thinking-picker-empty", "data-testid": "thinking-picker-empty" });
+  const pickerList = el("ul", { class: "thinking-picker-list", "data-testid": "thinking-picker-list" });
+  const pickerAttach = el("button", { type: "button", class: "thinking-primary", "data-testid": "thinking-picker-attach" }, A.attach);
+  const pickerCancel = el("button", { type: "button", class: "thinking-secondary", "data-testid": "thinking-picker-cancel" }, A.cancel);
+  const pickerRow = el("div", { class: "thinking-picker-actions" });
   pickerRow.append(pickerAttach, pickerCancel);
   picker.append(pickerEmpty, pickerList, pickerRow);
   attached.append(attachedHeading, attachedNone, attachedList, oldCitations, openPicker, needIdea, picker);
   const placeholders = el("div", { class: "thinking-placeholders", role: "group", "aria-label": "Other kinds of evidence, not available yet" });
-  for (const text of ["A point in a run", "A graph", "A snapshot"]) {
+  // Design pass (the owner, 2026-12-02: "fix that too"): a saved moment is a point in a run and
+  // can be attached now; what is still to come is a point in a run that was not paused there.
+  for (const text of ["A point in a finished run", "A graph", "A snapshot"]) {
     const b = el("button", { type: "button", disabled: "", title: "Coming later" }, `${text} (soon)`);
     placeholders.append(b);
   }
@@ -419,9 +421,9 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
   // it is answered the change is not saved.
   // While hidden its buttons are also disabled, so that no hidden control is enabled.
   const ask = el("div", { class: "thinking-ask", role: "group", "aria-labelledby": "thinking-ask-question", "data-testid": "thinking-ask" });
-  const askKeep = el("button", { type: "button", "data-testid": "thinking-ask-keep" }, A.askKeep);
-  const askLeave = el("button", { type: "button", "data-testid": "thinking-ask-leave" }, A.askLeave);
-  ask.append(el("p", { id: "thinking-ask-question", "aria-live": "polite" }, A.ask), askKeep, askLeave);
+  const askKeep = el("button", { type: "button", class: "thinking-ask-button", "data-testid": "thinking-ask-keep" }, A.askKeep);
+  const askLeave = el("button", { type: "button", class: "thinking-ask-button", "data-testid": "thinking-ask-leave" }, A.askLeave);
+  ask.append(el("p", { id: "thinking-ask-question", class: "thinking-ask-question", "aria-live": "polite" }, A.ask), askKeep, askLeave);
   const showAsk = (shown: boolean): void => {
     ask.hidden = !shown;
     askKeep.disabled = askLeave.disabled = !shown;
@@ -563,14 +565,15 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
       attachedRows,
       current.map((a) => a.item),
       (item) => {
-        const li = el("li", { "data-testid": "thinking-attached-item", "data-item": item });
+        const li = el("li", { class: "thinking-attached-item", "data-testid": "thinking-attached-item", "data-item": item });
         const title = el("span", { class: "thinking-attached-title" });
         const sel = stanceSelect("", "thinking-attached-stance", item, "supports");
+        sel.classList.add("thinking-stance");
         sel.addEventListener("change", () => {
           // The student's act: a stance change is a detach and an attach (K4).
           for (const d of planStance(record.entries(), item, sel.value as AttachmentStance)) record.append(d);
         });
-        const off = el("button", { type: "button", "data-testid": "thinking-attached-detach", "data-item": item }, A.detach);
+        const off = el("button", { type: "button", class: "thinking-quiet", "data-testid": "thinking-attached-detach", "data-item": item }, A.detach);
         off.addEventListener("click", () => {
           // The student's act: one `detach` entry.
           const d = planDetach(record.entries(), item);
@@ -595,8 +598,8 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
       citedRuns(carried).map(String),
       (key) => {
         const run = Number(key);
-        const li = el("li", { "data-testid": "thinking-old-citation", "data-run": key });
-        const rm = el("button", { type: "button", "aria-label": removeLabel(runLabel(run)), "data-testid": "thinking-old-citation-remove", "data-item": key }, A.remove);
+        const li = el("li", { class: "thinking-attached-item thinking-citation", "data-testid": "thinking-old-citation", "data-run": key });
+        const rm = el("button", { type: "button", class: "thinking-quiet", "aria-label": removeLabel(runLabel(run)), "data-testid": "thinking-old-citation-remove", "data-item": key }, A.remove);
         rm.addEventListener("click", () => {
           // The student's act: the citation leaves what is on screen; the next save of the
           // box (button or blur) writes a version without it.
@@ -604,7 +607,7 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
           refreshAttachments();
           refreshKeep();
         });
-        li.append(el("span", {}, chosenEarlier(runLabel(run))), rm);
+        li.append(el("span", { class: "thinking-attached-title" }, chosenEarlier(runLabel(run))), rm);
         return { li };
       },
       () => undefined,
@@ -623,10 +626,11 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
       items.map((s) => s.item),
       (item) => {
         const id = `thinking-pick-${++pickIds}`;
-        const li = el("li", { "data-testid": "thinking-picker-item", "data-item": item });
+        const li = el("li", { class: "thinking-picker-item", "data-testid": "thinking-picker-item", "data-item": item });
         const box = el("input", { type: "checkbox", id, "data-testid": "thinking-picker-check", "data-item": item });
-        const label = el("label", { for: id });
+        const label = el("label", { for: id, class: "thinking-picker-name" });
         const sel = stanceSelect("", "thinking-picker-stance", item, "");
+        sel.classList.add("thinking-stance");
         box.addEventListener("change", () => {
           picks.set(item, { checked: box.checked, stance: picks.get(item)?.stance ?? null });
           refreshConfirm();
@@ -709,7 +713,7 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
         const its = e.box === "think" ? attachmentsOf(record.entries(), e.seq) : [];
         if (its.length) {
           const parts = its.map((a) => `${titleOf(record.entries(), a.item)} (${STANCE_WORDS[a.stance]})`);
-          li.append(el("br"), el("span", { "data-testid": "thinking-history-attached" }, historyAttached(parts)));
+          li.append(el("br"), el("span", { class: "thinking-history-attached", "data-testid": "thinking-history-attached" }, historyAttached(parts)));
         }
         return li;
       }),
