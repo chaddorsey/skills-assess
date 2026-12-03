@@ -329,6 +329,18 @@ rule).
   plan 011's fold (F3) and, for claims about what a run showed, its time course (F7).
   **Done when:** literal expected states for fixtures of both simulations; a no-score test covers
   the type; with no claim table supplied nothing changes in existing output.
+  **Amended 2026-12-03 (the owner's ruling on repeats, `docs/completion/012-G5c.md`):** repeats of a
+  comparison rank higher as evidence toward the appropriate critical-thinking level. The owner,
+  asked how many runs a comparison needs after eight runs of one unchanged a4p1 set-up burned 7,260
+  to 49,133 acres in Zone 2 (`docs/completion/012-G5b.md` section 4), answered: "accept the noise but
+  multiple ranks higher as evidence toward the appropriate critical thinking level". So one run per
+  condition still counts as able to reveal a claim (no `minimumRuns` in G3 changed), and G6's
+  "produced runs that could reveal it" keeps every such run, so that repeats of the same comparison
+  can be told from a single run; the record of the ruling is `repeatedRuns` and `owner_rulings` in
+  `docs/pedagogy/store/authored/reveal-wildfire.json`. **How much higher is not yet decided**: no unit
+  of this plan weighs, scores or thresholds evidence by repeats, and plan 010's critical-thinking
+  evidence (`docs/pedagogy/store/authored/ct-evidence.json`) and the reports are unchanged. A repeat
+  ranks the evidence, not the student; the boundary "rank, rate or score a student" stands.
 - [ ] **G7: Experiences.** Facts for the experiences in G4's vocabulary that the record can show,
   each marked not observable, with the reason, where it cannot.
   **Done when:** each detectable experience has a test on a fixture; the others are listed with

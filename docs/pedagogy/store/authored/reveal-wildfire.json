@@ -4,16 +4,55 @@
  "sim": "wildfire-model",
  "claims": "docs/pedagogy/store/authored/claims-wildfire.json",
  "reviewed_by_owner": false,
+ "owner_rulings": [
+  "The owner, 2026-12-03, on three questions put by the orchestrator after unit G5b: (1) \"ST-W-050 \\\"A strong enough wind can carry a fire across a fireline.\\\" -- keep the wording and require Shrub plus drought in its test conditions, or reword\"; (2) \"how many runs a comparison needs, given eight repeats of one a4p1 set-up burned 7,260 to 49,133 acres -- require three repeats, compare rate of spread, or leave it at one run and accept the noise\"; (3) \"ST-W-023 and ST-W-029 cannot be tested in the simulation -- keep as reasoning-only or retire\". The answer, verbatim: \"1) keep; 2) accept the noise but multiple ranks higher as evidence toward the appropriate critical thinking level; 3)retire them\". Applied in docs/completion/012-G5c.md.",
+  "1, ST-W-050 kept as worded (kind condition, true in the model). Its entry holds vegetation at Shrub and drought at Medium or Severe, the conditions under which the G5b runs saw the fire cross a line (012-G5b section 6), so a comparison in Forest is not counted as able to reveal it; ST-W-037's entry holds vegetation at Shrub likewise.",
+  "2, repeats: one run per condition still counts as able to reveal (no minimumRuns changed), and repeated runs of the same comparison rank higher as evidence (the repeatedRuns record of this file; how much higher is not decided). The measured spread behind the question (012-G5b section 4): eight runs of a4p1 as it loads, nothing changed, burned 7,260 to 49,133 acres in Zone 2 (a factor of 6.8; 17,436 to 46,281 over the five runs that kept one island pattern), and the drawn towns reached differed from run to run (Sunrise 6 of 8, Rolling Rock 2, Hillsboro 0).",
+  "3, ST-W-023 and ST-W-029 retired: decision drop in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03b.md; their claim records and reveal entries are removed."
+ ],
+ "repeatedRuns": {
+  "statement": "Repeated runs of the same comparison are stronger evidence than a single run of it, toward the critical-thinking level the evidence is read for (the owner: \"multiple ranks higher as evidence toward the appropriate critical thinking level\").",
+  "minimumRunsUnchanged": true,
+  "howMuchStronger": "not decided",
+  "basis": [
+   {
+    "kind": "data",
+    "file": "docs/completion/012-G5b.md",
+    "key": "section 4, Answer",
+    "quote": "Repeats of one unchanged set-up do not agree."
+   },
+   {
+    "kind": "data",
+    "file": "docs/completion/012-G5b.md",
+    "key": "section 4",
+    "quote": "The extremes are 7,260 and 49,133, a factor of 6.8."
+   },
+   {
+    "kind": "data",
+    "file": "docs/completion/012-G5b-data/a4p1-runs.json",
+    "key": "run 8, Zone 2",
+    "quote": "\"burnedAcres\": 49133.3792"
+   },
+   {
+    "kind": "data",
+    "file": "docs/completion/012-G5b-data/a4p1-runs.json",
+    "key": "run 6, Zone 2",
+    "quote": "\"burnedAcres\": 7260.101"
+   }
+  ]
+ },
  "conventions": [
   "One entry per claim record of the claims file (by statement id). An entry holds reveal conditions (comparison, vary, hold, read, minimumRuns, availableOn), or cannotShow, or, for a misconception statement whose distinguishing comparison is its counterpart's, seeCounterpart with why.",
   "Nothing here says what a run will show. The conditions are what would be compared; where a source states an outcome, it is only quoted in a basis. trueInModel stays in the claims file.",
   "vary: each item names a setting (the simulation's own id) or a tool (a control id) and compare, two or more groups of values in the simulation's spelling (wind speed in mph on the screen; flood levees: none, placed, placed on one bank, placed at another place; tool values: not used, used, used at another place, or a named time). A group with several values means any one of them. An item marked together changes with the item before it and is not crossed with it.",
-  "hold: settings held the same between the things compared (same: true), or at a value the condition needs (values).",
+  "hold: settings held the same between the things compared (same: true), or at a value the condition needs (values; several values mean any one of them, held the same in every run compared, plan 012 G5c 2026-12-03).",
   "read: a display (wildfire: the page table's WildfireDisplay; flood: the side tabs in pages.json; or a named display on every page), optionally an outcome or region id, places (at) and a time (when) from the named list, and what to read in plain words.",
   "comparison: zones (one run, two or more zones), runs, zones-or-runs, or within-run (places or times in one run). minimumRuns counts the runs or zones the comparison needs, with minimumRunsReason.",
   "availableOn is derived from the page tables by scripts/pedagogy-reveal.mjs and checked to be equal: offers all where the page offers every value, tool, display and zone arrangement needed; offers part where exactly one of them is missing (missing names it).",
   "cannotShow quotes the source that says the model lacks the view (a tested_by needs or none_possible). settles (unknown claims only, the owner's ruling on G1's question 2) is a measurement someone could take in the running simulation, never a prediction.",
-  "basis per field: data (file, key and a quote that the check finds in the file), reading (with a reason), or derived (availableOn only)."
+  "basis per field: data (file, key and a quote that the check finds in the file), reading (with a reason), or derived (availableOn only).",
+  "Retired 2026-12-03 (plan 012 G5c, docs/completion/012-G5c.md): the entries ST-W-023 and ST-W-029 are removed with their claim records; the owner retired both statements because neither can be tested in the simulation (012-G5b section 3).",
+  "repeatedRuns (plan 012 G5c, the owner's ruling of 2026-12-03): data only. One run per condition still counts as able to reveal a claim (minimumRuns is unchanged); repeated runs of the same comparison are stronger evidence than one run; how much stronger is not decided, and nothing here weighs, scores or sets a threshold. Checked by the script."
  ],
  "named": [
   {
@@ -1563,45 +1602,6 @@
    "why": "Its tested_by (MC-W-suppression-means-less-fuel: \"One zone forest and one forest with suppression, same drought, terrain and wind; compare burned area on the graph\") is ST-W-021's comparison."
   },
   {
-   "id": "ST-W-023",
-   "cannotShow": {
-    "reason": "The model has no view of the fuel left after a burn."
-   },
-   "settles": {
-    "measure": "No observation in the running simulation settles what a burned cell holds: it would need a fuel-remaining view after the burn. Measured (012-G5b, docs/completion/012-G5b.md section 3, a4p1): it cannot be observed. A run's end disables Spark, Start and Setup; Restart and Clear All return every burned cell to unburnt before a spark can be placed. No observation in the running simulation settles it."
-   },
-   "basis": {
-    "cannotShow": [
-     {
-      "kind": "data",
-      "file": "docs/pedagogy/store/misconceptions.json",
-      "key": "nodes[MC-W-fuel-used-up].tested_by[wildfire-model]",
-      "quote": "a fuel-remaining view after the burn"
-     },
-     {
-      "kind": "data",
-      "file": "docs/pedagogy/store/misconceptions.json",
-      "key": "nodes[MC-W-fuel-used-up].tested_by[wildfire-model]",
-      "quote": "the model has no fuel-remaining display"
-     }
-    ],
-    "settles": [
-     {
-      "kind": "data",
-      "file": "docs/pedagogy/store/misconceptions.json",
-      "key": "nodes[MC-W-fuel-used-up].tested_by[wildfire-model]",
-      "quote": "whether it could burn again"
-     },
-     {
-      "kind": "data",
-      "file": "docs/research/pedagogy/12-presets.md",
-      "key": "line 594",
-      "quote": "which only resets each cell's fire state"
-     }
-    ]
-   }
-  },
-  {
    "id": "ST-W-024",
    "comparison": "runs",
    "vary": [
@@ -2110,39 +2110,6 @@
    ]
   },
   {
-   "id": "ST-W-029",
-   "cannotShow": {
-    "reason": "The model has no view of the fuel left after a burn."
-   },
-   "settles": {
-    "measure": "No observation in the running simulation settles what a burned cell holds: it would need a fuel-remaining view after the burn. Measured (012-G5b, docs/completion/012-G5b.md section 3, a4p1): it cannot be observed. A run's end disables Spark, Start and Setup; Restart and Clear All return every burned cell to unburnt before a spark can be placed. No observation in the running simulation settles it."
-   },
-   "basis": {
-    "cannotShow": [
-     {
-      "kind": "data",
-      "file": "docs/pedagogy/store/misconceptions.json",
-      "key": "nodes[MC-W-fuel-used-up].tested_by[wildfire-model]",
-      "quote": "a fuel-remaining view after the burn"
-     }
-    ],
-    "settles": [
-     {
-      "kind": "data",
-      "file": "docs/pedagogy/store/misconceptions.json",
-      "key": "nodes[MC-W-fuel-used-up].tested_by[wildfire-model]",
-      "quote": "whether it could burn again"
-     },
-     {
-      "kind": "data",
-      "file": "docs/research/pedagogy/12-presets.md",
-      "key": "line 594",
-      "quote": "which only resets each cell's fire state"
-     }
-    ]
-   }
-  },
-  {
    "id": "ST-W-036",
    "comparison": "runs",
    "vary": [
@@ -2327,7 +2294,9 @@
     },
     {
      "setting": "vegetation",
-     "same": true
+     "values": [
+      "Shrub"
+     ]
     },
     {
      "setting": "spark-position",
@@ -2382,6 +2351,18 @@
       "file": "docs/pedagogy/store/misconceptions.json",
       "key": "nodes[MC-W-mitigation-always-works].tested_by[wildfire-model]",
       "quote": "Place a fireline ahead of the fire"
+     },
+     {
+      "kind": "data",
+      "file": "docs/completion/012-G5b.md",
+      "key": "section 6, Answer",
+      "quote": "At 30 mph, lines held in Forest and in Forest With Suppression at Mild drought"
+     },
+     {
+      "kind": "data",
+      "file": "docs/completion/012-G5b.md",
+      "key": "section 6, Answer",
+      "quote": "on the one page that offers all of it (a5p5), gives the expected contrast"
      }
     ],
     "read": [
@@ -2408,10 +2389,11 @@
     ]
    },
    "notes": [
-    "Its counterparts are ST-W-044 (G1) and ST-W-050 (approved 2026-12-03, plan 012 G2b). Not pointed at either: its own tested_by sets out this comparison."
+    "Its counterparts are ST-W-044 (G1) and ST-W-050 (approved 2026-12-03, plan 012 G2b). Not pointed at either: its own tested_by sets out this comparison.",
+    "Vegetation held at Shrub since 2026-12-03 (plan 012 G5c), as for ST-W-050: in Forest or Forest With Suppression a line held at 30 mph (012-G5b section 6), so the comparison shows its contrast only in Shrub; on a5p5 (Shrub) it gave the contrast as written, holding at 0 mph and crossed at 30 mph with Severe Drought."
    ],
    "flags": [
-    "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"A fire-line cell blocks spread unless the burning source cell's burn index is High\", and \"Grass and Forest never reach High, so lines always hold against them\". The tested_by names no vegetation; which vegetation is held may decide what this comparison can show. For the owner."
+    "Measured (012-G5b section 6, one run per setting): the fire crossed a line only beside High-intensity fire. Not measured: Grass beside a line, and Forest With Suppression at Severe drought with 30 mph, the one setting where by the code it can reach High."
    ]
   },
   {
@@ -3077,11 +3059,16 @@
     },
     {
      "setting": "vegetation",
-     "same": true
+     "values": [
+      "Shrub"
+     ]
     },
     {
      "setting": "drought",
-     "same": true
+     "values": [
+      "Medium Drought",
+      "Severe Drought"
+     ]
     },
     {
      "setting": "spark-position",
@@ -3192,6 +3179,18 @@
       "file": "docs/pedagogy/store/misconceptions.json",
       "key": "nodes[MC-W-mitigation-always-works].tested_by[wildfire-model]",
       "quote": "Place a fireline ahead of the fire"
+     },
+     {
+      "kind": "data",
+      "file": "docs/completion/012-G5b.md",
+      "key": "section 6, Answer",
+      "quote": "That happened only in Shrub, with strong wind and Medium or Severe drought."
+     },
+     {
+      "kind": "data",
+      "file": "docs/completion/012-G5b.md",
+      "key": "section 6, Answer",
+      "quote": "At 30 mph, lines held in Forest and in Forest With Suppression at Mild drought"
      }
     ],
     "read": [
@@ -3216,10 +3215,10 @@
     ]
    },
    "notes": [
-    "Drought is held, not changed with the wind as in ST-W-037's tested_by: the statement names wind alone."
+    "Drought is held, not changed with the wind as in ST-W-037's tested_by: the statement names wind alone. Held at Medium or Severe (either one, the same in both runs) and vegetation at Shrub since 2026-12-03 (plan 012 G5c): the owner kept the wording and required Shrub plus drought in its test conditions; in the G5b runs the fire crossed a line only beside High-intensity fire, reached only in Shrub with strong wind and Medium or Severe drought, and at 30 mph lines held in Forest and Forest With Suppression. Grass beside a line was not measured."
    ],
    "flags": [
-    "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"A fire-line cell blocks spread unless the burning source cell's burn index is High\", and \"Grass and Forest never reach High, so lines always hold against them\". The tested_by names no vegetation; which vegetation is held may decide what this comparison can show. For the owner."
+    "Measured (012-G5b section 6, one run per setting): 0 of 75 line cells beside Low or Medium fire burned and 53 of 56 beside High fire burned. Not measured: Grass beside a line, Shrub at 30 mph with Mild drought, Forest With Suppression at Severe drought with 30 mph."
    ]
   }
  ]

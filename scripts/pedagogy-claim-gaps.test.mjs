@@ -51,16 +51,18 @@ test('every G1 gap record appears exactly once', () => {
   // closed); only open gaps carry records. The mutation below used ST-W-013, whose record is closed; it uses ST-W-023.
   // Plan 012 G13b (2026-12-03): 5 -> 10. ST-W-048 was withdrawn, so ST-W-012, 013, 014, 015 and 020 carry their gap
   // records again (GAP-W-10, reopened).
-  for (const [sim, ctx, n] of [[W, ctxW, 10], [F, ctxF, 0]]) {
+  // Plan 012 G5c (2026-12-03): 10 -> 8. The owner retired ST-W-023 and ST-W-029, so their claim records and gap records
+  // are gone (GAP-W-13, which carried them, removed); the mutation below uses ST-W-038 in place of ST-W-023.
+  for (const [sim, ctx, n] of [[W, ctxW, 8], [F, ctxF, 0]]) {
     const g1 = ctx.claims.claims.filter((r) => r.counterpart?.gap).map((r) => r.id);
     assert.equal(g1.length, n);
     const carried = docOf(sim).gaps.filter((g) => !g.closed).flatMap((g) => g.evidence.g1Gaps || []);
     assert.deepEqual([...carried].sort(), [...g1].sort());
   }
   const d = docOf(W);
-  const g = d.gaps.find((x) => (x.evidence.g1Gaps || []).includes('ST-W-023'));
-  g.evidence.g1Gaps = g.evidence.g1Gaps.filter((x) => x !== 'ST-W-023');
-  has(checkGaps(d, ctxW), /G1 gap record ST-W-023 appears 0 times/);
+  const g = d.gaps.find((x) => !x.closed && (x.evidence.g1Gaps || []).includes('ST-W-038'));
+  g.evidence.g1Gaps = g.evidence.g1Gaps.filter((x) => x !== 'ST-W-038');
+  has(checkGaps(d, ctxW), /G1 gap record ST-W-038 appears 0 times/);
   const d2 = docOf(W);
   d2.gaps.find((x) => x.kind === 'false-only' && !x.closed && !(x.evidence.g1Gaps || []).includes('ST-W-007')).evidence.g1Gaps.push('ST-W-007');
   has(checkGaps(d2, ctxW), /G1 gap record ST-W-007 appears 2 times/);

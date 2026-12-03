@@ -20,10 +20,10 @@ A triad is three signs, one per sibling. The student picks one sign and tries to
 | With the target claim on a sign | 19 |
 | Without the target on a sign (every sign a rival or untestable; why is on each) | 1: TR-W-10 |
 | Needing the card's fourth answer, "Can't test -- this statement is an opinion." (unit G15, not built) | 4: TR-W-02, TR-W-07, TR-W-11, TR-W-17 |
-| Claim records | 30 |
+| Claim records | 28 |
 | Claim records served by a triad | 26 |
 | Targets with several triads | ST-W-001 (TR-W-01, TR-W-02), ST-W-011 (TR-W-04, TR-W-05, TR-W-06, TR-W-07, TR-W-20), ST-W-024 (TR-W-13, TR-W-14), ST-W-044 (TR-W-16, TR-W-17) |
-| Claim records with no triad | ST-W-007, ST-W-023, ST-W-029, ST-W-038 (reasons below) |
+| Claim records with no triad | ST-W-007, ST-W-038 (reasons below) |
 | Triads with a sign no run can settle (opinion or outside the model) | TR-W-02 (opinion), TR-W-07 (opinion), TR-W-11 (cannot-be-tested-here), TR-W-17 (opinion) |
 | Statements on a sign, unmeasured for stagger sign fit | 2 of 34: ST-W-049, ST-W-050 |
 | Triads with a sign whose statement lacks agree or disagree | none |
@@ -366,7 +366,7 @@ Serves claim records: ST-W-050, ST-W-037, ST-W-045.
 - **Where:** a5p5. From G3 (docs/pedagogy/store/authored/reveal-wildfire.json availableOn, offers all) for ST-W-037, ST-W-044; in part only on a4p4 (ST-W-037: drought Severe Drought, ST-W-044: drought Severe Drought), a4p6 (ST-W-037: drought Severe Drought, ST-W-044: drought Severe Drought); the signs' statements are posed today on a4p4, a5p5 (the table's pages).
 - **Basis of these conditions:** reading.
 - **Systems (from G1's records):** S2: condition claims (G1 S2 on 037 and 045).
-- **Flags:** ST-W-050 sign fit unmeasured; G3 owner review 6: whether a fire line holds unless the burn index is High goes to G5b.
+- **Flags:** ST-W-050 sign fit unmeasured; Measured (012-G5b section 6): the fire crossed a fire line only beside High-intensity fire (0 of 75 line cells beside Low or Medium fire burned; 53 of 56 beside High burned), reached only in Shrub with strong wind and Medium or Severe drought; at 30 mph a line held in Forest and in Forest With Suppression. The owner kept ST-W-050's wording on 2026-12-03, and G3 now holds vegetation at Shrub and drought at Medium or Severe for ST-W-050 and vegetation at Shrub for ST-W-037, so this path is established for Shrub only.
 - **Notes:** Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-W-15; it is now the approved statement ST-W-050, with G1's truth for it (true).
 - **Basis:** G2 gap GAP-W-15, entered as ST-W-050 on 2026-12-03 (plan 012 G2b; node K-LP-W-C7; wording approved by the owner). G1 ST-W-037 and 045 (false). G3 reveal ST-W-037 and ST-W-044.
 
@@ -525,8 +525,6 @@ Owner: keep | change: | drop
 ## Claim records with no triad
 
 - **ST-W-007** "A fire only needs air to be there; how much air blows past it does not change how it burns.": The owner read it as about oxygen (G1 question 3), which the model cannot show (G3 cannotShow: no oxygen setting separate from wind). On a sign it would also invite a wind run that seems to settle it but tests the other reading. Needs: a decision whether model-limit statements get a "Can't test" dispute of their own (S6); not built here.
-- **ST-W-023** "When something burns it just disappears, so a burned place has no fuel left in it.": The model has no view of the fuel left after a burn (G3 cannotShow), and its true counterpart is stated nowhere (G1). No run could settle any sign built on it. Needs: G5b measured that no student action can place fire on burned ground (012-G5b.md section 3); no triad (stays as owner ruling Q6).
-- **ST-W-029** "Once a patch has burned, the fuel is gone and nothing there can burn again.": As ST-W-023: no fuel-remaining view (G3 cannotShow); counterpart stated nowhere. Needs: G5b measured that no student action can place fire on burned ground (012-G5b.md section 3); no triad (stays as owner ruling Q6).
 - **ST-W-038** "Water puts a fire out by neutralising the flames.": The model does not show what a helitack drop does to the fuel (G3 cannotShow); counterpart stated nowhere (G1). Needs: a display of fuel moisture under a drop, which the model lacks.
 
 ## Proposals (approved ones are in no table; none is shown to any student)

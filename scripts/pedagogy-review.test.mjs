@@ -136,9 +136,27 @@ test('revisions: a file with a Revises line decides a row again, the earlier dec
   assert.equal(w.decision, 'drop');
   assert.deepEqual(w.previous.map((p) => p.decision), ['approve']);
 });
+// Plan 012 G5c (2026-12-03): a revisions file may revise a row of the filled sheet itself (no reader change needed).
+test('revisions: a Revises line naming the filled sheet decides one of its rows again', () => {
+  const first = buildRows().statements[0].id;
+  const main = { ...parseSheet(fill(renderSheet(), () => ['approve', ''])), file: 's.md' };
+  const rev = (revises) => ({ ...parseSheet(`Revises: ${revises}\n` + ADD([first], '2026-12-03').replace('| approve |  | Owner |', '| drop |  | Owner |')), file: 'r.md' });
+  const row = validate(mergeSheets([main, rev('s.md')])).rows.find((r) => r.id === first);
+  assert.equal(row.decision, 'drop');
+  assert.deepEqual(row.previous.map((p) => p.decision), ['approve']);
+  assert.throws(() => validate(mergeSheets([main, rev('other.md')])), new RegExp(`${first}: row appears twice`));
+  // the repository: ST-W-023 and ST-W-029, approved in the filled sheet on 2026-12-01, retired on 2026-12-03
+  const rows = JSON.parse(readFileSync(path.join(DIR, '..', 'docs', 'pedagogy', 'store', 'approved-statements.json'), 'utf8')).rows;
+  for (const id of ['ST-W-023', 'ST-W-029']) {
+    const w = rows.find((r) => r.id === id);
+    assert.deepEqual([w.decision, w.date, w.previous], ['drop', '2026-12-03', [{ decision: 'approve', new_wording: null, reviewer: 'Chad Dorsey', date: '2026-12-01' }]], id);
+  }
+});
 test('addenda: the repository sheet and its addenda give the committed approved-statements files', () => {
   // Plan 012 G13b (2026-12-03): + the revisions files (ST-W-048 dropped, ST-F-032 edited), read after the additions.
-  assert.deepEqual(defaultAddenda('wildfire').map((f) => path.basename(f)), ['wildfire-statements-additions-2026-12-03.md', 'wildfire-statements-revisions-2026-12-03.md']);
+  // Plan 012 G5c (2026-12-03): + wildfire-statements-revisions-2026-12-03b.md (ST-W-023 and ST-W-029 dropped; it revises
+  // rows of the filled sheet itself).
+  assert.deepEqual(defaultAddenda('wildfire').map((f) => path.basename(f)), ['wildfire-statements-additions-2026-12-03.md', 'wildfire-statements-revisions-2026-12-03.md', 'wildfire-statements-revisions-2026-12-03b.md']);
   assert.deepEqual(defaultAddenda('flood').map((f) => path.basename(f)), ['flood-statements-additions-2026-12-03.md', 'flood-statements-revisions-2026-12-03.md']);
   const review = path.join(DIR, '..', 'docs', 'pedagogy', 'review'), store = path.join(DIR, '..', 'docs', 'pedagogy', 'store');
   for (const [mod, sheet, file] of [['wildfire', 'wildfire-statements.md', 'approved-statements.json'], ['flood', 'flood-statements.md', 'approved-statements-flood.json']]) {

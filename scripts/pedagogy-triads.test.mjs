@@ -21,7 +21,8 @@ test('the repository triad files pass the check', () => {
 test('every claim record has a triad or a stated reason, and the counts are those of G1', () => {
   // Plan 012 G2b (2026-12-03): 28 -> 31 and 21 -> 22, the four statements the owner approved (ST-W-048 to 050, ST-F-032).
   // Plan 012 G13b (2026-12-03): 31 -> 30, ST-W-048 withdrawn by the owner.
-  for (const [sim, ctx, n] of [[W, ctxW, 30], [F, ctxF, 22]]) {
+  // Plan 012 G5c (2026-12-03): 30 -> 28, ST-W-023 and ST-W-029 retired by the owner (and so out of noTriad).
+  for (const [sim, ctx, n] of [[W, ctxW, 28], [F, ctxF, 22]]) {
     const d = docOf(sim);
     assert.equal(ctx.claims.size, n);
     const served = new Set(d.triads.flatMap((t) => t.serves));
@@ -247,9 +248,10 @@ test('the mechanism rule: a sign naming a mechanism says how a run settles it', 
   const d5 = docOf(W);
   find(d5, 'TR-W-01').positions[0].mechanism = { rule: 'refutable', refutedBy: 'ST-W-001', run: 'x' };
   has(checkTriads(d5, ctxW), /ST-W-001 names no mechanism/);
-  // a mechanism unknown in the model is never on a sign: ST-W-023 (unknown) put on a sign
+  // a mechanism unknown in the model is never on a sign: ST-W-038 (unknown) put on a sign. Plan 012 G5c (2026-12-03):
+  // ST-W-038 in place of ST-W-023, retired by the owner; ST-W-038 is the one unknown mechanism claim left in wildfire.
   const d6 = docOf(W);
-  Object.assign(find(d6, 'TR-W-10').positions[1], { statement: 'ST-W-023', truth: 'unknown', mechanism: { rule: 'refutable', refutedBy: 'ST-W-021', run: 'x' } });
+  Object.assign(find(d6, 'TR-W-10').positions[1], { statement: 'ST-W-038', truth: 'unknown', mechanism: { rule: 'refutable', refutedBy: 'ST-W-021', run: 'x' } });
   has(checkTriads(d6, ctxW), /mechanism rule refutable needs a statement false in the model, not "unknown"/);
 });
 

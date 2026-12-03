@@ -19,7 +19,9 @@
     "counterpart (misconception statements only): competesWith is data; statements is our reading of which knowledge statement states the true claim the statement denies, with onCompetingNode saying whether it sits on a node the misconception competes with; statements null means the true claim is stated nowhere as an approved statement of this simulation (a gap for unit G2), and gap says what is missing.",
     "learningPoint is the group the claim is reviewed under (decision D1): a knowledge statement's own learning point; for a misconception statement, the learning point of its first counterpart statement's node, else of its first competing node in this simulation.",
     "dimensions: data where the simulation's mapping gives it (wildfire FRAME_VARIABLE_DIMENSION and FRAME_OUTCOME_DIMENSION in engine.ts; flood FLOOD_SETTING_DIMENSION); every other entry is our reading. Wildfire maps wind-speed and intensity to no dimension.",
-    "systems: S1 to S6 of the systems-reasoning profile (ct-evidence.json frameworks.systems-reasoning; plan 010 Move 4). data where a ct-evidence.json cell of this simulation names the statement; otherwise our reading, with the reason."
+    "systems: S1 to S6 of the systems-reasoning profile (ct-evidence.json frameworks.systems-reasoning; plan 010 Move 4). data where a ct-evidence.json cell of this simulation names the statement; otherwise our reading, with the reason.",
+    "Retired 2026-12-03 (plan 012 G5c, docs/completion/012-G5c.md): the claim records ST-W-023 and ST-W-029 are removed. The owner retired both statements (decision drop in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03b.md; the owner's answer \"1) keep; 2) accept the noise but multiple ranks higher as evidence toward the appropriate critical thinking level; 3)retire them\", item 3), because neither can be tested in the simulation (012-G5b section 3). They stay in the statement store with both decisions readable, as ST-W-048 does.",
+    "evidence source \"measurement\" (plan 012 G5c, 2026-12-03): a measurement taken in the running simulation by a unit of this plan. It names the completion note that reports it (note, a docs/completion/*.md file), the section, at least one data file under docs/completion/ that holds the raw output (data), and says in text what was measured. It settles the model only; the check requires the note and every data file to exist."
   ],
   "claims": [
     {
@@ -1323,7 +1325,8 @@
       "truth": {
         "from": [
           "knowledge-statement",
-          "teacher-edition"
+          "teacher-edition",
+          "measurement"
         ],
         "evidence": [
           {
@@ -1336,6 +1339,16 @@
             "source": "teacher-edition",
             "entry": "tg:W:28005:1",
             "quote": "Make sure the students observe the dead vegetation at the bottom of the forest with suppression.",
+            "settles": "model"
+          },
+          {
+            "source": "measurement",
+            "note": "docs/completion/012-G5b.md",
+            "section": "5",
+            "data": [
+              "docs/completion/012-G5b-data/a3p5-runs.json"
+            ],
+            "text": "In a3p5's set-up (Zone 1 Forest, Zone 2 Forest With Suppression, both Mountains, Mild drought, calm; one spark in each zone), the Forest With Suppression zone burned 2,020 and 6,371 acres against 367 and 735 for the Forest zone: 5.5 and 8.7 times as much (2 runs). This is the burned-area half only; whether the map draws dead vegetation was not measured.",
             "settles": "model"
           }
         ]
@@ -1476,97 +1489,6 @@
         "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-W-C7)",
         "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
         "trueInModel": "data: the evidence listed (truth.evidence)",
-        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
-        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
-      }
-    },
-    {
-      "id": "ST-W-023",
-      "node": "MC-W-fuel-used-up",
-      "nodeKind": "misconception",
-      "claimKind": "mechanism",
-      "relation": {
-        "causes": [],
-        "outcome": null,
-        "direction": null,
-        "condition": null,
-        "mechanism": "burning makes fuel disappear",
-        "plain": "What burns disappears, so a burned place has no fuel left (as the statement says).",
-        "notes": [
-          "Fuel left after a burn has no id in the vocabulary: cause and outcome left null."
-        ]
-      },
-      "trueInModel": "unknown",
-      "truth": {
-        "from": [
-          "misconception-statement",
-          "tested_by"
-        ],
-        "evidence": [
-          {
-            "source": "tested_by",
-            "node": "MC-W-fuel-used-up",
-            "quote": "a fuel-remaining view after the burn",
-            "settles": "model-cannot-show"
-          }
-        ]
-      },
-      "counterpart": {
-        "competesWith": [
-          {
-            "node": "K-LP-W-C7",
-            "statementsOnNode": [
-              "ST-W-021",
-              "ST-W-028",
-              "ST-W-041",
-              "ST-W-050"
-            ]
-          },
-          {
-            "node": "K-LP-W-C4",
-            "statementsOnNode": [
-              "ST-W-001",
-              "ST-W-006",
-              "ST-W-011",
-              "ST-W-016",
-              "ST-W-049"
-            ]
-          }
-        ],
-        "statements": null,
-        "gap": "What burning leaves behind is stated nowhere as its own statement."
-      },
-      "learningPoint": "LP-W-C7",
-      "dimensions": [
-        {
-          "dimension": "materials",
-          "via": "fuel",
-          "basis": "reading",
-          "reason": "Fuel is a material."
-        }
-      ],
-      "systems": [
-        {
-          "entry": "S1",
-          "basis": "reading",
-          "reason": "It touches a dimension (above)."
-        },
-        {
-          "entry": "S6",
-          "basis": "reading",
-          "reason": "Answering it meets something the model cannot show (tested_by: needs a fuel-remaining view after the burn)."
-        }
-      ],
-      "flags": [
-        "The model has no fuel-remaining view (tested_by needs), so no source says what it holds after a burn.",
-        "Measured (012-G5b, docs/completion/012-G5b.md section 3): no student action can put fire on burned ground (see the reveal entry's settles); by the engine code, only unburnt cells ignite (a code reading, not observable)."
-      ],
-      "basis": {
-        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-023].misconception",
-        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-023].kind",
-        "learningPoint": "reading: the learning point of its first competing node in this simulation (K-LP-W-C7)",
-        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
-        "trueInModel": "data: the evidence listed does not settle what the model does",
         "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
         "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
       }
@@ -1836,96 +1758,6 @@
       }
     },
     {
-      "id": "ST-W-029",
-      "node": "MC-W-fuel-used-up",
-      "nodeKind": "misconception",
-      "claimKind": "mechanism",
-      "relation": {
-        "causes": [],
-        "outcome": null,
-        "direction": null,
-        "condition": null,
-        "mechanism": "burning uses the fuel up",
-        "plain": "A burned patch has no fuel left and cannot burn again (as the statement says).",
-        "notes": [
-          "Fuel left after a burn, and burning again, have no id in the vocabulary: cause and outcome left null."
-        ]
-      },
-      "trueInModel": "unknown",
-      "truth": {
-        "from": [
-          "misconception-statement",
-          "tested_by"
-        ],
-        "evidence": [
-          {
-            "source": "tested_by",
-            "node": "MC-W-fuel-used-up",
-            "quote": "a fuel-remaining view after the burn",
-            "settles": "model-cannot-show"
-          }
-        ]
-      },
-      "counterpart": {
-        "competesWith": [
-          {
-            "node": "K-LP-W-C7",
-            "statementsOnNode": [
-              "ST-W-021",
-              "ST-W-028",
-              "ST-W-041",
-              "ST-W-050"
-            ]
-          },
-          {
-            "node": "K-LP-W-C4",
-            "statementsOnNode": [
-              "ST-W-001",
-              "ST-W-006",
-              "ST-W-011",
-              "ST-W-016",
-              "ST-W-049"
-            ]
-          }
-        ],
-        "statements": null,
-        "gap": "What burning leaves behind is stated nowhere as its own statement."
-      },
-      "learningPoint": "LP-W-C7",
-      "dimensions": [
-        {
-          "dimension": "materials",
-          "via": "fuel",
-          "basis": "reading",
-          "reason": "Fuel is a material."
-        }
-      ],
-      "systems": [
-        {
-          "entry": "S1",
-          "basis": "reading",
-          "reason": "It touches a dimension (above)."
-        },
-        {
-          "entry": "S6",
-          "basis": "reading",
-          "reason": "Answering it meets something the model cannot show (tested_by: needs a fuel-remaining view after the burn)."
-        }
-      ],
-      "flags": [
-        "Measured (012-G5b, docs/completion/012-G5b.md section 3): no student action can put fire on burned ground (see the reveal entry's settles); by the engine code, only unburnt cells ignite (a code reading, not observable)."
-      ],
-      "basis": {
-        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-029].misconception",
-        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-029].kind",
-        "learningPoint": "reading: the learning point of its first competing node in this simulation (K-LP-W-C7)",
-        "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
-        "trueInModel": "data: the evidence listed does not settle what the model does",
-        "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
-        "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
-      }
-    },
-    {
       "id": "ST-W-036",
       "node": "K-LP-W-R6",
       "nodeKind": "knowledge",
@@ -2040,7 +1872,8 @@
         "from": [
           "misconception-statement",
           "tested_by",
-          "teacher-edition"
+          "teacher-edition",
+          "measurement"
         ],
         "evidence": [
           {
@@ -2053,6 +1886,17 @@
             "source": "teacher-edition",
             "entry": "tg:W:27814:1",
             "quote": "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction.",
+            "settles": "model"
+          },
+          {
+            "source": "measurement",
+            "note": "docs/completion/012-G5b.md",
+            "section": "6",
+            "data": [
+              "docs/completion/012-G5b-data/a4p6-firelines.json",
+              "docs/completion/012-G5b-data/a5p5-firelines.json"
+            ],
+            "text": "A fire line held at 30 mph in Forest and in Forest With Suppression (a4p6, Mild drought: 0 of 29 line cells burned in each run) and at 0 mph in Shrub (a5p5, No Drought: 0 of 29); the fire crossed it at 30 mph in Shrub with Medium drought (a4p6: 29 of 29 burned) and with Severe Drought (a5p5: 24 of 29 burned). One run per setting. A fireline does not always stop the fire: trueInModel false is unchanged.",
             "settles": "model"
           }
         ]
@@ -2705,7 +2549,7 @@
         }
       ],
       "flags": [
-        "docs/research/pedagogy/12-presets.md 5.2 and 5.3 (read from the code, not run): a fire line does not hold against a High burn index, which depends on vegetation and drought as well as wind. Which vegetation and drought are held may decide whether a strong wind carries the fire across; the owner sent the burn-index question to G5b (G3 review)."
+        "Measured (012-G5b, docs/completion/012-G5b.md section 6): the fire crossed a fire line only where the fire beside the line burned at High intensity. 0 of 75 line cells beside Low or Medium fire burned; 53 of 56 beside High fire burned (3 of them were burning before the line was built). High was reached only in Shrub with strong wind and Medium or Severe drought; at 30 mph a line held in Forest and in Forest With Suppression (Mild drought), and Grass was not measured. The owner ruled on 2026-12-03 to keep the wording (\"1) keep; 2) accept the noise but multiple ranks higher as evidence toward the appropriate critical thinking level; 3)retire them\", item 1); the reveal entry holds vegetation at Shrub and drought at Medium or Severe, so a comparison in Forest is not counted as able to reveal it."
       ],
       "basis": {
         "node": "data: docs/pedagogy/store/statements.json statements[ST-W-050].knowledge",

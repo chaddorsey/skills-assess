@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
-import { REVEAL_SIMS, FLOOD_TABLE_FILE, checkReveal, loadContext, pagesOf, floodPagesFromPagesJson, run, summarise } from './pedagogy-reveal.mjs';
+import { REVEAL_SIMS, FLOOD_TABLE_FILE, REPEATED_RUNS_KEYS, checkReveal, deriveAvailability, loadContext, pagesOf, floodPagesFromPagesJson, renderSheet, requirements, run, summarise } from './pedagogy-reveal.mjs';
 
 const W = 'wildfire-model', F = 'flooding-model';
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
@@ -78,7 +78,9 @@ test('every page an entry lists as offering all has every setting value, tool an
       if (v.tool) { if (v.compare.flat().some((y) => y !== 'not used')) assert.ok(tools.includes(v.tool), `${x.id} on ${a.page}: no ${v.tool}`); }
       else for (const g of v.compare) assert.ok(g.some((y) => offered(v.setting, y)), `${x.id} on ${a.page}: ${v.setting} offers none of ${g}`);
     }
-    for (const h of x.hold || []) for (const y of h.values || []) assert.ok(h.tool ? tools.includes(h.tool) : offered(h.setting, y), `${x.id} on ${a.page}: hold ${h.setting ?? h.tool} at ${y}`);
+    // Plan 012 G5c (2026-12-03): a hold with several values means any one of them (ST-W-050: drought at Medium or
+    // Severe), so the page must offer at least one; every hold before G5c named one value, for which this is the same.
+    for (const h of x.hold || []) if (h.values) assert.ok(h.tool ? tools.includes(h.tool) : h.values.some((y) => offered(h.setting, y)), `${x.id} on ${a.page}: hold ${h.setting ?? h.tool} at ${h.values.join(' or ')}`);
     for (const rd of x.read) assert.ok(rd.display === 'map' || r.displays.includes(rd.display), `${x.id} on ${a.page}: no display ${rd.display}`);
     checked++;
   }
@@ -112,14 +114,57 @@ test('availability is what the tables give: literal pages for claims that need a
   has(checkReveal(d, ctxW), /ST-W-037 availableOn differs from the page tables/);
 });
 
+test('the owner\'s rulings of 2026-12-03 (plan 012 G5c): ST-W-050 and ST-W-037 hold Shrub; a hold of several values is any one of them', () => {
+  const w = docOf(W);
+  assert.deepEqual(entry(w, 'ST-W-050').hold.filter((h) => h.setting === 'vegetation' || h.setting === 'drought'), [{ setting: 'vegetation', values: ['Shrub'] }, { setting: 'drought', values: ['Medium Drought', 'Severe Drought'] }]);
+  assert.deepEqual(entry(w, 'ST-W-037').hold.filter((h) => h.setting === 'vegetation'), [{ setting: 'vegetation', values: ['Shrub'] }]);
+  // a4p4 offers Medium Drought and not Severe Drought: the drought hold is met by Medium (any one of the values).
+  assert.deepEqual(fullOn(w, 'ST-W-050'), ['a4p4', 'a4p6', 'a5p5']);
+  const a4p4 = ctxW.pages.find((p) => p.id === 'a4p4');
+  const hold = (values) => requirements({ hold: [{ setting: 'drought', values }], read: [] }, a4p4, w.named).find((r) => r.kind === 'hold');
+  assert.deepEqual(hold(['Medium Drought', 'Severe Drought']), { kind: 'hold', ok: true, what: 'drought at Medium Drought or Severe Drought' });
+  assert.deepEqual(hold(['Severe Drought']), { kind: 'hold', ok: false, what: 'drought at Severe Drought' });
+  // a page offering no vegetation the hold names would not offer it (Shrub removed from a4p4's offers).
+  const noShrub = { ...a4p4, values: { ...a4p4.values, vegetation: a4p4.values.vegetation.filter((v) => v !== 'Shrub') } };
+  assert.deepEqual(deriveAvailability(entry(w, 'ST-W-050'), [noShrub], w.named), [{ page: 'a4p4', offers: 'part', missing: ['vegetation at Shrub'] }]);
+});
+
+test('repeatedRuns and owner_rulings (plan 012 G5c): data only, checked', () => {
+  const w = docOf(W);
+  assert.deepEqual(Object.keys(w.repeatedRuns).sort(), REPEATED_RUNS_KEYS);
+  assert.equal(w.repeatedRuns.minimumRunsUnchanged, true);
+  assert.equal(w.repeatedRuns.howMuchStronger, 'not decided');
+  assert.match(w.owner_rulings[0], /"1\) keep; 2\) accept the noise but multiple ranks higher as evidence toward the appropriate critical thinking level; 3\)retire them"/);
+  assert.equal(docOf(F).repeatedRuns, undefined); // flood's file is unchanged
+  // No minimumRuns changed: every wildfire entry with conditions still names its own count.
+  for (const x of w.entries.filter((x) => x.comparison && x.comparison !== 'within-run')) assert.ok(x.minimumRuns >= 2, x.id);
+  const mut = (f) => { const d = docOf(W); f(d); return checkReveal(d, ctxW); };
+  has(mut((d) => { d.repeatedRuns.minimumRunsUnchanged = false; }), /repeatedRuns.minimumRunsUnchanged is not true/);
+  has(mut((d) => { d.repeatedRuns.howMuchStronger = 'twice'; }), /repeatedRuns.howMuchStronger is "twice", want "not decided"/);
+  has(mut((d) => { d.repeatedRuns.weight = 2; }), /repeatedRuns has the fields basis,howMuchStronger,minimumRunsUnchanged,statement,weight/);
+  has(mut((d) => { d.repeatedRuns.weight = 2; }), /repeatedRuns holds a number/);
+  has(mut((d) => { d.repeatedRuns.statement = ''; }), /repeatedRuns has no statement/);
+  has(mut((d) => { d.repeatedRuns.basis = [{ kind: 'reading', reason: 'x' }]; }), /repeatedRuns has no data basis/);
+  has(mut((d) => { d.repeatedRuns.basis[0].quote = 'Repeats always agree.'; }), /repeatedRuns: quote not in docs\/completion\/012-G5b.md/);
+  has(mut((d) => { d.owner_rulings = []; }), /owner_rulings is not a non-empty list of sentences/);
+  has(mut((d) => { d.owner_rulings.push(3); }), /owner_rulings is not a non-empty list of sentences/);
+  const md = renderSheet(w, ctxW);
+  assert.match(md, /^\*\*Repeated runs \(the owner's ruling, 2026-12-03\)\.\*\* Repeated runs of the same comparison are stronger evidence than a single run of it/m);
+  assert.match(md, /How much stronger: not decided\./);
+  for (const r of w.owner_rulings) assert.ok(md.includes(`- ${r}`));
+  assert.ok(!renderSheet(docOf(F), ctxF).includes('Repeated runs'));
+});
+
 test('summary counts and the claims no page can reveal', () => {
   const sw = summarise(docOf(W), ctxW), sf = summarise(docOf(F), ctxF);
   // Plan 012 G2b (2026-12-03): revealable 24 -> 27 and unknown 7 -> 8 (wildfire), revealable 21 -> 22 and unknown
   // 4 -> 5 (flood): the four approved statements ST-W-048 to 050 and ST-F-032; ST-W-048 and ST-F-032 are unknown.
   // Plan 012 G13b (2026-12-03): revealable 27 -> 26 and unknown 8 -> 7 (wildfire: ST-W-048 withdrawn); unknown 5 -> 4
   // (flood: ST-F-032 shortened to its first clause, now true in the model).
-  assert.deepEqual([sw.revealable.length, sw.cannot.length, sw.unknown.length, sw.nowhere.length], [26, 4, 7, 0]);
-  assert.deepEqual(sw.cannot, ['ST-W-007', 'ST-W-023', 'ST-W-029', 'ST-W-038']);
+  // Plan 012 G5c (2026-12-03): cannot 4 -> 2 and unknown 7 -> 5 (wildfire: ST-W-023 and ST-W-029, both cannotShow and
+  // unknown, retired by the owner).
+  assert.deepEqual([sw.revealable.length, sw.cannot.length, sw.unknown.length, sw.nowhere.length], [26, 2, 5, 0]);
+  assert.deepEqual(sw.cannot, ['ST-W-007', 'ST-W-038']);
   assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [22, 0, 4, 5]);
   assert.deepEqual(sf.nowhere, ['ST-F-014', 'ST-F-015', 'ST-F-027', 'ST-F-028', 'ST-F-031']);
 });

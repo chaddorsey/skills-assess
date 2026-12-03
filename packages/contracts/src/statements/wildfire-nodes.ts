@@ -147,21 +147,6 @@ export const WILDFIRE_IDEA_NODES = [
     ],
   },
   {
-    nodeId: "MC-W-fuel-used-up",
-    nodeKind: "misconception",
-    test: "needs",
-    competesWith: ["K-LP-W-C4", "K-LP-W-C7"],
-    procedure: false,
-    shownBy: [
-      {
-        page: "a3p5",
-        observable: "explanation phrase: 'the fuel is gone', 'burned up', 'nothing left to burn' about a burned area that is expected to burn again",
-        predicate: null,
-        skipped: "a phrase in a written explanation: the page does not capture the curriculum's questions (owner decision E2), so the record holds no such answer",
-      },
-    ],
-  },
-  {
     nodeId: "MC-W-gravity",
     nodeKind: "misconception",
     test: "usable",

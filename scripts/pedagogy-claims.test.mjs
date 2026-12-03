@@ -20,7 +20,8 @@ test('the repository claim files pass the check', () => {
 test('every approved statement is in exactly one of the two lists, and the counts are those of the data', () => {
   // Plan 012 G2b (2026-12-03): 28 -> 31 and 21 -> 22, the four statements the owner approved (ST-W-048 to 050, ST-F-032).
   // Plan 012 G13b (2026-12-03): 31 -> 30, ST-W-048 withdrawn by the owner.
-  for (const [sim, ctx, claims, about] of [[W, ctxW, 30, 25], [F, ctxF, 22, 10]]) {
+  // Plan 012 G5c (2026-12-03): 30 -> 28, ST-W-023 and ST-W-029 retired by the owner.
+  for (const [sim, ctx, claims, about] of [[W, ctxW, 28, 25], [F, ctxF, 22, 10]]) {
     const d = docOf(sim);
     const ids = [...d.claims, ...d.about].map((r) => r.id);
     assert.equal(new Set(ids).size, ids.length);
@@ -117,9 +118,37 @@ test('an evidence quote not found in its source, or a needs entry said to settle
   const d = docOf(F);
   d.claims.find((x) => x.id === 'ST-F-014').truth.evidence[0].quote = 'The flood covers fewer acres in the present.';
   has(checkClaims(d, ctxF), /ST-F-014 evidence quote is not in tg:F:17933:1/);
+  // Plan 012 G5c (2026-12-03): ST-W-023 was retired; ST-W-038 (MC-W-water-neutralises, needs) stands in for it.
   const d2 = docOf(W);
-  d2.claims.find((x) => x.id === 'ST-W-023').truth.evidence[0].settles = 'model';
-  has(checkClaims(d2, ctxW), /ST-W-023 evidence from MC-W-fuel-used-up settles the model, but that tested_by entry is needs/);
+  const ev38 = d2.claims.find((x) => x.id === 'ST-W-038').truth.evidence.find((x) => x.source === 'tested_by');
+  ev38.settles = 'model';
+  has(checkClaims(d2, ctxW), /ST-W-038 evidence from MC-W-water-neutralises settles the model, but that tested_by entry is needs/);
+});
+
+test('measurement evidence (plan 012 G5c): accepted with a completion note and data files that exist; rejected otherwise', () => {
+  // The repository's two measurement entries pass (the first test), and they are where G5c put them.
+  const d = docOf(W);
+  const m = (id) => d.claims.find((x) => x.id === id).truth.evidence.filter((x) => x.source === 'measurement');
+  assert.deepEqual(m('ST-W-021').map((x) => [x.note, x.section, x.data]), [['docs/completion/012-G5b.md', '5', ['docs/completion/012-G5b-data/a3p5-runs.json']]]);
+  assert.deepEqual(m('ST-W-037').map((x) => [x.note, x.section, x.data]), [['docs/completion/012-G5b.md', '6', ['docs/completion/012-G5b-data/a4p6-firelines.json', 'docs/completion/012-G5b-data/a5p5-firelines.json']]]);
+  const ok = { source: 'measurement', note: 'docs/completion/012-G5b.md', section: '4', data: ['docs/completion/012-G5b-data/a4p1-runs.json'], text: 'Eight runs of one set-up.', settles: 'model' };
+  const with_ = (x) => { const e = docOf(W); e.claims.find((r) => r.id === 'ST-W-001').truth.evidence.push(x); return checkClaims(e, ctxW); };
+  assert.deepEqual(with_(ok), []);
+  has(with_({ ...ok, note: 'docs/completion/012-G9z.md' }), /ST-W-001 measurement evidence: the note docs\/completion\/012-G9z.md does not exist/);
+  has(with_({ ...ok, note: 'docs/plans/x.md' }), /ST-W-001 measurement evidence names no completion note/);
+  has(with_({ ...ok, note: undefined }), /ST-W-001 measurement evidence names no completion note/);
+  has(with_({ ...ok, data: [] }), /ST-W-001 measurement evidence names no data file/);
+  has(with_({ ...ok, data: undefined }), /ST-W-001 measurement evidence names no data file/);
+  has(with_({ ...ok, data: ['docs/completion/012-G5b-data/none.json'] }), /ST-W-001 measurement evidence: the data file docs\/completion\/012-G5b-data\/none.json does not exist/);
+  has(with_({ ...ok, data: ['fixtures/wildfire-model/x.json'] }), /ST-W-001 measurement evidence data "fixtures\/wildfire-model\/x.json" is not under docs\/completion\//);
+  has(with_({ ...ok, text: ' ' }), /ST-W-001 measurement evidence says nothing about what was measured/);
+  has(with_({ ...ok, settles: 'science' }), /ST-W-001 measurement evidence settles "science": a measurement settles the model only/);
+  has(with_({ ...ok, source: 'probe' }), /ST-W-001 evidence source "probe" is not tested_by, teacher-edition or measurement/);
+  // The existence check goes through the context's reader, so a missing file is caught whatever the cwd.
+  const ctx = loadContext(W, (f) => { if (f === 'docs/completion/012-G5b-data/a3p5-runs.json') throw new Error('ENOENT'); return readRoot(f); });
+  has(checkClaims(docOf(W), ctx), /ST-W-021 measurement evidence: the data file docs\/completion\/012-G5b-data\/a3p5-runs.json does not exist/);
+  // The sheet prints a measurement with its note, section and data.
+  assert.match(renderSheet(docOf(W), ctxW), /^ {2}- measurement, docs\/completion\/012-G5b.md section 5 \(data: docs\/completion\/012-G5b-data\/a3p5-runs.json\), settles model: /m);
 });
 
 test('a dimension marked data must agree with the code\'s mapping', () => {

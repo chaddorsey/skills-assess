@@ -43,9 +43,9 @@ Authored edges by kind and basis (provisional edges, keyed by a proposed gap sta
 | Derived from G3 (displays and tools a reveal uses; order-only) | 26 | listed under each claim |
 | `requires` edges for your review | 13 | DE-W-01, DE-W-02, DE-W-03, DE-W-04, DE-W-05, DE-W-06, DE-W-07, DE-W-08, DE-W-09, DE-W-10, DE-W-11, DE-W-13, DE-W-26 |
 | Alternative-route groups ("any of") | 2 | ANY-W-044-tools, ANY-W-045-tools |
-| Entry claims (require no other claim) | 23 | ST-W-001, ST-W-003, ST-W-006, ST-W-007, ST-W-008, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-022, ST-W-023, ST-W-029, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-045, ST-W-049 |
-| Top claims (no claim requires them) | 26 | ST-W-003, ST-W-007, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-022, ST-W-023, ST-W-024, ST-W-027, ST-W-028, ST-W-029, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-044, ST-W-045, ST-W-049, ST-W-050 |
-| Standing alone (both) | 20 | ST-W-003, ST-W-007, ST-W-008, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-022, ST-W-023, ST-W-029, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-045, ST-W-049 |
+| Entry claims (require no other claim) | 21 | ST-W-001, ST-W-003, ST-W-006, ST-W-007, ST-W-008, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-022, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-045, ST-W-049 |
+| Top claims (no claim requires them) | 24 | ST-W-003, ST-W-007, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-044, ST-W-045, ST-W-049, ST-W-050 |
+| Standing alone (both) | 18 | ST-W-003, ST-W-007, ST-W-008, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-022, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-045, ST-W-049 |
 | Experiences detectable today | 13 | EXP-W-ran, EXP-W-predicted-before-run, EXP-W-compared-zones, EXP-W-compared-runs, EXP-W-fair-test, EXP-W-repeated-setup, EXP-W-opened-graph, EXP-W-changed-wind, EXP-W-used-fireline, EXP-W-used-helitack, EXP-W-saw-town-reached, EXP-W-answered-opening, EXP-W-sign-picked |
 | Experiences detectable after | 0 |  |
 | Experiences detectable never | 3 | EXP-W-saw-fire-cross-fireline, EXP-W-saw-burn-index, EXP-W-surprising-outcome |
@@ -330,13 +330,6 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
 - No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
 - Displays and tools: as its counterpart ST-W-021 (G3 points there).
 
-### ST-W-023 · mechanism · misconception
-
-> When something burns it just disappears, so a burned place has no fuel left in it.
-
-- No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
-- Displays and tools: none (G3: the simulation cannot show it).
-
 ### ST-W-024 · interaction · knowledge
 
 > Dry, thick, closely spaced vegetation with high wind gives the most intense fire.
@@ -386,13 +379,6 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
 - DE-W-20 · To approach ST-W-028, a student usually meets ST-W-024 first (curricular order only; never gates).
   - page order: a3p5 follows a3p4; the A3P5 text names high intensity fires, but ST-W-028 is about fuel and surviving trees, not about the combination ST-W-024 states.
   - also: docs/pedagogy/wildfire-model/PAGES.md, A3P5 text block: "have more fuel and can have high intensity fires."
-
-### ST-W-029 · mechanism · misconception
-
-> Once a patch has burned, the fuel is gone and nothing there can burn again.
-
-- No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
-- Displays and tools: none (G3: the simulation cannot show it).
 
 ### ST-W-036 · condition · knowledge
 
@@ -505,7 +491,7 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
 | `K-LP-W-C6 requires K-LP-W-C5` | not-pushed | No claim record sits on LP-W-C5 or LP-W-C6 (ST-W-033, risk, is an about statement). |
 | `K-LP-W-C6 requires K-LP-W-C3` | not-pushed | No claim record sits on LP-W-C3 or LP-W-C6. |
 | `K-LP-W-C7 requires K-LP-W-C6` | not-pushed | No claim record sits on LP-W-C6, so the claims on LP-W-C7 have nothing to require there. |
-| `K-LP-W-C7 requires K-LP-W-C4` | pushed-down | DE-W-13. Only for ST-W-021, whose fuel step is the vegetation factor. Not pushed for the other C7 claims: ST-W-028 reaches C4 through ST-W-021; ST-W-041 is about placing tools; ST-W-022, 023, 029 and 038 are rival ideas whose content presupposes no C4 claim. |
+| `K-LP-W-C7 requires K-LP-W-C4` | pushed-down | DE-W-13. Only for ST-W-021, whose fuel step is the vegetation factor. Not pushed for the other C7 claims: ST-W-028 reaches C4 through ST-W-021; ST-W-041 is about placing tools; ST-W-022, 023, 029 and 038 are rival ideas whose content presupposes no C4 claim. ST-W-023 and 029 were retired by the owner on 2026-12-03 (plan 012 G5c) and are no longer claim records. |
 | `K-LP-W-C8 requires K-LP-W-C4` | pushed-down | DE-W-07. ST-W-044 to the drought claim. Not pushed for the rivals ST-W-037 and ST-W-045. |
 | `K-LP-W-C8 requires K-LP-W-C7` | pushed-down | DE-W-08, DE-W-09. Lands on an experience (having tried to contain a fire), not on a C7 claim. |
 | `K-LP-W-R1 part-of K-LP-W-P1` | not-pushed | Both are practices with no claim record (LP-W-R1's statements are about procedure); the skill is the experience EXP-W-fair-test. |

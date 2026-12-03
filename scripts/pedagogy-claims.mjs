@@ -140,6 +140,8 @@ export function loadContext(sim, readFile = readRoot) {
     guidance: json('docs/pedagogy/store/teacher-guidance.json'),
     ctEvidence: json('docs/pedagogy/store/authored/ct-evidence.json'),
     vocab: vocabularyOf(sim, readFile),
+    // Whether a repository file exists (measurement evidence, plan 012 G5c), through the same reader.
+    exists: (f) => { try { readFile(f); return true; } catch { return false; } },
   };
 }
 
@@ -235,7 +237,20 @@ export function checkClaims(doc, ctx) {
         if (t.module !== sim) e(`${id} evidence ${x.entry} is from ${t.module}, not ${sim}`);
         if (!Object.values(t.expects || {}).some((v) => String(v).includes(x.quote))) e(`${id} evidence quote is not in ${x.entry}'s expects: "${x.quote}"`);
         if (x.settles === 'model-cannot-show') e(`${id} evidence ${x.entry}: a teacher-edition quote cannot say the model cannot show it`);
-      } else e(`${id} evidence source "${x.source}" is not tested_by or teacher-edition`);
+      } else if (x.source === 'measurement') {
+        // Our own measurement in the running simulation (plan 012 G5c, 2026-12-03): the completion note that reports
+        // it and the raw data file(s), each of which must exist, and what was measured in plain words. It settles
+        // the model only.
+        if (typeof x.note !== 'string' || !/^docs\/completion\/[^/]+\.md$/.test(x.note)) e(`${id} measurement evidence names no completion note (docs/completion/<name>.md)`);
+        else if (!ctx.exists(x.note)) e(`${id} measurement evidence: the note ${x.note} does not exist`);
+        if (!Array.isArray(x.data) || !x.data.length) e(`${id} measurement evidence names no data file`);
+        for (const f of x.data || []) {
+          if (typeof f !== 'string' || !f.startsWith('docs/completion/')) e(`${id} measurement evidence data ${JSON.stringify(f)} is not under docs/completion/`);
+          else if (!ctx.exists(f)) e(`${id} measurement evidence: the data file ${f} does not exist`);
+        }
+        if (typeof x.text !== 'string' || !x.text.trim()) e(`${id} measurement evidence says nothing about what was measured (text)`);
+        if (x.settles !== 'model') e(`${id} measurement evidence settles "${x.settles}": a measurement settles the model only`);
+      } else e(`${id} evidence source "${x.source}" is not tested_by, teacher-edition or measurement`);
     }
 
     // counterpart
@@ -360,6 +375,10 @@ export function renderSheet(doc, ctx) {
   L.push('simulation that tells the idea apart from the competing one), a tested_by text that says what the model shows, or');
   L.push('a teacher-edition answer that reports what a run or the simulation showed. A teacher-edition answer that states the');
   L.push('idea without tying it to the simulation settles the science only, and the claim stays `unknown`.');
+  if (claims.some((r) => (r.truth?.evidence || []).some((x) => x.source === 'measurement'))) {
+    L.push('A measurement (plan 012 G5c) is one this plan took in the running simulation: the completion note that reports it and');
+    L.push('its raw data files are named, and it settles the model.');
+  }
   L.push('');
   // groups
   const order = [];
@@ -390,6 +409,7 @@ export function renderSheet(doc, ctx) {
       for (const n of rel.notes || []) L.push(`  - Note: ${n}`);
       L.push(`- **In the model: ${truthWord(r.trueInModel)}** (${r.truth.from.join(', ')})`);
       for (const x of r.truth.evidence) {
+        if (x.source === 'measurement') { L.push(`  - measurement, ${x.note}${x.section ? ` section ${x.section}` : ''} (data: ${x.data.join(', ')}), settles ${x.settles}: ${x.text}`); continue; }
         const where = x.source === 'tested_by' ? `tested_by of ${x.node}` : `teacher edition ${x.entry} (${ctx.guidance.entries.find((t) => t.id === x.entry)?.page ?? '?'})`;
         L.push(`  - ${where}, settles ${x.settles}: "${x.quote}"${x.note ? ` (${x.note})` : ''}`);
       }

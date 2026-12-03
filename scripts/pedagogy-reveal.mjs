@@ -39,6 +39,8 @@ export const TOOL_VALUES = ['not used', 'used', 'used at another place'];
 export const LEVEE_VALUES = ['none', 'placed', 'placed on one bank', 'placed at another place'];
 // Wildfire settings a run records as one value for the whole map (docs/research/pedagogy/12-presets.md 5.1).
 export const PER_RUN_SETTINGS = ['wind-speed', 'wind-direction'];
+// The fields of a reveal file's repeatedRuns record (plan 012 G5c), sorted.
+export const REPEATED_RUNS_KEYS = ['basis', 'howMuchStronger', 'minimumRunsUnchanged', 'statement'];
 
 const INV = 'docs/sims/flooding-model/INVENTORY.md';
 // Flood's value spellings and the defaults the derivation uses, each with the INVENTORY passage that states it.
@@ -161,8 +163,10 @@ export function requirements(entry, page, named) {
   for (const h of entry.hold || []) {
     if (!h.values) continue;
     if (h.tool) { out.push({ kind: 'hold', ok: h.values.every((x) => x === 'not used') || page.tools.includes(h.tool), what: `tool ${h.tool}` }); continue; }
-    const missing = h.values.filter((x) => !offersValue(page, h.setting, x));
-    out.push({ kind: 'hold', ok: missing.length === 0, what: `${h.setting} at ${missing.join(', ')}` });
+    // A hold with several values means any one of them (held the same in every run compared), as a vary group
+    // does (plan 012 G5c, 2026-12-03: ST-W-050 holds drought at Medium or Severe). Every hold before G5c named one value.
+    const ok = h.values.some((x) => offersValue(page, h.setting, x));
+    out.push({ kind: 'hold', ok, what: `${h.setting} at ${h.values.join(' or ')}` });
   }
   for (const r of entry.read || []) {
     const ok = namedDisplay.has(r.display) ? true : page.displays.includes(r.display);
@@ -295,6 +299,25 @@ export function checkReveal(doc, ctx) {
     for (const b of n.basis || []) checkBasis(`named "${n.id}"`, b);
   }
   const isNamed = (id, kind) => namedIds.get(id)?.kind === kind;
+
+  // The owner's rulings on this file (optional; plan 012 G5c, 2026-12-03): a list of plain sentences.
+  if (doc.owner_rulings !== undefined && (!Array.isArray(doc.owner_rulings) || !doc.owner_rulings.length || doc.owner_rulings.some((r) => typeof r !== 'string' || !r.trim()))) e('owner_rulings is not a non-empty list of sentences');
+  // repeatedRuns (optional; plan 012 G5c, the owner's ruling of 2026-12-03 on repeats): data only. It says that
+  // repeated runs of the same comparison are stronger evidence than one run, that one run per condition still
+  // counts as able to reveal (minimumRuns is unchanged), and that how much stronger is not decided. It holds no
+  // number, threshold or level: a later unit that decides how much stronger changes this check with it.
+  if (doc.repeatedRuns !== undefined) {
+    const r = doc.repeatedRuns || {};
+    const keys = Object.keys(r).sort().join(',');
+    if (keys !== REPEATED_RUNS_KEYS.join(',')) e(`repeatedRuns has the fields ${keys || 'none'}, want ${REPEATED_RUNS_KEYS.join(', ')}`);
+    if (typeof r.statement !== 'string' || !r.statement.trim()) e('repeatedRuns has no statement');
+    if (r.minimumRunsUnchanged !== true) e('repeatedRuns.minimumRunsUnchanged is not true: one run per condition still counts as able to reveal');
+    if (r.howMuchStronger !== 'not decided') e(`repeatedRuns.howMuchStronger is ${JSON.stringify(r.howMuchStronger)}, want "not decided" (no weight is decided)`);
+    if (!Array.isArray(r.basis) || !r.basis.some((b) => b?.kind === 'data')) e('repeatedRuns has no data basis');
+    for (const b of r.basis || []) checkBasis('repeatedRuns', b);
+    const nums = (x) => (typeof x === 'number' ? 1 : x && typeof x === 'object' ? Object.values(x).reduce((n, v) => n + nums(v), 0) : 0);
+    if (nums({ ...r, basis: undefined })) e('repeatedRuns holds a number: no threshold or weight is decided');
+  }
 
   // one entry per claim record and back
   const records = new Map(ctx.claims.claims.map((r) => [r.id, r]));
@@ -469,6 +492,17 @@ export function renderSheet(doc, ctx) {
   L.push('');
   for (const n of doc.named) L.push(`- \`${n.id}\` (${n.kind}${n.everyPage ? ', on every page' : ''}): ${n.plain} (${fmtBasis(n.basis)})`);
   L.push('');
+  if (doc.repeatedRuns) {
+    const r = doc.repeatedRuns;
+    L.push(`**Repeated runs (the owner's ruling, 2026-12-03).** ${r.statement} One run per condition still counts as able to reveal a claim: \`minimumRuns\` is unchanged. How much stronger: ${r.howMuchStronger}. (${fmtBasis(r.basis)})`);
+    L.push('');
+  }
+  if ((doc.owner_rulings || []).length) {
+    L.push('**The owner\'s rulings on this file:**');
+    L.push('');
+    for (const r of doc.owner_rulings) L.push(`- ${r}`);
+    L.push('');
+  }
   const flagged = doc.entries.filter((x) => (x.flags || []).length);
   L.push(`**Flags:** ${flagged.length} claims carry at least one (${flagged.map((x) => x.id).join(', ') || 'none'}); each is in its block.`);
   L.push('');

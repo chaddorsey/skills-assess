@@ -354,11 +354,19 @@
   },
   {
    "id": "ST-W-023",
-   "decision": "approve",
+   "decision": "drop",
    "original": "When something burns it just disappears, so a burned place has no fuel left in it.",
    "new_wording": null,
    "reviewer": "Chad Dorsey",
-   "date": "2026-12-01"
+   "date": "2026-12-03",
+   "previous": [
+    {
+     "decision": "approve",
+     "new_wording": null,
+     "reviewer": "Chad Dorsey",
+     "date": "2026-12-01"
+    }
+   ]
   },
   {
    "id": "ST-W-024",
@@ -402,11 +410,19 @@
   },
   {
    "id": "ST-W-029",
-   "decision": "approve",
+   "decision": "drop",
    "original": "Once a patch has burned, the fuel is gone and nothing there can burn again.",
    "new_wording": null,
    "reviewer": "Chad Dorsey",
-   "date": "2026-12-01"
+   "date": "2026-12-03",
+   "previous": [
+    {
+     "decision": "approve",
+     "new_wording": null,
+     "reviewer": "Chad Dorsey",
+     "date": "2026-12-01"
+    }
+   ]
   },
   {
    "id": "ST-W-030",

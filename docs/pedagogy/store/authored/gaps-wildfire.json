@@ -8,7 +8,8 @@
     "wouldNeed counts the new statements the entry would need if the owner marked it author; 0 where the entry is covered by another entry or is not a statement gap.",
     "recommendation is the drafting agent's (Claude Opus 5.5, unit G2), not a decision; owner stays null until the owner marks the entry.",
     "closed (plan 012 G2b, 2026-12-03): a gap closed by statements approved since it was listed; its text and evidence stay as they were when listed. The owner's marks of 2026-12-03 (docs/completion/012-G2.md, The owner's marks: the recommendations taken in bulk) are recorded there, not in owner, which stays null.",
-    "reopened (plan 012 G13b, 2026-12-03): a gap that was closed and is open again because the statement that closed it was withdrawn or no longer closes it; closedBefore keeps the closing record as it was, and why says what changed. An open gap's lists are compared with the data again. owner holds a mark only where the owner has marked that gap itself since the bulk marks: GAP-W-10, leave out (2026-12-03, quoted in its reopened.why)."
+    "reopened (plan 012 G13b, 2026-12-03): a gap that was closed and is open again because the statement that closed it was withdrawn or no longer closes it; closedBefore keeps the closing record as it was, and why says what changed. An open gap's lists are compared with the data again. owner holds a mark only where the owner has marked that gap itself since the bulk marks: GAP-W-10, leave out (2026-12-03, quoted in its reopened.why).",
+    "Removed 2026-12-03 (plan 012 G5c, docs/completion/012-G5c.md): GAP-W-13 (false-only; what burning leaves behind; G1 gap records ST-W-023 and ST-W-029, recommendation later, owner null). The owner retired both statements because neither can be tested in the simulation (decision drop in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03b.md), so their claim records and the gap records it carried are gone; MC-W-fuel-used-up now has no approved statement. GAP-W-19's mechanism count went from 10 claims to 8 with them."
   ],
   "gaps": [
     {
@@ -142,16 +143,6 @@
       "owner": null
     },
     {
-      "id": "GAP-W-13",
-      "kind": "false-only",
-      "missing": "What burning leaves behind (fuel used up) is not an approved statement; ST-W-023 and ST-W-029 have no true counterpart.",
-      "evidence": { "g1Gaps": ["ST-W-023", "ST-W-029"], "nodes": ["MC-W-fuel-used-up"] },
-      "authoring": "One true statement about the fuel left after a fire, to go through the statement wording review.",
-      "wouldNeed": 1,
-      "recommendation": { "mark": "later", "why": "The model has no fuel-remaining view (tested_by needs \"a fuel-remaining view after the burn\"); both claims are unknown in the model." },
-      "owner": null
-    },
-    {
       "id": "GAP-W-14",
       "kind": "false-only",
       "missing": "That wind and dryness work together, more than adding, is not stated for wildfire; ST-W-027 says they just add up.",
@@ -226,17 +217,17 @@
     {
       "id": "GAP-W-19",
       "kind": "claim-kind",
-      "missing": "Wildfire has one true mechanism claim (ST-W-021, suppression builds fuel); its other nine mechanism claims are misconception statements.",
+      "missing": "Wildfire has one true mechanism claim (ST-W-021, suppression builds fuel); its other seven mechanism claims are misconception statements.",
       "evidence": {
         "claimKind": "mechanism",
         "statements": ["ST-W-021"],
-        "counts": { "claims": 10, "knowledge": 1, "trueInModel": 1 },
+        "counts": { "claims": 8, "knowledge": 1, "trueInModel": 1 },
         "teacherGuidance": ["tg:W:27676:1"],
         "quotes": [
           { "ref": "tg:W:27676:1", "text": "The simulation indicates that wildfire spreads more rapidly and farther in forests with suppression due to increased fuel accumulation." }
         ]
       },
-      "authoring": "Nothing beyond the false-only entries that name a missing mechanism (GAP-W-10, GAP-W-11, GAP-W-13, GAP-W-16).",
+      "authoring": "Nothing beyond the false-only entries that name a missing mechanism (GAP-W-10, GAP-W-11, GAP-W-16; GAP-W-13 was removed on 2026-12-03 when the owner retired ST-W-023 and ST-W-029, plan 012 G5c).",
       "wouldNeed": 0,
       "recommendation": { "mark": "leave out", "why": "Not a gap of its own: the missing mechanisms are each listed above, and GAP-W-10 is the one recommended for authoring." },
       "reopened": { "date": "2026-12-03", "closedBefore": { "by": ["ST-W-048"], "date": "2026-12-03", "how": "Closed by GAP-W-10's statement: ST-W-048 is a second mechanism claim on a knowledge node (beside ST-W-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model, so wildfire still has one mechanism claim true in the model." }, "why": "Plan 012 G13b: ST-W-048, which closed it, was withdrawn (GAP-W-10, owner: leave out), so ST-W-021 is again wildfire's only mechanism claim on a knowledge node, and the check requires an open entry for a kind with at most one. Its text, evidence and counts are again the data's." },
@@ -290,7 +281,7 @@
       "evidence": { "statements": ["ST-W-042", "ST-W-047", "ST-X-004"], "cells": ["S6"] },
       "authoring": "One statement naming a specific limit of the model, to go through the statement wording review.",
       "wouldNeed": 1,
-      "recommendation": { "mark": "leave out", "why": "Three statements already reach the model's limits, and the five claim records that carry S6 (ST-W-007, ST-W-012, ST-W-023, ST-W-029, ST-W-038) already name a view the model lacks." },
+      "recommendation": { "mark": "leave out", "why": "Three statements already reach the model's limits, and the five claim records that carried S6 when this was drafted (ST-W-007, ST-W-012, ST-W-023, ST-W-029, ST-W-038) already name a view the model lacks. ST-W-023 and ST-W-029 were retired by the owner on 2026-12-03 (plan 012 G5c); three remain." },
       "owner": null
     },
     {

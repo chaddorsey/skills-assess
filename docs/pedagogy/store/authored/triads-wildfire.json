@@ -21,7 +21,8 @@
     "The mechanism rule. The owner on TR-W-04: \"Mechanism stuff is something we need to think about differently -- we need to identify ways to refute or test mechanisms if we're going to put them on cards\"; on TR-W-05: \"This last one is refutable in this case -- incorrect statements that pose a mechanism are okay, because they can be proven wrong so the mechanism must also be flawed\"; on the gap statement GAP-W-10 (ST-W-048, withdrawn): \"I'd take this out -- too tied to untestable mechanism so it confuses and carries the potential of reinforcing the wrong mechanism without any chance to deny it\". So a sign may carry a statement that names a mechanism only if (a) it is false in the model and a named run or comparison refutes it (the sign records which G3 entry: mechanism.refutedBy), or (b) it is true and a run can show the mechanism itself (mechanism.shownBy and the G3 read). A true mechanism the model cannot test is never on a sign; one the owner kept before this rule was reworked (TR-W-10, 2026-12-03) so that it meets the rule.",
     "The owner, 2026-12-03, on the fifteen wordings and four decisions: \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\". 1 to 15 approved as worded (ST-F-032's card wording confirmed; PROP-F-O3, PROP-W-C1 and the twelve sign wordings approved); A, PROP-F-R1's card wording is the impersonal form too; B, TR-W-19 retired (ST-W-011 keeps TR-W-04, 05, 06, 07, 20); C, TR-W-10 reworked to meet the mechanism rule (one new sentence, PROP-W-C2, proposed); D, PROP-F-O3 stays an opinion. Applied in docs/completion/012-G13b.md, \"The owner's answers applied\".",
     "The owner, 2026-12-03, on the last three questions: \"1) approve; 2) yes; 3) leave the card as approved\". 1, PROP-W-C2 (TR-W-10's first sign) approved as worded, not in any table: nothing in this bank is still proposed. 2, plan 007's sibling poser shows a statement's approved sign wording on the sign where one exists (docs/completion/012-G13c.md). 3, ST-W-009's card wording stays as approved; only its sign wording SW-W-009 carries the reason.",
-    "The owner, 2026-12-03, on the eight sign wordings drafted in docs/completion/012-G13c.md: \"3) accept the wordings.\" Approved exactly as drafted; entered here for ST-W-002, ST-W-005, ST-X-001, ST-W-004, ST-W-030, ST-W-042. Each is for the sibling poser only (forSiblingPoser: true; no triad uses it). ST-X-001 is entered in this (wildfire) file because it is a wildfire-table statement poseable on a2p3."
+    "The owner, 2026-12-03, on the eight sign wordings drafted in docs/completion/012-G13c.md: \"3) accept the wordings.\" Approved exactly as drafted; entered here for ST-W-002, ST-W-005, ST-X-001, ST-W-004, ST-W-030, ST-W-042. Each is for the sibling poser only (forSiblingPoser: true; no triad uses it). ST-X-001 is entered in this (wildfire) file because it is a wildfire-table statement poseable on a2p3.",
+    "The owner, 2026-12-03, on three questions after unit G5b (ST-W-050's wording; how many runs a comparison needs; ST-W-023 and ST-W-029): \"1) keep; 2) accept the noise but multiple ranks higher as evidence toward the appropriate critical thinking level; 3)retire them\". 1: ST-W-050 kept as worded; TR-W-21 stands, its flag now the measured result. 2: repeats rank higher as evidence; no minimumRuns changed (reveal-wildfire.json repeatedRuns). 3: ST-W-023 and ST-W-029 retired (decision drop, docs/pedagogy/review/wildfire-statements-revisions-2026-12-03b.md), so they are no longer claim records and leave noTriad; Q6 above now covers ST-W-007 and ST-W-038 only. Applied in docs/completion/012-G5c.md."
   ],
   "conventions": [
     "A triad is three positions, one per sibling sign, that a family dispute could put up at a claim. The student picks one sign and tries to bolster or refute it with runs (plan 007 T6: picking a sign opens the statement card for that statement; Agree and Disagree cite runs, Wonder takes a prediction). Every position is built so that its path leads back to the target claim: by confirming it, or by refuting a rival of it. An untestable position (an opinion, a decision, or a statement about the world this simulation cannot settle) is the exception: its path ends at seeing that no run can settle it.",
@@ -3147,7 +3148,7 @@
         "affected": false
       },
       "flags": [
-        "G3 owner review 6: whether a fire line holds unless the burn index is High goes to G5b."
+        "Measured (012-G5b section 6): the fire crossed a fire line only beside High-intensity fire (0 of 75 line cells beside Low or Medium fire burned; 53 of 56 beside High burned), reached only in Shrub with strong wind and Medium or Severe drought; at 30 mph a line held in Forest and in Forest With Suppression. The owner kept ST-W-050's wording on 2026-12-03, and G3 now holds vegetation at Shrub and drought at Medium or Severe for ST-W-050 and vegetation at Shrub for ST-W-037, so this path is established for Shrub only."
       ],
       "basis": [
         "G2 gap GAP-W-15, entered as ST-W-050 on 2026-12-03 (plan 012 G2b; node K-LP-W-C7; wording approved by the owner).",
@@ -3293,16 +3294,6 @@
       "claim": "ST-W-007",
       "reason": "The owner read it as about oxygen (G1 question 3), which the model cannot show (G3 cannotShow: no oxygen setting separate from wind). On a sign it would also invite a wind run that seems to settle it but tests the other reading.",
       "needs": "a decision whether model-limit statements get a \"Can't test\" dispute of their own (S6); not built here."
-    },
-    {
-      "claim": "ST-W-023",
-      "reason": "The model has no view of the fuel left after a burn (G3 cannotShow), and its true counterpart is stated nowhere (G1). No run could settle any sign built on it.",
-      "needs": "G5b measured that no student action can place fire on burned ground (012-G5b.md section 3); no triad (stays as owner ruling Q6)."
-    },
-    {
-      "claim": "ST-W-029",
-      "reason": "As ST-W-023: no fuel-remaining view (G3 cannotShow); counterpart stated nowhere.",
-      "needs": "G5b measured that no student action can place fire on burned ground (012-G5b.md section 3); no triad (stays as owner ruling Q6)."
     },
     {
       "claim": "ST-W-038",

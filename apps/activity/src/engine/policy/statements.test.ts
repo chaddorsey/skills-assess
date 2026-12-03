@@ -95,9 +95,11 @@ describe("which statements each wildfire page can pose (FRAMEWORK part 7 rules 1
       // owner, so a2p5 is back to its six.
       a2p5: { statements: 6, poseable: ["ST-W-011 compare", "ST-W-012 rival", "ST-W-013 rival", "ST-W-014 rival", "ST-W-015 rival", "ST-X-003 rival"] },
       a3p2: { statements: 6, poseable: ["ST-W-016 compare", "ST-W-018 rival", "ST-W-019 rival", "ST-W-020 rival", "ST-W-049 compare"] },
-      a3p3: { statements: 3, poseable: ["ST-W-021 compare", "ST-W-022 rival"] },
+      // Plan 012 G5c (2026-12-03): ST-W-023 (a3p3) and ST-W-029 (a3p5) retired by the owner, so each page has one
+      // statement fewer; neither was poseable (both `needs`), so what each page can pose is unchanged.
+      a3p3: { statements: 2, poseable: ["ST-W-021 compare", "ST-W-022 rival"] },
       a3p4: { statements: 4, poseable: ["ST-W-024 compare", "ST-W-025 rival", "ST-W-026 rival", "ST-W-027 rival"] },
-      a3p5: { statements: 3, poseable: [] },
+      a3p5: { statements: 2, poseable: [] },
       a4p1: { statements: 6, poseable: ["ST-W-031 compare", "ST-W-032 rival", "ST-W-033 compare", "ST-W-034 rival", "ST-W-035 rival", "ST-X-002 rival"] },
       a4p4: { statements: 6, poseable: ["ST-W-036 compare", "ST-W-037 rival", "ST-W-039 compare", "ST-W-040 rival", "ST-W-050 compare"] },
       a4p6: { statements: 3, poseable: [] },
@@ -115,6 +117,7 @@ describe("which statements each wildfire page can pose (FRAMEWORK part 7 rules 1
     expect(ids).not.toContain("ST-W-046");
     expect(poseable.find((x) => x.statementId === "ST-W-044")?.partners).toEqual(["ST-W-045"]);
     // A knowledge statement whose only rival on its page is untestable: ST-W-028 on a3p5 (rival ST-W-029, needs).
+    // Plan 012 G5c (2026-12-03): ST-W-029 retired, so ST-W-028 has no rival on a3p5 and is still not poseable.
     expect(poseableOn(WILDFIRE_STATEMENT_POLICY, "a3p5").map((x) => x.statementId)).not.toContain("ST-W-028");
     // `needs` too (ST-W-007, ST-W-023, ST-W-029, ST-W-038, ST-W-042, ST-X-004).
     for (const p of ["a2p4", "a3p3", "a3p5", "a4p4", "a4p6", "a5p5"]) {

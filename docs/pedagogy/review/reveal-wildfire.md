@@ -15,10 +15,10 @@ comparison is the counterpart's, the block points there.
 
 | | Count | Claims |
 |---|---|---|
-| Claim records | 30 | |
+| Claim records | 28 | |
 | Revealable (conditions written, own or the counterpart's) | 26 | |
-| Not showable in this simulation (cannotShow) | 4 | ST-W-007, ST-W-023, ST-W-029, ST-W-038 |
-| Unknown in the model (with what would settle it) | 7 | ST-W-007, ST-W-023, ST-W-024, ST-W-027, ST-W-029, ST-W-036, ST-W-038 |
+| Not showable in this simulation (cannotShow) | 2 | ST-W-007, ST-W-038 |
+| Unknown in the model (with what would settle it) | 5 | ST-W-007, ST-W-024, ST-W-027, ST-W-036, ST-W-038 |
 | Revealable, but no page offers everything | 0 |  |
 
 **By page.** "All": the page offers every setting, value, tool and display the claim's comparison needs. "Part": it lacks
@@ -51,6 +51,15 @@ exactly one of them; the claim's block says which.
 - `fuel-left` (place): what a burned cell still holds that could burn (data: docs/completion/012-G1.md The owner's review (2026-12-02), "Time since the spark, other places on the flood map, trees surviving and fuel left are named as places and times in G3"; data: docs/pedagogy/store/misconceptions.json nodes[MC-W-fuel-used-up].tested_by[wildfire-model], "a fuel-remaining view after the burn")
 - `fire-line` (place): the cells of a fire line the student drew, and the land on its far side (data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "see whether the fire crosses it")
 - `ahead-of-fire` (place): a place in the fire's path that is not yet burning (data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "Place a fireline ahead of the fire")
+
+**Repeated runs (the owner's ruling, 2026-12-03).** Repeated runs of the same comparison are stronger evidence than a single run of it, toward the critical-thinking level the evidence is read for (the owner: "multiple ranks higher as evidence toward the appropriate critical thinking level"). One run per condition still counts as able to reveal a claim: `minimumRuns` is unchanged. How much stronger: not decided. (data: docs/completion/012-G5b.md section 4, Answer, "Repeats of one unchanged set-up do not agree."; data: docs/completion/012-G5b.md section 4, "The extremes are 7,260 and 49,133, a factor of 6.8."; data: docs/completion/012-G5b-data/a4p1-runs.json run 8, Zone 2, ""burnedAcres": 49133.3792"; data: docs/completion/012-G5b-data/a4p1-runs.json run 6, Zone 2, ""burnedAcres": 7260.101")
+
+**The owner's rulings on this file:**
+
+- The owner, 2026-12-03, on three questions put by the orchestrator after unit G5b: (1) "ST-W-050 \"A strong enough wind can carry a fire across a fireline.\" -- keep the wording and require Shrub plus drought in its test conditions, or reword"; (2) "how many runs a comparison needs, given eight repeats of one a4p1 set-up burned 7,260 to 49,133 acres -- require three repeats, compare rate of spread, or leave it at one run and accept the noise"; (3) "ST-W-023 and ST-W-029 cannot be tested in the simulation -- keep as reasoning-only or retire". The answer, verbatim: "1) keep; 2) accept the noise but multiple ranks higher as evidence toward the appropriate critical thinking level; 3)retire them". Applied in docs/completion/012-G5c.md.
+- 1, ST-W-050 kept as worded (kind condition, true in the model). Its entry holds vegetation at Shrub and drought at Medium or Severe, the conditions under which the G5b runs saw the fire cross a line (012-G5b section 6), so a comparison in Forest is not counted as able to reveal it; ST-W-037's entry holds vegetation at Shrub likewise.
+- 2, repeats: one run per condition still counts as able to reveal (no minimumRuns changed), and repeated runs of the same comparison rank higher as evidence (the repeatedRuns record of this file; how much higher is not decided). The measured spread behind the question (012-G5b section 4): eight runs of a4p1 as it loads, nothing changed, burned 7,260 to 49,133 acres in Zone 2 (a factor of 6.8; 17,436 to 46,281 over the five runs that kept one island pattern), and the drawn towns reached differed from run to run (Sunrise 6 of 8, Rolling Rock 2, Hillsboro 0).
+- 3, ST-W-023 and ST-W-029 retired: decision drop in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03b.md; their claim records and reveal entries are removed.
 
 **Flags:** 10 claims carry at least one (ST-W-008, ST-W-011, ST-W-021, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-037, ST-W-044, ST-W-050); each is in its block.
 
@@ -259,14 +268,6 @@ exactly one of them; the claim's block says which.
 - **Revealed by the counterpart's comparison:** see ST-W-021. Its tested_by (MC-W-suppression-means-less-fuel: "One zone forest and one forest with suppression, same drought, terrain and wind; compare burned area on the graph") is ST-W-021's comparison.
 - Owner: approve | change:
 
-### ST-W-023 · mechanism · misconception · in the model: unknown
-
-> When something burns it just disappears, so a burned place has no fuel left in it.
-
-- **The simulation cannot show it:** The model has no view of the fuel left after a burn. (data: docs/pedagogy/store/misconceptions.json nodes[MC-W-fuel-used-up].tested_by[wildfire-model], "a fuel-remaining view after the burn"; data: docs/pedagogy/store/misconceptions.json nodes[MC-W-fuel-used-up].tested_by[wildfire-model], "the model has no fuel-remaining display")
-- **Would settle it (a measurement, not a prediction):** No observation in the running simulation settles what a burned cell holds: it would need a fuel-remaining view after the burn. Measured (012-G5b, docs/completion/012-G5b.md section 3, a4p1): it cannot be observed. A run's end disables Spark, Start and Setup; Restart and Clear All return every burned cell to unburnt before a spark can be placed. No observation in the running simulation settles it. (data: docs/pedagogy/store/misconceptions.json nodes[MC-W-fuel-used-up].tested_by[wildfire-model], "whether it could burn again"; data: docs/research/pedagogy/12-presets.md line 594, "which only resets each cell's fire state")
-- Owner: approve | change:
-
 ### ST-W-024 · interaction · knowledge · in the model: unknown
 
 > Dry, thick, closely spaced vegetation with high wind gives the most intense fire.
@@ -330,14 +331,6 @@ exactly one of them; the claim's block says which.
 - **Flag:** docs/research/pedagogy/12-presets.md (read from code, not run): "Only `Forest` cells can be drawn as survivors; `ForestWithSuppression` cells never are", and a surviving cell is drawn "with probability 0.1. Display only". If so, what the map shows here is set by a drawing rule, not by the fuel; for the owner.
 - Owner: approve | change:
 
-### ST-W-029 · mechanism · misconception · in the model: unknown
-
-> Once a patch has burned, the fuel is gone and nothing there can burn again.
-
-- **The simulation cannot show it:** The model has no view of the fuel left after a burn. (data: docs/pedagogy/store/misconceptions.json nodes[MC-W-fuel-used-up].tested_by[wildfire-model], "a fuel-remaining view after the burn")
-- **Would settle it (a measurement, not a prediction):** No observation in the running simulation settles what a burned cell holds: it would need a fuel-remaining view after the burn. Measured (012-G5b, docs/completion/012-G5b.md section 3, a4p1): it cannot be observed. A run's end disables Spark, Start and Setup; Restart and Clear All return every burned cell to unburnt before a spark can be placed. No observation in the running simulation settles it. (data: docs/pedagogy/store/misconceptions.json nodes[MC-W-fuel-used-up].tested_by[wildfire-model], "whether it could burn again"; data: docs/research/pedagogy/12-presets.md line 594, "which only resets each cell's fire state")
-- Owner: approve | change:
-
 ### ST-W-036 · condition · knowledge · in the model: unknown
 
 > Helitack drops and firelines work best when the fire has just started.
@@ -365,8 +358,8 @@ exactly one of them; the claim's block says which.
 - **Change:** `wind-speed`: 0 mph against 30 mph
 - **Change:** `drought`: No Drought or Mild Drought or Medium Drought against Severe Drought (changed together with the item above, not crossed with it)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought"
-- **Hold:** the `fireline-button` tool at used; `terrain` the same; `vegetation` the same; `spark-position` the same
-  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "Place a fireline ahead of the fire"
+- **Hold:** the `fireline-button` tool at used; `terrain` the same; `vegetation` at Shrub; `spark-position` the same
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "Place a fireline ahead of the fire"; data: docs/completion/012-G5b.md section 6, Answer, "At 30 mph, lines held in Forest and in Forest With Suppression at Mild drought"; data: docs/completion/012-G5b.md section 6, Answer, "on the one page that offers all of it (a5p5), gives the expected contrast"
 - **Read:** whether the fire burns on the far side of the fire line (display `map`, at `fire-line`, `ahead-of-fire`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "see whether the fire crosses it"
 - **Runs or zones:** 2. Two runs: calm, and the strongest wind with severe drought, changed together as the tested_by does.
@@ -374,7 +367,8 @@ exactly one of them; the claim's block says which.
   - in part on a4p4: missing drought Severe Drought
   - in part on a4p6: missing drought Severe Drought
 - Note: Its counterparts are ST-W-044 (G1) and ST-W-050 (approved 2026-12-03, plan 012 G2b). Not pointed at either: its own tested_by sets out this comparison.
-- **Flag:** docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): "A fire-line cell blocks spread unless the burning source cell's burn index is High", and "Grass and Forest never reach High, so lines always hold against them". The tested_by names no vegetation; which vegetation is held may decide what this comparison can show. For the owner.
+- Note: Vegetation held at Shrub since 2026-12-03 (plan 012 G5c), as for ST-W-050: in Forest or Forest With Suppression a line held at 30 mph (012-G5b section 6), so the comparison shows its contrast only in Shrub; on a5p5 (Shrub) it gave the contrast as written, holding at 0 mph and crossed at 30 mph with Severe Drought.
+- **Flag:** Measured (012-G5b section 6, one run per setting): the fire crossed a line only beside High-intensity fire. Not measured: Grass beside a line, and Forest With Suppression at Severe drought with 30 mph, the one setting where by the code it can reach High.
 - Owner: approve | change:
 
 ### ST-W-038 · mechanism · misconception · in the model: unknown
@@ -479,8 +473,8 @@ exactly one of them; the claim's block says which.
 - **Compare:** between runs
 - **Change:** `wind-speed`: 0 mph against 30 mph
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind"; data: docs/pedagogy/store/teacher-guidance.json entries[tg:W:27814:1].expects, "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction."
-- **Hold:** the `fireline-button` tool at used; `terrain` the same; `vegetation` the same; `drought` the same; `spark-position` the same
-  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "Place a fireline ahead of the fire"
+- **Hold:** the `fireline-button` tool at used; `terrain` the same; `vegetation` at Shrub; `drought` at Medium Drought or Severe Drought; `spark-position` the same
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "Place a fireline ahead of the fire"; data: docs/completion/012-G5b.md section 6, Answer, "That happened only in Shrub, with strong wind and Medium or Severe drought."; data: docs/completion/012-G5b.md section 6, Answer, "At 30 mph, lines held in Forest and in Forest With Suppression at Mild drought"
 - **Read:** whether the fire burns on the far side of the fire line (display `map`, at `fire-line`, `ahead-of-fire`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "see whether the fire crosses it"
 - **Runs or zones:** 2. The same fireline in a calm run and in a run at the strongest wind; a run holds one wind speed for the whole map.
@@ -493,6 +487,6 @@ exactly one of them; the claim's block says which.
   - in part on a3p4: missing tool fireline-button
   - in part on a3p5: missing tool fireline-button
   - in part on a4p1: missing tool fireline-button
-- Note: Drought is held, not changed with the wind as in ST-W-037's tested_by: the statement names wind alone.
-- **Flag:** docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): "A fire-line cell blocks spread unless the burning source cell's burn index is High", and "Grass and Forest never reach High, so lines always hold against them". The tested_by names no vegetation; which vegetation is held may decide what this comparison can show. For the owner.
+- Note: Drought is held, not changed with the wind as in ST-W-037's tested_by: the statement names wind alone. Held at Medium or Severe (either one, the same in both runs) and vegetation at Shrub since 2026-12-03 (plan 012 G5c): the owner kept the wording and required Shrub plus drought in its test conditions; in the G5b runs the fire crossed a line only beside High-intensity fire, reached only in Shrub with strong wind and Medium or Severe drought, and at 30 mph lines held in Forest and Forest With Suppression. Grass beside a line was not measured.
+- **Flag:** Measured (012-G5b section 6, one run per setting): 0 of 75 line cells beside Low or Medium fire burned and 53 of 56 beside High fire burned. Not measured: Grass beside a line, Shrub at 30 mph with Mild drought, Forest With Suppression at Severe drought with 30 mph.
 - Owner: approve | change:

@@ -22,21 +22,21 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 
 | | Count |
 |---|---|
-| Approved statements | 55 |
-| Claims (this sheet) | 30 |
+| Approved statements | 53 |
+| Claims (this sheet) | 28 |
 | "About" statements (not claims; listed at the end) | 25 |
 | Claims of kind effect | 12 |
 | Claims of kind condition | 6 |
 | Claims of kind interaction | 2 |
-| Claims of kind mechanism | 10 |
+| Claims of kind mechanism | 8 |
 | Claims of kind whole | 0 |
-| Knowledge / misconception statements | 13 / 17 |
-| True in the model / false / unknown | 11 / 12 / 7 |
-| Misconception statements whose true claim is stated nowhere (counterpart: none) | 3: ST-W-023, ST-W-029, ST-W-038 |
+| Knowledge / misconception statements | 13 / 15 |
+| True in the model / false / unknown | 11 / 12 / 5 |
+| Misconception statements whose true claim is stated nowhere (counterpart: none) | 1: ST-W-038 |
 | Misconception statements whose counterpart is on a node they do not compete with | 0 |
-| Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 10: ST-W-007, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-020, ST-W-023, ST-W-027, ST-W-029, ST-W-038 |
-| Claims with a cause, outcome or direction left empty | 9 |
-| Claims with at least one flag | 15 |
+| Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 8: ST-W-007, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-020, ST-W-027, ST-W-038 |
+| Claims with a cause, outcome or direction left empty | 7 |
+| Claims with at least one flag | 13 |
 
 **The vocabulary** a relation may name (read from the code by the script):
 
@@ -49,6 +49,8 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 simulation that tells the idea apart from the competing one), a tested_by text that says what the model shows, or
 a teacher-edition answer that reports what a run or the simulation showed. A teacher-edition answer that states the
 idea without tying it to the simulation settles the science only, and the claim stays `unknown`.
+A measurement (plan 012 G5c) is one this plan took in the running simulation: the completion note that reports it and
+its raw data files are named, and it settles the model.
 
 ## LP-W-C4
 
@@ -338,9 +340,10 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Pages:** a3p3
 - **Relation:** A forest where fires have long been put out (Forest With Suppression) has more dead fuel and burns a larger area than Forest.
   - `vegetation` (Forest → Forest With Suppression) → `burned-area`: increases; mechanism named: years of putting out every fire leave more dead fuel on the ground
-- **In the model: true** (knowledge-statement, teacher-edition)
+- **In the model: true** (knowledge-statement, teacher-edition, measurement)
   - teacher edition tg:W:27676:1 (a3p3), settles model: "The simulation shows that the fire spreads farther in the forest with suppression than in the forest without suppression."
   - teacher edition tg:W:28005:1 (a3p3), settles model: "Make sure the students observe the dead vegetation at the bottom of the forest with suppression."
+  - measurement, docs/completion/012-G5b.md section 5 (data: docs/completion/012-G5b-data/a3p5-runs.json), settles model: In a3p5's set-up (Zone 1 Forest, Zone 2 Forest With Suppression, both Mountains, Mild drought, calm; one spark in each zone), the Forest With Suppression zone burned 2,020 and 6,371 acres against 367 and 735 for the Forest zone: 5.5 and 8.7 times as much (2 runs). This is the burned-area half only; whether the map draws dead vegetation was not measured.
 - **Misconception statements that name it as their counterpart:** ST-W-022
 - **Dimensions:** materials (vegetation; data: FRAME_VARIABLE_DIMENSION); space (burned-area; data: FRAME_OUTCOME_DIMENSION); time (many years; reading: The build-up of fuel over years.)
 - **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: A chain over years (claim-kinds.json gives the reason "a chain over time").)
@@ -364,26 +367,6 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - Owner: approve | change:
 
-### ST-W-023 · mechanism · misconception statement
-
-> When something burns it just disappears, so a burned place has no fuel left in it.
-
-- **Node:** MC-W-fuel-used-up: When something burns it just turns into heat or nothing, so burned fuel is not changed into anything and is not a reason for later fire behaviour (our wording)
-- **Pages:** a3p3
-- **Relation:** What burns disappears, so a burned place has no fuel left (as the statement says).
-  - (none: see notes) → (none: see notes): (none: see notes); mechanism named: burning makes fuel disappear
-  - Note: Fuel left after a burn has no id in the vocabulary: cause and outcome left null.
-- **In the model: unknown** (misconception-statement, tested_by)
-  - tested_by of MC-W-fuel-used-up, settles model-cannot-show: "a fuel-remaining view after the burn"
-- **Competes with (data):** K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041, ST-W-050); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-049)
-- **Counterpart (reading): none.** The true claim is stated nowhere as an approved statement.
-  - Gap (for unit G2): What burning leaves behind is stated nowhere as its own statement.
-- **Dimensions:** materials (fuel; reading: Fuel is a material.)
-- **Systems:** S1 (reading: It touches a dimension (above).); S6 (reading: Answering it meets something the model cannot show (tested_by: needs a fuel-remaining view after the burn).)
-- **Flag:** The model has no fuel-remaining view (tested_by needs), so no source says what it holds after a burn.
-- **Flag:** Measured (012-G5b, docs/completion/012-G5b.md section 3): no student action can put fire on burned ground (see the reveal entry's settles); by the engine code, only unburnt cells ignite (a code reading, not observable).
-- Owner: approve | change:
-
 ### ST-W-028 · effect · knowledge statement
 
 > In a forest with less built-up fuel more trees survive a fire.
@@ -399,25 +382,6 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Dimensions:** materials (vegetation; data: FRAME_VARIABLE_DIMENSION); space (unburnt islands; reading: Where, inside the burned area, trees are left.)
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - **Flag:** Measured (012-G5b, docs/completion/012-G5b.md section 5, data in docs/completion/012-G5b-data/a3p5-runs.json and a4p6-firelines.json): Forest With Suppression showed 0 survivors in 1,589 burned cells (3 runs); Forest 63 of 620 (about 10%, upstream's fireSurvivalProbability 0.1). In the model only Forest cells at Low burn index are drawn as survivors: the difference shows on the map, by a rule in the model, not through the fuel.
-- Owner: approve | change:
-
-### ST-W-029 · mechanism · misconception statement
-
-> Once a patch has burned, the fuel is gone and nothing there can burn again.
-
-- **Node:** MC-W-fuel-used-up: When something burns it just turns into heat or nothing, so burned fuel is not changed into anything and is not a reason for later fire behaviour (our wording)
-- **Pages:** a3p5
-- **Relation:** A burned patch has no fuel left and cannot burn again (as the statement says).
-  - (none: see notes) → (none: see notes): (none: see notes); mechanism named: burning uses the fuel up
-  - Note: Fuel left after a burn, and burning again, have no id in the vocabulary: cause and outcome left null.
-- **In the model: unknown** (misconception-statement, tested_by)
-  - tested_by of MC-W-fuel-used-up, settles model-cannot-show: "a fuel-remaining view after the burn"
-- **Competes with (data):** K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041, ST-W-050); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-049)
-- **Counterpart (reading): none.** The true claim is stated nowhere as an approved statement.
-  - Gap (for unit G2): What burning leaves behind is stated nowhere as its own statement.
-- **Dimensions:** materials (fuel; reading: Fuel is a material.)
-- **Systems:** S1 (reading: It touches a dimension (above).); S6 (reading: Answering it meets something the model cannot show (tested_by: needs a fuel-remaining view after the burn).)
-- **Flag:** Measured (012-G5b, docs/completion/012-G5b.md section 3): no student action can put fire on burned ground (see the reveal entry's settles); by the engine code, only unburnt cells ignite (a code reading, not observable).
 - Owner: approve | change:
 
 ### ST-W-038 · mechanism · misconception statement
@@ -469,7 +433,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Misconception statements that name it as their counterpart:** ST-W-037
 - **Dimensions:** space (fireline placement; reading: Where the line is.); time (spread; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).); S2 (reading: A condition claim: the same fireline under two winds (reasoning across conditions).)
-- **Flag:** docs/research/pedagogy/12-presets.md 5.2 and 5.3 (read from the code, not run): a fire line does not hold against a High burn index, which depends on vegetation and drought as well as wind. Which vegetation and drought are held may decide whether a strong wind carries the fire across; the owner sent the burn-index question to G5b (G3 review).
+- **Flag:** Measured (012-G5b, docs/completion/012-G5b.md section 6): the fire crossed a fire line only where the fire beside the line burned at High intensity. 0 of 75 line cells beside Low or Medium fire burned; 53 of 56 beside High fire burned (3 of them were burning before the line was built). High was reached only in Shrub with strong wind and Medium or Severe drought; at 30 mph a line held in Forest and in Forest With Suppression (Mild drought), and Grass was not measured. The owner ruled on 2026-12-03 to keep the wording ("1) keep; 2) accept the noise but multiple ranks higher as evidence toward the appropriate critical thinking level; 3)retire them", item 1); the reveal entry holds vegetation at Shrub and drought at Medium or Severe, so a comparison in Forest is not counted as able to reveal it.
 - Owner: approve | change:
 
 ## LP-W-C8
@@ -485,9 +449,10 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Relation:** A fireline always stops the fire once the fire reaches it (as the statement says).
   - `fireline-button` → `spread`: decreases; condition: always: in any wind or drought
   - Note: "Stops" is read as spread falling to zero at the line.
-- **In the model: false** (misconception-statement, tested_by, teacher-edition)
+- **In the model: false** (misconception-statement, tested_by, teacher-edition, measurement)
   - tested_by of MC-W-mitigation-always-works, settles model: "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it"
   - teacher edition tg:W:27814:1 (a4p4), settles model: "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction."
+  - measurement, docs/completion/012-G5b.md section 6 (data: docs/completion/012-G5b-data/a4p6-firelines.json, docs/completion/012-G5b-data/a5p5-firelines.json), settles model: A fire line held at 30 mph in Forest and in Forest With Suppression (a4p6, Mild drought: 0 of 29 line cells burned in each run) and at 0 mph in Shrub (a5p5, No Drought: 0 of 29); the fire crossed it at 30 mph in Shrub with Medium drought (a4p6: 29 of 29 burned) and with Severe Drought (a5p5: 24 of 29 burned). One run per setting. A fireline does not always stop the fire: trueInModel false is unchanged.
 - **Competes with (data):** K-LP-W-R6 (ST-W-036, ST-W-043); K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041, ST-W-050); K-LP-W-C8 (ST-W-044)
 - **Counterpart (reading):** ST-W-044: Severe drought makes a fire harder to contain.; ST-W-050: A strong enough wind carries a fire across a fireline (approved 2026-12-03, plan 012 G2b).
   - Note: ST-W-044 covers drought; ST-W-050 (approved 2026-12-03) covers wind.

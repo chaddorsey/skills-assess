@@ -20,7 +20,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 |---|---|---|---|---|---|
 | a | A learning point with no approved statement | 6 | 0 / 5 / 1 | 6 | 0 |
 | a | A learning point reached only through misconception statements | 3 | 0 / 3 / 0 | 3 | 0 |
-| b | A relationship that exists only as a false statement (G1 gap records) | 7 | 3 / 0 / 4 | 7 | 3 |
+| b | A relationship that exists only as a false statement (G1 gap records) | 6 | 3 / 0 / 3 | 6 | 3 |
 | b | A statement whose node may not fit it (G1 review item 4) | 1 | 0 / 0 / 1 | 0 | 0 |
 | c | A claim kind with at most one true claim | 3 | 0 / 2 / 1 | 1 | 0 |
 | c | Interactions among three or more factors | 1 | 0 / 0 / 1 | 1 | 0 |
@@ -29,7 +29,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 | c | Aspects the sources never name | 1 | 0 / 1 / 0 | 0 | 0 |
 | d | The "about" statements (no claim kind) | 1 | 0 / 1 / 0 | 0 | 0 |
 | e | Out of scope here, recorded | 3 | 0 / 2 / 1 | 0 | 0 |
-| | **All** | **28** | **3 / 15 / 10** | **20** | **3** |
+| | **All** | **27** | **3 / 15 / 9** | **19** | **3** |
 
 **Recommendations at a glance:**
 
@@ -47,7 +47,6 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 | GAP-W-10 | false-only | author | 1 | reopened 2026-12-03 (was ST-W-048) |
 | GAP-W-11 | false-only | later | 1 |  |
 | GAP-W-12 | false-only | author | 1 | ST-W-049 (2026-12-03) |
-| GAP-W-13 | false-only | later | 1 |  |
 | GAP-W-14 | false-only | later | 1 |  |
 | GAP-W-15 | false-only | author | 1 | ST-W-050 (2026-12-03) |
 | GAP-W-16 | false-only | later | 1 |  |
@@ -238,18 +237,6 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Closed on 2026-12-03 by ST-W-049.** The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-W-049 (plan 012 G2b, docs/completion/012-G2b.md). ST-W-018 now names ST-W-049 as its counterpart.
 - Owner: author | leave out | later
 
-### GAP-W-13 · false-only
-
-- **Missing:** What burning leaves behind (fuel used up) is not an approved statement; ST-W-023 and ST-W-029 have no true counterpart.
-- **Evidence:**
-  - Node MC-W-fuel-used-up: "When something burns it just turns into heat or nothing, so burned fuel is not changed into anything and is not a reason for later fire behaviour (our wording)"
-  - G1 gap record ST-W-023 (mechanism; in the model: unknown; node MC-W-fuel-used-up): "When something burns it just disappears, so a burned place has no fuel left in it." Gap: "What burning leaves behind is stated nowhere as its own statement."
-  - G1 gap record ST-W-029 (mechanism; in the model: unknown; node MC-W-fuel-used-up): "Once a patch has burned, the fuel is gone and nothing there can burn again." Gap: "What burning leaves behind is stated nowhere as its own statement."
-- **Authoring it would involve:** One true statement about the fuel left after a fire, to go through the statement wording review.
-- **New statements if authored:** 1
-- **Recommendation: later.** The model has no fuel-remaining view (tested_by needs "a fuel-remaining view after the burn"); both claims are unknown in the model.
-- Owner: author | leave out | later
-
 ### GAP-W-14 · false-only
 
 - **Missing:** That wind and dryness work together, more than adding, is not stated for wildfire; ST-W-027 says they just add up.
@@ -308,7 +295,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Wildfire has no claim of kind whole: no approved statement says how the factors together decide a fire. The systems profile's S5 cell is rated weak for that reason.
 - **Evidence:**
   - LP-W-C4: "W4. Factors influencing wildfire formation and progression are drought, vegetation type, topography, wind strength & direction, and so on."
-    - Pages that list it: a2p3, a2p4, a2p5, a3p2, a3p3, a3p4, a3p5. Statements on its node: ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-049. Misconception statements that compete with its node: ST-W-003, ST-W-007, ST-W-008, ST-W-010, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-023, ST-W-025, ST-W-027, ST-W-029.
+    - Pages that list it: a2p3, a2p4, a2p5, a3p2, a3p3, a3p4, a3p5. Statements on its node: ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-049. Misconception statements that compete with its node: ST-W-003, ST-W-007, ST-W-008, ST-W-010, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-025, ST-W-027.
   - ct-evidence.json wildfire-model S5 (Reasoning from parts to the whole): fit **weak**. Note: "No wildfire statement is classified `whole` in claim-kinds.json, so no answer to a posed statement evidences this; only words can."
   - Claim kind: whole
   - Counts: claims 0; knowledge 0; trueInModel 0
@@ -321,14 +308,14 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 
 ### GAP-W-19 · claim-kind
 
-- **Missing:** Wildfire has one true mechanism claim (ST-W-021, suppression builds fuel); its other nine mechanism claims are misconception statements.
+- **Missing:** Wildfire has one true mechanism claim (ST-W-021, suppression builds fuel); its other seven mechanism claims are misconception statements.
 - **Evidence:**
   - ST-W-021 (K-LP-W-C7, knowledge; pages a3p3): "A forest where every fire has been put out for many years has more dead fuel on the ground and can burn a larger area."
   - Teacher guidance tg:W:27676:1 (a3p3)
   - Claim kind: mechanism
-  - Counts: claims 10; knowledge 1; trueInModel 1
+  - Counts: claims 8; knowledge 1; trueInModel 1
   - Quote, tg:W:27676:1: "The simulation indicates that wildfire spreads more rapidly and farther in forests with suppression due to increased fuel accumulation."
-- **Authoring it would involve:** Nothing beyond the false-only entries that name a missing mechanism (GAP-W-10, GAP-W-11, GAP-W-13, GAP-W-16).
+- **Authoring it would involve:** Nothing beyond the false-only entries that name a missing mechanism (GAP-W-10, GAP-W-11, GAP-W-16; GAP-W-13 was removed on 2026-12-03 when the owner retired ST-W-023 and ST-W-029, plan 012 G5c).
 - **New statements if authored:** 0
 - **Recommendation: leave out.** Not a gap of its own: the missing mechanisms are each listed above, and GAP-W-10 is the one recommended for authoring.
 - **Reopened on 2026-12-03.** Plan 012 G13b: ST-W-048, which closed it, was withdrawn (GAP-W-10, owner: leave out), so ST-W-021 is again wildfire's only mechanism claim on a knowledge node, and the check requires an open entry for a kind with at most one. Its text, evidence and counts are again the data's. (It had been closed on 2026-12-03 by ST-W-048: Closed by GAP-W-10's statement: ST-W-048 is a second mechanism claim on a knowledge node (beside ST-W-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model, so wildfire still has one mechanism claim true in the model.)
@@ -391,7 +378,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
   - ct-evidence.json wildfire-model S6 (A named limit of the model): fit **partial**. Note: "An answer to a statement about the model's limits shows the limit was met; naming it needs words."
 - **Authoring it would involve:** One statement naming a specific limit of the model, to go through the statement wording review.
 - **New statements if authored:** 1
-- **Recommendation: leave out.** Three statements already reach the model's limits, and the five claim records that carry S6 (ST-W-007, ST-W-012, ST-W-023, ST-W-029, ST-W-038) already name a view the model lacks.
+- **Recommendation: leave out.** Three statements already reach the model's limits, and the five claim records that carried S6 when this was drafted (ST-W-007, ST-W-012, ST-W-023, ST-W-029, ST-W-038) already name a view the model lacks. ST-W-023 and ST-W-029 were retired by the owner on 2026-12-03 (plan 012 G5c); three remain.
 - Owner: author | leave out | later
 
 ## c. Aspects the sources never name
