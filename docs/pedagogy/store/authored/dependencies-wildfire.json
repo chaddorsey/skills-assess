@@ -1,0 +1,369 @@
+{
+  "_about": "Plan 012, unit G4: what each wildfire claim depends on. Authored by the G4 agent on 2026-12-03 from the claim records (G1), the reveal conditions (G3), the gap file (G2), the store's learning-point edges and the teacher edition and page texts. Checked and printed by scripts/pedagogy-dependencies.mjs. Edges run from the claim being approached (from) to what it needs (to). The displays and tools each reveal condition uses are derived from reveal-wildfire.json by the script, not authored here.",
+  "date": "2026-12-03",
+  "sim": "wildfire-model",
+  "claims": "docs/pedagogy/store/authored/claims-wildfire.json",
+  "reveal": "docs/pedagogy/store/authored/reveal-wildfire.json",
+  "gaps": "docs/pedagogy/store/authored/gaps-wildfire.json",
+  "reviewed_by_owner": false,
+  "provisionalStatus": "Provisional: the owner approved this statement's wording on 2026-12-03 (docs/completion/012-G2.md, \"The four statements' wording is approved\"); it is not yet in the statement tables and has no claim record or reveal conditions, so its edges are keyed by the gap id and gate nothing.",
+  "conventions": [
+    "kind: conceptual (a claim whose content presupposes another claim's), needs-experience, needs-display-or-skill, curricular-order (the usual order only). basis: stated (a source says the later idea rests on the earlier; the quote is checked against the file), implied-by-order (only the page order), inferred (the drafting agent's reading, with the reasoning). strength: requires (would gate in unit G8, once the owner keeps it) or order-only (never gates).",
+    "A conceptual edge is written only where the claim's own content presupposes the other claim's content: a mechanism presupposes its effect; a condition or interaction presupposes each single effect it combines; a whole presupposes the factors. A rival idea (misconception statement) is not given its counterpart's edges: a student may bring it at any time, and weighing it is an entry point; it gets an edge only where its own content presupposes another claim.",
+    "pushedDown marks an edge whose mapping onto a statement is the drafting agent's reading: of a store edge between learning points (lpEdge), or of a source that speaks of a group of ideas ('these factors'). Every such requires edge is in the sheet's review list even when its basis is stated.",
+    "Every claim with reveal conditions needs a completed run (EXP-W-ran); that is not written as an edge per claim.",
+    "The displays and tools a claim's reveal conditions use (G3) are derived by the script as order-only edges: unit G14 offers a tour for an affordance that a within-reach claim needs and the student has not used, so such a need does not take the claim out of reach. The map, on screen on every page, is not listed.",
+    "Curricular-order edges join each true claim to the true claim of the simulation page before it, unless a conceptual edge already joins them; stated where the page text recalls the earlier page.",
+    "Provisional edges (ids PE-W-NN) are keyed by the gap ids of statements the owner has marked to author (GAP-W-10, GAP-W-12, GAP-W-15); the owner approved their wording on 2026-12-03 (docs/completion/012-G2.md), but they have no statement id, claim record or reveal conditions yet; when they do, these edges move to the statement ids. Nothing shows them before that.",
+    "GAP-W-12 (every vegetation in the model burns, the true side of ST-W-018) has no edge: its content presupposes no other claim, and it would be an entry claim."
+  ],
+  "picture": [
+    "- **Single factors, one page each** (the entry claims of the main route): drought (ST-W-001, a2p3), wind (ST-W-006, a2p4), slope and where the spark starts (ST-W-011, a2p5), vegetation (ST-W-016, a3p2). Each page holds the other factors fixed by design; the pages only follow each other (curricular order).",
+    "  - **Fuel left by suppression** (ST-W-021, a3p3, a mechanism) rests on vegetation (ST-W-016); **trees surviving where fuel is less** (ST-W-028, a3p5) rests on ST-W-021.",
+    "  - **Conditions:** wind's effect depending on drought (the rival ST-W-010, a2p4) rests on drought (ST-W-001).",
+    "  - **Combinations:** drought, thick vegetation and wind together for the most intense fire (ST-W-024, a3p4) rests on the drought, wind and vegetation claims; its rival, that the two just add up (ST-W-027), rests on drought and wind.",
+    "- **Fighting fires** (ST-W-039 and ST-W-036 on a4p4, ST-W-041 on a4p6) is entered by using the fire line and the helitack (derived needs); no claim is required before them.",
+    "  - **Containment in severe drought** (ST-W-044, a5p5) rests on drought (ST-W-001) and on having tried to contain a fire: **either** a fire line **or** the helitack (alternative routes, ANY-W-044-tools). Its rival ST-W-045 needs the same experience (ANY-W-045-tools).",
+    "- **No whole claim**: wildfire has none (GAP-W-18; the owner knows no source for one). The top claims of the main route are ST-W-024, ST-W-027, ST-W-028, ST-W-044 and ST-W-010."
+  ],
+  "experiences": [
+    {
+      "id": "EXP-W-ran",
+      "plain": "has completed a run: placed a spark, pressed Start and let the run finish",
+      "source": [{ "file": "docs/research/pedagogy/4-activity-sequence.md", "locator": "section 1, A2.P3 purpose", "quote": "SIM 1 - Drought Investigation: first use of Wildfire Explorer and Hazbot; two-zone comparison of drought level." }],
+      "affordances": ["spark-button", "start-button"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "process-fact", "name": "ran" }],
+      "note": "Every claim with reveal conditions needs it; it is not written as an edge per claim."
+    },
+    {
+      "id": "EXP-W-predicted-before-run",
+      "plain": "wrote what they expected in the thinking box before the page's first run",
+      "source": [{ "file": "docs/completion/E7.md", "locator": "the policy table, row 1 (the project's own prompt, not the curriculum's)", "quote": "What do you think will happen when you press Start?" }],
+      "reading": "Section 8.6 of the inventory report lists predicting then running as formative; for wildfire the source is the project's policy row, not the curriculum.",
+      "detectable": "today",
+      "shownBy": [{ "kind": "process-fact", "name": "predicted-before-run" }]
+    },
+    {
+      "id": "EXP-W-compared-zones",
+      "plain": "ran one run whose zones differ in a setting, so the zones can be compared",
+      "source": [{ "file": "docs/research/pedagogy/4-activity-sequence.md", "locator": "7.3, row Comparison design", "quote": "Given: two zones matched to two photos" }],
+      "detectable": "today",
+      "shownBy": [{ "kind": "process-fact", "name": "varied-target" }, { "kind": "run-fact", "name": "zonesDifferOn" }]
+    },
+    {
+      "id": "EXP-W-compared-runs",
+      "plain": "ran a run that differs from the one before it in a setting",
+      "reading": "Section 8.6 lists comparing two runs (wildfire A2P3 to A3P5); wind is one value for the whole map, so a wind comparison is always between runs (reveal-wildfire.json, ST-W-006).",
+      "detectable": "today",
+      "shownBy": [{ "kind": "process-fact", "name": "varied-target-between-runs" }, { "kind": "run-fact", "name": "differsFromPreviousOn" }]
+    },
+    {
+      "id": "EXP-W-fair-test",
+      "plain": "changed one setting and kept the rest the same, then compared",
+      "source": [{ "file": "docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md", "locator": "line 170, U004 Quick Start Guide, Activity 3", "quote": "In this activity, students will practice setting up controlled experiments by changing one factor while keeping others constant." }],
+      "detectable": "today",
+      "shownBy": [{ "kind": "process-fact", "name": "fair-test" }]
+    },
+    {
+      "id": "EXP-W-repeated-setup",
+      "plain": "ran the same set-up again",
+      "source": [{ "file": "docs/research/pedagogy/4-activity-sequence.md", "locator": "4.8 (A4.P1)", "quote": "The scientific practice changes here: from manipulating one variable to replicating an unchanged condition and reasoning from the spread of outcomes." }],
+      "detectable": "today",
+      "shownBy": [{ "kind": "process-fact", "name": "repeated-setup" }, { "kind": "run-fact", "name": "repeatOfPrevious" }]
+    },
+    {
+      "id": "EXP-W-opened-graph",
+      "plain": "has had the Acres Burned graph open (the Graph tab), after a run",
+      "source": [{ "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "line 610, A2P4 text block", "quote": "You might have noticed the Graph tab on the Wildfire Explorer. It shows you the number of acres burned in each zone." }],
+      "affordances": ["graph"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "view-fact", "name": "graph" }, { "kind": "process-fact", "name": "graph-seen-after-run" }, { "kind": "event", "name": "ChartTabShown" }]
+    },
+    {
+      "id": "EXP-W-changed-wind",
+      "plain": "changed the wind speed (or direction) in Setup",
+      "source": [
+        { "file": "docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md", "locator": "line 218, U004 Quick Start Guide", "quote": "While there are multiple zones in each WFE investigation, the wind setting is the same for all zones!" },
+        { "file": "docs/completion/009-M2.md", "locator": "line 43", "quote": "are on the SECOND step of Setup and are not in the page until Setup and then Next are pressed" }
+      ],
+      "affordances": ["wind-speed", "wind-direction", "terrain-wind"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "event", "name": "WindUpdated" }]
+    },
+    {
+      "id": "EXP-W-used-fireline",
+      "plain": "drew a fire line during a run",
+      "source": [
+        { "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "line 1835, A4P4 text block", "quote": "Firelines: Strips of land that have firefighters clear of vegetation in order to stop fire spread." },
+        { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 1995, te:W:27818 (A5P5)", "quote": "Students may have noticed in earlier activities that fire lines are not always effective." }
+      ],
+      "affordances": ["fireline-button"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "event", "name": "FireLineAdded" }],
+      "note": "The event is in the record (a student-event entry); no fact derives it yet. Unit G7 would add one."
+    },
+    {
+      "id": "EXP-W-used-helitack",
+      "plain": "dropped water with the helitack during a run",
+      "source": [{ "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "line 1833, A4P4 text block", "quote": "Helitacks: Helicopters or airplanes that fly above fires and drop water to reduce the flames." }],
+      "affordances": ["helitack-button"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "event", "name": "Helitack" }],
+      "note": "As for the fire line: an event in the record, no fact yet (unit G7)."
+    },
+    {
+      "id": "EXP-W-saw-fire-cross-fireline",
+      "plain": "saw a fire burn past a fire line",
+      "source": [{ "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 1995, te:W:27818 (A5P5)", "quote": "Under certain conditions in the model, such as when there is an “extreme drought” or when there are very high winds, a fire will burn right through the fire lines." }],
+      "detectable": "never",
+      "never": { "reason": "No event marks a fire passing a fire line, and a run's end data hold burned acres per zone and the towns reached, not which cells burned (docs/research/pedagogy/12-presets.md line 643: \"Not in the outcome: when a town burned, fire intensity or burn index, surviving trees\")." }
+    },
+    {
+      "id": "EXP-W-saw-burn-index",
+      "plain": "watched burning cells coloured by the Fire Intensity scale (the burn index)",
+      "source": [{ "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "A3P4 text block", "quote": "Fire intensity measures the amount of heat a wildfire creates as it burns." }],
+      "affordances": ["burn-index"],
+      "detectable": "never",
+      "never": { "reason": "The scale is on screen whenever a page shows it; the student does not open it, so no event shows it was looked at, and the run's end data hold no intensity (docs/research/pedagogy/12-presets.md lines 139 and 643)." }
+    },
+    {
+      "id": "EXP-W-saw-town-reached",
+      "plain": "ran a fire on a page with towns, so it is known which towns the fire reached",
+      "reading": "G3's reveal conditions for ST-W-041 and ST-W-044 read the town markers; the record holds which towns burned, not that the student looked at them.",
+      "affordances": ["town-markers"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "run-fact", "name": "townsBurned" }]
+    },
+    {
+      "id": "EXP-W-answered-opening",
+      "plain": "answered the opening questions (what they know, what they wonder)",
+      "reading": "Section 8.6 lists the opening questions (apps/activity/src/features/opening.ts); no source makes them a prerequisite of a claim.",
+      "detectable": "today",
+      "shownBy": [{ "kind": "entry", "name": "opening" }]
+    },
+    {
+      "id": "EXP-W-sign-picked",
+      "plain": "picked or switched a family sign",
+      "reading": "Section 8.6 lists it (plan 008); no plan uses it as a prerequisite.",
+      "detectable": "today",
+      "shownBy": [{ "kind": "entry", "name": "sign-pick" }]
+    },
+    {
+      "id": "EXP-W-surprising-outcome",
+      "plain": "met an outcome they did not expect",
+      "reading": "Section 8.6 lists it and finds no source that states it as an experience; nor did this unit.",
+      "detectable": "never",
+      "never": { "reason": "No source defines it, so nothing says what would count; the record could show a run that differs from a written prediction only if both are read and compared, which no fact does and no plan proposes." }
+    }
+  ],
+  "skills": [
+    {
+      "id": "SK-W-graph-slope",
+      "plain": "reads the steepness of a zone's line on the Acres Burned graph as how fast the fire spread",
+      "display": "graph",
+      "source": [{ "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "line 1044, A3P2 hint", "quote": "Hint: Scroll back in the graph and look at the slope of the line for each zone. A steep slope indicates that the fire is spreading faster." }],
+      "detectable": "never",
+      "never": { "reason": "No fact reads how a student reads the graph; the nearest the record holds is an answer to the representation statements ST-W-019 and ST-W-040 (a statement entry), which says what the student agreed to, not what they can read." }
+    }
+  ],
+  "anyOf": [
+    {
+      "id": "ANY-W-044-tools",
+      "from": "ST-W-044",
+      "plain": "Having tried to contain a fire, with either tool.",
+      "routes": [
+        { "id": "fire-line", "plain": "has drawn a fire line (the teacher edition names fire lines)" },
+        { "id": "helitack", "plain": "has dropped water with the helitack (the page gives it as the other way to contain a fire)" }
+      ]
+    },
+    {
+      "id": "ANY-W-045-tools",
+      "from": "ST-W-045",
+      "plain": "Having tried to contain a fire, with either tool.",
+      "routes": [
+        { "id": "fire-line", "plain": "has drawn a fire line" },
+        { "id": "helitack", "plain": "has dropped water with the helitack" }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "DE-W-01", "from": "ST-W-024", "to": "ST-W-001", "kind": "conceptual", "basis": "stated", "strength": "requires",
+      "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 602, te:W:26822 (A2P4)", "quote": "It is important for students to understand how these factors influence wildfire spread so they can build on this knowledge moving forward in the module." },
+      "reasoning": "ST-W-024 combines dry vegetation with wind and thick vegetation; drought's own effect (ST-W-001, a2p3) is one of the factors it builds on.",
+      "pushedDown": { "lpEdge": "K-LP-W-R5 requires K-LP-W-R1", "note": "The source says 'these factors' on A2P4 (drought and wind); that ST-W-001 is the drought factor is the drafting agent's reading. The store edge (inferred) says combinations are understood after single-factor controlled runs." }
+    },
+    {
+      "id": "DE-W-02", "from": "ST-W-024", "to": "ST-W-006", "kind": "conceptual", "basis": "stated", "strength": "requires",
+      "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 602, te:W:26822 (A2P4)", "quote": "It is important for students to understand how these factors influence wildfire spread so they can build on this knowledge moving forward in the module." },
+      "reasoning": "Wind's own effect (ST-W-006, a2p4) is the other factor ST-W-024 combines.",
+      "pushedDown": { "lpEdge": "K-LP-W-R5 requires K-LP-W-R1", "note": "As DE-W-01: that ST-W-006 is the wind factor of 'these factors' is a reading." }
+    },
+    {
+      "id": "DE-W-03", "from": "ST-W-024", "to": "ST-W-016", "kind": "conceptual", "basis": "stated", "strength": "requires",
+      "source": { "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "line 1208, A3P4 text block", "quote": "You have learned so much about wildfires! Vegetation, drought, wind, and terrain all impact how quickly wildfires spread." },
+      "reasoning": "The page that poses ST-W-024 opens by recalling the single factors as what the student has learned; vegetation's own effect is ST-W-016 (a3p2).",
+      "pushedDown": { "lpEdge": "K-LP-W-R5 requires K-LP-W-R1", "note": "The page names the factors as a group; that ST-W-016 is the vegetation factor is a reading." }
+    },
+    {
+      "id": "DE-W-04", "from": "ST-W-027", "to": "ST-W-001", "kind": "conceptual", "basis": "stated", "strength": "requires",
+      "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 602, te:W:26822 (A2P4)", "quote": "It is important for students to understand how these factors influence wildfire spread so they can build on this knowledge moving forward in the module." },
+      "reasoning": "ST-W-027 says wind and dryness each add their own part; that presupposes that each has a part, drought's being ST-W-001.",
+      "pushedDown": { "lpEdge": "K-LP-W-R5 requires K-LP-W-R1", "note": "As DE-W-01; ST-W-027 is the rival idea on the same node as ST-W-024." }
+    },
+    {
+      "id": "DE-W-05", "from": "ST-W-027", "to": "ST-W-006", "kind": "conceptual", "basis": "stated", "strength": "requires",
+      "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 602, te:W:26822 (A2P4)", "quote": "It is important for students to understand how these factors influence wildfire spread so they can build on this knowledge moving forward in the module." },
+      "reasoning": "As DE-W-04, for wind (ST-W-006).",
+      "pushedDown": { "lpEdge": "K-LP-W-R5 requires K-LP-W-R1", "note": "As DE-W-02." }
+    },
+    {
+      "id": "DE-W-06", "from": "ST-W-010", "to": "ST-W-001", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "ST-W-010 (a condition claim) says wind helps a fire only sometimes. G3 reveals it by changing wind under two drought levels (four runs), which presupposes that drought on its own changes how a fire spreads (ST-W-001, the page before). It does not require ST-W-006, its own counterpart: the owner accepted posing ST-W-006 after ST-W-010 (012-G2, the owner's marks, item 4).",
+      "support": [{ "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "line 570, A2P4 text block", "quote": "In the last investigation, you learned that drought can make wildfires spread faster." }]
+    },
+    {
+      "id": "DE-W-07", "from": "ST-W-044", "to": "ST-W-001", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "ST-W-044 compares severe with moderate drought for how hard a fire is to contain; that presupposes that drought changes the fire at all (ST-W-001).",
+      "pushedDown": { "lpEdge": "K-LP-W-C8 requires K-LP-W-C4", "note": "Future risk changes through the factors; ST-W-044 is on C8 and ST-W-001 is C4's drought claim." }
+    },
+    {
+      "id": "DE-W-08", "from": "ST-W-044", "to": "EXP-W-used-fireline", "kind": "needs-experience", "basis": "stated", "strength": "requires",
+      "route": { "group": "ANY-W-044-tools", "route": "fire-line" },
+      "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 1995, te:W:27818 (A5P5)", "quote": "Students may have noticed in earlier activities that fire lines are not always effective." },
+      "reasoning": "The A5P5 teacher edition relies on the student having used fire lines in Activity 4.",
+      "pushedDown": { "lpEdge": "K-LP-W-C8 requires K-LP-W-C7", "note": "The store edge (land management is a human action) lands on an experience here, not on a claim: the human action ST-W-044 needs is having tried to contain a fire." }
+    },
+    {
+      "id": "DE-W-09", "from": "ST-W-044", "to": "EXP-W-used-helitack", "kind": "needs-experience", "basis": "inferred", "strength": "requires",
+      "route": { "group": "ANY-W-044-tools", "route": "helitack" },
+      "reasoning": "The source names fire lines; the A4P4 page gives the helitack as the other way firefighters contain a fire, so having used either is read as the experience.",
+      "support": [{ "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "line 1829, A4P4 text block", "quote": "Many wildfires are too intense and too large to be easily put out, so instead firefighters work to contain the fire." }]
+    },
+    {
+      "id": "DE-W-10", "from": "ST-W-045", "to": "EXP-W-used-fireline", "kind": "needs-experience", "basis": "stated", "strength": "requires",
+      "route": { "group": "ANY-W-045-tools", "route": "fire-line" },
+      "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 1995, te:W:27818 (A5P5)", "quote": "Students may have noticed in earlier activities that fire lines are not always effective." },
+      "reasoning": "ST-W-045 (fire lines and helitacks contain a fire even in severe drought) is posed on the same page as ST-W-044, whose teacher edition relies on the earlier use of fire lines.",
+      "pushedDown": { "note": "The passage is the A5P5 teacher edition's, for the page as a whole; that it applies to the rival ST-W-045 as well as to ST-W-044 is a reading." }
+    },
+    {
+      "id": "DE-W-11", "from": "ST-W-045", "to": "EXP-W-used-helitack", "kind": "needs-experience", "basis": "inferred", "strength": "requires",
+      "route": { "group": "ANY-W-045-tools", "route": "helitack" },
+      "reasoning": "As DE-W-09: the statement itself names helitacks."
+    },
+    {
+      "id": "DE-W-12", "from": "ST-W-028", "to": "ST-W-021", "kind": "conceptual", "basis": "stated", "strength": "requires",
+      "source": { "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "A3P5 text block", "quote": "Wildfires that burn in forests that have experienced 100 years of wildfire suppression have more fuel and can have high intensity fires." },
+      "reasoning": "The page that poses ST-W-028 (less built-up fuel, more trees survive) opens with ST-W-021's idea (suppression leaves more fuel) as its premise."
+    },
+    {
+      "id": "DE-W-13", "from": "ST-W-021", "to": "ST-W-016", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "ST-W-021 (a mechanism) says years of suppression leave more dead fuel, so more burns. Its second step, that the fuel a place carries changes the fire, is what ST-W-016 (vegetation, a3p2, the page before) states for vegetation types.",
+      "pushedDown": { "lpEdge": "K-LP-W-C7 requires K-LP-W-C4", "note": "Human actions work through the factors; suppression works through fuel, the vegetation factor." }
+    },
+    {
+      "id": "DE-W-14", "from": "ST-W-039", "to": "SK-W-graph-slope", "kind": "needs-display-or-skill", "basis": "stated", "strength": "order-only",
+      "source": { "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "line 1044, A3P2 hint", "quote": "Hint: Scroll back in the graph and look at the slope of the line for each zone. A steep slope indicates that the fire is spreading faster." },
+      "reasoning": "ST-W-039 (a4p4) says the graph's line gets flatter after a good move; reading flatness as slower spread is what the A3P2 hint introduces. Order-only: a student can see a line flatten without the word slope."
+    },
+    {
+      "id": "DE-W-15", "from": "ST-W-044", "to": "ST-W-036", "kind": "curricular-order", "basis": "stated", "strength": "order-only",
+      "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 1657, te:W:26902 (A4P4)", "quote": "In the next activity, students will explore extreme drought conditions where  wildfires spread so quickly that they cannot be easily contained." },
+      "reasoning": "Containment in extreme drought (Activity 5) comes after fighting fires on A4P4, where ST-W-036 (timing of the tools) is posed."
+    },
+    {
+      "id": "DE-W-16", "from": "ST-W-006", "to": "ST-W-001", "kind": "curricular-order", "basis": "stated", "strength": "order-only",
+      "source": { "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "line 570, A2P4 text block", "quote": "In the last investigation, you learned that drought can make wildfires spread faster." },
+      "reasoning": "The wind page recalls the drought page; it does not say wind rests on drought."
+    },
+    {
+      "id": "DE-W-17", "from": "ST-W-011", "to": "ST-W-006", "kind": "curricular-order", "basis": "stated", "strength": "order-only",
+      "source": { "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "line 686, A2P5 text block", "quote": "Wind and drought are just some of the factors that affect how fast wildfires can spread." },
+      "reasoning": "The slope page recalls wind and drought as earlier factors."
+    },
+    {
+      "id": "DE-W-18", "from": "ST-W-016", "to": "ST-W-011", "kind": "curricular-order", "basis": "stated", "strength": "order-only",
+      "source": { "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "line 1000, A3P2 text block", "quote": "In the previous activity, you learned that drought, terrain, and wind affect how wildfires spread." },
+      "reasoning": "The vegetation page recalls drought, terrain and wind (a2p3 to a2p5); the edge joins it to the page just before."
+    },
+    {
+      "id": "DE-W-19", "from": "ST-W-024", "to": "ST-W-021", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
+      "reasoning": "a3p4 follows a3p3; nothing says intensity rests on suppression's fuel."
+    },
+    {
+      "id": "DE-W-20", "from": "ST-W-028", "to": "ST-W-024", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
+      "reasoning": "a3p5 follows a3p4; the A3P5 text names high intensity fires, but ST-W-028 is about fuel and surviving trees, not about the combination ST-W-024 states.",
+      "support": [{ "file": "docs/pedagogy/wildfire-model/PAGES.md", "locator": "A3P5 text block", "quote": "have more fuel and can have high intensity fires." }]
+    },
+    {
+      "id": "DE-W-21", "from": "ST-W-036", "to": "ST-W-028", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
+      "reasoning": "a4p4 comes after a3p5 (a4p1, between them, holds no claim record).",
+      "support": [{ "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 1316, te:W:26881 (A4P1)", "quote": "The previous activities asked students to explore the factors that impact the spread of wildfires." }]
+    },
+    {
+      "id": "DE-W-22", "from": "ST-W-039", "to": "ST-W-028", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
+      "reasoning": "As DE-W-21, for the other true claim on a4p4."
+    },
+    {
+      "id": "DE-W-23", "from": "ST-W-041", "to": "ST-W-036", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
+      "reasoning": "a4p6 follows a4p4, where the tools are first used.",
+      "support": [{ "file": "docs/research/pedagogy/4-activity-sequence.md", "locator": "4.10 Teacher Edition target (A4.P6)", "quote": "The challenge on this page is intended to pull together all that students have been learning in one place!" }]
+    },
+    {
+      "id": "DE-W-24", "from": "ST-W-041", "to": "ST-W-039", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
+      "reasoning": "As DE-W-23, for the other true claim on a4p4."
+    },
+    {
+      "id": "PE-W-01", "from": "GAP-W-10", "to": "ST-W-011", "kind": "conceptual", "basis": "inferred", "strength": "requires", "provisional": true,
+      "reasoning": "GAP-W-10 would be the true mechanism of uphill spread (the teacher edition's preheating); a mechanism presupposes the effect it explains, ST-W-011 (uphill is faster, a2p5). The source puts the mechanism after the effect but says only the order, so the basis is inferred.",
+      "support": [{ "file": "docs/research/pedagogy/4-activity-sequence.md", "locator": "4.3 Teacher Edition target (A2.P5)", "quote": "The mechanism is then taught explicitly on the next page (A2.P6 matchstick video)." }]
+    },
+    {
+      "id": "PE-W-02", "from": "GAP-W-15", "to": "ST-W-006", "kind": "conceptual", "basis": "inferred", "strength": "requires", "provisional": true,
+      "reasoning": "GAP-W-15 would say a strong enough wind carries a fire across a fire line; that presupposes that wind drives the fire (ST-W-006)."
+    },
+    {
+      "id": "PE-W-03", "from": "GAP-W-15", "to": "EXP-W-used-fireline", "kind": "needs-experience", "basis": "stated", "strength": "requires", "provisional": true,
+      "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 1995, te:W:27818 (A5P5)", "quote": "Students may have noticed in earlier activities that fire lines are not always effective." },
+      "reasoning": "The same teacher-edition passage that relies on earlier use of fire lines goes on to say very high winds carry a fire through them."
+    }
+  ],
+  "learningPointEdges": [
+    { "edge": "K-LP-W-C2 requires K-LP-W-C1", "disposition": "not-pushed", "reason": "No claim record sits on LP-W-C1 or LP-W-C2 (GAP-W-01, marked later)." },
+    { "edge": "K-LP-W-C3 requires K-LP-W-C2", "disposition": "not-pushed", "reason": "No claim record sits on LP-W-C2 or LP-W-C3." },
+    { "edge": "K-LP-W-C4 requires K-LP-W-C1", "disposition": "not-pushed", "reason": "No claim record sits on LP-W-C1; what a wildfire is is not an approved statement." },
+    { "edge": "K-LP-W-C5 requires K-LP-W-C4", "disposition": "not-pushed", "reason": "LP-W-C5's only statement (ST-W-031, run-to-run variation) is an about statement, not a claim record (the owner: no about statement becomes a claim for now)." },
+    { "edge": "K-LP-W-C6 requires K-LP-W-C5", "disposition": "not-pushed", "reason": "No claim record sits on LP-W-C5 or LP-W-C6 (ST-W-033, risk, is an about statement)." },
+    { "edge": "K-LP-W-C6 requires K-LP-W-C3", "disposition": "not-pushed", "reason": "No claim record sits on LP-W-C3 or LP-W-C6." },
+    { "edge": "K-LP-W-C7 requires K-LP-W-C6", "disposition": "not-pushed", "reason": "No claim record sits on LP-W-C6, so the claims on LP-W-C7 have nothing to require there." },
+    { "edge": "K-LP-W-C7 requires K-LP-W-C4", "disposition": "pushed-down", "edges": ["DE-W-13"], "note": "Only for ST-W-021, whose fuel step is the vegetation factor. Not pushed for the other C7 claims: ST-W-028 reaches C4 through ST-W-021; ST-W-041 is about placing tools; ST-W-022, 023, 029 and 038 are rival ideas whose content presupposes no C4 claim." },
+    { "edge": "K-LP-W-C8 requires K-LP-W-C4", "disposition": "pushed-down", "edges": ["DE-W-07"], "note": "ST-W-044 to the drought claim. Not pushed for the rivals ST-W-037 and ST-W-045." },
+    { "edge": "K-LP-W-C8 requires K-LP-W-C7", "disposition": "pushed-down", "edges": ["DE-W-08", "DE-W-09"], "note": "Lands on an experience (having tried to contain a fire), not on a C7 claim." },
+    { "edge": "K-LP-W-R1 part-of K-LP-W-P1", "disposition": "not-pushed", "reason": "Both are practices with no claim record (LP-W-R1's statements are about procedure); the skill is the experience EXP-W-fair-test." },
+    { "edge": "K-LP-W-R2 part-of K-LP-W-P5", "disposition": "not-pushed", "reason": "Both are practices with no claim record." },
+    { "edge": "K-LP-W-R6 part-of K-LP-W-P6", "disposition": "not-pushed", "reason": "ST-W-036 sits on LP-W-R6 (G1, the owner's review, item 7: it stays there, noted for G4) but states content about the tools, not the practice of trial and error; part-of P6 says nothing about that content, and P6 holds no claim. Its content place is LP-W-C7 (fighting fires), read, not recorded as a node." },
+    { "edge": "K-LP-W-R5 part-of K-LP-W-C4", "disposition": "not-pushed", "reason": "part-of groups the combination with the factors; it is not a prerequisite. The prerequisite direction is the R5 requires R1 edge, pushed down to DE-W-01 to DE-W-05." },
+    { "edge": "K-LP-W-P4 requires K-LP-W-P2", "disposition": "not-pushed", "reason": "No claim record sits on LP-W-P4. The graph skill is SK-W-graph-slope, needed by ST-W-039 (on LP-W-P2) through DE-W-14." },
+    { "edge": "K-LP-W-P5 requires K-LP-W-P4", "disposition": "not-pushed", "reason": "Both are practices with no claim record." },
+    { "edge": "K-LP-W-R5 requires K-LP-W-R1", "disposition": "pushed-down", "edges": ["DE-W-01", "DE-W-02", "DE-W-03", "DE-W-04", "DE-W-05"], "note": "Read as: the combination claims rest on the single-factor claims that controlled runs reveal; not as a separate edge to the fair-test experience." },
+    { "edge": "K-LP-W-R3 requires K-LP-W-P3", "disposition": "not-pushed", "reason": "No claim record sits on LP-W-R3 or LP-W-P3." },
+    { "edge": "K-LP-W-R4 requires K-LP-W-P3", "disposition": "not-pushed", "reason": "LP-W-R4's statement (ST-W-047, the model's limits) is an about statement; no claim record." },
+    { "edge": "K-LP-W-P6 requires K-LP-W-P1", "disposition": "not-pushed", "reason": "Both are practices with no claim record." }
+  ],
+  "systems": {
+    "for": [
+      { "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 602, te:W:26822 (A2P4)", "quote": "It is important for students to understand how these factors influence wildfire spread so they can build on this knowledge moving forward in the module." }, "reading": "single factors are the base for later pages" },
+      { "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 835, te:W:26839 (A3P1)", "quote": "In this activity, students are asked to reason about multiple variables affecting the spread and intensity of wildfires." }, "reading": "Activity 3, after the single-factor pages of Activity 2, turns to several variables" },
+      { "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 316, te:W:26802 (A2P1)", "quote": "Once students explore each variable, they will be asked to apply their understanding to a real-world case study: the Camp Fire in California." }, "reading": "each variable first, then application" },
+      { "source": { "file": "docs/pedagogy/store/knowledge.json", "locator": "edges, K-LP-W-R5 requires K-LP-W-R1 (basis inferred, unreviewed)", "quote": "combinations are understood after single-factor controlled runs" } },
+      { "reading": "Page order: the interaction statements ST-W-024 and ST-W-027 are on a3p4, after the single-factor pages a2p3 to a3p2; the drought condition claim ST-W-044 is on a5p5, last." }
+    ],
+    "against": [
+      { "reading": "ST-W-010, a condition claim (wind's effect depends on when), is posed on a2p4, the second simulation page, beside the wind effect it qualifies; a condition is in front of the student almost from the start." },
+      { "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md", "locator": "line 218, U004 Quick Start Guide", "quote": "While there are multiple zones in each WFE investigation, the wind setting is the same for all zones!" }, "reading": "the single-factor pages fix the other factors by design, so a single effect is always seen at one value of the others: the interaction is present, unexamined, in every single-factor run" },
+      { "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 1038, te:W:28222 (A3P4 exemplar)", "quote": "There are multiple ways to produce a high intensity fire, which is one of the learning goals of this investigation." }, "reading": "the A3P4 investigation is an open search, so a student may meet a combination before having compared each factor alone" }
+    ]
+  }
+}

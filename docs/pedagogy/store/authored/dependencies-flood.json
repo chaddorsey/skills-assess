@@ -1,0 +1,338 @@
+{
+  "_about": "Plan 012, unit G4: what each flood claim depends on. Authored by the G4 agent on 2026-12-03 from the claim records (G1), the reveal conditions (G3), the gap file (G2), the store's learning-point edges and the teacher edition and page texts. Checked and printed by scripts/pedagogy-dependencies.mjs. Edges run from the claim being approached (from) to what it needs (to). The displays and tools each reveal condition uses are derived from reveal-flood.json by the script, not authored here.",
+  "date": "2026-12-03",
+  "sim": "flooding-model",
+  "claims": "docs/pedagogy/store/authored/claims-flood.json",
+  "reveal": "docs/pedagogy/store/authored/reveal-flood.json",
+  "gaps": "docs/pedagogy/store/authored/gaps-flood.json",
+  "reviewed_by_owner": false,
+  "provisionalStatus": "Provisional: the owner approved this statement's wording on 2026-12-03 (docs/completion/012-G2.md, \"The four statements' wording is approved\"); it is not yet in the statement tables and has no claim record or reveal conditions, so its edges are keyed by the gap id and gate nothing.",
+  "conventions": [
+    "As dependencies-wildfire.json: kinds, bases and strengths; conceptual edges only where a claim's own content presupposes another claim's; rival ideas (misconception statements) are not given their counterpart's edges; pushedDown marks a statement-level mapping that is the drafting agent's reading; displays and tools a reveal uses are derived (order-only); curricular-order edges join each true claim to a true claim of an earlier simulation page.",
+    "Flood's page-side facts (plan 011 F3) are on branch flood-facts, not here. An experience is 'today' when the record holds the student's event and a report descriptor already derives it from the record (packages/reporting/src/descriptors.ts, flood's extractor); the note says what F3's page-side fold would add.",
+    "Every claim with reveal conditions needs a completed run (EXP-F-ran); that is not written as an edge per claim.",
+    "Provisional edges (ids PE-F-NN) are keyed by GAP-F-06, the statement the owner has marked to author; the owner approved its wording on 2026-12-03 (docs/completion/012-G2.md), but it has no statement id, claim record or reveal conditions yet; when it does, these edges move to the statement id. Nothing shows it before that."
+  ],
+  "picture": [
+    "- **The four factors of the Flood Diamond, each first** (TE line 113, the main route): the land, topography (ST-F-001, a1p7); the rain, amount and length together (ST-F-008, a2p1; the source's first rain page already asks about combinations, so there is no single rain claim beneath it); the water table (ST-F-011, a2p6, a condition that rests on ST-F-008); the ground, permeability (ST-F-014, a3p4).",
+    "  - **Where the flood goes depends on rain and land together** (ST-F-004, a1p7, an interaction) rests on the land claim ST-F-001 only, on the same page.",
+    "  - **The same storm on the future map** (ST-F-027, a5p4, a condition) rests on the permeability claim ST-F-014 and on having changed one setting with the rest held.",
+    "- **Levees**: a levee keeps water from the place it protects (ST-F-019, a4p5) is the entry; the mechanism of water going round its end (ST-F-021), the other bank (ST-F-023, a4p7), downstream (ST-F-030, a5p5) and the rival ideas ST-F-020 and ST-F-029 rest on it.",
+    "- **Combinations at the end**: extreme rain and more pavement together (ST-F-031, a5p5) rests on the heavier storm (ST-F-026) and the future map (ST-F-027).",
+    "- **The whole** (ST-F-028, a5p4 and a5p5) is reached by **either** route of ANY-F-028-routes: each factor first (ST-F-001, 008, 011, 014, and ST-F-027) as TE line 113 says, **or** connections first, from the Flood Diamond, as TE line 135 says. The second route rests on an experience the record cannot show (A1P4 has no simulation)."
+  ],
+  "experiences": [
+    {
+      "id": "EXP-F-ran",
+      "plain": "has completed a run: set the storm, pressed Start and let the run finish",
+      "source": [{ "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 229, te:F:18027 (A1P7)", "quote": "This is the first place in the module where students will use the Flood Explorer model." }],
+      "affordances": ["rain-amount", "storm-length"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "event", "name": "SimulationEnded" }, { "kind": "report", "name": "ran-a-set-up" }],
+      "note": "Runs are derived today by flood's run lifecycle (run-lifecycle.ts) for reports; the page-side fold's `runs` is plan 011 F3. Every claim with reveal conditions needs it; not written as an edge per claim."
+    },
+    {
+      "id": "EXP-F-predicted-then-ran",
+      "plain": "predicted on the page before where the river would flood, then ran the model to see",
+      "source": [{ "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 233, te:F:17860 (A1P7)", "quote": "Run the model and watch the area along the river. Did the area you predicted on the prior page flood in the model?" }],
+      "detectable": "never",
+      "never": { "reason": "The prediction is made on A1P6, a page with no simulation (plan 012 decision D8 leaves such pages out), and flood has no thinking box on its simulation pages (plan 011 F8 would add one, but not this prediction)." }
+    },
+    {
+      "id": "EXP-F-changed-one-setting",
+      "plain": "ran two runs that differ in one setting, the rest held the same",
+      "source": [{ "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "line 1215, A3P4 text block", "quote": "To compare flooding in Silverton in the past and Silver City in the present, run the Flood Explorer for Silver City under the same conditions." }],
+      "detectable": "today",
+      "shownBy": [{ "kind": "report", "name": "ran-pair-differing-in-one-variable" }],
+      "note": "Page-side, plan 011 F3's coverage.oneSettingChanged. A comparison across two pages (two maps) is never one revealing comparison (G3, the owner's ruling 3)."
+    },
+    {
+      "id": "EXP-F-repeated-setup",
+      "plain": "ran the same set-up again",
+      "reading": "Section 8.6 lists repeating an identical set-up; flood's sources do not ask for it.",
+      "detectable": "today",
+      "shownBy": [{ "kind": "report", "name": "repeated-a-set-up" }],
+      "note": "Page-side, plan 011 F3's repeatOfPrevious."
+    },
+    {
+      "id": "EXP-F-opened-graph",
+      "plain": "opened the Total Flood Area graph tab",
+      "source": [{ "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 249, te:F:17861 (A1P7)", "quote": "Examine the graph. What is the maximum total area flooded?" }],
+      "affordances": ["graph"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "event", "name": "SidePanelTabChanged" }, { "kind": "report", "name": "opened-the-graph" }],
+      "note": "Every flood page opens with the graph as the active tab (pages.json activeTab=graph), so a student can read it without an event; only a return to the tab is recorded (plan 011 F3, not observable: display-on-screen-without-an-event)."
+    },
+    {
+      "id": "EXP-F-opened-gauge",
+      "plain": "opened a stream gauge's tab (its cross-section of the river)",
+      "source": [{ "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "line 901, A2P6 text block", "quote": "At each stream gauge, you can see a cross section view of the river in the Flood Explorer." }],
+      "affordances": ["gauge1", "gauge2", "gauge3"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "event", "name": "SidePanelTabChanged" }, { "kind": "report", "name": "opened-a-gauge" }],
+      "note": "A gauge opened from its marker on the map is not logged (plan 011 F3, not observable: gauge-opened-from-the-map)."
+    },
+    {
+      "id": "EXP-F-moved-time-slider",
+      "plain": "moved the time slider to look back over a run",
+      "source": [{ "file": "docs/pedagogy/store/misconceptions.json", "locator": "nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model]", "quote": "drag the time slider to the end of the rain" }],
+      "affordances": ["time-slider"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "event", "name": "TimeSliderChanged" }, { "kind": "report", "name": "moved-the-time-slider" }]
+    },
+    {
+      "id": "EXP-F-opened-map-layer",
+      "plain": "opened the Maps tab and chose a map layer (for example permeability)",
+      "source": [{ "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 988, A3P4", "quote": "You can click on the Maps tab on the model to see all the map types." }],
+      "affordances": ["maps"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "event", "name": "MapLayerChanged" }, { "kind": "report", "name": "opened-a-map-layer" }, { "kind": "report", "name": "opened-the-permeability-layer" }],
+      "note": "On a3p4 and a5p4 the permeability layer is showing at load (pages.json mapType), so reading it needs no event."
+    },
+    {
+      "id": "EXP-F-placed-levee",
+      "plain": "placed a levee",
+      "source": [{ "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "line 1637, A4P5 text block", "quote": "Using the Flood Explorer, you can experiment with where to place levees along the river." }],
+      "affordances": ["levees"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "event", "name": "LeveeAdded" }, { "kind": "report", "name": "placed-or-removed-a-levee" }]
+    },
+    {
+      "id": "EXP-F-saw-flood-after-rain",
+      "plain": "watched the flooded area keep rising or hold after the rain had stopped",
+      "source": [{ "file": "docs/pedagogy/store/misconceptions.json", "locator": "nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model]", "quote": "after the rain has ended" }],
+      "detectable": "after",
+      "after": { "plan": "011", "unit": "F7", "what": "the time course of the flooded area, so a run's area after the rain stopped is in the record; today the record keeps the area at the end only (plan 011 F3: timeCourse.inRecord false)" }
+    },
+    {
+      "id": "EXP-F-saw-other-bank-worse",
+      "plain": "saw a levee on one bank send more water onto the other bank or downstream",
+      "source": [{ "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "line 1779, A4P7 text block", "quote": "However, as we saw on the previous page, levees can make flooding worse in other areas!" }],
+      "detectable": "never",
+      "never": { "reason": "A run's end data hold the flooded area as one total, three gauges' river depths and the water depth at each levee (FloodOutcome in apps/activity/src/sims/flooding-model/run-data.ts), not the water on the far bank or downstream; no plan adds it." }
+    },
+    {
+      "id": "EXP-F-compared-given-picture",
+      "plain": "compared a run with the picture of the other map that the page supplies",
+      "source": [{ "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "line 1199, A3P4 text block", "quote": "First, look at the snapshot below." }],
+      "detectable": "never",
+      "never": { "reason": "On a3p4 and a5p4 the other map is a picture beside the simulation; what the student read from it is not in the record (plan 011 decision D7; F3's comparison with a-given-picture is inRecord false)." }
+    },
+    {
+      "id": "EXP-F-met-flood-diamond",
+      "plain": "met the Flood Diamond and said how its four factors might be connected",
+      "source": [
+        { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 135, te:F:17848 (A1P4)", "quote": "Have students explain their thinking about how the four main factors are connected to one another before they investigate each one individually." },
+        { "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "A1P4 text block", "quote": "You will learn more about each factor as you go through the activities in this module." }
+      ],
+      "detectable": "never",
+      "never": { "reason": "A1P4 is a page with no simulation; nothing on it is in the record (plan 012 decision D8)." }
+    },
+    {
+      "id": "EXP-F-saw-levees-not-keep-dry",
+      "plain": "placed all the levees in extreme rain and saw that the protected place still flooded",
+      "source": [{ "file": "docs/pedagogy/store/misconceptions.json", "locator": "nodes[MC-F-levees-stop-all].tested_by[flooding-model]", "quote": "Set extreme rain, long storm, medium starting level, place all 10 levees, run, and read all three gauges." }],
+      "detectable": "never",
+      "never": { "reason": "The set-up is in the record, but whether the protected place stayed dry is not: the end data hold the total flooded area, gauge depths and the depth at each levee, not the water at a named place." },
+      "note": "Section 8.6 lists this as a levee plan that did not work; no source names it as an experience."
+    },
+    {
+      "id": "EXP-F-answered-opening",
+      "plain": "answered the opening questions (what they know, what they wonder)",
+      "reading": "Section 8.6 lists the opening questions; flood has its own (FLOOD_OPENING, apps/activity/src/features/opening.ts). No source makes them a prerequisite.",
+      "detectable": "today",
+      "shownBy": [{ "kind": "entry", "name": "opening" }, { "kind": "report", "name": "answered-an-opening-question" }]
+    },
+    {
+      "id": "EXP-F-surprising-outcome",
+      "plain": "met an outcome they did not expect",
+      "reading": "Section 8.6 lists it and finds no source that states it; nor did this unit.",
+      "detectable": "never",
+      "never": { "reason": "No source defines it, and flood records no prediction on a simulation page to set an outcome against." }
+    }
+  ],
+  "skills": [],
+  "anyOf": [
+    {
+      "id": "ANY-F-028-routes",
+      "from": "ST-F-028",
+      "plain": "The teacher edition gives two orders for the whole claim, on the same page (A1P4): each factor first and then together (line 113), or how the factors connect first and then each one (line 135). Either route is enough.",
+      "routes": [
+        { "id": "each-factor-first", "plain": "the four factor claims (and the same-storm-on-the-future-map claim) first, then the whole" },
+        { "id": "connections-first", "plain": "the Flood Diamond's connections first, as a conjecture the factor pages then test" }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "DE-F-01", "from": "ST-F-028", "to": "ST-F-001", "kind": "conceptual", "basis": "stated", "strength": "requires",
+      "route": { "group": "ANY-F-028-routes", "route": "each-factor-first" },
+      "source": { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 113, te:F:17846 (A1P4)", "quote": "In this module, students will first explore each factor individually and then put them together as they evaluate the risk of flooding." },
+      "reasoning": "ST-F-001 is the topography factor (the land: low areas next to the river flood).",
+      "pushedDown": { "note": "The source names 'each factor'; that ST-F-001 is the topography factor is a reading (TE line 28 calls topography the first factor)." }
+    },
+    {
+      "id": "DE-F-02", "from": "ST-F-028", "to": "ST-F-008", "kind": "conceptual", "basis": "stated", "strength": "requires",
+      "route": { "group": "ANY-F-028-routes", "route": "each-factor-first" },
+      "source": { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 113, te:F:17846 (A1P4)", "quote": "In this module, students will first explore each factor individually and then put them together as they evaluate the risk of flooding." },
+      "reasoning": "ST-F-008 is the precipitation factor: amount and length of rain together.",
+      "pushedDown": { "lpEdge": "K-LP-F-R5 requires K-LP-F-C4", "note": "That ST-F-008, itself an interaction, stands for the precipitation factor is a reading: no approved statement states rain amount or storm length alone." }
+    },
+    {
+      "id": "DE-F-03", "from": "ST-F-028", "to": "ST-F-011", "kind": "conceptual", "basis": "stated", "strength": "requires",
+      "route": { "group": "ANY-F-028-routes", "route": "each-factor-first" },
+      "source": { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 113, te:F:17846 (A1P4)", "quote": "In this module, students will first explore each factor individually and then put them together as they evaluate the risk of flooding." },
+      "reasoning": "ST-F-011 is the water-table factor.",
+      "pushedDown": { "lpEdge": "K-LP-F-R5 requires K-LP-F-C4", "note": "That ST-F-011 (a condition claim) stands for the water-table factor is a reading." }
+    },
+    {
+      "id": "DE-F-04", "from": "ST-F-028", "to": "ST-F-014", "kind": "conceptual", "basis": "stated", "strength": "requires",
+      "route": { "group": "ANY-F-028-routes", "route": "each-factor-first" },
+      "source": { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 113, te:F:17846 (A1P4)", "quote": "In this module, students will first explore each factor individually and then put them together as they evaluate the risk of flooding." },
+      "reasoning": "ST-F-014 (building on farmland and paving it) is the permeability factor.",
+      "pushedDown": { "note": "That ST-F-014 (on node LP-F-C7, human actions) stands for the permeability factor is a reading; the source's word is 'each factor'." }
+    },
+    {
+      "id": "DE-F-05", "from": "ST-F-028", "to": "ST-F-027", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "route": { "group": "ANY-F-028-routes", "route": "each-factor-first" },
+      "reasoning": "On a5p4 the whole claim is posed beside the same storm on the future map; the store reads the whole as built from reading one change at a time against the diamond.",
+      "pushedDown": { "lpEdge": "K-LP-F-R5 requires K-LP-F-R4", "note": "R4 holds ST-F-027 alone among claim records (ST-F-015 is its rival)." }
+    },
+    {
+      "id": "DE-F-06", "from": "ST-F-028", "to": "EXP-F-met-flood-diamond", "kind": "needs-experience", "basis": "stated", "strength": "requires",
+      "route": { "group": "ANY-F-028-routes", "route": "connections-first" },
+      "source": { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 135, te:F:17848 (A1P4)", "quote": "Have students explain their thinking about how the four main factors are connected to one another before they investigate each one individually." },
+      "reasoning": "The second order the teacher edition gives: the connections are elicited before each factor is investigated, so the whole is approached as a conjecture."
+    },
+    {
+      "id": "DE-F-07", "from": "ST-F-004", "to": "ST-F-001", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "ST-F-004 (an interaction) says where the flood goes depends on the rain and the lie of the land together; that presupposes that the lie of the land decides where water goes (ST-F-001, same page). Its rain side has no earlier claim: a1p7 is the first simulation page.",
+      "support": [{ "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 245, A1P7 exemplar", "quote": "The other areas that flooded had similar topography to the area that I chose. They were all low-lying flat areas next to the river." }]
+    },
+    {
+      "id": "DE-F-08", "from": "ST-F-011", "to": "ST-F-008", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "ST-F-011 (a condition) says a high water table lets even a smaller storm flood; that presupposes that the size of the storm matters (ST-F-008, a2p1). G3 reveals it by changing the starting level with the rain amount.",
+      "support": [{ "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 229, te:F:18027 (A1P7)", "quote": "The module introduces the variables in stages will reveal additional features of the model in later activities." }]
+    },
+    {
+      "id": "DE-F-09", "from": "ST-F-021", "to": "ST-F-019", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "ST-F-021 (a mechanism: water goes round the end of a levee) presupposes the effect it qualifies, that a levee keeps water from the place it protects (ST-F-019, same page).",
+      "pushedDown": { "lpEdge": "K-LP-F-P5 requires K-LP-F-C7", "note": "ST-F-021 sits on the practice node P5 (G1, the owner's review, item 7); the store edge from P5 to C7 lands on ST-F-019, the C7 levee claim. Taken as content, not as the practice." }
+    },
+    {
+      "id": "DE-F-10", "from": "ST-F-023", "to": "ST-F-019", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "Protecting one side pushing water to the other (ST-F-023) presupposes that a levee protects one side (ST-F-019, a4p5).",
+      "pushedDown": { "lpEdge": "K-LP-F-R6 requires K-LP-F-C7", "note": "R6 (trade-offs of protective action) builds on C7; ST-F-019 is C7's levee claim." },
+      "support": [{ "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "line 1779, A4P7 text block", "quote": "Levees are critical to protect areas that should not be flooded, mainly centers of high population and infrastructure." }]
+    },
+    {
+      "id": "DE-F-11", "from": "ST-F-030", "to": "ST-F-019", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "More water farther down the river because a levee protects one place (ST-F-030) presupposes ST-F-019.",
+      "pushedDown": { "lpEdge": "K-LP-F-R6 requires K-LP-F-C7", "note": "As DE-F-10." }
+    },
+    {
+      "id": "DE-F-12", "from": "ST-F-020", "to": "ST-F-019", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "The rival idea that a levee only helps (ST-F-020) presupposes that it helps (ST-F-019); its own content asserts the protection and denies the side effect.",
+      "pushedDown": { "lpEdge": "K-LP-F-R6 requires K-LP-F-C7", "note": "ST-F-020 is on MC-F-levee-no-side-effect, which competes with R6." }
+    },
+    {
+      "id": "DE-F-13", "from": "ST-F-029", "to": "ST-F-019", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "The rival idea that enough levees keep the city dry even in extreme rain (ST-F-029) presupposes that levees protect (ST-F-019).",
+      "pushedDown": { "lpEdge": "K-LP-F-C8 requires K-LP-F-C7", "note": "ST-F-029 is on C8; ST-F-019 is C7's levee claim." }
+    },
+    {
+      "id": "DE-F-14", "from": "ST-F-027", "to": "ST-F-014", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "The same storm flooding the future map worse (ST-F-027) is read through the ground being paved, the permeability claim ST-F-014 (a3p4), which used the same compare-two-maps design.",
+      "pushedDown": { "lpEdge": "K-LP-F-R4 requires K-LP-F-C4", "note": "The store edge says R4 attributes the difference between maps to permeability, a C4 factor; no C4 claim states permeability, so the edge lands on ST-F-014 (on C7) by content." },
+      "support": [{ "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "line 2017, A5P4 text block", "quote": "Let's compare Silver Metropolis to Silver City to see the effect increased urbanization has on flooding!" }]
+    },
+    {
+      "id": "DE-F-15", "from": "ST-F-027", "to": "EXP-F-changed-one-setting", "kind": "needs-experience", "basis": "inferred", "strength": "requires",
+      "reasoning": "ST-F-027 holds the storm and changes the map, which is the control of variables the store's edge names; the experience is having changed one setting with the rest held, on any page.",
+      "pushedDown": { "lpEdge": "K-LP-F-R4 requires K-LP-F-R3", "note": "Lands on an experience, not on a claim: R3 holds no claim record." }
+    },
+    {
+      "id": "DE-F-16", "from": "ST-F-031", "to": "ST-F-026", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "Extreme rain and more pavement together (ST-F-031, an interaction) presupposes each alone: the heavier storm (ST-F-026, a5p2).",
+      "support": [{ "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "line 2101, A5P5 text block", "quote": "An increase in heavy rainfall due to climate change and an increase in developed land make the work of flood mitigation engineers difficult." }]
+    },
+    {
+      "id": "DE-F-17", "from": "ST-F-031", "to": "ST-F-027", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "As DE-F-16, for the other factor: the future map with more pavement (ST-F-027, a5p4).",
+      "support": [{ "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "line 2101, A5P5 text block", "quote": "An increase in heavy rainfall due to climate change and an increase in developed land make the work of flood mitigation engineers difficult." }]
+    },
+    {
+      "id": "DE-F-18", "from": "ST-F-008", "to": "ST-F-001", "kind": "curricular-order", "basis": "stated", "strength": "order-only",
+      "source": { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 28, te:F:17837 (A1P2)", "quote": "Using the Flood Explorer model, they will investigate the first factor of flooding, topography." },
+      "reasoning": "Topography is the first factor; rain comes on a2p1."
+    },
+    {
+      "id": "DE-F-19", "from": "ST-F-014", "to": "ST-F-011", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
+      "reasoning": "a3p4 follows a2p6."
+    },
+    {
+      "id": "DE-F-20", "from": "ST-F-019", "to": "ST-F-014", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
+      "reasoning": "a4p5 follows a3p4; the levee button first appears on a4p5."
+    },
+    {
+      "id": "DE-F-21", "from": "ST-F-026", "to": "ST-F-023", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
+      "reasoning": "a5p2 follows a4p7."
+    },
+    {
+      "id": "DE-F-22", "from": "ST-F-027", "to": "ST-F-026", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
+      "reasoning": "a5p4 follows a5p2."
+    },
+    {
+      "id": "DE-F-23", "from": "ST-F-030", "to": "ST-F-023", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
+      "reasoning": "a5p5 comes after a4p7, where the other bank is the question; downstream is a5p5's."
+    },
+    {
+      "id": "PE-F-01", "from": "GAP-F-06", "to": "time-slider", "kind": "needs-display-or-skill", "basis": "inferred", "strength": "order-only", "provisional": true,
+      "reasoning": "GAP-F-06 would be the true side of ST-F-009 (a flood goes on after the rain stops); G3 reveals ST-F-009 with the time slider and the graph after the rain ends."
+    },
+    {
+      "id": "PE-F-02", "from": "GAP-F-06", "to": "graph", "kind": "needs-display-or-skill", "basis": "inferred", "strength": "order-only", "provisional": true,
+      "reasoning": "As PE-F-01."
+    }
+  ],
+  "learningPointEdges": [
+    { "edge": "K-LP-F-C2 requires K-LP-F-C1", "disposition": "not-pushed", "reason": "LP-F-C1's only claim record is the rival idea ST-F-009 (the flood is over when the rain stops); a true claim does not require a rival idea. GAP-F-06, proposed, would be C1's true claim." },
+    { "edge": "K-LP-F-C3 requires K-LP-F-C2", "disposition": "not-pushed", "reason": "No claim record sits on LP-F-C3 (ST-F-022, damage, is an about statement)." },
+    { "edge": "K-LP-F-C4 requires K-LP-F-C1", "disposition": "not-pushed", "reason": "As the C2 edge: C1 holds only a rival idea." },
+    { "edge": "K-LP-F-C5 requires K-LP-F-C4", "disposition": "not-pushed", "reason": "LP-F-C5's statement (ST-F-025, the model's limits) is an about statement." },
+    { "edge": "K-LP-F-C6 requires K-LP-F-C5", "disposition": "not-pushed", "reason": "No claim record sits on LP-F-C5 or LP-F-C6." },
+    { "edge": "K-LP-F-C6 requires K-LP-F-C3", "disposition": "not-pushed", "reason": "No claim record sits on LP-F-C3 or LP-F-C6." },
+    { "edge": "K-LP-F-C7 requires K-LP-F-C4", "disposition": "not-pushed", "reason": "C7's claims are ST-F-014 (itself the permeability factor) and ST-F-019 (levees); neither presupposes a C4 claim (rain or water table) by its content." },
+    { "edge": "K-LP-F-C7 requires K-LP-F-C3", "disposition": "not-pushed", "reason": "No claim record sits on LP-F-C3." },
+    { "edge": "K-LP-F-C8 requires K-LP-F-C4", "disposition": "not-pushed", "reason": "ST-F-026 is itself a rain claim; ST-F-031's edges go to ST-F-026 and ST-F-027 by its own content; ST-F-029 is a rival idea about levees." },
+    { "edge": "K-LP-F-C8 requires K-LP-F-C7", "disposition": "pushed-down", "edges": ["DE-F-13"], "note": "ST-F-029 to the levee claim ST-F-019." },
+    { "edge": "K-LP-F-R1 requires K-LP-F-C6", "disposition": "not-pushed", "reason": "No claim record sits on LP-F-R1 (ST-F-013, risk, is an about statement) or LP-F-C6." },
+    { "edge": "K-LP-F-R1 part-of K-LP-F-C6", "disposition": "not-pushed", "reason": "As above." },
+    { "edge": "K-LP-F-R2 requires K-LP-F-C5", "disposition": "not-pushed", "reason": "LP-F-R2's statement (ST-F-018, certainty) is an about statement. The teacher edition states certainty is first asked on A1P8 (line 335), which no claim record depends on." },
+    { "edge": "K-LP-F-R3 part-of K-LP-F-P4", "disposition": "not-pushed", "reason": "Both are practices with no claim record; the skill is the experience EXP-F-changed-one-setting." },
+    { "edge": "K-LP-F-R4 requires K-LP-F-R3", "disposition": "pushed-down", "edges": ["DE-F-15"], "note": "Lands on the experience of changing one setting with the rest held." },
+    { "edge": "K-LP-F-R4 requires K-LP-F-C4", "disposition": "pushed-down", "edges": ["DE-F-14"], "note": "Lands on ST-F-014 (permeability) by content; no C4 claim states permeability." },
+    { "edge": "K-LP-F-R5 requires K-LP-F-C4", "disposition": "pushed-down", "edges": ["DE-F-02", "DE-F-03"], "note": "The C4 claims ST-F-008 and ST-F-011, in the each-factor-first route." },
+    { "edge": "K-LP-F-R5 requires K-LP-F-R4", "disposition": "pushed-down", "edges": ["DE-F-05"], "note": "ST-F-027, in the each-factor-first route only: the connections-first route (TE line 135) does not wait on it." },
+    { "edge": "K-LP-F-P2 requires K-LP-F-P3", "disposition": "not-pushed", "reason": "Both are practices with no claim record." },
+    { "edge": "K-LP-F-P3 requires K-LP-F-P1", "disposition": "not-pushed", "reason": "No claim record sits on LP-F-P3 (ST-F-003, reading the graph's peak, is an about statement); reading the graph is the derived need for the graph." },
+    { "edge": "K-LP-F-P4 requires K-LP-F-P1", "disposition": "not-pushed", "reason": "Both are practices with no claim record." },
+    { "edge": "K-LP-F-P5 requires K-LP-F-P1", "disposition": "not-pushed", "reason": "P1 is using the model, which every claim needs (EXP-F-ran); not written per claim." },
+    { "edge": "K-LP-F-P5 requires K-LP-F-C7", "disposition": "pushed-down", "edges": ["DE-F-09"], "note": "ST-F-021 (on P5) to ST-F-019 (on C7)." },
+    { "edge": "K-LP-F-R6 requires K-LP-F-P5", "disposition": "pushed-down", "edges": ["DD-ST-F-020-levees", "DD-ST-F-023-levees", "DD-ST-F-030-levees"], "note": "The store's reasoning is that R6 'is seen by placing levees'; that is the derived need for the levee tool (G3), order-only, not a requirement on ST-F-021's claim." },
+    { "edge": "K-LP-F-R6 requires K-LP-F-C7", "disposition": "pushed-down", "edges": ["DE-F-10", "DE-F-11", "DE-F-12"], "note": "R6's claims (ST-F-023, 030 and the rival ST-F-020) to the levee claim ST-F-019." }
+  ],
+  "systems": {
+    "for": [
+      { "source": { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 113, te:F:17846 (A1P4)", "quote": "In this module, students will first explore each factor individually and then put them together as they evaluate the risk of flooding." }, "reading": "each factor first, then together" },
+      { "source": { "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "A1P4 text block", "quote": "You will learn more about each factor as you go through the activities in this module." } },
+      { "source": { "file": "docs/pedagogy/store/knowledge.json", "locator": "edges, K-LP-F-R5 requires K-LP-F-C4 and K-LP-F-R4 (basis inferred, unreviewed)", "quote": "R5 combines several factors; the A5P4 run reads one change at a time against the diamond (R4)" } },
+      { "reading": "Page order: the whole claim ST-F-028 is on a5p4 and a5p5, the last two simulation pages; the interaction ST-F-031 is on a5p5, after both its factors (a5p2, a5p4)." }
+    ],
+    "against": [
+      { "source": { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 135, te:F:17848 (A1P4)", "quote": "Have students explain their thinking about how the four main factors are connected to one another before they investigate each one individually." }, "reading": "the connections come first: the whole is also an entry point (recorded as the second route of ANY-F-028-routes, not as a contradiction)" },
+      { "reading": "ST-F-004, an interaction (rain and land together), is posed on a1p7, the first simulation page, before any rain claim." },
+      { "source": { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 430, te:F:17880 (A2P1)", "quote": "Do other combinations of Amount of Rain and Storm Duration cause flooding?" }, "reading": "the first rain page is already about combinations (ST-F-008, an interaction); no approved statement states rain amount or storm length alone, only the rival conditions ST-F-005 and ST-F-006" }
+    ]
+  }
+}

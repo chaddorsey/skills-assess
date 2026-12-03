@@ -532,6 +532,17 @@ add('G2 gaps-wildfire.json and gaps-flood.json: every gap id exists; every G1 ga
   return errs;
 });
 
+// Plan 012, unit G4 (self-contained block): the dependency files, checked by scripts/pedagogy-dependencies.mjs.
+const G4 = await import('./pedagogy-dependencies.mjs');
+add('G4 dependencies-wildfire.json and dependencies-flood.json: both ends of every edge exist; no cycle among requires edges; stated quotes in their sources; every unstated requires edge on the sheet for review; anyOf groups; detectable names in the code; no forbidden word', () => has(STORE, 'authored', 'dependencies-wildfire.json') || has(STORE, 'authored', 'dependencies-flood.json'), () => {
+  const errs = [];
+  for (const [sim, s] of Object.entries(G4.DEP_SIMS)) {
+    if (!has(ROOT, s.deps)) { errs.push(`G4: ${s.deps} is missing`); continue; }
+    errs.push(...G4.checkDependencies(readJson(path.join(ROOT, s.deps)), G4.loadContext(sim)));
+  }
+  return errs;
+});
+
 export function runAll() {
   const results = [];
   for (const c of CHECKS) {
