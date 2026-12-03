@@ -9,6 +9,7 @@ export * from "./rung";
 export * from "./sim";
 export * from "./sims/flooding-model";
 export * from "./sims/connected-bio-spaces";
+export * from "./sims/wildfire-page-table";
 export * from "./statements/wildfire";
 export * from "./statements/wildfire-nodes";
 export * from "./statements/flood";
