@@ -93,6 +93,56 @@ This adds a unit to part C, started the same day as a first mapping run:
   statement card for "this cannot be tested, it is an opinion" (that changes the card and the record
   and is put to the owner as a question by this unit).
 
+## Additions (2026-12-03): just-in-time tours (G14) and a fourth answer on the card (G15)
+
+The owner, 2026-12-03, verbatim, on tours: "(Note also that for open-mode cases in which the user's
+next claim may need to invoke tools they haven't used, for example, or may require attention to
+affordances such as graph output they are not familiar with, we should be prepared to run a
+just-in-time Hazbot tour to nudge or point out the needed attention aspect -- these
+features/buttons/affordance tours should be mapped to node-paths as well, so we can support the user
+in pursuing claims.)"
+
+And on the questions the dispute-triad unit had raised: "yes, we'll need a 'Can't test -- this
+statement is an opinion.' option; triads don't absolutely have to include the claim, but often
+should so we don't cause overt confusion as students gain confidence; not sure about detectable
+signals of interest or flood statements -- we'll need to test as we go."
+
+- [ ] **G14: Affordance tours mapped to claim paths.** For each simulation, a table of affordances
+  (each tool, control and display a reveal condition names in unit G3: for example the fire line
+  tool, helitack, the wind control, the graph and its area line, a gauge tab, the time slider, a map
+  layer, the levee tool), and for each a short wordless Hazbot tour on the pattern of plan 009's
+  page tours (look, point, pulse; no words, no hold, never operating the simulation), with the
+  anchors it points at and the pages where they exist. A derived table from each claim to the
+  affordances its path needs (from G3's `vary`, `hold` and `read`), and a fact for each affordance
+  saying whether the record shows the student has used or consulted it (wildfire's view facts and
+  tool events; flood's displays-consulted fold from plan 011). G10's menu offers the tour for an
+  affordance a within-reach claim needs and the student has not yet used. Nothing fires a tour by
+  rule; it is a menu entry.
+  **Done when:** every affordance named by any reveal condition has a tour or a stated reason it
+  cannot be pointed at (no anchor); each tour uses only wordless actions on targets that exist on its
+  pages (tested as plan 009's tours are); the claim-to-affordance table is derived, not authored, and
+  a test checks it against G3; an end-to-end test plays one tour on each simulation and finds no
+  words in the record or the prompt area; the owner has reviewed a sheet of what each tour points
+  at.
+- [ ] **G15: "Can't test -- this statement is an opinion."** A fourth answer on the statement card
+  beside Agree, Disagree and Wonder, with the owner's wording. It adds a value to the `statement`
+  entry's response (a change to plan 007's record shape, made on the owner's instruction above),
+  cites no run, and is recorded like the other answers; the idea state carries it as its own
+  polarity, never as agree or disagree; no verdict is attached to choosing it or not choosing it.
+  Which statements offer it follows each statement's `responses` list in the table.
+  **Done when:** an end-to-end test chooses it and the record holds the answer with no evidence
+  list; existing records, fixtures and the replay output are unchanged; the statement spec passes
+  unedited; a statement whose `responses` does not include it does not show the button.
+- **For unit G13** (the owner's answers): a triad need not include the target claim, but usually
+  should, "so we don't cause overt confusion as students gain confidence"; which signals of interest
+  the record can detect, and whether flood's statements fit a sign, are to be found out by testing
+  as the work proceeds, not settled on paper.
+- **Unit G3 was reviewed by the owner on 2026-12-03** (`docs/completion/012-G3.md`). One ruling
+  changes a later unit: runs on two different flood pages are never a revealing comparison for the
+  map claims, but are kept as multiple pieces of evidence (G6).
+- **Unit G2's sheets were marked by the owner on 2026-12-03** (`docs/completion/012-G2.md`): four
+  statements are to be authored and reviewed; the rest are left out or deferred as recommended.
+
 ## Why this plan exists (the owner, 2026-12-02)
 
 - "Is part of the fold/pedagogical work extracting the learning goals/acknowledgments/claims we
@@ -202,7 +252,7 @@ rule).
   the same wording review as the approved tables; none is shown before approval.
   **Done when:** the sheet is printed, the owner's marks are recorded, and any newly approved
   statement is in the generated table by the existing generator with its tests passing.
-- [ ] **G3: What reveals each claim, free of pages.** For each claim record: the settings to vary and
+- [x] **G3: What reveals each claim, free of pages.** For each claim record: the settings to vary and
   to hold, the display to read, the presets or pages on which the simulation offers that, and what
   the model cannot show (taken from `tested_by` and the page tables: wildfire's
   `apps/activity/src/engine/facts/pages.ts`, flood's `flood-page-table.ts`). Typed, so code can test
