@@ -130,7 +130,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
   pairwise difference there (per owner decision D1 to D3); the extractor imports it.
   **Done when:** the extractor's tests pass unedited; the C8 replay output is identical (sha1 of the
   default replay unchanged); the boundary and import-graph tests pass unedited.
-- [ ] **F3: The fold.** `deriveFloodFacts(entries, page)`, pure, on `deriveRunCores` and
+- [x] **F3: The fold.** `deriveFloodFacts(entries, page)`, pure, on `deriveRunCores` and
   `floodRunData`: completed, abandoned and open runs; for each run its settings, what differs from
   the previous run, repeats; coverage per setting against F1's table (values used, values offered,
   runs that changed exactly one setting, runs at the page's prescribed values); displays consulted
@@ -147,7 +147,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
   text field longer than the existing per-field limit and no session id; with the switch off nothing
   is mounted; an end-to-end test on a flood page completes a run and finds the snapshot's run count
   and settings equal to the record's.
-- [ ] **F5: Fixtures.** Three to five flood records with two or more completed runs each, covering
+- [x] **F5: Fixtures.** Three to five flood records with two or more completed runs each, covering
   one-setting changes, a two-setting change, a repeat, and a levee change. Synthetic streams built as
   `extractor.test.ts` builds them, clearly named as synthetic, plus at least one real captured
   two-run stream if a capture run can be taken (each real run is 14 to 20 minutes).

@@ -1,0 +1,142 @@
+// Plan 011, unit F3: no field of FloodFacts is a score, level, percentage,
+// average or verdict, asserted over what the fold actually produces, on the
+// pattern of engine/state/no-score.test.ts. NUMERIC_FIELDS is maintained BY
+// HAND: every numeric field path of a FloodFacts, with what the number is. The
+// test walks the facts of every flood fixture stream (captured and F5's
+// synthetic ones) plus a synthetic record that reaches fields no fixture
+// reaches, and fails
+//  - if any numeric value sits at a path the table does not list (a new number
+//    must be added here, with its meaning, by a person who has decided it is
+//    not a score, level, percentage or average), and
+//  - if a listed path is never reached (the table must not go stale).
+// Paths: object keys joined by ".", an array element as "[]".
+import { readdirSync, readFileSync } from "node:fs";
+import type { FloodFacts } from "@hazbot/contracts";
+import { describe, expect, it } from "vitest";
+import { FACTS_FIXTURE_NAMES, SyntheticStream, factsOfStream, pageOf, streamOf } from "../facts-fixtures.testkit";
+
+const POSITION = (p: string): [string, string][] => [
+  [`${p}.segmentIndex`, "levee position: flood's river-bank segment index, as recorded"],
+  [`${p}.x`, "levee position: x as recorded (cell x over grid width)"],
+  [`${p}.y`, "levee position: y as recorded (cell y over grid height)"],
+];
+const SETTINGS = (p: string): [string, string][] => [
+  [`${p}.storm-length`, "days of the storm, as the run's set-up records them"],
+  ...POSITION(`${p}.levees[]`),
+];
+const DIFFERENCE = (p: string): [string, string][] => [
+  [`${p}.from`, "days of the storm in the earlier run, as recorded"],
+  [`${p}.to`, "days of the storm in the later run, as recorded"],
+  [`${p}.from.count`, "count of levees in the earlier run"],
+  [`${p}.to.count`, "count of levees in the later run"],
+  ...POSITION(`${p}.from.positions[]`),
+  ...POSITION(`${p}.to.positions[]`),
+];
+
+export const NUMERIC_FIELDS: ReadonlyMap<string, string> = new Map<string, string>([
+  ["runs[].run", "run number (1-based, completed runs on the page)"],
+  ["runs[].startedSeq", "seq of the run's SimulationStarted"],
+  ["runs[].endedSeq", "seq of the run's SimulationEnded"],
+  ...SETTINGS("runs[].settings"),
+  ...POSITION("runs[].leveesAddedDuringRun[]"),
+  ["runs[].leveeEventSeqsDuringRun[]", "seq of a LeveeAdded or LeveeRemoved during the run"],
+  ...DIFFERENCE("runs[].differsFromPrevious[]"),
+  ["runs[].identicalInARow", "count of identical runs in a row ending at this run"],
+  ["runs[].outcome.endedAtDay", "days: the simulated day the run ended, as recorded"],
+  ["runs[].outcome.floodAreaAcresAtEnd", "area flooded at the end, in acres, as recorded (not a peak)"],
+  ["runs[].outcome.gauges[].gaugeIndex", "gauge index, as recorded (0, 1, 2)"],
+  ["runs[].outcome.gauges[].riverDepthAtStart", "depth of the river at the gauge at the run's start, metres, as recorded"],
+  ["runs[].outcome.gauges[].riverDepthAtEnd", "depth of the river at the gauge at the run's end, metres, as recorded"],
+  ["abandoned[].startedSeq", "seq of the cut-short run's SimulationStarted"],
+  ["abandoned[].endedSeq", "seq of the entry that cut it short"],
+  ...SETTINGS("abandoned[].settings"),
+  ["inProgress.startedSeq", "seq of the open run's SimulationStarted"],
+  ...SETTINGS("inProgress.settings"),
+  ["coverage.settings[].usedDays[]", "days of a storm a completed run used"],
+  ["coverage.settings[].offered[].days", "days of a storm word the page offers (from the page table)"],
+  ["coverage.settings[].countsUsed[]", "count of levees a completed run had"],
+  ["coverage.settings[].max", "count of levees the page allows at most (from the page table)"],
+  ["coverage.oneSettingChanged[].run", "run number"],
+  ...DIFFERENCE("coverage.oneSettingChanged[].change"),
+  ["coverage.severalSettingsChanged[].run", "run number"],
+  ["coverage.prescribed.runs[].run", "run number"],
+  ["coverage.prescribed.runs[].bySetting[].prescribedDays[]", "days of a storm word the page names (from the page table)"],
+  ["coverage.prescribed.runs[].bySetting[].prescribedLeveeCount", "count of levees the page names (from the page table)"],
+  ["coverage.prescribed.runs[].bySetting[].ran", "days of the run's storm, or count of the run's levees, as recorded"],
+  ["coverage.prescribed.runsAt[]", "run number"],
+  ["coverage.prescribed.runsUnknown[]", "run number"],
+  ["consulted[].firstSeq", "seq of the student's first event that consulted it"],
+  ["consulted[].seqs[]", "seq of a student's event that consulted it"],
+  ["consulted[].followsRun", "run number of the last completed run before it"],
+  ["consulted[].whileRunOpenFromSeq", "seq of the SimulationStarted of the run open then"],
+]);
+
+function numericPaths(value: unknown, path = "", out = new Set<string>()): Set<string> {
+  if (typeof value === "number") out.add(path);
+  else if (Array.isArray(value)) for (const v of value) numericPaths(v, `${path}[]`, out);
+  else if (value !== null && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) numericPaths(v, path === "" ? k : `${path}.${k}`, out);
+  }
+  return out;
+}
+
+const DIR = new URL("../../../../../../fixtures/flooding-model/", import.meta.url);
+
+// Reaches what no fixture does: a cut-short and an open run with levees; a
+// storm-length change alone; a page with a levee count prescribed (a5p5).
+function synthetic(): FloodFacts {
+  const ten = Array.from({ length: 10 }, (_, i) => [i / 10, 0.5, i] as const);
+  const s = new SyntheticStream()
+    .run({ rain: "extreme", storm: 3, period: "future", levees: ten })
+    .run({ rain: "extreme", storm: 2, period: "future", levees: ten })
+    .start({ rain: "extreme", storm: 3, period: "future", levees: ten.slice(0, 2) })
+    .restart()
+    .start({ rain: "extreme", storm: 3, period: "future", levees: ten.slice(0, 3) });
+  return factsOfStream(s.events, "no-score", "a5p5");
+}
+
+function outputs(): { name: string; facts: FloodFacts }[] {
+  const out = readdirSync(DIR)
+    .filter((f) => f.endsWith(".jsonl"))
+    .sort()
+    .map((f) => ({ name: f, facts: factsOfStream(streamOf(readFileSync(new URL(f, DIR), "utf8")), f, f.startsWith("facts-") ? pageOf(f) : f === "runs-levee-mid-run.jsonl" ? "a4p5" : "a2p1") }));
+  out.push({ name: "synthetic", facts: synthetic() });
+  return out;
+}
+
+describe("no field of FloodFacts is a score, level, percentage, average or verdict", () => {
+  const all = outputs();
+
+  it("walked every fixture stream, F5's included", () => {
+    for (const n of FACTS_FIXTURE_NAMES) expect(all.map((o) => o.name)).toContain(`${n}.jsonl`);
+  });
+
+  it("every numeric field of every FloodFacts is listed, with its meaning", () => {
+    const unlisted: string[] = [];
+    for (const { name, facts } of all) for (const p of numericPaths(facts)) if (!NUMERIC_FIELDS.has(p)) unlisted.push(`${name}: ${p}`);
+    expect(unlisted).toEqual([]);
+  });
+
+  it("every listed field is reached by some FloodFacts (the table is not stale)", () => {
+    const reached = new Set(all.flatMap(({ facts }) => [...numericPaths(facts)]));
+    expect([...NUMERIC_FIELDS.keys()].filter((k) => !reached.has(k))).toEqual([]);
+  });
+
+  it("every meaning is a seq, a run number, a count, days, a position, a gauge index, a depth or an area as recorded, and names no score", () => {
+    for (const meaning of NUMERIC_FIELDS.values()) {
+      expect(meaning).toMatch(/^(seq|run number|count|days|levee position|gauge index|depth|area)/);
+      expect(meaning).not.toMatch(/score|percent|average|\bmean\b|level|proficien|competen|verdict|rating/i);
+    }
+  });
+
+  it("no key is a verdict word", () => {
+    const text = JSON.stringify(all.map((o) => o.facts));
+    expect(text).not.toMatch(/"(score|level|percent|percentage|average|grade|correct|incorrect|good|bad|should)"\s*:/i);
+  });
+
+  it("the check bites: an added score is caught", () => {
+    const f = all[0]!.facts as unknown as Record<string, unknown>;
+    const bad = { ...f, coverage: { ...(f.coverage as object), score: 3 } };
+    expect([...numericPaths(bad)].filter((p) => !NUMERIC_FIELDS.has(p))).toEqual(["coverage.score"]);
+  });
+});

@@ -7,7 +7,13 @@
 // Holds no rule about what a student should have done: these are the
 // settings a run had, and which of materials, space and time each touches.
 
-import { FLOOD_PAGE_SETTING_IDS, type FloodPageSettingId, type ReasoningDimension } from "@hazbot/contracts";
+import {
+  FLOOD_PAGE_SETTING_IDS,
+  type FloodLeveePosition,
+  type FloodPageSettingId,
+  type FloodRunSettings,
+  type ReasoningDimension,
+} from "@hazbot/contracts";
 import { floodRunData, type FloodOutcome, type FloodSetup } from "../run-data";
 
 // The five settings, in the order they are compared. The list is the page
@@ -55,25 +61,12 @@ export function floodCase(startData: unknown): FloodCase {
 
 // ---- The page-side settings of a run (decisions D1 to D3 of plan 011).
 
-// Where a levee stands. Two levees are the same levee when x and y are equal
-// (the key the extractor's case has always used); segmentIndex is carried for
-// reading only.
-export interface FloodLeveePosition {
-  readonly segmentIndex: number | null;
-  readonly x: number | null;
-  readonly y: number | null;
-}
-
-export interface FloodRunSettings {
-  readonly "rain-amount": string | null;
-  // Days, as the run's set-up records them (stormDuration).
-  readonly "storm-length": number | null;
-  readonly "starting-water-level": string | null;
-  readonly "time-period": string | null;
-  // D3: the set of positions (no duplicates), in a fixed order (x, then y,
-  // a missing coordinate first). No order of placement is kept.
-  readonly levees: readonly FloodLeveePosition[];
-}
+// FloodLeveePosition and FloodRunSettings are declared in contracts
+// (sims/flood-facts.ts, plan 011 unit F3) so FloodFacts can name them; they
+// are the same types, re-exported here. Two levees are the same levee when x
+// and y are equal; segmentIndex is carried for reading only. A run's levees
+// are D3's set: no duplicates, ordered by x then y, a missing coordinate first.
+export type { FloodLeveePosition, FloodRunSettings };
 
 export const leveeKey = (l: { readonly x: number | null; readonly y: number | null }): string => JSON.stringify([l.x, l.y]);
 
@@ -103,4 +96,15 @@ export function floodRunSettings(setup: FloodSetup, outcome: FloodOutcome | null
     "time-period": setup.activeTimePeriod,
     levees: [...seen.values()].sort(byPosition),
   };
+}
+
+// The reporting extractor's case for a COMPLETED run, with D3's levees (plan
+// 011, F3; the owner, 2026-12-02: "yes - same rule for the reports"): as
+// floodCase, but the levees string is built from floodRunSettings(setup,
+// outcome), the Start list plus any levee present at the run's end, as the
+// [x, y] pairs sorted the way floodCase sorts them. For a run with no levee
+// placed mid-run and no repeated position it equals floodCase(startData).
+export function floodRunCase(startData: unknown, endData: unknown): FloodCase {
+  const settings = floodRunSettings(floodRunData.readSetup(startData), floodRunData.readOutcome(endData));
+  return { ...floodCase(startData), levees: JSON.stringify(settings.levees.map((l) => [l.x, l.y]).sort()) };
 }

@@ -15,41 +15,29 @@
 //
 // A difference says what changed, never whether the change was a good one.
 
-import { FLOOD_SETTING_ORDER } from "@hazbot/contracts";
+import {
+  FLOOD_SETTING_ORDER,
+  type FloodDifference,
+  type FloodDirection,
+  type FloodLeveeDifference,
+  type FloodLeveeSet,
+  type FloodOrderedSetting,
+  type FloodStormLengthDifference,
+  type FloodWordDifference,
+} from "@hazbot/contracts";
 import { FLOOD_SETTINGS, leveeKey, type FloodLeveePosition, type FloodRunSettings } from "./settings";
 
-export type FloodDirection = "more" | "less" | null;
-
-export type FloodOrderedSetting = "rain-amount" | "starting-water-level" | "time-period";
-
-export interface FloodWordDifference {
-  readonly setting: FloodOrderedSetting;
-  readonly from: string | null;
-  readonly to: string | null;
-  readonly direction: FloodDirection;
-}
-
-export interface FloodStormLengthDifference {
-  readonly setting: "storm-length";
-  // Days.
-  readonly from: number | null;
-  readonly to: number | null;
-  readonly direction: FloodDirection;
-}
-
-export interface FloodLeveeSet {
-  readonly count: number;
-  readonly positions: readonly FloodLeveePosition[];
-}
-
-export interface FloodLeveeDifference {
-  readonly setting: "levees";
-  readonly from: FloodLeveeSet;
-  readonly to: FloodLeveeSet;
-  readonly direction: null;
-}
-
-export type FloodDifference = FloodWordDifference | FloodStormLengthDifference | FloodLeveeDifference;
+// The difference types are declared in contracts (sims/flood-facts.ts, plan
+// 011 unit F3) so FloodFacts can name them; re-exported here unchanged.
+export type {
+  FloodDifference,
+  FloodDirection,
+  FloodLeveeDifference,
+  FloodLeveeSet,
+  FloodOrderedSetting,
+  FloodStormLengthDifference,
+  FloodWordDifference,
+};
 
 const sign = (d: number): FloodDirection => (d > 0 ? "more" : d < 0 ? "less" : null);
 

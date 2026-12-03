@@ -1,4 +1,4 @@
-// Plan 011, F2: flood's page-side facts module is page code. Every non-test
+// Plan 011, F2 (and F3, which added the fold): flood's page-side facts module is page code. Every non-test
 // file in this folder, and every module reachable from them by relative
 // imports, imports nothing from @hazbot/reporting or a reporting/ folder
 // (sims/reporting-boundary.test.ts states the same for all page code), nothing
@@ -74,7 +74,17 @@ describe("flood's facts module is page code", () => {
   it("walks the module's files and what they reach", () => {
     const { reached } = offences();
     expect(reached).toEqual(
-      expect.arrayContaining(["sims/flooding-model/facts/settings.ts", "sims/flooding-model/facts/difference.ts", "sims/flooding-model/run-data.ts"]),
+      expect.arrayContaining([
+        "sims/flooding-model/facts/settings.ts",
+        "sims/flooding-model/facts/difference.ts",
+        "sims/flooding-model/run-data.ts",
+        // Plan 011, F3: the fold and the displays fold, and what they reach.
+        "sims/flooding-model/facts/fold.ts",
+        "sims/flooding-model/facts/consulted.ts",
+        "sims/flooding-model/run-lifecycle.ts",
+        "evidence/runs.ts",
+        "evidence/upgrade.ts",
+      ]),
     );
   });
 
