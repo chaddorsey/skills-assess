@@ -9,16 +9,37 @@
 //  - `snapshot()`: buildFloodSnapshot(record entries, page) (this unit).
 // Each is computed on demand from the record and returned as plain JSON.
 //
+// Plan 011, unit F7 (decisions D6, D8, D10): with the switch on, the page
+// also records each run's time course. In its handler of the simulation's own
+// `SimulationEnded` log message with reason `ByItself` (a LARA host
+// subscriber, called after the record has appended that event), it reads the
+// simulation's own datasets through the bridge's flood reader
+// (`readFloodTimeCourse`, @hazbot/sim-host/sims/flooding-model; through
+// `reach-in.ts` only) and appends ONE `time-course` entry tied to the run's
+// end entry by seq (evidence/time-course.ts). The read presses nothing, opens
+// nothing and writes nothing into the simulation (unit F6 measured it has no
+// effect). Nothing is written, and the fold keeps `timeCourse.inRecord: false`,
+// when: the end is not a completed run's end (a second end, a reload, a
+// handshake), the run already has an entry, the end entry is not in the record
+// (held), the read is unavailable or a guard fails. Never a made-up series.
+// `window.__hazbot.flood.timeCourseLog()` lists what was written and why
+// anything was not.
+//
 // What this does not do: it adds no `engine` member to the flood adapter
 // (`engine=causal` stays refused on flood), calls no policy, dispatches
-// nothing, appends nothing to the record, creates no element and sends
-// nothing anywhere. Nothing reads the snapshot to act: there is no proposer.
-// On another simulation the switch is refused with a stated reason
-// (`window.__hazbot.factsRefused`), as `statements=1` is.
-import type { FloodFacts, FloodSnapshot } from "@hazbot/contracts";
+// nothing, creates no element and sends nothing anywhere. The only entries it
+// appends are the time-course entries above. Nothing reads the snapshot to
+// act: there is no proposer. On another simulation the switch is refused with
+// a stated reason (`window.__hazbot.factsRefused`), as `statements=1` is, and
+// nothing is read or written.
+import type { EvidenceEntry, FloodFacts, FloodSnapshot, StreamEvent } from "@hazbot/contracts";
+import { createReachIn } from "@hazbot/sim-host";
+import { readFloodTimeCourse, type FloodTimeCourseRead } from "@hazbot/sim-host/sims/flooding-model";
 import type { EvidenceRecord } from "../evidence/record";
+import { expectedPointsOf, timeCourseDraft, timeCourseWanted } from "../evidence/time-course";
 import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
 import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
+import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import type { FeatureContext } from "../main";
 
 export const FLOOD_FACTS_PARAM = "facts";
@@ -26,18 +47,34 @@ export const floodFactsOn = (search: string): boolean => new URLSearchParams(sea
 
 const FLOOD_KEY = "flooding-model";
 
+// One line of `timeCourseLog()`: an entry written, or why none was.
+export type TimeCourseLogLine =
+  | { readonly endedSeq: number; readonly written: number }
+  | { readonly endedSeq: number | null; readonly notWritten: string };
+
 export interface FloodFactsHandle {
   facts(): FloodFacts;
   snapshot(): FloodSnapshot;
+  // Plan 011, F7: every natural end the page handled, in order.
+  timeCourseLog(): TimeCourseLogLine[];
 }
 
+// The read of a finished run's series (the bridge's flood reader by default).
+export type TimeCourseReader = (expectedPoints: number) => FloodTimeCourseRead;
+
+const isNaturalEnd = (e: StreamEvent): boolean =>
+  e.name === "SimulationEnded" && (e.data as { reason?: unknown } | null | undefined)?.reason === "ByItself";
+
 // Called from main.ts on every page. Returns null, and creates nothing, unless
-// the URL carries `facts=1` on a flood page.
+// the URL carries `facts=1` on a flood page. `ctx.host` (to hear the natural
+// end) and `ctx.frame` (for the bridge's read) are needed only for the time
+// course; without the host nothing is heard and nothing is written.
 export function mountFloodFacts(
-  ctx: Pick<FeatureContext, "sim" | "debug">,
-  record: Pick<EvidenceRecord, "entries">,
+  ctx: Pick<FeatureContext, "sim" | "debug"> & Partial<Pick<FeatureContext, "host" | "frame">>,
+  record: Pick<EvidenceRecord, "entries"> & Partial<Pick<EvidenceRecord, "append">>,
   page: string,
   search: string,
+  readTimeCourse?: TimeCourseReader,
 ): FloodFactsHandle | null {
   if (!floodFactsOn(search)) return null;
   if (ctx.sim.key !== FLOOD_KEY) {
@@ -46,9 +83,47 @@ export function mountFloodFacts(
     console.warn(reason);
     return null;
   }
+  const log: TimeCourseLogLine[] = [];
+  const frame = ctx.frame;
+  const read: TimeCourseReader | null = readTimeCourse ?? (frame ? (n) => readFloodTimeCourse(createReachIn(frame), n) : null);
+  const append = record.append;
+  // Plan 011, F7: the natural end, heard after the record appended it.
+  ctx.host?.subscribe((event) => {
+    if (!isNaturalEnd(event)) return;
+    const entries = record.entries();
+    let end: EvidenceEntry | undefined;
+    for (let i = entries.length - 1; i >= 0; i--) {
+      const e = entries[i]!;
+      if (e.kind === "student-event" && e.data === event.data && e.name === event.name) {
+        end = e;
+        break;
+      }
+    }
+    const not = (endedSeq: number | null, why: string): void => void log.push({ endedSeq, notWritten: why });
+    if (end === undefined) return not(null, "the end is not in the record (held or refused)");
+    const wanted = timeCourseWanted(entries, end, floodRunLifecycle);
+    if (!wanted.ok) return not(end.seq, wanted.reason);
+    if (read === null || append === undefined) return not(end.seq, "no bridge read on this page");
+    const expected = expectedPointsOf(event.data);
+    if (expected === null) return not(end.seq, "the end message gives no timeInHours");
+    let got: FloodTimeCourseRead;
+    try {
+      got = read(expected);
+    } catch (error) {
+      return not(end.seq, `the read threw: ${String(error)}`);
+    }
+    if (!got.ok) return not(end.seq, `${got.reason}: ${got.detail}`);
+    try {
+      const entry = append(timeCourseDraft(end.seq, got));
+      log.push({ endedSeq: end.seq, written: entry.seq });
+    } catch (error) {
+      not(end.seq, String(error instanceof Error ? error.message : error));
+    }
+  });
   const handle: FloodFactsHandle = {
     facts: () => JSON.parse(JSON.stringify(deriveFloodFacts(record.entries(), page))) as FloodFacts,
     snapshot: () => buildFloodSnapshot(record.entries(), page),
+    timeCourseLog: () => log.map((l) => ({ ...l })),
   };
   ctx.debug.flood = handle;
   return handle;

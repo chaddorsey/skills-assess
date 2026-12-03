@@ -10,3 +10,5 @@
 export { floodGraphRead, readFloodGraph, openTab } from "./graph";
 export { floodGaugeLocator, readGaugeMarkers, FLOOD_GAUGE_NAMES, type GaugeMarker } from "./gauges";
 export { floodCamera, floodControls, FLOOD_CAMERA_LIMITS, FLOOD_CAMERA_READ_ONLY_REASON, type FloodCamera } from "./camera";
+// Plan 011, unit F7: the run's time course from the simulation's own datasets (read only).
+export { readFloodTimeCourse, type FloodTimeCourseRead, type FloodTimeCourseRefusal } from "./time-course";

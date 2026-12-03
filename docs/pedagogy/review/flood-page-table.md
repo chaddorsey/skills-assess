@@ -22,14 +22,10 @@ Storm length words and the days a record holds for each:
 
 | word | days | where that comes from |
 |---|---|---|
-| short | unknown | not established: INV:82 gives only the clamp 1..4 days; no source maps the word Short to a number |
+| short | 1 | measured in F6 (rainDurationInDays and SimulationStarted.stormDuration, a5p4): docs/completion/011-F6.md 6(b) |
 | medium | 2 | INV:82 (default rainDuration 2) and INV:213 (default is the medium storm) |
 | long | 3 | fixtures/flooding-model/log-stream-a2p1.jsonl:3,5 (Long, then stormDuration 3); docs/completion/S3.md:360-361 |
-| very long | unknown | not established: INV:82 gives only the clamp 1..4 days; no source maps the word Very Long to a number |
-
-Unknown: The days for the words Short and Very Long are not established by any source read (FLOOD_STORM_LENGTHS); a record stores days, so a fact that needs the days for those two words has none.
-
-Owner: approve | change:
+| very long | 4 | measured in F6 (rainDurationInDays and SimulationStarted.stormDuration, a5p4): docs/completion/011-F6.md 6(b) |
 
 ## a1p7: Flood Explorer
 
@@ -61,7 +57,7 @@ Owner: approve | change:
 ### Offered: values available on the page (from its parameters and the simulation defaults)
 
 - Rain amount: light, medium, heavy
-- Storm length: short (days unknown), medium (2 days), long (3 days)
+- Storm length: short (1 day), medium (2 days), long (3 days)
 - Starting water level: low, medium, high
 - Time period: past
 
@@ -82,7 +78,7 @@ Owner: approve | change:
 
 ### Flags and unknowns
 
-1. disagreement (about offered): pages.json has veryLongStorm=false, so Very Long is not offered. The embed URL in PAGES.md:387 spells it `&?veryLongStorm=false` (a question mark inside the name). INV:70 says only keys in the upstream default config are read, so the key `?veryLongStorm` would be ignored and Very Long would be offered. Recorded from pages.json; not measured in the running simulation.
+1. note (about offered): Closed by measurement (docs/completion/011-F6.md, 6(a)): on our page Very Long is not offered. The embed URL in PAGES.md:387 spells the key `&?veryLongStorm=false` (a question mark inside the name), but our page does not load that URL: it passes pages.json's clean keys, and in the running simulation config.veryLongStorm was false and the storm menu offered Short, Medium and Long only.
 
 Owner: approve | change:
 
@@ -113,7 +109,7 @@ Owner: approve | change:
 ### Offered: values available on the page (from its parameters and the simulation defaults)
 
 - Rain amount: light, medium, heavy
-- Storm length: short (days unknown), medium (2 days), long (3 days)
+- Storm length: short (1 day), medium (2 days), long (3 days)
 - Starting water level: low, medium, high
 - Time period: past
 
@@ -168,7 +164,7 @@ Owner: approve | change:
 ### Offered: values available on the page (from its parameters and the simulation defaults)
 
 - Rain amount: light, medium, heavy
-- Storm length: short (days unknown), medium (2 days), long (3 days)
+- Storm length: short (1 day), medium (2 days), long (3 days)
 - Starting water level: low, medium, high
 - Time period: past
 
@@ -189,7 +185,7 @@ Owner: approve | change:
 
 ### Flags and unknowns
 
-1. disagreement (about offered): pages.json has veryLongStorm=false and rainStrength=[0.0025, 0.005, 0.009, 0.02]. The embed URL in PAGES.md:927 spells them `&?veryLongStorm=false`, `&?view3d=true` and `&?rainStrength= [...]` (question marks inside the names). Under INV:70 those keys would be ignored, so Very Long would be offered and the default river rise per rain level would apply. Recorded from pages.json; not measured.
+1. note (about offered): Closed by measurement (docs/completion/011-F6.md, 6(a)): on our page Very Long is not offered and this page's rainStrength applies. The embed URL in PAGES.md:927 spells `&?veryLongStorm=false`, `&?view3d=true` and `&?rainStrength= [...]`, but our page passes pages.json's clean keys: config.veryLongStorm was false, the menu offered Short, Medium and Long, and config.rainStrength was [0.0025, 0.005, 0.009, 0.02].
 
 Owner: approve | change:
 
@@ -227,7 +223,7 @@ Owner: approve | change:
 ### Offered: values available on the page (from its parameters and the simulation defaults)
 
 - Rain amount: light, medium, heavy
-- Storm length: short (days unknown), medium (2 days), long (3 days)
+- Storm length: short (1 day), medium (2 days), long (3 days)
 - Starting water level: low, medium, high
 - Time period: present
 
@@ -286,7 +282,7 @@ Owner: approve | change:
 ### Offered: values available on the page (from its parameters and the simulation defaults)
 
 - Rain amount: light, medium, heavy
-- Storm length: short (days unknown), medium (2 days), long (3 days)
+- Storm length: short (1 day), medium (2 days), long (3 days)
 - Starting water level: low, medium, high
 - Time period: present
 
@@ -341,7 +337,7 @@ Owner: approve | change:
 ### Offered: values available on the page (from its parameters and the simulation defaults)
 
 - Rain amount: light, medium, heavy
-- Storm length: short (days unknown), medium (2 days), long (3 days)
+- Storm length: short (1 day), medium (2 days), long (3 days)
 - Starting water level: low, medium, high
 - Time period: present
 
@@ -388,7 +384,7 @@ Owner: approve | change:
 ### Prescribed: settings the page tells the student to set (a fact about the page, not a requirement)
 
 - rain amount (`rain-amount`): heavy then/or extreme — docs/pedagogy/flooding-model/PAGES.md:1907
-- storm length (`storm-length`): long (3 days) then/or very long (days unknown) — docs/pedagogy/flooding-model/PAGES.md:1907
+- storm length (`storm-length`): long (3 days) then/or very long (4 days) — docs/pedagogy/flooding-model/PAGES.md:1907
 - starting water level (`starting-water-level`): high — docs/pedagogy/flooding-model/PAGES.md:1907
 
 Owner: approve | change:
@@ -396,7 +392,7 @@ Owner: approve | change:
 ### Offered: values available on the page (from its parameters and the simulation defaults)
 
 - Rain amount: light, medium, heavy, extreme
-- Storm length: short (days unknown), medium (2 days), long (3 days), very long (days unknown)
+- Storm length: short (1 day), medium (2 days), long (3 days), very long (4 days)
 - Starting water level: low, medium, high
 - Time period: present
 
@@ -417,15 +413,11 @@ Owner: approve | change:
 
 ### Flags and unknowns
 
-1. unknown (about prescribed): The page prescribes the storm length Very Long; its days value is not established by any source read, so it is null here (FLOOD_STORM_LENGTHS).
+1. note (about targets): The page's two experiments differ in both rain amount and storm length at once (heavy and long, then extreme and very long), with the water level held at high. Both are listed as targets; the page itself changes them together.
 
 Owner: approve | change:
 
-2. note (about targets): The page's two experiments differ in both rain amount and storm length at once (heavy and long, then extreme and very long), with the water level held at high. Both are listed as targets; the page itself changes them together.
-
-Owner: approve | change:
-
-3. note (about offered): pages.json has no extremeRain or veryLongStorm for this page; the upstream defaults are true for both (INV:84-85), so Extreme and Very Long are offered. They are derived from the defaults, not from a stated parameter.
+2. note (about offered): pages.json has no extremeRain or veryLongStorm for this page; the upstream defaults are true for both (INV:84-85), so Extreme and Very Long are offered. They are derived from the defaults, not from a stated parameter.
 
 Owner: approve | change:
 
@@ -459,7 +451,7 @@ Owner: approve | change:
 ### Offered: values available on the page (from its parameters and the simulation defaults)
 
 - Rain amount: light, medium, heavy, extreme
-- Storm length: short (days unknown), medium (2 days), long (3 days), very long (days unknown)
+- Storm length: short (1 day), medium (2 days), long (3 days), very long (4 days)
 - Starting water level: low, medium, high
 - Time period: future
 
@@ -484,11 +476,11 @@ Owner: approve | change:
 
 Owner: approve | change:
 
-2. note (about offered): pages.json has extremeRain=true and no veryLongStorm; the upstream default for veryLongStorm is true (INV:85), so Very Long is offered. It is derived from the default, not from a stated parameter.
+2. note (about offered): Measured (docs/completion/011-F6.md, 6(a)): pages.json has extremeRain=true and no veryLongStorm; in the running simulation config.veryLongStorm was true (the upstream default, INV:85) and the storm menu offered Very Long (4 days).
 
 Owner: approve | change:
 
-3. disagreement (about offered): pages.json has rainStrength=[0.0025,0.005,0.0125,0.01]; PAGES.md:2093 spells it `&?rainStrength=...` (a question mark inside the name), which INV:70 implies would be ignored. If the value applies, its third level (heavy, 0.0125) raises the river more than its fourth (extreme, 0.01), against the order by name that D1 uses (rain light < medium < heavy < extreme). Not measured.
+3. note (about offered): Measured (docs/completion/011-F6.md, 6(a)): this page's rainStrength=[0.0025,0.005,0.0125,0.01] applies on our page (config.rainStrength had these values; PAGES.md:2093's `&?rainStrength=...` is not what our page loads). So heavy (0.0125) raises the river more than extreme (0.01). Rain amount is still ordered by name, light < medium < heavy < extreme (D1; the owner's ruling, 011-F1.md review item 5).
 
 Owner: approve | change:
 
@@ -522,7 +514,7 @@ Owner: approve | change:
 ### Offered: values available on the page (from its parameters and the simulation defaults)
 
 - Rain amount: light, medium, heavy, extreme
-- Storm length: short (days unknown), medium (2 days), long (3 days), very long (days unknown)
+- Storm length: short (1 day), medium (2 days), long (3 days), very long (4 days)
 - Starting water level: low, medium, high
 - Time period: future
 
@@ -547,10 +539,10 @@ Owner: approve | change:
 
 Owner: approve | change:
 
-2. note (about offered): pages.json has no veryLongStorm; the upstream default is true (INV:85), so Very Long is offered (derived from the default).
+2. note (about offered): Measured (docs/completion/011-F6.md, 6(a)): pages.json has no veryLongStorm; in the running simulation config.veryLongStorm was true (the upstream default, INV:85) and the storm menu offered Very Long (4 days).
 
 Owner: approve | change:
 
-3. disagreement (about offered): pages.json has rainStrength=[0.0025,0.005,0.0125,0.01]; PAGES.md:2119 spells it `&?rainStrength=...`, which INV:70 implies would be ignored. If it applies, heavy (0.0125) raises the river more than extreme (0.01). Not measured.
+3. note (about offered): Measured (docs/completion/011-F6.md, 6(a)): this page's rainStrength=[0.0025,0.005,0.0125,0.01] applies on our page (config.rainStrength had these values; PAGES.md:2119's `&?rainStrength=...` is not what our page loads). So heavy (0.0125) raises the river more than extreme (0.01). Rain amount is still ordered by name (D1; the owner's ruling, 011-F1.md review item 5).
 
 Owner: approve | change:

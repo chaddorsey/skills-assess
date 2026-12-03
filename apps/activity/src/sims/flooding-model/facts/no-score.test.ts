@@ -13,7 +13,18 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { FLOOD_STATEMENTS, type EvidenceEntry, type FloodFacts, type FloodSnapshot, type StreamEvent } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
-import { FACTS_FIXTURE_NAMES, SyntheticStream, factsOfStream, floodPageEntries, pageOf, streamOf } from "../facts-fixtures.testkit";
+import {
+  CAPTURED_FIXTURE,
+  FACTS_FIXTURE_NAMES,
+  SyntheticStream,
+  factsOfStream,
+  floodPageEntries,
+  floodPageEntriesWithSeries,
+  pageOf,
+  seriesThroughTheReader,
+  streamOf,
+} from "../facts-fixtures.testkit";
+import { deriveFloodFacts } from "./fold";
 import { buildFloodSnapshot } from "./snapshot";
 
 const POSITION = (p: string): [string, string][] => [
@@ -70,6 +81,29 @@ export const NUMERIC_FIELDS: ReadonlyMap<string, string> = new Map<string, strin
   ["consulted[].seqs[]", "seq of a student's event that consulted it"],
   ["consulted[].followsRun", "run number of the last completed run before it"],
   ["consulted[].whileRunOpenFromSeq", "seq of the SimulationStarted of the run open then"],
+  // Plan 011, unit F7: a run's time course (facts/time-course.ts), where the
+  // record holds one. Each is an area, a depth, hours (as a count), days,
+  // counts or a seq; none is a score.
+  ["runs[].outcome.timeCourse.entrySeq", "seq of the run's time-course entry"],
+  ["runs[].outcome.timeCourse.points", "count of hourly points in each stored series"],
+  ["runs[].outcome.timeCourse.holes", "count of points missing from the datasets (stored as null)"],
+  ["runs[].outcome.timeCourse.nonFinite", "count of points whose value was not a finite number (stored as null)"],
+  ["runs[].outcome.timeCourse.peakAcres", "area flooded at the series' highest point, in whole acres"],
+  ["runs[].outcome.timeCourse.peakHour", "count of simulated hours from Start to the series' first highest point"],
+  ["runs[].outcome.timeCourse.peakDay", "days from Start to the series' first highest point (hours / 24)"],
+  ["runs[].outcome.timeCourse.hoursFlooded", "count of hourly points with area above 1 acre"],
+  ["runs[].outcome.timeCourse.daysFlooded", "days with area above 1 acre (that count of hours / 24)"],
+  ["runs[].outcome.timeCourse.firstFloodedHour", "count of simulated hours from Start to the first point above 1 acre"],
+  ["runs[].outcome.timeCourse.firstFloodedDay", "days from Start to the first point above 1 acre"],
+  ["runs[].outcome.timeCourse.lastFloodedHour", "count of simulated hours from Start to the last point above 1 acre"],
+  ["runs[].outcome.timeCourse.lastFloodedDay", "days from Start to the last point above 1 acre"],
+  ["runs[].outcome.timeCourse.gauges[].gaugeIndex", "gauge index, the series' place in the gauge dataset (0, 1, 2)"],
+  ["runs[].outcome.timeCourse.gauges[].peakFeet", "depth of the river at the gauge at its highest in the series, feet"],
+  ["runs[].outcome.timeCourse.gauges[].peakHour", "count of simulated hours from Start to the gauge's first highest point"],
+  ["runs[].outcome.timeCourse.gauges[].peakDay", "days from Start to the gauge's first highest point"],
+  ["runs[].outcome.timeCourse.comparedWithPrevious.run", "run number of the previous completed run it is compared with"],
+  ["runs[].outcome.timeCourse.comparedWithPrevious.differences[].from", "area (peak, whole acres) or count of hours above 1 acre, in the earlier run"],
+  ["runs[].outcome.timeCourse.comparedWithPrevious.differences[].to", "area (peak, whole acres) or count of hours above 1 acre, in the later run"],
 ]);
 
 function numericPaths(value: unknown, path = "", out = new Set<string>()): Set<string> {
@@ -85,16 +119,39 @@ const DIR = new URL("../../../../../../fixtures/flooding-model/", import.meta.ur
 
 // Reaches what no fixture does: a cut-short and an open run with levees; a
 // storm-length change alone; a page with a levee count prescribed (a5p5).
-function synthetic(): FloodFacts {
+// Plan 011, F7: and a run whose set-up has no storm length, so its prescribed
+// storm length is "unknown" (no fixture has an unknown since F6 measured
+// Short and Very Long; until then a5p2's fixture reached `runsUnknown`).
+const syntheticStream = (): SyntheticStream => {
   const ten = Array.from({ length: 10 }, (_, i) => [i / 10, 0.5, i] as const);
-  const s = new SyntheticStream()
+  return new SyntheticStream()
     .run({ rain: "extreme", storm: 3, period: "future", levees: ten })
     .run({ rain: "extreme", storm: 2, period: "future", levees: ten })
+    .ev("SimulationStarted", {
+      rainIntensity: "extreme",
+      startingWaterLevel: "medium",
+      simulationLength: 14,
+      presetName: "future",
+      activeTimePeriod: "future",
+      levees: ten.map(([x, y, segmentIndex]) => ({ segmentIndex, x, y, leveeHeight: 1 })),
+    })
+    .end({ period: "future", levees: ten })
+    .restart()
     .start({ rain: "extreme", storm: 3, period: "future", levees: ten.slice(0, 2) })
     .restart()
     .start({ rain: "extreme", storm: 3, period: "future", levees: ten.slice(0, 3) });
-  return factsOfStream(s.events, "no-score", "a5p5");
+};
+function synthetic(): FloodFacts {
+  return factsOfStream(syntheticStream().events, "no-score", "a5p5");
 }
+
+// Plan 011, F7: the real captured record with its measured series (the only
+// record with time courses), whose facts reach the time-course fields.
+const capturedWithSeriesEntries = (): EvidenceEntry[] => {
+  const measured = [1, 2].map((n) => JSON.parse(readFileSync(new URL(`${CAPTURED_FIXTURE}.run${n}-series.json`, DIR), "utf8")));
+  const stream = streamOf(readFileSync(new URL(`${CAPTURED_FIXTURE}.jsonl`, DIR), "utf8"));
+  return floodPageEntriesWithSeries(stream, "no-score-with-series", "a1p7", measured.map((m) => seriesThroughTheReader(m)));
+};
 
 function outputs(): { name: string; facts: FloodFacts }[] {
   const out = readdirSync(DIR)
@@ -102,6 +159,7 @@ function outputs(): { name: string; facts: FloodFacts }[] {
     .sort()
     .map((f) => ({ name: f, facts: factsOfStream(streamOf(readFileSync(new URL(f, DIR), "utf8")), f, f.startsWith("facts-") ? pageOf(f) : f === "runs-levee-mid-run.jsonl" ? "a4p5" : "a2p1") }));
   out.push({ name: "synthetic", facts: synthetic() });
+  out.push({ name: `${CAPTURED_FIXTURE} with series`, facts: deriveFloodFacts(capturedWithSeriesEntries(), "a1p7") });
   return out;
 }
 
@@ -167,23 +225,15 @@ const SNAPSHOT_NUMERIC_FIELDS: ReadonlyMap<string, string> = new Map([
 const snapshotPaths = (s: FloodSnapshot): Set<string> => new Set([...numericPaths(s)].map((p) => p.replace(/^ideas\.[^.]+\./, "ideas.*.")));
 
 function snapshotsOf(): { name: string; snapshot: FloodSnapshot }[] {
-  const ten = Array.from({ length: 10 }, (_, i) => [i / 10, 0.5, i] as const);
-  const streams: { name: string; stream: StreamEvent[]; page: string }[] = readdirSync(DIR)
+  const streams: { name: string; stream: StreamEvent[]; page: string; entries?: EvidenceEntry[] }[] = readdirSync(DIR)
     .filter((f) => f.endsWith(".jsonl"))
     .sort()
     .map((f) => ({ name: f, stream: streamOf(readFileSync(new URL(f, DIR), "utf8")), page: f.startsWith("facts-") ? pageOf(f) : f === "runs-levee-mid-run.jsonl" ? "a4p5" : "a2p1" }));
-  streams.push({
-    name: "synthetic",
-    page: "a5p5",
-    stream: new SyntheticStream()
-      .run({ rain: "extreme", storm: 3, period: "future", levees: ten })
-      .run({ rain: "extreme", storm: 2, period: "future", levees: ten })
-      .start({ rain: "extreme", storm: 3, period: "future", levees: ten.slice(0, 2) })
-      .restart()
-      .start({ rain: "extreme", storm: 3, period: "future", levees: ten.slice(0, 3) }).events,
-  });
-  return streams.map(({ name, stream, page }) => {
-    const entries = floodPageEntries(stream, `no-score-${name}`, page);
+  streams.push({ name: "synthetic", page: "a5p5", stream: syntheticStream().events });
+  // Plan 011, F7: the captured record with its measured series.
+  streams.push({ name: `${CAPTURED_FIXTURE} with series`, page: "a1p7", stream: [], entries: capturedWithSeriesEntries() });
+  return streams.map(({ name, stream, page, entries: given }) => {
+    const entries = given ?? floodPageEntries(stream, `no-score-${name}`, page);
     let seq = entries.at(-1)!.seq;
     const add = (draft: object) => {
       const e = { seq: ++seq, at: 0, rung: page, ...draft } as EvidenceEntry;

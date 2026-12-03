@@ -31,14 +31,14 @@ const setting = (s) => `${NAMES[s]} (\`${s}\`)`;
 function stormText(words, lengths) {
   return words.map((w) => {
     const d = lengths.find((l) => l.word === w).days;
-    return d === null ? `${w} (days unknown)` : `${w} (${d} days)`;
+    return d === null ? `${w} (days unknown)` : `${w} (${d} day${d === 1 ? '' : 's'})`;
   });
 }
 
 function prescribedLine(p, lengths) {
   if (p.setting === 'levees') return `- ${setting(p.setting)}: place ${p.leveeCount} (a run records positions, not a count) — ${p.source}`;
   let vals = p.values;
-  if (p.setting === 'storm-length') vals = p.values.map((v, i) => (p.days[i] === null ? `${v} (days unknown)` : `${v} (${p.days[i]} days)`));
+  if (p.setting === 'storm-length') vals = p.values.map((v, i) => (p.days[i] === null ? `${v} (days unknown)` : `${v} (${p.days[i]} day${p.days[i] === 1 ? '' : 's'})`));
   return `- ${setting(p.setting)}: ${vals.join(' then/or ')} — ${p.source}`;
 }
 

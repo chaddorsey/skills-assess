@@ -41,8 +41,9 @@ export type FloodInquiry = "causal" | "forecasting" | "mitigation";
 // D1: the order of each ordered setting, lowest first. A direction ("more
 // rain") may be said only along these lists. Levees have no order here (D3:
 // any change in positions is a difference). Storm length is ordered by days;
-// the words' order below is the menu's order, and only medium (2) and long (3)
-// have a days value established (see FLOOD_STORM_LENGTHS).
+// the words' order below is the menu's order, and every word's days are
+// established (see FLOOD_STORM_LENGTHS: short 1 and very long 4 were measured
+// in plan 011 unit F6).
 export const FLOOD_SETTING_ORDER = {
   "rain-amount": ["light", "medium", "heavy", "extreme"],
   "storm-length": ["short", "medium", "long", "very long"],
@@ -55,14 +56,17 @@ export const FLOOD_SETTING_ORDER = {
 // line 213 calls the default "medium storm"); long is 3 (captured records:
 // fixtures/flooding-model/log-stream-a2p1.jsonl lines 3 and 5, a
 // `StormDurationUpdated` of "Long" followed by a `SimulationStarted` with
-// `stormDuration` 3). Not established: short and very long. INV line 82 says
-// the value is "clamped 1..4" and the menu has four items, which suggests 1 and
-// 4, but no source states it; they are `null`, not guessed.
+// `stormDuration` 3). Short is 1 and very long is 4: measured in plan 011 unit
+// F6 (docs/completion/011-F6.md, section 6(b)) on a5p4, choosing each word as
+// the student: the simulation's `rainDurationInDays` and the run's
+// `SimulationStarted.stormDuration` were 1 and 4 (and the menu items'
+// `data-value` attributes are 1, 2, 3, 4). Until F6 they were `null`
+// (INV line 82 gives only the clamp 1..4).
 export const FLOOD_STORM_LENGTHS = [
-  { word: "short", days: null, daysNote: "not established: INV:82 gives only the clamp 1..4 days; no source maps the word Short to a number" },
+  { word: "short", days: 1, daysNote: "measured in F6 (rainDurationInDays and SimulationStarted.stormDuration, a5p4): docs/completion/011-F6.md 6(b)" },
   { word: "medium", days: 2, daysNote: "INV:82 (default rainDuration 2) and INV:213 (default is the medium storm)" },
   { word: "long", days: 3, daysNote: "fixtures/flooding-model/log-stream-a2p1.jsonl:3,5 (Long, then stormDuration 3); docs/completion/S3.md:360-361" },
-  { word: "very long", days: null, daysNote: "not established: INV:82 gives only the clamp 1..4 days; no source maps the word Very Long to a number" },
+  { word: "very long", days: 4, daysNote: "measured in F6 (rainDurationInDays and SimulationStarted.stormDuration, a5p4): docs/completion/011-F6.md 6(b)" },
 ] as const satisfies readonly { readonly word: FloodStormWord; readonly days: number | null; readonly daysNote: string }[];
 
 export interface FloodPageSource {
@@ -124,9 +128,10 @@ export interface FloodPageRow {
 
 const PAGES = "docs/pedagogy/flooding-model/PAGES.md";
 
-export const FLOOD_PAGE_TABLE_UNKNOWNS = [
-  "The days for the words Short and Very Long are not established by any source read (FLOOD_STORM_LENGTHS); a record stores days, so a fact that needs the days for those two words has none.",
-] as const;
+// Plan 011, unit F7: the one entry (the days for Short and Very Long) is
+// removed; F6 measured them (FLOOD_STORM_LENGTHS). The list is kept, empty, so
+// a later unknown has its place and the review sheet still prints one.
+export const FLOOD_PAGE_TABLE_UNKNOWNS: readonly string[] = [];
 
 export const FLOOD_PAGE_TABLE = [
   {
@@ -155,7 +160,7 @@ export const FLOOD_PAGE_TABLE = [
     comparesWith: "runs",
     inquiry: "causal",
     flags: [
-      { kind: "disagreement", field: "offered", text: "pages.json has veryLongStorm=false, so Very Long is not offered. The embed URL in PAGES.md:387 spells it `&?veryLongStorm=false` (a question mark inside the name). INV:70 says only keys in the upstream default config are read, so the key `?veryLongStorm` would be ignored and Very Long would be offered. Recorded from pages.json; not measured in the running simulation." },
+      { kind: "note", field: "offered", text: "Closed by measurement (docs/completion/011-F6.md, 6(a)): on our page Very Long is not offered. The embed URL in PAGES.md:387 spells the key `&?veryLongStorm=false` (a question mark inside the name), but our page does not load that URL: it passes pages.json's clean keys, and in the running simulation config.veryLongStorm was false and the storm menu offered Short, Medium and Long only." },
     ],
   },
   {
@@ -208,7 +213,7 @@ export const FLOOD_PAGE_TABLE = [
     comparesWith: "runs",
     inquiry: "causal",
     flags: [
-      { kind: "disagreement", field: "offered", text: "pages.json has veryLongStorm=false and rainStrength=[0.0025, 0.005, 0.009, 0.02]. The embed URL in PAGES.md:927 spells them `&?veryLongStorm=false`, `&?view3d=true` and `&?rainStrength= [...]` (question marks inside the names). Under INV:70 those keys would be ignored, so Very Long would be offered and the default river rise per rain level would apply. Recorded from pages.json; not measured." },
+      { kind: "note", field: "offered", text: "Closed by measurement (docs/completion/011-F6.md, 6(a)): on our page Very Long is not offered and this page's rainStrength applies. The embed URL in PAGES.md:927 spells `&?veryLongStorm=false`, `&?view3d=true` and `&?rainStrength= [...]`, but our page passes pages.json's clean keys: config.veryLongStorm was false, the menu offered Short, Medium and Long, and config.rainStrength was [0.0025, 0.005, 0.009, 0.02]." },
       { kind: "note", field: "offered", text: "rainStrength is the river rise per rain level (INV:94, default [0.0025,0.005,0.0075,0.02]); this page's value for the third level (heavy) is 0.009 instead of 0.0075. It changes what heavy does, not which values are offered." },
     ],
   },
@@ -311,7 +316,7 @@ export const FLOOD_PAGE_TABLE = [
     targets: ["rain-amount", "storm-length"],
     prescribed: [
       { setting: "rain-amount", values: ["heavy", "extreme"], source: `${PAGES}:1907` },
-      { setting: "storm-length", values: ["long", "very long"], days: [3, null], source: `${PAGES}:1907` },
+      { setting: "storm-length", values: ["long", "very long"], days: [3, 4], source: `${PAGES}:1907` },
       { setting: "starting-water-level", values: ["high"], source: `${PAGES}:1907` },
     ],
     offered: {
@@ -326,7 +331,6 @@ export const FLOOD_PAGE_TABLE = [
     comparesWith: "runs",
     inquiry: "forecasting",
     flags: [
-      { kind: "unknown", field: "prescribed", text: "The page prescribes the storm length Very Long; its days value is not established by any source read, so it is null here (FLOOD_STORM_LENGTHS)." },
       { kind: "note", field: "targets", text: "The page's two experiments differ in both rain amount and storm length at once (heavy and long, then extreme and very long), with the water level held at high. Both are listed as targets; the page itself changes them together." },
       { kind: "note", field: "offered", text: "pages.json has no extremeRain or veryLongStorm for this page; the upstream defaults are true for both (INV:84-85), so Extreme and Very Long are offered. They are derived from the defaults, not from a stated parameter." },
     ],
@@ -358,8 +362,8 @@ export const FLOOD_PAGE_TABLE = [
     inquiry: "forecasting",
     flags: [
       { kind: "note", field: "comparesWith", text: "The page's comparison is with a given snapshot of Silver City now (D7). That picture is outside the record; no number from it is typed into this table." },
-      { kind: "note", field: "offered", text: "pages.json has extremeRain=true and no veryLongStorm; the upstream default for veryLongStorm is true (INV:85), so Very Long is offered. It is derived from the default, not from a stated parameter." },
-      { kind: "disagreement", field: "offered", text: "pages.json has rainStrength=[0.0025,0.005,0.0125,0.01]; PAGES.md:2093 spells it `&?rainStrength=...` (a question mark inside the name), which INV:70 implies would be ignored. If the value applies, its third level (heavy, 0.0125) raises the river more than its fourth (extreme, 0.01), against the order by name that D1 uses (rain light < medium < heavy < extreme). Not measured." },
+      { kind: "note", field: "offered", text: "Measured (docs/completion/011-F6.md, 6(a)): pages.json has extremeRain=true and no veryLongStorm; in the running simulation config.veryLongStorm was true (the upstream default, INV:85) and the storm menu offered Very Long (4 days)." },
+      { kind: "note", field: "offered", text: "Measured (docs/completion/011-F6.md, 6(a)): this page's rainStrength=[0.0025,0.005,0.0125,0.01] applies on our page (config.rainStrength had these values; PAGES.md:2093's `&?rainStrength=...` is not what our page loads). So heavy (0.0125) raises the river more than extreme (0.01). Rain amount is still ordered by name, light < medium < heavy < extreme (D1; the owner's ruling, 011-F1.md review item 5)." },
     ],
   },
   {
@@ -389,8 +393,8 @@ export const FLOOD_PAGE_TABLE = [
     inquiry: "mitigation",
     flags: [
       { kind: "note", field: "targets", text: "The page asks the student to place 10 levees in one scenario; levees are listed as the target because placing them is the page's investigation. The number 10 is recorded in prescribed as a count; a run records levee positions, so the count compares with the number of positions at Start (plus any placed mid-run)." },
-      { kind: "note", field: "offered", text: "pages.json has no veryLongStorm; the upstream default is true (INV:85), so Very Long is offered (derived from the default)." },
-      { kind: "disagreement", field: "offered", text: "pages.json has rainStrength=[0.0025,0.005,0.0125,0.01]; PAGES.md:2119 spells it `&?rainStrength=...`, which INV:70 implies would be ignored. If it applies, heavy (0.0125) raises the river more than extreme (0.01). Not measured." },
+      { kind: "note", field: "offered", text: "Measured (docs/completion/011-F6.md, 6(a)): pages.json has no veryLongStorm; in the running simulation config.veryLongStorm was true (the upstream default, INV:85) and the storm menu offered Very Long (4 days)." },
+      { kind: "note", field: "offered", text: "Measured (docs/completion/011-F6.md, 6(a)): this page's rainStrength=[0.0025,0.005,0.0125,0.01] applies on our page (config.rainStrength had these values; PAGES.md:2119's `&?rainStrength=...` is not what our page loads). So heavy (0.0125) raises the river more than extreme (0.01). Rain amount is still ordered by name (D1; the owner's ruling, 011-F1.md review item 5)." },
     ],
   },
 ] as const satisfies readonly FloodPageRow[];

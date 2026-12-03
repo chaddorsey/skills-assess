@@ -101,12 +101,14 @@ describe("coverage", () => {
     expect(f.coverage.settings[0]).toEqual({ setting: "rain-amount", isTarget: false, used: ["medium"], offered: null });
   });
 
-  it("prescribed: a storm length that matches no established days, where the page names a word whose days are unknown, is 'unknown', not false", () => {
-    // a5p2 prescribes long (3 days) and very long (days not established).
+  // Plan 011, F7: until F6 measured Very Long (4 days), a5p2's very long had
+  // no days and 1 day was "unknown" here (prescribedDays [3, null]). Now every
+  // word's days are established, and 1 day is a known mismatch on a5p2 too.
+  it("prescribed: a storm length that matches none of the named words' days is false (a5p2: long 3 and very long 4, measured)", () => {
     const f = facts(new SyntheticStream().run({ rain: "heavy", storm: 1, water: "high", period: "present" }), "a5p2");
     const storm = f.coverage.prescribed!.runs[0]!.bySetting.find((b) => b.setting === "storm-length")!;
-    expect(storm).toEqual({ setting: "storm-length", prescribedValues: ["long", "very long"], prescribedDays: [3, null], ran: 1, at: "unknown" });
-    expect(f.coverage.prescribed!.runs[0]!.at).toBe("unknown");
+    expect(storm).toEqual({ setting: "storm-length", prescribedValues: ["long", "very long"], prescribedDays: [3, 4], ran: 1, at: false });
+    expect(f.coverage.prescribed!.runs[0]!.at).toBe(false);
     // On a1p7 every named word's days are known: 1 day is a known mismatch.
     const g = facts(new SyntheticStream().run({ rain: "heavy", storm: 1, water: "medium" }), "a1p7");
     expect(g.coverage.prescribed!.runs[0]!.bySetting.find((b) => b.setting === "storm-length")!.at).toBe(false);

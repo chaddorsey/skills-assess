@@ -11,6 +11,7 @@ import type {
 import { createRunTracker, trackerOf } from "./runs";
 import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
 import { orderedStatement, statementLinkProblem, statementProblem } from "./statement";
+import { orderedTimeCourse, timeCourseLinkProblem, timeCourseProblem } from "./time-course";
 import type { EvidenceStore } from "./store";
 import { upgradeEntry } from "./upgrade";
 
@@ -183,6 +184,14 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = openingProblem(draft) ?? openingLinkProblem(draft, log);
       if (problem !== null) throw new Error(`opening entry refused: ${problem}`);
       return orderedOpening(draft);
+    }
+    if (draft.kind === "time-course") {
+      // Plan 011, F7: a malformed time-course entry, or one naming no earlier
+      // natural end (or a run that already has one), is refused before it
+      // takes a seq (time-course.ts).
+      const problem = timeCourseProblem(draft) ?? timeCourseLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`time-course entry refused: ${problem}`);
+      return orderedTimeCourse(draft);
     }
     if (draft.kind === "sign-pick") {
       const { assistance, supportSeq, ...rest } = draft;

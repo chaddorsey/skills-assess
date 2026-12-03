@@ -41,6 +41,7 @@ const strOrNull: Json = { type: ["string", "null"], maxLength: SNAPSHOT_TEXT_MAX
 const num: Json = { type: "number" };
 const numOrNull: Json = { type: ["number", "null"] };
 const int: Json = { type: "integer", minimum: 0 };
+const intOrNull: Json = { type: ["integer", "null"], minimum: 0 };
 const seq: Json = { type: "integer", minimum: 1 };
 const seqOrNull: Json = { type: ["integer", "null"], minimum: 1 };
 const bool: Json = { type: "boolean" };
@@ -93,8 +94,39 @@ const DEFS: Record<string, Json> = {
       endedAtDay: numOrNull,
       floodAreaAcresAtEnd: numOrNull,
       gauges: arr(obj({ gaugeIndex: numOrNull, riverDepthAtStart: numOrNull, riverDepthAtEnd: numOrNull })),
-      timeCourse: obj({ inRecord: { const: false }, reason: str }, {}, ["reason"]),
+      // Plan 011, F7: the run's time course where the record holds one (ref
+      // "timeCourse": the derived facts only, never the series itself).
+      timeCourse: { anyOf: [obj({ inRecord: { const: false }, reason: str }, {}, ["reason"]), ref("timeCourse")] },
     }),
+  }),
+  timeCourse: obj({
+    inRecord: { const: true },
+    entrySeq: seq,
+    points: seq,
+    holes: int,
+    nonFinite: int,
+    peakAcres: intOrNull,
+    peakHour: intOrNull,
+    peakDay: numOrNull,
+    hoursFlooded: int,
+    daysFlooded: num,
+    firstFloodedHour: intOrNull,
+    firstFloodedDay: numOrNull,
+    lastFloodedHour: intOrNull,
+    lastFloodedDay: numOrNull,
+    gauges: arr(obj({ gaugeIndex: int, peakFeet: numOrNull, peakHour: intOrNull, peakDay: numOrNull })),
+    comparedWithPrevious: nullable(
+      obj({
+        run: seq,
+        same: bool,
+        differences: arr({
+          anyOf: [
+            obj({ quantity: { const: "peak-acres" }, from: int, to: int, direction: oneOf(["higher", "lower"]) }),
+            obj({ quantity: { const: "hours-flooded" }, from: int, to: int, direction: oneOf(["longer", "shorter"]) }),
+          ],
+        }),
+      }),
+    ),
   }),
   abandoned: obj({ startedSeq: seq, endedSeq: seq, endedBy: str, settings: ref("settings") }),
   coverage: obj({
@@ -253,7 +285,7 @@ export const FLOOD_SNAPSHOT_FIELDS: readonly FloodSnapshotField[] = [
   { key: "page", schema: str, doc: "The page id (an entry's rung) the snapshot is of; only its entries are read for facts, ideas and statements." },
   { key: "throughSeq", schema: seqOrNull, doc: "The seq of the last record entry read; null for an empty record." },
   { key: "pageRow", schema: nullable(PAGE_ROW_SCHEMA), doc: "The page's row of FLOOD_PAGE_TABLE (unit F1) without its source quotes: what it asks, targets, prescribed values (a fact, D5), offered values, levees, displays, the comparison, inquiry type, flags. Null for a page not in the table." },
-  { key: "facts", schema: FACTS_SCHEMA, doc: "deriveFloodFacts(entries, page) (unit F3): runs, abandoned and open runs, coverage, displays consulted, what the record cannot show." },
+  { key: "facts", schema: FACTS_SCHEMA, doc: "deriveFloodFacts(entries, page) (unit F3): runs, abandoned and open runs, coverage, displays consulted, what the record cannot show. Unit F7: a run whose time course the record holds carries the facts derived from it (peak, days flooded, gauge peaks, the comparison with the previous run); the hourly series itself is never in the snapshot." },
   { key: "ideas", schema: IDEAS_SCHEMA, doc: "Plan 007's idea state with the flood table, from this page's statement answers (C13's floodIdeas): per node, not observed, or items (seq, page, assistance, kind, polarity, statement id). Never a student's words." },
   { key: "statements", schema: arr(STATEMENT_SCHEMA), doc: "Every approved flood statement of the page, in the table's order, unranked (D11): id, node, kind, allowed responses, whether posed and answered on this page, the posings' seqs and each answer (seq, posing, response, assistance, runs cited, whether it carries a prediction). No statement words, no prediction text." },
   {

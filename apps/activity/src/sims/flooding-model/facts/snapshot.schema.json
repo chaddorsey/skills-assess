@@ -1102,26 +1102,257 @@
               }
             },
             "timeCourse": {
-              "type": "object",
-              "required": [
-                "inRecord",
-                "reason"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "inRecord": {
-                  "const": false
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "inRecord",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "inRecord": {
+                      "const": false
+                    },
+                    "reason": {
+                      "type": "string",
+                      "maxLength": 280
+                    },
+                    "reasonTruncated": {
+                      "const": true
+                    }
+                  }
                 },
-                "reason": {
-                  "type": "string",
-                  "maxLength": 280
-                },
-                "reasonTruncated": {
-                  "const": true
+                {
+                  "$ref": "#/$defs/timeCourse"
                 }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "timeCourse": {
+      "type": "object",
+      "required": [
+        "inRecord",
+        "entrySeq",
+        "points",
+        "holes",
+        "nonFinite",
+        "peakAcres",
+        "peakHour",
+        "peakDay",
+        "hoursFlooded",
+        "daysFlooded",
+        "firstFloodedHour",
+        "firstFloodedDay",
+        "lastFloodedHour",
+        "lastFloodedDay",
+        "gauges",
+        "comparedWithPrevious"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "inRecord": {
+          "const": true
+        },
+        "entrySeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "holes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nonFinite": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "peakAcres": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peakHour": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peakDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hoursFlooded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "daysFlooded": {
+          "type": "number"
+        },
+        "firstFloodedHour": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "firstFloodedDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lastFloodedHour": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "lastFloodedDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gauges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "gaugeIndex",
+              "peakFeet",
+              "peakHour",
+              "peakDay"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "gaugeIndex": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "peakFeet": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "peakHour": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "peakDay": {
+                "type": [
+                  "number",
+                  "null"
+                ]
               }
             }
           }
+        },
+        "comparedWithPrevious": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "run",
+                "same",
+                "differences"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "run": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "same": {
+                  "type": "boolean"
+                },
+                "differences": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "quantity",
+                          "from",
+                          "to",
+                          "direction"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "quantity": {
+                            "const": "peak-acres"
+                          },
+                          "from": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "to": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "direction": {
+                            "enum": [
+                              "higher",
+                              "lower"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "quantity",
+                          "from",
+                          "to",
+                          "direction"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "quantity": {
+                            "const": "hours-flooded"
+                          },
+                          "from": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "to": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "direction": {
+                            "enum": [
+                              "longer",
+                              "shorter"
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
         }
       }
     },

@@ -94,6 +94,9 @@ export function actorOf(e: EvidenceEntry): RowActor {
     // and dismissal are the activity's bookkeeping.
     case "opening":
       return e.phase === "answer" ? "student" : "activity";
+    // Plan 011, F7: the page's own reading of the simulation's datasets.
+    case "time-course":
+      return "activity";
     default:
       return "activity";
   }
@@ -109,6 +112,9 @@ export function sourceOf(e: EvidenceEntry): string | null {
       return e.source;
     // Plan 010, C11: the opening has no source (no script, rule or model put it up).
     case "opening":
+      return null;
+    // Plan 011, F7: read by the page at a run's end; no script, rule or model chose it.
+    case "time-course":
       return null;
     default:
       return null;
@@ -226,6 +232,9 @@ export function summaryOf(e: EvidenceEntry): string {
       if (e.phase === "shown") return `opening ${e.openingId} shown (${e.form})`;
       if (e.phase === "dismissed") return `opening ${e.openingId} dismissed (#${e.shownSeq})`;
       return `opening ${e.questionId} v${e.version}: "${clip(e.text, 50)}"`;
+    // Plan 011, F7: the run's hourly series, read at its natural end.
+    case "time-course":
+      return `time course of the run ended at #${e.endedSeq}: ${e.points} points, ${e.gauges.length} gauges${e.holes + e.nonFinite > 0 ? `, ${e.holes + e.nonFinite} null` : ""}`;
   }
 }
 

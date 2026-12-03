@@ -108,8 +108,13 @@ describe("what each page offers agrees with its parameters", () => {
       }
       const fromJson = Object.fromEntries(Object.entries(p.params).map(([k, v]) => [k, String(v).trim()]));
       expect(fromMd, p.id).toEqual(fromJson);
-      const hasDisagreement = rowOf(p.id).flags.some((f) => f.kind === "disagreement" && f.field === "offered");
-      expect(hasDisagreement, `${p.id}: a "?"-prefixed key in the embed URL needs a disagreement flag`).toBe(malformed);
+      // Plan 011, F7: unit F6 measured what our page offers (docs/completion/011-F6.md,
+      // 6(a)), so a "?"-prefixed key's flag is either still a disagreement or a
+      // note that cites that measurement.
+      const flagged = rowOf(p.id).flags.some(
+        (f) => f.field === "offered" && (f.kind === "disagreement" || (f.kind === "note" && f.text.includes("docs/completion/011-F6.md"))),
+      );
+      expect(flagged, `${p.id}: a "?"-prefixed key in the embed URL needs a disagreement flag, or a note citing F6's measurement`).toBe(malformed);
     }
   });
 });
@@ -154,9 +159,12 @@ describe("targets and prescribed settings", () => {
     expect(FLOOD_STORM_LENGTHS.map((s) => s.word)).toEqual([...FLOOD_SETTING_ORDER["storm-length"]]);
     expect(days.get("medium")).toBe(2);
     expect(days.get("long")).toBe(3);
-    expect(days.get("short")).toBeNull();
-    expect(days.get("very long")).toBeNull();
-    expect(FLOOD_PAGE_TABLE_UNKNOWNS.length).toBeGreaterThan(0);
+    // Plan 011, F7: measured in F6 (docs/completion/011-F6.md, 6(b)); null until then.
+    expect(days.get("short")).toBe(1);
+    expect(days.get("very long")).toBe(4);
+    for (const s of FLOOD_STORM_LENGTHS) if (s.word === "short" || s.word === "very long") expect(s.daysNote).toContain("docs/completion/011-F6.md");
+    // The one unknown (these days) is removed; none is left.
+    expect(FLOOD_PAGE_TABLE_UNKNOWNS).toEqual([]);
     for (const r of rows) {
       for (const s of r.prescribed) {
         if (s.setting === "storm-length") {

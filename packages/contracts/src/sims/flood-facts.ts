@@ -131,14 +131,81 @@ export interface FloodGaugeFacts {
   readonly riverDepthAtEnd: number | null;
 }
 
-// The outcome as the record holds it today: the state at the end only.
+// ---- A run's time course (plan 011, unit F7; decision D6). Present only when
+// the record holds a `time-course` entry for the run (written by our page at
+// the run's natural end with the page switch `facts=1`; evidence.ts,
+// TimeCourseEntry). A run without one keeps `FLOOD_TIME_COURSE_NOT_IN_RECORD`.
+//
+// Every number is read from the entry's stored (rounded) series. Hours are the
+// series' index (simulated hours since Start); a day is hours / 24, rounded to
+// four decimal places. Nothing here is a score, level or verdict.
+
+// One gauge's highest reading in the series.
+export interface FloodGaugePeakFacts {
+  // The series' place in the gauge dataset (0, 1, 2).
+  readonly gaugeIndex: number;
+  // River depth in feet, the highest stored value; null when the series has no value.
+  readonly peakFeet: number | null;
+  // The first hour holding it, and that hour in days.
+  readonly peakHour: number | null;
+  readonly peakDay: number | null;
+}
+
+// D6, between two completed runs that both have a time course. The compared
+// quantities are exactly two: the peak area in whole acres, and the number of
+// hours with area above 1 acre. `same` is true only when both are equal. A
+// difference names its direction; it is never merged with the settings
+// differences (`differsFromPrevious`), which sit beside it.
+export type FloodOutcomeDifference =
+  | { readonly quantity: "peak-acres"; readonly from: number; readonly to: number; readonly direction: "higher" | "lower" }
+  | { readonly quantity: "hours-flooded"; readonly from: number; readonly to: number; readonly direction: "longer" | "shorter" };
+
+export interface FloodOutcomeComparison {
+  // The previous COMPLETED run on the page (as `differsFromPrevious`).
+  readonly run: number;
+  readonly same: boolean;
+  readonly differences: readonly FloodOutcomeDifference[];
+}
+
+export interface FloodTimeCourseFacts {
+  readonly inRecord: true;
+  // Seq of the run's `time-course` entry.
+  readonly entrySeq: number;
+  // Points per series, and points stored as null (holes and non-finite values).
+  readonly points: number;
+  readonly holes: number;
+  readonly nonFinite: number;
+  // The highest area in the series, in WHOLE acres (D6's resolution), and the
+  // first hour holding the highest stored value; null when the series has no value.
+  readonly peakAcres: number | null;
+  readonly peakHour: number | null;
+  readonly peakDay: number | null;
+  // D6: hours whose stored area is above 1 acre, counted (resolution one hour),
+  // and that count in days (hours / 24, four decimals).
+  readonly hoursFlooded: number;
+  readonly daysFlooded: number;
+  // The first and last such hour, and those hours in days; null when none.
+  readonly firstFloodedHour: number | null;
+  readonly firstFloodedDay: number | null;
+  readonly lastFloodedHour: number | null;
+  readonly lastFloodedDay: number | null;
+  readonly gauges: readonly FloodGaugePeakFacts[];
+  // Against the previous completed run; null when there is none, or when it
+  // has no time course.
+  readonly comparedWithPrevious: FloodOutcomeComparison | null;
+}
+
+export type FloodRunTimeCourse = typeof FLOOD_TIME_COURSE_NOT_IN_RECORD | FloodTimeCourseFacts;
+
+// The outcome as the record holds it: the state at the end, and (unit F7) the
+// time course where the record has one.
 export interface FloodRunOutcomeFacts {
   // Days, as recorded (14 at a natural end).
   readonly endedAtDay: number | null;
   // Flooded area in acres AT THE END (0 once the water has drained); not a peak.
   readonly floodAreaAcresAtEnd: number | null;
   readonly gauges: readonly FloodGaugeFacts[];
-  readonly timeCourse: typeof FLOOD_TIME_COURSE_NOT_IN_RECORD;
+  readonly timeCourse: FloodRunTimeCourse;
 }
 
 export interface FloodRunFacts {

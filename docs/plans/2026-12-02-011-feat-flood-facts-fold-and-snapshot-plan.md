@@ -138,7 +138,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
   followed. New types in contracts (`FloodFacts` and its parts); wildfire's types untouched.
   **Done when:** new fixtures F5 yield literal expected facts; a no-score test covers `FloodFacts`
   (no field is a score, level, percentage or average); every existing test passes unedited.
-- [ ] **F4: The flood snapshot and its mount.** A separate `FloodSnapshot` type, builder and JSON
+- [x] **F4: The flood snapshot and its mount.** A separate `FloodSnapshot` type, builder and JSON
   schema (its own file; wildfire's schema bytes unchanged) holding the facts, the page's row from F1,
   the answers to statements so far (C13's entries) and the menu of approved statement ids for the
   page. Mounted behind a URL switch that defaults off, exposed on the page's debug handle. No typed

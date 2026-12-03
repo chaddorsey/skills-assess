@@ -46,6 +46,11 @@ export const EVIDENCE_KINDS = [
   "sign-pick",
   // Added by plan 007, unit T2 (amendment 9).
   "statement",
+  // Added by plan 011, unit F7 (decision D8). Placed before `opening`, not
+  // after it: `opening` stays the last kind, as plan 010's own test
+  // (apps/activity/src/evidence/opening.test.ts) pins it, so the one pinned
+  // test D8 lets this unit change (engine.test.ts) changes only its count.
+  "time-course",
   // Added by plan 010, unit C11 (the owner's Q6: "Its own kind, yes").
   "opening",
 ] as const;
@@ -373,6 +378,47 @@ export interface OpeningDismissedEntry extends OpeningBase {
 }
 export type OpeningEntry = OpeningShownEntry | OpeningAnswerEntry | OpeningDismissedEntry;
 
+// A finished run's time course (plan 011, unit F7; decisions D6, D8, D10),
+// read from the simulation's OWN datasets by our page at the moment it handles
+// the simulation's `SimulationEnded` message with reason `ByItself` (measured
+// in unit F6, docs/completion/011-F6.md). Written only on a flood page with the
+// page switch `facts=1` on; at most one per run, tied to the run's end entry by
+// `endedSeq`. When the read is unavailable or a guard fails, nothing is written.
+//
+// It is the activity's bookkeeping (`actor: "activity"`): no student text, no
+// assistance stamp, not a `student-event`, so no run tracker, uptake rule,
+// LearnerState or wildfire fold sees it. No field is a score, a level or a
+// verdict: the numbers are a seq, counts, unit factors and the series.
+//
+// The series: `area[h]` and `gauges[g][h]` are the values at simulated hour h
+// (h = 0..points-1; the dataset's `x` is h / 24 days and is not stored), each
+// rounded to `decimals` places, null where the dataset had a hole (`holes`
+// counts them, all series together) or a value that was not a finite number
+// (`nonFinite`). Units and factors are those of the datasets
+// (FLOOD_TIME_COURSE_FORMAT in sims/flood-time-course.ts): acres = the
+// simulation's flooded area in square metres times `areaFactor`
+// (0.00024709661477637757, the dataset's own; the end outcome's floodAreaAcres
+// uses 0.000247105), and feet = river depth in metres times `gaugeFactor`
+// (3.281). Every key is always present, in this order.
+export interface TimeCourseEntry extends EntryBase {
+  readonly kind: "time-course";
+  readonly sim: "flooding-model";
+  readonly actor: "activity";
+  // The `student-event` entry of the run's SimulationEnded (reason ByItself).
+  readonly endedSeq: number;
+  // Points per series (hours 0..points-1; 337 for a 14-day run).
+  readonly points: number;
+  readonly holes: number;
+  readonly nonFinite: number;
+  readonly areaUnit: "acres";
+  readonly areaFactor: number;
+  readonly gaugeUnit: "feet";
+  readonly gaugeFactor: number;
+  readonly decimals: number;
+  readonly area: readonly (number | null)[];
+  readonly gauges: readonly (readonly (number | null)[])[];
+}
+
 export type EvidenceEntry =
   | SessionEntry
   | StudentEventEntry
@@ -390,6 +436,7 @@ export type EvidenceEntry =
   | IntentRefusedEntry
   | SignPickEntry
   | StatementEntry
+  | TimeCourseEntry
   | OpeningEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a

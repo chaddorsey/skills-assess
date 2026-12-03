@@ -200,7 +200,7 @@
         "offered": [
           {
             "word": "short",
-            "days": null
+            "days": 1
           },
           {
             "word": "medium",
@@ -212,7 +212,7 @@
           },
           {
             "word": "very long",
-            "days": null
+            "days": 4
           }
         ]
       },
@@ -293,7 +293,7 @@
               ],
               "prescribedDays": [
                 3,
-                null
+                4
               ],
               "ran": 3,
               "at": true
@@ -310,7 +310,7 @@
         },
         {
           "run": 2,
-          "at": "unknown",
+          "at": true,
           "bySetting": [
             {
               "setting": "rain-amount",
@@ -329,10 +329,10 @@
               ],
               "prescribedDays": [
                 3,
-                null
+                4
               ],
               "ran": 4,
-              "at": "unknown"
+              "at": true
             },
             {
               "setting": "starting-water-level",
@@ -365,10 +365,10 @@
               ],
               "prescribedDays": [
                 3,
-                null
+                4
               ],
               "ran": 2,
-              "at": "unknown"
+              "at": false
             },
             {
               "setting": "starting-water-level",
@@ -382,11 +382,10 @@
         }
       ],
       "runsAt": [
-        1
-      ],
-      "runsUnknown": [
+        1,
         2
-      ]
+      ],
+      "runsUnknown": []
     },
     "comparison": {
       "with": "runs"

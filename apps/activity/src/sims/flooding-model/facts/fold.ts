@@ -6,9 +6,11 @@
 // From the record alone it gives what the student ran (completed, abandoned and
 // open runs, each with its settings), what varied between runs, coverage of the
 // page's settings against its row of FLOOD_PAGE_TABLE, the displays the student
-// consulted, and each run's outcome AS RECORDED (the state at the end; no peak,
-// no time course). It holds no rule about what the student should have done:
-// see packages/contracts/src/sims/flood-facts.ts for the rules every field keeps.
+// consulted, and each run's outcome AS RECORDED (the state at the end; and,
+// plan 011 unit F7, the run's time course where the record holds a
+// `time-course` entry for it: see ./time-course.ts). It holds no rule about
+// what the student should have done: see
+// packages/contracts/src/sims/flood-facts.ts for the rules every field keeps.
 
 import {
   FLOOD_FACTS_NOT_OBSERVABLE,
@@ -33,6 +35,7 @@ import {
   type FloodRunOutcomeFacts,
   type FloodSettingCoverage,
   type StudentEventEntry,
+  type TimeCourseEntry,
 } from "@hazbot/contracts";
 import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
@@ -41,6 +44,7 @@ import { floodRunData, type FloodOutcome } from "../run-data";
 import { floodConsulted } from "./consulted";
 import { floodDifferences } from "./difference";
 import { FLOOD_SETTINGS, floodRunSettings, leveeKey } from "./settings";
+import { compareTimeCourses, timeCourseFacts } from "./time-course";
 
 const TABLE: readonly FloodPageRow[] = FLOOD_PAGE_TABLE;
 
@@ -49,7 +53,7 @@ const isPageId = (p: string): p is FloodPageId => (FLOOD_PAGE_IDS as readonly st
 const PICTURE_REASON =
   "The page compares a run with a picture the page shows; that picture is outside the record and none of its numbers is typed in (plan 011, decision D7).";
 
-function outcomeFacts(o: FloodOutcome): FloodRunOutcomeFacts {
+function outcomeFacts(o: FloodOutcome, timeCourse: FloodRunOutcomeFacts["timeCourse"]): FloodRunOutcomeFacts {
   return {
     endedAtDay: o.timeInDays,
     floodAreaAcresAtEnd: o.floodAreaAcresAtEnd,
@@ -58,13 +62,17 @@ function outcomeFacts(o: FloodOutcome): FloodRunOutcomeFacts {
       riverDepthAtStart: g.riverDepth,
       riverDepthAtEnd: o.finalGaugeReadings.find((f) => f.gaugeIndex === g.gaugeIndex)?.riverDepth ?? null,
     })),
-    timeCourse: FLOOD_TIME_COURSE_NOT_IN_RECORD,
+    timeCourse,
   };
 }
 
 export function deriveFloodFacts(entries: readonly EvidenceEntry[], page: string): FloodFacts {
   const mine = entries.map(upgradeEntry).filter((e) => e.rung === page);
   const events = mine.filter((e): e is StudentEventEntry => e.kind === "student-event");
+  // Plan 011, F7: each run's time-course entry, by the seq of its natural end
+  // (the first one, should a record ever hold two).
+  const courses = new Map<number, TimeCourseEntry>();
+  for (const e of mine) if (e.kind === "time-course" && !courses.has(e.endedSeq)) courses.set(e.endedSeq, e);
 
   // ---- Completed runs (the generic derivation with flood's lifecycle).
   const runs: FloodRunFacts[] = [];
@@ -76,6 +84,13 @@ export function deriveFloodFacts(entries: readonly EvidenceEntry[], page: string
     const prev = runs[runs.length - 1];
     const differs = prev ? floodDifferences(prev.settings, settings) : null;
     const repeat = differs !== null && differs.length === 0;
+    const course = courses.get(core.endedSeq);
+    let timeCourse: FloodRunOutcomeFacts["timeCourse"] = FLOOD_TIME_COURSE_NOT_IN_RECORD;
+    if (course !== undefined) {
+      const own = timeCourseFacts(course);
+      const before = prev?.outcome.timeCourse;
+      timeCourse = { ...own, comparedWithPrevious: prev && before?.inRecord === true ? compareTimeCourses(prev.run, before, own) : null };
+    }
     runs.push({
       run: runs.length + 1,
       startedSeq: core.startedSeq,
@@ -88,7 +103,7 @@ export function deriveFloodFacts(entries: readonly EvidenceEntry[], page: string
       differsFromPrevious: differs,
       repeatOfPrevious: repeat,
       identicalInARow: repeat && prev ? prev.identicalInARow + 1 : 1,
-      outcome: outcomeFacts(outcome),
+      outcome: outcomeFacts(outcome, timeCourse),
     });
   }
 

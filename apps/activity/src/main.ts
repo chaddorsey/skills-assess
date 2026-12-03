@@ -175,8 +175,10 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // within the page's rules. Without the switch nothing of it is created.
   mountFloodStatement(ctx, actions.record, page.id, window.location.search);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
-  // only when the URL carries facts=1 (features/flood-facts.ts). Read-only:
-  // nothing reads it to act. Without the switch nothing of it is created.
+  // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
+  // it to act. Unit F7: under the same switch, each run's time course is read
+  // from the simulation's own datasets at its natural end and recorded (one
+  // `time-course` entry per run). Without the switch nothing of it is created.
   mountFloodFacts(ctx, actions.record, page.id, window.location.search);
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
