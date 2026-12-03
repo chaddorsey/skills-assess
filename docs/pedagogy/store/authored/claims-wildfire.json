@@ -3,7 +3,14 @@
   "date": "2026-12-02",
   "sim": "wildfire-model",
   "approved": "docs/pedagogy/store/approved-statements.json",
-  "reviewed_by_owner": false,
+  "reviewed_by_owner": true,
+  "review": {
+    "date": "2026-12-02",
+    "by": "the owner",
+    "how": "Ten questions put by the orchestrator with a recommendation on each (docs/completion/012-G1.md); the sheet was not filled in line by line.",
+    "answer": "012: fine with all 10 except strike \"over time\" from 9.",
+    "applied": "The S4 (over time) entry was struck from every claim that carried it only because its outcome is spread, a rate."
+  },
   "conventions": [
     "relation.causes, relation.outcome and relation.condition.variable are ids from the simulation's own settings and outcomes (the vocabulary is read from the code by scripts/pedagogy-claims.mjs); where the wording names something with no id, the field is null or the list is empty and a note says why.",
     "relation.direction is increases, decreases, no effect or depends (the outcome changes with the cause, in a direction the wording does not fix), or null with a note. A misconception statement's relation is what the statement says, not what is true.",
@@ -70,11 +77,6 @@
           "entry": "S1",
           "basis": "reading",
           "reason": "It touches a dimension (above)."
-        },
-        {
-          "entry": "S4",
-          "basis": "reading",
-          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
         }
       ],
       "flags": [],
@@ -176,11 +178,6 @@
           "entry": "S1",
           "basis": "reading",
           "reason": "It touches a dimension (above)."
-        },
-        {
-          "entry": "S4",
-          "basis": "reading",
-          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
         }
       ],
       "flags": [],
@@ -530,11 +527,6 @@
           "entry": "S2",
           "basis": "data",
           "ref": "docs/pedagogy/store/authored/ct-evidence.json sims.wildfire-model.matrix.systems-reasoning.S2.note"
-        },
-        {
-          "entry": "S4",
-          "basis": "reading",
-          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
         }
       ],
       "flags": [
@@ -612,11 +604,6 @@
           "entry": "S1",
           "basis": "reading",
           "reason": "It touches a dimension (above)."
-        },
-        {
-          "entry": "S4",
-          "basis": "reading",
-          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
         }
       ],
       "flags": [],
@@ -710,11 +697,6 @@
           "entry": "S1",
           "basis": "reading",
           "reason": "It touches a dimension (above)."
-        },
-        {
-          "entry": "S4",
-          "basis": "reading",
-          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
         },
         {
           "entry": "S6",
@@ -823,11 +805,6 @@
           "entry": "S1",
           "basis": "reading",
           "reason": "It touches a dimension (above)."
-        },
-        {
-          "entry": "S4",
-          "basis": "reading",
-          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
         }
       ],
       "flags": [],
@@ -929,11 +906,6 @@
           "entry": "S1",
           "basis": "reading",
           "reason": "It touches a dimension (above)."
-        },
-        {
-          "entry": "S4",
-          "basis": "reading",
-          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
         }
       ],
       "flags": [
@@ -1037,11 +1009,6 @@
           "entry": "S1",
           "basis": "reading",
           "reason": "It touches a dimension (above)."
-        },
-        {
-          "entry": "S4",
-          "basis": "reading",
-          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
         }
       ],
       "flags": [
@@ -1116,11 +1083,6 @@
           "entry": "S1",
           "basis": "reading",
           "reason": "It touches a dimension (above)."
-        },
-        {
-          "entry": "S4",
-          "basis": "reading",
-          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
         }
       ],
       "flags": [],
@@ -1302,11 +1264,6 @@
           "entry": "S1",
           "basis": "reading",
           "reason": "It touches a dimension (above)."
-        },
-        {
-          "entry": "S4",
-          "basis": "reading",
-          "reason": "Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate)."
         }
       ],
       "flags": [],

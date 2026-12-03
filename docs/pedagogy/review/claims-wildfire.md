@@ -68,7 +68,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - teacher edition tg:W:27661:1 (a2p3), settles model: "Wildfire spreads faster in Zone 1 (drought) than in Zone 2 (no drought), as shown in the simulation visualization."
 - **Misconception statements that name it as their counterpart:** none
 - **Dimensions:** materials (drought; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
-- **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate).)
+- **Systems:** S1 (reading: It touches a dimension (above).)
 - Owner: approve | change:
 
 ### ST-W-003 · effect · misconception statement
@@ -87,7 +87,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Counterpart (reading):** ST-W-011: Where the spark starts on a hill changes how fast the fire crosses it.
   - Note: No statement says it for a spark moved within a flat zone.
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
-- **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate).)
+- **Systems:** S1 (reading: It touches a dimension (above).)
 - Owner: approve | change:
 
 ### ST-W-006 · effect · knowledge statement
@@ -161,7 +161,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Counterpart (reading):** ST-W-006 (not on a competing node): A stronger wind makes the fire burn more acres in the same time.
   - Note: ST-W-006 is on K-LP-W-C4, which MC-X-causes-dont-add does not compete with in misconceptions.json.
 - **Dimensions:** time (spread; data: FRAME_OUTCOME_DIMENSION)
-- **Systems:** S1 (reading: It touches a dimension (above).); S2 (data: ct-evidence.json S2 note names it); S4 (reading: Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate).)
+- **Systems:** S1 (reading: It touches a dimension (above).); S2 (data: ct-evidence.json S2 note names it)
 - **Flag:** The true claim this denies (ST-W-006) is not on a node its misconception competes with: a competes-with edge from MC-X-causes-dont-add to K-LP-W-C4 may be missing.
 - Owner: approve | change:
 
@@ -178,7 +178,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - tested_by of MC-W-wind-not-slope, settles model: "the base-start fire is still faster with no wind"
 - **Misconception statements that name it as their counterpart:** ST-W-003, ST-W-008, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-020
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
-- **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate).)
+- **Systems:** S1 (reading: It touches a dimension (above).)
 - Owner: approve | change:
 
 ### ST-W-012 · mechanism · misconception statement
@@ -195,7 +195,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.
   - Gap (for unit G2): The mechanism the curriculum gives for uphill spread is stated nowhere as an approved statement (the teacher edition gives it on A2P5, te:W:26826).
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
-- **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate).); S6 (reading: The wildfire S6 cell's example is 'the model has no gravity setting, so how would I know?' (ct-evidence.json, sims.wildfire-model.matrix.systems-reasoning.S6.example).)
+- **Systems:** S1 (reading: It touches a dimension (above).); S6 (reading: The wildfire S6 cell's example is 'the model has no gravity setting, so how would I know?' (ct-evidence.json, sims.wildfire-model.matrix.systems-reasoning.S6.example).)
 - **Flag:** The named cause, gravity, is not in the model (tested_by).
 - Owner: approve | change:
 
@@ -214,7 +214,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.
   - Gap (for unit G2): The mechanism for uphill spread is stated nowhere as an approved statement.
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
-- **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate).)
+- **Systems:** S1 (reading: It touches a dimension (above).)
 - Owner: approve | change:
 
 ### ST-W-014 · mechanism · misconception statement
@@ -232,7 +232,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.
   - Gap (for unit G2): The mechanism for uphill spread is stated nowhere as an approved statement.
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
-- **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate).)
+- **Systems:** S1 (reading: It touches a dimension (above).)
 - **Flag:** The named cause, oxygen, has no setting in the model (tested_by of MC-W-oxygen-role-unclear: needs an oxygen variable independent of wind).
 - Owner: approve | change:
 
@@ -251,7 +251,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.
   - Gap (for unit G2): The mechanism for uphill spread is stated nowhere as an approved statement.
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
-- **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate).)
+- **Systems:** S1 (reading: It touches a dimension (above).)
 - **Flag:** No setting for air temperature is in the vocabulary; no source says whether the model has one.
 - Owner: approve | change:
 
@@ -268,7 +268,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - teacher edition tg:W:26843:1 (a3p2), settles model: "students may also notice that the shrubs burn for a longer time than the grass. Even with the longer burn time, the amount of area burnt by the grass is higher." (Reports burned area; the same entry opens with "The grass burns the fastest.")
 - **Misconception statements that name it as their counterpart:** none
 - **Dimensions:** materials (vegetation; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
-- **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate).)
+- **Systems:** S1 (reading: It touches a dimension (above).)
 - Owner: approve | change:
 
 ### ST-W-018 · effect · misconception statement
@@ -305,7 +305,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.
   - Gap (for unit G2): The mechanism for uphill spread is stated nowhere as an approved statement.
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
-- **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: Its outcome is spread, a rate; the wildfire S4 cell's example is a frame about spread (a rate).)
+- **Systems:** S1 (reading: It touches a dimension (above).)
 - Owner: approve | change:
 
 ## LP-W-C7

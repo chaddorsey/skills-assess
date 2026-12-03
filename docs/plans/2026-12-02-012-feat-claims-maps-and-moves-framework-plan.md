@@ -137,7 +137,7 @@ rule).
 
 ### Part A: the two maps (authored data, each reviewed by the owner as a sheet)
 
-- [ ] **G1: Claim records.** One record per approved statement that states a claim, per simulation:
+- [x] **G1: Claim records.** One record per approved statement that states a claim, per simulation:
   the relation (which variables, which direction, under what condition), whether it is true in the
   model, its rival or rivals, its claim kind, the dimensions it touches (materials, space, time) and
   the systems-profile entries it can evidence (S1 to S6). Drafted from the store (node, page, claim

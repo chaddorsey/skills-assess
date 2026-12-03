@@ -3,7 +3,14 @@
   "date": "2026-12-02",
   "sim": "flooding-model",
   "approved": "docs/pedagogy/store/approved-statements-flood.json",
-  "reviewed_by_owner": false,
+  "reviewed_by_owner": true,
+  "review": {
+    "date": "2026-12-02",
+    "by": "the owner",
+    "how": "Ten questions put by the orchestrator with a recommendation on each (docs/completion/012-G1.md); the sheet was not filled in line by line.",
+    "answer": "012: fine with all 10 except strike \"over time\" from 9.",
+    "applied": "No flood claim carried S4 on that reading; nothing was struck."
+  },
   "conventions": [
     "relation.causes, relation.outcome and relation.condition.variable are ids from the simulation's own settings and outcomes (the vocabulary is read from the code by scripts/pedagogy-claims.mjs); where the wording names something with no id, the field is null or the list is empty and a note says why.",
     "relation.direction is increases, decreases, no effect or depends (the outcome changes with the cause, in a direction the wording does not fix), or null with a note. A misconception statement's relation is what the statement says, not what is true.",
