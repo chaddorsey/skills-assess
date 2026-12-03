@@ -20,8 +20,10 @@ const files = [
 ];
 
 describe("no record fixture holds an action of tier operate", () => {
-  it("covers the ten record fixtures", () => {
-    expect(files).toHaveLength(10);
+  // Plan 005, unit V4 added engine/saved-and-attached.jsonl: ten became eleven
+  // (the owner's leave, 2026-12-02).
+  it("covers the eleven record fixtures", () => {
+    expect(files).toHaveLength(11);
   });
   for (const file of files) {
     it(file, () => {

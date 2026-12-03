@@ -397,7 +397,7 @@ describe("saved runs in the inspector (plan 005, V1)", () => {
 // Plan 005, unit V4: the saved items and, per wording of the idea, its
 // attachments, from the saved facts; shown at the foot of the Runs view.
 describe("saved items and attachments in the inspector (plan 005, V4)", () => {
-  const savedFile = parseJsonl(readFileSync(new URL("../../../../../fixtures/wildfire-model/saved-and-attached.jsonl", import.meta.url), "utf8"));
+  const savedFile = parseJsonl(readFileSync(new URL("../../../../../fixtures/wildfire-model/engine/saved-and-attached.jsonl", import.meta.url), "utf8"));
   const twoRunsOld = parseJsonl(readFileSync(new URL("../../../../../fixtures/wildfire-model/evidence-two-runs.jsonl", import.meta.url), "utf8"));
   const RUN1 = "run:fixture-saved-and-attached:12";
   const MOMENT = "moment:fixture-saved-and-attached:22:23";

@@ -39,7 +39,7 @@ import { NO_BEARING, deriveSavedFacts, latestThinkSeq, shelfOf, standingOn, word
 // Without the variable the test checks both files on disk equal what this
 // builds, byte for byte.
 
-const FIX = new URL("../../../../../fixtures/wildfire-model/", import.meta.url);
+const FIX = new URL("../../../../../fixtures/wildfire-model/engine/", import.meta.url);
 const NAME = "saved-and-attached";
 const JSONL = new URL(`${NAME}.jsonl`, FIX);
 const EXPECTED = new URL(`${NAME}.saved.json`, FIX);
