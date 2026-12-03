@@ -1,7 +1,7 @@
 ---
 title: "feat: an MVP from what is left of avatar-plan units 13, 14, 15 and 18, built on plan 007 — wildfire only"
 type: feat
-status: approved by the owner on 2026-12-01 with the answers in "Approval and answers"; M3 is not to be built (H1: no holds); nothing executed
+status: complete on 2026-12-02 (M1, M2, M4, M5 done; M3 not built, H1: no holds); see docs/completion/009-CLOSE.md
 date: 2026-12-01
 ---
 
@@ -166,7 +166,7 @@ trigger the change as well? and Yes on 1 and the first on 2."
     in `apps/activity/src/sims/wildfire-model/adapter.test.ts`. Done with M2, which adds its tour
     scripts to the same list.
 
-- [ ] **M5: The page change as an action, and the button's switch** (amendment 13). Done when: unit
+- [x] **M5: The page change as an action, and the button's switch** (amendment 13). Done when: unit
   tests show the action moves to the next page in amendment 10's order and writes one
   `action-dispatched` and one `rung` entry; it is rejected with one `action-rejected` while a run is
   open, while a statement card is unanswered, and on A2P5; a recorded proposal fixture can fire it;
@@ -225,7 +225,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
     `action-rejected`; a proposal carrying statement words is rejected; the snapshot schema bytes
     regenerate identically on two runs; no network request is made (the existing recorded-mode test's
     assertion, extended).
-- [ ] **M2: A wordless start** (from unit 15).
+- [x] **M2: A wordless start** (from unit 15).
   - **What:** one authored script for the first page of a sitting, using only wordless actions (look,
     point, pulse, emote), ending at the first completed run with an emote as the reward (R24).
   - **Done when:** an e2e asserts that before the first `sim.runEnded` the record holds zero `say`,
@@ -241,7 +241,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
     and sees the reason again and no run start, saves the prediction, and finds Start usable; the record
     holds the hold, the prediction and `hold-released` in that order; a test shows the hold releases by
     itself at its maximum duration; on flood the same action is still refused.
-- [ ] **M4: Student-pressed page change** (from unit 14; needs H4).
+- [x] **M4: Student-pressed page change** (from unit 14; needs H4).
   - **What:** a control on our page moves to the next of the three pages by reloading the simulation
     with that page's parameters, only between runs (K4). The record's seq continues, a `rung` entry
     marks the page, and plan 007 T4's idea state is still there after the change.
