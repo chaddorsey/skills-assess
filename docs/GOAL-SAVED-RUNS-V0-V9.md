@@ -31,4 +31,4 @@ Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, no remote. Work only in worktree `~
 
 **Bail out and report — do not decide:** an unnamed patch seems necessary or a named one will not apply; exact replay needs a fixed timestep or a change to the live loop; attaching changes the characterised learner state or policy decision; an existing fixture or `schema.json` would change; an existing test passes only by changing an expected value, other than the `EVIDENCE_KINDS` test (B1); anything would cost money, contact Concord or move student data.
 
-Anything else that fails: diagnose it in the unit's note and continue. If V7's digests cannot be made equal, V8 and V9 do not start and M4b is recorded as not reached. An honest failure is a written reason with evidence, never a loosened metric.
+Anything else that fails: diagnose it in the unit's note and continue. If V7's digests cannot be made equal, V8 and V9 do not start and M4b is recorded as not reached. An honest failure is a written reason with evidence.
