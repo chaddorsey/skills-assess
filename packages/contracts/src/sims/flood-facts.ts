@@ -372,3 +372,19 @@ export interface FloodFacts {
   readonly consulted: readonly FloodConsultedFact[];
   readonly notObservable: readonly FloodNotObservable[];
 }
+
+// ---- The student's words on one flood page (plan 011, unit F8).
+//
+// Derived from the record's `thinking` entries (box "think", frame null) of
+// the page, by floodThinkingFact (apps/activity/src/sims/flooding-model/facts/
+// thinking.ts). It holds seqs and a version number only: never the words. It
+// is a separate reader and NOT a field of FloodFacts: FloodFacts is pinned
+// exactly by the flood snapshot's schema, its test and seven expected-facts
+// files (see docs/completion/011-F8.md).
+export interface FloodThinkingFact {
+  // Seqs of the page's written or revised versions, oldest first.
+  readonly versionSeqs: readonly number[];
+  // Seq and version number of the latest version; null when nothing is written.
+  readonly latestSeq: number | null;
+  readonly latestVersion: number | null;
+}

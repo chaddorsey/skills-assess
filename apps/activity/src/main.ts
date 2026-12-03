@@ -28,6 +28,7 @@ import { mountTour } from "./features/tour-mount";
 import { busyOf, mountOpening } from "./features/opening";
 import { mountFloodStatement } from "./features/flood-statement";
 import { mountFloodFacts } from "./features/flood-facts";
+import { mountFloodWords } from "./features/flood-words";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -180,6 +181,10 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // from the simulation's own datasets at its natural end and recorded (one
   // `time-course` entry per run). Without the switch nothing of it is created.
   mountFloodFacts(ctx, actions.record, page.id, window.location.search);
+  // Plan 011, unit F8: under the same switch, a free-text box with no sentence
+  // frame on flood pages (features/flood-words.ts); each saved version is a
+  // `thinking` entry with a null frame. Debug: __hazbot.floodWords.
+  mountFloodWords(ctx, actions.record, page.id, window.location.search);
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }
