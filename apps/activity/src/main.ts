@@ -26,6 +26,7 @@ import { chooseEngine, mountEngine, startEngine } from "./features/engine";
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
 import { mountTour } from "./features/tour-mount";
 import { busyOf, mountOpening } from "./features/opening";
+import { mountFloodStatement } from "./features/flood-statement";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -167,6 +168,11 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
     pageChangeControl = pageChange;
   }
   engineForTour = engine;
+  // Plan 010, unit C13: plan 007's statement card on flood pages, only when
+  // the URL carries statements=1 (features/flood-statement.ts). Flood has no
+  // engine: a statement is posed only through window.__hazbot.statement.pose,
+  // within the page's rules. Without the switch nothing of it is created.
+  mountFloodStatement(ctx, actions.record, page.id, window.location.search);
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }

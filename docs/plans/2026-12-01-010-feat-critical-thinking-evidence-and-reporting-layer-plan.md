@@ -164,7 +164,7 @@ reasoning):
     wildfire's; a generated `packages/contracts/src/statements/flood.ts`.
   - **Done when:** the reader exits 0 on the filled sheet; the flood table regenerates byte-identically;
     a test fails if a flood statement in the table is not `approve` or `edit`.
-- [ ] **C13: Posing and answering statements on flood.**
+- [x] **C13: Posing and answering statements on flood.**
   - **What:** plan 007's card, record entries and idea state on flood pages, using C12's table. Flood
     has no thinking box and no engine today (`docs/pedagogy/FRAMEWORK.md` part 4), so this unit begins
     by establishing what the card needs there and what a student can cite as evidence on flood (a run,

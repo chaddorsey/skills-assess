@@ -82,6 +82,16 @@
       .surface[data-engine="causal"] .surface-home {
         width: 168px;
       }
+      /* Plan 010, unit C13: flood's statement card (statements=1 only). Flood
+         has no thinking box; the card is alone in the thinking region, and the
+         left column widens as above from page load, so the simulation keeps
+         its full height and loses width only, once. */
+      .surface[data-statements="flood"] {
+        --home-width: 300px;
+      }
+      .surface[data-statements="flood"] .surface-home {
+        width: 168px;
+      }
       .surface-thinking {
         grid-column: 1;
         grid-row: 1;
