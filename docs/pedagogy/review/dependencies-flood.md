@@ -17,7 +17,7 @@ the drafting agent's reading, with the reasoning. Edges run from the claim being
 - As dependencies-wildfire.json: kinds, bases and strengths; conceptual edges only where a claim's own content presupposes another claim's; rival ideas (misconception statements) are not given their counterpart's edges; pushedDown marks a statement-level mapping that is the drafting agent's reading; displays and tools a reveal uses are derived (order-only); curricular-order edges join each true claim to a true claim of an earlier simulation page.
 - Flood's page-side facts (plan 011 F3) are on branch flood-facts, not here. An experience is 'today' when the record holds the student's event and a report descriptor already derives it from the record (packages/reporting/src/descriptors.ts, flood's extractor); the note says what F3's page-side fold would add.
 - Every claim with reveal conditions needs a completed run (EXP-F-ran); that is not written as an edge per claim.
-- Provisional edges (ids PE-F-NN) are keyed by GAP-F-06, the statement the owner has marked to author; the owner approved its wording on 2026-12-03 (docs/completion/012-G2.md), but it has no statement id, claim record or reveal conditions yet; when it does, these edges move to the statement id. Nothing shows it before that.
+- Provisional edges (ids PE-F-NN) are keyed by the gap id of a statement the owner has marked to author and that has no statement id yet. On 2026-12-03 (plan 012 G2b, docs/completion/012-G2b.md) GAP-F-06 was entered as ST-F-032. Its two provisional edges, PE-F-01 (to the time slider) and PE-F-02 (to the graph), were not re-keyed but dropped: ST-F-032's reveal conditions (G3) read the graph and the time slider, so the script now derives the same two edges (DD-ST-F-032-graph, DD-ST-F-032-time-slider), and an authored copy would repeat them. No edge is provisional now.
 
 ## Summary
 
@@ -27,19 +27,19 @@ Authored edges by kind and basis (provisional edges, keyed by a proposed gap sta
 |---|---|---|---|---|---|
 | conceptual prerequisite | 4 | 0 | 11 | 15 | 0 |
 | needs an experience | 1 | 0 | 1 | 2 | 0 |
-| needs a display or skill | 0 | 0 | 0 [2] | 0 | 0 [2] |
+| needs a display or skill | 0 | 0 | 0 | 0 | 0 |
 | curricular order only | 1 | 5 | 0 | 0 | 6 |
-| **all** | 6 | 5 | 14 | 17 | 8 |
+| **all** | 6 | 5 | 12 | 17 | 6 |
 
 | | Count | Ids |
 |---|---|---|
-| Authored edges | 25 | 2 of them provisional |
-| Derived from G3 (displays and tools a reveal uses; order-only) | 31 | listed under each claim |
+| Authored edges | 23 | 0 of them provisional |
+| Derived from G3 (displays and tools a reveal uses; order-only) | 33 | listed under each claim |
 | `requires` edges for your review | 16 | DE-F-01, DE-F-02, DE-F-03, DE-F-04, DE-F-05, DE-F-07, DE-F-08, DE-F-09, DE-F-10, DE-F-11, DE-F-12, DE-F-13, DE-F-14, DE-F-15, DE-F-16, DE-F-17 |
 | Alternative-route groups ("any of") | 1 | ANY-F-028-routes |
-| Entry claims (require no other claim) | 11 | ST-F-001, ST-F-002, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-014, ST-F-015, ST-F-019, ST-F-026 |
-| Top claims (no claim requires them) | 14 | ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-020, ST-F-021, ST-F-023, ST-F-028, ST-F-029, ST-F-030, ST-F-031 |
-| Standing alone (both) | 6 | ST-F-002, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015 |
+| Entry claims (require no other claim) | 12 | ST-F-001, ST-F-002, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-014, ST-F-015, ST-F-019, ST-F-026, ST-F-032 |
+| Top claims (no claim requires them) | 15 | ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-020, ST-F-021, ST-F-023, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032 |
+| Standing alone (both) | 7 | ST-F-002, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-032 |
 | Experiences detectable today | 9 | EXP-F-ran, EXP-F-changed-one-setting, EXP-F-repeated-setup, EXP-F-opened-graph, EXP-F-opened-gauge, EXP-F-moved-time-slider, EXP-F-opened-map-layer, EXP-F-placed-levee, EXP-F-answered-opening |
 | Experiences detectable after | 1 | EXP-F-saw-flood-after-rain |
 | Experiences detectable never | 6 | EXP-F-predicted-then-ran, EXP-F-saw-other-bank-worse, EXP-F-compared-given-picture, EXP-F-met-flood-diamond, EXP-F-saw-levees-not-keep-dry, EXP-F-surprising-outcome |
@@ -147,7 +147,7 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
   - detectable today: event `SidePanelTabChanged`, report `opened-the-graph`
   - source: docs/pedagogy/flooding-model/TEACHER-EDITION.md, line 249, te:F:17861 (A1P7): "Examine the graph. What is the maximum total area flooded?"
   - note: Every flood page opens with the graph as the active tab (pages.json activeTab=graph), so a student can read it without an event; only a return to the tab is recorded (plan 011 F3, not observable: display-on-screen-without-an-event).
-  - needed by: GAP-F-06, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-026, ST-F-027, ST-F-028, ST-F-031
+  - needed by: ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-026, ST-F-027, ST-F-028, ST-F-031, ST-F-032
 - **EXP-F-opened-gauge**: opened a stream gauge's tab (its cross-section of the river) (affordances: `gauge1`, `gauge2`, `gauge3`)
   - detectable today: event `SidePanelTabChanged`, report `opened-a-gauge`
   - source: docs/pedagogy/flooding-model/PAGES.md, line 901, A2P6 text block: "At each stream gauge, you can see a cross section view of the river in the Flood Explorer."
@@ -156,7 +156,7 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
 - **EXP-F-moved-time-slider**: moved the time slider to look back over a run (affordances: `time-slider`)
   - detectable today: event `TimeSliderChanged`, report `moved-the-time-slider`
   - source: docs/pedagogy/store/misconceptions.json, nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model]: "drag the time slider to the end of the rain"
-  - needed by: GAP-F-06, ST-F-001, ST-F-009, ST-F-021
+  - needed by: ST-F-001, ST-F-009, ST-F-021, ST-F-032
 - **EXP-F-opened-map-layer**: opened the Maps tab and chose a map layer (for example permeability) (affordances: `maps`)
   - detectable today: event `MapLayerChanged`, report `opened-a-map-layer`, report `opened-the-permeability-layer`
   - source: docs/pedagogy/flooding-model/TEACHER-EDITION.md, line 988, A3P4: "You can click on the Maps tab on the model to see all the map types."
@@ -424,22 +424,18 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
   - in the review list below
 - Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `graph`, `levees`
 
-### GAP-F-06 · PROPOSED (provisional)
+### ST-F-032 · mechanism · knowledge
 
-> (not yet in the statement tables) That a flood goes on after the rain stops is not an approved statement; ST-F-009 has no true counterpart.
+> A flood can keep going after the rain stops, because water is still flowing down the river from upstream.
 
-Provisional: the owner approved this statement's wording on 2026-12-03 (docs/completion/012-G2.md, "The four statements' wording is approved"); it is not yet in the statement tables and has no claim record or reveal conditions, so its edges are keyed by the gap id and gate nothing.
-
-- PE-F-01 · To approach GAP-F-06, a student needs the `time-slider` display [needs a display or skill; order-only].
-  - inferred: GAP-F-06 would be the true side of ST-F-009 (a flood goes on after the rain stops); G3 reveals ST-F-009 with the time slider and the graph after the rain ends.
-- PE-F-02 · To approach GAP-F-06, a student needs the `graph` display [needs a display or skill; order-only].
-  - inferred: As PE-F-01.
+- No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
+- Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `graph`, `time-slider`
 
 ## The store's learning-point edges, and what became of each
 
 | Store edge (basis inferred) | Became | Edges or reason |
 |---|---|---|
-| `K-LP-F-C2 requires K-LP-F-C1` | not-pushed | LP-F-C1's only claim record is the rival idea ST-F-009 (the flood is over when the rain stops); a true claim does not require a rival idea. GAP-F-06, proposed, would be C1's true claim. |
+| `K-LP-F-C2 requires K-LP-F-C1` | not-pushed | LP-F-C1 has no claim record of its own: the rival idea ST-F-009 (the flood is over when the rain stops) competes with K-LP-F-C1 and, since its counterpart ST-F-032 (GAP-F-06) was approved on 2026-12-03, is grouped under LP-F-C4, ST-F-032's; a true claim does not require a rival idea. |
 | `K-LP-F-C3 requires K-LP-F-C2` | not-pushed | No claim record sits on LP-F-C3 (ST-F-022, damage, is an about statement). |
 | `K-LP-F-C4 requires K-LP-F-C1` | not-pushed | As the C2 edge: C1 holds only a rival idea. |
 | `K-LP-F-C5 requires K-LP-F-C4` | not-pushed | LP-F-C5's statement (ST-F-025, the model's limits) is an about statement. |

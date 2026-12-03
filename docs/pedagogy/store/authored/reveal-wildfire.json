@@ -1392,7 +1392,7 @@
    },
    "notes": [
     "Forest With Suppression is a fourth kind; the tested_by does not name it.",
-    "Its true counterpart is stated nowhere (G1: counterpart none, a gap for G2), so the conditions are its own tested_by's."
+    "Its true counterpart is ST-W-049 (approved 2026-12-03, plan 012 G2b; until then stated nowhere, G1's gap for G2). The conditions stay its own tested_by's; ST-W-049's entry adds the fourth vegetation."
    ]
   },
   {
@@ -2408,7 +2408,7 @@
     ]
    },
    "notes": [
-    "Its counterpart is ST-W-044 (G1). Not pointed there: its own tested_by sets out this comparison."
+    "Its counterparts are ST-W-044 (G1) and ST-W-050 (approved 2026-12-03, plan 012 G2b). Not pointed at either: its own tested_by sets out this comparison."
    ],
    "flags": [
     "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"A fire-line cell blocks spread unless the burning source cell's burn index is High\", and \"Grass and Forest never reach High, so lines always hold against them\". The tested_by names no vegetation; which vegetation is held may decide what this comparison can show. For the owner."
@@ -2874,6 +2874,535 @@
    "why": "Telling it from ST-W-044 takes the severe-drought half of ST-W-044's comparison: runs with and without the tools at Severe Drought.",
    "notes": [
     "Its node's tested_by (\"Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it\") is ST-W-037's entry."
+   ]
+  },
+  {
+   "id": "ST-W-048",
+   "comparison": "zones-or-runs",
+   "vary": [
+    {
+     "setting": "spark-position",
+     "compare": [
+      [
+       "top"
+      ],
+      [
+       "bottom"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "terrain",
+     "values": [
+      "Mountains"
+     ]
+    },
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "drought",
+     "same": true
+    },
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "spread",
+     "at": [
+      "zone"
+     ],
+     "when": "same-time-after-spark",
+     "what": "which zone's line on the graph is steeper"
+    },
+    {
+     "display": "map",
+     "at": [
+      "burned"
+     ],
+     "when": "same-time-after-spark",
+     "what": "how far across the mountain each fire has burned"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "One spark at the bottom and one at the top: two zones on mountain terrain, or two runs.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "all"
+    },
+    {
+     "page": "a2p4",
+     "offers": "all"
+    },
+    {
+     "page": "a2p5",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "part",
+     "missing": [
+      "terrain at Mountains"
+     ]
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p1",
+     "offers": "part",
+     "missing": [
+      "terrain at Mountains"
+     ]
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 694",
+      "quote": "In Zone 1, place a spark at the bottom of a mountain."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/wildfire-model/PAGES.md",
+      "key": "line 696",
+      "quote": "In Zone 2, place a spark at the top of a mountain."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-ball-rolling].tested_by[wildfire-model]",
+      "quote": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-ball-rolling].tested_by[wildfire-model]",
+      "quote": "compare which zone's line on the graph is steeper"
+     },
+     {
+      "kind": "reading",
+      "reason": "The wording is about reaching the far side; the map shows where each fire has burned."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "An effect is one setting compared at two values: two zones or two runs."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "data",
+      "file": "docs/research/pedagogy/12-presets.md",
+      "key": "line 558",
+      "quote": "Slope raises these."
+     },
+     {
+      "kind": "reading",
+      "reason": "The displays are the WildfireDisplay union of packages/contracts/src/sims/wildfire-page-table.ts; none is a view of fuel heat or moisture ahead of the fire."
+     }
+    ]
+   },
+   "flags": [
+    "The page table records that a run does not keep the words top and bottom: the reporting layer classes each spark as top, bottom, neither or unknown from its position (packages/contracts/src/sims/wildfire-page-table.ts, a2p5: \"a spark the student places 'at the bottom' may be classified otherwise\")."
+   ],
+   "settles": {
+    "measure": "No observation in the running simulation settles the mechanism: none of the page table's displays (graph, vegetation key, zone lines, burn index, town markers) or the map shows the plants above the fire heating or drying. What can be observed is the effect, by ST-W-011's comparison (above). Whether the model's spread computation stands for the heating and drying is a question about its code, which docs/research/pedagogy/12-presets.md 5.2 reads only as \"Slope raises these\"."
+   },
+   "notes": [
+    "The conditions are ST-W-011's (the effect the mechanism explains). Claim record: unknown in the model (the mechanism is stated by the teacher edition, not shown by a run)."
+   ]
+  },
+  {
+   "id": "ST-W-049",
+   "comparison": "zones-or-runs",
+   "vary": [
+    {
+     "setting": "vegetation",
+     "compare": [
+      [
+       "Grass"
+      ],
+      [
+       "Shrub"
+      ],
+      [
+       "Forest"
+      ],
+      [
+       "Forest With Suppression"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "drought",
+     "same": true
+    },
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "wind-speed",
+     "same": true
+    },
+    {
+     "setting": "wind-direction",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "map",
+     "at": [
+      "burned",
+      "zone"
+     ],
+     "when": "fire-burned-out",
+     "what": "whether some cells of each zone have burned"
+    },
+    {
+     "display": "graph",
+     "outcome": "burned-area",
+     "at": [
+      "zone"
+     ],
+     "when": "fire-burned-out",
+     "what": "whether each zone's line rises above zero"
+    }
+   ],
+   "minimumRuns": 4,
+   "minimumRunsReason": "Four kinds of vegetation, one zone or run each; no page has more than three zones, so at least two runs.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "part",
+     "missing": [
+      "vegetation Forest With Suppression"
+     ]
+    },
+    {
+     "page": "a2p4",
+     "offers": "part",
+     "missing": [
+      "vegetation Forest With Suppression"
+     ]
+    },
+    {
+     "page": "a2p5",
+     "offers": "part",
+     "missing": [
+      "vegetation Grass; Forest With Suppression"
+     ]
+    },
+    {
+     "page": "a3p2",
+     "offers": "part",
+     "missing": [
+      "vegetation Forest With Suppression"
+     ]
+    },
+    {
+     "page": "a3p3",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p1",
+     "offers": "part",
+     "missing": [
+      "vegetation Forest With Suppression"
+     ]
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model]",
+      "quote": "Set grass, shrub and forest in three zones"
+     },
+     {
+      "kind": "data",
+      "file": "apps/activity/src/engine/facts/setup.ts",
+      "key": "line 16",
+      "quote": "export const VEGETATIONS = [\"Grass\", \"Shrub\", \"Forest\", \"Forest With Suppression\"] as const;"
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model]",
+      "quote": "with identical drought, terrain and wind"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model]",
+      "quote": "run to the end; check whether every zone burns, even if the rate differs"
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "The claim names every kind: the four the model offers (VEGETATIONS), one zone or run each."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "notes": [
+    "The conditions are its rival ST-W-018's tested_by, with Forest With Suppression added because the claim says every kind.",
+    "The statement is posed on a3p2 (its rival's page), which offers three of the four kinds."
+   ]
+  },
+  {
+   "id": "ST-W-050",
+   "comparison": "runs",
+   "vary": [
+    {
+     "setting": "wind-speed",
+     "compare": [
+      [
+       0
+      ],
+      [
+       30
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "tool": "fireline-button",
+     "values": [
+      "used"
+     ]
+    },
+    {
+     "setting": "terrain",
+     "same": true
+    },
+    {
+     "setting": "vegetation",
+     "same": true
+    },
+    {
+     "setting": "drought",
+     "same": true
+    },
+    {
+     "setting": "spark-position",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "map",
+     "at": [
+      "fire-line",
+      "ahead-of-fire"
+     ],
+     "when": "fire-burned-out",
+     "what": "whether the fire burns on the far side of the fire line"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "The same fireline in a calm run and in a run at the strongest wind; a run holds one wind speed for the whole map.",
+   "availableOn": [
+    {
+     "page": "a2p3",
+     "offers": "part",
+     "missing": [
+      "tool fireline-button"
+     ]
+    },
+    {
+     "page": "a2p4",
+     "offers": "part",
+     "missing": [
+      "tool fireline-button"
+     ]
+    },
+    {
+     "page": "a2p5",
+     "offers": "part",
+     "missing": [
+      "tool fireline-button"
+     ]
+    },
+    {
+     "page": "a3p2",
+     "offers": "part",
+     "missing": [
+      "tool fireline-button"
+     ]
+    },
+    {
+     "page": "a3p3",
+     "offers": "part",
+     "missing": [
+      "tool fireline-button"
+     ]
+    },
+    {
+     "page": "a3p4",
+     "offers": "part",
+     "missing": [
+      "tool fireline-button"
+     ]
+    },
+    {
+     "page": "a3p5",
+     "offers": "part",
+     "missing": [
+      "tool fireline-button"
+     ]
+    },
+    {
+     "page": "a4p1",
+     "offers": "part",
+     "missing": [
+      "tool fireline-button"
+     ]
+    },
+    {
+     "page": "a4p4",
+     "offers": "all"
+    },
+    {
+     "page": "a4p6",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-mitigation-always-works].tested_by[wildfire-model]",
+      "quote": "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/teacher-guidance.json",
+      "key": "entries[tg:W:27814:1].expects",
+      "quote": "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction."
+     }
+    ],
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-mitigation-always-works].tested_by[wildfire-model]",
+      "quote": "Place a fireline ahead of the fire"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-W-mitigation-always-works].tested_by[wildfire-model]",
+      "quote": "see whether the fire crosses it"
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "A condition read as one fireline under two winds: two runs."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
+     }
+    ]
+   },
+   "notes": [
+    "Drought is held, not changed with the wind as in ST-W-037's tested_by: the statement names wind alone."
+   ],
+   "flags": [
+    "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"A fire-line cell blocks spread unless the burning source cell's burn index is High\", and \"Grass and Forest never reach High, so lines always hold against them\". The tested_by names no vegetation; which vegetation is held may decide what this comparison can show. For the owner."
    ]
   }
  ]

@@ -6,7 +6,8 @@
   "conventions": [
     "evidence ids are checked against the stores; quotes are checked to occur verbatim in what their ref names.",
     "wouldNeed counts the new statements the entry would need if the owner marked it author; 0 where the entry is covered by another entry or is not a statement gap.",
-    "recommendation is the drafting agent's (Claude Opus 5.5, unit G2), not a decision; owner stays null until the owner marks the entry."
+    "recommendation is the drafting agent's (Claude Opus 5.5, unit G2), not a decision; owner stays null until the owner marks the entry.",
+    "closed (plan 012 G2b, 2026-12-03): a gap closed by statements approved since it was listed; its text and evidence stay as they were when listed. The owner's marks of 2026-12-03 (docs/completion/012-G2.md, The owner's marks: the recommendations taken in bulk) are recorded there, not in owner, which stays null."
   ],
   "gaps": [
     {
@@ -115,6 +116,7 @@
       "authoring": "One true mechanism statement taken from the teacher edition's explanation on a2p5, to go through the statement wording review, with G3 saying what in the model can show it.",
       "wouldNeed": 1,
       "recommendation": { "mark": "author", "why": "A source states it (quote above), five rival statements wait for it, and it is the second true mechanism claim wildfire would have (GAP-W-19)." },
+      "closed": { "by": ["ST-W-048"], "date": "2026-12-03", "how": "The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-W-048 (plan 012 G2b, docs/completion/012-G2b.md). ST-W-012, 013, 014, 015 and 020 now name ST-W-048 as a counterpart; its claim record leaves the mechanism unknown in the model." },
       "owner": null
     },
     {
@@ -135,6 +137,7 @@
       "authoring": "One true statement about every vegetation burning in the model, to go through the statement wording review.",
       "wouldNeed": 1,
       "recommendation": { "mark": "author", "why": "The node's tested_by settles it in the model (three zones of grass, shrub and forest, run to the end), and ST-W-018 is posed on a3p2 with nothing true beside it." },
+      "closed": { "by": ["ST-W-049"], "date": "2026-12-03", "how": "The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-W-049 (plan 012 G2b, docs/completion/012-G2b.md). ST-W-018 now names ST-W-049 as its counterpart." },
       "owner": null
     },
     {
@@ -172,6 +175,7 @@
       "authoring": "One true condition statement about wind and firelines, to go through the statement wording review.",
       "wouldNeed": 1,
       "recommendation": { "mark": "author", "why": "Both the node's tested_by and a teacher-edition answer from a run (quote above) say the model shows it; ST-W-037 is posed on a4p4 with only a drought claim beside it." },
+      "closed": { "by": ["ST-W-050"], "date": "2026-12-03", "how": "The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-W-050 (plan 012 G2b, docs/completion/012-G2b.md). ST-W-037 now names ST-W-044 and ST-W-050 as counterparts." },
       "owner": null
     },
     {
@@ -234,6 +238,7 @@
       "authoring": "Nothing beyond the false-only entries that name a missing mechanism (GAP-W-10, GAP-W-11, GAP-W-13, GAP-W-16).",
       "wouldNeed": 0,
       "recommendation": { "mark": "leave out", "why": "Not a gap of its own: the missing mechanisms are each listed above, and GAP-W-10 is the one recommended for authoring." },
+      "closed": { "by": ["ST-W-048"], "date": "2026-12-03", "how": "Closed by GAP-W-10's statement: ST-W-048 is a second mechanism claim on a knowledge node (beside ST-W-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model, so wildfire still has one mechanism claim true in the model." },
       "owner": null
     },
     {

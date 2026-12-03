@@ -553,6 +553,30 @@
    "date": "2026-12-01"
   },
   {
+   "id": "ST-W-048",
+   "decision": "approve",
+   "original": "Fire climbs a hill fast because the flames below heat and dry the plants above them.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "ST-W-049",
+   "decision": "approve",
+   "original": "Every kind of vegetation in the model can burn.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "ST-W-050",
+   "decision": "approve",
+   "original": "A strong enough wind can carry a fire across a fireline.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-03"
+  },
+  {
    "id": "ST-X-001",
    "decision": "approve",
    "original": "I can change several settings at once and still tell which one caused the difference.",

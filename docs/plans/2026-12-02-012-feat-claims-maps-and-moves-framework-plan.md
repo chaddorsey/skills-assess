@@ -245,7 +245,7 @@ rule).
   **Done when:** every approved statement is in exactly one of the two lists; a test fails if a
   record names a variable the simulation's settings do not have; the sheet for each simulation is
   printed and the owner's answers are recorded.
-- [ ] **G2: The gap sheet.** For each simulation: learning points with no statement; relationships
+- [x] **G2: The gap sheet.** For each simulation: learning points with no statement; relationships
   that exist only as a false statement; systems aspects with no claim behind them (a wildfire whole
   claim, true mechanisms, interactions among three factors, change over time, the model's limits).
   The owner marks each: author a statement, leave out, or later. Statements to author go through
@@ -375,6 +375,12 @@ Each has the orchestrator's recommendation first.
 - Every generator in this plan, run twice, leaves identical bytes.
 - `git diff --exit-code -- fixtures/wildfire-model apps/activity/src/engine/external/snapshot.schema.json`
   exits 0 on the final commit, and the C8 replay's default output is byte-identical.
+  **Amended 2026-12-03:** `snapshot.schema.json` is taken out of this check. Its list of idea
+  targets is the list of approved wildfire statements, and the owner approved three new ones in unit
+  G2 (ST-W-048, 049, 050), so its bytes changed on purpose (sha1 `e5d4a62d29e2…` to
+  `92da849dbc33…`; `docs/completion/012-G2b.md`). The check that remains: `git diff --exit-code --
+  fixtures/wildfire-model` exits 0, the schema regenerates to identical bytes on two runs, and the
+  replay's default output is byte-identical.
 - No field in any new type is a score, level, percentage or average (a no-score test per type).
 - Every sheet the owner reviews has the owner's answers recorded in its unit's completion note.
 - Each new end-to-end spec passes three times, one at a time.

@@ -33,36 +33,36 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 
 **Recommendations at a glance:**
 
-| Gap | Kind | Recommendation | New statements if authored |
-|---|---|---|---|
-| GAP-W-01 | no-statement | later | 1 |
-| GAP-W-02 | no-statement | leave out | 1 |
-| GAP-W-03 | no-statement | leave out | 1 |
-| GAP-W-04 | no-statement | leave out | 1 |
-| GAP-W-05 | no-statement | leave out | 1 |
-| GAP-W-06 | no-statement | leave out | 1 |
-| GAP-W-07 | rival-only | leave out | 1 |
-| GAP-W-08 | rival-only | leave out | 1 |
-| GAP-W-09 | rival-only | leave out | 1 |
-| GAP-W-10 | false-only | author | 1 |
-| GAP-W-11 | false-only | later | 1 |
-| GAP-W-12 | false-only | author | 1 |
-| GAP-W-13 | false-only | later | 1 |
-| GAP-W-14 | false-only | later | 1 |
-| GAP-W-15 | false-only | author | 1 |
-| GAP-W-16 | false-only | later | 1 |
-| GAP-W-17 | node-question | later | 0 |
-| GAP-W-18 | claim-kind | later | 1 |
-| GAP-W-19 | claim-kind | leave out | 0 |
-| GAP-W-20 | claim-kind | leave out | 0 |
-| GAP-W-21 | three-factors | later | 1 |
-| GAP-W-22 | over-time | later | 1 |
-| GAP-W-23 | model-limits | leave out | 1 |
-| GAP-W-24 | not-in-sources | leave out | 0 |
-| GAP-W-25 | about-group | leave out | 0 |
-| GAP-W-26 | scope | leave out | 0 |
-| GAP-C-01 | scope | leave out | 0 |
-| GAP-C-02 | scope | later | 0 |
+| Gap | Kind | Recommendation | New statements if authored | Closed by |
+|---|---|---|---|---|
+| GAP-W-01 | no-statement | later | 1 |  |
+| GAP-W-02 | no-statement | leave out | 1 |  |
+| GAP-W-03 | no-statement | leave out | 1 |  |
+| GAP-W-04 | no-statement | leave out | 1 |  |
+| GAP-W-05 | no-statement | leave out | 1 |  |
+| GAP-W-06 | no-statement | leave out | 1 |  |
+| GAP-W-07 | rival-only | leave out | 1 |  |
+| GAP-W-08 | rival-only | leave out | 1 |  |
+| GAP-W-09 | rival-only | leave out | 1 |  |
+| GAP-W-10 | false-only | author | 1 | ST-W-048 (2026-12-03) |
+| GAP-W-11 | false-only | later | 1 |  |
+| GAP-W-12 | false-only | author | 1 | ST-W-049 (2026-12-03) |
+| GAP-W-13 | false-only | later | 1 |  |
+| GAP-W-14 | false-only | later | 1 |  |
+| GAP-W-15 | false-only | author | 1 | ST-W-050 (2026-12-03) |
+| GAP-W-16 | false-only | later | 1 |  |
+| GAP-W-17 | node-question | later | 0 |  |
+| GAP-W-18 | claim-kind | later | 1 |  |
+| GAP-W-19 | claim-kind | leave out | 0 | ST-W-048 (2026-12-03) |
+| GAP-W-20 | claim-kind | leave out | 0 |  |
+| GAP-W-21 | three-factors | later | 1 |  |
+| GAP-W-22 | over-time | later | 1 |  |
+| GAP-W-23 | model-limits | leave out | 1 |  |
+| GAP-W-24 | not-in-sources | leave out | 0 |  |
+| GAP-W-25 | about-group | leave out | 0 |  |
+| GAP-W-26 | scope | leave out | 0 |  |
+| GAP-C-01 | scope | leave out | 0 |  |
+| GAP-C-02 | scope | later | 0 |  |
 
 **How each kind is found in the data** (the check, `checkGaps`, re-derives every list and count):
 
@@ -201,17 +201,18 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Five misconception statements give a mechanism for uphill spread (gravity, a rolling ball, more oxygen, warmer air, more fuel at the top); the mechanism the teacher edition gives is not an approved statement.
 - **Evidence:**
   - ST-W-011 (K-LP-W-C4, knowledge; pages a2p5): "A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom."
-  - G1 gap record ST-W-012 (mechanism; in the model: false; node MC-W-gravity): "Fire runs faster downhill because gravity pulls it down." Gap: "The mechanism the curriculum gives for uphill spread is stated nowhere as an approved statement (the teacher edition gives it on A2P5, te:W:26826)."
-  - G1 gap record ST-W-013 (mechanism; in the model: false; node MC-W-ball-rolling): "A fire is like a ball: it goes downhill faster than uphill." Gap: "The mechanism for uphill spread is stated nowhere as an approved statement."
-  - G1 gap record ST-W-014 (mechanism; in the model: false; node MC-W-more-oxygen-at-top): "There is more oxygen at the top of a mountain, so a fire that starts there burns faster." Gap: "The mechanism for uphill spread is stated nowhere as an approved statement."
-  - G1 gap record ST-W-015 (mechanism; in the model: false; node MC-W-warmer-at-top): "It is hotter at the top of the mountain, so a fire that starts there spreads faster." Gap: "The mechanism for uphill spread is stated nowhere as an approved statement."
-  - G1 gap record ST-W-020 (mechanism; in the model: false; node MC-W-more-fuel-at-top): "There is more vegetation at the top of the mountain, so the fire spreads faster from there." Gap: "The mechanism for uphill spread is stated nowhere as an approved statement."
+  - G1 gap record ST-W-012 (mechanism; in the model: false; node MC-W-gravity): "Fire runs faster downhill because gravity pulls it down." Gap closed: its counterpart is now ST-W-011, ST-W-048.
+  - G1 gap record ST-W-013 (mechanism; in the model: false; node MC-W-ball-rolling): "A fire is like a ball: it goes downhill faster than uphill." Gap closed: its counterpart is now ST-W-011, ST-W-048.
+  - G1 gap record ST-W-014 (mechanism; in the model: false; node MC-W-more-oxygen-at-top): "There is more oxygen at the top of a mountain, so a fire that starts there burns faster." Gap closed: its counterpart is now ST-W-011, ST-W-048.
+  - G1 gap record ST-W-015 (mechanism; in the model: false; node MC-W-warmer-at-top): "It is hotter at the top of the mountain, so a fire that starts there spreads faster." Gap closed: its counterpart is now ST-W-011, ST-W-048.
+  - G1 gap record ST-W-020 (mechanism; in the model: false; node MC-W-more-fuel-at-top): "There is more vegetation at the top of the mountain, so the fire spreads faster from there." Gap closed: its counterpart is now ST-W-011, ST-W-048.
   - Teacher guidance tg:W:26826:1 (a2p5)
   - Quote, tg:W:26826:1: "Fire moves more quickly uphill because the trees and other vegetation burning at the base of the hill preheat and dry out the trees right above them."
 - **Note:** ST-W-011 states the effect (uphill is faster), not the mechanism. The model shows the effect; whether it shows the preheating itself is for unit G3 (ST-W-012 carries S6 in its claim record).
 - **Authoring it would involve:** One true mechanism statement taken from the teacher edition's explanation on a2p5, to go through the statement wording review, with G3 saying what in the model can show it.
 - **New statements if authored:** 1
 - **Recommendation: author.** A source states it (quote above), five rival statements wait for it, and it is the second true mechanism claim wildfire would have (GAP-W-19).
+- **Closed on 2026-12-03 by ST-W-048.** The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-W-048 (plan 012 G2b, docs/completion/012-G2b.md). ST-W-012, 013, 014, 015 and 020 now name ST-W-048 as a counterpart; its claim record leaves the mechanism unknown in the model.
 - Owner: author | leave out | later
 
 ### GAP-W-11 · false-only
@@ -230,10 +231,11 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** That every vegetation in the model burns is not an approved statement; ST-W-018 has no true counterpart.
 - **Evidence:**
   - Node MC-W-some-fuels-wont-burn: "Some kinds of vegetation can't burn at all, or only certain things count as fuel (our wording)"
-  - G1 gap record ST-W-018 (effect; in the model: false; node MC-W-some-fuels-wont-burn): "Some kinds of vegetation cannot burn at all." Gap: "That every vegetation in the model burns is stated nowhere as its own statement."
+  - G1 gap record ST-W-018 (effect; in the model: false; node MC-W-some-fuels-wont-burn): "Some kinds of vegetation cannot burn at all." Gap closed: its counterpart is now ST-W-049.
 - **Authoring it would involve:** One true statement about every vegetation burning in the model, to go through the statement wording review.
 - **New statements if authored:** 1
 - **Recommendation: author.** The node's tested_by settles it in the model (three zones of grass, shrub and forest, run to the end), and ST-W-018 is posed on a3p2 with nothing true beside it.
+- **Closed on 2026-12-03 by ST-W-049.** The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-W-049 (plan 012 G2b, docs/completion/012-G2b.md). ST-W-018 now names ST-W-049 as its counterpart.
 - Owner: author | leave out | later
 
 ### GAP-W-13 · false-only
@@ -264,12 +266,13 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** That a strong wind can carry a fire across a fireline is not an approved statement; ST-W-037's counterpart ST-W-044 covers drought only.
 - **Evidence:**
   - ST-W-044 (K-LP-W-C8, knowledge; pages a5p5): "Severe drought makes a wildfire harder to contain than a moderate drought does."
-  - G1 gap record ST-W-037 (condition; in the model: false; node MC-W-mitigation-always-works): "A fireline always stops a fire once the fire reaches it." Gap: "That a strong wind can carry a fire across a fireline is stated nowhere as its own statement."
+  - G1 gap record ST-W-037 (condition; in the model: false; node MC-W-mitigation-always-works): "A fireline always stops a fire once the fire reaches it." Gap closed: its counterpart is now ST-W-044, ST-W-050.
   - Teacher guidance tg:W:27814:1 (a4p4)
   - Quote, tg:W:27814:1: "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction."
 - **Authoring it would involve:** One true condition statement about wind and firelines, to go through the statement wording review.
 - **New statements if authored:** 1
 - **Recommendation: author.** Both the node's tested_by and a teacher-edition answer from a run (quote above) say the model shows it; ST-W-037 is posed on a4p4 with only a drought claim beside it.
+- **Closed on 2026-12-03 by ST-W-050.** The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-W-050 (plan 012 G2b, docs/completion/012-G2b.md). ST-W-037 now names ST-W-044 and ST-W-050 as counterparts.
 - Owner: author | leave out | later
 
 ### GAP-W-16 · false-only
@@ -305,7 +308,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Wildfire has no claim of kind whole: no approved statement says how the factors together decide a fire. The systems profile's S5 cell is rated weak for that reason.
 - **Evidence:**
   - LP-W-C4: "W4. Factors influencing wildfire formation and progression are drought, vegetation type, topography, wind strength & direction, and so on."
-    - Pages that list it: a2p3, a2p4, a2p5, a3p2, a3p3, a3p4, a3p5. Statements on its node: ST-W-001, ST-W-006, ST-W-011, ST-W-016. Misconception statements that compete with its node: ST-W-003, ST-W-007, ST-W-008, ST-W-010, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-023, ST-W-025, ST-W-027, ST-W-029.
+    - Pages that list it: a2p3, a2p4, a2p5, a3p2, a3p3, a3p4, a3p5. Statements on its node: ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049. Misconception statements that compete with its node: ST-W-003, ST-W-007, ST-W-008, ST-W-010, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-023, ST-W-025, ST-W-027, ST-W-029.
   - ct-evidence.json wildfire-model S5 (Reasoning from parts to the whole): fit **weak**. Note: "No wildfire statement is classified `whole` in claim-kinds.json, so no answer to a posed statement evidences this; only words can."
   - Claim kind: whole
   - Counts: claims 0; knowledge 0; trueInModel 0
@@ -328,6 +331,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** Nothing beyond the false-only entries that name a missing mechanism (GAP-W-10, GAP-W-11, GAP-W-13, GAP-W-16).
 - **New statements if authored:** 0
 - **Recommendation: leave out.** Not a gap of its own: the missing mechanisms are each listed above, and GAP-W-10 is the one recommended for authoring.
+- **Closed on 2026-12-03 by ST-W-048.** Closed by GAP-W-10's statement: ST-W-048 is a second mechanism claim on a knowledge node (beside ST-W-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model, so wildfire still has one mechanism claim true in the model.
 - Owner: author | leave out | later
 
 ### GAP-W-20 · claim-kind

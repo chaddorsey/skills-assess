@@ -90,13 +90,15 @@ describe("which statements each wildfire page can pose (FRAMEWORK part 7 rules 1
     expect(table).toEqual({
       a2p3: { statements: 6, poseable: ["ST-W-001 compare", "ST-W-002 compare", "ST-W-003 rival", "ST-W-005 rival", "ST-X-001 rival"] },
       a2p4: { statements: 5, poseable: ["ST-W-006 compare", "ST-W-008 rival", "ST-W-009 compare", "ST-W-010 rival"] },
-      a2p5: { statements: 6, poseable: ["ST-W-011 compare", "ST-W-012 rival", "ST-W-013 rival", "ST-W-014 rival", "ST-W-015 rival", "ST-X-003 rival"] },
-      a3p2: { statements: 5, poseable: ["ST-W-016 compare", "ST-W-018 rival", "ST-W-019 rival", "ST-W-020 rival"] },
+      // Plan 012 G2b (2026-12-03): ST-W-048 (a2p5), ST-W-049 (a3p2) and ST-W-050 (a4p4), approved by the owner, each a
+      // knowledge statement beside testable rivals on its page.
+      a2p5: { statements: 7, poseable: ["ST-W-011 compare", "ST-W-012 rival", "ST-W-013 rival", "ST-W-014 rival", "ST-W-015 rival", "ST-W-048 compare", "ST-X-003 rival"] },
+      a3p2: { statements: 6, poseable: ["ST-W-016 compare", "ST-W-018 rival", "ST-W-019 rival", "ST-W-020 rival", "ST-W-049 compare"] },
       a3p3: { statements: 3, poseable: ["ST-W-021 compare", "ST-W-022 rival"] },
       a3p4: { statements: 4, poseable: ["ST-W-024 compare", "ST-W-025 rival", "ST-W-026 rival", "ST-W-027 rival"] },
       a3p5: { statements: 3, poseable: [] },
       a4p1: { statements: 6, poseable: ["ST-W-031 compare", "ST-W-032 rival", "ST-W-033 compare", "ST-W-034 rival", "ST-W-035 rival", "ST-X-002 rival"] },
-      a4p4: { statements: 5, poseable: ["ST-W-036 compare", "ST-W-037 rival", "ST-W-039 compare", "ST-W-040 rival"] },
+      a4p4: { statements: 6, poseable: ["ST-W-036 compare", "ST-W-037 rival", "ST-W-039 compare", "ST-W-040 rival", "ST-W-050 compare"] },
       a4p6: { statements: 3, poseable: [] },
       // Plan 012 G2: ST-W-044 compare, since MC-W-mitigation-always-works competes with K-LP-W-C8 (owner, G1 review item 5).
       a5p5: { statements: 5, poseable: ["ST-W-044 compare", "ST-W-045 rival"] },
@@ -379,13 +381,14 @@ describe("procedure statements (plan 007, amendment 18)", () => {
     expect(without).toEqual({
       a2p3: ["ST-W-001", "ST-W-003"],
       a2p4: ["ST-W-006", "ST-W-008", "ST-W-010"],
-      a2p5: ["ST-W-011", "ST-W-012", "ST-W-013", "ST-W-014", "ST-W-015", "ST-X-003"],
-      a3p2: ["ST-W-016", "ST-W-018", "ST-W-019", "ST-W-020"],
+      // Plan 012 G2b (2026-12-03): ST-W-048, ST-W-049 and ST-W-050 added (approved by the owner; none is on a procedure node).
+      a2p5: ["ST-W-011", "ST-W-012", "ST-W-013", "ST-W-014", "ST-W-015", "ST-W-048", "ST-X-003"],
+      a3p2: ["ST-W-016", "ST-W-018", "ST-W-019", "ST-W-020", "ST-W-049"],
       a3p3: ["ST-W-021", "ST-W-022"],
       a3p4: ["ST-W-024", "ST-W-025", "ST-W-026", "ST-W-027"],
       a3p5: [],
       a4p1: ["ST-W-031", "ST-W-033", "ST-W-034", "ST-W-035"],
-      a4p4: ["ST-W-036", "ST-W-037", "ST-W-039", "ST-W-040"],
+      a4p4: ["ST-W-036", "ST-W-037", "ST-W-039", "ST-W-040", "ST-W-050"],
       a4p6: [],
       a5p5: ["ST-W-044", "ST-W-045"], // ST-W-044 added by plan 012 G2's edge MC-W-mitigation-always-works -> K-LP-W-C8
     });

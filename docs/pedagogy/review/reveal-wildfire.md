@@ -15,10 +15,10 @@ comparison is the counterpart's, the block points there.
 
 | | Count | Claims |
 |---|---|---|
-| Claim records | 28 | |
-| Revealable (conditions written, own or the counterpart's) | 24 | |
+| Claim records | 31 | |
+| Revealable (conditions written, own or the counterpart's) | 27 | |
 | Not showable in this simulation (cannotShow) | 4 | ST-W-007, ST-W-023, ST-W-029, ST-W-038 |
-| Unknown in the model (with what would settle it) | 7 | ST-W-007, ST-W-023, ST-W-024, ST-W-027, ST-W-029, ST-W-036, ST-W-038 |
+| Unknown in the model (with what would settle it) | 8 | ST-W-007, ST-W-023, ST-W-024, ST-W-027, ST-W-029, ST-W-036, ST-W-038, ST-W-048 |
 | Revealable, but no page offers everything | 0 |  |
 
 **By page.** "All": the page offers every setting, value, tool and display the claim's comparison needs. "Part": it lacks
@@ -26,17 +26,17 @@ exactly one of them; the claim's block says which.
 
 | Page | All: count | All: claims | Part: count |
 |---|---|---|---|
-| a2p3 | 14 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-027 | 4 |
-| a2p4 | 14 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-027 | 4 |
-| a2p5 | 12 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-020, ST-W-027 | 5 |
-| a3p2 | 6 | ST-W-001, ST-W-006, ST-W-010, ST-W-016, ST-W-018, ST-W-027 | 9 |
-| a3p3 | 17 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-027, ST-W-028 | 1 |
-| a3p4 | 18 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028 | 0 |
-| a3p5 | 18 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028 | 0 |
-| a4p1 | 6 | ST-W-001, ST-W-006, ST-W-010, ST-W-016, ST-W-018, ST-W-027 | 9 |
-| a4p4 | 20 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-027, ST-W-028, ST-W-036, ST-W-039, ST-W-041 | 4 |
-| a4p6 | 21 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-039, ST-W-041 | 3 |
-| a5p5 | 24 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-037, ST-W-039, ST-W-041, ST-W-044, ST-W-045 | 0 |
+| a2p3 | 15 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-027, ST-W-048 | 6 |
+| a2p4 | 15 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-027, ST-W-048 | 6 |
+| a2p5 | 13 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-020, ST-W-027, ST-W-048 | 7 |
+| a3p2 | 6 | ST-W-001, ST-W-006, ST-W-010, ST-W-016, ST-W-018, ST-W-027 | 12 |
+| a3p3 | 19 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-027, ST-W-028, ST-W-048, ST-W-049 | 2 |
+| a3p4 | 20 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-048, ST-W-049 | 1 |
+| a3p5 | 20 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-048, ST-W-049 | 1 |
+| a4p1 | 6 | ST-W-001, ST-W-006, ST-W-010, ST-W-016, ST-W-018, ST-W-027 | 12 |
+| a4p4 | 23 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-027, ST-W-028, ST-W-036, ST-W-039, ST-W-041, ST-W-048, ST-W-049, ST-W-050 | 4 |
+| a4p6 | 24 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-039, ST-W-041, ST-W-048, ST-W-049, ST-W-050 | 3 |
+| a5p5 | 27 | ST-W-001, ST-W-003, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-021, ST-W-022, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-037, ST-W-039, ST-W-041, ST-W-044, ST-W-045, ST-W-048, ST-W-049, ST-W-050 | 0 |
 
 **Named places and times** (no id in the code; G1's question 8, the owner's ruling):
 
@@ -52,7 +52,7 @@ exactly one of them; the claim's block says which.
 - `fire-line` (place): the cells of a fire line the student drew, and the land on its far side (data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "see whether the fire crosses it")
 - `ahead-of-fire` (place): a place in the fire's path that is not yet burning (data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "Place a fireline ahead of the fire")
 
-**Flags:** 9 claims carry at least one (ST-W-008, ST-W-011, ST-W-021, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-037, ST-W-044); each is in its block.
+**Flags:** 11 claims carry at least one (ST-W-008, ST-W-011, ST-W-021, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-037, ST-W-044, ST-W-048, ST-W-050); each is in its block.
 
 ## Claims
 
@@ -222,7 +222,7 @@ exactly one of them; the claim's block says which.
 - **Offered in full on:** a2p3, a2p4, a3p2, a3p3, a3p4, a3p5, a4p1, a4p4, a4p6, a5p5
   - in part on a2p5: missing vegetation Grass
 - Note: Forest With Suppression is a fourth kind; the tested_by does not name it.
-- Note: Its true counterpart is stated nowhere (G1: counterpart none, a gap for G2), so the conditions are its own tested_by's.
+- Note: Its true counterpart is ST-W-049 (approved 2026-12-03, plan 012 G2b; until then stated nowhere, G1's gap for G2). The conditions stay its own tested_by's; ST-W-049's entry adds the fourth vegetation.
 - Owner: approve | change:
 
 ### ST-W-020 · mechanism · misconception · in the model: false
@@ -373,7 +373,7 @@ exactly one of them; the claim's block says which.
 - **Offered in full on:** a5p5
   - in part on a4p4: missing drought Severe Drought
   - in part on a4p6: missing drought Severe Drought
-- Note: Its counterpart is ST-W-044 (G1). Not pointed there: its own tested_by sets out this comparison.
+- Note: Its counterparts are ST-W-044 (G1) and ST-W-050 (approved 2026-12-03, plan 012 G2b). Not pointed at either: its own tested_by sets out this comparison.
 - **Flag:** docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): "A fire-line cell blocks spread unless the burning source cell's burn index is High", and "Grass and Forest never reach High, so lines always hold against them". The tested_by names no vegetation; which vegetation is held may decide what this comparison can show. For the owner.
 - Owner: approve | change:
 
@@ -447,4 +447,73 @@ exactly one of them; the claim's block says which.
 
 - **Revealed by the counterpart's comparison:** see ST-W-044. Telling it from ST-W-044 takes the severe-drought half of ST-W-044's comparison: runs with and without the tools at Severe Drought.
 - Note: Its node's tested_by ("Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it") is ST-W-037's entry.
+- Owner: approve | change:
+
+### ST-W-048 · mechanism · knowledge · in the model: unknown
+
+> Fire climbs a hill fast because the flames below heat and dry the plants above them.
+
+- **Compare:** between zones in one run or between runs
+- **Change:** `spark-position`: top against bottom
+  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 694, "In Zone 1, place a spark at the bottom of a mountain."; data: docs/pedagogy/wildfire-model/PAGES.md line 696, "In Zone 2, place a spark at the top of a mountain."
+- **Hold:** `terrain` at Mountains; `vegetation` the same; `drought` the same; `wind-speed` the same; `wind-direction` the same
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-ball-rolling].tested_by[wildfire-model], "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind"
+- **Read:** which zone's line on the graph is steeper (display `graph`, outcome `spread`, at `zone`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
+- **Read:** how far across the mountain each fire has burned (display `map`, at `burned`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-ball-rolling].tested_by[wildfire-model], "compare which zone's line on the graph is steeper"; reading: The wording is about reaching the far side; the map shows where each fire has burned.
+- **Runs or zones:** 2. One spark at the bottom and one at the top: two zones on mountain terrain, or two runs.
+- **Offered in full on:** a2p3, a2p4, a2p5, a3p3, a3p4, a3p5, a4p4, a4p6, a5p5
+  - in part on a3p2: missing terrain at Mountains
+  - in part on a4p1: missing terrain at Mountains
+- **Would settle it (a measurement, not a prediction):** No observation in the running simulation settles the mechanism: none of the page table's displays (graph, vegetation key, zone lines, burn index, town markers) or the map shows the plants above the fire heating or drying. What can be observed is the effect, by ST-W-011's comparison (above). Whether the model's spread computation stands for the heating and drying is a question about its code, which docs/research/pedagogy/12-presets.md 5.2 reads only as "Slope raises these". (data: docs/research/pedagogy/12-presets.md line 558, "Slope raises these."; reading: The displays are the WildfireDisplay union of packages/contracts/src/sims/wildfire-page-table.ts; none is a view of fuel heat or moisture ahead of the fire.)
+- Note: The conditions are ST-W-011's (the effect the mechanism explains). Claim record: unknown in the model (the mechanism is stated by the teacher edition, not shown by a run).
+- **Flag:** The page table records that a run does not keep the words top and bottom: the reporting layer classes each spark as top, bottom, neither or unknown from its position (packages/contracts/src/sims/wildfire-page-table.ts, a2p5: "a spark the student places 'at the bottom' may be classified otherwise").
+- Owner: approve | change:
+
+### ST-W-049 · effect · knowledge · in the model: true
+
+> Every kind of vegetation in the model can burn.
+
+- **Compare:** between zones in one run or between runs
+- **Change:** `vegetation`: Grass against Shrub against Forest against Forest With Suppression
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model], "Set grass, shrub and forest in three zones"; data: apps/activity/src/engine/facts/setup.ts line 16, "export const VEGETATIONS = ["Grass", "Shrub", "Forest", "Forest With Suppression"] as const;"
+- **Hold:** `drought` the same; `terrain` the same; `wind-speed` the same; `wind-direction` the same
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model], "with identical drought, terrain and wind"
+- **Read:** whether some cells of each zone have burned (display `map`, at `burned`, `zone`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
+- **Read:** whether each zone's line rises above zero (display `graph`, outcome `burned-area`, at `zone`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model], "run to the end; check whether every zone burns, even if the rate differs"
+- **Runs or zones:** 4. Four kinds of vegetation, one zone or run each; no page has more than three zones, so at least two runs.
+- **Offered in full on:** a3p3, a3p4, a3p5, a4p4, a4p6, a5p5
+  - in part on a2p3: missing vegetation Forest With Suppression
+  - in part on a2p4: missing vegetation Forest With Suppression
+  - in part on a2p5: missing vegetation Grass; Forest With Suppression
+  - in part on a3p2: missing vegetation Forest With Suppression
+  - in part on a4p1: missing vegetation Forest With Suppression
+- Note: The conditions are its rival ST-W-018's tested_by, with Forest With Suppression added because the claim says every kind.
+- Note: The statement is posed on a3p2 (its rival's page), which offers three of the four kinds.
+- Owner: approve | change:
+
+### ST-W-050 · condition · knowledge · in the model: true
+
+> A strong enough wind can carry a fire across a fireline.
+
+- **Compare:** between runs
+- **Change:** `wind-speed`: 0 mph against 30 mph
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind"; data: docs/pedagogy/store/teacher-guidance.json entries[tg:W:27814:1].expects, "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction."
+- **Hold:** the `fireline-button` tool at used; `terrain` the same; `vegetation` the same; `drought` the same; `spark-position` the same
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "Place a fireline ahead of the fire"
+- **Read:** whether the fire burns on the far side of the fire line (display `map`, at `fire-line`, `ahead-of-fire`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-mitigation-always-works].tested_by[wildfire-model], "see whether the fire crosses it"
+- **Runs or zones:** 2. The same fireline in a calm run and in a run at the strongest wind; a run holds one wind speed for the whole map.
+- **Offered in full on:** a4p4, a4p6, a5p5
+  - in part on a2p3: missing tool fireline-button
+  - in part on a2p4: missing tool fireline-button
+  - in part on a2p5: missing tool fireline-button
+  - in part on a3p2: missing tool fireline-button
+  - in part on a3p3: missing tool fireline-button
+  - in part on a3p4: missing tool fireline-button
+  - in part on a3p5: missing tool fireline-button
+  - in part on a4p1: missing tool fireline-button
+- Note: Drought is held, not changed with the wind as in ST-W-037's tested_by: the statement names wind alone.
+- **Flag:** docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): "A fire-line cell blocks spread unless the burning source cell's burn index is High", and "Grass and Forest never reach High, so lines always hold against them". The tested_by names no vegetation; which vegetation is held may decide what this comparison can show. For the owner.
 - Owner: approve | change:

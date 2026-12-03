@@ -22,21 +22,21 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 
 | | Count |
 |---|---|
-| Approved statements | 53 |
-| Claims (this sheet) | 28 |
+| Approved statements | 56 |
+| Claims (this sheet) | 31 |
 | "About" statements (not claims; listed at the end) | 25 |
-| Claims of kind effect | 11 |
-| Claims of kind condition | 5 |
+| Claims of kind effect | 12 |
+| Claims of kind condition | 6 |
 | Claims of kind interaction | 2 |
-| Claims of kind mechanism | 10 |
+| Claims of kind mechanism | 11 |
 | Claims of kind whole | 0 |
-| Knowledge / misconception statements | 11 / 17 |
-| True in the model / false / unknown | 9 / 12 / 7 |
-| Misconception statements whose true claim is stated nowhere (counterpart: none) | 4: ST-W-018, ST-W-023, ST-W-029, ST-W-038 |
+| Knowledge / misconception statements | 14 / 17 |
+| True in the model / false / unknown | 11 / 12 / 8 |
+| Misconception statements whose true claim is stated nowhere (counterpart: none) | 3: ST-W-023, ST-W-029, ST-W-038 |
 | Misconception statements whose counterpart is on a node they do not compete with | 0 |
-| Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 12: ST-W-007, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-023, ST-W-027, ST-W-029, ST-W-037, ST-W-038 |
-| Claims with a cause, outcome or direction left empty | 8 |
-| Claims with at least one flag | 12 |
+| Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 5: ST-W-007, ST-W-023, ST-W-027, ST-W-029, ST-W-038 |
+| Claims with a cause, outcome or direction left empty | 9 |
+| Claims with at least one flag | 15 |
 
 **The vocabulary** a relation may name (read from the code by the script):
 
@@ -83,7 +83,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by)
   - tested_by of MC-W-spark-location-irrelevant, settles model: "Run the same setup twice, spark in a different zone place each time, and compare which towns or zones burn first"
   - tested_by of MC-W-wind-not-slope, settles model: "the base-start fire is still faster with no wind" (Where the spark sits on a slope changes spread.)
-- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016); K-LP-W-R1 (ST-W-002, ST-W-009, ST-W-017, ST-W-030)
+- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049); K-LP-W-R1 (ST-W-002, ST-W-009, ST-W-017, ST-W-030)
 - **Counterpart (reading):** ST-W-011: Where the spark starts on a hill changes how fast the fire crosses it.
   - Note: No statement says it for a spark moved within a flat zone.
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
@@ -119,7 +119,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: unknown** (misconception-statement, teacher-edition, tested_by)
   - teacher edition tg:W:27664:1 (a2p4), settles model: "The student should see that more area is burned with a 20 mph windspeed." (Settles it only if the air blowing past is read as the wind.)
   - tested_by of MC-W-oxygen-role-unclear, settles model-cannot-show: "an oxygen variable independent of wind"
-- **Competes with (data):** K-LP-W-R2 (ST-W-004); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016)
+- **Competes with (data):** K-LP-W-R2 (ST-W-004); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049)
 - **Counterpart (reading):** ST-W-006: Wind changes how the fire burns.
   - Gap (for unit G2): What air (oxygen) does in a fire is stated nowhere as its own statement.
 - **Dimensions:** none
@@ -139,7 +139,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - Note: The wording credits the wind but does not say its speed or its direction.
 - **In the model: false** (misconception-statement, tested_by)
   - tested_by of MC-W-wind-not-slope, settles model: "Set wind to 0 mph in both zones, then place one spark at the bottom and one at the top of the same mountain and compare spread; the base-start fire is still faster with no wind"
-- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016); K-LP-W-R2 (ST-W-004)
+- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049); K-LP-W-R2 (ST-W-004)
 - **Counterpart (reading):** ST-W-011: The slope changes spread with no wind.
 - **Dimensions:** space (terrain; data: FRAME_VARIABLE_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).)
@@ -157,7 +157,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by, teacher-edition)
   - tested_by of MC-X-causes-dont-add, settles model: "Run wind only, dryness only, then both on the same terrain and vegetation and check whether the effects line up the same way each time"
   - teacher edition tg:W:27664:1 (a2p4), settles model: "The student should see that more area is burned with a 20 mph windspeed."
-- **Competes with (data):** K-LP-W-R5 (ST-W-024); K-LP-F-R5 (no statement here); K-LP-W-R1 (ST-W-002, ST-W-009, ST-W-017, ST-W-030); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016)
+- **Competes with (data):** K-LP-W-R5 (ST-W-024); K-LP-F-R5 (no statement here); K-LP-W-R1 (ST-W-002, ST-W-009, ST-W-017, ST-W-030); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049)
 - **Counterpart (reading):** ST-W-006: A stronger wind makes the fire burn more acres in the same time.
   - Note: ST-W-006 is on K-LP-W-C4. The competes-with edge from MC-X-causes-dont-add to K-LP-W-C4 was added in plan 012 unit G2, on the owner's agreement in G1's review (item 5).
 - **Dimensions:** time (spread; data: FRAME_OUTCOME_DIMENSION)
@@ -190,9 +190,8 @@ idea without tying it to the simulation settles the science only, and the claim 
   - `spark-position` (bottom → top) → `spread`: increases; mechanism named: gravity pulls the fire down
 - **In the model: false** (misconception-statement, tested_by)
   - tested_by of MC-W-gravity, settles model: "the model has no gravity setting, and the base-start fire is the faster one"
-- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016); K-LP-W-R2 (ST-W-004)
-- **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.
-  - Gap (for unit G2): The mechanism the curriculum gives for uphill spread is stated nowhere as an approved statement (the teacher edition gives it on A2P5, te:W:26826).
+- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049); K-LP-W-R2 (ST-W-004)
+- **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.; ST-W-048: The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b).
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).); S6 (reading: The wildfire S6 cell's example is 'the model has no gravity setting, so how would I know?' (ct-evidence.json, sims.wildfire-model.matrix.systems-reasoning.S6.example).)
 - **Flag:** The named cause, gravity, is not in the model (tested_by).
@@ -209,9 +208,8 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by)
   - tested_by of MC-W-ball-rolling, settles model: "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper"
   - tested_by of MC-W-gravity, settles model: "the base-start fire is the faster one"
-- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016); K-LP-W-R2 (ST-W-004)
-- **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.
-  - Gap (for unit G2): The mechanism for uphill spread is stated nowhere as an approved statement.
+- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049); K-LP-W-R2 (ST-W-004)
+- **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.; ST-W-048: The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b).
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - Owner: approve | change:
@@ -227,9 +225,8 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by)
   - tested_by of MC-W-more-oxygen-at-top, settles model: "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper"
   - tested_by of MC-W-gravity, settles model: "the base-start fire is the faster one"
-- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016); K-LP-W-R2 (ST-W-004)
-- **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.
-  - Gap (for unit G2): The mechanism for uphill spread is stated nowhere as an approved statement.
+- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049); K-LP-W-R2 (ST-W-004)
+- **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.; ST-W-048: The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b).
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - **Flag:** The named cause, oxygen, has no setting in the model (tested_by of MC-W-oxygen-role-unclear: needs an oxygen variable independent of wind).
@@ -246,9 +243,8 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by)
   - tested_by of MC-W-warmer-at-top, settles model: "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind, then compare which zone's line on the graph is steeper"
   - tested_by of MC-W-gravity, settles model: "the base-start fire is the faster one"
-- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016); K-LP-W-R2 (ST-W-004)
-- **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.
-  - Gap (for unit G2): The mechanism for uphill spread is stated nowhere as an approved statement.
+- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049); K-LP-W-R2 (ST-W-004)
+- **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.; ST-W-048: The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b).
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - **Flag:** No setting for air temperature is in the vocabulary; no source says whether the model has one.
@@ -281,10 +277,9 @@ idea without tying it to the simulation settles the science only, and the claim 
   - Note: The claim is that the burned area stays at zero for some vegetation; none of the four directions fits: left null.
 - **In the model: false** (misconception-statement, tested_by)
   - tested_by of MC-W-some-fuels-wont-burn, settles model: "Set grass, shrub and forest in three zones with identical drought, terrain and wind and run to the end; check whether every zone burns, even if the rate differs"
-- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016)
-- **Counterpart (reading): none.** The true claim is stated nowhere as an approved statement.
+- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049)
+- **Counterpart (reading):** ST-W-049: Every kind of vegetation in the model can burn (approved 2026-12-03, plan 012 G2b).
   - Note: Nearest: ST-W-016 compares grass and forest and so takes both to burn.
-  - Gap (for unit G2): That every vegetation in the model burns is stated nowhere as its own statement.
 - **Dimensions:** materials (vegetation; data: FRAME_VARIABLE_DIMENSION); space (burned-area; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - Owner: approve | change:
@@ -300,11 +295,49 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by)
   - tested_by of MC-W-more-fuel-at-top, settles model: "with the same vegetation type in both zones, so fuel is equal and only the slope differs"
   - tested_by of MC-W-gravity, settles model: "the base-start fire is the faster one"
-- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016); K-LP-W-R2 (ST-W-004)
-- **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.
-  - Gap (for unit G2): The mechanism for uphill spread is stated nowhere as an approved statement.
+- **Competes with (data):** K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049); K-LP-W-R2 (ST-W-004)
+- **Counterpart (reading):** ST-W-011: The bottom-start fire is the faster one.; ST-W-048: The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b).
 - **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).)
+- Owner: approve | change:
+
+### ST-W-048 · mechanism · knowledge statement
+
+> Fire climbs a hill fast because the flames below heat and dry the plants above them.
+
+- **Node:** K-LP-W-C4 (the learning point above)
+- **Pages:** a2p5
+- **Relation:** A spark at the bottom of a hill, rather than the top, makes the fire climb faster, because the flames below heat and dry the plants above them.
+  - `spark-position` (top → bottom) → `spread`: increases; mechanism named: the flames below heat and dry the plants above them
+  - Note: The effect is ST-W-011's (bottom start faster); the mechanism is the reason the statement gives, and names no setting.
+- **In the model: unknown** (knowledge-statement, tested_by, teacher-edition)
+  - tested_by of MC-W-gravity, settles model: "the base-start fire is the faster one" (The effect only (as for ST-W-011), not the heating and drying.)
+  - teacher edition tg:W:26826:1 (a2p5), settles science: "Fire moves more quickly uphill because the trees and other vegetation burning at the base of the hill preheat and dry out the trees right above them." (States the mechanism without tying it to a run or to the simulation.)
+  - teacher edition tg:W:27668:1 (a2p5), settles science: "When the spark is at the bottom of a mountain, the fire will preheat the vegetation above." (Names the simulation's spark, but gives the mechanism as an explanation, not as something a run showed.)
+- **Misconception statements that name it as their counterpart:** ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-020
+- **Dimensions:** space (spark-position; data: FRAME_VARIABLE_DIMENSION); time (spread; data: FRAME_OUTCOME_DIMENSION)
+- **Systems:** S1 (reading: It touches a dimension (above).)
+- **Flag:** Unknown in the model: the sources state the mechanism (tg:W:26826:1, tg:W:27668:1) and the model shows the effect (ST-W-011), but no source says the model represents the plants above the fire heating or drying. docs/research/pedagogy/12-presets.md 5.2 reads the model's spread rate (from its code) only as "Slope raises these". For the owner: does the model's slope term count as this mechanism?
+- Owner: approve | change:
+
+### ST-W-049 · effect · knowledge statement
+
+> Every kind of vegetation in the model can burn.
+
+- **Node:** K-LP-W-C4 (the learning point above)
+- **Pages:** a3p2
+- **Relation:** For every kind of vegetation the model offers, some of it burns.
+  - `vegetation` → `burned-area`: (none: see notes)
+  - Note: The claim is that the burned area rises above zero for every vegetation; none of the four directions fits: left null.
+  - Note: Every kind: Grass, Shrub, Forest and Forest With Suppression (VEGETATIONS, apps/activity/src/engine/facts/setup.ts).
+- **In the model: true** (knowledge-statement, teacher-edition)
+  - teacher edition tg:W:26843:1 (a3p2), settles model: "The grass burns the fastest. However, students may also notice that the shrubs burn for a longer time than the grass." (Grass and Shrub, on A3P2.)
+  - teacher edition tg:W:27676:1 (a3p3), settles model: "The simulation shows that the fire spreads farther in the forest with suppression than in the forest without suppression." (Forest and Forest With Suppression, on A3P3.)
+  - teacher edition tg:W:26865:1 (a3p5), settles model: "The burned area in the forest vegetation type has green dots left after the fire has passed through." (Forest, on A3P5.)
+- **Misconception statements that name it as their counterpart:** ST-W-018
+- **Dimensions:** materials (vegetation; data: FRAME_VARIABLE_DIMENSION); space (burned-area; data: FRAME_OUTCOME_DIMENSION)
+- **Systems:** S1 (reading: It touches a dimension (above).)
+- **Flag:** The truth rests on three teacher-edition answers, each about one or two kinds on one page (A3P2, A3P3, A3P5); no source reports all four kinds in one comparison. The node's tested_by (G1's evidence that ST-W-018 is false) sets out the experiment and reports no result, so it is not used here.
 - Owner: approve | change:
 
 ## LP-W-C7
@@ -339,7 +372,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by, teacher-edition)
   - tested_by of MC-W-suppression-means-less-fuel, settles model: "One zone forest and one forest with suppression, same drought, terrain and wind; compare burned area on the graph"
   - teacher edition tg:W:27676:1 (a3p3), settles model: "The simulation shows that the fire spreads farther in the forest with suppression than in the forest without suppression."
-- **Competes with (data):** K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041)
+- **Competes with (data):** K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041, ST-W-050)
 - **Counterpart (reading):** ST-W-021: Suppression leaves more fuel and a larger burned area.
 - **Dimensions:** materials (vegetation; data: FRAME_VARIABLE_DIMENSION); space (burned-area; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).)
@@ -356,7 +389,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - Note: Fuel left after a burn has no id in the vocabulary: cause and outcome left null.
 - **In the model: unknown** (misconception-statement, tested_by)
   - tested_by of MC-W-fuel-used-up, settles model-cannot-show: "a fuel-remaining view after the burn"
-- **Competes with (data):** K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016)
+- **Competes with (data):** K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041, ST-W-050); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049)
 - **Counterpart (reading): none.** The true claim is stated nowhere as an approved statement.
   - Gap (for unit G2): What burning leaves behind is stated nowhere as its own statement.
 - **Dimensions:** materials (fuel; reading: Fuel is a material.)
@@ -391,7 +424,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - Note: Fuel left after a burn, and burning again, have no id in the vocabulary: cause and outcome left null.
 - **In the model: unknown** (misconception-statement, tested_by)
   - tested_by of MC-W-fuel-used-up, settles model-cannot-show: "a fuel-remaining view after the burn"
-- **Competes with (data):** K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016)
+- **Competes with (data):** K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041, ST-W-050); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049)
 - **Counterpart (reading): none.** The true claim is stated nowhere as an approved statement.
   - Gap (for unit G2): What burning leaves behind is stated nowhere as its own statement.
 - **Dimensions:** materials (fuel; reading: Fuel is a material.)
@@ -410,7 +443,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - Note: What water does to the fuel or the flames has no id in the vocabulary: outcome left null.
 - **In the model: unknown** (misconception-statement, tested_by)
   - tested_by of MC-W-water-neutralises, settles model-cannot-show: "a display of fuel moisture under a helitack drop"
-- **Competes with (data):** K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041)
+- **Competes with (data):** K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041, ST-W-050)
 - **Counterpart (reading): none.** The true claim is stated nowhere as an approved statement.
   - Gap (for unit G2): How water slows a fire is stated nowhere as its own statement.
 - **Dimensions:** materials (water and fuel; reading: Water and fuel are materials.)
@@ -433,6 +466,24 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - Owner: approve | change:
 
+### ST-W-050 · condition · knowledge statement
+
+> A strong enough wind can carry a fire across a fireline.
+
+- **Node:** K-LP-W-C7 (the learning point above)
+- **Pages:** a4p4
+- **Relation:** A fireline holds a fire back, but not when the wind is strong enough: then the fire crosses it.
+  - `fireline-button` → `spread`: decreases; condition: `wind-speed` unless the wind is strong enough: then the fire crosses the line
+  - Note: "Strong enough" names no speed; the teacher-edition answer says "very strong".
+  - Note: "Carry across" is read as spread going on beyond the line.
+- **In the model: true** (knowledge-statement, teacher-edition)
+  - teacher edition tg:W:27814:1 (a4p4), settles model: "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction." (An answer from a run on A4P4 (G1 uses it for ST-W-037).)
+- **Misconception statements that name it as their counterpart:** ST-W-037
+- **Dimensions:** space (fireline placement; reading: Where the line is.); time (spread; data: FRAME_OUTCOME_DIMENSION)
+- **Systems:** S1 (reading: It touches a dimension (above).); S2 (reading: A condition claim: the same fireline under two winds (reasoning across conditions).)
+- **Flag:** docs/research/pedagogy/12-presets.md 5.2 and 5.3 (read from the code, not run): a fire line does not hold against a High burn index, which depends on vegetation and drought as well as wind. Which vegetation and drought are held may decide whether a strong wind carries the fire across; the owner sent the burn-index question to G5b (G3 review).
+- Owner: approve | change:
+
 ## LP-W-C8
 
 > W8. Future wildfire risks increase given climate change and land management.
@@ -449,10 +500,9 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by, teacher-edition)
   - tested_by of MC-W-mitigation-always-works, settles model: "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it"
   - teacher edition tg:W:27814:1 (a4p4), settles model: "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction."
-- **Competes with (data):** K-LP-W-R6 (ST-W-036, ST-W-043); K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041); K-LP-W-C8 (ST-W-044)
-- **Counterpart (reading):** ST-W-044: Severe drought makes a fire harder to contain.
-  - Note: ST-W-044 covers drought only.
-  - Gap (for unit G2): That a strong wind can carry a fire across a fireline is stated nowhere as its own statement.
+- **Competes with (data):** K-LP-W-R6 (ST-W-036, ST-W-043); K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041, ST-W-050); K-LP-W-C8 (ST-W-044)
+- **Counterpart (reading):** ST-W-044: Severe drought makes a fire harder to contain.; ST-W-050: A strong enough wind carries a fire across a fireline (approved 2026-12-03, plan 012 G2b).
+  - Note: ST-W-044 covers drought; ST-W-050 (approved 2026-12-03) covers wind.
 - **Dimensions:** space (fireline placement; reading: Where the line is.); time (spread; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).); S2 (data: ct-evidence.json S2 note names it)
 - Owner: approve | change:
@@ -487,7 +537,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, tested_by, teacher-edition)
   - tested_by of MC-W-mitigation-always-works, settles model: "Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it"
   - teacher edition tg:W:26930:1 (a5p5), settles model: "I was not able to contain the fire."
-- **Competes with (data):** K-LP-W-R6 (ST-W-036, ST-W-043); K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041); K-LP-W-C8 (ST-W-044)
+- **Competes with (data):** K-LP-W-R6 (ST-W-036, ST-W-043); K-LP-W-C7 (ST-W-021, ST-W-028, ST-W-041, ST-W-050); K-LP-W-C8 (ST-W-044)
 - **Counterpart (reading):** ST-W-044: Severe drought makes a fire harder to contain.
 - **Dimensions:** materials (drought; data: FRAME_VARIABLE_DIMENSION); space (fireline placement; reading: Where the moves are made.); time (spread; data: FRAME_OUTCOME_DIMENSION)
 - **Systems:** S1 (reading: It touches a dimension (above).); S2 (data: ct-evidence.json S2 example names it)
@@ -546,7 +596,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - Note: The claim is that the two effects add with no interaction; the outcome is not named: left null.
 - **In the model: unknown** (misconception-statement, tested_by)
   - tested_by of MC-X-causes-dont-add, settles model: "Run wind only, dryness only, then both on the same terrain and vegetation and check whether the effects line up the same way each time" (Tests its node's idea (a factor's effect is not steady), not whether the two effects add.)
-- **Competes with (data):** K-LP-W-R5 (ST-W-024); K-LP-F-R5 (no statement here); K-LP-W-R1 (ST-W-002, ST-W-009, ST-W-017, ST-W-030); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016)
+- **Competes with (data):** K-LP-W-R5 (ST-W-024); K-LP-F-R5 (no statement here); K-LP-W-R1 (ST-W-002, ST-W-009, ST-W-017, ST-W-030); K-LP-W-C4 (ST-W-001, ST-W-006, ST-W-011, ST-W-016, ST-W-048, ST-W-049)
 - **Counterpart (reading):** ST-W-024: Dry vegetation with high wind gives the most intense fire.
   - Note: ST-W-024 does not say the two work together beyond adding.
   - Gap (for unit G2): That wind and dryness work together, more than adding, is stated nowhere for wildfire.

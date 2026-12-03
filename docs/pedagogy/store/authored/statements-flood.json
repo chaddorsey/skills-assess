@@ -532,6 +532,26 @@
    "basis": "inferred",
    "source": "docs/pedagogy/flooding-model/PAGES.md",
    "inferred_from": "A5P5 final open response about extreme rainfall and urbanization"
+  },
+  {
+   "id": "ST-F-032",
+   "text": "A flood can keep going after the rain stops, because water is still flowing down the river from upstream.",
+   "knowledge": "K-LP-F-C4",
+   "pages": [
+    "lesson:F:a1p7",
+    "lesson:F:a2p1",
+    "lesson:F:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/completion/012-G2.md",
+   "locator": "The four statements' wording is approved (2026-12-03), GAP-F-06",
+   "inferred_from": "Teacher Edition tg:F:17959:1 (A4P3: even after the rain has stopped, water from upstream can cause flooding as it flows down the river); the true counterpart of ST-F-009 (MC-F-floods-stop-with-rain, which competes with K-LP-F-C1 and K-LP-F-C4); plan 012 G2 gap GAP-F-06, marked author by the owner on 2026-12-03 (wording is ours, approved by the owner on 2026-12-03)"
   }
  ]
 }

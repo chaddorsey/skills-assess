@@ -6,12 +6,11 @@
   "reveal": "docs/pedagogy/store/authored/reveal-flood.json",
   "gaps": "docs/pedagogy/store/authored/gaps-flood.json",
   "reviewed_by_owner": false,
-  "provisionalStatus": "Provisional: the owner approved this statement's wording on 2026-12-03 (docs/completion/012-G2.md, \"The four statements' wording is approved\"); it is not yet in the statement tables and has no claim record or reveal conditions, so its edges are keyed by the gap id and gate nothing.",
   "conventions": [
     "As dependencies-wildfire.json: kinds, bases and strengths; conceptual edges only where a claim's own content presupposes another claim's; rival ideas (misconception statements) are not given their counterpart's edges; pushedDown marks a statement-level mapping that is the drafting agent's reading; displays and tools a reveal uses are derived (order-only); curricular-order edges join each true claim to a true claim of an earlier simulation page.",
     "Flood's page-side facts (plan 011 F3) are on branch flood-facts, not here. An experience is 'today' when the record holds the student's event and a report descriptor already derives it from the record (packages/reporting/src/descriptors.ts, flood's extractor); the note says what F3's page-side fold would add.",
     "Every claim with reveal conditions needs a completed run (EXP-F-ran); that is not written as an edge per claim.",
-    "Provisional edges (ids PE-F-NN) are keyed by GAP-F-06, the statement the owner has marked to author; the owner approved its wording on 2026-12-03 (docs/completion/012-G2.md), but it has no statement id, claim record or reveal conditions yet; when it does, these edges move to the statement id. Nothing shows it before that."
+    "Provisional edges (ids PE-F-NN) are keyed by the gap id of a statement the owner has marked to author and that has no statement id yet. On 2026-12-03 (plan 012 G2b, docs/completion/012-G2b.md) GAP-F-06 was entered as ST-F-032. Its two provisional edges, PE-F-01 (to the time slider) and PE-F-02 (to the graph), were not re-keyed but dropped: ST-F-032's reveal conditions (G3) read the graph and the time slider, so the script now derives the same two edges (DD-ST-F-032-graph, DD-ST-F-032-time-slider), and an authored copy would repeat them. No edge is provisional now."
   ],
   "picture": [
     "- **The four factors of the Flood Diamond, each first** (TE line 113, the main route): the land, topography (ST-F-001, a1p7); the rain, amount and length together (ST-F-008, a2p1; the source's first rain page already asks about combinations, so there is no single rain claim beneath it); the water table (ST-F-011, a2p6, a condition that rests on ST-F-008); the ground, permeability (ST-F-014, a3p4).",
@@ -285,18 +284,10 @@
     {
       "id": "DE-F-23", "from": "ST-F-030", "to": "ST-F-023", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
       "reasoning": "a5p5 comes after a4p7, where the other bank is the question; downstream is a5p5's."
-    },
-    {
-      "id": "PE-F-01", "from": "GAP-F-06", "to": "time-slider", "kind": "needs-display-or-skill", "basis": "inferred", "strength": "order-only", "provisional": true,
-      "reasoning": "GAP-F-06 would be the true side of ST-F-009 (a flood goes on after the rain stops); G3 reveals ST-F-009 with the time slider and the graph after the rain ends."
-    },
-    {
-      "id": "PE-F-02", "from": "GAP-F-06", "to": "graph", "kind": "needs-display-or-skill", "basis": "inferred", "strength": "order-only", "provisional": true,
-      "reasoning": "As PE-F-01."
     }
   ],
   "learningPointEdges": [
-    { "edge": "K-LP-F-C2 requires K-LP-F-C1", "disposition": "not-pushed", "reason": "LP-F-C1's only claim record is the rival idea ST-F-009 (the flood is over when the rain stops); a true claim does not require a rival idea. GAP-F-06, proposed, would be C1's true claim." },
+    { "edge": "K-LP-F-C2 requires K-LP-F-C1", "disposition": "not-pushed", "reason": "LP-F-C1 has no claim record of its own: the rival idea ST-F-009 (the flood is over when the rain stops) competes with K-LP-F-C1 and, since its counterpart ST-F-032 (GAP-F-06) was approved on 2026-12-03, is grouped under LP-F-C4, ST-F-032's; a true claim does not require a rival idea." },
     { "edge": "K-LP-F-C3 requires K-LP-F-C2", "disposition": "not-pushed", "reason": "No claim record sits on LP-F-C3 (ST-F-022, damage, is an about statement)." },
     { "edge": "K-LP-F-C4 requires K-LP-F-C1", "disposition": "not-pushed", "reason": "As the C2 edge: C1 holds only a rival idea." },
     { "edge": "K-LP-F-C5 requires K-LP-F-C4", "disposition": "not-pushed", "reason": "LP-F-C5's statement (ST-F-025, the model's limits) is an about statement." },

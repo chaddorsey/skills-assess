@@ -46,18 +46,21 @@ test('every id a gap names exists in the stores', () => {
 });
 
 test('every G1 gap record appears exactly once', () => {
-  for (const [sim, ctx, n] of [[W, ctxW, 12], [F, ctxF, 1]]) {
+  // Plan 012 G2b (2026-12-03): 12 -> 5 and 1 -> 0. The approved statements ST-W-048 to 050 and ST-F-032 closed the G1
+  // gap records of ST-W-012, 013, 014, 015, 018, 020, 037 and ST-F-009 (gaps GAP-W-10, 12, 15 and GAP-F-06, now
+  // closed); only open gaps carry records. The mutation below used ST-W-013, whose record is closed; it uses ST-W-023.
+  for (const [sim, ctx, n] of [[W, ctxW, 5], [F, ctxF, 0]]) {
     const g1 = ctx.claims.claims.filter((r) => r.counterpart?.gap).map((r) => r.id);
     assert.equal(g1.length, n);
-    const carried = docOf(sim).gaps.flatMap((g) => g.evidence.g1Gaps || []);
+    const carried = docOf(sim).gaps.filter((g) => !g.closed).flatMap((g) => g.evidence.g1Gaps || []);
     assert.deepEqual([...carried].sort(), [...g1].sort());
   }
   const d = docOf(W);
-  const g = d.gaps.find((x) => (x.evidence.g1Gaps || []).includes('ST-W-013'));
-  g.evidence.g1Gaps = g.evidence.g1Gaps.filter((x) => x !== 'ST-W-013');
-  has(checkGaps(d, ctxW), /G1 gap record ST-W-013 appears 0 times/);
+  const g = d.gaps.find((x) => (x.evidence.g1Gaps || []).includes('ST-W-023'));
+  g.evidence.g1Gaps = g.evidence.g1Gaps.filter((x) => x !== 'ST-W-023');
+  has(checkGaps(d, ctxW), /G1 gap record ST-W-023 appears 0 times/);
   const d2 = docOf(W);
-  d2.gaps.find((x) => x.kind === 'false-only' && !(x.evidence.g1Gaps || []).includes('ST-W-007')).evidence.g1Gaps.push('ST-W-007');
+  d2.gaps.find((x) => x.kind === 'false-only' && !x.closed && !(x.evidence.g1Gaps || []).includes('ST-W-007')).evidence.g1Gaps.push('ST-W-007');
   has(checkGaps(d2, ctxW), /G1 gap record ST-W-007 appears 2 times/);
 });
 
@@ -122,7 +125,8 @@ test('none of the forbidden words appears in the files or the sheets, and the ch
 });
 
 test('no gap carries statement wording of its own: the fields are the listed ones', () => {
-  const allowed = new Set(['id', 'kind', 'missing', 'evidence', 'note', 'authoring', 'wouldNeed', 'recommendation', 'owner']);
+  // Plan 012 G2b (2026-12-03): `closed` added, for gaps closed by statements approved since.
+  const allowed = new Set(['id', 'kind', 'missing', 'evidence', 'note', 'authoring', 'wouldNeed', 'recommendation', 'owner', 'closed']);
   for (const sim of [W, F]) for (const g of docOf(sim).gaps) {
     for (const k of Object.keys(g)) assert.ok(allowed.has(k), `${g.id} has field ${k}`);
     assert.equal(g.owner, null);
@@ -136,4 +140,34 @@ test('the sheets are generated twice to identical bytes and equal the committed 
     assert.equal(a.sheets[sim], b.sheets[sim]);
     assert.equal(a.sheets[sim], readRoot(SIMS[sim].gapSheet));
   }
+});
+
+// Plan 012 G2b (2026-12-03): a gap closed by statements approved since it was listed.
+test('closed gaps: the seven closed on 2026-12-03, and what the check requires of a closed gap', () => {
+  const closed = (sim) => docOf(sim).gaps.filter((g) => g.closed).map((g) => `${g.id} ${g.closed.by.join(' ')}`);
+  assert.deepEqual(closed(W), ['GAP-W-10 ST-W-048', 'GAP-W-12 ST-W-049', 'GAP-W-15 ST-W-050', 'GAP-W-19 ST-W-048']);
+  assert.deepEqual(closed(F), ['GAP-F-06 ST-F-032', 'GAP-F-07 ST-F-032', 'GAP-F-10 ST-F-032']);
+  // reopened: its records no longer carry a gap, so an open entry carrying them fails
+  const d = docOf(W);
+  delete d.gaps.find((g) => g.id === 'GAP-W-10').closed;
+  has(checkGaps(d, ctxW), /GAP-W-10: ST-W-012 has no G1 gap record/);
+  // closed by a statement no record names as its counterpart
+  const d2 = docOf(W);
+  d2.gaps.find((g) => g.id === 'GAP-W-12').closed.by = ['ST-W-050'];
+  has(checkGaps(d2, ctxW), /GAP-W-12: closed, but ST-W-018's counterpart names none of ST-W-050/);
+  // closed while the data still shows the gap
+  const d3 = docOf(W);
+  d3.gaps.find((g) => g.id === 'GAP-W-18').closed = { by: ['ST-W-048'], date: '2026-12-03', how: 'x' };
+  const errs3 = checkGaps(d3, ctxW);
+  has(errs3, /GAP-W-18: closed, but claim kind whole still has 0 claim/);
+  has(errs3, /GAP-W-18: closed, but none of ST-W-048 is a whole claim/);
+  // a kind that cannot be closed; a closing id that is not approved; no date
+  const d4 = docOf(W);
+  Object.assign(d4.gaps.find((g) => g.kind === 'about-group'), { closed: { by: ['ST-W-999'], how: 'x' } });
+  const errs4 = checkGaps(d4, ctxW);
+  has(errs4, /a gap of kind about-group cannot be closed/);
+  has(errs4, /closed by ST-W-999, which is not an approved statement/);
+  has(errs4, /closed with no date/);
+  // the sheet says what closed each
+  assert.match(renderSheet(docOf(F), ctxF), /\*\*Closed on 2026-12-03 by ST-F-032\.\*\*/);
 });

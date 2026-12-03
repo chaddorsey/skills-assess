@@ -114,9 +114,11 @@ test('availability is what the tables give: literal pages for claims that need a
 
 test('summary counts and the claims no page can reveal', () => {
   const sw = summarise(docOf(W), ctxW), sf = summarise(docOf(F), ctxF);
-  assert.deepEqual([sw.revealable.length, sw.cannot.length, sw.unknown.length, sw.nowhere.length], [24, 4, 7, 0]);
+  // Plan 012 G2b (2026-12-03): revealable 24 -> 27 and unknown 7 -> 8 (wildfire), revealable 21 -> 22 and unknown
+  // 4 -> 5 (flood): the four approved statements ST-W-048 to 050 and ST-F-032; ST-W-048 and ST-F-032 are unknown.
+  assert.deepEqual([sw.revealable.length, sw.cannot.length, sw.unknown.length, sw.nowhere.length], [27, 4, 8, 0]);
   assert.deepEqual(sw.cannot, ['ST-W-007', 'ST-W-023', 'ST-W-029', 'ST-W-038']);
-  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [21, 0, 4, 5]);
+  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [22, 0, 5, 5]);
   assert.deepEqual(sf.nowhere, ['ST-F-014', 'ST-F-015', 'ST-F-027', 'ST-F-028', 'ST-F-031']);
 });
 

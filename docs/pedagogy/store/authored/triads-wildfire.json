@@ -69,42 +69,6 @@
   },
   "proposals": [
     {
-      "id": "GAP-W-10",
-      "kind": "claim",
-      "words": "Fire climbs a hill fast because the flames below heat and dry the plants above them.",
-      "status": "PROPOSED, NOT APPROVED: a G2 gap statement the owner marked \"author\" (docs/completion/012-G2.md, \"The owner's marks\"); the wording is the orchestrator's draft, approved by no one yet, and shown to no student",
-      "approved": false,
-      "shownToStudents": false,
-      "gapSource": "docs/completion/012-G2.md, The owner's marks (draft; source tg:W:26826:1)",
-      "truth": "unknown",
-      "truthNote": "G1 records the effect (ST-W-011, bottom-start faster) true in the model; no G1 record or G3 entry shows plants above the flames heating and drying, so the mechanism is unknown in the model.",
-      "why": "The true mechanism for uphill spread is stated nowhere approved (G1 gaps on ST-W-012 to 015 and 020); a mechanism dispute needs it."
-    },
-    {
-      "id": "GAP-W-12",
-      "kind": "claim",
-      "words": "Every kind of vegetation in the model can burn.",
-      "status": "PROPOSED, NOT APPROVED: a G2 gap statement the owner marked \"author\" (docs/completion/012-G2.md, \"The owner's marks\"); the wording is the orchestrator's draft, approved by no one yet, and shown to no student",
-      "approved": false,
-      "shownToStudents": false,
-      "gapSource": "docs/completion/012-G2.md, The owner's marks (draft; the true counterpart of ST-W-018)",
-      "truth": true,
-      "truthNote": "The negation of ST-W-018, which G1 records false in the model on the tested_by of MC-W-some-fuels-wont-burn (an experiment text: \"check whether every zone burns, even if the rate differs\").",
-      "why": "ST-W-018 has no true counterpart among approved statements (G1 counterpart null), so its triad needs a proposed target. Caution from the teacher edition (tg:W:26780:1): \"Some students may think that fires burn all vegetation in their path\"; the wording says every kind CAN burn, not that a fire burns everything."
-    },
-    {
-      "id": "GAP-W-15",
-      "kind": "claim",
-      "words": "A strong enough wind can carry a fire across a fireline.",
-      "status": "PROPOSED, NOT APPROVED: a G2 gap statement the owner marked \"author\" (docs/completion/012-G2.md, \"The owner's marks\"); the wording is the orchestrator's draft, approved by no one yet, and shown to no student",
-      "approved": false,
-      "shownToStudents": false,
-      "gapSource": "docs/completion/012-G2.md, The owner's marks (draft; source tg:W:27814:1)",
-      "truth": true,
-      "truthNote": "G1 records ST-W-037 (\"A fireline always stops a fire once the fire reaches it\") false in the model on a teacher-edition answer: \"The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction.\" G3's owner review sends whether a fire line holds unless the burn index is High to G5b for measurement.",
-      "why": "The true counterpart of ST-W-037 about wind is stated nowhere approved (G1 gap on ST-W-037)."
-    },
-    {
       "id": "PROP-W-R1",
       "kind": "claim",
       "words": "How dry the plants are makes no difference to how fast a fire spreads.",
@@ -1223,11 +1187,11 @@
       "id": "TR-W-20",
       "learningPoint": "LP-W-C4",
       "target": {
-        "proposal": "GAP-W-10",
-        "node": "K-LP-W-C4 (the mechanism is stated nowhere approved; G2 gap GAP-W-10)",
+        "statement": "ST-W-048",
         "note": "A mechanism triad, for a student who already holds ST-W-011 and asks why."
       },
       "serves": [
+        "ST-W-048",
         "ST-W-020",
         "ST-W-012"
       ],
@@ -1235,9 +1199,9 @@
       "needs": [],
       "positions": [
         {
-          "proposal": "GAP-W-10",
-          "proposed": true,
-          "role": "the target: the mechanism the teacher edition gives for uphill spread (proposed, G2 gap)",
+          "statement": "ST-W-048",
+          "proposed": false,
+          "role": "the target: the mechanism the teacher edition gives for uphill spread (ST-W-048, approved 2026-12-03 from G2 gap GAP-W-10)",
           "stance": "target",
           "truth": "unknown",
           "endsAt": "confirms-target",
@@ -1326,7 +1290,7 @@
       ],
       "alternativeTo": [],
       "signFit": {
-        "GAP-W-10": "proposed: unmeasured",
+        "ST-W-048": "unmeasured",
         "ST-W-020": "measured: fits stagger",
         "ST-W-012": "measured: fits stagger"
       },
@@ -1334,15 +1298,15 @@
         "missing": [],
         "affected": false
       },
-      "flags": [
-        "Target is a proposed statement (GAP-W-10), not yet approved."
-      ],
+      "flags": [],
       "basis": [
-        "G2 gap GAP-W-10 (owner marked author; draft wording).",
+        "G2 gap GAP-W-10, entered as ST-W-048 on 2026-12-03 (plan 012 G2b; node K-LP-W-C4; wording approved by the owner).",
         "G1 ST-W-020 and ST-W-012 (false).",
         "G3 reveal ST-W-011."
       ],
-      "notes": []
+      "notes": [
+        "Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-W-10; it is now the approved statement ST-W-048, with G1's truth for it (unknown)."
+      ]
     },
     {
       "id": "TR-W-08",
@@ -1468,20 +1432,20 @@
       "id": "TR-W-09",
       "learningPoint": "LP-W-C4",
       "target": {
-        "proposal": "GAP-W-12",
-        "node": "K-LP-W-C4 (no approved statement; G1 counterpart of ST-W-018 is null; G2 gap GAP-W-12)",
+        "statement": "ST-W-049",
         "note": "The true counterpart of ST-W-018."
       },
       "serves": [
+        "ST-W-049",
         "ST-W-018"
       ],
       "kind": "rival-pair-plus-third",
       "needs": [],
       "positions": [
         {
-          "proposal": "GAP-W-12",
-          "proposed": true,
-          "role": "the target: the true counterpart of ST-W-018 (proposed, G2 gap)",
+          "statement": "ST-W-049",
+          "proposed": false,
+          "role": "the target: the true counterpart of ST-W-018 (ST-W-049, approved 2026-12-03 from G2 gap GAP-W-12)",
           "stance": "target",
           "truth": true,
           "endsAt": "confirms-target",
@@ -1565,7 +1529,7 @@
       ],
       "alternativeTo": [],
       "signFit": {
-        "GAP-W-12": "proposed: unmeasured",
+        "ST-W-049": "unmeasured",
         "ST-W-018": "measured: fits stagger",
         "ST-W-016": "measured: fits stagger"
       },
@@ -1573,15 +1537,15 @@
         "missing": [],
         "affected": false
       },
-      "flags": [
-        "Target is a proposed statement (GAP-W-12), not yet approved."
-      ],
+      "flags": [],
       "basis": [
-        "G2 gap GAP-W-12.",
+        "G2 gap GAP-W-12, entered as ST-W-049 on 2026-12-03 (plan 012 G2b; node K-LP-W-C4; wording approved by the owner).",
         "G1 ST-W-018 (false, tested_by), ST-W-016 (true).",
         "G3 reveal ST-W-018 and ST-W-016."
       ],
-      "notes": []
+      "notes": [
+        "Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-W-12; it is now the approved statement ST-W-049, with G1's truth for it (true)."
+      ]
     },
     {
       "id": "TR-W-10",
@@ -2556,13 +2520,13 @@
     },
     {
       "id": "TR-W-21",
-      "learningPoint": "LP-W-C8",
+      "learningPoint": "LP-W-C7",
       "target": {
-        "proposal": "GAP-W-15",
-        "node": "K-LP-W-C8 (stated nowhere approved; G2 gap GAP-W-15)",
+        "statement": "ST-W-050",
         "note": "The true counterpart of ST-W-037 about wind."
       },
       "serves": [
+        "ST-W-050",
         "ST-W-037",
         "ST-W-045"
       ],
@@ -2570,9 +2534,9 @@
       "needs": [],
       "positions": [
         {
-          "proposal": "GAP-W-15",
-          "proposed": true,
-          "role": "the target: wind can carry a fire across a fireline (proposed, G2 gap)",
+          "statement": "ST-W-050",
+          "proposed": false,
+          "role": "the target: wind can carry a fire across a fireline (ST-W-050, approved 2026-12-03 from G2 gap GAP-W-15)",
           "stance": "target",
           "truth": true,
           "endsAt": "confirms-target",
@@ -2650,7 +2614,7 @@
       ],
       "alternativeTo": [],
       "signFit": {
-        "GAP-W-15": "proposed: unmeasured",
+        "ST-W-050": "unmeasured",
         "ST-W-037": "measured: fits stagger",
         "ST-W-045": "measured: fits stagger"
       },
@@ -2659,15 +2623,16 @@
         "affected": false
       },
       "flags": [
-        "Target is a proposed statement (GAP-W-15), not yet approved.",
         "G3 owner review 6: whether a fire line holds unless the burn index is High goes to G5b."
       ],
       "basis": [
-        "G2 gap GAP-W-15.",
+        "G2 gap GAP-W-15, entered as ST-W-050 on 2026-12-03 (plan 012 G2b; node K-LP-W-C7; wording approved by the owner).",
         "G1 ST-W-037 and 045 (false).",
         "G3 reveal ST-W-037 and ST-W-044."
       ],
-      "notes": []
+      "notes": [
+        "Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-W-15; it is now the approved statement ST-W-050, with G1's truth for it (true)."
+      ]
     },
     {
       "id": "TR-W-18",

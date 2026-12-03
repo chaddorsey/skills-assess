@@ -23,6 +23,10 @@
 //   wouldNeed     how many new statements it would need if the owner marked it `author`
 //   recommendation { mark: author | leave out | later, why }
 //   owner         null until the owner marks it; then author | leave out | later
+//   closed        (optional; plan 012 G2b, 2026-12-03) { by: [approved statement ids], date, how }: the gap
+//                 is closed by statements approved since it was listed. Its text and evidence stay as they
+//                 were when it was listed (a record of what was missing); the check no longer compares its
+//                 lists with the data, and instead checks that the data shows it closed (CLOSABLE below).
 // Output bytes depend on the inputs only.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -59,6 +63,13 @@ const KIND_NAMES = Object.fromEntries(KINDS.map(([k, , n]) => [k, n]));
 export const NODE_QUESTIONS = { 'wildfire-model': ['ST-W-027'], 'flooding-model': [] };
 // The scope entries each file must hold (decision D8; plan 012 "What this plan does not do").
 export const SCOPES = { 'wildfire-model': ['non-simulation-pages', 'connected-bio', 'connected-bio-claim-kinds'], 'flooding-model': ['non-simulation-pages'] };
+// The kinds a gap may be closed in, and what the data must then show:
+//  false-only: each G1 gap record it carries no longer has a counterpart.gap, and its counterpart
+//              statements include one of the closing statements;
+//  claim-kind: the kind is no longer one with at most one claim on a knowledge node, and a closing
+//              statement is a knowledge claim of that kind;
+//  over-time:  a closing statement is a knowledge claim carrying S4.
+export const CLOSABLE = ['false-only', 'claim-kind', 'over-time'];
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -148,6 +159,8 @@ export function checkGaps(doc, ctx) {
   const nodeIds = new Set([...ctx.knowledge.nodes, ...ctx.misconceptions.nodes].map((n) => n.id));
   const tgIds = new Set(ctx.guidance.entries.map((x) => x.id));
   const one = (kind) => gaps.filter((g) => g.kind === kind);
+  const open = (kind) => one(kind).filter((g) => !g.closed);
+  const records = new Map(ctx.claims.claims.map((r) => [r.id, r]));
 
   for (const g of gaps) {
     const id = g.id || '(no id)';
@@ -164,8 +177,30 @@ export function checkGaps(doc, ctx) {
     for (const x of ev.nodes || []) if (!nodeIds.has(x)) e(`${id}: node ${x} is in neither knowledge.json nor misconceptions.json`);
     for (const x of ev.cells || []) if (!d.cells[x]) e(`${id}: cell ${x} is not a ${sim} systems-reasoning cell in ct-evidence.json`);
     for (const x of ev.teacherGuidance || []) if (!tgIds.has(x)) e(`${id}: ${x} is not in teacher-guidance.json`);
-    for (const x of ev.g1Gaps || []) if (!(x in d.g1Gaps)) e(`${id}: ${x} has no G1 gap record (counterpart.gap) in ${S.claims}`);
+    if (!g.closed) for (const x of ev.g1Gaps || []) if (!(x in d.g1Gaps)) e(`${id}: ${x} has no G1 gap record (counterpart.gap) in ${S.claims}`);
+    if (g.closed) {
+      const c = g.closed, by = c.by || [];
+      if (!CLOSABLE.includes(g.kind)) e(`${id}: a gap of kind ${g.kind} cannot be closed (only ${CLOSABLE.join(', ')})`);
+      if (!by.length) e(`${id}: closed by no statement`);
+      for (const x of by) if (!approved.has(x)) e(`${id}: closed by ${x}, which is not an approved statement of this simulation`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(c.date || '')) e(`${id}: closed with no date`);
+      if (!c.how || !String(c.how).trim()) e(`${id}: closed with no "how"`);
+      const knowledgeOf = (k) => by.filter((x) => records.get(x)?.nodeKind === 'knowledge' && (!k || records.get(x).claimKind === k));
+      if (g.kind === 'false-only') for (const x of ev.g1Gaps || []) {
+        const r = records.get(x);
+        if (!r) e(`${id}: ${x} is not a claim record of ${S.claims}`);
+        else if (x in d.g1Gaps) e(`${id}: closed, but ${x} still has a G1 gap record (counterpart.gap)`);
+        else if (!(r.counterpart?.statements || []).some((s) => by.includes(s.id))) e(`${id}: closed, but ${x}'s counterpart names none of ${by.join(', ')}`);
+      }
+      if (g.kind === 'claim-kind') {
+        const k = ev.claimKind;
+        if (d.lowKinds.includes(k)) e(`${id}: closed, but claim kind ${k} still has ${d.kinds[k].knowledge.length} claim(s) on a knowledge node`);
+        if (!knowledgeOf(k).length) e(`${id}: closed, but none of ${by.join(', ')} is a ${k} claim on a knowledge node`);
+      }
+      if (g.kind === 'over-time' && !knowledgeOf().some((x) => d.overTime.includes(x))) e(`${id}: closed, but none of ${by.join(', ')} is a knowledge claim carrying S4`);
+    }
     for (const q of ev.quotes || []) {
+      if (g.closed && /^gap:/.test(q.ref)) continue;
       const t = refText(q.ref, ctx, d);
       if (t === null) e(`${id}: quote ref "${q.ref}" names nothing`);
       else if (!q.text || !t.includes(q.text)) e(`${id}: quote is not in ${q.ref}: "${q.text}"`);
@@ -189,14 +224,14 @@ export function checkGaps(doc, ctx) {
 
   // b. G1's gap records, each once; the node questions
   const carried = new Map();
-  for (const g of gaps) for (const x of g.evidence?.g1Gaps || []) carried.set(x, (carried.get(x) || 0) + 1);
+  for (const g of gaps) if (!g.closed) for (const x of g.evidence?.g1Gaps || []) carried.set(x, (carried.get(x) || 0) + 1);
   for (const x of Object.keys(d.g1Gaps)) if ((carried.get(x) || 0) !== 1) e(`G1 gap record ${x} appears ${carried.get(x) || 0} times`);
   for (const g of gaps) if ((g.evidence?.g1Gaps || []).length && g.kind !== 'false-only') e(`${g.id}: carries G1 gap records but is of kind ${g.kind}`);
   for (const g of one('false-only')) if (!(g.evidence?.g1Gaps || []).length) e(`${g.id}: a false-only gap carries no G1 gap record`);
   for (const x of NODE_QUESTIONS[sim]) if (one('node-question').filter((g) => (g.evidence?.statements || []).includes(x)).length !== 1) e(`${x}: its node question (G1 review item 4) is not its own entry`);
 
   // c. systems reasoning
-  const kindGaps = one('claim-kind');
+  const kindGaps = open('claim-kind');
   for (const k of d.lowKinds) if (kindGaps.filter((g) => g.evidence?.claimKind === k).length !== 1) e(`claim kind ${k} has ${d.kinds[k].knowledge.length} true claim(s) and does not appear exactly once`);
   for (const g of kindGaps) {
     const k = g.evidence?.claimKind;
@@ -207,7 +242,7 @@ export function checkGaps(doc, ctx) {
   }
   const single = (kind, check) => { const gs = one(kind); if (gs.length !== 1) e(`${gs.length} gaps of kind ${kind}, want 1`); else check(gs[0]); };
   single('three-factors', (g) => { if (!same(g.evidence?.statements, d.threeFactors)) e(`${g.id}: statements differ from the interaction claims naming three or more variables (${d.threeFactors.join(', ') || 'none'})`); });
-  single('over-time', (g) => { if (!same(g.evidence?.statements, d.overTime)) e(`${g.id}: statements differ from the claims carrying S4 (${d.overTime.join(', ') || 'none'})`); if (!(g.evidence?.cells || []).includes('S4')) e(`${g.id}: does not cite cell S4`); });
+  single('over-time', (g) => { if (!g.closed && !same(g.evidence?.statements, d.overTime)) e(`${g.id}: statements differ from the claims carrying S4 (${d.overTime.join(', ') || 'none'})`); if (!(g.evidence?.cells || []).includes('S4')) e(`${g.id}: does not cite cell S4`); });
   single('model-limits', (g) => { if (!same(g.evidence?.statements, d.modelLimits)) e(`${g.id}: statements differ from the model-limits about statements (${d.modelLimits.join(', ') || 'none'})`); if (!(g.evidence?.cells || []).includes('S6')) e(`${g.id}: does not cite cell S6`); });
   single('not-in-sources', (g) => { if (JSON.stringify(g.evidence?.search) !== JSON.stringify(d.search)) e(`${g.id}: search ${JSON.stringify(g.evidence?.search)} differs from the data ${JSON.stringify(d.search)}`); });
   for (const c of d.weakCells) if (!gaps.some((g) => (g.evidence?.cells || []).includes(c))) e(`cell ${c} is rated ${d.cells[c].fit} and no gap cites it`);
@@ -248,7 +283,7 @@ function renderEvidence(g, ctx, d) {
   for (const x of ev.g1Gaps || []) {
     const r = ctx.claims.claims.find((c) => c.id === x);
     const row = ctx.table.get(x);
-    L.push(`  - G1 gap record ${x} (${r.claimKind}; in the model: ${r.trueInModel}; node ${r.node}): "${row.words}" Gap: "${d.g1Gaps[x]}"`);
+    L.push(`  - G1 gap record ${x} (${r.claimKind}; in the model: ${r.trueInModel}; node ${r.node}): "${row.words}" ${x in d.g1Gaps ? `Gap: "${d.g1Gaps[x]}"` : `Gap closed: its counterpart is now ${(r.counterpart?.statements || []).map((s) => s.id).join(', ')}.`}`);
   }
   for (const c of ev.cells || []) L.push(`  - ct-evidence.json ${ctx.sim} ${c} (${ctx.ctEvidence.frameworks['systems-reasoning'].entries.find((x) => x.id === c)?.name}): fit **${d.cells[c].fit}**. Note: "${d.cells[c].note ?? ''}"`);
   for (const t of ev.teacherGuidance || []) { const x = ctx.guidance.entries.find((y) => y.id === t); L.push(`  - Teacher guidance ${t} (${x.page})`); }
@@ -299,9 +334,9 @@ export function renderSheet(doc, ctx) {
   L.push('');
   L.push('**Recommendations at a glance:**');
   L.push('');
-  L.push('| Gap | Kind | Recommendation | New statements if authored |');
-  L.push('|---|---|---|---|');
-  for (const g of gaps) L.push(`| ${g.id} | ${g.kind} | ${g.recommendation.mark} | ${g.wouldNeed} |`);
+  L.push('| Gap | Kind | Recommendation | New statements if authored | Closed by |');
+  L.push('|---|---|---|---|---|');
+  for (const g of gaps) L.push(`| ${g.id} | ${g.kind} | ${g.recommendation.mark} | ${g.wouldNeed} | ${g.closed ? `${g.closed.by.join(', ')} (${g.closed.date})` : ''} |`);
   L.push('');
   L.push('**How each kind is found in the data** (the check, `checkGaps`, re-derives every list and count):');
   L.push('');
@@ -334,6 +369,7 @@ export function renderSheet(doc, ctx) {
       L.push(`- **Authoring it would involve:** ${g.authoring}`);
       L.push(`- **New statements if authored:** ${g.wouldNeed}`);
       L.push(`- **Recommendation: ${g.recommendation.mark}.** ${g.recommendation.why}`);
+      if (g.closed) L.push(`- **Closed on ${g.closed.date} by ${g.closed.by.join(', ')}.** ${g.closed.how}`);
       L.push(`- Owner: ${g.owner ?? 'author | leave out | later'}`);
       L.push('');
     }

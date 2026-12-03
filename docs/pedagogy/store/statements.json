@@ -1373,6 +1373,26 @@
    "inferred_from": "A5P5 final open response about extreme rainfall and urbanization"
   },
   {
+   "id": "ST-F-032",
+   "text": "A flood can keep going after the rain stops, because water is still flowing down the river from upstream.",
+   "knowledge": "K-LP-F-C4",
+   "pages": [
+    "lesson:F:a1p7",
+    "lesson:F:a2p1",
+    "lesson:F:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/completion/012-G2.md",
+   "locator": "The four statements' wording is approved (2026-12-03), GAP-F-06",
+   "inferred_from": "Teacher Edition tg:F:17959:1 (A4P3: even after the rain has stopped, water from upstream can cause flooding as it flows down the river); the true counterpart of ST-F-009 (MC-F-floods-stop-with-rain, which competes with K-LP-F-C1 and K-LP-F-C4); plan 012 G2 gap GAP-F-06, marked author by the owner on 2026-12-03 (wording is ours, approved by the owner on 2026-12-03)"
+  },
+  {
    "id": "ST-W-001",
    "text": "A fire spreads faster through dry vegetation from a drought than through the same vegetation when it is moist.",
    "knowledge": "K-LP-W-C4",
@@ -2170,6 +2190,60 @@
    "basis": "inferred",
    "source": "docs/pedagogy/store/lesson.json",
    "inferred_from": "LP-W-R4 (wording is ours)"
+  },
+  {
+   "id": "ST-W-048",
+   "text": "Fire climbs a hill fast because the flames below heat and dry the plants above them.",
+   "knowledge": "K-LP-W-C4",
+   "pages": [
+    "lesson:W:a2p5"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/completion/012-G2.md",
+   "locator": "The four statements' wording is approved (2026-12-03), GAP-W-10",
+   "inferred_from": "Teacher Edition tg:W:26826:1 (A2P5: the vegetation burning at the base of the hill preheats and dries out the trees right above it); plan 012 G2 gap GAP-W-10, marked author by the owner on 2026-12-03 (wording is ours, approved by the owner on 2026-12-03)"
+  },
+  {
+   "id": "ST-W-049",
+   "text": "Every kind of vegetation in the model can burn.",
+   "knowledge": "K-LP-W-C4",
+   "pages": [
+    "lesson:W:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/completion/012-G2.md",
+   "locator": "The four statements' wording is approved (2026-12-03), GAP-W-12",
+   "inferred_from": "The true counterpart of ST-W-018 (MC-W-some-fuels-wont-burn, which competes with K-LP-W-C4); plan 012 G2 gap GAP-W-12, marked author by the owner on 2026-12-03 (wording is ours, approved by the owner on 2026-12-03)"
+  },
+  {
+   "id": "ST-W-050",
+   "text": "A strong enough wind can carry a fire across a fireline.",
+   "knowledge": "K-LP-W-C7",
+   "pages": [
+    "lesson:W:a4p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/completion/012-G2.md",
+   "locator": "The four statements' wording is approved (2026-12-03), GAP-W-15",
+   "inferred_from": "Teacher Edition tg:W:27814:1 (A4P4: the winds were very strong, so even though the student had a fireline, the wildfire continued in that direction); the true counterpart of ST-W-037 about wind; plan 012 G2 gap GAP-W-15, marked author by the owner on 2026-12-03 (wording is ours, approved by the owner on 2026-12-03)"
   },
   {
    "id": "ST-X-001",

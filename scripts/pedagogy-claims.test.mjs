@@ -18,7 +18,8 @@ test('the repository claim files pass the check', () => {
 });
 
 test('every approved statement is in exactly one of the two lists, and the counts are those of the data', () => {
-  for (const [sim, ctx, claims, about] of [[W, ctxW, 28, 25], [F, ctxF, 21, 10]]) {
+  // Plan 012 G2b (2026-12-03): 28 -> 31 and 21 -> 22, the four statements the owner approved (ST-W-048 to 050, ST-F-032).
+  for (const [sim, ctx, claims, about] of [[W, ctxW, 31, 25], [F, ctxF, 22, 10]]) {
     const d = docOf(sim);
     const ids = [...d.claims, ...d.about].map((r) => r.id);
     assert.equal(new Set(ids).size, ids.length);

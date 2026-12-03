@@ -386,6 +386,30 @@ export const WILDFIRE_STATEMENTS = [
     responses: ["agree", "disagree", "wonder"],
   },
   {
+    id: "ST-W-048",
+    words: "Fire climbs a hill fast because the flames below heat and dry the plants above them.",
+    nodeId: "K-LP-W-C4",
+    nodeKind: "knowledge",
+    pages: ["a2p5"],
+    responses: ["agree", "disagree", "wonder"],
+  },
+  {
+    id: "ST-W-049",
+    words: "Every kind of vegetation in the model can burn.",
+    nodeId: "K-LP-W-C4",
+    nodeKind: "knowledge",
+    pages: ["a3p2"],
+    responses: ["agree", "disagree", "wonder"],
+  },
+  {
+    id: "ST-W-050",
+    words: "A strong enough wind can carry a fire across a fireline.",
+    nodeId: "K-LP-W-C7",
+    nodeKind: "knowledge",
+    pages: ["a4p4"],
+    responses: ["agree", "disagree", "wonder"],
+  },
+  {
     id: "ST-X-001",
     words: "I can change several settings at once and still tell which one caused the difference.",
     nodeId: "MC-X-confounded-comparison",
@@ -435,4 +459,4 @@ export const WILDFIRE_STATEMENTS = [
   },
 ] as const satisfies readonly StatementRow[];
 
-export const WILDFIRE_STATEMENT_IDS = ["ST-W-001", "ST-W-002", "ST-W-003", "ST-W-004", "ST-W-005", "ST-W-006", "ST-W-007", "ST-W-008", "ST-W-009", "ST-W-010", "ST-W-011", "ST-W-012", "ST-W-013", "ST-W-014", "ST-W-015", "ST-W-016", "ST-W-017", "ST-W-018", "ST-W-019", "ST-W-020", "ST-W-021", "ST-W-022", "ST-W-023", "ST-W-024", "ST-W-025", "ST-W-026", "ST-W-027", "ST-W-028", "ST-W-029", "ST-W-030", "ST-W-031", "ST-W-032", "ST-W-033", "ST-W-034", "ST-W-035", "ST-W-036", "ST-W-037", "ST-W-038", "ST-W-039", "ST-W-040", "ST-W-041", "ST-W-042", "ST-W-043", "ST-W-044", "ST-W-045", "ST-W-046", "ST-W-047", "ST-X-001", "ST-X-002", "ST-X-003", "ST-X-004", "ST-X-005", "ST-X-006"] as const;
+export const WILDFIRE_STATEMENT_IDS = ["ST-W-001", "ST-W-002", "ST-W-003", "ST-W-004", "ST-W-005", "ST-W-006", "ST-W-007", "ST-W-008", "ST-W-009", "ST-W-010", "ST-W-011", "ST-W-012", "ST-W-013", "ST-W-014", "ST-W-015", "ST-W-016", "ST-W-017", "ST-W-018", "ST-W-019", "ST-W-020", "ST-W-021", "ST-W-022", "ST-W-023", "ST-W-024", "ST-W-025", "ST-W-026", "ST-W-027", "ST-W-028", "ST-W-029", "ST-W-030", "ST-W-031", "ST-W-032", "ST-W-033", "ST-W-034", "ST-W-035", "ST-W-036", "ST-W-037", "ST-W-038", "ST-W-039", "ST-W-040", "ST-W-041", "ST-W-042", "ST-W-043", "ST-W-044", "ST-W-045", "ST-W-046", "ST-W-047", "ST-W-048", "ST-W-049", "ST-W-050", "ST-X-001", "ST-X-002", "ST-X-003", "ST-X-004", "ST-X-005", "ST-X-006"] as const;

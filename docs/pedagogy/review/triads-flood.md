@@ -9,46 +9,21 @@ A triad is three signs, one per sibling. The student picks one sign and tries to
 | | |
 |---|---|
 | Triads | 17 |
-| Made entirely of approved statements | 10: TR-F-02, TR-F-03, TR-F-06, TR-F-07, TR-F-09, TR-F-11, TR-F-12, TR-F-14, TR-F-15, TR-F-16 |
-| Needing one or more proposed statements | 7: TR-F-01 (PROP-F-O1), TR-F-04 (PROP-F-O3), TR-F-17 (PROP-F-O3), TR-F-05 (GAP-F-06), TR-F-08 (PROP-F-O1), TR-F-10 (PROP-F-O2), TR-F-13 (PROP-F-R1) |
+| Made entirely of approved statements | 11: TR-F-02, TR-F-03, TR-F-05, TR-F-06, TR-F-07, TR-F-09, TR-F-11, TR-F-12, TR-F-14, TR-F-15, TR-F-16 |
+| Needing one or more proposed statements | 6: TR-F-01 (PROP-F-O1), TR-F-04 (PROP-F-O3), TR-F-17 (PROP-F-O3), TR-F-08 (PROP-F-O1), TR-F-10 (PROP-F-O2), TR-F-13 (PROP-F-R1) |
 | With the target claim on a sign | 16 |
 | Without the target on a sign (every sign a rival or untestable; why is on each) | 1: TR-F-17 |
 | Needing the card's fourth answer, "Can't test -- this statement is an opinion." (unit G15, not built) | 6: TR-F-01, TR-F-04, TR-F-17, TR-F-08, TR-F-10, TR-F-11 |
-| Claim records | 21 |
-| Claim records served by a triad | 21 |
+| Claim records | 22 |
+| Claim records served by a triad | 22 |
 | Targets with several triads | ST-F-008 (TR-F-03, TR-F-04, TR-F-17), ST-F-023 (TR-F-09, TR-F-10) |
 | Claim records with no triad | none (reasons below) |
 | Triads with a sign no run can settle (opinion or outside the model) | TR-F-01 (opinion), TR-F-04 (opinion), TR-F-17 (opinion), TR-F-08 (opinion), TR-F-10 (opinion), TR-F-11 (opinion) |
-| Statements on a sign, unmeasured for stagger sign fit | 23 of 23: ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-007, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-024, ST-F-026, ST-F-027, ST-F-028, ST-F-029, ST-F-030, ST-F-031 |
+| Statements on a sign, unmeasured for stagger sign fit | 24 of 24: ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-007, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-024, ST-F-026, ST-F-027, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032 |
 | Triads with a sign whose statement lacks agree or disagree | TR-F-11 (ST-F-024 has no agree) |
-| Proposed statements | 5: GAP-F-06 (claim), PROP-F-R1 (claim), PROP-F-O1 (opinion), PROP-F-O2 (opinion), PROP-F-O3 (opinion) |
+| Proposed statements | 4: PROP-F-R1 (claim), PROP-F-O1 (opinion), PROP-F-O2 (opinion), PROP-F-O3 (opinion) |
 
 How to mark: on each triad's `Owner:` line keep one of `keep`, `change:` (say what) or `drop`. Proposed wording is marked again in the list at the end.
-
-## Learning point LP-F-C1
-
-### Target GAP-F-06 (PROPOSED, NOT APPROVED): "A flood can keep going after the rain stops, because water is still flowing down the river from upstream."; it would state none approved (G1: the true counterpart of ST-F-009 is stated nowhere; G2 gap GAP-F-06; ST-F-009 competes with K-LP-F-C1 and K-LP-F-C4)
-
-#### TR-F-05 · rival-pair-plus-third
-
-Serves claim records: ST-F-009.
-
-| Sign | Wording | Role | In the model | Picking it leads to | G3 comparison |
-|---|---|---|---|---|---|
-| 1. GAP-F-06 (PROPOSED, NOT APPROVED) | PROPOSED, NOT APPROVED: "A flood can keep going after the rain stops, because water is still flowing down the river from upstream." | the target: a flood goes on after the rain stops (proposed, G2 gap) | unknown in the model | Bolstering it means one storm and the flooded-acres line from the moment the rain ends (G3 ST-F-009). The record keeps the flooded area only at the end of a run (G1 flag), and the upstream reason is not in G1, so the result is not established. Ends at: confirms-target (result not established). | ST-F-009 |
-| 2. ST-F-009 | "When the rain stops, the flood is over." | a rival: when the rain stops the flood is over | false in the model | Refuting it means watching the graph and the time slider after the rain ends (its tested_by, G3). G1 records it false. Ends at: refutes-rival. | ST-F-009 |
-| 3. ST-F-026 | "A heavier storm from a warmer climate can make floods bigger and longer." | a true neighbour: a heavier storm makes floods bigger and longer | true in the model | Bolstering it means heavy against extreme rain, reading how long the flood lasts (G3). G1 quotes "flooding for more than 11 days" in the extreme case; the days of a Very Long storm are not established (FLOOD_STORM_LENGTHS), so whether this alone shows flooding after the rain is not established. Ends at: confirms-target (result not established). | ST-F-026 |
-
-- **Fits a student who shows interest by:** varied storm-length (in the record); a Wonder on ST-F-009 (in the record); words in an open answer, NEEDS A READER (human or model): stops, after, still, keeps going, days.
-- **Already holds:** has opened and read the graph.
-- **Not yet:** has seen a flood continue after the rain.
-- **Where:** a5p2, a5p4, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-009, ST-F-026; in part only on a1p7 (ST-F-026: rain-amount extreme), a2p1 (ST-F-026: rain-amount extreme), a2p6 (ST-F-026: rain-amount extreme), a3p4 (ST-F-026: rain-amount extreme), a4p5 (ST-F-026: rain-amount extreme), a4p7 (ST-F-026: rain-amount extreme); the signs' statements are posed today on a1p7, a2p1, a5p2 (the table's pages).
-- **Basis of these conditions:** inventory 8.5: ST-F-009 needs the time course (graph, time slider), inferred.
-- **Systems (from G1's records):** S4: change over time, not only the end state (G1 S4 on ST-F-009 and ST-F-026). S1: G1.
-- **Flags:** GAP-F-06 sign fit proposed: unmeasured; ST-F-009 sign fit unmeasured; ST-F-026 sign fit unmeasured; Target is a proposed statement (GAP-F-06), not yet approved; The record cannot show a flood after the rain today (G1 flag on ST-F-009: run-data.ts keeps the flooded area only at the end of a run).
-- **Basis:** G2 gap GAP-F-06. G1 ST-F-009 (false), ST-F-026 (true). G3 reveal ST-F-009 and ST-F-026.
-
-Owner: keep | change: | drop
 
 ## Learning point LP-F-C2
 
@@ -190,6 +165,30 @@ Serves claim records: ST-F-011, ST-F-010.
 - **Systems (from G1's records):** S2: the target is a condition claim (G1 S2 on ST-F-011). S1: G1.
 - **Flags:** ST-F-011 sign fit unmeasured; ST-F-010 sign fit unmeasured; ST-F-007 sign fit unmeasured; The target is unknown in the model in its "smaller storm" part; G3 lists the measurement.
 - **Basis:** G1 ST-F-011 (unknown), ST-F-010 (false); ST-F-007 is a procedure ("about"). G3 reveal ST-F-011 and ST-F-010.
+
+Owner: keep | change: | drop
+
+### Target ST-F-032: "A flood can keep going after the rain stops, because water is still flowing down the river from upstream."
+
+#### TR-F-05 · rival-pair-plus-third
+
+Serves claim records: ST-F-032, ST-F-009.
+
+| Sign | Wording | Role | In the model | Picking it leads to | G3 comparison |
+|---|---|---|---|---|---|
+| 1. ST-F-032 | "A flood can keep going after the rain stops, because water is still flowing down the river from upstream." | the target: a flood goes on after the rain stops (ST-F-032, approved 2026-12-03 from G2 gap GAP-F-06) | unknown in the model | Bolstering it means one storm and the flooded-acres line from the moment the rain ends (G3 ST-F-009). The record keeps the flooded area only at the end of a run (G1 flag), and the upstream reason is not in G1, so the result is not established. Ends at: confirms-target (result not established). | ST-F-009 |
+| 2. ST-F-009 | "When the rain stops, the flood is over." | a rival: when the rain stops the flood is over | false in the model | Refuting it means watching the graph and the time slider after the rain ends (its tested_by, G3). G1 records it false. Ends at: refutes-rival. | ST-F-009 |
+| 3. ST-F-026 | "A heavier storm from a warmer climate can make floods bigger and longer." | a true neighbour: a heavier storm makes floods bigger and longer | true in the model | Bolstering it means heavy against extreme rain, reading how long the flood lasts (G3). G1 quotes "flooding for more than 11 days" in the extreme case; the days of a Very Long storm are not established (FLOOD_STORM_LENGTHS), so whether this alone shows flooding after the rain is not established. Ends at: confirms-target (result not established). | ST-F-026 |
+
+- **Fits a student who shows interest by:** varied storm-length (in the record); a Wonder on ST-F-009 (in the record); words in an open answer, NEEDS A READER (human or model): stops, after, still, keeps going, days.
+- **Already holds:** has opened and read the graph.
+- **Not yet:** has seen a flood continue after the rain.
+- **Where:** a5p2, a5p4, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-009, ST-F-026; in part only on a1p7 (ST-F-026: rain-amount extreme), a2p1 (ST-F-026: rain-amount extreme), a2p6 (ST-F-026: rain-amount extreme), a3p4 (ST-F-026: rain-amount extreme), a4p5 (ST-F-026: rain-amount extreme), a4p7 (ST-F-026: rain-amount extreme); the signs' statements are posed today on a1p7, a2p1, a5p2 (the table's pages).
+- **Basis of these conditions:** inventory 8.5: ST-F-009 needs the time course (graph, time slider), inferred.
+- **Systems (from G1's records):** S4: change over time, not only the end state (G1 S4 on ST-F-009 and ST-F-026). S1: G1.
+- **Flags:** ST-F-032 sign fit unmeasured; ST-F-009 sign fit unmeasured; ST-F-026 sign fit unmeasured; The record cannot show a flood after the rain today (G1 flag on ST-F-009: run-data.ts keeps the flooded area only at the end of a run).
+- **Notes:** Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-F-06; it is now the approved statement ST-F-032, with G1's truth for it (unknown).
+- **Basis:** G2 gap GAP-F-06, entered as ST-F-032 on 2026-12-03 (plan 012 G2b; node K-LP-F-C4; wording approved by the owner). G1 ST-F-009 (false), ST-F-026 (true). G3 reveal ST-F-009 and ST-F-026.
 
 Owner: keep | change: | drop
 
@@ -445,7 +444,6 @@ None.
 
 | Id | Kind | Wording | In the model | Why | On triads | Owner |
 |---|---|---|---|---|---|---|
-| GAP-F-06 | claim | PROPOSED, NOT APPROVED: "A flood can keep going after the rain stops, because water is still flowing down the river from upstream." | unknown in the model: Its first half is the negation of ST-F-009, which G1 records false in the model (tested_by text). Its reason (water from upstream) comes from tg:F:17959:1 and no G1 record says the model shows it, so the statement as worded is unknown in the model. | ST-F-009 has no true counterpart among approved statements (G1 counterpart null). | TR-F-05 | approve \| change: \| drop |
 | PROP-F-R1 | claim | PROPOSED, NOT APPROVED: "Where I put a levee along the river does not matter." | false in the model: It denies ST-F-021, which G1 records true in the model (te answer: "The levees needed to be placed far enough up and down stream to block water or else it could go around and still reach the hospital"). | No approved misconception denies that placement matters, so ST-F-021 has no rival without it. | TR-F-13 | approve \| change: \| drop |
 | PROP-F-O1 | opinion | PROPOSED, NOT APPROVED: "A home right by the river is worth it, even if it floods sometimes." | no run can settle it: A value judgement; no run can settle it. | The teacher edition asks for "an initial claim about the value of development next to rivers" and says "no claim is wrong" (te:F:17952, TEACHER-EDITION.md line 1103). | TR-F-01, TR-F-08 | approve \| change: \| drop |
 | PROP-F-O2 | opinion | PROPOSED, NOT APPROVED: "If the city can only protect one place, it should be the school." | no run can settle it: A choice of what matters most; no run can settle it. | The teacher edition poses this choice on a4p5: "There is no correct answer to this question. It is a thought exercise." (te:F:17966) and groups students by their selections (te:F:17971). | TR-F-10 | approve \| change: \| drop |

@@ -176,6 +176,8 @@ describe("flood's offer and the statements switch", () => {
       { id: "ST-F-007", misconception: false },
       { id: "ST-F-008", misconception: false },
       { id: "ST-F-009", misconception: true },
+      // Plan 012 G2b (2026-12-03): ST-F-032, approved by the owner, on a1p7, a2p1 and a5p2.
+      { id: "ST-F-032", misconception: false },
     ]);
     expect(floodOffer("a4p5", { statements: true }).statements.map((s) => s.id)).toEqual(["ST-F-019", "ST-F-020", "ST-F-021", "ST-F-022"]);
     const { statements: _a, competing: competingOn, ...restOn } = floodOffer("a4p5", { statements: true });

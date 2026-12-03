@@ -22,21 +22,21 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 
 | | Count |
 |---|---|
-| Approved statements | 31 |
-| Claims (this sheet) | 21 |
+| Approved statements | 32 |
+| Claims (this sheet) | 22 |
 | "About" statements (not claims; listed at the end) | 10 |
 | Claims of kind effect | 9 |
 | Claims of kind condition | 6 |
 | Claims of kind interaction | 3 |
-| Claims of kind mechanism | 2 |
+| Claims of kind mechanism | 3 |
 | Claims of kind whole | 1 |
-| Knowledge / misconception statements | 13 / 8 |
-| True in the model / false / unknown | 9 / 8 / 4 |
-| Misconception statements whose true claim is stated nowhere (counterpart: none) | 1: ST-F-009 |
+| Knowledge / misconception statements | 14 / 8 |
+| True in the model / false / unknown | 9 / 8 / 5 |
+| Misconception statements whose true claim is stated nowhere (counterpart: none) | 0 |
 | Misconception statements whose counterpart is on a node they do not compete with | 0 |
-| Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 1: ST-F-009 |
-| Claims with a cause, outcome or direction left empty | 10 |
-| Claims with at least one flag | 9 |
+| Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 0 |
+| Claims with a cause, outcome or direction left empty | 11 |
+| Claims with at least one flag | 10 |
 
 **The vocabulary** a relation may name (read from the code by the script):
 
@@ -49,29 +49,6 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 simulation that tells the idea apart from the competing one), a tested_by text that says what the model shows, or
 a teacher-edition answer that reports what a run or the simulation showed. A teacher-edition answer that states the
 idea without tying it to the simulation settles the science only, and the claim stays `unknown`.
-
-## LP-F-C1
-
-> Caused by heavy rainfall, snowmelt, or storm surges, floods are the most frequent type of natural disaster that occurs on Earth. Hazards from flooding include currents and deep water to areas that are otherwise dry.
-
-### ST-F-009 · mechanism · misconception statement
-
-> When the rain stops, the flood is over.
-
-- **Node:** MC-F-floods-stop-with-rain: A flood is over when the rain stops (our wording)
-- **Pages:** a1p7, a2p1, a5p2
-- **Relation:** When the rain stops, the flood is over (as the statement says).
-  - `storm-length` → `flood-area`: (none: see notes); mechanism named: the flood ends when the rain ends
-  - Note: The claim is about the time course after the storm; read as the flooded area over time.
-- **In the model: false** (misconception-statement, tested_by)
-  - tested_by of MC-F-floods-stop-with-rain, settles model: "watch the flooded-acres line on the graph keep rising or hold after the rain has ended"
-- **Competes with (data):** K-LP-F-C1 (no statement here); K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011)
-- **Counterpart (reading): none.** The true claim is stated nowhere as an approved statement.
-  - Gap (for unit G2): That a flood goes on after the rain stops is stated nowhere as its own statement.
-- **Dimensions:** space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (storm-length; data: FLOOD_SETTING_DIMENSION); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
-- **Systems:** S1 (reading: It touches a dimension (above).); S4 (data: ct-evidence.json S4 example names it)
-- **Flag:** The record cannot show it: run-data.ts keeps the flooded area only at the end of a run (0 on every natural end captured) and nothing between Start and End.
-- Owner: approve | change:
 
 ## LP-F-C2
 
@@ -146,7 +123,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, teacher-edition, tested_by)
   - teacher edition tg:F:17881:1 (a2p1), settles model: "Heavy rain does not cause flooding unless it continues for a medium to long Storm Duration" (The same answer opens "From the investigations in the model".)
   - tested_by of MC-F-heavy-rain-always-floods, settles model: "Set heavy rain, keep the starting water level at medium, and run short, medium and long storms; compare flooded acres on the graph."
-- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011)
+- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011, ST-F-032)
 - **Counterpart (reading):** ST-F-008: Rain amount and storm length work together.
 - **Dimensions:** materials (rain-amount; data: FLOOD_SETTING_DIMENSION); space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (storm-length; data: FLOOD_SETTING_DIMENSION); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
 - **Systems:** S1 (reading: It touches a dimension (above).); S2 (reading: A condition claim (claim-kinds.json kinds.condition: the same change tried under two or more circumstances).)
@@ -163,7 +140,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, teacher-edition, tested_by)
   - teacher edition tg:F:17881:1 (a2p1), settles model: "a long Storm Duration doesn't cause flooding if there is only a light rain falling" (The same answer opens "From the investigations in the model".)
   - tested_by of MC-F-long-storm-always-floods, settles model: "Set a long storm duration and run light, medium and heavy rain with starting water level at medium; compare the graphs."
-- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011)
+- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011, ST-F-032)
 - **Counterpart (reading):** ST-F-008: Rain amount and storm length work together.
 - **Dimensions:** materials (rain-amount; data: FLOOD_SETTING_DIMENSION); space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (storm-length; data: FLOOD_SETTING_DIMENSION); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
 - **Systems:** S1 (reading: It touches a dimension (above).); S2 (reading: A condition claim (claim-kinds.json kinds.condition: the same change tried under two or more circumstances).)
@@ -185,6 +162,24 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Systems:** S1 (reading: It touches a dimension (above).); S3 (data: ct-evidence.json S3 example names it)
 - Owner: approve | change:
 
+### ST-F-009 · mechanism · misconception statement
+
+> When the rain stops, the flood is over.
+
+- **Node:** MC-F-floods-stop-with-rain: A flood is over when the rain stops (our wording)
+- **Pages:** a1p7, a2p1, a5p2
+- **Relation:** When the rain stops, the flood is over (as the statement says).
+  - `storm-length` → `flood-area`: (none: see notes); mechanism named: the flood ends when the rain ends
+  - Note: The claim is about the time course after the storm; read as the flooded area over time.
+- **In the model: false** (misconception-statement, tested_by)
+  - tested_by of MC-F-floods-stop-with-rain, settles model: "watch the flooded-acres line on the graph keep rising or hold after the rain has ended"
+- **Competes with (data):** K-LP-F-C1 (no statement here); K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011, ST-F-032)
+- **Counterpart (reading):** ST-F-032: A flood can keep going after the rain stops (approved 2026-12-03, plan 012 G2b).
+- **Dimensions:** space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (storm-length; data: FLOOD_SETTING_DIMENSION); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
+- **Systems:** S1 (reading: It touches a dimension (above).); S4 (data: ct-evidence.json S4 example names it)
+- **Flag:** The record cannot show it: run-data.ts keeps the flooded area only at the end of a run (0 on every natural end captured) and nothing between Start and End.
+- Owner: approve | change:
+
 ### ST-F-010 · effect · misconception statement
 
 > How wet the ground already is does not matter; only the size of the storm does.
@@ -196,7 +191,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, teacher-edition, tested_by)
   - teacher edition tg:F:17907:1 (a2p6), settles model: "The graph and simulator show my claim, that lower levels of water decrease the risk of a flood."
   - tested_by of MC-F-start-water-irrelevant, settles model: "Run the same heavy, long storm at low, medium and high starting water level and compare the three gauges and the graph."
-- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011)
+- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011, ST-F-032)
 - **Counterpart (reading):** ST-F-011: A high starting water level lets a smaller storm flood the land.
 - **Dimensions:** materials (starting-water-level; data: FLOOD_SETTING_DIMENSION); space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
 - **Systems:** S1 (reading: It touches a dimension (above).)
@@ -218,6 +213,26 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Dimensions:** materials (starting-water-level; data: FLOOD_SETTING_DIMENSION); space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
 - **Systems:** S1 (reading: It touches a dimension (above).); S2 (data: ct-evidence.json S2 example names it)
 - **Flag:** The effect of the starting water level is reported for the model; that a smaller storm then floods is not.
+- Owner: approve | change:
+
+### ST-F-032 · mechanism · knowledge statement
+
+> A flood can keep going after the rain stops, because water is still flowing down the river from upstream.
+
+- **Node:** K-LP-F-C4 (the learning point above)
+- **Pages:** a1p7, a2p1, a5p2
+- **Relation:** A flood can go on after the rain has stopped, because water is still coming down the river from upstream.
+  - `storm-length` → `flood-area`: (none: see notes); mechanism named: water still flowing down the river from upstream
+  - Note: The claim is about the time course after the storm; read as the flooded area over time, as ST-F-009's.
+  - Note: Water from upstream has no setting or outcome id; it is the mechanism named.
+- **In the model: unknown** (knowledge-statement, tested_by, teacher-edition)
+  - tested_by of MC-F-floods-stop-with-rain, settles model: "watch the flooded-acres line on the graph keep rising or hold after the rain has ended" (The time course only (G1's evidence that ST-F-009 is false in the model).)
+  - teacher edition tg:F:17959:1 (a4p3), settles science: "Even after the rain has stopped, water from upstream can cause flooding for a long time as it flows down the river." (On A4P3, not a simulation page; states the reason without tying it to the simulation.)
+- **Misconception statements that name it as their counterpart:** ST-F-009
+- **Dimensions:** space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (storm-length; data: FLOOD_SETTING_DIMENSION); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
+- **Systems:** S1 (reading: It touches a dimension (above).); S4 (reading: It is about how a flood goes on after the rain, over time (its rival ST-F-009 carries S4 from the data).)
+- **Flag:** Unknown in the model: the time course holds there (tested_by of MC-F-floods-stop-with-rain), but the reason given, water still flowing down the river from upstream, is stated only by tg:F:17959:1 (A4P3, not a simulation page), which settles the science. No source says the model routes water down the river from upstream. For the owner: true in the model?
+- **Flag:** The record cannot show it: run-data.ts keeps the flooded area only at the end of a run (G1's flag on ST-F-009).
 - Owner: approve | change:
 
 ## LP-F-C7
@@ -353,7 +368,7 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **In the model: false** (misconception-statement, teacher-edition, tested_by)
   - teacher edition tg:F:18001:1 (a5p4), settles model: "Both experienced flooding but the Silver Metropolis map experienced more acres flooded than Silver City."
   - tested_by of MC-F-flood-size-fixed-by-storm, settles model: "Hold rain amount, storm duration and starting water level fixed; run Silverton, then Silver City, then Silver Metropolis, and compare acres and days flooded."
-- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011); K-LP-F-R4 (ST-F-027); K-LP-F-C7 (ST-F-014, ST-F-019)
+- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011, ST-F-032); K-LP-F-R4 (ST-F-027); K-LP-F-C7 (ST-F-014, ST-F-019)
 - **Counterpart (reading):** ST-F-027: The same storm floods the future map worse.; ST-F-014: Building and paving make floods bigger.
 - **Dimensions:** materials (time-period; data: FLOOD_SETTING_DIMENSION); space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
 - **Systems:** S1 (reading: It touches a dimension (above).); S2 (reading: A condition claim (claim-kinds.json kinds.condition: the same change tried under two or more circumstances).)

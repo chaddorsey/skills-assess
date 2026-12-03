@@ -6,7 +6,6 @@
   "reveal": "docs/pedagogy/store/authored/reveal-wildfire.json",
   "gaps": "docs/pedagogy/store/authored/gaps-wildfire.json",
   "reviewed_by_owner": false,
-  "provisionalStatus": "Provisional: the owner approved this statement's wording on 2026-12-03 (docs/completion/012-G2.md, \"The four statements' wording is approved\"); it is not yet in the statement tables and has no claim record or reveal conditions, so its edges are keyed by the gap id and gate nothing.",
   "conventions": [
     "kind: conceptual (a claim whose content presupposes another claim's), needs-experience, needs-display-or-skill, curricular-order (the usual order only). basis: stated (a source says the later idea rests on the earlier; the quote is checked against the file), implied-by-order (only the page order), inferred (the drafting agent's reading, with the reasoning). strength: requires (would gate in unit G8, once the owner keeps it) or order-only (never gates).",
     "A conceptual edge is written only where the claim's own content presupposes the other claim's content: a mechanism presupposes its effect; a condition or interaction presupposes each single effect it combines; a whole presupposes the factors. A rival idea (misconception statement) is not given its counterpart's edges: a student may bring it at any time, and weighing it is an entry point; it gets an edge only where its own content presupposes another claim.",
@@ -14,8 +13,8 @@
     "Every claim with reveal conditions needs a completed run (EXP-W-ran); that is not written as an edge per claim.",
     "The displays and tools a claim's reveal conditions use (G3) are derived by the script as order-only edges: unit G14 offers a tour for an affordance that a within-reach claim needs and the student has not used, so such a need does not take the claim out of reach. The map, on screen on every page, is not listed.",
     "Curricular-order edges join each true claim to the true claim of the simulation page before it, unless a conceptual edge already joins them; stated where the page text recalls the earlier page.",
-    "Provisional edges (ids PE-W-NN) are keyed by the gap ids of statements the owner has marked to author (GAP-W-10, GAP-W-12, GAP-W-15); the owner approved their wording on 2026-12-03 (docs/completion/012-G2.md), but they have no statement id, claim record or reveal conditions yet; when they do, these edges move to the statement ids. Nothing shows them before that.",
-    "GAP-W-12 (every vegetation in the model burns, the true side of ST-W-018) has no edge: its content presupposes no other claim, and it would be an entry claim."
+    "Provisional edges (ids PE-W-NN) are keyed by the gap id of a statement the owner has marked to author and that has no statement id yet. On 2026-12-03 (plan 012 G2b, docs/completion/012-G2b.md) the three such statements were entered as ST-W-048 (GAP-W-10), ST-W-049 (GAP-W-12) and ST-W-050 (GAP-W-15), and PE-W-01, PE-W-02 and PE-W-03 became DE-W-25, DE-W-26 and DE-W-27: the same kind, basis, strength and far end, with the statement id in place of the gap id. No edge is provisional now.",
+    "ST-W-049 (every kind of vegetation in the model can burn, the true side of ST-W-018; GAP-W-12) has no authored edge: its content presupposes no other claim, and it is an entry claim."
   ],
   "picture": [
     "- **Single factors, one page each** (the entry claims of the main route): drought (ST-W-001, a2p3), wind (ST-W-006, a2p4), slope and where the spark starts (ST-W-011, a2p5), vegetation (ST-W-016, a3p2). Each page holds the other factors fixed by design; the pages only follow each other (curricular order).",
@@ -316,18 +315,18 @@
       "reasoning": "As DE-W-23, for the other true claim on a4p4."
     },
     {
-      "id": "PE-W-01", "from": "GAP-W-10", "to": "ST-W-011", "kind": "conceptual", "basis": "inferred", "strength": "requires", "provisional": true,
-      "reasoning": "GAP-W-10 would be the true mechanism of uphill spread (the teacher edition's preheating); a mechanism presupposes the effect it explains, ST-W-011 (uphill is faster, a2p5). The source puts the mechanism after the effect but says only the order, so the basis is inferred.",
+      "id": "DE-W-25", "from": "ST-W-048", "to": "ST-W-011", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "PE-W-01 until 2026-12-03, keyed by GAP-W-10. ST-W-048 is the true mechanism of uphill spread (the teacher edition's preheating); a mechanism presupposes the effect it explains, ST-W-011 (uphill is faster, a2p5). The source puts the mechanism after the effect but says only the order, so the basis is inferred.",
       "support": [{ "file": "docs/research/pedagogy/4-activity-sequence.md", "locator": "4.3 Teacher Edition target (A2.P5)", "quote": "The mechanism is then taught explicitly on the next page (A2.P6 matchstick video)." }]
     },
     {
-      "id": "PE-W-02", "from": "GAP-W-15", "to": "ST-W-006", "kind": "conceptual", "basis": "inferred", "strength": "requires", "provisional": true,
-      "reasoning": "GAP-W-15 would say a strong enough wind carries a fire across a fire line; that presupposes that wind drives the fire (ST-W-006)."
+      "id": "DE-W-26", "from": "ST-W-050", "to": "ST-W-006", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "PE-W-02 until 2026-12-03, keyed by GAP-W-15. ST-W-050 says a strong enough wind carries a fire across a fire line; that presupposes that wind drives the fire (ST-W-006)."
     },
     {
-      "id": "PE-W-03", "from": "GAP-W-15", "to": "EXP-W-used-fireline", "kind": "needs-experience", "basis": "stated", "strength": "requires", "provisional": true,
+      "id": "DE-W-27", "from": "ST-W-050", "to": "EXP-W-used-fireline", "kind": "needs-experience", "basis": "stated", "strength": "requires",
       "source": { "file": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md", "locator": "line 1995, te:W:27818 (A5P5)", "quote": "Students may have noticed in earlier activities that fire lines are not always effective." },
-      "reasoning": "The same teacher-edition passage that relies on earlier use of fire lines goes on to say very high winds carry a fire through them."
+      "reasoning": "PE-W-03 until 2026-12-03, keyed by GAP-W-15. The same teacher-edition passage that relies on earlier use of fire lines goes on to say very high winds carry a fire through them."
     }
   ],
   "learningPointEdges": [

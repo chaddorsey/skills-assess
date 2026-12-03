@@ -32,22 +32,22 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 
 **Recommendations at a glance:**
 
-| Gap | Kind | Recommendation | New statements if authored |
-|---|---|---|---|
-| GAP-F-01 | no-statement | leave out | 1 |
-| GAP-F-02 | no-statement | leave out | 1 |
-| GAP-F-03 | no-statement | leave out | 1 |
-| GAP-F-04 | rival-only | leave out | 1 |
-| GAP-F-05 | rival-only | leave out | 1 |
-| GAP-F-06 | false-only | author | 1 |
-| GAP-F-07 | claim-kind | leave out | 0 |
-| GAP-F-08 | claim-kind | leave out | 1 |
-| GAP-F-09 | three-factors | leave out | 1 |
-| GAP-F-10 | over-time | leave out | 0 |
-| GAP-F-11 | model-limits | later | 1 |
-| GAP-F-12 | not-in-sources | leave out | 0 |
-| GAP-F-13 | about-group | leave out | 0 |
-| GAP-F-14 | scope | leave out | 0 |
+| Gap | Kind | Recommendation | New statements if authored | Closed by |
+|---|---|---|---|---|
+| GAP-F-01 | no-statement | leave out | 1 |  |
+| GAP-F-02 | no-statement | leave out | 1 |  |
+| GAP-F-03 | no-statement | leave out | 1 |  |
+| GAP-F-04 | rival-only | leave out | 1 |  |
+| GAP-F-05 | rival-only | leave out | 1 |  |
+| GAP-F-06 | false-only | author | 1 | ST-F-032 (2026-12-03) |
+| GAP-F-07 | claim-kind | leave out | 0 | ST-F-032 (2026-12-03) |
+| GAP-F-08 | claim-kind | leave out | 1 |  |
+| GAP-F-09 | three-factors | leave out | 1 |  |
+| GAP-F-10 | over-time | leave out | 0 | ST-F-032 (2026-12-03) |
+| GAP-F-11 | model-limits | later | 1 |  |
+| GAP-F-12 | not-in-sources | leave out | 0 |  |
+| GAP-F-13 | about-group | leave out | 0 |  |
+| GAP-F-14 | scope | leave out | 0 |  |
 
 **How each kind is found in the data** (the check, `checkGaps`, re-derives every list and count):
 
@@ -136,13 +136,14 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** That a flood goes on after the rain stops is not an approved statement; ST-F-009 has no true counterpart.
 - **Evidence:**
   - Node MC-F-floods-stop-with-rain: "A flood is over when the rain stops (our wording)"
-  - G1 gap record ST-F-009 (mechanism; in the model: false; node MC-F-floods-stop-with-rain): "When the rain stops, the flood is over." Gap: "That a flood goes on after the rain stops is stated nowhere as its own statement."
+  - G1 gap record ST-F-009 (mechanism; in the model: false; node MC-F-floods-stop-with-rain): "When the rain stops, the flood is over." Gap closed: its counterpart is now ST-F-032.
   - Teacher guidance tg:F:17959:1 (a4p3)
   - Quote, tg:F:17959:1: "water from upstream can cause flooding for a long time as it flows down the river."
 - **Note:** The node's tested_by says what the model shows (the flooded-acres line keeps rising or holds after the rain has ended). The record cannot show it yet: run-data.ts keeps the flooded area only at the end of a run (G1's flag on ST-F-009); plan 011's time course (F6, F7) would.
 - **Authoring it would involve:** One true mechanism statement about water after the rain, to go through the statement wording review.
 - **New statements if authored:** 1
 - **Recommendation: author.** A source and the node's test both state it, it is flood's only gap record, and it would give flood a true claim about change over time (GAP-F-10).
+- **Closed on 2026-12-03 by ST-F-032.** The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-F-032 (plan 012 G2b, docs/completion/012-G2b.md). ST-F-009 now names ST-F-032 as its counterpart; its claim record leaves it unknown in the model (the upstream reason is not settled for the model).
 - Owner: author | leave out | later
 
 ## c. A claim kind with at most one true claim
@@ -157,6 +158,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** Nothing beyond GAP-F-06.
 - **New statements if authored:** 0
 - **Recommendation: leave out.** Not a gap of its own: GAP-F-06 is the missing mechanism.
+- **Closed on 2026-12-03 by ST-F-032.** Closed by GAP-F-06's statement: ST-F-032 is a second mechanism claim on a knowledge node (beside ST-F-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model.
 - Owner: author | leave out | later
 
 ### GAP-F-08 · claim-kind
@@ -198,6 +200,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** Nothing beyond GAP-F-06, which is the true claim over time.
 - **New statements if authored:** 0
 - **Recommendation: leave out.** Covered by GAP-F-06.
+- **Closed on 2026-12-03 by ST-F-032.** Closed by GAP-F-06's statement, as this entry's authoring line foresaw: ST-F-032 is a knowledge claim about how a flood goes on after the rain, and its claim record carries S4 (a reading). It is unknown in the model, and the record cannot show the time course yet (G1's flag).
 - Owner: author | leave out | later
 
 ## c. The model's limits

@@ -637,6 +637,7 @@
     "ST-W-013",
     "ST-W-014",
     "ST-W-015",
+    "ST-W-048",
     "ST-X-003"
    ],
    "not_possible": [
@@ -840,7 +841,8 @@
     "ST-W-017",
     "ST-W-018",
     "ST-W-019",
-    "ST-W-020"
+    "ST-W-020",
+    "ST-W-049"
    ],
    "not_possible": [
     "needs:family showSigns on main",
@@ -1811,7 +1813,8 @@
     "ST-W-037",
     "ST-W-038",
     "ST-W-039",
-    "ST-W-040"
+    "ST-W-040",
+    "ST-W-050"
    ],
    "not_possible": [
     "needs:family showSigns on main",
@@ -2271,7 +2274,8 @@
     "ST-F-002",
     "ST-F-003",
     "ST-F-004",
-    "ST-F-009"
+    "ST-F-009",
+    "ST-F-032"
    ],
    "not_possible": [
     "needs:highlight on flood map",
@@ -2418,6 +2422,7 @@
     "ST-F-007",
     "ST-F-008",
     "ST-F-009",
+    "ST-F-032",
     "ST-X-001",
     "ST-X-003",
     "ST-X-005"
@@ -3176,7 +3181,8 @@
     "ST-F-009",
     "ST-F-017",
     "ST-F-022",
-    "ST-F-026"
+    "ST-F-026",
+    "ST-F-032"
    ],
    "not_possible": [
     "needs:flood run comparison (no derived facts)",

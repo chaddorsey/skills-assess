@@ -73,18 +73,6 @@
   },
   "proposals": [
     {
-      "id": "GAP-F-06",
-      "kind": "claim",
-      "words": "A flood can keep going after the rain stops, because water is still flowing down the river from upstream.",
-      "status": "PROPOSED, NOT APPROVED: a G2 gap statement the owner marked \"author\" (docs/completion/012-G2.md, \"The owner's marks\"); the wording is the orchestrator's draft, approved by no one yet, and shown to no student",
-      "approved": false,
-      "shownToStudents": false,
-      "gapSource": "docs/completion/012-G2.md, The owner's marks (draft; source tg:F:17959:1)",
-      "truth": "unknown",
-      "truthNote": "Its first half is the negation of ST-F-009, which G1 records false in the model (tested_by text). Its reason (water from upstream) comes from tg:F:17959:1 and no G1 record says the model shows it, so the statement as worded is unknown in the model.",
-      "why": "ST-F-009 has no true counterpart among approved statements (G1 counterpart null)."
-    },
-    {
       "id": "PROP-F-R1",
       "kind": "claim",
       "words": "Where I put a levee along the river does not matter.",
@@ -772,22 +760,22 @@
     },
     {
       "id": "TR-F-05",
-      "learningPoint": "LP-F-C1",
+      "learningPoint": "LP-F-C4",
       "target": {
-        "proposal": "GAP-F-06",
-        "node": "none approved (G1: the true counterpart of ST-F-009 is stated nowhere; G2 gap GAP-F-06; ST-F-009 competes with K-LP-F-C1 and K-LP-F-C4)",
+        "statement": "ST-F-032",
         "note": "The true counterpart of ST-F-009."
       },
       "serves": [
+        "ST-F-032",
         "ST-F-009"
       ],
       "kind": "rival-pair-plus-third",
       "needs": [],
       "positions": [
         {
-          "proposal": "GAP-F-06",
-          "proposed": true,
-          "role": "the target: a flood goes on after the rain stops (proposed, G2 gap)",
+          "statement": "ST-F-032",
+          "proposed": false,
+          "role": "the target: a flood goes on after the rain stops (ST-F-032, approved 2026-12-03 from G2 gap GAP-F-06)",
           "stance": "target",
           "truth": "unknown",
           "endsAt": "confirms-target",
@@ -871,7 +859,7 @@
       ],
       "alternativeTo": [],
       "signFit": {
-        "GAP-F-06": "proposed: unmeasured",
+        "ST-F-032": "unmeasured",
         "ST-F-009": "unmeasured",
         "ST-F-026": "unmeasured"
       },
@@ -880,15 +868,16 @@
         "affected": false
       },
       "flags": [
-        "Target is a proposed statement (GAP-F-06), not yet approved.",
         "The record cannot show a flood after the rain today (G1 flag on ST-F-009: run-data.ts keeps the flooded area only at the end of a run)."
       ],
       "basis": [
-        "G2 gap GAP-F-06.",
+        "G2 gap GAP-F-06, entered as ST-F-032 on 2026-12-03 (plan 012 G2b; node K-LP-F-C4; wording approved by the owner).",
         "G1 ST-F-009 (false), ST-F-026 (true).",
         "G3 reveal ST-F-009 and ST-F-026."
       ],
-      "notes": []
+      "notes": [
+        "Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-F-06; it is now the approved statement ST-F-032, with G1's truth for it (unknown)."
+      ]
     },
     {
       "id": "TR-F-06",

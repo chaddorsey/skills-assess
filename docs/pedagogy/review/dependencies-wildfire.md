@@ -20,8 +20,8 @@ the drafting agent's reading, with the reasoning. Edges run from the claim being
 - Every claim with reveal conditions needs a completed run (EXP-W-ran); that is not written as an edge per claim.
 - The displays and tools a claim's reveal conditions use (G3) are derived by the script as order-only edges: unit G14 offers a tour for an affordance that a within-reach claim needs and the student has not used, so such a need does not take the claim out of reach. The map, on screen on every page, is not listed.
 - Curricular-order edges join each true claim to the true claim of the simulation page before it, unless a conceptual edge already joins them; stated where the page text recalls the earlier page.
-- Provisional edges (ids PE-W-NN) are keyed by the gap ids of statements the owner has marked to author (GAP-W-10, GAP-W-12, GAP-W-15); the owner approved their wording on 2026-12-03 (docs/completion/012-G2.md), but they have no statement id, claim record or reveal conditions yet; when they do, these edges move to the statement ids. Nothing shows them before that.
-- GAP-W-12 (every vegetation in the model burns, the true side of ST-W-018) has no edge: its content presupposes no other claim, and it would be an entry claim.
+- Provisional edges (ids PE-W-NN) are keyed by the gap id of a statement the owner has marked to author and that has no statement id yet. On 2026-12-03 (plan 012 G2b, docs/completion/012-G2b.md) the three such statements were entered as ST-W-048 (GAP-W-10), ST-W-049 (GAP-W-12) and ST-W-050 (GAP-W-15), and PE-W-01, PE-W-02 and PE-W-03 became DE-W-25, DE-W-26 and DE-W-27: the same kind, basis, strength and far end, with the statement id in place of the gap id. No edge is provisional now.
+- ST-W-049 (every kind of vegetation in the model can burn, the true side of ST-W-018; GAP-W-12) has no authored edge: its content presupposes no other claim, and it is an entry claim.
 
 ## Summary
 
@@ -29,21 +29,21 @@ Authored edges by kind and basis (provisional edges, keyed by a proposed gap sta
 
 | Kind | stated | implied-by-order | inferred | requires | order-only |
 |---|---|---|---|---|---|
-| conceptual prerequisite | 6 | 0 | 3 [2] | 9 [2] | 0 |
-| needs an experience | 2 [1] | 0 | 2 | 4 [1] | 0 |
+| conceptual prerequisite | 6 | 0 | 5 | 11 | 0 |
+| needs an experience | 3 | 0 | 2 | 5 | 0 |
 | needs a display or skill | 1 | 0 | 0 | 0 | 1 |
 | curricular order only | 4 | 6 | 0 | 0 | 10 |
 | **all** | 14 | 6 | 7 | 16 | 11 |
 
 | | Count | Ids |
 |---|---|---|
-| Authored edges | 27 | 3 of them provisional |
-| Derived from G3 (displays and tools a reveal uses; order-only) | 24 | listed under each claim |
-| `requires` edges for your review | 14 | DE-W-01, DE-W-02, DE-W-03, DE-W-04, DE-W-05, DE-W-06, DE-W-07, DE-W-08, DE-W-09, DE-W-10, DE-W-11, DE-W-13, PE-W-01, PE-W-02 |
+| Authored edges | 27 | 0 of them provisional |
+| Derived from G3 (displays and tools a reveal uses; order-only) | 27 | listed under each claim |
+| `requires` edges for your review | 14 | DE-W-01, DE-W-02, DE-W-03, DE-W-04, DE-W-05, DE-W-06, DE-W-07, DE-W-08, DE-W-09, DE-W-10, DE-W-11, DE-W-13, DE-W-25, DE-W-26 |
 | Alternative-route groups ("any of") | 2 | ANY-W-044-tools, ANY-W-045-tools |
-| Entry claims (require no other claim) | 22 | ST-W-001, ST-W-003, ST-W-006, ST-W-007, ST-W-008, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-022, ST-W-023, ST-W-029, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-045 |
-| Top claims (no claim requires them) | 24 | ST-W-003, ST-W-007, ST-W-008, ST-W-010, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-022, ST-W-023, ST-W-024, ST-W-027, ST-W-028, ST-W-029, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-044, ST-W-045 |
-| Standing alone (both) | 19 | ST-W-003, ST-W-007, ST-W-008, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-022, ST-W-023, ST-W-029, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-045 |
+| Entry claims (require no other claim) | 23 | ST-W-001, ST-W-003, ST-W-006, ST-W-007, ST-W-008, ST-W-011, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-016, ST-W-018, ST-W-020, ST-W-022, ST-W-023, ST-W-029, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-045, ST-W-049 |
+| Top claims (no claim requires them) | 26 | ST-W-003, ST-W-007, ST-W-008, ST-W-010, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-022, ST-W-023, ST-W-024, ST-W-027, ST-W-028, ST-W-029, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-044, ST-W-045, ST-W-048, ST-W-049, ST-W-050 |
+| Standing alone (both) | 19 | ST-W-003, ST-W-007, ST-W-008, ST-W-012, ST-W-013, ST-W-014, ST-W-015, ST-W-018, ST-W-020, ST-W-022, ST-W-023, ST-W-029, ST-W-036, ST-W-037, ST-W-038, ST-W-039, ST-W-041, ST-W-045, ST-W-049 |
 | Experiences detectable today | 13 | EXP-W-ran, EXP-W-predicted-before-run, EXP-W-compared-zones, EXP-W-compared-runs, EXP-W-fair-test, EXP-W-repeated-setup, EXP-W-opened-graph, EXP-W-changed-wind, EXP-W-used-fireline, EXP-W-used-helitack, EXP-W-saw-town-reached, EXP-W-answered-opening, EXP-W-sign-picked |
 | Experiences detectable after | 0 |  |
 | Experiences detectable never | 3 | EXP-W-saw-fire-cross-fireline, EXP-W-saw-burn-index, EXP-W-surprising-outcome |
@@ -75,6 +75,10 @@ appears under the first, with the other named):
     - ST-W-016 (effect) (entry)
 - ST-W-044 (condition) needs ST-W-001 (effect)
   - ST-W-001 (effect) (entry)
+- ST-W-048 (mechanism) needs ST-W-011 (effect)
+  - ST-W-011 (effect) (entry)
+- ST-W-050 (condition) needs ST-W-006 (effect)
+  - ST-W-006 (effect) (entry)
 
 **Alternative routes:**
 
@@ -99,6 +103,8 @@ appears under the first, with the other named):
 | DE-W-06 | ST-W-010 (condition) | ST-W-001 (effect) | inferred |
 | DE-W-07 | ST-W-044 (condition) | ST-W-001 (effect) | inferred (pushed down) |
 | DE-W-13 | ST-W-021 (mechanism) | ST-W-016 (effect) | inferred (pushed down) |
+| DE-W-25 | ST-W-048 (mechanism) | ST-W-011 (effect) | inferred |
+| DE-W-26 | ST-W-050 (condition) | ST-W-006 (effect) | inferred |
 
 Evidence for this direction:
 
@@ -148,7 +154,7 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
 - **EXP-W-opened-graph**: has had the Acres Burned graph open (the Graph tab), after a run (affordances: `graph`)
   - detectable today: view-fact `graph`, process-fact `graph-seen-after-run`, event `ChartTabShown`
   - source: docs/pedagogy/wildfire-model/PAGES.md, line 610, A2P4 text block: "You might have noticed the Graph tab on the Wildfire Explorer. It shows you the number of acres burned in each zone."
-  - needed by: ST-W-001, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-016, ST-W-018, ST-W-021, ST-W-027, ST-W-036, ST-W-039, ST-W-044
+  - needed by: ST-W-001, ST-W-006, ST-W-008, ST-W-010, ST-W-011, ST-W-016, ST-W-018, ST-W-021, ST-W-027, ST-W-036, ST-W-039, ST-W-044, ST-W-048, ST-W-049
 - **EXP-W-changed-wind**: changed the wind speed (or direction) in Setup (affordances: `wind-speed`, `wind-direction`, `terrain-wind`)
   - detectable today: event `WindUpdated`
   - source: docs/pedagogy/wildfire-model/TEACHER-RESOURCES.md, line 218, U004 Quick Start Guide: "While there are multiple zones in each WFE investigation, the wind setting is the same for all zones!"
@@ -159,7 +165,7 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
   - source: docs/pedagogy/wildfire-model/PAGES.md, line 1835, A4P4 text block: "Firelines: Strips of land that have firefighters clear of vegetation in order to stop fire spread."
   - source: docs/pedagogy/wildfire-model/TEACHER-EDITION.md, line 1995, te:W:27818 (A5P5): "Students may have noticed in earlier activities that fire lines are not always effective."
   - note: The event is in the record (a student-event entry); no fact derives it yet. Unit G7 would add one.
-  - needed by: ST-W-044, ST-W-045, GAP-W-15, ST-W-036, ST-W-037, ST-W-039, ST-W-041
+  - needed by: ST-W-044, ST-W-045, ST-W-050, ST-W-036, ST-W-037, ST-W-039, ST-W-041
 - **EXP-W-used-helitack**: dropped water with the helitack during a run (affordances: `helitack-button`)
   - detectable today: event `Helitack`
   - source: docs/pedagogy/wildfire-model/PAGES.md, line 1833, A4P4 text block: "Helitacks: Helicopters or airplanes that fly above fires and drop water to reduce the flames."
@@ -220,7 +226,7 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
   - stated: docs/pedagogy/wildfire-model/PAGES.md, line 570, A2P4 text block: "In the last investigation, you learned that drought can make wildfires spread faster."
   - reading: The wind page recalls the drought page; it does not say wind rests on drought.
 - Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `graph`
-- Required by: ST-W-024, ST-W-027, GAP-W-15
+- Required by: ST-W-024, ST-W-027, ST-W-050
 
 ### ST-W-007 · effect · misconception
 
@@ -254,7 +260,7 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
   - stated: docs/pedagogy/wildfire-model/PAGES.md, line 686, A2P5 text block: "Wind and drought are just some of the factors that affect how fast wildfires can spread."
   - reading: The slope page recalls wind and drought as earlier factors.
 - Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `graph`
-- Required by: GAP-W-10
+- Required by: ST-W-048
 
 ### ST-W-012 · mechanism · misconception
 
@@ -471,29 +477,34 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
   - in the review list below
 - Displays and tools: as its counterpart ST-W-044 (G3 points there).
 
-### GAP-W-10 · PROPOSED (provisional)
+### ST-W-048 · mechanism · knowledge
 
-> (not yet in the statement tables) Five misconception statements give a mechanism for uphill spread (gravity, a rolling ball, more oxygen, warmer air, more fuel at the top); the mechanism the teacher edition gives is not an approved statement.
+> Fire climbs a hill fast because the flames below heat and dry the plants above them.
 
-Provisional: the owner approved this statement's wording on 2026-12-03 (docs/completion/012-G2.md, "The four statements' wording is approved"); it is not yet in the statement tables and has no claim record or reveal conditions, so its edges are keyed by the gap id and gate nothing.
-
-- PE-W-01 · To approach GAP-W-10, a student needs ST-W-011 (effect, true claim: "A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom.") [conceptual prerequisite; requires].
-  - inferred: GAP-W-10 would be the true mechanism of uphill spread (the teacher edition's preheating); a mechanism presupposes the effect it explains, ST-W-011 (uphill is faster, a2p5). The source puts the mechanism after the effect but says only the order, so the basis is inferred.
+- DE-W-25 · To approach ST-W-048, a student needs ST-W-011 (effect, true claim: "A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom.") [conceptual prerequisite; requires].
+  - inferred: PE-W-01 until 2026-12-03, keyed by GAP-W-10. ST-W-048 is the true mechanism of uphill spread (the teacher edition's preheating); a mechanism presupposes the effect it explains, ST-W-011 (uphill is faster, a2p5). The source puts the mechanism after the effect but says only the order, so the basis is inferred.
   - also: docs/research/pedagogy/4-activity-sequence.md, 4.3 Teacher Edition target (A2.P5): "The mechanism is then taught explicitly on the next page (A2.P6 matchstick video)."
   - in the review list below
+- Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `graph`
 
-### GAP-W-15 · PROPOSED (provisional)
+### ST-W-049 · effect · knowledge
 
-> (not yet in the statement tables) That a strong wind can carry a fire across a fireline is not an approved statement; ST-W-037's counterpart ST-W-044 covers drought only.
+> Every kind of vegetation in the model can burn.
 
-Provisional: the owner approved this statement's wording on 2026-12-03 (docs/completion/012-G2.md, "The four statements' wording is approved"); it is not yet in the statement tables and has no claim record or reveal conditions, so its edges are keyed by the gap id and gate nothing.
+- No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
+- Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `graph`
 
-- PE-W-02 · To approach GAP-W-15, a student needs ST-W-006 (effect, true claim: "A stronger wind makes a fire burn more acres in the same amount of time.") [conceptual prerequisite; requires].
-  - inferred: GAP-W-15 would say a strong enough wind carries a fire across a fire line; that presupposes that wind drives the fire (ST-W-006).
+### ST-W-050 · condition · knowledge
+
+> A strong enough wind can carry a fire across a fireline.
+
+- DE-W-26 · To approach ST-W-050, a student needs ST-W-006 (effect, true claim: "A stronger wind makes a fire burn more acres in the same amount of time.") [conceptual prerequisite; requires].
+  - inferred: PE-W-02 until 2026-12-03, keyed by GAP-W-15. ST-W-050 says a strong enough wind carries a fire across a fire line; that presupposes that wind drives the fire (ST-W-006).
   - in the review list below
-- PE-W-03 · To approach GAP-W-15, a student needs EXP-W-used-fireline (drew a fire line during a run) [needs an experience; requires].
+- DE-W-27 · To approach ST-W-050, a student needs EXP-W-used-fireline (drew a fire line during a run) [needs an experience; requires].
   - stated: docs/pedagogy/wildfire-model/TEACHER-EDITION.md, line 1995, te:W:27818 (A5P5): "Students may have noticed in earlier activities that fire lines are not always effective."
-  - reading: The same teacher-edition passage that relies on earlier use of fire lines goes on to say very high winds carry a fire through them.
+  - reading: PE-W-03 until 2026-12-03, keyed by GAP-W-15. The same teacher-edition passage that relies on earlier use of fire lines goes on to say very high winds carry a fire through them.
+- Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `fireline-button`
 
 ## The store's learning-point edges, and what became of each
 
@@ -549,7 +560,7 @@ mapping onto a statement is the drafting agent's reading ("pushed down"). Keep o
   - Owner: keep as requires | make order-only | drop
 - **DE-W-13**: ST-W-021 (mechanism) requires ST-W-016; inferred, pushed down. ST-W-021 (a mechanism) says years of suppression leave more dead fuel, so more burns. Its second step, that the fuel a place carries changes the fire, is what ST-W-016 (vegetation, a3p2, the page before) states for vegetation types.
   - Owner: keep as requires | make order-only | drop
-- **PE-W-01** (provisional: a proposed statement): GAP-W-10 requires ST-W-011; inferred. GAP-W-10 would be the true mechanism of uphill spread (the teacher edition's preheating); a mechanism presupposes the effect it explains, ST-W-011 (uphill is faster, a2p5). The source puts the mechanism after the effect but says only the order, so the basis is inferred.
+- **DE-W-25**: ST-W-048 (mechanism) requires ST-W-011; inferred. PE-W-01 until 2026-12-03, keyed by GAP-W-10. ST-W-048 is the true mechanism of uphill spread (the teacher edition's preheating); a mechanism presupposes the effect it explains, ST-W-011 (uphill is faster, a2p5). The source puts the mechanism after the effect but says only the order, so the basis is inferred.
   - Owner: keep as requires | make order-only | drop
-- **PE-W-02** (provisional: a proposed statement): GAP-W-15 requires ST-W-006; inferred. GAP-W-15 would say a strong enough wind carries a fire across a fire line; that presupposes that wind drives the fire (ST-W-006).
+- **DE-W-26**: ST-W-050 (condition) requires ST-W-006; inferred. PE-W-02 until 2026-12-03, keyed by GAP-W-15. ST-W-050 says a strong enough wind carries a fire across a fire line; that presupposes that wind drives the fire (ST-W-006).
   - Owner: keep as requires | make order-only | drop

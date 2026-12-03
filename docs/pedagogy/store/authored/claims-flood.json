@@ -286,7 +286,8 @@
             "statementsOnNode": [
               "ST-F-004",
               "ST-F-008",
-              "ST-F-011"
+              "ST-F-011",
+              "ST-F-032"
             ]
           }
         ],
@@ -397,7 +398,8 @@
             "statementsOnNode": [
               "ST-F-004",
               "ST-F-008",
-              "ST-F-011"
+              "ST-F-011",
+              "ST-F-032"
             ]
           }
         ],
@@ -590,14 +592,20 @@
             "statementsOnNode": [
               "ST-F-004",
               "ST-F-008",
-              "ST-F-011"
+              "ST-F-011",
+              "ST-F-032"
             ]
           }
         ],
-        "statements": null,
-        "gap": "That a flood goes on after the rain stops is stated nowhere as its own statement."
+        "statements": [
+          {
+            "id": "ST-F-032",
+            "onCompetingNode": true,
+            "why": "A flood can keep going after the rain stops (approved 2026-12-03, plan 012 G2b)."
+          }
+        ]
       },
-      "learningPoint": "LP-F-C1",
+      "learningPoint": "LP-F-C4",
       "dimensions": [
         {
           "dimension": "space",
@@ -636,7 +644,7 @@
       "basis": {
         "node": "data: docs/pedagogy/store/statements.json statements[ST-F-009].misconception",
         "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-009].kind",
-        "learningPoint": "reading: the learning point of its first competing node in this simulation (K-LP-F-C1)",
+        "learningPoint": "reading: the learning point of its first counterpart statement's node (K-LP-F-C4); LP-F-C1 (its first competing node) until ST-F-032 was approved on 2026-12-03",
         "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
         "trueInModel": "data: the evidence listed (truth.evidence)",
         "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
@@ -688,7 +696,8 @@
             "statementsOnNode": [
               "ST-F-004",
               "ST-F-008",
-              "ST-F-011"
+              "ST-F-011",
+              "ST-F-032"
             ]
           }
         ],
@@ -950,7 +959,8 @@
             "statementsOnNode": [
               "ST-F-004",
               "ST-F-008",
-              "ST-F-011"
+              "ST-F-011",
+              "ST-F-032"
             ]
           },
           {
@@ -1867,6 +1877,95 @@
         "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C8].learning_points",
         "relation": "reading: drafted from the approved wording, the node text and tested_by; the variable ids are the simulation's own",
         "trueInModel": "data: the evidence listed does not settle what the model does"
+      }
+    },
+    {
+      "id": "ST-F-032",
+      "node": "K-LP-F-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "storm-length"
+        ],
+        "outcome": "flood-area",
+        "direction": null,
+        "condition": null,
+        "mechanism": "water still flowing down the river from upstream",
+        "plain": "A flood can go on after the rain has stopped, because water is still coming down the river from upstream.",
+        "notes": [
+          "The claim is about the time course after the storm; read as the flooded area over time, as ST-F-009's.",
+          "Water from upstream has no setting or outcome id; it is the mechanism named."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "tested_by",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-F-floods-stop-with-rain",
+            "quote": "watch the flooded-acres line on the graph keep rising or hold after the rain has ended",
+            "settles": "model",
+            "note": "The time course only (G1's evidence that ST-F-009 is false in the model)."
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17959:1",
+            "quote": "Even after the rain has stopped, water from upstream can cause flooding for a long time as it flows down the river.",
+            "settles": "science",
+            "note": "On A4P3, not a simulation page; states the reason without tying it to the simulation."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "storm-length",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "It is about how a flood goes on after the rain, over time (its rival ST-F-009 carries S4 from the data)."
+        }
+      ],
+      "flags": [
+        "Unknown in the model: the time course holds there (tested_by of MC-F-floods-stop-with-rain), but the reason given, water still flowing down the river from upstream, is stated only by tg:F:17959:1 (A4P3, not a simulation page), which settles the science. No source says the model routes water down the river from upstream. For the owner: true in the model?",
+        "The record cannot show it: run-data.ts keeps the flooded area only at the end of a run (G1's flag on ST-F-009)."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-032].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-032].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and ST-F-009's relation; the variable ids are the simulation's own",
+        "trueInModel": "reading: the evidence settles the time course in the model and the reason as science only (truth.evidence), so unknown"
       }
     }
   ],

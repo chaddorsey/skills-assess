@@ -15,10 +15,10 @@ comparison is the counterpart's, the block points there.
 
 | | Count | Claims |
 |---|---|---|
-| Claim records | 21 | |
-| Revealable (conditions written, own or the counterpart's) | 21 | |
+| Claim records | 22 | |
+| Revealable (conditions written, own or the counterpart's) | 22 | |
 | Not showable in this simulation (cannotShow) | 0 |  |
-| Unknown in the model (with what would settle it) | 4 | ST-F-004, ST-F-011, ST-F-028, ST-F-031 |
+| Unknown in the model (with what would settle it) | 5 | ST-F-004, ST-F-011, ST-F-028, ST-F-031, ST-F-032 |
 | Revealable, but no page offers everything | 5 | ST-F-014, ST-F-015, ST-F-027, ST-F-028, ST-F-031 |
 
 **By page.** "All": the page offers every setting, value, tool and display the claim's comparison needs. "Part": it lacks
@@ -26,15 +26,15 @@ exactly one of them; the claim's block says which.
 
 | Page | Time period | All: count | All: claims | Part: count |
 |---|---|---|---|---|
-| a1p7 | past | 7 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009 | 9 |
-| a2p1 | past | 7 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009 | 9 |
-| a2p6 | past | 9 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011 | 9 |
-| a3p4 | present | 9 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011 | 9 |
-| a4p5 | present | 14 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-030 | 5 |
-| a4p7 | present | 14 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-030 | 5 |
-| a5p2 | present | 10 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-026 | 10 |
-| a5p4 | future | 10 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-026 | 10 |
-| a5p5 | future | 16 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-026, ST-F-029, ST-F-030 | 5 |
+| a1p7 | past | 8 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-032 | 9 |
+| a2p1 | past | 8 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-032 | 9 |
+| a2p6 | past | 10 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-032 | 9 |
+| a3p4 | present | 10 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-032 | 9 |
+| a4p5 | present | 15 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-030, ST-F-032 | 5 |
+| a4p7 | present | 15 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-030, ST-F-032 | 5 |
+| a5p2 | present | 11 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-026, ST-F-032 | 10 |
+| a5p4 | future | 11 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-026, ST-F-032 | 10 |
+| a5p5 | future | 17 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-026, ST-F-029, ST-F-030, ST-F-032 | 5 |
 
 **Named places and times** (no id in the code; G1's question 8, the owner's ruling):
 
@@ -52,7 +52,7 @@ exactly one of them; the claim's block says which.
 - `far-bank` (place): the bank of the river across from the levees (data: docs/completion/012-G1.md The owner's review (2026-12-02), "Time since the spark, other places on the flood map, trees surviving and fuel left are named as places and times in G3"; data: docs/pedagogy/flooding-model/PAGES.md line 1691, "the area across the river")
 - `downstream` (place): land farther down the river than the levees (data: docs/completion/012-G1.md The owner's review (2026-12-02), "Time since the spark, other places on the flood map, trees surviving and fuel left are named as places and times in G3"; data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:18004:1].expects, "If I try to protect areas farther up river")
 
-**Flags:** 10 claims carry at least one (ST-F-004, ST-F-009, ST-F-011, ST-F-014, ST-F-015, ST-F-021, ST-F-027, ST-F-028, ST-F-030, ST-F-031); each is in its block.
+**Flags:** 11 claims carry at least one (ST-F-004, ST-F-009, ST-F-011, ST-F-014, ST-F-015, ST-F-021, ST-F-027, ST-F-028, ST-F-030, ST-F-031, ST-F-032); each is in its block.
 
 ## Claims
 
@@ -159,7 +159,7 @@ exactly one of them; the claim's block says which.
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model], "keep the run going and watch the flooded-acres line on the graph"; data: docs/pedagogy/store/misconceptions.json nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model], "drag the time slider to the end of the rain and compare the map with the graph"
 - **Runs or zones:** 1. One run, read before and after the rain ends.
 - **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (present), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (future), a5p5 (future)
-- Note: Its true counterpart is stated nowhere (G1: a gap for G2), so the conditions are its own tested_by's.
+- Note: Its true counterpart is ST-F-032 (approved 2026-12-03, plan 012 G2b; until then stated nowhere, G1's gap for G2). The conditions stay its own tested_by's, and ST-F-032's entry uses the same.
 - **Flag:** G1: the record cannot show it (run-data.ts keeps the flooded area only at the end of a run); the simulation's graph and time slider can. Reading it from a record waits on plan 011 F7.
 - **Flag:** The days of a short storm are not established (plan 011 F1: null until measured in F6).
 - Owner: approve | change:
@@ -489,4 +489,24 @@ exactly one of them; the claim's block says which.
 - **Would settle it (a measurement, not a prediction):** With the same levee positions, storm length and starting level, run heavy and extreme rain on the present map and on the future map; record the peak flooded acres and whether water reaches each protected place, and compare the change from heavy to extreme on the two maps. (reading: The measurement the conditions above describe; it records acres and places and states no result.)
 - Note: The same levee positions on two maps assume the river-bank segments match between maps; INVENTORY ran only the present map (its "Other-period runs" note).
 - **Flag:** No page offers two time periods: each page's preset fixes its map (INVENTORY: "Time period only comes from the preset."). The comparison needs runs on two pages, or a page that offers both maps.
+- Owner: approve | change:
+
+### ST-F-032 · mechanism · knowledge · in the model: unknown
+
+> A flood can keep going after the rain stops, because water is still flowing down the river from upstream.
+
+- **Compare:** within one run
+- **Change:** nothing; the comparison is between places or times in one run
+  - basis: none
+- **Hold:** `storm-length` at short
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model], "Run a storm with a short duration"
+- **Read:** the flooded-acres line from the moment the rain ends onward (display `graph`, outcome `flood-area`, when `after-rain-ends`: from the moment the rain stops to the end of the run)
+- **Read:** the map at the end of the rain, set beside the graph (display `time-slider`, at `along-the-river`, when `rain-ends`: the moment the rain stops (the time display's background stops showing rain))
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model], "keep the run going and watch the flooded-acres line on the graph"; data: docs/pedagogy/store/misconceptions.json nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model], "drag the time slider to the end of the rain and compare the map with the graph"
+- **Runs or zones:** 1. One run, read before and after the rain ends.
+- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (present), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (future), a5p5 (future)
+- **Would settle it (a measurement, not a prediction):** In one run, after the rain ends, read the three gauge tabs' River Stage vs. Time charts and record, at each gauge, whether the river stage keeps rising or holds after the rain has ended and the time of its peak. Which gauge is farther up the river is not established here. (data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:17959:1].expects, "water from upstream can cause flooding for a long time as it flows down the river."; data: docs/sims/flooding-model/INVENTORY.md line 314, "a "River Stage vs. Time" chart")
+- Note: The conditions are its rival ST-F-009's tested_by: the time course after the rain ends. Claim record: unknown in the model (the upstream reason is stated by the teacher edition, not shown by a source on the model).
+- **Flag:** G1: the record cannot show it (run-data.ts keeps the flooded area only at the end of a run); the simulation's graph and time slider can. Reading it from a record waits on plan 011 F7.
+- **Flag:** The days of a short storm are not established (plan 011 F1: null until measured in F6).
 - Owner: approve | change:

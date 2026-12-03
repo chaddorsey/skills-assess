@@ -136,7 +136,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           },
           {
@@ -312,7 +314,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           }
         ],
@@ -389,7 +393,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           },
           {
@@ -504,7 +510,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           }
         ],
@@ -665,7 +673,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           },
           {
@@ -680,9 +690,13 @@
             "id": "ST-W-011",
             "onCompetingNode": true,
             "why": "The bottom-start fire is the faster one."
+          },
+          {
+            "id": "ST-W-048",
+            "onCompetingNode": true,
+            "why": "The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b)."
           }
-        ],
-        "gap": "The mechanism the curriculum gives for uphill spread is stated nowhere as an approved statement (the teacher edition gives it on A2P5, te:W:26826)."
+        ]
       },
       "learningPoint": "LP-W-C4",
       "dimensions": [
@@ -773,7 +787,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           },
           {
@@ -788,9 +804,13 @@
             "id": "ST-W-011",
             "onCompetingNode": true,
             "why": "The bottom-start fire is the faster one."
+          },
+          {
+            "id": "ST-W-048",
+            "onCompetingNode": true,
+            "why": "The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b)."
           }
-        ],
-        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement."
+        ]
       },
       "learningPoint": "LP-W-C4",
       "dimensions": [
@@ -874,7 +894,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           },
           {
@@ -889,9 +911,13 @@
             "id": "ST-W-011",
             "onCompetingNode": true,
             "why": "The bottom-start fire is the faster one."
+          },
+          {
+            "id": "ST-W-048",
+            "onCompetingNode": true,
+            "why": "The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b)."
           }
-        ],
-        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement."
+        ]
       },
       "learningPoint": "LP-W-C4",
       "dimensions": [
@@ -977,7 +1003,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           },
           {
@@ -992,9 +1020,13 @@
             "id": "ST-W-011",
             "onCompetingNode": true,
             "why": "The bottom-start fire is the faster one."
+          },
+          {
+            "id": "ST-W-048",
+            "onCompetingNode": true,
+            "why": "The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b)."
           }
-        ],
-        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement."
+        ]
       },
       "learningPoint": "LP-W-C4",
       "dimensions": [
@@ -1142,13 +1174,20 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           }
         ],
-        "statements": null,
-        "note": "Nearest: ST-W-016 compares grass and forest and so takes both to burn.",
-        "gap": "That every vegetation in the model burns is stated nowhere as its own statement."
+        "statements": [
+          {
+            "id": "ST-W-049",
+            "onCompetingNode": true,
+            "why": "Every kind of vegetation in the model can burn (approved 2026-12-03, plan 012 G2b)."
+          }
+        ],
+        "note": "Nearest: ST-W-016 compares grass and forest and so takes both to burn."
       },
       "learningPoint": "LP-W-C4",
       "dimensions": [
@@ -1232,7 +1271,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           },
           {
@@ -1247,9 +1288,13 @@
             "id": "ST-W-011",
             "onCompetingNode": true,
             "why": "The bottom-start fire is the faster one."
+          },
+          {
+            "id": "ST-W-048",
+            "onCompetingNode": true,
+            "why": "The mechanism the teacher edition gives for uphill spread (approved 2026-12-03, plan 012 G2b)."
           }
-        ],
-        "gap": "The mechanism for uphill spread is stated nowhere as an approved statement."
+        ]
       },
       "learningPoint": "LP-W-C4",
       "dimensions": [
@@ -1419,7 +1464,8 @@
             "statementsOnNode": [
               "ST-W-021",
               "ST-W-028",
-              "ST-W-041"
+              "ST-W-041",
+              "ST-W-050"
             ]
           }
         ],
@@ -1502,7 +1548,8 @@
             "statementsOnNode": [
               "ST-W-021",
               "ST-W-028",
-              "ST-W-041"
+              "ST-W-041",
+              "ST-W-050"
             ]
           },
           {
@@ -1511,7 +1558,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           }
         ],
@@ -1696,7 +1745,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           }
         ],
@@ -1851,7 +1902,8 @@
             "statementsOnNode": [
               "ST-W-021",
               "ST-W-028",
-              "ST-W-041"
+              "ST-W-041",
+              "ST-W-050"
             ]
           },
           {
@@ -1860,7 +1912,9 @@
               "ST-W-001",
               "ST-W-006",
               "ST-W-011",
-              "ST-W-016"
+              "ST-W-016",
+              "ST-W-048",
+              "ST-W-049"
             ]
           }
         ],
@@ -2047,7 +2101,8 @@
             "statementsOnNode": [
               "ST-W-021",
               "ST-W-028",
-              "ST-W-041"
+              "ST-W-041",
+              "ST-W-050"
             ]
           },
           {
@@ -2062,10 +2117,14 @@
             "id": "ST-W-044",
             "onCompetingNode": true,
             "why": "Severe drought makes a fire harder to contain."
+          },
+          {
+            "id": "ST-W-050",
+            "onCompetingNode": true,
+            "why": "A strong enough wind carries a fire across a fireline (approved 2026-12-03, plan 012 G2b)."
           }
         ],
-        "note": "ST-W-044 covers drought only.",
-        "gap": "That a strong wind can carry a fire across a fireline is stated nowhere as its own statement."
+        "note": "ST-W-044 covers drought; ST-W-050 (approved 2026-12-03) covers wind."
       },
       "learningPoint": "LP-W-C8",
       "dimensions": [
@@ -2145,7 +2204,8 @@
             "statementsOnNode": [
               "ST-W-021",
               "ST-W-028",
-              "ST-W-041"
+              "ST-W-041",
+              "ST-W-050"
             ]
           }
         ],
@@ -2462,7 +2522,8 @@
             "statementsOnNode": [
               "ST-W-021",
               "ST-W-028",
-              "ST-W-041"
+              "ST-W-041",
+              "ST-W-050"
             ]
           },
           {
@@ -2522,6 +2583,253 @@
         "trueInModel": "data: the evidence listed (truth.evidence)",
         "counterpart.competesWith": "data: docs/pedagogy/store/misconceptions.json edges (competes-with) and statements.json",
         "counterpart.statements": "reading: which knowledge statement states the true claim this one denies"
+      }
+    },
+    {
+      "id": "ST-W-048",
+      "node": "K-LP-W-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "spark-position"
+        ],
+        "compare": [
+          "top",
+          "bottom"
+        ],
+        "outcome": "spread",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": "the flames below heat and dry the plants above them",
+        "plain": "A spark at the bottom of a hill, rather than the top, makes the fire climb faster, because the flames below heat and dry the plants above them.",
+        "notes": [
+          "The effect is ST-W-011's (bottom start faster); the mechanism is the reason the statement gives, and names no setting."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "tested_by",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "tested_by",
+            "node": "MC-W-gravity",
+            "quote": "the base-start fire is the faster one",
+            "settles": "model",
+            "note": "The effect only (as for ST-W-011), not the heating and drying."
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:26826:1",
+            "quote": "Fire moves more quickly uphill because the trees and other vegetation burning at the base of the hill preheat and dry out the trees right above them.",
+            "settles": "science",
+            "note": "States the mechanism without tying it to a run or to the simulation."
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27668:1",
+            "quote": "When the spark is at the bottom of a mountain, the fire will preheat the vegetation above.",
+            "settles": "science",
+            "note": "Names the simulation's spark, but gives the mechanism as an explanation, not as something a run showed."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "spark-position",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [
+        "Unknown in the model: the sources state the mechanism (tg:W:26826:1, tg:W:27668:1) and the model shows the effect (ST-W-011), but no source says the model represents the plants above the fire heating or drying. docs/research/pedagogy/12-presets.md 5.2 reads the model's spread rate (from its code) only as \"Slope raises these\". For the owner: does the model's slope term count as this mechanism?"
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-048].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-048].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and the teacher edition; the variable ids are the simulation's own",
+        "trueInModel": "reading: the evidence settles the effect in the model and the mechanism as science only (truth.evidence), so unknown"
+      }
+    },
+    {
+      "id": "ST-W-049",
+      "node": "K-LP-W-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "effect",
+      "relation": {
+        "causes": [
+          "vegetation"
+        ],
+        "outcome": "burned-area",
+        "direction": null,
+        "condition": null,
+        "mechanism": null,
+        "plain": "For every kind of vegetation the model offers, some of it burns.",
+        "notes": [
+          "The claim is that the burned area rises above zero for every vegetation; none of the four directions fits: left null.",
+          "Every kind: Grass, Shrub, Forest and Forest With Suppression (VEGETATIONS, apps/activity/src/engine/facts/setup.ts)."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:26843:1",
+            "quote": "The grass burns the fastest. However, students may also notice that the shrubs burn for a longer time than the grass.",
+            "settles": "model",
+            "note": "Grass and Shrub, on A3P2."
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27676:1",
+            "quote": "The simulation shows that the fire spreads farther in the forest with suppression than in the forest without suppression.",
+            "settles": "model",
+            "note": "Forest and Forest With Suppression, on A3P3."
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:26865:1",
+            "quote": "The burned area in the forest vegetation type has green dots left after the fire has passed through.",
+            "settles": "model",
+            "note": "Forest, on A3P5."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "vegetation",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_VARIABLE_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "burned-area",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [
+        "The truth rests on three teacher-edition answers, each about one or two kinds on one page (A3P2, A3P3, A3P5); no source reports all four kinds in one comparison. The node's tested_by (G1's evidence that ST-W-018 is false) sets out the experiment and reports no result, so it is not used here."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-049].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-049].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and ST-W-018's relation; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
+      }
+    },
+    {
+      "id": "ST-W-050",
+      "node": "K-LP-W-C7",
+      "nodeKind": "knowledge",
+      "claimKind": "condition",
+      "relation": {
+        "causes": [
+          "fireline-button"
+        ],
+        "outcome": "spread",
+        "direction": "decreases",
+        "condition": {
+          "variable": "wind-speed",
+          "text": "unless the wind is strong enough: then the fire crosses the line"
+        },
+        "mechanism": null,
+        "plain": "A fireline holds a fire back, but not when the wind is strong enough: then the fire crosses it.",
+        "notes": [
+          "\"Strong enough\" names no speed; the teacher-edition answer says \"very strong\".",
+          "\"Carry across\" is read as spread going on beyond the line."
+        ]
+      },
+      "trueInModel": true,
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:W:27814:1",
+            "quote": "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction.",
+            "settles": "model",
+            "note": "An answer from a run on A4P4 (G1 uses it for ST-W-037)."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-W-C7",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "fireline placement",
+          "basis": "reading",
+          "reason": "Where the line is."
+        },
+        {
+          "dimension": "time",
+          "via": "spread",
+          "basis": "data",
+          "ref": "packages/contracts/src/engine.ts FRAME_OUTCOME_DIMENSION"
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S2",
+          "basis": "reading",
+          "reason": "A condition claim: the same fireline under two winds (reasoning across conditions)."
+        }
+      ],
+      "flags": [
+        "docs/research/pedagogy/12-presets.md 5.2 and 5.3 (read from the code, not run): a fire line does not hold against a High burn index, which depends on vegetation and drought as well as wind. Which vegetation and drought are held may decide whether a strong wind carries the fire across; the owner sent the burn-index question to G5b (G3 review)."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-W-050].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-W-050].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-W-C7].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and ST-W-037's relation; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed (truth.evidence)"
       }
     }
   ],

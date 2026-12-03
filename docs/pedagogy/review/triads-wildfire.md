@@ -9,69 +9,23 @@ A triad is three signs, one per sibling. The student picks one sign and tries to
 | | |
 |---|---|
 | Triads | 21 |
-| Made entirely of approved statements | 14: TR-W-01, TR-W-03, TR-W-04, TR-W-05, TR-W-06, TR-W-08, TR-W-10, TR-W-11, TR-W-12, TR-W-13, TR-W-14, TR-W-15, TR-W-16, TR-W-18 |
-| Needing one or more proposed statements | 7: TR-W-02 (PROP-W-R1, PROP-W-O1), TR-W-07 (PROP-W-O2), TR-W-19 (PROP-W-O2), TR-W-20 (GAP-W-10), TR-W-09 (GAP-W-12), TR-W-17 (PROP-W-O3), TR-W-21 (GAP-W-15) |
+| Made entirely of approved statements | 17: TR-W-01, TR-W-03, TR-W-04, TR-W-05, TR-W-06, TR-W-20, TR-W-08, TR-W-09, TR-W-10, TR-W-11, TR-W-12, TR-W-13, TR-W-14, TR-W-15, TR-W-16, TR-W-21, TR-W-18 |
+| Needing one or more proposed statements | 4: TR-W-02 (PROP-W-R1, PROP-W-O1), TR-W-07 (PROP-W-O2), TR-W-19 (PROP-W-O2), TR-W-17 (PROP-W-O3) |
 | With the target claim on a sign | 20 |
 | Without the target on a sign (every sign a rival or untestable; why is on each) | 1: TR-W-19 |
 | Needing the card's fourth answer, "Can't test -- this statement is an opinion." (unit G15, not built) | 5: TR-W-02, TR-W-07, TR-W-19, TR-W-11, TR-W-17 |
-| Claim records | 28 |
-| Claim records served by a triad | 24 |
+| Claim records | 31 |
+| Claim records served by a triad | 27 |
 | Targets with several triads | ST-W-001 (TR-W-01, TR-W-02), ST-W-011 (TR-W-04, TR-W-05, TR-W-06, TR-W-07, TR-W-19), ST-W-024 (TR-W-13, TR-W-14), ST-W-044 (TR-W-16, TR-W-17) |
 | Claim records with no triad | ST-W-007, ST-W-023, ST-W-029, ST-W-038 (reasons below) |
 | Triads with a sign no run can settle (opinion or outside the model) | TR-W-02 (opinion), TR-W-07 (opinion), TR-W-19 (opinion), TR-W-11 (cannot-be-tested-here), TR-W-17 (opinion) |
-| Statements on a sign, unmeasured for stagger sign fit | 0 of 35 |
+| Statements on a sign, unmeasured for stagger sign fit | 3 of 38: ST-W-048, ST-W-049, ST-W-050 |
 | Triads with a sign whose statement lacks agree or disagree | none |
-| Proposed statements | 7: GAP-W-10 (claim), GAP-W-12 (claim), GAP-W-15 (claim), PROP-W-R1 (claim), PROP-W-O1 (opinion), PROP-W-O2 (opinion), PROP-W-O3 (opinion) |
+| Proposed statements | 4: PROP-W-R1 (claim), PROP-W-O1 (opinion), PROP-W-O2 (opinion), PROP-W-O3 (opinion) |
 
 How to mark: on each triad's `Owner:` line keep one of `keep`, `change:` (say what) or `drop`. Proposed wording is marked again in the list at the end.
 
 ## Learning point LP-W-C4
-
-### Target GAP-W-10 (PROPOSED, NOT APPROVED): "Fire climbs a hill fast because the flames below heat and dry the plants above them."; it would state K-LP-W-C4 (the mechanism is stated nowhere approved; G2 gap GAP-W-10)
-
-#### TR-W-20 · two-rivals
-
-Serves claim records: ST-W-020, ST-W-012.
-
-| Sign | Wording | Role | In the model | Picking it leads to | G3 comparison |
-|---|---|---|---|---|---|
-| 1. GAP-W-10 (PROPOSED, NOT APPROVED) | PROPOSED, NOT APPROVED: "Fire climbs a hill fast because the flames below heat and dry the plants above them." | the target: the mechanism the teacher edition gives for uphill spread (proposed, G2 gap) | unknown in the model | Bolstering it starts from the bottom-against-top comparison, but no G3 entry shows plants above the flames heating and drying. Whether the model shows the mechanism is not established. Ends at: confirms-target (result not established). | ST-W-011 |
-| 2. ST-W-020 | "There is more vegetation at the top of the mountain, so the fire spreads faster from there." | a rival mechanism: more fuel at the top | false in the model | Refuting it means the comparison with the same vegetation in both zones, so fuel is equal; the base start is still faster (G1). That leaves the slope itself, not fuel, as what differs. Ends at: refutes-rival. | ST-W-011 |
-| 3. ST-W-012 | "Fire runs faster downhill because gravity pulls it down." | a rival mechanism: gravity | false in the model | Refuting it is the same comparison; a fire that climbs faster is not pulled down. Gravity itself is not in the model (G3). Ends at: refutes-rival. | ST-W-011 |
-
-- **Fits a student who shows interest by:** varied spark-position (in the record); a Wonder on ST-W-011 (in the record); words in an open answer, NEEDS A READER (human or model): why, because, heat, climb.
-- **Already holds:** ST-W-011 (has evidence for it); has compared two zones or two runs.
-- **Not yet:** nothing named.
-- **Where:** a2p3, a2p4, a2p5, a3p3, a3p4, a3p5, a4p4, a4p6, a5p5. From G3 (docs/pedagogy/store/authored/reveal-wildfire.json availableOn, offers all) for ST-W-011; in part only on a3p2 (ST-W-011: terrain at Mountains), a4p1 (ST-W-011: terrain at Mountains); the signs' statements are posed today on a2p5, a3p2 (the table's pages).
-- **Basis of these conditions:** reading.
-- **Systems (from G1's records):** S1: vegetation is a material, spark position space (G1). S6: the named causes are partly outside the model (G1 S6 on ST-W-012).
-- **Flags:** GAP-W-10 sign fit proposed: unmeasured; Target is a proposed statement (GAP-W-10), not yet approved.
-- **Basis:** G2 gap GAP-W-10 (owner marked author; draft wording). G1 ST-W-020 and ST-W-012 (false). G3 reveal ST-W-011.
-
-Owner: keep | change: | drop
-
-### Target GAP-W-12 (PROPOSED, NOT APPROVED): "Every kind of vegetation in the model can burn."; it would state K-LP-W-C4 (no approved statement; G1 counterpart of ST-W-018 is null; G2 gap GAP-W-12)
-
-#### TR-W-09 · rival-pair-plus-third
-
-Serves claim records: ST-W-018.
-
-| Sign | Wording | Role | In the model | Picking it leads to | G3 comparison |
-|---|---|---|---|---|---|
-| 1. GAP-W-12 (PROPOSED, NOT APPROVED) | PROPOSED, NOT APPROVED: "Every kind of vegetation in the model can burn." | the target: the true counterpart of ST-W-018 (proposed, G2 gap) | true in the model | Bolstering it means Grass, Shrub and Forest in three zones with the rest held, run to the end (G3 ST-W-018). G1 records ST-W-018 false, so every zone burns. Ends at: confirms-target. | ST-W-018 |
-| 2. ST-W-018 | "Some kinds of vegetation cannot burn at all." | a rival: some vegetation cannot burn | false in the model | Refuting it is the same three-zone run, checking whether every zone burns even if the rate differs (its tested_by). Ends at: refutes-rival. | ST-W-018 |
-| 3. ST-W-016 | "Thin, closely spaced vegetation like grass lets a fire spread faster than forest does." | a true neighbour: grass spreads faster than forest | true in the model | Bolstering it means a grass and a forest zone side by side; both burn, at different rates, which is the target. Ends at: confirms-target. | ST-W-016 |
-
-- **Fits a student who shows interest by:** varied vegetation (in the record); a Wonder on ST-W-018 (in the record); words in an open answer, NEEDS A READER (human or model): burn, cannot burn, fireproof, wet.
-- **Already holds:** has placed a spark and run the model.
-- **Not yet:** nothing named.
-- **Where:** a2p3, a2p4, a3p2, a3p3, a3p4, a3p5, a4p1, a4p4, a4p6, a5p5. From G3 (docs/pedagogy/store/authored/reveal-wildfire.json availableOn, offers all) for ST-W-018, ST-W-016; in part only on a2p5 (ST-W-018: vegetation Grass, ST-W-016: vegetation Grass); the signs' statements are posed today on a3p2 (the table's pages).
-- **Basis of these conditions:** reading.
-- **Systems (from G1's records):** S1: vegetation is a material (G1).
-- **Flags:** GAP-W-12 sign fit proposed: unmeasured; Target is a proposed statement (GAP-W-12), not yet approved.
-- **Basis:** G2 gap GAP-W-12. G1 ST-W-018 (false, tested_by), ST-W-016 (true). G3 reveal ST-W-018 and ST-W-016.
-
-Owner: keep | change: | drop
 
 ### Target ST-W-001: "A fire spreads faster in drought than in the same vegetation if it's moist"
 
@@ -281,6 +235,54 @@ Serves claim records: ST-W-016.
 
 Owner: keep | change: | drop
 
+### Target ST-W-048: "Fire climbs a hill fast because the flames below heat and dry the plants above them."
+
+#### TR-W-20 · two-rivals
+
+Serves claim records: ST-W-048, ST-W-020, ST-W-012.
+
+| Sign | Wording | Role | In the model | Picking it leads to | G3 comparison |
+|---|---|---|---|---|---|
+| 1. ST-W-048 | "Fire climbs a hill fast because the flames below heat and dry the plants above them." | the target: the mechanism the teacher edition gives for uphill spread (ST-W-048, approved 2026-12-03 from G2 gap GAP-W-10) | unknown in the model | Bolstering it starts from the bottom-against-top comparison, but no G3 entry shows plants above the flames heating and drying. Whether the model shows the mechanism is not established. Ends at: confirms-target (result not established). | ST-W-011 |
+| 2. ST-W-020 | "There is more vegetation at the top of the mountain, so the fire spreads faster from there." | a rival mechanism: more fuel at the top | false in the model | Refuting it means the comparison with the same vegetation in both zones, so fuel is equal; the base start is still faster (G1). That leaves the slope itself, not fuel, as what differs. Ends at: refutes-rival. | ST-W-011 |
+| 3. ST-W-012 | "Fire runs faster downhill because gravity pulls it down." | a rival mechanism: gravity | false in the model | Refuting it is the same comparison; a fire that climbs faster is not pulled down. Gravity itself is not in the model (G3). Ends at: refutes-rival. | ST-W-011 |
+
+- **Fits a student who shows interest by:** varied spark-position (in the record); a Wonder on ST-W-011 (in the record); words in an open answer, NEEDS A READER (human or model): why, because, heat, climb.
+- **Already holds:** ST-W-011 (has evidence for it); has compared two zones or two runs.
+- **Not yet:** nothing named.
+- **Where:** a2p3, a2p4, a2p5, a3p3, a3p4, a3p5, a4p4, a4p6, a5p5. From G3 (docs/pedagogy/store/authored/reveal-wildfire.json availableOn, offers all) for ST-W-011; in part only on a3p2 (ST-W-011: terrain at Mountains), a4p1 (ST-W-011: terrain at Mountains); the signs' statements are posed today on a2p5, a3p2 (the table's pages).
+- **Basis of these conditions:** reading.
+- **Systems (from G1's records):** S1: vegetation is a material, spark position space (G1). S6: the named causes are partly outside the model (G1 S6 on ST-W-012).
+- **Flags:** ST-W-048 sign fit unmeasured.
+- **Notes:** Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-W-10; it is now the approved statement ST-W-048, with G1's truth for it (unknown).
+- **Basis:** G2 gap GAP-W-10, entered as ST-W-048 on 2026-12-03 (plan 012 G2b; node K-LP-W-C4; wording approved by the owner). G1 ST-W-020 and ST-W-012 (false). G3 reveal ST-W-011.
+
+Owner: keep | change: | drop
+
+### Target ST-W-049: "Every kind of vegetation in the model can burn."
+
+#### TR-W-09 · rival-pair-plus-third
+
+Serves claim records: ST-W-049, ST-W-018.
+
+| Sign | Wording | Role | In the model | Picking it leads to | G3 comparison |
+|---|---|---|---|---|---|
+| 1. ST-W-049 | "Every kind of vegetation in the model can burn." | the target: the true counterpart of ST-W-018 (ST-W-049, approved 2026-12-03 from G2 gap GAP-W-12) | true in the model | Bolstering it means Grass, Shrub and Forest in three zones with the rest held, run to the end (G3 ST-W-018). G1 records ST-W-018 false, so every zone burns. Ends at: confirms-target. | ST-W-018 |
+| 2. ST-W-018 | "Some kinds of vegetation cannot burn at all." | a rival: some vegetation cannot burn | false in the model | Refuting it is the same three-zone run, checking whether every zone burns even if the rate differs (its tested_by). Ends at: refutes-rival. | ST-W-018 |
+| 3. ST-W-016 | "Thin, closely spaced vegetation like grass lets a fire spread faster than forest does." | a true neighbour: grass spreads faster than forest | true in the model | Bolstering it means a grass and a forest zone side by side; both burn, at different rates, which is the target. Ends at: confirms-target. | ST-W-016 |
+
+- **Fits a student who shows interest by:** varied vegetation (in the record); a Wonder on ST-W-018 (in the record); words in an open answer, NEEDS A READER (human or model): burn, cannot burn, fireproof, wet.
+- **Already holds:** has placed a spark and run the model.
+- **Not yet:** nothing named.
+- **Where:** a2p3, a2p4, a3p2, a3p3, a3p4, a3p5, a4p1, a4p4, a4p6, a5p5. From G3 (docs/pedagogy/store/authored/reveal-wildfire.json availableOn, offers all) for ST-W-018, ST-W-016; in part only on a2p5 (ST-W-018: vegetation Grass, ST-W-016: vegetation Grass); the signs' statements are posed today on a3p2 (the table's pages).
+- **Basis of these conditions:** reading.
+- **Systems (from G1's records):** S1: vegetation is a material (G1).
+- **Flags:** ST-W-049 sign fit unmeasured.
+- **Notes:** Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-W-12; it is now the approved statement ST-W-049, with G1's truth for it (true).
+- **Basis:** G2 gap GAP-W-12, entered as ST-W-049 on 2026-12-03 (plan 012 G2b; node K-LP-W-C4; wording approved by the owner). G1 ST-W-018 (false, tested_by), ST-W-016 (true). G3 reveal ST-W-018 and ST-W-016.
+
+Owner: keep | change: | drop
+
 ## Learning point LP-W-C7
 
 ### Target ST-W-021: "A forest where every fire has been put out for many years has more dead fuel on the ground and can burn a larger area."
@@ -353,17 +355,15 @@ Serves claim records: ST-W-041.
 
 Owner: keep | change: | drop
 
-## Learning point LP-W-C8
-
-### Target GAP-W-15 (PROPOSED, NOT APPROVED): "A strong enough wind can carry a fire across a fireline."; it would state K-LP-W-C8 (stated nowhere approved; G2 gap GAP-W-15)
+### Target ST-W-050: "A strong enough wind can carry a fire across a fireline."
 
 #### TR-W-21 · two-rivals
 
-Serves claim records: ST-W-037, ST-W-045.
+Serves claim records: ST-W-050, ST-W-037, ST-W-045.
 
 | Sign | Wording | Role | In the model | Picking it leads to | G3 comparison |
 |---|---|---|---|---|---|
-| 1. GAP-W-15 (PROPOSED, NOT APPROVED) | PROPOSED, NOT APPROVED: "A strong enough wind can carry a fire across a fireline." | the target: wind can carry a fire across a fireline (proposed, G2 gap) | true in the model | Bolstering it means a fireline ahead of the fire at 0 mph and again at the strongest wind with severe drought (G3 ST-W-037). G1 records the fire crossing in strong wind. Ends at: confirms-target. | ST-W-037 |
+| 1. ST-W-050 | "A strong enough wind can carry a fire across a fireline." | the target: wind can carry a fire across a fireline (ST-W-050, approved 2026-12-03 from G2 gap GAP-W-15) | true in the model | Bolstering it means a fireline ahead of the fire at 0 mph and again at the strongest wind with severe drought (G3 ST-W-037). G1 records the fire crossing in strong wind. Ends at: confirms-target. | ST-W-037 |
 | 2. ST-W-037 | "A fireline always stops a fire once the fire reaches it." | a rival: a fireline always stops the fire | false in the model | Refuting it is the same pair of runs; the fire crossing in strong wind refutes it. Ends at: refutes-rival. | ST-W-037 |
 | 3. ST-W-045 | "Firelines and helitacks will contain a fire even in severe drought." | a rival condition: the tools hold even in severe drought | false in the model | Refuting it means the severe-drought runs with the tools (G3 ST-W-044); G1 records the fire not contained. Ends at: refutes-rival. | ST-W-044 |
 
@@ -373,10 +373,13 @@ Serves claim records: ST-W-037, ST-W-045.
 - **Where:** a5p5. From G3 (docs/pedagogy/store/authored/reveal-wildfire.json availableOn, offers all) for ST-W-037, ST-W-044; in part only on a4p4 (ST-W-037: drought Severe Drought, ST-W-044: drought Severe Drought), a4p6 (ST-W-037: drought Severe Drought, ST-W-044: drought Severe Drought); the signs' statements are posed today on a4p4, a5p5 (the table's pages).
 - **Basis of these conditions:** reading.
 - **Systems (from G1's records):** S2: condition claims (G1 S2 on 037 and 045).
-- **Flags:** GAP-W-15 sign fit proposed: unmeasured; Target is a proposed statement (GAP-W-15), not yet approved; G3 owner review 6: whether a fire line holds unless the burn index is High goes to G5b.
-- **Basis:** G2 gap GAP-W-15. G1 ST-W-037 and 045 (false). G3 reveal ST-W-037 and ST-W-044.
+- **Flags:** ST-W-050 sign fit unmeasured; G3 owner review 6: whether a fire line holds unless the burn index is High goes to G5b.
+- **Notes:** Re-keyed on 2026-12-03 (plan 012 G2b): the target was the proposal GAP-W-15; it is now the approved statement ST-W-050, with G1's truth for it (true).
+- **Basis:** G2 gap GAP-W-15, entered as ST-W-050 on 2026-12-03 (plan 012 G2b; node K-LP-W-C7; wording approved by the owner). G1 ST-W-037 and 045 (false). G3 reveal ST-W-037 and ST-W-044.
 
 Owner: keep | change: | drop
+
+## Learning point LP-W-C8
 
 ### Target ST-W-044: "Severe drought makes a wildfire harder to contain than a moderate drought does."
 
@@ -536,9 +539,6 @@ Owner: keep | change: | drop
 
 | Id | Kind | Wording | In the model | Why | On triads | Owner |
 |---|---|---|---|---|---|---|
-| GAP-W-10 | claim | PROPOSED, NOT APPROVED: "Fire climbs a hill fast because the flames below heat and dry the plants above them." | unknown in the model: G1 records the effect (ST-W-011, bottom-start faster) true in the model; no G1 record or G3 entry shows plants above the flames heating and drying, so the mechanism is unknown in the model. | The true mechanism for uphill spread is stated nowhere approved (G1 gaps on ST-W-012 to 015 and 020); a mechanism dispute needs it. | TR-W-20 | approve \| change: \| drop |
-| GAP-W-12 | claim | PROPOSED, NOT APPROVED: "Every kind of vegetation in the model can burn." | true in the model: The negation of ST-W-018, which G1 records false in the model on the tested_by of MC-W-some-fuels-wont-burn (an experiment text: "check whether every zone burns, even if the rate differs"). | ST-W-018 has no true counterpart among approved statements (G1 counterpart null), so its triad needs a proposed target. Caution from the teacher edition (tg:W:26780:1): "Some students may think that fires burn all vegetation in their path"; the wording says every kind CAN burn, not that a fire burns everything. | TR-W-09 | approve \| change: \| drop |
-| GAP-W-15 | claim | PROPOSED, NOT APPROVED: "A strong enough wind can carry a fire across a fireline." | true in the model: G1 records ST-W-037 ("A fireline always stops a fire once the fire reaches it") false in the model on a teacher-edition answer: "The winds were very strong, so even though I had a fireline, the wildfire continued moving in that direction." G3's owner review sends whether a fire line holds unless the burn index is High to G5b for measurement. | The true counterpart of ST-W-037 about wind is stated nowhere approved (G1 gap on ST-W-037). | TR-W-21 | approve \| change: \| drop |
 | PROP-W-R1 | claim | PROPOSED, NOT APPROVED: "How dry the plants are makes no difference to how fast a fire spreads." | false in the model: It denies ST-W-001, which G1 records true in the model (tg:W:27661:1: "Wildfire spreads faster in Zone 1 (drought) than in Zone 2 (no drought), as shown in the simulation visualization"). | No approved misconception denies the drought effect, so a drought dispute for a student who has not thought about fair tests has no rival without it. | TR-W-02 | approve \| change: \| drop |
 | PROP-W-O1 | opinion | PROPOSED, NOT APPROVED: "The green hills look like a nicer place to live than the dry hills." | no run can settle it: A preference about a place; no run can settle it. | Sits beside a2p3, whose page sets two zones to match "Photo 1 dry hills, Photo 2 green hills" (wildfire page table, a2p3 asks). | TR-W-02 | approve \| change: \| drop |
 | PROP-W-O2 | opinion | PROPOSED, NOT APPROVED: "A fire on a mountain is scarier than a fire on flat land." | no run can settle it: A feeling about fires; no run can settle it (runs can show which spreads faster, not which is scarier). | Sits beside the slope claims of a2p5; the pull is that a student may think the faster spread settles it. | TR-W-07, TR-W-19 | approve \| change: \| drop |

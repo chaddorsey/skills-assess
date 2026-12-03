@@ -19,7 +19,8 @@ test('the repository triad files pass the check', () => {
 });
 
 test('every claim record has a triad or a stated reason, and the counts are those of G1', () => {
-  for (const [sim, ctx, n] of [[W, ctxW, 28], [F, ctxF, 21]]) {
+  // Plan 012 G2b (2026-12-03): 28 -> 31 and 21 -> 22, the four statements the owner approved (ST-W-048 to 050, ST-F-032).
+  for (const [sim, ctx, n] of [[W, ctxW, 31], [F, ctxF, 22]]) {
     const d = docOf(sim);
     assert.equal(ctx.claims.size, n);
     const served = new Set(d.triads.flatMap((t) => t.serves));
@@ -117,7 +118,10 @@ test('sign fit and responses are the data\'s', () => {
   const d2 = docOf(F);
   find(d2, 'TR-F-03').signFit['ST-F-008'] = 'measured: fits stagger';
   has(checkTriads(d2, ctxF), /signFit .* differs from the sign-length data/);
-  for (const t2 of docOf(W).triads) for (const [k, v] of Object.entries(t2.signFit)) if (k.startsWith('ST-')) assert.equal(v, 'measured: fits stagger', `${t2.id} ${k}`);
+  // Plan 012 G2b (2026-12-03): ST-W-048, 049 and 050 were approved after the sign-length snapshot was taken, so they are
+  // unmeasured; every other wildfire statement on a sign is measured.
+  const NEW = ['ST-W-048', 'ST-W-049', 'ST-W-050'];
+  for (const t2 of docOf(W).triads) for (const [k, v] of Object.entries(t2.signFit)) if (k.startsWith('ST-')) assert.equal(v, NEW.includes(k) ? 'unmeasured' : 'measured: fits stagger', `${t2.id} ${k}`);
 });
 
 test('a systems entry G1 does not record on the triad\'s statements fails', () => {
@@ -151,5 +155,6 @@ test('two renders are identical and the summary counts match the data', () => {
   assert.equal(sw.allApproved.length + sw.needing.length, sw.triads.length);
   assert.equal(sf.allApproved.length + sf.needing.length, sf.triads.length);
   assert.equal(sf.unmeasured.length, sf.stmts.length);
-  assert.equal(sw.unmeasured.length, 0);
+  // Plan 012 G2b (2026-12-03): 0 -> 3, ST-W-048, 049 and 050 (approved after the sign-length snapshot).
+  assert.deepEqual(sw.unmeasured, ['ST-W-048', 'ST-W-049', 'ST-W-050']);
 });

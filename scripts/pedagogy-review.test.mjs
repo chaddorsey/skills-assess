@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderSheet, buildRows, splitRow } from './pedagogy-review-sheet.mjs';
-import { parseSheet, validate, readSheet } from './pedagogy-review-read.mjs';
+import { parseSheet, validate, readSheet, mergeSheets, defaultAddenda } from './pedagogy-review-read.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const tmp = () => mkdtempSync(path.join(os.tmpdir(), 'review-'));
@@ -29,14 +29,15 @@ test('the generator is byte-identical on two runs, also through the command line
   assert.ok(!readFileSync(a, 'utf8').includes('\r'));
 });
 
-test('the sheet has 53 statement rows plus the ask rows, all decision cells empty', () => {
+// Plan 012 G2b (2026-12-03): 53 -> 56 and 47 -> 50, ST-W-048 to 050 approved by the owner (recorded in an addendum).
+test('the sheet has 56 statement rows plus the ask rows, all decision cells empty', () => {
   const { statements, asks } = buildRows();
-  assert.equal(statements.length, 53);
-  assert.equal(statements.filter((s) => s.id.startsWith('ST-W-')).length, 47);
+  assert.equal(statements.length, 56);
+  assert.equal(statements.filter((s) => s.id.startsWith('ST-W-')).length, 50);
   assert.equal(statements.filter((s) => s.id.startsWith('ST-X-')).length, 6);
   assert.ok(asks.length >= 11);
   const { rows } = parseSheet(renderSheet());
-  assert.equal(rows.length, 53 + asks.length);
+  assert.equal(rows.length, 56 + asks.length);
   assert.ok(rows.every((r) => r.decision === '' && r.newWording === '' && r.reviewer === ''));
 });
 
@@ -87,4 +88,41 @@ test('a blank cell, an unknown decision, an edit with no wording, no reviewer, n
   const lines = fill(base, ok).split('\n');
   assert.throws(() => validate(parseSheet(lines.filter((l) => !l.startsWith(`| ${ids[7]} `)).join('\n'))), new RegExp(`${ids[7]}: store row is missing`));
   assert.throws(() => validate(parseSheet(fill(base, ok).replace(`| ${ids[8]} |`, '| ST-W-999 |'))), /ST-W-999: row id is not in the stores/);
+});
+
+// Plan 012 G2b (2026-12-03): statements approved after the sheet was filled are read from an addendum; the filled
+// sheet is never regenerated or edited.
+const ADD = (ids, date = '2026-12-04') => {
+  const L = ['# addendum', '', `Date: ${date}`, '', '| id | words | node | pages | responses | leads-to | decision | new wording | reviewer |', '|---|---|---|---|---|---|---|---|---|'];
+  for (const s of buildRows().statements.filter((x) => ids.includes(x.id))) L.push(`| ${[s.id, s.words, s.node, s.pages, s.responses, s.leads].join(' | ')} | approve |  | Owner |`);
+  return L.join('\n') + '\n';
+};
+test('addenda: the filled sheet and its addenda are read together, each row dated by its own file', () => {
+  const ids = buildRows().statements.map((s) => s.id), late = ids.slice(-2);
+  const main = fill(renderSheet(), () => ['approve', '']).split('\n').filter((l) => !late.some((id) => l.startsWith(`| ${id} `))).join('\n');
+  assert.throws(() => validate(parseSheet(main)), new RegExp(`${late[0]}: store row is missing`));
+  const o = validate(mergeSheets([parseSheet(main), parseSheet(ADD(late))]));
+  assert.equal(o.rows.find((r) => r.id === late[0]).date, '2026-12-04');
+  assert.equal(o.rows.find((r) => r.id === late[0]).reviewer, 'Owner');
+  assert.equal(o.rows.find((r) => r.id === ids[0]).date, '2026-12-03');
+  // a row in both, and an addendum with no date line, are rejected
+  assert.throws(() => validate(mergeSheets([parseSheet(fill(renderSheet(), () => ['approve', ''])), parseSheet(ADD(late))])), new RegExp(`${late[0]}: row appears twice`));
+  assert.throws(() => validate(mergeSheets([parseSheet(main), parseSheet(ADD(late).replace('Date: 2026-12-04', 'Date: '))])), /date line is missing/);
+  // through readSheet and the command line, writing only to a temporary directory
+  const d = tmp(), sheet = path.join(d, 's.md'), add = path.join(d, 'a.md'), out = path.join(d, 'o.json');
+  writeFileSync(sheet, main); writeFileSync(add, ADD(late));
+  assert.equal(readSheet(sheet, out, 'wildfire', [add]).rows.length, o.rows.length);
+  const r = spawnSync('node', [path.join(DIR, 'pedagogy-review-read.mjs'), '--addendum', add, sheet, path.join(d, 'o2.json')], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(readFileSync(path.join(d, 'o2.json'), 'utf8'), readFileSync(out, 'utf8'));
+});
+test('addenda: the repository sheet and its addenda give the committed approved-statements files', () => {
+  assert.deepEqual(defaultAddenda('wildfire').map((f) => path.basename(f)), ['wildfire-statements-additions-2026-12-03.md']);
+  assert.deepEqual(defaultAddenda('flood').map((f) => path.basename(f)), ['flood-statements-additions-2026-12-03.md']);
+  const review = path.join(DIR, '..', 'docs', 'pedagogy', 'review'), store = path.join(DIR, '..', 'docs', 'pedagogy', 'store');
+  for (const [mod, sheet, file] of [['wildfire', 'wildfire-statements.md', 'approved-statements.json'], ['flood', 'flood-statements.md', 'approved-statements-flood.json']]) {
+    const d = tmp(), out = path.join(d, 'o.json');
+    readSheet(path.join(review, sheet), out, mod, defaultAddenda(mod));
+    assert.equal(readFileSync(out, 'utf8'), readFileSync(path.join(store, file), 'utf8'), mod);
+  }
 });

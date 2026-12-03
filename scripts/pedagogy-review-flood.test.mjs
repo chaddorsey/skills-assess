@@ -23,8 +23,10 @@ function fill(sheet, fn, date = '2026-12-03') {
   }).join('\n');
 }
 
-// sha1 of the blank wildfire sheet as `node scripts/pedagogy-review-sheet.mjs <tmp>` wrote it before plan 010 C12.
-const WILDFIRE_BLANK_SHA1 = '7c60bddffe94552dd4eb604b2299607c9adff31c';
+// sha1 of the blank wildfire sheet as `node scripts/pedagogy-review-sheet.mjs <tmp>` writes it. It was
+// 7c60bddffe94552dd4eb604b2299607c9adff31c before plan 012 G2b (2026-12-03), which added the rows of ST-W-048, 049 and
+// 050 (and the heading count 53 -> 56); with those three rows removed and the count put back, the new sheet gives the old sha1.
+const WILDFIRE_BLANK_SHA1 = '9b90959a3150f33dcade404f5b4febd91a634ce4';
 
 test('the flood generator is byte-identical on two runs, also through the command line', () => {
   assert.equal(flood(), flood());
@@ -35,9 +37,10 @@ test('the flood generator is byte-identical on two runs, also through the comman
   assert.ok(!readFileSync(a, 'utf8').includes('\r'));
 });
 
-test('the flood sheet has 31 statement rows and the ask rows, all decisions empty, each statement with a claim kind or about label', () => {
+// Plan 012 G2b (2026-12-03): 31 -> 32, ST-F-032 approved by the owner (recorded in an addendum to the filled sheet).
+test('the flood sheet has 32 statement rows and the ask rows, all decisions empty, each statement with a claim kind or about label', () => {
   const { statements, asks } = buildRows('flood');
-  assert.equal(statements.length, 31);
+  assert.equal(statements.length, 32);
   assert.ok(statements.every((s) => s.id.startsWith('ST-F-')));
   assert.ok(statements.every((s) => /^(claim|about): [a-z-]+$/.test(s.claim)), 'every statement has claim: <kind> or about: <label>');
   assert.ok(asks.length >= 9);
@@ -45,9 +48,9 @@ test('the flood sheet has 31 statement rows and the ask rows, all decisions empt
   const wild = buildRows().asks.map((a) => a.id);
   assert.ok(asks.every((a) => !wild.includes(a.id)), 'flood ask ids never collide with wildfire ask ids');
   const { rows } = parseSheet(flood());
-  assert.equal(rows.length, 31 + asks.length);
+  assert.equal(rows.length, 32 + asks.length);
   assert.ok(rows.every((r) => r.decision === '' && r.newWording === '' && r.reviewer === ''));
-  assert.equal(rows.filter((r) => r.id.startsWith('ST-F-')).length, 31);
+  assert.equal(rows.filter((r) => r.id.startsWith('ST-F-')).length, 32);
 });
 
 test('the flood reader rejects the blank sheet naming the first blank row, and writes nothing', () => {

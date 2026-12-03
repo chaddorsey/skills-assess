@@ -1073,7 +1073,7 @@
     ]
    },
    "notes": [
-    "Its true counterpart is stated nowhere (G1: a gap for G2), so the conditions are its own tested_by's."
+    "Its true counterpart is ST-F-032 (approved 2026-12-03, plan 012 G2b; until then stated nowhere, G1's gap for G2). The conditions stay its own tested_by's, and ST-F-032's entry uses the same."
    ],
    "flags": [
     "G1: the record cannot show it (run-data.ts keeps the flooded area only at the end of a run); the simulation's graph and time slider can. Reading it from a record waits on plan 011 F7.",
@@ -3289,6 +3289,144 @@
    "flags": [
     "No page offers two time periods: each page's preset fixes its map (INVENTORY: \"Time period only comes from the preset.\"). The comparison needs runs on two pages, or a page that offers both maps."
    ]
+  },
+  {
+   "id": "ST-F-032",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [
+    {
+     "setting": "storm-length",
+     "values": [
+      "short"
+     ]
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "flood-area",
+     "when": "after-rain-ends",
+     "what": "the flooded-acres line from the moment the rain ends onward"
+    },
+    {
+     "display": "time-slider",
+     "at": [
+      "along-the-river"
+     ],
+     "when": "rain-ends",
+     "what": "the map at the end of the rain, set beside the graph"
+    }
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run, read before and after the rain ends.",
+   "availableOn": [
+    {
+     "page": "a1p7",
+     "timePeriod": "past",
+     "offers": "all"
+    },
+    {
+     "page": "a2p1",
+     "timePeriod": "past",
+     "offers": "all"
+    },
+    {
+     "page": "a2p6",
+     "timePeriod": "past",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a4p5",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a4p7",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a5p2",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a5p4",
+     "timePeriod": "future",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "timePeriod": "future",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "hold": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model]",
+      "quote": "Run a storm with a short duration"
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model]",
+      "quote": "keep the run going and watch the flooded-acres line on the graph"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model]",
+      "quote": "drag the time slider to the end of the rain and compare the map with the graph"
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "A comparison between times in one run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "apps/activity/src/sims/flooding-model/pages.json and the defaults in docs/sims/flooding-model/INVENTORY.md (FLOOD_SOURCES) by floodPagesFromPagesJson and deriveAvailability in scripts/pedagogy-reveal.mjs, until FLOOD_PAGE_TABLE (branch flood-facts) is on this branch"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/teacher-guidance.json",
+      "key": "entries[tg:F:17959:1].expects",
+      "quote": "water from upstream can cause flooding for a long time as it flows down the river."
+     },
+     {
+      "kind": "data",
+      "file": "docs/sims/flooding-model/INVENTORY.md",
+      "key": "line 314",
+      "quote": "a \"River Stage vs. Time\" chart"
+     }
+    ]
+   },
+   "notes": [
+    "The conditions are its rival ST-F-009's tested_by: the time course after the rain ends. Claim record: unknown in the model (the upstream reason is stated by the teacher edition, not shown by a source on the model)."
+   ],
+   "flags": [
+    "G1: the record cannot show it (run-data.ts keeps the flooded area only at the end of a run); the simulation's graph and time slider can. Reading it from a record waits on plan 011 F7.",
+    "The days of a short storm are not established (plan 011 F1: null until measured in F6)."
+   ],
+   "settles": {
+    "measure": "In one run, after the rain ends, read the three gauge tabs' River Stage vs. Time charts and record, at each gauge, whether the river stage keeps rising or holds after the rain has ended and the time of its peak. Which gauge is farther up the river is not established here."
+   }
   }
  ]
 }
