@@ -698,7 +698,7 @@ B pass; `docs/completion/M4a.md` written. The wildfire patch series is 0001–00
 
 ### Wave 5
 
-- [ ] **V6: Seeds that do not change a live run** — Model: Opus 5.5
+- [x] **V6: Seeds that do not change a live run** — Model: Opus 5.5
 
 **Goal:** Patch 0004 (K9, K10).
 
