@@ -587,7 +587,7 @@ unavailable and still shows what the record holds.
 
 ### Wave 3 — parallel
 
-- [ ] **V3: Attach saved items to an idea** — Model: Opus 5.5
+- [x] **V3: Attach saved items to an idea** — Model: Opus 5.5
 
 **Goal:** The thinking box's slot becomes the picker for saved items (amendments 72, 73,
 76).
@@ -628,7 +628,7 @@ removed from the shelf stays attached and is shown as removed.
 **Verification:** `thinking.test.ts` and `thinking.spec.ts` pass; gates A and C pass.
 Specs: `engine-smoke`.
 
-- [ ] **V4: Saved facts and the inspector** — Model: Opus 5.5
+- [x] **V4: Saved facts and the inspector** — Model: Opus 5.5
 
 **Goal:** R20, without touching the engine's `Facts`.
 
