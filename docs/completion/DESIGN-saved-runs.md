@@ -577,3 +577,15 @@ On the two failures (diagnosis, not proven):
 - The "before" thumbnail size (100 x 57) comes from a static model of the panel's DOM in my scratch directory, not
   from the page.
 - Not seen by a person; only Playwright screenshots (Chrome, SwiftShader), read by me.
+
+### Orchestrator's runs of the four outstanding specs (2026-12-03)
+
+On commit `a2def80` in this worktree, port 5302, one worker, each started with no other Playwright run and
+the 1-minute load at or below 15. All exit 0, each run once:
+
+- `geometry.spec.ts`, 16:45, load 14.66: `1 passed (3.5m)`.
+- `m4a.spec.ts`, 16:48, load 6.66: `1 passed (11.4m)`.
+- `page-change.spec.ts`, 17:00, load 14.70: `3 passed (12.4m)`.
+- `m2.spec.ts`, 17:12, load 6.72: `2 passed (13.3m)`.
+
+So the earlier `geometry` and `m4a` failures did not repeat, and all eight specs have now passed on Layout A.
