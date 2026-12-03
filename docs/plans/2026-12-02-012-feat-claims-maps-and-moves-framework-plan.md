@@ -44,6 +44,55 @@ recommendation reads in "Owner decisions needed first" below (the first option s
 - The words "Draft" and "governs nothing until the owner approves it" in the header are superseded
   by this section.
 
+## Addition (2026-12-03): family dispute triads, unit G13
+
+The owner, 2026-12-03, verbatim:
+
+"Ultimately, we will want to identify a student's position among the knowledge nodes and the
+potential claims they are prepared/suited to identify and test, then use different mechanisms
+including especially the family to 'provoke' or nudge an appropriate next claim based on a
+combination of what the student indicates/states they're interested in or wondering about and what
+we know are the potential pathways to investigating that claim. In a clear example, a student may
+know something about floods and rain intensity, but not have looked at the combination of intensity
+and length -- if that student states a wondering or interest in length (perhaps by varying it or
+responding to a prompt asking what they're thinking about now), we should, for example, be ready to
+invoke a family dispute that results in a series of claims around the interaction of intensity and
+rain length, then encourage the user to choose one to bolster or refute. (Note: Another option may
+be that the user has to respond that they can do neither because the 'claim' in question is an
+opinion -- we might at times force a choice to evoke this consideration as part of our probing for
+critical thinking).
+
+In order to do any of the above, we'd like to stock a series of family-dispute-triad statements that
+can be invoked at the different nodes in our graph -- these definitely need to be triads that lead
+to reinforcing the desired node either through confirmation or refutation, and there may be multiple
+triads at times, depending upon the user's past experience and knowledge. Can we make a run at
+mapping these for flood and wildfire?"
+
+This adds a unit to part C, started the same day as a first mapping run:
+
+- [ ] **G13: A bank of family dispute triads, mapped to the claims.** For each simulation, authored
+  data: triads of statements, one per sibling, that a family dispute can put up at a claim, such
+  that choosing any one of the three and then bolstering or refuting it with runs leads back to the
+  target claim. Each triad names its target claim; its three statements with the role of each (the
+  target or a true claim, a rival misconception, and a third: a condition, an interaction, a
+  different factor, or a statement of opinion that no run can settle); what the student's choice of
+  each leads to; when the triad fits (what the student has shown interest in: a setting varied, a
+  wonder, an answer to "what are you thinking about now"; what they already hold or have seen: G4's
+  dependencies and experiences; where the simulation can show it: G3's reveal conditions); and which
+  other triads serve the same claim for a student with different prior experience. The first run
+  builds triads from APPROVED statements wherever three fit, and for the rest lists what wording
+  would have to be written, as proposals that are shown to no student until the owner has approved
+  them through the same review as the statement tables. Opinion statements are proposals by
+  definition: none is approved today.
+  **Done when:** each claim record of both simulations has at least one triad or a stated reason it
+  has none; every statement id in a triad exists in the approved table or is marked proposed; a test
+  finds no triad whose three statements all sit on the same side (three true or three false, so a
+  dispute would have nothing to settle) unless it is marked as an opinion triad; the sheets are
+  printed and the owner's marks are recorded.
+  **Not in this unit:** invoking a triad on the page; a rule choosing one; a new answer on the
+  statement card for "this cannot be tested, it is an opinion" (that changes the card and the record
+  and is put to the owner as a question by this unit).
+
 ## Why this plan exists (the owner, 2026-12-02)
 
 - "Is part of the fold/pedagogical work extracting the learning goals/acknowledgments/claims we
