@@ -9,18 +9,30 @@
 // here is shown on a sign in its card wording. Each row names the sign wording it comes from.
 
 export const WILDFIRE_SIGN_WORDINGS: Readonly<Record<string, string>> = {
+  // SW-W-002
+  "ST-W-002": "To compare two zones fairly, you should change only the drought level and keep the terrain and vegetation the same.",
   // SW-W-003
   "ST-W-003": "Where the spark is put in a zone does not change how the fire spreads.",
+  // SW-W-004
+  "ST-W-004": "An answer about which zone spread faster has to match the runs actually done, and say why.",
+  // SW-W-005
+  "ST-W-005": "If you change the terrain and the drought together, you can still tell which one made the difference.",
   // SW-W-009
   "ST-W-009": "When you change only the wind speed, you should keep the spark in the same spot, because moving the spark can change how the fire spreads.",
   // SW-W-010
   "ST-W-010": "Wind helps a fire sometimes and not other times, so no one can say wind makes it spread faster.",
+  // SW-W-030
+  "ST-W-030": "To compare the forests fairly, you need every setting the same except the forest type.",
   // SW-W-040
   "ST-W-040": "Finding the steepness of a line on the graph doesn't tell you about the fire.",
   // SW-W-041
   "ST-W-041": "Where the firelines and helitacks are put changes which towns the fire reaches.",
+  // SW-W-042
+  "ST-W-042": "If the model shows a town is saved, a real fire would not burn it either.",
   // SW-W-043
   "ST-W-043": "You can improve your plan by trying different placements and comparing the runs.",
+  // SW-W-X001
+  "ST-X-001": "You can change several settings at once and still tell which one caused the difference.",
 };
 
 export const FLOOD_SIGN_WORDINGS: Readonly<Record<string, string>> = {
@@ -28,10 +40,14 @@ export const FLOOD_SIGN_WORDINGS: Readonly<Record<string, string>> = {
   "ST-F-002": "Only one spot on the map will flood; the rest of the map stays dry.",
   // SW-F-007
   "ST-F-007": "To see what the rain does, you should change only one setting at a time.",
+  // SW-F-018
+  "ST-F-018": "You can say how sure you are and then explain why using what the model showed.",
   // SW-F-021
   "ST-F-021": "Where levees are placed matters, because water can go around the end of them.",
   // SW-F-024
   "ST-F-024": "If you can't be completely sure the levees work, it is better to wait than to build them.",
+  // SW-F-025
+  "ST-F-025": "You can be fairly sure about what the model shows and still not sure about a real flood.",
   // SW-F-029
   "ST-F-029": "With enough levees in the right places, the city can be kept dry, even in extreme rain.",
 };

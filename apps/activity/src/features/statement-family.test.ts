@@ -419,6 +419,7 @@ describe("plan 012 G13c: the approved sign wording on the sign, the card wording
         expect(row.id in signWordings, row.id).toBe(false);
         stillFirstPerson.push(row.id);
       }
-    expect(stillFirstPerson).toEqual(["ST-W-002", "ST-W-004", "ST-W-005", "ST-W-030", "ST-W-042", "ST-X-001", "ST-F-018", "ST-F-025"]);
+    // Plan 012 G13d: the owner approved sign wordings for all eight on 2026-12-03 ("3) accept the wordings."); the pinned list is empty.
+    expect(stillFirstPerson).toEqual([]);
   });
 });

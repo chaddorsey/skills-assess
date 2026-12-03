@@ -19,7 +19,8 @@
     "Q4: ST-F-024 gets no Agree; TR-F-11 stays only as the example of an untestable sign. Q5: the eight proposed rivals and opinions were reviewed in one batch (the proposals below carry the result). Q6: no triad for the four wildfire claims the model cannot show (ST-W-007, 023, 029, 038); ST-W-023 and 029 are revisited after the G5b measurement.",
     "No first person on a family sign. The owner on TR-F-13: \"\\\"Where levees are…\\\" \\\"Where levees are located/placed\\\" -- not \\\"I\\\" since the student is refuting the family member but taking on the claim\"; on TR-F-01 and TR-F-02: \"\\\"I picked\\\" doesn't work for family signs\". Every position's signWords says what its sign reads; a statement written in the first person reads on the sign in a sign wording (signWordings), proposed for the owner's approval; the statement card keeps the approved wording.",
     "The mechanism rule. The owner on TR-W-04: \"Mechanism stuff is something we need to think about differently -- we need to identify ways to refute or test mechanisms if we're going to put them on cards\"; on TR-W-05: \"This last one is refutable in this case -- incorrect statements that pose a mechanism are okay, because they can be proven wrong so the mechanism must also be flawed\"; on the gap statement GAP-W-10 (ST-W-048, withdrawn): \"I'd take this out -- too tied to untestable mechanism so it confuses and carries the potential of reinforcing the wrong mechanism without any chance to deny it\". So a sign may carry a statement that names a mechanism only if (a) it is false in the model and a named run or comparison refutes it (the sign records which G3 entry: mechanism.refutedBy), or (b) it is true and a run can show the mechanism itself (mechanism.shownBy and the G3 read). A true mechanism the model cannot test is never on a sign; one the owner kept before this rule was reworked (TR-W-10, 2026-12-03) so that it meets the rule.",
-    "The owner, 2026-12-03, on the fifteen wordings and four decisions: \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\". 1 to 15 approved as worded (ST-F-032's card wording confirmed; PROP-F-O3, PROP-W-C1 and the twelve sign wordings approved); A, PROP-F-R1's card wording is the impersonal form too; B, TR-W-19 retired (ST-W-011 keeps TR-W-04, 05, 06, 07, 20); C, TR-W-10 reworked to meet the mechanism rule (one new sentence, PROP-W-C2, proposed); D, PROP-F-O3 stays an opinion. Applied in docs/completion/012-G13b.md, \"The owner's answers applied\"."
+    "The owner, 2026-12-03, on the fifteen wordings and four decisions: \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\". 1 to 15 approved as worded (ST-F-032's card wording confirmed; PROP-F-O3, PROP-W-C1 and the twelve sign wordings approved); A, PROP-F-R1's card wording is the impersonal form too; B, TR-W-19 retired (ST-W-011 keeps TR-W-04, 05, 06, 07, 20); C, TR-W-10 reworked to meet the mechanism rule (one new sentence, PROP-W-C2, proposed); D, PROP-F-O3 stays an opinion. Applied in docs/completion/012-G13b.md, \"The owner's answers applied\".",
+    "The owner, 2026-12-03, on the eight sign wordings drafted in docs/completion/012-G13c.md: \"3) accept the wordings.\" Approved exactly as drafted; entered here for ST-F-018, ST-F-025. Each is for the sibling poser only (forSiblingPoser: true; no triad uses it)."
   ],
   "conventions": [
     "A triad is three positions, one per sibling sign, that a family dispute could put up at a claim. The student picks one sign and tries to bolster or refute it with runs (plan 007 T6: picking a sign opens the statement card for that statement; Agree and Disagree cite runs, Wonder takes a prediction). Every position is built so that its path leads back to the target claim: by confirming it, or by refuting a rival of it. An untestable position (an opinion, a decision, or a statement about the world this simulation cannot settle) is the exception: its path ends at seeing that no run can settle it.",
@@ -178,7 +179,7 @@
       "id": "SW-F-002",
       "for": "ST-F-002",
       "words": "Only one spot on the map will flood; the rest of the map stays dry.",
-      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser would show it on a sibling's sign, but the flood page does not use the poser yet, so no student sees it today; the statement card keeps the approved wording",
       "approved": true,
       "shownToStudents": false,
       "why": "ST-F-002 is in the first person (\"the spot I picked\"). On the owner's marks on TR-F-01 and TR-F-02 (\"\\\"I picked\\\" doesn't work for family signs\"). Approved by the owner 2026-12-03 as worded (the earlier note that it needed the owner's eye is closed: the tie to the student's own pick on the page before is dropped on a sibling's sign).",
@@ -192,7 +193,7 @@
       "id": "SW-F-007",
       "for": "ST-F-007",
       "words": "To see what the rain does, you should change only one setting at a time.",
-      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser would show it on a sibling's sign, but the flood page does not use the poser yet, so no student sees it today; the statement card keeps the approved wording",
       "approved": true,
       "shownToStudents": false,
       "why": "ST-F-007 is in the first person (\"I should\"): second person, since it is about the reader's own act; the other words unchanged.",
@@ -206,7 +207,7 @@
       "id": "SW-F-021",
       "for": "ST-F-021",
       "words": "Where levees are placed matters, because water can go around the end of them.",
-      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser would show it on a sibling's sign, but the flood page does not use the poser yet, so no student sees it today; the statement card keeps the approved wording",
       "approved": true,
       "shownToStudents": false,
       "why": "ST-F-021 is in the first person (\"Where I put a levee\"). The owner's direction on TR-F-13 (\"\\\"Where levees are…\\\" \\\"Where levees are located/placed\\\" -- not \\\"I\\\" since the student is refuting the family member but taking on the claim\"); the wording is the one the orchestrating session drew from it; the owner approved it on 2026-12-03.",
@@ -220,7 +221,7 @@
       "id": "SW-F-024",
       "for": "ST-F-024",
       "words": "If you can't be completely sure the levees work, it is better to wait than to build them.",
-      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser would show it on a sibling's sign, but the flood page does not use the poser yet, so no student sees it today; the statement card keeps the approved wording",
       "approved": true,
       "shownToStudents": false,
       "why": "ST-F-024 is in the first person (\"If I cannot be completely sure\"): second person, since it is about the reader's own judgement. The opening is the owner's, from the mark on TR-F-11 (\"\\\"If you can't be completely sure…\\\"\"); the rest is the approved wording.",
@@ -234,7 +235,7 @@
       "id": "SW-F-029",
       "for": "ST-F-029",
       "words": "With enough levees in the right places, the city can be kept dry, even in extreme rain.",
-      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser would show it on a sibling's sign, but the flood page does not use the poser yet, so no student sees it today; the statement card keeps the approved wording",
       "approved": true,
       "shownToStudents": false,
       "why": "ST-F-029 is in the first person (\"I can keep the city dry\"): impersonal on the sign; the meaning and the other words unchanged.",
@@ -242,6 +243,36 @@
         "date": "2026-12-03",
         "by": "the owner",
         "how": "Approved by the owner on 2026-12-03, item 14 of the fifteen wordings, in the answer \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\" (docs/completion/012-G13b.md, \"The owner's answers (2026-12-03)\")."
+      }
+    },
+    {
+      "id": "SW-F-018",
+      "for": "ST-F-018",
+      "words": "You can say how sure you are and then explain why using what the model showed.",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser would show it on a sibling's sign, but the flood page does not use the poser yet, so no student sees it today; the statement card keeps the approved wording",
+      "approved": true,
+      "shownToStudents": false,
+      "forSiblingPoser": true,
+      "why": "ST-F-018 is in the first person; the sign must not be. Impersonal or second person, other words kept, as the owner approved for the earlier sign wordings. It is on no triad's sign, so it is for the sibling poser only (forSiblingPoser).",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03 in the answer \"3) accept the wordings.\", which approves, exactly as drafted, the eight sign wordings (ST-W-002, ST-W-005, ST-X-001, ST-W-004, ST-W-030, ST-W-042, ST-F-018, ST-F-025) drafted PROPOSED in docs/completion/012-G13c.md, \"The pinned list: first-person statements still without a sign wording\". The statement card wording is unchanged."
+      }
+    },
+    {
+      "id": "SW-F-025",
+      "for": "ST-F-025",
+      "words": "You can be fairly sure about what the model shows and still not sure about a real flood.",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser would show it on a sibling's sign, but the flood page does not use the poser yet, so no student sees it today; the statement card keeps the approved wording",
+      "approved": true,
+      "shownToStudents": false,
+      "forSiblingPoser": true,
+      "why": "ST-F-025 is in the first person; the sign must not be. Impersonal or second person, other words kept, as the owner approved for the earlier sign wordings. It is on no triad's sign, so it is for the sibling poser only (forSiblingPoser).",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03 in the answer \"3) accept the wordings.\", which approves, exactly as drafted, the eight sign wordings (ST-W-002, ST-W-005, ST-X-001, ST-W-004, ST-W-030, ST-W-042, ST-F-018, ST-F-025) drafted PROPOSED in docs/completion/012-G13c.md, \"The pinned list: first-person statements still without a sign wording\". The statement card wording is unchanged."
       }
     }
   ],

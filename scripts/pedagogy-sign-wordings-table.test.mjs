@@ -40,9 +40,10 @@ test('the committed tables agree with the authored data: exactly the approved si
     );
     assert.deepEqual(file[name], want, name);
   }
-  // As of 2026-12-03: six wildfire, five flood (SW-F-R1 became PROP-F-R1's own wording, so it is no sign wording).
-  assert.deepEqual(Object.keys(file.WILDFIRE_SIGN_WORDINGS), ['ST-W-003', 'ST-W-009', 'ST-W-010', 'ST-W-040', 'ST-W-041', 'ST-W-043']);
-  assert.deepEqual(Object.keys(file.FLOOD_SIGN_WORDINGS), ['ST-F-002', 'ST-F-007', 'ST-F-021', 'ST-F-024', 'ST-F-029']);
+  // As of 2026-12-03 (G13d): twelve wildfire (six, then the owner's "3) accept the wordings." added ST-W-002, 005, 004, 030, 042 and ST-X-001),
+  // seven flood (five, then ST-F-018 and ST-F-025); SW-F-R1 became PROP-F-R1's own wording, so it is no sign wording.
+  assert.deepEqual(Object.keys(file.WILDFIRE_SIGN_WORDINGS), ['ST-W-002', 'ST-W-003', 'ST-W-004', 'ST-W-005', 'ST-W-009', 'ST-W-010', 'ST-W-030', 'ST-W-040', 'ST-W-041', 'ST-W-042', 'ST-W-043', 'ST-X-001']);
+  assert.deepEqual(Object.keys(file.FLOOD_SIGN_WORDINGS), ['ST-F-002', 'ST-F-007', 'ST-F-018', 'ST-F-021', 'ST-F-024', 'ST-F-025', 'ST-F-029']);
 });
 
 test("every id is in its simulation's approved statement table; no wording is in the first person or equal to the card wording", () => {
@@ -64,7 +65,7 @@ test('only approved entries enter; a proposed one never does', () => {
   sw.status = 'PROPOSED, NOT APPROVED';
   const rows = buildSignWordings(d, table('wildfire-model'));
   assert.ok(!rows.some((r) => r.id === 'ST-W-003'));
-  assert.equal(rows.length, 5);
+  assert.equal(rows.length, 11); // wildfire's 12 approved sign wordings (G13d: 6 + 6), less the one made proposed
 });
 
 test('the generator fails on bad data: an unknown statement, the first person, the card wording, no approval record, a duplicate', () => {

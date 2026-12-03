@@ -20,7 +20,8 @@
     "No first person on a family sign. The owner on TR-F-13: \"\\\"Where levees are…\\\" \\\"Where levees are located/placed\\\" -- not \\\"I\\\" since the student is refuting the family member but taking on the claim\"; on TR-F-01 and TR-F-02: \"\\\"I picked\\\" doesn't work for family signs\". Every position's signWords says what its sign reads; a statement written in the first person reads on the sign in a sign wording (signWordings), proposed for the owner's approval; the statement card keeps the approved wording.",
     "The mechanism rule. The owner on TR-W-04: \"Mechanism stuff is something we need to think about differently -- we need to identify ways to refute or test mechanisms if we're going to put them on cards\"; on TR-W-05: \"This last one is refutable in this case -- incorrect statements that pose a mechanism are okay, because they can be proven wrong so the mechanism must also be flawed\"; on the gap statement GAP-W-10 (ST-W-048, withdrawn): \"I'd take this out -- too tied to untestable mechanism so it confuses and carries the potential of reinforcing the wrong mechanism without any chance to deny it\". So a sign may carry a statement that names a mechanism only if (a) it is false in the model and a named run or comparison refutes it (the sign records which G3 entry: mechanism.refutedBy), or (b) it is true and a run can show the mechanism itself (mechanism.shownBy and the G3 read). A true mechanism the model cannot test is never on a sign; one the owner kept before this rule was reworked (TR-W-10, 2026-12-03) so that it meets the rule.",
     "The owner, 2026-12-03, on the fifteen wordings and four decisions: \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\". 1 to 15 approved as worded (ST-F-032's card wording confirmed; PROP-F-O3, PROP-W-C1 and the twelve sign wordings approved); A, PROP-F-R1's card wording is the impersonal form too; B, TR-W-19 retired (ST-W-011 keeps TR-W-04, 05, 06, 07, 20); C, TR-W-10 reworked to meet the mechanism rule (one new sentence, PROP-W-C2, proposed); D, PROP-F-O3 stays an opinion. Applied in docs/completion/012-G13b.md, \"The owner's answers applied\".",
-    "The owner, 2026-12-03, on the last three questions: \"1) approve; 2) yes; 3) leave the card as approved\". 1, PROP-W-C2 (TR-W-10's first sign) approved as worded, not in any table: nothing in this bank is still proposed. 2, plan 007's sibling poser shows a statement's approved sign wording on the sign where one exists (docs/completion/012-G13c.md). 3, ST-W-009's card wording stays as approved; only its sign wording SW-W-009 carries the reason."
+    "The owner, 2026-12-03, on the last three questions: \"1) approve; 2) yes; 3) leave the card as approved\". 1, PROP-W-C2 (TR-W-10's first sign) approved as worded, not in any table: nothing in this bank is still proposed. 2, plan 007's sibling poser shows a statement's approved sign wording on the sign where one exists (docs/completion/012-G13c.md). 3, ST-W-009's card wording stays as approved; only its sign wording SW-W-009 carries the reason.",
+    "The owner, 2026-12-03, on the eight sign wordings drafted in docs/completion/012-G13c.md: \"3) accept the wordings.\" Approved exactly as drafted; entered here for ST-W-002, ST-W-005, ST-X-001, ST-W-004, ST-W-030, ST-W-042. Each is for the sibling poser only (forSiblingPoser: true; no triad uses it). ST-X-001 is entered in this (wildfire) file because it is a wildfire-table statement poseable on a2p3."
   ],
   "conventions": [
     "A triad is three positions, one per sibling sign, that a family dispute could put up at a claim. The student picks one sign and tries to bolster or refute it with runs (plan 007 T6: picking a sign opens the statement card for that statement; Agree and Disagree cite runs, Wonder takes a prediction). Every position is built so that its path leads back to the target claim: by confirming it, or by refuting a rival of it. An untestable position (an opinion, a decision, or a statement about the world this simulation cannot settle) is the exception: its path ends at seeing that no run can settle it.",
@@ -191,9 +192,9 @@
       "id": "SW-W-003",
       "for": "ST-W-003",
       "words": "Where the spark is put in a zone does not change how the fire spreads.",
-      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
       "approved": true,
-      "shownToStudents": false,
+      "shownToStudents": true,
       "why": "ST-W-003 is in the first person (\"Where I put the spark\"): impersonal on the sign; the meaning and the other words unchanged.",
       "approval": {
         "date": "2026-12-03",
@@ -205,9 +206,9 @@
       "id": "SW-W-009",
       "for": "ST-W-009",
       "words": "When you change only the wind speed, you should keep the spark in the same spot, because moving the spark can change how the fire spreads.",
-      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
       "approved": true,
-      "shownToStudents": false,
+      "shownToStudents": true,
       "why": "ST-W-009 is in the first person (\"When I change\", \"I should\"): second person, since it is about the reader's own act. The reason is added on the owner's mark on TR-W-03 (\"for the third, I should __ because ____ -- see if we can add a rationale that will allow this to be confirmed or refuted instead of just a \\\"should\\\"\"): runs that move only the spark confirm or refute it (G1 records ST-W-003, which says the spark's place does not change the spread, false in the model).",
       "changesMeaning": "Approved 2026-12-03 as worded. It still adds a reason the approved card wording does not have, so the card for this sign (ST-W-009) shows the wording without the reason; whether to edit ST-W-009 to match, make the reasoned sentence a new statement, or leave the difference was not answered and stays open.",
       "approval": {
@@ -220,9 +221,9 @@
       "id": "SW-W-010",
       "for": "ST-W-010",
       "words": "Wind helps a fire sometimes and not other times, so no one can say wind makes it spread faster.",
-      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
       "approved": true,
-      "shownToStudents": false,
+      "shownToStudents": true,
       "why": "ST-W-010 is in the first person (\"I cannot say\"): impersonal on the sign; the meaning and the other words unchanged.",
       "approval": {
         "date": "2026-12-03",
@@ -234,9 +235,9 @@
       "id": "SW-W-040",
       "for": "ST-W-040",
       "words": "Finding the steepness of a line on the graph doesn't tell you about the fire.",
-      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
       "approved": true,
-      "shownToStudents": false,
+      "shownToStudents": true,
       "why": "ST-W-040 is in the first person (\"tell me\"): second person, since it is about what the reader can learn from the graph.",
       "approval": {
         "date": "2026-12-03",
@@ -248,9 +249,9 @@
       "id": "SW-W-041",
       "for": "ST-W-041",
       "words": "Where the firelines and helitacks are put changes which towns the fire reaches.",
-      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
       "approved": true,
-      "shownToStudents": false,
+      "shownToStudents": true,
       "why": "ST-W-041 is in the first person (\"Where I put\"): impersonal on the sign, as the owner's \"Where levees are placed\"; the other words unchanged.",
       "approval": {
         "date": "2026-12-03",
@@ -262,14 +263,104 @@
       "id": "SW-W-043",
       "for": "ST-W-043",
       "words": "You can improve your plan by trying different placements and comparing the runs.",
-      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, shown to no student until the feature that shows signs is built and approved; the statement card keeps the approved wording",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
       "approved": true,
-      "shownToStudents": false,
+      "shownToStudents": true,
       "why": "ST-W-043 is in the first person (\"I can improve my plan\"): second person, since it is about the reader's own plan.",
       "approval": {
         "date": "2026-12-03",
         "by": "the owner",
         "how": "Approved by the owner on 2026-12-03, item 9 of the fifteen wordings, in the answer \"Approve 1-15; A) yes; B) retire TR-W-19; C) rework; D) keep\" (docs/completion/012-G13b.md, \"The owner's answers (2026-12-03)\")."
+      }
+    },
+    {
+      "id": "SW-W-002",
+      "for": "ST-W-002",
+      "words": "To compare two zones fairly, you should change only the drought level and keep the terrain and vegetation the same.",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
+      "approved": true,
+      "shownToStudents": true,
+      "forSiblingPoser": true,
+      "why": "ST-W-002 is in the first person; the sign must not be. Impersonal or second person, other words kept, as the owner approved for the earlier sign wordings. It is on no triad's sign, so it is for the sibling poser only (forSiblingPoser).",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03 in the answer \"3) accept the wordings.\", which approves, exactly as drafted, the eight sign wordings (ST-W-002, ST-W-005, ST-X-001, ST-W-004, ST-W-030, ST-W-042, ST-F-018, ST-F-025) drafted PROPOSED in docs/completion/012-G13c.md, \"The pinned list: first-person statements still without a sign wording\". The statement card wording is unchanged."
+      }
+    },
+    {
+      "id": "SW-W-005",
+      "for": "ST-W-005",
+      "words": "If you change the terrain and the drought together, you can still tell which one made the difference.",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
+      "approved": true,
+      "shownToStudents": true,
+      "forSiblingPoser": true,
+      "why": "ST-W-005 is in the first person; the sign must not be. Impersonal or second person, other words kept, as the owner approved for the earlier sign wordings. It is on no triad's sign, so it is for the sibling poser only (forSiblingPoser).",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03 in the answer \"3) accept the wordings.\", which approves, exactly as drafted, the eight sign wordings (ST-W-002, ST-W-005, ST-X-001, ST-W-004, ST-W-030, ST-W-042, ST-F-018, ST-F-025) drafted PROPOSED in docs/completion/012-G13c.md, \"The pinned list: first-person statements still without a sign wording\". The statement card wording is unchanged."
+      }
+    },
+    {
+      "id": "SW-W-X001",
+      "for": "ST-X-001",
+      "words": "You can change several settings at once and still tell which one caused the difference.",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
+      "approved": true,
+      "shownToStudents": true,
+      "forSiblingPoser": true,
+      "why": "ST-X-001 is in the first person; the sign must not be. Impersonal or second person, other words kept, as the owner approved for the earlier sign wordings. It is on no triad's sign, so it is for the sibling poser only (forSiblingPoser). ST-X-001 goes with the wildfire file: it is a wildfire-table statement and is poseable on a2p3.",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03 in the answer \"3) accept the wordings.\", which approves, exactly as drafted, the eight sign wordings (ST-W-002, ST-W-005, ST-X-001, ST-W-004, ST-W-030, ST-W-042, ST-F-018, ST-F-025) drafted PROPOSED in docs/completion/012-G13c.md, \"The pinned list: first-person statements still without a sign wording\". The statement card wording is unchanged."
+      }
+    },
+    {
+      "id": "SW-W-004",
+      "for": "ST-W-004",
+      "words": "An answer about which zone spread faster has to match the runs actually done, and say why.",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
+      "approved": true,
+      "shownToStudents": true,
+      "forSiblingPoser": true,
+      "why": "ST-W-004 is in the first person; the sign must not be. Impersonal or second person, other words kept, as the owner approved for the earlier sign wordings. It is on no triad's sign, so it is for the sibling poser only (forSiblingPoser).",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03 in the answer \"3) accept the wordings.\", which approves, exactly as drafted, the eight sign wordings (ST-W-002, ST-W-005, ST-X-001, ST-W-004, ST-W-030, ST-W-042, ST-F-018, ST-F-025) drafted PROPOSED in docs/completion/012-G13c.md, \"The pinned list: first-person statements still without a sign wording\". The statement card wording is unchanged."
+      }
+    },
+    {
+      "id": "SW-W-030",
+      "for": "ST-W-030",
+      "words": "To compare the forests fairly, you need every setting the same except the forest type.",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
+      "approved": true,
+      "shownToStudents": true,
+      "forSiblingPoser": true,
+      "why": "ST-W-030 is in the first person; the sign must not be. Impersonal or second person, other words kept, as the owner approved for the earlier sign wordings. It is on no triad's sign, so it is for the sibling poser only (forSiblingPoser).",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03 in the answer \"3) accept the wordings.\", which approves, exactly as drafted, the eight sign wordings (ST-W-002, ST-W-005, ST-X-001, ST-W-004, ST-W-030, ST-W-042, ST-F-018, ST-F-025) drafted PROPOSED in docs/completion/012-G13c.md, \"The pinned list: first-person statements still without a sign wording\". The statement card wording is unchanged."
+      }
+    },
+    {
+      "id": "SW-W-042",
+      "for": "ST-W-042",
+      "words": "If the model shows a town is saved, a real fire would not burn it either.",
+      "status": "APPROVED 2026-12-03, NOT IN ANY TABLE: a sign wording, in the generated sign-wordings table (packages/contracts/src/statements/sign-wordings.ts), not in a statement table; the sibling poser shows it on a sibling's sign when a page has the family with engine=causal; the statement card keeps the approved wording",
+      "approved": true,
+      "shownToStudents": true,
+      "forSiblingPoser": true,
+      "why": "ST-W-042 is in the first person; the sign must not be. Impersonal or second person, other words kept, as the owner approved for the earlier sign wordings. It is on no triad's sign, so it is for the sibling poser only (forSiblingPoser).",
+      "approval": {
+        "date": "2026-12-03",
+        "by": "the owner",
+        "how": "Approved by the owner on 2026-12-03 in the answer \"3) accept the wordings.\", which approves, exactly as drafted, the eight sign wordings (ST-W-002, ST-W-005, ST-X-001, ST-W-004, ST-W-030, ST-W-042, ST-F-018, ST-F-025) drafted PROPOSED in docs/completion/012-G13c.md, \"The pinned list: first-person statements still without a sign wording\". The statement card wording is unchanged."
       }
     }
   ],
