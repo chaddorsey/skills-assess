@@ -162,7 +162,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
   **Done when:** `011-F6.md` states "the time course can be read at a run's end without operating the
   simulation" with the measured series for one run on a1p7 (S3 measured peak 1,376 acres at day
   3.96), or gives the evidence that it cannot.
-- [ ] **F7: Record the time course** (only if F6 succeeds). A new record entry written at a run's
+- [x] **F7: Record the time course** (only if F6 succeeds). A new record entry written at a run's
   natural end, holding the hourly flooded area and gauge series; derived facts: peak area, day of
   peak, days flooded (owner decision D6). This adds an evidence kind and changes the pinned
   `EVIDENCE_KINDS` test; it needs the owner's leave (D8).
