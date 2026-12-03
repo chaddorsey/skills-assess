@@ -30,6 +30,10 @@ recommendations on the flood fold." So:
   never operates a simulation".
 - **D4 still needs the owner once more:** the page table (F1) is drafted by the orchestrator and
   reviewed by the owner as a sheet before F3 starts.
+  **Done 2026-12-02:** the owner reviewed it through seven questions; the answers are in
+  `docs/completion/011-F1.md`, "The owner's review". Two of them add to unit F6: measure, in the
+  running simulation, which storm-length and rain options each of a1p7, a2p6, a5p4 and a5p5 really
+  offers (the embed links' `?`-prefixed parameters), and the days recorded for Short and Very Long.
 - **Where the work happens:** worktree `~/.hazbot-worktrees/flood-facts`, branch `flood-facts`,
   created from `reporting`. Unit C13 of plan 010 (statements on flood) was still uncommitted on
   `reporting` when this plan started; F4 reads C13's entries, so `reporting` is merged into
