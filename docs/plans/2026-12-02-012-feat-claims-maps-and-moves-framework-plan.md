@@ -37,6 +37,10 @@ recommendation reads in "Owner decisions needed first" below (the first option s
   from `reporting` at the commit that records this approval.
 - The owner still reviews each sheet (G1, G2, G3, G4, G9 and D7's page table) before the unit that
   depends on it.
+- **D7's page table was reviewed on 2026-12-02** (`docs/completion/012-D7.md`, "The owner's review").
+  Two things follow for later units: a page's targets are the table's `targets` together with its
+  `extraTargets` (fire line and helitack are targets where the page has the student use them); and
+  unit G5b (a measurement probe) is added before G6.
 - The words "Draft" and "governs nothing until the owner approves it" in the header are superseded
   by this section.
 
@@ -172,6 +176,17 @@ rule).
   **Done when:** the generator run twice gives identical bytes; the reporting descriptor for
   answering competing statements can fire on a flood record in a test; no existing expected value
   changes other than those that say flood has no such table.
+
+- [ ] **G5b: Measure wildfire's pages in the running simulation** (added 2026-12-02 on the owner's
+  answer "9) measure" in the review of the wildfire page table, `docs/completion/012-D7.md`). A
+  probe, not product code, on the pattern of plan 005's V0 and plan 011's F6: for each of the eleven
+  wildfire simulation pages, read from the running simulation what it offers the student (the values
+  of each setting, the tools, the displays, the towns) and compare with the page table row; and on
+  a4p1, a4p4 and a4p6 establish whether the preset sparks can be dragged before Start. The spec may
+  act as the student; our code presses nothing.
+  **Done when:** `012-G5b.md` gives a table of measured against recorded for every page, with each
+  difference named; the spark question is answered for the three pages; the changes the page table
+  needs are listed and then made, with its tests passing.
 
 ### Part B: where a student stands (derived from the record)
 
