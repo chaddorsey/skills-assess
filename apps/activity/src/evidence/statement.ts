@@ -1,5 +1,6 @@
 import {
   ASSISTANCE_STATES,
+  CERTAINTIES,
   EVIDENCE_REF_KINDS,
   FRAME_DIRECTIONS,
   FRAME_OUTCOMES,
@@ -35,7 +36,12 @@ type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 //    `evidence` a list of evidence references; agree and disagree cite at
 //    least one and carry `prediction: null`; wonder carries a prediction
 //    whose `text` is not blank and whose `frame` is null or a fill-in frame;
-//    `assistance` one of the seven states; `supportSeq` null or a seq.
+//    `assistance` one of the seven states; `supportSeq` null or a seq;
+//  - plan 010, unit C10: an answer MAY carry `certainty`, one of CERTAINTIES
+//    (its own amendment; absent when the page did not ask or the student
+//    skipped). It is the one optional key; a posing never carries it. Agree
+//    and disagree may cite any number of runs here (the card offers one or
+//    two); the record's reader does not cap the list.
 // Only `statement` entries are looked at; every other kind passes untouched,
 // so nothing about how an existing kind is written or read changes.
 
@@ -45,6 +51,8 @@ const SIBLING_POSED_KEYS = ["kind", "statementId", "presenter", "sibling", "word
 // The actions that put words on a sign (plan 008, amendment 3).
 const SIGN_WORD_ACTIONS = ["showSigns", "changeSign", "familyDeliberate"];
 const ANSWER_KEYS = ["kind", "statementId", "posedSeq", "response", "evidence", "prediction", "assistance", "supportSeq"] as const;
+// Plan 010, unit C10: the one optional key of an answer.
+const OPTIONAL_ANSWER_KEYS = ["certainty"] as const;
 const STAMPS = ["seq", "at", "rung"];
 
 const isRecord = (x: unknown): x is Record<string, unknown> => x !== null && typeof x === "object" && !Array.isArray(x);
@@ -80,7 +88,8 @@ export function statementProblem(x: unknown): string | null {
   const posed = x.response === null;
   const bySibling = posed && x.presenter === "sibling";
   const allowed: readonly string[] = bySibling ? SIBLING_POSED_KEYS : posed ? POSED_KEYS : ANSWER_KEYS;
-  const extra = Object.keys(x).find((k) => !allowed.includes(k) && !STAMPS.includes(k));
+  const optional: readonly string[] = posed ? [] : OPTIONAL_ANSWER_KEYS;
+  const extra = Object.keys(x).find((k) => !allowed.includes(k) && !optional.includes(k) && !STAMPS.includes(k));
   if (extra !== undefined) return `field "${extra}" is not part of a statement ${posed ? "posing" : "answer"}`;
   const missing = allowed.find((k) => !(k in x));
   if (missing !== undefined) return `field "${missing}" is missing`;
@@ -97,6 +106,7 @@ export function statementProblem(x: unknown): string | null {
   if (!oneOf(STATEMENT_RESPONSES, x.response)) return "response is not agree, disagree or wonder";
   if (!isSeq(x.posedSeq)) return "posedSeq is not a seq";
   if (!oneOf(ASSISTANCE_STATES, x.assistance)) return "assistance is not an assistance state";
+  if ("certainty" in x && !oneOf(CERTAINTIES, x.certainty)) return "certainty is not one of the certainties";
   if (!Array.isArray(x.evidence)) return "evidence is not a list";
   for (let i = 0; i < x.evidence.length; i++) {
     const p = refProblem(x.evidence[i], i);
@@ -177,5 +187,8 @@ export function orderedStatement(x: StatementDraft): object {
           },
     assistance: x.assistance,
     supportSeq: x.supportSeq,
+    // Plan 010, unit C10: last, and only when present (so an answer without
+    // it is written byte for byte as before).
+    ...(x.certainty !== undefined ? { certainty: x.certainty } : {}),
   };
 }

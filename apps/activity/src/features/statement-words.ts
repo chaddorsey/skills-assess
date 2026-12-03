@@ -43,3 +43,34 @@ export const STATEMENT_CARD_WORDS = {
   saved: "Saved. You can answer again.",
   close: "Close",
 } as const;
+
+// Plan 010, unit C10: the card's NEW strings, NOT REVIEWED BY THE OWNER. They
+// are kept apart from the reviewed table above so that table stays exactly as
+// the owner approved it (plan 007 amendment 20), and they are listed for review
+// in docs/completion/C10.md.
+//  - The second run in the picker (citing two runs in one answer; the owner:
+//    "a must"). Shown always when two or more runs have completed; the reviewed
+//    strings above (`pickRun`, `pickRunNone`, `useRun`, `chooseRunFirst`) are
+//    reused for the first run.
+//  - The certainty question (an orchestrator's draft: wording, scale and
+//    placement), shown ONLY with the page switch `certainty=1`. One question,
+//    a line saying it may be skipped, and four options, least sure first, in
+//    the order of CERTAINTIES (packages/contracts/src/engine.ts).
+// No string here says whether an answer is right or wrong, and none of the
+// forbidden words (plan 010 design rule 4) is used.
+export const STATEMENT_CARD_WORDS_UNREVIEWED = {
+  // The picker's optional second run, after Agree or Disagree.
+  pickSecondRun: "A second run, if you want to use two",
+  pickSecondRunNone: "No second run",
+  // The confirm button's label while a second run is chosen.
+  useRuns: "Use these runs",
+  // The certainty question (switch `certainty=1` only).
+  certaintyQuestion: "How sure are you?",
+  certaintySkip: "You can skip this.",
+  certainty: {
+    "not-sure": "Not sure",
+    "a-little-sure": "A little sure",
+    "fairly-sure": "Fairly sure",
+    "very-sure": "Very sure",
+  },
+} as const;

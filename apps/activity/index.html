@@ -404,6 +404,44 @@
       .statement-card-frame .statement-card-row {
         grid-column: 1 / -1;
       }
+      /* Plan 010, C10: the optional second run, and the certainty question (switch certainty=1 only). */
+      .statement-card-second {
+        margin-top: 6px;
+      }
+      .statement-card-certainty {
+        grid-column: 1 / -1;
+        margin: 6px 0 0;
+        padding: 4px 8px 6px;
+        border: 1px dashed rgba(52, 44, 34, 0.35);
+        border-radius: 6px;
+        min-width: 0;
+      }
+      .statement-card-certainty > legend {
+        padding: 0 4px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .statement-card-hint {
+        margin: 0 0 4px;
+        font-size: 12px;
+        color: #5a5147;
+      }
+      .statement-card-choice {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .statement-card .statement-card-certainty input[type="radio"] {
+        width: auto;
+        margin: 0;
+        padding: 0;
+      }
+      .statement-card .statement-card-certainty label {
+        display: inline;
+        margin: 0;
+        font-weight: 400;
+        font-size: 13px;
+      }
       .statement-card [hidden] {
         display: none;
       }

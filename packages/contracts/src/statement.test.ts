@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  CERTAINTIES,
   EVIDENCE_KINDS,
   STATEMENT_RESPONSES,
   type EvidenceDraft,
@@ -19,6 +20,11 @@ describe("statement entries (plan 007, T2)", () => {
   it("statement is an evidence kind, and the responses are agree, disagree and wonder", () => {
     expect(EVIDENCE_KINDS).toContain("statement");
     expect(STATEMENT_RESPONSES).toEqual(["agree", "disagree", "wonder"]);
+  });
+  // Plan 010, unit C10: the optional certainty field's closed set (an
+  // orchestrator's draft, unreviewed), least sure first.
+  it("the certainties are four, least sure first", () => {
+    expect(CERTAINTIES).toEqual(["not-sure", "a-little-sure", "fairly-sure", "very-sure"]);
   });
 });
 
@@ -98,6 +104,19 @@ const _posedStamp: StatementPosedEntry = { ..._posed, assistance: "unaided" };
 type KeysOf<T> = T extends unknown ? keyof T : never;
 type Forbidden = "score" | "verdict" | "correct" | "correctness" | "rating" | "grade" | "points";
 const _noScore: Extract<KeysOf<StatementEntry>, Forbidden> extends never ? true : false = true;
+
+// Plan 010, unit C10: an answer may cite two runs, in the order chosen, and
+// may carry a certainty; a posing carries none, and only the four values are
+// accepted.
+const _twoRuns: StatementCitedEntry = { ..._agree, response: "disagree", evidence: [{ kind: "run", run: 2 }, { kind: "run", run: 1 }] };
+const _citedSure: StatementCitedEntry = { ..._agree, certainty: "fairly-sure" };
+const _wonderSure: StatementWonderEntry = { ..._wonder, certainty: "not-sure" };
+const _draftSure: EvidenceDraft = { ..._agreeDraft, certainty: "very-sure" };
+// @ts-expect-error a certainty is one of the four
+const _otherCertainty: StatementCitedEntry = { ..._agree, certainty: "certain" };
+// @ts-expect-error a posing carries no certainty
+const _posedSure: StatementPosedEntry = { ..._posed, certainty: "very-sure" };
+void [_twoRuns, _citedSure, _wonderSure, _draftSure, _otherCertainty, _posedSure];
 
 void [_posed, _wonder, _agree, _disagree, _asEntry, _posedDraft, _agreeDraft];
 void [_agreeNoEvidence, _disagreeNoEvidence, _wonderNoPrediction, _agreeWithPrediction, _otherResponse, _noPosedSeq, _noStamp, _posedStamp, _noScore];

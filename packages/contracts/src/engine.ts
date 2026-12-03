@@ -333,6 +333,17 @@ export interface StatementPrediction {
   readonly frame: ThinkingFrame | null;
 }
 
+// How sure the student says they are (plan 010, unit C10, under its own
+// amendment in plan 010's "Approval and rulings"; ORCHESTRATOR'S DRAFT, the
+// owner has not reviewed the question, its scale or its placement). Asked only
+// with the page switch `certainty=1`, beside a Wonder prediction (before a
+// run) and beside an Agree or Disagree answer (after a run); always skippable.
+// A closed set, least sure first. It is the student's own report: nothing in
+// the page, the engine or the reporting layer compares it with an outcome, and
+// no value is better than another.
+export const CERTAINTIES = ["not-sure", "a-little-sure", "fairly-sure", "very-sure"] as const;
+export type Certainty = (typeof CERTAINTIES)[number];
+
 // ---- Idea state (plan 007, unit T4) -------------------------------------------------------
 //
 // What the record says a student has said and seen about each idea, kept as

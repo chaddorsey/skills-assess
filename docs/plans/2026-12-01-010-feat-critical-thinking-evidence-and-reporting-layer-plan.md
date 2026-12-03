@@ -259,6 +259,39 @@ plan needs. The claim kind of each statement is authored in
 18 creates on `statements` for its list of procedure nodes; one file per plan avoids a merge
 conflict). The goal statement for goal one is `docs/GOAL-REPORTING-C0-C12.md`.
 
+**C10's amendment: the optional `certainty` field (ORCHESTRATOR'S DRAFT, 2026-12-02, NOT YET
+APPROVED BY THE OWNER).** This is the "own amendment" the Boundaries allow ("Change plan 007's record
+shapes, except the certainty field in C10 under its own amendment"); it is written by unit C10's
+agent for the orchestrator to put to the owner, and it governs nothing the owner has not approved.
+Evidence and tests: `docs/completion/C10.md`.
+- *What the field is.* One optional key, `certainty`, on a `statement` ANSWER entry (agree, disagree
+  or wonder; never on a posing), `packages/contracts/src/evidence.ts` (`StatementAnswerBase`). It
+  is the student's own report of how sure they are, asked with the answer it qualifies: beside the
+  Wonder prediction (before a run) and beside an Agree or Disagree answer (after a run).
+- *Its values.* A closed set of four, least sure first: `not-sure`, `a-little-sure`, `fairly-sure`,
+  `very-sure` (`CERTAINTIES`, `packages/contracts/src/engine.ts`). The runtime check
+  (`apps/activity/src/evidence/statement.ts`) refuses any other value, `null`, and the key on a
+  posing. When present it is written last, after `supportSeq`.
+- *Optional, and absent when the switch is off.* The question is shown only with the page switch
+  `certainty=1` (off by default, in the style of `tour=1` and `inspect=1`). The key is absent when
+  the switch is off, when the question was not asked, and when the student skipped it (no option
+  chosen). It never blocks saving an answer: there is no hold.
+- *Existing records and fixtures read unchanged.* No existing key changes; a record written without
+  the switch is byte-identical to one written before C10. Every fixture under `fixtures/` parses and
+  yields the same derived state (`HAZBOT_WRITE_FIXTURES=1` rerun, then
+  `git diff --exit-code -- fixtures` exits 0), and the C8 replay's output is unchanged (sha1
+  `2a61529c5f1c…`).
+- *No verdict.* Nothing in the page, the engine or the reporting layer compares a certainty with what
+  a run showed; no value is better than another; no score. The idea state does not carry it; the
+  reporting extractor puts it on no item; no rule reads it.
+- *The wording is unreviewed.* The question "How sure are you?", the line "You can skip this.", the
+  four options "Not sure", "A little sure", "Fairly sure", "Very sure", their scale and their
+  placement are the agent's draft, kept apart from the reviewed card strings in
+  `apps/activity/src/features/statement-words.ts` (`STATEMENT_CARD_WORDS_UNREVIEWED`), and must be
+  reviewed by the owner before the switch is turned on for students.
+- *No other record shape changes.* Citing two runs needs no shape change: `evidence` was already a
+  list. (Its three new picker strings are in the same unreviewed table.)
+
 The text below is the draft as written. Where it says wildfire only, fair pair, or one framework, this
 section wins.
 
@@ -555,7 +588,7 @@ amendments and bail-outs. Each unit writes `docs/completion/C<n>.md` with a "Not
   - **Done when:** an end-to-end test makes two records by driving wildfire pages, builds a report and a
     card from them, and finds each rating's evidence items linked to sequence numbers that exist in the
     records.
-- [ ] **C10: Two changes to the activity that the rubric needs** (after plan 007 closes).
+- [x] **C10: Two changes to the activity that the rubric needs** (after plan 007 closes).
   - **What:** citing two runs in one answer (the owner: "a must"; the `statement` entry's `evidence` is
     already a list, so this is the card and the picker); and a certainty question before and after a
     run, which the page may suppress (this adds a field to the record and needs its own amendment

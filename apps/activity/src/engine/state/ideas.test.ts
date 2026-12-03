@@ -170,3 +170,30 @@ describe("ideas: the external snapshot does not emit them", () => {
     expect(JSON.stringify(snap)).toBe(JSON.stringify(snapshotState(derive(entries, RUNG_3))));
   });
 });
+
+// Plan 010, unit C10: an answer may cite two runs, and (behind the page switch
+// `certainty=1`) carry the student's certainty. An idea item is one per answer
+// (plan 007 amendment 13's item shape: seq, page, assistance, kind, polarity,
+// statementId; no run numbers), so a two-run disagree is ONE `refutes` item at
+// the answer's seq, exactly as a one-run disagree. The certainty is not
+// carried into the idea state (docs/completion/C10.md says why): the learner
+// state derived from a record whose answer cites two runs and carries a
+// certainty is identical to the one derived from the record as it was.
+describe("C10: two cited runs and a certainty in the idea state", () => {
+  const variant = entries.map((e) =>
+    e.seq === 12 ? ({ ...e, evidence: [{ kind: "run", run: 2 }, { kind: "run", run: 1 }], certainty: "fairly-sure" } as unknown as EvidenceEntry) : e,
+  );
+
+  it("a disagree citing two runs is one refutes item at its seq; the certainty adds no field", () => {
+    const items = derive(variant, RUNG_3, [ROW]).ideas!["TEST-NODE-A"];
+    expect(items).toStrictEqual(derive(entries, RUNG_3, [ROW]).ideas!["TEST-NODE-A"]);
+    expect(items).toMatchObject({ status: "observed" });
+    const refutes = (items as unknown as { items: readonly { seq: number; polarity: string }[] }).items.filter((i) => i.polarity === "refutes");
+    expect(refutes).toStrictEqual([{ seq: 12, page: "a2p5", assistance: "prompted-content", kind: "response", polarity: "refutes", statementId: "ST-TEST-1" }]);
+  });
+
+  it("the whole learner state, with and without a table, is the same as for the record as it was", () => {
+    expect(derive(variant, RUNG_3, [ROW])).toStrictEqual(derive(entries, RUNG_3, [ROW]));
+    expect(derive(variant, RUNG_3)).toStrictEqual(derive(entries, RUNG_3));
+  });
+});

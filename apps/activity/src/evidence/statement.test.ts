@@ -189,3 +189,61 @@ describe("the check looks only at statement entries", () => {
     }
   });
 });
+
+// Plan 010, unit C10: two cited runs in one answer, and the one optional field
+// `certainty` (its own amendment, an orchestrator's draft for the owner).
+describe("C10: two runs in one answer, and the optional certainty", () => {
+  const ORDER = ["seq", "at", "rung", "kind", "statementId", "posedSeq", "response", "evidence", "prediction", "assistance", "supportSeq"];
+
+  it("a disagree citing two runs is accepted and keeps them in the order given", () => {
+    const { r, posedSeq } = posed();
+    const e = r.append({ ...citedDraft(posedSeq, "disagree"), evidence: [{ kind: "run", run: 2 }, { kind: "run", run: 1 }] });
+    expect(e).toMatchObject({ response: "disagree", evidence: [{ kind: "run", run: 2 }, { kind: "run", run: 1 }] });
+    expect(Object.keys(e)).toEqual(ORDER);
+    const text = exportJsonl(r.entries());
+    expect(exportJsonl(parseJsonl(text))).toBe(text);
+    expect(text).toContain('"evidence":[{"kind":"run","run":2},{"kind":"run","run":1}]');
+  });
+
+  it("certainty present: on an agree, a disagree and a wonder, written last, round-tripping byte for byte", () => {
+    const { r, posedSeq } = posed();
+    const a = r.append({ ...citedDraft(posedSeq, "agree"), certainty: "very-sure" } as EvidenceDraft);
+    const d = r.append({ ...citedDraft(posedSeq, "disagree"), certainty: "not-sure" } as EvidenceDraft);
+    // Keys given in reverse: the record still writes certainty last.
+    const w = r.append(Object.fromEntries(Object.entries({ ...wonderDraft(posedSeq), certainty: "a-little-sure" }).reverse()) as unknown as EvidenceDraft);
+    for (const e of [a, d, w]) expect(Object.keys(e)).toEqual([...ORDER, "certainty"]);
+    expect([a, d, w].map((e) => (e as { certainty?: string }).certainty)).toEqual(["very-sure", "not-sure", "a-little-sure"]);
+    const text = exportJsonl(r.entries());
+    expect(exportJsonl(parseJsonl(text))).toBe(text);
+    expect(parseJsonl(text)).toEqual(r.entries());
+  });
+
+  it("certainty absent: the answer is written exactly as before C10 (no key at all)", () => {
+    const { r, posedSeq } = posed();
+    const e = r.append(citedDraft(posedSeq, "agree"));
+    expect(Object.keys(e)).toEqual(ORDER);
+    expect("certainty" in e).toBe(false);
+    expect(exportJsonl(r.entries())).not.toContain("certainty");
+  });
+
+  it("certainty invalid: a value outside the four, null, an explicit undefined, or on a posing is refused", () => {
+    for (const bad of ["certain", "", null, 3, "Very sure", undefined]) {
+      const { r, posedSeq } = posed();
+      const before = r.entries().length;
+      expect(appendBad(r, { ...citedDraft(posedSeq, "agree"), certainty: bad })).toThrow(/certainty is not one of the certainties/);
+      expect(r.entries()).toHaveLength(before);
+    }
+    const r = fresh();
+    expect(appendBad(r, { ...posedDraft, certainty: "very-sure" })).toThrow(/field "certainty" is not part of a statement posing/);
+    expect(statementProblem({ ...wonderDraft(2), certainty: "sure" })).toBe("certainty is not one of the certainties");
+  });
+
+  it("parseJsonl refuses a record line whose certainty is not one of the four, naming its line", () => {
+    const { r, posedSeq } = posed();
+    r.append({ ...wonderDraft(posedSeq), certainty: "fairly-sure" } as EvidenceDraft);
+    const text = exportJsonl(r.entries());
+    const bad = text.replace('"certainty":"fairly-sure"', '"certainty":"totally"');
+    expect(bad).not.toBe(text);
+    expect(() => parseJsonl(bad)).toThrow(/line 3: .*certainty is not one of the certainties/);
+  });
+});

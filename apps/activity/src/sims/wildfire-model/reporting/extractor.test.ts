@@ -301,3 +301,51 @@ describe("wildfire: assistance on the tested chain", () => {
     expect(rate41(extract(asCard(chain("cued"))))).toMatchObject({ state: "level", level: "Exploring", rule: "4.1-exploring-tested-a-statement" });
   });
 });
+
+// Plan 010, unit C10: the card may now cite two runs in one answer, and (with
+// the page switch `certainty=1`) carry the student's certainty. The shared
+// statement extractor (packages/reporting/src/statements.ts) already read
+// every cited run; nothing in it changed. These tests pin what a two-run
+// answer yields, and that a certainty is carried by no item and read by no
+// rule in this unit.
+describe("C10: two cited runs, and a certainty, in wildfire's items", () => {
+  // ST-W-001 is an effect claim. Two runs, each with identical zones, that
+  // differ from each other in one setting (drought).
+  const record = (cite: readonly number[], certainty?: string) =>
+    two(
+      (b) => b.run(),
+      (b) => b.run({ zones: [{ drought: MED }, { drought: MED }] }),
+      (b) => {
+        const seq = b.answer(b.pose("ST-W-001"), "ST-W-001", "disagree", cite);
+        if (certainty !== undefined) b.entries[seq - 1] = { ...b.entries[seq - 1]!, certainty } as never;
+      },
+    );
+
+  it("both runs are read, whatever order the student chose: their seqs are on the citation items", () => {
+    // seqs: session 1, rung 2, run 1 = 3-4, run 2 = 5-6, posing 7, answer 8
+    for (const order of [[1, 2], [2, 1]]) {
+      const [cited] = fired(record(order), "cited-runs-for-a-statement");
+      // An item's seqs are sorted (the item builder's rule), so the order chosen
+      // is the record's, not the item's.
+      expect(cited!.seqs).toEqual([3, 4, 5, 6, 7, 8]);
+    }
+    expect(fired(record([2, 1]), "cited-runs-for-a-statement")).toHaveLength(1);
+  });
+
+  it("a pair of cited runs differing in one setting bears on an effect claim, where either run alone does not (design rule 2)", () => {
+    expect(fired(record([1, 2]), "cited-run-bearing-on-claim").map((i) => i.claim)).toEqual([{ statementId: "ST-W-001", claimKind: "effect", bearsOnClaim: true }]);
+    expect(fired(record([1]), "cited-run-bearing-on-claim")).toEqual([]);
+    expect(fired(record([2]), "cited-run-bearing-on-claim")).toEqual([]);
+    // Citing run 1 when run 2 was the latest: one "earlier run" item, for run 1 only.
+    expect(fired(record([2, 1]), "cited-an-earlier-run").map((i) => i.seqs)).toEqual([[3, 4, 7, 8]]);
+  });
+
+  it("a certainty on the answer changes no item: the same items, and no item key names it", () => {
+    for (const c of ["not-sure", "a-little-sure", "fairly-sure", "very-sure"]) {
+      const withIt = extract(record([2, 1], c));
+      expect(withIt).toEqual(extract(record([2, 1])));
+      expect(JSON.stringify(withIt)).not.toContain("certainty");
+      expect(JSON.stringify(withIt)).not.toContain(c);
+    }
+  });
+});

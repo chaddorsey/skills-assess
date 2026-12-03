@@ -6,6 +6,7 @@ import type { Action, Presenter, RejectionCode, Source } from "./actions";
 import type {
   Actor,
   AssistanceState,
+  Certainty,
   ElicitationFormat,
   ElicitationResponse,
   EngineTargetId,
@@ -300,9 +301,19 @@ interface StatementAnswerBase extends EntryBase {
   readonly kind: "statement";
   readonly statementId: string;
   readonly posedSeq: number;
+  // Plan 010, unit C10 (its own amendment, an orchestrator's draft for the
+  // owner): how sure the student said they were, asked with this answer. The
+  // ONE optional field: present only when the page switch `certainty=1` was on
+  // AND the student chose an option; absent when not asked or skipped, so
+  // every record written without it reads and writes byte for byte as before.
+  // Written last, after `supportSeq`. The student's report, never compared
+  // with an outcome.
+  readonly certainty?: Certainty;
 }
 // Agree or disagree must cite at least one piece of evidence (in this pass,
-// a completed run: EvidenceRef `run`), and carries no prediction.
+// a completed run: EvidenceRef `run`), and carries no prediction. Plan 010,
+// unit C10: the card lets the student cite one or two completed runs, in the
+// order chosen.
 export interface StatementCitedEntry extends StatementAnswerBase, AssistanceStamp {
   readonly response: Extract<StatementResponse, "agree" | "disagree">;
   readonly evidence: readonly [EvidenceRef, ...EvidenceRef[]];

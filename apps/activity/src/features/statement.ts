@@ -46,10 +46,28 @@
 //    sign again opens it again. A pick of a sign that holds no posed statement
 //    leaves the card as it is. A reload brings back a sibling's posing only
 //    if its sign had been picked.
+//  - Plan 010, unit C10 (docs/completion/C10.md): two runs in one answer. The
+//    picker keeps T3's select for the first run and adds a second, optional
+//    select ("No second run" by default), shown when two or more runs have
+//    completed, offering every completed run but the one chosen first. The
+//    answer cites the first run, then the second if one is chosen, in that
+//    order (`citationRuns`); so at most two (MAX_CITED_RUNS: the plan says
+//    two, and two selects cannot pick more). One run cited is recorded
+//    exactly as before.
+//  - Plan 010, unit C10: the certainty question, ONLY with the page switch
+//    `certainty=1` (certaintyOn; wording, scale and placement are an
+//    orchestrator's draft the owner has not reviewed). Then the Wonder frame
+//    and the picker each carry one radio group "How sure are you?"; nothing
+//    is chosen at first, and saving never waits for it (no hold). A choice
+//    is written as the answer's optional `certainty`; no choice, no field.
+//    Without the switch the control is not created and no field is written.
+//    Nothing compares a certainty with what a run showed.
 //
 // The first half of the file is pure (no DOM) and is what most tests cover.
 import {
+  CERTAINTIES,
   WILDFIRE_STATEMENTS,
+  type Certainty,
   type EvidenceDraft,
   type EvidenceEntry,
   type SiblingId,
@@ -63,7 +81,7 @@ import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 import { createFamilyPoser, type FamilyDispatch, type FamilyPosing } from "./statement-family";
 import { runChoices } from "./thinking";
-import { STATEMENT_CARD_WORDS as W } from "./statement-words";
+import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
 
 export type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 export type StatementTableLike = readonly Pick<StatementRow, "id" | "words">[];
@@ -83,18 +101,52 @@ export function posingDraft(row: Pick<StatementRow, "id" | "words">, supportSeq:
 
 type PosingRef = Pick<StatementPosedEntry, "seq" | "statementId"> & Partial<Pick<StatementPosedEntry, "supportSeq">>;
 
+// Plan 010, unit C10: the certainty switch, in the page's style (`tour=1`,
+// `inspect=1`): on only for `certainty=1`. Off by default.
+export const CERTAINTY_PARAM = "certainty";
+export const certaintyOn = (search: string): boolean => new URLSearchParams(search).get(CERTAINTY_PARAM) === "1";
+
+// Plan 010, unit C10: an answer cites at most two runs.
+export const MAX_CITED_RUNS = 2;
+
+// The runs an answer cites, from the picker's selects in their order (first
+// run, then second): the first must be chosen; an empty later select adds
+// nothing; a run picked twice counts once; every pick must be a completed run
+// (`available`). Null when the first is empty, a pick is not available, or
+// more than MAX_CITED_RUNS distinct runs are picked.
+export function citationRuns(picks: readonly string[], available: readonly number[]): number[] | null {
+  if (picks.length === 0 || picks[0] === "") return null;
+  const out: number[] = [];
+  for (const p of picks) {
+    if (p === "") continue;
+    const run = Number(p);
+    if (!Number.isInteger(run) || !available.includes(run)) return null;
+    if (!out.includes(run)) out.push(run);
+  }
+  return out.length > MAX_CITED_RUNS ? null : out;
+}
+
+// The optional field, only when the student chose one (plan 010, C10).
+const withCertainty = (certainty: Certainty | null | undefined): { certainty?: Certainty } =>
+  certainty !== null && certainty !== undefined ? { certainty } : {};
+
 // An answer given on a card the page posed: the ask rung's state
 // (amendment 16), naming the support the posing was made through, if any.
-export function citedDraft(posing: PosingRef, response: "agree" | "disagree", run: number): StatementDraft {
+// Plan 010, C10: `run` may be one run or a list of one or two, kept in order;
+// `certainty`, when given, is written as the optional field.
+export function citedDraft(posing: PosingRef, response: "agree" | "disagree", run: number | readonly number[], certainty: Certainty | null = null): StatementDraft {
+  const runs = typeof run === "number" ? [run] : [...run];
+  if (runs.length === 0) throw new Error("an agree or disagree cites at least one run");
   return {
     kind: "statement",
     statementId: posing.statementId,
     posedSeq: posing.seq,
     response,
-    evidence: [{ kind: "run", run }],
+    evidence: runs.map((r) => ({ kind: "run" as const, run: r })) as [{ kind: "run"; run: number }, ...{ kind: "run"; run: number }[]],
     prediction: null,
     assistance: "prompted-content",
     supportSeq: posing.supportSeq ?? null,
+    ...withCertainty(certainty),
   };
 }
 
@@ -114,7 +166,7 @@ export function predictionText(b: FrameBlanks): string | null {
   return `${W.frameIf} ${a}, ${W.frameThen} ${t} ${W.frameWill} ${w} ${W.frameBecause} ${c}${end}`;
 }
 
-export function wonderDraft(posing: PosingRef, text: string): StatementDraft {
+export function wonderDraft(posing: PosingRef, text: string, certainty: Certainty | null = null): StatementDraft {
   return {
     kind: "statement",
     statementId: posing.statementId,
@@ -124,6 +176,7 @@ export function wonderDraft(posing: PosingRef, text: string): StatementDraft {
     prediction: { text, frame: null },
     assistance: "prompted-content",
     supportSeq: posing.supportSeq ?? null,
+    ...withCertainty(certainty),
   };
 }
 
@@ -237,9 +290,47 @@ interface Live {
   discardFrame(): void;
 }
 
+// Plan 010, C10: the card's options. `certainty` (the switch) mounts the
+// certainty question; absent or false, the card is exactly as before.
+export interface StatementCardOptions {
+  readonly certainty?: boolean;
+}
+
+// One certainty question (plan 010, C10): a radio group with nothing chosen.
+interface CertaintyControl {
+  readonly root: HTMLFieldSetElement;
+  value(): Certainty | null;
+  clear(): void;
+}
+
+function certaintyControl(idPrefix: string, testPrefix: string): CertaintyControl {
+  const root = el("fieldset", { class: "statement-card-certainty", "data-testid": `${testPrefix}-certainty` });
+  root.append(el("legend", {}, W10.certaintyQuestion), el("p", { class: "statement-card-hint" }, W10.certaintySkip));
+  const inputs = CERTAINTIES.map((c) => {
+    const inputId = `${idPrefix}-certainty-${c}`;
+    const input = el("input", { type: "radio", id: inputId, name: `${idPrefix}-certainty`, value: c, "data-testid": `${testPrefix}-certainty-${c}` });
+    const row = el("div", { class: "statement-card-choice" });
+    row.append(input, el("label", { for: inputId }, W10.certainty[c]));
+    root.append(row);
+    return input;
+  });
+  return {
+    root,
+    value: () => (inputs.find((i) => i.checked)?.value as Certainty | undefined) ?? null,
+    clear: () => {
+      for (const i of inputs) i.checked = false;
+    },
+  };
+}
+
 // The card, in `region` (the thinking region). Appends to `record` only when
 // posing and when the student answers.
-export function createStatementCard(region: HTMLElement, record: EvidenceRecord, table: StatementTableLike = WILDFIRE_STATEMENTS): StatementCard {
+export function createStatementCard(
+  region: HTMLElement,
+  record: EvidenceRecord,
+  table: StatementTableLike = WILDFIRE_STATEMENTS,
+  options: StatementCardOptions = {},
+): StatementCard {
   let live: Live | null = null;
 
   const remove = (): void => {
@@ -282,7 +373,17 @@ export function createStatementCard(region: HTMLElement, record: EvidenceRecord,
     const citeBack = el("button", { type: "button", class: "statement-card-back", "data-testid": "statement-cite-back" }, W.back);
     const citeRow = el("div", { class: "statement-card-row" });
     citeRow.append(useRun, citeBack);
-    cite.append(el("label", { for: selectId }, W.pickRun), runSelect, citeRow);
+    cite.append(el("label", { for: selectId }, W.pickRun), runSelect);
+    // Plan 010, C10: the optional second run, shown when two or more runs
+    // have completed.
+    const secondId = `${id}-run-2`;
+    const secondRow = el("div", { class: "statement-card-second", "data-testid": "statement-run-2-row", hidden: "" });
+    const secondSelect = el("select", { id: secondId, "data-testid": "statement-run-2" });
+    secondRow.append(el("label", { for: secondId }, W10.pickSecondRun), secondSelect);
+    cite.append(secondRow);
+    const citeCertainty = options.certainty ? certaintyControl(`${id}-cite`, "statement-cite") : null;
+    if (citeCertainty) cite.append(citeCertainty.root);
+    cite.append(citeRow);
 
     // -- the prediction frame (wonder)
     const frame = el("fieldset", { class: "statement-card-frame", "data-testid": "statement-frame", hidden: "" });
@@ -298,6 +399,9 @@ export function createStatementCard(region: HTMLElement, record: EvidenceRecord,
     const frameBack = el("button", { type: "button", class: "statement-card-back", "data-testid": "statement-frame-back" }, W.back);
     const frameRow = el("div", { class: "statement-card-row" });
     frameRow.append(save, frameBack);
+    // Plan 010, C10: the certainty question beside the prediction (switch only).
+    const frameCertainty = options.certainty ? certaintyControl(`${id}-frame`, "statement-frame") : null;
+    if (frameCertainty) frame.append(frameCertainty.root);
     frame.append(frameRow);
 
     const status = el("p", { class: "statement-card-status", role: "status", "aria-live": "polite", "data-testid": "statement-status" });
@@ -308,6 +412,26 @@ export function createStatementCard(region: HTMLElement, record: EvidenceRecord,
 
     const clearBlanks = (): void => {
       for (const input of Object.values(blanks)) input.value = "";
+      frameCertainty?.clear();
+    };
+
+    // Plan 010, C10: the second select offers every completed run but the one
+    // chosen first (keeping its own choice when still offered), and the
+    // confirm button says "runs" while a second run is chosen.
+    const updateSecond = (choices: ReturnType<typeof runChoices>): void => {
+      secondRow.hidden = choices.length < MAX_CITED_RUNS;
+      const first = runSelect.value;
+      const chosen = secondSelect.value;
+      const offered = choices.filter((c) => String(c.run) !== first);
+      secondSelect.replaceChildren(
+        el("option", { value: "" }, W10.pickSecondRunNone),
+        ...offered.map((c) => el("option", { value: String(c.run) }, `${c.label} — ${c.description}`)),
+      );
+      secondSelect.value = offered.some((c) => String(c.run) === chosen) ? chosen : "";
+      updateUseLabel();
+    };
+    const updateUseLabel = (): void => {
+      useRun.textContent = secondSelect.value !== "" ? W10.useRuns : W.useRun;
     };
 
     const state: Live = {
@@ -336,6 +460,7 @@ export function createStatementCard(region: HTMLElement, record: EvidenceRecord,
           ...choices.map((c) => el("option", { value: String(c.run) }, `${c.label} — ${c.description}`)),
         );
         runSelect.value = choices.some((c) => String(c.run) === chosen) ? chosen : "";
+        updateSecond(choices);
         status.textContent = state.note ?? "";
       },
       discardFrame() {
@@ -364,21 +489,28 @@ export function createStatementCard(region: HTMLElement, record: EvidenceRecord,
       state.citing = response;
       state.note = null;
       runSelect.value = "";
+      secondSelect.value = "";
+      citeCertainty?.clear();
       state.update();
       runSelect.focus();
     };
     agree.addEventListener("click", () => openCite("agree"));
     disagree.addEventListener("click", () => openCite("disagree"));
+    runSelect.addEventListener("change", () => updateSecond(runChoices(record.entries())));
+    secondSelect.addEventListener("change", updateUseLabel);
     useRun.addEventListener("click", () => {
-      const run = Number(runSelect.value);
-      const ok = runSelect.value !== "" && runChoices(record.entries()).some((c) => c.run === run);
-      if (!ok || state.citing === null) {
+      const runs = citationRuns(
+        [runSelect.value, secondRow.hidden ? "" : secondSelect.value],
+        runChoices(record.entries()).map((c) => c.run),
+      );
+      if (runs === null || state.citing === null) {
         state.note = W.chooseRunFirst;
         state.update();
         runSelect.focus();
         return;
       }
-      record.append(citedDraft(posing, state.citing, run));
+      record.append(citedDraft(posing, state.citing, runs, citeCertainty?.value() ?? null));
+      citeCertainty?.clear();
       afterAnswer();
     });
     citeBack.addEventListener("click", () => {
@@ -405,7 +537,7 @@ export function createStatementCard(region: HTMLElement, record: EvidenceRecord,
         Object.values(blanks).find((i) => i.value.trim() === "")?.focus();
         return;
       }
-      record.append(wonderDraft(posing, sentence));
+      record.append(wonderDraft(posing, sentence, frameCertainty?.value() ?? null));
       clearBlanks();
       afterAnswer();
     });
@@ -506,8 +638,14 @@ export interface StatementFamily {
 // debug handle gains `poseByFamily(id)`, which poses through the same path
 // (the real dispatcher, source `rules`, the real sign action) with no
 // support, as `pose(id)` poses on the card with none.
-export function mountStatement(ctx: Pick<FeatureContext, "surface" | "debug">, record: EvidenceRecord, family?: StatementFamily): StatementPoser {
-  const card = createStatementCard(ctx.surface.thinking, record);
+// Plan 010, C10: `search` (location.search) carries the certainty switch.
+export function mountStatement(
+  ctx: Pick<FeatureContext, "surface" | "debug">,
+  record: EvidenceRecord,
+  family?: StatementFamily,
+  search: string = typeof window === "undefined" ? "" : window.location.search,
+): StatementPoser {
+  const card = createStatementCard(ctx.surface.thinking, record, WILDFIRE_STATEMENTS, { certainty: certaintyOn(search) });
   const poser = family && family.siblings.length > 0 ? createFamilyPoser({ record, dispatch: family.dispatch, siblings: family.siblings }) : null;
   ctx.debug.statement = {
     pose: (id: unknown) => (typeof id === "string" ? card.pose(id) : null),
