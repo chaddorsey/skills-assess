@@ -1,0 +1,320 @@
+{
+  "GAP-W-10": {
+    "kind": "gap",
+    "decision": "",
+    "newWording": "",
+    "note": "I'd take this out -- too tied to untestable mechanism so it confuses and carries the potential of reinforcing the wrong mechanism without any chance to deny it"
+  },
+  "PROP-F-O1": {
+    "kind": "proposal",
+    "decision": "approve",
+    "newWording": "",
+    "note": ""
+  },
+  "PROP-F-O2": {
+    "kind": "proposal",
+    "decision": "approve",
+    "newWording": "",
+    "note": ""
+  },
+  "PROP-F-O3": {
+    "kind": "proposal",
+    "decision": "edit",
+    "newWording": "It's better to sit through...",
+    "note": ""
+  },
+  "PROP-F-R1": {
+    "kind": "proposal",
+    "decision": "approve",
+    "newWording": "",
+    "note": ""
+  },
+  "PROP-W-O1": {
+    "kind": "proposal",
+    "decision": "approve",
+    "newWording": "",
+    "note": ""
+  },
+  "PROP-W-O2": {
+    "kind": "proposal",
+    "decision": "approve",
+    "newWording": "",
+    "note": ""
+  },
+  "PROP-W-O3": {
+    "kind": "proposal",
+    "decision": "approve",
+    "newWording": "",
+    "note": ""
+  },
+  "PROP-W-R1": {
+    "kind": "proposal",
+    "decision": "approve",
+    "newWording": "",
+    "note": ""
+  },
+  "Q1": {
+    "kind": "question",
+    "decision": "o1",
+    "newWording": "",
+    "note": ""
+  },
+  "Q2": {
+    "kind": "question",
+    "decision": "o1",
+    "newWording": "",
+    "note": ""
+  },
+  "Q3": {
+    "kind": "question",
+    "decision": "o1",
+    "newWording": "",
+    "note": "Ideally we'll get to the open page for this; for other sequential cases, it will likely be tied"
+  },
+  "Q4": {
+    "kind": "question",
+    "decision": "o1",
+    "newWording": "",
+    "note": ""
+  },
+  "Q5": {
+    "kind": "question",
+    "decision": "o1",
+    "newWording": "",
+    "note": ""
+  },
+  "Q6": {
+    "kind": "question",
+    "decision": "o1",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-F-01": {
+    "kind": "triad",
+    "decision": "change",
+    "newWording": "",
+    "note": "\"I picked\" doesn't work for family signs"
+  },
+  "TR-F-02": {
+    "kind": "triad",
+    "decision": "change",
+    "newWording": "",
+    "note": "\"I picked\" doesn't work for family signs"
+  },
+  "TR-F-03": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "Good grouping"
+  },
+  "TR-F-04": {
+    "kind": "triad",
+    "decision": "change",
+    "newWording": "",
+    "note": "\"It's better to sit through…\""
+  },
+  "TR-F-05": {
+    "kind": "triad",
+    "decision": "change",
+    "newWording": "",
+    "note": "Take out mechanism that can't be proven correct."
+  },
+  "TR-F-06": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-F-07": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-F-08": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-F-09": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-F-10": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-F-11": {
+    "kind": "triad",
+    "decision": "change",
+    "newWording": "",
+    "note": "\"If you can't be completely sure…\""
+  },
+  "TR-F-12": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-F-13": {
+    "kind": "triad",
+    "decision": "",
+    "newWording": "",
+    "note": "\"Where levees are…\" \"Where levees are located/placed\" -- not \"I\" since the student is refuting the family member but taking on the claim"
+  },
+  "TR-F-14": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-F-15": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-F-16": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-F-17": {
+    "kind": "triad",
+    "decision": "change",
+    "newWording": "",
+    "note": "see above"
+  },
+  "TR-W-01": {
+    "kind": "triad",
+    "decision": "change",
+    "newWording": "",
+    "note": "These are pretty different in nature; make them about testing something the main claim is stating or trying rather than general"
+  },
+  "TR-W-02": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-W-03": {
+    "kind": "triad",
+    "decision": "change",
+    "newWording": "",
+    "note": "for the third, I should __ because ____ -- see if we can add a rationale that will allow this to be confirmed or refuted instead of just a \"should\""
+  },
+  "TR-W-04": {
+    "kind": "triad",
+    "decision": "change",
+    "newWording": "",
+    "note": "Mechanism stuff is something we need to think about differently -- we need to identify ways to refute or test mechanisms if we're going to put them on cards"
+  },
+  "TR-W-05": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "This last one is refutable in this case -- incorrect statements that pose a mechanism are okay, because they can be proven wrong so the mechanism must also be flawed"
+  },
+  "TR-W-06": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-W-07": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-W-08": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "Interesting triad -- not sure what to think about these; maybe all good. the first one is an inherent mechanism that might not be right; but the point is to agree or disagree with a family member, not to get all the aspects right, maybe"
+  },
+  "TR-W-09": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-W-10": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "Interesting group as well "
+  },
+  "TR-W-11": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "This seems pretty solid"
+  },
+  "TR-W-12": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "Maybe okay -- the third one is less useful"
+  },
+  "TR-W-13": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "Potentially useful -- need to test and confirm??"
+  },
+  "TR-W-14": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "Possible as well -- test??"
+  },
+  "TR-W-15": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "Good mixture"
+  },
+  "TR-W-16": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "Useful for attacking several ways"
+  },
+  "TR-W-17": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-W-18": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "I like this one"
+  },
+  "TR-W-19": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": ""
+  },
+  "TR-W-20": {
+    "kind": "triad",
+    "decision": "change",
+    "newWording": "",
+    "note": "Statement 1 is not the mechanism -- and this mechanism is difficult to infer from the model itself. The effect is detectable -- we should modify this triad to target that effect (faster uphill) instead."
+  },
+  "TR-W-21": {
+    "kind": "triad",
+    "decision": "keep",
+    "newWording": "",
+    "note": "This seems very solid as well"
+  }
+}

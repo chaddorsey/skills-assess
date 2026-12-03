@@ -1,0 +1,63 @@
+[
+  {
+    "id": "Q1",
+    "q": "How many triads should each claim have?",
+    "ctx": "The bank has one triad for most claims and two to five where the entry points clearly differ. ST-W-011 has five: downhill intuitions, wind first, spark and fuel, an opinion, and one without the target.",
+    "recommendation": "Keep one to three per claim; drop TR-W-07 or TR-W-19 if five is too many for review.",
+    "opts": [
+      "Keep one to three per claim, dropping TR-W-07 or TR-W-19 if five is too many",
+      "Keep every triad as it stands",
+      "Keep one triad per claim only"
+    ]
+  },
+  {
+    "id": "Q2",
+    "q": "Should the card’s fourth answer cover statements the model cannot test that are not opinions?",
+    "ctx": "ST-W-046 (a claim about the world outside the model) and ST-F-024 (a decision, on a misconception node) are the only approved signs no run can settle. Your wording for the fourth answer names opinions.",
+    "recommendation": "Let the fourth answer stand for opinions only and keep a separate \"this model cannot test it\" answer in mind. Until then mark TR-W-11 and TR-F-11 Change, or keep them out of use.",
+    "opts": [
+      "The fourth answer is for opinions only; a separate \"this model cannot test it\" answer is kept in mind",
+      "The one answer covers opinions and statements outside the model alike"
+    ]
+  },
+  {
+    "id": "Q3",
+    "q": "Should the bank be tied to pages, or free of pages?",
+    "ctx": "The bank is free of pages: each triad lists where the simulation offers the comparisons it needs. Four flood triads (map claims) have no page at all and wait for an open-exploration page with two maps.",
+    "recommendation": "Keep the bank free of pages, and let a chooser (a script or a model) combine it with the page the student is on.",
+    "opts": [
+      "Keep it free of pages; a chooser combines it with the student’s page",
+      "Tie each triad to the pages where it is posed"
+    ]
+  },
+  {
+    "id": "Q4",
+    "q": "ST-F-024 has no Agree answer on the card. What should TR-F-11 do about it?",
+    "ctx": "A triad using ST-F-024 cannot be bolstered on the card, because its review gave it only Disagree and Wonder.",
+    "recommendation": "Keep TR-F-11 only as the example of an untestable sign, and do not add Agree to ST-F-024.",
+    "opts": [
+      "Keep TR-F-11 only as the untestable-sign example; do not add Agree",
+      "Add Agree to ST-F-024 so a student can bolster it"
+    ]
+  },
+  {
+    "id": "Q5",
+    "q": "How should the eight proposed rivals and opinions be reviewed?",
+    "ctx": "PROP-W-R1 and PROP-F-R1 exist only because no approved rival denies the drought effect or levee placement. The six opinions exist so a sign can be one no run can settle. The four gap statements were approved on 2026-12-03 and are not in question.",
+    "recommendation": "Put all eight non-gap proposals through the statement wording review in one batch (the \"Proposed wording\" section of this page).",
+    "opts": [
+      "Review all eight now, in one batch",
+      "Review the two rivals now and the six opinions later"
+    ]
+  },
+  {
+    "id": "Q6",
+    "q": "ST-W-007, ST-W-023, ST-W-029 and ST-W-038 have no triad. Should they get one?",
+    "ctx": "All four are about what the model cannot show. ST-W-023 and ST-W-029 may change once a measurement shows whether a spark in a burned area tests part of them.",
+    "recommendation": "No triad for any of the four; revisit ST-W-023 and ST-W-029 after that measurement.",
+    "opts": [
+      "No triad for these four; revisit ST-W-023 and ST-W-029 after the measurement",
+      "Write a triad for each of the four now"
+    ]
+  }
+]

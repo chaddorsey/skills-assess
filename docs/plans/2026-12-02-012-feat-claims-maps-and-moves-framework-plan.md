@@ -260,7 +260,7 @@ rule).
   **Done when:** every true claim has reveal conditions or a stated reason it cannot be shown; a
   test checks each condition's settings and displays exist on at least one named page; the owner
   has reviewed the sheet.
-- [ ] **G4: Dependencies.** A typed edge list per simulation: from a claim to another claim, to an
+- [x] **G4: Dependencies.** A typed edge list per simulation: from a claim to another claim, to an
   experience (for example "has compared two runs", "has seen a run flood", "has read a gauge"), or
   to a display or skill; each edge with its kind (conceptual prerequisite, needs an experience,
   needs a display or skill, curricular order only), its basis (stated by a source with the quote,
