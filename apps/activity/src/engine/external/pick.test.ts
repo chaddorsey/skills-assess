@@ -53,7 +53,8 @@ describe("the state the picks are made in (a2p3 after one fair run)", () => {
     expect(w.external.snapshot().claims).toMatchObject({ menusFor: [], menus: [] });
     expect(part!.reach.withinReach).toEqual(["ST-W-003", "ST-W-006", "ST-W-008", "ST-W-010", "ST-W-011", "ST-W-012", "ST-W-013", "ST-W-014", "ST-W-015", "ST-W-016", "ST-W-018", "ST-W-020"]);
     const menu = part!.menus.find((m) => m.claim === "ST-W-003")!;
-    expect(menu.items.map((i) => i.move)).toEqual(["ladder:thinking-box", "ladder:graph-tab", "ladder:graph-line", "ladder:burned-region", "pose:card", "pose:sibling-sign", "attend:hazbot", "attend:sibling", "reveal:graph"]);
+    // Plan 012, G14: the affordance tour joins the menu (the claim's path needs the map, the graph, the spark and the terrain).
+    expect(menu.items.map((i) => i.move)).toEqual(["ladder:thinking-box", "ladder:graph-tab", "ladder:graph-line", "ladder:burned-region", "pose:card", "pose:sibling-sign", "attend:hazbot", "attend:sibling", "reveal:graph", "tour:affordance"]);
     for (const m of ["ladder:graph-tab", "pose:card", "attend:hazbot"]) expect(menu.items.find((i) => i.move === m)!.notNow, m).toEqual([]);
     expect(part!.reach.claims.find((c) => c.id === "ST-W-021")!.outOfReachBecause).toEqual([
       { kind: "requires", edge: "DE-W-13", to: "ST-W-016", status: "not-observed" },
@@ -167,9 +168,10 @@ describe("checkPick, directly", () => {
       code: "pick-not-on-menu",
       reason: "pick-not-on-menu: no menu was computed for ST-W-003 (the part's menusFor: none)",
     });
-    // Every move a menu offers on wildfire has a form checkPick can match: a ladder target, a posing, or actions.
+    // Every move a menu offers on wildfire has a form checkPick can match: a ladder target, a posing, or actions
+    // (plan 012, G14: an affordance tour is actions too).
     for (const m of MOVES.filter((x) => x.menu.offered && x.where.some((w) => w.sim === "wildfire-model"))) {
-      expect(["ladder-target", "statement-posing", "action", "family"], m.id).toContain(m.kind);
+      expect(["ladder-target", "statement-posing", "action", "family", "tour"], m.id).toContain(m.kind);
     }
   });
 });

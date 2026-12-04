@@ -2199,6 +2199,137 @@
       "observable": false
     }
   ],
+  "affordances": [
+    {
+      "id": "drought",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a2p3",
+          "seq": 12
+        }
+      ]
+    },
+    {
+      "id": "vegetation",
+      "observable": true,
+      "used": false,
+      "pieces": []
+    },
+    {
+      "id": "terrain",
+      "observable": true,
+      "used": false,
+      "pieces": []
+    },
+    {
+      "id": "wind-speed",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a2p3",
+          "seq": 26
+        }
+      ]
+    },
+    {
+      "id": "wind-direction",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a4p4",
+          "seq": 56
+        }
+      ]
+    },
+    {
+      "id": "spark-position",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a2p3",
+          "seq": 16
+        },
+        {
+          "page": "a2p3",
+          "seq": 18
+        },
+        {
+          "page": "a2p5",
+          "seq": 42
+        },
+        {
+          "page": "a2p5",
+          "seq": 44
+        }
+      ]
+    },
+    {
+      "id": "fireline-button",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a4p4",
+          "seq": 59
+        },
+        {
+          "page": "a4p4",
+          "seq": 65
+        },
+        {
+          "page": "a4p4",
+          "seq": 75
+        }
+      ]
+    },
+    {
+      "id": "helitack-button",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a4p4",
+          "seq": 60
+        },
+        {
+          "page": "a4p4",
+          "seq": 66
+        },
+        {
+          "page": "a4p4",
+          "seq": 76
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a2p3",
+          "seq": 23
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "observable": false
+    },
+    {
+      "id": "burn-index",
+      "observable": false
+    },
+    {
+      "id": "town-markers",
+      "observable": false
+    }
+  ],
   "reach": {
     "order": "claims-file",
     "withinReach": [

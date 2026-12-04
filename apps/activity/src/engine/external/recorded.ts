@@ -77,7 +77,11 @@ export function triggerOf(e: EvidenceEntry): ProposalTrigger | null {
         case "SimulationStarted":
           return "run-started";
         case "SimulationEnded":
-          return "run-ended";
+          // Natural ends only (the owner's ruling of 2026-12-04, verbatim: "yes, natural ends only").
+          // Pressing Restart on a finished run makes the simulation log SimulationEnded again with
+          // reason "SimulationRestarted"; that is not a run ending (plan 012 G12 found the count was
+          // off by it). Same test as evidence/runs.ts: reason "ByItself".
+          return (e.data as { reason?: unknown } | null | undefined)?.reason === "ByItself" ? "run-ended" : null;
         case "SparkPlaced":
           return "spark-placed";
         case "ChartTabShown":

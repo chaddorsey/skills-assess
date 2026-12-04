@@ -55,8 +55,8 @@ describe("hand-written: wildfire ST-W-050 (a strong wind carries a fire across a
         openExplorationOnly: false,
       },
     ]);
+    // Plan 012, G14: "affordance-tour" is built (tour:affordance), so no longer listed as not built.
     expect(m.notBuilt).toEqual([
-      { id: "affordance-tour", unit: "G14" },
       { id: "system-view-question", unit: "G16" },
       { id: "dispute-triad", unit: "G13-posing" },
     ]);
@@ -93,7 +93,8 @@ describe("hand-written: flood ST-F-008 (rain amount and storm length together) o
       ["TR-F-03", true, [], [], [{ statement: "ST-F-008", status: "not-observed" }]],
       ["TR-F-04", true, ["G15"], ["PROP-F-O3"], [{ statement: "ST-F-008", status: "not-observed" }]],
     ]);
-    expect(m.notBuilt.map((n) => n.id)).toEqual(["affordance-tour", "cannot-test-answer", "system-view-question", "dispute-triad", "flood-posing-rule"]);
+    // Plan 012, G14: "affordance-tour" is built (tour:affordance), so no longer listed as not built.
+    expect(m.notBuilt.map((n) => n.id)).toEqual(["cannot-test-answer", "system-view-question", "dispute-triad", "flood-posing-rule"]);
   });
   it("interest in storm length (the owner's example) is matched by TR-F-03's own settingsVaried", () => {
     const i = deriveTransitionMenu(FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, fl, "ST-F-008", { interest: { settings: ["storm-length"] } });

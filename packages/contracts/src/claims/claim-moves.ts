@@ -51,6 +51,9 @@ const F = {
   wildfireScripts: "apps/activity/src/sims/wildfire-model/scripts.ts",
   floodScripts: "apps/activity/src/sims/flooding-model/scripts.ts",
   cbioScripts: "apps/activity/src/sims/connected-bio-spaces/scripts.ts",
+  affordanceTour: "apps/activity/src/features/affordance-tour.ts",
+  affordances: "packages/contracts/src/claims/claim-affordances.ts",
+  pick: "apps/activity/src/claims/pick.ts",
 } as const;
 
 const NO_STAMP_OUTSIDE_EPISODE =
@@ -91,7 +94,7 @@ const POINTABLE = [
   "maps",
 ] as const;
 const POINTABLE_BASIS =
-  "Wildfire: terrain-button (Setup: drought, vegetation, terrain), terrain-wind (wind speed and direction), spark-button, fireline-button, helitack-button (ANCHOR_IDS), right-panel-tab (graph), region targets zone and burned (the map). Flood: rain-intensity (rain-amount), rain-duration (storm-length), starting-water-level, levees-button, time-slider (FLOOD_BAR_ANCHORS), graph-tab, gauge-1/2/3-tab, maps-tab (FLOOD_ANCHORS), regions (the map). The pairing of an anchor with a G3 id is this unit's reading; unit G14 makes the affordance table exact.";
+  "Wildfire: terrain-button (Setup: drought, vegetation, terrain), terrain-wind (wind speed and direction), spark-button, fireline-button, helitack-button (ANCHOR_IDS), right-panel-tab (graph), region targets zone and burned (the map). Flood: rain-intensity (rain-amount), rain-duration (storm-length), starting-water-level, levees-button, time-slider (FLOOD_BAR_ANCHORS), graph-tab, gauge-1/2/3-tab, maps-tab (FLOOD_ANCHORS), regions (the map). The pairing of an anchor with a G3 id was G9's reading; since unit G14 the exact table is claim-affordances.ts (each affordance's `targets`), and a pick's pointing is checked against it (apps/activity/src/claims/pick.ts). This list still decides which claims the move is offered for.";
 
 export const MOVES: readonly MoveEntry[] = [
   // ---- Offered by G10 ----------------------------------------------------------------
@@ -314,6 +317,43 @@ export const MOVES: readonly MoveEntry[] = [
     code: [
       { file: F.actions, symbol: "ACTION_SPECS" },
       { file: F.surfaceActions, symbol: "CAPABILITY_NEEDS" },
+    ],
+  },
+  // Plan 012, unit G14: the affordance tour (was MOVES_NOT_BUILT "affordance-tour").
+  {
+    id: "tour:affordance",
+    kind: "tour",
+    who: "hazbot",
+    what: "A short wordless Hazbot tour of one affordance (a setting, tool or display a G3 reveal condition names): look at it, point at it, pulse it where it is a control, then clear the pulse and go home. One tour per affordance (claim-affordances.ts); the menu's `about` lists the affordances whose tour it offers.",
+    tier: "indicate",
+    actions: ["lookAt", "pointAt", "pulse", "clearPulse", "goHome"],
+    rung: null,
+    channels: ["script", "proposal"],
+    trigger: "Chosen at page load with `?affordance=<id>` (features/affordance-tour.ts: played once the page is ready, as a page tour is, and stopped by the student's first act), or carried as an external proposal's actions with a pick (wildfire, engine=causal and model=recorded); a pick's pointing must be at the targets of an affordance the item offers (claims/pick.ts). Never by a rule.",
+    switches: [],
+    writes: ["action-dispatched", "action-rejected"],
+    assistance: null,
+    assistanceNote: NO_STAMP_OUTSIDE_EPISODE,
+    words: "none",
+    where: [ALL_WILDFIRE, ALL_FLOOD],
+    aimsAt: ["produced", "consulted"],
+    aimsAtNone: null,
+    scope: "items",
+    // The affordances with a tour, both simulations, each once (pinned against claim-affordances.ts by
+    // apps/activity/src/claims/affordances.test.ts; written out so this table imports no value).
+    reaches: ["drought", "vegetation", "terrain", "wind-speed", "wind-direction", "spark-position", "fireline-button", "helitack-button", "graph", "map", "town-markers", "rain-amount", "storm-length", "starting-water-level", "levees", "gauge1", "gauge2", "gauge3", "maps", "time-slider"],
+    reachesBasis: "The affordances with a tour in claim-affordances.ts (generated from docs/pedagogy/store/authored/affordances-<sim>.json). Offered for a claim within reach for each affordance its path needs (the derived claim -> affordances table), whose tour exists on this page, and which the record does not show the student has used (apps/activity/src/claims/affordances.ts).",
+    menu: { offered: true },
+    limits: [
+      "Offered only when the menu is given the affordance use facts (claims/menu.ts MenuOptions.affordanceUse); the snapshot's builder gives them.",
+      "An affordance whose use the record cannot show (wildfire map, town markers) is offered whenever a claim needs it: the record never shows it used.",
+      "Three affordances have no tour (no anchor): wildfire burn-index, flood time-period and map.",
+      "Flood has no proposal path: a flood tour is set going only at page load.",
+    ],
+    code: [
+      { file: F.affordanceTour, symbol: "mountAffordanceTour" },
+      { file: F.affordances, symbol: "WILDFIRE_AFFORDANCES" },
+      { file: F.pick, symbol: "checkPick" },
     ],
   },
   {
@@ -1017,13 +1057,6 @@ export const MOVES: readonly MoveEntry[] = [
 
 export const MOVES_NOT_BUILT: readonly MoveNotBuilt[] = [
   {
-    id: "affordance-tour",
-    unit: "G14",
-    what: "A short wordless Hazbot tour for one affordance (a tool, control or display a reveal condition names), offered when a claim within reach needs it and the student has not used it.",
-    aimsAt: ["produced", "consulted"],
-    why: "Plan 012 unit G14 is not built: no affordance table, no tour per affordance.",
-  },
-  {
     id: "cannot-test-answer",
     unit: "G15",
     what: "A fourth answer on the statement card: \"Can't test -- this statement is an opinion.\"",
@@ -1073,6 +1106,6 @@ export const CONCORD_MOVES: readonly ConcordMoveMapping[] = [
   { concord: "discuss as a class", moves: [], avatarCannot: "Whole-class: the avatar works with one student.", note: "" },
   { concord: "check understanding", moves: ["pose:card", "pose:sibling-sign"], avatarCannot: null, note: "A posed statement asks the student to take a position with evidence; nothing grades it." },
   { concord: "extend", moves: ["page-change"], avatarCannot: null, note: "The page change moves on to the next investigation; no move extends within a page." },
-  { concord: "orient to the interface", moves: ["tour:a2p3", "tour:a2p4", "tour:a2p5", "script:flood-tour", "ladder:graph-tab", "ladder:setup-button"], avatarCannot: null, note: "The page tours and the wordless rungs; per-affordance tours are G14 (not built)." },
+  { concord: "orient to the interface", moves: ["tour:a2p3", "tour:a2p4", "tour:a2p5", "script:flood-tour", "ladder:graph-tab", "ladder:setup-button", "tour:affordance"], avatarCannot: null, note: "The page tours, the wordless rungs and the per-affordance tours (G14)." },
   { concord: "teacher background", moves: [], avatarCannot: "Teacher-facing: content for the teacher, not a move toward a student.", note: "" },
 ];

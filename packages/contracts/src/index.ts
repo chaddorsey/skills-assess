@@ -26,3 +26,5 @@ export * from "./claims/claim-reach";
 export * from "./claims/claim-paths";
 export * from "./claims/claim-moves";
 export * from "./claims/claim-snapshot";
+export * from "./claims/claim-affordance";
+export * from "./claims/claim-affordances";

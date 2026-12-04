@@ -8,9 +8,9 @@
 //    offers ladder:graph-tab, usable now; the pick is carried out as a notice on
 //    the graph tab at rung 1, source model; the student then opens the graph,
 //    and ST-W-001's consulted heading gains a piece stamped `cued`;
-//  - moment 2, the second run's end, which is the third SimulationEnded of the
+//  - moment 2, the second run's end, which is the second NATURAL end of the
 //    page visit (Restart ends the finished run again, with reason
-//    SimulationRestarted, and the recorded trigger counts every end): ST-W-003 is within reach and its menu
+//    SimulationRestarted, which the recorded trigger does not count since the owner's ruling of 2026-12-04, "natural ends only"): ST-W-003 is within reach and its menu
 //    offers pose:card, usable now; the pick poses ST-W-003 by id (intent rival,
 //    rung 6, source model; the card's words are the table's). The student's
 //    answer then evidences ST-W-003, which leaves the claims within reach.
@@ -45,10 +45,10 @@ const items = () => {
 };
 
 describe("claims-demo.json, bundled", () => {
-  it("is two picks: ladder:graph-tab for ST-W-001 at the first run's end, pose:card for ST-W-003 at the third end (the second run's)", () => {
+  it("is two picks: ladder:graph-tab for ST-W-001 at the first run's end, pose:card for ST-W-003 at the second natural end", () => {
     expect(items()).toEqual([
       { when: "run-ended", index: 1, proposal: { pick: { claim: "ST-W-001", move: "ladder:graph-tab" }, intent: { name: "notice", target: "graph-tab", rung: 1 } } },
-      { when: "run-ended", index: 3, proposal: { pick: { claim: "ST-W-003", move: "pose:card" }, intent: { name: "rival", target: "ST-W-003", rung: 6 } } },
+      { when: "run-ended", index: 2, proposal: { pick: { claim: "ST-W-003", move: "pose:card" }, intent: { name: "rival", target: "ST-W-003", rung: 6 } } },
     ]);
   });
 });
@@ -86,7 +86,7 @@ describe("replayed with the claim table (claims=1), policy off, a2p3", () => {
     const consulted = w.external.snapshot().claims!.states.find((s) => s.id === "ST-W-001")!.consulted;
     expect(consulted).toMatchObject({ derivable: true, pieces: [{ seq: shown.seq, display: "graph", assistance: "cued" }] });
 
-    // ---- moment 2, after the second run (Restart fires nothing: it is the second end)
+    // ---- moment 2, after the second run (Restart fires nothing: its end is not a natural end)
     await w.clock.advance(30_000);
     restart(w);
     await w.clock.advance(DEBOUNCE + 1);

@@ -1474,6 +1474,32 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "terrain",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -1499,10 +1525,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"
@@ -1784,10 +1806,6 @@
       ],
       "notBuilt": [
         {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
-        {
           "id": "system-view-question",
           "unit": "G16"
         },
@@ -2018,6 +2036,27 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "terrain"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -2048,10 +2087,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"
@@ -2316,6 +2351,32 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "terrain",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -2431,10 +2492,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "cannot-test-answer",
           "unit": "G15"
@@ -2697,6 +2754,32 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "terrain",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -2743,10 +2826,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"
@@ -3003,6 +3082,32 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "terrain",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -3029,10 +3134,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"
@@ -3289,6 +3390,32 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "terrain",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -3319,10 +3446,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"
@@ -3579,6 +3702,32 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "terrain",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -3608,10 +3757,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "cannot-test-answer",
           "unit": "G15"
@@ -3896,10 +4041,6 @@
       ],
       "notBuilt": [
         {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
-        {
           "id": "system-view-question",
           "unit": "G16"
         },
@@ -4178,6 +4319,27 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -4198,10 +4360,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"
@@ -4460,6 +4618,32 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "terrain",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -4505,10 +4689,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"

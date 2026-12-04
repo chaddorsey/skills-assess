@@ -37,7 +37,42 @@ export function mountTour(
   }
   // How each wait ended (for the debug handle): the script, the verdict, and
   // how long it waited.
-  const readiness: { script: string; verdict: ReadyVerdict | "error"; waitedMs: number }[] = [];
+  const readiness: Readiness[] = [];
+  const readyNow = readyFor(ctx, actions, bridge, loading, scripts, readiness);
+  const ready = after ? (name: string): Promise<void> => after.then(() => readyNow(name)) : readyNow;
+  const tour = createTour({
+    record: actions.record,
+    stream: ctx.host,
+    scripts,
+    vocabulary: ctx.sim.vocabulary,
+    dispatch: (request) => actions.dispatcher.dispatch(request),
+    cancelOwner: (owner) => actions.dispatcher.cancelOwner(owner),
+    ready,
+    onIdle,
+  });
+  ctx.debug.tour = { status: () => JSON.parse(JSON.stringify({ ...tour.status(), readiness })) as unknown };
+  return tour;
+}
+
+export interface Readiness {
+  readonly script: string;
+  readonly verdict: ReadyVerdict | "error";
+  readonly waitedMs: number;
+}
+
+// "Ready" for a script of `scripts` (by name): Hazbot on the stage, the bridge
+// ready, no page loading, then the script's targets settled inside the
+// simulation frame (tour-ready.ts), with its limits. Each wait's end is pushed
+// onto `readiness`. Plan 012 unit G14 reuses it for the affordance tour
+// (features/affordance-tour.ts); the page tour's behaviour is unchanged.
+export function readyFor(
+  ctx: FeatureContext,
+  actions: Pick<Actions, "hazbotReady" | "locate" | "frameBox">,
+  bridge: Pick<Bridge, "ready">,
+  loading: () => boolean,
+  scripts: { readonly [name: string]: string },
+  readiness: Readiness[],
+): (scriptName: string) => Promise<void> {
   const targetsOf = (name: string): Target[] => {
     const text = Object.hasOwn(scripts, name) ? scripts[name] : undefined;
     const parsed = text === undefined ? null : parseScript(text, ctx.sim.vocabulary);
@@ -76,17 +111,5 @@ export function mountTour(
       };
       setTimeout(check, 0);
     });
-  const ready = after ? (name: string): Promise<void> => after.then(() => readyNow(name)) : readyNow;
-  const tour = createTour({
-    record: actions.record,
-    stream: ctx.host,
-    scripts,
-    vocabulary: ctx.sim.vocabulary,
-    dispatch: (request) => actions.dispatcher.dispatch(request),
-    cancelOwner: (owner) => actions.dispatcher.cancelOwner(owner),
-    ready,
-    onIdle,
-  });
-  ctx.debug.tour = { status: () => JSON.parse(JSON.stringify({ ...tour.status(), readiness })) as unknown };
-  return tour;
+  return readyNow;
 }

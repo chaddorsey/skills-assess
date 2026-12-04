@@ -1929,6 +1929,110 @@
       "observable": false
     }
   ],
+  "affordances": [
+    {
+      "id": "rain-amount",
+      "observable": true,
+      "used": false,
+      "pieces": []
+    },
+    {
+      "id": "storm-length",
+      "observable": true,
+      "used": false,
+      "pieces": []
+    },
+    {
+      "id": "starting-water-level",
+      "observable": true,
+      "used": false,
+      "pieces": []
+    },
+    {
+      "id": "levees",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a4p5",
+          "seq": 37
+        },
+        {
+          "page": "a4p5",
+          "seq": 40
+        }
+      ]
+    },
+    {
+      "id": "time-period",
+      "observable": false
+    },
+    {
+      "id": "graph",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a5p4",
+          "seq": 20
+        }
+      ]
+    },
+    {
+      "id": "gauge1",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a3p4",
+          "seq": 8
+        }
+      ]
+    },
+    {
+      "id": "gauge2",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a5p4",
+          "seq": 19
+        }
+      ]
+    },
+    {
+      "id": "gauge3",
+      "observable": true,
+      "used": false,
+      "pieces": []
+    },
+    {
+      "id": "maps",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a3p4",
+          "seq": 9
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "observable": false
+    },
+    {
+      "id": "time-slider",
+      "observable": true,
+      "used": true,
+      "pieces": [
+        {
+          "page": "a5p4",
+          "seq": 27
+        }
+      ]
+    }
+  ],
   "reach": {
     "order": "claims-file",
     "withinReach": [

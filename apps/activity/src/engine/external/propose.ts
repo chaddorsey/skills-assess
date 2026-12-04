@@ -81,7 +81,7 @@ import {
   type MenuInterest,
   type MenuPick,
 } from "@hazbot/contracts";
-import { checkPick, type Carried } from "../../claims/pick";
+import { checkPick, pointingTarget, type Carried } from "../../claims/pick";
 import { buildClaimsPart, type ClaimsInput } from "../../claims/snapshot-part";
 import { checkPermission } from "../../actions/permissions";
 import { validateAction } from "../../actions/validate";
@@ -187,7 +187,12 @@ function validateUnsafe(input: unknown, opts: ValidateOptions): Validated {
       input.intent !== undefined && input.actions === undefined
         ? { form: "intent", target: isPlain(input.intent) ? input.intent.target : undefined }
         : input.actions !== undefined && input.intent === undefined
-          ? { form: "actions", types: Array.isArray(input.actions) ? input.actions.map((a) => (isPlain(a) ? a.type : undefined)) : [] }
+          ? {
+              form: "actions",
+              types: Array.isArray(input.actions) ? input.actions.map((a) => (isPlain(a) ? a.type : undefined)) : [],
+              // Plan 012, G14: each action's pointing target, checked against the exact affordance table.
+              targets: Array.isArray(input.actions) ? input.actions.map(pointingTarget) : [],
+            }
           : { form: "none" };
     const p = checkPick(opts.claims, input.pick, carried);
     if (!p.ok) return { ok: false, form: carried.form === "none" ? null : carried.form, code: p.code, reason: p.reason };

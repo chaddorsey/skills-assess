@@ -26,19 +26,44 @@
 // proposal path, so its demonstration (G12) checks a script's pick with
 // `script`: the same check, held to the script channel.
 //
-// Not checked (stated in docs/completion/012-G11.md): that an attention
-// move's target is one of the claim's items. The pairing of an anchor with a
-// G3 item is G9's prose reading (claim-moves.ts POINTABLE_BASIS); unit G14
-// makes the affordance table exact, and this check can then use it.
+// Plan 012, unit G14 (closing G11's decision 5, which left the pointing
+// unchecked while the pairing of anchors with G3 items was G9's prose,
+// claim-moves.ts POINTABLE_BASIS): what an attention move or an affordance
+// tour points at is now checked against the EXACT table (contracts
+// claim-affordances.ts, each affordance's `targets`). For attend:hazbot and
+// attend:sibling every pointing target (a lookAt, pointAt, moveTo, stepTo,
+// siblingLookAt or siblingPointAt target, or a pulse's anchor) must stand for
+// an affordance the picked claim's path needs (the derived claim ->
+// affordances table); for tour:affordance, for an affordance the menu item
+// offers a tour of (its `about`). An anchor matches by id, a region by name
+// (any index), a graph line as `graph`. A wrong target is `pick-mismatch`.
+// `Carried.targets` holds each action's pointing target as received (null for
+// an action that points at nothing); the wildfire external always gives it. A
+// caller that gives none (only G12's flood demonstration test, written before
+// this unit) gets the G11 check of action types alone.
 // Pure: no clock, no record.
-import { ACTION_SPECS, MOVES, type ActionType, type ClaimsSnapshot, type MenuPick, type MoveChannel, type MoveEntry, type ProposalRejection } from "@hazbot/contracts";
+import {
+  ACTION_SPECS,
+  FLOOD_AFFORDANCES,
+  FLOOD_CLAIM_AFFORDANCES,
+  MOVES,
+  WILDFIRE_AFFORDANCES,
+  WILDFIRE_CLAIM_AFFORDANCES,
+  type ActionType,
+  type AffordanceTarget,
+  type ClaimsSnapshot,
+  type MenuPick,
+  type MoveChannel,
+  type MoveEntry,
+  type ProposalRejection,
+} from "@hazbot/contracts";
 
 export type PickRejection = Extract<ProposalRejection, "invalid-pick" | "pick-not-within-reach" | "pick-not-on-menu" | "pick-not-available" | "pick-mismatch">;
 
 // What the proposal carries, read raw (before its own validation).
 export type Carried =
   | { readonly form: "intent"; readonly target: unknown }
-  | { readonly form: "actions"; readonly types: readonly unknown[] }
+  | { readonly form: "actions"; readonly types: readonly unknown[]; readonly targets?: readonly unknown[] }
   | { readonly form: "none" };
 
 export type PickCheck =
@@ -51,6 +76,32 @@ const q = (x: unknown): string => {
   const s = typeof x === "string" ? JSON.stringify(x) : String(x);
   return s.length > 60 ? `${s.slice(0, 57)}...` : s;
 };
+
+// G14: the pointing target of a raw proposal action (its `target`, or a
+// pulse's `anchor` as an anchor target), or null when it points at nothing.
+export function pointingTarget(action: unknown): unknown {
+  if (!isPlain(action)) return null;
+  if (action.target !== undefined) return action.target;
+  if (action.type === "pulse" && action.anchor !== undefined) return { kind: "anchor", id: action.anchor };
+  return null;
+}
+
+const shownTarget = (t: AffordanceTarget): string => (t.kind === "anchor" ? `anchor:${t.id}` : t.kind === "region" ? `region:${t.name}` : "graph");
+function matches(raw: unknown, allowed: readonly AffordanceTarget[]): boolean {
+  if (!isPlain(raw)) return false;
+  return allowed.some((t) =>
+    t.kind === "anchor" ? raw.kind === "anchor" && raw.id === t.id : t.kind === "region" ? raw.kind === "region" && isPlain(raw.region) && raw.region.name === t.name : raw.kind === "graph",
+  );
+}
+const tableOf = (sim: ClaimsSnapshot["sim"]) =>
+  sim === "wildfire-model" ? { affordances: WILDFIRE_AFFORDANCES, claims: WILDFIRE_CLAIM_AFFORDANCES } : { affordances: FLOOD_AFFORDANCES, claims: FLOOD_CLAIM_AFFORDANCES };
+
+// The affordances whose targets a pick may point at, and those targets.
+function allowedFor(part: ClaimsSnapshot, claim: string, entry: MoveEntry, about: readonly string[]): { readonly ids: readonly string[]; readonly targets: readonly AffordanceTarget[] } {
+  const t = tableOf(part.sim);
+  const ids = entry.kind === "tour" ? [...about] : (t.claims.find((c) => c.claim === claim)?.needs ?? []).map((n) => n.affordance);
+  return { ids, targets: t.affordances.filter((a) => ids.includes(a.id)).flatMap((a) => a.targets) };
+}
 
 // The engine target a ladder-target move names (its id is `ladder:<target>`).
 const ladderTarget = (m: MoveEntry): string | null => (m.kind === "ladder-target" && m.id.startsWith("ladder:") ? m.id.slice("ladder:".length) : null);
@@ -92,7 +143,7 @@ export function checkPick(part: ClaimsSnapshot, pick: unknown, carried: Carried,
     if (carried.target !== claim) return no("pick-mismatch", `${move} for ${claim} poses ${claim}, not ${q(carried.target)}`);
     return { ok: true, pick: { claim, move } };
   }
-  if (entry.kind === "action" || entry.kind === "family") {
+  if (entry.kind === "action" || entry.kind === "family" || entry.kind === "tour") {
     if (carried.form !== "actions") return no("pick-mismatch", `${move} is made with actions (${entry.actions.join(", ")}), not with ${carried.form === "intent" ? "an intent" : "nothing"}`);
     const bad = carried.types.map((t, i) => ({ t, i })).filter(({ t }) => typeof t !== "string" || !entry.actions.includes(t));
     if (bad.length > 0) {
@@ -101,6 +152,18 @@ export function checkPick(part: ClaimsSnapshot, pick: unknown, carried: Carried,
         return `action ${i} ${q(t)}${tier ? ` (tier ${tier})` : ""}`;
       });
       return no("pick-mismatch", `${named.join(", ")} ${bad.length === 1 ? "is" : "are"} not ${move}'s (its actions: ${entry.actions.join(", ")})`);
+    }
+    // G14: the pointing, against the exact affordance table (attention moves and tours; reveal:graph points at nothing).
+    if (carried.targets !== undefined && (entry.kind === "tour" || entry.id.startsWith("attend:"))) {
+      const allowed = allowedFor(part, claim, entry, item.about);
+      const wrong = carried.targets.map((t, i) => ({ t, i })).filter(({ t }) => t !== null && t !== undefined && !matches(t, allowed.targets));
+      if (wrong.length > 0) {
+        const named = wrong.map(({ t, i }) => `action ${i} points at ${(JSON.stringify(t) ?? String(t)).slice(0, 80)}`);
+        return no(
+          "pick-mismatch",
+          `${named.join(", ")}: not a target of ${entry.kind === "tour" ? "the affordances whose tour the item offers" : `the affordances ${claim}'s path needs`} (${allowed.ids.join(", ") || "none"}: ${[...new Set(allowed.targets.map(shownTarget))].join(", ") || "no target"})`,
+        );
+      }
     }
     return { ok: true, pick: { claim, move } };
   }

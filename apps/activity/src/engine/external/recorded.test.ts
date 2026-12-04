@@ -59,7 +59,10 @@ describe("triggerOf", () => {
       ["ChartTabShown", "graph-shown"],
       ["TerrainPanelButtonClicked", null],
     ];
-    for (const [name, trigger] of map) expect(triggerOf(w.ev(name)), name).toBe(trigger);
+    for (const [name, trigger] of map) expect(triggerOf(w.ev(name, name === "SimulationEnded" ? { reason: "ByItself" } : undefined)), name).toBe(trigger);
+    // Natural ends only (the owner's ruling of 2026-12-04): an end by Restart, or with no reason, is not "run-ended".
+    expect(triggerOf(w.ev("SimulationEnded", { reason: "SimulationRestarted" }))).toBeNull();
+    expect(triggerOf(w.ev("SimulationEnded"))).toBeNull();
     expect(triggerOf(w.record.entries().find((e) => e.kind === "rung")!)).toBe("page-entered");
     expect(new Set(map.map(([, t]) => t).filter(Boolean))).toEqual(new Set(PROPOSAL_TRIGGERS.filter((t) => t !== "thinking-saved" && t !== "page-entered")));
     expect(triggerOf(w.record.append({ kind: "thinking", box: "think", version: 1, previousSeq: null, text: "x", because: "", frame: null, evidence: [], ideaSource: "student" }))).toBe("thinking-saved");

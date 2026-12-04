@@ -1517,6 +1517,27 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "vegetation"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -1542,10 +1563,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"
@@ -1833,6 +1850,32 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "vegetation",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -1853,10 +1896,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"
@@ -2121,6 +2160,27 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "vegetation"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -2180,10 +2240,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "cannot-test-answer",
           "unit": "G15"
@@ -2449,10 +2505,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"
@@ -2740,6 +2792,32 @@
           ],
           "needsSwitches": [],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "vegetation",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -2760,10 +2838,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"
@@ -2977,6 +3051,32 @@
             "family"
           ],
           "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "not-derivable"
+            }
+          ],
+          "about": [
+            "vegetation",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         }
       ],
       "triads": [
@@ -2998,10 +3098,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"

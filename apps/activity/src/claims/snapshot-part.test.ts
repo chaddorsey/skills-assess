@@ -34,6 +34,7 @@ import { buildSnapshotSchema } from "../engine/external/snapshot-schema";
 import wildfireSchema from "../engine/external/snapshot.schema.json";
 import { buildFloodSnapshotSchema } from "../sims/flooding-model/facts/snapshot-schema";
 import floodSchema from "../sims/flooding-model/facts/snapshot.schema.json";
+import { deriveAffordanceUse } from "./affordances";
 import { deriveExperiences } from "./experiences";
 import { ROOT } from "./load.testkit";
 import { menusOf, reachOf } from "./reach-fixtures.testkit";
@@ -110,7 +111,10 @@ describe("every snapshot of every fixture, taken with the claim table", () => {
       expect(part.reach.withinReach).toEqual(reach.withinReach);
       expect(part.reach.claims).toEqual(reach.claims.map((x) => ({ id: x.id, inReach: x.inReach, evidence: x.evidence, reveals: x.page.reveals, outOfReachBecause: x.outOfReachBecause })));
       expect(part.menusFor).toEqual(reach.withinReach);
-      expect(part.menus).toEqual(Object.values(menusOf(c.sim, reach)));
+      // Plan 012, G14: the menus are derived with the affordance facts, which the part also carries.
+      const affordanceUse = deriveAffordanceUse(entries, c.sim);
+      expect(part.affordances).toEqual(affordanceUse.affordances);
+      expect(part.menus).toEqual(Object.values(menusOf(c.sim, reach, { affordanceUse })));
       expect(part.menus.map((m) => m.claim)).toEqual(reach.withinReach);
       // G6 with sentences dropped: the same pieces, `limited` for any limit.
       const states = deriveClaimStates(entries, map)!;
@@ -227,6 +231,8 @@ describe("no score in the part: every number sits at a listed path", () => {
     ["experiences[].pieces[].run", "run number the observation is about"],
     ["experiences[].pieces[].supportSeq", "seq of the support entry that stamped the entry"],
     ["menus[].items[].rung", "ladder rung: the least help the move gives, a property of the move"],
+    // Plan 012, G14.
+    ["affordances[].pieces[].seq", "seq of the student's entry that shows the affordance used or consulted"],
   ]);
   const numeric = (x: unknown, path = "", out = new Set<string>()): Set<string> => {
     if (typeof x === "number") out.add(path);

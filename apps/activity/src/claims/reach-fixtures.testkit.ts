@@ -13,6 +13,7 @@ import {
   type EvidenceEntry,
   type TransitionMenu,
 } from "@hazbot/contracts";
+import { deriveAffordanceUse } from "./affordances";
 import { deriveExperiences } from "./experiences";
 import type { LoadedFixture } from "./load.testkit";
 import { deriveTransitionMenu, type MenuOptions } from "./menu";
@@ -37,5 +38,6 @@ export function menusOf(sim: ClaimMapSim, reach: ClaimsWithinReach, options: Men
 export function outputOf(f: LoadedFixture): { page: string | null; reach: ClaimsWithinReach; menus: Record<string, TransitionMenu> } {
   const entries = f.entries();
   const reach = reachOf(f.sim, entries);
-  return { page: reach.page, reach, menus: menusOf(f.sim, reach) };
+  // Plan 012, G14: with the affordance facts, so each menu carries its tours.
+  return { page: reach.page, reach, menus: menusOf(f.sim, reach, { affordanceUse: deriveAffordanceUse(entries, f.sim) }) };
 }

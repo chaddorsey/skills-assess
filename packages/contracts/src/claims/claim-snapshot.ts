@@ -34,6 +34,7 @@ import type {
   ClaimRunPiece,
   ClaimStatementPiece,
 } from "./claim-state";
+import type { AffordanceUseFact } from "./claim-affordance";
 import type { ReachEvidence, ReachOutReason, ReachPageFact, TransitionMenu } from "./claim-reach";
 
 // A G6 heading without its sentences: not derivable, or the pieces with
@@ -101,6 +102,11 @@ export interface ClaimsSnapshot {
   readonly states: readonly ClaimStateSnapshot[];
   // G7: every experience, then every skill, in the map's order.
   readonly experiences: readonly ExperienceSnapshot[];
+  // G14: for each affordance of the simulation (claim-affordances.ts order),
+  // whether the record shows the student used or consulted it (page and seq
+  // of each entry that shows it), or that it cannot show it. The menu offers
+  // a tour only for an affordance not shown used.
+  readonly affordances: readonly AffordanceUseFact[];
   // G8.
   readonly reach: {
     readonly order: "claims-file";

@@ -25,6 +25,7 @@ import { mountStatement, type StatementPoser } from "./features/statement";
 import { chooseEngine, mountEngine, startEngine } from "./features/engine";
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
 import { mountTour } from "./features/tour-mount";
+import { mountAffordanceTour } from "./features/affordance-tour";
 import { busyOf, mountOpening } from "./features/opening";
 import { mountFloodStatement } from "./features/flood-statement";
 import { mountFloodFacts } from "./features/flood-facts";
@@ -146,7 +147,14 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // Debug: __hazbot.opening.
   const opening = mountOpening(ctx, actions.record, page.id, () => engineForTour?.evaluate());
   const tour = mountTour(ctx, actions, bridge, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), window.location.search, opening?.whenDismissed);
-  const busy = busyOf(tour, opening);
+  // Plan 012, unit G14: an affordance tour chosen at page load, only when the
+  // URL carries affordance=<id> (features/affordance-tour.ts). It plays as a
+  // page tour does, once, when the page is ready; while it waits or plays the
+  // engine does nothing (its `busy`), and when it ends the engine reads the
+  // record again. Without the switch nothing of it exists. Debug:
+  // __hazbot.affordanceTour.
+  const affordanceTour = mountAffordanceTour(ctx, actions, bridge, page.id, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), window.location.search, opening?.whenDismissed);
+  const busy = busyOf(tour, opening, affordanceTour);
   const engine = startEngine(chooseEngine(window.location.search, adapter), ctx, {
     thinking: () => {
       mountThinking(ctx, actions.record);

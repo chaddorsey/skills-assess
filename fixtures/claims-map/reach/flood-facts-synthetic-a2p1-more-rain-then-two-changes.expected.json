@@ -1048,6 +1048,28 @@
           "notNow": []
         },
         {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "rain-amount",
+            "storm-length",
+            "starting-water-level"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
           "move": "pose:flood-card",
           "rung": null,
           "feeds": [
@@ -1116,10 +1138,6 @@
       ],
       "notBuilt": [
         {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
-        {
           "id": "cannot-test-answer",
           "unit": "G15"
         },
@@ -1186,6 +1204,28 @@
           "needsSwitches": [
             "family"
           ],
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "rain-amount",
+            "storm-length",
+            "starting-water-level"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
           "notNow": []
         },
         {
@@ -1276,10 +1316,6 @@
       ],
       "notBuilt": [
         {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
-        {
           "id": "cannot-test-answer",
           "unit": "G15"
         },
@@ -1354,6 +1390,28 @@
           "needsSwitches": [
             "family"
           ],
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "rain-amount",
+            "storm-length",
+            "starting-water-level"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
           "notNow": []
         },
         {
@@ -1466,10 +1524,6 @@
       ],
       "notBuilt": [
         {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
-        {
           "id": "cannot-test-answer",
           "unit": "G15"
         },
@@ -1544,6 +1598,28 @@
           "needsSwitches": [
             "family"
           ],
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "rain-amount",
+            "storm-length",
+            "starting-water-level"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
           "notNow": []
         },
         {
@@ -1631,10 +1707,6 @@
       ],
       "notBuilt": [
         {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
-        {
           "id": "cannot-test-answer",
           "unit": "G15"
         },
@@ -1711,6 +1783,28 @@
           "needsSwitches": [
             "family"
           ],
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "rain-amount",
+            "storm-length",
+            "starting-water-level"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
           "notNow": []
         },
         {
@@ -1798,10 +1892,6 @@
       ],
       "notBuilt": [
         {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
-        {
           "id": "cannot-test-answer",
           "unit": "G15"
         },
@@ -1871,6 +1961,26 @@
           "notNow": []
         },
         {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "storm-length"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
           "move": "pose:flood-card",
           "rung": null,
           "feeds": [
@@ -1925,10 +2035,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"
@@ -1992,6 +2098,33 @@
           "needsSwitches": [
             "family"
           ],
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "rain-amount",
+            "storm-length",
+            "starting-water-level",
+            "maps"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
           "notNow": []
         },
         {
@@ -2059,10 +2192,6 @@
       ],
       "notBuilt": [
         {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
-        {
           "id": "system-view-question",
           "unit": "G16"
         },
@@ -2128,6 +2257,26 @@
           "notNow": []
         },
         {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "storm-length"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
           "move": "pose:flood-card",
           "rung": null,
           "feeds": [
@@ -2182,10 +2331,6 @@
         }
       ],
       "notBuilt": [
-        {
-          "id": "affordance-tour",
-          "unit": "G14"
-        },
         {
           "id": "system-view-question",
           "unit": "G16"

@@ -6,7 +6,7 @@
   },
   {
     "when": "run-ended",
-    "index": 3,
+    "index": 2,
     "proposal": { "pick": { "claim": "ST-W-003", "move": "pose:card" }, "intent": { "name": "rival", "target": "ST-W-003", "rung": 6 } }
   }
 ]

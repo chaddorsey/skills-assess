@@ -853,6 +853,7 @@
         "attend:hazbot",
         "attend:sibling",
         "reveal:graph",
+        "tour:affordance",
         "pose:card",
         "pose:sibling-sign",
         "pose:flood-card",
@@ -1002,7 +1003,6 @@
     "claims-unit": {
       "enum": [
         "G13-posing",
-        "G14",
         "G15",
         "G16",
         "owner-decision-4",
@@ -1042,6 +1042,22 @@
         "EXP-W-sign-picked",
         "EXP-W-surprising-outcome",
         "SK-W-graph-slope"
+      ]
+    },
+    "claims-affordance-id": {
+      "enum": [
+        "drought",
+        "vegetation",
+        "terrain",
+        "wind-speed",
+        "wind-direction",
+        "spark-position",
+        "fireline-button",
+        "helitack-button",
+        "graph",
+        "map",
+        "burn-index",
+        "town-markers"
       ]
     },
     "claims-assistance": {
@@ -1916,6 +1932,68 @@
         }
       ]
     },
+    "claims-affordance": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "observable",
+            "used",
+            "pieces"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/claims-affordance-id"
+            },
+            "observable": {
+              "const": true
+            },
+            "used": {
+              "type": "boolean"
+            },
+            "pieces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "page",
+                  "seq"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "type": "string",
+                    "maxLength": 280
+                  },
+                  "seq": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "observable"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/claims-affordance-id"
+            },
+            "observable": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
     "claims-reach": {
       "type": "object",
       "required": [
@@ -2559,7 +2637,6 @@
             "properties": {
               "id": {
                 "enum": [
-                  "affordance-tour",
                   "cannot-test-answer",
                   "system-view-question",
                   "dispute-triad",
@@ -2583,6 +2660,7 @@
         "interest",
         "states",
         "experiences",
+        "affordances",
         "reach",
         "menusFor",
         "menus"
@@ -2638,6 +2716,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/claims-experience"
+          }
+        },
+        "affordances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-affordance"
           }
         },
         "reach": {

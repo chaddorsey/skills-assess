@@ -34,11 +34,26 @@
 // which of its signs have no wording in a table, and the units it needs. The
 // triad file's experience names are not G4's ids, and no data maps one onto
 // the other, so they are listed, not evaluated.
+//
+// Plan 012, unit G14: the affordance tour (`tour:affordance`, kind "tour").
+// Its `about` is not the generic items match: it is each affordance the
+// claim's path needs (the DERIVED claim -> affordances table, contracts
+// claim-affordances.ts, from G3's vary, hold and read) that has a tour, whose
+// tour exists on this page, and that the record does not show the student
+// has used (`affordanceUse`, claims/affordances.ts; an affordance whose use the
+// record cannot show is never shown used, so it stays). With no affordance
+// facts supplied the menu cannot tell what is used, and offers no tour. When
+// no affordance qualifies, the tour is not on the menu. It feeds produced for
+// an affordance varied or held, consulted for one read. Nothing fires a tour:
+// it is a menu entry, carried out only by a chooser.
 import {
+  FLOOD_CLAIM_AFFORDANCES,
   FLOOD_STATEMENTS,
   MOVES,
   MOVES_NOT_BUILT,
+  WILDFIRE_CLAIM_AFFORDANCES,
   WILDFIRE_STATEMENTS,
+  type AffordanceUseFacts,
   type ClaimMap,
   type ClaimMapRecord,
   type ClaimPaths,
@@ -55,6 +70,7 @@ import {
   type TransitionMenu,
 } from "@hazbot/contracts";
 import { poseableOn, WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
+import { affordancesOf } from "./affordances";
 
 export interface MenuOptions {
   // What the student has shown interest in (G13 `fits.interest.detectable`).
@@ -64,6 +80,29 @@ export interface MenuOptions {
   readonly switches?: Partial<Readonly<Record<PageSwitch, boolean>>>;
   // The moves table (default: G9's MOVES).
   readonly moves?: readonly MoveEntry[];
+  // Plan 012, G14: what the record shows of each affordance's use
+  // (claims/affordances.ts deriveAffordanceUse). Absent: no tour is offered.
+  readonly affordanceUse?: AffordanceUseFacts;
+}
+
+// G14: the affordances whose tour the menu offers for a claim on a page, with
+// how the claim's path names each (vary or hold: produced; read: consulted).
+function toursFor(sim: ClaimMap["sim"], claim: string, page: string | null, use: AffordanceUseFacts | undefined): { readonly about: string[]; readonly produced: boolean; readonly consulted: boolean } {
+  const none = { about: [], produced: false, consulted: false };
+  if (use === undefined || page === null) return none;
+  if (use.sim !== sim) throw new Error(`deriveTransitionMenu: the affordance facts are of ${use.sim}, the map of ${sim}`);
+  const needs = (sim === "wildfire-model" ? WILDFIRE_CLAIM_AFFORDANCES : FLOOD_CLAIM_AFFORDANCES).find((c) => c.claim === claim)?.needs ?? [];
+  const table = affordancesOf(sim);
+  const offered = needs.filter((n) => {
+    const a = table.find((x) => x.id === n.affordance);
+    const fact = use.affordances.find((f) => f.id === n.affordance);
+    return a !== undefined && a.tour !== null && a.pages.includes(page) && !(fact?.observable === true && fact.used);
+  });
+  return {
+    about: offered.map((n) => n.affordance),
+    produced: offered.some((n) => n.via.includes("vary") || n.via.includes("hold")),
+    consulted: offered.some((n) => n.via.includes("read")),
+  };
 }
 
 const CHOOSER_CHANNELS: readonly MoveChannel[] = ["rule", "proposal", "script", "student"];
@@ -142,7 +181,12 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
     let addresses: string[] = [];
     let feeds: EvidenceHeading[] = [...move.aimsAt];
     if (move.scope === "statement") about = [claim];
-    else if (move.scope === "items") {
+    else if (move.kind === "tour" && move.scope === "items") {
+      const t = toursFor(sim, claim, page, options.affordanceUse);
+      about = t.about;
+      if (about.length === 0) return;
+      feeds = feeds.filter((h) => (h === "produced" ? t.produced : h === "consulted" ? t.consulted : true));
+    } else if (move.scope === "items") {
       about = claimItems.filter((i) => move.reaches.includes(i));
       addresses = [...new Set(openEdges.filter((f) => affordancesOf(f.to).some((a) => move.reaches.includes(a))).map((f) => f.edge))];
       if (about.length === 0 && addresses.length === 0) return;
@@ -186,8 +230,6 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
   // Plan-anticipated moves that are not built and would serve this claim.
   const notBuilt = MOVES_NOT_BUILT.filter((n) => {
     switch (n.id) {
-      case "affordance-tour":
-        return claimItems.length > 0;
       case "cannot-test-answer":
         return serving.some((t) => t.needs.includes("G15"));
       case "dispute-triad":

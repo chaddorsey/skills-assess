@@ -16,6 +16,12 @@
 // down (no unknown key anywhere, ids as enums from the map, the paths and the
 // moves table), merged into wildfire's and flood's snapshot schemas.
 //
+// Plan 012, unit G14: the part also carries `affordances`, the record's fact
+// for each affordance (claims/affordances.ts: used or consulted, with the page
+// and seq of each entry that shows it, or not observable), and hands the same
+// facts to the menu, which offers an affordance's tour only when the record
+// does not show it used.
+//
 // Read by exactly two builders, each only when the caller supplies a claim
 // table: engine/external/snapshot.ts (wildfire) and
 // sims/flooding-model/facts/snapshot.ts (flood). With no table neither calls
@@ -49,6 +55,7 @@ import {
   type MoveEntry,
   type PageSwitch,
 } from "@hazbot/contracts";
+import { affordancesOf, deriveAffordanceUse } from "./affordances";
 import { deriveExperiences } from "./experiences";
 import { deriveTransitionMenu } from "./menu";
 import { deriveClaimsWithinReach } from "./reach";
@@ -103,7 +110,10 @@ export function buildClaimsPart(entries: readonly EvidenceEntry[], page: string 
   const states = deriveClaimStates(entries, map)!;
   const experiences = deriveExperiences(entries, map)!;
   const reach = deriveClaimsWithinReach(map, paths, states, experiences, page);
+  // G14: the affordance facts, carried and handed to the menu (which offers a tour only for one not shown used).
+  const affordanceUse = deriveAffordanceUse(entries, map.sim);
   const options = {
+    affordanceUse,
     ...(input.interest ? { interest: input.interest } : {}),
     ...(input.switches ? { switches: input.switches } : {}),
     ...(input.moves ? { moves: input.moves } : {}),
@@ -120,6 +130,7 @@ export function buildClaimsPart(entries: readonly EvidenceEntry[], page: string 
       stated: heading(c.stated),
     })),
     experiences: [...experiences.experiences.map(experience("experience")), ...experiences.skills.map(experience("skill"))],
+    affordances: affordanceUse.affordances,
     reach: {
       order: reach.order,
       withinReach: reach.withinReach,
@@ -194,6 +205,7 @@ function idsOf(input: Pick<ClaimsInput, "map" | "paths" | "moves">) {
     statements,
     statementsAndProposals: sorted([...statements, ...triadRefs]),
     experiences,
+    affordances: affordancesOf(map.sim).map((a) => a.id),
     edges: paths.edges.map((e) => e.id),
     edgeEnds: sorted([...claims, ...experiences]),
     groups: paths.anyOf.map((g) => g.id),
@@ -228,6 +240,7 @@ export function claimsPartSchema(input: Pick<ClaimsInput, "map" | "paths" | "mov
     "claims-unit": ids.units,
     "claims-interest-setting": ids.interestSettings,
     "claims-experience-id": ids.experiences,
+    "claims-affordance-id": ids.affordances,
     "claims-assistance": ASSISTANCE_STATES,
     "claims-channel": MOVE_CHANNELS,
     "claims-switch": PAGE_SWITCHES,
@@ -286,6 +299,12 @@ export function claimsPartSchema(input: Pick<ClaimsInput, "map" | "paths" | "mov
           pieces: arr(obj({ page: strOrNull, seqs: arr(seq), run: runOrNull, assistance: assistanceOrNull, supportSeq: seqOrNull })),
         }),
         obj({ id: ref("claims-experience-id"), of: oneOf(["experience", "skill"]), detectable: oneOf(DETECTABLE), observable: { const: false } }),
+      ],
+    },
+    "claims-affordance": {
+      anyOf: [
+        obj({ id: ref("claims-affordance-id"), observable: { const: true }, used: bool, pieces: arr(obj({ page: str, seq })) }),
+        obj({ id: ref("claims-affordance-id"), observable: { const: false } }),
       ],
     },
     "claims-reach": obj({
@@ -352,6 +371,7 @@ export function claimsPartSchema(input: Pick<ClaimsInput, "map" | "paths" | "mov
       interest: nullable(obj({ settings: arr(ref("claims-interest-setting")), statements: arr(statement) })),
       states: arr(ref("claims-state")),
       experiences: arr(ref("claims-experience")),
+      affordances: arr(ref("claims-affordance")),
       reach: obj({ order: { const: "claims-file" }, withinReach: arr(claim), claims: arr(ref("claims-reach")) }),
       menusFor: arr(claim),
       menus: arr(ref("claims-menu")),

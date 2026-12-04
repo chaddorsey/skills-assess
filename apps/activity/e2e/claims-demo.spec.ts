@@ -11,9 +11,9 @@
 //   out as a notice on the graph tab at rung 1 (Hazbot glances at it), source
 //   model. The student then opens the graph: ST-W-001's consulted heading gains
 //   a piece stamped `cued`.
-//  Moment 2, the second run's end (the page visit's third SimulationEnded:
-//   Restart ends the finished run again, reason SimulationRestarted, and the
-//   recorded trigger counts every end): pick pose:card for ST-W-003; the page's card
+//  Moment 2, the second run's natural end (the page visit's third SimulationEnded:
+//   Restart ends the finished run again, reason SimulationRestarted, which the
+//   recorded trigger does not count: natural ends only, the owner's ruling of 2026-12-04): pick pose:card for ST-W-003; the page's card
 //   shows ST-W-003's approved words (intent rival, rung 6, source model). The
 //   student answers Disagree citing run 2; ST-W-003 then has a stated piece and
 //   leaves the claims within reach.
@@ -215,7 +215,7 @@ test("wildfire A2P3 with claims=1: two picks from the menu, at the first and the
   const r0 = await restarts();
   await sim.locator('[data-testid="restart-button"]').click();
   await expect.poll(restarts, { timeout: 60_000 }).toBeGreaterThan(r0);
-  // Restart is the second end: nothing fires, nothing is posed.
+  // Restart ends the finished run again (reason SimulationRestarted); that is not a natural end, so nothing fires.
   await page.waitForTimeout(2000);
   expect((await h<any>(page, "engine.proposer")).fired).toBe(1);
   expect((await record(page)).filter((e) => e.kind === "statement")).toEqual([]);
@@ -243,7 +243,7 @@ test("wildfire A2P3 with claims=1: two picks from the menu, at the first and the
   expect(checkPick(part2, { claim: "ST-W-003", move: "pose:card" }, { form: "intent", target: "ST-W-003" })).toEqual({ ok: true, pick: { claim: "ST-W-003", move: "pose:card" } });
   expect((await h<any>(page, "engine.proposer")).results.at(-1)).toEqual({
     when: "run-ended",
-    index: 3,
+    index: 2,
     result: { ok: true, form: "intent", statementId: "ST-W-003", episode: expect.any(Number), rung: 6, pick: { claim: "ST-W-003", move: "pose:card" } },
   });
   // What the student could see: the card with the approved words.

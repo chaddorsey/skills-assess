@@ -564,6 +564,11 @@ add('G6 claim-map.ts: the generated claims-map table is what the generator write
 const G8 = await import('./pedagogy-claims-paths-table.mjs');
 add('G8 claim-paths.ts: the generated claims-paths table is what the generator writes from dependencies-, triads- and claims-*.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-paths.ts'), () => G8.checkCommitted());
 
+// Plan 012, unit G14 (self-contained block): the affordance files (affordances-<sim>.json, PROPOSED) pass their checks,
+// and the generated table (claim-affordances.ts) and review sheet (affordance-tours.md) are what the generator writes.
+const G14 = await import('./pedagogy-affordances.mjs');
+add('G14 affordances-wildfire.json and affordances-flood.json: every G3 item has one affordance, a wordless tour on its own targets or a stated reason; claim-affordances.ts and affordance-tours.md are what the generator writes', () => has(STORE, 'authored', 'affordances-wildfire.json') || has(STORE, 'authored', 'affordances-flood.json'), () => G14.checkCommitted());
+
 export function runAll() {
   const results = [];
   for (const c of CHECKS) {
