@@ -933,7 +933,7 @@ export const MOVES: readonly MoveEntry[] = [
       { sim: "flooding-model", pages: ["a1p7"] },
     ],
     aimsAt: [],
-    aimsAtNone: "Its answers are free text that nothing reads into claims (unit G16, not built, would).",
+    aimsAtNone: "Its two answers (know, wonder) are free text that nothing reads into claims; only an answer to the system-view question (`connect`, unit G16), which this page does not ask, can be read into claims.",
     scope: "none",
     reaches: [],
     reachesBasis: "",
@@ -1068,7 +1068,7 @@ export const MOVES_NOT_BUILT: readonly MoveNotBuilt[] = [
     unit: "G16",
     what: "Ask at the start of open exploration how the factors connect, and read the answer into stated evidence under several claims.",
     aimsAt: ["stated"],
-    why: "Plan 012 unit G16 is not built; the opening's answers are free text that nothing reads.",
+    why: "Unit G16 built the question as data (a draft awaiting the owner), its `connect` opening answer, and the reading of an answer into stated pieces with recorded replies only (packages/reporting/src/claim-reading.ts); no page, rule, script or proposal asks it (the open-exploration page is a later plan) and no model reads it (plan 010 K4).",
   },
   {
     id: "dispute-triad",

@@ -19,7 +19,8 @@ type OpeningDraft = Extract<EvidenceDraft, { kind: "opening" }>;
 //    dismissed, and no field outside its phase's shape (so no score, verdict
 //    or rating can ride along);
 //  - `shown`: `form` modal or beside;
-//  - `answer`: `shownSeq` a seq; `questionId` know or wonder; `question` and
+//  - `answer`: `shownSeq` a seq; `questionId` know, wonder or connect (plan 012
+//    G16); `question` and
 //    `text` not blank (an empty answer writes nothing); `version` a whole
 //    number from 1; `previousSeq` null exactly for version 1, else a seq;
 //    `assistance` one of the seven states; `supportSeq` null or a seq;
@@ -51,7 +52,7 @@ export function openingProblem(x: unknown): string | null {
   if (x.phase === "shown") return oneOf(OPENING_FORMS, x.form) ? null : "form is not modal or beside";
   if (!isSeq(x.shownSeq)) return "shownSeq is not a seq";
   if (x.phase === "dismissed") return null;
-  if (!oneOf(OPENING_QUESTION_IDS, x.questionId)) return "questionId is not know or wonder";
+  if (!oneOf(OPENING_QUESTION_IDS, x.questionId)) return "questionId is not one of the opening questions (know, wonder, connect)";
   if (!isText(x.question)) return "question is missing or empty";
   if (!isText(x.text)) return "text is missing or empty (an empty answer writes nothing)";
   if (!Number.isInteger(x.version) || (x.version as number) < 1) return "version is not a whole number from 1";

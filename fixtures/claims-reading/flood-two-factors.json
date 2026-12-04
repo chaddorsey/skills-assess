@@ -1,0 +1,16 @@
+{
+  "about": "Plan 012 G16. A canned reply, written by hand in unit G16: no model produced it. The answer is invented and relates two factors (rain on low land; a high water table). The reply names the two single-factor claims and NOT the interaction claim ST-F-004.",
+  "readings": [
+    {
+      "sim": "flooding-model",
+      "answer": "Lots of rain makes the river rise and spill onto the low land next to it. If the water table is already high, even a smaller storm floods it.",
+      "reply": {
+        "schema": "hazbot-claim-reading-reply/1",
+        "claims": [
+          { "id": "ST-F-001", "quotes": ["spill onto the low land next to it"] },
+          { "id": "ST-F-011", "quotes": ["If the water table is already high, even a smaller storm floods it."] }
+        ]
+      }
+    }
+  ]
+}

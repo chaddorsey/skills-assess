@@ -20,8 +20,12 @@ export const OPENING_IDS = ["wildfire-opening", "flood-opening"] as const;
 export type OpeningId = (typeof OPENING_IDS)[number];
 
 // `know`: "What do you know about … and what causes them?"; `wonder`: "What
-// are some things you wonder about or would like to know about …?"
-export const OPENING_QUESTION_IDS = ["know", "wonder"] as const;
+// are some things you wonder about or would like to know about …?" (the two
+// questions the opening page asks, OpeningContent.questions). `connect`: the
+// system-view question of plan 012 unit G16 (claims/claim-reading.ts,
+// SYSTEM_VIEW_QUESTIONS; its wording a draft awaiting the owner), recorded as an
+// answer in a showing of the simulation's opening; no page asks it yet.
+export const OPENING_QUESTION_IDS = ["know", "wonder", "connect"] as const;
 export type OpeningQuestionId = (typeof OPENING_QUESTION_IDS)[number];
 
 // The three kinds of `opening` record entry (evidence.ts, OpeningEntry).

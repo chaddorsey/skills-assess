@@ -1,0 +1,16 @@
+{
+  "about": "Plan 012 G16. A canned reply that must be REFUSED: it names ST-F-099, which is not a claim of the flood map. Written by hand; no model produced it.",
+  "readings": [
+    {
+      "sim": "flooding-model",
+      "answer": "Lots of rain makes the river rise and spill onto the low land next to it. If the water table is already high, even a smaller storm floods it.",
+      "reply": {
+        "schema": "hazbot-claim-reading-reply/1",
+        "claims": [
+          { "id": "ST-F-001", "quotes": ["spill onto the low land next to it"] },
+          { "id": "ST-F-099", "quotes": ["If the water table is already high"] }
+        ]
+      }
+    }
+  ]
+}

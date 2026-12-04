@@ -22,6 +22,7 @@
 //  - nothing says what the student should have done.
 
 import type { AssistanceState, IdeaNodeKind, StatementResponse, ThinkingBox, ThinkingFrame } from "../engine";
+import type { ClaimOpenAnswerPiece } from "./claim-reading";
 
 // ---- The map (inputs; generated data in ./claim-map.ts) ---------------------------------
 
@@ -242,22 +243,29 @@ export interface ClaimStatementPiece {
   readonly supportSeq: number | null;
 }
 
-export interface ClaimEvidenceState {
+// Plan 012, unit G16: a "stated" piece is an answer to the claim's own
+// statement, or (only after packages/reporting/src/claim-reading.ts adds readings)
+// a reading of an answer to the system-view question (claim-reading.ts).
+export type ClaimStatedPiece = ClaimStatementPiece | ClaimOpenAnswerPiece;
+
+// `S`: the stated piece. G6's fold (state.ts) gives the default, card answers
+// only; withOpenAnswerReadings (packages/reporting/src/claim-reading.ts) gives ClaimStatedPiece.
+export interface ClaimEvidenceState<S extends ClaimStatedPiece = ClaimStatementPiece> {
   readonly id: string;
   readonly predicted: ClaimHeading<ClaimPredictionPiece>;
   readonly produced: ClaimHeading<ClaimRunPiece>;
   readonly consulted: ClaimHeading<ClaimConsultedPiece>;
-  readonly stated: ClaimHeading<ClaimStatementPiece>;
+  readonly stated: ClaimHeading<S>;
 }
 
-export interface ClaimEvidenceStates {
+export interface ClaimEvidenceStates<S extends ClaimStatedPiece = ClaimStatementPiece> {
   readonly sim: ClaimMapSim;
   // The simulation pages of the record that were read, in order of first entry.
   readonly pages: readonly string[];
   // Rungs of the record that the simulation's page table does not cover; their
   // runs and displays are not read (each claim's limits name them).
   readonly pagesNotInTable: readonly string[];
-  readonly claims: readonly ClaimEvidenceState[];
+  readonly claims: readonly ClaimEvidenceState<S>[];
 }
 
 // ---- G7: experiences ----------------------------------------------------------------------

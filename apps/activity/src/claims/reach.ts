@@ -37,6 +37,7 @@ import type {
   ClaimPaths,
   ClaimReachFacts,
   ClaimsWithinReach,
+  ClaimStatedPiece,
   ExperienceFact,
   ExperienceFacts,
   HeadingPresence,
@@ -49,7 +50,7 @@ import type {
 const presence = (h: ClaimHeading<unknown>): HeadingPresence => (!h.derivable ? "not-derivable" : h.pieces.length > 0 ? "pieces" : "empty");
 
 // The owner's answer 2 on G4: produced or stated pieces.
-export function claimObserved(state: ClaimEvidenceState): boolean {
+export function claimObserved(state: ClaimEvidenceState<ClaimStatedPiece>): boolean {
   return presence(state.produced) === "pieces" || presence(state.stated) === "pieces";
 }
 
@@ -59,7 +60,7 @@ function experienceStatus(fact: ExperienceFact | undefined, id: string): Pick<Re
   return { status: fact.pieces.length > 0 ? "observed" : "not-observed", reason: null };
 }
 
-function edgeFact(e: ClaimDependencyEdge, states: ReadonlyMap<string, ClaimEvidenceState>, exp: ReadonlyMap<string, ExperienceFact>, skills: ReadonlyMap<string, ExperienceFact>): ReachEdgeFact {
+function edgeFact(e: ClaimDependencyEdge, states: ReadonlyMap<string, ClaimEvidenceState<ClaimStatedPiece>>, exp: ReadonlyMap<string, ExperienceFact>, skills: ReadonlyMap<string, ExperienceFact>): ReachEdgeFact {
   const base = { edge: e.id, to: e.to, toKind: e.toKind, strength: e.strength, gates: e.gates };
   if (e.toKind === "claim") {
     const s = states.get(e.to);
@@ -91,7 +92,8 @@ function pageFact(record: ClaimMapRecord, byId: ReadonlyMap<string, ClaimMapReco
 export function deriveClaimsWithinReach(
   map: ClaimMap,
   paths: ClaimPaths,
-  states: ClaimEvidenceStates,
+  // Plan 012 G16: G6's states, or the same with readings of open answers added (@hazbot/reporting, claim-reading.ts).
+  states: ClaimEvidenceStates<ClaimStatedPiece>,
   experiences: ExperienceFacts,
   page: string | null,
 ): ClaimsWithinReach {

@@ -28,3 +28,4 @@ export * from "./claims/claim-moves";
 export * from "./claims/claim-snapshot";
 export * from "./claims/claim-affordance";
 export * from "./claims/claim-affordances";
+export * from "./claims/claim-reading";

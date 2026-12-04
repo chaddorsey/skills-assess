@@ -1,0 +1,15 @@
+{
+  "about": "Plan 012 G16. A canned reply that must be REFUSED: its quote for ST-F-008 is not in the answer as sent. Written by hand; no model produced it.",
+  "readings": [
+    {
+      "sim": "flooding-model",
+      "answer": "Lots of rain makes the river rise and spill onto the low land next to it. If the water table is already high, even a smaller storm floods it.",
+      "reply": {
+        "schema": "hazbot-claim-reading-reply/1",
+        "claims": [
+          { "id": "ST-F-008", "quotes": ["a long storm and heavy rain work together"] }
+        ]
+      }
+    }
+  ]
+}

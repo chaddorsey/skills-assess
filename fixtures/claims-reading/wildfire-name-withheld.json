@@ -1,0 +1,16 @@
+{
+  "about": "Plan 012 G16. A canned reply, written by hand in unit G16: no model produced it. The invented answer named a friend ('Maria'); the answer below is as sent, after plan 010 C14's name redactor. The reply names two single-factor claims.",
+  "readings": [
+    {
+      "sim": "wildfire-model",
+      "answer": "[name withheld] says that when it is dry and windy the fire spreads much faster.",
+      "reply": {
+        "schema": "hazbot-claim-reading-reply/1",
+        "claims": [
+          { "id": "ST-W-001", "quotes": ["when it is dry", "the fire spreads much faster"] },
+          { "id": "ST-W-006", "quotes": ["windy the fire spreads much faster"] }
+        ]
+      }
+    }
+  ]
+}

@@ -350,14 +350,17 @@ export type StatementEntry = StatementPosedEntry | StatementAnsweredEntry;
 // on, so a record made without it holds none. Three phases, each one entry:
 //  - `shown`: the opening was put up, in which form. Evidence of nothing the
 //    student did (no assistance stamp), as a statement posing is not.
-//  - `answer`: one saved version of the student's answer to one of the two
+//  - `answer`: one saved version of the student's answer to one of the
 //    questions, written when the student leaves the field or presses "Start
 //    Exploring", and only when the text (trimmed) is not empty and differs
 //    from that question's latest version. Versions count from 1 per opening
 //    and question; `previousSeq` is the entry holding the version before, null
 //    for version 1. `question` is the words shown, frozen as asked. The text is
 //    the student's own, unredacted, kept only in the local record (the
-//    owner's point 4) and never interpreted. `shownSeq` is the `shown` entry
+//    owner's point 4) and never interpreted, except that an answer to the
+//    system-view question (`questionId` connect, plan 012 G16) may be read
+//    into claims by a reader (packages/reporting/src/claim-reading.ts), which
+//    sends it only after plan 010's guards and writes nothing back. `shownSeq` is the `shown` entry
 //    it answers. The stamp is supplied by the page: `prompted-neutral` (a
 //    question the activity asked that names no content; no support entry
 //    asked it, so `supportSeq` is null).
