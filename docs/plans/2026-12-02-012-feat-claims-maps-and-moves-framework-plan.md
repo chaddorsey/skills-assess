@@ -308,7 +308,7 @@ rule).
   answering competing statements can fire on a flood record in a test; no existing expected value
   changes other than those that say flood has no such table.
 
-- [ ] **G5b: Measure wildfire's pages in the running simulation** (added 2026-12-02 on the owner's
+- [x] **G5b: Measure wildfire's pages in the running simulation** (added 2026-12-02 on the owner's
   answer "9) measure" in the review of the wildfire page table, `docs/completion/012-D7.md`). A
   probe, not product code, on the pattern of plan 005's V0 and plan 011's F6: for each of the eleven
   wildfire simulation pages, read from the running simulation what it offers the student (the values
