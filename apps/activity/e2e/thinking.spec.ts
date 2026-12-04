@@ -57,9 +57,9 @@ test("with engine=causal: versions, the frame, restore on reload, keyboard, name
   await expect(page.getByTestId("thinking-attach-hint")).toHaveText("Save what you think first, then attach saved runs to it.");
   // The other evidence kinds are disabled, labelled placeholders.
   const placeholders = region.getByRole("group", { name: "Other kinds of evidence, not available yet" }).getByRole("button");
-  await expect(placeholders).toHaveCount(3);
+  await expect(placeholders).toHaveCount(2);
   for (const b of await placeholders.all()) await expect(b).toBeDisabled();
-  await expect(placeholders.nth(0)).toHaveText("A point in a finished run (soon)");
+  await expect(placeholders.nth(0)).toHaveText("A graph (soon)");
 
   // ---- keyboard: from the first box, Tab visits every enabled control, in order
   await page.getByTestId("thinking-text").focus();

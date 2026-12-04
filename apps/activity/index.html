@@ -80,7 +80,7 @@
         --home-width: 300px;
       }
       .surface[data-engine="causal"] .surface-home {
-        width: 168px;
+        width: 120px;
       }
       .surface-thinking {
         grid-column: 1;
@@ -452,8 +452,7 @@
       }
       .page-change-why {
         margin: 4px 0 0;
-        font-size: 11px;
-        line-height: 1.2;
+        font: 400 11px/1.2 system-ui, sans-serif;
         color: #5a5147;
       }
       .page-change-why:empty {
@@ -469,7 +468,11 @@
          save control and the status line stay put at the top; the list of
          cards scrolls below them, so the save control is never scrolled out
          of sight. Same tokens as the thinking box and the statement card. No
-         animation. */
+         animation.
+         Layout A (owner, 2026-12-03): Hazbot's home narrows to 120 px (with
+         engine=causal) and the panel widens to 168 x 208; closed cards sit two
+         to a row, an opened card takes the whole row and its outcome line
+         shows without scrolling. */
       .saved-runs {
         grid-column: 1;
         grid-row: 1;
@@ -478,11 +481,11 @@
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        width: 120px;
+        gap: 4px;
+        width: 168px;
         height: min(var(--home-height), 100%);
         margin-right: 4px;
-        padding: 8px 6px 6px;
+        padding: 6px 6px 4px;
         overflow: hidden;
         border-radius: 10px;
         background: #faf8f4;
@@ -553,14 +556,20 @@
         flex: 1 1 auto;
         min-height: 0;
         display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         align-content: start;
+        align-items: start;
         gap: 6px;
         margin: 0 -6px;
-        padding: 4px 6px 6px;
+        padding: 2px 6px 4px;
         list-style: none;
         overflow-y: auto;
         overscroll-behavior: contain;
         scrollbar-width: thin;
+      }
+      /* An opened card takes the whole row. */
+      .saved-card:has(> .saved-card-details[open]) {
+        grid-column: 1 / -1;
       }
       .saved-card {
         border-radius: 6px;
@@ -609,15 +618,16 @@
         display: block;
         box-sizing: border-box;
         width: 100%;
-        height: 50px;
+        height: auto;
+        aspect-ratio: 403 / 229;
         object-fit: cover;
         object-view-box: inset(17% 7% 11% 7%);
         border-radius: 4px;
         background: #e4ded4;
       }
       .saved-card-details[open] .saved-card-thumb {
-        height: auto;
-        aspect-ratio: 403 / 229;
+        height: 60px;
+        aspect-ratio: auto;
       }
       .saved-card-nopicture {
         display: grid;
@@ -636,7 +646,7 @@
         margin-top: 4px;
         padding: 0 2px;
         font-size: 10.5px;
-        line-height: 1.25;
+        line-height: 1.2;
         overflow-wrap: anywhere;
       }
       .saved-card-title {
@@ -653,7 +663,7 @@
         overflow-wrap: anywhere;
         border-top: 1px solid rgba(52, 44, 34, 0.1);
         margin: 0 4px;
-        padding: 6px 2px 6px;
+        padding: 5px 2px 6px;
       }
       .saved-card-burned {
         margin: 0 0 4px;

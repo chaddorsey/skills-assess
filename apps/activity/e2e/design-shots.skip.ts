@@ -26,6 +26,11 @@ const BANDS = [3, 8, 15];
 const DIR = process.env.DESIGN_SHOTS ?? join(process.cwd(), "../../docs/completion/DESIGN-shots");
 const SIZES = { s1280: { width: 1280, height: 800 }, s1440: { width: 1440, height: 900 }, s1024: { width: 1024, height: 768 } } as const;
 const PREFIX = "hazbot.evidence.v1.";
+// DESIGN_PREFIX=<p> prefixes every file name (Layout A used "layoutA-before-" and "layoutA-");
+// DESIGN_ONLY=<a,b,...> writes only those files (full names without ".jpg"); the session runs the same.
+const NAME_PREFIX = process.env.DESIGN_PREFIX ?? "";
+const ONLY = process.env.DESIGN_ONLY ? new Set(process.env.DESIGN_ONLY.split(",")) : null;
+const wanted = (name: string): boolean => !ONLY || ONLY.has(name);
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
   page.evaluate(([f, a]) => {
@@ -126,26 +131,68 @@ async function clearCard(page: Page): Promise<void> {
 
 async function shot(page: Page, name: string, sizes: (keyof typeof SIZES)[] = ["s1280"]): Promise<void> {
   mkdirSync(DIR, { recursive: true });
+  sizes = sizes.filter((s) => wanted(`${name}-${s.slice(1)}`));
   for (const s of sizes) {
     await page.setViewportSize(SIZES[s]);
     await page.waitForTimeout(400);
     await page.mouse.move(5, SIZES[s].height - 5);
-    await page.screenshot({ path: join(DIR, `${name}-${s.slice(1)}.jpg`), type: "jpeg", quality: 62, timeout: 180_000 });
+    await page.screenshot({ path: join(DIR, `${NAME_PREFIX}${name}-${s.slice(1)}.jpg`), type: "jpeg", quality: 62, timeout: 180_000 });
   }
   if (sizes.some((s) => s !== "s1280")) await page.setViewportSize(SIZES.s1280);
 }
 // The thinking region alone, scrolled so `testid` is in view.
 async function regionShot(page: Page, name: string, testid: string): Promise<void> {
+  if (!wanted(name)) return;
   mkdirSync(DIR, { recursive: true });
   await page.getByTestId(testid).scrollIntoViewIfNeeded();
   await page.mouse.move(5, 795);
-  await page.getByTestId("thinking-region").screenshot({ path: join(DIR, `${name}.jpg`), type: "jpeg", quality: 70, timeout: 180_000 });
+  await page.getByTestId("thinking-region").screenshot({ path: join(DIR, `${NAME_PREFIX}${name}.jpg`), type: "jpeg", quality: 70, timeout: 180_000 });
 }
 // The panel alone (a close-up), with a margin.
 async function panelShot(page: Page, name: string): Promise<void> {
+  await measureShelf(page, name);
+  if (!wanted(name)) return;
   const b = (await page.getByTestId("saved-runs").boundingBox())!;
   await page.mouse.move(5, 795);
-  await page.screenshot({ path: join(DIR, `${name}.jpg`), type: "jpeg", quality: 75, clip: { x: b.x - 180, y: b.y - 20, width: b.width + 190, height: b.height + 30 }, timeout: 180_000 });
+  await page.screenshot({ path: join(DIR, `${NAME_PREFIX}${name}.jpg`), type: "jpeg", quality: 75, clip: { x: Math.max(0, b.x - 180), y: b.y - 20, width: b.x + b.width + 10 - Math.max(0, b.x - 180), height: b.height + 30 }, timeout: 180_000 });
+}
+
+// Layout A: the shelf's geometry, logged with each panel shot (asserts nothing): the panel,
+// its list, Hazbot's home and points, every visible card and picture, and for an opened card
+// whether its outcome line lies wholly inside the list's visible box.
+async function measureShelf(page: Page, label: string): Promise<void> {
+  const m = await page.evaluate(() => {
+    const r = (e: Element | null) => {
+      if (!e) return null;
+      const b = e.getBoundingClientRect();
+      return { x: +b.x.toFixed(1), y: +b.y.toFixed(1), width: +b.width.toFixed(1), height: +b.height.toFixed(1) };
+    };
+    const list = document.querySelector('[data-testid="saved-runs-shelf"]');
+    const lb = list!.getBoundingClientRect();
+    const open = [...document.querySelectorAll('[data-testid="saved-card"]')].filter((c) => (c.querySelector("details") as HTMLDetailsElement).open);
+    const hz = (window as any).__hazbot.hazbot();
+    return {
+      panel: r(document.querySelector('[data-testid="saved-runs"]')),
+      list: r(list),
+      home: (window as any).__hazbot.rectOf("home"),
+      thinking: (window as any).__hazbot.rectOf("thinking"),
+      hazbot: { foot: hz.foot, head: hz.head, handL: hz.handL, handR: hz.handR },
+      cards: [...document.querySelectorAll('[data-testid="saved-card"]')].map((c) => r(c)),
+      pictures: [...document.querySelectorAll('[data-testid="saved-runs"] [data-testid="saved-card-picture"]')].map((c) => r(c)),
+      opened: open.map((c) => {
+        const burned = c.querySelector('[data-testid="saved-card-burned"]');
+        const bb = burned?.getBoundingClientRect();
+        return {
+          card: r(c),
+          picture: r(c.querySelector('[data-testid="saved-card-picture"]')),
+          burned: r(burned),
+          burnedText: burned?.textContent ?? null,
+          burnedFullyVisible: bb ? bb.top >= lb.top - 0.5 && bb.bottom <= lb.bottom + 0.5 : null,
+        };
+      }),
+    };
+  });
+  console.log(`MEASURE ${label} ${JSON.stringify(m)}`);
 }
 
 // Seed `n` more finished runs, each saved, copying the real run's start entry,
