@@ -1,7 +1,7 @@
 ---
 title: "feat: a chooser on flood: flood triggers, and a recorded proposer that picks from the flood claims menu and poses the flood card (steps 1 and 2), then a review gate"
 type: feat
-status: draft, awaiting the owner
+status: approved for steps 1 and 2 (owner, 2026-12-04; see "Owner's answers"); step 3 not approved
 date: 2026-12-04
 ---
 
@@ -643,6 +643,22 @@ unit that does not depend on it.
 - `page-entered` and `levee-removed` triggers (D-B).
 - Flood proposals without a `pick` (as wildfire allows): rejected; on flood every act must be checked against the
   menu, which is the point of step 2.
+
+## Owner's answers, 2026-12-04 (recorded by the orchestrator, Claude Fable 5.2)
+
+The orchestrator put O1 to O6 to the owner in this form: (1) approve steps 1 and 2 as described; (2) should a flood
+posing be recorded as help, with a support entry and an uptake entry, the plan recommends yes; (3) the trigger list:
+should opening the Maps tab count as "tab shown", and should "levee removed" be added; (4) one row of the moves table
+changes, "pose a flood card" gains the proposal channel; (5) no budget on flood proposals in this plan; (6) the three
+demo pages a2p1, a4p5 and a3p4. It also proposed running plan 014 before plan 013 (both change the flood menu and its
+pinned fixtures), both after `main` holds the merge of 2026-12-04. The owner's answer, verbatim: "yes to your
+recommendations on 014 above, and yes to running 014 first."
+
+So O1 yes; O2 yes (a `support` and an `uptake`); O4 approved; O5 accepted; O6 a2p1, a4p5, a3p4. O3: the question was
+put without a recommendation of the orchestrator's own, so the answer is read (the orchestrator's reading, not the
+owner's words) as this plan's recommendation: the list as written, `maps` counts as a tab shown, `levee-removed` is
+not added. If that reading is wrong it is a one-line change in unit T1. O7 (step 3) was not put for approval and stays
+not approved. Plan 014 runs before plan 013.
 
 ## Owner decisions (each with a recommendation)
 
