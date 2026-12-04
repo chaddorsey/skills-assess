@@ -109,7 +109,7 @@ such a hold as "both sides not used".
 - That a tool used at the same places in two runs leaves the runs otherwise comparable (the tool's effect on burned
   area is the same in both) is assumed, not measured.
 
-## R3 (2026-12-04): the same tool at different places counts (the owner's ruling 11)
+## R3 (2026-12-04, commit `557e8a7`): the same tool at different places counts (the owner's ruling 11)
 
 Done by a delegated agent (Claude Fable 5.2) for the orchestrator. `docs/completion/OWNER-RULINGS-2026-12-04.md` row 11
 put this note's three questions ("For the owner" above) to the owner. The answer, verbatim: "1) Same tool different
