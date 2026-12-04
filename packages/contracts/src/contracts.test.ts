@@ -371,7 +371,8 @@ function functionOffenders(dir: string): string[] {
 describe("saved runs (plan 005, V1)", () => {
   it("names the item kinds, content pieces, stances and attachment operations", () => {
     expect([...contracts.SAVED_ITEM_KINDS]).toEqual(["run", "moment"]);
-    expect([...contracts.CONTENT_PIECES]).toEqual(["picture", "state"]);
+    // Plan 005, V7 adds `replay` (K1).
+    expect([...contracts.CONTENT_PIECES]).toEqual(["picture", "state", "replay"]);
     expect([...contracts.ATTACHMENT_STANCES]).toEqual(["supports", "against"]);
     expect([...contracts.ATTACHMENT_OPS]).toEqual(["attach", "detach", "keep"]);
     for (const kind of ["saved", "unsaved", "attachment"]) expect(contracts.EVIDENCE_KINDS).toContain(kind);

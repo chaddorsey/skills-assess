@@ -731,7 +731,7 @@ rebuilt bundle; `m4a.spec.ts` and `saved-runs.spec.ts` pass on it.
 
 ### Wave 6
 
-- [ ] **V7: The run's record, the replay hook, and proof that replay is exact** — Model: Opus 5.5
+- [x] **V7: The run's record, the replay hook, and proof that replay is exact** — Model: Opus 5.5
 
 **Goal:** Patch 0005; items carry what a replay needs; and a headless check, with no
 viewer, that a replay reaches the same digest. M4b's central claim is tested here, before

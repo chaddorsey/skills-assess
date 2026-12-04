@@ -6,6 +6,8 @@ import {
   SAVED_ITEM_KINDS,
   type AttachmentStance,
   type EvidenceDraft,
+  type PackedReplayRecord,
+  type ReplayRead,
   type EvidenceEntry,
   type SavedEntry,
   type SavedItemKind,
@@ -14,8 +16,8 @@ import {
   type SimRunPhases,
 } from "@hazbot/contracts";
 
-// Saved runs (plan 005, unit V1; K1–K6, K8). Pure: no clock, no DOM, no
-// content store (folds never read content). Four parts:
+// Saved runs (plan 005, unit V1; K1–K6, K8; V7: K9, K11, K12). Pure: no
+// clock, no DOM, no content store (folds never read content). Five parts:
 //  1. Identity (K2): an item's id from the record.
 //  2. The runtime check for `saved`, `unsaved` and `attachment` entries, as
 //     evidence/statement.ts is for `statement` (contracts exports no
@@ -25,6 +27,7 @@ import {
 //  3. Folds: the shelf; the attachments of a wording of the idea (K4).
 //  4. The phase over a whole record (K5, K6, B5) and the pairing of a state
 //     report with its run (K8; assessment A9).
+//  5. (V7) The replay piece, and whether an item is reproducible (K12).
 
 type SavedRunDraft = Extract<EvidenceDraft, { kind: "saved" | "unsaved" | "attachment" }>;
 
@@ -72,7 +75,8 @@ export function itemOf(entries: readonly EvidenceEntry[], startedSeq: number, pa
 
 // ---- 2. The runtime check --------------------------------------------------------
 
-// V1 writes every item as not reproducible, with this reason (K12).
+// Every item saved before V7 was written as not reproducible, with this
+// reason (K12), and stays so.
 export const NOT_REPRODUCIBLE_BEFORE_REPLAY = "saved before replay existed";
 
 const KEYS = {
@@ -307,3 +311,116 @@ export function pairState(
   }
   return { kind: "none", reason: "no-run-ended" };
 }
+
+// ---- 5. The replay piece and K12 (V7) --------------------------------------------------
+
+// The `replay` content piece: the run's record as stored (packed; sim-host
+// `packRun`), and what a replay needs beside it. `params` is the page's
+// simulation parameters as they were at the save (the frame's own query), so
+// a later edit of the page table cannot change what the item replays
+// against. `build` names the simulation's build (the script its document
+// loaded), standing for the patch series' identity. `digest` is the model
+// state's at `ticks` (digest.ts); `engine` the browser engine it was taken on.
+export const REPLAY_PIECE_FORMAT = 1;
+
+export interface ReplayPiece extends PackedReplayRecord {
+  readonly pieceFormat: number;
+  readonly params: string;
+  readonly build: string;
+  readonly digest: string;
+  readonly engine: { readonly family: string; readonly major: number };
+}
+
+// The reasons of K12, in the order it lists what a reproducible item was
+// saved with; the first that applies is recorded.
+export const NOT_REPRODUCIBLE = {
+  noHook: "the simulation keeps no record of its runs",
+  noRecord: "the simulation kept no record of this run",
+  seeds: "the run's seeds were not recorded",
+  otherRun: "the simulation's record is of another run",
+  steps: "the step list is incomplete",
+  inputs: "an input was not placed",
+  islands: "the inactive islands were not recorded",
+  params: "the page's simulation parameters were not recorded",
+  build: "the simulation's build is unknown",
+  state: "the model state could not be read",
+  missing: "the replay record is missing",
+} as const;
+
+export interface ReplayFacts {
+  // The hook's record at the save (sim-host), null when the simulation has
+  // none, or "no-hook" when it has no run hook.
+  readonly run: ReplayRead | null | "no-hook";
+  // The data of the run's first `SimulationStarted` (its seeds).
+  readonly started: unknown;
+  readonly params: string | null;
+  readonly build: string | null;
+  // The digest of `run.state`, or null when it could not be taken.
+  readonly digest: string | null;
+}
+
+export type Reproducibility = { readonly reproducible: true; readonly reason: null } | { readonly reproducible: false; readonly reason: string };
+
+const isSeedValue = (x: unknown): x is number => Number.isInteger(x) && (x as number) >= 0 && (x as number) <= 0xffffffff;
+const no = (reason: string): Reproducibility => ({ reproducible: false, reason });
+
+// K12: reproducible when saved with both seeds (and they are the run's own,
+// as its SimulationStarted logged them), a complete step list, every input
+// placed, the inactive islands, the page's simulation parameters, and the
+// build; and, so a replay can be checked, the model state's digest.
+export function reproducibility(f: ReplayFacts): Reproducibility {
+  if (f.run === "no-hook") return no(NOT_REPRODUCIBLE.noHook);
+  const run = f.run;
+  if (run === null) return no(NOT_REPRODUCIBLE.noRecord);
+  if (!isSeedValue(run.islandSeed) || !isSeedValue(run.runSeed)) return no(NOT_REPRODUCIBLE.seeds);
+  const started = isRecord(f.started) ? f.started : {};
+  if (started.runSeed !== run.runSeed || started.islandSeed !== run.islandSeed) return no(NOT_REPRODUCIBLE.otherRun);
+  const counted = (xs: readonly number[]): boolean => xs.length === run.ticks;
+  if (!Number.isInteger(run.ticks) || !counted(run.steps) || !counted(run.burned) || !run.steps.every((x) => Number.isFinite(x) && x >= 0)) {
+    return no(NOT_REPRODUCIBLE.steps);
+  }
+  if (!run.inputs.every((i) => Number.isInteger(i.tick) && i.tick >= 0 && i.tick <= run.ticks)) return no(NOT_REPRODUCIBLE.inputs);
+  const cells = run.state.gridWidth * run.state.gridHeight;
+  if (
+    !Array.isArray(run.inactiveIslands) ||
+    !Number.isInteger(run.builtIslands) ||
+    run.inactiveIslands.length > run.builtIslands ||
+    !run.inactiveIslands.every((i) => Number.isInteger(i) && i >= 0 && i < cells)
+  ) {
+    return no(NOT_REPRODUCIBLE.islands);
+  }
+  if (!isText(f.params)) return no(NOT_REPRODUCIBLE.params);
+  if (!isText(f.build)) return no(NOT_REPRODUCIBLE.build);
+  if (typeof f.digest !== "string" || !/^[0-9a-f]{64}$/.test(f.digest)) return no(NOT_REPRODUCIBLE.state);
+  return { reproducible: true, reason: null };
+}
+
+export function isReplayPiece(x: unknown): x is ReplayPiece {
+  if (!isRecord(x)) return false;
+  return (
+    x.pieceFormat === REPLAY_PIECE_FORMAT &&
+    typeof x.steps === "string" &&
+    typeof x.burned === "string" &&
+    Number.isInteger(x.ticks) &&
+    isSeedValue(x.islandSeed) &&
+    isSeedValue(x.runSeed) &&
+    Array.isArray(x.inputs) &&
+    Array.isArray(x.inactiveIslands) &&
+    isText(x.params) &&
+    isText(x.build) &&
+    typeof x.digest === "string" &&
+    isRecord(x.engine)
+  );
+}
+
+// Whether a saved item can be replayed, read from its entry and its `replay`
+// piece: the entry's own reason when it was saved not reproducible (every
+// item saved before V7: "saved before replay existed"); otherwise a missing
+// or malformed piece is a reason too.
+export function replayStatus(saved: SavedEntry, piece: unknown): Reproducibility {
+  if (!saved.reproducible) return no(saved.reason ?? NOT_REPRODUCIBLE.missing);
+  return isReplayPiece(piece) ? { reproducible: true, reason: null } : no(NOT_REPRODUCIBLE.missing);
+}
+
+// "reproducible", or "not reproducible: <reason>" (as the inspector words it).
+export const reproducibleWords = (r: Reproducibility): string => (r.reproducible ? "reproducible" : `not reproducible: ${r.reason}`);

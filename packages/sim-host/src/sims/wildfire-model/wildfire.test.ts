@@ -19,8 +19,10 @@ describe("wildfire's readers load without a window", () => {
   it("are importable in node, and export the three adapter members", () => {
     expect(typeof globalThis.window).toBe("undefined");
     expect(Object.keys(wildfire).sort()).toEqual([
-      "FIRE_STATE", "WILDFIRE_CAMERA_LIMITS", "deriveRegions", "readCellState", "readGraph", "regionsKey",
-      "wildfireCamera", "wildfireGraphRead", "wildfireRegionLocator",
+      "FIRE_STATE", "RUN_HOOK_FORMAT", "WILDFIRE_CAMERA_LIMITS", "deriveRegions", "packFloat64", "packRun", "packUint32",
+      "readCellState", "readGraph", "regionsKey", "replayQuery", "toModelState", "toRunRead", "toRunRecord",
+      "unpackFloat64", "unpackRun", "unpackUint32", "wildfireCamera", "wildfireGraphRead", "wildfireRegionLocator",
+      "wildfireRunHook",
     ]);
     expect(typeof wildfireGraphRead.read).toBe("function");
     expect(typeof wildfireRegionLocator.key).toBe("function");

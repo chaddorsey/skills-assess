@@ -11,7 +11,11 @@ import {
   currentAttachments,
   itemIdOf,
   itemOf,
+  NOT_REPRODUCIBLE,
   NOT_REPRODUCIBLE_BEFORE_REPLAY,
+  REPLAY_PIECE_FORMAT,
+  replayStatus,
+  reproducibleWords,
   pairState,
   savedRunProblem,
   sessionAt,
@@ -359,5 +363,34 @@ describe("the engine does not read saved, unsaved or attachment entries", () => 
     const now = last.at + 60_000;
     expect(explainAt(after, now, null).explanation).toEqual(explainAt(before, now, null).explanation);
     expect(after.filter((e) => e.kind === "thinking")).toHaveLength(before.filter((e) => e.kind === "thinking").length);
+  });
+});
+
+// Plan 005, unit V7 (K12): reading whether a saved item can be replayed.
+describe("replayStatus (V7, K12)", () => {
+  const base = { seq: 9, at: 1, rung: "a2p3", kind: "saved", item: "run:s1:3", itemKind: "run", sessionId: "s1", startedSeq: 3, pausedSeq: null, page: "a2p3", assistance: "unaided", supportSeq: null } as const;
+  const piece = {
+    pieceFormat: REPLAY_PIECE_FORMAT, format: 1, islandSeed: 1, runSeed: 2, config: {}, zones: [], zoneIndex: null, wind: { speed: 0, direction: 0 }, sparks: [],
+    speedIndex: 1, builtIslands: 0, inactiveIslands: [], ticks: 1, steps: "AAAAAAAA8D8=", burned: "AQAAAA==", inputs: [], endedByRestart: false,
+    params: "preset=plainsTwoZone", build: "index.0123abcd.js", digest: "0".repeat(64), engine: { family: "chromium", major: 131 },
+  };
+
+  it("an item saved before V7 is not reproducible: saved before replay existed, with or without content", () => {
+    const old = { ...base, pieces: ["picture"], reproducible: false, reason: NOT_REPRODUCIBLE_BEFORE_REPLAY } as SavedEntry;
+    expect(replayStatus(old, null)).toEqual({ reproducible: false, reason: "saved before replay existed" });
+    expect(replayStatus(old, piece)).toEqual({ reproducible: false, reason: "saved before replay existed" });
+    expect(reproducibleWords(replayStatus(old, null))).toBe("not reproducible: saved before replay existed");
+  });
+
+  it("a reproducible item needs its piece", () => {
+    const now = { ...base, pieces: ["picture", "replay"], reproducible: true, reason: null } as SavedEntry;
+    expect(replayStatus(now, piece)).toEqual({ reproducible: true, reason: null });
+    expect(reproducibleWords(replayStatus(now, piece))).toBe("reproducible");
+    expect(replayStatus(now, null)).toEqual({ reproducible: false, reason: NOT_REPRODUCIBLE.missing });
+    expect(replayStatus(now, { ...piece, steps: 3 })).toEqual({ reproducible: false, reason: NOT_REPRODUCIBLE.missing });
+  });
+
+  it("a saved entry may now name the replay piece", () => {
+    expect(savedRunProblem({ ...base, pieces: ["picture", "replay"], reproducible: true, reason: null })).toBeNull();
   });
 });

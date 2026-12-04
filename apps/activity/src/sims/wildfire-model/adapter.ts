@@ -28,7 +28,7 @@ import {
   type SimAdapter,
   type SimParts,
 } from "@hazbot/contracts";
-import { wildfireCamera, wildfireGraphRead } from "@hazbot/sim-host/sims/wildfire-model";
+import { wildfireCamera, wildfireGraphRead, wildfireRunHook } from "@hazbot/sim-host/sims/wildfire-model";
 import { PREDICATES } from "../../actions/predicates";
 import { RUNGS, rungQuery } from "../../rungs/rungs";
 import { SIM_TITLE } from "../../sim-frame";
@@ -58,6 +58,7 @@ export interface WildfireParts extends SimParts {
   readonly camera: typeof wildfireCamera;
   readonly predicates: typeof PREDICATES;
   readonly engine: WildfireEngine;
+  readonly runCapture: typeof wildfireRunHook;
 }
 
 export const wildfireAdapter: SimAdapter<WildfireParts> = {
@@ -70,9 +71,12 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   pages: { list: RUNGS, query: rungQuery },
   layout: wildfireLayout,
   runLifecycle: wildfireRunLifecycle,
-  // Plan 005, V1 (K5): the run's phase and the save window. `runCapture`
-  // (K8) is V2's, behind the bridge.
+  // Plan 005, V1 (K5): the run's phase and the save window. The picture
+  // (K8) is V2's, behind the bridge (`bridge.capture`).
   runPhase: wildfireRunPhases,
+  // Plan 005, V7 (K9, K12): patch 0005's run hook, which the bridge reads as
+  // `bridge.run` (the live run's record) and uses to drive a replay frame.
+  runCapture: wildfireRunHook,
   runData: wildfireRunData,
   graphRead: wildfireGraphRead,
   graphControl: wildfireSurface.graphControl,

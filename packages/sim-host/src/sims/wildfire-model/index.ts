@@ -12,3 +12,9 @@
 export { wildfireGraphRead, readGraph } from "./graph";
 export { wildfireRegionLocator, deriveRegions, readCellState, regionsKey, FIRE_STATE } from "./regions";
 export { wildfireCamera, WILDFIRE_CAMERA_LIMITS } from "./camera";
+// Plan 005, V7: patch 0005's run hook (the adapter's `runCapture` member), and
+// the packing of a record for storage.
+export {
+  wildfireRunHook, RUN_HOOK_FORMAT, toRunRecord, toRunRead, toModelState, packRun, unpackRun, packFloat64, unpackFloat64,
+  packUint32, unpackUint32, replayQuery,
+} from "./run-hook";

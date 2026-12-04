@@ -437,7 +437,7 @@ test("save a moment and a finished run, the shelf through Restart, Start, reload
   const sessionId = (await record(page)).filter((e) => e.kind === "session" && e.seq < run1.seq).at(-1).sessionId as string;
   const momentItem = `moment:${sessionId}:${run1.seq}:${stop.seq}`;
   const momentEntry = (await record(page)).find((e) => e.kind === "saved" && e.itemKind === "moment");
-  expect(momentEntry).toMatchObject({ item: momentItem, startedSeq: run1.seq, pausedSeq: stop.seq, page: "a2p3", pieces: ["picture"], reproducible: false, assistance: "unaided", supportSeq: null });
+  expect(momentEntry).toMatchObject({ item: momentItem, startedSeq: run1.seq, pausedSeq: stop.seq, page: "a2p3", pieces: ["picture", "replay"], reproducible: true, assistance: "unaided", supportSeq: null });
   await expect(card(page, momentItem)).toHaveAttribute("data-status", "moment");
   await expect(card(page, momentItem).getByTestId("saved-card-kind")).toHaveText("Moment");
   await expectGoodPicture(page, momentItem, "moment");
@@ -471,7 +471,7 @@ test("save a moment and a finished run, the shelf through Restart, Start, reload
   const run1Item = `run:${sessionId}:${run1.seq}`;
   const run1Entry = (await record(page)).find((e) => e.kind === "saved" && e.item === run1Item);
   notes.run1Entry = run1Entry;
-  expect(run1Entry).toMatchObject({ itemKind: "run", startedSeq: run1.seq, pausedSeq: null, page: "a2p3", reproducible: false });
+  expect(run1Entry).toMatchObject({ itemKind: "run", startedSeq: run1.seq, pausedSeq: null, page: "a2p3", reproducible: true });
   expect(run1Entry.pieces[0]).toBe("picture");
   // Its card: the picture taken when it ended, the setup from its own start entry, the burned acres.
   await expect(card(page, run1Item)).toHaveAttribute("data-status", "finished");

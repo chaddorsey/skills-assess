@@ -348,8 +348,9 @@ export type StatementEntry = StatementPosedEntry | StatementAnsweredEntry;
 export const SAVED_ITEM_KINDS = ["run", "moment"] as const;
 export type SavedItemKind = (typeof SAVED_ITEM_KINDS)[number];
 
-// Content pieces V1 knows. V7 adds `replay` (K1), with its first writer.
-export const CONTENT_PIECES = ["picture", "state"] as const;
+// Content pieces (K1). V1 knew `picture` and `state`; V7 adds `replay`, the
+// run's record a replay needs (K9, K12), written with it by a save.
+export const CONTENT_PIECES = ["picture", "state", "replay"] as const;
 export type ContentPiece = (typeof CONTENT_PIECES)[number];
 
 // The stance of an attached item toward the idea (K4). Not plan 007's
@@ -368,8 +369,10 @@ export type AttachmentOp = (typeof ATTACHMENT_OPS)[number];
 // content pieces written, and confirmed, before this entry was appended; a
 // piece written later (the `state` of a run saved while it was running,
 // written when it ends; K8) is found by reading the content, not here.
-// `reproducible` is false with a `reason` until V7 can say otherwise; every
-// item saved before V7 is "saved before replay existed" (K12).
+// `reproducible` is true only when a `replay` piece was written with every
+// part K12 names (plan 005, V7); otherwise `reason` says the first part that
+// was missing. Every item saved before V7 is "saved before replay existed"
+// (K12), permanently.
 export interface SavedEntry extends EntryBase, AssistanceStamp {
   readonly kind: "saved";
   readonly item: string;

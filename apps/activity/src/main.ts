@@ -158,7 +158,8 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // bridge (`bridge.capture`, V0's method). The page control's status line is
   // told when a finished run is not saved (B5). Debug: __hazbot.savedRuns.
   if (engine) {
-    const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture);
+    // Plan 005, V7: and the run hook (`bridge.run`, patch 0005), read at a save.
+    const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run });
     const pageChange = mountPageChange(
       ctx,
       actions.record,

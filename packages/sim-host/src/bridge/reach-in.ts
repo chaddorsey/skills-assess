@@ -42,7 +42,11 @@ export type NotReadyReason =
   | "no-highlight"
   | "no-graph"
   // No `<canvas>` in the simulation's document.
-  | "no-canvas";
+  | "no-canvas"
+  // Plan 005, V7: patch 0005's `window.hazbotRun` / `window.hazbotReplay` is
+  // missing (a build without the patch, or not loaded yet).
+  | "no-run-hook"
+  | "no-replay-hook";
 
 export type Reach<T> =
   | { readonly ok: true; readonly value: T }

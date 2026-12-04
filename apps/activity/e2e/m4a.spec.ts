@@ -374,7 +374,7 @@ test("M4a: save a run and a moment, reload, change page, attach with stances, in
   const sessionId = (await record(page)).filter((e) => e.kind === "session" && e.seq < run1.seq).at(-1).sessionId as string;
   const run1Item = `run:${sessionId}:${run1.seq}`;
   const run1Saved = await pressSave(page, "run", run1Item);
-  expect(run1Saved).toMatchObject({ itemKind: "run", startedSeq: run1.seq, pausedSeq: null, page: "a2p3", reproducible: false, assistance: "unaided", supportSeq: null });
+  expect(run1Saved).toMatchObject({ itemKind: "run", startedSeq: run1.seq, pausedSeq: null, page: "a2p3", reproducible: true, assistance: "unaided", supportSeq: null });
   await expect(card(page, run1Item)).toHaveAttribute("data-status", "finished");
 
   await clearCard(page);
@@ -392,7 +392,7 @@ test("M4a: save a run and a moment, reload, change page, attach with stances, in
   await expect.poll(async () => (await srStatus(page)).heldMoment, { timeout: 30_000 }).toEqual({ pausedSeq: stop.seq, picture: true });
   const momentItem = `moment:${sessionId}:${run2.seq}:${stop.seq}`;
   const momentSaved = await pressSave(page, "moment", momentItem);
-  expect(momentSaved).toMatchObject({ itemKind: "moment", startedSeq: run2.seq, pausedSeq: stop.seq, page: "a2p3", reproducible: false, assistance: "unaided", supportSeq: null });
+  expect(momentSaved).toMatchObject({ itemKind: "moment", startedSeq: run2.seq, pausedSeq: stop.seq, page: "a2p3", reproducible: true, assistance: "unaided", supportSeq: null });
   await expect(card(page, momentItem)).toHaveAttribute("data-status", "moment");
   // Restart: run 2 is closed in the record (the moment stays saved).
   await clearCard(page);
@@ -518,8 +518,8 @@ test("M4a: save a run and a moment, reload, change page, attach with stances, in
     [momentItem, "true"],
   ]);
   expect(live.items.map((i) => i.cells.slice(1))).toEqual([
-    ["run", "a2p3", `#${run1Saved.seq}`, "on the shelf", "not reproducible: saved before replay existed", "attached"],
-    ["moment", "a2p3", `#${momentSaved.seq}`, "on the shelf", "not reproducible: saved before replay existed", "attached"],
+    ["run", "a2p3", `#${run1Saved.seq}`, "on the shelf", "reproducible", "attached"],
+    ["moment", "a2p3", `#${momentSaved.seq}`, "on the shelf", "reproducible", "attached"],
   ]);
   expect(live.wordings).toHaveLength(1);
   expect(live.wordings[0]).toMatchObject({ seq: String(idea.seq), current: "true" });

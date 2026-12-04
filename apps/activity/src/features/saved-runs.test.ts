@@ -9,12 +9,14 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { EvidenceEntry, SavedEntry, SimPage, SimRunPhase } from "@hazbot/contracts";
+import type { EvidenceEntry, ReplayRead, SavedEntry, SimPage, SimRunPhase } from "@hazbot/contracts";
+import { unpackRun } from "@hazbot/sim-host/sims/wildfire-model";
 import type { CaptureResult, StateReport } from "@hazbot/sim-host";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createMemoryContent, type ContentStore } from "../evidence/content";
 import { createRecord, type EvidenceRecord } from "../evidence/record";
-import { phaseFromRecord, shelf } from "../evidence/saved";
+import { NOT_REPRODUCIBLE, isReplayPiece, phaseFromRecord, replayStatus, reproducibleWords, shelf } from "../evidence/saved";
+import { digestOf } from "../evidence/digest";
 import type { EvidenceStore } from "../evidence/store";
 import { RUNGS, rungQuery } from "../rungs/rungs";
 import { wildfireRunLifecycle, wildfireRunPhases } from "../sims/wildfire-model/run-lifecycle";
@@ -23,6 +25,8 @@ import { PAGE_CHANGE_WORDS, createPageChange, pageChangeWhy } from "./page-chang
 import {
   SAVED_RUNS_WORDS as W,
   cardModel,
+  frameParams,
+  replayPieceOf,
   graphFromOutcome,
   graphFromState,
   mountSavedRuns,
@@ -32,6 +36,7 @@ import {
   unsavedEndedRun,
   type CardContext,
   type CapturePort,
+  type RunPort,
   type SavedRuns,
 } from "./saved-runs";
 
@@ -420,5 +425,144 @@ describe("mounted: save, the shelf, remove (against a real record)", () => {
     q("saved-runs-save-run").click();
     await settle();
     expect(q("page-change-why").textContent).toBe("");
+  });
+});
+
+// ---- Plan 005, unit V7: the replay piece written by a save (K9, K11, K12) --------------------
+
+const RUN_STATE = { time: 120.5, gridWidth: 2, gridHeight: 2, fireState: [2, 1, 0, 0], survivors: [0], burnedCellsInZone: { 0: 2 }, wind: { speed: 4, direction: 90 } };
+const runRead = (ticks: number, seeds = { islandSeed: 11, runSeed: 22 }): ReplayRead => ({
+  format: 1,
+  ...seeds,
+  config: { gridWidth: 2 },
+  zones: [{ vegetation: 0, terrainType: 0, droughtLevel: 1 }],
+  zoneIndex: [[0]],
+  wind: { speed: 4, direction: 90 },
+  sparks: [[1500, 2500]],
+  speedIndex: 1,
+  builtIslands: 3,
+  inactiveIslands: [2],
+  ticks,
+  steps: Array.from({ length: ticks }, (_, i) => (i === 0 ? 1 : 16.6 + i / 3)),
+  burned: Array.from({ length: ticks }, (_, i) => i + 1),
+  inputs: ticks > 2 ? [{ kind: "helitack", tick: 2, x: 1, y: 2 }] : [],
+  endedByRestart: false,
+  state: { ...RUN_STATE, time: ticks * 10 },
+});
+const PARAMS = "preset=plainsTwoZone&helitackAvailable=false&showZoneLines";
+const BUILD = "index.8ee9e8866f02e983b34d.js";
+const UA = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36";
+const SEEDED = { ...(STARTED as object), islandSeed: 11, runSeed: 22 };
+
+describe("V7, pure: the replay piece and whether the item is reproducible", () => {
+  it("frameParams is the frame's query exactly as written", () => {
+    expect(frameParams(`/sim/wildfire-model/index.html?${PARAMS}`)).toBe(PARAMS);
+    expect(frameParams("/sim/wildfire-model/index.html")).toBeNull();
+    expect(frameParams(null)).toBeNull();
+  });
+
+  it("a full read gives a reproducible item whose piece holds the packed record, the parameters, the build, the digest and the engine", async () => {
+    const run = runRead(4);
+    const { piece, status } = await replayPieceOf({ ok: true, run }, SEEDED, PARAMS, BUILD, UA);
+    expect(status).toEqual({ reproducible: true, reason: null });
+    expect(piece).toMatchObject({ pieceFormat: 1, params: PARAMS, build: BUILD, engine: { family: "chromium", major: 131 }, ticks: 4, islandSeed: 11, runSeed: 22, inactiveIslands: [2] });
+    expect(typeof piece!.steps).toBe("string");
+    expect(unpackRun(piece!)!.steps).toEqual(run.steps);
+    expect(piece!.digest).toBe(await digestOf(run.state));
+    expect(isReplayPiece(piece)).toBe(true);
+    expect("state" in piece!).toBe(false);
+  });
+
+  it("says the first reason K12 gives, and writes no piece", async () => {
+    const reason = async (read: Parameters<typeof replayPieceOf>[0], started: unknown = SEEDED, params: string | null = PARAMS, build: string | null = BUILD) => {
+      const r = await replayPieceOf(read, started, params, build, UA);
+      expect(r.piece).toBeNull();
+      return r.status.reason;
+    };
+    expect(await reason(null)).toBe(NOT_REPRODUCIBLE.noHook);
+    expect(await reason({ ok: false, reason: "no-run-hook" })).toBe(NOT_REPRODUCIBLE.noHook);
+    expect(await reason({ ok: false, reason: "unreachable" })).toBe(NOT_REPRODUCIBLE.noRecord);
+    expect(await reason({ ok: true, run: null })).toBe(NOT_REPRODUCIBLE.noRecord);
+    expect(await reason({ ok: true, run: runRead(4) }, { ...SEEDED, runSeed: 23 })).toBe(NOT_REPRODUCIBLE.otherRun);
+    expect(await reason({ ok: true, run: runRead(4) }, STARTED)).toBe(NOT_REPRODUCIBLE.otherRun);
+    expect(await reason({ ok: true, run: { ...runRead(4), steps: [1, 2, 3] } })).toBe(NOT_REPRODUCIBLE.steps);
+    expect(await reason({ ok: true, run: { ...runRead(4), inputs: [{ kind: "helitack", tick: 5, x: 1, y: 1 }] } })).toBe(NOT_REPRODUCIBLE.inputs);
+    expect(await reason({ ok: true, run: { ...runRead(4), inactiveIslands: [4] } })).toBe(NOT_REPRODUCIBLE.islands);
+    expect(await reason({ ok: true, run: runRead(4) }, SEEDED, null)).toBe(NOT_REPRODUCIBLE.params);
+    expect(await reason({ ok: true, run: runRead(4) }, SEEDED, PARAMS, null)).toBe(NOT_REPRODUCIBLE.build);
+  });
+});
+
+describe("V7, mounted: a save writes the replay piece; a run saved while open is completed when it ends", () => {
+  function mountWithRun(read: () => ReturnType<RunPort["read"]>) {
+    const root = document.createElement("main");
+    document.body.append(root);
+    const frame = document.createElement("iframe");
+    frame.setAttribute("src", `/sim/wildfire-model/index.html?${PARAMS}`);
+    const host = { subscribeState: () => () => undefined, subscribeHello: () => () => undefined };
+    const capture: CapturePort = { register: () => true, take: async () => ({ ok: true, picture: "data:image/jpeg;base64,P", width: 480, height: 318, differing: 0.6 }) };
+    const debug: Record<string, any> = {};
+    const reads: number[] = [];
+    const run: RunPort = {
+      read: () => (reads.push(1), read()),
+      modelState: () => null,
+      build: () => BUILD,
+      replayer: () => null,
+    };
+    const ctx = { sim: SIM, surface: { root, thinking: root }, frame, host, debug } as unknown as FeatureContext;
+    const content = createMemoryContent();
+    mountSavedRuns(ctx, record, capture, { content, run });
+    return { content, debug, reads };
+  }
+
+  it("saved while running: reproducible, the piece as far as the run had gone; completed to the end when it ends", async () => {
+    let live = runRead(3);
+    const m = mountWithRun(() => ({ ok: true, run: live }));
+    const start = ev("SimulationStarted", SEEDED);
+    await settle();
+    q("saved-runs-save-run").click();
+    await settle();
+    const item = `run:s1:${start.seq}`;
+    expect(savedOf(item)).toMatchObject({ reproducible: true, reason: null, pieces: ["picture", "replay"] });
+    expect((await m.content.get(item, "replay"))!.value).toMatchObject({ ticks: 3 });
+    // The run goes on and ends by itself: the piece is completed.
+    live = runRead(9);
+    ev("SimulationEnded", ENDED);
+    await settle();
+    const done = (await m.content.get(item, "replay"))!.value as { ticks: number; digest: string };
+    expect(done.ticks).toBe(9);
+    expect(done.digest).toBe(await digestOf(live.state));
+    expect(m.debug.savedRuns.replayCompletions()).toEqual([{ item, from: 3, to: 9 }]);
+  });
+
+  it("a moment's piece is the run as it was at the pause; a record of another run is not reproducible", async () => {
+    const m = mountWithRun(() => ({ ok: true, run: runRead(5) }));
+    const start = ev("SimulationStarted", SEEDED);
+    const stop = ev("SimulationStopped", STOPPED);
+    await settle();
+    q("saved-runs-save-moment").click();
+    await settle();
+    const moment = savedOf(`moment:s1:${start.seq}:${stop.seq}`);
+    expect(moment).toMatchObject({ reproducible: true, pieces: ["picture", "replay"] });
+    expect((await m.content.get(moment.item, "replay"))!.value).toMatchObject({ ticks: 5 });
+    expect(m.reads.length).toBe(1);
+  });
+
+  it("when the simulation's record is of another run (its seeds are not the run's), the item is saved not reproducible, with no piece", async () => {
+    const m = mountWithRun(() => ({ ok: true, run: runRead(5, { islandSeed: 11, runSeed: 99 }) }));
+    const start = ev("SimulationStarted", SEEDED);
+    await settle();
+    q("saved-runs-save-run").click();
+    await settle();
+    const item = `run:s1:${start.seq}`;
+    expect(savedOf(item)).toMatchObject({ reproducible: false, reason: NOT_REPRODUCIBLE.otherRun, pieces: ["picture"] });
+    expect(await m.content.get(item, "replay")).toBeNull();
+  });
+
+  it("an item saved before V7 reads as not reproducible: saved before replay existed", () => {
+    const start = ev("SimulationStarted", STARTED);
+    const old = appendSaved(start.seq);
+    expect(replayStatus(old, null)).toEqual({ reproducible: false, reason: "saved before replay existed" });
+    expect(reproducibleWords(replayStatus(old, null))).toBe("not reproducible: saved before replay existed");
   });
 });

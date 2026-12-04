@@ -33,14 +33,40 @@
 // M5 kept them), clear of the "Next page" control and "Back to my view" (row
 // 2) and never over the simulation's frame. No text input.
 //
+// Plan 005, unit V7 (K9, K11, K12): a save also reads the simulation's run
+// record through the bridge (`bridge.run`, patch 0005) and, when K12 is met,
+// stores it as the item's `replay` piece with the page's simulation
+// parameters, the build and the digest of the model state; the `saved`
+// entry says reproducible, or the first reason it is not. A run saved while
+// it is open is stored as far as it has gone, and its piece is completed when
+// it ends (by itself or by Restart: the simulation keeps the record until the
+// next run's engine is created). `__hazbot.savedRuns.checkReplay` replays an
+// item in a second frame, with no viewer, and compares digests: the headless
+// check V7 asks for. It drives only that second frame, never the live one.
+//
 // The first half of the file is pure (no DOM, no clock) and is what the unit
 // tests cover; the mounted half follows.
-import type { ContentPiece, EvidenceEntry, SavedEntry, SimRunPhase } from "@hazbot/contracts";
-import type { CaptureResult } from "@hazbot/sim-host";
+import type { ContentPiece, EvidenceEntry, ReplayRead, SavedEntry, SimRunPhase } from "@hazbot/contracts";
+import type { Bridge, CaptureResult } from "@hazbot/sim-host";
+import { packRun, replayQuery, unpackRun } from "@hazbot/sim-host/sims/wildfire-model";
 import type { EvidenceRecord } from "../evidence/record";
 import { openContentStore, saveItem, type ContentStore } from "../evidence/content";
+import { browserEngine, digestOf } from "../evidence/digest";
 import { createRunTracker } from "../evidence/runs";
-import { NOT_REPRODUCIBLE_BEFORE_REPLAY, itemIdOf, itemOf, pairState, sessionAt, shelf, type StatePosition } from "../evidence/saved";
+import {
+  REPLAY_PIECE_FORMAT,
+  isReplayPiece,
+  itemIdOf,
+  itemOf,
+  pairState,
+  reproducibility,
+  sessionAt,
+  shelf,
+  type ReplayPiece,
+  type Reproducibility,
+  type StatePosition,
+} from "../evidence/saved";
+import { simUrl } from "../sim-frame";
 import { deriveRuns, wildfireRunData } from "../sims/wildfire-model/run-data";
 import type { FeatureContext } from "../main";
 
@@ -296,11 +322,49 @@ function graphSvg(g: Graph): SVGSVGElement {
   return svg;
 }
 
+// What the feature needs of the bridge's run hook (sim-host, `bridge.run`).
+export type RunPort = Bridge["run"];
+
 export interface MountSavedRunsOptions {
   // Defaults to the browser's IndexedDB store for this simulation.
   readonly content?: ContentStore;
   // Where the panel goes (main.ts: the surface's root; index.html places it).
   readonly host?: HTMLElement;
+  // The run hook (V7). Without it every item is saved not reproducible.
+  readonly run?: RunPort;
+}
+
+// The page's simulation parameters as the frame was given them: its `src`
+// attribute's query, exactly as written (K12).
+export function frameParams(src: string | null): string | null {
+  if (src === null) return null;
+  const q = src.indexOf("?");
+  return q >= 0 && q < src.length - 1 ? src.slice(q + 1) : null;
+}
+
+// The `replay` piece for a run as read now, with whether the item is
+// reproducible (K12). The piece is null when it is not.
+export async function replayPieceOf(
+  read: ReturnType<RunPort["read"]> | null,
+  started: unknown,
+  params: string | null,
+  build: string | null,
+  userAgent: string,
+): Promise<{ readonly piece: ReplayPiece | null; readonly status: Reproducibility }> {
+  const run: ReplayRead | null | "no-hook" = read === null || (!read.ok && read.reason === "no-run-hook") ? "no-hook" : read.ok ? read.run : null;
+  const digest = run !== null && run !== "no-hook" ? await digestOf(run.state).catch(() => null) : null;
+  const status = reproducibility({ run, started, params, build, digest });
+  if (!status.reproducible || run === null || run === "no-hook") return { piece: null, status };
+  const { state: _state, ...record } = run;
+  const piece: ReplayPiece = {
+    pieceFormat: REPLAY_PIECE_FORMAT,
+    ...packRun(record),
+    params: params!,
+    build: build!,
+    digest: digest!,
+    engine: browserEngine(userAgent),
+  };
+  return { piece, status };
 }
 
 export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capture: CapturePort, o: MountSavedRunsOptions = {}): SavedRuns | null {
@@ -500,9 +564,40 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     }
   };
 
+  // V7: a run saved while it was open has its replay piece completed when it
+  // ends, if the simulation's record is still that run's and has gone on
+  // from what was stored. Otherwise the piece stays as saved.
+  const completeReplay = (startedSeq: number): void => {
+    if (!o.run || startedSeq <= loadSeq) return;
+    const entries = record.entries();
+    const sessionId = sessionAt(entries, startedSeq);
+    if (sessionId === null) return;
+    const item = itemIdOf({ sessionId, startedSeq, pausedSeq: null });
+    const saved = entries.find((e): e is SavedEntry => e.kind === "saved" && e.item === item);
+    if (!saved?.reproducible) return;
+    const read = o.run.read();
+    const build = o.run.build();
+    const started = (entries.find((x) => x.seq === startedSeq) as { data?: unknown } | undefined)?.data;
+    void content
+      .get(item, "replay")
+      .then(async (line) => {
+        const was = line?.value;
+        if (!isReplayPiece(was)) return;
+        const next = await replayPieceOf(read, started, was.params, build, navigator.userAgent);
+        if (!next.piece || next.piece.runSeed !== was.runSeed || next.piece.ticks < was.ticks) return;
+        await content.put(item, "replay", next.piece);
+        replayCompletions.push({ item, from: was.ticks, to: next.piece.ticks });
+      })
+      .catch(() => undefined);
+  };
+  const replayCompletions: { item: string; from: number; to: number }[] = [];
+
   const unsubscribeRecord = record.subscribe((e) => {
     const before = phase.current;
     const after = feed(e);
+    if (after && e.kind === "student-event" && after.phase === "ended" && before.phase !== "ended" && after.startedSeq !== null) {
+      completeReplay(after.startedSeq);
+    }
     if (after && e.kind === "student-event") {
       // A run ended by itself: its picture now, held for its window (K6).
       if (after.phase === "ended" && after.ended === "completed" && after.startedSeq !== null && before.phase !== "ended") {
@@ -560,14 +655,22 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     const heldPicture = kind === "moment" ? (heldMoment?.pausedSeq === pausedSeq ? heldMoment.picture : null) : held?.startedSeq === target.startedSeq ? held.picture : null;
     const picturePromise: Promise<string | null> = heldPicture !== null || runEnded ? Promise.resolve(heldPicture) : takePicture();
     const state = kind === "run" && held?.startedSeq === target.startedSeq ? held.state : null;
+    // The run's record and model state, read at the press (V7).
+    const runRead = o.run ? o.run.read() : null;
+    const build = o.run ? o.run.build() : null;
+    const started = (entries.find((e) => e.seq === target.startedSeq) as { data?: unknown } | undefined)?.data;
     busy = true;
     statusText = W.saving;
     renderControl();
-    const picture = await picturePromise;
+    const [picture, replay] = await Promise.all([
+      picturePromise,
+      replayPieceOf(runRead, started, frameParams(ctx.frame.getAttribute("src")), build, navigator.userAgent),
+    ]);
     const pieces: Partial<Record<ContentPiece, unknown>> = {};
     if (picture !== null) pieces.picture = picture;
     if (state !== null && state !== undefined) pieces.state = state;
-    const outcome = await saveItem(record, content, { kind: "saved", ...id, reproducible: false, reason: NOT_REPRODUCIBLE_BEFORE_REPLAY }, pieces);
+    if (replay.piece) pieces.replay = replay.piece;
+    const outcome = await saveItem(record, content, { kind: "saved", ...id, ...replay.status }, pieces);
     busy = false;
     if (outcome.ok) {
       cache.set(id.item, { picture, state: state ?? null });
@@ -614,6 +717,108 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       const entries = record.entries();
       return JSON.parse(JSON.stringify([...shelf(entries)].reverse().map((s) => cardModel(entries, s, cache.get(s.item)?.state ?? null, cardContext()))));
     },
+    // V7: an item's `replay` piece as stored, or null.
+    replayPiece: async (item: string) => (await content.get(item, "replay"))?.value ?? null,
+    replayCompletions: () => replayCompletions.map((c) => ({ ...c })),
+    // V7: the digest of the live simulation's model state now (read only).
+    liveDigest: async () => {
+      const s = o.run?.modelState();
+      return s ? digestOf(s) : null;
+    },
+    // V7, the headless check: replays an item in a second frame and compares
+    // its digest at the item's last tick with the item's.
+    checkReplay: (item: string, options: ReplayCheckOptions = {}) => checkReplay(content, o.run ?? null, ctx.sim.key, item, options),
   };
   return feature;
+}
+
+// ---- The headless replay check (V7; no viewer) ------------------------------------------
+
+// One replay of the item in the check's frame.
+export interface ReplayPass {
+  // Advance in 8 ms slices with a yield between (K13); otherwise in one go.
+  readonly slices?: boolean;
+  // A changed piece to replay instead of the stored one (a test's altered step).
+  readonly alter?: (piece: ReplayPiece) => ReplayPiece;
+}
+
+export interface ReplayCheckOptions {
+  // Each pass loads the record afresh into the same frame; default one pass in one go.
+  readonly passes?: readonly ReplayPass[];
+  // Leave the second frame in the document (the caller removes it).
+  readonly keep?: boolean;
+}
+
+export const REPLAY_CHECK_FRAME = "replay-check-frame";
+const SLICE_MS = 8;
+
+async function checkReplay(content: ContentStore, run: RunPort | null, simKey: string, item: string, o: ReplayCheckOptions): Promise<unknown> {
+  const fail = (reason: string, extra: object = {}) => ({ ok: false, reason, ...extra });
+  if (!run) return fail("no run hook");
+  const stored = (await content.get(item, "replay"))?.value;
+  if (!isReplayPiece(stored)) return fail("the item has no replay piece");
+  const frame = document.createElement("iframe");
+  frame.dataset.testid = REPLAY_CHECK_FRAME;
+  frame.title = "Replay check";
+  frame.allow = "fullscreen 'none'";
+  // Off screen, at a real size, so the simulation lays out as it does live.
+  frame.style.cssText = "position:fixed;left:-20000px;top:0;width:1092px;height:702px;border:0;";
+  frame.src = simUrl(replayQuery(stored.params, stored), simKey);
+  document.body.append(frame);
+  try {
+    const replayer = run.replayer(frame);
+    if (!replayer) return fail("no replayer for that frame");
+    const loadStarted = performance.now();
+    while (!replayer.ready()) {
+      if (performance.now() - loadStarted > 600_000) return fail("the replay instance did not load");
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    const loadMs = performance.now() - loadStarted;
+    const results: unknown[] = [];
+    for (const pass of o.passes ?? [{}]) {
+      const piece = pass.alter ? pass.alter(stored) : stored;
+      const record = unpackRun(piece);
+      if (!record) {
+        results.push(fail("the replay piece does not unpack"));
+        continue;
+      }
+      // A load that never settles (a record the instance cannot build) fails the check.
+      const refused = await Promise.race([
+        replayer.load(record),
+        new Promise<string>((r) => setTimeout(() => r("the replay instance did not finish loading the record in 120 s"), 120_000)),
+      ]);
+      if (refused !== null) {
+        results.push(fail(`the replay instance refused the record: ${refused}`));
+        continue;
+      }
+      const drive = await replayer.advanceTo(record.ticks, pass.slices ? { sliceMs: SLICE_MS } : {});
+      const state = replayer.modelState();
+      const digest = state ? await digestOf(state) : null;
+      const own = replayer.read();
+      results.push({
+        ok: drive.ok && digest !== null,
+        reason: drive.reason,
+        exact: digest === stored.digest,
+        digest,
+        expected: stored.digest,
+        ticks: record.ticks,
+        reached: drive.progress?.ticks ?? null,
+        firstDifference: drive.progress?.firstDifference ?? null,
+        slices: drive.slices,
+        computeMs: drive.computeMs,
+        longestSliceMs: drive.longestSliceMs,
+        // The replaying instance's own record: what it did, step for step.
+        sameRecord:
+          !!own &&
+          JSON.stringify(own.steps) === JSON.stringify(record.steps) &&
+          JSON.stringify(own.inputs) === JSON.stringify(record.inputs) &&
+          JSON.stringify(own.burned) === JSON.stringify(record.burned),
+        burned: state ? state.fireState.filter((f) => f !== 0).length : null,
+        time: state?.time ?? null,
+      });
+    }
+    return { ok: true, loadMs, engine: browserEngine(navigator.userAgent), savedEngine: stored.engine, results };
+  } finally {
+    if (!o.keep) frame.remove();
+  }
 }

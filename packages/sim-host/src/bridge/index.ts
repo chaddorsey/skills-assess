@@ -39,6 +39,10 @@ import type {
   Projected,
   Region,
   RegionRef,
+  ReplayProgress,
+  RunModelState,
+  ReplayRead,
+  ReplayRecord,
 } from "@hazbot/contracts";
 import { anchorRect } from "./anchors";
 import { createBlocking } from "./blocking";
@@ -59,6 +63,7 @@ import { createPointerWatch } from "./pointer";
 import { projectCell, projectCells } from "./projection";
 import { createReachIn, type NotReadyReason, type ReachIn, type SimStatus } from "./reach-in";
 import { findRegion, isRegionLocator, type SimRegionLocator } from "./regions";
+import { driveReplay, isRunHook, type DriveOptions, type DriveResult, type SimRunHook } from "./run";
 
 export interface BridgeStatus {
   // True when the document, `sim`, its data and the camera are all there.
@@ -152,6 +157,19 @@ export interface Bridge {
     take(): Promise<CaptureResult>;
   };
 
+  // PLAN 005, UNIT V7 ADDITION (run.ts; the adapter's `runCapture`, patch
+  // 0005): the live run's record and model state, read only, and a replayer
+  // for a SEPARATE frame holding a replay instance. Without a run hook every
+  // read says `no-run-hook` and `replayer` is null.
+  readonly run: {
+    read(): { readonly ok: true; readonly run: ReplayRead | null } | { readonly ok: false; readonly reason: NotReadyReason };
+    modelState(): RunModelState | null;
+    // The simulation's build identity (run.ts, `build`), or null.
+    build(): string | null;
+    // Null for the bridge's own (live) frame: the live simulation is never driven.
+    replayer(frame: HTMLIFrameElement): Replayer | null;
+  };
+
   // True while blocking has an observer or load listener installed.
   watching(): boolean;
 
@@ -169,6 +187,19 @@ export interface BridgeSim {
   readonly graphRead?: unknown;
   readonly regions?: unknown;
   readonly camera?: unknown;
+  readonly runCapture?: unknown;
+}
+
+// A replay instance in a frame of its own (plan 005, V7; K13).
+export interface Replayer {
+  // True once the instance can take a record.
+  ready(): boolean;
+  load(record: ReplayRecord): Promise<string | null>;
+  // To `to` ticks: in one go, or in slices with a yield between (K13).
+  advanceTo(to: number, options?: DriveOptions): Promise<DriveResult>;
+  modelState(): RunModelState | null;
+  // The instance's own record of what it replayed.
+  read(): ReplayRead | null;
 }
 
 // The parts, checked.
@@ -196,8 +227,19 @@ export function bridgeParts(sim: BridgeSim): SimBridgeParts {
   };
 }
 
+// Plan 005, V7: the adapter's `runCapture` member as a run hook (run.ts), or
+// null when absent; throws, as bridgeParts does, when present and not one.
+export function bridgeRunHook(sim: BridgeSim): SimRunHook | null {
+  if (sim.runCapture === undefined) return null;
+  if (!isRunHook(sim.runCapture)) {
+    throw new Error(`the simulation${sim.key ? ` "${sim.key}"` : ""} has a runCapture member that is not a run hook ({read, modelState, build, replay})`);
+  }
+  return sim.runCapture;
+}
+
 export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge {
   const parts = bridgeParts(sim);
+  const runHook = bridgeRunHook(sim);
   const frameReach = createReachIn(iframe);
   // The camera and its controls are the simulation's: every camera and
   // projection function below gets them through this view of the frame.
@@ -279,6 +321,22 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
       register: () => capture.register(),
       take: () => capture.take(),
     },
+    run: {
+      read: () => {
+        if (!runHook) return { ok: false, reason: "no-run-hook" };
+        const r = runHook.read(reach);
+        return r.ok ? { ok: true, run: r.value } : r;
+      },
+      modelState: () => {
+        const r = runHook?.modelState(reach);
+        return r?.ok ? r.value : null;
+      },
+      build: () => {
+        const r = runHook?.build(reach);
+        return r?.ok ? r.value : null;
+      },
+      replayer: (other) => (runHook && other !== iframe ? createReplayer(runHook, createReachIn(other)) : null),
+    },
     watching: () => blocking.watching(),
     dispose() {
       blocking.releaseAll();
@@ -289,6 +347,28 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
   };
 }
 
+function createReplayer(hook: SimRunHook, reach: ReachIn): Replayer {
+  return {
+    ready: () => {
+      const r = hook.replay.ready(reach);
+      return r.ok && r.value;
+    },
+    load: (record) => hook.replay.load(reach, record),
+    advanceTo: (to, options) => driveReplay((t, budget): ReturnType<SimRunHook["replay"]["advance"]> => hook.replay.advance(reach, t, budget), to, options),
+    modelState: () => {
+      const r = hook.modelState(reach);
+      return r.ok ? r.value : null;
+    },
+    read: () => {
+      const r = hook.read(reach);
+      return r.ok ? r.value : null;
+    },
+  };
+}
+
+export type { ReplayProgress };
+export type { DriveOptions, DriveResult, SimRunHook } from "./run";
+export { driveReplay, isRunHook } from "./run";
 export type { LiveCamera, LiveControls, LiveModel, NotReadyReason, Reach, ReachIn, SimStatus } from "./reach-in";
 export { createReachIn } from "./reach-in";
 export type { CameraLimits, SimCamera, WorldBox } from "./camera";
