@@ -523,6 +523,14 @@ export const WILDFIRE_PAGE_TABLE = [
     towns: ["Rolling Rock", "Sunrise", "Hillsboro"],
     comparesWith: ["runs"],
     inquiry: "forecasting",
+    // Owner ruling 22 of 2026-12-04 ("d) Go with the simulation in both cases, spelling and distances";
+    // docs/completion/OWNER-RULINGS-2026-12-04.md row 22): where the page text and the simulation disagree
+    // (the two disagreements below), the simulation's version governs: the town is "Hillsboro", and the
+    // towns are at the preset's computed distances from the spark, about 14,635 ft (Rolling Rock),
+    // 26,452 ft (Sunrise) and 32,733 ft (Hillsboro) (docs/research/pedagogy/12-presets.md:352-354, computed,
+    // not measured), not "a similar distance". The `askSources` quotes above and the flags' texts are kept
+    // verbatim as sources and as the record of the disagreement; no field of this row states the page's
+    // version as the table's own.
     flags: [
       { kind: "note", field: "targets", text: "The page asks the student to change nothing: it repeats an unchanged run and reads the spread of results. targets is empty and the setup is recorded as left alone. The simulation does not enforce this: the student can still open Setup and change the zones and wind (" + PRESETS + ":317-326)." },
       { kind: "disagreement", field: "asks", text: "The page text spells the town 'Hillsborough' (PAGES.md:1550); the simulation's town, and the page's own question options, spell it 'Hillsboro' (PAGES.md:1624; " + PRESETS + ":354). The table uses the simulation's spelling for the towns drawn." },
