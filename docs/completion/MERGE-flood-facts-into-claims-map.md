@@ -272,3 +272,41 @@ The pinned five-row statement list for a2p1 in `snapshot.test.ts` gains the sixt
 proposed above: plan 012 G2b put ST-F-032 on a1p7, a2p1 and a5p2, so the merged tree is right to list it.
 With it: activity tsc exit 0; vitest 1928 passed, 2 skipped; script tests 199 passed; pedagogy-check 18
 passed. The e2e specs listed above are still owed a run on the merge commit.
+
+## Owed e2e runs taken (orchestrator, 2026-12-03 to 2026-12-04)
+
+On the merge commit `847b112`, in `~/.hazbot-worktrees/statements-e2e` detached at that commit, port
+5302, one worker, each started with no other Playwright run and the 1-minute load at or below 15; each once:
+
+- `flood-snapshot.spec.ts`, 19:48, load 8.81 (ended 19.39), exit 0: `2 passed (15.1m)`.
+- `flood-words.spec.ts`, 20:03, load 14.31 (ended 10.17), exit 0: `2 passed (4.2m)`.
+- `flood-statement.spec.ts`, 20:08, load 10.17 (ended 10.18), exit 0: `2 passed (14.9m)`.
+- `flood-time-course.spec.ts`, 20:23, load 10.18 (ended 21.48), exit 0: `2 passed (16.5m)`.
+- `flood-boots.spec.ts`, 20:40, load 14.33 (ended 12.87), exit 0: `2 passed (5.1m)`.
+- `flood-runs.spec.ts`, 20:45, load 12.87 (ended 24.80), exit 0: `1 passed (13.2m)`.
+- `flood-actions.spec.ts`, 20:59, load 14.31 (ended 8.54), exit 1: `2 failed;  7 passed (20.1m)`.
+- `thinking.spec.ts`, 21:19, load 8.54 (ended 7.06), exit 0: `2 passed (4.5m)`.
+- `statement.spec.ts`, 21:23, load 6.90 (ended 28.88), exit 0: `1 passed (6.4m)`.
+- `statement-two-runs.spec.ts`, 21:32, load 14.64 (ended 10.40), exit 0: `2 passed (10.1m)`.
+- `statement-family.spec.ts`, 21:43, load 10.40 (ended 11.10), exit 0: `1 passed (6.0m)`.
+- `inspector-ideas.spec.ts`, 21:49, load 11.10 (ended 8.12), exit 0: `1 passed (3.9m)`.
+- `page-change.spec.ts`, 21:53, load 8.12 (ended 7.94), exit 0: `3 passed (12.6m)`.
+- `ct-report.spec.ts`, 22:05, load 7.94 (ended 9.39), exit 0: `1 passed (9.8m)`.
+- `wordless-tour.spec.ts`, 22:15, load 9.39 (ended 12.25), exit 0: `2 passed (9.1m)`.
+- `inspector.spec.ts`, 22:24, load 12.25 (ended 4.75), exit 0: `1 skipped;  4 passed (7.4m)`.
+- `opening.spec.ts`, 22:32, load 4.75 (ended 15.10), exit 0: `4 passed (11.5m)`.
+- `engine-smoke.spec.ts`, 22:43, load 14.21 (ended 14.15), exit 0: `1 passed (2.6m)`.
+- `m2.spec.ts`, 22:46, load 14.15 (ended 12.96), exit 0: `2 passed (13.5m)`.
+
+Eighteen of nineteen passed. `flood-actions.spec.ts` failed two tests in that run. It was then run alone
+twice, started only after the queue above had finished:
+
+- on `95f32f0` (branch `reporting`, before either plan 011 or plan 012), 00:18, load 14.61: `1 failed; 8 passed (16.8m)`;
+- on the merge commit `847b112`, 00:34, load 7.45: `1 failed; 8 passed (16.6m)`.
+
+Both fail the same one test, "pointAt each bar control ends with the hand within HAND_GAP + 4 px of it" (hand
+24 to 48 px from five or six bar controls, limit 16). That failure is older than this merge: plan 004's unit
+S9 was never ticked for it (`docs/completion/S9.md`). The second failure of the queue run (a student
+`SidePanelTabChanged` event counted during a rejected `openGraph`) did not repeat in the run alone on the
+same commit; seen once, not reproduced, cause not established. An earlier comparison run of mine on
+`95f32f0` (21:24) collided with the queue and is not counted.
