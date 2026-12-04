@@ -1,7 +1,7 @@
 # 012-R2: pairs of runs using the same tool count as evidence (the owner's ruling 6 of 2026-12-04)
 
 Plan 012 (`docs/plans/2026-12-02-012-feat-claims-maps-and-moves-framework-plan.md`). Worktree
-`~/.hazbot-worktrees/claims-map`, branch `claims-map`, after R1 (`30bf5cf`, `c489729`). Done by Claude Fable 5.2 (unit
+`~/.hazbot-worktrees/claims-map`, branch `claims-map`, after R1 (`30bf5cf`, `c489729`); this unit is commit `1d55eff`. Done by Claude Fable 5.2 (unit
 agent) for the orchestrator. No browser, e2e run, network, model API or spending. `fixtures/wildfire-model` unchanged.
 
 ## The ruling
