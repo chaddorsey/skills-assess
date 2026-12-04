@@ -23,9 +23,11 @@ import type { ClaimMapSim } from "./claim-state";
 
 // ---- The question (authored data) ------------------------------------------------------
 
-// The question's wording is the owner's to approve. Until then every entry is
-// marked `draft-awaiting-owner` and the wording below is a draft written in
-// unit G16 (docs/completion/012-G16.md lists it for review). It is the teacher
+// The question's wording is the owner's to approve. It was drafted in unit G16
+// (docs/completion/012-G16.md) and marked `draft-awaiting-owner`; the owner
+// approved both questions verbatim on 2026-12-04 ("5) Those are good.",
+// docs/completion/OWNER-RULINGS-2026-12-04.md row 18), so both entries are now
+// `approved` with that approval recorded. Their text was not changed. It is the teacher
 // edition's flood question ("Have students explain their thinking about how
 // the four main factors are connected to one another before they investigate
 // each one individually", flood TE line 135, quoted in docs/completion/012-G4.md),
@@ -36,6 +38,14 @@ export const SYSTEM_VIEW_QUESTION_ID = "connect" as const;
 
 export type SystemViewQuestionStatus = "draft-awaiting-owner" | "approved";
 
+// Who approved a question's wording, when, and where the approval is written.
+export interface SystemViewQuestionApproval {
+  readonly by: "owner";
+  readonly date: string; // YYYY-MM-DD
+  readonly ruling: string; // where the approval is recorded
+  readonly words: string; // the owner's answer, verbatim
+}
+
 export interface SystemViewQuestion {
   readonly sim: ClaimMapSim;
   // The opening whose showing the answer entry names (`shownSeq`).
@@ -43,7 +53,16 @@ export interface SystemViewQuestion {
   readonly questionId: typeof SYSTEM_VIEW_QUESTION_ID;
   readonly text: string;
   readonly status: SystemViewQuestionStatus;
+  // Present exactly when `status` is `approved`.
+  readonly approval?: SystemViewQuestionApproval;
 }
+
+const RULING_18: SystemViewQuestionApproval = {
+  by: "owner",
+  date: "2026-12-04",
+  ruling: "docs/completion/OWNER-RULINGS-2026-12-04.md row 18",
+  words: "5) Those are good.",
+};
 
 export const SYSTEM_VIEW_QUESTIONS: { readonly [sim: string]: SystemViewQuestion } = {
   "flooding-model": {
@@ -51,14 +70,16 @@ export const SYSTEM_VIEW_QUESTIONS: { readonly [sim: string]: SystemViewQuestion
     openingId: "flood-opening",
     questionId: SYSTEM_VIEW_QUESTION_ID,
     text: "How do you think the things that cause floods are connected to one another?",
-    status: "draft-awaiting-owner",
+    status: "approved",
+    approval: RULING_18,
   },
   "wildfire-model": {
     sim: "wildfire-model",
     openingId: "wildfire-opening",
     questionId: SYSTEM_VIEW_QUESTION_ID,
     text: "How do you think the things that affect how a wildfire spreads are connected to one another?",
-    status: "draft-awaiting-owner",
+    status: "approved",
+    approval: RULING_18,
   },
 };
 
@@ -67,8 +88,9 @@ export const SYSTEM_VIEW_QUESTIONS: { readonly [sim: string]: SystemViewQuestion
 export const CLAIM_READING_REQUEST_SCHEMA = "hazbot-claim-reading-request/1" as const;
 export const CLAIM_READING_REPLY_SCHEMA = "hazbot-claim-reading-reply/1" as const;
 
-// The fixed instruction, the same in every request (a draft, as the question
-// is: docs/completion/012-G16.md). It carries nothing of any record.
+// The fixed instruction, the same in every request. A DRAFT: unlike the
+// question (approved 2026-12-04, ruling 18), it was not put to the owner
+// (docs/completion/012-G16.md). It carries nothing of any record.
 export const CLAIM_READING_ASK =
   "Read the student's answer. For each claim in the list that the answer states, in whole or in part, return the claim's id and the words of the answer " +
   "it rests on, each copied exactly as it appears in the answer. Name only ids from the list. Name a claim of kind 'interaction' or 'whole' only when " +

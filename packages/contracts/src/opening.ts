@@ -23,7 +23,7 @@ export type OpeningId = (typeof OPENING_IDS)[number];
 // are some things you wonder about or would like to know about …?" (the two
 // questions the opening page asks, OpeningContent.questions). `connect`: the
 // system-view question of plan 012 unit G16 (claims/claim-reading.ts,
-// SYSTEM_VIEW_QUESTIONS; its wording a draft awaiting the owner), recorded as an
+// SYSTEM_VIEW_QUESTIONS; its wording approved by the owner on 2026-12-04, ruling 18), recorded as an
 // answer in a showing of the simulation's opening; no page asks it yet.
 export const OPENING_QUESTION_IDS = ["know", "wonder", "connect"] as const;
 export type OpeningQuestionId = (typeof OPENING_QUESTION_IDS)[number];

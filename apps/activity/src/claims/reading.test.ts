@@ -153,15 +153,19 @@ function capturing(inner: ClaimReader): { reader: ClaimReader; sent: ClaimReadin
 // ---- The question and its record entry ----------------------------------------------
 
 describe("the system-view question and its record entry", () => {
-  it("is authored for both simulations, marked a draft awaiting the owner, and names the simulation's opening", () => {
+  it("is authored for both simulations, approved by the owner (ruling 18, wording unchanged), and names the simulation's opening", () => {
     for (const sim of ["flooding-model", "wildfire-model"] as const) {
       const q = SYSTEM_VIEW_QUESTIONS[sim]!;
       expect(q.sim).toBe(sim);
-      expect(q.status).toBe("draft-awaiting-owner");
+      expect(q.status).toBe("approved");
+      expect(q.approval).toEqual({ by: "owner", date: "2026-12-04", ruling: "docs/completion/OWNER-RULINGS-2026-12-04.md row 18", words: "5) Those are good." });
       expect(q.questionId).toBe("connect");
       expect(q.openingId).toBe(OPENINGS[sim]!.id);
       expect(q.text.trim()).not.toBe("");
     }
+    // The approved wording, exactly as put to the owner (ruling 18).
+    expect(SYSTEM_VIEW_QUESTIONS["flooding-model"]!.text).toBe("How do you think the things that cause floods are connected to one another?");
+    expect(SYSTEM_VIEW_QUESTIONS["wildfire-model"]!.text).toBe("How do you think the things that affect how a wildfire spreads are connected to one another?");
   });
 
   it("is recorded as an `opening` answer with questionId `connect`; no evidence kind is added", () => {
