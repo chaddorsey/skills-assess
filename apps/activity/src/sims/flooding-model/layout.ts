@@ -42,6 +42,13 @@ export interface FloodLayout extends SimLayout {
   // built for Connected Bio. Without it the hand ended 57.9-72.8 px from a
   // bar control (S9.md, "pointAt each bar control").
   readonly reachControls: true;
+  // Plan 012, unit FP (owner ruling 17 of 2026-12-04, "4) agreed", option 1 of
+  // docs/completion/012-FP-flood-placement.md): for a BAR control, stand above
+  // the bar as on wildfire (features/bar-spot.ts), body clear of every bar
+  // control, hand above the control rather than at it. It takes precedence
+  // over `reachControls` for bar controls; `reachControls` still applies to
+  // flood's other controls (its tabs).
+  readonly standAboveBar: true;
 }
 
 export const floodLayout: FloodLayout = {
@@ -49,6 +56,7 @@ export const floodLayout: FloodLayout = {
   panel: { slides: false, panelAnchor: "side-panel", tabAnchor: null },
   reachPoints: true,
   reachControls: true,
+  standAboveBar: true,
 };
 
 export interface FloodSurface {

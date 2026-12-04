@@ -48,6 +48,7 @@ import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import { placeRingWhenPresent } from "./ring";
 import { placeAside, type Box, type Extent, type Placement } from "./stand-aside";
+import { aboveBarSpot } from "./bar-spot";
 
 // How far Hazbot stands from what it attends to, so it is never on top of it
 // (plan "Interaction defaults": keep-out).
@@ -82,6 +83,12 @@ interface SurfaceLayout extends SimLayout {
   // than above its top-left corner (Connected Bio, whose controls are not in a
   // bottom bar). Absent (wildfire, flood): unchanged.
   readonly reachControls?: boolean;
+  // Plan 012, unit FP (owner ruling 17 of 2026-12-04): for a control in the
+  // layout's `barControls`, stand above the bar as on wildfire (bar-spot.ts),
+  // so Hazbot's body covers no bar control and the hand ends above the
+  // control, not at it. Takes precedence over `reachControls` for bar
+  // controls only. Absent (wildfire, Connected Bio): unchanged.
+  readonly standAboveBar?: boolean;
   // Plan 008 amendment 16: where the family's feet stand, as a fraction of the
   // frame's height (features/family.ts, `slotsOver`'s `ground`). Absent
   // (wildfire, flood): 0.82. Connected Bio: 0.77, clear of its toolbar.
@@ -305,6 +312,7 @@ export function mountActions(
   const { barControls, barTopControls, panel, controls, standBeside } = checked.tables;
   const reachPoints = (sim.layout as SurfaceLayout).reachPoints === true;
   const reachControls = (sim.layout as SurfaceLayout).reachControls === true;
+  const standAboveBar = (sim.layout as SurfaceLayout).standAboveBar === true;
   const hasRegions = hasCapability(sim, "regions");
   const hasHighlight = hasCapability(sim, "highlight");
   const hasGraphControl = hasCapability(sim, "graphControl");
@@ -368,11 +376,11 @@ export function mountActions(
     return { x: r.left, y: r.top, width: r.width, height: r.height };
   };
 
-  // The control a point falls on, if any.
-  const controlAt = (point: Point): Rect | null => {
+  // The control a point falls on, if any, with its anchor id.
+  const controlIdAt = (point: Point): { id: string; rect: Rect } | null => {
     for (const id of controls) {
       const found = bridge.anchorRect(id);
-      if (found.found && inside(point, found.rect)) return found.rect;
+      if (found.found && inside(point, found.rect)) return { id, rect: found.rect };
     }
     return null;
   };
@@ -498,8 +506,21 @@ export function mountActions(
         y: clamp(point.y + 60, 120, Math.max(120, below)),
       };
     }
-    const control = controlAt(point);
+    const hit = controlIdAt(point);
+    const control = hit?.rect ?? null;
+    // Plan 012, unit FP (owner ruling 17): flood's bar controls. Above the bar,
+    // clear of every bar control under Hazbot's box (bar-spot.ts has the rule).
+    if (hit && standAboveBar && barControls.includes(hit.id)) {
+      const bar = barControls.flatMap((id) => {
+        const a = bridge.anchorRect(id);
+        return a.found ? [a.rect] : [];
+      });
+      const side = r.right + HAND_PAD + HAZBOT_BOX_PAD;
+      const extent = hazbot ? hazbotExtent() : { left: side, right: side };
+      return aboveBarSpot(hit.rect, bar, extent, { min: sim.x + 40, max: sim.x + sim.width - 40 });
+    }
     // Plan 004 amendment 95(b), Connected Bio, and amendment 97, flood's bar
+    // (flood's bar controls now take the branch above, ruling 17; its other controls still this one)
     // (the layout's `reachControls`): measured in cbio-actions.spec.ts, the rule below left
     // the hand 71.6-73.1 px from a toolbar button and 25.5-30.3 px from a
     // left-panel anchor. Stand to the control's left, pointing right, the hand

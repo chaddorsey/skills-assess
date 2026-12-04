@@ -96,3 +96,40 @@ raising the spec's 16 px limit (a loosened metric, as amendment 97 already rejec
   1280 x 800 and show the same order and spacing, by eye only).
 - The 105-107 px box and the hand offsets are S9 / amendment 97-98 measurements; not re-measured.
 - None of the options was built or measured.
+
+## 2026-12-04: option 1 built (owner ruling 17, "4) agreed")
+
+`docs/completion/OWNER-RULINGS-2026-12-04.md` row 17: the owner agreed to option 1. Built by a delegated agent (Claude
+Fable 5.2), branch `claims-map`, in the commit that adds `apps/activity/src/features/bar-spot.ts` (find it with
+`git log --oneline -- apps/activity/src/features/bar-spot.ts`).
+
+- **Rule** (`bar-spot.ts`, `aboveBarSpot`; used by `features/actions.ts` `standingSpot` when the layout sets the new
+  `standAboveBar` and the point is on one of the layout's `barControls`): feet x = wildfire's (`control.x - 40`,
+  clamped to the simulation's box inset 40 px); feet y = wildfire's clearance (6 px) above the highest top among the
+  target and every bar control whose rectangle Hazbot's box would span horizontally (Hazbot's box: `hazbotExtent()`
+  once Hazbot is on the stage, else the pointing reach + 16 px each side). The "highest top under the box" is needed
+  because flood's bar is not level: the target's own top alone (wildfire's literal rule) puts rain-duration's feet at
+  y 776, inside rain-intensity (773-801).
+- **Flood only**: `apps/activity/src/sims/flooding-model/layout.ts` gains `standAboveBar: true`. `reachControls` stays
+  on flood for its non-bar controls (its tabs); wildfire's rule (`control.y - 6`, no `reachControls`) and Connected
+  Bio's (`reachControls`, empty bar) are unchanged. No wildfire fixture or spec changed.
+- **Computed from S9's rectangles** (`bar-spot.test.ts`, the table above, Hazbot's box 148 px tall, padded extent
+  79 px each side): feet at y 767 for rain-intensity, rain-duration, starting-water-level; y 737 for reload, restart,
+  start-stop and time-slider. Body over no bar control for both the padded extent and the measured 105-107 px box.
+  Pointing hand (62-63 px right of, 52-75 px above the feet) over the control's x-range, 58-81 px above it
+  (rain-duration 67-90, time-slider 83-106).
+- **`apps/activity/e2e/flood-actions.spec.ts`**: the bar-control test was "pointAt each bar control ends with the hand
+  within HAND_GAP + 4 px of it (Hazbot's box may cover bar controls: amendment 97)", asserting
+  `gap <= HAND_GAP + 4` (16 px). It is now "moveTo and pointAt each bar control leaves Hazbot's box over no bar
+  control, feet above the control, hand within 110 px of it (ruling 17: Hazbot stands above the bar)", asserting per
+  control: Hazbot's pixel box intersects no bar control's box; feet y <= the control's top; hand gap <= 110 px
+  (106 computed + 4 tolerance).
+
+### Not verified (2026-12-04)
+
+- No browser run (by instruction). The new `flood-actions.spec.ts` assertion and the placements are computed from
+  S9's run-4 rectangles, not measured on today's layout.
+- Whether Hazbot's rendered feet go below `footPoint()` while it bobs (the 6 px clearance is wildfire's, taken as is).
+- Pictures that will change: `docs/completion/012-G12-shots/moment-3-flood-rain-*.png` (`claims-demo.spec.ts`
+  moment 3: screenshots only, no position assertion); `family-pages.spec.ts` / `family-pages-long.spec.ts` on flood
+  pages move to a bar control and assert clearance of the siblings (stand-aside then applies on top of the new spot).

@@ -261,12 +261,17 @@ test.describe("flood A3P4 (gauge tabs, view3d=true)", () => {
     expect(off).toBeLessThanOrEqual(4);
   });
 
-  // Plan 004 amendment 97 (owner's ruling, 2026-12-01: "Allow covering for
-  // now"): the hand must reach the control; Hazbot's body may stand over the
-  // bar while it points. The plan's second clause ("Hazbot's box intersects no
-  // bar control") is no longer asserted; which controls the box covers is
-  // still measured and written to the notes. History: docs/completion/S9.md.
-  test("pointAt each bar control ends with the hand within HAND_GAP + 4 px of it (Hazbot's box may cover bar controls: amendment 97)", async () => {
+  // Plan 012, unit FP (owner ruling 17 of 2026-12-04, "4) agreed": option 1
+  // of docs/completion/012-FP-flood-placement.md), replacing plan 004
+  // amendment 97 for bar controls: Hazbot stands ABOVE the bar, as on wildfire
+  // (features/bar-spot.ts), so its box covers no bar control, and the hand is
+  // accepted not to reach the control. Computed from S9's rectangles
+  // (bar-spot.test.ts): the pointing hand ends 58-106 px from the control
+  // (time-slider 83-106, rain-duration 67-90, the others 58-81), so the bound
+  // is that maximum plus the 4 px tolerance HAND_GAP + 4 used. The old
+  // assertion (amendment 97) was `gap <= HAND_GAP + 4` (16 px), box unasserted.
+  const HAND_ABOVE_BAR_MAX = 106 + 4;
+  test("moveTo and pointAt each bar control leaves Hazbot's box over no bar control, feet above the control, hand within 110 px of it (ruling 17: Hazbot stands above the bar)", async () => {
     test.setTimeout(900_000);
     // Enumerated from flood's contracts anchor table, not from the layout.
     const ids = Object.keys(FLOOD_BAR_ANCHORS);
@@ -289,7 +294,11 @@ test.describe("flood A3P4 (gauge tabs, view3d=true)", () => {
       const box = await hazbotBox(page);
       const over = box ? Object.entries(bar).filter(([, r]) => intersects(box, r)).map(([k]) => k) : ["(no box)"];
       rows[id] = { handGapPx: r1(gap), hazbotBox: box, foot: hz.foot, handL: hz.handL, handR: hz.handR, intersects: over };
-      if (!(gap <= HAND_GAP + 4)) failures.push(`${id}: hand ${r1(gap)} px from the control (limit ${HAND_GAP + 4})`);
+      if (over.length > 0) failures.push(`${id}: Hazbot's box covers ${over.join(", ")}`);
+      // The rule puts the feet 6 px above the top; Hazbot bobs while it floats
+      // (actions.ts pads its box 6 px for that), so the check is the top itself.
+      if (!(hz.foot.y <= bar[id]!.y)) failures.push(`${id}: feet at y ${r1(hz.foot.y)}, below the control's top ${r1(bar[id]!.y)}`);
+      if (!(gap <= HAND_ABOVE_BAR_MAX)) failures.push(`${id}: hand ${r1(gap)} px from the control (limit ${HAND_ABOVE_BAR_MAX})`);
       // Home between controls, as cbio-actions.spec.ts does. Measured without
       // it (run a97-flood-actions-1): the first control's hand ended 9.6 px
       // away, and each later one, pointed at from the held point pose,
@@ -299,7 +308,7 @@ test.describe("flood A3P4 (gauge tabs, view3d=true)", () => {
     }
     notes.pointBar = rows;
     await act(page, { type: "goHome" });
-    expect(failures, "every bar control: hand within HAND_GAP + 4 px").toEqual([]);
+    expect(failures, "every bar control: box over no bar control, feet above it, hand within the bound").toEqual([]);
   });
 
   test("on a view3d=true page, pointAt gauge-1 ends with the hand within 40 px of the marker, before and after the test drags the camera", async () => {
