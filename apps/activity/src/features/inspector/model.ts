@@ -100,6 +100,10 @@ export function actorOf(e: EvidenceEntry): RowActor {
     case "unsaved":
     case "attachment":
       return "student";
+    // Plan 005, V8: opening, seeking and closing the replay viewer are the
+    // student's; the check is the page's.
+    case "replay":
+      return e.op === "checked" ? "activity" : "student";
     default:
       return "activity";
   }
@@ -118,6 +122,9 @@ export function sourceOf(e: EvidenceEntry): string | null {
     case "saved":
     case "unsaved":
     case "attachment":
+      return null;
+    // Plan 005, V8: the replay viewer's entries; no source chose them.
+    case "replay":
       return null;
     default:
       return null;
@@ -237,6 +244,10 @@ export function summaryOf(e: EvidenceEntry): string {
       return `removed ${e.item} from the saved items`;
     case "attachment":
       return `${e.op} ${e.item} as ${e.stance} (idea #${e.thinkingSeq})`;
+    // Plan 005, V8: the replay viewer (K13).
+    case "replay":
+      if (e.op === "checked") return `replay of ${e.item} checked at tick ${e.tick}: ${e.result} (${e.engine.family} ${e.engine.major})`;
+      return `replay of ${e.item} ${e.op}${e.tick !== null ? ` at tick ${e.tick}` : ""}`;
   }
 }
 

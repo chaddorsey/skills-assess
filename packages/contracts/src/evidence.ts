@@ -44,10 +44,12 @@ export const EVIDENCE_KINDS = [
   "sign-pick",
   // Added by plan 007, unit T2 (amendment 9).
   "statement",
-  // Added by plan 005, unit V1 (K3; owner's answer B1). V8 adds `replay`.
+  // Added by plan 005, unit V1 (K3; owner's answer B1).
   "saved",
   "unsaved",
   "attachment",
+  // Added by plan 005, unit V8 (K3, K13; owner's answer B1).
+  "replay",
 ] as const;
 export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
 
@@ -411,6 +413,61 @@ export interface AttachmentEntry extends EntryBase, AssistanceStamp {
 
 export type SavedRunEntry = SavedEntry | UnsavedEntry | AttachmentEntry;
 
+// ---- Replay (plan 005, unit V8; K11, K13, amendment 75) ---------------------
+//
+// The record gets ONLY these from a replay (K13; R14): that the student opened
+// the viewer on an item, settled a seek, and closed it, and that the page
+// checked the replay's digest at the item's last tick. Nothing the replay
+// instance does is a `student-event` (it runs in a second frame that is not
+// wired to the record), so a replay is never read as a run.
+//
+// `item` is the saved item's id. `tick` is the tick the viewer shows: for
+// `opened`, where it opens (0 for a run; the moment's last tick for a moment,
+// R12); for `sought`, the tick the seek settled on; for `checked`, the item's
+// last tick; for `closed`, the tick shown when it closed, or null when the
+// replay had not loaded yet.
+//
+// `checked` carries the result and the browser engine it was checked on
+// (K11): `exact` when the digest at the item's last tick equals the item's,
+// `differs` otherwise. It is appended only when the engine is the save's
+// (family and major version); on another engine nothing is compared, the
+// viewer says "not checked on this browser", and nothing is appended.
+//
+// Amendment 75: the interval between an `opened` entry and the next `closed`
+// entry (or the next `session` entry: a page load ends the viewer) is the time
+// the viewer was open. The engine's waits do not count it
+// (apps/activity/src/features/replay.ts, `viewerIntervals`).
+//
+// None carries an assistance stamp (decided by V8; docs/completion/V8.md):
+// no descriptor reads a replay (owner's answer B4), and `checked` is the
+// page's act, not the student's.
+export const REPLAY_OPS = ["opened", "sought", "checked", "closed"] as const;
+export type ReplayOp = (typeof REPLAY_OPS)[number];
+export const REPLAY_RESULTS = ["exact", "differs"] as const;
+export type ReplayResult = (typeof REPLAY_RESULTS)[number];
+
+interface ReplayEntryBase extends EntryBase {
+  readonly kind: "replay";
+  readonly item: string;
+}
+export interface ReplayMoveEntry extends ReplayEntryBase {
+  readonly op: "opened" | "sought";
+  readonly tick: number;
+}
+export interface ReplayClosedEntry extends ReplayEntryBase {
+  readonly op: "closed";
+  readonly tick: number | null;
+}
+export interface ReplayCheckedEntry extends ReplayEntryBase {
+  readonly op: "checked";
+  readonly tick: number;
+  readonly result: ReplayResult;
+  // The replay's digest at `tick` (K11).
+  readonly digest: string;
+  readonly engine: { readonly family: string; readonly major: number };
+}
+export type ReplayEntry = ReplayMoveEntry | ReplayClosedEntry | ReplayCheckedEntry;
+
 export type EvidenceEntry =
   | SessionEntry
   | StudentEventEntry
@@ -430,7 +487,8 @@ export type EvidenceEntry =
   | StatementEntry
   | SavedEntry
   | UnsavedEntry
-  | AttachmentEntry;
+  | AttachmentEntry
+  | ReplayEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a
 // stream event (default student / null), and the assistance stamp of a

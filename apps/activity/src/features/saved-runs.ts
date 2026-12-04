@@ -67,6 +67,7 @@ import {
   type StatePosition,
 } from "../evidence/saved";
 import { simUrl } from "../sim-frame";
+import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayViewer } from "./replay";
 import { deriveRuns, wildfireRunData } from "../sims/wildfire-model/run-data";
 import type { FeatureContext } from "../main";
 
@@ -392,7 +393,8 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   let held: { startedSeq: number; picture: string | null; state: unknown } | null = null;
   let heldMoment: { pausedSeq: number; picture: string | null } | null = null;
   // Content read for the cards, by item.
-  const cache = new Map<string, { picture: string | null; state: unknown }>();
+  // V8: and the item's `replay` piece (undefined until read).
+  const cache = new Map<string, { picture: string | null; state: unknown; replay?: unknown }>();
   let busy = false;
   let statusText = "";
   let pendingState: (StatePosition & { state: unknown }) | null = null;
@@ -425,18 +427,33 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const load = (item: string): void => {
     if (cache.has(item) || loading.has(item)) return;
     loading.add(item);
-    void Promise.all([content.get(item, "picture"), content.get(item, "state")])
-      .then(([picture, state]) => {
-        cache.set(item, { picture: typeof picture?.value === "string" ? picture.value : null, state: state?.value ?? null });
+    void Promise.all([content.get(item, "picture"), content.get(item, "state"), content.get(item, "replay")])
+      .then(([picture, state, replay]) => {
+        cache.set(item, { picture: typeof picture?.value === "string" ? picture.value : null, state: state?.value ?? null, replay: replay?.value ?? null });
       })
-      .catch(() => cache.set(item, { picture: null, state: null }))
+      .catch(() => cache.set(item, { picture: null, state: null, replay: null }))
       .finally(() => {
         loading.delete(item);
         later();
       });
   };
 
-  const cardOf = (saved: SavedEntry, model: CardModel, picture: string | null, open: boolean): HTMLLIElement => {
+  // ---- V8: the replay viewer (features/replay.ts), and what a card offers
+  const viewer: ReplayViewer | null = o.run
+    ? createReplayViewer({ record, content, run: o.run, simKey: ctx.sim.key, frameTitle: ctx.frame.title, liveFrame: ctx.frame, onChange: () => later(), blocked: () => phase.current.phase === "running" })
+    : null;
+  interface CardReplay {
+    readonly offer: ReplayOffer;
+    readonly label: "differs" | null;
+  }
+  const cardReplay = (entries: readonly EvidenceEntry[], saved: SavedEntry, piece: unknown): CardReplay => ({
+    offer: viewer
+      ? replayOffer({ saved, piece, build: o.run?.build() ?? null, running: phase.current.phase === "running" })
+      : { shown: false, why: null },
+    label: replayLabel(entries, saved.item),
+  });
+
+  const cardOf = (saved: SavedEntry, model: CardModel, picture: string | null, open: boolean, replay: CardReplay): HTMLLIElement => {
     const li = el("li", {
       class: "saved-card",
       "data-testid": "saved-card",
@@ -446,6 +463,8 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       "data-page": saved.page ?? "",
       "data-has-state": String(model.hasState),
       "data-graph-end": model.graph ? String(model.graph.endHour) : "",
+      "data-replay": replay.offer.shown ? (replay.offer.enabled ? "enabled" : "disabled") : "none",
+      "data-replay-label": replay.label ?? "",
     });
     const details = el("details", { class: "saved-card-details" });
     details.open = open;
@@ -459,6 +478,8 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       el("span", { class: "saved-card-kind", "data-testid": "saved-card-kind" }, model.kindLabel),
       el("span", { class: "saved-card-page", "data-testid": "saved-card-page" }, model.pageLabel),
     );
+    // V8 (K11): the most recent check on the save's engine differs.
+    if (replay.label === "differs") words.append(el("span", { class: "saved-card-differs", "data-testid": "saved-card-differs" }, REPLAY_WORDS.differs));
     summary.append(thumb, words);
     // Design pass: an opened card grows its own thumbnail to the picture's full
     // shape (index.html), so the body holds no second copy of the picture. The
@@ -467,6 +488,20 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     const body = el("div", { class: "saved-card-body" });
     if (model.burned) body.append(el("p", { class: "saved-card-burned", "data-testid": "saved-card-burned" }, model.burned));
     if (model.graph) body.append(graphSvg(model.graph));
+    // V8 (R11, R13, K12): Replay, or why not.
+    if (replay.offer.shown) {
+      const button = el("button", { type: "button", class: "saved-card-replay", "data-testid": "saved-card-replay" }, REPLAY_WORDS.replay);
+      button.disabled = !replay.offer.enabled;
+      if (replay.offer.why) button.setAttribute("aria-describedby", `saved-card-replay-why-${saved.seq}`);
+      button.addEventListener("click", () => {
+        if (!viewer) return;
+        void viewer.open(saved, model.title).then(() => later());
+      });
+      body.append(button);
+    }
+    if (replay.offer.why) {
+      body.append(el("p", { id: `saved-card-replay-why-${saved.seq}`, class: "saved-card-replay-why", "data-testid": "saved-card-replay-why" }, replay.offer.why));
+    }
     const setup = el("p", { class: "saved-card-setup", "data-testid": "saved-card-setup" });
     model.setup.forEach((line, i) => {
       if (i > 0) setup.append(el("br"));
@@ -500,14 +535,15 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       load(saved.item);
       const got = cache.get(saved.item) ?? { picture: null, state: null };
       const model = cardModel(entries, saved, got.state, cardContext());
-      const key = JSON.stringify([model, got.picture !== null, got.picture?.length ?? 0, cache.has(saved.item)]);
+      const replay = cardReplay(entries, saved, cache.has(saved.item) ? got.replay : undefined);
+      const key = JSON.stringify([model, got.picture !== null, got.picture?.length ?? 0, cache.has(saved.item), replay]);
       const prev = shown.get(saved.item);
       if (prev && prev.key === key) {
         ordered.push(prev.li);
         continue;
       }
       const open = prev?.li.querySelector("details")?.open ?? false;
-      const li = cardOf(saved, model, got.picture, open);
+      const li = cardOf(saved, model, got.picture, open, replay);
       shown.set(saved.item, { li, key });
       ordered.push(li);
     }
@@ -694,6 +730,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       unsubscribeRecord();
       unsubscribeState();
       unsubscribeHello();
+      viewer?.dispose();
       root.remove();
     },
   };
@@ -720,6 +757,15 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     // V7: an item's `replay` piece as stored, or null.
     replayPiece: async (item: string) => (await content.get(item, "replay"))?.value ?? null,
     replayCompletions: () => replayCompletions.map((c) => ({ ...c })),
+    // V8: the replay viewer, as plain data (read only).
+    viewer: () => JSON.parse(JSON.stringify(viewer?.status() ?? null)),
+    // V8: what each card on the shelf offers (read only).
+    replayOffers: () => {
+      const entries = record.entries();
+      return JSON.parse(
+        JSON.stringify([...shelf(entries)].reverse().map((s) => ({ item: s.item, ...cardReplay(entries, s, cache.has(s.item) ? cache.get(s.item)?.replay : undefined) }))),
+      );
+    },
     // V7: the digest of the live simulation's model state now (read only).
     liveDigest: async () => {
       const s = o.run?.modelState();

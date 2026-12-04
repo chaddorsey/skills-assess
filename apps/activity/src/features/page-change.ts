@@ -58,6 +58,7 @@ import type { FeatureContext } from "../main";
 import { simUrl } from "../sim-frame";
 import type { PageChangePort } from "../actions/dispatcher";
 import type { StatementCard } from "./statement";
+import { viewerOpen } from "./replay";
 
 // The order of the three wildfire pages: Concord's own (src/rungs/rungs.json),
 // plan 009 amendment 10 (the owner, 2026-12-02: "Concord's own sequence").
@@ -82,6 +83,9 @@ export const PAGE_CHANGE_REFUSALS: { readonly [B in PageChangeBlock | "no-next-p
   "no-next-page": "no-next-page: this page is the last in the page order (or not in it)",
   loading: "loading: the next page is still loading",
   "run-open": "run-open: a run is open; the page changes only between runs",
+  // Plan 005, V8 (assessment A9; amendment 75): no `rung` entry may fall
+  // inside a replay interval.
+  "replay-open": "replay-open: the replay viewer is open",
   "statement-open": "statement-open: the statement card waits for an answer (or its picker is open)",
 };
 
@@ -118,12 +122,15 @@ export function runOpen(entries: readonly EvidenceEntry[]): boolean {
   return tracker.openSeq !== null;
 }
 
-export type PageChangeBlock = "loading" | "run-open" | "statement-open";
+export type PageChangeBlock = "loading" | "run-open" | "replay-open" | "statement-open";
 
 export interface PageChangeInput {
   readonly next: string | null;
   readonly loading: boolean;
   readonly runOpen: boolean;
+  // Plan 005, V8: the replay viewer is open (the record's own `replay`
+  // entries: features/replay.ts, `viewerOpen`). Absent: not open.
+  readonly replayOpen?: boolean;
   // The statement card shows a posing with no answer, or its picker or frame is open.
   readonly statementOpen: boolean;
 }
@@ -134,6 +141,7 @@ export function pageChangeBlock(s: PageChangeInput): PageChangeBlock | "no-next-
   if (s.next === null) return "no-next-page";
   if (s.loading) return "loading";
   if (s.runOpen) return "run-open";
+  if (s.replayOpen === true) return "replay-open";
   if (s.statementOpen) return "statement-open";
   return null;
 }
@@ -236,7 +244,7 @@ export function createPageChange(o: PageChangeOptions): PageChange {
   };
   const input = (): PageChangeInput => {
     const entries = record.entries();
-    return { next: nextPage(sim.key, recordPage(entries)), loading, runOpen: runOpen(entries), statementOpen: statementOpen() };
+    return { next: nextPage(sim.key, recordPage(entries)), loading, runOpen: runOpen(entries), replayOpen: viewerOpen(entries), statementOpen: statementOpen() };
   };
 
   const render = (): void => {
