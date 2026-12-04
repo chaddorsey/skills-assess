@@ -414,7 +414,7 @@ rule).
   **Done when:** schemas regenerate to identical bytes twice; wildfire's existing snapshot bytes are
   unchanged when no claim table is supplied; a recorded proposal that picks from the menu is
   carried out in a test and one that picks outside it is rejected.
-- [ ] **G12: A worked demonstration.** A recorded sitting on one wildfire page and one flood page in
+- [x] **G12: A worked demonstration.** A recorded sitting on one wildfire page and one flood page in
   which a script picks from the menu at three moments, shown end to end in a test and described in
   the note in plain words, for the owner to react to.
   **Done when:** the end-to-end test passes three times, one at a time; the note walks through each
