@@ -784,7 +784,7 @@ recorded as not reached.**
 
 ### Wave 7
 
-- [ ] **V8: The replay viewer** — Model: Opus 5.5
+- [x] **V8: The replay viewer** — Model: Opus 5.5
 
 **Goal:** R11–R14 and amendment 75.
 
