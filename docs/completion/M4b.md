@@ -122,7 +122,12 @@ record from the page, then Playwright's click waits for the button to be stable 
 play loop (`apps/activity/src/features/replay.ts`, `play`) advances up to `PLAY_MAX_TICKS` (4) ticks and redraws the
 replay frame on every animation frame; with slow frames each of those waits is several frames long, so the measured
 latency is an upper bound on what a real press would wait. A measurement with a real pointer event dispatched in the
-page (`performance.now()` at dispatch and at `closed`) would separate the two; not done. `replay.spec.ts` is V8's verification, not one of gate B's fifteen specs, so V9 is
+page (`performance.now()` at dispatch and at `closed`) would separate the two; not done.
+
+A third unedited run of `replay.spec.ts` (queue label `v9d`, on `02e98be`, started 13:03 at load 19.6) failed the same
+assertion with 166.9 s (Close about 107 s after the press); the other two tests passed. During that run another
+worktree's full test suites were running and the 1-minute load reached 40 to 98, so this run says only that the
+latency grows with machine load; it does not separate the machine from the product either. `replay.spec.ts` is V8's verification, not one of gate B's fifteen specs, so V9 is
 ticked with this recorded as an open defect: **a Close press while a replay plays can take 10 to 23 s to land on
 this machine.**
 
