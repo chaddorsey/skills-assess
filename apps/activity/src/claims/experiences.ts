@@ -15,6 +15,7 @@
 
 import {
   FLOOD_FACTS_NOT_OBSERVABLE,
+  FLOOD_STORM_LENGTHS,
   WILDFIRE_PAGE_TABLE,
   type AssistanceState,
   type ClaimLimit,
@@ -51,8 +52,6 @@ export const WOULD_BE_DETECTABLE_BY: Readonly<Record<string, string>> = {
     "A recorded reading of the graph by the student (for example an elicitation whose answer names the zone whose line is steeper); no plan proposes one.",
   "EXP-F-predicted-then-ran":
     "The prediction captured on a simulation page as structured data (plan 011 F8's box stores free text, never read), or A1P6 brought into scope (decision D8 leaves pages with no simulation out).",
-  "EXP-F-saw-flood-after-rain":
-    "The hour the rain stops in each run: the short probe the owner approved on 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), not yet run, measuring when the rain starts and stops on each page (as plan 011 F6 measured each storm word's days); or a rain series in the time-course entry. The flooded area over time is already in the record since plan 011 F7 (with the page switch facts=1).",
   "EXP-F-saw-other-bank-worse":
     "A capture of the water on the far bank and downstream (depth by place, at the end or over time, as F7 captures the gauges). The end data hold one total area, three gauges and the depth at each levee.",
   "EXP-F-compared-given-picture":
@@ -63,13 +62,6 @@ export const WOULD_BE_DETECTABLE_BY: Readonly<Record<string, string>> = {
     "A capture of the water at the protected place (a named place's depth at the end or over time). The end data hold the total area, the gauges and each levee's depth only.",
   "EXP-F-surprising-outcome":
     "A definition first (no source states it), and a prediction on a flood simulation page that can be set against a run (flood records none in a structured form).",
-};
-
-// An experience G4 marks `after` whose unit now exists but which still cannot
-// be read, with why (the authored `after` names the unit, not this).
-const STILL_NOT_OBSERVABLE: Readonly<Record<string, string>> = {
-  "EXP-F-saw-flood-after-rain":
-    "Plan 011 F7 is in this branch: a run's flooded area hour by hour is in the record (a `time-course` entry, written with the page switch facts=1). What is not in it is when the rain stopped: INVENTORY.md gives `rainStartDay` 1 and the storm's days from a reading of the code (line 93: \"sunny until day 1\"), not a measurement on our pages, and the record holds no rain series. Reading 'after the rain stopped' from the series would assert when the rain stops, which no measurement shows (the plan's bail-out on asserting what the model does).",
 };
 
 const stampOf = (e: EvidenceEntry | undefined): { assistance: AssistanceState | null; supportSeq: number | null } =>
@@ -210,16 +202,39 @@ const FLOOD_READERS: Readonly<Record<string, Reader>> = {
   "EXP-F-opened-map-layer": (ctx) => ({ pieces: floodConsulted(ctx, "map-layer"), limits: [FLOOD_DISPLAY_AT_LOAD] }),
   "EXP-F-placed-levee": (ctx) => ({ pieces: studentEvents(ctx, flPages(ctx), "LeveeAdded") }),
   "EXP-F-answered-opening": (ctx) => ({ pieces: entryPieces(ctx, "opening") }),
+  // Plan 012 unit G7c (docs/completion/012-G7c.md). A completed run whose recorded time
+  // course (plan 011 F7) holds a flooded hour (area above 1 acre) at or after the hour
+  // the rain stopped. The stop hour is FLOOD_STORM_LENGTHS' `rainStopHour` for the
+  // run's own storm length (docs/completion/012-G7b.md measured it: 24 + 24 x days).
+  // `lastFloodedHour` is the last hour above 1 acre, so "some flooded hour >= stop" is
+  // "lastFloodedHour >= stop". A run with no time course, or a storm length the table
+  // does not hold, does not count. No clock, score or rank.
+  "EXP-F-saw-flood-after-rain": (ctx) => ({
+    pieces: ctx.flood.flatMap((p) =>
+      p.facts.runs.flatMap((r) => {
+        const tc = r.outcome.timeCourse;
+        if (!tc.inRecord || tc.lastFloodedHour === null) return [];
+        const stop = FLOOD_STORM_LENGTHS.find((l) => l.days === r.settings["storm-length"])?.rainStopHour;
+        if (stop === undefined || tc.lastFloodedHour < stop) return [];
+        return [piece(ctx, p.page, [r.startedSeq, r.endedSeq, tc.entrySeq], r.run, [`rain stopped at hour ${stop}`, `flooded until hour ${tc.lastFloodedHour}`], r.startedSeq)];
+      }),
+    ),
+    limits: [
+      lim(
+        "watched",
+        "The time course is written when a run reaches its natural end, so the run was past the stop hour; where the student looked is not in the record (docs/completion/012-G7b.md, Not verified). The stop hour is a table of measurements (FLOOD_STORM_LENGTHS), not a value the record holds; the storm length is the run's own recorded setting.",
+      ),
+    ],
+  }),
 };
 
 function factOf(x: ClaimMapExperience, readers: Readonly<Record<string, Reader>>, ctx: Ctx): ExperienceFact {
   const read = readers[x.id];
-  const still = STILL_NOT_OBSERVABLE[x.id];
-  if (read && !still) {
+  if (read) {
     const r = read(ctx);
     return { id: x.id, detectable: x.detectable, observable: true, pieces: r.pieces.sort((a, b) => a.seqs[0]! - b.seqs[0]!), limits: r.limits ?? [] };
   }
-  const reason = still ?? x.never ?? (x.after ? `G4 marks it detectable after plan ${x.after.plan} ${x.after.unit}: ${x.after.what}` : "No fact reads it.");
+  const reason = x.never ?? (x.after ? `G4 marks it detectable after plan ${x.after.plan} ${x.after.unit}: ${x.after.what}` : "No fact reads it.");
   return { id: x.id, detectable: x.detectable, observable: false, reason, wouldBeDetectableBy: WOULD_BE_DETECTABLE_BY[x.id] ?? "Not established." };
 }
 

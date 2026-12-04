@@ -1875,8 +1875,10 @@
     {
       "id": "EXP-F-saw-flood-after-rain",
       "of": "experience",
-      "detectable": "after",
-      "observable": false
+      "detectable": "today",
+      "observable": true,
+      "limited": true,
+      "pieces": []
     },
     {
       "id": "EXP-F-saw-other-bank-worse",

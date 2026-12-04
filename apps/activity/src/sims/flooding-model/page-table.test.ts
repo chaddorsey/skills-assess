@@ -257,3 +257,32 @@ describe("the table states facts and holds no verdict words", () => {
     }
   });
 });
+
+// Plan 012 unit G7c, the guard for FLOOD_STORM_LENGTHS' rain timing
+// (`rainStartHour` / `rainStopHour`, measured in docs/completion/012-G7b.md with
+// the simulation's defaults: rainStartDay 1, 24 model hours a day). If a page ever
+// sets a key that moves the rain or the clock, the table is wrong for that page
+// and this fails, rather than the experience EXP-F-saw-flood-after-rain
+// silently misreading. As of G7c no page sets any such key (pages.json carries only
+// activeTab, extremeRain, mapType, maxLevees, permeabilityValues, preset, rainStrength,
+// tabs, veryLongStorm, view3d), so this asserts their absence.
+describe("pages.json does not override the rain timing the storm-length table assumes", () => {
+  const TIMING_KEYS = ["rainStartDay", "rainDurationInDays", "rainDuration", "stormDuration", "modelTimeToHours", "timeStep", "speedMult", "simulationLength"];
+  const keysOf = (o: unknown, into: Set<string>): Set<string> => {
+    if (Array.isArray(o)) for (const v of o) keysOf(v, into);
+    else if (o !== null && typeof o === "object") for (const [k, v] of Object.entries(o)) (into.add(k), keysOf(v, into));
+    return into;
+  };
+  it("no page, at any depth, carries a timing key", () => {
+    const keys = keysOf(pages, new Set());
+    for (const k of TIMING_KEYS) expect(keys.has(k), k).toBe(false);
+    // Any other key that reads as rain timing or the clock (case-insensitive).
+    expect([...keys].filter((k) => /(rain|storm).*(start|stop|dur|day|hour|time)|time.*(step|hours)|speed|simulation.*length/i.test(k))).toEqual([]);
+  });
+  it("every storm length has the same start hour and a stop hour of start + 24 x its days", () => {
+    for (const l of FLOOD_STORM_LENGTHS) {
+      expect(l.rainStartHour).toBe(24);
+      expect(l.rainStopHour).toBe(24 + 24 * l.days);
+    }
+  });
+});

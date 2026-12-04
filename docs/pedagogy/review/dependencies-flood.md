@@ -42,8 +42,8 @@ Authored edges by kind and basis (provisional edges, keyed by a proposed gap sta
 | Entry claims (require no other claim) | 12 | ST-F-001, ST-F-002, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-014, ST-F-015, ST-F-019, ST-F-026, ST-F-032 |
 | Top claims (no claim requires them) | 15 | ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-020, ST-F-021, ST-F-023, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032 |
 | Standing alone (both) | 7 | ST-F-002, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-032 |
-| Experiences detectable today | 9 | EXP-F-ran, EXP-F-changed-one-setting, EXP-F-repeated-setup, EXP-F-opened-graph, EXP-F-opened-gauge, EXP-F-moved-time-slider, EXP-F-opened-map-layer, EXP-F-placed-levee, EXP-F-answered-opening |
-| Experiences detectable after | 1 | EXP-F-saw-flood-after-rain |
+| Experiences detectable today | 10 | EXP-F-ran, EXP-F-changed-one-setting, EXP-F-repeated-setup, EXP-F-opened-graph, EXP-F-opened-gauge, EXP-F-moved-time-slider, EXP-F-opened-map-layer, EXP-F-placed-levee, EXP-F-saw-flood-after-rain, EXP-F-answered-opening |
+| Experiences detectable after | 0 |  |
 | Experiences detectable never | 6 | EXP-F-predicted-then-ran, EXP-F-saw-other-bank-worse, EXP-F-compared-given-picture, EXP-F-met-flood-diamond, EXP-F-saw-levees-not-keep-dry, EXP-F-surprising-outcome |
 
 ## The main route, in plain words
@@ -166,9 +166,9 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
   - source: docs/pedagogy/flooding-model/PAGES.md, line 1637, A4P5 text block: "Using the Flood Explorer, you can experiment with where to place levees along the river."
   - needed by: ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-029, ST-F-030, ST-F-031
 - **EXP-F-saw-flood-after-rain**: watched the flooded area keep rising or hold after the rain had stopped
-  - detectable after plan 011 F7: the time course of the flooded area, so a run's area after the rain stopped is in the record; today the record keeps the area at the end only (plan 011 F3: timeCourse.inRecord false)
+  - detectable today: entry `time-course`
   - source: docs/pedagogy/store/misconceptions.json, nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model]: "after the rain has ended"
-  - note: Still not observable after plan 011 F7 (unit G7's decision 1): the record holds the flooded area hour by hour but not when the rain stopped. The owner's ruling of 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), verbatim: "Go with your recommendations on 1-6 above." A short probe will measure the rain's start and stop hour on each flood page, as plan 011 F6 measured the storm words' days; that probe, not yet run, is what will make this experience detectable.
+  - note: Detectable since plan 012 G7c (docs/completion/012-G7c.md). Plan 011 F7 records a run's flooded area hour by hour (a `time-course` entry, written with the page switch facts=1); plan 012 G7b measured when the rain stops (docs/completion/012-G7b.md): hour 24 + 24 x the storm's days (FLOOD_STORM_LENGTHS rainStopHour). The experience is had when a run's recorded area is above 1 acre at an hour at or after that stop hour. A run with no time course does not count. Earlier (G7 decision 1; the owner's ruling of 2026-12-03, plan 012 G10b: "Go with your recommendations on 1-6 above.") it was marked after F7 because the stop hour was not measured.
   - needed by: no edge (listed because a source treats it as formative)
 - **EXP-F-saw-other-bank-worse**: saw a levee on one bank send more water onto the other bank or downstream
   - detectable never: A run's end data hold the flooded area as one total, three gauges' river depths and the water depth at each levee (FloodOutcome in apps/activity/src/sims/flooding-model/run-data.ts), not the water on the far bank or downstream; no plan adds it.

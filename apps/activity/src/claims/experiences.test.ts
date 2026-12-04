@@ -4,6 +4,7 @@
 // detectable. The fixtures are ./load.testkit.ts's (committed files).
 import {
   FLOOD_CLAIM_MAP,
+  FLOOD_STORM_LENGTHS,
   WILDFIRE_CLAIM_MAP,
   type ClaimMapSim,
   type ExperienceFact,
@@ -11,6 +12,8 @@ import {
 import { describe, expect, it } from "vitest";
 import { EXPERIENCE_READER_IDS, WOULD_BE_DETECTABLE_BY, deriveExperiences } from "./experiences";
 import { loadedFixtures } from "./load.testkit";
+import { SyntheticStream, floodPageEntriesWithSeries } from "../sims/flooding-model/facts-fixtures.testkit";
+import type { TimeCourseSeries } from "../evidence/time-course";
 
 const mapOf = (sim: ClaimMapSim) => (sim === "wildfire-model" ? WILDFIRE_CLAIM_MAP : FLOOD_CLAIM_MAP);
 function fact(fixture: string, id: string): ExperienceFact {
@@ -163,7 +166,6 @@ describe("the experiences the record cannot show", () => {
     "wildfire-model": ["EXP-W-saw-fire-cross-fireline", "EXP-W-saw-burn-index", "EXP-W-surprising-outcome", "SK-W-graph-slope"],
     "flooding-model": [
       "EXP-F-predicted-then-ran",
-      "EXP-F-saw-flood-after-rain",
       "EXP-F-saw-other-bank-worse",
       "EXP-F-compared-given-picture",
       "EXP-F-met-flood-diamond",
@@ -185,18 +187,96 @@ describe("the experiences the record cannot show", () => {
       }
     });
   }
-  it("every experience G4 marks `today` has a reader; every `never` has none; the one `after` (F7) is explained", () => {
+  it("every experience G4 marks `today` has a reader; every `never` has none; none is marked `after` any more (G7c)", () => {
     for (const m of [WILDFIRE_CLAIM_MAP, FLOOD_CLAIM_MAP]) {
       for (const e of [...m.experiences, ...m.skills]) {
         if (e.detectable === "today") expect(EXPERIENCE_READER_IDS, e.id).toContain(e.id);
         else expect(EXPERIENCE_READER_IDS, e.id).not.toContain(e.id);
       }
     }
-    expect([...WILDFIRE_CLAIM_MAP.experiences, ...FLOOD_CLAIM_MAP.experiences].filter((e) => e.detectable === "after").map((e) => [e.id, e.after?.unit])).toEqual([
-      ["EXP-F-saw-flood-after-rain", "F7"],
+    expect([...WILDFIRE_CLAIM_MAP.experiences, ...FLOOD_CLAIM_MAP.experiences].filter((e) => e.detectable === "after").map((e) => e.id)).toEqual([]);
+    expect(FLOOD_CLAIM_MAP.experiences.find((e) => e.id === "EXP-F-saw-flood-after-rain")?.detectable).toBe("today");
+  });
+});
+
+// Plan 012 unit G7c: EXP-F-saw-flood-after-rain, read from a run's recorded time
+// course against the rain's stop hour (FLOOD_STORM_LENGTHS.rainStopHour, measured
+// in docs/completion/012-G7b.md). Records are built here (synthetic: a stream of
+// the app's own SimulationStarted / SimulationEnded and a hand-made hourly area
+// series per run, written through the page's time-course path).
+describe("EXP-F-saw-flood-after-rain (G7c)", () => {
+  const POINTS = 337;
+  // An area series of 337 hourly points: `acres` at each hour in [from, to], else 0.
+  const series = (from: number, to: number, acres = 50): TimeCourseSeries => ({
+    points: POINTS,
+    holes: 0,
+    nonFinite: 0,
+    area: Array.from({ length: POINTS }, (_, h) => (h >= from && h <= to ? acres : 0)),
+    gauges: [Array.from({ length: POINTS }, () => 0)],
+  });
+  // `runs`: each a storm length in days and its series (null: no time-course entry).
+  const record = (runs: readonly { storm: number; area: TimeCourseSeries | null }[]) => {
+    const stream = new SyntheticStream();
+    for (const r of runs) stream.run({ rain: "heavy", storm: r.storm });
+    // The record kit wants a series per natural end; a run with none gets one, and its
+    // time-course entry is then dropped, so the record holds a completed run with no time course.
+    const all = floodPageEntriesWithSeries(stream.events, "g7c", "a2p1", runs.map((r) => r.area ?? series(0, 0)));
+    const dropped = all.filter((e) => e.kind === "time-course").flatMap((e, i) => (runs[i]!.area === null ? [e.seq] : []));
+    return all.filter((e) => !dropped.includes(e.seq));
+  };
+  const had = (entries: ReturnType<typeof record>) => {
+    const x = deriveExperiences(entries, FLOOD_CLAIM_MAP)!;
+    const f = x.experiences.find((e) => e.id === "EXP-F-saw-flood-after-rain")!;
+    if (!f.observable) throw new Error("not observable");
+    return f.pieces.map((p) => [p.run, p.detail]);
+  };
+
+  it("the table: the rain starts at hour 24 and stops at 24 + 24 x days (G7b)", () => {
+    expect(FLOOD_STORM_LENGTHS.map((l) => [l.word, l.days, l.rainStartHour, l.rainStopHour])).toEqual([
+      ["short", 1, 24, 48],
+      ["medium", 2, 24, 72],
+      ["long", 3, 24, 96],
+      ["very long", 4, 24, 120],
     ]);
-    const f = fact(F, "EXP-F-saw-flood-after-rain");
-    expect(f.observable).toBe(false);
-    if (!f.observable) expect(f.reason).toMatch(/Plan 011 F7 is in this branch/);
+  });
+  it("a run that floods after the rain stops (Long: stop hour 96) is had, with the stop and last flooded hours", () => {
+    expect(had(record([{ storm: 3, area: series(60, 141) }]))).toEqual([[1, ["rain stopped at hour 96", "flooded until hour 141"]]]);
+  });
+  it("flooded at exactly the stop hour counts; flooded only through the hour before it does not", () => {
+    expect(had(record([{ storm: 3, area: series(60, 96) }])).length).toBe(1);
+    expect(had(record([{ storm: 3, area: series(60, 95) }]))).toEqual([]);
+  });
+  it("a run that floods only while it rains is not had", () => {
+    expect(had(record([{ storm: 2, area: series(30, 60) }]))).toEqual([]);
+  });
+  it("a run with no time course is not had, and does not error", () => {
+    expect(had(record([{ storm: 3, area: null }]))).toEqual([]);
+  });
+  it("a run that never floods (area 1 acre or less) is not had", () => {
+    expect(had(record([{ storm: 3, area: series(0, 336, 1) }]))).toEqual([]);
+  });
+  it("two storm lengths: the same flooded hours (to hour 80) count after a Short storm (stop 48) and not after a Very Long one (stop 120)", () => {
+    const a = series(46, 80);
+    expect(had(record([{ storm: 1, area: a }, { storm: 4, area: a }]))).toEqual([[1, ["rain stopped at hour 48", "flooded until hour 80"]]]);
+  });
+  it("each run is judged by its own storm length, and a run without a series beside one with is skipped", () => {
+    const entries = record([
+      { storm: 2, area: series(30, 71) },
+      { storm: 2, area: null },
+      { storm: 4, area: series(46, 130) },
+    ]);
+    expect(had(entries)).toEqual([[3, ["rain stopped at hour 120", "flooded until hour 130"]]]);
+  });
+  it("the claim map lists it as observable, with no reason to read", () => {
+    const x = deriveExperiences(record([{ storm: 3, area: series(60, 141) }]), FLOOD_CLAIM_MAP)!;
+    expect(x.experiences.find((e) => e.id === "EXP-F-saw-flood-after-rain")!.observable).toBe(true);
+  });
+  it("on the captured a1p7 record (F6's two measured series, both Long storms): had for both runs, last flooded hours 141 and 119", () => {
+    const x = fact("flood-facts-captured-a1p7-two-runs-with-series", "EXP-F-saw-flood-after-rain");
+    if (!x.observable) throw new Error("not observable");
+    expect(x.pieces.map((p) => [p.page, p.run, p.detail])).toEqual([
+      ["a1p7", 1, ["rain stopped at hour 96", "flooded until hour 141"]],
+      ["a1p7", 2, ["rain stopped at hour 96", "flooded until hour 119"]],
+    ]);
   });
 });

@@ -149,7 +149,7 @@
         "targets": [
           "EXP-F-saw-flood-after-rain"
         ],
-        "why": "The same experience. Not observable today: when the rain stops is not in the record; the owner approved on 2026-12-03 a short probe that will measure it."
+        "why": "The same experience. Detectable since plan 012 G7c: the recorded time course of the flooded area is read against the rain's stop hour, which plan 012 G7b measured (docs/completion/012-G7b.md)."
       }
     ]
   },

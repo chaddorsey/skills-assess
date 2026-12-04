@@ -62,12 +62,22 @@ export const FLOOD_SETTING_ORDER = {
 // `SimulationStarted.stormDuration` were 1 and 4 (and the menu items'
 // `data-value` attributes are 1, 2, 3, 4). Until F6 they were `null`
 // (INV line 82 gives only the clamp 1..4).
+// Rain timing (plan 012 unit G7c, from the probe of unit G7b,
+// docs/completion/012-G7b.md, "The measurements" and "Proposal"): on every page
+// and every rain amount measured, the rain starts at simulated hour 24 (day 1,
+// the simulation's `rainStartDay` 1) and stops at hour 24 + 24 x the storm's
+// days. The rain covers hours [rainStartHour, rainStopHour). Hours are simulated
+// hours from the run's start, the index of the time-course entry's `area` series
+// (one point per hour). A sibling table was not needed: the timing is a pure
+// function of the storm length, so it sits in the entry for that length.
+// `apps/activity/src/sims/flooding-model/pages.json` sets no timing key on any
+// page (a test holds that), so the table holds for every page.
 export const FLOOD_STORM_LENGTHS = [
-  { word: "short", days: 1, daysNote: "measured in F6 (rainDurationInDays and SimulationStarted.stormDuration, a5p4): docs/completion/011-F6.md 6(b)" },
-  { word: "medium", days: 2, daysNote: "INV:82 (default rainDuration 2) and INV:213 (default is the medium storm)" },
-  { word: "long", days: 3, daysNote: "fixtures/flooding-model/log-stream-a2p1.jsonl:3,5 (Long, then stormDuration 3); docs/completion/S3.md:360-361" },
-  { word: "very long", days: 4, daysNote: "measured in F6 (rainDurationInDays and SimulationStarted.stormDuration, a5p4): docs/completion/011-F6.md 6(b)" },
-] as const satisfies readonly { readonly word: FloodStormWord; readonly days: number | null; readonly daysNote: string }[];
+  { word: "short", days: 1, daysNote: "measured in F6 (rainDurationInDays and SimulationStarted.stormDuration, a5p4): docs/completion/011-F6.md 6(b)", rainStartHour: 24, rainStopHour: 48 },
+  { word: "medium", days: 2, daysNote: "INV:82 (default rainDuration 2) and INV:213 (default is the medium storm)", rainStartHour: 24, rainStopHour: 72 },
+  { word: "long", days: 3, daysNote: "fixtures/flooding-model/log-stream-a2p1.jsonl:3,5 (Long, then stormDuration 3); docs/completion/S3.md:360-361", rainStartHour: 24, rainStopHour: 96 },
+  { word: "very long", days: 4, daysNote: "measured in F6 (rainDurationInDays and SimulationStarted.stormDuration, a5p4): docs/completion/011-F6.md 6(b)", rainStartHour: 24, rainStopHour: 120 },
+] as const satisfies readonly { readonly word: FloodStormWord; readonly days: number | null; readonly daysNote: string; readonly rainStartHour: number; readonly rainStopHour: number }[];
 
 export interface FloodPageSource {
   // `file:line (item)` of where the page's text says it.
