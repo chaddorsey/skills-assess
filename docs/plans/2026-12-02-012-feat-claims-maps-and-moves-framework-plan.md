@@ -107,7 +107,7 @@ statement is an opinion.' option; triads don't absolutely have to include the cl
 should so we don't cause overt confusion as students gain confidence; not sure about detectable
 signals of interest or flood statements -- we'll need to test as we go."
 
-- [ ] **G14: Affordance tours mapped to claim paths.** For each simulation, a table of affordances
+- [x] **G14: Affordance tours mapped to claim paths.** *(Ticked 2026-12-04: owner approved 27 of 27 tour rows; the visibility follow-up is settled, `docs/completion/012-G14.md` "Visibility follow-up" and the orchestrator's confirmation.)* For each simulation, a table of affordances
   (each tool, control and display a reveal condition names in unit G3: for example the fire line
   tool, helitack, the wind control, the graph and its area line, a gauge tab, the time slider, a map
   layer, the levee tool), and for each a short wordless Hazbot tour on the pattern of plan 009's

@@ -16,9 +16,23 @@
 //  - the prompt area holds no text (a MutationObserver watches it for the whole
 //    test, each observation stamped with the record's last seq);
 //  - the tour ends `finished` and nothing of tier gate or operate is dispatched.
-// The test presses nothing. Screenshots while the ring is on:
-// docs/completion/012-G14-shots/.
-import { mkdirSync } from "node:fs";
+// The test presses nothing.
+//
+// Visibility (G14 visibility follow-up, docs/completion/012-G14.md): between the
+// `pulse` and `clearPulse` entries
+//  - the DOM holds exactly one `.pulse-ring`, on the affordance's control
+//    (its centre within 8 px of the control's, as the bridge locates it);
+//  - one of Hazbot's hands moves at least 20 px from where it was before the
+//    tour, toward the control (the pointing pose: __hazbot.hazbot() hand points);
+//  - the browser's own composited frames (a CDP screencast, each frame stamped
+//    with its own time) inside that window show the ring's colour (#ff8f00) on
+//    the control: at least 30 such pixels in the band around it.
+// The picture in docs/completion/012-G14-shots/ is the in-window frame with the
+// most ring pixels. (A plain page.screenshot is not used: under this machine's
+// headless WebGL a screenshot took 6 to 14 s to complete and landed after the
+// tour had ended.)
+import { mkdirSync, writeFileSync } from "node:fs";
+import { PNG } from "pngjs";
 import { loadavg } from "node:os";
 import type { Page } from "@playwright/test";
 import { ACTION_SPECS, FLOOD_AFFORDANCES, WILDFIRE_AFFORDANCES, type ActionType } from "@hazbot/contracts";
@@ -63,22 +77,79 @@ async function boot(page: Page, url: string): Promise<void> {
   });
 }
 
+// In-page samples every 100 ms: the record's last seq, every ring (anchor and
+// centre), the control's centre as the bridge locates it, and Hazbot's hands.
+async function startSampler(page: Page, anchor: string): Promise<void> {
+  await page.evaluate((a) => {
+    const w = window as any;
+    w.__vis = [];
+    w.__visTimer = setInterval(() => {
+      const rings = [...document.querySelectorAll(".pulse-ring")].map((r) => {
+        const b = (r as HTMLElement).getBoundingClientRect();
+        return { anchor: (r as HTMLElement).dataset.anchor ?? null, cx: b.x + b.width / 2, cy: b.y + b.height / 2 };
+      });
+      const found = w.__hazbot.bridge.anchorRect(a);
+      const control = found?.found ? { cx: found.rect.x + found.rect.width / 2, cy: found.rect.y + found.rect.height / 2, x: found.rect.x, y: found.rect.y, w: found.rect.width, h: found.rect.height } : null;
+      const hb = w.__hazbot.hazbot();
+      w.__vis.push({ t: Date.now(), seq: w.__hazbot.record().at(-1)?.seq ?? 0, rings, control, handL: hb.handL ?? null, handR: hb.handR ?? null });
+    }, 100);
+  }, anchor);
+}
+
+interface Frame { t: number; png: Buffer; scale: number }
+async function startScreencast(page: Page): Promise<{ stop(): Promise<Frame[]> }> {
+  const cdp = await page.context().newCDPSession(page);
+  const frames: Frame[] = [];
+  const viewport = page.viewportSize()!;
+  cdp.on("Page.screencastFrame", (f: any) => {
+    const png = Buffer.from(f.data, "base64");
+    const img = PNG.sync.read(png);
+    frames.push({ t: Math.round(f.metadata.timestamp * 1000), png, scale: img.width / viewport.width });
+    void cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => {});
+  });
+  await cdp.send("Page.startScreencast", { format: "png", everyNthFrame: 1 });
+  return {
+    async stop() {
+      await cdp.send("Page.stopScreencast").catch(() => {});
+      await cdp.detach().catch(() => {});
+      return frames;
+    },
+  };
+}
+
+// Pixels of the ring's colour (#ff8f00, within a tolerance) in a band 12 px wide around the control.
+function ringPixels(frame: Frame, c: { x: number; y: number; w: number; h: number }): number {
+  const img = PNG.sync.read(frame.png);
+  const s = frame.scale;
+  const x0 = Math.max(0, Math.floor((c.x - 12) * s)), y0 = Math.max(0, Math.floor((c.y - 12) * s));
+  const x1 = Math.min(img.width - 1, Math.ceil((c.x + c.w + 12) * s)), y1 = Math.min(img.height - 1, Math.ceil((c.y + c.h + 12) * s));
+  let n = 0;
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      const i = (y * img.width + x) * 4;
+      const r = img.data[i]!, g = img.data[i + 1]!, b = img.data[i + 2]!;
+      if (r >= 235 && g >= 120 && g <= 165 && b <= 60) n++;
+    }
+  }
+  return n;
+}
+
 async function playAndCheck(page: Page, label: string, pageId: string, affordance: string, anchor: string): Promise<void> {
   const t0 = Date.now();
+  await startSampler(page, anchor);
+  const cast = await startScreencast(page);
   // The tour waits from the page's rung entry until its target is settled on screen, then plays.
   expect((await status(page)).visits.map((v) => v.page)).toEqual([pageId]);
   await expect.poll(async () => (await status(page)).visits[0]?.startSeq ?? null, { timeout: LOAD_MS, intervals: [500] }).not.toBeNull();
   notes[`${label}.playingAtS`] = Math.round((Date.now() - t0) / 1000);
-  // The ring is on once the pulse is in the record: the picture is taken then (the tour holds it 3 s).
-  await expect
-    .poll(async () => (await record(page)).some((e) => e.kind === "action-dispatched" && e.source === "script" && e.action.type === "pulse"), { timeout: 60_000, intervals: [100] })
-    .toBe(true);
-  mkdirSync(SHOTS, { recursive: true });
-  // For the picture only (no assertion): give the ring and the pointing arm a moment to be drawn.
-  await page.locator(".pulse-ring").first().waitFor({ state: "visible", timeout: 2000 }).catch(() => {});
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: new URL(`${label}.png`, SHOTS).pathname });
   await expect.poll(async () => (await status(page)).visits[0]?.end ?? null, { timeout: 120_000, intervals: [250] }).toBe("finished");
+  await page.waitForTimeout(1000);
+  const frames = await cast.stop();
+  const vis = await page.evaluate(() => {
+    const w = window as any;
+    clearInterval(w.__visTimer);
+    return w.__vis as { t: number; seq: number; rings: { anchor: string | null; cx: number; cy: number }[]; control: { cx: number; cy: number; x: number; y: number; w: number; h: number } | null; handL: { x: number; y: number } | null; handR: { x: number; y: number } | null }[];
+  });
   const st = await status(page);
   const v = st.visits[0]!;
   expect(st).toMatchObject({ affordance, page: pageId, state: "idle" });
@@ -112,6 +183,44 @@ async function playAndCheck(page: Page, label: string, pageId: string, affordanc
     { type: "clearPulse" },
     { type: "goHome" },
   ]);
+  // Visibility, between the pulse and the clearPulse entries.
+  const pulse = dispatched.find((e) => e.action.type === "pulse")!;
+  const clear = dispatched.find((e) => e.action.type === "clearPulse")!;
+  const lookAt = dispatched.find((e) => e.action.type === "lookAt")!;
+  const during = vis.filter((x) => x.seq >= pulse.seq && x.seq < clear.seq);
+  const before = vis.filter((x) => x.seq < lookAt.seq && x.handL && x.handR);
+  notes[`${label}.visibility`] = { samplesBefore: before.length, samplesDuring: during.length, pulseAt: pulse.at, clearAt: clear.at, frames: frames.length };
+  expect(during.length, `${label}: samples while pulsed`).toBeGreaterThan(0);
+  for (const x of during) {
+    expect(x.rings.map((r) => r.anchor), `${label}: one ring, on ${anchor}, at ${x.t}`).toEqual([anchor]);
+    expect(x.control, `${label}: the control is located`).not.toBeNull();
+    expect(Math.hypot(x.rings[0]!.cx - x.control!.cx, x.rings[0]!.cy - x.control!.cy), `${label}: the ring is on the control`).toBeLessThanOrEqual(8);
+  }
+  // The pointing pose: a hand moves at least 20 px from its place before the tour, toward the control.
+  expect(before.length, `${label}: samples before the tour`).toBeGreaterThan(0);
+  const rest = before.at(-1)!;
+  const control = during[0]!.control!;
+  const moved = during.map((x) =>
+    Math.max(
+      ...(["handL", "handR"] as const).map((k) => {
+        const d = Math.hypot(x[k]!.x - rest[k]!.x, x[k]!.y - rest[k]!.y);
+        const toward = Math.hypot(control.cx - x[k]!.x, control.cy - x[k]!.y) < Math.hypot(control.cx - rest[k]!.x, control.cy - rest[k]!.y);
+        return toward ? d : 0;
+      }),
+    ),
+  );
+  notes[`${label}.handMovedPx`] = Math.round(Math.max(...moved));
+  expect(Math.max(...moved), `${label}: a hand moved toward the control`).toBeGreaterThanOrEqual(20);
+  // The composited frames inside the window show the ring's colour on the control.
+  const inWindow = frames.filter((f) => f.t > pulse.at && f.t < clear.at).map((f) => ({ f, n: ringPixels(f, control) }));
+  const outside = frames.filter((f) => f.t < lookAt.at || f.t > clear.at + 1500).map((f) => ringPixels(f, control));
+  notes[`${label}.frames`] = { inWindow: inWindow.map((x) => [x.f.t - pulse.at, x.n]), outsideMax: outside.length ? Math.max(...outside) : null };
+  expect(inWindow.length, `${label}: composited frames while pulsed`).toBeGreaterThan(0);
+  const best = inWindow.reduce((a, b) => (b.n > a.n ? b : a));
+  expect(best.n, `${label}: ring pixels in the best frame`).toBeGreaterThanOrEqual(30);
+  mkdirSync(SHOTS, { recursive: true });
+  writeFileSync(new URL(`${label}.png`, SHOTS).pathname, best.f.png);
+  notes[`${label}.picture`] = { msAfterPulse: best.f.t - pulse.at, ringPixels: best.n };
   // The prompt area: no text at any time in the test.
   const texts = await page.evaluate(() => (window as any).__promptTexts as { seq: number; text: string }[]);
   notes[`${label}.promptTexts`] = texts;
