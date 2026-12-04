@@ -62,7 +62,7 @@ export interface RatedItem extends ItemCore {
 // RECORDED_DESCRIPTORS: an opening answer). It bears on no indicator, so it is
 // in no packet and weighed by no rule; it is shown to the teacher as written.
 export interface RecordedItem extends ItemCore {
-  readonly descriptor: RecordedDescriptorId;
+  readonly descriptor: "answered-an-opening-question";
   readonly bearsOn: readonly [];
   // Whether it was given before any run of the record started (no completed
   // or abandoned run began before it).
@@ -72,7 +72,17 @@ export interface RecordedItem extends ItemCore {
   readonly text: string;
 }
 
-export type EvidenceItem = RatedItem | RecordedItem;
+// Plan 012, unit G15b: an item of a recorded descriptor that is described by
+// its descriptor and facets only (`asWritten: false`: the opinion answer). It
+// bears on no indicator, is in no packet and is weighed by no rule.
+export interface RecordedChoiceItem extends ItemCore {
+  readonly descriptor: Exclude<RecordedDescriptorId, RecordedItem["descriptor"]>;
+  readonly bearsOn: readonly [];
+  readonly beforeAnyRun?: never;
+  readonly text?: never;
+}
+
+export type EvidenceItem = RatedItem | RecordedItem | RecordedChoiceItem;
 
 export type ItemFacets = { readonly [name: string]: readonly string[] };
 
@@ -88,13 +98,16 @@ export function itemProblem(item: EvidenceItem): string | null {
   if (!EVIDENCE_ITEM_KINDS.some((k) => k.id === item.kind)) return `item ${item.id}: unknown evidence kind "${item.kind}"`;
   if (!(ASSISTANCE_STATES as readonly string[]).includes(item.assistance)) return `item ${item.id}: unknown assistance state "${item.assistance}"`;
   if (item.descriptor === "") return `item ${item.id}: needs a descriptor id`;
-  const recorded = recordedDescriptorById(item.descriptor) !== undefined;
+  const recordedDesc = recordedDescriptorById(item.descriptor);
+  const recorded = recordedDesc !== undefined;
+  const asWritten = recordedDesc?.asWritten === true;
   if (item.bearsOn.length === 0 && !recorded) return `item ${item.id}: bears on no indicator`;
   if (item.bearsOn.length > 0 && recorded) return `item ${item.id}: a recorded descriptor's item bears on no indicator`;
   const extra = item as { beforeAnyRun?: unknown; text?: unknown };
   if (!recorded && (extra.beforeAnyRun !== undefined || extra.text !== undefined)) return `item ${item.id}: only a recorded descriptor's item carries beforeAnyRun or text`;
-  if (recorded && typeof extra.beforeAnyRun !== "boolean") return `item ${item.id}: beforeAnyRun is not true or false`;
-  if (recorded && (typeof extra.text !== "string" || extra.text.trim() === "")) return `item ${item.id}: text is missing or empty`;
+  if (asWritten && typeof extra.beforeAnyRun !== "boolean") return `item ${item.id}: beforeAnyRun is not true or false`;
+  if (asWritten && (typeof extra.text !== "string" || extra.text.trim() === "")) return `item ${item.id}: text is missing or empty`;
+  if (recorded && !asWritten && (extra.beforeAnyRun !== undefined || extra.text !== undefined)) return `item ${item.id}: this recorded descriptor's item carries no beforeAnyRun or text`;
   for (const ref of item.bearsOn) {
     const p = indicatorProblem(ref);
     if (p !== null) return `item ${item.id}: ${p}`;

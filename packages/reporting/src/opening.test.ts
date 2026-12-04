@@ -29,7 +29,8 @@ function entries(): EvidenceEntry[] {
 describe("the opening answer's descriptor", () => {
   // Its wording is checked for design rule 4's words by boundaries.test.ts, which scans this package's source.
   it("is a recorded descriptor: in no rule-facing list, bearing on no indicator", () => {
-    expect(RECORDED_DESCRIPTORS.map((d) => d.id)).toEqual(["answered-an-opening-question"]);
+    // Plan 012, G15b added the opinion answer's recorded descriptor after it.
+    expect(RECORDED_DESCRIPTORS.map((d) => d.id)).toEqual(["answered-an-opening-question", "chose-the-opinion-answer"]);
     const d = recordedDescriptorById("answered-an-opening-question")!;
     expect(d).toMatchObject({ kind: "E5", bearsOn: [], sims: ["wildfire-model", "flooding-model"] });
     expect(descriptorById(d.id)).toBeUndefined();

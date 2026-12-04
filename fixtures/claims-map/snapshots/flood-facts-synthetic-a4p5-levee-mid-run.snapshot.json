@@ -693,7 +693,8 @@
       "responses": [
         "agree",
         "disagree",
-        "wonder"
+        "wonder",
+        "opinion"
       ],
       "posed": false,
       "answered": false,

@@ -9,7 +9,8 @@
 //    conditions (./reveal.ts), every one of them;
 //  - consulted: the student's own events that opened or moved a display the
 //    claim's conditions read;
-//  - stated: answers to the claim's own statement (agree, disagree, wonder).
+//  - stated: answers to the claim's own statement (agree, disagree, wonder);
+//    an opinion answer is named in a limit, never a piece (plan 012 G15b).
 // Each piece carries its assistance state and the record seqs it rests on.
 // "Not observed" is an empty list; a heading that cannot be derived for a claim
 // says so with reasons, and a list that cannot be complete names its limits.
@@ -154,18 +155,28 @@ function producedHeading(record: RecordRead, claim: ClaimMapRecord, all: readonl
 
 const isAnswer = (e: EvidenceEntry): e is StatementAnsweredEntry => e.kind === "statement" && e.response !== null;
 
+// Plan 012, G15b: the owner's ruling 10 of 2026-12-04 ("The claim shouldn't
+// count as observed"): an `opinion` answer ("Can't test -- this statement is an
+// opinion.") is never a `stated` piece, so `claimObserved` (reach.ts) and the
+// menu's `observed` never count it. It is named instead in one limit of the
+// heading, with its seqs, so a reader of the claims map can still find it. A
+// heading with no opinion answer is exactly as before.
+const opinionLimit = (seqs: readonly number[]): ClaimLimit =>
+  lim(
+    "opinion answers",
+    "Answers \"Can't test -- this statement is an opinion.\" to this statement (response opinion) stay in the record at these seqs and are not listed as pieces: by the owner's ruling 10 of 2026-12-04 they do not make the claim observed.",
+    seqs,
+  );
+
 function statedHeading(record: RecordRead, claim: ClaimMapRecord): ClaimHeading<ClaimStatementPiece> {
-  const pieces = record.entries.filter(isAnswer).filter((e) => e.statementId === claim.id).map((e) => ({
-    page: e.rung ?? "",
-    seq: e.seq,
-    posedSeq: e.posedSeq,
-    response: e.response,
-    // Plan 012, G15: an opinion answer has no evidence list, so it cites no run.
-    citedRuns: "evidence" in e ? e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])) : [],
-    assistance: e.assistance,
-    supportSeq: e.supportSeq,
-  }));
-  return derived(pieces, []);
+  const mine = record.entries.filter(isAnswer).filter((e) => e.statementId === claim.id);
+  const opinions = mine.filter((e) => e.response === "opinion").map((e) => e.seq);
+  const pieces = mine.flatMap((e) =>
+    "evidence" in e
+      ? [{ page: e.rung ?? "", seq: e.seq, posedSeq: e.posedSeq, response: e.response, citedRuns: e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])), assistance: e.assistance, supportSeq: e.supportSeq }]
+      : [],
+  );
+  return derived(pieces, opinions.length === 0 ? [] : [opinionLimit(opinions)]);
 }
 
 function predictedHeading(record: RecordRead, claim: ClaimMapRecord): ClaimHeading<ClaimPredictionPiece> {

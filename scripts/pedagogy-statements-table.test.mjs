@@ -78,12 +78,14 @@ test('the flood generator fails when an original differs from statements.json', 
 });
 
 // Plan 012, unit G15: the authored name of the fourth answer reaches the table as `opinion`
-// (no authored statement lists it; this proves the path on a copy).
+// (proved on a copy, with a statement that does not list it). G15b: the committed table lists it for exactly the
+// eight wildfire statements of the owner's ruling 10.
 test('a statement listing "opinion, cannot test" gets `opinion` in its responses', () => {
   const d = tmp();
   const approved = JSON.parse(readFileSync(DEFAULT_APPROVED, 'utf8'));
-  const id = approved.rows.find((r) => r.id.startsWith('ST-W-') && (r.decision === 'approve' || r.decision === 'edit')).id;
   const statements = JSON.parse(readFileSync(DEFAULT_STATEMENTS, 'utf8'));
+  const id = approved.rows.find((r) => r.id.startsWith('ST-W-') && (r.decision === 'approve' || r.decision === 'edit')
+    && !statements.statements.find((x) => x.id === r.id).responses.includes('opinion, cannot test')).id;
   const s = statements.statements.find((x) => x.id === id);
   s.responses = [...s.responses, 'opinion, cannot test'];
   const f = path.join(d, 'statements.json');
@@ -92,5 +94,7 @@ test('a statement listing "opinion, cannot test" gets `opinion` in its responses
   const t = readFileSync(path.join(d, 'o.ts'), 'utf8');
   const row = t.slice(t.indexOf(`id: "${id}"`));
   assert.match(row.slice(0, row.indexOf('},')), /responses: \[[^\]]*"opinion"\]/);
-  assert.equal((readFileSync(DEFAULT_OUT, 'utf8').match(/"opinion"/g) || []).length, 0);
+  const committed = readFileSync(DEFAULT_OUT, 'utf8');
+  const listing = [...committed.matchAll(/id: "([^"]+)",[^}]*?responses: \[[^\]]*"opinion"\]/g)].map((m) => m[1]);
+  assert.deepEqual(listing, ['ST-W-001', 'ST-W-011', 'ST-W-015', 'ST-W-022', 'ST-W-028', 'ST-W-044', 'ST-W-045', 'ST-W-046']);
 });

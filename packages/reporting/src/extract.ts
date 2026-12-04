@@ -48,8 +48,12 @@ export function itemsFromDrafts(record: RecordRead, drafts: readonly ItemDraft[]
     const recorded = rated === undefined ? recordedDescriptorById(d.descriptor) : undefined;
     const desc = rated ?? recorded;
     if (desc === undefined) throw new Error(`unknown descriptor "${d.descriptor}"`);
-    if (recorded !== undefined && (d.beforeAnyRun === undefined || d.text === undefined)) {
+    if (recorded?.asWritten === true && (d.beforeAnyRun === undefined || d.text === undefined)) {
       throw new Error(`${d.descriptor}: a recorded descriptor's item needs beforeAnyRun and text`);
+    }
+    // Plan 012, G15b: a recorded descriptor not shown as written carries neither.
+    if (recorded?.asWritten === false && (d.beforeAnyRun !== undefined || d.text !== undefined)) {
+      throw new Error(`${d.descriptor}: this recorded descriptor's item carries no beforeAnyRun or text`);
     }
     if (rated !== undefined && (d.beforeAnyRun !== undefined || d.text !== undefined)) {
       throw new Error(`${d.descriptor}: only a recorded descriptor's item carries beforeAnyRun or text`);
@@ -78,7 +82,7 @@ export function itemsFromDrafts(record: RecordRead, drafts: readonly ItemDraft[]
       bearsOn: desc.bearsOn,
       ...(d.claim !== undefined ? { claim: d.claim } : {}),
       ...(d.facets !== undefined ? { facets: d.facets } : {}),
-      ...(recorded !== undefined ? { beforeAnyRun: d.beforeAnyRun, text: d.text } : {}),
+      ...(recorded?.asWritten === true ? { beforeAnyRun: d.beforeAnyRun, text: d.text } : {}),
     } as EvidenceItem;
     out.set(id, item);
   }

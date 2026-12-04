@@ -3,8 +3,10 @@
 // answer on the statement card, offered only for a statement whose table row
 // lists `opinion` in `responses`; recorded with no evidence list (and no
 // prediction); carried in the idea state as its own polarity; no verdict.
-// No authored statement lists `opinion` (docs/completion/012-G15.md), so these
-// tests use a test-only table row and the debug handle's `pose(id, responses)`.
+// Most tests use a test-only table row and the debug handle's `pose(id, responses)`.
+// Plan 012, G15b (the owner's ruling 10 of 2026-12-04, "All those statements
+// should offer it"): the statements that are positions of the active triads of
+// kind `opinion` or `cannot-be-tested-here` list `opinion` (docs/completion/012-G15.md).
 import { WILDFIRE_STATEMENTS, type EvidenceEntry, type StatementRow } from "@hazbot/contracts";
 import { beforeEach, describe, expect, it } from "vitest";
 import { statementSignals } from "../engine/facts/statements";
@@ -24,6 +26,9 @@ const ROW = WILDFIRE_STATEMENTS.find((r) => r.id === ST)!;
 const OFFERING: StatementRow = { id: "ST-TEST-OPINION", words: "A test statement, never shown to a student.", nodeId: "K-TEST", nodeKind: "knowledge", pages: ["a2p5"], responses: ["agree", "disagree", "wonder", "opinion"] };
 const NOT_OFFERING: StatementRow = { ...OFFERING, id: "ST-TEST-PLAIN", responses: ["agree", "disagree", "wonder"] };
 const TABLE = [OFFERING, NOT_OFFERING];
+// Plan 012, G15b: the statements that are positions of an active (not retired)
+// triad of kind `opinion` or `cannot-be-tested-here`, in table order.
+const RULING_10 = ["ST-W-001", "ST-W-011", "ST-W-015", "ST-W-022", "ST-W-028", "ST-W-044", "ST-W-045", "ST-W-046", "ST-F-001", "ST-F-002", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-015", "ST-F-020", "ST-F-023", "ST-F-024", "ST-F-027", "ST-F-030"];
 const FORBIDDEN = ["correct", "incorrect", "wrong", "right", "failed", "mistake", "properly", "good", "bad"];
 
 let region: HTMLElement;
@@ -57,9 +62,20 @@ describe("which statements offer it: the row's `responses`", () => {
     expect(offersOpinion(undefined)).toBe(false);
   });
 
-  it("no authored statement lists it today (wildfire and flood tables)", async () => {
+  it("exactly the nineteen statements of ruling 10 list it (wildfire and flood tables; G15b)", async () => {
     const { FLOOD_STATEMENTS } = await import("@hazbot/contracts");
-    expect([...WILDFIRE_STATEMENTS, ...FLOOD_STATEMENTS].filter((r) => (r.responses as readonly string[]).includes("opinion"))).toEqual([]);
+    const listing = [...WILDFIRE_STATEMENTS, ...FLOOD_STATEMENTS].filter((r) => (r.responses as readonly string[]).includes("opinion")).map((r) => r.id);
+    expect(listing).toEqual(RULING_10);
+    // Each keeps Agree, Disagree and Wonder as before, opinion last.
+    for (const r of [...WILDFIRE_STATEMENTS, ...FLOOD_STATEMENTS].filter((x) => RULING_10.includes(x.id))) expect(r.responses.at(-1)).toBe("opinion");
+  });
+
+  it("a real listed statement (ST-W-015, TR-W-07) posed plainly shows the button fourth; the group label is unchanged", () => {
+    const card = createStatementCard(region, record);
+    card.pose("ST-W-015");
+    const group = region.querySelector<HTMLElement>(".statement-card-responses")!;
+    expect([...group.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Agree", "Disagree", "Wonder", OPINION_WORDS]);
+    expect(group.getAttribute("aria-label")).toBe("Agree, disagree or wonder");
   });
 
   it("a statement whose responses do not include it shows no such button; Agree, Disagree, Wonder as before", () => {
@@ -83,6 +99,8 @@ describe("which statements offer it: the row's `responses`", () => {
     expect(buttons[3]!.dataset.testid).toBe("statement-opinion");
     expect(buttons[3]!.dataset.response).toBe("opinion");
     expect(buttons[3]!.disabled).toBe(false);
+    // The owner's ruling 10: the group label does not change with the fourth button.
+    expect(region.querySelector(".statement-card-responses")!.getAttribute("aria-label")).toBe("Agree, disagree or wonder");
   });
 });
 

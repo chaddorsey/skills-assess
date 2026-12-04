@@ -337,6 +337,10 @@ export interface RecordedDescriptor {
   readonly kind: EvidenceItemKind;
   readonly bearsOn: readonly [];
   readonly sims: readonly SimKey[];
+  // True when its item carries the learner's words (`text`) and `beforeAnyRun`
+  // (an opening answer); false when the item is described by its descriptor
+  // and facets only (plan 012 G15b: the opinion answer).
+  readonly asWritten: boolean;
 }
 
 export const RECORDED_DESCRIPTORS = [
@@ -346,6 +350,19 @@ export const RECORDED_DESCRIPTORS = [
     kind: "E5",
     bearsOn: [],
     sims: BOTH,
+    asWritten: true,
+  },
+  // Plan 012, unit G15b: the owner's ruling 10 of 2026-12-04 on the card's
+  // fourth answer: "it should be recorded, since it's evidence of the student's
+  // discriminating between testable claims and opinions." Made by opinion.ts.
+  {
+    id: "chose-the-opinion-answer",
+    description:
+      "Chose \"Can't test -- this statement is an opinion.\" for a statement (facet statement); facet untestableTriads names the triads of kind opinion or cannot-be-tested-here that have it as a position, none when empty (shown as chosen; no rule reads it).",
+    kind: "E3",
+    bearsOn: [],
+    sims: BOTH,
+    asWritten: false,
   },
 ] as const satisfies readonly RecordedDescriptor[];
 

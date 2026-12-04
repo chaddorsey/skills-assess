@@ -10,6 +10,13 @@
 //     and choosing it records the answer with no evidence list and no
 //     prediction.
 // Nothing is run, pressed or operated for the student; no `operate` action.
+//
+// Plan 012, G15b (the owner's ruling 10 of 2026-12-04, "All those statements
+// should offer it"): a second test poses ST-W-015 (a position of triad
+// TR-W-07, kind `opinion`; its table row lists `opinion` since G15b) on A2P5
+// through the debug handle with no second argument, as any posing: the card
+// shows the fourth button under the unchanged group label, and choosing it
+// records the answer with no evidence list and no prediction.
 import type { Page } from "@playwright/test";
 import { ACTION_SPECS, WILDFIRE_STATEMENTS, type ActionType } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -89,5 +96,40 @@ test("A2P5: the opinion answer shows only where offered, and is recorded with no
   const tiers = rec.filter((e) => e.kind === "action-dispatched").map((e) => ACTION_SPECS[e.action.type as ActionType].tier);
   expect(tiers).not.toContain("operate");
   expect(rec.filter((e) => e.kind === "action-rejected" && e.action?.type === "operate")).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test("A2P5: a statement whose row lists `opinion` (ST-W-015, G15b) shows the button when posed normally", async ({ page }) => {
+  test.setTimeout(20 * 60_000);
+  const LISTED = "ST-W-015";
+  const row = WILDFIRE_STATEMENTS.find((r) => r.id === LISTED)!;
+  expect(row.responses).toEqual(["agree", "disagree", "wonder", "opinion"]);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.goto("/?page=a2p5&engine=causal", { waitUntil: "commit" });
+  await page.waitForFunction(() => !!(window as any).__hazbot?.statement && !!(window as any).__hazbot?.engine, undefined, { timeout: 600_000 });
+  const sim = page.frameLocator('[data-testid="sim-frame"]');
+  await expect(sim.locator('[data-testid="start-button"]')).toBeVisible({ timeout: 600_000 });
+  await page.waitForFunction(() => (window as any).__hazbot.bridge.ready(), undefined, { timeout: 600_000 });
+
+  const posed = await h<{ statementId: string; posedSeq: number }>(page, "statement.pose", LISTED);
+  expect(posed.statementId).toBe(LISTED);
+  const card = page.getByTestId("statement-card");
+  await expect(card).toBeVisible();
+  await expect(page.getByTestId("statement-card-text")).toHaveText(row.words);
+  // The owner's ruling 10: the group label does not change.
+  await expect(card.getByRole("group", { name: "Agree, disagree or wonder" }).getByRole("button")).toHaveText(["Agree", "Disagree", "Wonder", OPINION]);
+  const opinion = page.getByTestId("statement-opinion");
+  await expect(opinion).toBeEnabled();
+  await opinion.click();
+  await expect(page.getByTestId("statement-status")).toHaveText("Saved. You can answer again.");
+
+  const rec = await record(page);
+  const statements = rec.filter((e) => e.kind === "statement");
+  expect(statements).toHaveLength(2);
+  expect(statements[1]).toEqual({ seq: statements[1].seq, at: statements[1].at, rung: "a2p5", kind: "statement", statementId: LISTED, posedSeq: posed.posedSeq, response: "opinion", assistance: "prompted-content", supportSeq: null });
+  expect(rec.filter((e) => e.kind === "student-event" && /^Simulation(Started|Ended)$/.test(e.name))).toEqual([]);
+  const tiers = rec.filter((e) => e.kind === "action-dispatched").map((e) => ACTION_SPECS[e.action.type as ActionType].tier);
+  expect(tiers).not.toContain("operate");
   expect(errors).toEqual([]);
 });

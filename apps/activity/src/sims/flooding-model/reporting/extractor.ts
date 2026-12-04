@@ -19,6 +19,7 @@ import {
   bearsOnClaimKind,
   itemsFromDrafts,
   openingDrafts,
+  opinionDrafts,
   runSetDrafts,
   statementDrafts,
   summarise,
@@ -192,6 +193,11 @@ function extract(record: RecordRead): EvidenceItem[] {
   // Plan 010, C11: the opening's answers (shared helper), each marked whether
   // it was given before any run; bearing on no indicator.
   drafts.push(...openingDrafts(entries, { page, runs }));
+
+  // Plan 012, G15b (the owner's ruling 10 of 2026-12-04): each opinion answer
+  // ("Can't test -- this statement is an opinion."), described with no score,
+  // bearing on no indicator.
+  drafts.push(...opinionDrafts(entries, { page }));
 
   return itemsFromDrafts(record, drafts);
 }

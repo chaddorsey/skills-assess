@@ -13,8 +13,9 @@
 // opinion.") makes NO item here, and is never one side of a pair: it is not
 // counted as an answer for or against anything, cites no run, and the
 // descriptor vocabulary (descriptors.ts, the rules files) has no entry for it.
-// So choosing it, or not choosing it, changes no item and no score. Whether
-// reporting should ever describe it is the owner's call (docs/completion/012-G15.md).
+// So choosing it, or not choosing it, changes no item and no score made here.
+// Plan 012, G15b (the owner's ruling 10 of 2026-12-04): it is described,
+// unscored, by opinion.ts (recorded descriptor `chose-the-opinion-answer`).
 
 import type { EvidenceEntry, StatementAnsweredEntry, StatementOpinionEntry, StatementPosedEntry, ThinkingEntry } from "@hazbot/contracts";
 import { STATEMENT_KINDS, type StatementKindRow } from "./claim-kinds.generated";
