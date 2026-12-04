@@ -345,7 +345,7 @@ rule).
   each marked not observable, with the reason, where it cannot.
   **Done when:** each detectable experience has a test on a fixture; the others are listed with
   their reason and the plan or capture that would make them detectable.
-- [ ] **G8: What is within reach.** A pure function from the map and a student's state to the claims
+- [x] **G8: What is within reach.** A pure function from the map and a student's state to the claims
   not yet evidenced whose dependencies are met (or met by an alternative route) and whose reveal
   conditions are available where the student is. Returns a list with reasons, in a fixed order that
   is not a ranking of the student.
@@ -361,7 +361,7 @@ rule).
   (whole-class moves) marked.
   **Done when:** every action type, ladder rung, policy row and family action appears; every row
   names a transition from G6's headings or says it aims at none; the owner has reviewed the sheet.
-- [ ] **G10: The transition menu.** A pure function from a student's state and a claim within reach
+- [x] **G10: The transition menu.** A pure function from a student's state and a claim within reach
   to the candidate moves, least help first, with the guard rules that already bind every move
   (never operates the simulation, no hold, approved wording only, not while a run is open, the
   page's budget). It returns a menu and never a choice.

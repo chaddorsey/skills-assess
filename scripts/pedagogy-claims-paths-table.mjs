@@ -1,0 +1,222 @@
+#!/usr/bin/env node
+// Plan 012, units G8 and G10: write the claims' paths as a contracts table, one per simulation.
+//   node scripts/pedagogy-claims-paths-table.mjs [out.ts]
+// Default out: packages/contracts/src/claims/claim-paths.ts.
+//
+// Inputs (read, never written), per simulation:
+//  - docs/pedagogy/store/authored/dependencies-<sim>.json (G4, owner-reviewed 2026-12-03): the edges and "any of" groups;
+//  - docs/pedagogy/store/authored/triads-<sim>.json (G13, owner-reviewed 2026-12-03): the triads and noTriad;
+//  - docs/pedagogy/store/authored/claims-<sim>.json (G1): which ids are claim records.
+// What is copied: ids, kinds, bases, strengths, routes and groups; for triads their target, serves, kind, needs,
+// retired, positions (ref, proposed, stance, endsAt, where the sign's words come from) and the ids in `fits`.
+// No quote, reasoning, note, flag, plain words or interest cue words is copied: nothing here is shown to a student.
+//
+// Which `requires` edges gate (decision D4: "no inferred edge gates anything before the owner has reviewed it"):
+// every `requires` edge, except those in AWAITING_REVIEW, each of which the authored file itself says the
+// owner's review may not cover. The generator fails if such a sentence is no longer in the file, so that when the
+// owner settles it the list here must be changed with it.
+//
+// Fails (exit 1), naming the item, if: an edge's far end is not a claim record, an experience or a skill of the
+// file; an edge's route names no group or a route the group lacks; a group has a route with no edge; a triad
+// position names neither statement nor proposal; a sign wording a position names is not approved.
+// Output bytes depend on the inputs only (edges in the file's order, triads in the file's order).
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ROOT } from './pedagogy/lib.mjs';
+
+export const DEFAULT_OUT = path.join(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-paths.ts');
+export const TABLES = [
+  { sim: 'wildfire-model', short: 'wildfire', name: 'WILDFIRE_CLAIM_PATHS' },
+  { sim: 'flooding-model', short: 'flood', name: 'FLOOD_CLAIM_PATHS' },
+];
+export const inputsOf = (short) => ({
+  claims: `docs/pedagogy/store/authored/claims-${short}.json`,
+  deps: `docs/pedagogy/store/authored/dependencies-${short}.json`,
+  triads: `docs/pedagogy/store/authored/triads-${short}.json`,
+});
+
+// Requires edges the owner's review of G4 may not cover, each with the words of the authored file that say so
+// (dependencies-<sim>.json `review.applied`).
+export const AWAITING_REVIEW = {
+  'DE-W-26': 'Not established: whether the answer covers DE-W-26',
+};
+
+const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+
+export function edgesOf(short, deps, claimIds) {
+  const exp = new Set((deps.experiences || []).map((e) => e.id));
+  const skills = new Set((deps.skills || []).map((e) => e.id));
+  const groups = new Map((deps.anyOf || []).map((g) => [g.id, g]));
+  const applied = String(deps.review?.applied ?? '');
+  const edges = (deps.edges || []).map((e) => {
+    const toKind = claimIds.has(e.to) ? 'claim' : exp.has(e.to) ? 'experience' : skills.has(e.to) ? 'skill' : null;
+    if (toKind === null) throw new Error(`${short} edge ${e.id}: far end ${e.to} is not a claim record, an experience or a skill`);
+    if (!claimIds.has(e.from)) throw new Error(`${short} edge ${e.id}: ${e.from} is not a claim record`);
+    if (!['requires', 'order-only'].includes(e.strength)) throw new Error(`${short} edge ${e.id}: strength ${e.strength}`);
+    let route = null;
+    if (e.route) {
+      const g = groups.get(e.route.group);
+      if (!g || !g.routes.some((r) => r.id === e.route.route)) throw new Error(`${short} edge ${e.id}: route ${e.route.group}/${e.route.route} is not in anyOf`);
+      route = { group: e.route.group, route: e.route.route };
+    }
+    let awaitingReview = null;
+    if (e.strength === 'requires' && AWAITING_REVIEW[e.id] !== undefined) {
+      if (!applied.includes(AWAITING_REVIEW[e.id])) {
+        throw new Error(`${short} edge ${e.id}: AWAITING_REVIEW quotes "${AWAITING_REVIEW[e.id]}", no longer in review.applied (the owner may have settled it: update AWAITING_REVIEW)`);
+      }
+      awaitingReview = `dependencies-${short}.json review.applied: "${AWAITING_REVIEW[e.id]}"`;
+    }
+    return {
+      id: e.id,
+      from: e.from,
+      to: e.to,
+      toKind,
+      kind: e.kind,
+      basis: e.basis,
+      strength: e.strength,
+      pushedDown: e.pushedDown !== undefined,
+      route,
+      gates: e.strength === 'requires' && awaitingReview === null,
+      awaitingReview,
+    };
+  });
+  for (const id of Object.keys(AWAITING_REVIEW)) {
+    if (id.startsWith(short === 'wildfire' ? 'DE-W-' : 'DE-F-') && !edges.some((e) => e.id === id)) throw new Error(`${short}: AWAITING_REVIEW names ${id}, which is no edge`);
+  }
+  const anyOf = (deps.anyOf || []).map((g) => {
+    for (const r of g.routes) if (!edges.some((e) => e.route?.group === g.id && e.route.route === r.id)) throw new Error(`${short} anyOf ${g.id}: route ${r.id} has no edge`);
+    if (!claimIds.has(g.from)) throw new Error(`${short} anyOf ${g.id}: ${g.from} is not a claim record`);
+    return { id: g.id, from: g.from, routes: g.routes.map((r) => r.id) };
+  });
+  return { edges, anyOf };
+}
+
+const ids = (xs) => (Array.isArray(xs) ? xs.map(String) : []);
+
+export function triadsOf(short, triads) {
+  const sw = new Map((triads.signWordings || []).map((w) => [w.id, w]));
+  return (triads.triads || []).map((t) => {
+    const positions = t.positions.map((p, i) => {
+      const ref = p.statement ?? p.proposal;
+      if (typeof ref !== 'string') throw new Error(`${short} triad ${t.id} position ${i}: names neither statement nor proposal`);
+      const src = p.signWords?.source;
+      let signWords;
+      let wordsInTable;
+      if (src === 'table') (signWords = 'table'), (wordsInTable = !p.proposed);
+      else if (src === 'signWording') {
+        const w = sw.get(p.signWords.id);
+        if (!w || w.approved !== true) throw new Error(`${short} triad ${t.id} position ${i}: sign wording ${p.signWords.id} is not approved`);
+        (signWords = 'sign-wording'), (wordsInTable = !p.proposed);
+      } else if (src === 'proposal') (signWords = 'proposal'), (wordsInTable = false);
+      else throw new Error(`${short} triad ${t.id} position ${i}: signWords source ${src}`);
+      return { ref, proposed: p.proposed === true, stance: p.stance, endsAt: p.endsAt, signWords, wordsInTable };
+    });
+    const f = t.fits || {};
+    return {
+      id: t.id,
+      target: t.target.statement,
+      serves: ids(t.serves),
+      kind: t.kind,
+      needs: ids(t.needs),
+      retired: t.retired !== undefined,
+      withoutTarget: t.withoutTarget !== undefined,
+      positions,
+      fits: {
+        interestSettings: ids(f.interest?.detectable?.settingsVaried),
+        interestWonders: ids(f.interest?.detectable?.wonders),
+        hasReaderWords: ids(f.interest?.needsReader?.words).length > 0,
+        holdsStatements: ids(f.holds?.statements),
+        holdsExperiences: ids(f.holds?.experiences),
+        notYetStatements: ids(f.notYet?.statements),
+        notYetExperiences: ids(f.notYet?.experiences),
+        pages: ids(f.pages),
+        openExplorationOnly: typeof f.openExploration === 'string' && f.openExploration !== '',
+      },
+      alternativeTo: ids(t.alternativeTo),
+    };
+  });
+}
+
+export function buildPaths(sim, short, readFile = readRoot) {
+  const files = inputsOf(short);
+  const claims = JSON.parse(readFile(files.claims));
+  const deps = JSON.parse(readFile(files.deps));
+  const triads = JSON.parse(readFile(files.triads));
+  const claimIds = new Set(claims.claims.map((c) => c.id));
+  const { edges, anyOf } = edgesOf(short, deps, claimIds);
+  return {
+    sim,
+    edges,
+    anyOf,
+    triads: triadsOf(short, triads),
+    noTriad: (triads.noTriad || []).map((n) => String(n.claim)),
+  };
+}
+
+export function render(tables) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-claims-paths-table.mjs` from the owner-reviewed authored files',
+    '// `docs/pedagogy/store/authored/dependencies-<sim>.json` (G4), `triads-<sim>.json` (G13) and `claims-<sim>.json` (G1).',
+    '// Do not edit by hand: change the inputs and rerun the script.',
+    '//',
+    '// Plan 012, units G8 and G10: the dependency edges (with which of them gate, decision D4) and the triad bank, as',
+    '// apps/activity/src/claims/reach.ts and menu.ts read them. Ids, kinds and closed words only; no quote, reasoning,',
+    '// note or plain words, nothing shown to a student. The types are in ./claim-reach.ts.',
+    '',
+    'import type { ClaimPaths } from "./claim-reach";',
+    '',
+  ];
+  const list = (key, rows) => [`  ${JSON.stringify(key)}: [`, ...rows.map((r) => `    ${JSON.stringify(r)},`), '  ],'];
+  for (const t of tables) {
+    L.push(
+      `export const ${t.name}: ClaimPaths = {`,
+      `  "sim": ${JSON.stringify(t.paths.sim)},`,
+      ...list('edges', t.paths.edges),
+      ...list('anyOf', t.paths.anyOf),
+      ...list('triads', t.paths.triads),
+      `  "noTriad": ${JSON.stringify(t.paths.noTriad)},`,
+      '};',
+      '',
+    );
+  }
+  return L.join('\n');
+}
+
+export function build(readFile = readRoot) {
+  return TABLES.map(({ sim, short, name }) => ({ sim, name, paths: buildPaths(sim, short, readFile) }));
+}
+
+export function run(out = DEFAULT_OUT, readFile = readRoot) {
+  const text = render(build(readFile));
+  mkdirSync(path.dirname(out), { recursive: true });
+  writeFileSync(out, text);
+  return out;
+}
+
+// For pedagogy-check: the committed table is what the generator writes now.
+export function checkCommitted(readFile = readRoot) {
+  let want;
+  try {
+    want = render(build(readFile));
+  } catch (e) {
+    return [`G8: ${e.message}`];
+  }
+  let have = null;
+  try {
+    have = readFile(path.relative(ROOT, DEFAULT_OUT));
+  } catch {
+    return ['G8: packages/contracts/src/claims/claim-paths.ts is missing (run node scripts/pedagogy-claims-paths-table.mjs)'];
+  }
+  return have === want ? [] : ['G8: packages/contracts/src/claims/claim-paths.ts differs from what the generator writes from the authored files (rerun node scripts/pedagogy-claims-paths-table.mjs)'];
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  try {
+    const [o] = process.argv.slice(2);
+    console.log(`wrote ${path.relative(ROOT, run(o || DEFAULT_OUT))}`);
+  } catch (e) {
+    console.error(`pedagogy-claims-paths-table: ${e.message}`);
+    process.exit(1);
+  }
+}

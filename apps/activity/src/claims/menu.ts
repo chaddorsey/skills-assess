@@ -1,0 +1,206 @@
+// Plan 012, unit G10: the transition menu. A pure function from a student's
+// state (G8's facts, which carry G6's headings and G7's experiences), one claim
+// within reach, and optionally what the student has shown interest in, to the
+// menu of moves (G9, claim-moves.ts) that could help the student progress
+// toward that claim, and the triads of the bank (G13) that serve it. It
+// returns options with reasons; it never chooses, scores or ranks by merit.
+// Mounted nowhere; nothing outside src/claims imports it (unchanged.test.ts).
+//
+// How a move enters the menu (each step reads data; no new matching rule):
+//  - only moves whose G9 entry says `menu.offered` (never a hold, a cover or
+//    an operation: G9 marks every gate and operate tier not offered) and whose
+//    `where` names the claim's simulation;
+//  - scope "statement": the move poses a statement by id, so it is offered for
+//    the claim's own statement;
+//  - scope "items": the move draws attention to G3 items (G9 `reaches`); it is
+//    offered when those meet the claim's own G3 items (the settings and tools
+//    it varies, the displays it reads; a counterpart's for a misconception that
+//    points at one), or when they meet the G4 affordances of an experience at
+//    the far end of an edge G8 reports not yet observed;
+//  - scope "any-claim": offered for every claim (the heading it feeds says what
+//    for).
+// Each item says which headings it would feed and what each holds now, the
+// claim's items it is about, the edges it addresses, the triads that use the
+// statement it poses, the channels that can set it going, the switches it
+// needs, and every reason it cannot be used now. Order: least help first (the
+// move's lowest ladder rung; plan G10), moves with no rung after, ties in the
+// moves table's order. That orders moves by the help they give, not by merit.
+//
+// Triads (MenuTriadFit): every triad of the bank, not retired, whose `serves`
+// names the claim, with its own `fits` data set against the state by id only:
+// interest (set membership with the interest supplied), the statements it
+// says the student holds or has not yet (observed = G6 produced or stated
+// pieces, the owner's answer 2 on G4), whether its pages include this one,
+// which of its signs have no wording in a table, and the units it needs. The
+// triad file's experience names are not G4's ids, and no data maps one onto
+// the other, so they are listed, not evaluated.
+import {
+  FLOOD_STATEMENTS,
+  MOVES,
+  MOVES_NOT_BUILT,
+  WILDFIRE_STATEMENTS,
+  type ClaimMap,
+  type ClaimMapRecord,
+  type ClaimPaths,
+  type ClaimsWithinReach,
+  type EvidenceHeading,
+  type HeadingPresence,
+  type MenuInterest,
+  type MenuItem,
+  type MenuNotNow,
+  type MenuTriadFit,
+  type MoveChannel,
+  type MoveEntry,
+  type PageSwitch,
+  type TransitionMenu,
+} from "@hazbot/contracts";
+import { poseableOn, WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
+
+export interface MenuOptions {
+  // What the student has shown interest in (G13 `fits.interest.detectable`).
+  readonly interest?: MenuInterest;
+  // Which page switches are on, when known. A switch known to be off is a
+  // reason the move is not available now; an unknown one is only listed.
+  readonly switches?: Partial<Readonly<Record<PageSwitch, boolean>>>;
+  // The moves table (default: G9's MOVES).
+  readonly moves?: readonly MoveEntry[];
+}
+
+const CHOOSER_CHANNELS: readonly MoveChannel[] = ["rule", "proposal", "script", "student"];
+
+// The claim's own G3 items: varied settings and tools, and displays read (a
+// counterpart's for a misconception that points at one, as G6 evaluates it).
+function itemsOf(record: ClaimMapRecord, map: ClaimMap): { readonly varied: readonly string[]; readonly displays: readonly string[] } {
+  let reveal = record.reveal;
+  if (reveal.kind === "see-counterpart") reveal = map.claims.find((c) => c.id === (reveal as { counterpart: string }).counterpart)?.reveal ?? reveal;
+  if (reveal.kind !== "conditions") return { varied: [], displays: [] };
+  const varied = [...new Set(reveal.vary.map((v) => v.id))];
+  const displays = [...new Set(reveal.read.map((r) => r.display))];
+  return { varied, displays };
+}
+
+function onPage(move: MoveEntry, sim: ClaimMap["sim"], page: string | null): boolean {
+  const w = move.where.find((x) => x.sim === sim);
+  if (!w) return false;
+  return w.pages === "every" ? page !== null : page !== null && w.pages.includes(page);
+}
+
+const statementPages = (sim: ClaimMap["sim"], id: string): readonly string[] =>
+  ((sim === "wildfire-model" ? WILDFIRE_STATEMENTS : FLOOD_STATEMENTS) as readonly { readonly id: string; readonly pages: readonly string[] }[]).find((s) => s.id === id)?.pages ?? [];
+
+const STATEMENT_ROW_MOVES = new Set(["pose:card", "pose:sibling-sign"]);
+
+export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: ClaimsWithinReach, claim: string, options: MenuOptions = {}): TransitionMenu {
+  if (paths.sim !== map.sim || reach.sim !== map.sim) throw new Error(`deriveTransitionMenu: the map is of ${map.sim}, the paths of ${paths.sim}, the reach of ${reach.sim}`);
+  const facts = reach.claims.find((c) => c.id === claim);
+  const record = map.claims.find((c) => c.id === claim);
+  if (!facts || !record) throw new Error(`deriveTransitionMenu: ${claim} is not a claim of the ${map.sim} map`);
+  if (!facts.inReach) throw new Error(`deriveTransitionMenu: ${claim} is not within reach (${facts.outOfReachBecause.map((r) => r.kind).join(", ")})`);
+  const sim = map.sim;
+  const page = reach.page;
+  const moves = options.moves ?? MOVES;
+  const interest = options.interest;
+  const interestSupplied = interest !== undefined && ((interest.settings?.length ?? 0) > 0 || (interest.statements?.length ?? 0) > 0);
+  const observed = (id: string): "observed" | "not-observed" => {
+    const c = reach.claims.find((x) => x.id === id);
+    return c && (c.evidence.produced === "pieces" || c.evidence.stated === "pieces") ? "observed" : "not-observed";
+  };
+
+  // The bank's triads that serve the claim.
+  const serving = paths.triads.filter((t) => !t.retired && t.serves.includes(claim));
+  const triads = serving.map(
+    (t): MenuTriadFit => ({
+      triad: t.id,
+      kind: t.kind,
+      interestSettings: t.fits.interestSettings.filter((s) => interest?.settings?.includes(s) === true),
+      interestStatements: t.fits.interestWonders.filter((s) => interest?.statements?.includes(s) === true),
+      holds: t.fits.holdsStatements.map((statement) => ({ statement, status: observed(statement) })),
+      notYet: t.fits.notYetStatements.map((statement) => ({ statement, status: observed(statement) })),
+      experiencesNotEvaluated: [...new Set([...t.fits.holdsExperiences, ...t.fits.notYetExperiences])],
+      onPage: page !== null && t.fits.pages.includes(page),
+      signsNotInTable: t.positions.filter((p) => !p.wordsInTable).map((p) => p.ref),
+      needs: t.needs,
+      openExplorationOnly: t.fits.openExplorationOnly,
+    }),
+  );
+
+  const { varied, displays } = itemsOf(record, map);
+  const claimItems = [...varied, ...displays];
+  const presenceOf = (h: EvidenceHeading): HeadingPresence => facts.evidence[h];
+  // Edges G8 reports not observed whose far end is an experience or skill with G4 affordances.
+  const openEdges = [...facts.notGating, ...facts.requires, ...facts.anyOf.flatMap((g) => g.routes.flatMap((r) => r.edges))].filter(
+    (f) => f.status === "not-observed" && f.toKind !== "claim",
+  );
+  const affordancesOf = (id: string): readonly string[] => [...map.experiences, ...map.skills].find((x) => x.id === id)?.affordances ?? [];
+  const poseable = sim === "wildfire-model" && page !== null ? new Set(poseableOn(WILDFIRE_STATEMENT_POLICY, page).map((p) => p.statementId)) : null;
+
+  const items: { readonly item: MenuItem; readonly index: number }[] = [];
+  moves.forEach((move, index) => {
+    if (!move.menu.offered || move.scope === "none") return;
+    if (!move.where.some((w) => w.sim === sim)) return;
+    let about: string[] = [];
+    let addresses: string[] = [];
+    let feeds: EvidenceHeading[] = [...move.aimsAt];
+    if (move.scope === "statement") about = [claim];
+    else if (move.scope === "items") {
+      about = claimItems.filter((i) => move.reaches.includes(i));
+      addresses = [...new Set(openEdges.filter((f) => affordancesOf(f.to).some((a) => move.reaches.includes(a))).map((f) => f.edge))];
+      if (about.length === 0 && addresses.length === 0) return;
+      // Attention to a setting or tool feeds produced; to a display, consulted.
+      feeds = feeds.filter((h) => (h === "produced" ? about.some((i) => varied.includes(i)) || addresses.length > 0 : h === "consulted" ? about.some((i) => displays.includes(i)) || addresses.length > 0 : true));
+    }
+    const notNow: MenuNotNow[] = [];
+    if (!onPage(move, sim, page)) notNow.push({ kind: "page", page });
+    for (const s of move.switches) if (options.switches?.[s] === false) notNow.push({ kind: "switch-off", switch: s });
+    if (move.scope === "statement") {
+      if (page === null || !statementPages(sim, claim).includes(page)) notNow.push({ kind: "statement-not-on-page", statement: claim, page });
+      else if (STATEMENT_ROW_MOVES.has(move.id) && poseable !== null && !poseable.has(claim)) notNow.push({ kind: "statement-not-poseable", statement: claim, page });
+    }
+    const fed = feeds.map((heading) => ({ heading, now: presenceOf(heading) }));
+    if (fed.length > 0 && fed.every((f) => f.now === "not-derivable")) for (const f of fed) notNow.push({ kind: "heading-not-derivable", heading: f.heading });
+    // Flood has no engine (its adapter names none): neither the engine's rules
+    // nor an external proposal reach a flood page.
+    const channels = sim === "flooding-model" ? move.channels.filter((c) => c !== "rule" && c !== "proposal") : move.channels;
+    if (!channels.some((c) => CHOOSER_CHANNELS.includes(c))) notNow.push({ kind: "no-chooser-channel", channels });
+    items.push({
+      index,
+      item: {
+        move: move.id,
+        rung: move.rung,
+        feeds: fed,
+        about,
+        addresses,
+        triads: move.scope === "statement" ? serving.filter((t) => t.positions.some((p) => p.ref === claim)).map((t) => t.id) : [],
+        channels,
+        needsSwitches: move.switches,
+        notNow,
+      },
+    });
+  });
+  items.sort((a, b) => {
+    const ra = a.item.rung ?? Number.POSITIVE_INFINITY;
+    const rb = b.item.rung ?? Number.POSITIVE_INFINITY;
+    return ra !== rb ? ra - rb : a.index - b.index;
+  });
+
+  // Plan-anticipated moves that are not built and would serve this claim.
+  const notBuilt = MOVES_NOT_BUILT.filter((n) => {
+    switch (n.id) {
+      case "affordance-tour":
+        return claimItems.length > 0;
+      case "cannot-test-answer":
+        return serving.some((t) => t.needs.includes("G15"));
+      case "dispute-triad":
+        return serving.length > 0;
+      case "system-view-question":
+        return true;
+      case "flood-posing-rule":
+        return sim === "flooding-model";
+      default:
+        return false;
+    }
+  }).map((n) => ({ id: n.id, unit: n.unit }));
+
+  return { sim, page, claim, interestSupplied, order: "least-help-then-moves-table", items: items.map((x) => x.item), triads, notBuilt };
+}
+

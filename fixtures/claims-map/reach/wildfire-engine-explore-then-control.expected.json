@@ -1,0 +1,4533 @@
+{
+  "page": "a2p3",
+  "reach": {
+    "sim": "wildfire-model",
+    "page": "a2p3",
+    "order": "claims-file",
+    "withinReach": [
+      "ST-W-003",
+      "ST-W-006",
+      "ST-W-008",
+      "ST-W-011",
+      "ST-W-012",
+      "ST-W-013",
+      "ST-W-014",
+      "ST-W-015",
+      "ST-W-016",
+      "ST-W-018",
+      "ST-W-020"
+    ],
+    "claims": [
+      {
+        "id": "ST-W-001",
+        "inReach": false,
+        "evidence": {
+          "predicted": "pieces",
+          "produced": "pieces",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p2",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p1",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-W-003",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": "ST-W-011",
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-W-006",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-W-16",
+            "to": "ST-W-001",
+            "toKind": "claim",
+            "strength": "order-only",
+            "gates": false,
+            "status": "observed",
+            "reason": null
+          }
+        ],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p2",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p1",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-W-007",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "cannot-show",
+          "via": null,
+          "missing": [],
+          "inFullOn": []
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-008",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-W-010",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "pieces",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [
+          {
+            "edge": "DE-W-06",
+            "to": "ST-W-001",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": true,
+            "status": "observed",
+            "reason": null
+          }
+        ],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p2",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p1",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-W-011",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-W-17",
+            "to": "ST-W-006",
+            "toKind": "claim",
+            "strength": "order-only",
+            "gates": false,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-W-012",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": "ST-W-011",
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-W-013",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": "ST-W-011",
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-W-014",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": "ST-W-011",
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-W-015",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": "ST-W-011",
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-W-016",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-W-18",
+            "to": "ST-W-011",
+            "toKind": "claim",
+            "strength": "order-only",
+            "gates": false,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a3p2",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p1",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-W-018",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a3p2",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p1",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-W-020",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": "ST-W-011",
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-W-021",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [
+          {
+            "edge": "DE-W-13",
+            "to": "ST-W-016",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": true,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-part-only",
+          "via": null,
+          "missing": [
+            "vegetation Forest With Suppression"
+          ],
+          "inFullOn": [
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "requires",
+            "edge": "DE-W-13",
+            "to": "ST-W-016",
+            "status": "not-observed"
+          },
+          {
+            "kind": "page",
+            "reveals": "in-part-only"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-022",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-part-only",
+          "via": "ST-W-021",
+          "missing": [
+            "vegetation Forest With Suppression"
+          ],
+          "inFullOn": [
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "in-part-only"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-024",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [
+          {
+            "edge": "DE-W-01",
+            "to": "ST-W-001",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": true,
+            "status": "observed",
+            "reason": null
+          },
+          {
+            "edge": "DE-W-02",
+            "to": "ST-W-006",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": true,
+            "status": "not-observed",
+            "reason": null
+          },
+          {
+            "edge": "DE-W-03",
+            "to": "ST-W-016",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": true,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-W-19",
+            "to": "ST-W-021",
+            "toKind": "claim",
+            "strength": "order-only",
+            "gates": false,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-part-only",
+          "via": null,
+          "missing": [
+            "display burn-index"
+          ],
+          "inFullOn": [
+            "a3p4",
+            "a3p5",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "requires",
+            "edge": "DE-W-02",
+            "to": "ST-W-006",
+            "status": "not-observed"
+          },
+          {
+            "kind": "requires",
+            "edge": "DE-W-03",
+            "to": "ST-W-016",
+            "status": "not-observed"
+          },
+          {
+            "kind": "page",
+            "reveals": "in-part-only"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-027",
+        "inReach": false,
+        "evidence": {
+          "predicted": "pieces",
+          "produced": "pieces",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [
+          {
+            "edge": "DE-W-04",
+            "to": "ST-W-001",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": true,
+            "status": "observed",
+            "reason": null
+          },
+          {
+            "edge": "DE-W-05",
+            "to": "ST-W-006",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": true,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a2p3",
+            "a2p4",
+            "a2p5",
+            "a3p2",
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p1",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          },
+          {
+            "kind": "requires",
+            "edge": "DE-W-05",
+            "to": "ST-W-006",
+            "status": "not-observed"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-028",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [
+          {
+            "edge": "DE-W-12",
+            "to": "ST-W-021",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": true,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-W-20",
+            "to": "ST-W-024",
+            "toKind": "claim",
+            "strength": "order-only",
+            "gates": false,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-part-only",
+          "via": null,
+          "missing": [
+            "vegetation Forest With Suppression"
+          ],
+          "inFullOn": [
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "requires",
+            "edge": "DE-W-12",
+            "to": "ST-W-021",
+            "status": "not-observed"
+          },
+          {
+            "kind": "page",
+            "reveals": "in-part-only"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-036",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-W-21",
+            "to": "ST-W-028",
+            "toKind": "claim",
+            "strength": "order-only",
+            "gates": false,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "page": {
+          "page": "a2p3",
+          "reveals": "not-offered",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "not-offered"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-037",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "not-offered",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "not-offered"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-038",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "cannot-show",
+          "via": null,
+          "missing": [],
+          "inFullOn": []
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-039",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-W-14",
+            "to": "SK-W-graph-slope",
+            "toKind": "skill",
+            "strength": "order-only",
+            "gates": false,
+            "status": "cannot-observe",
+            "reason": "No fact reads how a student reads the graph; the nearest the record holds is an answer to the representation statements ST-W-019 and ST-W-040 (a statement entry), which says what the student agreed to, not what they can read."
+          },
+          {
+            "edge": "DE-W-22",
+            "to": "ST-W-028",
+            "toKind": "claim",
+            "strength": "order-only",
+            "gates": false,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "page": {
+          "page": "a2p3",
+          "reveals": "not-offered",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "not-offered"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-041",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-W-23",
+            "to": "ST-W-036",
+            "toKind": "claim",
+            "strength": "order-only",
+            "gates": false,
+            "status": "not-observed",
+            "reason": null
+          },
+          {
+            "edge": "DE-W-24",
+            "to": "ST-W-039",
+            "toKind": "claim",
+            "strength": "order-only",
+            "gates": false,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "page": {
+          "page": "a2p3",
+          "reveals": "not-offered",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "not-offered"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-044",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [
+          {
+            "edge": "DE-W-07",
+            "to": "ST-W-001",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": true,
+            "status": "observed",
+            "reason": null
+          }
+        ],
+        "anyOf": [
+          {
+            "group": "ANY-W-044-tools",
+            "routes": [
+              {
+                "route": "fire-line",
+                "edges": [
+                  {
+                    "edge": "DE-W-08",
+                    "to": "EXP-W-used-fireline",
+                    "toKind": "experience",
+                    "strength": "requires",
+                    "gates": true,
+                    "status": "not-observed",
+                    "reason": null
+                  }
+                ],
+                "complete": false
+              },
+              {
+                "route": "helitack",
+                "edges": [
+                  {
+                    "edge": "DE-W-09",
+                    "to": "EXP-W-used-helitack",
+                    "toKind": "experience",
+                    "strength": "requires",
+                    "gates": true,
+                    "status": "not-observed",
+                    "reason": null
+                  }
+                ],
+                "complete": false
+              }
+            ],
+            "completeRoutes": []
+          }
+        ],
+        "notGating": [
+          {
+            "edge": "DE-W-15",
+            "to": "ST-W-036",
+            "toKind": "claim",
+            "strength": "order-only",
+            "gates": false,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "page": {
+          "page": "a2p3",
+          "reveals": "not-offered",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "any-of",
+            "group": "ANY-W-044-tools"
+          },
+          {
+            "kind": "page",
+            "reveals": "not-offered"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-045",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [
+          {
+            "group": "ANY-W-045-tools",
+            "routes": [
+              {
+                "route": "fire-line",
+                "edges": [
+                  {
+                    "edge": "DE-W-10",
+                    "to": "EXP-W-used-fireline",
+                    "toKind": "experience",
+                    "strength": "requires",
+                    "gates": true,
+                    "status": "not-observed",
+                    "reason": null
+                  }
+                ],
+                "complete": false
+              },
+              {
+                "route": "helitack",
+                "edges": [
+                  {
+                    "edge": "DE-W-11",
+                    "to": "EXP-W-used-helitack",
+                    "toKind": "experience",
+                    "strength": "requires",
+                    "gates": true,
+                    "status": "not-observed",
+                    "reason": null
+                  }
+                ],
+                "complete": false
+              }
+            ],
+            "completeRoutes": []
+          }
+        ],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "not-offered",
+          "via": "ST-W-044",
+          "missing": [],
+          "inFullOn": [
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "any-of",
+            "group": "ANY-W-045-tools"
+          },
+          {
+            "kind": "page",
+            "reveals": "not-offered"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-049",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-part-only",
+          "via": null,
+          "missing": [
+            "vegetation Forest With Suppression"
+          ],
+          "inFullOn": [
+            "a3p3",
+            "a3p4",
+            "a3p5",
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "in-part-only"
+          }
+        ]
+      },
+      {
+        "id": "ST-W-050",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [
+          {
+            "edge": "DE-W-27",
+            "to": "EXP-W-used-fireline",
+            "toKind": "experience",
+            "strength": "requires",
+            "gates": true,
+            "status": "not-observed",
+            "reason": null
+          }
+        ],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-W-26",
+            "to": "ST-W-006",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": false,
+            "status": "not-observed",
+            "reason": "dependencies-wildfire.json review.applied: \"Not established: whether the answer covers DE-W-26\""
+          }
+        ],
+        "page": {
+          "page": "a2p3",
+          "reveals": "in-part-only",
+          "via": null,
+          "missing": [
+            "tool fireline-button"
+          ],
+          "inFullOn": [
+            "a4p4",
+            "a4p6",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "requires",
+            "edge": "DE-W-27",
+            "to": "EXP-W-used-fireline",
+            "status": "not-observed"
+          },
+          {
+            "kind": "page",
+            "reveals": "in-part-only"
+          }
+        ]
+      }
+    ]
+  },
+  "menus": {
+    "ST-W-003": {
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "claim": "ST-W-003",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "ladder:thinking-box",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-tab",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-line",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "model=recorded"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:burned-region",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:card",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-003"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-06"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:sibling-sign",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-003"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-06"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "reveal:graph",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-W-06",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "affordance-tour",
+          "unit": "G14"
+        },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        }
+      ]
+    },
+    "ST-W-006": {
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "claim": "ST-W-006",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "ladder:thinking-box",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:setup-button",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "wind-speed"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-tab",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-line",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "model=recorded"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:card",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-006"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-03"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-006",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "pose:sibling-sign",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-006"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-03"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-006",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "wind-speed",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "wind-speed",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "reveal:graph",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-W-03",
+          "kind": "rival-pair-plus-third",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-006",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran",
+            "read-the-graph"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "affordance-tour",
+          "unit": "G14"
+        },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        }
+      ]
+    },
+    "ST-W-008": {
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "claim": "ST-W-008",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "ladder:thinking-box",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-tab",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-line",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "model=recorded"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:card",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-008"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-05"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-008",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "pose:sibling-sign",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-008"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-05"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-008",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "reveal:graph",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-W-05",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [
+            {
+              "statement": "ST-W-006",
+              "status": "not-observed"
+            }
+          ],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "compared-two-zones-or-runs"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "affordance-tour",
+          "unit": "G14"
+        },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        }
+      ]
+    },
+    "ST-W-011": {
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "claim": "ST-W-011",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "ladder:thinking-box",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-tab",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-line",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "model=recorded"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:burned-region",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:card",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-011"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-04",
+            "TR-W-05",
+            "TR-W-06",
+            "TR-W-07",
+            "TR-W-20"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-011",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "pose:sibling-sign",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-011"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-04",
+            "TR-W-05",
+            "TR-W-06",
+            "TR-W-07",
+            "TR-W-20"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-011",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "reveal:graph",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-W-04",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran",
+            "compared-two-zones-or-runs"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        },
+        {
+          "triad": "TR-W-05",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [
+            {
+              "statement": "ST-W-006",
+              "status": "not-observed"
+            }
+          ],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "compared-two-zones-or-runs"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        },
+        {
+          "triad": "TR-W-06",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        },
+        {
+          "triad": "TR-W-07",
+          "kind": "opinion",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran"
+          ],
+          "onPage": true,
+          "signsNotInTable": [
+            "PROP-W-O2"
+          ],
+          "needs": [
+            "G15"
+          ],
+          "openExplorationOnly": false
+        },
+        {
+          "triad": "TR-W-20",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "affordance-tour",
+          "unit": "G14"
+        },
+        {
+          "id": "cannot-test-answer",
+          "unit": "G15"
+        },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        }
+      ]
+    },
+    "ST-W-012": {
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "claim": "ST-W-012",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "ladder:thinking-box",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-tab",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-line",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "model=recorded"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:burned-region",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:card",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-012"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-04",
+            "TR-W-20"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-012",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "pose:sibling-sign",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-012"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-04",
+            "TR-W-20"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-012",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "reveal:graph",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-W-04",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran",
+            "compared-two-zones-or-runs"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        },
+        {
+          "triad": "TR-W-20",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "affordance-tour",
+          "unit": "G14"
+        },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        }
+      ]
+    },
+    "ST-W-013": {
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "claim": "ST-W-013",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "ladder:thinking-box",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-tab",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-line",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "model=recorded"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:burned-region",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:card",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-013"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-04"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-013",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "pose:sibling-sign",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-013"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-04"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-013",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "reveal:graph",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-W-04",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran",
+            "compared-two-zones-or-runs"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "affordance-tour",
+          "unit": "G14"
+        },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        }
+      ]
+    },
+    "ST-W-014": {
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "claim": "ST-W-014",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "ladder:thinking-box",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-tab",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-line",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "model=recorded"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:burned-region",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:card",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-014"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-05"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-014",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "pose:sibling-sign",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-014"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-05"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-014",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "reveal:graph",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-W-05",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [
+            {
+              "statement": "ST-W-006",
+              "status": "not-observed"
+            }
+          ],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "compared-two-zones-or-runs"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "affordance-tour",
+          "unit": "G14"
+        },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        }
+      ]
+    },
+    "ST-W-015": {
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "claim": "ST-W-015",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "ladder:thinking-box",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-tab",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-line",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "model=recorded"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:burned-region",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:card",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-015"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-07"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-015",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "pose:sibling-sign",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-015"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-07"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-015",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "reveal:graph",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-W-07",
+          "kind": "opinion",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran"
+          ],
+          "onPage": true,
+          "signsNotInTable": [
+            "PROP-W-O2"
+          ],
+          "needs": [
+            "G15"
+          ],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "affordance-tour",
+          "unit": "G14"
+        },
+        {
+          "id": "cannot-test-answer",
+          "unit": "G15"
+        },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        }
+      ]
+    },
+    "ST-W-016": {
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "claim": "ST-W-016",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "ladder:thinking-box",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:setup-button",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "vegetation"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-tab",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-line",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "model=recorded"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:card",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-016"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-08"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-016",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "pose:sibling-sign",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-016"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-08"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-016",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "vegetation",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "vegetation",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "reveal:graph",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-W-08",
+          "kind": "rival-pair-plus-third",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-016",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "read-the-graph"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "affordance-tour",
+          "unit": "G14"
+        },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        }
+      ]
+    },
+    "ST-W-018": {
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "claim": "ST-W-018",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "ladder:thinking-box",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:setup-button",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "vegetation"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-tab",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-line",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "model=recorded"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:burned-region",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:card",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-018"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-09"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-018",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "pose:sibling-sign",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-018"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-09"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-018",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "vegetation",
+            "map",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "vegetation",
+            "map",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "reveal:graph",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-W-09",
+          "kind": "rival-pair-plus-third",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "affordance-tour",
+          "unit": "G14"
+        },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        }
+      ]
+    },
+    "ST-W-020": {
+      "sim": "wildfire-model",
+      "page": "a2p3",
+      "claim": "ST-W-020",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "ladder:thinking-box",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-tab",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:graph-line",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "model=recorded"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "ladder:burned-region",
+          "rung": 1,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "rule",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:card",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-020"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-06",
+            "TR-W-20"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-020",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "pose:sibling-sign",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-020"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-06",
+            "TR-W-20"
+          ],
+          "channels": [
+            "rule",
+            "proposal",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "engine=causal",
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-020",
+              "page": "a2p3"
+            }
+          ]
+        },
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "spark-position",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "reveal:graph",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script",
+            "proposal"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-W-06",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        },
+        {
+          "triad": "TR-W-20",
+          "kind": "two-rivals",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-W-011",
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [
+            "placed-spark-and-ran"
+          ],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "affordance-tour",
+          "unit": "G14"
+        },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        }
+      ]
+    }
+  }
+}

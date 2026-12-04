@@ -559,6 +559,11 @@ add('G13 triads-wildfire.json and triads-flood.json: every claim record served o
 const G6 = await import('./pedagogy-claims-map-table.mjs');
 add('G6 claim-map.ts: the generated claims-map table is what the generator writes from claims-, reveal- and dependencies-*.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-map.ts'), () => G6.checkCommitted());
 
+// Plan 012, units G8 and G10 (self-contained block): the generated claims-paths table (G4's edges with which of them
+// gate, G13's triads), checked by scripts/pedagogy-claims-paths-table.mjs to be what the generator writes.
+const G8 = await import('./pedagogy-claims-paths-table.mjs');
+add('G8 claim-paths.ts: the generated claims-paths table is what the generator writes from dependencies-, triads- and claims-*.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-paths.ts'), () => G8.checkCommitted());
+
 export function runAll() {
   const results = [];
   for (const c of CHECKS) {

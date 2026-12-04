@@ -1,0 +1,220 @@
+// Plan 012, unit G8 (and the G10 menus of the same fixtures): literal expected
+// outputs for every fixture of ./load.testkit.ts (both simulations), checked
+// three ways on the pattern of ./fixtures.test.ts:
+//  1. for every fixture, what is within reach on the page the record ends on,
+//     and the menu of every claim within reach, equal the committed
+//     fixtures/claims-map/reach/<name>.expected.json exactly
+//     (HAZBOT_WRITE_FIXTURES=1 rewrites them);
+//  2. over every fixture: no claim with an unobserved gating edge, or with no
+//     complete route of an "any of" group, is ever within reach;
+//  3. hand-written assertions, below, on at least one fixture per simulation,
+//     and on states changed to reach both routes of an "any of" group.
+import { readFileSync, writeFileSync } from "node:fs";
+import {
+  FLOOD_CLAIM_MAP,
+  FLOOD_CLAIM_PATHS,
+  WILDFIRE_CLAIM_MAP,
+  WILDFIRE_CLAIM_PATHS,
+  type ClaimEvidenceState,
+  type ClaimEvidenceStates,
+  type ClaimReachFacts,
+  type ClaimsWithinReach,
+  type EvidenceEntry,
+  type ExperienceFacts,
+} from "@hazbot/contracts";
+import { describe, expect, it } from "vitest";
+import { deriveFacts } from "../engine/facts/index";
+import { deriveState } from "../engine/state/index";
+import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
+import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
+import { deriveExperiences } from "./experiences";
+import { CLAIMS_DIR, loadedFixtures } from "./load.testkit";
+import { deriveClaimsWithinReach } from "./reach";
+import { outputOf, reachOf } from "./reach-fixtures.testkit";
+import { deriveClaimStates } from "./state";
+
+const WRITE = process.env.HAZBOT_WRITE_FIXTURES === "1";
+const expectedOf = (name: string) => new URL(`reach/${name}.expected.json`, CLAIMS_DIR);
+const fixture = (name: string) => loadedFixtures().find((f) => f.name === name)!;
+const claim = (r: ClaimsWithinReach, id: string): ClaimReachFacts => r.claims.find((c) => c.id === id)!;
+
+describe("within reach and the menus equal the committed expected files", () => {
+  for (const f of loadedFixtures()) {
+    it(f.name, () => {
+      const got = outputOf(f);
+      const text = JSON.stringify(got, null, 2) + "\n";
+      expect(JSON.parse(text)).toEqual(got);
+      if (WRITE) writeFileSync(expectedOf(f.name), text);
+      expect(readFileSync(expectedOf(f.name), "utf8")).toBe(text);
+    });
+  }
+});
+
+describe("a claim with an unmet dependency is never within reach (every fixture, every page of its simulation)", () => {
+  it("every gating edge observed, every any-of group with a complete route, not evidenced, and the page reveals it", () => {
+    let checked = 0;
+    for (const f of loadedFixtures()) {
+      const entries = f.entries();
+      const pages = f.sim === "wildfire-model" ? WILDFIRE_CLAIM_MAP.claims.flatMap((c) => (c.reveal.kind === "conditions" ? c.reveal.availableOn.map((a) => a.page) : [])) : [...new Set(FLOOD_CLAIM_MAP.claims.flatMap((c) => (c.reveal.kind === "conditions" ? c.reveal.availableOn.map((a) => a.page) : [])))];
+      for (const page of [...new Set(pages), null]) {
+        const r = reachOf(f.sim, entries, page);
+        for (const c of r.claims) {
+          const blocked =
+            c.requires.some((e) => e.status !== "observed") ||
+            c.anyOf.some((g) => g.completeRoutes.length === 0) ||
+            c.evidence.produced === "pieces" ||
+            c.evidence.stated === "pieces" ||
+            !["in-full", "separate-page-piece"].includes(c.page.reveals);
+          expect(c.inReach).toBe(!blocked);
+          expect(r.withinReach.includes(c.id)).toBe(c.inReach);
+          expect(c.inReach).toBe(c.outOfReachBecause.length === 0);
+          expect(c.notGating.every((e) => !e.gates)).toBe(true);
+          checked++;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(1000);
+  });
+
+  it("no route of any group in the data is made only of non-gating edges (such a route would be complete at once)", () => {
+    for (const p of [WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_PATHS]) {
+      for (const g of p.anyOf) for (const route of g.routes) expect(p.edges.some((e) => e.gates && e.route?.group === g.id && e.route.route === route)).toBe(true);
+    }
+  });
+});
+
+describe("hand-written: wildfire, the synthetic record, on the page it ends on (a4p4)", () => {
+  const r = reachOf("wildfire-model", fixture("claims-wildfire-synthetic").entries());
+  it("the list within reach, in the map's order", () => {
+    expect(r.page).toBe("a4p4");
+    expect(r.order).toBe("claims-file");
+    expect(r.withinReach).toEqual(["ST-W-016", "ST-W-018", "ST-W-022", "ST-W-036", "ST-W-049", "ST-W-050"]);
+  });
+  it("ST-W-021 (suppression leaves fuel) is out: it requires ST-W-016 (DE-W-13), which nothing evidences", () => {
+    expect(claim(r, "ST-W-021").outOfReachBecause).toEqual([{ kind: "requires", edge: "DE-W-13", to: "ST-W-016", status: "not-observed" }]);
+  });
+  it("ST-W-022, the rival of ST-W-021, does not inherit its edge (the owner's answer 3 on G4) and is within reach", () => {
+    expect(claim(r, "ST-W-022")).toMatchObject({ inReach: true, requires: [], page: { reveals: "in-full", via: "ST-W-021" } });
+  });
+  it("ST-W-050: DE-W-26 awaits the owner and does not gate; DE-W-27 (a fire line used) is observed", () => {
+    const c = claim(r, "ST-W-050");
+    expect(c.requires).toEqual([{ edge: "DE-W-27", to: "EXP-W-used-fireline", toKind: "experience", strength: "requires", gates: true, status: "observed", reason: null }]);
+    expect(c.notGating).toMatchObject([{ edge: "DE-W-26", to: "ST-W-006", gates: false, status: "observed" }]);
+    expect(c.notGating[0]!.reason).toMatch(/Not established: whether the answer covers DE-W-26/);
+    expect(c.inReach).toBe(true);
+  });
+  it("ST-W-044 is evidenced and a4p4 offers it only in part (no Severe drought); ST-W-007 cannot be shown", () => {
+    expect(claim(r, "ST-W-044").outOfReachBecause).toEqual([
+      { kind: "evidenced", headings: ["produced"] },
+      { kind: "page", reveals: "in-part-only" },
+    ]);
+    expect(claim(r, "ST-W-044").page).toMatchObject({ missing: ["drought Severe Drought"], inFullOn: ["a5p5"] });
+    expect(claim(r, "ST-W-007").page.reveals).toBe("cannot-show");
+  });
+  it("with no page, nothing is within reach", () => {
+    const none = reachOf("wildfire-model", fixture("claims-wildfire-synthetic").entries(), null);
+    expect(none.withinReach).toEqual([]);
+    expect(claim(none, "ST-W-016").outOfReachBecause).toEqual([{ kind: "page", reveals: "no-page" }]);
+  });
+});
+
+describe("hand-written: flood, the synthetic record (ends on a4p5)", () => {
+  const r = reachOf("flooding-model", fixture("claims-flood-synthetic").entries());
+  it("the list within reach", () => {
+    expect(r.page).toBe("a4p5");
+    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-020", "ST-F-023"]);
+  });
+  it("ST-F-011 requires ST-F-008 (DE-F-08), not yet evidenced", () => {
+    expect(claim(r, "ST-F-011").outOfReachBecause).toEqual([{ kind: "requires", edge: "DE-F-08", to: "ST-F-008", status: "not-observed" }]);
+  });
+  it("ST-F-028: evidenced, its any-of group has no complete route, and a4p5 does not offer it", () => {
+    const c = claim(r, "ST-F-028");
+    expect(c.outOfReachBecause).toEqual([{ kind: "evidenced", headings: ["produced"] }, { kind: "any-of", group: "ANY-F-028-routes" }, { kind: "page", reveals: "not-offered" }]);
+    const connections = c.anyOf[0]!.routes.find((x) => x.route === "connections-first")!;
+    expect(connections.edges).toMatchObject([{ edge: "DE-F-06", to: "EXP-F-met-flood-diamond", status: "cannot-observe" }]);
+    expect(c.notGating.map((e) => e.edge)).toEqual(["DE-F-05"]);
+  });
+  it("ST-F-020 and ST-F-023 are within reach although G6 cannot derive their produced heading (a levee's bank)", () => {
+    expect(claim(r, "ST-F-020").evidence).toEqual({ predicted: "empty", produced: "not-derivable", consulted: "pieces", stated: "empty" });
+    expect(claim(r, "ST-F-020").inReach).toBe(true);
+  });
+  it("on a5p4, ST-F-027 (time period) is a separate-page piece: the page offers one time period", () => {
+    const on = reachOf("flooding-model", fixture("claims-flood-synthetic").entries(), "a5p4");
+    expect(claim(on, "ST-F-027").page).toMatchObject({ reveals: "separate-page-piece", missing: ["time-period present"], inFullOn: [] });
+  });
+});
+
+// States changed by hand to reach both routes of a group: a claim's own pieces
+// removed (so it is not evidenced), an experience's pieces removed.
+function unevidenced(s: ClaimEvidenceStates, id: string): ClaimEvidenceStates {
+  const empty = { derivable: true as const, pieces: [], limits: [] };
+  return { ...s, claims: s.claims.map((c): ClaimEvidenceState => (c.id === id ? { ...c, produced: empty, stated: empty, predicted: empty } : c)) };
+}
+function withExperienceEmptied(x: ExperienceFacts, id: string): ExperienceFacts {
+  return { ...x, experiences: x.experiences.map((e) => (e.id === id && e.observable ? { ...e, pieces: [] } : e)) };
+}
+function withClaimStated(s: ClaimEvidenceStates, id: string): ClaimEvidenceStates {
+  const piece = { page: "a5p4", seq: 1, posedSeq: 1, response: "agree" as const, citedRuns: [1], assistance: "unaided" as const, supportSeq: null };
+  return { ...s, claims: s.claims.map((c) => (c.id === id ? { ...c, stated: { derivable: true as const, pieces: [piece], limits: [] } } : c)) };
+}
+
+describe("an any-of group is satisfied by either route", () => {
+  it("wildfire ST-W-044 on a5p5: fire line only, helitack only, both, neither", () => {
+    const entries: readonly EvidenceEntry[] = fixture("claims-wildfire-synthetic").entries();
+    const states = unevidenced(deriveClaimStates(entries, WILDFIRE_CLAIM_MAP)!, "ST-W-044");
+    const exp = deriveExperiences(entries, WILDFIRE_CLAIM_MAP)!;
+    const at = (x: ExperienceFacts) => claim(deriveClaimsWithinReach(WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, states, x, "a5p5"), "ST-W-044");
+    const both = at(exp);
+    expect(both.inReach).toBe(true);
+    expect(both.anyOf).toMatchObject([{ group: "ANY-W-044-tools", completeRoutes: ["fire-line", "helitack"] }]);
+    const fireLineOnly = at(withExperienceEmptied(exp, "EXP-W-used-helitack"));
+    expect(fireLineOnly).toMatchObject({ inReach: true, anyOf: [{ completeRoutes: ["fire-line"] }] });
+    const helitackOnly = at(withExperienceEmptied(exp, "EXP-W-used-fireline"));
+    expect(helitackOnly).toMatchObject({ inReach: true, anyOf: [{ completeRoutes: ["helitack"] }] });
+    const neither = at(withExperienceEmptied(withExperienceEmptied(exp, "EXP-W-used-fireline"), "EXP-W-used-helitack"));
+    expect(neither.inReach).toBe(false);
+    expect(neither.outOfReachBecause).toEqual([{ kind: "any-of", group: "ANY-W-044-tools" }]);
+  });
+
+  it("flood ST-F-028 on a5p4: the each-factor route complete once ST-F-001, 008, 011 and 014 are observed; the connections-first route never", () => {
+    const entries = fixture("claims-flood-synthetic").entries();
+    let states = unevidenced(deriveClaimStates(entries, FLOOD_CLAIM_MAP)!, "ST-F-028");
+    const exp = deriveExperiences(entries, FLOOD_CLAIM_MAP)!;
+    const at = () => claim(deriveClaimsWithinReach(FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, states, exp, "a5p4"), "ST-F-028");
+    expect(at().anyOf[0]!.routes.find((r) => r.route === "each-factor-first")!.edges.filter((e) => e.status !== "observed").map((e) => e.to)).toEqual(["ST-F-008", "ST-F-011"]);
+    expect(at().inReach).toBe(false);
+    states = withClaimStated(withClaimStated(states, "ST-F-008"), "ST-F-011");
+    expect(at()).toMatchObject({ inReach: true, anyOf: [{ completeRoutes: ["each-factor-first"] }], page: { reveals: "separate-page-piece" } });
+  });
+});
+
+describe("existing outputs are byte-identical whether or not within reach and the menus ran", () => {
+  const json = (x: unknown) => JSON.stringify(x, null, 2) + "\n";
+  function deepFreeze<T>(x: T): T {
+    if (x !== null && typeof x === "object" && !Object.isFrozen(x)) {
+      Object.freeze(x);
+      for (const v of Object.values(x as object)) deepFreeze(v);
+    }
+    return x;
+  }
+  for (const f of loadedFixtures()) {
+    it(f.name, () => {
+      const entries = deepFreeze(f.entries()) as readonly EvidenceEntry[];
+      const pages = [...new Set(entries.flatMap((e) => (e.kind === "student-event" && e.rung !== null ? [e.rung] : [])))];
+      const existing = () =>
+        f.sim === "wildfire-model"
+          ? pages.map((p) => {
+              const facts = deriveFacts(entries, p);
+              return json(facts) + json(deriveState(entries, facts, p));
+            })
+          : pages.map((p) => json(deriveFloodFacts(entries, p)) + json(buildFloodSnapshot(entries, p)));
+      const before = existing();
+      const map = f.sim === "wildfire-model" ? WILDFIRE_CLAIM_MAP : FLOOD_CLAIM_MAP;
+      const states = deriveClaimStates(entries, map);
+      const out = outputOf(f);
+      expect(out.reach.claims).toHaveLength(map.claims.length);
+      expect(json(deriveClaimStates(entries, map))).toBe(json(states));
+      expect(existing()).toEqual(before);
+    });
+  }
+});
