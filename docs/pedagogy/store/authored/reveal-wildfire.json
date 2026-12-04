@@ -11,9 +11,10 @@
   "3, ST-W-023 and ST-W-029 retired: decision drop in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03b.md; their claim records and reveal entries are removed.",
   "The owner, 2026-12-03, on six readings put by the orchestrator after units G6 and G7 (docs/completion/012-G6.md decisions 1 to 4, docs/completion/012-G7.md decisions 1 and 2), each with the orchestrator's recommendation: (1) ST-W-041, ST-W-044 and ST-W-045, either tool counts; (2) claims that name no tool hold the fire line and the helitack at not used; (3) ST-W-001, any two different drought levels are a comparison; (4) accept that produced runs cannot be derived for ST-W-036, ST-F-020 and ST-F-023; (5) EXP-F-saw-flood-after-rain stays not observable until a short probe measures the rain's start and stop on each page; (6) accept reading EXP-W-fair-test as one setting changed, on every page. The answer, verbatim: \"Go with your recommendations on 1-6 above.\" Applied in docs/completion/012-G10b.md.",
   "G10b reading 1, either tool: ST-W-041 and ST-W-044 mark their helitack item either (before: together). A run that used a fire line, a helitack drop or both is on the used side, so a student who uses only one tool can produce evidence; ST-W-045 is evaluated with ST-W-044's conditions and follows it. This is the reading of G4's any-of groups ANY-W-044-tools and ANY-W-045-tools.",
-  "G10b reading 2, tools held: every entry with conditions that names no tool (ST-W-001, 006, 008, 010, 011, 016, 018, 021, 024, 027, 028, 049) holds fireline-button and helitack-button at not used, so a run with a fire line or a helitack drop is not paired with a run without one, nor with another run that used one (before: tools not named were free). The claims that point at one of these (ST-W-003, 012, 013, 014, 015, 020, 022) follow it.",
+  "G10b reading 2, tools held: every entry with conditions that names no tool (ST-W-001, 006, 008, 010, 011, 016, 018, 021, 024, 027, 028, 049) holds fireline-button and helitack-button at not used, so a run with a fire line or a helitack drop is not paired with a run without one, nor with another run that used one (before: tools not named were free). The claims that point at one of these (ST-W-003, 012, 013, 014, 015, 020, 022) follow it. [Superseded in part on 2026-12-04 by the owner's ruling 6 (\"Pairs of runs using the same tool can count as evidence.\", below): two runs that used the same tools at the same places are paired now.]",
   "G10b reading 3, ST-W-001: drought is compared in four groups, one per level, marked anyTwo: any two different drought levels are a comparison, so Mild against Medium counts (before: No Drought against any drier level). minimumRuns stays 2; availableOn is unchanged (every page offers at least two levels).",
-  "G10b reading 4: ST-W-036 keeps its conditions; the produced heading cannot be derived for it (the model time of a move is not in the record), and the owner accepted that."
+  "G10b reading 4: ST-W-036 keeps its conditions; the produced heading cannot be derived for it (the model time of a move is not in the record), and the owner accepted that.",
+  "The owner, 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), asked whether a pair of runs with the same tool used in both counts as evidence (G10b reading 2 dropped such pairs). The answer, verbatim: \"Pairs of runs using the same tool can count as evidence.\" It supersedes, in part, the owner's ruling of 2026-12-03 on G10b reading 2 (the entries above, kept as written). Applied in plan 012 R2 (docs/completion/012-R2-same-tool-pairs.md), on the narrowest reading: the twelve entries that name no tool hold fireline-button and helitack-button the same (same: true) instead of at not used. Two different runs are paired when each tool was not used in either, or used in both at exactly the same places (the same fire lines, the same helitack drops); a tool used in one run only, or moved, still keeps the pair out. Two zones of one run are still paired only when the run used no tool (a tool's places are one list per run, so they cannot be held alike between its zones: apps/activity/src/claims/reveal.ts holdOk). Not decided by the owner: whether pairs that used the same tool at different places should also count (docs/completion/012-R2-same-tool-pairs.md, For the owner)."
  ],
  "repeatedRuns": {
   "statement": "Repeated runs of the same comparison are stronger evidence than a single run of it, toward the critical-thinking level the evidence is read for (the owner: \"multiple ranks higher as evidence toward the appropriate critical thinking level\").",
@@ -284,15 +285,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -387,6 +384,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -418,7 +419,8 @@
    },
    "notes": [
     "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" Any two different drought levels are a comparison (before: No Drought against Mild, Medium or Severe only)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" Any two different drought levels are a comparison (before: No Drought against Mild, Medium or Severe only).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ]
   },
   {
@@ -468,15 +470,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -575,6 +573,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -608,7 +610,8 @@
    },
    "notes": [
     "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"Final burned area for such fires varies run to run even with an identical setup; rate of spread early in the run does not.\" A burned-area reading may need more than one run per value; nothing here says how many.",
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ]
   },
   {
@@ -689,15 +692,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -790,6 +789,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -815,7 +818,8 @@
    },
    "notes": [
     "Not pointed at ST-W-011: what tells this statement apart is the same comparison with the wind held at 0 mph, a value ST-W-011 does not set.",
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ],
    "flags": [
     "The page table records that a run does not keep the words top and bottom: the reporting layer classes each spark as top, bottom, neither or unknown from its position (packages/contracts/src/sims/wildfire-page-table.ts, a2p5: \"a spark the student places 'at the bottom' may be classified otherwise\")."
@@ -869,15 +873,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -962,6 +962,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -993,7 +997,8 @@
    },
    "notes": [
     "Its counterpart is ST-W-006 (G1). Not pointed there: the statement says the wind's effect is not steady, which takes the wind comparison under more than one condition.",
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ]
   },
   {
@@ -1037,15 +1042,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -1146,6 +1147,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -1177,7 +1182,8 @@
     "The page table records that a run does not keep the words top and bottom: the reporting layer classes each spark as top, bottom, neither or unknown from its position (packages/contracts/src/sims/wildfire-page-table.ts, a2p5: \"a spark the student places 'at the bottom' may be classified otherwise\")."
    ],
    "notes": [
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ]
   },
   {
@@ -1266,15 +1272,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -1367,6 +1369,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -1397,7 +1403,8 @@
     ]
    },
    "notes": [
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ]
   },
   {
@@ -1438,15 +1445,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -1539,6 +1542,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -1567,7 +1574,8 @@
    "notes": [
     "Forest With Suppression is a fourth kind; the tested_by does not name it.",
     "Its true counterpart is ST-W-049 (approved 2026-12-03, plan 012 G2b; until then stated nowhere, G1's gap for G2). The conditions stay its own tested_by's; ST-W-049's entry adds the fourth vegetation.",
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ]
   },
   {
@@ -1616,15 +1624,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -1712,6 +1716,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -1743,7 +1751,8 @@
    },
    "notes": [
     "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"Final burned area for such fires varies run to run even with an identical setup; rate of spread early in the run does not.\" A burned-area reading may need more than one run per value; nothing here says how many.",
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ],
    "flags": [
     "A teacher-edition line (tg:W:28005:1) asks students to observe \"the dead vegetation at the bottom of the forest with suppression\". Whether that is drawn on the simulation's map or only in the page's pictures is not established, so it is not a read here."
@@ -1810,15 +1819,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -1919,6 +1924,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -1959,7 +1968,8 @@
     "docs/research/pedagogy/12-presets.md 4.5 (read from code, not run) gives the burn-index bands per vegetation, with \"never\" for High under Grass and under Forest. It bears on which vegetation can show a High colour; it is a code reading, not a run."
    ],
    "notes": [
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ]
   },
   {
@@ -2010,15 +2020,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -2102,6 +2108,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -2139,7 +2149,8 @@
     "G1: the wording (effects just add up) differs from its node's idea; the owner sent it to G2's gap sheet."
    ],
    "notes": [
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ]
   },
   {
@@ -2183,15 +2194,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -2277,6 +2284,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -2316,7 +2327,8 @@
     "docs/research/pedagogy/12-presets.md (read from code, not run): \"Only `Forest` cells can be drawn as survivors; `ForestWithSuppression` cells never are\", and a surviving cell is drawn \"with probability 0.1. Display only\". If so, what the map shows here is set by a drawing rule, not by the fuel; for the owner."
    ],
    "notes": [
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ]
   },
   {
@@ -3123,15 +3135,11 @@
     },
     {
      "tool": "fireline-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     },
     {
      "tool": "helitack-button",
-     "values": [
-      "not used"
-     ]
+     "same": true
     }
    ],
    "read": [
@@ -3242,6 +3250,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
      }
     ],
     "read": [
@@ -3268,7 +3280,8 @@
    "notes": [
     "The conditions are its rival ST-W-018's tested_by, with Forest With Suppression added because the claim says every kind.",
     "The statement is posed on a3p2 (its rival's page), which offers three of the four kinds.",
-    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-04 (plan 012 R2, docs/completion/012-R2-same-tool-pairs.md): the tools are held the same (same: true) instead of at not used, on the owner's ruling 6 of that day. Two runs that used the same tools at the same places are now paired; two zones of one run still only when the run used no tool."
    ]
   },
   {

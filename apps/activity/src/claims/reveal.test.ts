@@ -166,7 +166,7 @@ describe("either tool counts (reading 1: ST-W-041, ST-W-044, ST-W-045)", () => {
   });
 });
 
-describe("tools held at not used for a claim that names none (reading 2)", () => {
+describe("tools held for a claim that names none (reading 2; held the same since R2)", () => {
   it("ST-W-006: a calm run without tools and a windy run with a fire line are no piece; the same windy run without one is", () => {
     const s = new Session("reveal-tools-held", "a4p4");
     const a4p4 = (mph: number) => ({ zones: shrub3("Medium Drought"), sparks: SPARKS3, mph, preset: "townsThreeZone" });
@@ -176,6 +176,47 @@ describe("tools held at not used for a claim that names none (reading 2)", () =>
     const st = deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!;
     // Before the ruling the tools were free, and 1-2 was a piece as well.
     expect(produced(st, "ST-W-006").map((p) => (p.kind === "runs" ? p.runs.map((r) => r.run) : null))).toEqual([[1, 3]]);
+  });
+});
+
+// Plan 012 R2: the owner's ruling 6 of 2026-12-04, verbatim: "Pairs of runs using the same tool can count as
+// evidence." On the narrowest reading, the claims that name no tool hold both tools the same: two runs pair when
+// each tool was used in neither, or in both at exactly the same places; two zones of one run pair only when the run
+// used no tool.
+describe("pairs of runs using the same tool (R2, the owner's ruling 6)", () => {
+  const a4p4 = (mph: number) => ({ zones: shrub3("Medium Drought"), sparks: SPARKS3, mph, preset: "townsThreeZone" });
+  const runsOf = (st: ClaimEvidenceStates, id: string) => produced(st, id).map((p) => (p.kind === "runs" ? p.runs.map((r) => r.run) : null));
+  it("ST-W-006: a calm and a windy run with the same fire line in both are a piece (dropped before R2)", () => {
+    const s = new Session("reveal-same-tool", "a4p4");
+    run(s, a4p4(0), () => line(s), 3);
+    run(s, a4p4(20), () => line(s), 3);
+    const st = deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!;
+    expect(produced(st, "ST-W-006").map((p) => (p.kind === "runs" ? [p.runs.map((r) => r.run), p.differsOn] : null))).toEqual([[[1, 2], [{ id: "wind-speed", from: 0, to: 20 }]]]);
+  });
+  it("the same fire line and the same helitack drop in both runs: a piece", () => {
+    const s = new Session("reveal-same-tools", "a4p4");
+    run(s, a4p4(0), () => (line(s), drop(s)), 3);
+    run(s, a4p4(20), () => (line(s), drop(s)), 3);
+    expect(runsOf(deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!, "ST-W-006")).toEqual([[1, 2]]);
+  });
+  it("still no piece: the fire line moved, a tool used in one run only, or a different tool in each", () => {
+    const s = new Session("reveal-tool-differs", "a4p4");
+    run(s, a4p4(0), () => lineAt(s, 0.3), 3);
+    run(s, a4p4(20), () => lineAt(s, 0.5), 3); // moved: 1-2 no piece
+    run(s, a4p4(20), () => (lineAt(s, 0.3), drop(s)), 3); // 1-3: a helitack in run 3 only; 2-3: moved and a helitack
+    run(s, a4p4(0), () => drop(s), 3); // 1-4: a fire line in 1, a helitack in 4; 3-4: a fire line in 3 only
+    expect(runsOf(deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!, "ST-W-006")).toEqual([]);
+  });
+  it("two zones of one run that used a tool are still no piece (ST-W-001 zones); the same zones in a run without one are", () => {
+    const s = new Session("reveal-zones-tool", "a4p4");
+    const zones = (d0: string, d1: string) => ({ zones: [plains(d0), plains(d1), plains(d1)], sparks: SPARKS3, mph: 0, preset: "townsThreeZone" });
+    run(s, zones("Mild Drought", "Medium Drought"), () => line(s), 3);
+    run(s, zones("Mild Drought", "Medium Drought"), () => {}, 3);
+    const z = produced(deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!, "ST-W-001").filter((p) => p.kind === "zones").map((p) => (p.kind === "zones" ? [p.run.run, p.zones] : null));
+    expect(z).toEqual([
+      [2, [0, 1]],
+      [2, [0, 2]],
+    ]);
   });
 });
 

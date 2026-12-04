@@ -291,12 +291,17 @@ test('the owner\'s rulings of 2026-12-03 (plan 012 G10b): either tool, tools hel
   const toolReqs = (page) => requirements(entry(d, 'ST-W-044'), page, d.named).filter((r) => r.what.startsWith('tool '));
   assert.deepEqual(toolReqs(one).map((r) => r.ok), [true, true]);
   assert.deepEqual(toolReqs({ ...one, tools: [] }).map((r) => r.ok), [false, false]);
-  // Reading 2: every entry with conditions that names no tool holds both tools at not used.
+  // Reading 2: every entry with conditions that names no tool holds both tools (at not used until 2026-12-04; held
+  // the same since plan 012 R2, the owner's ruling 6: "Pairs of runs using the same tool can count as evidence.").
   const noTool = d.entries.filter((x) => x.comparison && ![...(x.vary || [])].some((v) => v.tool) && !(x.hold || []).some((h) => h.tool && h.values?.some((v) => v !== 'not used')));
   assert.deepEqual(noTool.map((x) => x.id), ['ST-W-001', 'ST-W-006', 'ST-W-008', 'ST-W-010', 'ST-W-011', 'ST-W-016', 'ST-W-018', 'ST-W-021', 'ST-W-024', 'ST-W-027', 'ST-W-028', 'ST-W-049']);
   for (const x of noTool) {
-    for (const tool of ['fireline-button', 'helitack-button']) assert.ok(x.hold.some((h) => h.tool === tool && JSON.stringify(h.values) === '["not used"]'), `${x.id} ${tool}`);
+    for (const tool of ['fireline-button', 'helitack-button']) assert.ok(x.hold.some((h) => h.tool === tool && h.same === true && h.values === undefined), `${x.id} ${tool}`);
   }
+  // R2: held the same needs no tool on the page (availability unchanged), and the ruling is recorded, the earlier one kept.
+  for (const x of noTool) assert.deepEqual(requirements(x, { ...ctxW.pages.find((p) => p.id === 'a4p4'), tools: [] }, d.named).filter((r) => r.what.startsWith('tool ')), [], x.id);
+  assert.ok(d.owner_rulings.some((r) => r.startsWith('The owner, 2026-12-04') && r.includes('"Pairs of runs using the same tool can count as evidence."')));
+  assert.ok(d.owner_rulings.some((r) => r.startsWith('G10b reading 2, tools held:') && r.includes('[Superseded in part on 2026-12-04')));
   // Reading 3: ST-W-001 compares four drought levels, any two; minimumRuns stays 2 and it is offered in full on every page.
   const st1 = entry(d, 'ST-W-001');
   assert.deepEqual(st1.vary[0].compare, [['No Drought'], ['Mild Drought'], ['Medium Drought'], ['Severe Drought']]);

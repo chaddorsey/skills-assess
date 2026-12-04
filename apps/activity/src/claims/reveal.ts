@@ -21,10 +21,20 @@
 //    must have used the same tools (a pair that swaps one tool for the other is
 //    a change, not a one-factor contrast). Relative ("at another place"): both
 //    sides used the same tools, at least one, and every tool used moved.
-//  - Since the same ruling (reading 2), every claim that names no tool holds
-//    both tools at "not used" in its G3 data (reveal-wildfire.json); nothing
-//    here special-cases it.
+//  - Since the same ruling (reading 2), every claim that names no tool held
+//    both tools at "not used" in its G3 data (reveal-wildfire.json), which also
+//    kept out a pair in which both runs used a tool. Plan 012 R2: the owner's
+//    ruling 6 of 2026-12-04, verbatim: "Pairs of runs using the same tool can
+//    count as evidence." Read narrowly, those claims now hold both tools the
+//    same (`same: true`): two runs pair when each tool was used in neither, or
+//    in both at exactly the same places; a tool used in one run only, or moved,
+//    still keeps the pair out.
 //  - A `hold` with `same: true` holds when both sides have the same known value;
+//    for a placed thing (fire line, helitack, levee) also at the same places.
+//    Two zones of ONE run hold a placed thing the same only when it was not
+//    used or placed (plan 012 R2): its places are one list for the whole run,
+//    so they cannot be told alike between two of its zones, and the owner's
+//    ruling 6 is about pairs of runs;
 //    a `hold` with `values` when both sides have the same value and it is one of
 //    them (G5c). Settings in neither `vary` nor `hold` are free.
 //  - Pairs of runs are on ONE page (the record's runs are numbered per page).
@@ -188,7 +198,12 @@ function holdOk(h: ClaimRevealHold, a: Side, b: Side): boolean {
     return calm || va === vb;
   }
   if (h.id === "spark-position" && (va === "unknown" || va === "mixed")) return false;
-  if ("same" in h) return va === vb && (!PLACED.includes(h.id) || samePlaces(a.run, b.run, h.id));
+  if ("same" in h) {
+    if (!PLACED.includes(h.id)) return va === vb;
+    // Plan 012 R2: within one run (two zones) only when not used; across two runs, the same places.
+    if (a.run === b.run) return !usedValue(va);
+    return va === vb && samePlaces(a.run, b.run, h.id);
+  }
   return va === vb && h.values.includes(va);
 }
 
