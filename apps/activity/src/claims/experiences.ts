@@ -1,0 +1,257 @@
+// Plan 012, unit G7: facts for the experiences of G4's vocabulary
+// (docs/pedagogy/store/authored/dependencies-*.json, `experiences` and
+// `skills`). `deriveExperiences(entries, map)` gives, for each experience, the
+// observations the record holds (each with its page, the seqs it rests on and
+// its assistance state), or says it is not observable, with the reason and the
+// plan or capture that would make it detectable. Pure; with no map it returns
+// null and reads nothing.
+//
+// Every observable experience is read from an existing fold, never re-derived:
+// wildfire's page facts and learner state (engine/facts, engine/state/process.ts)
+// and flood's page facts (sims/flooding-model/facts/fold.ts), plus the raw
+// events G4 names (FireLineAdded, Helitack, WindUpdated, LeveeAdded) and the
+// `opening` and `sign-pick` entries. Nothing here is a count standing for a
+// level: an experience is observed with the pieces that show it, or not.
+
+import {
+  FLOOD_FACTS_NOT_OBSERVABLE,
+  WILDFIRE_PAGE_TABLE,
+  type AssistanceState,
+  type ClaimLimit,
+  type ClaimMap,
+  type ClaimMapExperience,
+  type EvidenceEntry,
+  type ExperienceFact,
+  type ExperienceFacts,
+  type ExperiencePiece,
+  type FloodFacts,
+  type Facts,
+  type LearnerState,
+  type StudentEventEntry,
+} from "@hazbot/contracts";
+import { deriveFacts } from "../engine/facts/index";
+import { deriveState } from "../engine/state/index";
+import { upgradeEntry } from "../evidence/upgrade";
+import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
+import { pagesOf, recordSim } from "./runs";
+
+const lim = (what: string, reason: string, seqs: readonly number[] = []): ClaimLimit => ({ what, reason, seqs: [...seqs] });
+
+// For each experience the record cannot show, what would make it detectable
+// (the authored `never` / `after` gives the reason; this is the unit's reading,
+// docs/completion/012-G7.md, "Not observable").
+export const WOULD_BE_DETECTABLE_BY: Readonly<Record<string, string>> = {
+  "EXP-W-saw-fire-cross-fireline":
+    "A capture, at a run's end, of which cells burned beside each fire line, written as an entry of the record the way plan 011 F7 writes flood's time course. Plan 012 G5b read exactly this from the frame in a probe (docs/completion/012-G5b.md section 6); no plan writes it into the record.",
+  "EXP-W-saw-burn-index":
+    "Two things: a capture of what the run showed (the burn index of the burning cells over time, as F7 captures flood's series), and an event that the student looked (a pause and zoom; the view facts' `camera` is null today, engine/facts/view.ts). No plan proposes either.",
+  "EXP-W-surprising-outcome":
+    "A definition first (no source states the experience). With one, the thinking facts already set a framed prediction against a run (engine/facts/thinking.ts bearingOf), so a decision, not a capture, is what is missing.",
+  "SK-W-graph-slope":
+    "A recorded reading of the graph by the student (for example an elicitation whose answer names the zone whose line is steeper); no plan proposes one.",
+  "EXP-F-predicted-then-ran":
+    "The prediction captured on a simulation page as structured data (plan 011 F8's box stores free text, never read), or A1P6 brought into scope (decision D8 leaves pages with no simulation out).",
+  "EXP-F-saw-flood-after-rain":
+    "The hour the rain stops in each run: a probe measuring when the rain starts and stops on each page (as plan 011 F6 measured each storm word's days), or a rain series in the time-course entry. The flooded area over time is already in the record since plan 011 F7 (with the page switch facts=1).",
+  "EXP-F-saw-other-bank-worse":
+    "A capture of the water on the far bank and downstream (depth by place, at the end or over time, as F7 captures the gauges). The end data hold one total area, three gauges and the depth at each levee.",
+  "EXP-F-compared-given-picture":
+    "The picture's numbers typed into the page, or the student's reading of it recorded (plan 011 decision D7 keeps the picture outside the record).",
+  "EXP-F-met-flood-diamond":
+    "A1P4 brought into scope with a recorded answer, or the same question asked at the start of open exploration and recorded (unit G16).",
+  "EXP-F-saw-levees-not-keep-dry":
+    "A capture of the water at the protected place (a named place's depth at the end or over time). The end data hold the total area, the gauges and each levee's depth only.",
+  "EXP-F-surprising-outcome":
+    "A definition first (no source states it), and a prediction on a flood simulation page that can be set against a run (flood records none in a structured form).",
+};
+
+// An experience G4 marks `after` whose unit now exists but which still cannot
+// be read, with why (the authored `after` names the unit, not this).
+const STILL_NOT_OBSERVABLE: Readonly<Record<string, string>> = {
+  "EXP-F-saw-flood-after-rain":
+    "Plan 011 F7 is in this branch: a run's flooded area hour by hour is in the record (a `time-course` entry, written with the page switch facts=1). What is not in it is when the rain stopped: INVENTORY.md gives `rainStartDay` 1 and the storm's days from a reading of the code (line 93: \"sunny until day 1\"), not a measurement on our pages, and the record holds no rain series. Reading 'after the rain stopped' from the series would assert when the rain stops, which no measurement shows (the plan's bail-out on asserting what the model does).",
+};
+
+const stampOf = (e: EvidenceEntry | undefined): { assistance: AssistanceState | null; supportSeq: number | null } =>
+  e && (e.kind === "student-event" || e.kind === "thinking" || e.kind === "sign-pick" || (e.kind === "opening" && e.phase === "answer"))
+    ? { assistance: e.assistance, supportSeq: e.supportSeq }
+    : { assistance: null, supportSeq: null };
+
+interface WildfirePage {
+  readonly page: string;
+  readonly facts: Facts;
+  readonly state: LearnerState;
+  readonly events: readonly StudentEventEntry[];
+}
+interface FloodPage {
+  readonly page: string;
+  readonly facts: FloodFacts;
+  readonly events: readonly StudentEventEntry[];
+}
+
+type Reader = (ctx: Ctx) => { pieces: ExperiencePiece[]; limits?: ClaimLimit[] };
+interface Ctx {
+  readonly entries: readonly EvidenceEntry[];
+  readonly bySeq: ReadonlyMap<number, EvidenceEntry>;
+  readonly wildfire: readonly WildfirePage[];
+  readonly flood: readonly FloodPage[];
+}
+
+const piece = (ctx: Ctx, page: string | null, seqs: readonly number[], run: number | null, detail: readonly string[] = [], stampSeq = seqs[0]): ExperiencePiece => ({
+  page,
+  seqs: [...seqs].sort((a, b) => a - b),
+  run,
+  ...stampOf(stampSeq === undefined ? undefined : ctx.bySeq.get(stampSeq)),
+  detail: [...detail],
+});
+
+// The completed run (on the page) during which `seq` happened, or null.
+const runDuring = (runs: readonly { run: number; startedSeq: number; endedSeq: number }[], seq: number): number | null =>
+  runs.find((r) => r.startedSeq < seq && seq < r.endedSeq)?.run ?? null;
+
+const studentEvents = (ctx: Ctx, pages: readonly { page: string; events: readonly StudentEventEntry[]; runs: readonly { run: number; startedSeq: number; endedSeq: number }[] }[], name: string, detail: (e: StudentEventEntry) => string[] = () => []) =>
+  pages.flatMap((p) => p.events.filter((e) => e.name === name && e.actor === "student").map((e) => piece(ctx, p.page, [e.seq], runDuring(p.runs, e.seq), detail(e))));
+
+const wfPages = (ctx: Ctx) => ctx.wildfire.map((p) => ({ page: p.page, events: p.events, runs: p.facts.runs }));
+const flPages = (ctx: Ctx) => ctx.flood.map((p) => ({ page: p.page, events: p.events, runs: p.facts.runs }));
+
+const entryPieces = (ctx: Ctx, kind: "opening" | "sign-pick", detail: (e: EvidenceEntry) => string[] = () => []) =>
+  ctx.entries
+    .filter((e) => e.kind === kind && (kind !== "opening" || (e.kind === "opening" && e.phase === "answer")))
+    .map((e) => piece(ctx, e.rung, [e.seq], null, detail(e)));
+
+const FLOOD_DISPLAY_AT_LOAD = lim("on screen at load", FLOOD_FACTS_NOT_OBSERVABLE.find((n) => n.what === "display-on-screen-without-an-event")!.reason);
+const FLOOD_GAUGE_FROM_MAP = lim("gauge opened from the map", FLOOD_FACTS_NOT_OBSERVABLE.find((n) => n.what === "gauge-opened-from-the-map")!.reason);
+
+const floodConsulted = (ctx: Ctx, kind: string) =>
+  ctx.flood.flatMap((p) => p.facts.consulted.filter((c) => c.kind === kind).flatMap((c) => c.seqs.map((s) => piece(ctx, p.page, [s], null, c.which === null ? [] : [c.which]))));
+
+const WILDFIRE_READERS: Readonly<Record<string, Reader>> = {
+  "EXP-W-ran": (ctx) => ({ pieces: ctx.wildfire.flatMap((p) => p.facts.runs.map((r) => piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run))) }),
+  "EXP-W-predicted-before-run": (ctx) => ({
+    pieces: ctx.wildfire.flatMap((p) =>
+      Object.values(p.state.process.phases).flat().filter((o) => o.fact === "predicted-before-run").flatMap((o) => o.seqs.map((s) => piece(ctx, p.page, [s], null))),
+    ),
+    limits: [lim("no run yet", "The engine's process fact counts a framed or free-text version of the think box saved before the page's first run, including on a page where no run has been started yet (engine/state/claim.ts isPrediction).")],
+  }),
+  "EXP-W-compared-zones": (ctx) => ({
+    pieces: ctx.wildfire.flatMap((p) => p.facts.runs.filter((r) => r.zonesDifferOn.length > 0).map((r) => piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run, r.zonesDifferOn))),
+  }),
+  "EXP-W-compared-runs": (ctx) => ({
+    pieces: ctx.wildfire.flatMap((p) =>
+      p.facts.runs.filter((r) => (r.differsFromPreviousOn?.length ?? 0) > 0).map((r) => piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run, r.differsFromPreviousOn ?? [])),
+    ),
+  }),
+  "EXP-W-fair-test": (ctx) => ({
+    pieces: ctx.wildfire.flatMap((p) =>
+      p.facts.runs.flatMap((r) => [
+        ...(r.zonesDifferOn.length === 1 && r.setup.oneSparkPerZone ? [piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run, [r.zonesDifferOn[0]!, "between zones"])] : []),
+        ...(r.differsFromPreviousOn?.length === 1 ? [piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run, [r.differsFromPreviousOn[0]!, "from the previous run"])] : []),
+      ]),
+    ),
+    limits: [
+      lim(
+        "any setting, any page",
+        "Read as one setting changed and the rest kept: a run whose zones differ on exactly one zone setting with one spark per zone, or a run that differs from the previous completed run on the page in exactly one setting. The engine's `fair-test` process fact reads the page's target and exists only where engine/facts/pages.ts names one (a2p3, a2p5); this fact does not depend on it.",
+      ),
+    ],
+  }),
+  "EXP-W-repeated-setup": (ctx) => ({
+    pieces: ctx.wildfire.flatMap((p) => p.facts.runs.filter((r) => r.repeatOfPrevious).map((r) => piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run))),
+  }),
+  "EXP-W-opened-graph": (ctx) => ({
+    pieces: ctx.wildfire.flatMap((p) =>
+      p.facts.runs.filter((r) => r.graphAfter.seen).map((r) => piece(ctx, p.page, [r.endedSeq, r.graphAfter.firstSeq!], r.run, [`opened by ${r.graphAfter.firstBy}`], r.graphAfter.firstSeq!)),
+    ),
+    limits: [lim("who opened it", "The graph counts as open after a run whoever opened it (engine/facts/view.ts graphAfter); each piece says who (`opened by student` or `opened by hazbot`) and carries that entry's assistance state.")],
+  }),
+  "EXP-W-changed-wind": (ctx) => ({
+    pieces: studentEvents(ctx, wfPages(ctx), "WindUpdated", (e) => {
+      const d = (e.data ?? {}) as Record<string, unknown>;
+      return [d.speed !== undefined ? "speed" : "direction"];
+    }),
+  }),
+  "EXP-W-used-fireline": (ctx) => ({ pieces: studentEvents(ctx, wfPages(ctx), "FireLineAdded") }),
+  "EXP-W-used-helitack": (ctx) => ({ pieces: studentEvents(ctx, wfPages(ctx), "Helitack") }),
+  "EXP-W-saw-town-reached": (ctx) => ({
+    pieces: ctx.wildfire.flatMap((p) => {
+      const drawn: readonly string[] = WILDFIRE_PAGE_TABLE.find((r) => r.id === p.page)?.towns ?? [];
+      if (drawn.length === 0) return [];
+      return p.facts.runs.map((r) => piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run, r.outcome.townsBurned.filter((t) => drawn.includes(t))));
+    }),
+    limits: [
+      lim(
+        "towns drawn",
+        "A run on a page with towns drawn (the page table's `towns`). `detail` lists the drawn towns the run's outcome reports burned; the outcome also reports towns of the preset that are not drawn (docs/completion/012-G5b.md section 4, a4p1), which are left out. That the student looked at the markers is not in the record.",
+      ),
+    ],
+  }),
+  "EXP-W-answered-opening": (ctx) => ({ pieces: entryPieces(ctx, "opening") }),
+  "EXP-W-sign-picked": (ctx) => ({ pieces: entryPieces(ctx, "sign-pick", (e) => (e.kind === "sign-pick" ? [e.sibling] : [])) }),
+};
+
+const FLOOD_READERS: Readonly<Record<string, Reader>> = {
+  "EXP-F-ran": (ctx) => ({ pieces: ctx.flood.flatMap((p) => p.facts.runs.map((r) => piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run))) }),
+  "EXP-F-changed-one-setting": (ctx) => ({
+    pieces: ctx.flood.flatMap((p) =>
+      p.facts.coverage.oneSettingChanged.map((c) => {
+        const r = p.facts.runs.find((x) => x.run === c.run)!;
+        return piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run, [c.change.setting]);
+      }),
+    ),
+    limits: [lim("one page", "Against the previous completed run on the same page (plan 011 F3 coverage.oneSettingChanged); runs on two pages are never one comparison (the owner's ruling 3 on G3).")],
+  }),
+  "EXP-F-repeated-setup": (ctx) => ({
+    pieces: ctx.flood.flatMap((p) => p.facts.runs.filter((r) => r.repeatOfPrevious).map((r) => piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run))),
+  }),
+  "EXP-F-opened-graph": (ctx) => ({ pieces: floodConsulted(ctx, "graph-tab"), limits: [FLOOD_DISPLAY_AT_LOAD] }),
+  "EXP-F-opened-gauge": (ctx) => ({ pieces: floodConsulted(ctx, "gauge-tab"), limits: [FLOOD_GAUGE_FROM_MAP] }),
+  "EXP-F-moved-time-slider": (ctx) => ({ pieces: floodConsulted(ctx, "time-slider") }),
+  "EXP-F-opened-map-layer": (ctx) => ({ pieces: floodConsulted(ctx, "map-layer"), limits: [FLOOD_DISPLAY_AT_LOAD] }),
+  "EXP-F-placed-levee": (ctx) => ({ pieces: studentEvents(ctx, flPages(ctx), "LeveeAdded") }),
+  "EXP-F-answered-opening": (ctx) => ({ pieces: entryPieces(ctx, "opening") }),
+};
+
+function factOf(x: ClaimMapExperience, readers: Readonly<Record<string, Reader>>, ctx: Ctx): ExperienceFact {
+  const read = readers[x.id];
+  const still = STILL_NOT_OBSERVABLE[x.id];
+  if (read && !still) {
+    const r = read(ctx);
+    return { id: x.id, detectable: x.detectable, observable: true, pieces: r.pieces.sort((a, b) => a.seqs[0]! - b.seqs[0]!), limits: r.limits ?? [] };
+  }
+  const reason = still ?? x.never ?? (x.after ? `G4 marks it detectable after plan ${x.after.plan} ${x.after.unit}: ${x.after.what}` : "No fact reads it.");
+  return { id: x.id, detectable: x.detectable, observable: false, reason, wouldBeDetectableBy: WOULD_BE_DETECTABLE_BY[x.id] ?? "Not established." };
+}
+
+export function deriveExperiences(entries0: readonly EvidenceEntry[], map: ClaimMap | null | undefined): ExperienceFacts | null {
+  if (map === null || map === undefined) return null;
+  const sim = recordSim(entries0);
+  if (sim !== map.sim) throw new Error(`deriveExperiences: the record is of ${sim}, the claim map of ${map.sim}`);
+  const entries = entries0.map(upgradeEntry);
+  const known = pagesOf(map.sim);
+  const order: string[] = [];
+  for (const e of entries) if (e.kind === "student-event" && e.rung !== null && known.includes(e.rung) && !order.includes(e.rung)) order.push(e.rung);
+  const eventsOf = (page: string) => entries.filter((e): e is StudentEventEntry => e.kind === "student-event" && e.rung === page);
+  const ctx: Ctx = {
+    entries,
+    bySeq: new Map(entries.map((e) => [e.seq, e])),
+    wildfire:
+      map.sim === "wildfire-model"
+        ? order.map((page) => {
+            const facts = deriveFacts(entries, page);
+            return { page, facts, state: deriveState(entries, facts, page), events: eventsOf(page) };
+          })
+        : [],
+    flood: map.sim === "flooding-model" ? order.map((page) => ({ page, facts: deriveFloodFacts(entries, page), events: eventsOf(page) })) : [],
+  };
+  const readers = map.sim === "wildfire-model" ? WILDFIRE_READERS : FLOOD_READERS;
+  return {
+    sim: map.sim,
+    pages: order,
+    experiences: map.experiences.map((x) => factOf(x, readers, ctx)),
+    skills: map.skills.map((x) => factOf(x, readers, ctx)),
+  };
+}
+
+// The readers, for the test that every experience G4 marks `today` has one.
+export const EXPERIENCE_READER_IDS: readonly string[] = [...Object.keys(WILDFIRE_READERS), ...Object.keys(FLOOD_READERS)];

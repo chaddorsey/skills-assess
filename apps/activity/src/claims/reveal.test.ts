@@ -1,0 +1,135 @@
+// Plan 012, unit G6: how G3's reveal conditions are read over runs
+// (./reveal.ts), on small records built here through the app's own record.
+import { FLOOD_CLAIM_MAP, WILDFIRE_CLAIM_MAP, type ClaimEvidenceStates, type ClaimRunPiece, type ClaimMapSim } from "@hazbot/contracts";
+import { describe, expect, it } from "vitest";
+import { RESULTS, SPARK_A, SPARK_B, Session, endPayload, startPayload, type Zone } from "../../../../fixtures/wildfire-model/engine/generate";
+import { loadedFixtures } from "./load.testkit";
+import { deriveClaimStates } from "./state";
+
+const produced = (s: ClaimEvidenceStates, id: string): readonly ClaimRunPiece[] => {
+  const h = s.claims.find((c) => c.id === id)!.produced;
+  if (!h.derivable) throw new Error(`${id}: not derivable`);
+  return h.pieces;
+};
+const plains = (drought: string): Zone => ["Plains", "Shrub", drought];
+const shrub3 = (drought: string): Zone[] => [
+  ["Mountains", "Shrub", drought],
+  ["Foothills", "Shrub", drought],
+  ["Plains", "Shrub", drought],
+];
+const run = (s: Session, start: Parameters<typeof startPayload>[0], during: () => void = () => {}, zones = 2) => {
+  s.ev("SimulationStarted", startPayload(start));
+  during();
+  s.ev("SimulationEnded", endPayload(Array.from({ length: zones }, () => RESULTS.FLAT_1)));
+  s.ev("SimulationRestarted");
+};
+const SPARKS3 = [
+  { x: 0.4, y: 0.5, zoneIdx: 0, tpi: [1, 1, 1] },
+  { x: 0.42, y: 0.5, zoneIdx: 1, tpi: [1, 1, 1] },
+  { x: 0.44, y: 0.5, zoneIdx: 2, tpi: [1, 1, 1] },
+];
+const line = (s: Session) => s.ev("FireLineAdded", { x1: 0.3, y1: 0.3, elevation1: 1, x2: 0.3, y2: 0.5, elevation2: 1 });
+
+describe("a pair is listed only when it differs in exactly one factor of the design", () => {
+  it("two runs that change wind AND drought together are no piece of ST-W-010's two-by-two, nor of ST-W-006 or ST-W-001", () => {
+    const s = new Session("reveal-two-factors", "a2p3");
+    run(s, { zones: [plains("No Drought"), plains("No Drought")], sparks: [SPARK_A, SPARK_B], mph: 0 });
+    run(s, { zones: [plains("Mild Drought"), plains("Mild Drought")], sparks: [SPARK_A, SPARK_B], mph: 20 });
+    const st = deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!;
+    for (const id of ["ST-W-010", "ST-W-027", "ST-W-006", "ST-W-001"]) expect(produced(st, id), id).toEqual([]);
+  });
+  it("a third run that changes only the wind makes one piece of ST-W-010 (wind differs, drought held in its arm)", () => {
+    const s = new Session("reveal-one-factor", "a2p3");
+    run(s, { zones: [plains("Mild Drought"), plains("Mild Drought")], sparks: [SPARK_A, SPARK_B], mph: 0 });
+    run(s, { zones: [plains("Mild Drought"), plains("Mild Drought")], sparks: [SPARK_A, SPARK_B], mph: 20 });
+    const st = deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!;
+    expect(produced(st, "ST-W-010").map((p) => (p.kind === "runs" ? [p.runs.map((r) => r.run), p.zones, p.differsOn] : p.kind))).toEqual([
+      [[1, 2], [0, 1], [{ id: "wind-speed", from: 0, to: 20 }]],
+    ]);
+  });
+});
+
+describe("holds", () => {
+  it("a hold with several values (ST-W-050: Medium or Severe drought) must be the same value in both runs", () => {
+    const s = new Session("reveal-hold-values", "a4p4");
+    const a4p4 = (drought: string, mph: number) => ({ zones: shrub3(drought), sparks: SPARKS3, mph, preset: "townsThreeZone" });
+    run(s, a4p4("Medium Drought", 0), () => line(s), 3);
+    run(s, a4p4("Medium Drought", 30), () => line(s), 3);
+    run(s, a4p4("No Drought", 30), () => line(s), 3);
+    const st = deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!;
+    // 1-2: Medium both, wind 0 against 30: a piece. 1-3 and 2-3: drought not held at Medium or Severe.
+    expect(produced(st, "ST-W-050").map((p) => (p.kind === "runs" ? p.runs.map((r) => r.run) : null))).toEqual([[1, 2]]);
+  });
+  it("a hold on a tool (ST-W-050: the fire line used) excludes a run without it", () => {
+    const s = new Session("reveal-hold-tool", "a4p4");
+    const a4p4 = (mph: number) => ({ zones: shrub3("Medium Drought"), sparks: SPARKS3, mph, preset: "townsThreeZone" });
+    run(s, a4p4(0), () => line(s), 3);
+    run(s, a4p4(30), () => {}, 3);
+    expect(produced(deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!, "ST-W-050")).toEqual([]);
+  });
+  it("a run whose wind has no miles per hour (no scale factor) is named in a limit with its seq, not compared", () => {
+    const s = new Session("reveal-no-mph", "a2p3");
+    const start = startPayload({ zones: [plains("Mild Drought"), plains("Mild Drought")], sparks: [SPARK_A, SPARK_B], mph: 20 });
+    const started = s.ev("SimulationStarted", { ...start, wind: { speed: 4, direction: 0 }, windScaleFactor: undefined });
+    s.ev("SimulationEnded", endPayload([RESULTS.FLAT_1, RESULTS.FLAT_1]));
+    const st = deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!;
+    const h = st.claims.find((c) => c.id === "ST-W-006")!.produced;
+    expect(h).toMatchObject({ derivable: true, pieces: [], limits: [{ what: "values not in the record", seqs: [started.seq] }] });
+  });
+});
+
+describe("what is derivable, per claim", () => {
+  const notDerivable = (sim: ClaimMapSim) => {
+    const f = loadedFixtures().find((x) => x.sim === sim)!;
+    const st = deriveClaimStates(f.entries(), sim === "wildfire-model" ? WILDFIRE_CLAIM_MAP : FLOOD_CLAIM_MAP)!;
+    return st.claims.flatMap((c) => (c.produced.derivable ? [] : [[c.id, c.produced.reasons.map((r) => r.what)]]));
+  };
+  it("wildfire: the two claims the model cannot show, and ST-W-036 (the time of a move is not in the record)", () => {
+    expect(notDerivable("wildfire-model")).toEqual([
+      ["ST-W-007", ["reveal"]],
+      ["ST-W-036", ["fireline-button just-after-start", "fireline-button later-in-fire", "helitack-button just-after-start", "helitack-button later-in-fire"]],
+      ["ST-W-038", ["reveal"]],
+    ]);
+  });
+  it("flood: ST-F-020 and ST-F-023 (a levee on one bank is not in the record)", () => {
+    expect(notDerivable("flooding-model")).toEqual([
+      ["ST-F-020", ["levees placed on one bank"]],
+      ["ST-F-023", ["levees placed on one bank"]],
+    ]);
+  });
+  it("every misconception that points at its counterpart is evaluated with the counterpart's conditions, `via` naming it", () => {
+    for (const m of [WILDFIRE_CLAIM_MAP, FLOOD_CLAIM_MAP]) {
+      const f = loadedFixtures().find((x) => x.name === (m.sim === "wildfire-model" ? "claims-wildfire-synthetic" : "claims-flood-synthetic"))!;
+      const st = deriveClaimStates(f.entries(), m)!;
+      for (const c of m.claims) {
+        if (c.reveal.kind !== "see-counterpart") continue;
+        const own = st.claims.find((x) => x.id === c.id)!.produced;
+        const other = st.claims.find((x) => x.id === (c.reveal.kind === "see-counterpart" ? c.reveal.counterpart : ""))!.produced;
+        if (!own.derivable || !other.derivable) throw new Error(c.id);
+        expect(own.pieces).toEqual(other.pieces.map((p) => ({ ...p, via: c.reveal.kind === "see-counterpart" ? c.reveal.counterpart : null })));
+      }
+    }
+  });
+  it("no piece of any fixture joins runs of two pages (the owner's ruling 3 on G3)", () => {
+    for (const f of loadedFixtures()) {
+      const st = deriveClaimStates(f.entries(), f.sim === "wildfire-model" ? WILDFIRE_CLAIM_MAP : FLOOD_CLAIM_MAP)!;
+      for (const c of st.claims) {
+        if (!c.produced.derivable) continue;
+        for (const p of c.produced.pieces) if (p.kind === "runs") expect(p.runs[0].page, `${f.name} ${c.id}`).toBe(p.runs[1].page);
+      }
+    }
+  });
+});
+
+describe("a page the page table does not cover", () => {
+  it("is named, its runs are not read, and every derivable produced and consulted heading says so", () => {
+    const s = new Session("reveal-unknown-page", "a9p9");
+    run(s, { zones: [plains("No Drought"), plains("Mild Drought")], sparks: [SPARK_A, SPARK_B] });
+    const st = deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!;
+    expect(st.pages).toEqual([]);
+    expect(st.pagesNotInTable).toEqual(["a9p9"]);
+    const c = st.claims.find((x) => x.id === "ST-W-001")!;
+    expect(c.produced).toMatchObject({ derivable: true, pieces: [], limits: [{ what: "pages not in the page table" }] });
+    expect(c.consulted.derivable && c.consulted.limits.map((l) => l.what)).toContain("pages not in the page table");
+  });
+});

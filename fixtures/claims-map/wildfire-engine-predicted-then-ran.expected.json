@@ -1,0 +1,1416 @@
+{
+  "claims": {
+    "sim": "wildfire-model",
+    "pages": [
+      "a2p3"
+    ],
+    "pagesNotInTable": [],
+    "claims": [
+      {
+        "id": "ST-W-001",
+        "predicted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "source": "thinking-frame",
+              "page": "a2p3",
+              "seq": 3,
+              "box": "think",
+              "frame": {
+                "variable": "drought",
+                "outcome": "spread",
+                "direction": "increase"
+              },
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-003",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "counterpart's conditions",
+              "reason": "G3 points this claim at ST-W-011's comparison (seeCounterpart); the pieces are runs that meet ST-W-011's conditions.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            },
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-006",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-007",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The model cannot show it (G3 cannotShow): The model has no oxygen setting separate from wind. Read as its node's idea (oxygen), as the owner ruled on G1's question 3.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The claim has no reveal conditions: The model has no oxygen setting separate from wind. Read as its node's idea (oxygen), as the owner ruled on G1's question 3.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-008",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-010",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-011",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            },
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-012",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "part cannot show: the cause it names (gravity)",
+              "reason": "the model has no gravity setting",
+              "seqs": []
+            },
+            {
+              "what": "counterpart's conditions",
+              "reason": "G3 points this claim at ST-W-011's comparison (seeCounterpart); the pieces are runs that meet ST-W-011's conditions.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            },
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-013",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "counterpart's conditions",
+              "reason": "G3 points this claim at ST-W-011's comparison (seeCounterpart); the pieces are runs that meet ST-W-011's conditions.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            },
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-014",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "part cannot show: the cause it names (oxygen)",
+              "reason": "the model has no oxygen variable separate from wind",
+              "seqs": []
+            },
+            {
+              "what": "counterpart's conditions",
+              "reason": "G3 points this claim at ST-W-011's comparison (seeCounterpart); the pieces are runs that meet ST-W-011's conditions.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            },
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-015",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "counterpart's conditions",
+              "reason": "G3 points this claim at ST-W-011's comparison (seeCounterpart); the pieces are runs that meet ST-W-011's conditions.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            },
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-016",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-018",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            },
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-020",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "counterpart's conditions",
+              "reason": "G3 points this claim at ST-W-011's comparison (seeCounterpart); the pieces are runs that meet ST-W-011's conditions.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            },
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-021",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-022",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "counterpart's conditions",
+              "reason": "G3 points this claim at ST-W-021's comparison (seeCounterpart); the pieces are runs that meet ST-W-021's conditions.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-024",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "display burn-index",
+              "reason": "The Fire Intensity scale (the burn index) colours the burning cells. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it. A run's end data hold no intensity (docs/research/pedagogy/12-presets.md line 643).",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-027",
+        "predicted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "source": "thinking-frame",
+              "page": "a2p3",
+              "seq": 3,
+              "box": "think",
+              "frame": {
+                "variable": "drought",
+                "outcome": "spread",
+                "direction": "increase"
+              },
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-028",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-036",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "fireline-button just-after-start",
+              "reason": "FireLineAdded and Helitack carry the move's position, not the model time it was made at (docs/research/pedagogy/1-upstream-hazbot-code.md lines 95-98); the entry's `at` is wall-clock time, which the speed slider changes, so 'as soon as the tools can be used' cannot be told from 'later in the fire'.",
+              "seqs": []
+            },
+            {
+              "what": "fireline-button later-in-fire",
+              "reason": "FireLineAdded and Helitack carry the move's position, not the model time it was made at; 'later in the fire' cannot be told from the record.",
+              "seqs": []
+            },
+            {
+              "what": "helitack-button just-after-start",
+              "reason": "FireLineAdded and Helitack carry the move's position, not the model time it was made at (docs/research/pedagogy/1-upstream-hazbot-code.md lines 95-98); the entry's `at` is wall-clock time, which the speed slider changes, so 'as soon as the tools can be used' cannot be told from 'later in the fire'.",
+              "seqs": []
+            },
+            {
+              "what": "helitack-button later-in-fire",
+              "reason": "FireLineAdded and Helitack carry the move's position, not the model time it was made at; 'later in the fire' cannot be told from the record.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-037",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-038",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The model cannot show it (G3 cannotShow): The model does not show what a helitack drop does to the fuel.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The claim has no reveal conditions: The model does not show what a helitack drop does to the fuel.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-039",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-041",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "display town-markers",
+              "reason": "The town markers. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-044",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "display town-markers",
+              "reason": "The town markers. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            },
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-045",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "counterpart's conditions",
+              "reason": "G3 points this claim at ST-W-044's comparison (seeCounterpart); the pieces are runs that meet ST-W-044's conditions.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "display town-markers",
+              "reason": "The town markers. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            },
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-049",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p3",
+              "display": "graph",
+              "which": null,
+              "seq": 15,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            },
+            {
+              "what": "graph opened by Hazbot",
+              "reason": "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-W-050",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "display map",
+              "reason": "The simulation's map. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      }
+    ]
+  },
+  "experiences": {
+    "sim": "wildfire-model",
+    "pages": [
+      "a2p3"
+    ],
+    "experiences": [
+      {
+        "id": "EXP-W-ran",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [
+          {
+            "page": "a2p3",
+            "seqs": [
+              13,
+              14
+            ],
+            "run": 1,
+            "assistance": "unaided",
+            "supportSeq": null,
+            "detail": []
+          }
+        ],
+        "limits": []
+      },
+      {
+        "id": "EXP-W-predicted-before-run",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [
+          {
+            "page": "a2p3",
+            "seqs": [
+              3
+            ],
+            "run": null,
+            "assistance": "unaided",
+            "supportSeq": null,
+            "detail": []
+          }
+        ],
+        "limits": [
+          {
+            "what": "no run yet",
+            "reason": "The engine's process fact counts a framed or free-text version of the think box saved before the page's first run, including on a page where no run has been started yet (engine/state/claim.ts isPrediction).",
+            "seqs": []
+          }
+        ]
+      },
+      {
+        "id": "EXP-W-compared-zones",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [
+          {
+            "page": "a2p3",
+            "seqs": [
+              13,
+              14
+            ],
+            "run": 1,
+            "assistance": "unaided",
+            "supportSeq": null,
+            "detail": [
+              "drought"
+            ]
+          }
+        ],
+        "limits": []
+      },
+      {
+        "id": "EXP-W-compared-runs",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [],
+        "limits": []
+      },
+      {
+        "id": "EXP-W-fair-test",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [
+          {
+            "page": "a2p3",
+            "seqs": [
+              13,
+              14
+            ],
+            "run": 1,
+            "assistance": "unaided",
+            "supportSeq": null,
+            "detail": [
+              "drought",
+              "between zones"
+            ]
+          }
+        ],
+        "limits": [
+          {
+            "what": "any setting, any page",
+            "reason": "Read as one setting changed and the rest kept: a run whose zones differ on exactly one zone setting with one spark per zone, or a run that differs from the previous completed run on the page in exactly one setting. The engine's `fair-test` process fact reads the page's target and exists only where engine/facts/pages.ts names one (a2p3, a2p5); this fact does not depend on it.",
+            "seqs": []
+          }
+        ]
+      },
+      {
+        "id": "EXP-W-repeated-setup",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [],
+        "limits": []
+      },
+      {
+        "id": "EXP-W-opened-graph",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [
+          {
+            "page": "a2p3",
+            "seqs": [
+              14,
+              15
+            ],
+            "run": 1,
+            "assistance": "unaided",
+            "supportSeq": null,
+            "detail": [
+              "opened by student"
+            ]
+          }
+        ],
+        "limits": [
+          {
+            "what": "who opened it",
+            "reason": "The graph counts as open after a run whoever opened it (engine/facts/view.ts graphAfter); each piece says who (`opened by student` or `opened by hazbot`) and carries that entry's assistance state.",
+            "seqs": []
+          }
+        ]
+      },
+      {
+        "id": "EXP-W-changed-wind",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [],
+        "limits": []
+      },
+      {
+        "id": "EXP-W-used-fireline",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [],
+        "limits": []
+      },
+      {
+        "id": "EXP-W-used-helitack",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [],
+        "limits": []
+      },
+      {
+        "id": "EXP-W-saw-fire-cross-fireline",
+        "detectable": "never",
+        "observable": false,
+        "reason": "No event marks a fire passing a fire line, and a run's end data hold burned acres per zone and the towns reached, not which cells burned (docs/research/pedagogy/12-presets.md line 643: \"Not in the outcome: when a town burned, fire intensity or burn index, surviving trees\").",
+        "wouldBeDetectableBy": "A capture, at a run's end, of which cells burned beside each fire line, written as an entry of the record the way plan 011 F7 writes flood's time course. Plan 012 G5b read exactly this from the frame in a probe (docs/completion/012-G5b.md section 6); no plan writes it into the record."
+      },
+      {
+        "id": "EXP-W-saw-burn-index",
+        "detectable": "never",
+        "observable": false,
+        "reason": "The scale is on screen whenever a page shows it; the student does not open it, so no event shows it was looked at, and the run's end data hold no intensity (docs/research/pedagogy/12-presets.md lines 139 and 643).",
+        "wouldBeDetectableBy": "Two things: a capture of what the run showed (the burn index of the burning cells over time, as F7 captures flood's series), and an event that the student looked (a pause and zoom; the view facts' `camera` is null today, engine/facts/view.ts). No plan proposes either."
+      },
+      {
+        "id": "EXP-W-saw-town-reached",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [],
+        "limits": [
+          {
+            "what": "towns drawn",
+            "reason": "A run on a page with towns drawn (the page table's `towns`). `detail` lists the drawn towns the run's outcome reports burned; the outcome also reports towns of the preset that are not drawn (docs/completion/012-G5b.md section 4, a4p1), which are left out. That the student looked at the markers is not in the record.",
+            "seqs": []
+          }
+        ]
+      },
+      {
+        "id": "EXP-W-answered-opening",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [],
+        "limits": []
+      },
+      {
+        "id": "EXP-W-sign-picked",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [],
+        "limits": []
+      },
+      {
+        "id": "EXP-W-surprising-outcome",
+        "detectable": "never",
+        "observable": false,
+        "reason": "No source defines it, so nothing says what would count; the record could show a run that differs from a written prediction only if both are read and compared, which no fact does and no plan proposes.",
+        "wouldBeDetectableBy": "A definition first (no source states the experience). With one, the thinking facts already set a framed prediction against a run (engine/facts/thinking.ts bearingOf), so a decision, not a capture, is what is missing."
+      }
+    ],
+    "skills": [
+      {
+        "id": "SK-W-graph-slope",
+        "detectable": "never",
+        "observable": false,
+        "reason": "No fact reads how a student reads the graph; the nearest the record holds is an answer to the representation statements ST-W-019 and ST-W-040 (a statement entry), which says what the student agreed to, not what they can read.",
+        "wouldBeDetectableBy": "A recorded reading of the graph by the student (for example an elicitation whose answer names the zone whose line is steeper); no plan proposes one."
+      }
+    ]
+  }
+}

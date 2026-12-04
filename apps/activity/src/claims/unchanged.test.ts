@@ -1,0 +1,118 @@
+// Plan 012, unit G6: "the claim table is a parameter: with no claim table
+// supplied, nothing in any existing output changes".
+//  1. With no map (null or undefined) both folds return null and read nothing.
+//  2. Byte-identical existing outputs: for every engine fixture of wildfire and
+//     every facts fixture of flood, the existing facts, learner state and flood
+//     snapshot are computed before and after the claim folds run over the same
+//     (deep-frozen) entries, and the bytes are equal; and the wildfire facts and
+//     states equal the committed fixtures/wildfire-model/engine/<name>.facts.json
+//     and .state.json byte for byte, the flood facts the committed
+//     fixtures/flooding-model/<name>.facts.json. Nothing on the page, in the
+//     engine, the reports or a snapshot imports ./state.ts or ./experiences.ts
+//     (checked below), so no other output can see them.
+import { readdirSync, readFileSync } from "node:fs";
+import { FLOOD_CLAIM_MAP, WILDFIRE_CLAIM_MAP, type EvidenceEntry } from "@hazbot/contracts";
+import { describe, expect, it } from "vitest";
+import { deriveFacts } from "../engine/facts/index";
+import { deriveState } from "../engine/state/index";
+import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
+import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
+import { deriveExperiences } from "./experiences";
+import { ROOT, loadedFixtures } from "./load.testkit";
+import { deriveClaimStates } from "./state";
+
+const json = (x: unknown) => JSON.stringify(x, null, 2) + "\n";
+const ENGINE = new URL("fixtures/wildfire-model/engine/", ROOT);
+const FLOOD = new URL("fixtures/flooding-model/", ROOT);
+
+function deepFreeze<T>(x: T): T {
+  if (x !== null && typeof x === "object" && !Object.isFrozen(x)) {
+    Object.freeze(x);
+    for (const v of Object.values(x as object)) deepFreeze(v);
+  }
+  return x;
+}
+
+describe("with no claim table, nothing is derived", () => {
+  it("both folds return null for null and for undefined, on records of both simulations", () => {
+    for (const f of loadedFixtures()) {
+      const entries = f.entries();
+      expect(deriveClaimStates(entries, null)).toBeNull();
+      expect(deriveClaimStates(entries, undefined)).toBeNull();
+      expect(deriveExperiences(entries, null)).toBeNull();
+      expect(deriveExperiences(entries, undefined)).toBeNull();
+    }
+  });
+
+  it("a map of the other simulation is refused, not misread (page ids such as a3p4 and a5p5 exist in both)", () => {
+    const wf = loadedFixtures().find((f) => f.sim === "wildfire-model")!.entries();
+    const fl = loadedFixtures().find((f) => f.sim === "flooding-model")!.entries();
+    expect(() => deriveClaimStates(wf, FLOOD_CLAIM_MAP)).toThrow(/record is of wildfire-model/);
+    expect(() => deriveExperiences(fl, WILDFIRE_CLAIM_MAP)).toThrow(/record is of flooding-model/);
+  });
+});
+
+describe("existing outputs are byte-identical whether or not the claim folds ran", () => {
+  for (const f of loadedFixtures()) {
+    it(f.name, () => {
+      const entries = deepFreeze(f.entries()) as readonly EvidenceEntry[];
+      const pages = [...new Set(entries.flatMap((e) => (e.kind === "student-event" && e.rung !== null ? [e.rung] : [])))];
+      const existing = () =>
+        f.sim === "wildfire-model"
+          ? pages.map((p) => {
+              const facts = deriveFacts(entries, p);
+              return json(facts) + json(deriveState(entries, facts, p));
+            })
+          : pages.map((p) => json(deriveFloodFacts(entries, p)) + json(buildFloodSnapshot(entries, p)));
+      const before = existing();
+      const map = f.sim === "wildfire-model" ? WILDFIRE_CLAIM_MAP : FLOOD_CLAIM_MAP;
+      expect(deriveClaimStates(entries, map)).not.toBeNull();
+      expect(deriveExperiences(entries, map)).not.toBeNull();
+      expect(existing()).toEqual(before);
+    });
+  }
+
+  it("the wildfire engine fixtures' facts and states equal their committed files byte for byte, after the folds ran", () => {
+    const names = readdirSync(ENGINE).filter((x) => x.endsWith(".jsonl")).map((x) => x.replace(/\.jsonl$/, ""));
+    expect(names).toHaveLength(8);
+    for (const name of names) {
+      const entries = loadedFixtures().find((f) => f.name === `wildfire-engine-${name}`)!.entries();
+      deriveClaimStates(entries, WILDFIRE_CLAIM_MAP);
+      deriveExperiences(entries, WILDFIRE_CLAIM_MAP);
+      const facts = deriveFacts(entries, "a2p3");
+      expect(json(facts)).toBe(readFileSync(new URL(`${name}.facts.json`, ENGINE), "utf8"));
+      expect(json(deriveState(entries, facts, "a2p3"))).toBe(readFileSync(new URL(`${name}.state.json`, ENGINE), "utf8"));
+    }
+  });
+
+  it("the flood facts fixtures' facts equal their committed files byte for byte, after the folds ran", () => {
+    const names = readdirSync(FLOOD).filter((x) => /^facts-.*\.facts\.json$/.test(x) && !x.includes("with-series")).map((x) => x.replace(/\.facts\.json$/, ""));
+    expect(names).toHaveLength(6);
+    for (const name of names) {
+      const f = loadedFixtures().find((x) => x.name === `flood-${name}`)!;
+      const entries = f.entries();
+      deriveClaimStates(entries, FLOOD_CLAIM_MAP);
+      deriveExperiences(entries, FLOOD_CLAIM_MAP);
+      const page = /^facts-(?:synthetic|captured)-(a\dp\d)-/.exec(name)![1]!;
+      expect(json(deriveFloodFacts(entries, page))).toBe(readFileSync(new URL(`${name}.facts.json`, FLOOD), "utf8"));
+    }
+  });
+
+  it("no module outside src/claims imports the claim folds", () => {
+    const src = new URL("../", import.meta.url);
+    const hits: string[] = [];
+    const walk = (dir: URL, rel: string) => {
+      for (const d of readdirSync(dir, { withFileTypes: true })) {
+        if (d.isDirectory()) {
+          if (rel === "" && d.name === "claims") continue;
+          walk(new URL(`${d.name}/`, dir), `${rel}${d.name}/`);
+        } else if (/\.(ts|tsx)$/.test(d.name)) {
+          const text = readFileSync(new URL(d.name, dir), "utf8");
+          if (/from\s+["'][./]*claims\//.test(text)) hits.push(`${rel}${d.name}`);
+        }
+      }
+    };
+    walk(src, "");
+    expect(hits).toEqual([]);
+  });
+});

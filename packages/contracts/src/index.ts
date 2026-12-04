@@ -20,3 +20,5 @@ export * from "./statements/flood";
 export * from "./statements/flood-nodes";
 export * from "./statements/sign-wordings";
 export * from "./rubrics/critical-thinking";
+export * from "./claims/claim-state";
+export * from "./claims/claim-map";

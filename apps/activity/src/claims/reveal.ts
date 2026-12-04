@@ -1,0 +1,337 @@
+// Plan 012, unit G6: G3's reveal conditions evaluated over a record's completed
+// runs. Pure. It lists EVERY run, pair of runs or pair of zones that meets a
+// claim's conditions (the owner's ruling on repeats, 2026-12-03: a repeat is
+// kept so it can be told from a single run); it never counts, weighs or
+// thresholds them, and never reads what a run showed (outcomes are not read).
+//
+// How the conditions are read (the plan left these open; each is recorded in
+// docs/completion/012-G6.md, "Decisions"):
+//  - A factor is a `vary` item with the items marked `together` after it. A run
+//    (or a zone) is in a factor's arm g when every item of the factor has a
+//    value in group g. A pair qualifies when both sides are in an arm of every
+//    factor and they differ in EXACTLY ONE factor (a one-factor contrast of the
+//    design; a pair that changes two factors at once is not listed).
+//  - "used at another place" (tools) and "placed at another place" (levees) are
+//    relative: both sides used or placed the thing, at different positions.
+//  - A `hold` with `same: true` holds when both sides have the same known value;
+//    a `hold` with `values` when both sides have the same value and it is one of
+//    them (G5c). Settings in neither `vary` nor `hold` are free.
+//  - Pairs of runs are on ONE page (the record's runs are numbered per page).
+//    Wildfire zone settings are compared zone by zone (zone k against zone k);
+//    the pair lists the zones on which everything holds. Wind and tools are one
+//    value per run.
+//  - Flood's time period is fixed by each page. A claim that varies it gets one
+//    "separate-page-run" piece per run that falls in an arm of every factor and
+//    meets the `values` holds (the owner's ruling 3 on G3: runs on two pages are
+//    multiple pieces of evidence, never one revealing comparison).
+//  - A value the record cannot give for a condition makes the heading not
+//    derivable for that claim (`unevaluable`), with the reason.
+
+import type {
+  ClaimDifference,
+  ClaimLimit,
+  ClaimMapRecord,
+  ClaimReveal,
+  ClaimRevealHold,
+  ClaimRevealVary,
+  ClaimRunPiece,
+  ClaimSettingValue,
+  ClaimValue,
+} from "@hazbot/contracts";
+import type { RecordRead, RunValue, RunView } from "./runs";
+
+const ZONE_SETTINGS = ["terrain", "vegetation", "drought", "spark-position"];
+const PLACED = ["fireline-button", "helitack-button", "levees"];
+const RELATIVE = ["used at another place", "placed at another place"];
+
+// Values whose meaning the record cannot give, with why (G3's vocabulary).
+const UNEVALUABLE: Readonly<Record<string, string>> = {
+  "just-after-start":
+    "FireLineAdded and Helitack carry the move's position, not the model time it was made at (docs/research/pedagogy/1-upstream-hazbot-code.md lines 95-98); the entry's `at` is wall-clock time, which the speed slider changes, so 'as soon as the tools can be used' cannot be told from 'later in the fire'.",
+  "later-in-fire":
+    "FireLineAdded and Helitack carry the move's position, not the model time it was made at; 'later in the fire' cannot be told from the record.",
+  "placed on one bank":
+    "A run records each levee's x, y and river-bank segment index (plan 011 D3), not which bank of the river it is on; no table in the code maps a position or segment to a bank (G3's question 11 left reading positions as these descriptions to G6).",
+};
+
+export interface RevealResult {
+  // Null when every condition can be read from the record.
+  readonly unevaluable: readonly ClaimLimit[] | null;
+  readonly pieces: readonly ClaimRunPiece[];
+  readonly limits: readonly ClaimLimit[];
+}
+
+type Factor = readonly ClaimRevealVary[];
+
+function factorsOf(vary: readonly ClaimRevealVary[]): Factor[] {
+  const out: ClaimRevealVary[][] = [];
+  for (const v of vary) {
+    if (v.together && out.length > 0) out[out.length - 1]!.push(v);
+    else out.push([v]);
+  }
+  return out;
+}
+
+const isZoneSetting = (sim: RecordRead["sim"], id: string) => sim === "wildfire-model" && ZONE_SETTINGS.includes(id);
+
+// A run's (or zone's) own value for an item; null when the record holds none.
+function valueOf(run: RunView, zone: number | null, id: string): RunValue {
+  if (PLACED.includes(id)) {
+    const n = run.places.get(id)?.length ?? 0;
+    return id === "levees" ? (n === 0 ? "none" : "placed") : n === 0 ? "not used" : "used";
+  }
+  if (zone !== null && run.zones.length > 0 && ZONE_SETTINGS.includes(id)) {
+    return run.zones.find((z) => z.zoneIndex === zone)?.values.get(id) ?? null;
+  }
+  return run.global.get(id) ?? null;
+}
+
+const groupOf = (compare: readonly (readonly ClaimValue[])[], v: RunValue): number | null => {
+  if (v === null) return null;
+  const g = compare.findIndex((grp) => grp.includes(v));
+  return g < 0 ? null : g;
+};
+
+const samePlaces = (a: RunView, b: RunView, id: string) => JSON.stringify(a.places.get(id) ?? []) === JSON.stringify(b.places.get(id) ?? []);
+
+interface Side {
+  readonly run: RunView;
+  readonly zone: number | null;
+}
+
+// The arm of one factor for a pair's two sides, or null (not in the design).
+// For a relative factor ("at another place") the first side is in arm 0 and
+// the second in arm 1 when it moved, else 0.
+function armsOf(f: Factor, a: Side, b: Side): readonly [number, number, ClaimDifference[]] | null {
+  const relative = f.some((v) => v.compare.some((g) => g.some((x) => RELATIVE.includes(String(x)))));
+  if (relative) {
+    // Both sides used or placed every item; the factor differs when every item moved.
+    let moved = 0;
+    const diffs: ClaimDifference[] = [];
+    for (const v of f) {
+      const va = valueOf(a.run, a.zone, v.id);
+      const vb = valueOf(b.run, b.zone, v.id);
+      const used = (x: RunValue) => x === "used" || x === "placed";
+      if (!used(va) || !used(vb)) return null;
+      if (!samePlaces(a.run, b.run, v.id)) {
+        moved++;
+        diffs.push({ id: v.id, from: String(va), to: String(v.compare[1]![0]) });
+      }
+    }
+    if (moved === 0) return [0, 0, []];
+    return moved === f.length ? [0, 1, diffs] : null;
+  }
+  let ga: number | null = null;
+  let gb: number | null = null;
+  const diffs: ClaimDifference[] = [];
+  for (const v of f) {
+    const va = valueOf(a.run, a.zone, v.id);
+    const vb = valueOf(b.run, b.zone, v.id);
+    const xa = groupOf(v.compare, va);
+    const xb = groupOf(v.compare, vb);
+    if (xa === null || xb === null) return null;
+    if (ga !== null && (xa !== ga || xb !== gb)) return null;
+    ga = xa;
+    gb = xb;
+    if (xa !== xb) diffs.push({ id: v.id, from: va!, to: vb! });
+  }
+  return [ga!, gb!, diffs];
+}
+
+function holdOk(h: ClaimRevealHold, a: Side, b: Side): boolean {
+  const va = valueOf(a.run, a.zone, h.id);
+  const vb = valueOf(b.run, b.zone, h.id);
+  if (va === null || vb === null) return false;
+  if (h.id === "wind-direction") {
+    // A direction with no wind is no direction (setup.ts sameWindDirection).
+    const calm = a.run.windSpeedModel === 0 && b.run.windSpeedModel === 0;
+    return calm || va === vb;
+  }
+  if (h.id === "spark-position" && (va === "unknown" || va === "mixed")) return false;
+  if ("same" in h) return va === vb && (!PLACED.includes(h.id) || samePlaces(a.run, b.run, h.id));
+  return va === vb && h.values.includes(va);
+}
+
+// A pair of sides against the conditions: the differences when it qualifies.
+function pairQualifies(factors: readonly Factor[], hold: readonly ClaimRevealHold[], a: Side, b: Side): ClaimDifference[] | null {
+  const diffs: ClaimDifference[] = [];
+  let differing = 0;
+  for (const f of factors) {
+    const arms = armsOf(f, a, b);
+    if (arms === null) return null;
+    if (arms[0] !== arms[1]) {
+      differing++;
+      diffs.push(...arms[2]);
+    }
+  }
+  if (differing !== 1) return null;
+  return hold.every((h) => holdOk(h, a, b)) ? diffs : null;
+}
+
+// One run alone against `values` holds (a within-run comparison, or one piece
+// of a comparison across pages).
+function singleHoldsOk(hold: readonly ClaimRevealHold[], run: RunView): boolean {
+  return hold.every((h) => {
+    if ("same" in h) return true;
+    const zones = run.zones.length > 0 && ZONE_SETTINGS.includes(h.id) ? run.zones.map((z) => z.zoneIndex) : [null];
+    return zones.every((z) => {
+      const v = valueOf(run, z, h.id);
+      return v !== null && h.values.includes(v);
+    });
+  });
+}
+
+function itemsOf(r: Extract<ClaimReveal, { kind: "conditions" }>): { id: string; values: readonly ClaimValue[] }[] {
+  return [...r.vary.map((v) => ({ id: v.id, values: v.compare.flat() })), ...r.hold.map((h) => ({ id: h.id, values: "values" in h ? h.values : [] }))];
+}
+
+export function unevaluableOf(r: Extract<ClaimReveal, { kind: "conditions" }>): ClaimLimit[] {
+  const out: ClaimLimit[] = [];
+  for (const it of itemsOf(r)) {
+    for (const v of it.values) {
+      const why = UNEVALUABLE[String(v)];
+      if (why && !out.some((o) => o.what === `${it.id} ${String(v)}`)) out.push({ what: `${it.id} ${String(v)}`, reason: why, seqs: [] });
+    }
+  }
+  if (r.comparison === "within-run" && r.vary.some((v) => v.item !== "tool")) {
+    out.push({ what: "within-run vary", reason: "A within-run comparison that varies a setting cannot be read: a run records its settings once, at Start.", seqs: [] });
+  }
+  return out;
+}
+
+const byKey = (p: ClaimRunPiece): number[] => {
+  switch (p.kind) {
+    case "zones":
+      return [p.run.endedSeq, 0, ...p.zones];
+    case "runs":
+      return [p.runs[1].endedSeq, p.runs[0].endedSeq, ...p.zones];
+    default:
+      return [p.run.endedSeq, 0];
+  }
+};
+const compareKeys = (x: number[], y: number[]) => {
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (x[i] ?? -1) - (y[i] ?? -1);
+    if (d !== 0) return d;
+  }
+  return 0;
+};
+
+export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, { kind: "conditions" }>, via: string | null): RevealResult {
+  const unevaluable = unevaluableOf(reveal);
+  if (unevaluable.length > 0) return { unevaluable, pieces: [], limits: [] };
+  const sim = record.sim;
+  const factors = factorsOf(reveal.vary);
+  const pieces: ClaimRunPiece[] = [];
+  const limits: ClaimLimit[] = [];
+  const zonesWanted = reveal.comparison === "zones" || reveal.comparison === "zones-or-runs";
+  const runsWanted = reveal.comparison === "runs" || reveal.comparison === "zones-or-runs";
+  const zoneLevel = [...reveal.vary.map((v) => v.id), ...reveal.hold.map((h) => h.id)].some((id) => isZoneSetting(sim, id));
+
+  // Runs whose record lacks a value a condition names (e.g. wind with no scale factor).
+  const missing = new Set<number>();
+  const ids = [...new Set([...reveal.vary.map((v) => v.id), ...reveal.hold.map((h) => h.id)])];
+
+  for (const page of record.pages) {
+    const runs = page.runs;
+    for (const run of runs) {
+      for (const id of ids) {
+        const zones = run.zones.length > 0 && isZoneSetting(sim, id) ? run.zones.map((z) => z.zoneIndex) : [null];
+        if (zones.some((z) => valueOf(run, z, id) === null)) missing.add(run.ref.startedSeq);
+      }
+    }
+
+    if (zonesWanted && sim === "wildfire-model") {
+      for (const run of runs) {
+        for (let i = 0; i < run.zones.length; i++) {
+          for (let j = i + 1; j < run.zones.length; j++) {
+            const zi = run.zones[i]!.zoneIndex;
+            const zj = run.zones[j]!.zoneIndex;
+            const d = pairQualifies(factors, reveal.hold, { run, zone: zi }, { run, zone: zj });
+            if (d !== null) pieces.push({ kind: "zones", via, run: run.ref, zones: [zi, zj], differsOn: d });
+          }
+        }
+      }
+    }
+
+    if (runsWanted) {
+      for (let i = 0; i < runs.length; i++) {
+        for (let j = i + 1; j < runs.length; j++) {
+          const a = runs[i]!;
+          const b = runs[j]!;
+          if (zoneLevel && a.zones.length > 0) {
+            // Zone by zone; one piece per set of differences, listing its zones.
+            const groups = new Map<string, { zones: number[]; diffs: ClaimDifference[] }>();
+            for (const z of a.zones) {
+              if (!b.zones.some((y) => y.zoneIndex === z.zoneIndex)) continue;
+              const d = pairQualifies(factors, reveal.hold, { run: a, zone: z.zoneIndex }, { run: b, zone: z.zoneIndex });
+              if (d === null) continue;
+              const k = JSON.stringify(d);
+              const g = groups.get(k) ?? { zones: [], diffs: d };
+              g.zones.push(z.zoneIndex);
+              groups.set(k, g);
+            }
+            for (const g of groups.values()) pieces.push({ kind: "runs", via, runs: [a.ref, b.ref], zones: g.zones, differsOn: g.diffs });
+          } else {
+            const d = pairQualifies(factors, reveal.hold, { run: a, zone: null }, { run: b, zone: null });
+            if (d !== null) pieces.push({ kind: "runs", via, runs: [a.ref, b.ref], zones: [], differsOn: d });
+          }
+        }
+      }
+    }
+
+    if (reveal.comparison === "within-run") {
+      for (const run of runs) {
+        if (!singleHoldsOk(reveal.hold, run)) continue;
+        const tools = reveal.vary.filter((v) => v.item === "tool" && valueOf(run, null, v.id) === "used").map((v) => v.id);
+        if (reveal.vary.length > 0 && tools.length === 0) continue;
+        pieces.push({ kind: "within-run", via, run: run.ref, tools });
+      }
+    }
+
+    if (sim === "flooding-model" && runsWanted && reveal.vary.some((v) => v.id === "time-period")) {
+      for (const run of runs) {
+        if (!singleHoldsOk(reveal.hold, run)) continue;
+        const values: ClaimSettingValue[] = [];
+        let inDesign = true;
+        for (const f of factors) {
+          const g = f.map((v) => groupOf(v.compare, valueOf(run, null, v.id)));
+          if (g.some((x) => x === null) || g.some((x) => x !== g[0])) inDesign = false;
+          for (const v of f) values.push({ id: v.id, value: valueOf(run, null, v.id) ?? "" });
+        }
+        if (inDesign) pieces.push({ kind: "separate-page-run", via, run: run.ref, values });
+      }
+    }
+  }
+
+  if (missing.size > 0) {
+    limits.push({
+      what: "values not in the record",
+      reason: "These runs lack a value a condition names (for wildfire, wind in miles per hour needs the run's windScaleFactor; a spark with no usable tpi has no place), so they are not compared on it.",
+      seqs: [...missing].sort((x, y) => x - y),
+    });
+  }
+  if (sim === "flooding-model" && reveal.vary.some((v) => v.id === "time-period")) {
+    limits.push({
+      what: "time period",
+      reason:
+        "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
+      seqs: [],
+    });
+  }
+  return { unevaluable: null, pieces: pieces.sort((x, y) => compareKeys(byKey(x), byKey(y))), limits };
+}
+
+// The reveal a claim's produced-runs heading evaluates: its own conditions, its
+// counterpart's (seeCounterpart), or none (cannotShow).
+export function revealFor(
+  claim: ClaimMapRecord,
+  all: readonly ClaimMapRecord[],
+): { reveal: Extract<ClaimReveal, { kind: "conditions" }>; via: string | null } | { cannot: string } {
+  const r = claim.reveal;
+  if (r.kind === "cannot-show") return { cannot: r.reason };
+  if (r.kind === "conditions") return { reveal: r, via: null };
+  const other = all.find((c) => c.id === r.counterpart);
+  if (!other || other.reveal.kind !== "conditions") return { cannot: `its counterpart ${r.counterpart} has no reveal conditions` };
+  return { reveal: other.reveal, via: other.id };
+}

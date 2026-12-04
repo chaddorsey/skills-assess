@@ -554,6 +554,11 @@ add('G13 triads-wildfire.json and triads-flood.json: every claim record served o
   return errs;
 });
 
+// Plan 012, units G6 and G7 (self-contained block): the generated claims-map table, checked by
+// scripts/pedagogy-claims-map-table.mjs to be what the generator writes from the authored files.
+const G6 = await import('./pedagogy-claims-map-table.mjs');
+add('G6 claim-map.ts: the generated claims-map table is what the generator writes from claims-, reveal- and dependencies-*.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-map.ts'), () => G6.checkCommitted());
+
 export function runAll() {
   const results = [];
   for (const c of CHECKS) {

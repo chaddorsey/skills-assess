@@ -321,7 +321,7 @@ rule).
 
 ### Part B: where a student stands (derived from the record)
 
-- [ ] **G6: Per-claim state.** A pure fold giving, for each claim record, the evidence under each of
+- [x] **G6: Per-claim state.** A pure fold giving, for each claim record, the evidence under each of
   these headings, kept apart and never combined: predicted about it; produced runs that could
   reveal it (G3's conditions over the runs); consulted what shows it; stated or agreed to it (and
   disagreed, wondered), with the assistance state of each piece of evidence. "Not observed" is an
@@ -341,7 +341,7 @@ rule).
   of this plan weighs, scores or thresholds evidence by repeats, and plan 010's critical-thinking
   evidence (`docs/pedagogy/store/authored/ct-evidence.json`) and the reports are unchanged. A repeat
   ranks the evidence, not the student; the boundary "rank, rate or score a student" stands.
-- [ ] **G7: Experiences.** Facts for the experiences in G4's vocabulary that the record can show,
+- [x] **G7: Experiences.** Facts for the experiences in G4's vocabulary that the record can show,
   each marked not observable, with the reason, where it cannot.
   **Done when:** each detectable experience has a test on a fixture; the others are listed with
   their reason and the plan or capture that would make them detectable.
