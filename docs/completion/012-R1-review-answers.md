@@ -6,7 +6,7 @@ the orchestrator. No browser, e2e run, network, model API, new dependency or spe
 sheets (`wildfire-statements.md`, `flood-statements.md`) are untouched. `EVIDENCE_KINDS` is unchanged (18 entries,
 `opening` last). G14 is NOT ticked.
 
-Inputs: `docs/completion/OWNER-RULINGS-2026-12-04.md` rows 3, 8 and 9; the owner's answers, verbatim, in
+Commit: `30bf5cf`. Inputs: `docs/completion/OWNER-RULINGS-2026-12-04.md` rows 3, 8 and 9; the owner's answers, verbatim, in
 `docs/pedagogy/review/answers-2026-12-04-mapping/responses.json` (16 rows: the TR-F-05 wording and 15 mapping rows) and
 `docs/pedagogy/review/answers-2026-12-04-tours/responses.json` (27 rows).
 
