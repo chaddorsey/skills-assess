@@ -60,6 +60,11 @@ exactly one of them; the claim's block says which.
 - 1, ST-W-050 kept as worded (kind condition, true in the model). Its entry holds vegetation at Shrub and drought at Medium or Severe, the conditions under which the G5b runs saw the fire cross a line (012-G5b section 6), so a comparison in Forest is not counted as able to reveal it; ST-W-037's entry holds vegetation at Shrub likewise.
 - 2, repeats: one run per condition still counts as able to reveal (no minimumRuns changed), and repeated runs of the same comparison rank higher as evidence (the repeatedRuns record of this file; how much higher is not decided). The measured spread behind the question (012-G5b section 4): eight runs of a4p1 as it loads, nothing changed, burned 7,260 to 49,133 acres in Zone 2 (a factor of 6.8; 17,436 to 46,281 over the five runs that kept one island pattern), and the drawn towns reached differed from run to run (Sunrise 6 of 8, Rolling Rock 2, Hillsboro 0).
 - 3, ST-W-023 and ST-W-029 retired: decision drop in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03b.md; their claim records and reveal entries are removed.
+- The owner, 2026-12-03, on six readings put by the orchestrator after units G6 and G7 (docs/completion/012-G6.md decisions 1 to 4, docs/completion/012-G7.md decisions 1 and 2), each with the orchestrator's recommendation: (1) ST-W-041, ST-W-044 and ST-W-045, either tool counts; (2) claims that name no tool hold the fire line and the helitack at not used; (3) ST-W-001, any two different drought levels are a comparison; (4) accept that produced runs cannot be derived for ST-W-036, ST-F-020 and ST-F-023; (5) EXP-F-saw-flood-after-rain stays not observable until a short probe measures the rain's start and stop on each page; (6) accept reading EXP-W-fair-test as one setting changed, on every page. The answer, verbatim: "Go with your recommendations on 1-6 above." Applied in docs/completion/012-G10b.md.
+- G10b reading 1, either tool: ST-W-041 and ST-W-044 mark their helitack item either (before: together). A run that used a fire line, a helitack drop or both is on the used side, so a student who uses only one tool can produce evidence; ST-W-045 is evaluated with ST-W-044's conditions and follows it. This is the reading of G4's any-of groups ANY-W-044-tools and ANY-W-045-tools.
+- G10b reading 2, tools held: every entry with conditions that names no tool (ST-W-001, 006, 008, 010, 011, 016, 018, 021, 024, 027, 028, 049) holds fireline-button and helitack-button at not used, so a run with a fire line or a helitack drop is not paired with a run without one, nor with another run that used one (before: tools not named were free). The claims that point at one of these (ST-W-003, 012, 013, 014, 015, 020, 022) follow it.
+- G10b reading 3, ST-W-001: drought is compared in four groups, one per level, marked anyTwo: any two different drought levels are a comparison, so Mild against Medium counts (before: No Drought against any drier level). minimumRuns stays 2; availableOn is unchanged (every page offers at least two levels).
+- G10b reading 4: ST-W-036 keeps its conditions; the produced heading cannot be derived for it (the model time of a move is not in the record), and the owner accepted that.
 
 **Flags:** 10 claims carry at least one (ST-W-008, ST-W-011, ST-W-021, ST-W-024, ST-W-027, ST-W-028, ST-W-036, ST-W-037, ST-W-044, ST-W-050); each is in its block.
 
@@ -70,14 +75,16 @@ exactly one of them; the claim's block says which.
 > A fire spreads faster in drought than in the same vegetation if it's moist
 
 - **Compare:** between zones in one run or between runs
-- **Change:** `drought`: No Drought against Mild Drought or Medium Drought or Severe Drought
-  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 501, "Your first investigation with Wildfire Explorer will compare how drought level, like in the photos above, may affect wildfire spread."; reading: "moist" is read as No Drought (G1's note on ST-W-001); any drier level is the other side.
-- **Hold:** `vegetation` the same; `terrain` the same; `wind-speed` the same; `wind-direction` the same; `spark-position` the same
-  - basis: data: docs/pedagogy/store/authored/claims-wildfire.json claims[ST-W-001].relation.notes, "'the same vegetation' is a setting held the same."; data: docs/research/pedagogy/12-presets.md line 540, "The student must change drought in one zone and nothing else. Terrain and vegetation are also editable here, so confounds are available."; reading: Wind and the sparks' places held alike so that only drought differs.
+- **Change:** `drought`: No Drought against Mild Drought against Medium Drought against Severe Drought (any two different values are a comparison; the owner's ruling of 2026-12-03)
+  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 501, "Your first investigation with Wildfire Explorer will compare how drought level, like in the photos above, may affect wildfire spread."; reading: "moist" was read as No Drought (G1's note on ST-W-001), any drier level the other side, until 2026-12-03. The owner's ruling of that day (plan 012 G10b, G6's reading 3), verbatim: "Go with your recommendations on 1-6 above." Any two different drought levels are a comparison of a moister fuel with a drier one, so Mild against Medium counts.
+- **Hold:** `vegetation` the same; `terrain` the same; `wind-speed` the same; `wind-direction` the same; `spark-position` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: data: docs/pedagogy/store/authored/claims-wildfire.json claims[ST-W-001].relation.notes, "'the same vegetation' is a setting held the same."; data: docs/research/pedagogy/12-presets.md line 540, "The student must change drought in one zone and nothing else. Terrain and vegetation are also editable here, so confounds are available."; reading: Wind and the sparks' places held alike so that only drought differs.; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** the slope of each zone's line on the Acres Burned vs. Time graph (display `graph`, outcome `spread`, at `zone`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 1044, "Scroll back in the graph and look at the slope of the line for each zone. A steep slope indicates that the fire is spreading faster."; data: docs/research/pedagogy/12-presets.md line 273, "The graph is "Acres Burned vs. Time""
-- **Runs or zones:** 2. One zone (or run) at No Drought and one at a drier level.
+- **Runs or zones:** 2. Two zones (or runs) at two different drought levels, any two.
 - **Offered in full on:** a2p3, a2p4, a2p5, a3p2, a3p3, a3p4, a3p5, a4p1, a4p4, a4p6, a5p5
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." Any two different drought levels are a comparison (before: No Drought against Mild, Medium or Severe only).
 - Owner: approve | change:
 
 ### ST-W-003 · effect · misconception · in the model: false
@@ -95,13 +102,14 @@ exactly one of them; the claim's block says which.
 - **Compare:** between runs
 - **Change:** `wind-speed`: 0 mph against 20 mph
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 612, "a wildfire that burned with no wind (0 mph)"; data: docs/pedagogy/wildfire-model/PAGES.md line 618, "set the wind speed to 20 mph"
-- **Hold:** `drought` the same; `vegetation` the same; `terrain` the same; `wind-direction` the same; `spark-position` the same
-  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 618, "place a spark in the same area as the snapshot"; data: docs/research/pedagogy/12-presets.md line 541, "each run gives two replicates of one wind condition, provided the sparks are placed alike"; data: docs/pedagogy/store/authored/claims-wildfire.json claims[ST-W-006].relation.notes, "'in the same amount of time' is held the same"
+- **Hold:** `drought` the same; `vegetation` the same; `terrain` the same; `wind-direction` the same; `spark-position` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 618, "place a spark in the same area as the snapshot"; data: docs/research/pedagogy/12-presets.md line 541, "each run gives two replicates of one wind condition, provided the sparks are placed alike"; data: docs/pedagogy/store/authored/claims-wildfire.json claims[ST-W-006].relation.notes, "'in the same amount of time' is held the same"; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** acres burned (the height of each zone's line) at the same number of hours after the spark (display `graph`, outcome `burned-area`, at `zone`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 610, "It shows you the number of acres burned in each zone."; data: docs/pedagogy/store/authored/claims-wildfire.json claims[ST-W-006].relation.notes, "'in the same amount of time' is held the same"
 - **Runs or zones:** 2. Wind is one value for the whole map, so the two wind speeds are two runs.
 - **Offered in full on:** a2p3, a2p4, a2p5, a3p2, a3p3, a3p4, a3p5, a4p1, a4p4, a4p6, a5p5
 - Note: docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): "Final burned area for such fires varies run to run even with an identical setup; rate of spread early in the run does not." A burned-area reading may need more than one run per value; nothing here says how many.
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
 - Owner: approve | change:
 
 ### ST-W-007 · effect · misconception · in the model: unknown
@@ -119,8 +127,8 @@ exactly one of them; the claim's block says which.
 - **Compare:** between zones in one run or between runs
 - **Change:** `spark-position`: bottom against top
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-wind-not-slope].tested_by[wildfire-model], "place one spark at the bottom and one at the top of the same mountain and compare spread"
-- **Hold:** `wind-speed` at 0 mph; `terrain` at Mountains; `vegetation` the same; `drought` the same
-  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-wind-not-slope].tested_by[wildfire-model], "Set wind to 0 mph in both zones"; data: docs/pedagogy/store/misconceptions.json nodes[MC-W-gravity].tested_by[wildfire-model], "with identical terrain, vegetation, drought and wind"
+- **Hold:** `wind-speed` at 0 mph; `terrain` at Mountains; `vegetation` the same; `drought` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-wind-not-slope].tested_by[wildfire-model], "Set wind to 0 mph in both zones"; data: docs/pedagogy/store/misconceptions.json nodes[MC-W-gravity].tested_by[wildfire-model], "with identical terrain, vegetation, drought and wind"; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** which zone's line on the graph is steeper (display `graph`, outcome `spread`, at `zone`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-gravity].tested_by[wildfire-model], "compare which zone's line on the graph is steeper"
 - **Runs or zones:** 2. One spark at the bottom and one at the top: two zones on mountain terrain, or two runs.
@@ -128,6 +136,7 @@ exactly one of them; the claim's block says which.
   - in part on a3p2: missing terrain at Mountains
   - in part on a4p1: missing terrain at Mountains
 - Note: Not pointed at ST-W-011: what tells this statement apart is the same comparison with the wind held at 0 mph, a value ST-W-011 does not set.
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
 - **Flag:** The page table records that a run does not keep the words top and bottom: the reporting layer classes each spark as top, bottom, neither or unknown from its position (packages/contracts/src/sims/wildfire-page-table.ts, a2p5: "a spark the student places 'at the bottom' may be classified otherwise").
 - Owner: approve | change:
 
@@ -139,13 +148,14 @@ exactly one of them; the claim's block says which.
 - **Change:** `wind-speed`: 0 mph against 20 mph
 - **Change:** `drought`: No Drought against Mild Drought or Medium Drought or Severe Drought
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-X-causes-dont-add].tested_by[wildfire-model], "Run wind only, dryness only, then both"; reading: The wind speeds are ST-W-006's; "dryness" is drought.
-- **Hold:** `terrain` the same; `vegetation` the same; `wind-direction` the same; `spark-position` the same
-  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-X-causes-dont-add].tested_by[wildfire-model], "on the same terrain and vegetation"
+- **Hold:** `terrain` the same; `vegetation` the same; `wind-direction` the same; `spark-position` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-X-causes-dont-add].tested_by[wildfire-model], "on the same terrain and vegetation"; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** for each drought level, the change in a zone's line from 0 to 20 mph (display `graph`, outcome `spread`, at `zone`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-X-causes-dont-add].tested_by[wildfire-model], "check whether the effects line up the same way each time"; data: docs/pedagogy/wildfire-model/PAGES.md line 1044, "Scroll back in the graph and look at the slope of the line for each zone. A steep slope indicates that the fire is spreading faster."
 - **Runs or zones:** 4. The wind's effect read under two drought levels: two wind speeds at each of two drought levels. Wind is one value per run and drought one per zone, so two runs of two zones each give the four.
 - **Offered in full on:** a2p3, a2p4, a2p5, a3p2, a3p3, a3p4, a3p5, a4p1, a4p4, a4p6, a5p5
 - Note: Its counterpart is ST-W-006 (G1). Not pointed there: the statement says the wind's effect is not steady, which takes the wind comparison under more than one condition.
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
 - Owner: approve | change:
 
 ### ST-W-011 · effect · knowledge · in the model: true
@@ -155,8 +165,8 @@ exactly one of them; the claim's block says which.
 - **Compare:** between zones in one run or between runs
 - **Change:** `spark-position`: top against bottom
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 694, "In Zone 1, place a spark at the bottom of a mountain."; data: docs/pedagogy/wildfire-model/PAGES.md line 696, "In Zone 2, place a spark at the top of a mountain."
-- **Hold:** `terrain` at Mountains; `vegetation` the same; `drought` the same; `wind-speed` the same; `wind-direction` the same
-  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-ball-rolling].tested_by[wildfire-model], "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind"
+- **Hold:** `terrain` at Mountains; `vegetation` the same; `drought` the same; `wind-speed` the same; `wind-direction` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-ball-rolling].tested_by[wildfire-model], "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind"; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** which zone's line on the graph is steeper (display `graph`, outcome `spread`, at `zone`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
 - **Read:** how far across the mountain each fire has burned (display `map`, at `burned`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-ball-rolling].tested_by[wildfire-model], "compare which zone's line on the graph is steeper"; reading: The wording is about reaching the far side; the map shows where each fire has burned.
@@ -164,6 +174,7 @@ exactly one of them; the claim's block says which.
 - **Offered in full on:** a2p3, a2p4, a2p5, a3p3, a3p4, a3p5, a4p4, a4p6, a5p5
   - in part on a3p2: missing terrain at Mountains
   - in part on a4p1: missing terrain at Mountains
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
 - **Flag:** The page table records that a run does not keep the words top and bottom: the reporting layer classes each spark as top, bottom, neither or unknown from its position (packages/contracts/src/sims/wildfire-page-table.ts, a2p5: "a spark the student places 'at the bottom' may be classified otherwise").
 - Owner: approve | change:
 
@@ -205,14 +216,15 @@ exactly one of them; the claim's block says which.
 - **Compare:** between zones in one run or between runs
 - **Change:** `vegetation`: Forest against Grass
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 1016, "set each zone to a different vegetation type: Grass, Forest or Shrub."
-- **Hold:** `drought` the same; `terrain` the same; `wind-speed` the same; `wind-direction` the same; `spark-position` the same
-  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 1016, "Leaving all other conditions the same"
+- **Hold:** `drought` the same; `terrain` the same; `wind-speed` the same; `wind-direction` the same; `spark-position` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 1016, "Leaving all other conditions the same"; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** the slope of each zone's line (display `graph`, outcome `spread`, at `zone`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
 - **Read:** acres burned in each zone (display `graph`, outcome `burned-area`, at `zone`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 1042, "After you run the model, open the graph to compare the acres burned in each zone."; data: docs/pedagogy/wildfire-model/PAGES.md line 1044, "Scroll back in the graph and look at the slope of the line for each zone. A steep slope indicates that the fire is spreading faster."
 - **Runs or zones:** 2. One zone (or run) of Forest and one of Grass.
 - **Offered in full on:** a2p3, a2p4, a3p2, a3p3, a3p4, a3p5, a4p1, a4p4, a4p6, a5p5
   - in part on a2p5: missing vegetation Grass
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
 - Owner: approve | change:
 
 ### ST-W-018 · effect · misconception · in the model: false
@@ -222,8 +234,8 @@ exactly one of them; the claim's block says which.
 - **Compare:** between zones in one run or between runs
 - **Change:** `vegetation`: Grass against Shrub against Forest
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model], "Set grass, shrub and forest in three zones"
-- **Hold:** `drought` the same; `terrain` the same; `wind-speed` the same; `wind-direction` the same
-  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model], "with identical drought, terrain and wind"
+- **Hold:** `drought` the same; `terrain` the same; `wind-speed` the same; `wind-direction` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model], "with identical drought, terrain and wind"; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** whether some cells of each zone have burned (display `map`, at `burned`, `zone`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
 - **Read:** whether each zone's line rises above zero (display `graph`, outcome `burned-area`, at `zone`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model], "run to the end; check whether every zone burns, even if the rate differs"
@@ -232,6 +244,7 @@ exactly one of them; the claim's block says which.
   - in part on a2p5: missing vegetation Grass
 - Note: Forest With Suppression is a fourth kind; the tested_by does not name it.
 - Note: Its true counterpart is ST-W-049 (approved 2026-12-03, plan 012 G2b; until then stated nowhere, G1's gap for G2). The conditions stay its own tested_by's; ST-W-049's entry adds the fourth vegetation.
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
 - Owner: approve | change:
 
 ### ST-W-020 · mechanism · misconception · in the model: false
@@ -248,8 +261,8 @@ exactly one of them; the claim's block says which.
 - **Compare:** between zones in one run or between runs
 - **Change:** `vegetation`: Forest against Forest With Suppression
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 1138, "Set up one zone to Forest with Suppression and the other zone to regular Forest."
-- **Hold:** `terrain` at Mountains; `drought` the same; `wind-speed` the same; `wind-direction` the same; `spark-position` the same
-  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-suppression-means-less-fuel].tested_by[wildfire-model], "One zone forest and one forest with suppression, same drought, terrain and wind"; data: packages/contracts/src/sims/wildfire-page-table.ts a3p3 flags (offered), "Forest With Suppression is offered only while a zone is Mountains"
+- **Hold:** `terrain` at Mountains; `drought` the same; `wind-speed` the same; `wind-direction` the same; `spark-position` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-suppression-means-less-fuel].tested_by[wildfire-model], "One zone forest and one forest with suppression, same drought, terrain and wind"; data: packages/contracts/src/sims/wildfire-page-table.ts a3p3 flags (offered), "Forest With Suppression is offered only while a zone is Mountains"; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** acres burned in each zone (display `graph`, outcome `burned-area`, at `zone`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-suppression-means-less-fuel].tested_by[wildfire-model], "compare burned area on the graph"; data: docs/pedagogy/wildfire-model/PAGES.md line 1168, "in which type of forest did the wildfire burn a larger area?"
 - **Runs or zones:** 2. One zone (or run) of each forest.
@@ -258,6 +271,7 @@ exactly one of them; the claim's block says which.
   - in part on a2p4: missing vegetation Forest With Suppression
   - in part on a2p5: missing vegetation Forest With Suppression
 - Note: docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): "Final burned area for such fires varies run to run even with an identical setup; rate of spread early in the run does not." A burned-area reading may need more than one run per value; nothing here says how many.
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
 - **Flag:** A teacher-edition line (tg:W:28005:1) asks students to observe "the dead vegetation at the bottom of the forest with suppression". Whether that is drawn on the simulation's map or only in the page's pictures is not established, so it is not a read here.
 - Owner: approve | change:
 
@@ -277,8 +291,8 @@ exactly one of them; the claim's block says which.
 - **Change:** `vegetation`: Grass against Shrub or Forest or Forest With Suppression
 - **Change:** `wind-speed`: 0 mph against 30 mph
   - basis: data: docs/pedagogy/store/teacher-guidance.json entries[tg:W:28222:1].expects, "A combination of factors (dry vegetation, high winds) will produce the most intense fires."; reading: "Thick, closely spaced" has no label; it is read as any vegetation other than Grass, which ST-W-016 calls thin. 30 mph is the top of the wind slider (page table: wind-speed max 30).
-- **Hold:** `terrain` the same; `wind-direction` the same; `spark-position` the same
-  - basis: reading: Everything not named in the wording held the same.
+- **Hold:** `terrain` the same; `wind-direction` the same; `spark-position` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: reading: Everything not named in the wording held the same.; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** the burn-index colour (the Fire Intensity scale, Low to High) of the burning cells in each zone, with the run paused and the map zoomed in (display `burn-index`, outcome `intensity`, at `burning`, `zone`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
   - basis: data: docs/research/pedagogy/12-presets.md line 139, "Shows the Fire Intensity Scale and colours burning cells by burn index instead of plain red"; data: docs/pedagogy/wildfire-model/PAGES.md line 1266, "Pause the model and Zoom into the landscape to see the different fire intensity."
 - **Runs or zones:** 8. The combination against every other combination of the three at two levels each: 2 × 2 × 2. Drought and vegetation can differ between zones, so three-zone pages need fewer runs, but wind needs at least two.
@@ -290,6 +304,7 @@ exactly one of them; the claim's block says which.
   - in part on a4p1: missing display burn-index
   - in part on a4p4: missing display burn-index
 - **Would settle it (a measurement, not a prediction):** On a page that shows the burn index, run the eight set-ups (drought No Drought or a drier level; vegetation Grass or a thicker one; wind 0 or 30 mph), with terrain, spark place and wind direction the same; pause each at the same number of hours after the spark and record the highest burn-index colour among the burning cells of each zone. Whether the all-high set-up records the highest colour, and how it compares with the set-ups that raise one or two factors, is then read from the eight records. (reading: The measurement the conditions above describe; it records colours and states no result.)
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
 - **Flag:** G1: intensity is not in a run's outcome (engine.ts); it is shown only by the burn index on pages that show it.
 - **Flag:** docs/research/pedagogy/12-presets.md 4.5 (read from code, not run) gives the burn-index bands per vegetation, with "never" for High under Grass and under Forest. It bears on which vegetation can show a High colour; it is a code reading, not a run.
 - Owner: approve | change:
@@ -302,13 +317,14 @@ exactly one of them; the claim's block says which.
 - **Change:** `wind-speed`: 0 mph against 20 mph
 - **Change:** `drought`: No Drought against Mild Drought or Medium Drought or Severe Drought
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-X-causes-dont-add].tested_by[wildfire-model], "Run wind only, dryness only, then both on the same terrain and vegetation"
-- **Hold:** `terrain` the same; `vegetation` the same; `wind-direction` the same; `spark-position` the same
-  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-X-causes-dont-add].tested_by[wildfire-model], "on the same terrain and vegetation"
+- **Hold:** `terrain` the same; `vegetation` the same; `wind-direction` the same; `spark-position` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-X-causes-dont-add].tested_by[wildfire-model], "on the same terrain and vegetation"; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** acres burned in each zone in the four set-ups (display `graph`, outcome `burned-area`, at `zone`, when `same-time-after-spark`: the same number of hours after the spark in each zone or run being compared)
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 610, "It shows you the number of acres burned in each zone."
 - **Runs or zones:** 4. Neither, wind only, dryness only, both.
 - **Offered in full on:** a2p3, a2p4, a2p5, a3p2, a3p3, a3p4, a3p5, a4p1, a4p4, a4p6, a5p5
 - **Would settle it (a measurement, not a prediction):** Record acres burned per zone from the graph at the same hour after the spark in the four set-ups (neither, wind only, drought only, both), the rest held; compare the change from neither to both with the sum of the two single changes. The graph shows thousands of acres rounded up, so a small difference may not be readable on it. (data: docs/research/pedagogy/12-presets.md line 273, "thousands of acres per zone, rounded up, against hours")
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
 - **Flag:** G1: the wording (effects just add up) differs from its node's idea; the owner sent it to G2's gap sheet.
 - Owner: approve | change:
 
@@ -319,8 +335,8 @@ exactly one of them; the claim's block says which.
 - **Compare:** between zones in one run or between runs
 - **Change:** `vegetation`: Forest With Suppression against Forest
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 1336, "Set one zone to Forest with Suppression. Set the other zone to Forest."
-- **Hold:** `terrain` at Mountains; `drought` the same; `wind-speed` the same; `wind-direction` the same; `spark-position` the same
-  - basis: data: packages/contracts/src/sims/wildfire-page-table.ts a3p3 flags (offered), "Forest With Suppression is offered only while a zone is Mountains"; reading: All else the same, as in ST-W-021.
+- **Hold:** `terrain` at Mountains; `drought` the same; `wind-speed` the same; `wind-direction` the same; `spark-position` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: data: packages/contracts/src/sims/wildfire-page-table.ts a3p3 flags (offered), "Forest With Suppression is offered only while a zone is Mountains"; reading: All else the same, as in ST-W-021.; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** the cells drawn as surviving trees inside each zone's burned area, zoomed in (display `map`, at `trees-surviving`, `zone`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 1340, "Zoom in and examine the burned areas closely."; data: docs/pedagogy/wildfire-model/PAGES.md line 1362, "Which forest type has more areas where trees survived the fire?"; data: docs/pedagogy/store/teacher-guidance.json entries[tg:W:28223:1].expects, "Students should see small unburnt islands in the regular forest."
 - **Runs or zones:** 2. One zone (or run) of each forest.
@@ -328,6 +344,7 @@ exactly one of them; the claim's block says which.
   - in part on a2p3: missing vegetation Forest With Suppression
   - in part on a2p4: missing vegetation Forest With Suppression
   - in part on a2p5: missing vegetation Forest With Suppression
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
 - **Flag:** docs/research/pedagogy/12-presets.md (read from code, not run): "Only `Forest` cells can be drawn as survivors; `ForestWithSuppression` cells never are", and a surviving cell is drawn "with probability 0.1. Display only". If so, what the map shows here is set by a drawing rule, not by the fuel; for the owner.
 - Owner: approve | change:
 
@@ -347,6 +364,7 @@ exactly one of them; the claim's block says which.
 - **Offered in full on:** a4p4, a4p6, a5p5
 - **Would settle it (a measurement, not a prediction):** On a page with both tools, run the same set-up four times: a fire line of the same length at the same distance ahead of the fire front, drawn once as soon as the tools can be used and once a recorded number of model hours later; then the same with one helitack drop. Record acres burned per zone at the end of each run and the hour each tool was used (the graph marks it). (data: packages/contracts/src/sims/wildfire-page-table.ts a4p4 flags (tools), "One fire line at a time (1,500 to 15,000 ft), then a one-day wait")
 - Note: Where the move is made relative to the fire is held by the measurer (same place relative to the front); no setting records it.
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The produced heading cannot be derived for this claim: the record keeps where a fire line or helitack drop was placed, not the model time it was placed at (docs/completion/012-G6.md decision 4). Accepted; the entry is unchanged.
 - **Flag:** G1: its node K-LP-W-R6 is a practice, not this content.
 - Owner: approve | change:
 
@@ -403,14 +421,15 @@ exactly one of them; the claim's block says which.
 
 - **Compare:** between runs
 - **Change:** the `fireline-button` tool: used against used at another place
-- **Change:** the `helitack-button` tool: used against used at another place (changed together with the item above, not crossed with it)
-  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 1993, "Run the model again using firelines and helitacks, to find the best way to protect one of the towns."; data: docs/pedagogy/store/teacher-guidance.json entries[tg:W:26911:1].expects, "I protected the town by placing firelines near where the wildfire started."
+- **Change:** the `helitack-button` tool: used against used at another place (either tool counts: changed with the item above, not crossed with it; a run that used this tool, the one above or both is on the used side; the owner's ruling of 2026-12-03)
+  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 1993, "Run the model again using firelines and helitacks, to find the best way to protect one of the towns."; data: docs/pedagogy/store/teacher-guidance.json entries[tg:W:26911:1].expects, "I protected the town by placing firelines near where the wildfire started."; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 1), verbatim: "Go with your recommendations on 1-6 above." Either tool counts, as G4's any-of groups ANY-W-044-tools and ANY-W-045-tools give the fire line and the helitack as separate routes.
 - **Hold:** `terrain` the same; `vegetation` the same; `drought` the same; `wind-speed` the same; `wind-direction` the same; `spark-position` the same
   - basis: data: docs/research/pedagogy/12-presets.md line 548, "The fair test is tool against no tool across runs, same setup."
 - **Read:** which towns the fire reaches (the cell under the town burning or burned) (display `town-markers`, at `town`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 1991, "Run the model to see which towns the wildfire will reach."; data: docs/research/pedagogy/12-presets.md line 641, "`burned` is true when the cell under the town is burning or burnt at the moment of the event"
 - **Runs or zones:** 2. The moves placed in one place, then in another, the rest the same.
 - **Offered in full on:** a4p4, a4p6, a5p5
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." Either tool counts: the helitack item is marked either, not together. Two runs that used the same tools (a fire line, a helitack drop or both) with every tool used at another place are a comparison; a student who uses only one tool can produce evidence (before: both tools had to be used and moved).
 - Owner: approve | change:
 
 ### ST-W-044 · condition · knowledge · in the model: true
@@ -420,18 +439,19 @@ exactly one of them; the claim's block says which.
 - **Compare:** between runs
 - **Change:** `drought`: Medium Drought against Severe Drought
 - **Change:** the `fireline-button` tool: not used against used
-- **Change:** the `helitack-button` tool: not used against used (changed together with the item above, not crossed with it)
-  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 2295, "Set all the zones to the new drought setting: Severe Drought."; data: docs/pedagogy/wildfire-model/PAGES.md line 2299, "Run the model once without firelines and helitacks and observe the towns that are impacted by the fire."; data: docs/pedagogy/wildfire-model/PAGES.md line 1993, "Run the model again using firelines and helitacks to try to save the towns."; data: docs/pedagogy/store/authored/claims-wildfire.json claims[ST-W-044].relation.notes, "'moderate' has no label of its own; read as Medium Drought."
+- **Change:** the `helitack-button` tool: not used against used (either tool counts: changed with the item above, not crossed with it; a run that used this tool, the one above or both is on the used side; the owner's ruling of 2026-12-03)
+  - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 2295, "Set all the zones to the new drought setting: Severe Drought."; data: docs/pedagogy/wildfire-model/PAGES.md line 2299, "Run the model once without firelines and helitacks and observe the towns that are impacted by the fire."; data: docs/pedagogy/wildfire-model/PAGES.md line 1993, "Run the model again using firelines and helitacks to try to save the towns."; data: docs/pedagogy/store/authored/claims-wildfire.json claims[ST-W-044].relation.notes, "'moderate' has no label of its own; read as Medium Drought."; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 1), verbatim: "Go with your recommendations on 1-6 above." Either tool counts, as G4's any-of groups ANY-W-044-tools and ANY-W-045-tools give the fire line and the helitack as separate routes.
 - **Hold:** `terrain` the same; `vegetation` the same; `wind-speed` the same; `wind-direction` the same; `spark-position` the same
   - basis: data: docs/research/pedagogy/12-presets.md line 550, "Spark position is free and must match between the two runs for the comparison to hold."
 - **Read:** acres burned in each zone (display `graph`, outcome `burned-area`, at `zone`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
 - **Read:** which towns burn (display `town-markers`, at `town`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
   - basis: data: docs/pedagogy/wildfire-model/PAGES.md line 2321, "which towns were burned in the wildfire?"; data: docs/pedagogy/wildfire-model/PAGES.md line 610, "It shows you the number of acres burned in each zone."
-- **Runs or zones:** 4. With and without the tools at each of two drought levels.
+- **Runs or zones:** 4. With and without the tools (either tool, or both) at each of two drought levels.
 - **Offered in full on:** a5p5
   - in part on a4p4: missing drought Severe Drought
   - in part on a4p6: missing drought Severe Drought
 - Note: Where and when the moves are made is held by the measurer; no setting records it.
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." Either tool counts: the helitack item is marked either, not together, so a run that used a fire line, a helitack drop or both is on the used side, and a student who uses only one tool can produce evidence (before: both tools had to change together).
 - **Flag:** G1: the comparison with a moderate drought rests on answers from two pages (a4p6 and a5p5); only a5p5 offers Severe Drought.
 - Owner: approve | change:
 
@@ -441,6 +461,7 @@ exactly one of them; the claim's block says which.
 
 - **Revealed by the counterpart's comparison:** see ST-W-044. Telling it from ST-W-044 takes the severe-drought half of ST-W-044's comparison: runs with and without the tools at Severe Drought.
 - Note: Its node's tested_by ("Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it") is ST-W-037's entry.
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." It is evaluated with ST-W-044's conditions, so either tool counts for it too.
 - Owner: approve | change:
 
 ### ST-W-049 · effect · knowledge · in the model: true
@@ -450,8 +471,8 @@ exactly one of them; the claim's block says which.
 - **Compare:** between zones in one run or between runs
 - **Change:** `vegetation`: Grass against Shrub against Forest against Forest With Suppression
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model], "Set grass, shrub and forest in three zones"; data: apps/activity/src/engine/facts/setup.ts line 16, "export const VEGETATIONS = ["Grass", "Shrub", "Forest", "Forest With Suppression"] as const;"
-- **Hold:** `drought` the same; `terrain` the same; `wind-speed` the same; `wind-direction` the same
-  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model], "with identical drought, terrain and wind"
+- **Hold:** `drought` the same; `terrain` the same; `wind-speed` the same; `wind-direction` the same; the `fireline-button` tool at not used; the `helitack-button` tool at not used
+  - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model], "with identical drought, terrain and wind"; reading: The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: "Go with your recommendations on 1-6 above." A claim that names no tool holds the fire line and the helitack at not used.
 - **Read:** whether some cells of each zone have burned (display `map`, at `burned`, `zone`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
 - **Read:** whether each zone's line rises above zero (display `graph`, outcome `burned-area`, at `zone`, when `fire-burned-out`: when the run ends by itself, no cell burning or due to burn)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model], "run to the end; check whether every zone burns, even if the rate differs"
@@ -464,6 +485,7 @@ exactly one of them; the claim's block says which.
   - in part on a4p1: missing vegetation Forest With Suppression
 - Note: The conditions are its rival ST-W-018's tested_by, with Forest With Suppression added because the claim says every kind.
 - Note: The statement is posed on a3p2 (its rival's page), which offers three of the four kinds.
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).
 - Owner: approve | change:
 
 ### ST-W-050 · condition · knowledge · in the model: true

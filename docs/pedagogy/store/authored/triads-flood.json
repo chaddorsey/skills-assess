@@ -89,6 +89,70 @@
       "detectable": "no (no time course)"
     }
   },
+  "experienceMapping": {
+    "status": "proposed",
+    "date": "2026-12-03",
+    "asked": "Asked after unit G10 (docs/completion/012-G10.md decision 2): the triads' experience names are not G4's experience ids, so the menu lists them as not evaluated; recommended, a small authored mapping, reviewed. The owner's answer of 2026-12-03, verbatim: \"from G8-G10, 1) drop it; 2) keep; 3) Create and I'll review.\" (3 is this mapping). Drafted by plan 012 G10b (docs/completion/012-G10b.md); not yet reviewed, and read by no code.",
+    "note": "PROPOSED, NOT APPROVED. For each experience name of this file, the experience or skill ids of docs/pedagogy/store/authored/dependencies-flood.json it corresponds to (several mean any one of them), or noCounterpart with a reason. Read by no code until the owner approves it.",
+    "entries": [
+      {
+        "name": "made-prediction-then-ran",
+        "targets": [
+          "EXP-F-predicted-then-ran"
+        ],
+        "why": "The same experience. G4 places the prediction on the page before the run (A1P6, out of scope by D8) and marks it never detectable."
+      },
+      {
+        "name": "compared-two-runs",
+        "targets": [
+          "EXP-F-changed-one-setting"
+        ],
+        "why": "The triad file's words, \"two runs that differ in one setting\", are G4's EXP-F-changed-one-setting (\"two runs that differ in one setting, the rest held the same\"), read by G7 from plan 011 F3."
+      },
+      {
+        "name": "read-the-graph",
+        "targets": [
+          "EXP-F-opened-graph"
+        ],
+        "why": "The record shows the graph tab opened, not that it was read; the graph is also on screen at load (G7's limit). The nearest thing the record shows."
+      },
+      {
+        "name": "read-a-gauge",
+        "targets": [
+          "EXP-F-opened-gauge"
+        ],
+        "why": "The record shows a gauge tab opened, not that it was read; a gauge opened from the map is not logged (G7's limit)."
+      },
+      {
+        "name": "compared-with-given-picture",
+        "targets": [
+          "EXP-F-compared-given-picture"
+        ],
+        "why": "The same experience. G4 marks it never detectable (the picture is outside the record, plan 011 D7)."
+      },
+      {
+        "name": "placed-levees",
+        "targets": [
+          "EXP-F-placed-levee"
+        ],
+        "why": "The triad file says \"placed levees and run\"; G4's EXP-F-placed-levee is one levee placed, and G7 gives the run when it was placed during one. One levee placed is read as enough."
+      },
+      {
+        "name": "saw-levee-worsen-other-bank",
+        "targets": [
+          "EXP-F-saw-other-bank-worse"
+        ],
+        "why": "The same experience. G4 marks it never detectable (the end data hold one total area, three gauges and each levee's depth)."
+      },
+      {
+        "name": "saw-flood-continue-after-rain",
+        "targets": [
+          "EXP-F-saw-flood-after-rain"
+        ],
+        "why": "The same experience. Not observable today: when the rain stops is not in the record; the owner approved on 2026-12-03 a short probe that will measure it."
+      }
+    ]
+  },
   "proposals": [
     {
       "id": "PROP-F-R1",

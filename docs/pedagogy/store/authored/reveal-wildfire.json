@@ -8,7 +8,12 @@
   "The owner, 2026-12-03, on three questions put by the orchestrator after unit G5b: (1) \"ST-W-050 \\\"A strong enough wind can carry a fire across a fireline.\\\" -- keep the wording and require Shrub plus drought in its test conditions, or reword\"; (2) \"how many runs a comparison needs, given eight repeats of one a4p1 set-up burned 7,260 to 49,133 acres -- require three repeats, compare rate of spread, or leave it at one run and accept the noise\"; (3) \"ST-W-023 and ST-W-029 cannot be tested in the simulation -- keep as reasoning-only or retire\". The answer, verbatim: \"1) keep; 2) accept the noise but multiple ranks higher as evidence toward the appropriate critical thinking level; 3)retire them\". Applied in docs/completion/012-G5c.md.",
   "1, ST-W-050 kept as worded (kind condition, true in the model). Its entry holds vegetation at Shrub and drought at Medium or Severe, the conditions under which the G5b runs saw the fire cross a line (012-G5b section 6), so a comparison in Forest is not counted as able to reveal it; ST-W-037's entry holds vegetation at Shrub likewise.",
   "2, repeats: one run per condition still counts as able to reveal (no minimumRuns changed), and repeated runs of the same comparison rank higher as evidence (the repeatedRuns record of this file; how much higher is not decided). The measured spread behind the question (012-G5b section 4): eight runs of a4p1 as it loads, nothing changed, burned 7,260 to 49,133 acres in Zone 2 (a factor of 6.8; 17,436 to 46,281 over the five runs that kept one island pattern), and the drawn towns reached differed from run to run (Sunrise 6 of 8, Rolling Rock 2, Hillsboro 0).",
-  "3, ST-W-023 and ST-W-029 retired: decision drop in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03b.md; their claim records and reveal entries are removed."
+  "3, ST-W-023 and ST-W-029 retired: decision drop in docs/pedagogy/review/wildfire-statements-revisions-2026-12-03b.md; their claim records and reveal entries are removed.",
+  "The owner, 2026-12-03, on six readings put by the orchestrator after units G6 and G7 (docs/completion/012-G6.md decisions 1 to 4, docs/completion/012-G7.md decisions 1 and 2), each with the orchestrator's recommendation: (1) ST-W-041, ST-W-044 and ST-W-045, either tool counts; (2) claims that name no tool hold the fire line and the helitack at not used; (3) ST-W-001, any two different drought levels are a comparison; (4) accept that produced runs cannot be derived for ST-W-036, ST-F-020 and ST-F-023; (5) EXP-F-saw-flood-after-rain stays not observable until a short probe measures the rain's start and stop on each page; (6) accept reading EXP-W-fair-test as one setting changed, on every page. The answer, verbatim: \"Go with your recommendations on 1-6 above.\" Applied in docs/completion/012-G10b.md.",
+  "G10b reading 1, either tool: ST-W-041 and ST-W-044 mark their helitack item either (before: together). A run that used a fire line, a helitack drop or both is on the used side, so a student who uses only one tool can produce evidence; ST-W-045 is evaluated with ST-W-044's conditions and follows it. This is the reading of G4's any-of groups ANY-W-044-tools and ANY-W-045-tools.",
+  "G10b reading 2, tools held: every entry with conditions that names no tool (ST-W-001, 006, 008, 010, 011, 016, 018, 021, 024, 027, 028, 049) holds fireline-button and helitack-button at not used, so a run with a fire line or a helitack drop is not paired with a run without one, nor with another run that used one (before: tools not named were free). The claims that point at one of these (ST-W-003, 012, 013, 014, 015, 020, 022) follow it.",
+  "G10b reading 3, ST-W-001: drought is compared in four groups, one per level, marked anyTwo: any two different drought levels are a comparison, so Mild against Medium counts (before: No Drought against any drier level). minimumRuns stays 2; availableOn is unchanged (every page offers at least two levels).",
+  "G10b reading 4: ST-W-036 keeps its conditions; the produced heading cannot be derived for it (the model time of a move is not in the record), and the owner accepted that."
  ],
  "repeatedRuns": {
   "statement": "Repeated runs of the same comparison are stronger evidence than a single run of it, toward the critical-thinking level the evidence is read for (the owner: \"multiple ranks higher as evidence toward the appropriate critical thinking level\").",
@@ -244,11 +249,16 @@
        "No Drought"
       ],
       [
-       "Mild Drought",
-       "Medium Drought",
+       "Mild Drought"
+      ],
+      [
+       "Medium Drought"
+      ],
+      [
        "Severe Drought"
       ]
-     ]
+     ],
+     "anyTwo": true
     }
    ],
    "hold": [
@@ -271,6 +281,18 @@
     {
      "setting": "spark-position",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -285,7 +307,7 @@
     }
    ],
    "minimumRuns": 2,
-   "minimumRunsReason": "One zone (or run) at No Drought and one at a drier level.",
+   "minimumRunsReason": "Two zones (or runs) at two different drought levels, any two.",
    "availableOn": [
     {
      "page": "a2p3",
@@ -342,7 +364,7 @@
      },
      {
       "kind": "reading",
-      "reason": "\"moist\" is read as No Drought (G1's note on ST-W-001); any drier level is the other side."
+      "reason": "\"moist\" was read as No Drought (G1's note on ST-W-001), any drier level the other side, until 2026-12-03. The owner's ruling of that day (plan 012 G10b, G6's reading 3), verbatim: \"Go with your recommendations on 1-6 above.\" Any two different drought levels are a comparison of a moister fuel with a drier one, so Mild against Medium counts."
      }
     ],
     "hold": [
@@ -361,6 +383,10 @@
      {
       "kind": "reading",
       "reason": "Wind and the sparks' places held alike so that only drought differs."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -389,7 +415,11 @@
       "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
      }
     ]
-   }
+   },
+   "notes": [
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free).",
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" Any two different drought levels are a comparison (before: No Drought against Mild, Medium or Severe only)."
+   ]
   },
   {
    "id": "ST-W-003",
@@ -435,6 +465,18 @@
     {
      "setting": "spark-position",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -529,6 +571,10 @@
       "file": "docs/pedagogy/store/authored/claims-wildfire.json",
       "key": "claims[ST-W-006].relation.notes",
       "quote": "'in the same amount of time' is held the same"
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -561,7 +607,8 @@
     ]
    },
    "notes": [
-    "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"Final burned area for such fires varies run to run even with an identical setup; rate of spread early in the run does not.\" A burned-area reading may need more than one run per value; nothing here says how many."
+    "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"Final burned area for such fires varies run to run even with an identical setup; rate of spread early in the run does not.\" A burned-area reading may need more than one run per value; nothing here says how many.",
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
    ]
   },
   {
@@ -639,6 +686,18 @@
     {
      "setting": "drought",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -727,6 +786,10 @@
       "file": "docs/pedagogy/store/misconceptions.json",
       "key": "nodes[MC-W-gravity].tested_by[wildfire-model]",
       "quote": "with identical terrain, vegetation, drought and wind"
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -751,7 +814,8 @@
     ]
    },
    "notes": [
-    "Not pointed at ST-W-011: what tells this statement apart is the same comparison with the wind held at 0 mph, a value ST-W-011 does not set."
+    "Not pointed at ST-W-011: what tells this statement apart is the same comparison with the wind held at 0 mph, a value ST-W-011 does not set.",
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
    ],
    "flags": [
     "The page table records that a run does not keep the words top and bottom: the reporting layer classes each spark as top, bottom, neither or unknown from its position (packages/contracts/src/sims/wildfire-page-table.ts, a2p5: \"a spark the student places 'at the bottom' may be classified otherwise\")."
@@ -802,6 +866,18 @@
     {
      "setting": "spark-position",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -882,6 +958,10 @@
       "file": "docs/pedagogy/store/misconceptions.json",
       "key": "nodes[MC-X-causes-dont-add].tested_by[wildfire-model]",
       "quote": "on the same terrain and vegetation"
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -912,7 +992,8 @@
     ]
    },
    "notes": [
-    "Its counterpart is ST-W-006 (G1). Not pointed there: the statement says the wind's effect is not steady, which takes the wind comparison under more than one condition."
+    "Its counterpart is ST-W-006 (G1). Not pointed there: the statement says the wind's effect is not steady, which takes the wind comparison under more than one condition.",
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
    ]
   },
   {
@@ -953,6 +1034,18 @@
     {
      "setting": "wind-direction",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -1049,6 +1142,10 @@
       "file": "docs/pedagogy/store/misconceptions.json",
       "key": "nodes[MC-W-ball-rolling].tested_by[wildfire-model]",
       "quote": "Spark at the bottom of the mountain in one zone and at the top in the other, with identical terrain, vegetation, drought and wind"
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -1078,6 +1175,9 @@
    },
    "flags": [
     "The page table records that a run does not keep the words top and bottom: the reporting layer classes each spark as top, bottom, neither or unknown from its position (packages/contracts/src/sims/wildfire-page-table.ts, a2p5: \"a spark the student places 'at the bottom' may be classified otherwise\")."
+   ],
+   "notes": [
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
    ]
   },
   {
@@ -1163,6 +1263,18 @@
     {
      "setting": "spark-position",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -1251,6 +1363,10 @@
       "file": "docs/pedagogy/wildfire-model/PAGES.md",
       "key": "line 1016",
       "quote": "Leaving all other conditions the same"
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -1279,7 +1395,10 @@
       "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
      }
     ]
-   }
+   },
+   "notes": [
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
+   ]
   },
   {
    "id": "ST-W-018",
@@ -1316,6 +1435,18 @@
     {
      "setting": "wind-direction",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -1404,6 +1535,10 @@
       "file": "docs/pedagogy/store/misconceptions.json",
       "key": "nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model]",
       "quote": "with identical drought, terrain and wind"
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -1431,7 +1566,8 @@
    },
    "notes": [
     "Forest With Suppression is a fourth kind; the tested_by does not name it.",
-    "Its true counterpart is ST-W-049 (approved 2026-12-03, plan 012 G2b; until then stated nowhere, G1's gap for G2). The conditions stay its own tested_by's; ST-W-049's entry adds the fourth vegetation."
+    "Its true counterpart is ST-W-049 (approved 2026-12-03, plan 012 G2b; until then stated nowhere, G1's gap for G2). The conditions stay its own tested_by's; ST-W-049's entry adds the fourth vegetation.",
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
    ]
   },
   {
@@ -1477,6 +1613,18 @@
     {
      "setting": "spark-position",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -1560,6 +1708,10 @@
       "file": "packages/contracts/src/sims/wildfire-page-table.ts",
       "key": "a3p3 flags (offered)",
       "quote": "Forest With Suppression is offered only while a zone is Mountains"
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -1590,7 +1742,8 @@
     ]
    },
    "notes": [
-    "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"Final burned area for such fires varies run to run even with an identical setup; rate of spread early in the run does not.\" A burned-area reading may need more than one run per value; nothing here says how many."
+    "docs/research/pedagogy/12-presets.md 5.3 (read from code, not run): \"Final burned area for such fires varies run to run even with an identical setup; rate of spread early in the run does not.\" A burned-area reading may need more than one run per value; nothing here says how many.",
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
    ],
    "flags": [
     "A teacher-edition line (tg:W:28005:1) asks students to observe \"the dead vegetation at the bottom of the forest with suppression\". Whether that is drawn on the simulation's map or only in the page's pictures is not established, so it is not a read here."
@@ -1654,6 +1807,18 @@
     {
      "setting": "spark-position",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -1750,6 +1915,10 @@
      {
       "kind": "reading",
       "reason": "Everything not named in the wording held the same."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -1788,6 +1957,9 @@
    "flags": [
     "G1: intensity is not in a run's outcome (engine.ts); it is shown only by the burn index on pages that show it.",
     "docs/research/pedagogy/12-presets.md 4.5 (read from code, not run) gives the burn-index bands per vegetation, with \"never\" for High under Grass and under Forest. It bears on which vegetation can show a High colour; it is a code reading, not a run."
+   ],
+   "notes": [
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
    ]
   },
   {
@@ -1835,6 +2007,18 @@
     {
      "setting": "spark-position",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -1914,6 +2098,10 @@
       "file": "docs/pedagogy/store/misconceptions.json",
       "key": "nodes[MC-X-causes-dont-add].tested_by[wildfire-model]",
       "quote": "on the same terrain and vegetation"
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -1949,6 +2137,9 @@
    },
    "flags": [
     "G1: the wording (effects just add up) differs from its node's idea; the owner sent it to G2's gap sheet."
+   ],
+   "notes": [
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
    ]
   },
   {
@@ -1989,6 +2180,18 @@
     {
      "setting": "spark-position",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -2070,6 +2273,10 @@
      {
       "kind": "reading",
       "reason": "All else the same, as in ST-W-021."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -2107,6 +2314,9 @@
    },
    "flags": [
     "docs/research/pedagogy/12-presets.md (read from code, not run): \"Only `Forest` cells can be drawn as survivors; `ForestWithSuppression` cells never are\", and a surviving cell is drawn \"with probability 0.1. Display only\". If so, what the map shows here is set by a drawing rule, not by the fuel; for the owner."
+   ],
+   "notes": [
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
    ]
   },
   {
@@ -2245,7 +2455,8 @@
     ]
    },
    "notes": [
-    "Where the move is made relative to the fire is held by the measurer (same place relative to the front); no setting records it."
+    "Where the move is made relative to the fire is held by the measurer (same place relative to the front); no setting records it.",
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The produced heading cannot be derived for this claim: the record keeps where a fire line or helitack drop was placed, not the model time it was placed at (docs/completion/012-G6.md decision 4). Accepted; the entry is unchanged."
    ],
    "flags": [
     "G1: its node K-LP-W-R6 is a practice, not this content."
@@ -2573,7 +2784,7 @@
        "used at another place"
       ]
      ],
-     "together": true
+     "either": true
     }
    ],
    "hold": [
@@ -2641,6 +2852,10 @@
       "file": "docs/pedagogy/store/teacher-guidance.json",
       "key": "entries[tg:W:26911:1].expects",
       "quote": "I protected the town by placing firelines near where the wildfire started."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 1), verbatim: \"Go with your recommendations on 1-6 above.\" Either tool counts, as G4's any-of groups ANY-W-044-tools and ANY-W-045-tools give the fire line and the helitack as separate routes."
      }
     ],
     "hold": [
@@ -2677,7 +2892,10 @@
       "from": "WILDFIRE_PAGE_TABLE (packages/contracts/src/sims/wildfire-page-table.ts: offered, tools, displays, zoneCount, start) by deriveAvailability in scripts/pedagogy-reveal.mjs; a page's fire line and helitack (its extraTargets) are its tools"
      }
     ]
-   }
+   },
+   "notes": [
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" Either tool counts: the helitack item is marked either, not together. Two runs that used the same tools (a fire line, a helitack drop or both) with every tool used at another place are a comparison; a student who uses only one tool can produce evidence (before: both tools had to be used and moved)."
+   ]
   },
   {
    "id": "ST-W-044",
@@ -2715,7 +2933,7 @@
        "used"
       ]
      ],
-     "together": true
+     "either": true
     }
    ],
    "hold": [
@@ -2760,7 +2978,7 @@
     }
    ],
    "minimumRuns": 4,
-   "minimumRunsReason": "With and without the tools at each of two drought levels.",
+   "minimumRunsReason": "With and without the tools (either tool, or both) at each of two drought levels.",
    "availableOn": [
     {
      "page": "a4p4",
@@ -2806,6 +3024,10 @@
       "file": "docs/pedagogy/store/authored/claims-wildfire.json",
       "key": "claims[ST-W-044].relation.notes",
       "quote": "'moderate' has no label of its own; read as Medium Drought."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 1), verbatim: \"Go with your recommendations on 1-6 above.\" Either tool counts, as G4's any-of groups ANY-W-044-tools and ANY-W-045-tools give the fire line and the helitack as separate routes."
      }
     ],
     "hold": [
@@ -2844,7 +3066,8 @@
     ]
    },
    "notes": [
-    "Where and when the moves are made is held by the measurer; no setting records it."
+    "Where and when the moves are made is held by the measurer; no setting records it.",
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" Either tool counts: the helitack item is marked either, not together, so a run that used a fire line, a helitack drop or both is on the used side, and a student who uses only one tool can produce evidence (before: both tools had to change together)."
    ],
    "flags": [
     "G1: the comparison with a moderate drought rests on answers from two pages (a4p6 and a5p5); only a5p5 offers Severe Drought."
@@ -2855,7 +3078,8 @@
    "seeCounterpart": "ST-W-044",
    "why": "Telling it from ST-W-044 takes the severe-drought half of ST-W-044's comparison: runs with and without the tools at Severe Drought.",
    "notes": [
-    "Its node's tested_by (\"Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it\") is ST-W-037's entry."
+    "Its node's tested_by (\"Place a fireline ahead of the fire at 0 mph wind, then repeat at the strongest wind and severe drought and see whether the fire crosses it\") is ST-W-037's entry.",
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" It is evaluated with ST-W-044's conditions, so either tool counts for it too."
    ]
   },
   {
@@ -2896,6 +3120,18 @@
     {
      "setting": "wind-direction",
      "same": true
+    },
+    {
+     "tool": "fireline-button",
+     "values": [
+      "not used"
+     ]
+    },
+    {
+     "tool": "helitack-button",
+     "values": [
+      "not used"
+     ]
     }
    ],
    "read": [
@@ -3002,6 +3238,10 @@
       "file": "docs/pedagogy/store/misconceptions.json",
       "key": "nodes[MC-W-some-fuels-wont-burn].tested_by[wildfire-model]",
       "quote": "with identical drought, terrain and wind"
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-03 (plan 012 G10b, G6's reading 2), verbatim: \"Go with your recommendations on 1-6 above.\" A claim that names no tool holds the fire line and the helitack at not used."
      }
     ],
     "read": [
@@ -3027,7 +3267,8 @@
    },
    "notes": [
     "The conditions are its rival ST-W-018's tested_by, with Forest With Suppression added because the claim says every kind.",
-    "The statement is posed on a3p2 (its rival's page), which offers three of the four kinds."
+    "The statement is posed on a3p2 (its rival's page), which offers three of the four kinds.",
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The fire line and the helitack are held at not used, so a run with a tool is not paired for this claim (before: tools not named were free)."
    ]
   },
   {

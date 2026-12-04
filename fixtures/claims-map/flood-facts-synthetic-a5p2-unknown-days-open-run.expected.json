@@ -1007,7 +1007,7 @@
         "detectable": "after",
         "observable": false,
         "reason": "Plan 011 F7 is in this branch: a run's flooded area hour by hour is in the record (a `time-course` entry, written with the page switch facts=1). What is not in it is when the rain stopped: INVENTORY.md gives `rainStartDay` 1 and the storm's days from a reading of the code (line 93: \"sunny until day 1\"), not a measurement on our pages, and the record holds no rain series. Reading 'after the rain stopped' from the series would assert when the rain stops, which no measurement shows (the plan's bail-out on asserting what the model does).",
-        "wouldBeDetectableBy": "The hour the rain stops in each run: a probe measuring when the rain starts and stops on each page (as plan 011 F6 measured each storm word's days), or a rain series in the time-course entry. The flooded area over time is already in the record since plan 011 F7 (with the page switch facts=1)."
+        "wouldBeDetectableBy": "The hour the rain stops in each run: the short probe the owner approved on 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), not yet run, measuring when the rain starts and stops on each page (as plan 011 F6 measured each storm word's days); or a rain series in the time-course entry. The flooded area over time is already in the record since plan 011 F7 (with the page switch facts=1)."
       },
       {
         "id": "EXP-F-saw-other-bank-worse",

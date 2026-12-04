@@ -168,6 +168,7 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
 - **EXP-F-saw-flood-after-rain**: watched the flooded area keep rising or hold after the rain had stopped
   - detectable after plan 011 F7: the time course of the flooded area, so a run's area after the rain stopped is in the record; today the record keeps the area at the end only (plan 011 F3: timeCourse.inRecord false)
   - source: docs/pedagogy/store/misconceptions.json, nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model]: "after the rain has ended"
+  - note: Still not observable after plan 011 F7 (unit G7's decision 1): the record holds the flooded area hour by hour but not when the rain stopped. The owner's ruling of 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), verbatim: "Go with your recommendations on 1-6 above." A short probe will measure the rain's start and stop hour on each flood page, as plan 011 F6 measured the storm words' days; that probe, not yet run, is what will make this experience detectable.
   - needed by: no edge (listed because a source treats it as formative)
 - **EXP-F-saw-other-bank-worse**: saw a levee on one bank send more water onto the other bank or downstream
   - detectable never: A run's end data hold the flooded area as one total, three gauges' river depths and the water depth at each levee (FloodOutcome in apps/activity/src/sims/flooding-model/run-data.ts), not the water on the far bank or downstream; no plan adds it.

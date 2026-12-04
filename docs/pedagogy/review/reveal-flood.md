@@ -52,6 +52,11 @@ exactly one of them; the claim's block says which.
 - `far-bank` (place): the bank of the river across from the levees (data: docs/completion/012-G1.md The owner's review (2026-12-02), "Time since the spark, other places on the flood map, trees surviving and fuel left are named as places and times in G3"; data: docs/pedagogy/flooding-model/PAGES.md line 1691, "the area across the river")
 - `downstream` (place): land farther down the river than the levees (data: docs/completion/012-G1.md The owner's review (2026-12-02), "Time since the spark, other places on the flood map, trees surviving and fuel left are named as places and times in G3"; data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:18004:1].expects, "If I try to protect areas farther up river")
 
+**The owner's rulings on this file:**
+
+- The owner, 2026-12-03, on six readings put by the orchestrator after units G6 and G7 (docs/completion/012-G6.md decisions 1 to 4, docs/completion/012-G7.md decisions 1 and 2), each with the orchestrator's recommendation; the one about this file is (4): accept that produced runs cannot be derived for ST-W-036, ST-F-020 and ST-F-023. The answer, verbatim: "Go with your recommendations on 1-6 above." Applied in docs/completion/012-G10b.md.
+- G10b reading 4: ST-F-020 and ST-F-023 keep their conditions; the produced heading cannot be derived for them (a run records each levee's x, y and river-bank segment index, not its bank), and the owner accepted that. Readings 1 to 3 are about wildfire's tools and drought and change nothing here; flood has no tools (levees are a setting).
+
 **Flags:** 11 claims carry at least one (ST-F-004, ST-F-009, ST-F-011, ST-F-014, ST-F-015, ST-F-021, ST-F-027, ST-F-028, ST-F-030, ST-F-031, ST-F-032); each is in its block.
 
 ## Claims
@@ -303,6 +308,7 @@ exactly one of them; the claim's block says which.
   - in part on a5p2 (present): missing levees placed on one bank
   - in part on a5p4 (future): missing levees placed on one bank
 - Note: Its counterparts are ST-F-023 and ST-F-030. Not pointed there: its own tested_by names this comparison, with gauge 1.
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The produced heading cannot be derived for this claim: a run records each levee's x, y and river-bank segment index, not which bank it is on (docs/completion/012-G6.md decision 4). Accepted; the entry is unchanged.
 - Owner: approve | change:
 
 ### ST-F-021 · mechanism · knowledge · in the model: true
@@ -347,6 +353,7 @@ exactly one of them; the claim's block says which.
   - in part on a3p4 (present): missing levees placed on one bank
   - in part on a5p2 (present): missing levees placed on one bank
   - in part on a5p4 (future): missing levees placed on one bank
+- Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The produced heading cannot be derived for this claim: a run records each levee's x, y and river-bank segment index, not which bank it is on (docs/completion/012-G6.md decision 4). Accepted; the entry is unchanged.
 - Owner: approve | change:
 
 ### ST-F-026 · effect · knowledge · in the model: true

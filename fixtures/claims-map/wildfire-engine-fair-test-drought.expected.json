@@ -29,7 +29,31 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [],
+          "pieces": [
+            {
+              "kind": "zones",
+              "via": null,
+              "run": {
+                "page": "a2p3",
+                "run": 1,
+                "startedSeq": 13,
+                "endedSeq": 14,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "zones": [
+                0,
+                1
+              ],
+              "differsOn": [
+                {
+                  "id": "drought",
+                  "from": "Mild Drought",
+                  "to": "Medium Drought"
+                }
+              ]
+            }
+          ],
           "limits": []
         },
         "consulted": {

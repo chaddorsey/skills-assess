@@ -69,11 +69,25 @@ describe("hand-written: wildfire, the engine's fair test of drought on a2p3", ()
     expect(s.pages).toEqual(["a2p3"]);
     expect(s.claims.map((c) => c.id)).toEqual(WILDFIRE_CLAIM_MAP.claims.map((c) => c.id));
   });
-  it("ST-W-001: Mild against Medium drought is NOT one of its revealing comparisons (G3 groups No Drought against any drought); its framed prediction is predicted", () => {
+  it("ST-W-001: Mild against Medium drought IS one of its revealing comparisons (any two drought levels, the owner's ruling of 2026-12-03); its framed prediction is predicted", () => {
     const c = claim(s, "ST-W-001");
-    // G3 (reveal-wildfire.json ST-W-001): compare [["No Drought"], ["Mild Drought", "Medium Drought", "Severe Drought"]].
-    // The engine's fair test of drought (zones Mild and Medium) puts both zones in the second group.
-    expect(c.produced).toEqual({ derivable: true, pieces: [], limits: [] });
+    // G3 (reveal-wildfire.json ST-W-001), amended 2026-12-03 (plan 012 G10b, the owner: "Go with your
+    // recommendations on 1-6 above.", reading 3): compare [["No Drought"], ["Mild Drought"], ["Medium Drought"],
+    // ["Severe Drought"]], anyTwo. Before: [["No Drought"], ["Mild Drought", "Medium Drought", "Severe Drought"]],
+    // which put both of the engine's fair-test zones (Mild and Medium) in one group and gave no piece.
+    expect(c.produced).toEqual({
+      derivable: true,
+      pieces: [
+        {
+          kind: "zones",
+          via: null,
+          run: { page: "a2p3", run: 1, startedSeq: 13, endedSeq: 14, assistance: "unaided", supportSeq: null },
+          zones: [0, 1],
+          differsOn: [{ id: "drought", from: "Mild Drought", to: "Medium Drought" }],
+        },
+      ],
+      limits: [],
+    });
     expect(c.predicted).toEqual({
       derivable: true,
       pieces: [{ source: "thinking-frame", page: "a2p3", seq: 3, box: "think", frame: { variable: "drought", outcome: "spread", direction: "increase" }, assistance: "unaided", supportSeq: null }],

@@ -96,11 +96,12 @@ describe("hand-written: wildfire, the synthetic record, on the page it ends on (
   it("ST-W-022, the rival of ST-W-021, does not inherit its edge (the owner's answer 3 on G4) and is within reach", () => {
     expect(claim(r, "ST-W-022")).toMatchObject({ inReach: true, requires: [], page: { reveals: "in-full", via: "ST-W-021" } });
   });
-  it("ST-W-050: DE-W-26 awaits the owner and does not gate; DE-W-27 (a fire line used) is observed", () => {
+  it("ST-W-050: DE-W-26 is gone (the owner dropped it, 2026-12-03); DE-W-27 (a fire line used) is observed", () => {
     const c = claim(r, "ST-W-050");
     expect(c.requires).toEqual([{ edge: "DE-W-27", to: "EXP-W-used-fireline", toKind: "experience", strength: "requires", gates: true, status: "observed", reason: null }]);
-    expect(c.notGating).toMatchObject([{ edge: "DE-W-26", to: "ST-W-006", gates: false, status: "observed" }]);
-    expect(c.notGating[0]!.reason).toMatch(/Not established: whether the answer covers DE-W-26/);
+    // Before plan 012 G10b: notGating [{ edge: "DE-W-26", to: "ST-W-006", gates: false, status: "observed" }], awaiting review.
+    expect(c.notGating).toEqual([]);
+    expect(WILDFIRE_CLAIM_PATHS.edges.some((e) => e.id === "DE-W-26")).toBe(false);
     expect(c.inReach).toBe(true);
   });
   it("ST-W-044 is evidenced and a4p4 offers it only in part (no Severe drought); ST-W-007 cannot be shown", () => {

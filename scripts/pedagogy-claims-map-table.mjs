@@ -8,7 +8,8 @@
 //  - docs/pedagogy/store/authored/reveal-<sim>.json (G3, owner-reviewed): one reveal entry per record;
 //  - docs/pedagogy/store/authored/dependencies-<sim>.json (G4, owner-reviewed): the experience and skill vocabulary.
 // What is copied: ids, kinds, the relation's causes, outcome and condition variable, truth in the model, the
-// counterparts' ids, the reveal conditions (vary, hold, read without its plain words, minimumRuns, availableOn),
+// counterparts' ids, the reveal conditions (vary with together and either, hold, read without its plain words,
+// minimumRuns, availableOn; a vary item's anyTwo is not copied: the fold already lists each pair of different groups),
 // cannotShow and partCannotShow reasons, and each experience's detectability with its `after` or `never`. Plain
 // words, notes, flags and bases are not copied: nothing here is shown to a student.
 //
@@ -54,7 +55,7 @@ export function revealOf(entry, ids, label) {
   return {
     kind: 'conditions',
     comparison: entry.comparison,
-    vary: (entry.vary || []).map((v, i) => ({ ...itemOf(v, `${label} vary ${i}`), compare: v.compare.map((g) => [...g]), together: v.together === true })),
+    vary: (entry.vary || []).map((v, i) => ({ ...itemOf(v, `${label} vary ${i}`), compare: v.compare.map((g) => [...g]), together: v.together === true, either: v.either === true })),
     hold: (entry.hold || []).map((h, i) => {
       const it = itemOf(h, `${label} hold ${i}`);
       if (h.same === true) return { ...it, same: true };

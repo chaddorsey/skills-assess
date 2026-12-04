@@ -87,6 +87,65 @@
       "detectable": "not listed in the inventory; unknown"
     }
   },
+  "experienceMapping": {
+    "status": "proposed",
+    "date": "2026-12-03",
+    "asked": "Asked after unit G10 (docs/completion/012-G10.md decision 2): the triads' experience names are not G4's experience ids, so the menu lists them as not evaluated; recommended, a small authored mapping, reviewed. The owner's answer of 2026-12-03, verbatim: \"from G8-G10, 1) drop it; 2) keep; 3) Create and I'll review.\" (3 is this mapping). Drafted by plan 012 G10b (docs/completion/012-G10b.md); not yet reviewed, and read by no code.",
+    "note": "PROPOSED, NOT APPROVED. For each experience name of this file, the experience or skill ids of docs/pedagogy/store/authored/dependencies-wildfire.json it corresponds to (several mean any one of them), or noCounterpart with a reason. Read by no code until the owner approves it.",
+    "entries": [
+      {
+        "name": "placed-spark-and-ran",
+        "targets": [
+          "EXP-W-ran"
+        ],
+        "why": "A completed run is a spark placed and Start pressed; G4's EXP-W-ran is \"placed a spark, pressed Start and let the run finish\"."
+      },
+      {
+        "name": "compared-two-zones-or-runs",
+        "targets": [
+          "EXP-W-compared-zones",
+          "EXP-W-compared-runs"
+        ],
+        "why": "The name joins the two ways to compare; G4 keeps them apart (zones of one run that differ in a setting; a run that differs from the one before it). Either one counts."
+      },
+      {
+        "name": "held-other-settings",
+        "targets": [
+          "EXP-W-fair-test"
+        ],
+        "why": "The same words: one setting changed and the rest kept. G7 reads EXP-W-fair-test on every page (the owner accepted that reading on 2026-12-03). Declared in the file; no triad uses it today."
+      },
+      {
+        "name": "read-the-graph",
+        "targets": [
+          "EXP-W-opened-graph"
+        ],
+        "why": "The record shows that the graph was open after a run, not that it was read. G4's reading skill, SK-W-graph-slope, is never observable, so it is not a target; opened-graph is the nearest thing the record shows."
+      },
+      {
+        "name": "used-firelines-or-helitack",
+        "targets": [
+          "EXP-W-used-fireline",
+          "EXP-W-used-helitack"
+        ],
+        "why": "Either tool counts, as in G4's any-of groups ANY-W-044-tools and ANY-W-045-tools and the owner's ruling of 2026-12-03 on ST-W-041, 044 and 045."
+      },
+      {
+        "name": "saw-fire-cross-fireline",
+        "targets": [
+          "EXP-W-saw-fire-cross-fireline"
+        ],
+        "why": "The same experience. G4 marks it never detectable (no event marks it; the end data hold acres and towns, not cells)."
+      },
+      {
+        "name": "saw-burn-index",
+        "targets": [
+          "EXP-W-saw-burn-index"
+        ],
+        "why": "The same experience. G4 marks it never detectable (always on screen, no event, no intensity in the end data)."
+      }
+    ]
+  },
   "proposals": [
     {
       "id": "PROP-W-R1",

@@ -37,14 +37,14 @@ export const inputsOf = (short) => ({
 });
 
 // Requires edges the owner's review of G4 may not cover, each with the words of the authored file that say so
-// (dependencies-<sim>.json `review.applied`).
-export const AWAITING_REVIEW = {
-  'DE-W-26': 'Not established: whether the answer covers DE-W-26',
-};
+// (dependencies-<sim>.json `review.applied`). Empty since 2026-12-03 (plan 012 G10b): the one entry, DE-W-26
+// ("Not established: whether the answer covers DE-W-26"), was dropped by the owner ("1) drop it") and the edge
+// removed from dependencies-wildfire.json, so nothing awaits review.
+export const AWAITING_REVIEW = {};
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 
-export function edgesOf(short, deps, claimIds) {
+export function edgesOf(short, deps, claimIds, awaiting = AWAITING_REVIEW) {
   const exp = new Set((deps.experiences || []).map((e) => e.id));
   const skills = new Set((deps.skills || []).map((e) => e.id));
   const groups = new Map((deps.anyOf || []).map((g) => [g.id, g]));
@@ -61,11 +61,11 @@ export function edgesOf(short, deps, claimIds) {
       route = { group: e.route.group, route: e.route.route };
     }
     let awaitingReview = null;
-    if (e.strength === 'requires' && AWAITING_REVIEW[e.id] !== undefined) {
-      if (!applied.includes(AWAITING_REVIEW[e.id])) {
-        throw new Error(`${short} edge ${e.id}: AWAITING_REVIEW quotes "${AWAITING_REVIEW[e.id]}", no longer in review.applied (the owner may have settled it: update AWAITING_REVIEW)`);
+    if (e.strength === 'requires' && awaiting[e.id] !== undefined) {
+      if (!applied.includes(awaiting[e.id])) {
+        throw new Error(`${short} edge ${e.id}: AWAITING_REVIEW quotes "${awaiting[e.id]}", no longer in review.applied (the owner may have settled it: update AWAITING_REVIEW)`);
       }
-      awaitingReview = `dependencies-${short}.json review.applied: "${AWAITING_REVIEW[e.id]}"`;
+      awaitingReview = `dependencies-${short}.json review.applied: "${awaiting[e.id]}"`;
     }
     return {
       id: e.id,
@@ -81,7 +81,7 @@ export function edgesOf(short, deps, claimIds) {
       awaitingReview,
     };
   });
-  for (const id of Object.keys(AWAITING_REVIEW)) {
+  for (const id of Object.keys(awaiting)) {
     if (id.startsWith(short === 'wildfire' ? 'DE-W-' : 'DE-F-') && !edges.some((e) => e.id === id)) throw new Error(`${short}: AWAITING_REVIEW names ${id}, which is no edge`);
   }
   const anyOf = (deps.anyOf || []).map((g) => {

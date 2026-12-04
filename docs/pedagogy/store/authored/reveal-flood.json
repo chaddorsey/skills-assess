@@ -4,6 +4,10 @@
  "sim": "flooding-model",
  "claims": "docs/pedagogy/store/authored/claims-flood.json",
  "reviewed_by_owner": false,
+ "owner_rulings": [
+  "The owner, 2026-12-03, on six readings put by the orchestrator after units G6 and G7 (docs/completion/012-G6.md decisions 1 to 4, docs/completion/012-G7.md decisions 1 and 2), each with the orchestrator's recommendation; the one about this file is (4): accept that produced runs cannot be derived for ST-W-036, ST-F-020 and ST-F-023. The answer, verbatim: \"Go with your recommendations on 1-6 above.\" Applied in docs/completion/012-G10b.md.",
+  "G10b reading 4: ST-F-020 and ST-F-023 keep their conditions; the produced heading cannot be derived for them (a run records each levee's x, y and river-bank segment index, not its bank), and the owner accepted that. Readings 1 to 3 are about wildfire's tools and drought and change nothing here; flood has no tools (levees are a setting)."
+ ],
  "conventions": [
   "One entry per claim record of the claims file (by statement id). An entry holds reveal conditions (comparison, vary, hold, read, minimumRuns, availableOn), or cannotShow, or, for a misconception statement whose distinguishing comparison is its counterpart's, seeCounterpart with why.",
   "Nothing here says what a run will show. The conditions are what would be compared; where a source states an outcome, it is only quoted in a basis. trueInModel stays in the claims file.",
@@ -2058,7 +2062,8 @@
     ]
    },
    "notes": [
-    "Its counterparts are ST-F-023 and ST-F-030. Not pointed there: its own tested_by names this comparison, with gauge 1."
+    "Its counterparts are ST-F-023 and ST-F-030. Not pointed there: its own tested_by names this comparison, with gauge 1.",
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The produced heading cannot be derived for this claim: a run records each levee's x, y and river-bank segment index, not which bank it is on (docs/completion/012-G6.md decision 4). Accepted; the entry is unchanged."
    ]
   },
   {
@@ -2365,7 +2370,10 @@
       "from": "apps/activity/src/sims/flooding-model/pages.json and the defaults in docs/sims/flooding-model/INVENTORY.md (FLOOD_SOURCES) by floodPagesFromPagesJson and deriveAvailability in scripts/pedagogy-reveal.mjs, until FLOOD_PAGE_TABLE (branch flood-facts) is on this branch"
      }
     ]
-   }
+   },
+   "notes": [
+    "Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: \"Go with your recommendations on 1-6 above.\" The produced heading cannot be derived for this claim: a run records each levee's x, y and river-bank segment index, not which bank it is on (docs/completion/012-G6.md decision 4). Accepted; the entry is unchanged."
+   ]
   },
   {
    "id": "ST-F-026",

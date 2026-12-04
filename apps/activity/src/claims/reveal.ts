@@ -13,6 +13,17 @@
 //    design; a pair that changes two factors at once is not listed).
 //  - "used at another place" (tools) and "placed at another place" (levees) are
 //    relative: both sides used or placed the thing, at different positions.
+//  - An item marked `either` joins the factor of the tool item before it
+//    (plan 012 G10b: the owner's ruling of 2026-12-03, "Go with your
+//    recommendations on 1-6 above.", reading 1: either tool counts for ST-W-041,
+//    044 and 045). A side is in arm g when every tool it used is in group g, or,
+//    having used none, when "not used" is in group g. Two sides in the same arm
+//    must have used the same tools (a pair that swaps one tool for the other is
+//    a change, not a one-factor contrast). Relative ("at another place"): both
+//    sides used the same tools, at least one, and every tool used moved.
+//  - Since the same ruling (reading 2), every claim that names no tool holds
+//    both tools at "not used" in its G3 data (reveal-wildfire.json); nothing
+//    here special-cases it.
 //  - A `hold` with `same: true` holds when both sides have the same known value;
 //    a `hold` with `values` when both sides have the same value and it is one of
 //    them (G5c). Settings in neither `vary` nor `hold` are free.
@@ -66,7 +77,7 @@ type Factor = readonly ClaimRevealVary[];
 function factorsOf(vary: readonly ClaimRevealVary[]): Factor[] {
   const out: ClaimRevealVary[][] = [];
   for (const v of vary) {
-    if (v.together && out.length > 0) out[out.length - 1]!.push(v);
+    if ((v.together || v.either) && out.length > 0) out[out.length - 1]!.push(v);
     else out.push([v]);
   }
   return out;
@@ -102,8 +113,38 @@ interface Side {
 // The arm of one factor for a pair's two sides, or null (not in the design).
 // For a relative factor ("at another place") the first side is in arm 0 and
 // the second in arm 1 when it moved, else 0.
+const usedValue = (x: RunValue) => x === "used" || x === "placed";
+
+// The arms of an `either` factor (tools only; see the header).
+function eitherArmsOf(f: Factor, a: Side, b: Side, relative: boolean): readonly [number, number, ClaimDifference[]] | null {
+  const va = f.map((v) => valueOf(a.run, a.zone, v.id));
+  const vb = f.map((v) => valueOf(b.run, b.zone, v.id));
+  const usedA = f.filter((_, i) => usedValue(va[i]!)).map((v) => v.id);
+  const usedB = f.filter((_, i) => usedValue(vb[i]!)).map((v) => v.id);
+  if (relative) {
+    if (usedA.length === 0 || JSON.stringify(usedA) !== JSON.stringify(usedB)) return null;
+    const moved = f.filter((v) => usedA.includes(v.id) && !samePlaces(a.run, b.run, v.id));
+    if (moved.length === 0) return [0, 0, []];
+    if (moved.length !== usedA.length) return null;
+    return [0, 1, moved.map((v) => ({ id: v.id, from: String(va[f.indexOf(v)]), to: String(v.compare[1]![0]) }))];
+  }
+  const armOf = (vals: readonly RunValue[], used: readonly string[]): number | null => {
+    const considered = used.length === 0 ? f.map((_, i) => i) : f.flatMap((v, i) => (used.includes(v.id) ? [i] : []));
+    const groups = considered.map((i) => groupOf(f[i]!.compare, vals[i]!));
+    if (groups.some((g) => g === null) || groups.some((g) => g !== groups[0])) return null;
+    return groups[0]!;
+  };
+  const ga = armOf(va, usedA);
+  const gb = armOf(vb, usedB);
+  if (ga === null || gb === null) return null;
+  if (ga === gb) return JSON.stringify(usedA) === JSON.stringify(usedB) ? [ga, gb, []] : null;
+  const diffs: ClaimDifference[] = f.flatMap((v, i) => (va[i] !== vb[i] ? [{ id: v.id, from: va[i]!, to: vb[i]! }] : []));
+  return [ga, gb, diffs];
+}
+
 function armsOf(f: Factor, a: Side, b: Side): readonly [number, number, ClaimDifference[]] | null {
   const relative = f.some((v) => v.compare.some((g) => g.some((x) => RELATIVE.includes(String(x)))));
+  if (f.some((v) => v.either)) return eitherArmsOf(f, a, b, relative);
   if (relative) {
     // Both sides used or placed every item; the factor differs when every item moved.
     let moved = 0;
@@ -111,8 +152,7 @@ function armsOf(f: Factor, a: Side, b: Side): readonly [number, number, ClaimDif
     for (const v of f) {
       const va = valueOf(a.run, a.zone, v.id);
       const vb = valueOf(b.run, b.zone, v.id);
-      const used = (x: RunValue) => x === "used" || x === "placed";
-      if (!used(va) || !used(vb)) return null;
+      if (!usedValue(va) || !usedValue(vb)) return null;
       if (!samePlaces(a.run, b.run, v.id)) {
         moved++;
         diffs.push({ id: v.id, from: String(va), to: String(v.compare[1]![0]) });

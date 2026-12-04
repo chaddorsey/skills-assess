@@ -292,6 +292,19 @@ rule).
   **Done when:** every true claim has reveal conditions or a stated reason it cannot be shown; a
   test checks each condition's settings and displays exist on at least one named page; the owner
   has reviewed the sheet.
+  **Amended 2026-12-03 (the owner's rulings on G6's readings, `docs/completion/012-G10b.md`):** asked
+  the six readings of `012-G6.md` and `012-G7.md` with a recommendation on each, the owner answered
+  "Go with your recommendations on 1-6 above." Three change G3's entries in
+  `docs/pedagogy/store/authored/reveal-wildfire.json` (each entry says so, with those words): (1)
+  ST-W-041 and ST-W-044 mark the helitack item `either` instead of `together`, so a run that used a
+  fire line, a helitack drop or both is on the used side and one tool alone produces evidence
+  (ST-W-045 follows ST-W-044); (2) every entry with conditions that names no tool (ST-W-001, 006, 008,
+  010, 011, 016, 018, 021, 024, 027, 028, 049) holds `fireline-button` and `helitack-button` at "not
+  used", where before tools not named were free; (3) ST-W-001 compares the four drought levels as
+  four groups marked `anyTwo`, so any two different levels (Mild against Medium) are a comparison,
+  where before it was No Drought against any drier level. `minimumRuns` and every `availableOn` are
+  unchanged. (4) Accepted, no change: the produced heading cannot be derived for ST-W-036, ST-F-020
+  and ST-F-023. The rulings are in `owner_rulings` of both reveal files.
 - [x] **G4: Dependencies.** A typed edge list per simulation: from a claim to another claim, to an
   experience (for example "has compared two runs", "has seen a run flood", "has read a gauge"), or
   to a display or skill; each edge with its kind (conceptual prerequisite, needs an experience,
@@ -301,6 +314,20 @@ rule).
   each entry marked as detectable from the record today, after plan 011, or not at all.
   **Done when:** a test finds no cycle among "requires" edges; every edge's two ends exist; every
   inferred edge is flagged on the sheet; the owner has reviewed the sheet.
+  **Amended 2026-12-03 (`docs/completion/012-G10b.md`):** (a) DE-W-26 (ST-W-050 requires ST-W-006,
+  inferred), which the G4 review did not cover and which therefore gated nothing (D4), is dropped:
+  asked after G8, the owner answered "from G8-G10, 1) drop it; 2) keep; 3) Create and I'll review."
+  The edge is removed from `dependencies-wildfire.json` as DE-W-25 was (a dated sentence in its
+  conventions; `review.applied` says it was dropped), and `AWAITING_REVIEW` in
+  `scripts/pedagogy-claims-paths-table.mjs` is empty. (b) On the same day's answer to G6's and G7's
+  readings ("Go with your recommendations on 1-6 above."): EXP-F-saw-flood-after-rain stays not
+  observable until a short probe measures the rain's start and stop hour on each flood page (not
+  run; not part of G10b), and EXP-W-fair-test is read as one setting changed, on every page; both
+  are recorded as notes on the experiences, nothing else changed. (c) Answer 3 above: a mapping from
+  the triads' experience names to G4's experience ids is authored as PROPOSED data
+  (`experienceMapping` in `triads-wildfire.json` and `triads-flood.json`), checked by
+  `scripts/pedagogy-triads.mjs` and printed for the owner as
+  `docs/pedagogy/review/triad-experience-mapping.md`; no code reads it until the owner approves it.
 - [x] **G5: Flood's node table in code.** Generate flood's rivals and tests from the store, as
   wildfire's `wildfire-nodes.ts` is generated, so the page and the reports can tell which flood
   statements compete. Corrects plan 011's finding 5 in that plan's text.
@@ -341,6 +368,16 @@ rule).
   of this plan weighs, scores or thresholds evidence by repeats, and plan 010's critical-thinking
   evidence (`docs/pedagogy/store/authored/ct-evidence.json`) and the reports are unchanged. A repeat
   ranks the evidence, not the student; the boundary "rank, rate or score a student" stands.
+  **Amended 2026-12-03 (the owner's rulings on this unit's readings, `docs/completion/012-G10b.md`):**
+  the owner answered "Go with your recommendations on 1-6 above." G6's "produced runs that could
+  reveal it" now reads G3's amended data: an `either` item joins the tool factor before it, and a
+  side is in an arm when every tool it used is in that arm's group (or, having used none, when "not
+  used" is), two sides in the same arm having used the same tools
+  (`apps/activity/src/claims/reveal.ts`); tools are no longer free for a claim that names none, because G3 now holds them at
+  "not used"; ST-W-001's engine fair test (Mild against Medium, fixture `fair-test-drought`) is now
+  a piece. Accepted with no change: ST-W-036, ST-F-020 and ST-F-023 have no derivable produced
+  heading. Plan 012's own expected files under `fixtures/claims-map/` were regenerated; which
+  claims changed on which fixtures is in `012-G10b.md`.
 - [x] **G7: Experiences.** Facts for the experiences in G4's vocabulary that the record can show,
   each marked not observable, with the reason, where it cannot.
   **Done when:** each detectable experience has a test on a fixture; the others are listed with
@@ -367,6 +404,10 @@ rule).
   page's budget). It returns a menu and never a choice.
   **Done when:** tests give literal menus for fixture states; no candidate is of tier `operate`; no
   candidate carries words outside the approved tables.
+  **Amended 2026-12-03 (`docs/completion/012-G10b.md`):** the owner kept the menu's order, least help
+  first ("2) keep"); nothing changed. The triads' experience names stay listed under
+  `experiencesNotEvaluated` until the proposed mapping (G4's amendment of this date) is approved; a
+  test pins that the menu does not read it.
 - [ ] **G11: The snapshot carries it.** The claim states, what is within reach and the menu are added
   to what a script or a model is shown (wildfire's snapshot when a claim table is supplied; flood's
   snapshot from plan 011 F4), with no typed student text.

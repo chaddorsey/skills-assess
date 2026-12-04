@@ -1248,17 +1248,7 @@
           }
         ],
         "anyOf": [],
-        "notGating": [
-          {
-            "edge": "DE-W-26",
-            "to": "ST-W-006",
-            "toKind": "claim",
-            "strength": "requires",
-            "gates": false,
-            "status": "observed",
-            "reason": "dependencies-wildfire.json review.applied: \"Not established: whether the answer covers DE-W-26\""
-          }
-        ],
+        "notGating": [],
         "page": {
           "page": "a4p4",
           "reveals": "in-full",

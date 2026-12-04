@@ -35,7 +35,6 @@ export const WILDFIRE_CLAIM_PATHS: ClaimPaths = {
     {"id":"DE-W-22","from":"ST-W-039","to":"ST-W-028","toKind":"claim","kind":"curricular-order","basis":"implied-by-order","strength":"order-only","pushedDown":false,"route":null,"gates":false,"awaitingReview":null},
     {"id":"DE-W-23","from":"ST-W-041","to":"ST-W-036","toKind":"claim","kind":"curricular-order","basis":"implied-by-order","strength":"order-only","pushedDown":false,"route":null,"gates":false,"awaitingReview":null},
     {"id":"DE-W-24","from":"ST-W-041","to":"ST-W-039","toKind":"claim","kind":"curricular-order","basis":"implied-by-order","strength":"order-only","pushedDown":false,"route":null,"gates":false,"awaitingReview":null},
-    {"id":"DE-W-26","from":"ST-W-050","to":"ST-W-006","toKind":"claim","kind":"conceptual","basis":"inferred","strength":"requires","pushedDown":false,"route":null,"gates":false,"awaitingReview":"dependencies-wildfire.json review.applied: \"Not established: whether the answer covers DE-W-26\""},
     {"id":"DE-W-27","from":"ST-W-050","to":"EXP-W-used-fireline","toKind":"experience","kind":"needs-experience","basis":"stated","strength":"requires","pushedDown":false,"route":null,"gates":true,"awaitingReview":null},
   ],
   "anyOf": [

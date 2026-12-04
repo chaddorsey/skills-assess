@@ -35,11 +35,15 @@ export type ClaimValue = string | number;
 // G3's `vary` item: a setting (the simulation's id) or a tool (a control id),
 // and two or more groups of values (a group with several values means any one
 // of them). `together`: changes with the item before it, not crossed with it.
+// `either` (plan 012 G10b, the owner's ruling of 2026-12-03 on ST-W-041, 044,
+// 045): a tool item that joins the tool item before it, with the same groups;
+// a side that used any one of the joined tools is on the used side.
 export interface ClaimRevealVary {
   readonly item: "setting" | "tool";
   readonly id: string;
   readonly compare: readonly (readonly ClaimValue[])[];
   readonly together: boolean;
+  readonly either: boolean;
 }
 
 // G3's `hold` item: the same between the things compared, or at one of the

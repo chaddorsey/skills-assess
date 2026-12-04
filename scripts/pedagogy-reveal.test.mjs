@@ -76,11 +76,14 @@ test('every page an entry lists as offering all has every setting value, tool an
     const offered = (s, v) => (s === 'wind-speed' ? v >= r.offered['wind-speed'].min && v <= r.offered['wind-speed'].max : ['drought', 'vegetation', 'terrain'].includes(s) ? r.offered[s].includes(v) : true);
     for (const v of x.vary || []) {
       if (v.tool) { if (v.compare.flat().some((y) => y !== 'not used')) assert.ok(tools.includes(v.tool), `${x.id} on ${a.page}: no ${v.tool}`); }
+      // Plan 012 G10b (2026-12-03): an anyTwo item (ST-W-001, any two drought levels) needs two of its groups offered.
+      else if (v.anyTwo) assert.ok(v.compare.filter((g) => g.some((y) => offered(v.setting, y))).length >= 2, `${x.id} on ${a.page}: ${v.setting} offers fewer than two of its groups`);
       else for (const g of v.compare) assert.ok(g.some((y) => offered(v.setting, y)), `${x.id} on ${a.page}: ${v.setting} offers none of ${g}`);
     }
     // Plan 012 G5c (2026-12-03): a hold with several values means any one of them (ST-W-050: drought at Medium or
     // Severe), so the page must offer at least one; every hold before G5c named one value, for which this is the same.
-    for (const h of x.hold || []) if (h.values) assert.ok(h.tool ? tools.includes(h.tool) : h.values.some((y) => offered(h.setting, y)), `${x.id} on ${a.page}: hold ${h.setting ?? h.tool} at ${h.values.join(' or ')}`);
+    // Plan 012 G10b (2026-12-03): a tool held at not used (every claim that names no tool) needs no tool on the page.
+    for (const h of x.hold || []) if (h.values) assert.ok(h.tool ? h.values.every((y) => y === 'not used') || tools.includes(h.tool) : h.values.some((y) => offered(h.setting, y)), `${x.id} on ${a.page}: hold ${h.setting ?? h.tool} at ${h.values.join(' or ')}`);
     for (const rd of x.read) assert.ok(rd.display === 'map' || r.displays.includes(rd.display), `${x.id} on ${a.page}: no display ${rd.display}`);
     checked++;
   }
@@ -270,4 +273,50 @@ test('the sheets: one block and one Owner line per claim, and two runs give iden
     assert.equal((x.match(/^- Owner: approve \| change:$/gm) || []).length, n);
   }
   assert.equal(r2.errs.length, 0);
+});
+
+// Plan 012 G10b: the owner's answer of 2026-12-03 on G6's readings, "Go with your recommendations on 1-6 above.".
+test('the owner\'s rulings of 2026-12-03 (plan 012 G10b): either tool, tools held at not used, any two drought levels; checked', () => {
+  const d = docOf(W);
+  // Reading 1: ST-W-041 and ST-W-044 mark the helitack item either (before: together); availability unchanged.
+  for (const id of ['ST-W-041', 'ST-W-044']) {
+    const h = entry(d, id).vary.find((v) => v.tool === 'helitack-button');
+    assert.equal(h.either, true, id);
+    assert.equal(h.together, undefined, id);
+  }
+  assert.deepEqual(fullOn(d, 'ST-W-041'), ['a4p4', 'a4p6', 'a5p5']);
+  assert.deepEqual(fullOn(d, 'ST-W-044'), ['a5p5']);
+  // A page with one of the two tools meets an either pair (no page has only one today).
+  const one = { ...ctxW.pages.find((p) => p.id === 'a4p4'), tools: ['fireline-button'] };
+  const toolReqs = (page) => requirements(entry(d, 'ST-W-044'), page, d.named).filter((r) => r.what.startsWith('tool '));
+  assert.deepEqual(toolReqs(one).map((r) => r.ok), [true, true]);
+  assert.deepEqual(toolReqs({ ...one, tools: [] }).map((r) => r.ok), [false, false]);
+  // Reading 2: every entry with conditions that names no tool holds both tools at not used.
+  const noTool = d.entries.filter((x) => x.comparison && ![...(x.vary || [])].some((v) => v.tool) && !(x.hold || []).some((h) => h.tool && h.values?.some((v) => v !== 'not used')));
+  assert.deepEqual(noTool.map((x) => x.id), ['ST-W-001', 'ST-W-006', 'ST-W-008', 'ST-W-010', 'ST-W-011', 'ST-W-016', 'ST-W-018', 'ST-W-021', 'ST-W-024', 'ST-W-027', 'ST-W-028', 'ST-W-049']);
+  for (const x of noTool) {
+    for (const tool of ['fireline-button', 'helitack-button']) assert.ok(x.hold.some((h) => h.tool === tool && JSON.stringify(h.values) === '["not used"]'), `${x.id} ${tool}`);
+  }
+  // Reading 3: ST-W-001 compares four drought levels, any two; minimumRuns stays 2 and it is offered in full on every page.
+  const st1 = entry(d, 'ST-W-001');
+  assert.deepEqual(st1.vary[0].compare, [['No Drought'], ['Mild Drought'], ['Medium Drought'], ['Severe Drought']]);
+  assert.equal(st1.vary[0].anyTwo, true);
+  assert.equal(st1.minimumRuns, 2);
+  assert.equal(fullOn(d, 'ST-W-001').length, 11);
+  assert.ok(d.owner_rulings.some((r) => r.includes('"Go with your recommendations on 1-6 above."')));
+  assert.ok(docOf(F).owner_rulings.some((r) => r.includes('"Go with your recommendations on 1-6 above."')));
+  // The checks: either on a non-tool, or with different groups; either and together; anyTwo on two groups.
+  const d2 = docOf(W);
+  entry(d2, 'ST-W-044').vary[2].compare = [['used'], ['not used']];
+  has(checkReveal(d2, ctxW), /ST-W-044 vary\[2\] either must be a tool joining a tool item before it with the same groups/);
+  const d3 = docOf(W);
+  entry(d3, 'ST-W-044').vary[2].together = true;
+  has(checkReveal(d3, ctxW), /ST-W-044 vary\[2\] is marked both together and either/);
+  const d4 = docOf(W);
+  entry(d4, 'ST-W-006').vary[0].anyTwo = true;
+  has(checkReveal(d4, ctxW), /ST-W-006 vary\[0\] anyTwo needs three or more groups/);
+  // Without anyTwo, four groups need four runs.
+  const d5 = docOf(W);
+  delete entry(d5, 'ST-W-001').vary[0].anyTwo;
+  has(checkReveal(d5, ctxW), /ST-W-001 minimumRuns 2 is fewer than the 4 combinations/);
 });

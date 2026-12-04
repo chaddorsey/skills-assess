@@ -3,8 +3,9 @@
 // files); here, hand-written menus for one claim per simulation, the guard
 // rules (no hold, cover or operation; no words), interest, and refusals.
 import { MOVES, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, WILDFIRE_STATEMENTS, FLOOD_STATEMENTS, type TransitionMenu } from "@hazbot/contracts";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadedFixtures } from "./load.testkit";
+import { ROOT, loadedFixtures } from "./load.testkit";
 import { deriveTransitionMenu } from "./menu";
 import { mapOf, menusOf, pathsOf, reachOf } from "./reach-fixtures.testkit";
 
@@ -154,5 +155,36 @@ describe("refusals", () => {
   it("an id that is no claim, and the other simulation's paths, are refused", () => {
     expect(() => deriveTransitionMenu(WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, wf, "ST-X-001")).toThrow(/not a claim/);
     expect(() => deriveTransitionMenu(WILDFIRE_CLAIM_MAP, FLOOD_CLAIM_PATHS, wf, "ST-W-050")).toThrow(/the paths of flooding-model/);
+  });
+});
+
+// Plan 012 G10b (2026-12-03): the triads' experience names are mapped onto G4's ids as PROPOSED data
+// (`experienceMapping` in docs/pedagogy/store/authored/triads-<sim>.json; the owner: "3) Create and I'll review.").
+// Until the owner approves it nothing consumes it: the menu keeps listing the triads' own names as not evaluated.
+// When the mapping is approved, this test fails on purpose: wire the mapping into the menu with it.
+describe("the proposed experience mapping is not consumed until approved", () => {
+  const mappingOf = (short: string) =>
+    (JSON.parse(readFileSync(new URL(`docs/pedagogy/store/authored/triads-${short}.json`, ROOT), "utf8")) as { experienceMapping: { status: string; entries: { name: string }[] } }).experienceMapping;
+  it("both mappings are proposed; every menu lists triad names, never a G4 id, under experiencesNotEvaluated", () => {
+    const names = new Set<string>();
+    for (const short of ["wildfire", "flood"]) {
+      const m = mappingOf(short);
+      expect(m.status, short).toBe("proposed");
+      for (const e of m.entries) names.add(e.name);
+    }
+    let seen = 0;
+    for (const menu of allMenus()) {
+      for (const t of menu.triads) {
+        for (const n of t.experiencesNotEvaluated) {
+          expect(names.has(n), n).toBe(true);
+          expect(n).not.toMatch(/^(EXP|SK)-/);
+          seen++;
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+    for (const p of [WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_PATHS]) {
+      for (const t of p.triads) for (const n of [...t.fits.holdsExperiences, ...t.fits.notYetExperiences]) expect(n).not.toMatch(/^(EXP|SK)-/);
+    }
   });
 });

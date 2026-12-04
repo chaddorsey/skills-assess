@@ -2,7 +2,8 @@
 // Plan 012, unit G13: the bank of family dispute triads for wildfire and flood
 // (authored data in docs/pedagogy/store/authored/triads-wildfire.json and
 // triads-flood.json), its check, and the owner's review sheet for each.
-//   node scripts/pedagogy-triads.mjs            check, then write docs/pedagogy/review/triads-wildfire.md and triads-flood.md
+//   node scripts/pedagogy-triads.mjs            check, then write docs/pedagogy/review/triads-wildfire.md and triads-flood.md,
+//                                                and docs/pedagogy/review/triad-experience-mapping.md
 //   node scripts/pedagogy-triads.mjs --check    print the check's errors and exit 1 if any
 //
 // A triad is three statements, one per sibling, that a family dispute could put up
@@ -54,6 +55,16 @@
 //   proposals' use, and is listed at the end of the sheet.
 // - Proposals the owner approved carry approved: true and an approval record; their status
 //   says APPROVED and NOT IN ANY TABLE, and they are still shown to no student.
+//
+// Plan 012 G10b (2026-12-03): the experience mapping. The triads' experience names (`experiences`, used in
+// `fits.holds.experiences` and `fits.notYet.experiences`) are not unit G4's experience ids. On the owner's answer
+// "3) Create and I'll review." each file carries `experienceMapping`: for every name, the G4 experience or skill
+// ids it corresponds to (several mean any one of them) or `noCounterpart` with a reason. It is PROPOSED data:
+// `status` "proposed" until the owner approves it (then "approved", with an approval record). Checked here (every
+// name used has an entry, every target id is an experience or skill of dependencies-<sim>.json) and rendered for
+// the owner as docs/pedagogy/review/triad-experience-mapping.md. No code reads it: the claims-paths generator copies
+// the triads' own names, and the menu lists them as experiencesNotEvaluated (pinned by
+// scripts/pedagogy-claims-paths-table.test.mjs and apps/activity/src/claims/menu.test.ts).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,6 +80,7 @@ export const SIMS = {
     table: 'packages/contracts/src/statements/wildfire.ts',
     sheet: 'docs/pedagogy/review/triads-wildfire.md',
     reveal: 'docs/pedagogy/store/authored/reveal-wildfire.json',
+    deps: 'docs/pedagogy/store/authored/dependencies-wildfire.json',
   },
   'flooding-model': {
     short: 'flood', name: 'Flood', prefix: 'F',
@@ -78,9 +90,12 @@ export const SIMS = {
     table: 'packages/contracts/src/statements/flood.ts',
     sheet: 'docs/pedagogy/review/triads-flood.md',
     reveal: 'docs/pedagogy/store/authored/reveal-flood.json',
+    deps: 'docs/pedagogy/store/authored/dependencies-flood.json',
   },
 };
 export const SIGN_SNAPSHOT = 'apps/activity/src/features/sign-length.statements.json';
+export const MAPPING_SHEET = 'docs/pedagogy/review/triad-experience-mapping.md';
+export const MAPPING_STATUSES = ['proposed', 'approved'];
 export const FORBIDDEN = ['correct', 'incorrect', 'wrong', 'failed', 'mistake', 'properly'];
 export const KINDS = ['rival-pair-plus-third', 'two-rivals', 'three-conditions', 'interaction', 'whole-and-parts', 'fair-test', 'opinion', 'cannot-be-tested-here'];
 export const STANCES = ['target', 'against', 'beside', 'untestable'];
@@ -134,8 +149,11 @@ export function loadContext(sim, readFile = readRoot) {
   const claimsDoc = json(s.claims);
   const snapshot = json(SIGN_SNAPSHOT);
   const reveal = json(s.reveal);
+  const deps = json(s.deps);
   return {
     reveal: new Map((reveal.entries || []).map((r) => [r.id, r])),
+    // Unit G4's experience and skill vocabulary (plan 012 G10b: the targets of the experience mapping).
+    g4: new Map([...(deps.experiences || []), ...(deps.skills || [])].map((x) => [x.id, { plain: x.plain, detectable: x.detectable }])),
     sim, approved: new Set(approved), table: tableRows(readFile(s.table)),
     claims: new Map((claimsDoc.claims || []).map((c) => [c.id, c])),
     about: new Map((claimsDoc.about || []).map((a) => [a.id, a])),
@@ -413,7 +431,71 @@ export function checkTriads(doc, ctx) {
     noneIds.add(n.claim);
   }
   for (const id of ctx.claims.keys()) if (!served.has(id) && !noneIds.has(id)) e(`claim record ${id} has no triad and no stated reason`);
+  errs.push(...checkExperienceMapping(doc, ctx).map((m) => `G13 ${S.short}: ${m}`));
   return errs;
+}
+
+// Plan 012 G10b: the triads' experience names against unit G4's ids (see the header). Returns errors.
+export function checkExperienceMapping(doc, ctx) {
+  const errs = [];
+  const e = (m) => errs.push(`experienceMapping: ${m}`);
+  const m = doc.experienceMapping;
+  if (!m || typeof m !== 'object') return ['experienceMapping is missing'];
+  if (!MAPPING_STATUSES.includes(m.status)) e(`status "${m.status}" is not one of ${MAPPING_STATUSES.join(', ')}`);
+  if (m.status === 'approved' && !(m.approval?.date && m.approval?.by && m.approval?.how)) e('approved with no approval record (date, by, how)');
+  if (m.status === 'proposed' && m.approval !== undefined) e('proposed but carries an approval record');
+  if (!m.date) e('has no date');
+  if (!m.asked) e('says nothing of what the owner asked');
+  const declared = doc.experiences || {};
+  const used = new Set((doc.triads || []).flatMap((t) => [...(t.fits?.holds?.experiences || []), ...(t.fits?.notYet?.experiences || [])]));
+  const seen = new Set();
+  for (const x of m.entries || []) {
+    if (seen.has(x.name)) e(`${x.name} has two entries`);
+    seen.add(x.name);
+    if (!declared[x.name]) e(`${x.name} is not an experience name of this file`);
+    const hasTargets = Array.isArray(x.targets);
+    if (hasTargets === (x.noCounterpart !== undefined)) { e(`${x.name} must have exactly one of targets or noCounterpart`); continue; }
+    if (hasTargets) {
+      if (!x.targets.length) e(`${x.name} has an empty targets list`);
+      for (const id of x.targets) if (!ctx.g4.has(id)) e(`${x.name} names ${id}, not an experience or skill of ${SIMS[ctx.sim].deps}`);
+      if (new Set(x.targets).size !== x.targets.length) e(`${x.name} names a target twice`);
+    } else if (typeof x.noCounterpart !== 'string' || !x.noCounterpart.trim()) e(`${x.name} has no counterpart and gives no reason`);
+    if (!x.why || !String(x.why).trim()) e(`${x.name} gives no why`);
+  }
+  for (const n of used) if (!seen.has(n)) e(`the experience name "${n}" is used in fits but has no entry`);
+  for (const n of Object.keys(declared)) if (!seen.has(n)) e(`the experience name "${n}" is declared but has no entry`);
+  return errs;
+}
+
+// The owner's review sheet of both files' experience mappings (plan 012 G10b).
+export function renderMappingSheet(pairs) {
+  const L = [];
+  L.push('# Triad experience names against unit G4\'s experience ids, for review (plan 012, unit G10b)', '');
+  L.push(`Generated by \`node scripts/pedagogy-triads.mjs\` from the \`experienceMapping\` of ${pairs.map(([doc, ctx]) => `\`${SIMS[ctx.sim].triads}\``).join(' and ')}, with G4's descriptions read from ${pairs.map(([, ctx]) => `\`${SIMS[ctx.sim].deps}\``).join(' and ')}. Do not edit by hand.`, '');
+  L.push('**What this is.** The family dispute triads (unit G13) say what a student should already hold, or not yet have met, in their own experience names (`compared-two-runs`, `placed-levees`, ...). Unit G7 reads unit G4\'s experience ids (`EXP-F-changed-one-setting`, ...) from the record. Nothing maps one onto the other, so the transition menu (unit G10) lists the triads\' names as not evaluated. This sheet proposes the mapping: for each name, the G4 id or ids it corresponds to (several mean any one of them), or no counterpart with a reason.', '');
+  L.push('**Status.** PROPOSED, NOT APPROVED: no code reads this mapping. Until the owner approves it the menu keeps listing the names under `experiencesNotEvaluated` (a test pins that). On approval the files\' `status` becomes "approved" with the approval record, and a later unit wires it into the menu.', '');
+  L.push('**How to answer.** In the Owner column keep `approve`, or write `change:` and what to change, for each row.', '');
+  for (const [doc, ctx] of pairs) {
+    const m = doc.experienceMapping || {};
+    const usedBy = new Map();
+    for (const t of doc.triads || []) {
+      if (t.retired) continue;
+      for (const k of ['holds', 'notYet']) for (const n of t.fits?.[k]?.experiences || []) usedBy.set(n, [...(usedBy.get(n) || []), `${t.id} (${k === 'holds' ? 'already holds' : 'not yet'})`]);
+    }
+    L.push(`## ${SIMS[ctx.sim].name}`, '');
+    L.push(`Status: ${m.status === 'approved' ? `APPROVED ${m.approval.date} by ${m.approval.by}` : 'PROPOSED, NOT APPROVED'}. Drafted ${m.date}. ${m.asked}`, '');
+    L.push('| Triad name | Its words | Used by (active triads) | G4 id(s) | G4 description | G4: detectable | Why | Owner |', '|---|---|---|---|---|---|---|---|');
+    for (const x of m.entries || []) {
+      const words = (doc.experiences || {})[x.name]?.words ?? '';
+      const by = (usedBy.get(x.name) || []).join(', ') || 'none';
+      const ids = x.targets ? x.targets.map((id) => `\`${id}\``).join(' or ') : 'no counterpart';
+      const plain = x.targets ? x.targets.map((id) => ctx.g4.get(id)?.plain ?? '?').join('; or ') : cell(x.noCounterpart);
+      const det = x.targets ? x.targets.map((id) => ctx.g4.get(id)?.detectable ?? '?').join('; ') : '';
+      L.push(`| \`${x.name}\` | ${cell(words)} | ${by} | ${ids} | ${cell(plain)} | ${det} | ${cell(x.why)} | approve \\| change: |`);
+    }
+    L.push('');
+  }
+  return L.join('\n');
 }
 
 // ------------------------------------------------------------------ the sheet
@@ -597,21 +679,25 @@ export function renderSheet(doc, ctx) {
 }
 
 export function run({ check = false, readFile = readRoot, write = true, outDir = null } = {}) {
-  const errors = [], sheets = {};
+  const errors = [], sheets = {}, pairs = [];
   for (const sim of Object.keys(SIMS)) {
     const ctx = loadContext(sim, readFile);
     const doc = JSON.parse(readFile(SIMS[sim].triads));
     errors.push(...checkTriads(doc, ctx));
     if (!check) sheets[sim] = renderSheet(doc, ctx);
+    pairs.push([doc, ctx]);
   }
+  const mapping = check ? null : renderMappingSheet(pairs);
   if (!check && write && !errors.length) {
     for (const [sim, text] of Object.entries(sheets)) {
       const out = outDir ? path.join(outDir, path.basename(SIMS[sim].sheet)) : path.join(ROOT, SIMS[sim].sheet);
       mkdirSync(path.dirname(out), { recursive: true });
       writeFileSync(out, text);
     }
+    const out = outDir ? path.join(outDir, path.basename(MAPPING_SHEET)) : path.join(ROOT, MAPPING_SHEET);
+    writeFileSync(out, mapping);
   }
-  return { errors, sheets };
+  return { errors, sheets, mapping };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -619,5 +705,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { errors } = run({ check });
   for (const m of errors) console.error(m);
   if (errors.length) { console.error(`pedagogy-triads: ${errors.length} error(s)`); process.exit(1); }
-  console.log(check ? 'pedagogy-triads: check ok' : `pedagogy-triads: check ok; wrote ${Object.values(SIMS).map((s) => s.sheet).join(', ')}`);
+  console.log(check ? 'pedagogy-triads: check ok' : `pedagogy-triads: check ok; wrote ${[...Object.values(SIMS).map((s) => s.sheet), MAPPING_SHEET].join(', ')}`);
 }

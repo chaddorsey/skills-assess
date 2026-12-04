@@ -29,6 +29,9 @@ const SPARKS3 = [
   { x: 0.44, y: 0.5, zoneIdx: 2, tpi: [1, 1, 1] },
 ];
 const line = (s: Session) => s.ev("FireLineAdded", { x1: 0.3, y1: 0.3, elevation1: 1, x2: 0.3, y2: 0.5, elevation2: 1 });
+const lineAt = (s: Session, x: number) => s.ev("FireLineAdded", { x1: x, y1: 0.3, elevation1: 1, x2: x, y2: 0.5, elevation2: 1 });
+const drop = (s: Session) => s.ev("Helitack", { x: 0.35, y: 0.4, elevation: 1 });
+const pairs = (st: ClaimEvidenceStates, id: string) => produced(st, id).map((p) => (p.kind === "runs" ? [p.runs.map((r) => r.run), p.differsOn, p.via] : p.kind));
 
 describe("a pair is listed only when it differs in exactly one factor of the design", () => {
   it("two runs that change wind AND drought together are no piece of ST-W-010's two-by-two, nor of ST-W-006 or ST-W-001", () => {
@@ -131,5 +134,60 @@ describe("a page the page table does not cover", () => {
     const c = st.claims.find((x) => x.id === "ST-W-001")!;
     expect(c.produced).toMatchObject({ derivable: true, pieces: [], limits: [{ what: "pages not in the page table" }] });
     expect(c.consulted.derivable && c.consulted.limits.map((l) => l.what)).toContain("pages not in the page table");
+  });
+});
+
+// Plan 012 G10b: the owner's ruling of 2026-12-03 on G6's readings ("Go with your recommendations on 1-6 above.").
+describe("either tool counts (reading 1: ST-W-041, ST-W-044, ST-W-045)", () => {
+  const a4p4 = (mph = 20) => ({ zones: shrub3("Medium Drought"), sparks: SPARKS3, mph, preset: "townsThreeZone" });
+  it("a fire-line-only run against a run without tools is a piece of ST-W-044 (and of ST-W-045 via it); so is a helitack-only run; a run that swaps one tool for the other is not", () => {
+    const s = new Session("reveal-either-tool", "a4p4");
+    run(s, a4p4(), () => {}, 3);
+    run(s, a4p4(), () => line(s), 3);
+    run(s, a4p4(), () => drop(s), 3);
+    const st = deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!;
+    // Before the ruling (together): no piece at all; only a run that used both tools was on the used side.
+    expect(pairs(st, "ST-W-044")).toEqual([
+      [[1, 2], [{ id: "fireline-button", from: "not used", to: "used" }], null],
+      [[1, 3], [{ id: "helitack-button", from: "not used", to: "used" }], null],
+    ]);
+    expect(pairs(st, "ST-W-045")).toEqual([
+      [[1, 2], [{ id: "fireline-button", from: "not used", to: "used" }], "ST-W-044"],
+      [[1, 3], [{ id: "helitack-button", from: "not used", to: "used" }], "ST-W-044"],
+    ]);
+  });
+  it("ST-W-041: two runs with only a fire line, at two places, are a piece; a run that adds a helitack drop is not paired with them", () => {
+    const s = new Session("reveal-either-moved", "a4p4");
+    run(s, a4p4(), () => lineAt(s, 0.3), 3);
+    run(s, a4p4(), () => lineAt(s, 0.5), 3);
+    run(s, a4p4(), () => (lineAt(s, 0.7), drop(s)), 3);
+    const st = deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!;
+    expect(pairs(st, "ST-W-041")).toEqual([[[1, 2], [{ id: "fireline-button", from: "used", to: "used at another place" }], null]]);
+  });
+});
+
+describe("tools held at not used for a claim that names none (reading 2)", () => {
+  it("ST-W-006: a calm run without tools and a windy run with a fire line are no piece; the same windy run without one is", () => {
+    const s = new Session("reveal-tools-held", "a4p4");
+    const a4p4 = (mph: number) => ({ zones: shrub3("Medium Drought"), sparks: SPARKS3, mph, preset: "townsThreeZone" });
+    run(s, a4p4(0), () => {}, 3);
+    run(s, a4p4(20), () => line(s), 3);
+    run(s, a4p4(20), () => {}, 3);
+    const st = deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!;
+    // Before the ruling the tools were free, and 1-2 was a piece as well.
+    expect(produced(st, "ST-W-006").map((p) => (p.kind === "runs" ? p.runs.map((r) => r.run) : null))).toEqual([[1, 3]]);
+  });
+});
+
+describe("any two drought levels (reading 3: ST-W-001)", () => {
+  it("two zones at Mild and Medium drought are a piece; at the same level they are not", () => {
+    const s = new Session("reveal-any-two", "a2p3");
+    run(s, { zones: [plains("Mild Drought"), plains("Medium Drought")], sparks: [SPARK_A, SPARK_B] });
+    run(s, { zones: [plains("Medium Drought"), plains("Medium Drought")], sparks: [SPARK_A, SPARK_B] });
+    const st = deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!;
+    expect(produced(st, "ST-W-001").map((p) => (p.kind === "zones" ? [p.run.run, p.differsOn] : p.kind === "runs" ? [p.runs.map((r) => r.run), p.zones, p.differsOn] : null))).toEqual([
+      [1, [{ id: "drought", from: "Mild Drought", to: "Medium Drought" }]],
+      [[1, 2], [0], [{ id: "drought", from: "Mild Drought", to: "Medium Drought" }]],
+    ]);
   });
 });

@@ -102,7 +102,8 @@
       "plain": "watched the flooded area keep rising or hold after the rain had stopped",
       "source": [{ "file": "docs/pedagogy/store/misconceptions.json", "locator": "nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model]", "quote": "after the rain has ended" }],
       "detectable": "after",
-      "after": { "plan": "011", "unit": "F7", "what": "the time course of the flooded area, so a run's area after the rain stopped is in the record; today the record keeps the area at the end only (plan 011 F3: timeCourse.inRecord false)" }
+      "after": { "plan": "011", "unit": "F7", "what": "the time course of the flooded area, so a run's area after the rain stopped is in the record; today the record keeps the area at the end only (plan 011 F3: timeCourse.inRecord false)" },
+      "note": "Still not observable after plan 011 F7 (unit G7's decision 1): the record holds the flooded area hour by hour but not when the rain stopped. The owner's ruling of 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), verbatim: \"Go with your recommendations on 1-6 above.\" A short probe will measure the rain's start and stop hour on each flood page, as plan 011 F6 measured the storm words' days; that probe, not yet run, is what will make this experience detectable."
     },
     {
       "id": "EXP-F-saw-other-bank-worse",

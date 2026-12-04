@@ -52,7 +52,7 @@ export const WOULD_BE_DETECTABLE_BY: Readonly<Record<string, string>> = {
   "EXP-F-predicted-then-ran":
     "The prediction captured on a simulation page as structured data (plan 011 F8's box stores free text, never read), or A1P6 brought into scope (decision D8 leaves pages with no simulation out).",
   "EXP-F-saw-flood-after-rain":
-    "The hour the rain stops in each run: a probe measuring when the rain starts and stops on each page (as plan 011 F6 measured each storm word's days), or a rain series in the time-course entry. The flooded area over time is already in the record since plan 011 F7 (with the page switch facts=1).",
+    "The hour the rain stops in each run: the short probe the owner approved on 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), not yet run, measuring when the rain starts and stops on each page (as plan 011 F6 measured each storm word's days); or a rain series in the time-course entry. The flooded area over time is already in the record since plan 011 F7 (with the page switch facts=1).",
   "EXP-F-saw-other-bank-worse":
     "A capture of the water on the far bank and downstream (depth by place, at the end or over time, as F7 captures the gauges). The end data hold one total area, three gauges and the depth at each levee.",
   "EXP-F-compared-given-picture":

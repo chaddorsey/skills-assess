@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { ROOT } from './pedagogy/lib.mjs';
-import { SIMS, checkTriads, loadContext, renderSheet, run, summarize, FORBIDDEN, firstPersonIn } from './pedagogy-triads.mjs';
+import { SIMS, MAPPING_SHEET, checkTriads, loadContext, renderSheet, run, summarize, FORBIDDEN, firstPersonIn } from './pedagogy-triads.mjs';
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 const W = 'wildfire-model', F = 'flooding-model';
@@ -314,8 +314,7 @@ test('two renders are identical and the summary counts match the data', () => {
   const b = mkdtempSync(path.join(tmpdir(), 'triads-b-'));
   assert.deepEqual(run({ outDir: a }).errors, []);
   assert.deepEqual(run({ outDir: b }).errors, []);
-  for (const s of Object.values(SIMS)) {
-    const f = path.basename(s.sheet);
+  for (const f of [...Object.values(SIMS).map((s) => path.basename(s.sheet)), path.basename(MAPPING_SHEET)]) {
     assert.equal(readFileSync(path.join(a, f), 'utf8'), readFileSync(path.join(b, f), 'utf8'));
   }
   const sw = summarize(docOf(W), ctxW), sf = summarize(docOf(F), ctxF);
@@ -359,4 +358,42 @@ test('a retired triad is checked, kept, listed at the end of the sheet, and left
   find(d4, 'TR-W-04').serves = find(d4, 'TR-W-04').serves.filter((x) => x !== 'ST-W-013');
   find(d4, 'TR-W-19').serves.push('ST-W-013');
   has(checkTriads(d4, ctxW), /claim record ST-W-013 has no triad/);
+});
+
+// Plan 012 G10b (2026-12-03; the owner: "3) Create and I'll review."): the triads' experience names mapped onto G4's
+// ids, as PROPOSED data, checked, and rendered for the owner's review.
+test('the proposed experience mapping: every name has an entry, every target is a G4 id, the sheet has a decision column', () => {
+  for (const [sim, ctx] of [[W, ctxW], [F, ctxF]]) {
+    const d = docOf(sim);
+    assert.equal(d.experienceMapping.status, 'proposed');
+    assert.deepEqual(d.experienceMapping.entries.map((x) => x.name).sort(), Object.keys(d.experiences).sort());
+    for (const x of d.experienceMapping.entries) for (const id of x.targets) assert.ok(ctx.g4.has(id), `${x.name} ${id}`);
+  }
+  const w = docOf(W);
+  assert.deepEqual(w.experienceMapping.entries.find((x) => x.name === 'used-firelines-or-helitack').targets, ['EXP-W-used-fireline', 'EXP-W-used-helitack']);
+  assert.deepEqual(docOf(F).experienceMapping.entries.find((x) => x.name === 'compared-two-runs').targets, ['EXP-F-changed-one-setting']);
+  // refusals
+  const d1 = docOf(W);
+  d1.experienceMapping.entries = d1.experienceMapping.entries.filter((x) => x.name !== 'read-the-graph');
+  has(checkTriads(d1, ctxW), /experienceMapping: the experience name "read-the-graph" is used in fits but has no entry/);
+  const d2 = docOf(F);
+  d2.experienceMapping.entries[0].targets = ['EXP-F-no-such'];
+  has(checkTriads(d2, ctxF), /experienceMapping: made-prediction-then-ran names EXP-F-no-such, not an experience or skill/);
+  const d3 = docOf(W);
+  d3.experienceMapping.entries[0].noCounterpart = 'x';
+  has(checkTriads(d3, ctxW), /must have exactly one of targets or noCounterpart/);
+  const d4 = docOf(W);
+  d4.experienceMapping.status = 'approved';
+  has(checkTriads(d4, ctxW), /approved with no approval record/);
+  const d5 = docOf(F);
+  delete d5.experienceMapping;
+  has(checkTriads(d5, ctxF), /experienceMapping is missing/);
+  const d6 = docOf(W);
+  d6.experienceMapping.entries.push({ name: 'no-such-name', noCounterpart: 'x', why: 'x' });
+  has(checkTriads(d6, ctxW), /no-such-name is not an experience name of this file/);
+  // the sheet
+  const sheet = readRoot(MAPPING_SHEET);
+  assert.equal(sheet, run({ write: false }).mapping);
+  assert.match(sheet, /PROPOSED, NOT APPROVED/);
+  assert.equal((sheet.match(/\| approve \\\| change: \|$/gm) || []).length, Object.keys(docOf(W).experiences).length + Object.keys(docOf(F).experiences).length);
 });

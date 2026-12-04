@@ -151,13 +151,23 @@ function offersValue(page, setting, v) {
 export function requirements(entry, page, named) {
   const out = [];
   const namedDisplay = new Map(named.filter((n) => n.kind === 'display').map((n) => [n.id, n]));
-  for (const v of entry.vary || []) {
+  const vary = entry.vary || [];
+  for (const [i, v] of vary.entries()) {
     if (v.tool) {
+      // Items marked `either` join the tool item before them (plan 012 G10b): each is still listed on its own, and
+      // is met when the page offers any tool of the group (every page with a tool offers both, so no availability
+      // changed when the owner's ruling of 2026-12-03 was applied).
+      let first = i;
+      while (first > 0 && vary[first].either) first--;
+      const group = [vary[first]];
+      for (let j = first + 1; j < vary.length && vary[j].either; j++) group.push(vary[j]);
       const needsTool = v.compare.some((g) => g.some((x) => x !== 'not used'));
-      out.push({ kind: 'vary', ok: !needsTool || page.tools.includes(v.tool), what: `tool ${v.tool}` });
+      out.push({ kind: 'vary', ok: !needsTool || group.some((c) => page.tools.includes(c.tool)), what: `tool ${v.tool}` });
     } else {
       const missing = v.compare.filter((g) => !g.some((x) => offersValue(page, v.setting, x)));
-      out.push({ kind: 'vary', ok: missing.length === 0, what: `${v.setting} ${missing.map((g) => g.join(' or ')).join('; ') || ''}`.trim() });
+      // `anyTwo`: any two different groups make a comparison, so the page needs two of them, not all (plan 012 G10b).
+      const ok = v.anyTwo ? v.compare.length - missing.length >= 2 : missing.length === 0;
+      out.push({ kind: 'vary', ok, what: `${v.setting} ${missing.map((g) => g.join(' or ')).join('; ') || ''}`.trim() });
     }
   }
   for (const h of entry.hold || []) {
@@ -193,9 +203,10 @@ export function requirements(entry, page, named) {
 }
 
 // How many set-ups a vary list names: the product of each item's groups, where an item marked
-// `together` changes with the item before it (same number of groups) and adds no factor.
+// `together` or `either` changes with the item before it (same number of groups) and adds no factor, and an
+// item marked `anyTwo` (any two different groups make a comparison; plan 012 G10b) counts as two.
 export function combinations(vary = []) {
-  return vary.reduce((n, v) => (v.together ? n : n * (v.compare?.length || 1)), 1);
+  return vary.reduce((n, v) => (v.together || v.either ? n : n * (v.anyTwo ? 2 : v.compare?.length || 1)), 1);
 }
 
 // The availability an entry should list: every page that offers all ("all"), and every page that
@@ -390,6 +401,14 @@ export function checkReveal(doc, ctx) {
       checkItemName(id, `vary[${i}]`, v);
       if (!Array.isArray(v.compare) || v.compare.length < 2 || v.compare.some((g) => !Array.isArray(g) || !g.length)) { e(`${id} vary[${i}] compare is not two or more non-empty groups`); continue; }
       if (v.together && (i === 0 || x.vary[i - 1].compare?.length !== v.compare.length)) e(`${id} vary[${i}] changes together with the item before it, which has a different number of groups or is missing`);
+      // either (plan 012 G10b, the owner's ruling of 2026-12-03 on ST-W-041, 044, 045): a tool item that joins the
+      // tool item before it with the same groups; a side that used either tool is on the used side.
+      if (v.either !== undefined && v.either !== true) e(`${id} vary[${i}] either is not true`);
+      if (v.either && v.together) e(`${id} vary[${i}] is marked both together and either`);
+      if (v.either && (i === 0 || !v.tool || !x.vary[i - 1].tool || JSON.stringify(x.vary[i - 1].compare) !== JSON.stringify(v.compare))) e(`${id} vary[${i}] either must be a tool joining a tool item before it with the same groups`);
+      // anyTwo (plan 012 G10b, the owner's ruling of 2026-12-03 on ST-W-001): any two different groups make a comparison.
+      if (v.anyTwo !== undefined && v.anyTwo !== true) e(`${id} vary[${i}] anyTwo is not true`);
+      if (v.anyTwo && (v.together || v.either || v.compare.length < 3)) e(`${id} vary[${i}] anyTwo needs three or more groups and an item of its own`);
       for (const g of v.compare) for (const val of g) v.tool ? checkToolValue(id, `vary[${i}]`, val) : checkValue(id, `vary[${i}]`, v.setting, val);
     }
     for (const [i, h] of (x.hold || []).entries()) {
@@ -522,7 +541,7 @@ export function renderSheet(doc, ctx) {
     } else {
       const cmp = { zones: 'between zones in one run', runs: 'between runs', 'zones-or-runs': 'between zones in one run or between runs', 'within-run': 'within one run' }[x.comparison];
       L.push(`- **Compare:** ${cmp}`);
-      for (const v of x.vary || []) L.push(`- **Change:** ${fmtItem(v)}: ${v.compare.map(fmtGroup).join(' against ')}${v.together ? ' (changed together with the item above, not crossed with it)' : ''}${v.note ? ` (${v.note})` : ''}`);
+      for (const v of x.vary || []) L.push(`- **Change:** ${fmtItem(v)}: ${v.compare.map(fmtGroup).join(' against ')}${v.together ? ' (changed together with the item above, not crossed with it)' : ''}${v.either ? ' (either tool counts: changed with the item above, not crossed with it; a run that used this tool, the one above or both is on the used side; the owner\'s ruling of 2026-12-03)' : ''}${v.anyTwo ? ' (any two different values are a comparison; the owner\'s ruling of 2026-12-03)' : ''}${v.note ? ` (${v.note})` : ''}`);
       if (!(x.vary || []).length) L.push('- **Change:** nothing; the comparison is between places or times in one run');
       L.push(`  - basis: ${fmtBasis(x.basis.vary) || 'none'}`);
       L.push(`- **Hold:** ${(x.hold || []).map((h) => `${fmtItem(h)} ${h.same ? 'the same' : 'at ' + fmtGroup(h.values)}`).join('; ') || 'nothing named'}`);

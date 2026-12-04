@@ -14,8 +14,10 @@
 //    lists anything under produced runs or under stated (a Wonder or a
 //    Disagree included); a prediction alone, or a consulted display, does not.
 //  - A `requires` edge gates only when the generated table says `gates`: the
-//    owner kept it (D4). DE-W-26 is awaiting that review and is reported under
-//    `notGating`. Order-only edges never gate and are reported there too.
+//    owner kept it (D4). An edge awaiting that review would be reported under
+//    `notGating`; none does since 2026-12-03 (plan 012 G10b: the owner dropped
+//    DE-W-26, the one that did). Order-only edges never gate and are reported
+//    there too.
 //  - A route of an "any of" group is complete when every gating edge on it is
 //    observed. A route whose edges are all non-gating would be complete at
 //    once; none exists in the data today (reach.test.ts checks).

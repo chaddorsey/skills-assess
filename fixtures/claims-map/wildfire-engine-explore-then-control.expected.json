@@ -91,6 +91,93 @@
               "runs": [
                 {
                   "page": "a2p3",
+                  "run": 1,
+                  "startedSeq": 7,
+                  "endedSeq": 8,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                },
+                {
+                  "page": "a2p3",
+                  "run": 3,
+                  "startedSeq": 30,
+                  "endedSeq": 31,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                }
+              ],
+              "zones": [
+                1
+              ],
+              "differsOn": [
+                {
+                  "id": "drought",
+                  "from": "Mild Drought",
+                  "to": "Medium Drought"
+                }
+              ]
+            },
+            {
+              "kind": "zones",
+              "via": null,
+              "run": {
+                "page": "a2p3",
+                "run": 4,
+                "startedSeq": 40,
+                "endedSeq": 41,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "zones": [
+                0,
+                1
+              ],
+              "differsOn": [
+                {
+                  "id": "drought",
+                  "from": "Mild Drought",
+                  "to": "Medium Drought"
+                }
+              ]
+            },
+            {
+              "kind": "runs",
+              "via": null,
+              "runs": [
+                {
+                  "page": "a2p3",
+                  "run": 1,
+                  "startedSeq": 7,
+                  "endedSeq": 8,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                },
+                {
+                  "page": "a2p3",
+                  "run": 4,
+                  "startedSeq": 40,
+                  "endedSeq": 41,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                }
+              ],
+              "zones": [
+                1
+              ],
+              "differsOn": [
+                {
+                  "id": "drought",
+                  "from": "Mild Drought",
+                  "to": "Medium Drought"
+                }
+              ]
+            },
+            {
+              "kind": "runs",
+              "via": null,
+              "runs": [
+                {
+                  "page": "a2p3",
                   "run": 3,
                   "startedSeq": 30,
                   "endedSeq": 31,
