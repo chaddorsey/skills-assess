@@ -1,0 +1,829 @@
+{
+  "schemaVersion": 1,
+  "takenAt": 1,
+  "page": {
+    "rung": "a2p3",
+    "inquiry": "causal",
+    "supported": true
+  },
+  "facts": {
+    "rung": "a2p3",
+    "targetVariable": "drought",
+    "runs": [
+      {
+        "run": 1,
+        "startedSeq": 13,
+        "endedSeq": 14,
+        "setup": {
+          "zones": [
+            {
+              "zoneIndex": 0,
+              "terrain": "Plains",
+              "vegetation": "Shrub",
+              "drought": "Mild Drought",
+              "code": "Ps1",
+              "sparks": 1
+            },
+            {
+              "zoneIndex": 1,
+              "terrain": "Plains",
+              "vegetation": "Shrub",
+              "drought": "Medium Drought",
+              "code": "Ps2",
+              "sparks": 1
+            }
+          ],
+          "codes": [
+            "Ps1",
+            "Ps2"
+          ],
+          "wind": {
+            "speed": 0,
+            "direction": 0,
+            "mph": 0
+          },
+          "sparks": [
+            {
+              "x": 0.25,
+              "y": 0.5,
+              "zoneIndex": 0,
+              "position": "neither"
+            },
+            {
+              "x": 0.75,
+              "y": 0.5,
+              "zoneIndex": 1,
+              "position": "neither"
+            }
+          ],
+          "oneSparkPerZone": true
+        },
+        "zonesDifferOn": [
+          "drought"
+        ],
+        "fairTest": {
+          "target": "drought",
+          "targetVaried": true,
+          "alsoVaried": [],
+          "fair": true,
+          "undetermined": null
+        },
+        "atStartingState": false,
+        "differsFromPreviousOn": null,
+        "repeatOfPrevious": false,
+        "identicalInARow": 1,
+        "level2": {
+          "letter": "O",
+          "marker": null,
+          "symbol": "O"
+        },
+        "outcome": {
+          "reason": "ByItself",
+          "durationMinutes": 402.5,
+          "durationHours": 6.7083,
+          "zones": [
+            {
+              "zoneIndex": 0,
+              "burnedAcres": 11202.9385,
+              "burnPercentage": 10.0826,
+              "burnRates": [
+                0.0114,
+                0.0342,
+                0.0455,
+                0.0797,
+                0.1252,
+                0.0683
+              ],
+              "maxBurnRate": 0.1252,
+              "timeOfMaxBurnRate": 5
+            },
+            {
+              "zoneIndex": 1,
+              "burnedAcres": 21430.5,
+              "burnPercentage": 19.2875,
+              "burnRates": [
+                0.0228,
+                0.0683,
+                0.1366,
+                0.2049,
+                0.2618,
+                0.1935,
+                0.0911
+              ],
+              "maxBurnRate": 0.2618,
+              "timeOfMaxBurnRate": 5
+            }
+          ],
+          "towns": 0,
+          "townsBurned": [],
+          "mostBurnedZone": 1,
+          "fastestZone": 1
+        },
+        "graphAfter": {
+          "seen": true,
+          "firstBy": "student",
+          "firstSeq": 16
+        }
+      }
+    ],
+    "abandoned": [],
+    "inProgress": null,
+    "codes": {
+      "level2": "O",
+      "level3": "E",
+      "streaks": [
+        {
+          "kind": "E",
+          "runs": [
+            1
+          ]
+        }
+      ],
+      "simGroup": 4,
+      "ecGroup": 1
+    },
+    "coverage": {
+      "target": "drought",
+      "targetValuesUsed": [
+        "Mild Drought",
+        "Medium Drought"
+      ],
+      "targetValuesAvailable": [
+        "No Drought",
+        "Mild Drought",
+        "Medium Drought"
+      ],
+      "allTargetValuesUsed": false,
+      "fairTestRuns": [
+        1
+      ],
+      "confoundedRuns": [],
+      "runsAtStartingState": [],
+      "valuesUsed": {
+        "terrain": [
+          "Plains"
+        ],
+        "vegetation": [
+          "Shrub"
+        ],
+        "drought": [
+          "Mild Drought",
+          "Medium Drought"
+        ]
+      }
+    },
+    "view": {
+      "graph": {
+        "first": {
+          "seen": true,
+          "firstBy": "student",
+          "firstSeq": 16
+        },
+        "firstByStudentSeq": 16,
+        "shownBy": {
+          "student": 1,
+          "hazbot": 0,
+          "activity": 0
+        },
+        "hidden": 0,
+        "open": true,
+        "openedBy": "student",
+        "showAllData": null,
+        "showAllToggles": 0
+      },
+      "vegetationKey": {
+        "first": {
+          "seen": false,
+          "firstBy": null,
+          "firstSeq": null
+        },
+        "firstByStudentSeq": null,
+        "shownBy": {
+          "student": 0,
+          "hazbot": 0,
+          "activity": 0
+        },
+        "hidden": 0,
+        "open": false,
+        "openedBy": null
+      },
+      "setup": {
+        "opened": 1,
+        "saved": 1,
+        "cancelled": 0,
+        "cancelledWithChanges": 0,
+        "open": false
+      },
+      "speed": {
+        "changes": 0,
+        "label": null,
+        "multiplier": null
+      },
+      "camera": null
+    },
+    "supports": [
+      {
+        "supportSeq": 15,
+        "intent": "notice",
+        "target": "graph-tab",
+        "ladderRung": 1,
+        "source": "rules",
+        "outcome": "taken",
+        "uptakeSeq": 17
+      }
+    ],
+    "elicitations": [],
+    "thinking": {
+      "think": {
+        "seq": 18,
+        "version": 2,
+        "text": "If I increase drought, then spread will increase",
+        "because": "the drier zone burned faster in run 1",
+        "frame": {
+          "variable": "drought",
+          "outcome": "spread",
+          "direction": "increase"
+        },
+        "evidence": [
+          {
+            "kind": "run",
+            "run": 1
+          }
+        ],
+        "ideaSource": "student",
+        "assistance": "unaided",
+        "completedRunsSince": 0,
+        "bearing": {
+          "run": 1,
+          "endedAfterSave": false,
+          "bears": true,
+          "within": {
+            "alsoVaried": [],
+            "observed": "increase",
+            "agrees": true,
+            "undetermined": null
+          },
+          "fromPrevious": null
+        }
+      },
+      "maybe": null
+    }
+  },
+  "state": {
+    "rung": "a2p3",
+    "inquiry": "causal",
+    "targetVariable": "drought",
+    "process": {
+      "phases": {
+        "generating": [
+          {
+            "fact": "ran",
+            "seqs": [
+              13,
+              14
+            ]
+          },
+          {
+            "fact": "changed-setup",
+            "seqs": [
+              8
+            ]
+          },
+          {
+            "fact": "predicted-before-run",
+            "seqs": [
+              3
+            ]
+          },
+          {
+            "fact": "varied-target",
+            "seqs": [
+              13,
+              14
+            ]
+          },
+          {
+            "fact": "fair-test",
+            "seqs": [
+              13,
+              14
+            ]
+          }
+        ],
+        "transforming": [
+          {
+            "fact": "graph-seen-after-run",
+            "seqs": [
+              14,
+              16
+            ]
+          }
+        ],
+        "arguing": [
+          {
+            "fact": "claim-stated",
+            "seqs": [
+              3,
+              18
+            ]
+          },
+          {
+            "fact": "claim-revised-after-run",
+            "seqs": [
+              14,
+              18
+            ]
+          },
+          {
+            "fact": "run-cited",
+            "seqs": [
+              14,
+              18
+            ]
+          }
+        ]
+      },
+      "abandonedRuns": [],
+      "investigation": {
+        "inquiry": "causal",
+        "wellFormed": true,
+        "fairTestRuns": [
+          1
+        ],
+        "gaps": [],
+        "undetermined": null
+      }
+    },
+    "reasoning": {
+      "dimensions": {
+        "materials": {
+          "status": "observed",
+          "by": [
+            {
+              "source": "frame-variable",
+              "seqs": [
+                3,
+                18
+              ]
+            },
+            {
+              "source": "varied",
+              "seqs": [
+                13
+              ]
+            }
+          ]
+        },
+        "space": {
+          "status": "not-observed",
+          "by": []
+        },
+        "time": {
+          "status": "observed",
+          "by": [
+            {
+              "source": "frame-outcome",
+              "seqs": [
+                3,
+                18
+              ]
+            }
+          ]
+        }
+      },
+      "links": [
+        {
+          "seq": 3,
+          "box": "think",
+          "version": 1,
+          "dimensions": [
+            "materials",
+            "time"
+          ]
+        },
+        {
+          "seq": 18,
+          "box": "think",
+          "version": 2,
+          "dimensions": [
+            "materials",
+            "time"
+          ]
+        }
+      ],
+      "warrants": {
+        "controlled-comparison": {
+          "status": "available",
+          "seqs": [
+            13,
+            14
+          ]
+        },
+        "converging-evidence": {
+          "status": "available",
+          "seqs": [
+            14,
+            16
+          ],
+          "sources": [
+            {
+              "source": "fair-run-on-map",
+              "seqs": [
+                14
+              ]
+            },
+            {
+              "source": "graph-after-fair-run",
+              "seqs": [
+                16
+              ]
+            }
+          ]
+        },
+        "back-from-outcome": {
+          "status": "not-observable",
+          "reason": "reasoning back from an outcome to its cause is visible only in what the student writes or in an interaction not built in this pass (REQ §7.1 'match'); no free text is read"
+        },
+        "analogy-and-limits": {
+          "status": "not-observable",
+          "reason": "an analogy between the simulation and a real fire, and its limits, is visible only in what the student writes; no free text is read and no limits question exists in this pass"
+        }
+      }
+    },
+    "claim": {
+      "current": {
+        "seq": 18,
+        "version": 2,
+        "previousSeq": 3,
+        "textPresent": true,
+        "becausePresent": true,
+        "frame": {
+          "variable": "drought",
+          "outcome": "spread",
+          "direction": "increase"
+        },
+        "ideaSource": "student",
+        "assistance": "unaided",
+        "supportSeq": null,
+        "citedRuns": [
+          1
+        ],
+        "prediction": false,
+        "savedAfterRun": 1,
+        "between": {
+          "runsCompleted": [
+            1
+          ],
+          "runsAbandoned": [],
+          "supports": [
+            15
+          ],
+          "elicitationsAnswered": []
+        },
+        "frameChanged": true,
+        "previousTestedBy": {
+          "run": 1,
+          "endedSeq": 14,
+          "endedAfterSave": true,
+          "comparison": "within",
+          "controlled": true,
+          "observed": "increase",
+          "agrees": false,
+          "undetermined": null
+        },
+        "text": "If I increase drought, then spread will increase"
+      },
+      "latestRelevantRun": {
+        "run": 1,
+        "endedSeq": 14,
+        "endedAfterSave": false,
+        "comparison": "within",
+        "controlled": true,
+        "observed": "increase",
+        "agrees": true,
+        "undetermined": null
+      },
+      "sinceCurrent": {
+        "runsCompleted": [],
+        "runsAbandoned": [],
+        "supports": [],
+        "elicitationsAnswered": []
+      },
+      "history": [
+        {
+          "seq": 3,
+          "version": 1,
+          "previousSeq": null,
+          "textPresent": true,
+          "becausePresent": false,
+          "frame": {
+            "variable": "drought",
+            "outcome": "spread",
+            "direction": "decrease"
+          },
+          "ideaSource": "student",
+          "assistance": "unaided",
+          "supportSeq": null,
+          "citedRuns": [],
+          "prediction": true,
+          "savedAfterRun": null,
+          "between": {
+            "runsCompleted": [],
+            "runsAbandoned": [],
+            "supports": [],
+            "elicitationsAnswered": []
+          },
+          "frameChanged": null,
+          "previousTestedBy": null
+        },
+        {
+          "seq": 18,
+          "version": 2,
+          "previousSeq": 3,
+          "textPresent": true,
+          "becausePresent": true,
+          "frame": {
+            "variable": "drought",
+            "outcome": "spread",
+            "direction": "increase"
+          },
+          "ideaSource": "student",
+          "assistance": "unaided",
+          "supportSeq": null,
+          "citedRuns": [
+            1
+          ],
+          "prediction": false,
+          "savedAfterRun": 1,
+          "between": {
+            "runsCompleted": [
+              1
+            ],
+            "runsAbandoned": [],
+            "supports": [
+              15
+            ],
+            "elicitationsAnswered": []
+          },
+          "frameChanged": true,
+          "previousTestedBy": {
+            "run": 1,
+            "endedSeq": 14,
+            "endedAfterSave": true,
+            "comparison": "within",
+            "controlled": true,
+            "observed": "increase",
+            "agrees": false,
+            "undetermined": null
+          }
+        }
+      ]
+    },
+    "noticing": {
+      "graph-tab": {
+        "status": "done",
+        "first": {
+          "seq": 16,
+          "actor": "student",
+          "assistance": "cued",
+          "supportSeq": 15
+        },
+        "firstByStudent": {
+          "seq": 16,
+          "actor": "student",
+          "assistance": "cued",
+          "supportSeq": 15
+        },
+        "latest": {
+          "seq": 16,
+          "actor": "student",
+          "assistance": "cued",
+          "supportSeq": 15
+        },
+        "highestRungReached": 1,
+        "lastRungReached": 1
+      },
+      "graph-line": {
+        "status": "not-observable",
+        "reason": "nothing the student does inside the graph is logged; a line in view is not a line noticed (Unit E1's highlight is ours)",
+        "highestRungReached": null,
+        "lastRungReached": null
+      },
+      "thinking-box": {
+        "status": "done",
+        "first": {
+          "seq": 3,
+          "actor": "student",
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        "firstByStudent": {
+          "seq": 3,
+          "actor": "student",
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        "latest": {
+          "seq": 18,
+          "actor": "student",
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        "highestRungReached": null,
+        "lastRungReached": null
+      },
+      "setup-button": {
+        "status": "done",
+        "first": {
+          "seq": 4,
+          "actor": "student",
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        "firstByStudent": {
+          "seq": 4,
+          "actor": "student",
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        "latest": {
+          "seq": 4,
+          "actor": "student",
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        "highestRungReached": null,
+        "lastRungReached": null
+      },
+      "burned-region": {
+        "status": "not-observable",
+        "reason": "the simulation logs no pointer or camera event over the map, so looking at a burned region is not recorded",
+        "highestRungReached": null,
+        "lastRungReached": null
+      },
+      "instructions": {
+        "status": "not-observable",
+        "reason": "the page logs no reading of, or scrolling to, the instructions in this pass",
+        "highestRungReached": null,
+        "lastRungReached": null
+      },
+      "vegetation-key": {
+        "status": "not-observed",
+        "highestRungReached": null,
+        "lastRungReached": null
+      }
+    },
+    "help": {
+      "supports": [
+        {
+          "supportSeq": 15,
+          "intent": "notice",
+          "target": "graph-tab",
+          "ladderRung": 1,
+          "source": "rules",
+          "outcome": "taken",
+          "uptakeSeq": 17
+        }
+      ],
+      "elicitations": []
+    },
+    "evidence": [
+      {
+        "seq": 3,
+        "kind": "thinking",
+        "actor": "student",
+        "assistance": "unaided",
+        "supportSeq": null,
+        "event": null
+      },
+      {
+        "seq": 4,
+        "kind": "student-event",
+        "actor": "student",
+        "assistance": "unaided",
+        "supportSeq": null,
+        "event": "TerrainPanelButtonClicked"
+      },
+      {
+        "seq": 8,
+        "kind": "student-event",
+        "actor": "student",
+        "assistance": "unaided",
+        "supportSeq": null,
+        "event": "TerrainPanelSettingsSaved"
+      },
+      {
+        "seq": 13,
+        "kind": "student-event",
+        "actor": "student",
+        "assistance": "unaided",
+        "supportSeq": null,
+        "event": "SimulationStarted"
+      },
+      {
+        "seq": 14,
+        "kind": "student-event",
+        "actor": "student",
+        "assistance": "unaided",
+        "supportSeq": null,
+        "event": "SimulationEnded"
+      },
+      {
+        "seq": 15,
+        "kind": "support",
+        "actor": null,
+        "assistance": null,
+        "supportSeq": null,
+        "event": null
+      },
+      {
+        "seq": 16,
+        "kind": "student-event",
+        "actor": "student",
+        "assistance": "cued",
+        "supportSeq": 15,
+        "event": "ChartTabShown"
+      },
+      {
+        "seq": 17,
+        "kind": "uptake",
+        "actor": null,
+        "assistance": null,
+        "supportSeq": null,
+        "event": null
+      },
+      {
+        "seq": 18,
+        "kind": "thinking",
+        "actor": "student",
+        "assistance": "unaided",
+        "supportSeq": null,
+        "event": null
+      }
+    ]
+  },
+  "budget": {
+    "interventionsRemaining": 6,
+    "interventionsStarted": 0,
+    "maxInterventions": 6,
+    "minQuietIntervalMs": 20000,
+    "lastEpisodeEndedAt": null,
+    "runInProgress": false
+  },
+  "openEpisode": null,
+  "openQuestion": null,
+  "recentDecisions": [
+    {
+      "seq": 15,
+      "kind": "support",
+      "intent": "notice",
+      "target": "graph-tab",
+      "ladderRung": 1,
+      "source": "rules",
+      "reason": null
+    }
+  ],
+  "menu": {
+    "intents": [
+      "elicit",
+      "predict",
+      "notice",
+      "orient",
+      "compare",
+      "nameGap",
+      "reason",
+      "returnToSim",
+      "seekEvidence",
+      "rival",
+      "backFromOutcome",
+      "limits",
+      "affirm",
+      "encourage",
+      "holdBack"
+    ],
+    "targets": [
+      "graph-tab",
+      "graph-line",
+      "thinking-box",
+      "setup-button",
+      "burned-region",
+      "instructions"
+    ],
+    "rungs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "series": [
+      "zone1",
+      "zone2",
+      "zone3"
+    ]
+  },
+  "truncatedPaths": []
+}

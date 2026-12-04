@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "takenAt": 1,
+  "page": {
+    "rung": "a2p5",
+    "inquiry": "causal",
+    "supported": true
+  },
+  "facts": {
+    "rung": "a2p5",
+    "targetVariable": "spark-position",
+    "runs": [
+      {
+        "run": 1,
+        "startedSeq": 9,
+        "endedSeq": 10,
+        "setup": {
+          "zones": [
+            {
+              "zoneIndex": 0,
+              "terrain": "Plains",
+              "vegetation": "Shrub",
+              "drought": "Mild Drought",
+              "code": "Ps1",
+              "sparks": 1
+            },
+            {
+              "zoneIndex": 1,
+              "terrain": "Plains",
+              "vegetation": "Shrub",
+              "drought": "Mild Drought",
+              "code": "Ps1",
+              "sparks": 1
+            }
+          ],
+          "codes": [
+            "Ps1",
+            "Ps1"
+          ],
+          "wind": {
+            "speed": 0,
+            "direction": 0,
+            "mph": 0
+          },
+          "sparks": [
+            {
+              "x": 0.25,
+              "y": 0.5,
+              "zoneIndex": 0,
+              "position": "neither"
+            },
+            {
+              "x": 0.75,
+              "y": 0.5,
+              "zoneIndex": 1,
+              "position": "neither"
+            }
+          ],
+          "oneSparkPerZone": true
+        },
+        "zonesDifferOn": [],
+        "fairTest": {
+          "target": "spark-position",
+          "targetVaried": false,
+          "alsoVaried": [],
+          "fair": false,
+          "undetermined": null
+        },
+        "atStartingState": false,
+        "differsFromPreviousOn": null,
+        "repeatOfPrevious": false,
+        "identicalInARow": 1,
+        "level2": {
+          "letter": "N",
+          "marker": null,
+          "symbol": "N"
+        },
+        "outcome": {
+          "reason": "ByItself",
+          "durationMinutes": 342.5,
+          "durationHours": 5.7083,
+          "zones": [
+            {
+              "zoneIndex": 0,
+              "burnedAcres": 11202.9385,
+              "burnPercentage": 10.0826,
+              "burnRates": [
+                0.0114,
+                0.0342,
+                0.0455,
+                0.0797,
+                0.1252,
+                0.0683
+              ],
+              "maxBurnRate": 0.1252,
+              "timeOfMaxBurnRate": 5
+            },
+            {
+              "zoneIndex": 1,
+              "burnedAcres": 10950.012,
+              "burnPercentage": 9.8549,
+              "burnRates": [
+                0.0114,
+                0.0455,
+                0.0342,
+                0.0797,
+                0.1138,
+                0.0569
+              ],
+              "maxBurnRate": 0.1138,
+              "timeOfMaxBurnRate": 5
+            }
+          ],
+          "towns": 0,
+          "townsBurned": [],
+          "mostBurnedZone": 0,
+          "fastestZone": 0
+        },
+        "graphAfter": {
+          "seen": false,
+          "firstBy": null,
+          "firstSeq": null
+        }
+      }
+    ],
+    "abandoned": [],
+    "inProgress": null,
+    "codes": {
+      "level2": "N",
+      "level3": "E",
+      "streaks": [
+        {
+          "kind": "E",
+          "runs": [
+            1
+          ]
+        }
+      ],
+      "simGroup": 1,
+      "ecGroup": 1
+    },
+    "coverage": {
+      "target": "spark-position",
+      "targetValuesUsed": [
+        "neither"
+      ],
+      "targetValuesAvailable": [
+        "bottom",
+        "top"
+      ],
+      "allTargetValuesUsed": false,
+      "fairTestRuns": [],
+      "confoundedRuns": [],
+      "runsAtStartingState": [],
+      "valuesUsed": {
+        "terrain": [
+          "Plains"
+        ],
+        "vegetation": [
+          "Shrub"
+        ],
+        "drought": [
+          "Mild Drought"
+        ]
+      }
+    },
+    "view": {
+      "graph": {
+        "first": {
+          "seen": false,
+          "firstBy": null,
+          "firstSeq": null
+        },
+        "firstByStudentSeq": null,
+        "shownBy": {
+          "student": 0,
+          "hazbot": 0,
+          "activity": 0
+        },
+        "hidden": 0,
+        "open": false,
+        "openedBy": null,
+        "showAllData": null,
+        "showAllToggles": 0
+      },
+      "vegetationKey": {
+        "first": {
+          "seen": false,
+          "firstBy": null,
+          "firstSeq": null
+        },
+        "firstByStudentSeq": null,
+        "shownBy": {
+          "student": 0,
+          "hazbot": 0,
+          "activity": 0
+        },
+        "hidden": 0,
+        "open": false,
+        "openedBy": null
+      },
+      "setup": {
+        "opened": 0,
+        "saved": 0,
+        "cancelled": 0,
+        "cancelledWithChanges": 0,
+        "open": false
+      },
+      "speed": {
+        "changes": 0,
+        "label": null,
+        "multiplier": null
+      },
+      "camera": null
+    },
+    "supports": [],
+    "elicitations": [],
+    "thinking": {
+      "think": null,
+      "maybe": null
+    }
+  },
+  "state": {
+    "rung": "a2p5",
+    "inquiry": "causal",
+    "targetVariable": "spark-position",
+    "process": {
+      "phases": {
+        "generating": [
+          {
+            "fact": "ran",
+            "seqs": [
+              9,
+              10
+            ]
+          }
+        ],
+        "transforming": [],
+        "arguing": []
+      },
+      "abandonedRuns": [],
+      "investigation": {
+        "inquiry": "causal",
+        "wellFormed": false,
+        "fairTestRuns": [],
+        "gaps": [
+          {
+            "gap": "prediction-not-made",
+            "phase": "generating",
+            "seqs": [
+              9
+            ]
+          },
+          {
+            "gap": "target-not-varied",
+            "phase": "generating",
+            "seqs": [
+              9,
+              10
+            ]
+          },
+          {
+            "gap": "single-condition",
+            "phase": "generating",
+            "seqs": [
+              9,
+              10
+            ]
+          },
+          {
+            "gap": "claim-not-stated",
+            "phase": "arguing",
+            "seqs": []
+          }
+        ],
+        "undetermined": null
+      }
+    },
+    "reasoning": {
+      "dimensions": {
+        "materials": {
+          "status": "not-observed",
+          "by": []
+        },
+        "space": {
+          "status": "not-observed",
+          "by": []
+        },
+        "time": {
+          "status": "not-observed",
+          "by": []
+        }
+      },
+      "links": [],
+      "warrants": {
+        "controlled-comparison": {
+          "status": "not-available",
+          "seqs": []
+        },
+        "converging-evidence": {
+          "status": "not-available",
+          "seqs": [],
+          "sources": []
+        },
+        "back-from-outcome": {
+          "status": "not-observable",
+          "reason": "reasoning back from an outcome to its cause is visible only in what the student writes or in an interaction not built in this pass (REQ §7.1 'match'); no free text is read"
+        },
+        "analogy-and-limits": {
+          "status": "not-observable",
+          "reason": "an analogy between the simulation and a real fire, and its limits, is visible only in what the student writes; no free text is read and no limits question exists in this pass"
+        }
+      }
+    },
+    "claim": null,
+    "noticing": {
+      "graph-tab": {
+        "status": "not-observed",
+        "highestRungReached": null,
+        "lastRungReached": null
+      },
+      "graph-line": {
+        "status": "not-observable",
+        "reason": "nothing the student does inside the graph is logged; a line in view is not a line noticed (Unit E1's highlight is ours)",
+        "highestRungReached": null,
+        "lastRungReached": null
+      },
+      "thinking-box": {
+        "status": "not-observed",
+        "highestRungReached": null,
+        "lastRungReached": null
+      },
+      "setup-button": {
+        "status": "not-observed",
+        "highestRungReached": null,
+        "lastRungReached": null
+      },
+      "burned-region": {
+        "status": "not-observable",
+        "reason": "the simulation logs no pointer or camera event over the map, so looking at a burned region is not recorded",
+        "highestRungReached": null,
+        "lastRungReached": null
+      },
+      "instructions": {
+        "status": "not-observable",
+        "reason": "the page logs no reading of, or scrolling to, the instructions in this pass",
+        "highestRungReached": null,
+        "lastRungReached": null
+      },
+      "vegetation-key": {
+        "status": "not-observed",
+        "highestRungReached": null,
+        "lastRungReached": null
+      }
+    },
+    "help": {
+      "supports": [],
+      "elicitations": []
+    },
+    "evidence": [
+      {
+        "seq": 9,
+        "kind": "student-event",
+        "actor": "student",
+        "assistance": "unaided",
+        "supportSeq": null,
+        "event": "SimulationStarted"
+      },
+      {
+        "seq": 10,
+        "kind": "student-event",
+        "actor": "student",
+        "assistance": "unaided",
+        "supportSeq": null,
+        "event": "SimulationEnded"
+      }
+    ]
+  },
+  "budget": {
+    "interventionsRemaining": 6,
+    "interventionsStarted": 0,
+    "maxInterventions": 6,
+    "minQuietIntervalMs": 20000,
+    "lastEpisodeEndedAt": null,
+    "runInProgress": false
+  },
+  "openEpisode": null,
+  "openQuestion": null,
+  "recentDecisions": [],
+  "menu": {
+    "intents": [
+      "elicit",
+      "predict",
+      "notice",
+      "orient",
+      "compare",
+      "nameGap",
+      "reason",
+      "returnToSim",
+      "seekEvidence",
+      "rival",
+      "backFromOutcome",
+      "limits",
+      "affirm",
+      "encourage",
+      "holdBack"
+    ],
+    "targets": [
+      "graph-tab",
+      "graph-line",
+      "thinking-box",
+      "setup-button",
+      "burned-region",
+      "instructions"
+    ],
+    "rungs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "series": [
+      "zone1",
+      "zone2",
+      "zone3"
+    ]
+  },
+  "truncatedPaths": []
+}

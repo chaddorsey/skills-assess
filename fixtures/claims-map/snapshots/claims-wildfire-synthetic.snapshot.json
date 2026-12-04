@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "takenAt": 1,
+  "page": {
+    "rung": "a4p4",
+    "inquiry": null,
+    "supported": false
+  },
+  "facts": null,
+  "state": null,
+  "budget": {
+    "interventionsRemaining": 6,
+    "interventionsStarted": 0,
+    "maxInterventions": 6,
+    "minQuietIntervalMs": 20000,
+    "lastEpisodeEndedAt": null,
+    "runInProgress": false
+  },
+  "openEpisode": null,
+  "openQuestion": null,
+  "recentDecisions": [],
+  "menu": {
+    "intents": [
+      "elicit",
+      "predict",
+      "notice",
+      "orient",
+      "compare",
+      "nameGap",
+      "reason",
+      "returnToSim",
+      "seekEvidence",
+      "rival",
+      "backFromOutcome",
+      "limits",
+      "affirm",
+      "encourage",
+      "holdBack"
+    ],
+    "targets": [
+      "graph-tab",
+      "graph-line",
+      "thinking-box",
+      "setup-button",
+      "burned-region",
+      "instructions"
+    ],
+    "rungs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "series": [
+      "zone1",
+      "zone2",
+      "zone3"
+    ]
+  },
+  "truncatedPaths": []
+}

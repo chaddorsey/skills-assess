@@ -15,6 +15,13 @@
 // (engine/truncate.ts, the one copy wildfire's snapshot also uses)
 // (an authored text over the limit, e.g. a page-table flag, is cut and marked
 // `<key>Truncated: true`, its path listed in `truncatedPaths`).
+//
+// Plan 012, unit G11: with flood's claim table (the third argument) the
+// snapshot also carries `claims`, written last: the claim states, the
+// experiences, what is within reach on this page and the menu per claim within
+// reach (claims/snapshot-part.ts; ids, seqs and closed words only). Without it
+// nothing is computed and the bytes are what they were. Flood has no proposer:
+// nothing can carry out a pick from this menu (docs/completion/012-G11.md).
 import {
   FLOOD_PAGE_TABLE,
   FLOOD_SNAPSHOT_SCHEMA_ID,
@@ -39,6 +46,7 @@ import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
 import { floodRunLifecycle } from "../run-lifecycle";
 import { deriveFloodFacts } from "./fold";
+import { buildClaimsPart, type ClaimsInput } from "../../../claims/snapshot-part";
 
 const TABLE: readonly FloodPageRow[] = FLOOD_PAGE_TABLE;
 const STATEMENTS: readonly StatementRow[] = FLOOD_STATEMENTS;
@@ -102,7 +110,7 @@ function conditionsOf(entries: readonly EvidenceEntry[], pageEntries: readonly E
   };
 }
 
-export function buildFloodSnapshot(entries: readonly EvidenceEntry[], page: string): FloodSnapshot {
+export function buildFloodSnapshot(entries: readonly EvidenceEntry[], page: string, claims?: ClaimsInput): FloodSnapshot {
   const pageEntries = entries.map(upgradeEntry).filter((e) => e.rung === page);
   const raw: FloodSnapshot = {
     schema: FLOOD_SNAPSHOT_SCHEMA_ID,
@@ -118,6 +126,7 @@ export function buildFloodSnapshot(entries: readonly EvidenceEntry[], page: stri
     statements: statementsOf(pageEntries, page),
     conditions: conditionsOf(entries, pageEntries),
     truncatedPaths: [],
+    ...(claims ? { claims: buildClaimsPart(entries, page, claims) } : {}),
   };
   const paths: string[] = [];
   const cutSnapshot = truncateStrings(raw, SNAPSHOT_TEXT_MAX, paths) as FloodSnapshot;

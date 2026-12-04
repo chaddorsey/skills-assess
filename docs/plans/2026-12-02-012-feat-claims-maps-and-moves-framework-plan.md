@@ -408,7 +408,7 @@ rule).
   first ("2) keep"); nothing changed. The triads' experience names stay listed under
   `experiencesNotEvaluated` until the proposed mapping (G4's amendment of this date) is approved; a
   test pins that the menu does not read it.
-- [ ] **G11: The snapshot carries it.** The claim states, what is within reach and the menu are added
+- [x] **G11: The snapshot carries it.** The claim states, what is within reach and the menu are added
   to what a script or a model is shown (wildfire's snapshot when a claim table is supplied; flood's
   snapshot from plan 011 F4), with no typed student text.
   **Done when:** schemas regenerate to identical bytes twice; wildfire's existing snapshot bytes are

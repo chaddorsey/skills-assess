@@ -15,6 +15,12 @@
 //    is never dropped;
 //  - round-trips through JSON.stringify / JSON.parse unchanged.
 //
+// Plan 012, unit G11: with a claim table (`claims`, createExternal's option of
+// the same name) the snapshot also carries `claims`, written last: the claim
+// states, the experiences, what is within reach on this page and the menu per
+// claim within reach (claims/snapshot-part.ts; ids, seqs and closed words
+// only). Without one nothing is computed and the bytes are what they were.
+//
 // Pure: no DOM, no clock (the caller passes `now`).
 import {
   ENGINE_BUDGET,
@@ -37,6 +43,7 @@ import type { LadderState } from "../ladder/index";
 import { inquiryOf } from "../state/pages";
 import { isEngineTargetId } from "../facts/supports";
 import { truncateStrings } from "../truncate";
+import { buildClaimsPart, type ClaimsInput } from "../../claims/snapshot-part";
 
 export interface SnapshotInput {
   readonly now: number;
@@ -52,6 +59,9 @@ export interface SnapshotInput {
   // (createExternal's `statements`); the state's `ideas` is then carried.
   // Absent or false (every caller before M1), the snapshot is what it was.
   readonly ideas?: boolean;
+  // Plan 012, unit G11: the claim table. Absent (every caller before G11), the
+  // snapshot is what it was, byte for byte.
+  readonly claims?: ClaimsInput;
   // Overrides, for tests.
   readonly limits?: Partial<{ maxInterventions: number; minQuietIntervalMs: number }>;
 }
@@ -135,6 +145,7 @@ export function buildSnapshot(input: SnapshotInput): EngineSnapshot {
       series: [...GRAPH_SERIES],
     },
     truncatedPaths: [],
+    ...(input.claims ? { claims: buildClaimsPart(input.entries, input.page, input.claims) } : {}),
   };
   const paths: string[] = [];
   const cutSnapshot = truncateStrings(raw, SNAPSHOT_TEXT_MAX, paths) as EngineSnapshot;

@@ -4,7 +4,7 @@
 // (KE10). Read docs/completion/E8.md.
 export { createExternal, validateProposal, type External, type ExternalOptions, type ProposalResult, type Validated } from "./propose";
 export { buildSnapshot, recentDecisions, truncateStrings, type SnapshotInput } from "./snapshot";
-export { buildSnapshotSchema, SNAPSHOT_FIELDS } from "./snapshot-schema";
+export { buildSnapshotSchema, SNAPSHOT_FIELDS, SNAPSHOT_OPTIONAL_FIELDS } from "./snapshot-schema";
 export { checkWords, type WordsCheck } from "./rules";
 export {
   createRecordedProposer,

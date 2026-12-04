@@ -1,0 +1,14 @@
+[
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-W-021", "move": "ladder:setup-button" }, "intent": { "name": "notice", "target": "setup-button", "rung": 1 } } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-X-001", "move": "ladder:thinking-box" }, "intent": { "name": "notice", "target": "thinking-box", "rung": 1 } } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-W-003", "move": "ladder:setup-button" }, "intent": { "name": "notice", "target": "setup-button", "rung": 1 } } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-W-003", "move": "action:hold" }, "actions": [{ "type": "cover", "anchor": "start-button" }] } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-W-003", "move": "action:operate" }, "actions": [{ "type": "operate", "anchor": "start-button" }] } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-W-003", "move": "attend:hazbot" }, "actions": [{ "type": "pointAt", "target": { "kind": "anchor", "id": "spark-button" } }, { "type": "cover", "anchor": "start-button" }] } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-W-003", "move": "attend:hazbot" }, "actions": [{ "type": "operate", "anchor": "start-button" }] } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-W-006", "move": "pose:card" }, "intent": { "name": "compare", "target": "ST-W-006", "rung": 6 } } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-W-003", "move": "ladder:graph-tab" }, "intent": { "name": "notice", "target": "setup-button", "rung": 1 } } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-W-003", "move": "pose:card" }, "intent": { "name": "rival", "target": "ST-W-013", "rung": 6 } } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": "ST-W-003", "intent": { "name": "notice", "target": "graph-tab", "rung": 1 } } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-W-003", "move": "ladder:graph-tab", "note": 1 }, "intent": { "name": "notice", "target": "graph-tab", "rung": 1 } } }
+]

@@ -24,6 +24,7 @@
 // Wildfire's EngineSnapshot (engine.ts) and its schema are separate and untouched.
 
 import type { AssistanceState, IdeaNodeKind, IdeaNodeState, StatementResponse } from "../engine";
+import type { ClaimsSnapshot } from "../claims/claim-snapshot";
 import type { FloodFacts } from "./flood-facts";
 import type { FloodPageRow } from "./flood-page-table";
 
@@ -97,4 +98,9 @@ export interface FloodSnapshot {
   readonly conditions: FloodSnapshotConditions;
   // JSON paths of strings cut to SNAPSHOT_TEXT_MAX; empty when none was.
   readonly truncatedPaths: readonly string[];
+  // Plan 012, unit G11: present ONLY when the caller supplies flood's claim
+  // table (buildFloodSnapshot's third argument; on the page, the debug
+  // handle's `snapshot({ claims: true })` behind `facts=1`). Absent otherwise,
+  // so the snapshot is byte-identical to what it was before G11.
+  readonly claims?: ClaimsSnapshot;
 }

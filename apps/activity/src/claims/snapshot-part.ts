@@ -1,0 +1,344 @@
+// Plan 012, unit G11: the claims part of what a script or a model is shown.
+// `buildClaimsPart(entries, page, input)` runs the four folds of plan 012 over
+// the record (G6 deriveClaimStates, G7 deriveExperiences, G8
+// deriveClaimsWithinReach on the snapshot's page, G10 deriveTransitionMenu for
+// each claim within reach) and keeps only ids, seqs, closed words and setting
+// values (contracts claims/claim-snapshot.ts says what is dropped and why).
+// `claimsPartSchema(input)` is its JSON Schema fragment, exact all the way
+// down (no unknown key anywhere, ids as enums from the map, the paths and the
+// moves table), merged into wildfire's and flood's snapshot schemas.
+//
+// Read by exactly two builders, each only when the caller supplies a claim
+// table: engine/external/snapshot.ts (wildfire) and
+// sims/flooding-model/facts/snapshot.ts (flood). With no table neither calls
+// this module, and neither snapshot's bytes change (snapshot-unchanged.test.ts).
+//
+// Stated interest is an input (`interest`), echoed as supplied; nothing here
+// derives it. Pure: no clock, no page, no network.
+import {
+  FLOOD_STATEMENT_IDS,
+  FRAME_DIRECTIONS,
+  FRAME_OUTCOMES,
+  FRAME_VARIABLES,
+  ASSISTANCE_STATES,
+  LADDER_RUNGS,
+  MOVES,
+  MOVES_NOT_BUILT,
+  SNAPSHOT_TEXT_MAX,
+  STATEMENT_RESPONSES,
+  THINKING_BOXES,
+  WILDFIRE_STATEMENT_IDS,
+  type ClaimHeading,
+  type ClaimMap,
+  type ClaimPaths,
+  type ClaimSnapshotHeading,
+  type ClaimsSnapshot,
+  type EvidenceEntry,
+  type ExperienceFact,
+  type ExperienceSnapshot,
+  type MenuInterest,
+  type MoveChannel,
+  type MoveEntry,
+  type PageSwitch,
+} from "@hazbot/contracts";
+import { deriveExperiences } from "./experiences";
+import { deriveTransitionMenu } from "./menu";
+import { deriveClaimsWithinReach } from "./reach";
+import { deriveClaimStates } from "./state";
+
+// The claim table a caller supplies, and the optional inputs of the menu.
+export interface ClaimsInput {
+  readonly map: ClaimMap;
+  readonly paths: ClaimPaths;
+  // What the student has shown interest in, as the caller knows it. Never derived.
+  readonly interest?: MenuInterest;
+  // Page switches known on or off (G10 MenuOptions.switches).
+  readonly switches?: Partial<Readonly<Record<PageSwitch, boolean>>>;
+  // The moves table (default: G9's MOVES); for tests.
+  readonly moves?: readonly MoveEntry[];
+}
+
+const heading = <P>(h: ClaimHeading<P>): ClaimSnapshotHeading<P> =>
+  h.derivable ? { derivable: true, limited: h.limits.length > 0, pieces: h.pieces } : { derivable: false };
+
+const experience = (of: "experience" | "skill") => (x: ExperienceFact): ExperienceSnapshot =>
+  x.observable
+    ? {
+        id: x.id,
+        of,
+        detectable: x.detectable,
+        observable: true,
+        limited: x.limits.length > 0,
+        pieces: x.pieces.map((p) => ({ page: p.page, seqs: p.seqs, run: p.run, assistance: p.assistance, supportSeq: p.supportSeq })),
+      }
+    : { id: x.id, of, detectable: x.detectable, observable: false };
+
+export function buildClaimsPart(entries: readonly EvidenceEntry[], page: string | null, input: ClaimsInput): ClaimsSnapshot {
+  const { map, paths } = input;
+  // Interest is ids only: a setting or tool id and approved statement ids.
+  // Anything else (a student's words among them) is refused, never carried.
+  if (input.interest) {
+    const ids = idsOf(input);
+    const bad = [
+      ...(input.interest.settings ?? []).filter((x) => !ids.interestSettings.includes(x)),
+      ...(input.interest.statements ?? []).filter((x) => !ids.statements.includes(x)),
+    ];
+    if (bad.length > 0) throw new Error(`buildClaimsPart: interest names no setting or statement of the ${map.sim} map: ${bad.map((b) => JSON.stringify(b.slice(0, 40))).join(", ")}`);
+  }
+  const states = deriveClaimStates(entries, map)!;
+  const experiences = deriveExperiences(entries, map)!;
+  const reach = deriveClaimsWithinReach(map, paths, states, experiences, page);
+  const options = {
+    ...(input.interest ? { interest: input.interest } : {}),
+    ...(input.switches ? { switches: input.switches } : {}),
+    ...(input.moves ? { moves: input.moves } : {}),
+  };
+  const part: ClaimsSnapshot = {
+    sim: map.sim,
+    page,
+    interest: input.interest ? { settings: [...(input.interest.settings ?? [])], statements: [...(input.interest.statements ?? [])] } : null,
+    states: states.claims.map((c) => ({
+      id: c.id,
+      predicted: heading(c.predicted),
+      produced: heading(c.produced),
+      consulted: heading(c.consulted),
+      stated: heading(c.stated),
+    })),
+    experiences: [...experiences.experiences.map(experience("experience")), ...experiences.skills.map(experience("skill"))],
+    reach: {
+      order: reach.order,
+      withinReach: reach.withinReach,
+      claims: reach.claims.map((c) => ({ id: c.id, inReach: c.inReach, evidence: c.evidence, reveals: c.page.reveals, outOfReachBecause: c.outOfReachBecause })),
+    },
+    menus: reach.withinReach.map((id) => deriveTransitionMenu(map, paths, reach, id, options)),
+  };
+  // Plain JSON (drops undefined, copies everything).
+  return JSON.parse(JSON.stringify(part)) as ClaimsSnapshot;
+}
+
+// ---- The schema ------------------------------------------------------------------------
+
+type Json = Record<string, unknown>;
+
+const obj = (required: Record<string, Json>): Json => ({ type: "object", required: Object.keys(required), additionalProperties: false, properties: required });
+const arr = (items: Json): Json => ({ type: "array", items });
+const oneOf = (values: readonly unknown[]): Json => ({ enum: [...values] });
+const nullable = (s: Json): Json => ({ anyOf: [{ type: "null" }, s] });
+const ref = (name: string): Json => ({ $ref: `#/$defs/${name}` });
+const sorted = (xs: Iterable<string>): string[] => [...new Set(xs)].sort();
+
+const str: Json = { type: "string", maxLength: SNAPSHOT_TEXT_MAX };
+const strOrNull: Json = { type: ["string", "null"], maxLength: SNAPSHOT_TEXT_MAX };
+const bool: Json = { type: "boolean" };
+const seq: Json = { type: "integer", minimum: 1 };
+const seqOrNull: Json = { type: ["integer", "null"], minimum: 1 };
+const run: Json = { type: "integer", minimum: 1 };
+const runOrNull: Json = { type: ["integer", "null"], minimum: 1 };
+const zone: Json = { type: "integer", minimum: 0 };
+
+// Every closed word of the part's types (contracts claim-reach.ts and
+// claim-snapshot.ts). Pinned against the moves table by snapshot-part.test.ts.
+export const MOVE_CHANNELS: readonly MoveChannel[] = ["rule", "proposal", "script", "page-entry", "debug-handle", "student"];
+export const PAGE_SWITCHES: readonly PageSwitch[] = ["engine=causal", "family", "tour=1", "statements=1", "opening", "script", "model=recorded", "nextbutton"];
+const HEADINGS = ["predicted", "produced", "consulted", "stated"] as const;
+const PRESENCE = ["pieces", "empty", "not-derivable"] as const;
+const REVEALS = ["in-full", "separate-page-piece", "in-part-only", "not-offered", "cannot-show", "no-page"] as const;
+const DETECTABLE = ["today", "after", "never"] as const;
+
+// The ids of one simulation's claim table, each list sorted, so the schema is
+// the same bytes on every run.
+function idsOf(input: Pick<ClaimsInput, "map" | "paths" | "moves">) {
+  const { map, paths } = input;
+  const moves = input.moves ?? MOVES;
+  const claims = map.claims.map((c) => c.id);
+  const statements = sorted([...(map.sim === "wildfire-model" ? WILDFIRE_STATEMENT_IDS : FLOOD_STATEMENT_IDS), ...claims]);
+  const experiences = [...map.experiences, ...map.skills].map((x) => x.id);
+  const settingsAndTools = new Set<string>();
+  const values = new Set<string | number>();
+  const displays = new Set<string>();
+  const outcomes = new Set<string>();
+  for (const c of map.claims) {
+    if (c.reveal.kind !== "conditions") continue;
+    for (const v of c.reveal.vary) {
+      settingsAndTools.add(v.id);
+      for (const g of v.compare) for (const x of g) values.add(x);
+    }
+    for (const h of c.reveal.hold) {
+      settingsAndTools.add(h.id);
+      if ("values" in h) for (const x of h.values) values.add(x);
+    }
+    for (const r of c.reveal.read) {
+      displays.add(r.display);
+      if (r.outcome !== null) outcomes.add(r.outcome);
+    }
+  }
+  const triadRefs = paths.triads.flatMap((t) => t.positions.map((p) => p.ref));
+  return {
+    claims,
+    statements,
+    statementsAndProposals: sorted([...statements, ...triadRefs]),
+    experiences,
+    edges: paths.edges.map((e) => e.id),
+    edgeEnds: sorted([...claims, ...experiences]),
+    groups: paths.anyOf.map((g) => g.id),
+    triads: paths.triads.map((t) => t.id),
+    triadKinds: sorted(paths.triads.map((t) => t.kind)),
+    triadExperienceNames: sorted(paths.triads.flatMap((t) => [...t.fits.holdsExperiences, ...t.fits.notYetExperiences])),
+    interestSettings: sorted([...paths.triads.flatMap((t) => t.fits.interestSettings), ...settingsAndTools]),
+    units: sorted([...MOVES_NOT_BUILT.map((n) => n.unit), ...paths.triads.flatMap((t) => t.needs)]),
+    notBuilt: MOVES_NOT_BUILT.map((n) => n.id),
+    moves: moves.map((m) => m.id),
+    items: sorted([...moves.flatMap((m) => m.reaches), ...settingsAndTools, ...displays, ...claims]),
+    settingsAndTools: sorted(settingsAndTools),
+    displays: sorted(displays),
+    values: [...values].sort((a, b) => (typeof a === typeof b ? (a < b ? -1 : a > b ? 1 : 0) : typeof a === "number" ? -1 : 1)),
+  };
+}
+
+// The `$defs` of the part (names prefixed `claims-`, so they sit beside each
+// snapshot's own definitions), and the schema of the `claims` key itself.
+export function claimsPartSchema(input: Pick<ClaimsInput, "map" | "paths" | "moves">): { readonly schema: Json; readonly defs: Record<string, Json> } {
+  const ids = idsOf(input);
+  // Each list of ids is one definition, referred to wherever it is used.
+  const lists: Record<string, readonly unknown[]> = {
+    "claims-id": ids.claims,
+    "claims-statement-id": ids.statements,
+    "claims-value": ids.values,
+    "claims-setting-or-tool": ids.settingsAndTools,
+    "claims-edge-id": ids.edges,
+    "claims-move-id": ids.moves,
+    "claims-item-id": ids.items,
+    "claims-triad-id": ids.triads,
+    "claims-unit": ids.units,
+    "claims-interest-setting": ids.interestSettings,
+    "claims-experience-id": ids.experiences,
+    "claims-assistance": ASSISTANCE_STATES,
+    "claims-channel": MOVE_CHANNELS,
+    "claims-switch": PAGE_SWITCHES,
+    "claims-heading": HEADINGS,
+    "claims-presence": PRESENCE,
+    "claims-reveals": REVEALS,
+  };
+  const assistance = ref("claims-assistance");
+  const assistanceOrNull = nullable(ref("claims-assistance"));
+  const claim = ref("claims-id");
+  const claimOrNull = nullable(ref("claims-id"));
+  const statement = ref("claims-statement-id");
+  const value = ref("claims-value");
+  const rungs = LADDER_RUNGS.map((r) => r.rung);
+  const frame = obj({ variable: oneOf(FRAME_VARIABLES), outcome: oneOf(FRAME_OUTCOMES), direction: oneOf(FRAME_DIRECTIONS) });
+  const heading = (piece: string): Json => ({
+    anyOf: [obj({ derivable: { const: false } }), obj({ derivable: { const: true }, limited: bool, pieces: arr(ref(piece)) })],
+  });
+  const difference = obj({ id: ref("claims-setting-or-tool"), from: value, to: value });
+  const status2 = oneOf(["observed", "not-observed"]);
+
+  const defs: Record<string, Json> = {
+    ...Object.fromEntries(Object.entries(lists).map(([name, values]) => [name, oneOf(values)])),
+    "claims-run-ref": obj({ page: str, run, startedSeq: seq, endedSeq: seq, assistance, supportSeq: seqOrNull }),
+    "claims-run-piece": {
+      anyOf: [
+        obj({ kind: { const: "zones" }, via: claimOrNull, run: ref("claims-run-ref"), zones: { ...arr(zone), maxItems: 2 }, differsOn: arr(difference) }),
+        obj({ kind: { const: "runs" }, via: claimOrNull, runs: { ...arr(ref("claims-run-ref")), maxItems: 2 }, zones: arr(zone), differsOn: arr(difference) }),
+        obj({ kind: { const: "within-run" }, via: claimOrNull, run: ref("claims-run-ref"), tools: arr(ref("claims-setting-or-tool")) }),
+        obj({ kind: { const: "separate-page-run" }, via: claimOrNull, run: ref("claims-run-ref"), values: arr(obj({ id: ref("claims-setting-or-tool"), value })) }),
+      ],
+    },
+    "claims-prediction-piece": {
+      anyOf: [
+        obj({ source: { const: "thinking-frame" }, page: str, seq, box: oneOf(THINKING_BOXES), frame, assistance, supportSeq: seqOrNull }),
+        obj({ source: { const: "wonder" }, page: str, seq, posedSeq: seq, frame: nullable(frame), assistance, supportSeq: seqOrNull }),
+      ],
+    },
+    "claims-consulted-piece": obj({ page: str, display: oneOf(ids.displays), which: strOrNull, seq, followsRun: runOrNull, assistance, supportSeq: seqOrNull }),
+    "claims-statement-piece": obj({ page: str, seq, posedSeq: seq, response: oneOf(STATEMENT_RESPONSES), citedRuns: arr(run), assistance, supportSeq: seqOrNull }),
+    "claims-state": obj({
+      id: claim,
+      predicted: heading("claims-prediction-piece"),
+      produced: heading("claims-run-piece"),
+      consulted: heading("claims-consulted-piece"),
+      stated: heading("claims-statement-piece"),
+    }),
+    "claims-experience": {
+      anyOf: [
+        obj({
+          id: ref("claims-experience-id"),
+          of: oneOf(["experience", "skill"]),
+          detectable: oneOf(DETECTABLE),
+          observable: { const: true },
+          limited: bool,
+          pieces: arr(obj({ page: strOrNull, seqs: arr(seq), run: runOrNull, assistance: assistanceOrNull, supportSeq: seqOrNull })),
+        }),
+        obj({ id: ref("claims-experience-id"), of: oneOf(["experience", "skill"]), detectable: oneOf(DETECTABLE), observable: { const: false } }),
+      ],
+    },
+    "claims-reach": obj({
+      id: claim,
+      inReach: bool,
+      evidence: obj(Object.fromEntries(HEADINGS.map((h) => [h, ref("claims-presence")]))),
+      reveals: ref("claims-reveals"),
+      outOfReachBecause: arr({
+        anyOf: [
+          obj({ kind: { const: "evidenced" }, headings: arr(oneOf(["produced", "stated"])) }),
+          obj({ kind: { const: "requires" }, edge: ref("claims-edge-id"), to: oneOf(ids.edgeEnds), status: oneOf(["not-observed", "cannot-observe"]) }),
+          obj({ kind: { const: "any-of" }, group: oneOf(ids.groups) }),
+          obj({ kind: { const: "page" }, reveals: ref("claims-reveals") }),
+        ],
+      }),
+    }),
+    "claims-menu-item": obj({
+      move: ref("claims-move-id"),
+      rung: oneOf([...rungs, null]),
+      feeds: arr(obj({ heading: ref("claims-heading"), now: ref("claims-presence") })),
+      about: arr(ref("claims-item-id")),
+      addresses: arr(ref("claims-edge-id")),
+      triads: arr(ref("claims-triad-id")),
+      channels: arr(ref("claims-channel")),
+      needsSwitches: arr(ref("claims-switch")),
+      notNow: arr({
+        anyOf: [
+          obj({ kind: { const: "page" }, page: strOrNull }),
+          obj({ kind: { const: "switch-off" }, switch: ref("claims-switch") }),
+          obj({ kind: { const: "not-built" }, unit: ref("claims-unit") }),
+          obj({ kind: { const: "heading-not-derivable" }, heading: ref("claims-heading") }),
+          obj({ kind: { const: "statement-not-on-page" }, statement, page: strOrNull }),
+          obj({ kind: { const: "statement-not-poseable" }, statement, page: strOrNull }),
+          obj({ kind: { const: "no-chooser-channel" }, channels: arr(ref("claims-channel")) }),
+        ],
+      }),
+    }),
+    "claims-menu-triad": obj({
+      triad: ref("claims-triad-id"),
+      kind: oneOf(ids.triadKinds),
+      interestSettings: arr(ref("claims-interest-setting")),
+      interestStatements: arr(statement),
+      holds: arr(obj({ statement, status: status2 })),
+      notYet: arr(obj({ statement, status: status2 })),
+      experiencesNotEvaluated: arr(oneOf(ids.triadExperienceNames)),
+      onPage: bool,
+      signsNotInTable: arr(oneOf(ids.statementsAndProposals)),
+      needs: arr(ref("claims-unit")),
+      openExplorationOnly: bool,
+    }),
+    "claims-menu": obj({
+      sim: { const: input.map.sim },
+      page: strOrNull,
+      claim,
+      interestSupplied: bool,
+      order: { const: "least-help-then-moves-table" },
+      items: arr(ref("claims-menu-item")),
+      triads: arr(ref("claims-menu-triad")),
+      notBuilt: arr(obj({ id: oneOf(ids.notBuilt), unit: ref("claims-unit") })),
+    }),
+    "claims-snapshot": obj({
+      sim: { const: input.map.sim },
+      page: strOrNull,
+      interest: nullable(obj({ settings: arr(ref("claims-interest-setting")), statements: arr(statement) })),
+      states: arr(ref("claims-state")),
+      experiences: arr(ref("claims-experience")),
+      reach: obj({ order: { const: "claims-file" }, withinReach: arr(claim), claims: arr(ref("claims-reach")) }),
+      menus: arr(ref("claims-menu")),
+    }),
+  };
+  return { schema: ref("claims-snapshot"), defs };
+}

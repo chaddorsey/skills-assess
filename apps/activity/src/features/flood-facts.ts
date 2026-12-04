@@ -8,6 +8,10 @@
 //  - `facts()`: deriveFloodFacts(record entries, page) (unit F3);
 //  - `snapshot()`: buildFloodSnapshot(record entries, page) (this unit).
 // Each is computed on demand from the record and returned as plain JSON.
+// Plan 012, unit G11: `snapshot({ claims: true })` (optionally with
+// `interest`, an input never derived) supplies flood's claim table, and the
+// snapshot then also carries `claims` (states, experiences, what is within
+// reach, the menus). `snapshot()` with no argument is what it was.
 //
 // Plan 011, unit F7 (decisions D6, D8, D10): with the switch on, the page
 // also records each run's time course. In its handler of the simulation's own
@@ -32,7 +36,7 @@
 // act: there is no proposer. On another simulation the switch is refused with
 // a stated reason (`window.__hazbot.factsRefused`), as `statements=1` is, and
 // nothing is read or written.
-import type { EvidenceEntry, FloodFacts, FloodSnapshot, StreamEvent } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, type EvidenceEntry, type FloodFacts, type FloodSnapshot, type MenuInterest, type StreamEvent } from "@hazbot/contracts";
 import { createReachIn } from "@hazbot/sim-host";
 import { readFloodTimeCourse, type FloodTimeCourseRead } from "@hazbot/sim-host/sims/flooding-model";
 import type { EvidenceRecord } from "../evidence/record";
@@ -54,9 +58,15 @@ export type TimeCourseLogLine =
 
 export interface FloodFactsHandle {
   facts(): FloodFacts;
-  snapshot(): FloodSnapshot;
+  // Plan 012, G11: `{ claims: true }` supplies flood's claim table.
+  snapshot(options?: FloodSnapshotOptions): FloodSnapshot;
   // Plan 011, F7: every natural end the page handled, in order.
   timeCourseLog(): TimeCourseLogLine[];
+}
+
+export interface FloodSnapshotOptions {
+  readonly claims?: boolean;
+  readonly interest?: MenuInterest;
 }
 
 // The read of a finished run's series (the bridge's flood reader by default).
@@ -122,7 +132,10 @@ export function mountFloodFacts(
   });
   const handle: FloodFactsHandle = {
     facts: () => JSON.parse(JSON.stringify(deriveFloodFacts(record.entries(), page))) as FloodFacts,
-    snapshot: () => buildFloodSnapshot(record.entries(), page),
+    snapshot: (options?: FloodSnapshotOptions) =>
+      options?.claims === true
+        ? buildFloodSnapshot(record.entries(), page, { map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS, ...(options.interest ? { interest: options.interest } : {}) })
+        : buildFloodSnapshot(record.entries(), page),
     timeCourseLog: () => log.map((l) => ({ ...l })),
   };
   ctx.debug.flood = handle;

@@ -1,0 +1,98 @@
+// Plan 012, unit G11: is a recorded proposal's pick on the menu? A proposal to
+// the wildfire engine's external (engine/external/propose.ts) may carry, beside
+// its intent or its actions, `pick: { claim, move }`: the claim within reach
+// and the move of that claim's menu it means to make. `checkPick` holds the
+// pick against the claims part of the snapshot taken at that moment (the menu
+// the proposer was shown) and against what the proposal carries:
+//  - the claim is a claim of the map and within reach on this page;
+//  - the move is an item of that claim's menu (G10 never offers a gate or
+//    operate tier move, a hold, a cover or a rule);
+//  - the item has no reason it cannot be used now (`notNow`) and a proposal
+//    can set it going (its channels include `proposal`);
+//  - what is carried is that move: a ladder-target move is an intent on its
+//    own target; a statement posing is an intent on the claim's own statement;
+//    an attention move is actions whose every type is one of the move's.
+// It checks nothing the existing path checks again (the intent's names and
+// rung, the actions' parameters and permissions, the ladder, the budget, the
+// statement row's rules): a pick that passes is handed on unchanged and may
+// still be refused there, with that path's own reason.
+//
+// Not checked (stated in docs/completion/012-G11.md): that an attention
+// move's target is one of the claim's items. The pairing of an anchor with a
+// G3 item is G9's prose reading (claim-moves.ts POINTABLE_BASIS); unit G14
+// makes the affordance table exact, and this check can then use it.
+// Pure: no clock, no record.
+import { ACTION_SPECS, MOVES, type ActionType, type ClaimsSnapshot, type MenuPick, type MoveEntry, type ProposalRejection } from "@hazbot/contracts";
+
+export type PickRejection = Extract<ProposalRejection, "invalid-pick" | "pick-not-within-reach" | "pick-not-on-menu" | "pick-not-available" | "pick-mismatch">;
+
+// What the proposal carries, read raw (before its own validation).
+export type Carried =
+  | { readonly form: "intent"; readonly target: unknown }
+  | { readonly form: "actions"; readonly types: readonly unknown[] }
+  | { readonly form: "none" };
+
+export type PickCheck =
+  | { readonly ok: true; readonly pick: MenuPick }
+  | { readonly ok: false; readonly code: PickRejection; readonly reason: string };
+
+const isPlain = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
+const no = (code: PickRejection, reason: string): PickCheck => ({ ok: false, code, reason: `${code}: ${reason}` });
+const q = (x: unknown): string => {
+  const s = typeof x === "string" ? JSON.stringify(x) : String(x);
+  return s.length > 60 ? `${s.slice(0, 57)}...` : s;
+};
+
+// The engine target a ladder-target move names (its id is `ladder:<target>`).
+const ladderTarget = (m: MoveEntry): string | null => (m.kind === "ladder-target" && m.id.startsWith("ladder:") ? m.id.slice("ladder:".length) : null);
+
+export function checkPick(part: ClaimsSnapshot, pick: unknown, carried: Carried, moves: readonly MoveEntry[] = MOVES): PickCheck {
+  if (!isPlain(pick)) return no("invalid-pick", `pick must be an object {claim, move}, got ${q(pick)}`);
+  const extra = Object.keys(pick).filter((k) => k !== "claim" && k !== "move");
+  if (extra.length > 0) return no("invalid-pick", `pick has unknown key(s): ${extra.map(q).join(", ")}`);
+  const { claim, move } = pick;
+  if (typeof claim !== "string" || typeof move !== "string") return no("invalid-pick", "pick.claim and pick.move must be strings");
+
+  const reach = part.reach.claims.find((c) => c.id === claim);
+  if (!reach) return no("pick-not-within-reach", `${q(claim)} is not a claim of the ${part.sim} map`);
+  if (!reach.inReach) {
+    const why = reach.outOfReachBecause.map((r) => (r.kind === "requires" ? `requires ${r.to} (${r.edge}, ${r.status})` : r.kind === "any-of" ? `any-of ${r.group}` : r.kind === "page" ? `page ${r.reveals}` : `evidenced (${r.headings.join(", ")})`));
+    return no("pick-not-within-reach", `${claim} is not within reach on page ${part.page ?? "none"}: ${why.join("; ")}`);
+  }
+  const menu = part.menus.find((m) => m.claim === claim)!;
+  const item = menu.items.find((i) => i.move === move);
+  const entry = moves.find((m) => m.id === move);
+  if (!item) {
+    if (!entry) return no("pick-not-on-menu", `no such move ${q(move)} in the moves table`);
+    if (!entry.menu.offered) return no("pick-not-on-menu", `${move} is never on a menu: ${entry.menu.why}`);
+    return no("pick-not-on-menu", `${move} is not on the menu of ${claim} on page ${part.page ?? "none"} (the menu: ${menu.items.map((i) => i.move).join(", ")})`);
+  }
+  if (item.notNow.length > 0) return no("pick-not-available", `${move} for ${claim} cannot be used now: ${item.notNow.map((n) => n.kind).join(", ")}`);
+  if (!item.channels.includes("proposal")) return no("pick-not-available", `${move} cannot be set going by a proposal (its channels: ${item.channels.join(", ") || "none"})`);
+  if (!entry) return no("pick-not-on-menu", `no such move ${q(move)} in the moves table`);
+
+  const target = ladderTarget(entry);
+  if (target !== null) {
+    if (carried.form !== "intent") return no("pick-mismatch", `${move} is made with an intent on ${target}, not with ${carried.form === "actions" ? "actions" : "nothing"}`);
+    if (carried.target !== target) return no("pick-mismatch", `${move} is an intent on ${target}, not on ${q(carried.target)}`);
+    return { ok: true, pick: { claim, move } };
+  }
+  if (entry.kind === "statement-posing") {
+    if (carried.form !== "intent") return no("pick-mismatch", `${move} poses ${claim} with an intent naming it, not with ${carried.form === "actions" ? "actions" : "nothing"}`);
+    if (carried.target !== claim) return no("pick-mismatch", `${move} for ${claim} poses ${claim}, not ${q(carried.target)}`);
+    return { ok: true, pick: { claim, move } };
+  }
+  if (entry.kind === "action" || entry.kind === "family") {
+    if (carried.form !== "actions") return no("pick-mismatch", `${move} is made with actions (${entry.actions.join(", ")}), not with ${carried.form === "intent" ? "an intent" : "nothing"}`);
+    const bad = carried.types.map((t, i) => ({ t, i })).filter(({ t }) => typeof t !== "string" || !entry.actions.includes(t));
+    if (bad.length > 0) {
+      const named = bad.map(({ t, i }) => {
+        const tier = typeof t === "string" && t in ACTION_SPECS ? ACTION_SPECS[t as ActionType].tier : null;
+        return `action ${i} ${q(t)}${tier ? ` (tier ${tier})` : ""}`;
+      });
+      return no("pick-mismatch", `${named.join(", ")} ${bad.length === 1 ? "is" : "are"} not ${move}'s (its actions: ${entry.actions.join(", ")})`);
+    }
+    return { ok: true, pick: { claim, move } };
+  }
+  return no("pick-not-available", `${move} has no proposal form`);
+}

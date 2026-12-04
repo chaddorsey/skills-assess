@@ -44,6 +44,19 @@
 // checks and starts it as the row does, as source `model`. Every refusal
 // there is ONE `action-rejected` entry, code `statement-refused`. Without the
 // table, an idea target is an `unknown-target`, as before M1.
+//
+// A PICK FROM THE CLAIMS MENU (plan 012, unit G11). Only when the external is
+// given a claim table (`claims`), a proposal may carry `pick: { claim, move }`
+// beside its intent or actions: the claim within reach and the move of that
+// claim's menu it makes. The pick is held against the claims part of the
+// snapshot taken at that moment (claims/pick.ts): the claim is within reach,
+// the move is on its menu and usable now, and what is carried is that move.
+// A pick that fails is ONE `action-rejected` entry (codes invalid-pick,
+// pick-not-within-reach, pick-not-on-menu, pick-not-available, pick-mismatch)
+// and nothing else happens. A pick that passes is dropped and the proposal
+// goes on exactly as one without a pick: every existing check still applies.
+// Without the table `pick` is an `unknown-key`, as before G11; with it, a
+// proposal without a pick is handled as before.
 import {
   DEFAULT_PERMISSIONS,
   ENGINE_TARGET_IDS,
@@ -64,7 +77,12 @@ import {
   type WordsRule,
   IDEA_TARGET_IDS,
   type IdeaTargetId,
+  type ClaimsSnapshot,
+  type MenuInterest,
+  type MenuPick,
 } from "@hazbot/contracts";
+import { checkPick, type Carried } from "../../claims/pick";
+import type { ClaimsInput } from "../../claims/snapshot-part";
 import { checkPermission } from "../../actions/permissions";
 import { validateAction } from "../../actions/validate";
 import type { Engine } from "../index";
@@ -75,8 +93,8 @@ import { checkWords } from "./rules";
 import { buildSnapshot } from "./snapshot";
 
 export type ProposalResult =
-  | { readonly ok: true; readonly form: "intent"; readonly episode: number; readonly rung: LadderRung }
-  | { readonly ok: true; readonly form: "actions"; readonly seqs: readonly number[] }
+  | { readonly ok: true; readonly form: "intent"; readonly episode: number; readonly rung: LadderRung; readonly pick?: MenuPick }
+  | { readonly ok: true; readonly form: "actions"; readonly seqs: readonly number[]; readonly pick?: MenuPick }
   | {
       readonly ok: false;
       readonly form: ProposalForm | null;
@@ -92,7 +110,7 @@ export type ProposalResult =
       readonly rule?: WordsRule;
     }
   // Plan 009, M1: a statement posed by id.
-  | { readonly ok: true; readonly form: "intent"; readonly statementId: IdeaTargetId; readonly episode: number; readonly rung: LadderRung };
+  | { readonly ok: true; readonly form: "intent"; readonly statementId: IdeaTargetId; readonly episode: number; readonly rung: LadderRung; readonly pick?: MenuPick };
 
 // ---- Pure validation -------------------------------------------------------------------
 
@@ -142,9 +160,13 @@ const rejected = (code: ProposalRejection, reason: string, form: ProposalForm | 
 // `steering`: whether the before-comparison ban on words applies (rules.ts).
 // `ideas` (plan 009, M1): whether an idea target may be named (the external
 // was given the statement table). Absent, it may not, as before M1.
+// `claims` (plan 012, G11): the claims part of the snapshot taken now, given
+// when the external has a claim table; a `pick` is then allowed and held
+// against it. Absent, `pick` is an unknown key, as before G11.
 export interface ValidateOptions {
   readonly steering: boolean;
   readonly ideas?: boolean;
+  readonly claims?: ClaimsSnapshot;
 }
 export function validateProposal(input: unknown, opts: ValidateOptions): Validated {
   try {
@@ -158,8 +180,20 @@ const isIdeaTargetId = (t: unknown): t is IdeaTargetId => typeof t === "string" 
 
 function validateUnsafe(input: unknown, opts: ValidateOptions): Validated {
   if (!isPlain(input)) return rejected("not-an-object", `a proposal must be an object, got ${shown(input)}`);
-  const extra = Object.keys(input).filter((k) => k !== "intent" && k !== "words" && k !== "actions");
+  const extra = Object.keys(input).filter((k) => k !== "intent" && k !== "words" && k !== "actions" && !(k === "pick" && opts.claims !== undefined));
   if (extra.length > 0) return rejected("unknown-key", `unknown key(s): ${extra.map((k) => shown(k)).join(", ")}`);
+  if (opts.claims !== undefined && input.pick !== undefined) {
+    const carried: Carried =
+      input.intent !== undefined && input.actions === undefined
+        ? { form: "intent", target: isPlain(input.intent) ? input.intent.target : undefined }
+        : input.actions !== undefined && input.intent === undefined
+          ? { form: "actions", types: Array.isArray(input.actions) ? input.actions.map((a) => (isPlain(a) ? a.type : undefined)) : [] }
+          : { form: "none" };
+    const p = checkPick(opts.claims, input.pick, carried);
+    if (!p.ok) return { ok: false, form: carried.form === "none" ? null : carried.form, code: p.code, reason: p.reason };
+    const { pick: _pick, ...rest } = input;
+    return validateUnsafe(rest, { ...opts, claims: undefined });
+  }
   const hasIntent = input.intent !== undefined;
   const hasActions = input.actions !== undefined;
   if (hasIntent && hasActions) return rejected("both-forms", "give an intent or actions, not both");
@@ -262,6 +296,12 @@ export interface ExternalOptions {
   // a proposal may name an approved statement by id. Absent (every caller
   // before M1), the snapshot and the proposals are exactly what they were.
   readonly statements?: StatementPolicyTable;
+  // Plan 012, unit G11: the claim table (the map and the paths; optionally the
+  // page switches known, and a reader of what the student has stated interest
+  // in, which is an input and never derived). Given, the snapshot carries
+  // `claims` and a proposal may carry a `pick` from its menu. Absent (every
+  // caller before G11), the snapshot and the proposals are what they were.
+  readonly claims?: Omit<ClaimsInput, "interest"> & { readonly interest?: () => MenuInterest | undefined };
   // The single gate (dispatcher.dispatch). Every action a proposal carries goes here, as source `model`.
   dispatch(request: ActionRequest): LadderDispatchHandle;
   // The record's clock.
@@ -291,8 +331,16 @@ function recordable(x: unknown): unknown {
 export function createExternal(opts: ExternalOptions): External {
   const { record, engine } = opts;
 
+  const claimsInput = (): ClaimsInput | undefined => {
+    if (!opts.claims) return undefined;
+    const { interest, ...rest } = opts.claims;
+    const supplied = interest?.();
+    return supplied ? { ...rest, interest: supplied } : rest;
+  };
+
   const snapshot = (): EngineSnapshot => {
     const status = engine.status();
+    const claims = claimsInput();
     return buildSnapshot({
       now: opts.now(),
       page: status.page,
@@ -304,6 +352,7 @@ export function createExternal(opts: ExternalOptions): External {
       openQuestion: status.openQuestion,
       entries: record.entries(),
       ...(opts.statements ? { ideas: true } : {}),
+      ...(claims ? { claims } : {}),
     });
   };
 
@@ -325,7 +374,11 @@ export function createExternal(opts: ExternalOptions): External {
   };
 
   async function proposeUnsafe(input: unknown): Promise<ProposalResult> {
-    const v = validateProposal(input, { steering: steering(), ideas: opts.statements !== undefined });
+    const rawPick = isPlain(input) ? input.pick : undefined;
+    const claimsPart = opts.claims !== undefined && rawPick !== undefined ? snapshot().claims : undefined;
+    const v = validateProposal(input, { steering: steering(), ideas: opts.statements !== undefined, ...(claimsPart ? { claims: claimsPart } : {}) });
+    // A pick that passed: what was picked, returned with the result (not recorded).
+    const picked: { pick?: MenuPick } = claimsPart && v.ok && isPlain(rawPick) ? { pick: { claim: String(rawPick.claim), move: String(rawPick.move) } } : {};
 
     if (!v.ok) {
       if ("failing" in v) {
@@ -355,7 +408,7 @@ export function createExternal(opts: ExternalOptions): External {
         record.append({ kind: "action-rejected", source: "model", action: { proposal: recordable(input) }, code: PROPOSAL_REJECTIONS["statement-refused"], reason });
         return { ok: false, form: "intent", stage: "statement", code: started.reason, reason };
       }
-      return { ok: true, form: "intent", statementId: id, episode: started.episode, rung: started.rung };
+      return { ok: true, form: "intent", statementId: id, episode: started.episode, rung: started.rung, ...picked };
     }
 
     if (v.form === "intent") {
@@ -365,7 +418,7 @@ export function createExternal(opts: ExternalOptions): External {
         record.append({ kind: "intent-refused", intent: v.intent.name, target: v.intent.target, reason: started.reason });
         return { ok: false, form: "intent", stage: "ladder", code: started.reason, reason: started.detail };
       }
-      return { ok: true, form: "intent", episode: started.episode, rung: started.rung };
+      return { ok: true, form: "intent", episode: started.episode, rung: started.rung, ...picked };
     }
 
     // Every action, as source `model`, in order. The dispatcher validates and
@@ -374,7 +427,7 @@ export function createExternal(opts: ExternalOptions): External {
     const outcomes = await Promise.all(handles.map((h) => h.accepted));
     const failed = outcomes.find((o) => !o.ok);
     if (failed && !failed.ok) return { ok: false, form: "actions", stage: "dispatcher", code: failed.code, reason: failed.reason };
-    return { ok: true, form: "actions", seqs: outcomes.map((o) => o.seq) };
+    return { ok: true, form: "actions", seqs: outcomes.map((o) => o.seq), ...picked };
   }
 
   return {

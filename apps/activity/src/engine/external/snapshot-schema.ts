@@ -14,6 +14,12 @@
 // nested shapes are the types Facts and LearnerState in contracts/engine.ts,
 // which are large and change with the policy, and are not restated here. A
 // string cut to the limit is accompanied by `<key>Truncated: true`.
+//
+// Plan 012, unit G11: one OPTIONAL top-level key, `claims` (SNAPSHOT_OPTIONAL_FIELDS),
+// present only when the snapshot is taken with a claim table. Its schema is
+// EXACT all the way down, with wildfire's claim, move, edge and triad ids as
+// enums (claims/snapshot-part.ts claimsPartSchema); its definitions are the
+// `claims-*` entries of `$defs`.
 import {
   ASSISTANCE_STATES,
   ENGINE_TARGET_IDS,
@@ -26,7 +32,10 @@ import {
   SNAPSHOT_TEXT_MAX,
   SNAPSHOT_VERSION,
   SOURCES,
+  WILDFIRE_CLAIM_MAP,
+  WILDFIRE_CLAIM_PATHS,
 } from "@hazbot/contracts";
+import { claimsPartSchema } from "../../claims/snapshot-part";
 
 type Json = Record<string, unknown>;
 
@@ -178,6 +187,17 @@ export const SNAPSHOT_FIELDS: readonly SnapshotField[] = [
   { key: "truncatedPaths", schema: { type: "array", items: { type: "string", maxLength: SNAPSHOT_TEXT_MAX } }, doc: "JSON paths of strings cut to 280 characters; each has `<key>Truncated: true` beside it. Empty when nothing was cut." },
 ];
 
+// Plan 012, unit G11: keys written only when the snapshot is taken with a
+// claim table, after every key of SNAPSHOT_FIELDS. Never required.
+const CLAIMS_PART = claimsPartSchema({ map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS });
+export const SNAPSHOT_OPTIONAL_FIELDS: readonly SnapshotField[] = [
+  {
+    key: "claims",
+    schema: CLAIMS_PART.schema,
+    doc: "Plan 012, G11, only with a claim table: per claim the four headings (predicted, produced, consulted, stated) with their pieces as ids, seqs and setting values; the experiences; what is within reach on this page and why each other claim is not; and for each claim within reach the menu of moves, least help first, with what each would feed and why any cannot be used now. Never a choice, never a student's words.",
+  },
+];
+
 export function buildSnapshotSchema(): Json {
   return {
     $schema: "https://json-schema.org/draft/2020-12/schema",
@@ -185,7 +205,7 @@ export function buildSnapshotSchema(): Json {
     title: "Hazbot engine snapshot",
     ...obj(
       SNAPSHOT_FIELDS.map((f) => f.key),
-      Object.fromEntries(SNAPSHOT_FIELDS.map((f) => [f.key, f.schema])),
+      Object.fromEntries([...SNAPSHOT_FIELDS, ...SNAPSHOT_OPTIONAL_FIELDS].map((f) => [f.key, f.schema])),
     ),
     $defs: {
       // JSON in which no string is longer than the text limit.
@@ -197,6 +217,7 @@ export function buildSnapshotSchema(): Json {
           { type: "object", additionalProperties: ref("json") },
         ],
       },
+      ...CLAIMS_PART.defs,
     },
   };
 }

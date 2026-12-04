@@ -98,7 +98,14 @@ describe("existing outputs are byte-identical whether or not the claim folds ran
     }
   });
 
-  it("no module outside src/claims imports the claim folds", () => {
+  // Plan 012, unit G11 (changed from "no module outside src/claims imports
+  // the claim folds", which held through G10): the two snapshot builders and
+  // their schemas, and wildfire's proposal check, now import the claims part
+  // (./snapshot-part.ts) and the pick check (./pick.ts), and nothing else of
+  // src/claims; each calls them only when a claim table is supplied
+  // (snapshot-unchanged.test.ts pins the bytes without one). Test files and
+  // testkits are not counted.
+  it("outside src/claims, only the snapshot builders, their schemas and the proposal check import from it, and only snapshot-part.ts and pick.ts", () => {
     const src = new URL("../", import.meta.url);
     const hits: string[] = [];
     const walk = (dir: URL, rel: string) => {
@@ -106,13 +113,20 @@ describe("existing outputs are byte-identical whether or not the claim folds ran
         if (d.isDirectory()) {
           if (rel === "" && d.name === "claims") continue;
           walk(new URL(`${d.name}/`, dir), `${rel}${d.name}/`);
-        } else if (/\.(ts|tsx)$/.test(d.name)) {
+        } else if (/\.(ts|tsx)$/.test(d.name) && !/\.(test|testkit)\.tsx?$/.test(d.name)) {
           const text = readFileSync(new URL(d.name, dir), "utf8");
-          if (/from\s+["'][./]*claims\//.test(text)) hits.push(`${rel}${d.name}`);
+          for (const m of text.matchAll(/from\s+["']((?:\.\.?\/)+)claims\/([^"']+)["']/g)) hits.push(`${rel}${d.name} -> claims/${m[2]}`);
         }
       }
     };
     walk(src, "");
-    expect(hits).toEqual([]);
+    expect(hits.sort()).toEqual([
+      "engine/external/propose.ts -> claims/pick",
+      "engine/external/propose.ts -> claims/snapshot-part",
+      "engine/external/snapshot-schema.ts -> claims/snapshot-part",
+      "engine/external/snapshot.ts -> claims/snapshot-part",
+      "sims/flooding-model/facts/snapshot-schema.ts -> claims/snapshot-part",
+      "sims/flooding-model/facts/snapshot.ts -> claims/snapshot-part",
+    ]);
   });
 });

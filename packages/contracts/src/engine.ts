@@ -7,6 +7,7 @@
 //
 import type { GraphSeries, Source } from "./actions";
 import type { EvidenceKind } from "./evidence";
+import type { ClaimsSnapshot } from "./claims/claim-snapshot";
 import { FLOOD_STATEMENT_IDS } from "./statements/flood";
 import { WILDFIRE_STATEMENT_IDS } from "./statements/wildfire";
 
@@ -1389,6 +1390,11 @@ export interface EngineSnapshot {
   };
   // JSON paths of strings cut to SNAPSHOT_TEXT_MAX; empty when none was.
   readonly truncatedPaths: readonly string[];
+  // Plan 012, unit G11: present ONLY when the snapshot is taken with a claim
+  // table (createExternal's `claims`): the claim states, the experiences, what
+  // is within reach and the menu per claim within reach. Absent otherwise, so
+  // the snapshot is byte-identical to what it was before G11.
+  readonly claims?: ClaimsSnapshot;
 }
 
 // ---- Proposals from an external source (REQ §4.4–4.6, plan Unit E8) ---------------------------------
@@ -1430,6 +1436,23 @@ export const PROPOSAL_REJECTIONS = {
   // here, not as `intent-refused`, whose target stays an engine target (plan
   // 007 amendment 15).
   "statement-refused": "refused",
+  // Plan 012, unit G11: a pick from the claims menu (`pick: { claim, move }`
+  // beside an intent or actions), accepted only when the external was given a
+  // claim table. Without one `pick` is an `unknown-key`, as before G11.
+  //  - invalid-pick: `pick` is not { claim, move } with two strings;
+  //  - pick-not-within-reach: the claim is not a claim of the map, or not
+  //    within reach on this page now;
+  //  - pick-not-on-menu: the move is not on the claim's menu now (G10 never
+  //    offers a gate or operate tier move, a hold or a rule);
+  //  - pick-not-available: the move is on the menu but cannot be used now (a
+  //    `notNow` reason, or no proposal channel);
+  //  - pick-mismatch: the intent or actions carried are not that move's (another
+  //    ladder target, another statement, an action type the move does not use).
+  "invalid-pick": "invalid-parameter",
+  "pick-not-within-reach": "refused",
+  "pick-not-on-menu": "refused",
+  "pick-not-available": "refused",
+  "pick-mismatch": "invalid-parameter",
 } as const;
 export type ProposalRejection = keyof typeof PROPOSAL_REJECTIONS;
 

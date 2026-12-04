@@ -17,6 +17,12 @@
 // wherever it is added. The only optional keys are the table's own optional
 // fields and the `<key>Truncated: true` markers beside authored texts that may
 // be cut to SNAPSHOT_TEXT_MAX. Every string has `maxLength: SNAPSHOT_TEXT_MAX`.
+//
+// Plan 012, unit G11: one OPTIONAL top-level key, `claims`
+// (FLOOD_SNAPSHOT_OPTIONAL_FIELDS), present only when the caller supplies
+// flood's claim table; exact all the way down, with flood's claim, move, edge
+// and triad ids as enums (claims/snapshot-part.ts); its definitions are the
+// `claims-*` entries of `$defs`.
 import {
   ASSISTANCE_STATES,
   FLOOD_IDEA_TARGET_IDS,
@@ -29,7 +35,10 @@ import {
   IDEA_NODE_KINDS,
   SNAPSHOT_TEXT_MAX,
   STATEMENT_RESPONSES,
+  FLOOD_CLAIM_MAP,
+  FLOOD_CLAIM_PATHS,
 } from "@hazbot/contracts";
+import { claimsPartSchema } from "../../../claims/snapshot-part";
 
 type Json = Record<string, unknown>;
 
@@ -301,12 +310,26 @@ export const FLOOD_SNAPSHOT_FIELDS: readonly FloodSnapshotField[] = [
   { key: "truncatedPaths", schema: arr(str), doc: "JSON paths of strings cut to 280 characters; each has `<key>Truncated: true` beside it. Empty when nothing was cut." },
 ];
 
+// Plan 012, unit G11: keys written only when the caller supplies flood's claim
+// table, after every key of FLOOD_SNAPSHOT_FIELDS. Never required.
+const CLAIMS_PART = claimsPartSchema({ map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS });
+export const FLOOD_SNAPSHOT_OPTIONAL_FIELDS: readonly FloodSnapshotField[] = [
+  {
+    key: "claims",
+    schema: CLAIMS_PART.schema,
+    doc: "Plan 012, G11, only with flood's claim table: per claim the four headings with their pieces as ids, seqs and setting values; the experiences; what is within reach on this page and why each other claim is not; and for each claim within reach the menu of moves, least help first. Flood has no proposer: nothing carries out a pick from it.",
+  },
+];
+
 export function buildFloodSnapshotSchema(): Json {
   return {
     $schema: "https://json-schema.org/draft/2020-12/schema",
     $id: FLOOD_SNAPSHOT_SCHEMA_ID,
     title: "Hazbot flood snapshot",
-    ...obj(Object.fromEntries(FLOOD_SNAPSHOT_FIELDS.map((f) => [f.key, f.schema]))),
-    $defs: DEFS,
+    ...obj(
+      Object.fromEntries(FLOOD_SNAPSHOT_FIELDS.map((f) => [f.key, f.schema])),
+      Object.fromEntries(FLOOD_SNAPSHOT_OPTIONAL_FIELDS.map((f) => [f.key, f.schema])),
+    ),
+    $defs: { ...DEFS, ...CLAIMS_PART.defs },
   };
 }

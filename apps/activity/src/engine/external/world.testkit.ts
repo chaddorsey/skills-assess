@@ -15,7 +15,7 @@ import { createEngine, type Engine, type EngineOptions } from "../index";
 import type { LadderDispatchHandle, LadderDispatchOutcome } from "../ladder/index";
 import { findStatement, posingDraft } from "../../features/statement";
 import { WILDFIRE_STATEMENT_POLICY } from "../policy/causal";
-import { createExternal, type External } from "./propose";
+import { createExternal, type External, type ExternalOptions } from "./propose";
 
 export { DEFAULT_ZONE, RESULTS, SPARK_A, SPARK_B, endPayload, startPayload };
 export const MEDIUM_ZONE: readonly [string, string, string] = ["Plains", "Shrub", "Medium Drought"];
@@ -76,7 +76,15 @@ export interface World {
 // poses a statement as T3's card records it (features/statement.ts
 // `posingDraft`, the card's own entry, without the DOM).
 export function load(
-  opts: { page?: string; policy?: boolean; shared?: { store: EvidenceStore; clock: FakeClock }; extra?: Partial<EngineOptions>; statements?: boolean } = {},
+  opts: {
+    page?: string;
+    policy?: boolean;
+    shared?: { store: EvidenceStore; clock: FakeClock };
+    extra?: Partial<EngineOptions>;
+    statements?: boolean;
+    // Plan 012, unit G11: the external is given the claim table.
+    claims?: ExternalOptions["claims"];
+  } = {},
 ): World {
   const page = opts.page ?? "a2p3";
   const clock = opts.shared?.clock ?? fakeClock();
@@ -152,7 +160,14 @@ export function load(
     ...opts.extra,
   });
   assist = (s) => engine.assist(s);
-  const external = createExternal({ record, engine, dispatch, now: clock.now, ...(opts.statements ? { statements: WILDFIRE_STATEMENT_POLICY } : {}) });
+  const external = createExternal({
+    record,
+    engine,
+    dispatch,
+    now: clock.now,
+    ...(opts.statements ? { statements: WILDFIRE_STATEMENT_POLICY } : {}),
+    ...(opts.claims ? { claims: opts.claims } : {}),
+  });
 
   const of = <K extends EvidenceEntry["kind"]>(k: K) =>
     record.entries().filter((e): e is Extract<EvidenceEntry, { kind: K }> => e.kind === k);

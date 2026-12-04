@@ -1,0 +1,7 @@
+[
+  {
+    "when": "run-ended",
+    "index": 1,
+    "proposal": { "pick": { "claim": "ST-W-003", "move": "ladder:graph-tab" }, "intent": { "name": "notice", "target": "graph-tab", "rung": 1 } }
+  }
+]

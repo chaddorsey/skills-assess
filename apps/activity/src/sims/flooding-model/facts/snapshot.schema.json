@@ -819,6 +819,9 @@
         "type": "string",
         "maxLength": 280
       }
+    },
+    "claims": {
+      "$ref": "#/$defs/claims-snapshot"
     }
   },
   "$defs": {
@@ -1876,6 +1879,1909 @@
             "null"
           ],
           "minimum": 1
+        }
+      }
+    },
+    "claims-id": {
+      "enum": [
+        "ST-F-001",
+        "ST-F-002",
+        "ST-F-004",
+        "ST-F-005",
+        "ST-F-006",
+        "ST-F-008",
+        "ST-F-009",
+        "ST-F-010",
+        "ST-F-011",
+        "ST-F-014",
+        "ST-F-015",
+        "ST-F-019",
+        "ST-F-020",
+        "ST-F-021",
+        "ST-F-023",
+        "ST-F-026",
+        "ST-F-027",
+        "ST-F-028",
+        "ST-F-029",
+        "ST-F-030",
+        "ST-F-031",
+        "ST-F-032"
+      ]
+    },
+    "claims-statement-id": {
+      "enum": [
+        "ST-F-001",
+        "ST-F-002",
+        "ST-F-003",
+        "ST-F-004",
+        "ST-F-005",
+        "ST-F-006",
+        "ST-F-007",
+        "ST-F-008",
+        "ST-F-009",
+        "ST-F-010",
+        "ST-F-011",
+        "ST-F-012",
+        "ST-F-013",
+        "ST-F-014",
+        "ST-F-015",
+        "ST-F-016",
+        "ST-F-017",
+        "ST-F-018",
+        "ST-F-019",
+        "ST-F-020",
+        "ST-F-021",
+        "ST-F-022",
+        "ST-F-023",
+        "ST-F-024",
+        "ST-F-025",
+        "ST-F-026",
+        "ST-F-027",
+        "ST-F-028",
+        "ST-F-029",
+        "ST-F-030",
+        "ST-F-031",
+        "ST-F-032"
+      ]
+    },
+    "claims-value": {
+      "enum": [
+        "extreme",
+        "future",
+        "heavy",
+        "high",
+        "light",
+        "long",
+        "low",
+        "medium",
+        "none",
+        "past",
+        "placed",
+        "placed at another place",
+        "placed on one bank",
+        "present",
+        "short"
+      ]
+    },
+    "claims-setting-or-tool": {
+      "enum": [
+        "levees",
+        "rain-amount",
+        "starting-water-level",
+        "storm-length",
+        "time-period"
+      ]
+    },
+    "claims-edge-id": {
+      "enum": [
+        "DE-F-01",
+        "DE-F-02",
+        "DE-F-03",
+        "DE-F-04",
+        "DE-F-05",
+        "DE-F-06",
+        "DE-F-07",
+        "DE-F-08",
+        "DE-F-09",
+        "DE-F-10",
+        "DE-F-11",
+        "DE-F-12",
+        "DE-F-13",
+        "DE-F-14",
+        "DE-F-15",
+        "DE-F-16",
+        "DE-F-17",
+        "DE-F-18",
+        "DE-F-19",
+        "DE-F-20",
+        "DE-F-21",
+        "DE-F-22",
+        "DE-F-23"
+      ]
+    },
+    "claims-move-id": {
+      "enum": [
+        "ladder:thinking-box",
+        "ladder:setup-button",
+        "ladder:graph-tab",
+        "ladder:graph-line",
+        "ladder:burned-region",
+        "attend:hazbot",
+        "attend:sibling",
+        "reveal:graph",
+        "pose:card",
+        "pose:sibling-sign",
+        "pose:flood-card",
+        "rung:0",
+        "rung:1",
+        "rung:2",
+        "rung:3",
+        "rung:4",
+        "rung:5",
+        "rung:6",
+        "rung:7",
+        "policy:row-1",
+        "policy:row-2",
+        "policy:row-3",
+        "policy:row-4",
+        "policy:row-5",
+        "policy:row-6",
+        "policy:row-7",
+        "policy:row-8",
+        "policy:statement-row",
+        "tour:a2p3",
+        "tour:a2p4",
+        "tour:a2p5",
+        "script:first-run-reward",
+        "script:fixture-cross",
+        "script:family-demo",
+        "script:next-page",
+        "script:flood-tour",
+        "script:cbio-population-tour",
+        "opening",
+        "page-change",
+        "action:moveTo",
+        "action:stepTo",
+        "action:lookAt",
+        "action:pointAt",
+        "action:emote",
+        "action:goHome",
+        "action:pulse",
+        "action:clearPulse",
+        "action:say",
+        "action:view",
+        "action:restoreView",
+        "action:openGraph",
+        "action:closeGraph",
+        "action:setGraphRange",
+        "action:highlight",
+        "action:clearHighlight",
+        "action:highlightGraph",
+        "action:clearGraphHighlight",
+        "action:cover",
+        "action:uncover",
+        "action:hold",
+        "action:operate",
+        "action:setPrompt",
+        "action:clearPrompt",
+        "action:nextPage",
+        "action:familyEnter",
+        "action:familyLeave",
+        "action:familyDeliberate",
+        "action:showSigns",
+        "action:changeSign",
+        "action:lowerSigns",
+        "action:raiseSign",
+        "action:siblingReact",
+        "action:siblingLookAt",
+        "action:siblingPointAt"
+      ]
+    },
+    "claims-item-id": {
+      "enum": [
+        "ST-F-001",
+        "ST-F-002",
+        "ST-F-004",
+        "ST-F-005",
+        "ST-F-006",
+        "ST-F-008",
+        "ST-F-009",
+        "ST-F-010",
+        "ST-F-011",
+        "ST-F-014",
+        "ST-F-015",
+        "ST-F-019",
+        "ST-F-020",
+        "ST-F-021",
+        "ST-F-023",
+        "ST-F-026",
+        "ST-F-027",
+        "ST-F-028",
+        "ST-F-029",
+        "ST-F-030",
+        "ST-F-031",
+        "ST-F-032",
+        "drought",
+        "fireline-button",
+        "gauge1",
+        "gauge2",
+        "gauge3",
+        "graph",
+        "helitack-button",
+        "levees",
+        "map",
+        "maps",
+        "rain-amount",
+        "spark-position",
+        "starting-water-level",
+        "storm-length",
+        "terrain",
+        "time-period",
+        "time-slider",
+        "vegetation",
+        "wind-direction",
+        "wind-speed"
+      ]
+    },
+    "claims-triad-id": {
+      "enum": [
+        "TR-F-01",
+        "TR-F-02",
+        "TR-F-03",
+        "TR-F-04",
+        "TR-F-17",
+        "TR-F-05",
+        "TR-F-06",
+        "TR-F-07",
+        "TR-F-08",
+        "TR-F-09",
+        "TR-F-10",
+        "TR-F-11",
+        "TR-F-12",
+        "TR-F-13",
+        "TR-F-14",
+        "TR-F-15",
+        "TR-F-16"
+      ]
+    },
+    "claims-unit": {
+      "enum": [
+        "G13-posing",
+        "G14",
+        "G15",
+        "G16",
+        "owner-decision-4",
+        "owner-plan-010-C13"
+      ]
+    },
+    "claims-interest-setting": {
+      "enum": [
+        "levees",
+        "rain-amount",
+        "starting-water-level",
+        "storm-length",
+        "time-period"
+      ]
+    },
+    "claims-experience-id": {
+      "enum": [
+        "EXP-F-ran",
+        "EXP-F-predicted-then-ran",
+        "EXP-F-changed-one-setting",
+        "EXP-F-repeated-setup",
+        "EXP-F-opened-graph",
+        "EXP-F-opened-gauge",
+        "EXP-F-moved-time-slider",
+        "EXP-F-opened-map-layer",
+        "EXP-F-placed-levee",
+        "EXP-F-saw-flood-after-rain",
+        "EXP-F-saw-other-bank-worse",
+        "EXP-F-compared-given-picture",
+        "EXP-F-met-flood-diamond",
+        "EXP-F-saw-levees-not-keep-dry",
+        "EXP-F-answered-opening",
+        "EXP-F-surprising-outcome"
+      ]
+    },
+    "claims-assistance": {
+      "enum": [
+        "unaided",
+        "cued",
+        "revealed",
+        "prompted-neutral",
+        "prompted-content",
+        "told",
+        "unaided-after-support"
+      ]
+    },
+    "claims-channel": {
+      "enum": [
+        "rule",
+        "proposal",
+        "script",
+        "page-entry",
+        "debug-handle",
+        "student"
+      ]
+    },
+    "claims-switch": {
+      "enum": [
+        "engine=causal",
+        "family",
+        "tour=1",
+        "statements=1",
+        "opening",
+        "script",
+        "model=recorded",
+        "nextbutton"
+      ]
+    },
+    "claims-heading": {
+      "enum": [
+        "predicted",
+        "produced",
+        "consulted",
+        "stated"
+      ]
+    },
+    "claims-presence": {
+      "enum": [
+        "pieces",
+        "empty",
+        "not-derivable"
+      ]
+    },
+    "claims-reveals": {
+      "enum": [
+        "in-full",
+        "separate-page-piece",
+        "in-part-only",
+        "not-offered",
+        "cannot-show",
+        "no-page"
+      ]
+    },
+    "claims-run-ref": {
+      "type": "object",
+      "required": [
+        "page",
+        "run",
+        "startedSeq",
+        "endedSeq",
+        "assistance",
+        "supportSeq"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "run": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "startedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "assistance": {
+          "$ref": "#/$defs/claims-assistance"
+        },
+        "supportSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "claims-run-piece": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "via",
+            "run",
+            "zones",
+            "differsOn"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "zones"
+            },
+            "via": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/claims-id"
+                }
+              ]
+            },
+            "run": {
+              "$ref": "#/$defs/claims-run-ref"
+            },
+            "zones": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "maxItems": 2
+            },
+            "differsOn": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/claims-setting-or-tool"
+                  },
+                  "from": {
+                    "$ref": "#/$defs/claims-value"
+                  },
+                  "to": {
+                    "$ref": "#/$defs/claims-value"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "via",
+            "runs",
+            "zones",
+            "differsOn"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "runs"
+            },
+            "via": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/claims-id"
+                }
+              ]
+            },
+            "runs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/claims-run-ref"
+              },
+              "maxItems": 2
+            },
+            "zones": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "differsOn": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/claims-setting-or-tool"
+                  },
+                  "from": {
+                    "$ref": "#/$defs/claims-value"
+                  },
+                  "to": {
+                    "$ref": "#/$defs/claims-value"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "via",
+            "run",
+            "tools"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "within-run"
+            },
+            "via": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/claims-id"
+                }
+              ]
+            },
+            "run": {
+              "$ref": "#/$defs/claims-run-ref"
+            },
+            "tools": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/claims-setting-or-tool"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "via",
+            "run",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "separate-page-run"
+            },
+            "via": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/claims-id"
+                }
+              ]
+            },
+            "run": {
+              "$ref": "#/$defs/claims-run-ref"
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/claims-setting-or-tool"
+                  },
+                  "value": {
+                    "$ref": "#/$defs/claims-value"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "claims-prediction-piece": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "page",
+            "seq",
+            "box",
+            "frame",
+            "assistance",
+            "supportSeq"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "const": "thinking-frame"
+            },
+            "page": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "box": {
+              "enum": [
+                "think",
+                "maybe"
+              ]
+            },
+            "frame": {
+              "type": "object",
+              "required": [
+                "variable",
+                "outcome",
+                "direction"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "variable": {
+                  "enum": [
+                    "drought",
+                    "wind-speed",
+                    "wind-direction",
+                    "terrain",
+                    "vegetation",
+                    "spark-position"
+                  ]
+                },
+                "outcome": {
+                  "enum": [
+                    "spread",
+                    "burned-area",
+                    "intensity"
+                  ]
+                },
+                "direction": {
+                  "enum": [
+                    "increase",
+                    "decrease",
+                    "stay-the-same"
+                  ]
+                }
+              }
+            },
+            "assistance": {
+              "$ref": "#/$defs/claims-assistance"
+            },
+            "supportSeq": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "page",
+            "seq",
+            "posedSeq",
+            "frame",
+            "assistance",
+            "supportSeq"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "const": "wonder"
+            },
+            "page": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "posedSeq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "frame": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "variable",
+                    "outcome",
+                    "direction"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "variable": {
+                      "enum": [
+                        "drought",
+                        "wind-speed",
+                        "wind-direction",
+                        "terrain",
+                        "vegetation",
+                        "spark-position"
+                      ]
+                    },
+                    "outcome": {
+                      "enum": [
+                        "spread",
+                        "burned-area",
+                        "intensity"
+                      ]
+                    },
+                    "direction": {
+                      "enum": [
+                        "increase",
+                        "decrease",
+                        "stay-the-same"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "assistance": {
+              "$ref": "#/$defs/claims-assistance"
+            },
+            "supportSeq": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        }
+      ]
+    },
+    "claims-consulted-piece": {
+      "type": "object",
+      "required": [
+        "page",
+        "display",
+        "which",
+        "seq",
+        "followsRun",
+        "assistance",
+        "supportSeq"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "display": {
+          "enum": [
+            "gauge1",
+            "gauge2",
+            "gauge3",
+            "graph",
+            "map",
+            "maps",
+            "time-slider"
+          ]
+        },
+        "which": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "followsRun": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "assistance": {
+          "$ref": "#/$defs/claims-assistance"
+        },
+        "supportSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "claims-statement-piece": {
+      "type": "object",
+      "required": [
+        "page",
+        "seq",
+        "posedSeq",
+        "response",
+        "citedRuns",
+        "assistance",
+        "supportSeq"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "posedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "response": {
+          "enum": [
+            "agree",
+            "disagree",
+            "wonder"
+          ]
+        },
+        "citedRuns": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "assistance": {
+          "$ref": "#/$defs/claims-assistance"
+        },
+        "supportSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "claims-state": {
+      "type": "object",
+      "required": [
+        "id",
+        "predicted",
+        "produced",
+        "consulted",
+        "stated"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/claims-id"
+        },
+        "predicted": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "derivable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "derivable",
+                "limited",
+                "pieces"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": true
+                },
+                "limited": {
+                  "type": "boolean"
+                },
+                "pieces": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-prediction-piece"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "produced": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "derivable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "derivable",
+                "limited",
+                "pieces"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": true
+                },
+                "limited": {
+                  "type": "boolean"
+                },
+                "pieces": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-run-piece"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "consulted": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "derivable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "derivable",
+                "limited",
+                "pieces"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": true
+                },
+                "limited": {
+                  "type": "boolean"
+                },
+                "pieces": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-consulted-piece"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "stated": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "derivable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "derivable",
+                "limited",
+                "pieces"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": true
+                },
+                "limited": {
+                  "type": "boolean"
+                },
+                "pieces": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-statement-piece"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "claims-experience": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "of",
+            "detectable",
+            "observable",
+            "limited",
+            "pieces"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/claims-experience-id"
+            },
+            "of": {
+              "enum": [
+                "experience",
+                "skill"
+              ]
+            },
+            "detectable": {
+              "enum": [
+                "today",
+                "after",
+                "never"
+              ]
+            },
+            "observable": {
+              "const": true
+            },
+            "limited": {
+              "type": "boolean"
+            },
+            "pieces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "page",
+                  "seqs",
+                  "run",
+                  "assistance",
+                  "supportSeq"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 280
+                  },
+                  "seqs": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "run": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  },
+                  "assistance": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "#/$defs/claims-assistance"
+                      }
+                    ]
+                  },
+                  "supportSeq": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "of",
+            "detectable",
+            "observable"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/claims-experience-id"
+            },
+            "of": {
+              "enum": [
+                "experience",
+                "skill"
+              ]
+            },
+            "detectable": {
+              "enum": [
+                "today",
+                "after",
+                "never"
+              ]
+            },
+            "observable": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    "claims-reach": {
+      "type": "object",
+      "required": [
+        "id",
+        "inReach",
+        "evidence",
+        "reveals",
+        "outOfReachBecause"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/claims-id"
+        },
+        "inReach": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "object",
+          "required": [
+            "predicted",
+            "produced",
+            "consulted",
+            "stated"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "predicted": {
+              "$ref": "#/$defs/claims-presence"
+            },
+            "produced": {
+              "$ref": "#/$defs/claims-presence"
+            },
+            "consulted": {
+              "$ref": "#/$defs/claims-presence"
+            },
+            "stated": {
+              "$ref": "#/$defs/claims-presence"
+            }
+          }
+        },
+        "reveals": {
+          "$ref": "#/$defs/claims-reveals"
+        },
+        "outOfReachBecause": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "headings"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "evidenced"
+                  },
+                  "headings": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "produced",
+                        "stated"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "edge",
+                  "to",
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "requires"
+                  },
+                  "edge": {
+                    "$ref": "#/$defs/claims-edge-id"
+                  },
+                  "to": {
+                    "enum": [
+                      "EXP-F-answered-opening",
+                      "EXP-F-changed-one-setting",
+                      "EXP-F-compared-given-picture",
+                      "EXP-F-met-flood-diamond",
+                      "EXP-F-moved-time-slider",
+                      "EXP-F-opened-gauge",
+                      "EXP-F-opened-graph",
+                      "EXP-F-opened-map-layer",
+                      "EXP-F-placed-levee",
+                      "EXP-F-predicted-then-ran",
+                      "EXP-F-ran",
+                      "EXP-F-repeated-setup",
+                      "EXP-F-saw-flood-after-rain",
+                      "EXP-F-saw-levees-not-keep-dry",
+                      "EXP-F-saw-other-bank-worse",
+                      "EXP-F-surprising-outcome",
+                      "ST-F-001",
+                      "ST-F-002",
+                      "ST-F-004",
+                      "ST-F-005",
+                      "ST-F-006",
+                      "ST-F-008",
+                      "ST-F-009",
+                      "ST-F-010",
+                      "ST-F-011",
+                      "ST-F-014",
+                      "ST-F-015",
+                      "ST-F-019",
+                      "ST-F-020",
+                      "ST-F-021",
+                      "ST-F-023",
+                      "ST-F-026",
+                      "ST-F-027",
+                      "ST-F-028",
+                      "ST-F-029",
+                      "ST-F-030",
+                      "ST-F-031",
+                      "ST-F-032"
+                    ]
+                  },
+                  "status": {
+                    "enum": [
+                      "not-observed",
+                      "cannot-observe"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "group"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "any-of"
+                  },
+                  "group": {
+                    "enum": [
+                      "ANY-F-028-routes"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "reveals"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "page"
+                  },
+                  "reveals": {
+                    "$ref": "#/$defs/claims-reveals"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "claims-menu-item": {
+      "type": "object",
+      "required": [
+        "move",
+        "rung",
+        "feeds",
+        "about",
+        "addresses",
+        "triads",
+        "channels",
+        "needsSwitches",
+        "notNow"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "move": {
+          "$ref": "#/$defs/claims-move-id"
+        },
+        "rung": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            null
+          ]
+        },
+        "feeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "heading",
+              "now"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "heading": {
+                "$ref": "#/$defs/claims-heading"
+              },
+              "now": {
+                "$ref": "#/$defs/claims-presence"
+              }
+            }
+          }
+        },
+        "about": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-item-id"
+          }
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-edge-id"
+          }
+        },
+        "triads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-triad-id"
+          }
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-channel"
+          }
+        },
+        "needsSwitches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-switch"
+          }
+        },
+        "notNow": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "page"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "page"
+                  },
+                  "page": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 280
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "switch"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "switch-off"
+                  },
+                  "switch": {
+                    "$ref": "#/$defs/claims-switch"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "unit"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "not-built"
+                  },
+                  "unit": {
+                    "$ref": "#/$defs/claims-unit"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "heading"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "heading-not-derivable"
+                  },
+                  "heading": {
+                    "$ref": "#/$defs/claims-heading"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "statement",
+                  "page"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "statement-not-on-page"
+                  },
+                  "statement": {
+                    "$ref": "#/$defs/claims-statement-id"
+                  },
+                  "page": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 280
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "statement",
+                  "page"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "statement-not-poseable"
+                  },
+                  "statement": {
+                    "$ref": "#/$defs/claims-statement-id"
+                  },
+                  "page": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 280
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "channels"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "no-chooser-channel"
+                  },
+                  "channels": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/claims-channel"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "claims-menu-triad": {
+      "type": "object",
+      "required": [
+        "triad",
+        "kind",
+        "interestSettings",
+        "interestStatements",
+        "holds",
+        "notYet",
+        "experiencesNotEvaluated",
+        "onPage",
+        "signsNotInTable",
+        "needs",
+        "openExplorationOnly"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "triad": {
+          "$ref": "#/$defs/claims-triad-id"
+        },
+        "kind": {
+          "enum": [
+            "interaction",
+            "opinion",
+            "rival-pair-plus-third",
+            "two-rivals",
+            "whole-and-parts"
+          ]
+        },
+        "interestSettings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-interest-setting"
+          }
+        },
+        "interestStatements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-statement-id"
+          }
+        },
+        "holds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "statement",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "statement": {
+                "$ref": "#/$defs/claims-statement-id"
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "not-observed"
+                ]
+              }
+            }
+          }
+        },
+        "notYet": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "statement",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "statement": {
+                "$ref": "#/$defs/claims-statement-id"
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "not-observed"
+                ]
+              }
+            }
+          }
+        },
+        "experiencesNotEvaluated": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "compared-two-runs",
+              "compared-with-given-picture",
+              "made-prediction-then-ran",
+              "placed-levees",
+              "read-a-gauge",
+              "read-the-graph",
+              "saw-flood-continue-after-rain",
+              "saw-levee-worsen-other-bank"
+            ]
+          }
+        },
+        "onPage": {
+          "type": "boolean"
+        },
+        "signsNotInTable": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "PROP-F-O1",
+              "PROP-F-O2",
+              "PROP-F-O3",
+              "PROP-F-R1",
+              "ST-F-001",
+              "ST-F-002",
+              "ST-F-003",
+              "ST-F-004",
+              "ST-F-005",
+              "ST-F-006",
+              "ST-F-007",
+              "ST-F-008",
+              "ST-F-009",
+              "ST-F-010",
+              "ST-F-011",
+              "ST-F-012",
+              "ST-F-013",
+              "ST-F-014",
+              "ST-F-015",
+              "ST-F-016",
+              "ST-F-017",
+              "ST-F-018",
+              "ST-F-019",
+              "ST-F-020",
+              "ST-F-021",
+              "ST-F-022",
+              "ST-F-023",
+              "ST-F-024",
+              "ST-F-025",
+              "ST-F-026",
+              "ST-F-027",
+              "ST-F-028",
+              "ST-F-029",
+              "ST-F-030",
+              "ST-F-031",
+              "ST-F-032"
+            ]
+          }
+        },
+        "needs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-unit"
+          }
+        },
+        "openExplorationOnly": {
+          "type": "boolean"
+        }
+      }
+    },
+    "claims-menu": {
+      "type": "object",
+      "required": [
+        "sim",
+        "page",
+        "claim",
+        "interestSupplied",
+        "order",
+        "items",
+        "triads",
+        "notBuilt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sim": {
+          "const": "flooding-model"
+        },
+        "page": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "claim": {
+          "$ref": "#/$defs/claims-id"
+        },
+        "interestSupplied": {
+          "type": "boolean"
+        },
+        "order": {
+          "const": "least-help-then-moves-table"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-menu-item"
+          }
+        },
+        "triads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-menu-triad"
+          }
+        },
+        "notBuilt": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "unit"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "enum": [
+                  "affordance-tour",
+                  "cannot-test-answer",
+                  "system-view-question",
+                  "dispute-triad",
+                  "rung-8-show",
+                  "flood-posing-rule"
+                ]
+              },
+              "unit": {
+                "$ref": "#/$defs/claims-unit"
+              }
+            }
+          }
+        }
+      }
+    },
+    "claims-snapshot": {
+      "type": "object",
+      "required": [
+        "sim",
+        "page",
+        "interest",
+        "states",
+        "experiences",
+        "reach",
+        "menus"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sim": {
+          "const": "flooding-model"
+        },
+        "page": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "interest": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "settings",
+                "statements"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "settings": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-interest-setting"
+                  }
+                },
+                "statements": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-statement-id"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-state"
+          }
+        },
+        "experiences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-experience"
+          }
+        },
+        "reach": {
+          "type": "object",
+          "required": [
+            "order",
+            "withinReach",
+            "claims"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "order": {
+              "const": "claims-file"
+            },
+            "withinReach": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/claims-id"
+              }
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/claims-reach"
+              }
+            }
+          }
+        },
+        "menus": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-menu"
+          }
         }
       }
     }

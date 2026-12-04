@@ -1,0 +1,10 @@
+[
+  {
+    "when": "run-ended",
+    "index": 1,
+    "proposal": {
+      "pick": { "claim": "ST-W-003", "move": "attend:hazbot" },
+      "actions": [{ "type": "lookAt", "target": { "kind": "anchor", "id": "spark-button" } }, { "type": "pulse", "anchor": "spark-button" }]
+    }
+  }
+]
