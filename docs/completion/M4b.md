@@ -117,7 +117,12 @@ lapses 15 s after closing, the second replay is exact) did not run in these two 
 with a fake clock in `apps/activity/src/features/replay.test.ts`, which passes. The other two tests of the spec
 passed both times. Not decided here: whether the cause is this machine today (headless software WebGL; six other
 sessions' browser processes were alive throughout) or the viewer's own close path. The bound was not loosened and
-the product was not changed. `replay.spec.ts` is V8's verification, not one of gate B's fifteen specs, so V9 is
+the product was not changed. Read from the code, not measured: the spec's `closeViewer` first reads the whole
+record from the page, then Playwright's click waits for the button to be stable across animation frames, and the
+play loop (`apps/activity/src/features/replay.ts`, `play`) advances up to `PLAY_MAX_TICKS` (4) ticks and redraws the
+replay frame on every animation frame; with slow frames each of those waits is several frames long, so the measured
+latency is an upper bound on what a real press would wait. A measurement with a real pointer event dispatched in the
+page (`performance.now()` at dispatch and at `closed`) would separate the two; not done. `replay.spec.ts` is V8's verification, not one of gate B's fifteen specs, so V9 is
 ticked with this recorded as an open defect: **a Close press while a replay plays can take 10 to 23 s to land on
 this machine.**
 
