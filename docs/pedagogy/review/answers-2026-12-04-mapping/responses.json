@@ -1,0 +1,70 @@
+{
+  "read": "2026-12-04, after the owner said 'Reviews are done on both pages'",
+  "source": "the mapping and stale-note review page (artifact database, collection answers), answered by the owner 2026-12-04 between 14:47 and 14:55 UTC",
+  "answers": {
+    "wording-TR-F-05-ST-F-026": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-placed-spark-and-ran": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-compared-two-zones-or-runs": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-held-other-settings": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-read-the-graph": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-used-firelines-or-helitack": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-saw-fire-cross-fireline": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-saw-burn-index": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-made-prediction-then-ran": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-compared-two-runs": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-read-the-graph": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-read-a-gauge": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-compared-with-given-picture": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-placed-levees": {
+      "choice": "change",
+      "note": "Does the mapped-to portion need to record that a run was triggered?"
+    },
+    "f-saw-levee-worsen-other-bank": {
+      "choice": "approve",
+      "note": "Should note what would need to change for us to detect this"
+    },
+    "f-saw-flood-continue-after-rain": {
+      "choice": "approve",
+      "note": ""
+    }
+  }
+}

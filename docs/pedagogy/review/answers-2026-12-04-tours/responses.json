@@ -1,0 +1,114 @@
+{
+  "read": "2026-12-04, after the owner said 'Reviews are done on both pages'",
+  "source": "the tours review page (artifact database, collection answers), answered by the owner 2026-12-04 between 14:47 and 14:55 UTC",
+  "answers": {
+    "w-drought": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-vegetation": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-terrain": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-wind-speed": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-wind-direction": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-spark-position": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-fireline-button": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-helitack-button": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-graph": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-map": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-burn-index": {
+      "choice": "approve",
+      "note": ""
+    },
+    "w-town-markers": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-rain-amount": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-storm-length": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-starting-water-level": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-levees": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-time-period": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-graph": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-gauge1": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-gauge2": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-gauge3": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-maps": {
+      "choice": "approve",
+      "note": ""
+    },
+    "f-map": {
+      "choice": "approve",
+      "note": "We should make a plan for how to enable navigation/pointing on the flood map"
+    },
+    "f-time-slider": {
+      "choice": "approve",
+      "note": ""
+    },
+    "gen-setup": {
+      "choice": "approve",
+      "note": "This is correct for now — we'll be rethinking this design choice as we proceed and test"
+    },
+    "gen-always": {
+      "choice": "approve",
+      "note": ""
+    },
+    "gen-switch": {
+      "choice": "approve",
+      "note": ""
+    }
+  }
+}
