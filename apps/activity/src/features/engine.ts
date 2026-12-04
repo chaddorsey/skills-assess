@@ -28,7 +28,7 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
-import { ENGINE_TIMING, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { createExternal } from "../engine/external/propose";
@@ -140,6 +140,29 @@ function createCard(region: HTMLElement, onAnswer: (questionId: string, choice: 
 
 const plain = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
 
+// ---- Plan 012, unit G12: the claim table for the external, behind `claims=1` ----
+//
+// A NEW page switch, off by default (in the style of `facts=1` and
+// `statements=1`). With it, on a page where the engine is mounted (wildfire,
+// `engine=causal`), the external is given wildfire's claim table: the
+// snapshot then carries `claims` (claim states, experiences, what is within
+// reach; menus only for named claims, of which the page names none) and a
+// proposal may carry a `pick` from a claim's menu, checked against the menu
+// derived from the record at that moment (engine/external/propose.ts,
+// claims/pick.ts). The switches the page knows are passed, so the menu marks a
+// move whose switch is off (G11 decision 6). It changes nothing the engine or
+// its policy does: only the external's snapshot and proposal check read it.
+// Without the switch (the default) the external is created exactly as before.
+// Without `engine=causal` there is no engine and so nothing to supply.
+export const CLAIMS_PARAM = "claims";
+export const claimsOn = (search: string): boolean => new URLSearchParams(search).get(CLAIMS_PARAM) === "1";
+
+// The page switches the engine's page knows, as G10's menu names them.
+export function knownSwitches(search: string): Partial<Record<PageSwitch, boolean>> {
+  const q = new URLSearchParams(search);
+  return { "engine=causal": true, family: q.get("family") !== null, "model=recorded": modelParam(search).kind === "recorded" };
+}
+
 // ---- Plan 004, unit S6: which engine, if any -----------------------------------
 
 // What the page's `engine` parameter asks of its simulation.
@@ -233,6 +256,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // Plan 009, unit M1: the same table the engine has, so the snapshot
     // carries `ideas` and a proposal may name an approved statement by id.
     statements: WILDFIRE_STATEMENT_POLICY,
+    // Plan 012, unit G12: wildfire's claim table, only with `claims=1`.
+    ...(claimsOn(window.location.search) ? { claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, switches: knownSwitches(window.location.search) } } : {}),
   });
   // `model=recorded:<name>`: the bundled file's proposals, replayed on their triggers. No network.
   let proposer: RecordedProposer | null = null;

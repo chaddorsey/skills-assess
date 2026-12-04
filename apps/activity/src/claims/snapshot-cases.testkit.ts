@@ -25,6 +25,7 @@ import { deriveFacts } from "../engine/facts/index";
 import { deriveState } from "../engine/state/index";
 import { buildSnapshot } from "../engine/external/snapshot";
 import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
+import { buildClaimsPart } from "./snapshot-part";
 import { loadedFixtures, type LoadedFixture } from "./load.testkit";
 import { lastPage } from "./reach-fixtures.testkit";
 
@@ -33,7 +34,17 @@ const CAUSAL_PAGES = new Set(["a2p3", "a2p5"]);
 
 export interface ClaimsSupplied {
   readonly interest?: MenuInterest;
+  // Plan 012, G12: the claims whose menus are carried ("all": every claim within reach).
+  readonly menusFor?: readonly string[] | "all";
 }
+
+// `menusFor` as the builder takes it: "all" is every claim within reach on the page.
+const menusOf = (claims: ClaimsSupplied, sim: "wildfire-model" | "flooding-model", entries: readonly EvidenceEntry[], page: string | null): { menusFor?: readonly string[] } => {
+  if (claims.menusFor === undefined) return {};
+  if (claims.menusFor !== "all") return { menusFor: claims.menusFor };
+  const [map, paths] = sim === "wildfire-model" ? [WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS] : [FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS];
+  return { menusFor: buildClaimsPart(entries, page, { map, paths }).reach.withinReach };
+};
 
 export function wildfireSnapshotOf(entries: readonly EvidenceEntry[], page: string | null, claims?: ClaimsSupplied): EngineSnapshot {
   const supported = page !== null && CAUSAL_PAGES.has(page);
@@ -60,13 +71,13 @@ export function wildfireSnapshotOf(entries: readonly EvidenceEntry[], page: stri
     questionsAsked: 0,
     openQuestion: null,
     entries,
-    ...(claims ? { claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, ...(claims.interest ? { interest: claims.interest } : {}) } } : {}),
+    ...(claims ? { claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, ...(claims.interest ? { interest: claims.interest } : {}), ...menusOf(claims, "wildfire-model", entries, page) } } : {}),
   });
 }
 
 export function floodSnapshotOf(entries: readonly EvidenceEntry[], page: string, claims?: ClaimsSupplied): FloodSnapshot {
   return claims
-    ? buildFloodSnapshot(entries, page, { map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS, ...(claims.interest ? { interest: claims.interest } : {}) })
+    ? buildFloodSnapshot(entries, page, { map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS, ...(claims.interest ? { interest: claims.interest } : {}), ...menusOf(claims, "flooding-model", entries, page) })
     : buildFloodSnapshot(entries, page);
 }
 

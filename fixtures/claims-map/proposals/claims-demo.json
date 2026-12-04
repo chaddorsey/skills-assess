@@ -1,0 +1,12 @@
+[
+  {
+    "when": "run-ended",
+    "index": 1,
+    "proposal": { "pick": { "claim": "ST-W-001", "move": "ladder:graph-tab" }, "intent": { "name": "notice", "target": "graph-tab", "rung": 1 } }
+  },
+  {
+    "when": "run-ended",
+    "index": 3,
+    "proposal": { "pick": { "claim": "ST-W-003", "move": "pose:card" }, "intent": { "name": "rival", "target": "ST-W-003", "rung": 6 } }
+  }
+]

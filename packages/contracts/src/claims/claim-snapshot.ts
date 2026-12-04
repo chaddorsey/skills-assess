@@ -9,7 +9,11 @@
 // snapshot schemas.
 //
 // What it holds: the four G6 headings per claim, the G7 experiences, G8's
-// facts on what is within reach, and G10's menu for each claim within reach.
+// facts on what is within reach, and G10's menu for each claim within reach
+// THAT THE CALLER NAMES (plan 012, unit G12, the owner's decision of
+// 2026-12-03 on G11's size question: "carry menus only for the claims the
+// caller names"). With none named no menu is carried, and `reach` still lists
+// every claim within reach, so a caller can ask for the menus it wants.
 // What it leaves out, so that no text reaches a reader: every `reason` and
 // `what` of a limit (authored sentences; `limited: true` says a list may be
 // incomplete), an experience's `detail` strings, an unobservable experience's
@@ -103,7 +107,10 @@ export interface ClaimsSnapshot {
     readonly withinReach: readonly string[];
     readonly claims: readonly ClaimReachSnapshot[];
   };
-  // G10: the menu of each claim within reach, in `withinReach` order. Never a choice.
+  // The claim ids the caller named for menus (plan 012, G12), as supplied, or [].
+  readonly menusFor: readonly string[];
+  // G10: the menu of each claim within reach that `menusFor` names, in
+  // `withinReach` order (a named claim not within reach has none). Never a choice.
   readonly menus: readonly TransitionMenu[];
 }
 

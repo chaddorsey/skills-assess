@@ -82,7 +82,7 @@ import {
   type MenuPick,
 } from "@hazbot/contracts";
 import { checkPick, type Carried } from "../../claims/pick";
-import type { ClaimsInput } from "../../claims/snapshot-part";
+import { buildClaimsPart, type ClaimsInput } from "../../claims/snapshot-part";
 import { checkPermission } from "../../actions/permissions";
 import { validateAction } from "../../actions/validate";
 import type { Engine } from "../index";
@@ -356,6 +356,20 @@ export function createExternal(opts: ExternalOptions): External {
     });
   };
 
+  // Plan 012, unit G12: the claims part a pick is checked against. It is the
+  // snapshot's part taken now, with the menu of the picked claim computed
+  // even when the caller did not name it in `menusFor` (the snapshot carries
+  // menus only for named claims; a pick is still held to its own claim's
+  // menu). A pick naming no claim of the map adds nothing, and checkPick
+  // refuses it as before.
+  const partForPick = (rawPick: unknown): ClaimsSnapshot | undefined => {
+    const input = claimsInput();
+    if (!input) return undefined;
+    const claim = isPlain(rawPick) && typeof rawPick.claim === "string" && input.map.claims.some((c) => c.id === rawPick.claim) ? [rawPick.claim] : [];
+    const menusFor = [...new Set([...(input.menusFor ?? []), ...claim])];
+    return buildClaimsPart(record.entries(), engine.status().page, { ...input, menusFor });
+  };
+
   // The ban on steering words applies until the student has set up two
   // different zones in a completed run.
   const steering = (): boolean => {
@@ -375,7 +389,7 @@ export function createExternal(opts: ExternalOptions): External {
 
   async function proposeUnsafe(input: unknown): Promise<ProposalResult> {
     const rawPick = isPlain(input) ? input.pick : undefined;
-    const claimsPart = opts.claims !== undefined && rawPick !== undefined ? snapshot().claims : undefined;
+    const claimsPart = opts.claims !== undefined && rawPick !== undefined ? partForPick(rawPick) : undefined;
     const v = validateProposal(input, { steering: steering(), ideas: opts.statements !== undefined, ...(claimsPart ? { claims: claimsPart } : {}) });
     // A pick that passed: what was picked, returned with the result (not recorded).
     const picked: { pick?: MenuPick } = claimsPart && v.ok && isPlain(rawPick) ? { pick: { claim: String(rawPick.claim), move: String(rawPick.move) } } : {};

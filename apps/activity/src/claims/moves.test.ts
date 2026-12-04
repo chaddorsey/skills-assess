@@ -91,7 +91,10 @@ describe("coverage of the code's moves", () => {
       const id = name.startsWith("tour-") ? `tour:${name.slice(5)}` : `script:${name}`;
       expect(byId.has(id), name).toBe(true);
     }
-    expect(Object.keys(floodAdapter.scripts ?? {})).toEqual(["tour"]);
+    // Plan 012, unit G12: flood's "claims-demo" (the worked demonstration's flood
+    // moment) joins "tour". It is an instance of attend:hazbot (its every action is
+    // one of that move's; sims/flooding-model/claims-demo.test.ts), not a new move.
+    expect(Object.keys(floodAdapter.scripts ?? {})).toEqual(["tour", "claims-demo"]);
   });
 });
 

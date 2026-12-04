@@ -2,8 +2,16 @@
 // `buildClaimsPart(entries, page, input)` runs the four folds of plan 012 over
 // the record (G6 deriveClaimStates, G7 deriveExperiences, G8
 // deriveClaimsWithinReach on the snapshot's page, G10 deriveTransitionMenu for
-// each claim within reach) and keeps only ids, seqs, closed words and setting
-// values (contracts claims/claim-snapshot.ts says what is dropped and why).
+// each claim within reach that the caller names in `menusFor`) and keeps only
+// ids, seqs, closed words and setting values (contracts
+// claims/claim-snapshot.ts says what is dropped and why).
+//
+// Plan 012, unit G12 (the owner's decision of 2026-12-03 on G11's size
+// question, "carry menus only for the claims the caller names"): menus are
+// carried only for the claims named in `menusFor`; with none named none is
+// carried (G11 carried one for every claim within reach: 17 to 54 KB of a 45
+// to 68 KB part, docs/completion/012-G11.md "Size"). `reach` still lists every
+// claim within reach, so a caller can ask for the menus it wants.
 // `claimsPartSchema(input)` is its JSON Schema fragment, exact all the way
 // down (no unknown key anywhere, ids as enums from the map, the paths and the
 // moves table), merged into wildfire's and flood's snapshot schemas.
@@ -56,6 +64,9 @@ export interface ClaimsInput {
   readonly switches?: Partial<Readonly<Record<PageSwitch, boolean>>>;
   // The moves table (default: G9's MOVES); for tests.
   readonly moves?: readonly MoveEntry[];
+  // Plan 012, G12: the claims whose menus are carried (claim ids of the map).
+  // Absent or empty: no menu is carried.
+  readonly menusFor?: readonly string[];
 }
 
 const heading = <P>(h: ClaimHeading<P>): ClaimSnapshotHeading<P> =>
@@ -85,6 +96,10 @@ export function buildClaimsPart(entries: readonly EvidenceEntry[], page: string 
     ];
     if (bad.length > 0) throw new Error(`buildClaimsPart: interest names no setting or statement of the ${map.sim} map: ${bad.map((b) => JSON.stringify(b.slice(0, 40))).join(", ")}`);
   }
+  // Menus are named by claim id only; anything else is refused, never carried.
+  const menusFor = [...(input.menusFor ?? [])];
+  const notClaims = menusFor.filter((x) => !map.claims.some((c) => c.id === x));
+  if (notClaims.length > 0) throw new Error(`buildClaimsPart: menusFor names no claim of the ${map.sim} map: ${notClaims.map((b) => JSON.stringify(String(b).slice(0, 40))).join(", ")}`);
   const states = deriveClaimStates(entries, map)!;
   const experiences = deriveExperiences(entries, map)!;
   const reach = deriveClaimsWithinReach(map, paths, states, experiences, page);
@@ -110,7 +125,8 @@ export function buildClaimsPart(entries: readonly EvidenceEntry[], page: string 
       withinReach: reach.withinReach,
       claims: reach.claims.map((c) => ({ id: c.id, inReach: c.inReach, evidence: c.evidence, reveals: c.page.reveals, outOfReachBecause: c.outOfReachBecause })),
     },
-    menus: reach.withinReach.map((id) => deriveTransitionMenu(map, paths, reach, id, options)),
+    menusFor,
+    menus: reach.withinReach.filter((id) => menusFor.includes(id)).map((id) => deriveTransitionMenu(map, paths, reach, id, options)),
   };
   // Plain JSON (drops undefined, copies everything).
   return JSON.parse(JSON.stringify(part)) as ClaimsSnapshot;
@@ -337,6 +353,7 @@ export function claimsPartSchema(input: Pick<ClaimsInput, "map" | "paths" | "mov
       states: arr(ref("claims-state")),
       experiences: arr(ref("claims-experience")),
       reach: obj({ order: { const: "claims-file" }, withinReach: arr(claim), claims: arr(ref("claims-reach")) }),
+      menusFor: arr(claim),
       menus: arr(ref("claims-menu")),
     }),
   };

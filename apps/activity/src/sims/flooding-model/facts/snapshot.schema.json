@@ -3696,6 +3696,7 @@
         "states",
         "experiences",
         "reach",
+        "menusFor",
         "menus"
       ],
       "additionalProperties": false,
@@ -3775,6 +3776,12 @@
                 "$ref": "#/$defs/claims-reach"
               }
             }
+          }
+        },
+        "menusFor": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-id"
           }
         },
         "menus": {

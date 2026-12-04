@@ -6,11 +6,14 @@
 // sit under fixtures/claims-map/, not under fixtures/wildfire-model/engine/
 // proposals/, so the page's bundled library (library.ts) does not hold them:
 // nothing new is selectable on a student's page (docs/completion/012-G11.md).
+// (Plan 012, G12 bundles one other file of that folder, claims-demo.json, for
+// the worked demonstration: engine/external/claims-demo.test.ts.)
 // No model, no network: guardNetwork() below.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ENGINE_TIMING, MOVES, PROPOSAL_REJECTIONS, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, type ClaimsSnapshot } from "@hazbot/contracts";
 import { checkPick } from "../../claims/pick";
+import { buildClaimsPart } from "../../claims/snapshot-part";
 import { createRecordedProposer, parseRecordedFile, type RecordedProposal } from "./recorded";
 import { FAIR, RESULTS, guardNetwork, load, runFor, sparks, type World } from "./world.testkit";
 
@@ -29,20 +32,25 @@ const itemsOf = (name: string): readonly RecordedProposal[] => {
 // a2p3, the statement table and the claim table, policy off; sparks and one
 // fair run (default zone against Medium Drought), so the first run's end fires
 // the file. Returns the world and the snapshot's claims part as the proposer
-// saw it (taken just before the run ended is the same: nothing in between).
+// saw it (taken just before the run ended is the same: nothing in between),
+// with the menu of every claim within reach computed (plan 012, G12: the
+// snapshot itself carries menus only for named claims, and CLAIMS names none).
 async function replay(name: string, opts: { claims?: boolean } = {}): Promise<{ w: World; results: unknown[]; part: ClaimsSnapshot | undefined }> {
   const w = load({ policy: false, statements: true, ...(opts.claims === false ? {} : { claims: CLAIMS }) });
   const p = createRecordedProposer({ record: w.record, external: w.external, items: itemsOf(name), schedule: w.clock.schedule, debounceMs: DEBOUNCE });
   sparks(w);
   await runFor(w, FAIR, [RESULTS.FLAT_1, RESULTS.MEDIUM]);
-  const part = w.external.snapshot().claims;
+  const bare = w.external.snapshot().claims;
+  const part = bare && buildClaimsPart(w.record.entries(), bare.page, { ...CLAIMS, menusFor: bare.reach.withinReach });
   await w.clock.advance(DEBOUNCE + 1);
   return { w, results: p.status().results.map((r) => r.result), part };
 }
 
 describe("the state the picks are made in (a2p3 after one fair run)", () => {
   it("ST-W-003 is within reach and its menu holds ladder:graph-tab, pose:card and attend:hazbot, each usable now; ST-W-021 is not within reach; ST-W-006's pose:card cannot be used here", async () => {
-    const { part } = await replay("pick-ladder");
+    const { w, part } = await replay("pick-ladder");
+    // G12: the snapshot the proposer is shown names no menu, so carries none.
+    expect(w.external.snapshot().claims).toMatchObject({ menusFor: [], menus: [] });
     expect(part!.reach.withinReach).toEqual(["ST-W-003", "ST-W-006", "ST-W-008", "ST-W-010", "ST-W-011", "ST-W-012", "ST-W-013", "ST-W-014", "ST-W-015", "ST-W-016", "ST-W-018", "ST-W-020"]);
     const menu = part!.menus.find((m) => m.claim === "ST-W-003")!;
     expect(menu.items.map((i) => i.move)).toEqual(["ladder:thinking-box", "ladder:graph-tab", "ladder:graph-line", "ladder:burned-region", "pose:card", "pose:sibling-sign", "attend:hazbot", "attend:sibling", "reveal:graph"]);
@@ -150,6 +158,15 @@ describe("checkPick, directly", () => {
     // A menu item whose channels hold no `proposal` (flood's, and wildfire's script-only moves) cannot be picked.
     const scriptOnly = { ...part!, menus: part!.menus.map((m) => ({ ...m, items: m.items.map((i) => (i.move === "attend:hazbot" ? { ...i, channels: ["script" as const] } : i)) })) };
     expect(checkPick(scriptOnly, { claim: "ST-W-003", move: "attend:hazbot" }, { form: "actions", types: ["pointAt"] })).toMatchObject({ ok: false, code: "pick-not-available" });
+    // Plan 012, G12: held to the script channel (flood's demonstration), the same item passes.
+    expect(checkPick(scriptOnly, { claim: "ST-W-003", move: "attend:hazbot" }, { form: "actions", types: ["pointAt"] }, MOVES, "script")).toEqual({ ok: true, pick: { claim: "ST-W-003", move: "attend:hazbot" } });
+    // G12: a part that does not carry the picked claim's menu refuses the pick, never passes it.
+    const without = { ...part!, menusFor: [], menus: part!.menus.filter((m) => m.claim !== "ST-W-003") };
+    expect(checkPick(without, { claim: "ST-W-003", move: "ladder:graph-tab" }, { form: "intent", target: "graph-tab" })).toEqual({
+      ok: false,
+      code: "pick-not-on-menu",
+      reason: "pick-not-on-menu: no menu was computed for ST-W-003 (the part's menusFor: none)",
+    });
     // Every move a menu offers on wildfire has a form checkPick can match: a ladder target, a posing, or actions.
     for (const m of MOVES.filter((x) => x.menu.offered && x.where.some((w) => w.sim === "wildfire-model"))) {
       expect(["ladder-target", "statement-posing", "action", "family"], m.id).toContain(m.kind);

@@ -43,8 +43,16 @@ describe("facts=1: the claims part on flood's debug handle", () => {
     expect(s.claims.sim).toBe("flooding-model");
     expect(s.claims.page).toBe(PAGE);
     expect(s.claims.interest).toBeNull();
+    // Plan 012, G12: no menu unless one is named; reach still lists what is within reach.
+    expect(s.claims.menusFor).toEqual([]);
+    expect(s.claims.menus).toEqual([]);
+    expect(s.claims.reach.withinReach.length).toBeGreaterThan(0);
+    const named = debug.snapshot({ claims: true, menusFor: s.claims.reach.withinReach });
+    expect(named).toEqual(buildFloodSnapshot(r.entries(), PAGE, { map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS, menusFor: s.claims.reach.withinReach }));
+    expect(checkSchema(schema, named)).toEqual([]);
+    expect(named.claims.menus.map((m: { claim: string }) => m.claim)).toEqual(s.claims.reach.withinReach);
     // Flood's menus offer nothing a proposal can set going (no engine, no proposer).
-    for (const m of s.claims.menus) for (const i of m.items) expect(i.channels, `${m.claim} ${i.move}`).not.toContain("proposal");
+    for (const m of named.claims.menus) for (const i of m.items) expect(i.channels, `${m.claim} ${i.move}`).not.toContain("proposal");
 
     const withInterest = debug.snapshot({ claims: true, interest: { settings: ["storm-length"] } });
     expect(withInterest.claims.interest).toEqual({ settings: ["storm-length"], statements: [] });

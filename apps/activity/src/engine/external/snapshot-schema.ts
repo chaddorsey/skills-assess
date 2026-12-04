@@ -194,7 +194,7 @@ export const SNAPSHOT_OPTIONAL_FIELDS: readonly SnapshotField[] = [
   {
     key: "claims",
     schema: CLAIMS_PART.schema,
-    doc: "Plan 012, G11, only with a claim table: per claim the four headings (predicted, produced, consulted, stated) with their pieces as ids, seqs and setting values; the experiences; what is within reach on this page and why each other claim is not; and for each claim within reach the menu of moves, least help first, with what each would feed and why any cannot be used now. Never a choice, never a student's words.",
+    doc: "Plan 012, G11, only with a claim table: per claim the four headings (predicted, produced, consulted, stated) with their pieces as ids, seqs and setting values; the experiences; what is within reach on this page and why each other claim is not; and, for each claim within reach that the caller names in menusFor (plan 012, G12; none named, none carried), the menu of moves, least help first, with what each would feed and why any cannot be used now. Never a choice, never a student's words.",
   },
 ];
 

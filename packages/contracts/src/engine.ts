@@ -1392,7 +1392,8 @@ export interface EngineSnapshot {
   readonly truncatedPaths: readonly string[];
   // Plan 012, unit G11: present ONLY when the snapshot is taken with a claim
   // table (createExternal's `claims`): the claim states, the experiences, what
-  // is within reach and the menu per claim within reach. Absent otherwise, so
+  // is within reach and the menu per claim within reach that the caller names
+  // (plan 012, G12: `menusFor`; none named, none carried). Absent otherwise, so
   // the snapshot is byte-identical to what it was before G11.
   readonly claims?: ClaimsSnapshot;
 }

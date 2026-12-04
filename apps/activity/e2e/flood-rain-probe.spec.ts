@@ -82,7 +82,7 @@ async function installSampler(page: Page): Promise<void> {
   await floodFrame(page).evaluate(() => {
     const w = window as any;
     if (w.__g7b) return;
-    const st = { rows: [] as any[], frames: 0, maxTimeJump: 0, backwards: 0, lastTime: null as number | null, lastKey: "" };
+    const st = { rows: [] as any[], frames: 0, maxTimeJump: 0, backwards: 0, lastTime: null as number | null, lastKey: "", error: null as string | null };
     w.__g7b = st;
     const loop = () => {
       try {

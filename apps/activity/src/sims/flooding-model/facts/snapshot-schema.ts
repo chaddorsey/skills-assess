@@ -317,7 +317,7 @@ export const FLOOD_SNAPSHOT_OPTIONAL_FIELDS: readonly FloodSnapshotField[] = [
   {
     key: "claims",
     schema: CLAIMS_PART.schema,
-    doc: "Plan 012, G11, only with flood's claim table: per claim the four headings with their pieces as ids, seqs and setting values; the experiences; what is within reach on this page and why each other claim is not; and for each claim within reach the menu of moves, least help first. Flood has no proposer: nothing carries out a pick from it.",
+    doc: "Plan 012, G11, only with flood's claim table: per claim the four headings with their pieces as ids, seqs and setting values; the experiences; what is within reach on this page and why each other claim is not; and, for each claim within reach that the caller names in menusFor (plan 012, G12; none named, none carried), the menu of moves, least help first. Flood has no proposer: nothing carries out a pick from it.",
   },
 ];
 

@@ -17,12 +17,21 @@
 // statement row's rules): a pick that passes is handed on unchanged and may
 // still be refused there, with that path's own reason.
 //
+// Plan 012, unit G12: menus are carried only for the claims a caller names
+// (snapshot-part.ts `menusFor`), so the part handed here must carry the menu
+// of the picked claim; the wildfire external computes it for the check even
+// when the proposer was not shown it (propose.ts). A part without it is
+// refused `pick-not-on-menu` ("no menu was computed"), never passed.
+// `channel` (default `proposal`): who sets the move going. Flood has no
+// proposal path, so its demonstration (G12) checks a script's pick with
+// `script`: the same check, held to the script channel.
+//
 // Not checked (stated in docs/completion/012-G11.md): that an attention
 // move's target is one of the claim's items. The pairing of an anchor with a
 // G3 item is G9's prose reading (claim-moves.ts POINTABLE_BASIS); unit G14
 // makes the affordance table exact, and this check can then use it.
 // Pure: no clock, no record.
-import { ACTION_SPECS, MOVES, type ActionType, type ClaimsSnapshot, type MenuPick, type MoveEntry, type ProposalRejection } from "@hazbot/contracts";
+import { ACTION_SPECS, MOVES, type ActionType, type ClaimsSnapshot, type MenuPick, type MoveChannel, type MoveEntry, type ProposalRejection } from "@hazbot/contracts";
 
 export type PickRejection = Extract<ProposalRejection, "invalid-pick" | "pick-not-within-reach" | "pick-not-on-menu" | "pick-not-available" | "pick-mismatch">;
 
@@ -46,7 +55,7 @@ const q = (x: unknown): string => {
 // The engine target a ladder-target move names (its id is `ladder:<target>`).
 const ladderTarget = (m: MoveEntry): string | null => (m.kind === "ladder-target" && m.id.startsWith("ladder:") ? m.id.slice("ladder:".length) : null);
 
-export function checkPick(part: ClaimsSnapshot, pick: unknown, carried: Carried, moves: readonly MoveEntry[] = MOVES): PickCheck {
+export function checkPick(part: ClaimsSnapshot, pick: unknown, carried: Carried, moves: readonly MoveEntry[] = MOVES, channel: Extract<MoveChannel, "proposal" | "script"> = "proposal"): PickCheck {
   if (!isPlain(pick)) return no("invalid-pick", `pick must be an object {claim, move}, got ${q(pick)}`);
   const extra = Object.keys(pick).filter((k) => k !== "claim" && k !== "move");
   if (extra.length > 0) return no("invalid-pick", `pick has unknown key(s): ${extra.map(q).join(", ")}`);
@@ -59,7 +68,8 @@ export function checkPick(part: ClaimsSnapshot, pick: unknown, carried: Carried,
     const why = reach.outOfReachBecause.map((r) => (r.kind === "requires" ? `requires ${r.to} (${r.edge}, ${r.status})` : r.kind === "any-of" ? `any-of ${r.group}` : r.kind === "page" ? `page ${r.reveals}` : `evidenced (${r.headings.join(", ")})`));
     return no("pick-not-within-reach", `${claim} is not within reach on page ${part.page ?? "none"}: ${why.join("; ")}`);
   }
-  const menu = part.menus.find((m) => m.claim === claim)!;
+  const menu = part.menus.find((m) => m.claim === claim);
+  if (!menu) return no("pick-not-on-menu", `no menu was computed for ${claim} (the part's menusFor: ${part.menusFor.join(", ") || "none"})`);
   const item = menu.items.find((i) => i.move === move);
   const entry = moves.find((m) => m.id === move);
   if (!item) {
@@ -68,7 +78,7 @@ export function checkPick(part: ClaimsSnapshot, pick: unknown, carried: Carried,
     return no("pick-not-on-menu", `${move} is not on the menu of ${claim} on page ${part.page ?? "none"} (the menu: ${menu.items.map((i) => i.move).join(", ")})`);
   }
   if (item.notNow.length > 0) return no("pick-not-available", `${move} for ${claim} cannot be used now: ${item.notNow.map((n) => n.kind).join(", ")}`);
-  if (!item.channels.includes("proposal")) return no("pick-not-available", `${move} cannot be set going by a proposal (its channels: ${item.channels.join(", ") || "none"})`);
+  if (!item.channels.includes(channel)) return no("pick-not-available", `${move} cannot be set going by a ${channel} (its channels: ${item.channels.join(", ") || "none"})`);
   if (!entry) return no("pick-not-on-menu", `no such move ${q(move)} in the moves table`);
 
   const target = ladderTarget(entry);

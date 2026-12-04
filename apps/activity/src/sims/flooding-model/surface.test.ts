@@ -105,6 +105,6 @@ describe("flood's scripts", () => {
     expect(s.errors).toEqual([]);
     expect(s.run).not.toBeNull();
     const none = mountScript(dispatcher, stream, floodAdapter, "?script=fixture-cross");
-    expect(none.errors).toEqual([{ line: 0, message: 'no script is named "fixture-cross" for the simulation "flooding-model" (known: tour)' }]);
+    expect(none.errors).toEqual([{ line: 0, message: 'no script is named "fixture-cross" for the simulation "flooding-model" (known: tour, claims-demo)' }]);
   });
 });

@@ -19,7 +19,8 @@
 // Plan 012, unit G11: with flood's claim table (the third argument) the
 // snapshot also carries `claims`, written last: the claim states, the
 // experiences, what is within reach on this page and the menu per claim within
-// reach (claims/snapshot-part.ts; ids, seqs and closed words only). Without it
+// reach that the caller names (`menusFor`, plan 012 G12; none named, none
+// carried) (claims/snapshot-part.ts; ids, seqs and closed words only). Without it
 // nothing is computed and the bytes are what they were. Flood has no proposer:
 // nothing can carry out a pick from this menu (docs/completion/012-G11.md).
 import {

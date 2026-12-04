@@ -17,7 +17,9 @@ const proposer = (w: World, items: readonly RecordedProposal[]) =>
 describe("the library: recorded files are bundled", () => {
   it("holds the checked-in files by name, and every one parses", () => {
     // Plan 009 amendment 11 (the owner's leave, 2026-12-02): "statement-rival" joins the list.
-    expect(Object.keys(RECORDED_PROPOSALS).sort()).toEqual(["graph-notice", "rejections", "statement-rival"]);
+    // Plan 012, unit G12 (the owner's leave, 2026-12-03, G11 decision 3): "claims-demo"
+    // (fixtures/claims-map/proposals/claims-demo.json, the worked demonstration) joins it.
+    expect(Object.keys(RECORDED_PROPOSALS).sort()).toEqual(["claims-demo", "graph-notice", "rejections", "statement-rival"]);
     for (const [name, json] of Object.entries(RECORDED_PROPOSALS)) expect(parseRecordedFile(json), name).toMatchObject({ ok: true });
   });
   it("graph-notice.json is one notice on the graph tab at the first run's end", () => {

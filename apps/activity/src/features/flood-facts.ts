@@ -12,6 +12,9 @@
 // `interest`, an input never derived) supplies flood's claim table, and the
 // snapshot then also carries `claims` (states, experiences, what is within
 // reach, the menus). `snapshot()` with no argument is what it was.
+// Plan 012, unit G12: menus are carried only for the claims named in
+// `menusFor` (the owner's decision on G11's size question); with none named,
+// none is carried.
 //
 // Plan 011, unit F7 (decisions D6, D8, D10): with the switch on, the page
 // also records each run's time course. In its handler of the simulation's own
@@ -67,6 +70,8 @@ export interface FloodFactsHandle {
 export interface FloodSnapshotOptions {
   readonly claims?: boolean;
   readonly interest?: MenuInterest;
+  // Plan 012, G12: the claim ids whose menus are carried.
+  readonly menusFor?: readonly string[];
 }
 
 // The read of a finished run's series (the bridge's flood reader by default).
@@ -134,7 +139,12 @@ export function mountFloodFacts(
     facts: () => JSON.parse(JSON.stringify(deriveFloodFacts(record.entries(), page))) as FloodFacts,
     snapshot: (options?: FloodSnapshotOptions) =>
       options?.claims === true
-        ? buildFloodSnapshot(record.entries(), page, { map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS, ...(options.interest ? { interest: options.interest } : {}) })
+        ? buildFloodSnapshot(record.entries(), page, {
+            map: FLOOD_CLAIM_MAP,
+            paths: FLOOD_CLAIM_PATHS,
+            ...(options.interest ? { interest: options.interest } : {}),
+            ...(options.menusFor ? { menusFor: options.menusFor } : {}),
+          })
         : buildFloodSnapshot(record.entries(), page),
     timeCourseLog: () => log.map((l) => ({ ...l })),
   };
