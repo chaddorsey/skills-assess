@@ -108,3 +108,59 @@ such a hold as "both sides not used".
   was not measured.
 - That a tool used at the same places in two runs leaves the runs otherwise comparable (the tool's effect on burned
   area is the same in both) is assumed, not measured.
+
+## R3 (2026-12-04): the same tool at different places counts (the owner's ruling 11)
+
+Done by a delegated agent (Claude Fable 5.2) for the orchestrator. `docs/completion/OWNER-RULINGS-2026-12-04.md` row 11
+put this note's three questions ("For the owner" above) to the owner. The answer, verbatim: "1) Same tool different
+places -- the others not". So: (1) yes; (2) a fire line and a helitack against the fire line only: no, unchanged; (3)
+two zones of one run that used a tool: no, unchanged. This widens R2's narrow reading of ruling 6.
+
+**What is correct, checked against the code.** R2's note had suggested a data change to `values: ["not used",
+"used"]` plus the zone guard. That is NOT what was done, because `scripts/pedagogy-reveal.mjs` (`availability`)
+treats a tool hold whose values include anything but "not used" as needing the tool on the page: it would have
+changed `availableOn` of the twelve claims (and so reach and menus) on every page without tools. Instead the data keep
+`same: true` and `apps/activity/src/claims/reveal.ts` `holdOk` changes: for a tool held the same, two different runs
+hold when the tool's value is the same in both ("used" in both or "not used" in both), wherever it was placed. Two
+zones of one run still hold only when the tool was not used (R2's guard, unchanged). A levee held the same still needs
+the same places (no such hold exists in either simulation's data today; levee holds are `values`). The 24
+`same: true` tool holds belong to exactly the twelve claims that name no tool (ST-W-001, 006, 008, 010, 011, 016, 018,
+021, 024, 027, 028, 049; the seven that point at them follow). Claims that name a tool (vary, or `values: ["used"]`
+holds: ST-W-036, 037, 039, 041, 044, 045, 050) and the relative "used at another place" reading are untouched.
+A different set of tools in each run still keeps the pair out (each tool must be used in both or in neither).
+
+**Changed.**
+
+- `apps/activity/src/claims/reveal.ts`: `holdOk` (above) and the header comment.
+- `docs/pedagogy/store/authored/reveal-wildfire.json`: `owner_rulings` gains the ruling 11 entry (question, verbatim
+  words, date, that it widens ruling 6's narrow implementation, the reading applied); the ruling 6 entry keeps its
+  text and gains "[Widened on 2026-12-04 by the owner's ruling 11 ...]"; each of the twelve entries' `basis.hold`
+  gains a reading quoting ruling 11. No hold changed.
+- Generated: `docs/pedagogy/review/reveal-wildfire.md` (the rulings and readings). `claim-map.ts` unchanged.
+- `apps/activity/src/claims/reveal.test.ts`: R2's "still no piece: the fire line moved, a tool used in one run only,
+  or a different tool in each" (which pinned the narrow reading) is replaced by three tests: the same tool at
+  different places is a piece (runs 1-2, ST-W-006; checked to fail on the previous `holdOk`); a tool used in one run
+  only is no piece; a fire line and a helitack against the fire line only (at a different place, and at the same
+  place) is no piece, nor a different tool in each run. The zones test ("two zones of one run that used a tool are
+  still no piece") is unchanged except its title.
+- `scripts/pedagogy-reveal.test.mjs`: asserts the ruling 11 entry and the "Widened" mark.
+
+**Fixtures that changed** (`HAZBOT_WRITE_FIXTURES=1`):
+
+- `fixtures/claims-map/claims-wildfire-synthetic.expected.json`: ST-W-001, ST-W-010 and ST-W-027 each gain one
+  produced piece, a4p4 runs 2 and 4 (drought No -> Medium), which both used a fire line and a helitack drop, at
+  different places (record seqs 65/66 against 75/76).
+- `fixtures/claims-map/snapshots/claims-wildfire-synthetic.claims.json`: the same three pieces in the claims part.
+- Nothing else: `fixtures/wildfire-model` and `fixtures/flooding-model` unchanged.
+
+**Gates (R3).** `tsc --noEmit` exit 0 in all five packages; vitest contracts 52, stage 336, sim-host 118, reporting
+148, activity 2352 passed / 2 skipped (2350 after G15b, +2 here: three tests replace one); `test:scripts` 217 pass;
+`check-no-notify` ok; `pedagogy-check` 21 passed; `pedagogy-reveal --check` passed; gate C exit 0 with the two
+fixture changes above; replay sha1 `2a61529c5f1cd0d14aecd0c99046b66b5d2423a1`.
+
+### Not verified (R3)
+
+- No browser run; no real student record. The new pieces are seen on the synthetic fixture and built records only.
+- That two runs with the same tool at different places are otherwise comparable (the tool's effect on burned area
+  differs with its place) is the owner's ruling, not a measurement; nothing here measures it.
+- No e2e spec reads these claims' produced pieces (as for R2); none needs a rerun for R3.

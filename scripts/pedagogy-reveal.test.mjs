@@ -302,6 +302,9 @@ test('the owner\'s rulings of 2026-12-03 (plan 012 G10b): either tool, tools hel
   for (const x of noTool) assert.deepEqual(requirements(x, { ...ctxW.pages.find((p) => p.id === 'a4p4'), tools: [] }, d.named).filter((r) => r.what.startsWith('tool ')), [], x.id);
   assert.ok(d.owner_rulings.some((r) => r.startsWith('The owner, 2026-12-04') && r.includes('"Pairs of runs using the same tool can count as evidence."')));
   assert.ok(d.owner_rulings.some((r) => r.startsWith('G10b reading 2, tools held:') && r.includes('[Superseded in part on 2026-12-04')));
+  // Plan 012 R3: the owner's ruling 11 widens ruling 6 (same tool, different places); the holds stay `same: true`.
+  assert.ok(d.owner_rulings.some((r) => r.includes('ruling 11') && r.includes('"1) Same tool different places -- the others not"')));
+  assert.ok(d.owner_rulings.some((r) => r.includes('ruling 6') && r.includes("[Widened on 2026-12-04 by the owner's ruling 11")));
   // Reading 3: ST-W-001 compares four drought levels, any two; minimumRuns stays 2 and it is offered in full on every page.
   const st1 = entry(d, 'ST-W-001');
   assert.deepEqual(st1.vary[0].compare, [['No Drought'], ['Mild Drought'], ['Medium Drought'], ['Severe Drought']]);

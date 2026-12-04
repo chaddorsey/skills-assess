@@ -199,15 +199,30 @@ describe("pairs of runs using the same tool (R2, the owner's ruling 6)", () => {
     run(s, a4p4(20), () => (line(s), drop(s)), 3);
     expect(runsOf(deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!, "ST-W-006")).toEqual([[1, 2]]);
   });
-  it("still no piece: the fire line moved, a tool used in one run only, or a different tool in each", () => {
-    const s = new Session("reveal-tool-differs", "a4p4");
+  // Plan 012 R3 (the owner's ruling 11, "1) Same tool different places -- the
+  // others not"): R2's "the fire line moved: no piece" is now a piece.
+  it("R3: the same tool at different places in the two runs is a piece", () => {
+    const s = new Session("reveal-tool-moved", "a4p4");
     run(s, a4p4(0), () => lineAt(s, 0.3), 3);
-    run(s, a4p4(20), () => lineAt(s, 0.5), 3); // moved: 1-2 no piece
-    run(s, a4p4(20), () => (lineAt(s, 0.3), drop(s)), 3); // 1-3: a helitack in run 3 only; 2-3: moved and a helitack
-    run(s, a4p4(0), () => drop(s), 3); // 1-4: a fire line in 1, a helitack in 4; 3-4: a fire line in 3 only
+    run(s, a4p4(20), () => lineAt(s, 0.5), 3);
+    expect(runsOf(deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!, "ST-W-006")).toEqual([[1, 2]]);
+  });
+  it("R3: a tool used in one run only is still no piece", () => {
+    const s = new Session("reveal-tool-one-only", "a4p4");
+    run(s, a4p4(0), () => lineAt(s, 0.3), 3);
+    run(s, a4p4(20), () => {}, 3);
+    run(s, a4p4(0), () => drop(s), 3); // 2-3: a helitack in run 3 only (1-3 differ in no factor)
     expect(runsOf(deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!, "ST-W-006")).toEqual([]);
   });
-  it("two zones of one run that used a tool are still no piece (ST-W-001 zones); the same zones in a run without one are", () => {
+  it("R3: a fire line and a helitack drop against the fire line only is still no piece; nor a different tool in each", () => {
+    const s = new Session("reveal-tool-set-differs", "a4p4");
+    run(s, a4p4(0), () => (lineAt(s, 0.3), drop(s)), 3);
+    run(s, a4p4(20), () => lineAt(s, 0.5), 3); // 1-2: the helitack in run 1 only
+    run(s, a4p4(20), () => lineAt(s, 0.3), 3); // 1-3: the same, the line at the same place
+    run(s, a4p4(0), () => drop(s), 3); // 2-4, 3-4: a fire line in one, a helitack in the other
+    expect(runsOf(deriveClaimStates(s.entries(), WILDFIRE_CLAIM_MAP)!, "ST-W-006")).toEqual([]);
+  });
+  it("two zones of one run that used a tool are still no piece (ST-W-001 zones, R2 and R3); the same zones in a run without one are", () => {
     const s = new Session("reveal-zones-tool", "a4p4");
     const zones = (d0: string, d1: string) => ({ zones: [plains(d0), plains(d1), plains(d1)], sparks: SPARKS3, mph: 0, preset: "townsThreeZone" });
     run(s, zones("Mild Drought", "Medium Drought"), () => line(s), 3);

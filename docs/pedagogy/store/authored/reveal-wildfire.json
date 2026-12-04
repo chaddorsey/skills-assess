@@ -14,7 +14,8 @@
   "G10b reading 2, tools held: every entry with conditions that names no tool (ST-W-001, 006, 008, 010, 011, 016, 018, 021, 024, 027, 028, 049) holds fireline-button and helitack-button at not used, so a run with a fire line or a helitack drop is not paired with a run without one, nor with another run that used one (before: tools not named were free). The claims that point at one of these (ST-W-003, 012, 013, 014, 015, 020, 022) follow it. [Superseded in part on 2026-12-04 by the owner's ruling 6 (\"Pairs of runs using the same tool can count as evidence.\", below): two runs that used the same tools at the same places are paired now.]",
   "G10b reading 3, ST-W-001: drought is compared in four groups, one per level, marked anyTwo: any two different drought levels are a comparison, so Mild against Medium counts (before: No Drought against any drier level). minimumRuns stays 2; availableOn is unchanged (every page offers at least two levels).",
   "G10b reading 4: ST-W-036 keeps its conditions; the produced heading cannot be derived for it (the model time of a move is not in the record), and the owner accepted that.",
-  "The owner, 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), asked whether a pair of runs with the same tool used in both counts as evidence (G10b reading 2 dropped such pairs). The answer, verbatim: \"Pairs of runs using the same tool can count as evidence.\" It supersedes, in part, the owner's ruling of 2026-12-03 on G10b reading 2 (the entries above, kept as written). Applied in plan 012 R2 (docs/completion/012-R2-same-tool-pairs.md), on the narrowest reading: the twelve entries that name no tool hold fireline-button and helitack-button the same (same: true) instead of at not used. Two different runs are paired when each tool was not used in either, or used in both at exactly the same places (the same fire lines, the same helitack drops); a tool used in one run only, or moved, still keeps the pair out. Two zones of one run are still paired only when the run used no tool (a tool's places are one list per run, so they cannot be held alike between its zones: apps/activity/src/claims/reveal.ts holdOk). Not decided by the owner: whether pairs that used the same tool at different places should also count (docs/completion/012-R2-same-tool-pairs.md, For the owner)."
+  "The owner, 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), asked whether a pair of runs with the same tool used in both counts as evidence (G10b reading 2 dropped such pairs). The answer, verbatim: \"Pairs of runs using the same tool can count as evidence.\" It supersedes, in part, the owner's ruling of 2026-12-03 on G10b reading 2 (the entries above, kept as written). Applied in plan 012 R2 (docs/completion/012-R2-same-tool-pairs.md), on the narrowest reading: the twelve entries that name no tool hold fireline-button and helitack-button the same (same: true) instead of at not used. Two different runs are paired when each tool was not used in either, or used in both at exactly the same places (the same fire lines, the same helitack drops); a tool used in one run only, or moved, still keeps the pair out. Two zones of one run are still paired only when the run used no tool (a tool's places are one list per run, so they cannot be held alike between its zones: apps/activity/src/claims/reveal.ts holdOk). Not decided by the owner: whether pairs that used the same tool at different places should also count (docs/completion/012-R2-same-tool-pairs.md, For the owner). [Widened on 2026-12-04 by the owner's ruling 11 (below): the same tool at different places counts too.]",
+  "The owner, 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), was asked, after plan 012 R2 had applied ruling 6 on its narrowest reading: (a) should a pair count when both runs used the same tool at different places; (b) should a run with a fire line and helitack count against a run with only the fire line; (c) should two zones of one run that used a tool count. The answer, verbatim: \"1) Same tool different places -- the others not\". So (a) yes, (b) no, (c) no. It widens ruling 6's narrow implementation (R2, above). Applied in plan 012 R3 (docs/completion/012-R2-same-tool-pairs.md, section R3): the twelve entries that name no tool keep fireline-button and helitack-button held the same (same: true); for a tool held the same, two different runs now hold when the tool was used in neither or in both, wherever it was placed (apps/activity/src/claims/reveal.ts holdOk; a levee held the same still needs the same places). A tool used in one run only, or a different set of tools in each run, still keeps the pair out; two zones of one run still pair only when the run used no tool. The claims that name a tool, and the relative reading (\"used at another place\"), are unchanged."
  ],
  "repeatedRuns": {
   "statement": "Repeated runs of the same comparison are stronger evidence than a single run of it, toward the critical-thinking level the evidence is read for (the owner: \"multiple ranks higher as evidence toward the appropriate critical thinking level\").",
@@ -388,6 +389,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [
@@ -577,6 +582,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [
@@ -793,6 +802,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [
@@ -966,6 +979,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [
@@ -1151,6 +1168,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [
@@ -1373,6 +1394,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [
@@ -1546,6 +1571,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [
@@ -1720,6 +1749,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [
@@ -1928,6 +1961,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [
@@ -2112,6 +2149,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [
@@ -2288,6 +2329,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [
@@ -3254,6 +3299,10 @@
      {
       "kind": "reading",
       "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 6), verbatim: \"Pairs of runs using the same tool can count as evidence.\" On the narrowest reading the fire line and the helitack are held the same: not used in either run, or used in both at the same places (plan 012 R2). Before (2026-12-03, G10b reading 2): held at not used."
+     },
+     {
+      "kind": "reading",
+      "reason": "The owner's ruling of 2026-12-04 (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 11), verbatim: \"1) Same tool different places -- the others not\". It widens ruling 6's narrow reading (plan 012 R3): the fire line and the helitack are held the same when each is not used in either run or used in both, at any places. A tool used in one run only still keeps the pair out, and two zones of one run still pair only when the run used no tool."
      }
     ],
     "read": [

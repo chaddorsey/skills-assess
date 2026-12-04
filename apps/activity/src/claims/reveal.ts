@@ -28,9 +28,13 @@
 //    count as evidence." Read narrowly, those claims now hold both tools the
 //    same (`same: true`): two runs pair when each tool was used in neither, or
 //    in both at exactly the same places; a tool used in one run only, or moved,
-//    still keeps the pair out.
+//    still keeps the pair out. Plan 012 R3: the owner's ruling 11 of 2026-12-04,
+//    verbatim: "1) Same tool different places -- the others not". A tool held
+//    the same now holds across two runs when used in both or in neither,
+//    wherever it was placed; a tool used in one run only, a different set of
+//    tools in each run, and two zones of a run that used a tool still do not.
 //  - A `hold` with `same: true` holds when both sides have the same known value;
-//    for a placed thing (fire line, helitack, levee) also at the same places.
+//    for a levee also at the same places (a tool: any places, since R3).
 //    Two zones of ONE run hold a placed thing the same only when it was not
 //    used or placed (plan 012 R2): its places are one list for the whole run,
 //    so they cannot be told alike between two of its zones, and the owner's
@@ -200,8 +204,12 @@ function holdOk(h: ClaimRevealHold, a: Side, b: Side): boolean {
   if (h.id === "spark-position" && (va === "unknown" || va === "mixed")) return false;
   if ("same" in h) {
     if (!PLACED.includes(h.id)) return va === vb;
-    // Plan 012 R2: within one run (two zones) only when not used; across two runs, the same places.
+    // Plan 012 R2: within one run (two zones) only when not used.
     if (a.run === b.run) return !usedValue(va);
+    // Plan 012 R3 (the owner's ruling 11): a tool across two runs is held the
+    // same when used in both or in neither, at any places; a levee (no such
+    // hold in the data today) still needs the same places.
+    if (h.id !== "levees") return va === vb;
     return va === vb && samePlaces(a.run, b.run, h.id);
   }
   return va === vb && h.values.includes(va);

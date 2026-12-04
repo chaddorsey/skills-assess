@@ -143,6 +143,40 @@
                 "to": "Medium Drought"
               }
             ]
+          },
+          {
+            "kind": "runs",
+            "via": null,
+            "runs": [
+              {
+                "page": "a4p4",
+                "run": 2,
+                "startedSeq": 64,
+                "endedSeq": 67,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              {
+                "page": "a4p4",
+                "run": 4,
+                "startedSeq": 74,
+                "endedSeq": 77,
+                "assistance": "unaided",
+                "supportSeq": null
+              }
+            ],
+            "zones": [
+              0,
+              1,
+              2
+            ],
+            "differsOn": [
+              {
+                "id": "drought",
+                "from": "No Drought",
+                "to": "Medium Drought"
+              }
+            ]
           }
         ]
       },
@@ -549,6 +583,40 @@
                 "run": 1,
                 "startedSeq": 58,
                 "endedSeq": 61,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              {
+                "page": "a4p4",
+                "run": 4,
+                "startedSeq": 74,
+                "endedSeq": 77,
+                "assistance": "unaided",
+                "supportSeq": null
+              }
+            ],
+            "zones": [
+              0,
+              1,
+              2
+            ],
+            "differsOn": [
+              {
+                "id": "drought",
+                "from": "No Drought",
+                "to": "Medium Drought"
+              }
+            ]
+          },
+          {
+            "kind": "runs",
+            "via": null,
+            "runs": [
+              {
+                "page": "a4p4",
+                "run": 2,
+                "startedSeq": 64,
+                "endedSeq": 67,
                 "assistance": "unaided",
                 "supportSeq": null
               },
@@ -1205,6 +1273,40 @@
                 "run": 1,
                 "startedSeq": 58,
                 "endedSeq": 61,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              {
+                "page": "a4p4",
+                "run": 4,
+                "startedSeq": 74,
+                "endedSeq": 77,
+                "assistance": "unaided",
+                "supportSeq": null
+              }
+            ],
+            "zones": [
+              0,
+              1,
+              2
+            ],
+            "differsOn": [
+              {
+                "id": "drought",
+                "from": "No Drought",
+                "to": "Medium Drought"
+              }
+            ]
+          },
+          {
+            "kind": "runs",
+            "via": null,
+            "runs": [
+              {
+                "page": "a4p4",
+                "run": 2,
+                "startedSeq": 64,
+                "endedSeq": 67,
                 "assistance": "unaided",
                 "supportSeq": null
               },
