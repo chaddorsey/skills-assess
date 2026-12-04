@@ -1113,6 +1113,8 @@
               "status": "not-observed"
             }
           ],
+          "holdsExperiences": [],
+          "notYetExperiences": [],
           "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
@@ -1272,9 +1274,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -1292,9 +1302,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-F-O3"
@@ -1316,9 +1334,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-F-O3"
@@ -1484,9 +1510,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -1504,9 +1538,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-F-O3"
@@ -1674,9 +1716,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -1694,9 +1744,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-F-O3"
@@ -1838,8 +1896,17 @@
               "status": "not-observed"
             }
           ],
+          "holdsExperiences": [
+            {
+              "name": "placed-levees",
+              "targets": [
+                "EXP-F-ran-with-levee"
+              ],
+              "status": "observed"
+            }
+          ],
+          "notYetExperiences": [],
           "experiencesNotEvaluated": [
-            "placed-levees",
             "saw-levee-worsen-other-bank"
           ],
           "onPage": true,
@@ -1859,9 +1926,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-levees"
+          "holdsExperiences": [
+            {
+              "name": "placed-levees",
+              "targets": [
+                "EXP-F-ran-with-levee"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-F-O2"
@@ -1888,9 +1963,17 @@
               "status": "observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-levees"
+          "holdsExperiences": [
+            {
+              "name": "placed-levees",
+              "targets": [
+                "EXP-F-ran-with-levee"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [
@@ -2050,8 +2133,17 @@
               "status": "not-observed"
             }
           ],
+          "holdsExperiences": [
+            {
+              "name": "placed-levees",
+              "targets": [
+                "EXP-F-ran-with-levee"
+              ],
+              "status": "observed"
+            }
+          ],
+          "notYetExperiences": [],
           "experiencesNotEvaluated": [
-            "placed-levees",
             "saw-levee-worsen-other-bank"
           ],
           "onPage": true,
@@ -2071,9 +2163,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-levees"
+          "holdsExperiences": [
+            {
+              "name": "placed-levees",
+              "targets": [
+                "EXP-F-ran-with-levee"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-F-O2"

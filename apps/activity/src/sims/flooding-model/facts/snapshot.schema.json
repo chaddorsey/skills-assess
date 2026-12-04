@@ -2175,6 +2175,7 @@
         "EXP-F-moved-time-slider",
         "EXP-F-opened-map-layer",
         "EXP-F-placed-levee",
+        "EXP-F-ran-with-levee",
         "EXP-F-saw-flood-after-rain",
         "EXP-F-saw-other-bank-worse",
         "EXP-F-compared-given-picture",
@@ -3236,6 +3237,7 @@
                       "EXP-F-placed-levee",
                       "EXP-F-predicted-then-ran",
                       "EXP-F-ran",
+                      "EXP-F-ran-with-levee",
                       "EXP-F-repeated-setup",
                       "EXP-F-saw-flood-after-rain",
                       "EXP-F-saw-levees-not-keep-dry",
@@ -3545,6 +3547,8 @@
         "interestStatements",
         "holds",
         "notYet",
+        "holdsExperiences",
+        "notYetExperiences",
         "experiencesNotEvaluated",
         "onPage",
         "signsNotInTable",
@@ -3611,6 +3615,82 @@
             "properties": {
               "statement": {
                 "$ref": "#/$defs/claims-statement-id"
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "not-observed"
+                ]
+              }
+            }
+          }
+        },
+        "holdsExperiences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "targets",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "enum": [
+                  "compared-two-runs",
+                  "compared-with-given-picture",
+                  "made-prediction-then-ran",
+                  "placed-levees",
+                  "read-a-gauge",
+                  "read-the-graph",
+                  "saw-flood-continue-after-rain",
+                  "saw-levee-worsen-other-bank"
+                ]
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/claims-experience-id"
+                }
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "not-observed"
+                ]
+              }
+            }
+          }
+        },
+        "notYetExperiences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "targets",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "enum": [
+                  "compared-two-runs",
+                  "compared-with-given-picture",
+                  "made-prediction-then-ran",
+                  "placed-levees",
+                  "read-a-gauge",
+                  "read-the-graph",
+                  "saw-flood-continue-after-rain",
+                  "saw-levee-worsen-other-bank"
+                ]
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/claims-experience-id"
+                }
               },
               "status": {
                 "enum": [

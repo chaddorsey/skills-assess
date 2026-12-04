@@ -42,7 +42,7 @@ Authored edges by kind and basis (provisional edges, keyed by a proposed gap sta
 | Entry claims (require no other claim) | 12 | ST-F-001, ST-F-002, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-014, ST-F-015, ST-F-019, ST-F-026, ST-F-032 |
 | Top claims (no claim requires them) | 15 | ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-020, ST-F-021, ST-F-023, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032 |
 | Standing alone (both) | 7 | ST-F-002, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-032 |
-| Experiences detectable today | 10 | EXP-F-ran, EXP-F-changed-one-setting, EXP-F-repeated-setup, EXP-F-opened-graph, EXP-F-opened-gauge, EXP-F-moved-time-slider, EXP-F-opened-map-layer, EXP-F-placed-levee, EXP-F-saw-flood-after-rain, EXP-F-answered-opening |
+| Experiences detectable today | 11 | EXP-F-ran, EXP-F-changed-one-setting, EXP-F-repeated-setup, EXP-F-opened-graph, EXP-F-opened-gauge, EXP-F-moved-time-slider, EXP-F-opened-map-layer, EXP-F-placed-levee, EXP-F-ran-with-levee, EXP-F-saw-flood-after-rain, EXP-F-answered-opening |
 | Experiences detectable after | 0 |  |
 | Experiences detectable never | 6 | EXP-F-predicted-then-ran, EXP-F-saw-other-bank-worse, EXP-F-compared-given-picture, EXP-F-met-flood-diamond, EXP-F-saw-levees-not-keep-dry, EXP-F-surprising-outcome |
 
@@ -164,6 +164,11 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
 - **EXP-F-placed-levee**: placed a levee (affordances: `levees`)
   - detectable today: event `LeveeAdded`, report `placed-or-removed-a-levee`
   - source: docs/pedagogy/flooding-model/PAGES.md, line 1637, A4P5 text block: "Using the Flood Explorer, you can experiment with where to place levees along the river."
+  - needed by: ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-029, ST-F-030, ST-F-031
+- **EXP-F-ran-with-levee**: completed a run (it ended by itself, not by Restart or Reload) with at least one levee in place (affordances: `levees`)
+  - detectable today: event `SimulationStarted`, event `SimulationEnded`
+  - source: docs/pedagogy/flooding-model/PAGES.md, line 1637, A4P5 text block: "Using the Flood Explorer, you can experiment with where to place levees along the river."
+  - note: Added 2026-12-04 on the owner's ruling 9 (docs/completion/OWNER-RULINGS-2026-12-04.md), verbatim: "Yes, require a completed run with a levee in place". The triad experience placed-levees ("has placed levees and run", triads-flood.json experienceMapping) maps here, not to EXP-F-placed-levee, which keeps its meaning (one LeveeAdded; the levees affordance's use, affordances-flood.json, reads the same event). Read by G7 (apps/activity/src/claims/experiences.ts): a completed run of flood's run lifecycle (SimulationStarted, then SimulationEnded with reason ByItself; a Restart or Reload abandons the run) whose levee set (plan 011 decision D3: the levees in the Start payload plus those in the natural end's leveeWaterLevels) is not empty. Plan 012 R1 (docs/completion/012-R1-review-answers.md).
   - needed by: ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-029, ST-F-030, ST-F-031
 - **EXP-F-saw-flood-after-rain**: watched the flooded area keep rising or hold after the rain had stopped
   - detectable today: entry `time-course`

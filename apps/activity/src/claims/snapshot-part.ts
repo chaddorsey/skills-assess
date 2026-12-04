@@ -114,6 +114,8 @@ export function buildClaimsPart(entries: readonly EvidenceEntry[], page: string 
   const affordanceUse = deriveAffordanceUse(entries, map.sim);
   const options = {
     affordanceUse,
+    // Plan 012 R1: G7's facts, so the menu sets the triads' experience names against them (the approved mapping).
+    experiences,
     ...(input.interest ? { interest: input.interest } : {}),
     ...(input.switches ? { switches: input.switches } : {}),
     ...(input.moves ? { moves: input.moves } : {}),
@@ -349,6 +351,8 @@ export function claimsPartSchema(input: Pick<ClaimsInput, "map" | "paths" | "mov
       interestStatements: arr(statement),
       holds: arr(obj({ statement, status: status2 })),
       notYet: arr(obj({ statement, status: status2 })),
+      holdsExperiences: arr(obj({ name: oneOf(ids.triadExperienceNames), targets: arr(ref("claims-experience-id")), status: status2 })),
+      notYetExperiences: arr(obj({ name: oneOf(ids.triadExperienceNames), targets: arr(ref("claims-experience-id")), status: status2 })),
       experiencesNotEvaluated: arr(oneOf(ids.triadExperienceNames)),
       onPage: bool,
       signsNotInTable: arr(oneOf(ids.statementsAndProposals)),

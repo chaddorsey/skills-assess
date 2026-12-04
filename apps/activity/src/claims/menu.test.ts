@@ -6,6 +6,7 @@ import { MOVES, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_MAP, FLOOD
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ROOT, loadedFixtures } from "./load.testkit";
+import { deriveExperiences } from "./experiences";
 import { deriveTransitionMenu } from "./menu";
 import { mapOf, menusOf, pathsOf, reachOf } from "./reach-fixtures.testkit";
 
@@ -39,7 +40,7 @@ describe("hand-written: wildfire ST-W-050 (a strong wind carries a fire across a
   it("posing ST-W-050 is not available on a4p4 (the statement row poses only on a2p3 and a2p5); TR-W-21 uses it", () => {
     expect(m.items.find((i) => i.move === "pose:card")).toMatchObject({ about: ["ST-W-050"], triads: ["TR-W-21"], notNow: [{ kind: "page", page: "a4p4" }] });
   });
-  it("the bank's triad TR-W-21 with its own fits: not on a4p4 (its pages are a5p5), experience names listed, not evaluated", () => {
+  it("the bank's triad TR-W-21 with its own fits: not on a4p4 (its pages are a5p5); given no G7 facts, experience names listed, not evaluated", () => {
     expect(m.triads).toEqual([
       {
         triad: "TR-W-21",
@@ -48,6 +49,8 @@ describe("hand-written: wildfire ST-W-050 (a strong wind carries a fire across a
         interestStatements: [],
         holds: [],
         notYet: [],
+        holdsExperiences: [],
+        notYetExperiences: [],
         experiencesNotEvaluated: ["used-firelines-or-helitack", "saw-fire-cross-fireline"],
         onPage: false,
         signsNotInTable: [],
@@ -159,33 +162,80 @@ describe("refusals", () => {
   });
 });
 
-// Plan 012 G10b (2026-12-03): the triads' experience names are mapped onto G4's ids as PROPOSED data
-// (`experienceMapping` in docs/pedagogy/store/authored/triads-<sim>.json; the owner: "3) Create and I'll review.").
-// Until the owner approves it nothing consumes it: the menu keeps listing the triads' own names as not evaluated.
-// When the mapping is approved, this test fails on purpose: wire the mapping into the menu with it.
-describe("the proposed experience mapping is not consumed until approved", () => {
+// Plan 012 G10b (2026-12-03) drafted the mapping of the triads' experience names onto G4's ids as PROPOSED data
+// (`experienceMapping` in docs/pedagogy/store/authored/triads-<sim>.json), and pinned that nothing read it. Plan 012 R1:
+// the owner approved it on 2026-12-04 (placed-levees changed by ruling 9 to EXP-F-ran-with-levee), so the menu, given
+// G7's facts, evaluates the names: observed when G7 shows any target, not observed when G7 reads every target and
+// shows none; a name with a target G7 cannot observe (and none observed), or any name when no facts are given, stays
+// under experiencesNotEvaluated.
+describe("the approved experience mapping, read by the menu", () => {
   const mappingOf = (short: string) =>
-    (JSON.parse(readFileSync(new URL(`docs/pedagogy/store/authored/triads-${short}.json`, ROOT), "utf8")) as { experienceMapping: { status: string; entries: { name: string }[] } }).experienceMapping;
-  it("both mappings are proposed; every menu lists triad names, never a G4 id, under experiencesNotEvaluated", () => {
-    const names = new Set<string>();
-    for (const short of ["wildfire", "flood"]) {
+    (JSON.parse(readFileSync(new URL(`docs/pedagogy/store/authored/triads-${short}.json`, ROOT), "utf8")) as { experienceMapping: { status: string; approval?: { date: string }; entries: { name: string; targets: string[] }[] } }).experienceMapping;
+  const withFacts = (name: string, sim: "wildfire-model" | "flooding-model", claim: string) => {
+    const entries = fixture(name).entries();
+    return deriveTransitionMenu(mapOf(sim), pathsOf(sim), reachOf(sim, entries), claim, { experiences: deriveExperiences(entries, mapOf(sim))! });
+  };
+  it("both mappings are approved (2026-12-04), and the generated paths carry exactly their rows", () => {
+    for (const [short, paths] of [["wildfire", WILDFIRE_CLAIM_PATHS], ["flood", FLOOD_CLAIM_PATHS]] as const) {
       const m = mappingOf(short);
-      expect(m.status, short).toBe("proposed");
-      for (const e of m.entries) names.add(e.name);
+      expect(m.status, short).toBe("approved");
+      expect(m.approval?.date, short).toBe("2026-12-04");
+      expect(paths.experienceMapping).toEqual(m.entries.map((e) => ({ name: e.name, targets: e.targets })));
     }
-    let seen = 0;
-    for (const menu of allMenus()) {
-      for (const t of menu.triads) {
-        for (const n of t.experiencesNotEvaluated) {
-          expect(names.has(n), n).toBe(true);
-          expect(n).not.toMatch(/^(EXP|SK)-/);
-          seen++;
+    expect(FLOOD_CLAIM_PATHS.experienceMapping.find((e) => e.name === "placed-levees")?.targets).toEqual(["EXP-F-ran-with-levee"]);
+  });
+  it("wildfire ST-W-050 on a4p4, TR-W-21: used-firelines-or-helitack is observed; saw-fire-cross-fireline (never observable) stays not evaluated", () => {
+    const t = withFacts("claims-wildfire-synthetic", "wildfire-model", "ST-W-050").triads.find((x) => x.triad === "TR-W-21")!;
+    expect([t.holdsExperiences, t.notYetExperiences, t.experiencesNotEvaluated]).toEqual([
+      [{ name: "used-firelines-or-helitack", targets: ["EXP-W-used-fireline", "EXP-W-used-helitack"], status: "observed" }],
+      [],
+      ["saw-fire-cross-fireline"],
+    ]);
+  });
+  it("flood a4p5 (a levee placed mid-run, kept to the natural end): placed-levees is observed for TR-F-09; saw-levee-worsen-other-bank stays not evaluated", () => {
+    const t = withFacts("flood-facts-synthetic-a4p5-levee-mid-run", "flooding-model", "ST-F-020").triads.find((x) => x.triad === "TR-F-09")!;
+    expect([t.holdsExperiences, t.notYetExperiences, t.experiencesNotEvaluated]).toEqual([
+      [{ name: "placed-levees", targets: ["EXP-F-ran-with-levee"], status: "observed" }],
+      [],
+      ["saw-levee-worsen-other-bank"],
+    ]);
+  });
+  it("flood a4p5, TR-F-05: the graph was never opened and no run has a time course, so both names are not observed", () => {
+    const t = withFacts("flood-facts-synthetic-a4p5-levee-mid-run", "flooding-model", "ST-F-009").triads.find((x) => x.triad === "TR-F-05")!;
+    expect([t.holdsExperiences, t.notYetExperiences, t.experiencesNotEvaluated]).toEqual([
+      [{ name: "read-the-graph", targets: ["EXP-F-opened-graph"], status: "not-observed" }],
+      [{ name: "saw-flood-continue-after-rain", targets: ["EXP-F-saw-flood-after-rain"], status: "not-observed" }],
+      [],
+    ]);
+  });
+  it("every menu of every fixture, given G7's facts: each triad name is in exactly one place, names only (never a G4 id) under experiencesNotEvaluated, and only names with an unobservable target there", () => {
+    const names = new Set<string>();
+    for (const short of ["wildfire", "flood"]) for (const e of mappingOf(short).entries) names.add(e.name);
+    let evaluated = 0;
+    for (const f of loadedFixtures()) {
+      const entries = f.entries();
+      const facts = deriveExperiences(entries, mapOf(f.sim))!;
+      const unobservable = new Set([...facts.experiences, ...facts.skills].filter((x) => !x.observable).map((x) => x.id));
+      const targetsOf = new Map(pathsOf(f.sim).experienceMapping.map((e) => [e.name, e.targets]));
+      for (const menu of Object.values(menusOf(f.sim, reachOf(f.sim, entries), { experiences: facts }))) {
+        for (const t of menu.triads) {
+          const triad = pathsOf(f.sim).triads.find((x) => x.id === t.triad)!;
+          expect(t.holdsExperiences.map((x) => x.name)).toEqual(triad.fits.holdsExperiences.filter((n) => !t.experiencesNotEvaluated.includes(n)));
+          expect(t.notYetExperiences.map((x) => x.name)).toEqual(triad.fits.notYetExperiences.filter((n) => !t.experiencesNotEvaluated.includes(n)));
+          for (const n of t.experiencesNotEvaluated) {
+            expect(names.has(n), n).toBe(true);
+            expect(n).not.toMatch(/^(EXP|SK)-/);
+            expect(targetsOf.get(n)!.some((id) => unobservable.has(id)), n).toBe(true);
+          }
+          evaluated += t.holdsExperiences.length + t.notYetExperiences.length;
         }
       }
     }
-    expect(seen).toBeGreaterThan(0);
-    for (const p of [WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_PATHS]) {
-      for (const t of p.triads) for (const n of [...t.fits.holdsExperiences, ...t.fits.notYetExperiences]) expect(n).not.toMatch(/^(EXP|SK)-/);
-    }
+    expect(evaluated).toBeGreaterThan(0);
+  });
+  it("with no G7 facts the menu evaluates nothing (every name listed), and facts of the other simulation are refused", () => {
+    for (const menu of allMenus()) for (const t of menu.triads) expect([t.holdsExperiences, t.notYetExperiences]).toEqual([[], []]);
+    const facts = deriveExperiences(fixture("claims-flood-synthetic").entries(), FLOOD_CLAIM_MAP)!;
+    expect(() => deriveTransitionMenu(WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, wf, "ST-W-050", { experiences: facts })).toThrow(/the experience facts are of flooding-model/);
   });
 });

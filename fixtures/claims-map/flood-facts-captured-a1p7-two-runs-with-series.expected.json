@@ -1103,6 +1103,19 @@
         "limits": []
       },
       {
+        "id": "EXP-F-ran-with-levee",
+        "detectable": "today",
+        "observable": true,
+        "pieces": [],
+        "limits": [
+          {
+            "what": "in place",
+            "reason": "In place means in the run's Start payload or in its natural end's leveeWaterLevels (plan 011 decision D3). A levee added and removed within one run is in neither, and does not count; whether the student watched the run is not in the record.",
+            "seqs": []
+          }
+        ]
+      },
+      {
         "id": "EXP-F-saw-flood-after-rain",
         "detectable": "today",
         "observable": true,

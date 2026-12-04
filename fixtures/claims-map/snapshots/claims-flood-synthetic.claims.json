@@ -1873,6 +1873,35 @@
       ]
     },
     {
+      "id": "EXP-F-ran-with-levee",
+      "of": "experience",
+      "detectable": "today",
+      "observable": true,
+      "limited": true,
+      "pieces": [
+        {
+          "page": "a4p5",
+          "seqs": [
+            35,
+            38
+          ],
+          "run": 2,
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        {
+          "page": "a4p5",
+          "seqs": [
+            42,
+            43
+          ],
+          "run": 3,
+          "assistance": "unaided",
+          "supportSeq": null
+        }
+      ]
+    },
+    {
       "id": "EXP-F-saw-flood-after-rain",
       "of": "experience",
       "detectable": "today",

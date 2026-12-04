@@ -65,6 +65,15 @@ export const WILDFIRE_CLAIM_PATHS: ClaimPaths = {
     {"id":"TR-W-18","target":"ST-W-039","serves":["ST-W-039"],"kind":"two-rivals","needs":[],"retired":false,"withoutTarget":false,"positions":[{"ref":"ST-W-039","proposed":false,"stance":"target","endsAt":"confirms-target","signWords":"table","wordsInTable":true},{"ref":"ST-W-040","proposed":false,"stance":"against","endsAt":"refutes-rival","signWords":"sign-wording","wordsInTable":true},{"ref":"ST-X-003","proposed":false,"stance":"against","endsAt":"refutes-rival","signWords":"table","wordsInTable":true}],"fits":{"interestSettings":["fire-line","helitack"],"interestWonders":["ST-W-039"],"hasReaderWords":true,"holdsStatements":[],"holdsExperiences":["read-the-graph","used-firelines-or-helitack"],"notYetStatements":["ST-W-039"],"notYetExperiences":[],"pages":["a4p4","a4p6","a5p5"],"openExplorationOnly":false},"alternativeTo":[]},
   ],
   "noTriad": ["ST-W-007","ST-W-038"],
+  "experienceMapping": [
+    {"name":"placed-spark-and-ran","targets":["EXP-W-ran"]},
+    {"name":"compared-two-zones-or-runs","targets":["EXP-W-compared-zones","EXP-W-compared-runs"]},
+    {"name":"held-other-settings","targets":["EXP-W-fair-test"]},
+    {"name":"read-the-graph","targets":["EXP-W-opened-graph"]},
+    {"name":"used-firelines-or-helitack","targets":["EXP-W-used-fireline","EXP-W-used-helitack"]},
+    {"name":"saw-fire-cross-fireline","targets":["EXP-W-saw-fire-cross-fireline"]},
+    {"name":"saw-burn-index","targets":["EXP-W-saw-burn-index"]},
+  ],
 };
 
 export const FLOOD_CLAIM_PATHS: ClaimPaths = {
@@ -117,4 +126,14 @@ export const FLOOD_CLAIM_PATHS: ClaimPaths = {
     {"id":"TR-F-16","target":"ST-F-028","serves":["ST-F-028"],"kind":"whole-and-parts","needs":[],"retired":false,"withoutTarget":false,"positions":[{"ref":"ST-F-028","proposed":false,"stance":"target","endsAt":"confirms-target","signWords":"table","wordsInTable":true},{"ref":"ST-F-015","proposed":false,"stance":"against","endsAt":"refutes-rival","signWords":"table","wordsInTable":true},{"ref":"ST-F-010","proposed":false,"stance":"against","endsAt":"refutes-rival","signWords":"table","wordsInTable":true}],"fits":{"interestSettings":["rain-amount","starting-water-level"],"interestWonders":["ST-F-028"],"hasReaderWords":true,"holdsStatements":["ST-F-008","ST-F-014"],"holdsExperiences":["compared-two-runs"],"notYetStatements":["ST-F-028"],"notYetExperiences":[],"pages":[],"openExplorationOnly":true},"alternativeTo":[]},
   ],
   "noTriad": [],
+  "experienceMapping": [
+    {"name":"made-prediction-then-ran","targets":["EXP-F-predicted-then-ran"]},
+    {"name":"compared-two-runs","targets":["EXP-F-changed-one-setting"]},
+    {"name":"read-the-graph","targets":["EXP-F-opened-graph"]},
+    {"name":"read-a-gauge","targets":["EXP-F-opened-gauge"]},
+    {"name":"compared-with-given-picture","targets":["EXP-F-compared-given-picture"]},
+    {"name":"placed-levees","targets":["EXP-F-ran-with-levee"]},
+    {"name":"saw-levee-worsen-other-bank","targets":["EXP-F-saw-other-bank-worse"]},
+    {"name":"saw-flood-continue-after-rain","targets":["EXP-F-saw-flood-after-rain"]},
+  ],
 };

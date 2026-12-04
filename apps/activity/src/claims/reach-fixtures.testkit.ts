@@ -38,6 +38,7 @@ export function menusOf(sim: ClaimMapSim, reach: ClaimsWithinReach, options: Men
 export function outputOf(f: LoadedFixture): { page: string | null; reach: ClaimsWithinReach; menus: Record<string, TransitionMenu> } {
   const entries = f.entries();
   const reach = reachOf(f.sim, entries);
-  // Plan 012, G14: with the affordance facts, so each menu carries its tours.
-  return { page: reach.page, reach, menus: menusOf(f.sim, reach, { affordanceUse: deriveAffordanceUse(entries, f.sim) }) };
+  // Plan 012, G14: with the affordance facts, so each menu carries its tours; plan 012 R1: with G7's
+  // facts, so each triad's experience names are evaluated through the approved mapping.
+  return { page: reach.page, reach, menus: menusOf(f.sim, reach, { affordanceUse: deriveAffordanceUse(entries, f.sim), experiences: deriveExperiences(entries, mapOf(f.sim))! }) };
 }

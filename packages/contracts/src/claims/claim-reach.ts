@@ -98,6 +98,15 @@ export interface ClaimTriad {
   readonly alternativeTo: readonly string[];
 }
 
+// Plan 012 R1: one row of the triads' experience mapping (triads-<sim>.json
+// `experienceMapping`, approved by the owner on 2026-12-04): a triad experience
+// name and the G4 experience or skill ids it corresponds to (any one of them);
+// empty when the name has no counterpart. Copied only once the mapping is approved.
+export interface ClaimExperienceMapping {
+  readonly name: string;
+  readonly targets: readonly string[];
+}
+
 export interface ClaimPaths {
   readonly sim: ClaimMapSim;
   readonly edges: readonly ClaimDependencyEdge[];
@@ -105,6 +114,8 @@ export interface ClaimPaths {
   readonly triads: readonly ClaimTriad[];
   // Claims the bank gives no triad, with G13's reason kept in the authored file.
   readonly noTriad: readonly string[];
+  // The approved experience mapping (empty while it is proposed).
+  readonly experienceMapping: readonly ClaimExperienceMapping[];
 }
 
 // ---- G8: what is within reach ------------------------------------------------------------
@@ -340,6 +351,14 @@ export interface MenuItem {
   readonly notNow: readonly MenuNotNow[];
 }
 
+// Plan 012 R1: a triad experience name evaluated through the approved mapping.
+export interface MenuExperienceFit {
+  readonly name: string;
+  // The G4 ids it maps to (any one of them).
+  readonly targets: readonly string[];
+  readonly status: "observed" | "not-observed";
+}
+
 // One triad of the bank that serves the claim, with how its own `fits` data
 // stands against the record (no new matching rule: set membership of ids only).
 export interface MenuTriadFit {
@@ -352,7 +371,15 @@ export interface MenuTriadFit {
   // `holds.statements` and `notYet.statements` against G6 (observed = produced or stated pieces).
   readonly holds: readonly { readonly statement: string; readonly status: "observed" | "not-observed" }[];
   readonly notYet: readonly { readonly statement: string; readonly status: "observed" | "not-observed" }[];
-  // The triad file's experience names, which no data maps to G4's ids: listed, not evaluated.
+  // Plan 012 R1: the triad file's experience names (fits.holds.experiences,
+  // fits.notYet.experiences) set against G7's facts through the approved
+  // experience mapping: observed when G7 shows a piece for any target; not
+  // observed when G7 reads every target and shows none.
+  readonly holdsExperiences: readonly MenuExperienceFit[];
+  readonly notYetExperiences: readonly MenuExperienceFit[];
+  // The names that are not evaluated: no G7 facts were given to the menu, the
+  // name has no mapping row (or no counterpart), or a target is one G7 cannot
+  // observe and no target is observed.
   readonly experiencesNotEvaluated: readonly string[];
   readonly onPage: boolean;
   // Signs whose words are in no table today (proposals).

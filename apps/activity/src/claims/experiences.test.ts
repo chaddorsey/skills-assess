@@ -12,7 +12,7 @@ import {
 import { describe, expect, it } from "vitest";
 import { EXPERIENCE_READER_IDS, WOULD_BE_DETECTABLE_BY, deriveExperiences } from "./experiences";
 import { loadedFixtures } from "./load.testkit";
-import { SyntheticStream, floodPageEntriesWithSeries } from "../sims/flooding-model/facts-fixtures.testkit";
+import { SyntheticStream, floodPageEntries, floodPageEntriesWithSeries } from "../sims/flooding-model/facts-fixtures.testkit";
 import type { TimeCourseSeries } from "../evidence/time-course";
 
 const mapOf = (sim: ClaimMapSim) => (sim === "wildfire-model" ? WILDFIRE_CLAIM_MAP : FLOOD_CLAIM_MAP);
@@ -156,6 +156,12 @@ describe("flood: each detectable experience on a fixture", () => {
       ["a4p5", [14], null, [], "unaided"],
     ]);
   });
+  it("EXP-F-ran-with-levee (plan 012 R1): run 2 (levee placed mid-run, in place at its natural end) and run 3 (two levees at start); run 1 had none", () => {
+    expect(pieces("flood-facts-synthetic-a4p5-levee-mid-run", "EXP-F-ran-with-levee")).toEqual([
+      ["a4p5", [7, 11], 2, [], "unaided"],
+      ["a4p5", [16, 17], 3, [], "unaided"],
+    ]);
+  });
   it("EXP-F-answered-opening: an answer written before any page (page null)", () => {
     expect(pieces(F, "EXP-F-answered-opening")).toEqual([[null, [3], null, [], "prompted-neutral"]]);
   });
@@ -278,5 +284,40 @@ describe("EXP-F-saw-flood-after-rain (G7c)", () => {
       ["a1p7", 1, ["rain stopped at hour 96", "flooded until hour 141"]],
       ["a1p7", 2, ["rain stopped at hour 96", "flooded until hour 119"]],
     ]);
+  });
+});
+
+// Plan 012 R1, the owner's ruling 9 of 2026-12-04 ("Yes, require a completed run with a levee in place"):
+// EXP-F-ran-with-levee, the target of the triad experience placed-levees. A completed run (it ended by itself:
+// SimulationEnded reason ByItself) whose levee set (decision D3: the Start payload's levees plus the natural end's
+// leveeWaterLevels) is not empty. Records built from the app's own stream events (SyntheticStream).
+describe("EXP-F-ran-with-levee (R1)", () => {
+  const L: readonly [number, number, number] = [0.39, 0.45, 24];
+  const had = (stream: SyntheticStream) => {
+    const x = deriveExperiences(floodPageEntries(stream.events, "r1", "a4p5"), FLOOD_CLAIM_MAP)!;
+    const f = x.experiences.find((e) => e.id === "EXP-F-ran-with-levee")!;
+    if (!f.observable) throw new Error("not observable");
+    return f.pieces.map((p) => p.run);
+  };
+  it("a levee placed and no run: not had", () => {
+    expect(had(new SyntheticStream().ev("LeveeAdded", { x: L[0], y: L[1] }))).toEqual([]);
+  });
+  it("a levee placed, then a run that ends by itself with the levee in place: had, for that run", () => {
+    expect(had(new SyntheticStream().ev("LeveeAdded", { x: L[0], y: L[1] }).start({ levees: [L] }).end({ levees: [L] }))).toEqual([1]);
+  });
+  it("a levee placed and removed before the run: not had", () => {
+    expect(had(new SyntheticStream().ev("LeveeAdded", { x: L[0], y: L[1] }).ev("LeveeRemoved", { x: L[0], y: L[1] }).start().end())).toEqual([]);
+  });
+  it("a run with a levee in place ended by Restart (abandoned, not completed): not had", () => {
+    expect(had(new SyntheticStream().ev("LeveeAdded", { x: L[0], y: L[1] }).start({ levees: [L] }).restart())).toEqual([]);
+    // Restart pressed during the run logs SimulationEnded with reason SimulationRestarted first; still not had.
+    expect(had(new SyntheticStream().start({ levees: [L] }).ev("SimulationEnded", { reason: "SimulationRestarted", outcome: {} }).restart())).toEqual([]);
+  });
+  it("a levee placed during the run and in place at its natural end: had; one added and removed within the run: not had", () => {
+    expect(had(new SyntheticStream().start().ev("LeveeAdded", { x: L[0], y: L[1] }).end({ levees: [L] }))).toEqual([1]);
+    expect(had(new SyntheticStream().start().ev("LeveeAdded", { x: L[0], y: L[1] }).ev("LeveeRemoved", { x: L[0], y: L[1] }).end())).toEqual([]);
+  });
+  it("only the runs with a levee count: run 1 without, run 2 with", () => {
+    expect(had(new SyntheticStream().run({}).ev("LeveeAdded", { x: L[0], y: L[1] }).run({ levees: [L] }))).toEqual([2]);
   });
 });

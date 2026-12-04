@@ -361,11 +361,18 @@ test('a retired triad is checked, kept, listed at the end of the sheet, and left
 });
 
 // Plan 012 G10b (2026-12-03; the owner: "3) Create and I'll review."): the triads' experience names mapped onto G4's
-// ids, as PROPOSED data, checked, and rendered for the owner's review.
-test('the proposed experience mapping: every name has an entry, every target is a G4 id, the sheet has a decision column', () => {
+// ids, checked, and rendered for the owner's review. Plan 012 R1: approved by the owner on 2026-12-04, every row with
+// the owner's answer; placed-levees changed (ruling 9) to EXP-F-ran-with-levee.
+test('the approved experience mapping: every name has an entry, every target is a G4 id, every row carries the owner\'s answer', () => {
+  const answers = JSON.parse(readRoot('docs/pedagogy/review/answers-2026-12-04-mapping/responses.json')).answers;
   for (const [sim, ctx] of [[W, ctxW], [F, ctxF]]) {
     const d = docOf(sim);
-    assert.equal(d.experienceMapping.status, 'proposed');
+    assert.equal(d.experienceMapping.status, 'approved');
+    assert.equal(d.experienceMapping.approval.date, '2026-12-04');
+    for (const x of d.experienceMapping.entries) {
+      const a = answers[`${sim === W ? 'w' : 'f'}-${x.name}`];
+      assert.deepEqual(x.owner, { answer: a.choice, note: a.note }, x.name);
+    }
     assert.deepEqual(d.experienceMapping.entries.map((x) => x.name).sort(), Object.keys(d.experiences).sort());
     for (const x of d.experienceMapping.entries) for (const id of x.targets) assert.ok(ctx.g4.has(id), `${x.name} ${id}`);
   }
@@ -383,8 +390,14 @@ test('the proposed experience mapping: every name has an entry, every target is 
   d3.experienceMapping.entries[0].noCounterpart = 'x';
   has(checkTriads(d3, ctxW), /must have exactly one of targets or noCounterpart/);
   const d4 = docOf(W);
-  d4.experienceMapping.status = 'approved';
+  delete d4.experienceMapping.approval;
   has(checkTriads(d4, ctxW), /approved with no approval record/);
+  const d4b = docOf(W);
+  delete d4b.experienceMapping.entries[0].owner;
+  has(checkTriads(d4b, ctxW), /placed-spark-and-ran is in an approved mapping with no owner answer/);
+  const d4c = docOf(W);
+  d4c.experienceMapping.status = 'proposed';
+  has(checkTriads(d4c, ctxW), /proposed but carries an approval record/);
   const d5 = docOf(F);
   delete d5.experienceMapping;
   has(checkTriads(d5, ctxF), /experienceMapping is missing/);
@@ -394,6 +407,30 @@ test('the proposed experience mapping: every name has an entry, every target is 
   // the sheet
   const sheet = readRoot(MAPPING_SHEET);
   assert.equal(sheet, run({ write: false }).mapping);
-  assert.match(sheet, /PROPOSED, NOT APPROVED/);
-  assert.equal((sheet.match(/\| approve \\\| change: \|$/gm) || []).length, Object.keys(docOf(W).experiences).length + Object.keys(docOf(F).experiences).length);
+  assert.doesNotMatch(sheet, /PROPOSED, NOT APPROVED/);
+  assert.match(sheet, /\*\*Status\.\*\* APPROVED by the owner on 2026-12-04/);
+  assert.equal((sheet.match(/\| approve( \\\| change:)? \|$/gm) || []).length + (sheet.match(/\| (approve|change): "[^|]*" \|$/gm) || []).length, Object.keys(docOf(W).experiences).length + Object.keys(docOf(F).experiences).length);
+  assert.equal((sheet.match(/\| approve \\\| change: \|$/gm) || []).length, 0);
+  const levees = sheet.split('\n').find((l) => l.startsWith('| `placed-levees` |'));
+  assert.match(levees, /`EXP-F-ran-with-levee`/);
+  assert.match(levees, /Changed by the owner's ruling of 2026-12-04/);
+  assert.match(levees, /\| change: "Does the mapped-to portion need to record that a run was triggered\?" \|$/);
+  const other = sheet.split('\n').find((l) => l.startsWith('| `saw-levee-worsen-other-bank` |'));
+  assert.match(other, /\*\*Note\.\*\* What detecting it would need/);
+  assert.match(other, /\| approve: "Should note what would need to change for us to detect this" \|$/);
+});
+
+// Plan 012 R1 (2026-12-04): TR-F-05's ST-F-026 leadsTo is the owner's approved wording, verbatim; a leadsTo with an
+// approval record is exempt from the one-or-two-sentence rule, and one without it is not.
+test('an owner-approved leadsTo is kept verbatim, whatever its length', () => {
+  const p = find(docOf(F), 'TR-F-05').positions.find((x) => x.statement === 'ST-F-026');
+  assert.equal(p.leadsTo, 'Bolstering it means heavy against extreme rain, reading how long the flood lasts (G3). G1 quotes "flooding for more than 11 days" in the extreme case. A Very Long storm is 4 days (measured, plan 011 F6), and the rain stops at hour 24 + 24 x the storm\'s days (measured, plan 012 G7b). In every measured run that flooded, the flooding continued after the rain stopped (46 to 265 hours of it). Extreme rain was not among the measured runs, so the result of this comparison is still not established.');
+  assert.equal(p.leadsToApproval.date, '2026-12-04');
+  assert.deepEqual(checkTriads(docOf(F), ctxF), []);
+  const d = docOf(F);
+  delete find(d, 'TR-F-05').positions.find((x) => x.statement === 'ST-F-026').leadsToApproval;
+  has(checkTriads(d, ctxF), /TR-F-05: sign 3: leadsTo has 5 sentences, want one or two/);
+  const d2 = docOf(F);
+  find(d2, 'TR-F-05').positions.find((x) => x.statement === 'ST-F-026').leadsToApproval = { date: '2026-12-04' };
+  has(checkTriads(d2, ctxF), /leadsToApproval has no date, by or how/);
 });

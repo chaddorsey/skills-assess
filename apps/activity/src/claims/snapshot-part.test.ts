@@ -111,10 +111,11 @@ describe("every snapshot of every fixture, taken with the claim table", () => {
       expect(part.reach.withinReach).toEqual(reach.withinReach);
       expect(part.reach.claims).toEqual(reach.claims.map((x) => ({ id: x.id, inReach: x.inReach, evidence: x.evidence, reveals: x.page.reveals, outOfReachBecause: x.outOfReachBecause })));
       expect(part.menusFor).toEqual(reach.withinReach);
-      // Plan 012, G14: the menus are derived with the affordance facts, which the part also carries.
+      // Plan 012, G14: the menus are derived with the affordance facts, which the part also carries; plan 012 R1:
+      // and with G7's experience facts, so each triad's experience names are evaluated (the approved mapping).
       const affordanceUse = deriveAffordanceUse(entries, c.sim);
       expect(part.affordances).toEqual(affordanceUse.affordances);
-      expect(part.menus).toEqual(Object.values(menusOf(c.sim, reach, { affordanceUse })));
+      expect(part.menus).toEqual(Object.values(menusOf(c.sim, reach, { affordanceUse, experiences: deriveExperiences(entries, map)! })));
       expect(part.menus.map((m) => m.claim)).toEqual(reach.withinReach);
       // G6 with sentences dropped: the same pieces, `limited` for any limit.
       const states = deriveClaimStates(entries, map)!;

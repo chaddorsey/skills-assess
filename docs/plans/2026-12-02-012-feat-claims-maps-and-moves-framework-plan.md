@@ -124,6 +124,11 @@ signals of interest or flood statements -- we'll need to test as we go."
   a test checks it against G3; an end-to-end test plays one tour on each simulation and finds no
   words in the record or the prompt area; the owner has reviewed a sheet of what each tour points
   at.
+  **Amended 2026-12-04 (plan 012 R1, `docs/completion/012-R1-review-answers.md`):** the owner reviewed the sheet
+  (`docs/pedagogy/review/affordance-tours.md`): 27 of 27 rows approved, the authored affordance files are marked
+  APPROVED with the review record and the two notes verbatim. G14 stays unticked: the visibility follow-up in
+  `docs/completion/012-G14.md` is open. The owner's note on the flood `map` row asks for a plan to enable
+  pointing on the flood map; that plan is not written.
 - [ ] **G15: "Can't test -- this statement is an opinion."** A fourth answer on the statement card
   beside Agree, Disagree and Wonder, with the owner's wording. It adds a value to the `statement`
   entry's response (a change to plan 007's record shape, made on the owner's instruction above),
@@ -408,6 +413,12 @@ rule).
   first ("2) keep"); nothing changed. The triads' experience names stay listed under
   `experiencesNotEvaluated` until the proposed mapping (G4's amendment of this date) is approved; a
   test pins that the menu does not read it.
+  **Amended 2026-12-04 (plan 012 R1, `docs/completion/012-R1-review-answers.md`):** the owner approved the
+  mapping (15 of 16 rows; `placed-levees` changed by ruling 9 of `docs/completion/OWNER-RULINGS-2026-12-04.md`,
+  "Yes, require a completed run with a levee in place", to a new G4 experience `EXP-F-ran-with-levee`). It is
+  wired: the generated paths carry it (`experienceMapping`), and the menu, given G7's facts, lists each triad
+  name under `holdsExperiences` / `notYetExperiences` (observed or not observed); a name stays under
+  `experiencesNotEvaluated` only when no facts are given or a target cannot be observed and none is observed.
 - [x] **G11: The snapshot carries it.** The claim states, what is within reach and the menu are added
   to what a script or a model is shown (wildfire's snapshot when a claim table is supplied; flood's
   snapshot from plan 011 F4), with no typed student text.

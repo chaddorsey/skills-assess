@@ -1,9 +1,19 @@
 {
-  "_about": "Plan 012, unit G14: wildfire's affordances. One entry per tool, control or display that a reveal condition of unit G3 names (docs/pedagogy/store/authored/reveal-wildfire.json: every `vary`, `hold` and `read` item), with the targets that stand for it on the page (anchors of WILDFIRE_ANCHORS and regions of REGION_NAMES, packages/contracts/src/sims/wildfire-model.ts), the pages where they exist (WILDFIRE_PAGE_TABLE, packages/contracts/src/sims/wildfire-page-table.ts), a short WORDLESS Hazbot tour on the pattern of plan 009's page tours (apps/activity/src/scripts/tour-a2p3.hazbot: look, point, pulse, then clear and go home; no words, no hold, never operating the simulation), or a stated reason it cannot be pointed at, and how the record shows the student used or consulted it. Read by scripts/pedagogy-affordances.mjs, which writes packages/contracts/src/claims/claim-affordances.ts and docs/pedagogy/review/affordance-tours.md. Status PROPOSED: nothing here is reviewed by the owner.",
+  "_about": "Plan 012, unit G14: wildfire's affordances. One entry per tool, control or display that a reveal condition of unit G3 names (docs/pedagogy/store/authored/reveal-wildfire.json: every `vary`, `hold` and `read` item), with the targets that stand for it on the page (anchors of WILDFIRE_ANCHORS and regions of REGION_NAMES, packages/contracts/src/sims/wildfire-model.ts), the pages where they exist (WILDFIRE_PAGE_TABLE, packages/contracts/src/sims/wildfire-page-table.ts), a short WORDLESS Hazbot tour on the pattern of plan 009's page tours (apps/activity/src/scripts/tour-a2p3.hazbot: look, point, pulse, then clear and go home; no words, no hold, never operating the simulation), or a stated reason it cannot be pointed at, and how the record shows the student used or consulted it. Read by scripts/pedagogy-affordances.mjs, which writes packages/contracts/src/claims/claim-affordances.ts and docs/pedagogy/review/affordance-tours.md. Status APPROVED: reviewed by the owner on 2026-12-04 (review, below; each entry's owner is the owner's answer for its row, verbatim).",
   "date": "2026-12-04",
   "sim": "wildfire-model",
-  "status": "PROPOSED",
-  "reviewed_by_owner": false,
+  "status": "APPROVED",
+  "reviewed_by_owner": true,
+  "review": {
+    "date": "2026-12-04",
+    "by": "the owner",
+    "how": "Marked row by row on the tours review page (24 affordance rows and three general rows, gen-setup, gen-always and gen-switch: owner items 2, 3 and 5 of docs/completion/012-G14.md); the answers are saved verbatim in docs/pedagogy/review/answers-2026-12-04-tours/responses.json, and the owner said \"Reviews are done on both pages\" (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 8). 27 of 27 rows approved; the two notes are recorded verbatim on their rows (each affordance's `owner`, and `general` below). Applied in plan 012 R1 (docs/completion/012-R1-review-answers.md). Plan 012 unit G14 stays unticked: a visibility follow-up in docs/completion/012-G14.md is open; the flood-map pointing plan the owner asked for is not written.",
+    "general": [
+      { "row": "gen-setup", "question": "The five wildfire settings drought, vegetation, terrain, wind speed and wind direction share one tour, the Setup button (the controls are inside Setup, which Hazbot cannot open without pressing it).", "answer": "approve", "note": "This is correct for now — we'll be rethinking this design choice as we proceed and test" },
+      { "row": "gen-always", "question": "Tours for displays the record cannot show used (wildfire map and town markers) are offered whenever a claim within reach needs them.", "answer": "approve", "note": "" },
+      { "row": "gen-switch", "question": "The page switch affordance=<id> plays that affordance's tour at page load (a chooser at page load, not a rule).", "answer": "approve", "note": "" }
+    ]
+  },
   "conventions": [
     "`id` is the G3 item id (a setting, a tool or a display), exactly as reveal-wildfire.json and the generated claim map (claim-map.ts) spell it.",
     "`targets` are the things on the page that stand for the affordance, in the script language's spelling: `anchor:<id>` (WILDFIRE_ANCHORS) or `region:<name>` (REGION_NAMES; any index) or `graph` (a line of the simulation's own graph). They are what an attention move or a tour picked for a claim may point at (apps/activity/src/claims/pick.ts). They replace G9's prose pairing (POINTABLE_BASIS in claim-moves.ts) as the exact table.",
@@ -27,7 +37,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "ZoneUpdated", "dataKey": "moisture" },
       "useBasis": "ZoneUpdated is logged when Setup's values are saved, with a key for each zone value that changed (fixtures: {\"zone\":0,\"moisture\":\"Mild Drought\"}); `moisture` is the drought level.",
-      "notes": ["The tour is the same as vegetation's and terrain's: all three are set in Setup's first step, which the tour cannot open."]
+      "notes": ["The tour is the same as vegetation's and terrain's: all three are set in Setup's first step, which the tour cannot open."],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "vegetation",
@@ -42,7 +53,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "ZoneUpdated", "dataKey": "vegetation" },
       "useBasis": "ZoneUpdated with a `vegetation` key (fixtures: {\"zone\":0,\"vegetation\":\"Grass\",\"moisture\":\"Medium Drought\"}).",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "terrain",
@@ -57,7 +69,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "ZoneUpdated", "dataKey": "terrain" },
       "useBasis": "ZoneUpdated with a `terrain` key (fixtures: {\"zone\":0,\"vegetation\":\"Forest\",\"terrain\":\"Foothills\",\"moisture\":\"Severe Drought\"}).",
-      "notes": ["G3 names terrain only to hold it (the same, or Mountains for ST-W-008, 011, 021, 028); on the locked mountain pages the zones are already Mountains."]
+      "notes": ["G3 names terrain only to hold it (the same, or Mountains for ST-W-008, 011, 021, 028); on the locked mountain pages the zones are already Mountains."],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "wind-speed",
@@ -72,7 +85,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "WindUpdated", "dataKey": "speed" },
       "useBasis": "WindUpdated with a `speed` key (fixtures: {\"speed\":20}); a direction change carries `angle` instead (G7's EXP-W-changed-wind reads the same split).",
-      "notes": ["The tour cannot point at the wind slider itself: it is drawn only after the student opens Setup and presses Next."]
+      "notes": ["The tour cannot point at the wind slider itself: it is drawn only after the student opens Setup and presses Next."],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "wind-direction",
@@ -87,7 +101,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "WindUpdated", "dataKey": "angle" },
       "useBasis": "WindUpdated with an `angle` key (fixtures: {\"angle\":270,\"direction\":\"W\"}).",
-      "notes": ["G3 only ever holds the wind direction the same; no claim varies it."]
+      "notes": ["G3 only ever holds the wind direction the same; no claim varies it."],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "spark-position",
@@ -102,7 +117,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "SparkPlaced", "dataKey": null },
       "useBasis": "SparkPlaced is the student placing a spark (tour.ts ACT_EVENTS); its data holds the cell.",
-      "notes": ["Where in the zone (top or bottom of a mountain) is not pointed at: the tour points at the zone as a whole."]
+      "notes": ["Where in the zone (top or bottom of a mountain) is not pointed at: the tour points at the zone as a whole."],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "fireline-button",
@@ -117,7 +133,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "FireLineAdded", "dataKey": null },
       "useBasis": "FireLineAdded (G7's EXP-W-used-fireline reads the same event).",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "helitack-button",
@@ -132,7 +149,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "Helitack", "dataKey": null },
       "useBasis": "Helitack (G7's EXP-W-used-helitack reads the same event).",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "graph",
@@ -147,7 +165,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "ChartTabShown", "dataKey": null },
       "useBasis": "ChartTabShown with actor student: the view facts' `shownBy.student` (engine/facts/view.ts). A graph Hazbot opened (actor hazbot) does not count, as G6's consulted heading does not count it.",
-      "notes": ["The same tab as tour-a2p4.hazbot's second stop."]
+      "notes": ["The same tab as tour-a2p4.hazbot's second stop."],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "map",
@@ -162,7 +181,8 @@
       "noTour": null,
       "use": { "kind": "not-observable", "reason": "The map is on screen whenever the page is; the simulation logs no event for looking at it, and no camera event (engine/facts/view.ts: `camera` is always null). G6 never derives a consulted piece for the map (G9's ladder:burned-region limits)." },
       "useBasis": "No event.",
-      "notes": ["Burned regions exist only after a run has burned; the tour points at the zones, which exist from page entry."]
+      "notes": ["Burned regions exist only after a run has burned; the tour points at the zones, which exist from page entry."],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "burn-index",
@@ -177,7 +197,8 @@
       "noTour": "No anchor: the burn index scale has no test id in WILDFIRE_ANCHORS and no region, so Hazbot cannot be pointed at it. Making it pointable would need an anchor added to the simulation's vocabulary for a test id the upstream simulation would have to carry (a change to the simulation, out of scope for G14).",
       "use": { "kind": "not-observable", "reason": "The scale is on screen whenever the page shows it; the student does not open it, so no event shows it was looked at (G4's EXP-W-saw-burn-index, detectable never)." },
       "useBasis": "No event.",
-      "notes": ["Only ST-W-024 reads it."]
+      "notes": ["Only ST-W-024 reads it."],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "town-markers",
@@ -192,7 +213,8 @@
       "noTour": null,
       "use": { "kind": "not-observable", "reason": "That the student looked at the markers is not in the record (G7's EXP-W-saw-town-reached: \"That the student looked at the markers is not in the record.\"); a run's outcome says which towns burned, not that anyone looked." },
       "useBasis": "No event.",
-      "notes": ["Whether region town:0 and town:1 resolve on each of the four pages was not tried in a browser."]
+      "notes": ["Whether region town:0 and town:1 resolve on each of the four pages was not tried in a browser."],
+      "owner": { "answer": "approve", "note": "" }
     }
   ]
 }

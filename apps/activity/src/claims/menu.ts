@@ -31,9 +31,18 @@
 // interest (set membership with the interest supplied), the statements it
 // says the student holds or has not yet (observed = G6 produced or stated
 // pieces, the owner's answer 2 on G4), whether its pages include this one,
-// which of its signs have no wording in a table, and the units it needs. The
-// triad file's experience names are not G4's ids, and no data maps one onto
-// the other, so they are listed, not evaluated.
+// which of its signs have no wording in a table, and the units it needs.
+//
+// Plan 012 R1 (the owner approved the experience mapping on 2026-12-04): the
+// triad file's experience names are not G4's ids; the approved mapping
+// (paths.experienceMapping, generated from triads-<sim>.json) gives each name
+// its G4 ids, any one of which counts. Given G7's facts (`experiences`), a
+// name is "observed" when G7 shows a piece for any target, "not-observed" when
+// G7 reads every target and shows none. It stays under
+// experiencesNotEvaluated when no facts are given, when the name has no row
+// or no target, or when some target is one G7 cannot observe and none is
+// observed (it might have happened unseen). Set membership of ids only; the
+// menu still chooses nothing.
 //
 // Plan 012, unit G14: the affordance tour (`tour:affordance`, kind "tour").
 // Its `about` is not the generic items match: it is each affordance the
@@ -59,7 +68,9 @@ import {
   type ClaimPaths,
   type ClaimsWithinReach,
   type EvidenceHeading,
+  type ExperienceFacts,
   type HeadingPresence,
+  type MenuExperienceFit,
   type MenuInterest,
   type MenuItem,
   type MenuNotNow,
@@ -83,6 +94,22 @@ export interface MenuOptions {
   // Plan 012, G14: what the record shows of each affordance's use
   // (claims/affordances.ts deriveAffordanceUse). Absent: no tour is offered.
   readonly affordanceUse?: AffordanceUseFacts;
+  // Plan 012 R1: G7's experience facts (claims/experiences.ts deriveExperiences).
+  // Absent: the triads' experience names are listed, not evaluated.
+  readonly experiences?: ExperienceFacts;
+}
+
+// Plan 012 R1: a triad experience name against G7's facts through the approved
+// mapping; null when it cannot be evaluated (see the header).
+function experienceFit(name: string, paths: ClaimPaths, facts: ExperienceFacts | undefined): MenuExperienceFit | null {
+  if (facts === undefined) return null;
+  const targets = paths.experienceMapping.find((m) => m.name === name)?.targets ?? [];
+  if (targets.length === 0) return null;
+  const all = [...facts.experiences, ...facts.skills];
+  const of = targets.map((id) => all.find((x) => x.id === id));
+  if (of.some((x) => x?.observable === true && x.pieces.length > 0)) return { name, targets, status: "observed" };
+  if (of.every((x) => x?.observable === true)) return { name, targets, status: "not-observed" };
+  return null;
 }
 
 // G14: the affordances whose tour the menu offers for a claim on a page, with
@@ -139,6 +166,17 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
   const page = reach.page;
   const moves = options.moves ?? MOVES;
   const interest = options.interest;
+  if (options.experiences !== undefined && options.experiences.sim !== sim) throw new Error(`deriveTransitionMenu: the experience facts are of ${options.experiences.sim}, the map of ${sim}`);
+  const fitsOf = (names: readonly string[]): { evaluated: MenuExperienceFit[]; not: string[] } => {
+    const evaluated: MenuExperienceFit[] = [];
+    const not: string[] = [];
+    for (const n of names) {
+      const f = experienceFit(n, paths, options.experiences);
+      if (f === null) not.push(n);
+      else evaluated.push(f);
+    }
+    return { evaluated, not };
+  };
   const interestSupplied = interest !== undefined && ((interest.settings?.length ?? 0) > 0 || (interest.statements?.length ?? 0) > 0);
   const observed = (id: string): "observed" | "not-observed" => {
     const c = reach.claims.find((x) => x.id === id);
@@ -147,21 +185,25 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
 
   // The bank's triads that serve the claim.
   const serving = paths.triads.filter((t) => !t.retired && t.serves.includes(claim));
-  const triads = serving.map(
-    (t): MenuTriadFit => ({
+  const triads = serving.map((t): MenuTriadFit => {
+    const holdsX = fitsOf(t.fits.holdsExperiences);
+    const notYetX = fitsOf(t.fits.notYetExperiences);
+    return {
       triad: t.id,
       kind: t.kind,
       interestSettings: t.fits.interestSettings.filter((s) => interest?.settings?.includes(s) === true),
       interestStatements: t.fits.interestWonders.filter((s) => interest?.statements?.includes(s) === true),
       holds: t.fits.holdsStatements.map((statement) => ({ statement, status: observed(statement) })),
       notYet: t.fits.notYetStatements.map((statement) => ({ statement, status: observed(statement) })),
-      experiencesNotEvaluated: [...new Set([...t.fits.holdsExperiences, ...t.fits.notYetExperiences])],
+      holdsExperiences: holdsX.evaluated,
+      notYetExperiences: notYetX.evaluated,
+      experiencesNotEvaluated: [...new Set([...holdsX.not, ...notYetX.not])],
       onPage: page !== null && t.fits.pages.includes(page),
       signsNotInTable: t.positions.filter((p) => !p.wordsInTable).map((p) => p.ref),
       needs: t.needs,
       openExplorationOnly: t.fits.openExplorationOnly,
-    }),
-  );
+    };
+  });
 
   const { varied, displays } = itemsOf(record, map);
   const claimItems = [...varied, ...displays];

@@ -90,66 +90,104 @@
     }
   },
   "experienceMapping": {
-    "status": "proposed",
+    "status": "approved",
     "date": "2026-12-03",
-    "asked": "Asked after unit G10 (docs/completion/012-G10.md decision 2): the triads' experience names are not G4's experience ids, so the menu lists them as not evaluated; recommended, a small authored mapping, reviewed. The owner's answer of 2026-12-03, verbatim: \"from G8-G10, 1) drop it; 2) keep; 3) Create and I'll review.\" (3 is this mapping). Drafted by plan 012 G10b (docs/completion/012-G10b.md); not yet reviewed, and read by no code.",
-    "note": "PROPOSED, NOT APPROVED. For each experience name of this file, the experience or skill ids of docs/pedagogy/store/authored/dependencies-flood.json it corresponds to (several mean any one of them), or noCounterpart with a reason. Read by no code until the owner approves it.",
+    "approval": {
+      "date": "2026-12-04",
+      "by": "the owner",
+      "how": "Marked row by row on the mapping review page (the same page held the TR-F-05 / ST-F-026 wording); the answers are saved verbatim in docs/pedagogy/review/answers-2026-12-04-mapping/responses.json, and the owner said \"Reviews are done on both pages\" (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 8). 15 of the 16 rows of that page were approved (14 mapping rows and the wording); placed-levees was marked change, and the owner's ruling 9 of the same day (\"Yes, require a completed run with a levee in place\") settled it: it now maps to EXP-F-ran-with-levee. Applied in plan 012 R1 (docs/completion/012-R1-review-answers.md)."
+    },
+    "asked": "Asked after unit G10 (docs/completion/012-G10.md decision 2): the triads' experience names are not G4's experience ids, so the menu lists them as not evaluated; recommended, a small authored mapping, reviewed. The owner's answer of 2026-12-03, verbatim: \"from G8-G10, 1) drop it; 2) keep; 3) Create and I'll review.\" (3 is this mapping). Drafted by plan 012 G10b (docs/completion/012-G10b.md); reviewed and approved by the owner on 2026-12-04 (approval).",
+    "note": "APPROVED 2026-12-04 by the owner. For each experience name of this file, the experience or skill ids of docs/pedagogy/store/authored/dependencies-flood.json it corresponds to (several mean any one of them), or noCounterpart with a reason. Copied, when approved, into packages/contracts/src/claims/claim-paths.ts (`experienceMapping`) by scripts/pedagogy-claims-paths-table.mjs; the transition menu (apps/activity/src/claims/menu.ts) reads it to set each triad's experience names against G7's facts. Each entry's `owner` is the owner's answer of 2026-12-04 for its row, verbatim.",
     "entries": [
       {
         "name": "made-prediction-then-ran",
         "targets": [
           "EXP-F-predicted-then-ran"
         ],
-        "why": "The same experience. G4 places the prediction on the page before the run (A1P6, out of scope by D8) and marks it never detectable."
+        "why": "The same experience. G4 places the prediction on the page before the run (A1P6, out of scope by D8) and marks it never detectable.",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       },
       {
         "name": "compared-two-runs",
         "targets": [
           "EXP-F-changed-one-setting"
         ],
-        "why": "The triad file's words, \"two runs that differ in one setting\", are G4's EXP-F-changed-one-setting (\"two runs that differ in one setting, the rest held the same\"), read by G7 from plan 011 F3."
+        "why": "The triad file's words, \"two runs that differ in one setting\", are G4's EXP-F-changed-one-setting (\"two runs that differ in one setting, the rest held the same\"), read by G7 from plan 011 F3.",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       },
       {
         "name": "read-the-graph",
         "targets": [
           "EXP-F-opened-graph"
         ],
-        "why": "The record shows the graph tab opened, not that it was read; the graph is also on screen at load (G7's limit). The nearest thing the record shows."
+        "why": "The record shows the graph tab opened, not that it was read; the graph is also on screen at load (G7's limit). The nearest thing the record shows.",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       },
       {
         "name": "read-a-gauge",
         "targets": [
           "EXP-F-opened-gauge"
         ],
-        "why": "The record shows a gauge tab opened, not that it was read; a gauge opened from the map is not logged (G7's limit)."
+        "why": "The record shows a gauge tab opened, not that it was read; a gauge opened from the map is not logged (G7's limit).",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       },
       {
         "name": "compared-with-given-picture",
         "targets": [
           "EXP-F-compared-given-picture"
         ],
-        "why": "The same experience. G4 marks it never detectable (the picture is outside the record, plan 011 D7)."
+        "why": "The same experience. G4 marks it never detectable (the picture is outside the record, plan 011 D7).",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       },
       {
         "name": "placed-levees",
         "targets": [
-          "EXP-F-placed-levee"
+          "EXP-F-ran-with-levee"
         ],
-        "why": "The triad file says \"placed levees and run\"; G4's EXP-F-placed-levee is one levee placed, and G7 gives the run when it was placed during one. One levee placed is read as enough."
+        "why": "Changed by the owner's ruling of 2026-12-04 (ruling 9, verbatim: \"Yes, require a completed run with a levee in place\"), answering the owner's mark on this row: it now needs a completed run (one that ended by itself, not by Restart or Reload) with at least one levee in place, G4's EXP-F-ran-with-levee, added to dependencies-flood.json for this ruling. Proposed before (2026-12-03): EXP-F-placed-levee, one levee placed with no run needed (\"One levee placed is read as enough\"); EXP-F-placed-levee keeps that meaning for G4 and the levees affordance.",
+        "owner": {
+          "answer": "change",
+          "note": "Does the mapped-to portion need to record that a run was triggered?"
+        }
       },
       {
         "name": "saw-levee-worsen-other-bank",
         "targets": [
           "EXP-F-saw-other-bank-worse"
         ],
-        "why": "The same experience. G4 marks it never detectable (the end data hold one total area, three gauges and each levee's depth)."
+        "why": "The same experience. G4 marks it never detectable (the end data hold one total area, three gauges and each levee's depth).",
+        "owner": {
+          "answer": "approve",
+          "note": "Should note what would need to change for us to detect this"
+        },
+        "note": "What detecting it would need (the owner's note of 2026-12-04): per completed run the record holds one total flooded area at the end (apps/activity/src/sims/flooding-model/run-data.ts, FloodOutcome.floodAreaAcresAtEnd), the three gauges' river depths at start and end (baselineGaugeReadings, finalGaugeReadings), and the water depth at each placed levee (leveeWaterLevels); with facts=1, one hourly series of the total flooded area and of the three gauges (packages/sim-host/src/sims/flooding-model/time-course.ts, stores.floodAreaDataset and stores.gaugeReadingDataset). No fold reads anything per bank. The end payload also carries the left and right water depth at the three gauges' cross sections at start and end (docs/sims/flooding-model/INVENTORY.md, baselineCrossSections and finalCrossSections), kept in the evidence entry but read by no code (run-data.ts readOutcome does not copy them), and only at a run's end, when the water has drained (run-data.ts: 0 acres at every natural end measured). To detect it we would need the flooded area or water depth of each bank and downstream, over the run (as F7 captures the totals), and which bank each levee is on (a levee is recorded by x, y and segment index only). Whether the simulation exposes water by place to our page was not checked. Two runs that differ only in their levees are already found (plan 011 F3, coverage.oneSettingChanged)."
       },
       {
         "name": "saw-flood-continue-after-rain",
         "targets": [
           "EXP-F-saw-flood-after-rain"
         ],
-        "why": "The same experience. Detectable since plan 012 G7c: the recorded time course of the flooded area is read against the rain's stop hour, which plan 012 G7b measured (docs/completion/012-G7b.md)."
+        "why": "The same experience. Detectable since plan 012 G7c: the recorded time course of the flooded area is read against the rain's stop hour, which plan 012 G7b measured (docs/completion/012-G7b.md).",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       }
     ]
   },
@@ -1092,7 +1130,12 @@
           "endsAt": "confirms-target",
           "established": false,
           "reveal": "ST-F-026",
-          "leadsTo": "Bolstering it means heavy against extreme rain, reading how long the flood lasts (G3). G1 quotes \"flooding for more than 11 days\" in the extreme case; the days of a Very Long storm are not established (FLOOD_STORM_LENGTHS), so whether this alone shows flooding after the rain is not established.",
+          "leadsTo": "Bolstering it means heavy against extreme rain, reading how long the flood lasts (G3). G1 quotes \"flooding for more than 11 days\" in the extreme case. A Very Long storm is 4 days (measured, plan 011 F6), and the rain stops at hour 24 + 24 x the storm's days (measured, plan 012 G7b). In every measured run that flooded, the flooding continued after the rain stopped (46 to 265 hours of it). Extreme rain was not among the measured runs, so the result of this comparison is still not established.",
+          "leadsToApproval": {
+            "date": "2026-12-04",
+            "by": "the owner",
+            "how": "Ruling 3 of docs/completion/OWNER-RULINGS-2026-12-04.md (\"revise it -- and give me that as a review page\"); the revised words were approved as written on the review page (docs/pedagogy/review/answers-2026-12-04-mapping/responses.json, wording-TR-F-05-ST-F-026: approve) and are used verbatim. They replace \"... G1 quotes \\\"flooding for more than 11 days\\\" in the extreme case; the days of a Very Long storm are not established (FLOOD_STORM_LENGTHS), so whether this alone shows flooding after the rain is not established.\", which plan 011 F6 and plan 012 G7b had made stale. Applied in plan 012 R1 (docs/completion/012-R1-review-answers.md)."
+          },
           "signWords": {
             "source": "table"
           }

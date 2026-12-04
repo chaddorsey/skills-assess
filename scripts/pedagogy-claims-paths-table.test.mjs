@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { ROOT } from './pedagogy/lib.mjs';
-import { AWAITING_REVIEW, DEFAULT_OUT, TABLES, buildPaths, checkCommitted, edgesOf, inputsOf, run, triadsOf } from './pedagogy-claims-paths-table.mjs';
+import { AWAITING_REVIEW, DEFAULT_OUT, TABLES, build, buildPaths, checkCommitted, edgesOf, inputsOf, render, run, triadsOf } from './pedagogy-claims-paths-table.mjs';
 
 const json = (f) => JSON.parse(readFileSync(path.join(ROOT, f), 'utf8'));
 
@@ -58,22 +58,26 @@ test('a far end that is nothing, a route not in a group, an unapproved sign word
   assert.throws(() => triadsOf('t', t), /not approved/);
 });
 
-// Plan 012 G10b (2026-12-03): the triads' experience mapping is PROPOSED (the owner: "3) Create and I'll review.") and
-// nothing reads it: the generated table is the same with or without it. When the owner approves it, this test fails on
-// purpose: wire the mapping in with the approval.
-test('the proposed experience mapping is not consumed until approved', () => {
-  for (const { short } of TABLES) assert.equal(json(inputsOf(short).triads).experienceMapping.status, 'proposed', short);
-  const without = (f) => {
-    const t = readFileSync(path.join(ROOT, f), 'utf8');
-    if (!/triads-(wildfire|flood)\.json$/.test(f)) return t;
-    const d = JSON.parse(t);
-    delete d.experienceMapping;
-    return JSON.stringify(d);
-  };
-  const d = mkdtempSync(path.join(tmpdir(), 'claim-paths-nomap-'));
-  run(path.join(d, 'a.ts'), without);
-  assert.deepEqual(readFileSync(path.join(d, 'a.ts')), readFileSync(DEFAULT_OUT));
+// Plan 012 G10b (2026-12-03) drafted the triads' experience mapping as PROPOSED data and pinned that nothing read it.
+// Plan 012 R1: the owner approved it on 2026-12-04, so the generator copies it (name and G4 ids) into the table; a
+// mapping set back to proposed is read by nothing (an empty list), and the triads' own fits still carry names, never ids.
+test('the approved experience mapping is copied into the table; a proposed one is not', () => {
   for (const { sim, short } of TABLES) {
+    const m = json(inputsOf(short).triads).experienceMapping;
+    assert.equal(m.status, 'approved', short);
+    assert.deepEqual(buildPaths(sim, short).experienceMapping, m.entries.map((e) => ({ name: e.name, targets: e.targets })));
     for (const t of buildPaths(sim, short).triads) for (const n of [...t.fits.holdsExperiences, ...t.fits.notYetExperiences]) assert.ok(!/^(EXP|SK)-/.test(n), `${t.id} ${n}`);
   }
+  assert.deepEqual(buildPaths('flooding-model', 'flood').experienceMapping.find((e) => e.name === 'placed-levees').targets, ['EXP-F-ran-with-levee']);
+  const as = (status, target) => (f) => {
+    const t = readFileSync(path.join(ROOT, f), 'utf8');
+    if (!/triads-flood\.json$/.test(f)) return t;
+    const d = JSON.parse(t);
+    d.experienceMapping.status = status;
+    if (target) d.experienceMapping.entries[0].targets = [target];
+    return JSON.stringify(d);
+  };
+  assert.deepEqual(buildPaths('flooding-model', 'flood', as('proposed')).experienceMapping, []);
+  assert.throws(() => buildPaths('flooding-model', 'flood', as('approved', 'EXP-F-no-such')), /EXP-F-no-such is not an experience or skill/);
+  assert.equal(readFileSync(DEFAULT_OUT, 'utf8'), render(build()));
 });

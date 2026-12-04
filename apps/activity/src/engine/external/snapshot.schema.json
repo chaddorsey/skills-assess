@@ -2410,6 +2410,8 @@
         "interestStatements",
         "holds",
         "notYet",
+        "holdsExperiences",
+        "notYetExperiences",
         "experiencesNotEvaluated",
         "onPage",
         "signsNotInTable",
@@ -2477,6 +2479,78 @@
             "properties": {
               "statement": {
                 "$ref": "#/$defs/claims-statement-id"
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "not-observed"
+                ]
+              }
+            }
+          }
+        },
+        "holdsExperiences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "targets",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "enum": [
+                  "compared-two-zones-or-runs",
+                  "placed-spark-and-ran",
+                  "read-the-graph",
+                  "saw-burn-index",
+                  "saw-fire-cross-fireline",
+                  "used-firelines-or-helitack"
+                ]
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/claims-experience-id"
+                }
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "not-observed"
+                ]
+              }
+            }
+          }
+        },
+        "notYetExperiences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "targets",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "enum": [
+                  "compared-two-zones-or-runs",
+                  "placed-spark-and-ran",
+                  "read-the-graph",
+                  "saw-burn-index",
+                  "saw-fire-cross-fireline",
+                  "used-firelines-or-helitack"
+                ]
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/claims-experience-id"
+                }
               },
               "status": {
                 "enum": [

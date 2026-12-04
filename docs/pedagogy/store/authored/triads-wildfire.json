@@ -88,17 +88,26 @@
     }
   },
   "experienceMapping": {
-    "status": "proposed",
+    "status": "approved",
     "date": "2026-12-03",
-    "asked": "Asked after unit G10 (docs/completion/012-G10.md decision 2): the triads' experience names are not G4's experience ids, so the menu lists them as not evaluated; recommended, a small authored mapping, reviewed. The owner's answer of 2026-12-03, verbatim: \"from G8-G10, 1) drop it; 2) keep; 3) Create and I'll review.\" (3 is this mapping). Drafted by plan 012 G10b (docs/completion/012-G10b.md); not yet reviewed, and read by no code.",
-    "note": "PROPOSED, NOT APPROVED. For each experience name of this file, the experience or skill ids of docs/pedagogy/store/authored/dependencies-wildfire.json it corresponds to (several mean any one of them), or noCounterpart with a reason. Read by no code until the owner approves it.",
+    "approval": {
+      "date": "2026-12-04",
+      "by": "the owner",
+      "how": "Marked row by row on the mapping review page (the same page held the TR-F-05 / ST-F-026 wording); the answers are saved verbatim in docs/pedagogy/review/answers-2026-12-04-mapping/responses.json, and the owner said \"Reviews are done on both pages\" (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 8). 15 of the 16 rows of that page were approved (14 mapping rows and the wording); placed-levees was marked change, and the owner's ruling 9 of the same day (\"Yes, require a completed run with a levee in place\") settled it: it now maps to EXP-F-ran-with-levee. Applied in plan 012 R1 (docs/completion/012-R1-review-answers.md)."
+    },
+    "asked": "Asked after unit G10 (docs/completion/012-G10.md decision 2): the triads' experience names are not G4's experience ids, so the menu lists them as not evaluated; recommended, a small authored mapping, reviewed. The owner's answer of 2026-12-03, verbatim: \"from G8-G10, 1) drop it; 2) keep; 3) Create and I'll review.\" (3 is this mapping). Drafted by plan 012 G10b (docs/completion/012-G10b.md); reviewed and approved by the owner on 2026-12-04 (approval).",
+    "note": "APPROVED 2026-12-04 by the owner. For each experience name of this file, the experience or skill ids of docs/pedagogy/store/authored/dependencies-wildfire.json it corresponds to (several mean any one of them), or noCounterpart with a reason. Copied, when approved, into packages/contracts/src/claims/claim-paths.ts (`experienceMapping`) by scripts/pedagogy-claims-paths-table.mjs; the transition menu (apps/activity/src/claims/menu.ts) reads it to set each triad's experience names against G7's facts. Each entry's `owner` is the owner's answer of 2026-12-04 for its row, verbatim.",
     "entries": [
       {
         "name": "placed-spark-and-ran",
         "targets": [
           "EXP-W-ran"
         ],
-        "why": "A completed run is a spark placed and Start pressed; G4's EXP-W-ran is \"placed a spark, pressed Start and let the run finish\"."
+        "why": "A completed run is a spark placed and Start pressed; G4's EXP-W-ran is \"placed a spark, pressed Start and let the run finish\".",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       },
       {
         "name": "compared-two-zones-or-runs",
@@ -106,21 +115,33 @@
           "EXP-W-compared-zones",
           "EXP-W-compared-runs"
         ],
-        "why": "The name joins the two ways to compare; G4 keeps them apart (zones of one run that differ in a setting; a run that differs from the one before it). Either one counts."
+        "why": "The name joins the two ways to compare; G4 keeps them apart (zones of one run that differ in a setting; a run that differs from the one before it). Either one counts.",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       },
       {
         "name": "held-other-settings",
         "targets": [
           "EXP-W-fair-test"
         ],
-        "why": "The same words: one setting changed and the rest kept. G7 reads EXP-W-fair-test on every page (the owner accepted that reading on 2026-12-03). Declared in the file; no triad uses it today."
+        "why": "The same words: one setting changed and the rest kept. G7 reads EXP-W-fair-test on every page (the owner accepted that reading on 2026-12-03). Declared in the file; no triad uses it today.",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       },
       {
         "name": "read-the-graph",
         "targets": [
           "EXP-W-opened-graph"
         ],
-        "why": "The record shows that the graph was open after a run, not that it was read. G4's reading skill, SK-W-graph-slope, is never observable, so it is not a target; opened-graph is the nearest thing the record shows."
+        "why": "The record shows that the graph was open after a run, not that it was read. G4's reading skill, SK-W-graph-slope, is never observable, so it is not a target; opened-graph is the nearest thing the record shows.",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       },
       {
         "name": "used-firelines-or-helitack",
@@ -128,21 +149,33 @@
           "EXP-W-used-fireline",
           "EXP-W-used-helitack"
         ],
-        "why": "Either tool counts, as in G4's any-of groups ANY-W-044-tools and ANY-W-045-tools and the owner's ruling of 2026-12-03 on ST-W-041, 044 and 045."
+        "why": "Either tool counts, as in G4's any-of groups ANY-W-044-tools and ANY-W-045-tools and the owner's ruling of 2026-12-03 on ST-W-041, 044 and 045.",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       },
       {
         "name": "saw-fire-cross-fireline",
         "targets": [
           "EXP-W-saw-fire-cross-fireline"
         ],
-        "why": "The same experience. G4 marks it never detectable (no event marks it; the end data hold acres and towns, not cells)."
+        "why": "The same experience. G4 marks it never detectable (no event marks it; the end data hold acres and towns, not cells).",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       },
       {
         "name": "saw-burn-index",
         "targets": [
           "EXP-W-saw-burn-index"
         ],
-        "why": "The same experience. G4 marks it never detectable (always on screen, no event, no intensity in the end data)."
+        "why": "The same experience. G4 marks it never detectable (always on screen, no event, no intensity in the end data).",
+        "owner": {
+          "answer": "approve",
+          "note": ""
+        }
       }
     ]
   },

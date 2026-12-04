@@ -8,7 +8,8 @@
 //  - docs/pedagogy/store/authored/triads-<sim>.json (G13, owner-reviewed 2026-12-03): the triads and noTriad;
 //  - docs/pedagogy/store/authored/claims-<sim>.json (G1): which ids are claim records.
 // What is copied: ids, kinds, bases, strengths, routes and groups; for triads their target, serves, kind, needs,
-// retired, positions (ref, proposed, stance, endsAt, where the sign's words come from) and the ids in `fits`.
+// retired, positions (ref, proposed, stance, endsAt, where the sign's words come from) and the ids in `fits`; and,
+// once the owner has approved it (plan 012 R1, 2026-12-04), the triads' experience mapping (name and G4 ids).
 // No quote, reasoning, note, flag, plain words or interest cue words is copied: nothing here is shown to a student.
 //
 // Which `requires` edges gate (decision D4: "no inferred edge gates anything before the owner has reviewed it"):
@@ -138,6 +139,20 @@ export function triadsOf(short, triads) {
   });
 }
 
+// Plan 012 R1: the triads' experience mapping (G10b), copied only once the owner has approved it (2026-12-04); a
+// proposed mapping is read by nothing, so it is written as an empty list. Each row: the name and its G4 ids (empty
+// for a name with no counterpart). Every target must be an experience or skill of dependencies-<sim>.json.
+export function experienceMappingOf(short, triads, deps) {
+  const m = triads.experienceMapping;
+  if (!m || m.status !== 'approved') return [];
+  const g4 = new Set([...(deps.experiences || []), ...(deps.skills || [])].map((x) => x.id));
+  return (m.entries || []).map((x) => {
+    const targets = ids(x.targets);
+    for (const id of targets) if (!g4.has(id)) throw new Error(`${short} experienceMapping ${x.name}: ${id} is not an experience or skill of dependencies-${short}.json`);
+    return { name: String(x.name), targets };
+  });
+}
+
 export function buildPaths(sim, short, readFile = readRoot) {
   const files = inputsOf(short);
   const claims = JSON.parse(readFile(files.claims));
@@ -151,6 +166,7 @@ export function buildPaths(sim, short, readFile = readRoot) {
     anyOf,
     triads: triadsOf(short, triads),
     noTriad: (triads.noTriad || []).map((n) => String(n.claim)),
+    experienceMapping: experienceMappingOf(short, triads, deps),
   };
 }
 
@@ -176,6 +192,7 @@ export function render(tables) {
       ...list('anyOf', t.paths.anyOf),
       ...list('triads', t.paths.triads),
       `  "noTriad": ${JSON.stringify(t.paths.noTriad)},`,
+      ...list('experienceMapping', t.paths.experienceMapping),
       '};',
       '',
     );

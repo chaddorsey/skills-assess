@@ -1123,6 +1123,8 @@
               "status": "not-observed"
             }
           ],
+          "holdsExperiences": [],
+          "notYetExperiences": [],
           "experiencesNotEvaluated": [
             "made-prediction-then-ran"
           ],
@@ -1283,6 +1285,8 @@
               "status": "not-observed"
             }
           ],
+          "holdsExperiences": [],
+          "notYetExperiences": [],
           "experiencesNotEvaluated": [
             "made-prediction-then-ran"
           ],
@@ -1307,6 +1311,8 @@
               "status": "observed"
             }
           ],
+          "holdsExperiences": [],
+          "notYetExperiences": [],
           "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
@@ -1465,9 +1471,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -1485,9 +1499,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-F-O3"
@@ -1509,9 +1531,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-F-O3"
@@ -1672,9 +1702,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -1692,9 +1730,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-F-O3"
@@ -1857,9 +1903,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -1877,9 +1931,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-F-O3"
@@ -2024,10 +2086,25 @@
           "interestStatements": [],
           "holds": [],
           "notYet": [],
-          "experiencesNotEvaluated": [
-            "read-the-graph",
-            "saw-flood-continue-after-rain"
+          "holdsExperiences": [
+            {
+              "name": "read-the-graph",
+              "targets": [
+                "EXP-F-opened-graph"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [
+            {
+              "name": "saw-flood-continue-after-rain",
+              "targets": [
+                "EXP-F-saw-flood-after-rain"
+              ],
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [],
           "onPage": false,
           "signsNotInTable": [],
           "needs": [],
@@ -2181,6 +2258,8 @@
               "status": "not-observed"
             }
           ],
+          "holdsExperiences": [],
+          "notYetExperiences": [],
           "experiencesNotEvaluated": [
             "compared-with-given-picture"
           ],
@@ -2320,10 +2399,25 @@
           "interestStatements": [],
           "holds": [],
           "notYet": [],
-          "experiencesNotEvaluated": [
-            "read-the-graph",
-            "saw-flood-continue-after-rain"
+          "holdsExperiences": [
+            {
+              "name": "read-the-graph",
+              "targets": [
+                "EXP-F-opened-graph"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [
+            {
+              "name": "saw-flood-continue-after-rain",
+              "targets": [
+                "EXP-F-saw-flood-after-rain"
+              ],
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [],
           "onPage": false,
           "signsNotInTable": [],
           "needs": [],

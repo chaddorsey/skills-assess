@@ -98,6 +98,15 @@
       "shownBy": [{ "kind": "event", "name": "LeveeAdded" }, { "kind": "report", "name": "placed-or-removed-a-levee" }]
     },
     {
+      "id": "EXP-F-ran-with-levee",
+      "plain": "completed a run (it ended by itself, not by Restart or Reload) with at least one levee in place",
+      "source": [{ "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "line 1637, A4P5 text block", "quote": "Using the Flood Explorer, you can experiment with where to place levees along the river." }],
+      "affordances": ["levees"],
+      "detectable": "today",
+      "shownBy": [{ "kind": "event", "name": "SimulationStarted" }, { "kind": "event", "name": "SimulationEnded" }],
+      "note": "Added 2026-12-04 on the owner's ruling 9 (docs/completion/OWNER-RULINGS-2026-12-04.md), verbatim: \"Yes, require a completed run with a levee in place\". The triad experience placed-levees (\"has placed levees and run\", triads-flood.json experienceMapping) maps here, not to EXP-F-placed-levee, which keeps its meaning (one LeveeAdded; the levees affordance's use, affordances-flood.json, reads the same event). Read by G7 (apps/activity/src/claims/experiences.ts): a completed run of flood's run lifecycle (SimulationStarted, then SimulationEnded with reason ByItself; a Restart or Reload abandons the run) whose levee set (plan 011 decision D3: the levees in the Start payload plus those in the natural end's leveeWaterLevels) is not empty. Plan 012 R1 (docs/completion/012-R1-review-answers.md)."
+    },
+    {
       "id": "EXP-F-saw-flood-after-rain",
       "plain": "watched the flooded area keep rising or hold after the rain had stopped",
       "source": [{ "file": "docs/pedagogy/store/misconceptions.json", "locator": "nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model]", "quote": "after the rain has ended" }],

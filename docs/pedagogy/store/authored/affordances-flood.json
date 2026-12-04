@@ -1,9 +1,17 @@
 {
-  "_about": "Plan 012, unit G14: flood's affordances. One entry per control or display that a reveal condition of unit G3 names (docs/pedagogy/store/authored/reveal-flood.json: every `vary`, `hold` and `read` item), with the targets that stand for it on the page (FLOOD_ANCHORS and FLOOD_REGION_NAMES, packages/contracts/src/sims/flooding-model.ts), the pages where they exist (FLOOD_PAGE_TABLE, packages/contracts/src/sims/flood-page-table.ts), a short WORDLESS Hazbot tour on the pattern of plan 009's page tours (look, point, pulse, then clear and go home; no words, no hold, never operating the simulation), or a stated reason it cannot be pointed at, and how the record shows the student used or consulted it. Read by scripts/pedagogy-affordances.mjs, which writes packages/contracts/src/claims/claim-affordances.ts and docs/pedagogy/review/affordance-tours.md. Status PROPOSED: nothing here is reviewed by the owner.",
+  "_about": "Plan 012, unit G14: flood's affordances. One entry per control or display that a reveal condition of unit G3 names (docs/pedagogy/store/authored/reveal-flood.json: every `vary`, `hold` and `read` item), with the targets that stand for it on the page (FLOOD_ANCHORS and FLOOD_REGION_NAMES, packages/contracts/src/sims/flooding-model.ts), the pages where they exist (FLOOD_PAGE_TABLE, packages/contracts/src/sims/flood-page-table.ts), a short WORDLESS Hazbot tour on the pattern of plan 009's page tours (look, point, pulse, then clear and go home; no words, no hold, never operating the simulation), or a stated reason it cannot be pointed at, and how the record shows the student used or consulted it. Read by scripts/pedagogy-affordances.mjs, which writes packages/contracts/src/claims/claim-affordances.ts and docs/pedagogy/review/affordance-tours.md. Status APPROVED: reviewed by the owner on 2026-12-04 (review, below; each entry's owner is the owner's answer for its row, verbatim).",
   "date": "2026-12-04",
   "sim": "flooding-model",
-  "status": "PROPOSED",
-  "reviewed_by_owner": false,
+  "status": "APPROVED",
+  "reviewed_by_owner": true,
+  "review": {
+    "date": "2026-12-04",
+    "by": "the owner",
+    "how": "Marked row by row on the tours review page (24 affordance rows and three general rows, gen-setup, gen-always and gen-switch: owner items 2, 3 and 5 of docs/completion/012-G14.md); the answers are saved verbatim in docs/pedagogy/review/answers-2026-12-04-tours/responses.json, and the owner said \"Reviews are done on both pages\" (docs/completion/OWNER-RULINGS-2026-12-04.md, ruling 8). 27 of 27 rows approved; the two notes are recorded verbatim on their rows (each affordance's `owner`, and `general` below). Applied in plan 012 R1 (docs/completion/012-R1-review-answers.md). Plan 012 unit G14 stays unticked: a visibility follow-up in docs/completion/012-G14.md is open; the flood-map pointing plan the owner asked for is not written.",
+    "general": [
+      { "row": "gen-switch", "question": "The page switch affordance=<id> plays that affordance's tour at page load (a chooser at page load, not a rule).", "answer": "approve", "note": "" }
+    ]
+  },
   "conventions": [
     "As affordances-wildfire.json, with flood's anchors and regions.",
     "No tour uses moveTo. Plan 004 S9 found that moving Hazbot to a bottom-bar control makes it stand on top of the neighbouring control (docs/completion/012-G12-shots/moment-3-flood-rain-duration.png); these tours look and point from where Hazbot stands, so that defect does not arise in them. Placement is not fixed by this unit.",
@@ -23,7 +31,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "RainIntensityUpdated", "dataKey": null },
       "useBasis": "RainIntensityUpdated (fixtures: {\"value\":\"Heavy\"}), logged on release (docs/sims/flooding-model/INVENTORY.md).",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "storm-length",
@@ -38,7 +47,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "StormDurationUpdated", "dataKey": null },
       "useBasis": "StormDurationUpdated (fixtures: {\"value\":\"Long\"}).",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "starting-water-level",
@@ -53,7 +63,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "StartingWaterLevelUpdated", "dataKey": null },
       "useBasis": "StartingWaterLevelUpdated, `{value}` = \"Low\"/\"Med\"/\"High\", on release (docs/sims/flooding-model/INVENTORY.md line 159). No fixture holds one.",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "levees",
@@ -68,7 +79,8 @@
       "noTour": null,
       "use": { "kind": "student-event", "event": "LeveeAdded", "dataKey": null },
       "useBasis": "LeveeAdded (G7's EXP-F-placed-levee reads the same event).",
-      "notes": ["The places on the bank where a levee can go have no anchor or region: the tour points at the button only."]
+      "notes": ["The places on the bank where a levee can go have no anchor or region: the tour points at the button only."],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "time-period",
@@ -83,7 +95,8 @@
       "noTour": "No anchor, and no page shows the control: each page's preset fixes the time period and hides the buttons. G3 already lists the five claims that vary it (ST-F-014, 015, 027, 028, 031) as revealable on no single page.",
       "use": { "kind": "not-observable", "reason": "No page offers the control, so the record has nothing to show; runs on pages of different periods are kept apart as separate pieces of evidence (the owner's ruling 3 on G3)." },
       "useBasis": "No event on any page.",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "graph",
@@ -98,7 +111,8 @@
       "noTour": null,
       "use": { "kind": "flood-consulted", "consulted": "graph-tab", "which": null },
       "useBasis": "The consulted fold's `graph-tab` fact (the student's SidePanelTabChanged to \"graph\"). A Graph tab already open at load is not an event (G7's EXP-F-opened-graph limit).",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "gauge1",
@@ -113,7 +127,8 @@
       "noTour": null,
       "use": { "kind": "flood-consulted", "consulted": "gauge-tab", "which": "gauge1" },
       "useBasis": "The consulted fold's `gauge-tab` fact with which \"gauge1\". A gauge opened by clicking its marker on the map is not distinguished (G7's EXP-F-opened-gauge limit).",
-      "notes": ["The tour points at the tab, not the map marker: the three gauge tabs all read \"Gauge\" (the number is an icon), so the tab is told apart by its colour."]
+      "notes": ["The tour points at the tab, not the map marker: the three gauge tabs all read \"Gauge\" (the number is an icon), so the tab is told apart by its colour."],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "gauge2",
@@ -128,7 +143,8 @@
       "noTour": null,
       "use": { "kind": "flood-consulted", "consulted": "gauge-tab", "which": "gauge2" },
       "useBasis": "As gauge 1, which \"gauge2\".",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "gauge3",
@@ -143,7 +159,8 @@
       "noTour": null,
       "use": { "kind": "flood-consulted", "consulted": "gauge-tab", "which": "gauge3" },
       "useBasis": "As gauge 1, which \"gauge3\".",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "maps",
@@ -158,7 +175,8 @@
       "noTour": null,
       "use": { "kind": "flood-consulted", "consulted": "map-layer", "which": null },
       "useBasis": "The consulted fold's `map-layer` fact (any layer: street, topo, permeability). Opening the Maps tab itself is not a display consulted in that fold (\"maps\" is not a display consulted), so only a layer chosen counts.",
-      "notes": ["Only ST-F-014 reads it (the permeability layer), and ST-F-014 is revealable on no single page (G3)."]
+      "notes": ["Only ST-F-014 reads it (the permeability layer), and ST-F-014 is revealable on no single page (G3)."],
+      "owner": { "answer": "approve", "note": "" }
     },
     {
       "id": "map",
@@ -173,7 +191,8 @@
       "noTour": "No anchor: nothing in flood's vocabulary names the map or a place on it, so Hazbot has nothing to point at that would mean \"the map\" rather than a camera button or a gauge. A region for the map or its places would be a new region derived by the bridge (a change to the simulation adapter, out of scope for G14).",
       "use": { "kind": "not-observable", "reason": "The map is on screen whenever the page is; looking at it logs no event (the consulted fold's `display-on-screen-without-an-event`)." },
       "useBasis": "No event.",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "We should make a plan for how to enable navigation/pointing on the flood map" }
     },
     {
       "id": "time-slider",
@@ -188,7 +207,8 @@
       "noTour": null,
       "use": { "kind": "flood-consulted", "consulted": "time-slider", "which": null },
       "useBasis": "The consulted fold's `time-slider` fact (TimeSliderChanged, logged when the slider is released).",
-      "notes": []
+      "notes": [],
+      "owner": { "answer": "approve", "note": "" }
     }
   ]
 }

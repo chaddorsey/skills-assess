@@ -201,6 +201,23 @@ const FLOOD_READERS: Readonly<Record<string, Reader>> = {
   "EXP-F-moved-time-slider": (ctx) => ({ pieces: floodConsulted(ctx, "time-slider") }),
   "EXP-F-opened-map-layer": (ctx) => ({ pieces: floodConsulted(ctx, "map-layer"), limits: [FLOOD_DISPLAY_AT_LOAD] }),
   "EXP-F-placed-levee": (ctx) => ({ pieces: studentEvents(ctx, flPages(ctx), "LeveeAdded") }),
+  // Plan 012 R1, the owner's ruling 9 of 2026-12-04 ("Yes, require a completed run with a
+  // levee in place"). A completed run (flood's run lifecycle: SimulationStarted, then
+  // SimulationEnded with reason ByItself; Restart or Reload abandons it, so it is never one)
+  // whose levee set is not empty. The set is plan 011 decision D3's (facts/settings.ts
+  // floodRunSettings): every levee in the run's Start payload (in place when it started,
+  // whether or not removed later) plus every levee in the natural end's leveeWaterLevels
+  // (in place when it ended, placed before or during the run). A levee added and removed
+  // before the run started is in neither; nor is one added and removed during the run.
+  "EXP-F-ran-with-levee": (ctx) => ({
+    pieces: ctx.flood.flatMap((p) => p.facts.runs.filter((r) => r.settings.levees.length > 0).map((r) => piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run))),
+    limits: [
+      lim(
+        "in place",
+        "In place means in the run's Start payload or in its natural end's leveeWaterLevels (plan 011 decision D3). A levee added and removed within one run is in neither, and does not count; whether the student watched the run is not in the record.",
+      ),
+    ],
+  }),
   "EXP-F-answered-opening": (ctx) => ({ pieces: entryPieces(ctx, "opening") }),
   // Plan 012 unit G7c (docs/completion/012-G7c.md). A completed run whose recorded time
   // course (plan 011 F7) holds a flooded hour (area above 1 acre) at or after the hour

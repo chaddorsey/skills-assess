@@ -28,8 +28,14 @@ test('the authored files pass; every G3 item has exactly one affordance', () => 
     const reveal = json(f.reveal);
     assert.deepEqual(checkAffordances(s.sim, file, reveal), []);
     assert.deepEqual(new Set(file.affordances.map((a) => a.id)), g3Items(reveal));
-    assert.equal(file.status, 'PROPOSED');
-    assert.equal(file.reviewed_by_owner, false);
+    // Plan 012 R1: approved by the owner on 2026-12-04, every row with the owner's answer (responses.json, verbatim).
+    assert.equal(file.status, 'APPROVED');
+    assert.equal(file.reviewed_by_owner, true);
+    assert.equal(file.review.date, '2026-12-04');
+    const answers = json('docs/pedagogy/review/answers-2026-12-04-tours/responses.json').answers;
+    const pre = s.short === 'wildfire' ? 'w-' : 'f-';
+    for (const a of file.affordances) assert.deepEqual(a.owner, { answer: answers[pre + a.id].choice, note: answers[pre + a.id].note }, `${s.short} ${a.id}`);
+    for (const g of file.review.general) assert.deepEqual([g.answer, g.note], [answers[g.row].choice, answers[g.row].note], g.row);
   }
 });
 
@@ -52,6 +58,11 @@ test('the checks are not blind', () => {
   assert.match(broken((x) => x.affordances[0].pages.push('a9p9')), /page a9p9 is not a page of wildfire-model/);
   assert.match(broken((x) => (x.affordances[0].use = { kind: 'flood-consulted', consulted: 'graph-tab', which: null })), /flood-consulted use needs/);
   assert.match(broken((x) => x.affordances.push({ ...clone(x.affordances[0]), id: 'oxygen' })), /oxygen: is not an item any G3 reveal condition names/);
+  // Plan 012 R1: an APPROVED file needs its review record and an owner answer on every row.
+  assert.match(broken((x) => delete x.affordances[3].owner), /wind-speed: APPROVED with no owner answer/);
+  assert.match(broken((x) => delete x.review), /APPROVED with no review record/);
+  assert.match(broken((x) => (x.reviewed_by_owner = false)), /status APPROVED without reviewed_by_owner/);
+  assert.equal(broken((x) => { x.status = 'PROPOSED'; x.reviewed_by_owner = false; delete x.review; for (const a of x.affordances) delete a.owner; }), '');
 });
 
 test('parseStep reads only the tour vocabulary', () => {
@@ -79,15 +90,19 @@ test('the derived claim -> affordances table: vary, hold with a value (never "no
   assert.equal(f.claims.length, json(inputsOf('flood').reveal).entries.length);
 });
 
-test('the sheet: status PROPOSED, one row per affordance with an empty owner column, and no tour row without its reason', () => {
+test('the sheet: status APPROVED, one row per affordance with the owner\'s answer, the two notes verbatim, and no tour row without its reason', () => {
   const sheet = readFileSync(SHEET_OUT, 'utf8');
-  assert.match(sheet, /\*\*Status: PROPOSED\.\*\*/);
+  assert.match(sheet, /\*\*Status: APPROVED\*\* by the owner on 2026-12-04/);
+  assert.doesNotMatch(sheet, /\*\*Status: PROPOSED\.\*\*/);
+  assert.ok(sheet.includes('- **gen-setup**: '));
+  assert.ok(sheet.includes('Owner: approve: "This is correct for now — we\'ll be rethinking this design choice as we proceed and test".'));
   for (const s of SIMS) {
     const file = json(inputsOf(s.short).affordances);
     for (const a of file.affordances) {
       const row = sheet.split('\n').find((l) => l.includes(`| **${a.id}**: ${a.name.replace(/\|/g, '\\|')}`));
       assert.ok(row, `${s.short} ${a.id}`);
-      assert.ok(row.endsWith('| |'), `${s.short} ${a.id}: owner column empty`);
+      const want = s.short === 'flood' && a.id === 'map' ? '| approve: "We should make a plan for how to enable navigation/pointing on the flood map" |' : '| approve |';
+      assert.ok(row.endsWith(want), `${s.short} ${a.id}: owner column`);
       if (a.tour === null) assert.ok(row.includes('**No tour.**'), `${s.short} ${a.id}`);
     }
   }

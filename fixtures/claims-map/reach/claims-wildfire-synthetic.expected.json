@@ -1553,9 +1553,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "read-the-graph"
+          "holdsExperiences": [
+            {
+              "name": "read-the-graph",
+              "targets": [
+                "EXP-W-opened-graph"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -1886,9 +1894,17 @@
           "interestStatements": [],
           "holds": [],
           "notYet": [],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -2201,9 +2217,18 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-zones-or-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-zones-or-runs",
+              "targets": [
+                "EXP-W-compared-zones",
+                "EXP-W-compared-runs"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-W-C2"
@@ -2228,9 +2253,18 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-zones-or-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-zones-or-runs",
+              "targets": [
+                "EXP-W-compared-zones",
+                "EXP-W-compared-runs"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [
@@ -2495,9 +2529,18 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "used-firelines-or-helitack"
+          "holdsExperiences": [
+            {
+              "name": "used-firelines-or-helitack",
+              "targets": [
+                "EXP-W-used-fireline",
+                "EXP-W-used-helitack"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": false,
           "signsNotInTable": [],
           "needs": [],
@@ -2828,9 +2871,17 @@
           "interestStatements": [],
           "holds": [],
           "notYet": [],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -3087,8 +3138,18 @@
           "interestStatements": [],
           "holds": [],
           "notYet": [],
+          "holdsExperiences": [
+            {
+              "name": "used-firelines-or-helitack",
+              "targets": [
+                "EXP-W-used-fireline",
+                "EXP-W-used-helitack"
+              ],
+              "status": "observed"
+            }
+          ],
+          "notYetExperiences": [],
           "experiencesNotEvaluated": [
-            "used-firelines-or-helitack",
             "saw-fire-cross-fireline"
           ],
           "onPage": false,

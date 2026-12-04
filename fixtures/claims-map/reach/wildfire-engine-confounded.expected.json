@@ -1516,9 +1516,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-W-R1",
@@ -1539,9 +1547,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-W-R1",
@@ -1844,9 +1860,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -2149,10 +2173,24 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran",
-            "read-the-graph"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            },
+            {
+              "name": "read-the-graph",
+              "targets": [
+                "EXP-W-opened-graph"
+              ],
+              "status": "not-observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -2438,9 +2476,18 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-zones-or-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-zones-or-runs",
+              "targets": [
+                "EXP-W-compared-zones",
+                "EXP-W-compared-runs"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -2754,10 +2801,25 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran",
-            "compared-two-zones-or-runs"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            },
+            {
+              "name": "compared-two-zones-or-runs",
+              "targets": [
+                "EXP-W-compared-zones",
+                "EXP-W-compared-runs"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -2780,9 +2842,18 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-zones-or-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-zones-or-runs",
+              "targets": [
+                "EXP-W-compared-zones",
+                "EXP-W-compared-runs"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -2800,9 +2871,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -2820,9 +2899,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-W-O2"
@@ -2844,9 +2931,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -3158,10 +3253,25 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran",
-            "compared-two-zones-or-runs"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            },
+            {
+              "name": "compared-two-zones-or-runs",
+              "targets": [
+                "EXP-W-compared-zones",
+                "EXP-W-compared-runs"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -3179,9 +3289,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -3487,10 +3605,25 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran",
-            "compared-two-zones-or-runs"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            },
+            {
+              "name": "compared-two-zones-or-runs",
+              "targets": [
+                "EXP-W-compared-zones",
+                "EXP-W-compared-runs"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -3801,9 +3934,18 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "compared-two-zones-or-runs"
+          "holdsExperiences": [
+            {
+              "name": "compared-two-zones-or-runs",
+              "targets": [
+                "EXP-W-compared-zones",
+                "EXP-W-compared-runs"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -4109,9 +4251,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [
             "PROP-W-O2"
@@ -4417,9 +4567,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "read-the-graph"
+          "holdsExperiences": [
+            {
+              "name": "read-the-graph",
+              "targets": [
+                "EXP-W-opened-graph"
+              ],
+              "status": "not-observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -4738,9 +4896,17 @@
           "interestStatements": [],
           "holds": [],
           "notYet": [],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -5048,9 +5214,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
@@ -5068,9 +5242,17 @@
               "status": "not-observed"
             }
           ],
-          "experiencesNotEvaluated": [
-            "placed-spark-and-ran"
+          "holdsExperiences": [
+            {
+              "name": "placed-spark-and-ran",
+              "targets": [
+                "EXP-W-ran"
+              ],
+              "status": "observed"
+            }
           ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
