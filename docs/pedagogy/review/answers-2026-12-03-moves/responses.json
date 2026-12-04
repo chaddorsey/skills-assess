@@ -1,0 +1,254 @@
+[
+  {
+    "at": "2026-12-04T02:26:20.649Z",
+    "decision": "agree",
+    "itemId": "concord:ask-for-evidence",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:27:34.604Z",
+    "decision": "agree",
+    "itemId": "concord:check-understanding",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:27:20.339Z",
+    "decision": "agree",
+    "itemId": "concord:connect-to-background",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:27:24.546Z",
+    "decision": "agree",
+    "itemId": "concord:discuss-as-a-class",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:26:11.041Z",
+    "decision": "agree",
+    "itemId": "concord:elicit-a-prediction",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:27:39.154Z",
+    "decision": "agree",
+    "itemId": "concord:extend",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:25:52.809Z",
+    "decision": "agree",
+    "itemId": "concord:frame",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:27:42.812Z",
+    "decision": "agree",
+    "itemId": "concord:orient-to-the-interface",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:27:02.972Z",
+    "decision": "agree",
+    "itemId": "concord:press-for-reasoning",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:26:44.390Z",
+    "decision": "agree",
+    "itemId": "concord:prompt-comparison",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:26:58.189Z",
+    "decision": "agree",
+    "itemId": "concord:prompt-control-of-variables",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:26:37.698Z",
+    "decision": "agree",
+    "itemId": "concord:redirect-to-the-model",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:27:11.272Z",
+    "decision": "agree",
+    "itemId": "concord:surface-a-rival-idea",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:27:47.187Z",
+    "decision": "agree",
+    "itemId": "concord:teacher-background",
+    "kind": "concord",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:18:42.583Z",
+    "decision": "agree",
+    "itemId": "group:g-act-avatar",
+    "kind": "group",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:20:00.012Z",
+    "decision": "agree",
+    "itemId": "group:g-act-page",
+    "kind": "group",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:20:25.194Z",
+    "decision": "agree",
+    "itemId": "group:g-act-sib",
+    "kind": "group",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:03:56.423Z",
+    "decision": "agree",
+    "itemId": "group:g-attend",
+    "kind": "group",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:03:26.766Z",
+    "decision": "agree",
+    "itemId": "group:g-ladder",
+    "kind": "group",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:17:18.328Z",
+    "decision": "agree",
+    "itemId": "group:g-open",
+    "kind": "group",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:15:05.293Z",
+    "decision": "agree",
+    "itemId": "group:g-policy",
+    "kind": "group",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:05:22.369Z",
+    "decision": "agree",
+    "itemId": "group:g-pose",
+    "kind": "group",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:07:46.046Z",
+    "decision": "agree",
+    "itemId": "group:g-rung",
+    "kind": "group",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:16:39.788Z",
+    "decision": "agree",
+    "itemId": "group:g-script",
+    "kind": "group",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:15:22.592Z",
+    "decision": "agree",
+    "itemId": "group:g-tour",
+    "kind": "group",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:21:22.217Z",
+    "decision": "agree",
+    "itemId": "reading:a",
+    "kind": "question",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:23:08.212Z",
+    "decision": "agree",
+    "itemId": "reading:b",
+    "kind": "question",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  },
+  {
+    "at": "2026-12-04T02:25:12.777Z",
+    "decision": "agree",
+    "itemId": "reading:c",
+    "kind": "question",
+    "newWording": "",
+    "note": "",
+    "reviewer": ""
+  }
+]

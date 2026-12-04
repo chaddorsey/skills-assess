@@ -391,7 +391,7 @@ rule).
 
 ### Part C: monitoring, moves and nudges (a framework as data, using existing moves only)
 
-- [ ] **G9: The moves, typed.** One table of every move Hazbot and the family can make today: who
+- [x] **G9: The moves, typed.** One table of every move Hazbot and the family can make today: who
   performs it, what it must know to be used, which change of state it aims at (for example from
   "produced runs" to "consulted what shows it"), the least help it gives (its ladder rung), and its
   limits. Concord's 14 kinds of teacher move are mapped onto it, with those the avatar cannot make
