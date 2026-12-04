@@ -1,0 +1,43 @@
+{
+ "timeInHours": 120,
+ "timeInDays": 5,
+ "running": false,
+ "raw": {
+  "length": 337,
+  "holes": 0,
+  "first": {
+   "x": 0,
+   "y": 0
+  },
+  "last": {
+   "x": 14,
+   "y": 0
+  },
+  "peakAcres": 1361.0740466187385,
+  "peakDay": 3.9583333333333335,
+  "firstDayAbove1Acre": 2.5,
+  "lastDayAbove1Acre": 5.875
+ },
+ "current": {
+  "length": 121,
+  "holes": 0,
+  "first": {
+   "x": 0,
+   "y": 0
+  },
+  "last": {
+   "x": 5,
+   "y": 41.468302995360176
+  },
+  "peakAcres": 1361.0740466187385,
+  "peakDay": 3.9583333333333335,
+  "firstDayAbove1Acre": 2.5,
+  "lastDayAbove1Acre": 5
+ },
+ "rawIdenticalToEnd": true,
+ "sliderEvents": [
+  {
+   "day": 5
+  }
+ ]
+}

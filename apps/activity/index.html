@@ -86,10 +86,12 @@
          has no thinking box; the card is alone in the thinking region, and the
          left column widens as above from page load, so the simulation keeps
          its full height and loses width only, once. */
-      .surface[data-statements="flood"] {
+      .surface[data-statements="flood"],
+      .surface[data-words="flood"] {
         --home-width: 300px;
       }
-      .surface[data-statements="flood"] .surface-home {
+      .surface[data-statements="flood"] .surface-home,
+      .surface[data-words="flood"] .surface-home {
         width: 168px;
       }
       .surface-thinking {

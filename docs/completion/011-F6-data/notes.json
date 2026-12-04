@@ -1,0 +1,59 @@
+{
+ "loadAtStart": "11.48",
+ "startedAt": "2026-12-03T05:36:38.123Z",
+ "iframeSrc": "/sim/flooding-model/index.html?permeabilityValues=[0.002,0.002,0.0008]&maxLevees=0&tabs=[maps,graph]&mapType=topo&activeTab=graph&extremeRain=false&preset=past&view3d=true&veryLongStorm=false",
+ "beforeStart": {
+  "length": 0,
+  "holes": 0,
+  "first": null,
+  "last": null,
+  "peakAcres": null,
+  "peakDay": null,
+  "firstDayAbove1Acre": null,
+  "lastDayAbove1Acre": null,
+  "tab": "graph",
+  "timeInHours": 0,
+  "shape": {
+   "storesKeys": [
+    "floodAreaDataset",
+    "gaugeReadingDataset",
+    "simulation",
+    "snapshotsManager",
+    "ui"
+   ],
+   "floodAreaDataset": {
+    "ownKeys": [
+     "onHourChange",
+     "points",
+     "reset",
+     "simulation"
+    ],
+    "proto": [
+     "constructor",
+     "getCurrentPoint",
+     "getCurrentPoints"
+    ],
+    "pointsIsArray": true
+   },
+   "gaugeReadingDataset": {
+    "ownKeys": [
+     "onHourChange",
+     "points",
+     "reset",
+     "simulation"
+    ],
+    "proto": [
+     "constructor",
+     "getCurrentPoint",
+     "getCurrentPoints"
+    ],
+    "gauges": 3
+   },
+   "crossSections": 3
+  }
+ },
+ "loadAtEnd": "22.59",
+ "pageErrors": [],
+ "operateDispatched": [],
+ "nonStudentEvents": 0
+}

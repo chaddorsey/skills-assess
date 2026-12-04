@@ -1,0 +1,311 @@
+{
+  "sim": "flooding-model",
+  "page": "a2p1",
+  "pageId": "a2p1",
+  "runs": [
+    {
+      "run": 1,
+      "startedSeq": 3,
+      "endedSeq": 4,
+      "settings": {
+        "rain-amount": "heavy",
+        "storm-length": 3,
+        "starting-water-level": "medium",
+        "time-period": "past",
+        "levees": []
+      },
+      "leveesAddedDuringRun": [],
+      "leveeEventSeqsDuringRun": [],
+      "differsFromPrevious": null,
+      "repeatOfPrevious": false,
+      "identicalInARow": 1,
+      "outcome": {
+        "endedAtDay": 14,
+        "floodAreaAcresAtEnd": 0,
+        "gauges": [
+          {
+            "gaugeIndex": 0,
+            "riverDepthAtStart": 1.6667,
+            "riverDepthAtEnd": 2.3667
+          },
+          {
+            "gaugeIndex": 1,
+            "riverDepthAtStart": 1.6667,
+            "riverDepthAtEnd": 2.3667
+          },
+          {
+            "gaugeIndex": 2,
+            "riverDepthAtStart": 3,
+            "riverDepthAtEnd": 4.5
+          }
+        ],
+        "timeCourse": {
+          "inRecord": false,
+          "reason": "The record holds a run's set-up at Start and its state at the end (day 14) only; flood logs no flooded area or gauge depth between them, so no peak, day of peak or time course is known (plan 011, finding 4; tier 2, units F6 and F7)."
+        }
+      }
+    },
+    {
+      "run": 2,
+      "startedSeq": 6,
+      "endedSeq": 9,
+      "settings": {
+        "rain-amount": "heavy",
+        "storm-length": 3,
+        "starting-water-level": "medium",
+        "time-period": "past",
+        "levees": []
+      },
+      "leveesAddedDuringRun": [],
+      "leveeEventSeqsDuringRun": [],
+      "differsFromPrevious": [],
+      "repeatOfPrevious": true,
+      "identicalInARow": 2,
+      "outcome": {
+        "endedAtDay": 14,
+        "floodAreaAcresAtEnd": 0,
+        "gauges": [
+          {
+            "gaugeIndex": 0,
+            "riverDepthAtStart": 1.6667,
+            "riverDepthAtEnd": 2.3667
+          },
+          {
+            "gaugeIndex": 1,
+            "riverDepthAtStart": 1.6667,
+            "riverDepthAtEnd": 2.3667
+          },
+          {
+            "gaugeIndex": 2,
+            "riverDepthAtStart": 3,
+            "riverDepthAtEnd": 4.5
+          }
+        ],
+        "timeCourse": {
+          "inRecord": false,
+          "reason": "The record holds a run's set-up at Start and its state at the end (day 14) only; flood logs no flooded area or gauge depth between them, so no peak, day of peak or time course is known (plan 011, finding 4; tier 2, units F6 and F7)."
+        }
+      }
+    },
+    {
+      "run": 3,
+      "startedSeq": 13,
+      "endedSeq": 14,
+      "settings": {
+        "rain-amount": "heavy",
+        "storm-length": 3,
+        "starting-water-level": "medium",
+        "time-period": "past",
+        "levees": []
+      },
+      "leveesAddedDuringRun": [],
+      "leveeEventSeqsDuringRun": [],
+      "differsFromPrevious": [],
+      "repeatOfPrevious": true,
+      "identicalInARow": 3,
+      "outcome": {
+        "endedAtDay": 14,
+        "floodAreaAcresAtEnd": 0,
+        "gauges": [
+          {
+            "gaugeIndex": 0,
+            "riverDepthAtStart": 1.6667,
+            "riverDepthAtEnd": 2.3667
+          },
+          {
+            "gaugeIndex": 1,
+            "riverDepthAtStart": 1.6667,
+            "riverDepthAtEnd": 2.3667
+          },
+          {
+            "gaugeIndex": 2,
+            "riverDepthAtStart": 3,
+            "riverDepthAtEnd": 4.5
+          }
+        ],
+        "timeCourse": {
+          "inRecord": false,
+          "reason": "The record holds a run's set-up at Start and its state at the end (day 14) only; flood logs no flooded area or gauge depth between them, so no peak, day of peak or time course is known (plan 011, finding 4; tier 2, units F6 and F7)."
+        }
+      }
+    }
+  ],
+  "abandoned": [],
+  "inProgress": null,
+  "coverage": {
+    "pageInTable": true,
+    "targets": [
+      "rain-amount",
+      "storm-length"
+    ],
+    "settings": [
+      {
+        "setting": "rain-amount",
+        "isTarget": true,
+        "used": [
+          "heavy"
+        ],
+        "offered": [
+          "light",
+          "medium",
+          "heavy"
+        ]
+      },
+      {
+        "setting": "storm-length",
+        "isTarget": true,
+        "usedDays": [
+          3
+        ],
+        "offered": [
+          {
+            "word": "short",
+            "days": 1
+          },
+          {
+            "word": "medium",
+            "days": 2
+          },
+          {
+            "word": "long",
+            "days": 3
+          }
+        ]
+      },
+      {
+        "setting": "starting-water-level",
+        "isTarget": false,
+        "used": [
+          "medium"
+        ],
+        "offered": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      {
+        "setting": "time-period",
+        "isTarget": false,
+        "used": [
+          "past"
+        ],
+        "offered": [
+          "past"
+        ]
+      },
+      {
+        "setting": "levees",
+        "isTarget": false,
+        "countsUsed": [
+          0
+        ],
+        "available": false,
+        "max": 0
+      }
+    ],
+    "oneSettingChanged": [],
+    "severalSettingsChanged": [],
+    "prescribed": {
+      "settings": [
+        "starting-water-level"
+      ],
+      "runs": [
+        {
+          "run": 1,
+          "at": true,
+          "bySetting": [
+            {
+              "setting": "starting-water-level",
+              "prescribedValues": [
+                "medium"
+              ],
+              "ran": "medium",
+              "at": true
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "at": true,
+          "bySetting": [
+            {
+              "setting": "starting-water-level",
+              "prescribedValues": [
+                "medium"
+              ],
+              "ran": "medium",
+              "at": true
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "at": true,
+          "bySetting": [
+            {
+              "setting": "starting-water-level",
+              "prescribedValues": [
+                "medium"
+              ],
+              "ran": "medium",
+              "at": true
+            }
+          ]
+        }
+      ],
+      "runsAt": [
+        1,
+        2,
+        3
+      ],
+      "runsUnknown": []
+    },
+    "comparison": {
+      "with": "runs"
+    }
+  },
+  "consulted": [
+    {
+      "kind": "pause-mid-run",
+      "which": null,
+      "firstSeq": 7,
+      "seqs": [
+        7
+      ],
+      "followsRun": 1,
+      "whileRunOpenFromSeq": 6
+    }
+  ],
+  "thinking": {
+    "versionSeqs": [],
+    "latestSeq": null,
+    "latestVersion": null
+  },
+  "notObservable": [
+    {
+      "what": "time-course",
+      "reason": "The record holds a run's set-up at Start and its state at the end (day 14) only; flood logs no flooded area or gauge depth between them, so no peak, day of peak or time course is known (plan 011, finding 4; tier 2, units F6 and F7)."
+    },
+    {
+      "what": "gauge-opened-from-the-map",
+      "reason": "Clicking a gauge marker on the map changes the side tab without logging SidePanelTabChanged (INVENTORY.md, real gap 1), so a gauge opened that way is not in the record."
+    },
+    {
+      "what": "display-on-screen-without-an-event",
+      "reason": "A display counts only when the student's own event opened or moved it. What was on screen without such an event (the tab or map layer showing at load, the graph left open) is not in the record."
+    },
+    {
+      "what": "pause-by-scrubbing",
+      "reason": "A scrub with the time slider pauses the simulation without SimulationStopped (INVENTORY.md, real gap 5); it is recorded as a time-slider move, not as a pause."
+    },
+    {
+      "what": "when-a-levee-changed",
+      "reason": "LeveeAdded and LeveeRemoved carry no simulation time (INVENTORY.md, real gap 4); a levee placed mid-run is known only from the end payload, and a levee removed mid-run is not known from the end payload at all."
+    },
+    {
+      "what": "statements-and-thinking",
+      "reason": "Statement answers are not in these facts (the flood snapshot reads them from their own entries, F4). Nor are the student's words: `thinking` holds only the seqs and version numbers of the versions written (F8)."
+    }
+  ]
+}

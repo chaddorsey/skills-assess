@@ -24,7 +24,8 @@
 // flood: FLOOD_PAGE_IDS in packages/contracts/src/sims/flooding-model.ts), the
 // settings (wildfire: FRAME_VARIABLES in packages/contracts/src/engine.ts and
 // WILDFIRE_EXTRA_TARGETS in wildfire-page-table.ts; flood: FLOOD_SETTINGS in
-// apps/activity/src/sims/flooding-model/reporting/dimensions.ts) and the sign-length
+// apps/activity/src/sims/flooding-model/reporting/dimensions.ts, a re-export since plan
+// 011 F2, followed to its literal by exportedConstBody) and the sign-length
 // snapshot (apps/activity/src/features/sign-length.statements.json: the statements
 // plan 008 amendment 17 measured in the stagger layout). Output bytes depend on the
 // inputs only.
@@ -57,7 +58,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
-import { constBody, arrayStrings } from './pedagogy/ts-tables.mjs';
+import { constBody, arrayStrings, exportedConstBody } from './pedagogy/ts-tables.mjs';
 
 export const SIMS = {
   'wildfire-model': {
@@ -128,7 +129,7 @@ export function loadContext(sim, readFile = readRoot) {
       ...arrayStrings(constBody(pt, 'WILDFIRE_EXTRA_TARGETS'))];
   } else {
     pages = arrayStrings(constBody(readFile('packages/contracts/src/sims/flooding-model.ts'), 'FLOOD_PAGE_IDS'));
-    settings = arrayStrings(constBody(readFile('apps/activity/src/sims/flooding-model/reporting/dimensions.ts'), 'FLOOD_SETTINGS'));
+    settings = arrayStrings(exportedConstBody(readFile, 'apps/activity/src/sims/flooding-model/reporting/dimensions.ts', 'FLOOD_SETTINGS')?.body);
   }
   const claimsDoc = json(s.claims);
   const snapshot = json(SIGN_SNAPSHOT);

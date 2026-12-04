@@ -1,28 +1,28 @@
 // Which of materials, space and time each flood setting touches, for the
-// systems profile's S1 (plan 010, unit C4). Authored data of the reporting
-// layer, read by reports only. Flood has no engine table like wildfire's; this
-// follows the proposal in C1's matrix (docs/pedagogy/store/authored/ct-evidence.json,
-// flood S1, agreed by the owner on 2026-12-02): rain amount, starting water
-// level, the permeability layer and the time period's land as materials;
-// gauges, levees and map clicks as space; storm length, the graph, gauge
-// charts and the time slider as time. (Displays carry their dimension on the
-// item in the extractor; settings are here.)
+// systems profile's S1 (plan 010, unit C4). Authored data, read by reports.
+// Flood has no engine table like wildfire's; this follows the proposal in C1's
+// matrix (docs/pedagogy/store/authored/ct-evidence.json, flood S1, agreed by
+// the owner on 2026-12-02): rain amount, starting water level, the
+// permeability layer and the time period's land as materials; gauges, levees
+// and map clicks as space; storm length, the graph, gauge charts and the time
+// slider as time. (Displays carry their dimension on the item in the
+// extractor; settings are here.)
+//
+// Plan 011, unit F2: the settings list and the setting-to-dimension table now
+// live page-side in sims/flooding-model/facts/settings.ts, so the page's facts
+// fold can read them too; this file re-exports them for the reporting layer.
 
 import type { Dimension } from "@hazbot/reporting";
+import type { ReasoningDimension } from "@hazbot/contracts";
+import { FLOOD_SETTING_DIMENSION } from "../facts/settings";
 
-// Flood's settings at Start (sims/flooding-model/run-data.ts FloodSetup), named
-// for reports, in the order they are compared.
-export const FLOOD_SETTINGS = ["rain-amount", "storm-length", "starting-water-level", "time-period", "levees"] as const;
-export type FloodSetting = (typeof FLOOD_SETTINGS)[number];
+export { FLOOD_SETTINGS, FLOOD_SETTING_DIMENSION, floodDimensionOf, type FloodSetting } from "../facts/settings";
 
-export const FLOOD_SETTING_DIMENSION = {
-  "rain-amount": "materials",
-  "storm-length": "time",
-  "starting-water-level": "materials",
-  "time-period": "materials",
-  levees: "space",
-} as const satisfies { readonly [S in FloodSetting]: Dimension };
-
-export function floodDimensionOf(setting: string): Dimension | null {
-  return Object.hasOwn(FLOOD_SETTING_DIMENSION, setting) ? FLOOD_SETTING_DIMENSION[setting as FloodSetting] : null;
-}
+// The page-side table is typed with contracts' ReasoningDimension; the reports
+// read it as the reporting package's Dimension. The two are the same three
+// values: each must be assignable to the other.
+type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+const DIMENSIONS_AGREE: Same<Dimension, ReasoningDimension> = true;
+void DIMENSIONS_AGREE;
+const TABLE_IS_DIMENSIONS: { readonly [k: string]: Dimension } = FLOOD_SETTING_DIMENSION;
+void TABLE_IS_DIMENSIONS;

@@ -1,0 +1,31 @@
+{
+ "readMs": [
+  3,
+  0.20000004768371582,
+  0.2999999523162842,
+  0.20000004768371582,
+  4
+ ],
+ "screenshotsIdenticalAcrossReads": true,
+ "screenshotsIdenticalWithoutRead": true,
+ "eventsBefore": 6,
+ "eventsAfter": 6,
+ "recordBefore": 8,
+ "recordAfter": 8,
+ "statusBefore": {
+  "timeInHours": 336,
+  "timeInDays": 14,
+  "started": true,
+  "running": false,
+  "points": 337,
+  "tab": "graph"
+ },
+ "statusAfter": {
+  "timeInHours": 336,
+  "timeInDays": 14,
+  "started": true,
+  "running": false,
+  "points": 337,
+  "tab": "graph"
+ }
+}

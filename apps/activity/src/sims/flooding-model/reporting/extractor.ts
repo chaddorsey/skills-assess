@@ -9,8 +9,9 @@
 // run-data.ts; no new derivation), and the student's own events for gauges,
 // tabs, the time slider, map layers and levees. A display counts only when an
 // event shows the student opened or moved it (actor "student"), never because
-// it was on screen. A run's outcome is not read: the record holds only the end
-// state (C1, needs:flood-time-course). Flood has no statement entries yet; the
+// it was on screen. A run's outcome is not read as a result: the record holds
+// only the end state (C1, needs:flood-time-course); only the levees present at
+// the end are read, as part of the run's set-up (plan 011 F3, decision D3). Flood has no statement entries yet; the
 // shared statement helper is applied and finds none.
 
 import { FLOOD_IDEA_NODES, FLOOD_STATEMENTS, type EvidenceEntry, type StudentEventEntry } from "@hazbot/contracts";
@@ -32,29 +33,19 @@ import {
 } from "@hazbot/reporting";
 import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
-import { floodRunData } from "../run-data";
 import { createFloodRunTracker, floodRunLifecycle } from "../run-lifecycle";
-import { FLOOD_SETTINGS, floodDimensionOf } from "./dimensions";
+import { FLOOD_SETTINGS, floodCase, floodDimensionOf, floodRunCase, type FloodCase } from "../facts/settings";
+
+export { floodCase };
 
 export const FLOOD_SIM = "flooding-model";
 
-type FloodCase = Readonly<Record<string, string>>;
+// Plan 011, F2: a run's case (its set-up as five strings) comes from the
+// page-side module. Plan 011, F3 (the owner, 2026-12-02: "yes - same rule for
+// the reports"): levees follow decision D3, as the page-side difference does:
+// the Start list plus any levee present at the run's end (floodRunCase), so a
+// levee placed mid-run IS a levee difference between two runs here too.
 export const FLOOD_RUN_COMPARATOR = valuesComparator(FLOOD_SETTINGS);
-
-const text = (v: string | number | null): string => (v === null ? "?" : String(v));
-
-// A run's set-up at Start, as settings to compare. Levees are compared by
-// where they stand.
-export function floodCase(startData: unknown): FloodCase {
-  const s = floodRunData.readSetup(startData);
-  return {
-    "rain-amount": text(s.rainIntensity),
-    "storm-length": text(s.stormDuration),
-    "starting-water-level": text(s.startingWaterLevel),
-    "time-period": text(s.activeTimePeriod),
-    levees: JSON.stringify(s.levees.map((l) => [l.x, l.y]).sort()),
-  };
-}
 
 // The parts ST-F-028 names that a student can set: the rain (amount or length),
 // the water already in the ground, and the land (the time period's map).
@@ -82,12 +73,12 @@ const TIME_COURSE_TABS = new Set(["graph"]);
 function extract(record: RecordRead): EvidenceItem[] {
   const page = record.activity.page;
   const entries: EvidenceEntry[] = record.entries.map(upgradeEntry);
-  const runs: FloodRun[] = deriveRunCores(entries, floodRunLifecycle).map(({ core, start }) => ({
+  const runs: FloodRun[] = deriveRunCores(entries, floodRunLifecycle).map(({ core, start, end }) => ({
     run: core.run,
     startedSeq: core.startedSeq,
     endedSeq: core.endedSeq,
     page: core.rung,
-    setup: floodCase(start.data),
+    setup: floodRunCase(start.data, end.data),
   }));
   const pageRuns = runs.filter((r) => r.page === page);
   const drafts: ItemDraft[] = [];

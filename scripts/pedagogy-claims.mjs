@@ -11,7 +11,8 @@
 //    REGION_NAMES and ANCHOR_IDS (packages/contracts/src/sims/wildfire-model.ts); the values a
 //    cause may compare are TERRAINS, VEGETATIONS, DROUGHTS (apps/activity/src/engine/facts/setup.ts)
 //    and the SparkPosition type (engine.ts);
-//  - flood: FLOOD_SETTINGS (apps/activity/src/sims/flooding-model/reporting/dimensions.ts),
+//  - flood: FLOOD_SETTINGS (apps/activity/src/sims/flooding-model/reporting/dimensions.ts, a
+//    re-export since plan 011 F2, followed to its literal by exportedConstBody),
 //    FLOOD_GRAPH_SERIES and FLOOD_REGION_NAMES (packages/contracts/src/sims/flooding-model.ts)
 //    and the fields of FloodOutcome (apps/activity/src/sims/flooding-model/run-data.ts).
 // Output bytes depend on the inputs only.
@@ -19,7 +20,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
-import { constBody, arrayStrings } from './pedagogy/ts-tables.mjs';
+import { constBody, arrayStrings, exportedConstBody } from './pedagogy/ts-tables.mjs';
 import { FORBIDDEN } from './pedagogy-ct-evidence.mjs';
 
 export const SIMS = {
@@ -94,10 +95,16 @@ export function vocabularyOf(sim, readFile = readRoot) {
     };
   }
   if (sim === 'flooding-model') {
-    const dims = readFile('apps/activity/src/sims/flooding-model/reporting/dimensions.ts');
+    // FLOOD_SETTINGS and FLOOD_SETTING_DIMENSION are named as the reporting layer exports
+    // them (reporting/dimensions.ts, the file the authored dimension refs cite); since plan
+    // 011 unit F2 that file re-exports them, so the literals are found by following the
+    // re-exports (exportedConstBody): today the list is FLOOD_PAGE_SETTING_IDS in
+    // packages/contracts/src/sims/flood-page-table.ts and the table is in
+    // apps/activity/src/sims/flooding-model/facts/settings.ts.
+    const dims = 'apps/activity/src/sims/flooding-model/reporting/dimensions.ts';
     const model = readFile('packages/contracts/src/sims/flooding-model.ts');
     const runData = readFile('apps/activity/src/sims/flooding-model/run-data.ts');
-    const settings = arrayStrings(constBody(dims, 'FLOOD_SETTINGS'));
+    const settings = arrayStrings(exportedConstBody(readFile, dims, 'FLOOD_SETTINGS')?.body);
     const series = arrayStrings(constBody(model, 'FLOOD_GRAPH_SERIES'));
     const regions = arrayStrings(constBody(model, 'FLOOD_REGION_NAMES'));
     const outcome = interfaceFields(runData, 'FloodOutcome');
@@ -110,7 +117,7 @@ export function vocabularyOf(sim, readFile = readRoot) {
       },
       ids: new Set([...settings, ...series, ...regions, ...outcome]),
       values: {},
-      dimension: pairs(constBody(dims, 'FLOOD_SETTING_DIMENSION')),
+      dimension: pairs(exportedConstBody(readFile, dims, 'FLOOD_SETTING_DIMENSION')?.body),
       dimensionRefs: ['apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION'],
     };
   }

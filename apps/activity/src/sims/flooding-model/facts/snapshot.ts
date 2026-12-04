@@ -1,0 +1,126 @@
+// Flood's snapshot (plan 011, unit F4): `buildFloodSnapshot(entries, page)`.
+// Pure: the same entries give the same snapshot; no page, no clock. The type
+// and what it deliberately leaves out are in
+// packages/contracts/src/sims/flood-snapshot.ts; its JSON Schema is
+// snapshot.schema.json beside this file (snapshot-schema.ts builds it).
+//
+// It reads the record and nothing else. Nothing in it decides when or which:
+// it lists the page's approved statements in the table's order (D11) and the
+// facts, and stops there. No proposer reads it (plan 011, F4).
+//
+// Text: no student-typed text is copied in. A statement answer's prediction is
+// reduced to `prediction: true`; the posing's `words` are not carried (the
+// statement is named by id, as wildfire's snapshot names its targets). Every
+// string is then held to SNAPSHOT_TEXT_MAX with wildfire's own `truncateStrings`
+// (engine/truncate.ts, the one copy wildfire's snapshot also uses)
+// (an authored text over the limit, e.g. a page-table flag, is cut and marked
+// `<key>Truncated: true`, its path listed in `truncatedPaths`).
+import {
+  FLOOD_PAGE_TABLE,
+  FLOOD_SNAPSHOT_SCHEMA_ID,
+  FLOOD_SNAPSHOT_VERSION,
+  FLOOD_STATEMENT_KIND,
+  FLOOD_STATEMENTS,
+  SNAPSHOT_TEXT_MAX,
+  type EvidenceEntry,
+  type FloodPageRow,
+  type FloodSnapshot,
+  type FloodSnapshotAnswer,
+  type FloodSnapshotConditions,
+  type FloodSnapshotPageRow,
+  type FloodSnapshotStatement,
+  type StatementAnsweredEntry,
+  type StatementPosedEntry,
+  type StatementRow,
+} from "@hazbot/contracts";
+import { truncateStrings } from "../../../engine/truncate";
+import { ideaState } from "../../../engine/state/ideas";
+import { deriveRunCores } from "../../../evidence/runs";
+import { upgradeEntry } from "../../../evidence/upgrade";
+import { floodRunLifecycle } from "../run-lifecycle";
+import { deriveFloodFacts } from "./fold";
+
+const TABLE: readonly FloodPageRow[] = FLOOD_PAGE_TABLE;
+const STATEMENTS: readonly StatementRow[] = FLOOD_STATEMENTS;
+
+const isPosing = (e: EvidenceEntry): e is StatementPosedEntry => e.kind === "statement" && e.response === null;
+const isAnswer = (e: EvidenceEntry): e is StatementAnsweredEntry => e.kind === "statement" && e.response !== null;
+
+function pageRowOf(page: string): FloodSnapshotPageRow | null {
+  const row = TABLE.find((r) => r.id === page);
+  if (row === undefined) return null;
+  const { askSources: _left, ...kept } = row;
+  return kept;
+}
+
+function answerOf(e: StatementAnsweredEntry): FloodSnapshotAnswer {
+  return {
+    seq: e.seq,
+    posedSeq: e.posedSeq,
+    response: e.response,
+    assistance: e.assistance,
+    citedRuns: e.evidence.flatMap((ref) => (ref.kind === "run" ? [ref.run] : [])),
+    prediction: e.response === "wonder",
+  };
+}
+
+// D11: every approved flood statement whose `pages` name the page, in the
+// table's order, unranked.
+function statementsOf(pageEntries: readonly EvidenceEntry[], page: string): FloodSnapshotStatement[] {
+  return STATEMENTS.filter((row) => row.pages.includes(page)).map((row) => {
+    const kind = FLOOD_STATEMENT_KIND[row.id];
+    const posedSeqs = pageEntries.filter((e) => isPosing(e) && e.statementId === row.id).map((e) => e.seq);
+    const answers = pageEntries.filter((e): e is StatementAnsweredEntry => isAnswer(e) && e.statementId === row.id).map(answerOf);
+    return {
+      id: row.id,
+      nodeId: row.nodeId,
+      nodeKind: row.nodeKind,
+      claim: kind !== undefined && "claim" in kind ? kind.claim : null,
+      about: kind !== undefined && "about" in kind ? kind.about : null,
+      responses: [...row.responses],
+      posed: posedSeqs.length > 0,
+      answered: answers.length > 0,
+      posedSeqs,
+      answers,
+    };
+  });
+}
+
+// The page's conditions as plain facts, read as the page's posing rules read
+// them (features/flood-statement.ts: `floodRunOpen` and amendment 11's
+// completed-run check are over the whole record).
+function conditionsOf(entries: readonly EvidenceEntry[], pageEntries: readonly EvidenceEntry[]): FloodSnapshotConditions {
+  const tracker = floodRunLifecycle.create();
+  for (const e of entries) if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+  let latest: StatementPosedEntry | null = null;
+  for (const e of pageEntries) if (isPosing(e)) latest = e;
+  const answered = latest !== null && pageEntries.some((e) => isAnswer(e) && e.posedSeq === latest!.seq);
+  return {
+    runOpen: tracker.openSeq !== null,
+    runCompletedInRecord: deriveRunCores(entries, floodRunLifecycle).length > 0,
+    posingAwaitingAnswer: latest !== null && !answered ? { statementId: latest.statementId, posedSeq: latest.seq } : null,
+  };
+}
+
+export function buildFloodSnapshot(entries: readonly EvidenceEntry[], page: string): FloodSnapshot {
+  const pageEntries = entries.map(upgradeEntry).filter((e) => e.rung === page);
+  const raw: FloodSnapshot = {
+    schema: FLOOD_SNAPSHOT_SCHEMA_ID,
+    schemaVersion: FLOOD_SNAPSHOT_VERSION,
+    sim: "flooding-model",
+    page,
+    throughSeq: entries.length === 0 ? null : entries[entries.length - 1]!.seq,
+    pageRow: pageRowOf(page),
+    facts: deriveFloodFacts(entries, page),
+    // C13's `floodIdeas(entries, page)`, computed the same way here (that
+    // function lives in features/, which this folder does not import).
+    ideas: ideaState(pageEntries, FLOOD_STATEMENTS),
+    statements: statementsOf(pageEntries, page),
+    conditions: conditionsOf(entries, pageEntries),
+    truncatedPaths: [],
+  };
+  const paths: string[] = [];
+  const cutSnapshot = truncateStrings(raw, SNAPSHOT_TEXT_MAX, paths) as FloodSnapshot;
+  // Plain JSON, however it was built.
+  return JSON.parse(JSON.stringify({ ...cutSnapshot, truncatedPaths: paths })) as FloodSnapshot;
+}

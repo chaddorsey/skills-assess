@@ -1,0 +1,57 @@
+{
+ "runSeconds": 758,
+ "started": {
+  "rainIntensity": "heavy",
+  "stormDuration": 3,
+  "startingWaterLevel": "medium",
+  "simulationLength": 14,
+  "presetName": "past",
+  "activeTimePeriod": "past",
+  "levees": []
+ },
+ "tabsSeenDuringRun": [
+  "maps"
+ ],
+ "atEndMessage": {
+  "timeInHours": 336,
+  "summary": {
+   "length": 337,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 14,
+    "y": 0
+   },
+   "peakAcres": 1361.0740466187385,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 2.5,
+   "lastDayAbove1Acre": 5.875
+  },
+  "identicalToRun1AtEnd": true
+ },
+ "later": {
+  "tab": "maps",
+  "raw": {
+   "length": 337,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 14,
+    "y": 0
+   },
+   "peakAcres": 1361.0740466187385,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 2.5,
+   "lastDayAbove1Acre": 5.875
+  }
+ },
+ "areaIdenticalToRun1": true,
+ "gaugesIdenticalToRun1": true,
+ "maxAcreDiffToRun1": 0
+}

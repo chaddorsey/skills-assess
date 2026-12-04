@@ -27,6 +27,8 @@ import { mountPageChange, pageChangePort, type PageChange } from "./features/pag
 import { mountTour } from "./features/tour-mount";
 import { busyOf, mountOpening } from "./features/opening";
 import { mountFloodStatement } from "./features/flood-statement";
+import { mountFloodFacts } from "./features/flood-facts";
+import { mountFloodWords } from "./features/flood-words";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -173,6 +175,16 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // engine: a statement is posed only through window.__hazbot.statement.pose,
   // within the page's rules. Without the switch nothing of it is created.
   mountFloodStatement(ctx, actions.record, page.id, window.location.search);
+  // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
+  // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
+  // it to act. Unit F7: under the same switch, each run's time course is read
+  // from the simulation's own datasets at its natural end and recorded (one
+  // `time-course` entry per run). Without the switch nothing of it is created.
+  mountFloodFacts(ctx, actions.record, page.id, window.location.search);
+  // Plan 011, unit F8: under the same switch, a free-text box with no sentence
+  // frame on flood pages (features/flood-words.ts); each saved version is a
+  // `thinking` entry with a null frame. Debug: __hazbot.floodWords.
+  mountFloodWords(ctx, actions.record, page.id, window.location.search);
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }

@@ -1,0 +1,36 @@
+{
+ "Short": {
+  "rainDurationInDays": 1,
+  "loggedValue": "Short",
+  "started": {
+   "rainIntensity": "medium",
+   "stormDuration": 1,
+   "startingWaterLevel": "medium",
+   "simulationLength": 14,
+   "presetName": "future",
+   "activeTimePeriod": "future",
+   "levees": []
+  }
+ },
+ "Medium": {
+  "rainDurationInDays": 2,
+  "loggedValue": "Medium"
+ },
+ "Long": {
+  "rainDurationInDays": 3,
+  "loggedValue": "Long"
+ },
+ "Very Long": {
+  "rainDurationInDays": 4,
+  "loggedValue": "Very Long",
+  "started": {
+   "rainIntensity": "medium",
+   "stormDuration": 4,
+   "startingWaterLevel": "medium",
+   "simulationLength": 14,
+   "presetName": "future",
+   "activeTimePeriod": "future",
+   "levees": []
+  }
+ }
+}

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { ROOT } from './pedagogy/lib.mjs';
 import { SIMS, checkClaims, loadContext, renderSheet, run, vocabularyOf } from './pedagogy-claims.mjs';
+import { exportedConstBody, arrayStrings } from './pedagogy/ts-tables.mjs';
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 const docOf = (sim) => JSON.parse(readRoot(SIMS[sim].claims));
@@ -68,7 +69,9 @@ test('the vocabulary is read from the code: a setting removed from the source is
   const readFile = (f) => {
     const t = readRoot(f);
     if (f === 'packages/contracts/src/engine.ts') return t.replace(/("drought",\s*)(?="wind-speed")/, '');
-    if (f === 'apps/activity/src/sims/flooding-model/reporting/dimensions.ts') return t.replace('"storm-length", ', '');
+    // Since plan 011 F2 the flood list's literal is FLOOD_PAGE_SETTING_IDS in contracts (the
+    // reporting layer's FLOOD_SETTINGS re-exports it); the merge of flood-facts moved this edit there.
+    if (f === 'packages/contracts/src/sims/flood-page-table.ts') return t.replace('"storm-length", ', '');
     return t;
   };
   const vw = vocabularyOf(W, readFile), vf = vocabularyOf(F, readFile);
@@ -78,6 +81,25 @@ test('the vocabulary is read from the code: a setting removed from the source is
   has(checkClaims(docOf(F), { ...ctxF, vocab: vf }), /ST-F-008 relation names "storm-length"/);
   // and the unmodified sources give the ids the files use
   assert.ok(vocabularyOf(W).ids.has('drought') && vocabularyOf(F).ids.has('storm-length'));
+});
+
+test('flood\'s settings and their dimensions are followed from the reporting layer\'s exports to their literals (merge of flood-facts)', () => {
+  const dims = 'apps/activity/src/sims/flooding-model/reporting/dimensions.ts';
+  const list = exportedConstBody(readRoot, dims, 'FLOOD_SETTINGS');
+  assert.equal(list.file, 'packages/contracts/src/sims/flood-page-table.ts');
+  assert.equal(list.name, 'FLOOD_PAGE_SETTING_IDS');
+  assert.deepEqual(arrayStrings(list.body), ['rain-amount', 'storm-length', 'starting-water-level', 'time-period', 'levees']);
+  const table = exportedConstBody(readRoot, dims, 'FLOOD_SETTING_DIMENSION');
+  assert.equal(table.file, 'apps/activity/src/sims/flooding-model/facts/settings.ts');
+  const v = vocabularyOf(F);
+  assert.deepEqual(v.dimension, { 'rain-amount': 'materials', 'storm-length': 'time', 'starting-water-level': 'materials', 'time-period': 'materials', levees: 'space' });
+  // the authored refs still name the reporting layer's export, and that export still exists
+  assert.deepEqual(v.dimensionRefs, [`${dims} FLOOD_SETTING_DIMENSION`]);
+  assert.match(readRoot(dims), /export \{[^}]*\bFLOOD_SETTING_DIMENSION\b[^}]*\} from "\.\.\/facts\/settings"/);
+  // a name no file declares resolves to nothing, and a literal in the named file wins
+  assert.equal(exportedConstBody(readRoot, dims, 'NO_SUCH_TABLE'), null);
+  const local = exportedConstBody((f) => (f === dims ? 'export const FLOOD_SETTINGS = ["x"] as const;' : readRoot(f)), dims, 'FLOOD_SETTINGS');
+  assert.deepEqual([local.file, arrayStrings(local.body)], [dims, ['x']]);
 });
 
 test('a compared value outside the code\'s labels fails', () => {

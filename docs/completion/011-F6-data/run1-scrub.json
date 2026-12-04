@@ -1,0 +1,146 @@
+{
+ "sliderEvents": [
+  {
+   "day": 5
+  },
+  {
+   "day": 14
+  }
+ ],
+ "scrubGeometry": [
+  {
+   "day": 5,
+   "mark": {
+    "x": 1068.6875,
+    "y": 798,
+    "width": 4.9375,
+    "height": 14.296875
+   },
+   "thumb": {
+    "x": 1222.3125,
+    "y": 765,
+    "width": 30,
+    "height": 30
+   },
+   "from": {
+    "x": 1237.3125,
+    "y": 780
+   },
+   "to": {
+    "x": 1071.15625,
+    "y": 780
+   }
+  },
+  {
+   "day": 14,
+   "mark": {
+    "x": 1233.375,
+    "y": 798,
+    "width": 9.875,
+    "height": 14.296875
+   },
+   "thumb": {
+    "x": 1055.15625,
+    "y": 765,
+    "width": 30,
+    "height": 30
+   },
+   "from": {
+    "x": 1070.15625,
+    "y": 780
+   },
+   "to": {
+    "x": 1238.3125,
+    "y": 780
+   }
+  }
+ ],
+ "back": {
+  "timeInHours": 120,
+  "timeInDays": 5,
+  "running": false,
+  "raw": {
+   "length": 337,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 14,
+    "y": 0
+   },
+   "peakAcres": 1361.0740466187385,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 2.5,
+   "lastDayAbove1Acre": 5.875
+  },
+  "current": {
+   "length": 121,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 5,
+    "y": 41.468302995360176
+   },
+   "peakAcres": 1361.0740466187385,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 2.5,
+   "lastDayAbove1Acre": 5
+  },
+  "rawIdenticalToEnd": true,
+  "gaugesRawIdenticalToEnd": true,
+  "currentIsPrefixOfEnd": true
+ },
+ "forward": {
+  "timeInHours": 336,
+  "timeInDays": 14,
+  "running": false,
+  "raw": {
+   "length": 337,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 14,
+    "y": 0
+   },
+   "peakAcres": 1361.0740466187385,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 2.5,
+   "lastDayAbove1Acre": 5.875
+  },
+  "current": {
+   "length": 337,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 14,
+    "y": 0
+   },
+   "peakAcres": 1361.0740466187385,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 2.5,
+   "lastDayAbove1Acre": 5.875
+  },
+  "rawIdenticalToEnd": true,
+  "currentIdenticalToEnd": true,
+  "gaugesIdenticalToEnd": true
+ },
+ "graphAfterForward": {
+  "graphOpen": true,
+  "graphPoints": 337,
+  "seriesPoints": 337,
+  "compared": 337,
+  "maxDayDiff": 0,
+  "maxAcreDiff": 0
+ }
+}

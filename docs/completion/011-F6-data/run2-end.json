@@ -1,0 +1,215 @@
+{
+ "runSeconds": 740,
+ "started": {
+  "rainIntensity": "medium",
+  "stormDuration": 3,
+  "startingWaterLevel": "medium",
+  "simulationLength": 14,
+  "presetName": "past",
+  "activeTimePeriod": "past",
+  "levees": []
+ },
+ "mapsOpenedAtDay": 1.1666666666666667,
+ "mid": {
+  "timeInHours": 144,
+  "rawLength": 145,
+  "currentLength": 145,
+  "tab": "maps",
+  "summaryCurrent": {
+   "length": 145,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 6,
+    "y": 0.1757131482854241
+   },
+   "peakAcres": 695.472640913649,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 3.25,
+   "lastDayAbove1Acre": 4.958333333333333
+  }
+ },
+ "endedOutcomeFloodAreaAcres": 0,
+ "endMessages": [
+  "ByItself",
+  "ByItself"
+ ],
+ "atEndMessage": {
+  "ms": 32,
+  "timeInHours": 336,
+  "currentLength": 337,
+  "summary": {
+   "length": 337,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 14,
+    "y": 0
+   },
+   "peakAcres": 695.472640913649,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 3.25,
+   "lastDayAbove1Acre": 4.958333333333333
+  },
+  "gauges": [
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 5.468333333333333
+    },
+    "last": {
+     "x": 14,
+     "y": 7.765033333333334
+    },
+    "peakAcres": 15.269355764395574,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   },
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 5.468333333333333
+    },
+    "last": {
+     "x": 14,
+     "y": 7.765033333333334
+    },
+    "peakAcres": 14.428401796643582,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   },
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 9.843
+    },
+    "last": {
+     "x": 14,
+     "y": 14.7645
+    },
+    "peakAcres": 27.195844899132677,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   }
+  ],
+  "identicalToLaterRead": true
+ },
+ "later": {
+  "tab": "maps",
+  "raw": {
+   "length": 337,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 14,
+    "y": 0
+   },
+   "peakAcres": 695.472640913649,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 3.25,
+   "lastDayAbove1Acre": 4.958333333333333
+  },
+  "current": {
+   "length": 337,
+   "holes": 0,
+   "first": {
+    "x": 0,
+    "y": 0
+   },
+   "last": {
+    "x": 14,
+    "y": 0
+   },
+   "peakAcres": 695.472640913649,
+   "peakDay": 3.9583333333333335,
+   "firstDayAbove1Acre": 3.25,
+   "lastDayAbove1Acre": 4.958333333333333
+  },
+  "gauges": [
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 5.468333333333333
+    },
+    "last": {
+     "x": 14,
+     "y": 7.765033333333334
+    },
+    "peakAcres": 15.269355764395574,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   },
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 5.468333333333333
+    },
+    "last": {
+     "x": 14,
+     "y": 7.765033333333334
+    },
+    "peakAcres": 14.428401796643582,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   },
+   {
+    "length": 337,
+    "holes": 0,
+    "first": {
+     "x": 0,
+     "y": 9.843
+    },
+    "last": {
+     "x": 14,
+     "y": 14.7645
+    },
+    "peakAcres": 27.195844899132677,
+    "peakDay": 3.9583333333333335,
+    "firstDayAbove1Acre": 0,
+    "lastDayAbove1Acre": 14
+   }
+  ],
+  "ms": 89.89999985694885
+ },
+ "differsFromRun1": true,
+ "pointsEqualToRun1": 228,
+ "graphWhileMapsOpen": {
+  "open": false,
+  "points": 0
+ },
+ "graphAfterStudentOpensIt": {
+  "graphOpen": true,
+  "graphPoints": 337,
+  "seriesPoints": 337,
+  "compared": 337,
+  "maxDayDiff": 0,
+  "maxAcreDiff": 0
+ },
+ "recordEntries": 15,
+ "events": 13,
+ "runCardsAbandoned": 0
+}

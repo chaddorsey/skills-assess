@@ -30,6 +30,10 @@ recommendations on the flood fold." So:
   never operates a simulation".
 - **D4 still needs the owner once more:** the page table (F1) is drafted by the orchestrator and
   reviewed by the owner as a sheet before F3 starts.
+  **Done 2026-12-02:** the owner reviewed it through seven questions; the answers are in
+  `docs/completion/011-F1.md`, "The owner's review". Two of them add to unit F6: measure, in the
+  running simulation, which storm-length and rain options each of a1p7, a2p6, a5p4 and a5p5 really
+  offers (the embed links' `?`-prefixed parameters), and the days recorded for Short and Very Long.
 - **Where the work happens:** worktree `~/.hazbot-worktrees/flood-facts`, branch `flood-facts`,
   created from `reporting`. Unit C13 of plan 010 (statements on flood) was still uncommitted on
   `reporting` when this plan started; F4 reads C13's entries, so `reporting` is merged into
@@ -128,19 +132,19 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
 
 ### Tier 1: what the student ran, varied and consulted (no new capture)
 
-- [ ] **F1: The flood page table.** A const table in contracts, one row per flood page: the settings
+- [x] **F1: The flood page table.** A const table in contracts, one row per flood page: the settings
   the page asks the student to vary, the settings it prescribes and at what values, the values each
   setting offers on that page (from `pages.json`), whether levees are available, which displays
   exist, and whether the page's comparison is with a run or with a given picture (a3p4, a5p4).
   Authored from "The nine pages"; the owner reviews it before F3.
   **Done when:** a test checks every page in `pages.json` has a row and every offered value agrees
   with that page's parameters; the table is printed as a review sheet for the owner.
-- [ ] **F2: Shared set-up and difference code.** Move `FLOOD_SETTINGS`, `floodCase` and the setting
+- [x] **F2: Shared set-up and difference code.** Move `FLOOD_SETTINGS`, `floodCase` and the setting
   dimension table from `reporting/` to a page-side module `sims/flooding-model/facts/`; add the
   pairwise difference there (per owner decision D1 to D3); the extractor imports it.
   **Done when:** the extractor's tests pass unedited; the C8 replay output is identical (sha1 of the
   default replay unchanged); the boundary and import-graph tests pass unedited.
-- [ ] **F3: The fold.** `deriveFloodFacts(entries, page)`, pure, on `deriveRunCores` and
+- [x] **F3: The fold.** `deriveFloodFacts(entries, page)`, pure, on `deriveRunCores` and
   `floodRunData`: completed, abandoned and open runs; for each run its settings, what differs from
   the previous run, repeats; coverage per setting against F1's table (values used, values offered,
   runs that changed exactly one setting, runs at the page's prescribed values); displays consulted
@@ -148,7 +152,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
   followed. New types in contracts (`FloodFacts` and its parts); wildfire's types untouched.
   **Done when:** new fixtures F5 yield literal expected facts; a no-score test covers `FloodFacts`
   (no field is a score, level, percentage or average); every existing test passes unedited.
-- [ ] **F4: The flood snapshot and its mount.** A separate `FloodSnapshot` type, builder and JSON
+- [x] **F4: The flood snapshot and its mount.** A separate `FloodSnapshot` type, builder and JSON
   schema (its own file; wildfire's schema bytes unchanged) holding the facts, the page's row from F1,
   the answers to statements so far (C13's entries) and the menu of approved statement ids for the
   page. Mounted behind a URL switch that defaults off, exposed on the page's debug handle. No typed
@@ -157,7 +161,7 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
   text field longer than the existing per-field limit and no session id; with the switch off nothing
   is mounted; an end-to-end test on a flood page completes a run and finds the snapshot's run count
   and settings equal to the record's.
-- [ ] **F5: Fixtures.** Three to five flood records with two or more completed runs each, covering
+- [x] **F5: Fixtures.** Three to five flood records with two or more completed runs each, covering
   one-setting changes, a two-setting change, a repeat, and a levee change. Synthetic streams built as
   `extractor.test.ts` builds them, clearly named as synthetic, plus at least one real captured
   two-run stream if a capture run can be taken (each real run is 14 to 20 minutes).
@@ -166,13 +170,13 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
 
 ### Tier 2: what a run showed
 
-- [ ] **F6: Probe the simulation's own dataset** (as plan 005's V0 probed the canvas). At a run's
+- [x] **F6: Probe the simulation's own dataset** (as plan 005's V0 probed the canvas). At a run's
   natural end, read `window.stores.floodAreaDataset` and the gauge dataset from our page, with the
   Graph tab open and with another tab open, after a scrub, and after Restart. No press of anything.
   **Done when:** `011-F6.md` states "the time course can be read at a run's end without operating the
   simulation" with the measured series for one run on a1p7 (S3 measured peak 1,376 acres at day
   3.96), or gives the evidence that it cannot.
-- [ ] **F7: Record the time course** (only if F6 succeeds). A new record entry written at a run's
+- [x] **F7: Record the time course** (only if F6 succeeds). A new record entry written at a run's
   natural end, holding the hourly flooded area and gauge series; derived facts: peak area, day of
   peak, days flooded (owner decision D6). This adds an evidence kind and changes the pinned
   `EVIDENCE_KINDS` test; it needs the owner's leave (D8).
@@ -182,12 +186,18 @@ every claim by running the tests and keeps amendments and bail-outs. Each unit w
 
 ### Tier 3: the student's words on flood
 
-- [ ] **F8: A place for words.** A free-text box on flood with no sentence frame (the existing
+- [x] **F8: A place for words.** A free-text box on flood with no sentence frame (the existing
   `thinking` entry allows a null frame), behind the same switch as F4. Wildfire's framed box and
   `FRAME_VARIABLES` are untouched.
   **Done when:** an end-to-end test writes and revises a thought on a flood page and the record holds
   the versions; the fold's `thinking` fact carries the latest version's seq; the reporting extractor's
   thinking items fire on flood.
+  **Amendment 2026-12-03 (orchestrator):** the `thinking` fact is a field of `FloodFacts` and so of the
+  flood snapshot (`facts.thinking`: `versionSeqs`, `latestSeq`, `latestVersion`; seqs and a version
+  number only, never words). F8 first shipped it as a separate reader because F4 had pinned "no
+  `thinking` under `facts`" (`snapshot.test.ts`), the snapshot schema, `no-score.test.ts`'s numeric table
+  and seven expected-facts files; the plan's wording "the fold's `thinking` fact" governs, so exactly
+  those pins were changed (see `docs/completion/011-F8.md`, "Follow-up"). `floodOffer.thinkingBox` is unchanged.
 
 **Order:** owner decisions → F1 → F2 → F3 · F5 → F4; then F6 → F7; F8 at any point after F4. The plan
 may be stopped after tier 1 or tier 2.

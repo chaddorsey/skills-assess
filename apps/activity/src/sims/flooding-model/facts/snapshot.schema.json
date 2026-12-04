@@ -1,0 +1,1883 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hazbot-flood-snapshot.schema.json",
+  "title": "Hazbot flood snapshot",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "sim",
+    "page",
+    "throughSeq",
+    "pageRow",
+    "facts",
+    "ideas",
+    "statements",
+    "conditions",
+    "truncatedPaths"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "hazbot-flood-snapshot.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "sim": {
+      "const": "flooding-model"
+    },
+    "page": {
+      "type": "string",
+      "maxLength": 280
+    },
+    "throughSeq": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "pageRow": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "asks",
+            "targets",
+            "prescribed",
+            "offered",
+            "leveesAvailable",
+            "leveesMax",
+            "displays",
+            "comparesWith",
+            "inquiry",
+            "flags"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "enum": [
+                "a1p7",
+                "a2p1",
+                "a2p6",
+                "a3p4",
+                "a4p5",
+                "a4p7",
+                "a5p2",
+                "a5p4",
+                "a5p5"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "asks": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rain-amount",
+                  "storm-length",
+                  "starting-water-level",
+                  "time-period",
+                  "levees"
+                ]
+              }
+            },
+            "prescribed": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "setting",
+                  "values",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "setting": {
+                    "enum": [
+                      "rain-amount",
+                      "storm-length",
+                      "starting-water-level",
+                      "time-period",
+                      "levees"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 280
+                    }
+                  },
+                  "source": {
+                    "type": "string",
+                    "maxLength": 280
+                  },
+                  "days": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "leveeCount": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "offered": {
+              "type": "object",
+              "required": [
+                "rain-amount",
+                "storm-length",
+                "starting-water-level",
+                "time-period"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "rain-amount": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "light",
+                      "medium",
+                      "heavy",
+                      "extreme"
+                    ]
+                  }
+                },
+                "storm-length": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "short",
+                      "medium",
+                      "long",
+                      "very long"
+                    ]
+                  }
+                },
+                "starting-water-level": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ]
+                  }
+                },
+                "time-period": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "past",
+                      "present",
+                      "future"
+                    ]
+                  }
+                }
+              }
+            },
+            "leveesAvailable": {
+              "type": "boolean"
+            },
+            "leveesMax": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "displays": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "maps",
+                  "graph",
+                  "gauge1",
+                  "gauge2",
+                  "gauge3"
+                ]
+              }
+            },
+            "comparesWith": {
+              "enum": [
+                "runs",
+                "a-given-picture"
+              ]
+            },
+            "inquiry": {
+              "enum": [
+                "causal",
+                "forecasting",
+                "mitigation"
+              ]
+            },
+            "flags": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "field",
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "disagreement",
+                      "unknown",
+                      "note"
+                    ]
+                  },
+                  "field": {
+                    "enum": [
+                      "asks",
+                      "targets",
+                      "prescribed",
+                      "offered",
+                      "leveesAvailable",
+                      "displays",
+                      "comparesWith",
+                      "inquiry"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 280
+                  },
+                  "textTruncated": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            "asksTruncated": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "facts": {
+      "type": "object",
+      "required": [
+        "sim",
+        "page",
+        "pageId",
+        "runs",
+        "abandoned",
+        "inProgress",
+        "coverage",
+        "consulted",
+        "thinking",
+        "notObservable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sim": {
+          "const": "flooding-model"
+        },
+        "page": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "pageId": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "a1p7",
+                "a2p1",
+                "a2p6",
+                "a3p4",
+                "a4p5",
+                "a4p7",
+                "a5p2",
+                "a5p4",
+                "a5p5"
+              ]
+            }
+          ]
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        },
+        "abandoned": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/abandoned"
+          }
+        },
+        "inProgress": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "startedSeq",
+                "settings"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "startedSeq": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "settings": {
+                  "$ref": "#/$defs/settings"
+                }
+              }
+            }
+          ]
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "consulted": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/consulted"
+          }
+        },
+        "thinking": {
+          "type": "object",
+          "required": [
+            "versionSeqs",
+            "latestSeq",
+            "latestVersion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "versionSeqs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "latestSeq": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "latestVersion": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        },
+        "notObservable": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "what",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "what": {
+                "type": "string",
+                "maxLength": 280
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 280
+              },
+              "reasonTruncated": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "ideas": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "const": "not-observed"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "status",
+              "items"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "const": "observed"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "seq",
+                        "page",
+                        "assistance",
+                        "kind",
+                        "polarity",
+                        "statementId"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "seq": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "page": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 280
+                        },
+                        "assistance": {
+                          "enum": [
+                            "unaided",
+                            "cued",
+                            "revealed",
+                            "prompted-neutral",
+                            "prompted-content",
+                            "told",
+                            "unaided-after-support"
+                          ]
+                        },
+                        "kind": {
+                          "const": "response"
+                        },
+                        "polarity": {
+                          "enum": [
+                            "supports",
+                            "refutes",
+                            "prediction"
+                          ]
+                        },
+                        "statementId": {
+                          "enum": [
+                            "ST-F-001",
+                            "ST-F-002",
+                            "ST-F-003",
+                            "ST-F-004",
+                            "ST-F-005",
+                            "ST-F-006",
+                            "ST-F-007",
+                            "ST-F-008",
+                            "ST-F-009",
+                            "ST-F-010",
+                            "ST-F-011",
+                            "ST-F-012",
+                            "ST-F-013",
+                            "ST-F-014",
+                            "ST-F-015",
+                            "ST-F-016",
+                            "ST-F-017",
+                            "ST-F-018",
+                            "ST-F-019",
+                            "ST-F-020",
+                            "ST-F-021",
+                            "ST-F-022",
+                            "ST-F-023",
+                            "ST-F-024",
+                            "ST-F-025",
+                            "ST-F-026",
+                            "ST-F-027",
+                            "ST-F-028",
+                            "ST-F-029",
+                            "ST-F-030",
+                            "ST-F-031",
+                            "ST-F-032"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "seq",
+                        "page",
+                        "assistance",
+                        "kind",
+                        "polarity"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "seq": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "page": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 280
+                        },
+                        "assistance": {
+                          "enum": [
+                            "unaided",
+                            "cued",
+                            "revealed",
+                            "prompted-neutral",
+                            "prompted-content",
+                            "told",
+                            "unaided-after-support"
+                          ]
+                        },
+                        "kind": {
+                          "const": "shown-by"
+                        },
+                        "polarity": {
+                          "const": "neither"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nodeId",
+          "nodeKind",
+          "claim",
+          "about",
+          "responses",
+          "posed",
+          "answered",
+          "posedSeqs",
+          "answers"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "ST-F-001",
+              "ST-F-002",
+              "ST-F-003",
+              "ST-F-004",
+              "ST-F-005",
+              "ST-F-006",
+              "ST-F-007",
+              "ST-F-008",
+              "ST-F-009",
+              "ST-F-010",
+              "ST-F-011",
+              "ST-F-012",
+              "ST-F-013",
+              "ST-F-014",
+              "ST-F-015",
+              "ST-F-016",
+              "ST-F-017",
+              "ST-F-018",
+              "ST-F-019",
+              "ST-F-020",
+              "ST-F-021",
+              "ST-F-022",
+              "ST-F-023",
+              "ST-F-024",
+              "ST-F-025",
+              "ST-F-026",
+              "ST-F-027",
+              "ST-F-028",
+              "ST-F-029",
+              "ST-F-030",
+              "ST-F-031",
+              "ST-F-032"
+            ]
+          },
+          "nodeId": {
+            "type": "string",
+            "maxLength": 280
+          },
+          "nodeKind": {
+            "enum": [
+              "knowledge",
+              "misconception"
+            ]
+          },
+          "claim": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 280
+          },
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 280
+          },
+          "responses": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "agree",
+                "disagree",
+                "wonder"
+              ]
+            }
+          },
+          "posed": {
+            "type": "boolean"
+          },
+          "answered": {
+            "type": "boolean"
+          },
+          "posedSeqs": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "seq",
+                "posedSeq",
+                "response",
+                "assistance",
+                "citedRuns",
+                "prediction"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "seq": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "posedSeq": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "response": {
+                  "enum": [
+                    "agree",
+                    "disagree",
+                    "wonder"
+                  ]
+                },
+                "assistance": {
+                  "enum": [
+                    "unaided",
+                    "cued",
+                    "revealed",
+                    "prompted-neutral",
+                    "prompted-content",
+                    "told",
+                    "unaided-after-support"
+                  ]
+                },
+                "citedRuns": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "prediction": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "required": [
+        "runOpen",
+        "runCompletedInRecord",
+        "posingAwaitingAnswer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "runOpen": {
+          "type": "boolean"
+        },
+        "runCompletedInRecord": {
+          "type": "boolean"
+        },
+        "posingAwaitingAnswer": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "statementId",
+                "posedSeq"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "statementId": {
+                  "enum": [
+                    "ST-F-001",
+                    "ST-F-002",
+                    "ST-F-003",
+                    "ST-F-004",
+                    "ST-F-005",
+                    "ST-F-006",
+                    "ST-F-007",
+                    "ST-F-008",
+                    "ST-F-009",
+                    "ST-F-010",
+                    "ST-F-011",
+                    "ST-F-012",
+                    "ST-F-013",
+                    "ST-F-014",
+                    "ST-F-015",
+                    "ST-F-016",
+                    "ST-F-017",
+                    "ST-F-018",
+                    "ST-F-019",
+                    "ST-F-020",
+                    "ST-F-021",
+                    "ST-F-022",
+                    "ST-F-023",
+                    "ST-F-024",
+                    "ST-F-025",
+                    "ST-F-026",
+                    "ST-F-027",
+                    "ST-F-028",
+                    "ST-F-029",
+                    "ST-F-030",
+                    "ST-F-031",
+                    "ST-F-032"
+                  ]
+                },
+                "posedSeq": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "truncatedPaths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 280
+      }
+    }
+  },
+  "$defs": {
+    "leveePosition": {
+      "type": "object",
+      "required": [
+        "segmentIndex",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "segmentIndex": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "x": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "y": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "rain-amount",
+        "storm-length",
+        "starting-water-level",
+        "time-period",
+        "levees"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rain-amount": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "storm-length": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "starting-water-level": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "time-period": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "levees": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/leveePosition"
+          }
+        }
+      }
+    },
+    "leveeSet": {
+      "type": "object",
+      "required": [
+        "count",
+        "positions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/leveePosition"
+          }
+        }
+      }
+    },
+    "difference": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "setting",
+            "from",
+            "to",
+            "direction"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "setting": {
+              "enum": [
+                "rain-amount",
+                "starting-water-level",
+                "time-period"
+              ]
+            },
+            "from": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 280
+            },
+            "to": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 280
+            },
+            "direction": {
+              "enum": [
+                "more",
+                "less",
+                null
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "setting",
+            "from",
+            "to",
+            "direction"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "setting": {
+              "const": "storm-length"
+            },
+            "from": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "to": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "direction": {
+              "enum": [
+                "more",
+                "less",
+                null
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "setting",
+            "from",
+            "to",
+            "direction"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "setting": {
+              "const": "levees"
+            },
+            "from": {
+              "$ref": "#/$defs/leveeSet"
+            },
+            "to": {
+              "$ref": "#/$defs/leveeSet"
+            },
+            "direction": {
+              "type": "null"
+            }
+          }
+        }
+      ]
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "run",
+        "startedSeq",
+        "endedSeq",
+        "settings",
+        "leveesAddedDuringRun",
+        "leveeEventSeqsDuringRun",
+        "differsFromPrevious",
+        "repeatOfPrevious",
+        "identicalInARow",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "run": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "startedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "settings": {
+          "$ref": "#/$defs/settings"
+        },
+        "leveesAddedDuringRun": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/leveePosition"
+          }
+        },
+        "leveeEventSeqsDuringRun": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "differsFromPrevious": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/difference"
+              }
+            }
+          ]
+        },
+        "repeatOfPrevious": {
+          "type": "boolean"
+        },
+        "identicalInARow": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outcome": {
+          "type": "object",
+          "required": [
+            "endedAtDay",
+            "floodAreaAcresAtEnd",
+            "gauges",
+            "timeCourse"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "endedAtDay": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "floodAreaAcresAtEnd": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "gauges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "gaugeIndex",
+                  "riverDepthAtStart",
+                  "riverDepthAtEnd"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "gaugeIndex": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "riverDepthAtStart": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "riverDepthAtEnd": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "timeCourse": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "inRecord",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "inRecord": {
+                      "const": false
+                    },
+                    "reason": {
+                      "type": "string",
+                      "maxLength": 280
+                    },
+                    "reasonTruncated": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "$ref": "#/$defs/timeCourse"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "timeCourse": {
+      "type": "object",
+      "required": [
+        "inRecord",
+        "entrySeq",
+        "points",
+        "holes",
+        "nonFinite",
+        "peakAcres",
+        "peakHour",
+        "peakDay",
+        "hoursFlooded",
+        "daysFlooded",
+        "firstFloodedHour",
+        "firstFloodedDay",
+        "lastFloodedHour",
+        "lastFloodedDay",
+        "gauges",
+        "comparedWithPrevious"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "inRecord": {
+          "const": true
+        },
+        "entrySeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "holes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nonFinite": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "peakAcres": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peakHour": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peakDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hoursFlooded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "daysFlooded": {
+          "type": "number"
+        },
+        "firstFloodedHour": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "firstFloodedDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lastFloodedHour": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "lastFloodedDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gauges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "gaugeIndex",
+              "peakFeet",
+              "peakHour",
+              "peakDay"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "gaugeIndex": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "peakFeet": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "peakHour": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "peakDay": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "comparedWithPrevious": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "run",
+                "same",
+                "differences"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "run": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "same": {
+                  "type": "boolean"
+                },
+                "differences": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "quantity",
+                          "from",
+                          "to",
+                          "direction"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "quantity": {
+                            "const": "peak-acres"
+                          },
+                          "from": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "to": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "direction": {
+                            "enum": [
+                              "higher",
+                              "lower"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "quantity",
+                          "from",
+                          "to",
+                          "direction"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "quantity": {
+                            "const": "hours-flooded"
+                          },
+                          "from": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "to": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "direction": {
+                            "enum": [
+                              "longer",
+                              "shorter"
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "abandoned": {
+      "type": "object",
+      "required": [
+        "startedSeq",
+        "endedSeq",
+        "endedBy",
+        "settings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "startedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endedBy": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "settings": {
+          "$ref": "#/$defs/settings"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "pageInTable",
+        "targets",
+        "settings",
+        "oneSettingChanged",
+        "severalSettingsChanged",
+        "prescribed",
+        "comparison"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pageInTable": {
+          "type": "boolean"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "rain-amount",
+              "storm-length",
+              "starting-water-level",
+              "time-period",
+              "levees"
+            ]
+          }
+        },
+        "settings": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "setting",
+                  "isTarget",
+                  "used",
+                  "offered"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "setting": {
+                    "enum": [
+                      "rain-amount",
+                      "starting-water-level",
+                      "time-period"
+                    ]
+                  },
+                  "isTarget": {
+                    "type": "boolean"
+                  },
+                  "used": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 280
+                    }
+                  },
+                  "offered": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 280
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "setting",
+                  "isTarget",
+                  "usedDays",
+                  "offered"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "setting": {
+                    "const": "storm-length"
+                  },
+                  "isTarget": {
+                    "type": "boolean"
+                  },
+                  "usedDays": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "offered": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "word",
+                            "days"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "word": {
+                              "enum": [
+                                "short",
+                                "medium",
+                                "long",
+                                "very long"
+                              ]
+                            },
+                            "days": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "setting",
+                  "isTarget",
+                  "countsUsed",
+                  "available",
+                  "max"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "setting": {
+                    "const": "levees"
+                  },
+                  "isTarget": {
+                    "type": "boolean"
+                  },
+                  "countsUsed": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "available": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "max": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "oneSettingChanged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "run",
+              "change"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "run": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "change": {
+                "$ref": "#/$defs/difference"
+              }
+            }
+          }
+        },
+        "severalSettingsChanged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "run",
+              "settings"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "run": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "settings": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "rain-amount",
+                    "storm-length",
+                    "starting-water-level",
+                    "time-period",
+                    "levees"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "prescribed": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "settings",
+                "runs",
+                "runsAt",
+                "runsUnknown"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "settings": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "rain-amount",
+                      "storm-length",
+                      "starting-water-level",
+                      "time-period",
+                      "levees"
+                    ]
+                  }
+                },
+                "runs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "run",
+                      "at",
+                      "bySetting"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "run": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "at": {
+                        "enum": [
+                          true,
+                          false,
+                          "unknown"
+                        ]
+                      },
+                      "bySetting": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "setting",
+                            "prescribedValues",
+                            "ran",
+                            "at"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "setting": {
+                              "enum": [
+                                "rain-amount",
+                                "storm-length",
+                                "starting-water-level",
+                                "time-period",
+                                "levees"
+                              ]
+                            },
+                            "prescribedValues": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 280
+                              }
+                            },
+                            "ran": {
+                              "type": [
+                                "string",
+                                "number",
+                                "null"
+                              ],
+                              "maxLength": 280
+                            },
+                            "at": {
+                              "enum": [
+                                true,
+                                false,
+                                "unknown"
+                              ]
+                            },
+                            "prescribedDays": {
+                              "type": "array",
+                              "items": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "prescribedLeveeCount": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "runsAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "runsUnknown": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "comparison": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "with"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "with": {
+                      "const": "runs"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "with",
+                    "inRecord",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "with": {
+                      "const": "a-given-picture"
+                    },
+                    "inRecord": {
+                      "const": false
+                    },
+                    "reason": {
+                      "type": "string",
+                      "maxLength": 280
+                    },
+                    "reasonTruncated": {
+                      "const": true
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "consulted": {
+      "type": "object",
+      "required": [
+        "kind",
+        "which",
+        "firstSeq",
+        "seqs",
+        "followsRun",
+        "whileRunOpenFromSeq"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "graph-tab",
+            "gauge-tab",
+            "time-slider",
+            "map-layer",
+            "places-layer",
+            "points-of-interest-layer",
+            "levee-mode",
+            "pause-mid-run"
+          ]
+        },
+        "which": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "firstSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seqs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "followsRun": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "whileRunOpenFromSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

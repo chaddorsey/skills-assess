@@ -190,13 +190,14 @@ describe("the other closed lists", () => {
   // `intent-refused`: plan 008 unit A3 appended `sign-pick` (it reached `main`
   // first), plan 007 unit T2 appended `statement` (amendment 9), and plan 010
   // unit C11 appended `opening` (the owner's Q6: an opening answer is its own
-  // kind of entry). Seventeen in all.
-  it("Unit E7: intent-refused is an evidence kind (fourteenth; sign-pick, statement and opening follow, seventeen in all); the engine's timing and the graph threshold", () => {
+  // kind of entry). Plan 011 unit F7 (decision D8) added `time-course` before
+  // `opening`, so `opening` stays last. Eighteen in all.
+  it("Unit E7: intent-refused is an evidence kind (fourteenth; sign-pick, statement, time-course and opening follow, eighteen in all); the engine's timing and the graph threshold", () => {
     expect(EVIDENCE_KINDS.indexOf("intent-refused")).toBe(13);
     expect(EVIDENCE_KINDS.indexOf("sign-pick")).toBe(14);
     expect(EVIDENCE_KINDS.indexOf("statement")).toBe(15);
     expect(EVIDENCE_KINDS.at(-1)).toBe("opening");
-    expect(EVIDENCE_KINDS).toHaveLength(17);
+    expect(EVIDENCE_KINDS).toHaveLength(18);
     expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
     expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
   });

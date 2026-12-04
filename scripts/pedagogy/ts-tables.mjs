@@ -40,6 +40,61 @@ export function constBody(text, name) {
   }
   return null;
 }
+// The literal behind a name a file EXPORTS, following the re-exports between it and the
+// file that writes the literal down. Added at the merge of flood-facts (plan 011) into
+// claims-map (plan 012), docs/completion/MERGE-flood-facts-into-claims-map.md: plan 011
+// unit F2 left reporting/dimensions.ts with
+// `export { FLOOD_SETTINGS, FLOOD_SETTING_DIMENSION, … } from "../facts/settings"`, and
+// facts/settings.ts with `export const FLOOD_SETTINGS = FLOOD_PAGE_SETTING_IDS` imported
+// from "@hazbot/contracts", so `constBody` on the named file alone found nothing.
+// Follows, in order: the literal in the file itself; `export { …NAME… } from "./x"`;
+// `export const NAME = OTHER;` where OTHER is imported (`import { …OTHER… } from "spec"`,
+// a relative path or a workspace package in PACKAGE_ENTRY) or declared in the same file;
+// `export * from "./x"`. Returns { body, file, name } (where the literal was found) or
+// null. A missing file is skipped; a cycle stops.
+const PACKAGE_ENTRY = { '@hazbot/contracts': 'packages/contracts/src/index.ts' };
+const tsPath = (from, spec) => {
+  if (PACKAGE_ENTRY[spec]) return PACKAGE_ENTRY[spec];
+  if (!spec.startsWith('.')) return null;
+  const p = path.posix.normalize(path.posix.join(path.posix.dirname(from), spec));
+  return p.endsWith('.ts') ? p : `${p}.ts`;
+};
+// `{ a, type B, c as d }` → [{ source: 'a', as: 'a' }, …]
+const namesIn = (list) => list.split(',').map((s) => s.trim().replace(/^type\s+/, '')).filter(Boolean).map((s) => {
+  const m = /^([A-Za-z_$][\w$]*)(?:\s+as\s+([A-Za-z_$][\w$]*))?$/.exec(s);
+  return m ? { source: m[1], as: m[2] ?? m[1] } : null;
+}).filter(Boolean);
+export function exportedConstBody(readFile, file, name, seen = new Set()) {
+  const key = `${file}#${name}`;
+  if (seen.has(key)) return null;
+  seen.add(key);
+  let text;
+  try { text = readFile(file); } catch { return null; }
+  const own = constBody(text, name);
+  if (own) return { body: own, file, name };
+  const t = strip(text);
+  for (const m of t.matchAll(/export\s*\{([^}]*)\}\s*from\s*"([^"]+)"/g)) {
+    const hit = namesIn(m[1]).find((n) => n.as === name);
+    const to = hit && tsPath(file, m[2]);
+    if (to) { const r = exportedConstBody(readFile, to, hit.source, seen); if (r) return r; }
+  }
+  const alias = new RegExp(`export const ${name}\\b[^=]*=\\s*([A-Za-z_$][\\w$]*)\\s*;`).exec(t);
+  if (alias) {
+    const other = alias[1];
+    for (const m of t.matchAll(/import\s*\{([^}]*)\}\s*from\s*"([^"]+)"/g)) {
+      const hit = namesIn(m[1]).find((n) => n.as === other);
+      const to = hit && tsPath(file, m[2]);
+      if (to) { const r = exportedConstBody(readFile, to, hit.source, seen); if (r) return r; }
+    }
+    const local = constBody(text, other);
+    if (local) return { body: local, file, name: other };
+  }
+  for (const m of t.matchAll(/export\s*\*\s*from\s*"([^"]+)"/g)) {
+    const to = tsPath(file, m[1]);
+    if (to) { const r = exportedConstBody(readFile, to, name, seen); if (r) return r; }
+  }
+  return null;
+}
 // String elements of an array literal (top level; spreads ignored).
 export const arrayStrings = (body) => (body ? [...body.matchAll(/"([^"]+)"/g)].map((m) => m[1]) : []);
 // Top-level keys of an object literal.

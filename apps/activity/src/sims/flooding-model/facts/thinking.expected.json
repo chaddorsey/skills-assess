@@ -1,0 +1,5 @@
+{
+  "a2p1": { "versionSeqs": [3, 4, 6], "latestSeq": 6, "latestVersion": 3 },
+  "a2p6": { "versionSeqs": [8], "latestSeq": 8, "latestVersion": 1 },
+  "a4p5": { "versionSeqs": [], "latestSeq": null, "latestVersion": null }
+}
