@@ -833,7 +833,11 @@ fixture's bytes change. Closing the viewer destroys the frame, including mid-see
 
 ### Wave 8
 
-- [ ] **V9: M4b end to end** — Model: Fable 5.2 (the orchestrator)
+- [x] **V9: M4b end to end** — Model: Fable 5.2 (the orchestrator)
+
+*Ticked 2026-12-04 (`docs/completion/M4b.md`): `m4b.spec.ts` passes, full gate B passes on `f7e2360` (`geometry` on
+its unedited rerun), gates A and C pass. Open defect recorded there, not fixed: `replay.spec.ts` test 1 failed twice
+on its 70 s bound because a Close press while a replay plays took 10 to 23 s to land.*
 
 **Goal:** Prove slice 2 and leave the documents true.
 

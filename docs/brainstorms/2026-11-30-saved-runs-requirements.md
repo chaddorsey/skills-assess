@@ -10,6 +10,14 @@ by the owner, Chad Dorsey, in a brainstorm session on 2026-11-30, by choosing am
 options; the options not chosen are recorded under "Alternatives rejected". Items marked
 **(assumed)** were set by the session without being asked and are the owner's to overturn.
 
+**Status (2026-12-04):** built for wildfire by
+`docs/plans/2026-11-30-005-feat-saved-runs-wildfire-plan.md`, units V0 to V9, on branch
+`saved-runs` (not yet merged to `main`). Slice 1 (save, recall, attach as evidence) is
+proved by `apps/activity/e2e/m4a.spec.ts` and `docs/completion/M4a.md`; slice 2 (seeded runs
+and exact replay) by `apps/activity/e2e/m4b.spec.ts` and `docs/completion/M4b.md`. Flood and
+Connected Bio are not built. The words the replay viewer shows are drafts the owner has not
+reviewed (`docs/completion/V8.md`, "Words for the owner to review").
+
 This document says **what** is built. It does not govern how. The mechanics were ruled
 before it and are not reopened here:
 

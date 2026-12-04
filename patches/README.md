@@ -23,7 +23,8 @@ The third patch was approved by the owner on 2026-11-20 and is governed by
 V6 (`docs/completion/V6.md`) and V7 (`docs/completion/V7.md`); 0005 is one patch, not the
 split K10 allows. K10 also names `0006-frame-capture.patch`, which was to be written only
 if V0 failed (it did not). No other wildfire patch is planned: if one seems needed, bail
-out and report.
+out and report. Plan 005 ended with V9 on 2026-12-04 (`docs/completion/M4b.md`) with
+the series at these five patches; V8 and V9 changed and added no patch.
 
 HEAD with the series applied: `269ae3784f3923b453e4200a99802045d444fe6c` (two syncs on
 2026-12-03 gave this sha both times; with 0001-0004 it was `88136e35…`).
