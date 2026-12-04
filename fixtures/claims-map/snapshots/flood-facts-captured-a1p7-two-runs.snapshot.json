@@ -471,8 +471,7 @@
       "responses": [
         "agree",
         "disagree",
-        "wonder",
-        "opinion"
+        "wonder"
       ],
       "posed": false,
       "answered": false,
@@ -488,8 +487,7 @@
       "responses": [
         "agree",
         "disagree",
-        "wonder",
-        "opinion"
+        "wonder"
       ],
       "posed": false,
       "answered": false,

@@ -11,12 +11,14 @@
 //     prediction.
 // Nothing is run, pressed or operated for the student; no `operate` action.
 //
-// Plan 012, G15b (the owner's ruling 10 of 2026-12-04, "All those statements
-// should offer it"): a second test poses ST-W-015 (a position of triad
-// TR-W-07, kind `opinion`; its table row lists `opinion` since G15b) on A2P5
-// through the debug handle with no second argument, as any posing: the card
-// shows the fourth button under the unchanged group label, and choosing it
-// records the answer with no evidence list and no prediction.
+// Plan 012, G15b (the owner's ruling 10 of 2026-12-04) added a second test on
+// ST-W-015. Ruling 19 (2026-12-04, "2) only the two, yes."): only the two
+// opinion statements themselves list `opinion` (ST-W-046 and ST-F-024), so
+// the second test poses ST-W-046 (the untestable sign of triad TR-W-11) on
+// its own page, A5P5, with `engine=causal`, through the debug handle with no
+// second argument, as any posing, no run made: the card shows the fourth
+// button under the unchanged group label, and choosing it records the answer
+// with no evidence list and no prediction.
 import type { Page } from "@playwright/test";
 import { ACTION_SPECS, WILDFIRE_STATEMENTS, type ActionType } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -99,14 +101,15 @@ test("A2P5: the opinion answer shows only where offered, and is recorded with no
   expect(errors).toEqual([]);
 });
 
-test("A2P5: a statement whose row lists `opinion` (ST-W-015, G15b) shows the button when posed normally", async ({ page }) => {
+test("A5P5: a statement whose row lists `opinion` (ST-W-046, ruling 19) shows the button when posed normally", async ({ page }) => {
   test.setTimeout(20 * 60_000);
-  const LISTED = "ST-W-015";
+  const LISTED = "ST-W-046";
   const row = WILDFIRE_STATEMENTS.find((r) => r.id === LISTED)!;
   expect(row.responses).toEqual(["agree", "disagree", "wonder", "opinion"]);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto("/?page=a2p5&engine=causal", { waitUntil: "commit" });
+  expect(row.pages).toEqual(["a5p5"]);
+  await page.goto("/?page=a5p5&engine=causal", { waitUntil: "commit" });
   await page.waitForFunction(() => !!(window as any).__hazbot?.statement && !!(window as any).__hazbot?.engine, undefined, { timeout: 600_000 });
   const sim = page.frameLocator('[data-testid="sim-frame"]');
   await expect(sim.locator('[data-testid="start-button"]')).toBeVisible({ timeout: 600_000 });
@@ -127,7 +130,7 @@ test("A2P5: a statement whose row lists `opinion` (ST-W-015, G15b) shows the but
   const rec = await record(page);
   const statements = rec.filter((e) => e.kind === "statement");
   expect(statements).toHaveLength(2);
-  expect(statements[1]).toEqual({ seq: statements[1].seq, at: statements[1].at, rung: "a2p5", kind: "statement", statementId: LISTED, posedSeq: posed.posedSeq, response: "opinion", assistance: "prompted-content", supportSeq: null });
+  expect(statements[1]).toEqual({ seq: statements[1].seq, at: statements[1].at, rung: "a5p5", kind: "statement", statementId: LISTED, posedSeq: posed.posedSeq, response: "opinion", assistance: "prompted-content", supportSeq: null });
   expect(rec.filter((e) => e.kind === "student-event" && /^Simulation(Started|Ended)$/.test(e.name))).toEqual([]);
   const tiers = rec.filter((e) => e.kind === "action-dispatched").map((e) => ACTION_SPECS[e.action.type as ActionType].tier);
   expect(tiers).not.toContain("operate");

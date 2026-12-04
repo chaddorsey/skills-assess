@@ -236,8 +236,8 @@ describe("one fixture, literal values: facts-synthetic-a2p1-more-rain-then-two-c
         nodeKind: "misconception",
         claim: "condition",
         about: null,
-        // Plan 012 G15b (the owner's ruling 10): ST-F-005, 006 and 008 are positions of opinion triads.
-        responses: ["agree", "disagree", "wonder", "opinion"],
+        // Plan 012 G15b gave ST-F-005, 006 and 008 "opinion" (ruling 10); ruling 19 (2026-12-04) took it back.
+        responses: ["agree", "disagree", "wonder"],
         posed: true,
         answered: true,
         posedSeqs: [18],
@@ -246,9 +246,9 @@ describe("one fixture, literal values: facts-synthetic-a2p1-more-rain-then-two-c
           { seq: 20, posedSeq: 18, response: "wonder", assistance: "prompted-content", citedRuns: [], prediction: true },
         ],
       },
-      { id: "ST-F-006", nodeId: "MC-F-long-storm-always-floods", nodeKind: "misconception", claim: "condition", about: null, responses: ["agree", "disagree", "wonder", "opinion"], posed: true, answered: false, posedSeqs: [21], answers: [] },
+      { id: "ST-F-006", nodeId: "MC-F-long-storm-always-floods", nodeKind: "misconception", claim: "condition", about: null, responses: ["agree", "disagree", "wonder"], posed: true, answered: false, posedSeqs: [21], answers: [] },
       { id: "ST-F-007", nodeId: "K-LP-F-R3", nodeKind: "knowledge", claim: null, about: "procedure", responses: ["agree", "disagree", "wonder"], posed: false, answered: false, posedSeqs: [], answers: [] },
-      { id: "ST-F-008", nodeId: "K-LP-F-C4", nodeKind: "knowledge", claim: "interaction", about: null, responses: ["agree", "disagree", "wonder", "opinion"], posed: false, answered: false, posedSeqs: [], answers: [] },
+      { id: "ST-F-008", nodeId: "K-LP-F-C4", nodeKind: "knowledge", claim: "interaction", about: null, responses: ["agree", "disagree", "wonder"], posed: false, answered: false, posedSeqs: [], answers: [] },
       { id: "ST-F-009", nodeId: row("ST-F-009").nodeId, nodeKind: row("ST-F-009").nodeKind, claim: "mechanism", about: null, responses: ["agree", "disagree", "wonder"], posed: false, answered: false, posedSeqs: [], answers: [] },
       // Added at the merge of flood-facts into claims-map: plan 012 G2b put ST-F-032 on a1p7, a2p1 and a5p2.
       { id: "ST-F-032", nodeId: "K-LP-F-C4", nodeKind: "knowledge", claim: "effect", about: null, responses: ["agree", "disagree", "wonder"], posed: false, answered: false, posedSeqs: [], answers: [] },

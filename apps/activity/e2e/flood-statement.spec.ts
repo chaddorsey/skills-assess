@@ -91,10 +91,7 @@ test("statements=1 on A2P1: after a completed flood run, an approved A2P1 statem
   const card = page.getByTestId("statement-card");
   await expect(card).toBeVisible();
   await expect(page.getByTestId("statement-card-text")).toHaveText(ROW.words);
-  // Plan 012, G15b: ST-F-005 is a position of TR-F-04 and TR-F-17 (kind
-  // `opinion`), so its row lists `opinion` (the owner's ruling 10 of
-  // 2026-12-04); the group label is unchanged.
-  await expect(card.getByRole("group", { name: "Agree, disagree or wonder" }).getByRole("button")).toHaveText(["Agree", "Disagree", "Wonder", "Can't test -- this statement is an opinion."]);
+  await expect(card.getByRole("group", { name: "Agree, disagree or wonder" }).getByRole("button")).toHaveText(["Agree", "Disagree", "Wonder"]);
 
   // In our page's left column, clear of the simulation frame.
   const cardBox = (await card.boundingBox())!;

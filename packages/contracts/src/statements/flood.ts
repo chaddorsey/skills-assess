@@ -18,7 +18,7 @@ export const FLOOD_STATEMENTS = [
     nodeId: "K-LP-F-C2",
     nodeKind: "knowledge",
     pages: ["a1p7"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-F-002",
@@ -26,7 +26,7 @@ export const FLOOD_STATEMENTS = [
     nodeId: "MC-F-one-place-floods",
     nodeKind: "misconception",
     pages: ["a1p7"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-F-003",
@@ -50,7 +50,7 @@ export const FLOOD_STATEMENTS = [
     nodeId: "MC-F-heavy-rain-always-floods",
     nodeKind: "misconception",
     pages: ["a2p1"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-F-006",
@@ -58,7 +58,7 @@ export const FLOOD_STATEMENTS = [
     nodeId: "MC-F-long-storm-always-floods",
     nodeKind: "misconception",
     pages: ["a2p1"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-F-007",
@@ -74,7 +74,7 @@ export const FLOOD_STATEMENTS = [
     nodeId: "K-LP-F-C4",
     nodeKind: "knowledge",
     pages: ["a2p1"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-F-009",
@@ -130,7 +130,7 @@ export const FLOOD_STATEMENTS = [
     nodeId: "MC-F-flood-size-fixed-by-storm",
     nodeKind: "misconception",
     pages: ["a3p4", "a5p4"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-F-016",
@@ -170,7 +170,7 @@ export const FLOOD_STATEMENTS = [
     nodeId: "MC-F-levee-no-side-effect",
     nodeKind: "misconception",
     pages: ["a4p5", "a4p7"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-F-021",
@@ -194,7 +194,7 @@ export const FLOOD_STATEMENTS = [
     nodeId: "K-LP-F-R6",
     nodeKind: "knowledge",
     pages: ["a4p7"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-F-024",
@@ -226,7 +226,7 @@ export const FLOOD_STATEMENTS = [
     nodeId: "K-LP-F-R4",
     nodeKind: "knowledge",
     pages: ["a5p4"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-F-028",
@@ -250,7 +250,7 @@ export const FLOOD_STATEMENTS = [
     nodeId: "K-LP-F-R6",
     nodeKind: "knowledge",
     pages: ["a5p5"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-F-031",

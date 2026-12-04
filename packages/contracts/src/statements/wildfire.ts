@@ -15,7 +15,7 @@ export const WILDFIRE_STATEMENTS = [
     nodeId: "K-LP-W-C4",
     nodeKind: "knowledge",
     pages: ["a2p3"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-W-002",
@@ -95,7 +95,7 @@ export const WILDFIRE_STATEMENTS = [
     nodeId: "K-LP-W-C4",
     nodeKind: "knowledge",
     pages: ["a2p5"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-W-012",
@@ -127,7 +127,7 @@ export const WILDFIRE_STATEMENTS = [
     nodeId: "MC-W-warmer-at-top",
     nodeKind: "misconception",
     pages: ["a2p5"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-W-016",
@@ -183,7 +183,7 @@ export const WILDFIRE_STATEMENTS = [
     nodeId: "MC-W-suppression-means-less-fuel",
     nodeKind: "misconception",
     pages: ["a3p3"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-W-024",
@@ -223,7 +223,7 @@ export const WILDFIRE_STATEMENTS = [
     nodeId: "K-LP-W-C7",
     nodeKind: "knowledge",
     pages: ["a3p5"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-W-030",
@@ -343,7 +343,7 @@ export const WILDFIRE_STATEMENTS = [
     nodeId: "K-LP-W-C8",
     nodeKind: "knowledge",
     pages: ["a5p5"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-W-045",
@@ -351,7 +351,7 @@ export const WILDFIRE_STATEMENTS = [
     nodeId: "MC-W-mitigation-always-works",
     nodeKind: "misconception",
     pages: ["a5p5"],
-    responses: ["agree", "disagree", "wonder", "opinion"],
+    responses: ["agree", "disagree", "wonder"],
   },
   {
     id: "ST-W-046",

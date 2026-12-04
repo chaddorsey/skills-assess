@@ -78,8 +78,8 @@ test('the flood generator fails when an original differs from statements.json', 
 });
 
 // Plan 012, unit G15: the authored name of the fourth answer reaches the table as `opinion`
-// (proved on a copy, with a statement that does not list it). G15b: the committed table lists it for exactly the
-// eight wildfire statements of the owner's ruling 10.
+// (proved on a copy, with a statement that does not list it). G15b listed it for eight wildfire statements (ruling 10);
+// ruling 19 (2026-12-04, "only the two, yes."): the committed wildfire table lists it for ST-W-046 alone.
 test('a statement listing "opinion, cannot test" gets `opinion` in its responses', () => {
   const d = tmp();
   const approved = JSON.parse(readFileSync(DEFAULT_APPROVED, 'utf8'));
@@ -96,5 +96,5 @@ test('a statement listing "opinion, cannot test" gets `opinion` in its responses
   assert.match(row.slice(0, row.indexOf('},')), /responses: \[[^\]]*"opinion"\]/);
   const committed = readFileSync(DEFAULT_OUT, 'utf8');
   const listing = [...committed.matchAll(/id: "([^"]+)",[^}]*?responses: \[[^\]]*"opinion"\]/g)].map((m) => m[1]);
-  assert.deepEqual(listing, ['ST-W-001', 'ST-W-011', 'ST-W-015', 'ST-W-022', 'ST-W-028', 'ST-W-044', 'ST-W-045', 'ST-W-046']);
+  assert.deepEqual(listing, ['ST-W-046']);
 });

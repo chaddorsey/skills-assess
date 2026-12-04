@@ -26,9 +26,10 @@ function fill(sheet, fn, date = '2026-12-03') {
 // sha1 of the blank wildfire sheet as `node scripts/pedagogy-review-sheet.mjs <tmp>` writes it. It was
 // 7c60bddffe94552dd4eb604b2299607c9adff31c before plan 012 G2b (2026-12-03), which added the rows of ST-W-048, 049 and
 // 050 (and the heading count 53 -> 56); with those three rows removed and the count put back, the new sheet gives the old sha1.
-// Plan 012 G15b: 9b90959a… -> 87a6baf4…: eight wildfire rows' responses gain "opinion, cannot test" (the owner's
-// ruling 10); checked: deleting ", opinion, cannot test" from the new blank sheet gives 9b90959a… again.
-const WILDFIRE_BLANK_SHA1 = '87a6baf48cbc5e3ae2ae57da20ab911cfe5a780b';
+// Plan 012 G15b: 9b90959a… -> 87a6baf4…: eight wildfire rows' responses gained "opinion, cannot test" (the owner's
+// ruling 10). Ruling 19 (2026-12-04, "only the two, yes.") keeps it on ST-W-046 alone: 87a6baf4… -> c005b15c…;
+// checked: deleting ", opinion, cannot test" from the new blank sheet gives 9b90959a… again.
+const WILDFIRE_BLANK_SHA1 = 'c005b15c908d6ea248ba29b48a03216cf98ac4b6';
 
 test('the flood generator is byte-identical on two runs, also through the command line', () => {
   assert.equal(flood(), flood());
