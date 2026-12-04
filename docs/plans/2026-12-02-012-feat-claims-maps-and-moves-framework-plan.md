@@ -129,7 +129,7 @@ signals of interest or flood statements -- we'll need to test as we go."
   APPROVED with the review record and the two notes verbatim. G14 stays unticked: the visibility follow-up in
   `docs/completion/012-G14.md` is open. The owner's note on the flood `map` row asks for a plan to enable
   pointing on the flood map; that plan is not written.
-- [ ] **G15: "Can't test -- this statement is an opinion."** A fourth answer on the statement card
+- [x] **G15: "Can't test -- this statement is an opinion."** *(Ticked 2026-12-04, `docs/completion/012-G15.md`: built in `68346be`, owner ruling 10 carried out in `cad0e7e`; `statement-opinion.spec.ts` 2 passed and `statement.spec.ts` 1 passed unedited on `0a362cb`. Open with the owner: whether all 19 statements or only the two untestable ones offer it.)* A fourth answer on the statement card
   beside Agree, Disagree and Wonder, with the owner's wording. It adds a value to the `statement`
   entry's response (a change to plan 007's record shape, made on the owner's instruction above),
   cites no run, and is recorded like the other answers; the idea state carries it as its own
@@ -158,7 +158,7 @@ exploration; the model should be able to take in their responses and parse them 
 statements and react/nudge from there as well as ask for individual relationship discoveries and
 break-downs as they explore."
 
-- [ ] **G16: Ask for the system view at the start of open exploration, and read the answer into
+- [x] *(Ticked 2026-12-04, `docs/completion/012-G16.md`, commit `1ec6ec5`: built with recorded replies only; no model has read any answer; the question's wording is a draft awaiting the owner; the further asks are not built.)* **G16: Ask for the system view at the start of open exploration, and read the answer into
   claims.** At the start of open exploration the student is asked how the factors connect (wording
   for the owner's approval; the pre-simulation opening of plan 010 C11 already asks open questions
   and records answers as their own kind of entry, and is the natural place). A model reads the answer
