@@ -238,7 +238,8 @@
                                   "enum": [
                                     "supports",
                                     "refutes",
-                                    "prediction"
+                                    "prediction",
+                                    "opinion"
                                   ]
                                 },
                                 "statementId": {
@@ -1613,7 +1614,8 @@
           "enum": [
             "agree",
             "disagree",
-            "wonder"
+            "wonder",
+            "opinion"
           ]
         },
         "citedRuns": {

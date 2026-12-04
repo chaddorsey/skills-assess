@@ -18,7 +18,8 @@ const RUNGS_JSON = path.join(ROOT, 'apps', 'activity', 'src', 'rungs', 'rungs.js
 const FLOOD_PAGES_JSON = path.join(ROOT, 'apps', 'activity', 'src', 'sims', 'flooding-model', 'pages.json');
 export const FLOOD_APPROVED = path.join(STORE, 'approved-statements-flood.json');
 export const FLOOD_OUT = path.join(ROOT, 'packages', 'contracts', 'src', 'statements', 'flood.ts');
-const RESPONSE = { 'agree and support': 'agree', 'disagree and refute': 'disagree', 'wonder and test': 'wonder' };
+// Plan 012, unit G15: 'opinion, cannot test' -> `opinion` (the card's fourth answer).
+const RESPONSE = { 'agree and support': 'agree', 'disagree and refute': 'disagree', 'wonder and test': 'wonder', 'opinion, cannot test': 'opinion' };
 
 // `lesson:W:a2p5` -> `a2p5` when that is a rung id of the app; any other page (a flood or
 // Connected Bio page, or a wildfire page with no rung) has no rung id and is left out.

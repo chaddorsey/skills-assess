@@ -253,7 +253,8 @@ export const IDEA_RUNG = 6 as const;
 
 // An idea target (plan 007, unit T5): a statement the page poses as the ask
 // rung's support. Uptake is an answer to that statement (agree, disagree or
-// wonder; any answer, none of them right or wrong). It has no wordless rung,
+// wonder; any answer, none of them right or wrong; plan 012 G15: an `opinion`
+// answer is an answer too, and is uptake like the others). It has no wordless rung,
 // and its ask rung dispatches nothing: the posing and the card are the page's.
 export function ideaTarget(id: IdeaTargetId): LadderTarget {
   return {

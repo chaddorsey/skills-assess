@@ -37,6 +37,9 @@ type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 //    least one and carry `prediction: null`; wonder carries a prediction
 //    whose `text` is not blank and whose `frame` is null or a fill-in frame;
 //    `assistance` one of the seven states; `supportSeq` null or a seq;
+//  - plan 012, unit G15: an `opinion` answer ("Can't test -- this statement
+//    is an opinion.") has NO `evidence` and NO `prediction` field (it cites
+//    no run and predicts nothing); otherwise as any answer;
 //  - plan 010, unit C10: an answer MAY carry `certainty`, one of CERTAINTIES
 //    (its own amendment; absent when the page did not ask or the student
 //    skipped). It is the one optional key; a posing never carries it. Agree
@@ -51,6 +54,8 @@ const SIBLING_POSED_KEYS = ["kind", "statementId", "presenter", "sibling", "word
 // The actions that put words on a sign (plan 008, amendment 3).
 const SIGN_WORD_ACTIONS = ["showSigns", "changeSign", "familyDeliberate"];
 const ANSWER_KEYS = ["kind", "statementId", "posedSeq", "response", "evidence", "prediction", "assistance", "supportSeq"] as const;
+// Plan 012, unit G15: an opinion answer has neither `evidence` nor `prediction`.
+const OPINION_KEYS = ["kind", "statementId", "posedSeq", "response", "assistance", "supportSeq"] as const;
 // Plan 010, unit C10: the one optional key of an answer.
 const OPTIONAL_ANSWER_KEYS = ["certainty"] as const;
 const STAMPS = ["seq", "at", "rung"];
@@ -87,7 +92,7 @@ export function statementProblem(x: unknown): string | null {
   if (!isText(x.statementId)) return "statementId is missing or empty";
   const posed = x.response === null;
   const bySibling = posed && x.presenter === "sibling";
-  const allowed: readonly string[] = bySibling ? SIBLING_POSED_KEYS : posed ? POSED_KEYS : ANSWER_KEYS;
+  const allowed: readonly string[] = bySibling ? SIBLING_POSED_KEYS : posed ? POSED_KEYS : x.response === "opinion" ? OPINION_KEYS : ANSWER_KEYS;
   const optional: readonly string[] = posed ? [] : OPTIONAL_ANSWER_KEYS;
   const extra = Object.keys(x).find((k) => !allowed.includes(k) && !optional.includes(k) && !STAMPS.includes(k));
   if (extra !== undefined) return `field "${extra}" is not part of a statement ${posed ? "posing" : "answer"}`;
@@ -103,10 +108,12 @@ export function statementProblem(x: unknown): string | null {
     }
     return null;
   }
-  if (!oneOf(STATEMENT_RESPONSES, x.response)) return "response is not agree, disagree or wonder";
+  if (!oneOf(STATEMENT_RESPONSES, x.response)) return "response is not agree, disagree or wonder (or opinion)";
   if (!isSeq(x.posedSeq)) return "posedSeq is not a seq";
   if (!oneOf(ASSISTANCE_STATES, x.assistance)) return "assistance is not an assistance state";
   if ("certainty" in x && !oneOf(CERTAINTIES, x.certainty)) return "certainty is not one of the certainties";
+  // Plan 012, G15: no evidence list and no prediction (the keys check above).
+  if (x.response === "opinion") return null;
   if (!Array.isArray(x.evidence)) return "evidence is not a list";
   for (let i = 0; i < x.evidence.length; i++) {
     const p = refProblem(x.evidence[i], i);
@@ -168,6 +175,18 @@ export function orderedStatement(x: StatementDraft): object {
       return { kind: x.kind, statementId: x.statementId, presenter: x.presenter, sibling: x.sibling, words: x.words, response: null, supportSeq: x.supportSeq, shownSeq: x.shownSeq };
     }
     return { kind: x.kind, statementId: x.statementId, presenter: x.presenter, words: x.words, response: null, supportSeq: x.supportSeq };
+  }
+  // Plan 012, unit G15: no evidence list, no prediction.
+  if (x.response === "opinion") {
+    return {
+      kind: x.kind,
+      statementId: x.statementId,
+      posedSeq: x.posedSeq,
+      response: x.response,
+      assistance: x.assistance,
+      supportSeq: x.supportSeq,
+      ...(x.certainty !== undefined ? { certainty: x.certainty } : {}),
+    };
   }
   return {
     kind: x.kind,

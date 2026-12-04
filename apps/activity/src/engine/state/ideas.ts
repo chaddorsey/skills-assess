@@ -23,6 +23,8 @@ const POLARITY: { readonly [R in StatementResponse]: IdeaResponseItem["polarity"
   agree: "supports",
   disagree: "refutes",
   wonder: "prediction",
+  // Plan 012, unit G15: its own polarity, never supports or refutes.
+  opinion: "opinion",
 };
 
 const bySeq = (a: IdeaItem, b: IdeaItem) => a.seq - b.seq;

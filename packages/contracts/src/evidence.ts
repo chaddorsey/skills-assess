@@ -331,9 +331,18 @@ export interface StatementWonderEntry extends StatementAnswerBase, AssistanceSta
   readonly evidence: readonly EvidenceRef[];
   readonly prediction: StatementPrediction;
 }
+// Plan 012, unit G15: "Can't test -- this statement is an opinion." It cites
+// no run and carries no prediction, so it has NEITHER field: no `evidence`
+// list and no `prediction` (the record holds the answer with no evidence
+// list). Offered only for a statement whose table row lists `opinion`. The
+// card does not ask the certainty question with it (the optional `certainty`
+// of the base is never written by the card for it). No verdict either way.
+export interface StatementOpinionEntry extends StatementAnswerBase, AssistanceStamp {
+  readonly response: Extract<StatementResponse, "opinion">;
+}
 // An answer's `assistance` is supplied by whoever appends it, as for
 // ElicitationEntry; the record does not stamp it.
-export type StatementAnsweredEntry = StatementCitedEntry | StatementWonderEntry;
+export type StatementAnsweredEntry = StatementCitedEntry | StatementWonderEntry | StatementOpinionEntry;
 export type StatementEntry = StatementPosedEntry | StatementAnsweredEntry;
 
 // The pre-simulation opening (plan 010, unit C11; opening.ts), its own kind

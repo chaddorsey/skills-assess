@@ -160,7 +160,8 @@ function statedHeading(record: RecordRead, claim: ClaimMapRecord): ClaimHeading<
     seq: e.seq,
     posedSeq: e.posedSeq,
     response: e.response,
-    citedRuns: e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])),
+    // Plan 012, G15: an opinion answer has no evidence list, so it cites no run.
+    citedRuns: "evidence" in e ? e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])) : [],
     assistance: e.assistance,
     supportSeq: e.supportSeq,
   }));

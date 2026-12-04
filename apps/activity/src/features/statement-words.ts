@@ -76,3 +76,12 @@ export const STATEMENT_CARD_WORDS_UNREVIEWED = {
     "very-sure": "Very sure",
   },
 } as const;
+
+// Plan 012, unit G15: the fourth answer's button, in the owner's wording
+// exactly as plan 012 gives it and as the owner confirmed it on 2026-12-04
+// (docs/completion/OWNER-RULINGS-2026-12-04.md, row 4: "3 and 4 are fine.").
+// Two hyphens, as written; not restyled. Shown only for a statement whose
+// `responses` list `opinion`. It says nothing about whether choosing it is right.
+export const STATEMENT_CARD_WORDS_G15 = {
+  opinion: "Can't test -- this statement is an opinion.",
+} as const;

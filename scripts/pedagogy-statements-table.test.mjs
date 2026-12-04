@@ -76,3 +76,21 @@ test('the flood generator fails when an original differs from statements.json', 
   writeFileSync(bad, JSON.stringify(approved));
   assert.throws(() => run(bad, DEFAULT_STATEMENTS, path.join(d, 'o.ts'), 'flood'), new RegExp(`${row.id}: original`));
 });
+
+// Plan 012, unit G15: the authored name of the fourth answer reaches the table as `opinion`
+// (no authored statement lists it; this proves the path on a copy).
+test('a statement listing "opinion, cannot test" gets `opinion` in its responses', () => {
+  const d = tmp();
+  const approved = JSON.parse(readFileSync(DEFAULT_APPROVED, 'utf8'));
+  const id = approved.rows.find((r) => r.id.startsWith('ST-W-') && (r.decision === 'approve' || r.decision === 'edit')).id;
+  const statements = JSON.parse(readFileSync(DEFAULT_STATEMENTS, 'utf8'));
+  const s = statements.statements.find((x) => x.id === id);
+  s.responses = [...s.responses, 'opinion, cannot test'];
+  const f = path.join(d, 'statements.json');
+  writeFileSync(f, JSON.stringify(statements));
+  run(DEFAULT_APPROVED, f, path.join(d, 'o.ts'));
+  const t = readFileSync(path.join(d, 'o.ts'), 'utf8');
+  const row = t.slice(t.indexOf(`id: "${id}"`));
+  assert.match(row.slice(0, row.indexOf('},')), /responses: \[[^\]]*"opinion"\]/);
+  assert.equal((readFileSync(DEFAULT_OUT, 'utf8').match(/"opinion"/g) || []).length, 0);
+});

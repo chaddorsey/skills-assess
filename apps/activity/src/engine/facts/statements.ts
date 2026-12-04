@@ -41,6 +41,10 @@ export function statementSignals(entries: readonly EvidenceEntry[], page: string
       if (e.rung === page && posedThisVisitSeq === null) posedThisVisitSeq = e.seq;
       if (e.rung === page) posedHere.add(e.seq);
     } else if (e.kind === "statement" && posedHere.has(e.posedSeq)) {
+      // Plan 012, unit G15: an opinion answer is neither a Wonder nor an agree
+      // or disagree, so (S7's rule as written) it neither sets nor ends a
+      // standing Wonder; it leaves the posing's state as it was.
+      if (e.response === "opinion") continue;
       standingWonder.set(e.posedSeq, e.response === "wonder" ? e.seq : null);
     } else if (e.kind === "thinking" && e.rung === page && e.frame !== null) {
       framedThisVisitSeq = e.seq;

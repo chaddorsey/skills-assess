@@ -329,11 +329,15 @@ export interface ElicitationResponse {
 
 // ---- Statements (plan 007, unit T2) -------------------------------------------------------
 
-// The three responses a student may give to a posed statement (plan 006,
-// FRAMEWORK part 5): agree and support it, disagree and refute it, or wonder
-// and test it. A response is evidence of what the student said, never a
-// verdict on it: no response is "correct" and nothing here scores one.
-export const STATEMENT_RESPONSES = ["agree", "disagree", "wonder"] as const;
+// The responses a student may give to a posed statement (plan 006, FRAMEWORK
+// part 5): agree and support it, disagree and refute it, or wonder and test
+// it; and (plan 012, unit G15, on the owner's instruction of 2026-12-03) say it
+// cannot be tested because it is an opinion: `opinion`, the button "Can't test
+// -- this statement is an opinion." A card offers `opinion` only for a
+// statement whose table row lists it in `responses`. A response is evidence of
+// what the student said, never a verdict on it: no response is "correct" and
+// nothing here scores one (choosing `opinion`, or not choosing it, included).
+export const STATEMENT_RESPONSES = ["agree", "disagree", "wonder", "opinion"] as const;
 export type StatementResponse = (typeof STATEMENT_RESPONSES)[number];
 
 // What a student who wonders expects to happen, written before testing it.
@@ -421,10 +425,12 @@ export interface IdeaNodeRow {
 }
 
 // How an item bears on its idea: the student agreed with the statement as
-// posed (`supports`), disagreed (`refutes`), or wondered and predicted
-// (`prediction`); `neither` is for an item that is something the student was
-// shown, not something they said.
-export const IDEA_POLARITIES = ["supports", "refutes", "prediction", "neither"] as const;
+// posed (`supports`), disagreed (`refutes`), wondered and predicted
+// (`prediction`), or said it cannot be tested because it is an opinion
+// (`opinion`; plan 012, unit G15: its own polarity, never counted as agreeing
+// or disagreeing, and no verdict on choosing it); `neither` is for an item that
+// is something the student was shown, not something they said.
+export const IDEA_POLARITIES = ["supports", "refutes", "prediction", "opinion", "neither"] as const;
 export type IdeaPolarity = (typeof IDEA_POLARITIES)[number];
 
 // A `response` item is a student's answer to a posed statement; a `shown-by`

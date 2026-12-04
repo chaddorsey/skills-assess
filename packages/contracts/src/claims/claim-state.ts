@@ -228,7 +228,9 @@ export interface ClaimConsultedPiece {
   readonly supportSeq: number | null;
 }
 
-// An answer to the claim's own statement.
+// An answer to the claim's own statement. Plan 012, unit G15: an `opinion`
+// answer is a piece too (the student answered the claim's statement), with no
+// cited runs; it is neither for nor against the claim.
 export interface ClaimStatementPiece {
   readonly page: string;
   readonly seq: number;

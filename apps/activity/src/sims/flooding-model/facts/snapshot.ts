@@ -68,7 +68,9 @@ function answerOf(e: StatementAnsweredEntry): FloodSnapshotAnswer {
     posedSeq: e.posedSeq,
     response: e.response,
     assistance: e.assistance,
-    citedRuns: e.evidence.flatMap((ref) => (ref.kind === "run" ? [ref.run] : [])),
+    // Plan 012, G15: an opinion answer has no evidence list: it cites no run
+    // (and `prediction` is false for it). Its `response` is `opinion`.
+    citedRuns: "evidence" in e ? e.evidence.flatMap((ref) => (ref.kind === "run" ? [ref.run] : [])) : [],
     prediction: e.response === "wonder",
   };
 }

@@ -89,7 +89,7 @@ const IDEAS_SCHEMA: Json = {
               obj(["seq", "page", "assistance", "kind", "polarity", "statementId"], {
                 ...IDEA_ITEM_BASE,
                 kind: { const: "response" },
-                polarity: { enum: ["supports", "refutes", "prediction"] },
+                polarity: { enum: ["supports", "refutes", "prediction", "opinion"] }, // plan 012 G15: `opinion`
                 statementId: { enum: [...IDEA_TARGET_IDS] },
               }),
               obj(["seq", "page", "assistance", "kind", "polarity"], { ...IDEA_ITEM_BASE, kind: { const: "shown-by" }, polarity: { const: "neither" } }),

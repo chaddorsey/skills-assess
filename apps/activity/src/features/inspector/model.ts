@@ -619,7 +619,8 @@ export interface IdeaItemView {
   readonly seq: number;
   readonly page: string | null;
   readonly kind: "response" | "shown-by";
-  readonly polarity: "supports" | "refutes" | "prediction" | "neither";
+  // Plan 012, G15: `opinion` too (shown as written; no verdict).
+  readonly polarity: "supports" | "refutes" | "prediction" | "opinion" | "neither";
   // The statement answered, for a response; null for a shown-by item.
   readonly statementId: string | null;
   readonly assistance: AssistanceState;
@@ -632,7 +633,9 @@ export interface IdeaNodeView {
 }
 export interface AnswerView {
   readonly seq: number;
-  readonly response: "agree" | "disagree" | "wonder";
+  // Plan 012, G15: `opinion` too ("Can't test -- this statement is an
+  // opinion."): no runs, no prediction; shown as written, no verdict.
+  readonly response: "agree" | "disagree" | "wonder" | "opinion";
   readonly runs: readonly number[];
   readonly predicted: boolean;
   readonly assistance: AssistanceState;
@@ -665,8 +668,8 @@ export function ideasView(entries: readonly EvidenceEntry[], table: readonly Sta
     list.push({
       seq: e.seq,
       response: e.response,
-      runs: e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])),
-      predicted: e.prediction !== null,
+      runs: "evidence" in e ? e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])) : [],
+      predicted: "prediction" in e && e.prediction !== null,
       assistance: e.assistance,
     });
     answers.set(e.posedSeq, list);

@@ -7,6 +7,7 @@ import {
   type EvidenceEntry,
   type StatementCitedEntry,
   type StatementEntry,
+  type StatementOpinionEntry,
   type StatementPosedEntry,
   type StatementWonderEntry,
 } from "./index";
@@ -17,9 +18,11 @@ import {
 // (contracts exports no function, K4) and is tested there.
 
 describe("statement entries (plan 007, T2)", () => {
-  it("statement is an evidence kind, and the responses are agree, disagree and wonder", () => {
+  // Plan 012, unit G15 changed this expectation: the fourth response,
+  // `opinion` ("Can't test -- this statement is an opinion."), last.
+  it("statement is an evidence kind, and the responses are agree, disagree, wonder and opinion", () => {
     expect(EVIDENCE_KINDS).toContain("statement");
-    expect(STATEMENT_RESPONSES).toEqual(["agree", "disagree", "wonder"]);
+    expect(STATEMENT_RESPONSES).toEqual(["agree", "disagree", "wonder", "opinion"]);
   });
   // Plan 010, unit C10: the optional certainty field's closed set (an
   // orchestrator's draft, unreviewed), least sure first.
@@ -120,3 +123,22 @@ void [_twoRuns, _citedSure, _wonderSure, _draftSure, _otherCertainty, _posedSure
 
 void [_posed, _wonder, _agree, _disagree, _asEntry, _posedDraft, _agreeDraft];
 void [_agreeNoEvidence, _disagreeNoEvidence, _wonderNoPrediction, _agreeWithPrediction, _otherResponse, _noPosedSeq, _noStamp, _posedStamp, _noScore];
+
+// Plan 012, unit G15: "Can't test -- this statement is an opinion." No
+// evidence list and no prediction: the answer has neither field.
+const _opinion: StatementOpinionEntry = {
+  ...BASE,
+  kind: "statement",
+  statementId: "ST-TEST-1",
+  posedSeq: 3,
+  response: "opinion",
+  assistance: "prompted-content",
+  supportSeq: 2,
+};
+const _opinionDraft: EvidenceDraft = { kind: "statement", statementId: "ST-TEST-1", posedSeq: 3, response: "opinion", assistance: "prompted-content", supportSeq: null };
+// @ts-expect-error an opinion answer carries no evidence list
+const _opinionWithEvidence: StatementOpinionEntry = { ..._opinion, evidence: [] };
+// @ts-expect-error an opinion answer carries no prediction
+const _opinionWithPrediction: StatementOpinionEntry = { ..._opinion, prediction: null };
+const _opinionAsEntry: readonly EvidenceEntry[] = [_posed, _opinion];
+void [_opinion, _opinionDraft, _opinionWithEvidence, _opinionWithPrediction, _opinionAsEntry];

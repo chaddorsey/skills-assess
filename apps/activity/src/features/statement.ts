@@ -62,10 +62,18 @@
 //    is written as the answer's optional `certainty`; no choice, no field.
 //    Without the switch the control is not created and no field is written.
 //    Nothing compares a certainty with what a run showed.
+//  - Plan 012, unit G15 (docs/completion/012-G15.md): a fourth button, "Can't
+//    test -- this statement is an opinion." (the owner's wording, rulings of
+//    2026-12-04 row 4), shown ONLY when the statement's row lists `opinion` in
+//    `responses` (Agree, Disagree and Wonder are shown as before, whatever the
+//    row lists). One click records the answer: no run, no prediction, no
+//    certainty question; the answer has no `evidence` and no `prediction`
+//    field. Nothing says whether choosing it, or not, is right.
 //
 // The first half of the file is pure (no DOM) and is what most tests cover.
 import {
   CERTAINTIES,
+  STATEMENT_RESPONSES,
   WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENTS,
   type Certainty,
@@ -82,14 +90,17 @@ import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 import { createFamilyPoser, signWordsFor, type FamilyDispatch, type FamilyPosing, type SignWordings } from "./statement-family";
 import { runChoices as wildfireRunChoices } from "./thinking";
-import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
+import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_G15 as WG15, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
 
 export type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
-export type StatementTableLike = readonly Pick<StatementRow, "id" | "words">[];
+// Plan 012, G15: `responses`, when a row has it, decides whether the card
+// offers `opinion`; a row without it (a test table) offers it not.
+export type StatementRowLike = Pick<StatementRow, "id" | "words"> & { readonly responses?: StatementRow["responses"] };
+export type StatementTableLike = readonly StatementRowLike[];
 
 // ---- Pure ---------------------------------------------------------------------------------
 
-export function findStatement(id: unknown, table: StatementTableLike = WILDFIRE_STATEMENTS): Pick<StatementRow, "id" | "words"> | null {
+export function findStatement(id: unknown, table: StatementTableLike = WILDFIRE_STATEMENTS): StatementRowLike | null {
   if (typeof id !== "string") return null;
   return table.find((row) => row.id === id) ?? null;
 }
@@ -181,6 +192,22 @@ export function wonderDraft(posing: PosingRef, text: string, certainty: Certaint
   };
 }
 
+// Plan 012, unit G15: "Can't test -- this statement is an opinion." No
+// evidence list and no prediction; the card asks no certainty with it.
+export function opinionDraft(posing: PosingRef): StatementDraft {
+  return {
+    kind: "statement",
+    statementId: posing.statementId,
+    posedSeq: posing.seq,
+    response: "opinion",
+    assistance: "prompted-content",
+    supportSeq: posing.supportSeq ?? null,
+  };
+}
+
+// Plan 012, unit G15: whether the card offers the opinion answer for `row`.
+export const offersOpinion = (responses: readonly StatementResponse[] | undefined): boolean => responses?.includes("opinion") ?? false;
+
 const isPosing = (e: EvidenceEntry): e is StatementPosedEntry => e.kind === "statement" && e.response === null;
 
 export const answersTo = (entries: readonly EvidenceEntry[], posedSeq: number): EvidenceEntry[] =>
@@ -270,7 +297,12 @@ export interface StatementCard {
   // for an id the table does not hold. `supportSeq` (plan 007, T5) is the ask
   // rung's support the engine posed it through; the posing and every answer to
   // it carry it. Omitted (the debug handle), they carry null.
-  pose(id: string, supportSeq?: number | null): { readonly statementId: string; readonly posedSeq: number } | null;
+  // Plan 012, G15: `responses`, when given, stands in for the row's
+  // `responses` for this posing's card only (the debug handle's
+  // second argument of `pose`, for tests: no authored statement lists
+  // `opinion` yet). It
+  // is not recorded; a reload shows the card as the table has it.
+  pose(id: string, supportSeq?: number | null, responses?: readonly StatementResponse[]): { readonly statementId: string; readonly posedSeq: number } | null;
   // Plan 007, unit T6: shows the card for a posing already in the record
   // (`posedSeq`), appending nothing. False when that seq is no posing, or the
   // table no longer holds its statement with the same words. A posing whose
@@ -371,7 +403,7 @@ export function createStatementCard(
     if (hadFocus) region.querySelector<HTMLElement>("textarea, button:not([disabled])")?.focus();
   };
 
-  const show = (posing: StatementPosedEntry, words: string): void => {
+  const show = (posing: StatementPosedEntry, words: string, responses: readonly StatementResponse[] | undefined): void => {
     live?.root.remove();
     const id = `statement-card-${posing.seq}`;
     const root = el("section", {
@@ -392,6 +424,9 @@ export function createStatementCard(
     const disagree = button("disagree", W.disagree);
     const wonder = button("wonder", W.wonder);
     buttons.append(agree, disagree, wonder);
+    // Plan 012, G15: only when the statement's responses list it.
+    const opinion = offersOpinion(responses) ? button("opinion", WG15.opinion) : null;
+    if (opinion) buttons.append(opinion);
 
     const noRun = el("p", { class: "statement-card-note", "data-testid": "statement-no-run" }, W.noRunYet);
 
@@ -578,6 +613,11 @@ export function createStatementCard(
       state.update();
       wonder.focus();
     });
+    // Plan 012, G15: one click records it; nothing to cite, nothing to predict.
+    opinion?.addEventListener("click", () => {
+      record.append(opinionDraft(posing));
+      afterAnswer();
+    });
     close.addEventListener("click", remove);
 
     live = state;
@@ -591,7 +631,7 @@ export function createStatementCard(
     if (!row || !posedWordsMatch(row, posing, signWordings)) return false;
     if (live?.posing.seq === posing.seq) return true;
     // The card wording (the table's words), whatever the sign showed (plan 012 G13c).
-    show(posing, row.words);
+    show(posing, row.words, row.responses);
     return true;
   };
 
@@ -616,14 +656,17 @@ export function createStatementCard(
 
   // A reload brings back the latest posing on this page that has no answer yet.
   const restored = restorablePosing(record.entries(), table, signWordings);
-  if (restored) show(restored, findStatement(restored.statementId, table)!.words);
+  if (restored) {
+    const row = findStatement(restored.statementId, table)!;
+    show(restored, row.words, row.responses);
+  }
 
   return {
-    pose(id, supportSeq = null) {
+    pose(id, supportSeq = null, responses) {
       const row = findStatement(id, table);
       if (!row) return null;
       const posing = record.append(posingDraft(row, supportSeq)) as StatementPosedEntry;
-      show(posing, row.words);
+      show(posing, row.words, responses ?? row.responses);
       return { statementId: posing.statementId, posedSeq: posing.seq };
     },
     open,
@@ -679,7 +722,18 @@ export function mountStatement(
   const card = createStatementCard(ctx.surface.thinking, record, WILDFIRE_STATEMENTS, { certainty: certaintyOn(search) });
   const poser = family && family.siblings.length > 0 ? createFamilyPoser({ record, dispatch: family.dispatch, siblings: family.siblings }) : null;
   ctx.debug.statement = {
-    pose: (id: unknown) => (typeof id === "string" ? card.pose(id) : null),
+    // Plan 012, G15, for tests only: an optional second argument, a list of
+    // STATEMENT_RESPONSES, offered on this posing's card in place of the row's
+    // `responses` (so the opinion answer can be exercised while no authored
+    // statement lists it). Nothing of it is recorded; anything else that is
+    // not such a list poses nothing.
+    pose: (id: unknown, responses?: unknown) => {
+      if (typeof id !== "string") return null;
+      if (responses === undefined) return card.pose(id);
+      return Array.isArray(responses) && responses.every((r) => (STATEMENT_RESPONSES as readonly unknown[]).includes(r))
+        ? card.pose(id, null, responses as StatementResponse[])
+        : null;
+    },
     card: () => JSON.parse(JSON.stringify(card.shown())) as CardView | null,
     ...(poser
       ? { poseByFamily: async (id: unknown): Promise<FamilyPosing | null> => (typeof id === "string" ? poser.pose(id, null) : null) }

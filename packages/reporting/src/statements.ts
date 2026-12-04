@@ -8,8 +8,15 @@
 // evidence slots. NEVER read: a thinking entry's `text` or `because`, or a
 // prediction's `text`. A prediction's presence is read (a Wonder always has
 // one); whether it "came true" is not computed.
+//
+// Plan 012, unit G15: an `opinion` answer ("Can't test -- this statement is an
+// opinion.") makes NO item here, and is never one side of a pair: it is not
+// counted as an answer for or against anything, cites no run, and the
+// descriptor vocabulary (descriptors.ts, the rules files) has no entry for it.
+// So choosing it, or not choosing it, changes no item and no score. Whether
+// reporting should ever describe it is the owner's call (docs/completion/012-G15.md).
 
-import type { EvidenceEntry, StatementAnsweredEntry, StatementPosedEntry, ThinkingEntry } from "@hazbot/contracts";
+import type { EvidenceEntry, StatementAnsweredEntry, StatementOpinionEntry, StatementPosedEntry, ThinkingEntry } from "@hazbot/contracts";
 import { STATEMENT_KINDS, type StatementKindRow } from "./claim-kinds.generated";
 import type { ItemDraft } from "./extract";
 import type { ClaimKind } from "./frameworks";
@@ -44,9 +51,10 @@ export interface StatementContext {
 export const kindOfStatement = (id: string): StatementKindRow | undefined =>
   Object.prototype.hasOwnProperty.call(STATEMENT_KINDS, id) ? STATEMENT_KINDS[id] : undefined;
 
-type Answer = StatementAnsweredEntry;
+// Plan 012, G15: an opinion answer is left out (see the head of the file).
+type Answer = Exclude<StatementAnsweredEntry, StatementOpinionEntry>;
 const isPosing = (e: EvidenceEntry): e is StatementPosedEntry => e.kind === "statement" && e.response === null;
-const isAnswer = (e: EvidenceEntry): e is Answer => e.kind === "statement" && e.response !== null;
+const isAnswer = (e: EvidenceEntry): e is Answer => e.kind === "statement" && e.response !== null && e.response !== "opinion";
 const citedRunNumbers = (a: Answer): number[] =>
   [...new Set(a.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])))].sort((x, y) => x - y);
 

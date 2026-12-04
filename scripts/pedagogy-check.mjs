@@ -206,7 +206,9 @@ export function checkGuidance(g, teItems, lesson, surface, { p9 = false } = {}) 
 }
 
 // ---- P8: knowledge, misconceptions, statements ---------------------------------------
-export const RESPONSES = ['agree and support', 'disagree and refute', 'wonder and test'];
+// Plan 012, unit G15: 'opinion, cannot test' is the authored name of the fourth answer
+// ("Can't test -- this statement is an opinion."); no authored statement lists it yet.
+export const RESPONSES = ['agree and support', 'disagree and refute', 'wonder and test', 'opinion, cannot test'];
 export function checkGraphs(k, mc, st, surface, lesson, readFile) {
   const errs = [];
   const kIds = new Set(k.nodes.map((n) => n.id)), mIds = new Set(mc.nodes.map((n) => n.id));

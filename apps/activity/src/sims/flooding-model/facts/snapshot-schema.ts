@@ -249,7 +249,7 @@ const IDEAS_SCHEMA: Json = {
         status: { const: "observed" },
         items: arr({
           anyOf: [
-            obj({ ...IDEA_ITEM_BASE, kind: { const: "response" }, polarity: oneOf(["supports", "refutes", "prediction"]), statementId: oneOf(FLOOD_IDEA_TARGET_IDS) }),
+            obj({ ...IDEA_ITEM_BASE, kind: { const: "response" }, polarity: oneOf(["supports", "refutes", "prediction", "opinion"]), statementId: oneOf(FLOOD_IDEA_TARGET_IDS) }),
             obj({ ...IDEA_ITEM_BASE, kind: { const: "shown-by" }, polarity: { const: "neither" } }),
           ],
         }),
