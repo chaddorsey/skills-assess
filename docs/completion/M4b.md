@@ -152,3 +152,40 @@ scripts/check-no-notify.mjs` ok; `node scripts/pedagogy-check.mjs` 11 passed.
   `docs/completion/V8.md`) have not been reviewed by the owner.
 - `replay` entries carry no assistance stamp (the orchestrator's decision in V8, reversible).
 - Nothing was tried with students.
+
+## Close latency measured in the page (2026-12-04)
+
+The owner's answer on whether to measure (ruling 13 in `docs/completion/OWNER-RULINGS-2026-12-04.md` on branch
+`claims-map`), verbatim: "3) if it's easy to measure, go for it, but we're trying to get this all completed, so it's
+also fine to defer if it won't be fast." One run of a temporary spec (written by an Opus 5.5 agent, run by the
+orchestrator alone under the runner's new lock; not committed; queue label `close3`, on `e38f033`, 1 passed, 11.0 min;
+1-minute load 16.5 at the start, 49.7 when the saved run ended, 35.1 at the end). One finished run of 235 ticks was
+saved; five cycles of open, Play, then Close while still playing.
+
+| Cycle | How Close was pressed | From the press to the `closed` entry | Notes |
+|---|---|---|---|
+| 1 | `button.click()` inside the page | 1.25 s | the click handler itself ran 1.24 s (it removes the replay frame in the same task) |
+| 2 | same | 1.27 s | handler 1.26 s |
+| 3 | same | 1.36 s | handler 1.34 s |
+| 4 | Playwright `locator.click()`, as `replay.spec.ts` did | 11.4 s (the call returned after 17.8 s) | the click event, once sent, waited 59 ms for its handler; the rest is Playwright waiting for the button to be stable |
+| 5 | Playwright `mouse.click()` at the button's coordinates (a trusted press, no wait for stability) | 0.97 s | the event waited 20 ms for its handler |
+
+While the replay played, animation frames came every 233 to 333 ms at the median (p95 400 to 850 ms, longest 1.95 s),
+with 13 to 19 long tasks in each 10 s sample (longest 1.7 s).
+
+**What this shows.** The 10 to 107 s in the three failed `replay.spec.ts` runs was Playwright's own wait for a stable
+button while the page drew 3 to 4 frames a second, not the product: a press closes the viewer in about 1 to 1.4 s on
+this machine, nearly all of it the close handler tearing down the replay frame. **The spec was not changed.** The orchestrator tried `page.mouse.click` at the button's coordinates in `closeViewer`
+(uncommitted) and ran `replay.spec.ts` twice with it (queue labels `v9e`, `v9f`): test 1 failed both times on the same
+70 s bound (open for 154.5 s and 130.7 s; Close 27.7 s and 18.0 s after the press), the other two tests passed. Neither
+run was clean: full test suites of the `claims-map` worktree overlapped both, and under that load the replay frame
+alone took 70.6 s and 63.2 s to load, longer than the test's 60 s window, so the bound could not be met however Close
+was pressed. The change was reverted as unproven. `replay.spec.ts` test 1 therefore stays a recorded open item: its
+wall-clock design (30 s / 60 s / 15 s with a 10 s allowance) does not hold on this machine under headless software
+rendering once anything else is running. The facts it checks are covered with a fake clock in
+`apps/activity/src/features/replay.test.ts`. Not done: a run of the spec on an otherwise idle machine, or a redesign
+of the test's timing.
+
+**Still not verified.** A machine with a real GPU, a Chromebook, or a longer run. That 1 to 1.4 s for the close
+handler, and 3 to 4 frames a second while a replay plays, are themselves slow; both were measured only under headless
+software rendering at load 17 to 40.
