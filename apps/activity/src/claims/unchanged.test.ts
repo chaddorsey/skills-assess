@@ -73,7 +73,12 @@ describe("existing outputs are byte-identical whether or not the claim folds ran
   }
 
   it("the wildfire engine fixtures' facts and states equal their committed files byte for byte, after the folds ran", () => {
-    const names = readdirSync(ENGINE).filter((x) => x.endsWith(".jsonl")).map((x) => x.replace(/\.jsonl$/, ""));
+    const all = readdirSync(ENGINE).filter((x) => x.endsWith(".jsonl")).map((x) => x.replace(/\.jsonl$/, ""));
+    // The merge of saved-runs (docs/completion/MERGE-005-012.md) added engine/saved-and-attached.jsonl, which has
+    // no committed .facts.json or .state.json (its committed output is plan 005's .saved.json,
+    // checked by engine/facts/saved.test.ts). The eight with committed files are checked here.
+    const names = all.filter((n) => readdirSync(ENGINE).includes(`${n}.facts.json`));
+    expect(all.filter((n) => !names.includes(n))).toEqual(["saved-and-attached"]);
     expect(names).toHaveLength(8);
     for (const name of names) {
       const entries = loadedFixtures().find((f) => f.name === `wildfire-engine-${name}`)!.entries();

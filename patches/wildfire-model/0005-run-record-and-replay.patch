@@ -1,0 +1,755 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Record each run's steps and inputs, and replay a record
+
+A run's draws come from two seeds, so what else decides how it burns is the
+cells it started on (which unburnt islands earlier runs removed), the length
+of every tick (the live loop takes it from real elapsed time) and every input
+with the ticks completed when it took effect. The model now keeps those for
+the current run, from the creation of its engine until the next run's, with
+the model state Restart ended it with. Nothing about how a live run advances
+time changes, and nothing is logged.
+
+window.hazbotRun reads the record and the model state (time, the burn map
+with survivors, burned cells per zone, wind). window.hazbotReplay, in an
+instance loaded with the record's seeds in its URL, builds the record's cells,
+starts its run without the live loop, and advances through the recorded steps
+and inputs to a tick count within a time budget, reporting the first tick
+whose burned-cell count differs from the record's.
+---
+diff --git a/src/models/run-hook.ts b/src/models/run-hook.ts
+new file mode 100644
+index 0000000..50a839a
+--- /dev/null
++++ b/src/models/run-hook.ts
+@@ -0,0 +1,103 @@
++import { SimulationModel } from "./simulation";
++import { IRunRecord, RUN_RECORD_FORMAT } from "./run-record";
++import { Zone } from "./zone";
++
++// Two globals for a host page in the same origin (hazbot's plan 005, K9 and K10):
++//
++// window.hazbotRun: reads only.
++//   format             the record's format number
++//   current()          the current (or last) run's record with the model state it reached,
++//                      as plain data; null before the first run
++//   modelState()       the model state now
++//
++// window.hazbotReplay: for a separate instance of the simulation, loaded with the record's
++// two seeds in its URL (`islandSeed`, `runSeed`), that the host uses only to replay.
++//   load(record)       builds the record's cells and starts its run without the live loop;
++//                      resolves with null, or with why it cannot
++//   advance(to, budgetMs?)
++//                      ticks the record's own steps, applying each input where it took
++//                      effect, until `to` ticks are completed or `budgetMs` has passed (at
++//                      least one tick). Returns { ticks, firstDifference }: the first tick
++//                      whose burned-cell count differs from the record's, or null
++//   ticks()            ticks completed since the last load
++//
++// Neither logs anything or changes how a live run advances time. The pacing and any digest
++// of the model state are the host's.
++
++export interface IReplayProgress {
++  ticks: number;
++  firstDifference: { tick: number; recorded: number; replayed: number } | null;
++}
++
++const seedProblem = (simulation: SimulationModel, record: IRunRecord) => {
++  const { islandSeed, runSeed } = simulation.config;
++  if (islandSeed !== record.islandSeed || runSeed !== record.runSeed) {
++    return `this instance has seeds ${islandSeed}/${runSeed}, the record ${record.islandSeed}/${record.runSeed}: ` +
++      "load it with the record's seeds in its URL";
++  }
++  return null;
++};
++
++const configProblem = (simulation: SimulationModel, record: IRunRecord) => {
++  const { islandSeed, runSeed, ...config } = simulation.config;
++  const mine = JSON.parse(JSON.stringify(config));
++  const keys = Array.from(new Set([...Object.keys(mine), ...Object.keys(record.config)]));
++  const differ = keys.filter(k => JSON.stringify(mine[k]) !== JSON.stringify(record.config[k]));
++  return differ.length > 0 ? `the configuration differs from the record's in ${differ.join(", ")}` : null;
++};
++
++export const installRunHooks = (simulation: SimulationModel) => {
++  let replaying: IRunRecord | null = null;
++  let done = 0;
++  let firstDifference: IReplayProgress["firstDifference"] = null;
++  const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
++
++  (window as any).hazbotRun = {
++    format: RUN_RECORD_FORMAT,
++    current: () => simulation.currentRun(),
++    modelState: () => simulation.modelState()
++  };
++
++  (window as any).hazbotReplay = {
++    load: async (given: IRunRecord): Promise<string | null> => {
++      replaying = null;
++      done = 0;
++      firstDifference = null;
++      if (!given || given.format !== RUN_RECORD_FORMAT) return "not a run record of this format";
++      // A copy made in this window: the host's arrays belong to its own window, and the data
++      // loaders tell an array from an image URL by `constructor === Array`, which is false for
++      // an array of another window (a zone map [[0, 1]] would be loaded as the image "0,1").
++      const record: IRunRecord = JSON.parse(JSON.stringify(given));
++      await simulation.dataReadyPromise;
++      const problem = seedProblem(simulation, record) ?? configProblem(simulation, record);
++      if (problem) return problem;
++      simulation.restart();
++      // Fresh cells from the record's setup and the given island seed, with every island.
++      simulation.updateZones(record.zones.map(z => new Zone(z)), record.zoneIndex);
++      await simulation.dataReadyPromise;
++      const begun = simulation.beginReplay(record);
++      if (begun) return begun;
++      replaying = record;
++      return null;
++    },
++    advance: (to: number, budgetMs = Infinity): IReplayProgress => {
++      const record = replaying;
++      if (!record) return { ticks: done, firstDifference };
++      const deadline = now() + budgetMs;
++      let check = done;
++      done = simulation.replayTicks(record, done, Math.min(to, record.ticks), () => now() < deadline);
++      if (!firstDifference && simulation.engine) {
++        // This instance keeps its own record of the replayed run, tick by tick.
++        const replayed = simulation.runRecord?.burned ?? [];
++        for (; check < done; check++) {
++          if (replayed[check] !== record.burned[check]) {
++            firstDifference = { tick: check + 1, recorded: record.burned[check], replayed: replayed[check] };
++            break;
++          }
++        }
++      }
++      return { ticks: done, firstDifference };
++    },
++    ticks: () => done
++  };
++};
+diff --git a/src/models/run-record.test.ts b/src/models/run-record.test.ts
+new file mode 100644
+index 0000000..2fa487d
+--- /dev/null
++++ b/src/models/run-record.test.ts
+@@ -0,0 +1,264 @@
++import { SimulationModel } from "./simulation";
++import { FireState } from "./cell";
++import { installRunHooks } from "./run-hook";
++import { IModelState, IRunRecord } from "./run-record";
++
++// A flat 20x20 grass grid with one unburnt island (a 4x4 block west of the centre), so a fire
++// started in the middle spreads over most of it within a few model days.
++const SIZE = 20;
++const CELL = 1000;
++const islands = Array.from({ length: SIZE }, (_, r) =>
++  Array.from({ length: SIZE }, (__, c) => (r >= 8 && r <= 11 && c >= 3 && c <= 6 ? 1 : 0)));
++const GRID = {
++  modelWidth: SIZE * CELL,
++  modelHeight: SIZE * CELL,
++  gridWidth: SIZE,
++  zoneIndex: [[0]],
++  elevation: [[0]],
++  unburntIslands: islands,
++  riverData: null,
++  fillTerrainEdges: false,
++  windSpeed: 10,
++  windDirection: 45,
++  sparks: [[10.5 * CELL, 10.5 * CELL]]
++};
++// The centre of the island block (grid row 9 or 10 holds it; image rows are flipped).
++const IN_ISLAND = [4.5 * CELL, 10.5 * CELL];
++
++// Uneven steps, as the live loop's real-time steps are: a resume's first tick is one minute.
++const stepAt = (i: number) => (i === 0 ? 1 : 20 + ((i * 7919) % 97) / 3);
++
++// Ticks as the live loop does (rafCallback calls tick with its step) until the fire is out.
++const tickUntilOut = (sim: SimulationModel, from: number, max = 2000) => {
++  let i = from;
++  while (!sim.engine?.fireDidStop && i < from + max) {
++    sim.tick(stepAt(i));
++    i++;
++  }
++  return i;
++};
++
++const cellsOf = (sim: SimulationModel) => sim.cells.map(c => [
++  c.fireState, c.ignitionTime, c.burnTime, c.spreadRate, c.isFireSurvivor, c.isUnburntIsland, c.isFireLine,
++  c.helitackDropCount
++]);
++
++const replayInstance = async (record: IRunRecord) => {
++  const sim = new SimulationModel({ ...GRID, islandSeed: record.islandSeed, runSeed: record.runSeed } as any);
++  await sim.dataReadyPromise;
++  installRunHooks(sim);
++  return { sim, replay: (window as any).hazbotReplay };
++};
++
++describe("the run record (patch 0005)", () => {
++  beforeEach(() => {
++    jest.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
++  });
++  afterEach(() => {
++    jest.restoreAllMocks();
++  });
++
++  it("keeps one step per tick, the seeds, and every input in order with its tick", async () => {
++    const sim = new SimulationModel(GRID as any);
++    await sim.dataReadyPromise;
++    expect(sim.currentRun()).toBeNull();
++    sim.start();
++    for (let i = 0; i < 3; i++) sim.tick(stepAt(i));
++    sim.setHelitackPoint(12 * CELL, 12 * CELL);
++    sim.tick(stepAt(3));
++    sim.tick(stepAt(4));
++    sim.stop();
++    sim.addFireLineMarker(14 * CELL, 2 * CELL);
++    sim.addFireLineMarker(14 * CELL, 8 * CELL);
++    sim.start();
++    sim.tick(1);
++    const run = sim.currentRun()!;
++    expect(run.steps).toEqual([0, 1, 2, 3, 4].map(stepAt).concat(1));
++    expect(run.ticks).toBe(6);
++    expect(run.burned.length).toBe(6);
++    expect(run.islandSeed).toBe(sim.config.islandSeed);
++    expect(run.runSeed).toBe(sim.config.runSeed);
++    expect(run.runSeed).toBe(sim.engine!.runSeed);
++    expect(run.inputs).toEqual([
++      { kind: "helitack", tick: 3, x: 12 * CELL, y: 12 * CELL },
++      { kind: "pause", tick: 5 },
++      { kind: "resume", tick: 5 },
++      { kind: "fireLine", tick: 5, x0: 14 * CELL, y0: 2 * CELL, x1: 14 * CELL, y1: 8 * CELL }
++    ]);
++    expect(run.state.time).toBe(sim.time);
++    expect(run.config.islandSeed).toBeUndefined();
++    expect(run.config.gridWidth).toBe(SIZE);
++    expect(JSON.parse(JSON.stringify(run))).toEqual(run);
++  });
++
++  it("is kept through Restart with the state the run ended with, and begun again by the next run", async () => {
++    const sim = new SimulationModel(GRID as any);
++    await sim.dataReadyPromise;
++    sim.start();
++    for (let i = 0; i < 4; i++) sim.tick(stepAt(i));
++    const before: IModelState = sim.modelState();
++    expect(before.fireState.some(s => s !== FireState.Unburnt)).toBe(true);
++    sim.restart();
++    const kept = sim.currentRun()!;
++    expect(kept.endedByRestart).toBe(true);
++    expect(kept.ticks).toBe(4);
++    expect(kept.state).toEqual(before);
++    expect(sim.modelState().fireState.every(s => s === FireState.Unburnt)).toBe(true);
++    sim.start();
++    expect(sim.currentRun()!.ticks).toBe(0);
++    expect(sim.currentRun()!.endedByRestart).toBe(false);
++    expect(sim.currentRun()!.runSeed).toBe(sim.config.runSeed);
++  });
++
++  it("records the islands earlier runs removed", async () => {
++    const sim = new SimulationModel(GRID as any);
++    await sim.dataReadyPromise;
++    const built = sim.cells.filter(c => c.isUnburntIsland).length;
++    sim.setSpark(0, IN_ISLAND[0], IN_ISLAND[1]);
++    sim.start();
++    const first = sim.currentRun()!;
++    expect(first.builtIslands).toBe(built);
++    expect(first.inactiveIslands).toEqual([]);
++    sim.tick(1);
++    sim.restart();
++    sim.setSpark(0, 10.5 * CELL, 10.5 * CELL);
++    sim.start();
++    const second = sim.currentRun()!;
++    expect(second.builtIslands).toBe(built);
++    expect(second.inactiveIslands.length).toBe(16);
++  });
++});
++
++describe("replay (patch 0005): a record replayed in another instance reaches the same state", () => {
++  beforeEach(() => {
++    jest.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
++  });
++  afterEach(() => {
++    jest.restoreAllMocks();
++    delete (window as any).hazbotRun;
++    delete (window as any).hazbotReplay;
++  });
++
++  // A live run with a helitack drop mid-run and a fire line built at a resume, to the end.
++  const liveRun = async () => {
++    const sim = new SimulationModel(GRID as any);
++    await sim.dataReadyPromise;
++    sim.start();
++    let i = 0;
++    for (; i < 4; i++) sim.tick(stepAt(i));
++    sim.setHelitackPoint(13 * CELL, 13 * CELL);
++    for (; i < 9; i++) sim.tick(stepAt(i));
++    sim.stop();
++    sim.addFireLineMarker(15 * CELL, 3 * CELL);
++    sim.addFireLineMarker(15 * CELL, 9 * CELL);
++    sim.start();
++    sim.tick(1);
++    tickUntilOut(sim, i + 1);
++    expect(sim.engine!.fireDidStop).toBe(true);
++    return sim;
++  };
++
++  it("in one go and in slices, with every cell equal", async () => {
++    const live = await liveRun();
++    const run = live.currentRun()!;
++    expect(run.ticks).toBeGreaterThan(20);
++    expect(run.state.fireState.filter(s => s === FireState.Burnt).length).toBeGreaterThan(100);
++    const { state, ...record } = run;
++
++    const { sim, replay } = await replayInstance(record);
++    expect(await replay.load(record)).toBeNull();
++    const progress = replay.advance(record.ticks);
++    expect(progress).toEqual({ ticks: record.ticks, firstDifference: null });
++    expect(sim.modelState()).toEqual(state);
++    expect(cellsOf(sim)).toEqual(cellsOf(live));
++    // The replaying instance kept the same record.
++    const again = sim.currentRun()!;
++    expect(again.steps).toEqual(record.steps);
++    expect(again.inputs).toEqual(record.inputs);
++    expect(again.burned).toEqual(record.burned);
++
++    // Loaded again, a tick per call (a zero budget still makes one tick).
++    expect(await replay.load(record)).toBeNull();
++    let calls = 0;
++    while (replay.ticks() < record.ticks) {
++      replay.advance(record.ticks, 0);
++      calls++;
++    }
++    expect(calls).toBe(record.ticks);
++    expect(sim.modelState()).toEqual(state);
++  });
++
++  it("with a spark inside an island in an earlier run, and finds a changed step", async () => {
++    const live = new SimulationModel(GRID as any);
++    await live.dataReadyPromise;
++    live.setSpark(0, IN_ISLAND[0], IN_ISLAND[1]);
++    live.start();
++    tickUntilOut(live, 0, 3);
++    live.restart();
++    live.setSpark(0, 8.5 * CELL, 10.5 * CELL);
++    live.start();
++    tickUntilOut(live, 0);
++    const { state, ...record } = live.currentRun()!;
++    expect(record.inactiveIslands.length).toBe(16);
++
++    const { sim, replay } = await replayInstance(record);
++    expect(await replay.load(record)).toBeNull();
++    expect(replay.advance(record.ticks).firstDifference).toBeNull();
++    expect(sim.modelState()).toEqual(state);
++
++    // Without the removed islands the replay does not reach the same state, so the record of
++    // them is what made it equal.
++    expect(await replay.load({ ...record, inactiveIslands: [] })).toBeNull();
++    replay.advance(record.ticks);
++    expect(sim.modelState().fireState).not.toEqual(state.fireState);
++
++    // One step altered: the first tick whose burned count differs is reported.
++    const steps = record.steps.slice();
++    steps[2] = steps[2] * 3;
++    expect(await replay.load({ ...record, steps })).toBeNull();
++    const progress = replay.advance(record.ticks);
++    expect(progress.firstDifference).not.toBeNull();
++    expect(progress.firstDifference.tick).toBeGreaterThanOrEqual(3);
++  });
++
++  it("refuses a record whose seeds or configuration are not this instance's", async () => {
++    const live = await liveRun();
++    const { state, ...record } = live.currentRun()!;
++    const { replay } = await replayInstance(record);
++    expect(await replay.load({ ...record, runSeed: record.runSeed + 1 })).toMatch(/seeds/);
++    expect(await replay.load({ ...record, config: { ...record.config, neighborsDist: 3 } })).toMatch(/neighborsDist/);
++    expect(await replay.load({ ...record, builtIslands: 3 })).toMatch(/island cells/);
++    expect(await replay.load({ ...record, format: 99 })).toMatch(/format/);
++  });
++});
++
++describe("replay (patch 0005): a record whose arrays come from another window", () => {
++  afterEach(() => {
++    delete (window as any).hazbotRun;
++    delete (window as any).hazbotReplay;
++  });
++
++  it("is copied into this window before its zone map is used", async () => {
++    jest.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
++    const live = new SimulationModel(GRID as any);
++    await live.dataReadyPromise;
++    live.start();
++    tickUntilOut(live, 0);
++    const { state, ...record } = live.currentRun()!;
++    // Arrays whose constructor is not this window's Array, as a host page's are.
++    const fromOtherWindow = <T>(xs: T[]) => {
++      const copy = xs.slice();
++      Object.defineProperty(copy, "constructor", { value: function OtherWindowArray() { /* another window's Array */ } });
++      return copy;
++    };
++    const foreign = { ...record, zoneIndex: fromOtherWindow((record.zoneIndex as number[][]).map(r => fromOtherWindow(r))) };
++    expect((foreign.zoneIndex as any).constructor === Array).toBe(false);
++    const sim = new SimulationModel({ ...GRID, islandSeed: record.islandSeed, runSeed: record.runSeed } as any);
++    await sim.dataReadyPromise;
++    installRunHooks(sim);
++    expect(await (window as any).hazbotReplay.load(foreign)).toBeNull();
++    (window as any).hazbotReplay.advance(record.ticks);
++    expect(sim.modelState()).toEqual(state);
++    jest.restoreAllMocks();
++  });
++});
+diff --git a/src/models/run-record.ts b/src/models/run-record.ts
+new file mode 100644
+index 0000000..af56ffb
+--- /dev/null
++++ b/src/models/run-record.ts
+@@ -0,0 +1,117 @@
++// What a run did, kept so the run can be done again the same way.
++//
++// A run's random draws come from two seeds (keyed-random.ts), so what else decides how it
++// burns is: the cells it started on (the island seed, the setup, and which unburnt islands
++// earlier runs had already removed), the length of every tick (the live loop takes it from
++// real elapsed time), and every input, with the number of ticks completed when it took effect.
++// This file keeps those, and nothing the view owns (graph samples, camera, speed label).
++//
++// The record is begun when a run's engine is created and kept until the next run's engine is
++// created, so a run ended by Restart is still complete. Restart resets the cells, so the
++// model state the run ended with is kept with the record when Restart clears it.
++
++export const RUN_RECORD_FORMAT = 1;
++
++export type RunInput =
++  // A fire line built: at a resume (its markers were drawn while paused), or at the first start.
++  | { kind: "fireLine"; tick: number; x0: number; y0: number; x1: number; y1: number }
++  // A helitack drop, in model feet.
++  | { kind: "helitack"; tick: number; x: number; y: number }
++  // The live loop stopped or went on. Neither changes the model; a resume's first tick is
++  // one model minute, which the step list already holds.
++  | { kind: "pause"; tick: number }
++  | { kind: "resume"; tick: number };
++
++// The model state that says how a run came out: time, the burn map with survivors, burned
++// cells per zone, and wind. Nothing the view owns.
++export interface IModelState {
++  time: number;
++  gridWidth: number;
++  gridHeight: number;
++  // Per cell, row-major: the cell's FireState.
++  fireState: number[];
++  // Indices of the cells that survived the fire, ascending.
++  survivors: number[];
++  burnedCellsInZone: { [zone: number]: number };
++  wind: { speed: number; direction: number };
++}
++
++export interface IRunStart {
++  islandSeed: number;
++  runSeed: number;
++  // The resolved configuration without its two seeds, as plain data.
++  config: Record<string, unknown>;
++  zones: Array<{ vegetation: number; terrainType: number; droughtLevel: number }>;
++  zoneIndex: number[][] | string;
++  wind: { speed: number; direction: number };
++  // In model feet.
++  sparks: Array<[number, number]>;
++  speedIndex: number;
++  // How many cells were unburnt islands when the cells were built, and which of those were
++  // not when this run began (a spark placed in an island by an earlier run removed it).
++  builtIslands: number;
++  inactiveIslands: number[];
++}
++
++export interface IRunRecord extends IRunStart {
++  format: number;
++  // Ticks completed.
++  ticks: number;
++  // The model minutes each tick advanced, in order.
++  steps: number[];
++  // Burned cells (all zones) after each tick: a cheap check of where a replay first differs.
++  burned: number[];
++  inputs: RunInput[];
++  // Set when Restart (or Clear All) ended the run.
++  endedByRestart: boolean;
++}
++
++export class RunRecorder {
++  public readonly start: IRunStart;
++  public steps: number[] = [];
++  public burned: number[] = [];
++  public inputs: RunInput[] = [];
++  // The model state when Restart ended the run; until then the live state is the run's.
++  public final: IModelState | null = null;
++
++  constructor(start: IRunStart) {
++    this.start = start;
++  }
++
++  public get ticks() {
++    return this.steps.length;
++  }
++
++  public step(timeStep: number, burned: number) {
++    if (this.final) return;
++    this.steps.push(timeStep);
++    this.burned.push(burned);
++  }
++
++  // `input` without its tick: it takes effect with the ticks completed so far.
++  public add(input: DistributiveOmit<RunInput, "tick">) {
++    if (this.final) return;
++    this.inputs.push({ ...input, tick: this.ticks } as RunInput);
++  }
++
++  public end(state: IModelState) {
++    if (!this.final) this.final = state;
++  }
++
++  // Plain data, safe to copy out of this window.
++  public toJSON(): IRunRecord {
++    return {
++      format: RUN_RECORD_FORMAT,
++      ...copy(this.start),
++      ticks: this.ticks,
++      steps: this.steps.slice(),
++      burned: this.burned.slice(),
++      inputs: this.inputs.map(i => ({ ...i })),
++      endedByRestart: this.final !== null
++    };
++  }
++}
++
++type DistributiveOmit<T, K extends keyof any> = T extends any ? Omit<T, K> : never;
++
++const copy = <T>(x: T): T => JSON.parse(JSON.stringify(x));
+diff --git a/src/models/simulation.ts b/src/models/simulation.ts
+index f6c4a60..8d56ff6 100644
+--- a/src/models/simulation.ts
++++ b/src/models/simulation.ts
+@@ -9,6 +9,7 @@ import { Zone } from "./zone";
+ import { FireEngine } from "./engine/fire-engine";
+ import { getGridIndexForLocation, forEachPointBetween, dist } from "./utils/grid-utils";
+ import { KeyedSite, drawSeed, isSeed, keyedRandom } from "./utils/keyed-random";
++import { IModelState, IRunRecord, RunInput, RunRecorder } from "./run-record";
+ 
+ export interface ICoords {
+   x: number;
+@@ -129,6 +130,12 @@ export class SimulationModel {
+   private givenIslandSeed: number | undefined;
+   private givenRunSeed: number | undefined;
+ 
++  // The current (or last) run's record: begun when its engine is created, kept until the next
++  // run's engine is (run-record.ts). Not observable; nothing renders from it.
++  public runRecord: RunRecorder | null = null;
++  // Which cells were unburnt islands when the current cells were built (1) or not (0).
++  private builtIslands: Uint8Array = new Uint8Array(0);
++
+   constructor(presetConfig?: Partial<ISimulationConfig>) {
+     makeObservable(this);
+     this.load(presetConfig);
+@@ -474,6 +481,7 @@ export class SimulationModel {
+           this.cells.push(new Cell(cellOptions));
+         }
+       }
++      this.builtIslands = Uint8Array.from(this.cells, cell => cell.isUnburntIsland ? 1 : 0);
+       this.updateCellsElevationFlag();
+       this.updateCellsStateFlag();
+       this.updateTownMarkers();
+@@ -490,7 +498,9 @@ export class SimulationModel {
+       this.simulationStarted = true;
+     }
+     if (!this.engine) {
+-      this.engine = new FireEngine(this.cells, this.wind, this.sparks, this.config);
++      this.beginRun();
++    } else {
++      this.runRecord?.add({ kind: "resume" });
+     }
+ 
+     this.applyFireLineMarkers();
+@@ -502,10 +512,73 @@ export class SimulationModel {
+   }
+ 
+   @action.bound public stop() {
++    if (this.simulationRunning && this.engine) {
++      this.runRecord?.add({ kind: "pause" });
++    }
+     this.simulationRunning = false;
+   }
+ 
++  // Creates the run's engine and begins its record. What the record keeps is read before the
++  // engine exists, because the engine removes any unburnt island a spark is placed in.
++  private beginRun() {
++    const start = this.runStartFacts();
++    this.engine = new FireEngine(this.cells, this.wind, this.sparks, this.config);
++    this.runRecord = new RunRecorder({ ...start, runSeed: this.engine.runSeed });
++  }
++
++  private runStartFacts() {
++    const { islandSeed, runSeed, ...config } = this.config;
++    const inactiveIslands: number[] = [];
++    let builtIslands = 0;
++    this.builtIslands.forEach((built, i) => {
++      if (!built) return;
++      builtIslands += 1;
++      if (!this.cells[i]?.isUnburntIsland) inactiveIslands.push(i);
++    });
++    return {
++      islandSeed: islandSeed as number,
++      runSeed: runSeed as number,
++      config: JSON.parse(JSON.stringify(config)),
++      zones: this.zones.map(z => ({ vegetation: z.vegetation, terrainType: z.terrainType, droughtLevel: z.droughtLevel })),
++      zoneIndex: JSON.parse(JSON.stringify(this.zoneIndex)),
++      wind: { speed: this.wind.speed, direction: this.wind.direction },
++      sparks: this.sparks.map(s => [s.x, s.y] as [number, number]),
++      speedIndex: this.speedIndex,
++      builtIslands,
++      inactiveIslands
++    };
++  }
++
++  // The model state of K11 in hazbot's plan 005: time, the burn map with survivors, burned
++  // cells per zone, and wind. Nothing the view owns.
++  public modelState(): IModelState {
++    const survivors: number[] = [];
++    const fireState = this.cells.map((cell, i) => {
++      if (cell.isFireSurvivor) survivors.push(i);
++      return cell.fireState;
++    });
++    return {
++      time: this.time,
++      gridWidth: this.gridWidth,
++      gridHeight: this.gridHeight,
++      fireState,
++      survivors,
++      burnedCellsInZone: { ...(this.engine?.burnedCellsInZone ?? {}) },
++      wind: { speed: this.wind.speed, direction: this.wind.direction }
++    };
++  }
++
++  // The run's record with the model state it reached: the live state, or, once Restart has
++  // ended the run, the state it ended with. Null before the first run.
++  public currentRun(): (IRunRecord & { state: IModelState }) | null {
++    if (!this.runRecord) return null;
++    return { ...this.runRecord.toJSON(), state: this.runRecord.final ?? this.modelState() };
++  }
++
+   @action.bound public restart() {
++    if (this.engine && this.runRecord) {
++      this.runRecord.end(this.modelState());
++    }
+     this.simulationRunning = false;
+     this.simulationStarted = false;
+     this.restoredRunEnded = false;
+@@ -604,6 +677,12 @@ export class SimulationModel {
+     this.updateCellsStateFlag();
+ 
+     this.changeWindIfNecessary();
++
++    if (this.engine) {
++      let burned = 0;
++      Object.values(this.engine.burnedCellsInZone).forEach(n => { burned += n; });
++      this.runRecord?.step(timeStep, burned);
++    }
+   }
+ 
+   @action.bound public changeWindIfNecessary() {
+@@ -789,6 +868,9 @@ export class SimulationModel {
+   }
+ 
+   @action.bound public buildFireLine(start: ICoords, end: ICoords) {
++    if (this.engine) {
++      this.runRecord?.add({ kind: "fireLine", x0: start.x, y0: start.y, x1: end.x, y1: end.y });
++    }
+     this.fireLineSegments.push([start.x, start.y, end.x, end.y]);
+     const startGridX = Math.floor(start.x / this.config.cellSize);
+     const startGridY = Math.floor(start.y / this.config.cellSize);
+@@ -803,6 +885,9 @@ export class SimulationModel {
+   }
+ 
+   @action.bound public setHelitackPoint(px: number, py: number) {
++    if (this.engine) {
++      this.runRecord?.add({ kind: "helitack", x: px, y: py });
++    }
+     this.helitackDrops.push({ x: px, y: py, time: this.time });
+     const startGridX = Math.floor(px / this.config.cellSize);
+     const startGridY = Math.floor(py / this.config.cellSize);
+@@ -835,6 +920,61 @@ export class SimulationModel {
+     this.wind.speed = speed;
+   }
+ 
++  // ---- Replay (hazbot's plan 005, patch 0005; run-hook.ts drives these) ------------------
++
++  // Sets up the run a record describes on cells just built from the same seeds and setup:
++  // its wind and sparks, the islands earlier runs had removed, then its engine and the inputs
++  // made before its first tick. Returns why it cannot, or null.
++  @action.bound public beginReplay(record: IRunRecord): string | null {
++    if (record.builtIslands !== this.builtIslands.reduce((n, b) => n + b, 0)) {
++      return `the cells have ${this.builtIslands.reduce((n, b) => n + b, 0)} island cells, the record ${record.builtIslands}`;
++    }
++    this.setWindSpeed(record.wind.speed);
++    this.setWindDirection(record.wind.direction);
++    this.sparks = record.sparks.map(([x, y]) => new Vector2(x, y));
++    record.inactiveIslands.forEach(i => {
++      if (this.cells[i]) this.cells[i].isUnburntIsland = false;
++    });
++    this.speedIndex = record.speedIndex;
++    this.simulationEndedLogged = false;
++    this.simulationStarted = true;
++    this.beginRun();
++    if (this.engine?.runSeed !== record.runSeed) {
++      return `the engine's run seed is ${this.engine?.runSeed}, the record's ${record.runSeed}`;
++    }
++    this.replayInputs(record.inputs, 0);
++    this.updateCellsStateFlag();
++    this.updateCellsElevationFlag();
++    return null;
++  }
++
++  // Applies, in order, the inputs that took effect with `ticks` ticks completed.
++  @action.bound public replayInputs(inputs: RunInput[], ticks: number) {
++    inputs.forEach(input => {
++      if (input.tick !== ticks) return;
++      if (input.kind === "fireLine") {
++        this.buildFireLine({ x: input.x0, y: input.y0 }, { x: input.x1, y: input.y1 });
++      } else if (input.kind === "helitack") {
++        this.setHelitackPoint(input.x, input.y);
++      } else {
++        this.runRecord?.add({ kind: input.kind });
++      }
++    });
++  }
++
++  // Ticks the record's steps from `from` while `more()` says so and `to` is not reached,
++  // applying each tick's inputs, in one action. Returns the ticks completed.
++  @action.bound public replayTicks(record: IRunRecord, from: number, to: number, more: () => boolean) {
++    let done = from;
++    while (done < to && done < record.steps.length) {
++      this.tick(record.steps[done]);
++      done += 1;
++      this.replayInputs(record.inputs, done);
++      if (!more()) break;
++    }
++    return done;
++  }
++
+   @action.bound public updateZones(zones: Zone[], zoneIndex?: number[][] | string) {
+     this.zones = zones.map(z => z.clone());
+     this.zoneIndex = zoneIndex ?? DEFAULT_ZONE_DIVISION[this.zones.length as (2 | 3)];
+diff --git a/src/models/stores.ts b/src/models/stores.ts
+index aef93ab..1059b62 100644
+--- a/src/models/stores.ts
++++ b/src/models/stores.ts
+@@ -3,6 +3,7 @@ import { UIModel } from "./ui";
+ import { DroughtLevel, TerrainType, Vegetation } from "../types";
+ import { ChartStore } from "./chart-store";
+ import { log } from "../log";
++import { installRunHooks } from "./run-hook";
+ 
+ export interface IStores {
+   simulation: SimulationModel;
+@@ -35,6 +36,7 @@ export const createStores = (): IStores => {
+   (window as any).Vegetation = Vegetation;
+   (window as any).TerrainType = TerrainType;
+   (window as any).test = createTestHelpers(simulation, ui);
++  installRunHooks(simulation);
+   return {
+     simulation,
+     ui,

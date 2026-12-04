@@ -51,6 +51,31 @@ export function createSimFrame(
   return iframe;
 }
 
+// Plan 005, unit V8 (K13): the replay viewer's SECOND frame of the simulation,
+// with its own test id. It is given no LARA host, so it is wired to nothing:
+// whatever it logs reaches no record (R14). It is `inert` (no focus, no
+// pointer): the student works the replay through the viewer's own controls,
+// never the replay instance's buttons. Fullscreen is denied as for the live
+// frame. The caller removes it (closing the viewer destroys it).
+export const REPLAY_FRAME_TESTID = "replay-frame";
+export function createReplayFrame(
+  slot: HTMLElement,
+  query: string,
+  key: string = DEFAULT_FRAME_SIM,
+  title: string = SIM_TITLE,
+): HTMLIFrameElement {
+  const iframe = document.createElement("iframe");
+  iframe.className = "replay-frame";
+  iframe.dataset.testid = REPLAY_FRAME_TESTID;
+  iframe.title = title;
+  iframe.allow = "fullscreen 'none'";
+  iframe.inert = true;
+  iframe.tabIndex = -1;
+  iframe.src = simUrl(query, key);
+  slot.appendChild(iframe);
+  return iframe;
+}
+
 // What the page will load, resolved from its URL before anything is created.
 export type FrameResolution =
   | {

@@ -186,18 +186,25 @@ describe("the other closed lists", () => {
     expect(new Set(EVIDENCE_KINDS).size).toBe(EVIDENCE_KINDS.length);
   });
 
-  // Unit E7 (plan amendments 29, 33). Three later plans each appended a kind after
+  // Unit E7 (plan amendments 29, 33). Later plans each appended kinds after
   // `intent-refused`: plan 008 unit A3 appended `sign-pick` (it reached `main`
   // first), plan 007 unit T2 appended `statement` (amendment 9), and plan 010
   // unit C11 appended `opening` (the owner's Q6: an opening answer is its own
   // kind of entry). Plan 011 unit F7 (decision D8) added `time-course` before
-  // `opening`, so `opening` stays last. Eighteen in all.
-  it("Unit E7: intent-refused is an evidence kind (fourteenth; sign-pick, statement, time-course and opening follow, eighteen in all); the engine's timing and the graph threshold", () => {
+  // `opening`. Plan 005 (branch saved-runs) appended `saved`, `unsaved`,
+  // `attachment` (V1) and `replay` (V8). The merge of the two branches
+  // (docs/completion/MERGE-005-012.md) kept each branch's kinds in its own
+  // order, claims-map's first: twenty-two in all, `opening` eighteenth,
+  // `replay` last.
+  it("Unit E7: intent-refused is an evidence kind (fourteenth; sign-pick, statement, time-course, opening, saved, unsaved, attachment and replay follow, twenty-two in all); the engine's timing and the graph threshold", () => {
     expect(EVIDENCE_KINDS.indexOf("intent-refused")).toBe(13);
     expect(EVIDENCE_KINDS.indexOf("sign-pick")).toBe(14);
     expect(EVIDENCE_KINDS.indexOf("statement")).toBe(15);
-    expect(EVIDENCE_KINDS.at(-1)).toBe("opening");
-    expect(EVIDENCE_KINDS).toHaveLength(18);
+    expect(EVIDENCE_KINDS.indexOf("time-course")).toBe(16);
+    expect(EVIDENCE_KINDS.indexOf("opening")).toBe(17);
+    expect(EVIDENCE_KINDS.slice(18)).toEqual(["saved", "unsaved", "attachment", "replay"]);
+    expect(EVIDENCE_KINDS.at(-1)).toBe("replay");
+    expect(EVIDENCE_KINDS).toHaveLength(22);
     expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
     expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
   });

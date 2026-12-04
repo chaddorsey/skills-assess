@@ -176,3 +176,86 @@ export interface GraphRangeControl {
   readonly range: GraphRange;
   readonly rect: Rect;
 }
+
+// ---- A run's record and the model state (patch 0005; plan 005, V7) -----------
+// What `window.hazbotRun` gives and `window.hazbotReplay` takes, as plain data
+// (K9, K11). Read and driven only through sim-host
+// (`packages/sim-host/src/sims/wildfire-model/run-hook.ts`).
+
+// An input to a run, with the ticks completed when it took effect. `pause` and
+// `resume` change nothing in the model (a resume's first one-minute tick is in
+// the step list); they are kept so the record says what happened.
+export type RunInput =
+  | { readonly kind: "fireLine"; readonly tick: number; readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number }
+  | { readonly kind: "helitack"; readonly tick: number; readonly x: number; readonly y: number }
+  | { readonly kind: "pause"; readonly tick: number }
+  | { readonly kind: "resume"; readonly tick: number };
+
+// The model state the digest is taken over (K11): model time, the burn map
+// with survivors, burned cells per zone, and wind. Nothing a viewer owns.
+export interface RunModelState {
+  readonly time: number;
+  readonly gridWidth: number;
+  readonly gridHeight: number;
+  // Per cell, row-major (y * gridWidth + x): the simulation's FireState.
+  readonly fireState: readonly number[];
+  // Cell indices of the survivors, ascending.
+  readonly survivors: readonly number[];
+  // By zone index; a zone with nothing burned may be absent.
+  readonly burnedCellsInZone: { readonly [zone: string]: number };
+  readonly wind: { readonly speed: number; readonly direction: number };
+}
+
+// What a run started from, and what it did (K9). `config` is the
+// simulation's resolved configuration without its two seeds.
+export interface ReplayRecordStart {
+  readonly islandSeed: number;
+  readonly runSeed: number;
+  readonly config: { readonly [key: string]: unknown };
+  readonly zones: readonly { readonly vegetation: number; readonly terrainType: number; readonly droughtLevel: number }[];
+  readonly zoneIndex: unknown;
+  readonly wind: { readonly speed: number; readonly direction: number };
+  // In model feet.
+  readonly sparks: readonly (readonly [number, number])[];
+  readonly speedIndex: number;
+  // Island cells as the cells were built, and those an earlier run removed.
+  readonly builtIslands: number;
+  readonly inactiveIslands: readonly number[];
+}
+
+export interface ReplayRecord extends ReplayRecordStart {
+  // The hook's record format.
+  readonly format: number;
+  readonly ticks: number;
+  // Model minutes per tick, in order; one per tick.
+  readonly steps: readonly number[];
+  // Burned cells (all zones) after each tick.
+  readonly burned: readonly number[];
+  readonly inputs: readonly RunInput[];
+  readonly endedByRestart: boolean;
+}
+
+// A record as read, with the model state the run reached.
+export interface ReplayRead extends ReplayRecord {
+  readonly state: RunModelState;
+}
+
+// A record as stored (plan 005, V7): the step list as packed 64-bit floats,
+// little-endian, in base64; the burned counts as packed unsigned 32-bit
+// integers the same way. Not JSON numbers: a run at the slow speed has four
+// times the steps.
+export interface PackedReplayRecord extends ReplayRecordStart {
+  readonly format: number;
+  readonly ticks: number;
+  readonly steps: string;
+  readonly burned: string;
+  readonly inputs: readonly RunInput[];
+  readonly endedByRestart: boolean;
+}
+
+// How far a replay has advanced, and the first tick whose burned-cell count
+// differs from the record's (null while none has).
+export interface ReplayProgress {
+  readonly ticks: number;
+  readonly firstDifference: { readonly tick: number; readonly recorded: number; readonly replayed: number } | null;
+}

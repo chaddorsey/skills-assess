@@ -119,6 +119,58 @@ export interface SimRunCore {
   readonly supports: readonly { readonly seq: number; readonly source: Source; readonly type: string }[];
 }
 
+// ---- The run's phase (plan 005, unit V1; K5, K6, owner's answer B5) ---------
+//
+// Plan 004 left "paused and resumed transitions" to plan 005. The phase is a
+// fold supplied by an adapter as the optional member `runPhase`; wildfire's is
+// `apps/activity/src/sims/wildfire-model/run-lifecycle.ts`. It is fed the
+// record's stream events in order, the simulation's handshakes (`hello`,
+// which are not in the record), the page changes (`rung` entries) and the
+// page's own loads (`session` entries).
+//
+// `saveable` is the save window (K6 as amended by 74 and B5): the run that can
+// be saved now. While a run is open it is that run; after it ends (completed
+// or abandoned) it stays that run until the next run starts, the page changes
+// or the page loads, whichever is first. A handshake makes the phase `idle`
+// but does not close the window.
+export type SimRunPhaseName = "idle" | "running" | "paused" | "ended";
+
+export interface SimSaveWindow {
+  readonly startedSeq: number;
+  // The entry that ended the run; null while it is open (or when its
+  // document went away without an end).
+  readonly endedSeq: number | null;
+  readonly ended: "completed" | "abandoned" | null;
+}
+
+export interface SimRunPhase {
+  readonly phase: SimRunPhaseName;
+  // The run the phase is about: open (running, paused) or just ended. Null
+  // when idle.
+  readonly startedSeq: number | null;
+  // Paused only: the entry that began the pause (a moment's identity, K2).
+  readonly pausedSeq: number | null;
+  // Ended only.
+  readonly ended: "completed" | "abandoned" | null;
+  readonly saveable: SimSaveWindow | null;
+}
+
+export interface SimRunPhaseTracker {
+  // A stream event as the record holds it; `seq` is its entry's seq.
+  observe(name: string, data: unknown, seq: number): SimRunPhase;
+  // The simulation said hello (a new document, or a second hello of one).
+  handshake(): SimRunPhase;
+  // A `rung` entry: the page changed.
+  pageChanged(): SimRunPhase;
+  // A `session` entry: the page itself was loaded again.
+  newSession(): SimRunPhase;
+  readonly current: SimRunPhase;
+}
+
+export interface SimRunPhases {
+  create(): SimRunPhaseTracker;
+}
+
 // One line of a run as the inspector shows it.
 export interface SimRunLine {
   readonly label: string;
@@ -162,6 +214,10 @@ export interface SimParts {
   readonly predicates: unknown;
   // Wildfire only: the existing pedagogical engine, unchanged (K1).
   readonly engine: unknown;
+  // Plan 005, K8 (amendment of this file, plan 004 amendment 68): what takes
+  // a picture of the simulation and reads its state for a saved item. Its
+  // type lives in sim-host's bridge (plan 005, V2).
+  readonly runCapture: unknown;
 }
 
 // Members, by name, are those of K7 and the design sketch. Not members (S1):
@@ -189,4 +245,8 @@ export interface SimAdapter<T extends SimParts = SimParts> {
   readonly predicates?: T["predicates"];
   readonly scripts?: SimScripts;
   readonly engine?: T["engine"];
+  // Plan 005, unit V1 (K5, K8): both optional, so an adapter written without
+  // them still type-checks. Absent: nothing can be saved on that simulation.
+  readonly runPhase?: SimRunPhases;
+  readonly runCapture?: T["runCapture"];
 }

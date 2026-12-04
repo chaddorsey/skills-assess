@@ -58,6 +58,7 @@ import type { FeatureContext } from "../main";
 import { simUrl } from "../sim-frame";
 import type { PageChangePort } from "../actions/dispatcher";
 import type { StatementCard } from "./statement";
+import { viewerOpen } from "./replay";
 
 // The order of the three wildfire pages: Concord's own (src/rungs/rungs.json),
 // plan 009 amendment 10 (the owner, 2026-12-02: "Concord's own sequence").
@@ -72,6 +73,9 @@ export const PAGE_CHANGE_WORDS = {
   runOpen: "You can go to the next page when the run is over.",
   statementOpen: "Answer the statement above before going on.",
   loading: "Loading the next page…",
+  // Plan 005, V2 (the owner's B5): shown while the control is enabled and a
+  // run that has ended is not saved; the change is NOT blocked by it.
+  unsavedRun: "Once you go to the next page, this run can no longer be saved.",
 } as const;
 
 // Why `nextPage` is refused, as the `action-rejected` reason says it (M5).
@@ -79,6 +83,9 @@ export const PAGE_CHANGE_REFUSALS: { readonly [B in PageChangeBlock | "no-next-p
   "no-next-page": "no-next-page: this page is the last in the page order (or not in it)",
   loading: "loading: the next page is still loading",
   "run-open": "run-open: a run is open; the page changes only between runs",
+  // Plan 005, V8 (assessment A9; amendment 75): no `rung` entry may fall
+  // inside a replay interval.
+  "replay-open": "replay-open: the replay viewer is open",
   "statement-open": "statement-open: the statement card waits for an answer (or its picker is open)",
 };
 
@@ -115,12 +122,15 @@ export function runOpen(entries: readonly EvidenceEntry[]): boolean {
   return tracker.openSeq !== null;
 }
 
-export type PageChangeBlock = "loading" | "run-open" | "statement-open";
+export type PageChangeBlock = "loading" | "run-open" | "replay-open" | "statement-open";
 
 export interface PageChangeInput {
   readonly next: string | null;
   readonly loading: boolean;
   readonly runOpen: boolean;
+  // Plan 005, V8: the replay viewer is open (the record's own `replay`
+  // entries: features/replay.ts, `viewerOpen`). Absent: not open.
+  readonly replayOpen?: boolean;
   // The statement card shows a posing with no answer, or its picker or frame is open.
   readonly statementOpen: boolean;
 }
@@ -131,6 +141,7 @@ export function pageChangeBlock(s: PageChangeInput): PageChangeBlock | "no-next-
   if (s.next === null) return "no-next-page";
   if (s.loading) return "loading";
   if (s.runOpen) return "run-open";
+  if (s.replayOpen === true) return "replay-open";
   if (s.statementOpen) return "statement-open";
   return null;
 }
@@ -146,6 +157,17 @@ export function learnerStateAcrossPages(
   const rungs = [...new Set(entries.flatMap((e) => (e.rung === null ? [] : [e.rung])))];
   const pages = rungs.length === 0 ? [null] : rungs;
   return mergeAcrossPages(pages.map((r) => deriveState(entries, deriveFacts(entries, r), r, table, nodes)));
+}
+
+// The status line: why the control is refused (the first that applies), else,
+// when the control can be pressed and a finished run is not saved, that the
+// run cannot be saved after the change (plan 005, V2; B5), else nothing.
+export function pageChangeWhy(blocked: PageChangeBlock | "no-next-page" | null, unsavedRun: boolean): string {
+  if (blocked === "loading") return PAGE_CHANGE_WORDS.loading;
+  if (blocked === "run-open") return PAGE_CHANGE_WORDS.runOpen;
+  if (blocked === "statement-open") return PAGE_CHANGE_WORDS.statementOpen;
+  if (blocked === null && unsavedRun) return PAGE_CHANGE_WORDS.unsavedRun;
+  return "";
 }
 
 export interface PageChangeStatus {
@@ -187,6 +209,10 @@ export interface PageChangeOptions {
   readonly sim: Pick<FeatureContext["sim"], "key" | "pages">;
   // Updates the page's address to the new page; defaults to history.replaceState.
   readonly setAddress?: (page: string) => void;
+  // Plan 005, V2 (B5): true while a run has ended, is not saved, and could
+  // still be saved (features/saved-runs.ts). Only the status line reads it:
+  // the control is never disabled or delayed by it. Absent: never.
+  readonly unsavedRun?: () => boolean;
 }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] => {
@@ -218,7 +244,7 @@ export function createPageChange(o: PageChangeOptions): PageChange {
   };
   const input = (): PageChangeInput => {
     const entries = record.entries();
-    return { next: nextPage(sim.key, recordPage(entries)), loading, runOpen: runOpen(entries), statementOpen: statementOpen() };
+    return { next: nextPage(sim.key, recordPage(entries)), loading, runOpen: runOpen(entries), replayOpen: viewerOpen(entries), statementOpen: statementOpen() };
   };
 
   const render = (): void => {
@@ -240,7 +266,7 @@ export function createPageChange(o: PageChangeOptions): PageChange {
     // In its own place on the surface, outside the thinking region.
     if (root.parentElement !== host) host.append(root);
     button!.disabled = blocked !== null;
-    why!.textContent = blocked === "loading" ? PAGE_CHANGE_WORDS.loading : blocked === "run-open" ? PAGE_CHANGE_WORDS.runOpen : blocked === "statement-open" ? PAGE_CHANGE_WORDS.statementOpen : "";
+    why!.textContent = pageChangeWhy(blocked, o.unsavedRun?.() ?? false);
   };
 
   // After the entry's other listeners (the card shows a posing only after the
@@ -333,6 +359,8 @@ export function mountPageChange(
   record: EvidenceRecord,
   card: StatementCard | null,
   search: string = window.location.search,
+  // Plan 005, V2: the saved-runs feature's "a finished run is not saved" (B5).
+  unsavedRun?: () => boolean,
 ): PageChange | null {
   if (ctx.sim.key !== PAGE_CHANGE_SIM) return null;
   const control = createPageChange({
@@ -343,6 +371,7 @@ export function mountPageChange(
     frame: ctx.frame,
     sim: ctx.sim,
     showButton: nextButtonShown(search),
+    ...(unsavedRun ? { unsavedRun } : {}),
   });
   ctx.debug.pageChange = {
     status: () => control.status(),

@@ -100,8 +100,7 @@ raising the spec's 16 px limit (a loosened metric, as amendment 97 already rejec
 ## 2026-12-04: option 1 built (owner ruling 17, "4) agreed")
 
 `docs/completion/OWNER-RULINGS-2026-12-04.md` row 17: the owner agreed to option 1. Built by a delegated agent (Claude
-Fable 5.2), branch `claims-map`, in the commit that adds `apps/activity/src/features/bar-spot.ts` (find it with
-`git log --oneline -- apps/activity/src/features/bar-spot.ts`).
+Fable 5.2), branch `claims-map`, in commit `eb9bfc0`.
 
 - **Rule** (`bar-spot.ts`, `aboveBarSpot`; used by `features/actions.ts` `standingSpot` when the layout sets the new
   `standAboveBar` and the point is on one of the layout's `barControls`): feet x = wildfire's (`control.x - 40`,

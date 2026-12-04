@@ -170,8 +170,9 @@ describe("the system-view question and its record entry", () => {
 
   it("is recorded as an `opening` answer with questionId `connect`; no evidence kind is added", () => {
     expect(OPENING_QUESTION_IDS).toEqual(["know", "wonder", "connect"]);
-    expect(EVIDENCE_KINDS.length).toBe(18);
-    expect(EVIDENCE_KINDS[EVIDENCE_KINDS.length - 1]).toBe("opening");
+    // 22 kinds, `opening` eighteenth, since the merge of saved-runs (docs/completion/MERGE-005-012.md); G16 added none.
+    expect(EVIDENCE_KINDS.length).toBe(22);
+    expect(EVIDENCE_KINDS.indexOf("opening")).toBe(17);
     const r = floodRecord();
     const a = askSystemView(r, "flooding-model", FLOOD_ANSWER);
     expect(openingProblem(a)).toBeNull();

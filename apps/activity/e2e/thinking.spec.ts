@@ -44,23 +44,27 @@ test("with engine=causal: versions, the frame, restore on reload, keyboard, name
     ["combobox", "then"],
     ["combobox", "will"],
     ["textbox", "because…"],
-    ["combobox", "The run that shows it"],
+    ["group", "Saved runs attached to this idea"],
+    ["button", "Attach saved runs"],
     ["button", "That's what I think"],
     ["textbox", "Maybe…"],
     ["button", "Keep it as a maybe"],
     ["group", "Other kinds of evidence, not available yet"],
   ];
   for (const [role, name] of names) await expect(region.getByRole(role, { name, exact: true })).toHaveCount(1);
+  // Plan 005 V3: the slot is now the picker over saved items; with no idea saved yet it cannot open, and says why.
+  await expect(region.getByRole("button", { name: "Attach saved runs", exact: true })).toBeDisabled();
+  await expect(page.getByTestId("thinking-attach-hint")).toHaveText("Save what you think first, then attach saved runs to it.");
   // The other evidence kinds are disabled, labelled placeholders.
   const placeholders = region.getByRole("group", { name: "Other kinds of evidence, not available yet" }).getByRole("button");
-  await expect(placeholders).toHaveCount(3);
+  await expect(placeholders).toHaveCount(2);
   for (const b of await placeholders.all()) await expect(b).toBeDisabled();
-  await expect(placeholders.nth(0)).toHaveText("A point in a run (soon)");
+  await expect(placeholders.nth(0)).toHaveText("A graph (soon)");
 
   // ---- keyboard: from the first box, Tab visits every enabled control, in order
   await page.getByTestId("thinking-text").focus();
   const visited: string[] = [];
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 8; i++) {
     await page.keyboard.press("Tab");
     visited.push(await page.evaluate(() => (document.activeElement as HTMLElement).dataset.testid ?? document.activeElement!.tagName));
   }
@@ -69,7 +73,6 @@ test("with engine=causal: versions, the frame, restore on reload, keyboard, name
     "thinking-frame-outcome",
     "thinking-frame-direction",
     "thinking-because",
-    "thinking-evidence-run",
     "thinking-save-think",
     "thinking-maybe",
     "thinking-save-maybe",

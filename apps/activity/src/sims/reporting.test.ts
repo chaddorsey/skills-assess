@@ -126,7 +126,8 @@ describe("C4 extractors over the record fixtures", () => {
         checked++;
       }
     }
-    expect(checked).toBe(10 * 9 + 6 * 5);
+    // 11 wildfire records since the merge of saved-runs (its engine/saved-and-attached.jsonl; docs/completion/MERGE-005-012.md).
+    expect(checked).toBe(11 * 10 + 6 * 5);
   });
 });
 
@@ -173,6 +174,8 @@ const YIELDS: Record<string, Record<string, number>> = {
   "wildfire-model/engine/predicted-then-ran.jsonl": {"opened-the-graph": 1, "ran-a-set-up": 1, "ran-after-framing-an-idea": 1, "ran-zones-differing-in-one-variable": 1, "touched-materials-by-varying-a-setting": 1, "touched-materials-in-a-framed-idea": 1, "touched-time-in-a-framed-idea": 1},
   "wildfire-model/engine/ran-defaults.jsonl": {"ran-a-set-up": 1},
   "wildfire-model/engine/repeat-x3.jsonl": {"opened-the-vegetation-key": 1, "ran-a-set-up": 3, "repeated-a-set-up": 3},
+  // Added by the merge of saved-runs (docs/completion/MERGE-005-012.md): plan 005's fixture with saved, unsaved and attachment entries; they yield nothing of their own.
+  "wildfire-model/engine/saved-and-attached.jsonl": {"ran-a-set-up": 3, "ran-after-framing-an-idea": 1, "ran-pair-differing-in-one-variable": 3, "ran-zones-differing-in-one-variable": 2, "touched-materials-by-varying-a-setting": 3, "touched-materials-in-a-framed-idea": 2, "touched-space-in-a-framed-idea": 1, "touched-time-in-a-framed-idea": 1},
   "wildfire-model/engine/revised-after-run.jsonl": {"cited-a-run-in-the-thinking-box": 1, "opened-the-graph": 1, "ran-a-set-up": 1, "ran-after-framing-an-idea": 1, "ran-zones-differing-in-one-variable": 1, "touched-materials-by-varying-a-setting": 1, "touched-materials-in-a-framed-idea": 2, "touched-time-in-a-framed-idea": 2},
   "synthetic-rich": {"answered-a-statement-about-model-limits": 1, "answered-competing-statements": 1, "cited-a-run-in-the-thinking-box": 1, "cited-an-earlier-run": 1, "cited-run-bearing-on-claim": 1, "cited-runs-for-a-statement": 2, "disagreed-with-a-misconception-citing-a-run": 1, "opened-the-graph": 1, "ran-a-set-up": 2, "ran-after-framing-an-idea": 1, "ran-after-wondering": 1, "ran-pair-differing-in-one-variable": 1, "ran-zones-differing-in-one-variable": 1, "tested-statement-before-answering": 1, "touched-materials-by-varying-a-setting": 1, "touched-materials-in-a-framed-idea": 2, "touched-time-in-a-framed-idea": 2, "wondered-about-a-statement": 2},
   "flooding-model/runs-levee-mid-run.jsonl": {"placed-or-removed-a-levee": 1, "ran-a-set-up": 1},
@@ -182,3 +185,19 @@ const YIELDS: Record<string, Record<string, number>> = {
   "flooding-model/runs-start-restart.jsonl": {},
   "flooding-model/runs-start-stop-start-end.jsonl": {"paused-a-run-midway": 1, "ran-a-set-up": 1},
 };
+
+// The merge of saved-runs into claims-map (docs/completion/MERGE-005-012.md): plan 005's
+// entry kinds (`saved`, `unsaved`, `attachment`, `replay`) are not read as evidence by the
+// wildfire extractor: no item of the saved-and-attached record rests on one of them. (Removing
+// them is not possible here: a record's seqs must run without a gap.)
+describe("plan 005's entry kinds are not evidence to the extractors", () => {
+  it("no item of saved-and-attached rests on a saved, unsaved, attachment or replay entry", () => {
+    const entries = wildfireEntries("wildfire-model/engine/saved-and-attached.jsonl");
+    const p005 = new Set(["saved", "unsaved", "attachment", "replay"]);
+    const theirs = new Set(entries.filter((e) => p005.has(e.kind)).map((e) => e.seq));
+    expect(theirs.size).toBeGreaterThan(0);
+    const items = wf(entries);
+    expect(items.length).toBeGreaterThan(0);
+    expect(items.filter((i) => i.seqs.some((q) => theirs.has(q))).map((i) => i.id)).toEqual([]);
+  });
+});

@@ -30,6 +30,7 @@ import { busyOf, mountOpening } from "./features/opening";
 import { mountFloodStatement } from "./features/flood-statement";
 import { mountFloodFacts } from "./features/flood-facts";
 import { mountFloodWords } from "./features/flood-words";
+import { mountSavedRuns } from "./features/saved-runs";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -172,8 +173,22 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // page's parameters between runs; the record carries on. Debug:
   // window.__hazbot.pageChange. Unit M5: `nextbutton=0` hides the button, and
   // the same change is the action `nextPage`, realised through it.
+  // Plan 005, unit V2: the student saves a run or a paused moment, and finds
+  // it on the shelf as a card, under the same switch (B7), in our page's own
+  // column beside Hazbot's home, outside the thinking region. Only the student
+  // saves or removes; nothing reacts to a save. The picture comes through the
+  // bridge (`bridge.capture`, V0's method). The page control's status line is
+  // told when a finished run is not saved (B5). Debug: __hazbot.savedRuns.
   if (engine) {
-    const pageChange = mountPageChange(ctx, actions.record, (statementPoser as StatementPoser | null)?.card ?? null);
+    // Plan 005, V7: and the run hook (`bridge.run`, patch 0005), read at a save.
+    const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run });
+    const pageChange = mountPageChange(
+      ctx,
+      actions.record,
+      (statementPoser as StatementPoser | null)?.card ?? null,
+      undefined,
+      savedRuns ? () => savedRuns.unsavedEndedRun() : undefined,
+    );
     if (pageChange) actions.bindPageChange(pageChangePort(pageChange));
     pageChangeControl = pageChange;
   }

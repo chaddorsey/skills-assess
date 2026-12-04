@@ -13,9 +13,10 @@ const rules = (v: 1 | 2): CtRuleSet => readCtRuleSet(JSON.parse(readFileSync(rul
 const run = (v: 1 | 2) => replay(repositoryFixtureInputs(), rules(v));
 
 describe("the replay over the repository's record fixtures", () => {
-  it("replays 16 records: 10 wildfire and 6 flood, and flood yields evidence", () => {
+  // 11 wildfire since the merge of saved-runs added engine/saved-and-attached.jsonl (docs/completion/MERGE-005-012.md).
+  it("replays 17 records: 11 wildfire and 6 flood, and flood yields evidence", () => {
     const r = run(2);
-    expect(r.records.map((x) => x.record.activity.sim).filter((s) => s === "wildfire-model")).toHaveLength(10);
+    expect(r.records.map((x) => x.record.activity.sim).filter((s) => s === "wildfire-model")).toHaveLength(11);
     const flood = r.records.filter((x) => x.record.activity.sim === "flooding-model");
     expect(flood).toHaveLength(6);
     expect(flood.reduce((n, x) => n + x.items.length, 0)).toBeGreaterThan(0);
@@ -101,16 +102,20 @@ describe("pinned summary, rule set version 2, synthetic fixtures only", () => {
   it("indicators: records per level, no-opportunity (none) and not-enough-evidence (few)", () => {
     const got = Object.fromEntries(["1.1", "1.2", "1.3", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2"].map((i) => [i, Object.values(states(i)).join(" ")]));
     // Exploring Analyzing Integrating Extending none few
+    // The merge of saved-runs (docs/completion/MERGE-005-012.md) added one record, engine/saved-and-attached.jsonl:
+    // one more in 1.1 and 1.2 Analyzing, 1.3 Exploring, 2.1 none, and few for the rest. Before:
+    // 1.1 "0 5 0 0 6 5", 1.2 "9 5 0 0 0 2", 1.3 "4 1 0 0 6 5", 2.1 "0 0 0 0 16 0", 2.2 "0 0 0 0 7 9",
+    // 3.1 "0 0 0 0 7 9", 3.2 "0 1 0 0 6 9", 4.1 "0 1 0 0 7 8", 4.2 "0 0 0 0 7 9".
     expect(got).toEqual({
-      "1.1": "0 5 0 0 6 5",
-      "1.2": "9 5 0 0 0 2",
-      "1.3": "4 1 0 0 6 5",
-      "2.1": "0 0 0 0 16 0",
-      "2.2": "0 0 0 0 7 9",
-      "3.1": "0 0 0 0 7 9",
-      "3.2": "0 1 0 0 6 9",
-      "4.1": "0 1 0 0 7 8",
-      "4.2": "0 0 0 0 7 9",
+      "1.1": "0 6 0 0 6 5",
+      "1.2": "9 6 0 0 0 2",
+      "1.3": "5 1 0 0 6 5",
+      "2.1": "0 0 0 0 17 0",
+      "2.2": "0 0 0 0 7 10",
+      "3.1": "0 0 0 0 7 10",
+      "3.2": "0 1 0 0 6 10",
+      "4.1": "0 1 0 0 7 9",
+      "4.2": "0 0 0 0 7 10",
     });
   });
 
@@ -121,7 +126,8 @@ describe("pinned summary, rule set version 2, synthetic fixtures only", () => {
       fired[d] = `${per.filter((n) => n > 0).length} records, ${per.reduce((a, b) => a + b, 0)} items`;
     }
     expect(Object.keys(fired).length).toBe(22);
-    expect(fired["ran-a-set-up"]).toBe("13 records, 19 items");
+    // Was "13 records, 19 items" before the merge added saved-and-attached (3 runs).
+    expect(fired["ran-a-set-up"]).toBe("14 records, 22 items");
     expect(fired["opened-the-graph"]).toBe("5 records, 5 items");
     expect(fired["placed-or-removed-a-levee"]).toBe("1 records, 1 items");
     expect(fired["cited-a-run-in-the-thinking-box"]).toBe("1 records, 1 items");
@@ -135,7 +141,7 @@ describe("pinned summary, rule set version 2, synthetic fixtures only", () => {
       }),
     );
     expect(got).toEqual({
-      S1: "9 records, 30 pieces",
+      S1: "10 records, 34 pieces", // was "9 records, 30 pieces" before the merge added saved-and-attached
       S2: "0 records, 0 pieces",
       S3: "2 records, 2 pieces",
       S4: "6 records, 6 pieces",

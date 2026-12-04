@@ -10,15 +10,31 @@
 //    content changed since that box's latest version (Amendment 5).
 //  - The fill-in frame fills the `think` text and is stored structurally; any
 //    hand edit of the text clears it. Free text is always allowed.
-//  - Evidence: one slot, "the run that shows it", fillable with a completed run
-//    from the record. The other reference kinds are disabled placeholders.
+//  - Evidence (plan 005, unit V3; amendments 72, 73, 76; K4): the old slot "the
+//    run that shows it" is gone. In its place the student attaches saved items
+//    (runs and moments from the shelf, features/saved-runs.ts) to the current
+//    idea, each as supporting it or going against it; detaches one; changes a
+//    stance. Each is an `attachment` entry tied to a think version's seq, never
+//    a new version (amendment 73: a version would count as a revision and
+//    policy rows 5 and 7 would answer it). When a save would make a new version
+//    and the idea has attachments, the box asks first: keep them with it (one
+//    `keep` entry each) or leave them with the earlier wording (nothing more is
+//    appended). Only the student does any of this; nothing reads the entries
+//    (the engine's record subscriber ignores the kind).
+//  - A version that cites a run by ordinal (`evidence`, written by the old
+//    slot) keeps that citation in every later version until the student
+//    removes it; it is shown, with a Remove button. A version made now writes
+//    `evidence: []` unless it carries such a citation. The other reference
+//    kinds stay disabled placeholders.
 //  - This module computes no assistance stamp: the record's `assist` hook does.
 //
 // The first half of the file is pure (no DOM) and is what the unit tests cover.
 import {
+  ATTACHMENT_STANCES,
   FRAME_DIRECTIONS,
   FRAME_OUTCOMES,
   FRAME_VARIABLES,
+  type AttachmentStance,
   type EvidenceDraft,
   type EvidenceEntry,
   type EvidenceRef,
@@ -26,12 +42,15 @@ import {
   type FrameOutcome,
   type FrameVariable,
   type RunRecord,
+  type SavedEntry,
   type ThinkingBox,
   type ThinkingEntry,
   type ThinkingFrame,
 } from "@hazbot/contracts";
 import { deriveRuns } from "../sims/wildfire-model/run-data";
 import type { EvidenceRecord } from "../evidence/record";
+import { attachmentsOf, currentAttachments, latestThink, shelf, type Attachment } from "../evidence/saved";
+import { SAVED_RUNS_WORDS, cardModel } from "./saved-runs";
 import type { FeatureContext } from "../main";
 
 // ---- Pure: the engine switch ---------------------------------------------------------
@@ -196,6 +215,110 @@ export function runChoices(entries: readonly EvidenceEntry[]): { run: number; la
   return deriveRuns(entries).map((r) => ({ run: r.run, label: runLabel(r.run), description: describeRun(r) }));
 }
 
+// ---- Pure: attaching saved items to the idea (plan 005, unit V3) ------------------------------
+
+// Every new student-facing string of the attachments (for the owner's review; not reviewed
+// yet). Neutral; none of the words the pedagogy check forbids. The empty shelf reuses the
+// shelf's own line, and the stance select's first option the frame's "choose…".
+export const ATTACH_WORDS = {
+  heading: "Saved runs attached to this idea",
+  none: "None attached yet.",
+  open: "Attach saved runs",
+  needIdea: "Save what you think first, then attach saved runs to it.",
+  picker: "Choose saved runs to attach",
+  allAttached: "Every saved run is attached already.",
+  attach: "Attach",
+  cancel: "Cancel",
+  detach: "Detach",
+  removed: "removed from the shelf",
+  remove: "Remove",
+  ask: "You changed your idea. Do the attached runs still go with it?",
+  askKeep: "Keep them with it",
+  askLeave: "Leave them with the earlier idea",
+} as const;
+export const STANCE_WORDS: Readonly<Record<AttachmentStance, string>> = {
+  supports: "supports it",
+  against: "goes against it",
+};
+export const stanceLabel = (title: string): string => `${title}: ${STANCE_WORDS.supports} or ${STANCE_WORDS.against}`;
+export const detachLabel = (title: string): string => `${ATTACH_WORDS.detach} ${title}`;
+export const chosenEarlier = (runText: string): string => `Chosen earlier: ${runText}`;
+export const removeLabel = (runText: string): string => `${ATTACH_WORDS.remove} ${runText}`;
+export const historyAttached = (parts: readonly string[]): string => `attached: ${parts.join("; ")}`;
+
+export type AttachmentDraft = Extract<EvidenceDraft, { kind: "attachment" }>;
+
+export interface AttachPick {
+  readonly item: string;
+  readonly stance: AttachmentStance | null;
+}
+
+// The think version attachments are tied to now: the latest one, when what is on screen
+// is that version unchanged. Null with no saved idea, or with unsaved edits (the student
+// saves first, so an attachment never goes to a wording they are still changing).
+export function attachTarget(entries: readonly EvidenceEntry[], onScreen: BoxContent): number | null {
+  const latest = latestVersions(entries).think;
+  if (!latest || contentChanged("think", contentOf(latest), onScreen)) return null;
+  return latest.seq;
+}
+
+// What the picker lists: items on the shelf not attached to the current idea, newest first.
+export function pickable(entries: readonly EvidenceEntry[]): readonly SavedEntry[] {
+  const attached = new Set(currentAttachments(entries).map((a) => a.item));
+  return [...shelf(entries)].reverse().filter((s) => !attached.has(s.item));
+}
+
+// The picker's confirm: one `attach` entry per pick, in the order given; null (cannot be
+// confirmed) with no idea to attach to, no pick, a pick with no stance, a pick that is not
+// pickable, or the same item twice.
+export function planAttach(entries: readonly EvidenceEntry[], onScreen: BoxContent, picks: readonly AttachPick[]): AttachmentDraft[] | null {
+  const target = attachTarget(entries, onScreen);
+  if (target === null || picks.length === 0) return null;
+  const allowed = new Set(pickable(entries).map((s) => s.item));
+  if (new Set(picks.map((p) => p.item)).size !== picks.length) return null;
+  if (picks.some((p) => p.stance === null || !ATTACHMENT_STANCES.includes(p.stance) || !allowed.has(p.item))) return null;
+  return picks.map((p) => ({ kind: "attachment", op: "attach", item: p.item, stance: p.stance!, thinkingSeq: target }));
+}
+
+const attachedNow = (entries: readonly EvidenceEntry[], item: string): Attachment | undefined => currentAttachments(entries).find((a) => a.item === item);
+
+// Detach one item from the current idea: a `detach` entry with its stance, tied to the
+// latest version. Null when it is not attached.
+export function planDetach(entries: readonly EvidenceEntry[], item: string): AttachmentDraft | null {
+  const a = attachedNow(entries, item);
+  const v = latestThink(entries);
+  if (!a || v === null) return null;
+  return { kind: "attachment", op: "detach", item, stance: a.stance, thinkingSeq: v };
+}
+
+// A stance change is a detach and an attach (K4); nothing when it is not attached or the
+// stance is the same.
+export function planStance(entries: readonly EvidenceEntry[], item: string, stance: AttachmentStance): AttachmentDraft[] {
+  const a = attachedNow(entries, item);
+  const off = planDetach(entries, item);
+  if (!a || !off || a.stance === stance) return [];
+  return [off, { kind: "attachment", op: "attach", item, stance, thinkingSeq: off.thinkingSeq }];
+}
+
+// Amendment 76: the box asks before saving when the save would make a new version of the
+// think box (its content changed) and the idea has attachments. A new version that is not
+// kept begins a new wording, which has no attachments of its own (evidence/saved.ts,
+// `wordingOf`), so any such save would otherwise leave them silently behind.
+export function asksBeforeSave(entries: readonly EvidenceEntry[], onScreen: BoxContent): boolean {
+  return planSave(entries, "think", onScreen) !== null && currentAttachments(entries).length > 0;
+}
+
+// "Keep them with it", after the new version `newSeq` was appended: one `keep` entry per
+// attachment of the version before it, with its stance, tied to the new version.
+export function planKeepAttachments(entries: readonly EvidenceEntry[], newSeq: number): AttachmentDraft[] {
+  const v = entries.find((e) => e.seq === newSeq);
+  if (v?.kind !== "thinking" || v.box !== "think" || v.previousSeq === null) return [];
+  return attachmentsOf(entries, v.previousSeq).map((a) => ({ kind: "attachment", op: "keep", item: a.item, stance: a.stance, thinkingSeq: newSeq }));
+}
+
+// The runs an old-slot citation names (K4: kept until the student removes it).
+export const citedRuns = (evidence: readonly EvidenceRef[]): number[] => evidence.flatMap((e) => (e.kind === "run" ? [e.run] : []));
+
 // ---- DOM ---------------------------------------------------------------------------------
 
 export interface ThinkingValues {
@@ -259,13 +382,34 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
   const because = field("because", "because…", 2);
   thinkSet.append(because.wrap);
 
-  const evidence = select("evidence-run", "The run that shows it", [["", "No run chosen yet"]]);
+  // -- the attachments (V3), where the slot "the run that shows it" was
+  const A = ATTACH_WORDS;
+  const attached = el("div", { class: "thinking-attached", role: "group", "aria-labelledby": "thinking-attached-heading", "data-testid": "thinking-attached" });
+  const attachedHeading = el("p", { id: "thinking-attached-heading", class: "thinking-attached-heading" }, A.heading);
+  const attachedNone = el("p", { class: "thinking-attached-none", "data-testid": "thinking-attached-none" }, A.none);
+  const attachedList = el("ul", { class: "thinking-attached-list", "data-testid": "thinking-attached-list" });
+  const oldCitations = el("ul", { class: "thinking-attached-list thinking-citation-list", "data-testid": "thinking-old-citations" });
+  const openPicker = el("button", { type: "button", class: "thinking-attach-open", "data-testid": "thinking-attach-open", "aria-expanded": "false", "aria-controls": "thinking-picker" }, A.open);
+  const needIdea = el("p", { class: "thinking-attached-hint", "data-testid": "thinking-attach-hint" }, A.needIdea);
+  const picker = el("div", { id: "thinking-picker", class: "thinking-picker", role: "group", "aria-label": A.picker, "data-testid": "thinking-picker" });
+  picker.hidden = true;
+  const pickerEmpty = el("p", { class: "thinking-picker-empty", "data-testid": "thinking-picker-empty" });
+  const pickerList = el("ul", { class: "thinking-picker-list", "data-testid": "thinking-picker-list" });
+  const pickerAttach = el("button", { type: "button", class: "thinking-primary", "data-testid": "thinking-picker-attach" }, A.attach);
+  const pickerCancel = el("button", { type: "button", class: "thinking-secondary", "data-testid": "thinking-picker-cancel" }, A.cancel);
+  const pickerRow = el("div", { class: "thinking-picker-actions" });
+  pickerRow.append(pickerAttach, pickerCancel);
+  picker.append(pickerEmpty, pickerList, pickerRow);
+  attached.append(attachedHeading, attachedNone, attachedList, oldCitations, openPicker, needIdea, picker);
   const placeholders = el("div", { class: "thinking-placeholders", role: "group", "aria-label": "Other kinds of evidence, not available yet" });
-  for (const text of ["A point in a run", "A graph", "A snapshot"]) {
+  // The owner, 2026-12-03: "Remove the placeholder" ("A point in a finished run (soon)", the
+  // design pass's rewording of "A point in a run (soon)"). A saved moment is a point in a run and
+  // can be attached now.
+  for (const text of ["A graph", "A snapshot"]) {
     const b = el("button", { type: "button", disabled: "", title: "Coming later" }, `${text} (soon)`);
     placeholders.append(b);
   }
-  thinkSet.append(evidence.wrap, placeholders);
+  thinkSet.append(attached, placeholders);
 
   const thinkSave = el("button", { type: "button", class: "thinking-save", "data-testid": "thinking-save-think" }, "That's what I think");
   // Plan amendment 19. Disabled (so out of the tab order) until there is a
@@ -274,7 +418,19 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
   const thinkStatus = status("think");
   const thinkRow = el("div");
   thinkRow.append(thinkSave, thinkKeep, thinkStatus);
-  thinkSet.append(thinkRow);
+  // Amendment 76: shown when a changed idea with attachments is about to be saved; until
+  // it is answered the change is not saved.
+  // While hidden its buttons are also disabled, so that no hidden control is enabled.
+  const ask = el("div", { class: "thinking-ask", role: "group", "aria-labelledby": "thinking-ask-question", "data-testid": "thinking-ask" });
+  const askKeep = el("button", { type: "button", class: "thinking-ask-button", "data-testid": "thinking-ask-keep" }, A.askKeep);
+  const askLeave = el("button", { type: "button", class: "thinking-ask-button", "data-testid": "thinking-ask-leave" }, A.askLeave);
+  ask.append(el("p", { id: "thinking-ask-question", class: "thinking-ask-question", "aria-live": "polite" }, A.ask), askKeep, askLeave);
+  const showAsk = (shown: boolean): void => {
+    ask.hidden = !shown;
+    askKeep.disabled = askLeave.disabled = !shown;
+  };
+  showAsk(false);
+  thinkSet.append(ask, thinkRow);
 
   // -- the "maybe" box
   const maybeSet = el("fieldset", { class: "thinking-box", "data-box": "maybe" });
@@ -319,26 +475,221 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
     }
   });
 
-  const refreshRuns = (): void => {
-    const chosen = evidence.sel.value;
-    const choices = runChoices(record.entries());
-    const options = [el("option", { value: "" }, "No run chosen yet")];
-    for (const c of choices) options.push(el("option", { value: String(c.run) }, `${c.label} — ${c.description}`));
-    if (chosen && !choices.some((c) => String(c.run) === chosen)) options.push(el("option", { value: chosen }, runLabel(Number(chosen))));
-    evidence.sel.replaceChildren(...options);
-    evidence.sel.value = chosen;
-  };
+  // The old slot's citation as it stands on screen (K4): the latest version's, until the
+  // student removes it. A version saved now carries exactly this.
+  let carried: EvidenceRef[] = [];
 
   const readContent = (box: ThinkingBox): BoxContent => {
     if (box === "maybe") return { text: maybe.area.value, because: "", frame: null, evidence: [] };
-    const run = Number(evidence.sel.value);
-    return {
-      text: think.area.value,
-      because: because.area.value,
-      frame,
-      evidence: evidence.sel.value && Number.isInteger(run) ? [{ kind: "run", run }] : [],
-    };
+    return { text: think.area.value, because: because.area.value, frame, evidence: carried.map((e) => ({ ...e })) };
   };
+
+  // ---- the attachments, drawn from the record
+  const pageLabel = (page: string | null): string => {
+    const p = ctx.sim.pages.list.find((x) => x.id === page) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
+    if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
+    return page ?? "";
+  };
+  // An item's name: its card's title and page (features/saved-runs.ts), from its latest
+  // `saved` entry, which stays in the record after it leaves the shelf.
+  const titleOf = (entries: readonly EvidenceEntry[], item: string): string => {
+    const saved = [...entries].reverse().find((e): e is SavedEntry => e.kind === "saved" && e.item === item);
+    if (!saved) return item;
+    const m = cardModel(entries, saved, null, { loadSeq: 0, liveStartedSeq: null, pageLabel, timeOf });
+    return m.pageLabel ? `${m.title}, ${m.pageLabel}` : m.title;
+  };
+  const stanceSelect = (title: string, testid: string, item: string, value: AttachmentStance | ""): HTMLSelectElement => {
+    const sel = el("select", { "aria-label": stanceLabel(title), "data-testid": testid, "data-item": item });
+    const options: [string, string][] = [["", "choose…"], ...ATTACHMENT_STANCES.map((st): [string, string] => [st, STANCE_WORDS[st]])];
+    // The picker's select starts at "choose…"; an attached item's always has a stance.
+    sel.append(...options.filter(([v]) => v !== "" || value === "").map(([v, text]) => el("option", { value: v }, text)));
+    sel.value = value;
+    return sel;
+  };
+  // The picker's choices survive a redraw (a save on the shelf while it is open).
+  const picks = new Map<string, { checked: boolean; stance: AttachmentStance | null }>();
+  const currentPicks = (): AttachPick[] =>
+    pickable(record.entries())
+      .filter((s) => picks.get(s.item)?.checked)
+      .map((s) => ({ item: s.item, stance: picks.get(s.item)?.stance ?? null }));
+
+  // The lists are keyed by item: a redraw updates the rows in place and adds or removes
+  // only the rows that changed, so the control a student is on is not replaced. Before a
+  // row holding focus is removed, focus moves to the picker's button (else the save
+  // button), so it never leaves the box: leaving the box saves it (on blur).
+  const safeFocus = (): void => {
+    for (const x of [openPicker, thinkSave]) {
+      if (!x.disabled && !x.hidden) {
+        x.focus();
+        return;
+      }
+    }
+  };
+  const syncList = <R extends { readonly li: HTMLLIElement }>(
+    list: HTMLElement,
+    rows: Map<string, R>,
+    keys: readonly string[],
+    make: (key: string) => R,
+    update: (row: R, key: string) => void,
+  ): void => {
+    for (const [key, row] of [...rows]) {
+      if (keys.includes(key)) continue;
+      if (row.li.contains(document.activeElement)) safeFocus();
+      row.li.remove();
+      rows.delete(key);
+    }
+    const ordered = keys.map((key) => {
+      const row = rows.get(key) ?? make(key);
+      rows.set(key, row);
+      update(row, key);
+      return row.li;
+    });
+    const now = [...list.children];
+    if (now.length !== ordered.length || now.some((x, i) => x !== ordered[i])) {
+      for (const li of ordered) if (li.contains(document.activeElement)) safeFocus();
+      list.replaceChildren(...ordered);
+    }
+  };
+  const attachedRows = new Map<string, { li: HTMLLIElement; title: HTMLSpanElement; sel: HTMLSelectElement; off: HTMLButtonElement }>();
+  const citationRows = new Map<string, { li: HTMLLIElement }>();
+  const pickerRows = new Map<string, { li: HTMLLIElement; box: HTMLInputElement; label: HTMLLabelElement; sel: HTMLSelectElement }>();
+  let pickIds = 0;
+
+  const refreshAttachments = (): void => {
+    const entries = record.entries();
+    const onShelf = new Set(shelf(entries).map((s) => s.item));
+    const current = currentAttachments(entries);
+    const stanceOf = new Map(current.map((a) => [a.item, a.stance]));
+    attachedNone.hidden = current.length > 0;
+    syncList(
+      attachedList,
+      attachedRows,
+      current.map((a) => a.item),
+      (item) => {
+        const li = el("li", { class: "thinking-attached-item", "data-testid": "thinking-attached-item", "data-item": item });
+        const title = el("span", { class: "thinking-attached-title" });
+        const sel = stanceSelect("", "thinking-attached-stance", item, "supports");
+        sel.classList.add("thinking-stance");
+        sel.addEventListener("change", () => {
+          // The student's act: a stance change is a detach and an attach (K4).
+          for (const d of planStance(record.entries(), item, sel.value as AttachmentStance)) record.append(d);
+        });
+        const off = el("button", { type: "button", class: "thinking-quiet", "data-testid": "thinking-attached-detach", "data-item": item }, A.detach);
+        off.addEventListener("click", () => {
+          // The student's act: one `detach` entry.
+          const d = planDetach(record.entries(), item);
+          if (d) record.append(d);
+        });
+        li.append(title, sel, off);
+        return { li, title, sel, off };
+      },
+      (row, item) => {
+        const name = titleOf(entries, item);
+        const stance = stanceOf.get(item)!;
+        row.li.dataset.stance = stance;
+        row.title.textContent = onShelf.has(item) ? name : `${name} (${A.removed})`;
+        row.sel.setAttribute("aria-label", stanceLabel(name));
+        if (row.sel.value !== stance) row.sel.value = stance;
+        row.off.setAttribute("aria-label", detachLabel(name));
+      },
+    );
+    syncList(
+      oldCitations,
+      citationRows,
+      citedRuns(carried).map(String),
+      (key) => {
+        const run = Number(key);
+        const li = el("li", { class: "thinking-attached-item thinking-citation", "data-testid": "thinking-old-citation", "data-run": key });
+        const rm = el("button", { type: "button", class: "thinking-quiet", "aria-label": removeLabel(runLabel(run)), "data-testid": "thinking-old-citation-remove", "data-item": key }, A.remove);
+        rm.addEventListener("click", () => {
+          // The student's act: the citation leaves what is on screen; the next save of the
+          // box (button or blur) writes a version without it.
+          carried = carried.filter((e) => !(e.kind === "run" && e.run === run));
+          refreshAttachments();
+          refreshKeep();
+        });
+        li.append(el("span", { class: "thinking-attached-title" }, chosenEarlier(runLabel(run))), rm);
+        return { li };
+      },
+      () => undefined,
+    );
+    const target = attachTarget(entries, readContent("think"));
+    if (target === null && !picker.hidden) closePicker();
+    openPicker.disabled = target === null;
+    needIdea.hidden = target !== null;
+    const items = pickable(entries);
+    for (const item of [...picks.keys()]) if (!items.some((s) => s.item === item)) picks.delete(item);
+    pickerEmpty.hidden = items.length > 0;
+    pickerEmpty.textContent = shelf(entries).length === 0 ? SAVED_RUNS_WORDS.empty : A.allAttached;
+    syncList(
+      pickerList,
+      pickerRows,
+      items.map((s) => s.item),
+      (item) => {
+        const id = `thinking-pick-${++pickIds}`;
+        const li = el("li", { class: "thinking-picker-item", "data-testid": "thinking-picker-item", "data-item": item });
+        const box = el("input", { type: "checkbox", id, "data-testid": "thinking-picker-check", "data-item": item });
+        const label = el("label", { for: id, class: "thinking-picker-name" });
+        const sel = stanceSelect("", "thinking-picker-stance", item, "");
+        sel.classList.add("thinking-stance");
+        box.addEventListener("change", () => {
+          picks.set(item, { checked: box.checked, stance: picks.get(item)?.stance ?? null });
+          refreshConfirm();
+        });
+        sel.addEventListener("change", () => {
+          picks.set(item, { checked: picks.get(item)?.checked ?? false, stance: (sel.value || null) as AttachmentStance | null });
+          refreshConfirm();
+        });
+        li.append(box, label, sel);
+        return { li, box, label, sel };
+      },
+      (row, item) => {
+        const name = titleOf(entries, item);
+        const got = picks.get(item) ?? { checked: false, stance: null };
+        row.label.textContent = name;
+        row.sel.setAttribute("aria-label", stanceLabel(name));
+        row.box.checked = got.checked;
+        if (row.sel.value !== (got.stance ?? "")) row.sel.value = got.stance ?? "";
+        // A closed picker's controls are disabled as well as hidden.
+        row.box.disabled = row.sel.disabled = picker.hidden !== false;
+      },
+    );
+    refreshConfirm();
+  };
+
+  // The picker cannot be confirmed while nothing is selected or a selected item has no stance.
+  const refreshConfirm = (): void => {
+    pickerCancel.disabled = picker.hidden !== false;
+    pickerAttach.disabled = picker.hidden !== false || planAttach(record.entries(), readContent("think"), currentPicks()) === null;
+  };
+  const closePicker = (): void => {
+    picker.hidden = true;
+    openPicker.setAttribute("aria-expanded", "false");
+    picks.clear();
+  };
+  openPicker.addEventListener("click", () => {
+    if (picker.hidden) {
+      picker.hidden = false;
+      openPicker.setAttribute("aria-expanded", "true");
+      refreshAttachments();
+    } else {
+      closePicker();
+      refreshAttachments();
+    }
+  });
+  pickerCancel.addEventListener("click", () => {
+    closePicker();
+    refreshAttachments();
+    openPicker.focus();
+  });
+  pickerAttach.addEventListener("click", () => {
+    // The student's act: one `attach` entry per selected item, none of them a version.
+    const drafts = planAttach(record.entries(), readContent("think"), currentPicks());
+    if (!drafts) return;
+    openPicker.focus();
+    closePicker();
+    for (const d of drafts) record.append(d);
+  });
 
   const refreshHistory = (): void => {
     const all = thinkingEntries(record.entries());
@@ -360,6 +711,11 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
         if (e.because) li.append(el("br"), el("span", {}, `because ${e.because}`));
         const run = e.evidence.find((x) => x.kind === "run");
         if (run && run.kind === "run") li.append(el("br"), el("span", {}, `shown by ${runLabel(run.run)}`));
+        const its = e.box === "think" ? attachmentsOf(record.entries(), e.seq) : [];
+        if (its.length) {
+          const parts = its.map((a) => `${titleOf(record.entries(), a.item)} (${STANCE_WORDS[a.stance]})`);
+          li.append(el("br"), el("span", { class: "thinking-history-attached", "data-testid": "thinking-history-attached" }, historyAttached(parts)));
+        }
         return li;
       }),
     );
@@ -372,6 +728,14 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
   const save = (box: ThinkingBox, explicit: boolean): void => {
     const draft = planSave(record.entries(), box, readContent(box));
     const statusEl = box === "think" ? thinkStatus : maybeStatus;
+    if (box === "think") {
+      if (!draft) showAsk(false);
+      else if (asksBeforeSave(record.entries(), readContent("think"))) {
+        // Amendment 76: not saved until the student answers.
+        showAsk(true);
+        return;
+      }
+    }
     if (draft) {
       record.append(draft);
       statusEl.textContent = "Saved.";
@@ -381,6 +745,22 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
       statusEl.textContent = readContent(box).text || readContent(box).because ? "Already saved." : "Write something first.";
     }
   };
+  // The answer to the ask. Saves what is on screen now (nothing when it is back to the saved
+  // version). "Keep": the new version, then one `keep` entry per attachment; "leave": the new
+  // version only, and the attachments stay with the earlier wording.
+  const answerAsk = (keep: boolean): void => {
+    thinkSave.focus();
+    showAsk(false);
+    const draft = planSave(record.entries(), "think", readContent("think"));
+    if (!draft) return;
+    const v = record.append(draft);
+    if (keep) for (const d of planKeepAttachments(record.entries(), v.seq)) record.append(d);
+    thinkStatus.textContent = "Saved.";
+    refreshHistory();
+    refreshKeep();
+  };
+  askKeep.addEventListener("click", () => answerAsk(true));
+  askLeave.addEventListener("click", () => answerAsk(false));
 
   thinkSave.addEventListener("click", () => save("think", true));
   thinkKeep.addEventListener("click", () => {
@@ -393,6 +773,12 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
   });
   thinkSet.addEventListener("input", refreshKeep);
   thinkSet.addEventListener("change", refreshKeep);
+  // Whether the picker can be opened depends on the idea on screen being the saved one.
+  const refreshTarget = (ev: Event): void => {
+    if (ev.target === think.area || ev.target === because.area || [fVar.sel, fOut.sel, fDir.sel].includes(ev.target as HTMLSelectElement)) refreshAttachments();
+  };
+  thinkSet.addEventListener("input", refreshTarget);
+  thinkSet.addEventListener("change", refreshTarget);
   maybeSave.addEventListener("click", () => save("maybe", true));
   // Save on blur: when focus leaves a whole box (moving between its own parts
   // does not count).
@@ -408,39 +794,39 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
       if (!next || !set.contains(next)) save(box, false);
     });
   }
-  // A run finishing is the one thing that adds a choice to the evidence slot.
+  // A run finishing can make "I still think this" possible (and renames an item saved while
+  // it ran); the shelf and the attachments change with their own entries.
   record.subscribe((e) => {
     if (e.kind === "student-event" && e.name === "SimulationEnded") {
-      refreshRuns();
       refreshKeep();
+      refreshAttachments();
+    }
+    if (e.kind === "saved" || e.kind === "unsaved" || e.kind === "attachment" || (e.kind === "thinking" && e.box === "think")) {
+      refreshAttachments();
+      if (e.kind === "attachment") refreshHistory();
     }
   });
 
   // ---- restore the latest version of each box from the record
-  refreshRuns();
   const latest = latestVersions(record.entries());
   if (latest.think) {
     think.area.value = latest.think.text;
     because.area.value = latest.think.because;
     frame = latest.think.frame;
     setFrameSelects(frame);
-    const run = latest.think.evidence.find((x) => x.kind === "run");
-    if (run && run.kind === "run") {
-      if (!Array.from(evidence.sel.options).some((o) => o.value === String(run.run))) {
-        evidence.sel.append(el("option", { value: String(run.run) }, runLabel(run.run)));
-      }
-      evidence.sel.value = String(run.run);
-    }
+    carried = latest.think.evidence.map((e) => ({ ...e }));
   }
   if (latest.maybe) maybe.area.value = latest.maybe.text;
   refreshHistory();
   refreshKeep();
+  refreshAttachments();
 
   const feature: ThinkingFeature = {
     values: () => ({ think: readContent("think"), maybe: readContent("maybe") }),
   };
   ctx.debug.thinking = {
     values: () => JSON.parse(JSON.stringify(feature.values())) as ThinkingValues,
+    attachments: () => JSON.parse(JSON.stringify(currentAttachments(record.entries()))) as Attachment[],
     rect: () => ctx.surface.rectOf("thinking"),
   };
   return feature;

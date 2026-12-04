@@ -365,3 +365,27 @@ function functionOffenders(dir: string): string[] {
     return EXPORTED_FUNCTION_OR_CLASS.test(text) || EXPORTED_ARROW.test(text);
   });
 }
+
+// Plan 005, unit V1 (K1–K5): the saved-run vocabulary, and the adapter's two
+// optional members, which an adapter written without them still satisfies.
+describe("saved runs (plan 005, V1)", () => {
+  it("names the item kinds, content pieces, stances and attachment operations", () => {
+    expect([...contracts.SAVED_ITEM_KINDS]).toEqual(["run", "moment"]);
+    // Plan 005, V7 adds `replay` (K1).
+    expect([...contracts.CONTENT_PIECES]).toEqual(["picture", "state", "replay"]);
+    expect([...contracts.ATTACHMENT_STANCES]).toEqual(["supports", "against"]);
+    expect([...contracts.ATTACHMENT_OPS]).toEqual(["attach", "detach", "keep"]);
+    for (const kind of ["saved", "unsaved", "attachment"]) expect(contracts.EVIDENCE_KINDS).toContain(kind);
+  });
+});
+
+// Type-level: an adapter with neither `runPhase` nor `runCapture` type-checks.
+const _noSavedRuns: contracts.SimAdapter = {
+  key: "x",
+  title: "x",
+  interactiveName: "x",
+  vocabulary: { anchors: {}, regions: [], graphSeries: [] },
+  pages: { list: [], query: () => "" },
+  layout: { barControls: [], panel: null },
+};
+void _noSavedRuns;

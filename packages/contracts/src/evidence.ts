@@ -47,12 +47,22 @@ export const EVIDENCE_KINDS = [
   // Added by plan 007, unit T2 (amendment 9).
   "statement",
   // Added by plan 011, unit F7 (decision D8). Placed before `opening`, not
-  // after it: `opening` stays the last kind, as plan 010's own test
-  // (apps/activity/src/evidence/opening.test.ts) pins it, so the one pinned
+  // after it: `opening` was then the last kind, as plan 010's own test
+  // (apps/activity/src/evidence/opening.test.ts) pinned it, so the one pinned
   // test D8 lets this unit change (engine.test.ts) changes only its count.
+  // The merge of branches `saved-runs` and `claims-map` (2026-12-04,
+  // docs/completion/MERGE-005-012.md) kept each branch's appended kinds in
+  // their own order, claims-map's first: `opening` is now 18th of 22 and
+  // `replay` last; the "opening last" pins became `indexOf("opening") === 17`.
   "time-course",
   // Added by plan 010, unit C11 (the owner's Q6: "Its own kind, yes").
   "opening",
+  // Added by plan 005, unit V1 (K3; owner's answer B1).
+  "saved",
+  "unsaved",
+  "attachment",
+  // Added by plan 005, unit V8 (K3, K13; owner's answer B1).
+  "replay",
 ] as const;
 export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
 
@@ -431,6 +441,151 @@ export interface TimeCourseEntry extends EntryBase {
   readonly gauges: readonly (readonly (number | null)[])[];
 }
 
+// ---- Saved runs (plan 005, unit V1; K1–K4) ----------------------------------
+//
+// An ITEM is something the student saved: a whole RUN, or a MOMENT (a paused
+// point within a run). The record holds who saved what, when, and from which
+// page; the CONTENT (a picture, the end state) is held beside the record, in
+// the browser's IndexedDB, keyed by item id and piece name
+// (apps/activity/src/evidence/content.ts). Folds never read content.
+//
+// Identity (K2): a run item's id is `run:<sessionId>:<startedSeq>`; a moment's
+// is `moment:<sessionId>:<startedSeq>:<pausedSeq>`. `sessionId` is the session
+// in force when the run started (the latest `session` entry before
+// `startedSeq`); `startedSeq` is the `student-event` that opened the run (the
+// record's own run tracker decides which); `pausedSeq` is the
+// `SimulationStopped` entry that began the pause. Seqs are record-wide, so ids
+// continue across pages; the session id keeps two records (for example before
+// and after "Start over") from sharing an id.
+//
+// All three kinds are the student's and carry the assistance stamp, filled by
+// the record's `assist` hook as for a `sign-pick`. No ladder target shows any
+// of them, so the stamp is unaided (R19, R21). Nothing in the engine reads
+// them (amendment 73; owner's answer B4), and they never become plan 007's
+// `ideas` items (reading B6). Runtime checks: apps/activity/src/evidence/saved.ts.
+
+// Kinds of item.
+export const SAVED_ITEM_KINDS = ["run", "moment"] as const;
+export type SavedItemKind = (typeof SAVED_ITEM_KINDS)[number];
+
+// Content pieces (K1). V1 knew `picture` and `state`; V7 adds `replay`, the
+// run's record a replay needs (K9, K12), written with it by a save.
+export const CONTENT_PIECES = ["picture", "state", "replay"] as const;
+export type ContentPiece = (typeof CONTENT_PIECES)[number];
+
+// The stance of an attached item toward the idea (K4). Not plan 007's
+// `supports`/`refutes`: these are a separate mechanism with separate words.
+export const ATTACHMENT_STANCES = ["supports", "against"] as const;
+export type AttachmentStance = (typeof ATTACHMENT_STANCES)[number];
+
+// attach: tie the item, with a stance, to a wording of the idea; detach: untie
+// it; keep: tie an item already attached to the earlier wording to a new
+// wording (amendment 76, the student's "keep" answer).
+export const ATTACHMENT_OPS = ["attach", "detach", "keep"] as const;
+export type AttachmentOp = (typeof ATTACHMENT_OPS)[number];
+
+// The student saved an item. `page` is the page the RUN happened on (its
+// start entry's `rung`), not the page showing at the save. `pieces` are the
+// content pieces written, and confirmed, before this entry was appended; a
+// piece written later (the `state` of a run saved while it was running,
+// written when it ends; K8) is found by reading the content, not here.
+// `reproducible` is true only when a `replay` piece was written with every
+// part K12 names (plan 005, V7); otherwise `reason` says the first part that
+// was missing. Every item saved before V7 is "saved before replay existed"
+// (K12), permanently.
+export interface SavedEntry extends EntryBase, AssistanceStamp {
+  readonly kind: "saved";
+  readonly item: string;
+  readonly itemKind: SavedItemKind;
+  readonly sessionId: string;
+  readonly startedSeq: number;
+  // The moment's pause; null for a run.
+  readonly pausedSeq: number | null;
+  readonly page: string | null;
+  readonly pieces: readonly ContentPiece[];
+  readonly reproducible: boolean;
+  // Why it is not reproducible; null when it is.
+  readonly reason: string | null;
+}
+
+// The student removed an item from the shelf. Its content is kept: an idea
+// may still have it attached.
+export interface UnsavedEntry extends EntryBase, AssistanceStamp {
+  readonly kind: "unsaved";
+  readonly item: string;
+}
+
+// An attachment (K4; amendments 73, 76): its own entry, tied to a wording of
+// the idea, never a new thinking version. `thinkingSeq` is the `thinking`
+// entry (box `think`) whose wording it is tied to. The idea's attachments are
+// a fold (apps/activity/src/evidence/saved.ts): those tied to the wording,
+// minus detaches; a version made by "I still think this" (`kept: true`) has
+// the same wording and inherits them.
+export interface AttachmentEntry extends EntryBase, AssistanceStamp {
+  readonly kind: "attachment";
+  readonly op: AttachmentOp;
+  readonly item: string;
+  readonly stance: AttachmentStance;
+  readonly thinkingSeq: number;
+}
+
+export type SavedRunEntry = SavedEntry | UnsavedEntry | AttachmentEntry;
+
+// ---- Replay (plan 005, unit V8; K11, K13, amendment 75) ---------------------
+//
+// The record gets ONLY these from a replay (K13; R14): that the student opened
+// the viewer on an item, settled a seek, and closed it, and that the page
+// checked the replay's digest at the item's last tick. Nothing the replay
+// instance does is a `student-event` (it runs in a second frame that is not
+// wired to the record), so a replay is never read as a run.
+//
+// `item` is the saved item's id. `tick` is the tick the viewer shows: for
+// `opened`, where it opens (0 for a run; the moment's last tick for a moment,
+// R12); for `sought`, the tick the seek settled on; for `checked`, the item's
+// last tick; for `closed`, the tick shown when it closed, or null when the
+// replay had not loaded yet.
+//
+// `checked` carries the result and the browser engine it was checked on
+// (K11): `exact` when the digest at the item's last tick equals the item's,
+// `differs` otherwise. It is appended only when the engine is the save's
+// (family and major version); on another engine nothing is compared, the
+// viewer says "not checked on this browser", and nothing is appended.
+//
+// Amendment 75: the interval between an `opened` entry and the next `closed`
+// entry (or the next `session` entry: a page load ends the viewer) is the time
+// the viewer was open. The engine's waits do not count it
+// (apps/activity/src/features/replay.ts, `viewerIntervals`).
+//
+// None carries an assistance stamp (decided by V8; docs/completion/V8.md):
+// no descriptor reads a replay (owner's answer B4), and `checked` is the
+// page's act, not the student's.
+export const REPLAY_OPS = ["opened", "sought", "checked", "closed"] as const;
+export type ReplayOp = (typeof REPLAY_OPS)[number];
+export const REPLAY_RESULTS = ["exact", "differs"] as const;
+export type ReplayResult = (typeof REPLAY_RESULTS)[number];
+
+interface ReplayEntryBase extends EntryBase {
+  readonly kind: "replay";
+  readonly item: string;
+}
+export interface ReplayMoveEntry extends ReplayEntryBase {
+  readonly op: "opened" | "sought";
+  readonly tick: number;
+}
+export interface ReplayClosedEntry extends ReplayEntryBase {
+  readonly op: "closed";
+  readonly tick: number | null;
+}
+export interface ReplayCheckedEntry extends ReplayEntryBase {
+  readonly op: "checked";
+  readonly tick: number;
+  readonly result: ReplayResult;
+  // The replay's digest at `tick` (K11).
+  readonly digest: string;
+  readonly engine: { readonly family: string; readonly major: number };
+}
+export type ReplayEntry = ReplayMoveEntry | ReplayClosedEntry | ReplayCheckedEntry;
+
 export type EvidenceEntry =
   | SessionEntry
   | StudentEventEntry
@@ -449,18 +604,23 @@ export type EvidenceEntry =
   | SignPickEntry
   | StatementEntry
   | TimeCourseEntry
-  | OpeningEntry;
+  | OpeningEntry
+  | SavedEntry
+  | UnsavedEntry
+  | AttachmentEntry
+  | ReplayEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a
 // stream event (default student / null), and the assistance stamp of a
-// `student-event`, `thinking` or `sign-pick` entry (from the record's `assist`
-// hook; default unaided / null), and a thinking entry's `kept` (default
-// false). A value given in the draft is kept as given.
+// `student-event`, `thinking`, `sign-pick`, `saved`, `unsaved` or
+// `attachment` entry (from the record's `assist` hook; default unaided /
+// null), and a thinking entry's `kept` (default false). A value given in the
+// draft is kept as given.
 type RecordFilled<E> = E extends StudentEventEntry
   ? "actor" | "causeSeq" | "assistance" | "supportSeq"
   : E extends ThinkingEntry
     ? "assistance" | "supportSeq" | "kept"
-    : E extends SignPickEntry
+    : E extends SignPickEntry | SavedEntry | UnsavedEntry | AttachmentEntry
       ? "assistance" | "supportSeq"
       : never;
 

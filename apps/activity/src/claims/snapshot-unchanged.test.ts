@@ -15,14 +15,32 @@ const DIR = new URL(SNAPSHOTS_DIR_NAME, ROOT);
 describe("no claim table: each snapshot equals its pre-G11 bytes", () => {
   const cases = snapshotCases();
 
-  it("every pinned file has a case and every case a pinned file (10 wildfire, 8 flood)", () => {
+  // Fixtures added after G11 have no pre-G11 bytes: there is no file to pin them to. The
+  // merge of saved-runs (docs/completion/MERGE-005-012.md) added engine/saved-and-attached.jsonl. For it,
+  // only the second property is checked below (with the table: the same bytes plus `claims`).
+  const ADDED_AFTER_G11 = ["wildfire-engine-saved-and-attached"];
+  const pinnedCases = cases.filter((c) => !ADDED_AFTER_G11.includes(c.name));
+
+  it("every pinned file has a case and every case a pinned file (10 wildfire, 8 flood), besides the cases added after G11", () => {
     const files = readdirSync(DIR).filter((f) => f.endsWith(".snapshot.json")).map((f) => f.replace(/\.snapshot\.json$/, "")).sort();
-    expect(files).toEqual(cases.map((c) => c.name).sort());
-    expect(cases.filter((c) => c.sim === "wildfire-model")).toHaveLength(10);
-    expect(cases.filter((c) => c.sim === "flooding-model")).toHaveLength(8);
+    expect(files).toEqual(pinnedCases.map((c) => c.name).sort());
+    expect(cases.filter((c) => ADDED_AFTER_G11.includes(c.name)).map((c) => c.name)).toEqual(ADDED_AFTER_G11);
+    expect(pinnedCases.filter((c) => c.sim === "wildfire-model")).toHaveLength(10);
+    expect(pinnedCases.filter((c) => c.sim === "flooding-model")).toHaveLength(8);
   });
 
-  for (const c of cases) {
+  for (const c of cases.filter((x) => ADDED_AFTER_G11.includes(x.name))) {
+    it(`${c.name} (${c.page}), added after G11: with the table, the same bytes plus \`claims\` last`, () => {
+      const now = c.snapshot();
+      expect("claims" in now).toBe(false);
+      const withClaims = c.snapshot({}) as unknown as Record<string, unknown>;
+      expect(Object.keys(withClaims).at(-1)).toBe("claims");
+      const { claims: _c, ...rest } = withClaims;
+      expect(snapshotText(rest)).toBe(snapshotText(now));
+    });
+  }
+
+  for (const c of pinnedCases) {
     it(`${c.name} (${c.page})`, () => {
       const pinned = readFileSync(new URL(`${c.name}.snapshot.json`, DIR), "utf8");
       const now = c.snapshot();

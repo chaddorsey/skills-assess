@@ -38,6 +38,7 @@ import { SOMETHING_ELSE, CARD_WORDS, type QuestionOption } from "../engine/polic
 import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
 import type { StatementPoser } from "./statement";
+import { pauseForViewer } from "./replay";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
 
@@ -232,20 +233,38 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     ? { ...card, poseStatement: (statementId, supportSeq) => statements.pose(statementId, supportSeq), statementPresenter: () => statements.presenter }
     : card;
 
-  engine = createEngine({
+  // Plan 005, unit V8 (amendment 75): while the replay viewer is open
+  // everything else waits. The engine sees the record, its clock and its
+  // timers with the viewer's open intervals left out (features/replay.ts,
+  // `pauseForViewer`: a pure fold over the record's own `replay` opened and
+  // closed entries), and is busy (not evaluated, starts nothing) while it is
+  // open. With no `replay` entry in the record the engine's ports behave
+  // exactly as before: the same entries, Date.now, window.setTimeout.
+  const paused = pauseForViewer({
     record: actions.record,
-    dispatch: (request) => actions.dispatcher.dispatch(request),
     now: Date.now,
     schedule: (fn, ms) => {
       const t = window.setTimeout(fn, ms);
       return () => window.clearTimeout(t);
     },
+  });
+  engine = createEngine({
+    record: paused.record,
+    dispatch: (request) => actions.dispatcher.dispatch(request),
+    now: paused.now,
+    schedule: paused.schedule,
     ui,
     places: { thinkingBox: THINKING_BOX },
     statements: WILDFIRE_STATEMENT_POLICY,
     // Unit E8: with `model=` in the URL only proposals act; the policy is off.
     policy: model.kind === "none",
-    ...(busy ? { busy } : {}),
+    // Plan 009, M2: the wordless tour; plan 005, V8: the replay viewer.
+    busy: () => paused.open() || busy?.() === true,
+  });
+  // When the viewer closes, the engine reads the record again (as when the
+  // tour ends), on its own clock: a debounce later.
+  actions.record.subscribe((entry) => {
+    if (entry.kind === "replay" && entry.op === "closed") paused.schedule(() => engine?.evaluate(), ENGINE_TIMING.debounceMs);
   });
   const e = engine;
   const external = createExternal({
@@ -272,10 +291,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
         record: actions.record,
         external,
         items: file.items,
-        schedule: (fn, ms) => {
-          const t = window.setTimeout(fn, ms);
-          return () => window.clearTimeout(t);
-        },
+        // Plan 005, V8: its debounce waits out the replay viewer too.
+        schedule: paused.schedule,
         debounceMs: ENGINE_TIMING.debounceMs,
       });
     }

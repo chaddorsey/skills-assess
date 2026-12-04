@@ -122,3 +122,17 @@ asks for it.
 - **Seeing it in the record.** Add `&inspect=1` (with `engine=causal`): family actions show
   with actor "a sibling" and their sign words, and each pick shows as
   "picked <sibling>'s sign: <text>" with its idea.
+
+## State after plan 005 (added 2026-12-04)
+
+Plan 005 (`docs/plans/2026-11-30-005-feat-saved-runs-wildfire-plan.md`, branch `saved-runs`)
+added saved runs and exact replay for wildfire only. Where this section and an older one
+differ, this section is the current state for that branch.
+
+| What | Path | State on 2026-12-04 |
+|---|---|---|
+| Private patch series | `patches/wildfire-model/` | 5 patches: `0004-seeded-draws.patch` and `0005-run-record-and-replay.patch` added. Flood and Connected Bio unchanged |
+| Run record and replay hooks in the simulation | `window.hazbotRun`, `window.hazbotReplay` (patch 0005) | Wildfire only. Read through `packages/sim-host/src/sims/wildfire-model/run-hook.ts` and `packages/sim-host/src/bridge/run.ts` |
+| Saved items' content (picture, model state, replay record) | Browser IndexedDB `hazbot.content.v1`, store `pieces` | `apps/activity/src/evidence/saved.ts`. Not in the evidence record; exported with it by the inspector |
+| Replay viewer | `apps/activity/src/features/replay.ts` | A second frame of the simulation (test id `replay-frame`), wired to no record. Wildfire only |
+| Flood and Connected Bio saved runs | none | Not built. Neither simulation has a run hook; an item saved there would be not reproducible |

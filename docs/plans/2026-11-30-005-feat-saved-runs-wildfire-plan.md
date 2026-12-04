@@ -49,6 +49,11 @@ this section wins.** Nothing in this plan starts until plan 009 is closed and pa
 1. **Where the work happens.** Not on `main` (the goal statement `docs/GOAL-SAVED-RUNS-V0-V9.md` says
    `main`; that is superseded). A new worktree and branch created from `mvp` once plan 009 closes;
    its name and base commit are written here at that time. A new goal statement replaces the old one.
+   **Written 2026-12-02:** worktree `~/.hazbot-worktrees/saved-runs`, branch `saved-runs`, from `mvp` at
+   `8fc9d72` (plan 009 complete, `main` merged in at `f356453`). Baseline at that commit: Vitest
+   contracts 45, stage 336, sim-host 109, activity 1523 passed with 2 skipped; `npm run test:scripts`
+   47 (`docs/completion/009-CLOSE.md`). These replace the counts in item 2. The goal statement
+   `docs/GOAL-SAVED-RUNS-V0-V9.md` was rewritten the same day.
 2. **Baseline counts** are those in plan 009's last completion note at that time, not plan 004's
    `b6df0f4`. At `docs/completion/009-M4.md`: Vitest contracts 45, stage 336, sim-host 109, activity
    1447 passed with 2 skipped; `npm run test:scripts` 47.
@@ -452,7 +457,7 @@ a unit's agent runs the specs its Verification names; the orchestrator additiona
 
 ### Wave 0
 
-- [ ] **V0: Can our page take the picture?** — Model: Opus 5.5
+- [x] **V0: Can our page take the picture?** — Model: Opus 5.5
 
 **Goal:** Settle K7 before anything is built on it.
 
@@ -484,7 +489,7 @@ Gate A passes.
 
 ### Wave 1
 
-- [ ] **V1: Entries, identity, content, phase, end-state pairing** — Model: Opus 5.5
+- [x] **V1: Entries, identity, content, phase, end-state pairing** — Model: Opus 5.5
 
 **Goal:** K1–K6, K8 and K14 beneath the interface.
 
@@ -534,7 +539,7 @@ survive a reload. Reading content that is absent is an ordinary result, not an e
 
 ### Wave 2
 
-- [ ] **V2: Save, the shelf, and cards** — Model: Opus 5.5
+- [x] **V2: Save, the shelf, and cards** — Model: Opus 5.5
 
 **Goal:** The student can save a run or a paused moment, browse the shelf, open a card and
 remove an item.
@@ -582,7 +587,7 @@ unavailable and still shows what the record holds.
 
 ### Wave 3 — parallel
 
-- [ ] **V3: Attach saved items to an idea** — Model: Opus 5.5
+- [x] **V3: Attach saved items to an idea** — Model: Opus 5.5
 
 **Goal:** The thinking box's slot becomes the picker for saved items (amendments 72, 73,
 76).
@@ -623,7 +628,7 @@ removed from the shelf stays attached and is shown as removed.
 **Verification:** `thinking.test.ts` and `thinking.spec.ts` pass; gates A and C pass.
 Specs: `engine-smoke`.
 
-- [ ] **V4: Saved facts and the inspector** — Model: Opus 5.5
+- [x] **V4: Saved facts and the inspector** — Model: Opus 5.5
 
 **Goal:** R20, without touching the engine's `Facts`.
 
@@ -669,7 +674,7 @@ old slot; the inspector labels them so.
 
 ### Wave 4
 
-- [ ] **V5: M4a end to end** — Model: Fable 5.2 (the orchestrator)
+- [x] **V5: M4a end to end** — Model: Fable 5.2 (the orchestrator)
 
 **Goal:** Prove slice 1, and merge it, before any replay work begins.
 
@@ -693,7 +698,7 @@ B pass; `docs/completion/M4a.md` written. The wildfire patch series is 0001–00
 
 ### Wave 5
 
-- [ ] **V6: Seeds that do not change a live run** — Model: Opus 5.5
+- [x] **V6: Seeds that do not change a live run** — Model: Opus 5.5
 
 **Goal:** Patch 0004 (K9, K10).
 
@@ -726,7 +731,7 @@ rebuilt bundle; `m4a.spec.ts` and `saved-runs.spec.ts` pass on it.
 
 ### Wave 6
 
-- [ ] **V7: The run's record, the replay hook, and proof that replay is exact** — Model: Opus 5.5
+- [x] **V7: The run's record, the replay hook, and proof that replay is exact** — Model: Opus 5.5
 
 **Goal:** Patch 0005; items carry what a replay needs; and a headless check, with no
 viewer, that a replay reaches the same digest. M4b's central claim is tested here, before
@@ -779,7 +784,7 @@ recorded as not reached.**
 
 ### Wave 7
 
-- [ ] **V8: The replay viewer** — Model: Opus 5.5
+- [x] **V8: The replay viewer** — Model: Opus 5.5
 
 **Goal:** R11–R14 and amendment 75.
 
@@ -828,7 +833,11 @@ fixture's bytes change. Closing the viewer destroys the frame, including mid-see
 
 ### Wave 8
 
-- [ ] **V9: M4b end to end** — Model: Fable 5.2 (the orchestrator)
+- [x] **V9: M4b end to end** — Model: Fable 5.2 (the orchestrator)
+
+*Ticked 2026-12-04 (`docs/completion/M4b.md`): `m4b.spec.ts` passes, full gate B passes on `f7e2360` (`geometry` on
+its unedited rerun), gates A and C pass. Open defect recorded there, not fixed: `replay.spec.ts` test 1 failed twice
+on its 70 s bound because a Close press while a replay plays took 10 to 23 s to land.*
 
 **Goal:** Prove slice 2 and leave the documents true.
 

@@ -1,5 +1,7 @@
-import type { EvidenceEntry } from "@hazbot/contracts";
+import { CONTENT_PIECES, type EvidenceEntry } from "@hazbot/contracts";
 import { openingLinkProblem, openingProblem } from "./opening";
+import type { ContentLine } from "./content";
+import { savedRunLinkProblem, savedRunProblem } from "./saved";
 import { statementLinkProblem, statementProblem } from "./statement";
 import { timeCourseLinkProblem, timeCourseProblem } from "./time-course";
 import { upgradeEntry } from "./upgrade";
@@ -9,30 +11,74 @@ export function exportJsonl(entries: readonly EvidenceEntry[]): string {
   return entries.map((e) => JSON.stringify(e) + "\n").join("");
 }
 
+// Plan 005, K14: the entries, then one line per content piece, each beginning
+// with a `content` key (the item id) so it cannot be mistaken for an entry:
+// `{"content": <item>, "piece": <piece>, "value": <value>}`. With no content
+// this is exactly exportJsonl.
+export function exportWithContent(entries: readonly EvidenceEntry[], content: readonly ContentLine[]): string {
+  return exportJsonl(entries) + content.map((c) => JSON.stringify({ content: c.content, piece: c.piece, value: c.value }) + "\n").join("");
+}
+
+const isRecord = (x: unknown): x is Record<string, unknown> => x !== null && typeof x === "object" && !Array.isArray(x);
+
+// A parsed line is a content line when it is an object with a string
+// `content` key and no `kind` (no record entry has a `content` key).
+export const isContentLine = (x: unknown): boolean => isRecord(x) && typeof x.content === "string" && !("kind" in x);
+
+function contentProblem(x: Record<string, unknown>): string | null {
+  if (x.content === "") return "content names no item";
+  if (typeof x.piece !== "string" || !(CONTENT_PIECES as readonly string[]).includes(x.piece)) return "piece is not a content piece";
+  if (!("value" in x)) return "value is missing";
+  const extra = Object.keys(x).find((k) => k !== "content" && k !== "piece" && k !== "value");
+  if (extra !== undefined) return `field "${extra}" is not part of a content line`;
+  return null;
+}
+
 // Entries written before KE4 are upgraded as they are read (upgrade.ts), so
 // parse-then-export of such a file adds the four fields to its stream events.
 //
 // A `statement` entry (plan 007, T2) is checked as it is read: a malformed
 // one, or an answer whose `posedSeq` is not an earlier posing of the same
-// statement in the file, throws, naming its line. Other kinds are not checked
-// here and read exactly as before. Plan 010, C11: an `opening` entry is
-// checked the same way (opening.ts), and so, plan 011 F7, is a `time-course`
-// entry (time-course.ts). A file written before F7 holds none and reads as
-// before.
-export function parseJsonl(text: string): EvidenceEntry[] {
+// statement in the file, throws, naming its line. So are `saved`, `unsaved`
+// and `attachment` entries (plan 005, V1; saved.ts). Plan 010, C11: an
+// `opening` entry is checked the same way (opening.ts), and so, plan 011 F7,
+// is a `time-course` entry (time-course.ts). A file written before those
+// holds none and reads as before. Other kinds are not checked here and read
+// exactly as before.
+//
+// Content lines (plan 005, K14) are returned apart, in file order; a malformed
+// one throws, naming its line. A file with none (every file written before
+// plan 005) parses exactly as before.
+export function parseExport(text: string): { entries: EvidenceEntry[]; content: ContentLine[] } {
   const out: EvidenceEntry[] = [];
+  const content: ContentLine[] = [];
   const lines = text.split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]!;
     if (line.trim() === "") continue;
-    const entry = upgradeEntry(JSON.parse(line) as EvidenceEntry);
+    const parsed: unknown = JSON.parse(line);
+    if (isContentLine(parsed)) {
+      const x = parsed as Record<string, unknown>;
+      const problem = contentProblem(x);
+      if (problem !== null) throw new Error(`line ${i + 1}: content line refused: ${problem}`);
+      content.push({ content: x.content as string, piece: x.piece as ContentLine["piece"], value: x.value });
+      continue;
+    }
+    const entry = upgradeEntry(parsed as EvidenceEntry);
     const problem = statementProblem(entry) ?? statementLinkProblem(entry, out);
     if (problem !== null) throw new Error(`line ${i + 1}: statement entry refused: ${problem}`);
     const opening = openingProblem(entry) ?? openingLinkProblem(entry, out);
     if (opening !== null) throw new Error(`line ${i + 1}: opening entry refused: ${opening}`);
     const timeCourse = timeCourseProblem(entry) ?? timeCourseLinkProblem(entry, out);
     if (timeCourse !== null) throw new Error(`line ${i + 1}: time-course entry refused: ${timeCourse}`);
+    const savedProblem = savedRunProblem(entry) ?? savedRunLinkProblem(entry, out);
+    if (savedProblem !== null) throw new Error(`line ${i + 1}: ${(entry as { kind: string }).kind} entry refused: ${savedProblem}`);
     out.push(entry);
   }
-  return out;
+  return { entries: out, content };
+}
+
+// The entries of a file; its content lines, if any, are left out.
+export function parseJsonl(text: string): EvidenceEntry[] {
+  return parseExport(text).entries;
 }

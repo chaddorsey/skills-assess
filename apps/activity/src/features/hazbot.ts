@@ -5,6 +5,7 @@
 import { Character, SpeechBubble, Stage, type DegradedReason } from "@hazbot/stage";
 import type { Point } from "@hazbot/contracts";
 import type { Surface } from "../surface";
+import { rehome, watchHome } from "./home-watch";
 import glbUrl from "../../../../assets/hazbot/hazbot.glb?url";
 import clipsUrl from "../../../../assets/hazbot/clips.json?url";
 import fontUrl from "../../../../packages/stage/public/font.json?url";
@@ -21,6 +22,8 @@ export interface Hazbot {
   // Where Hazbot rests: its foot point, in viewport pixels, measured now.
   homePoint(): Point;
   degraded(): { degraded: boolean; reason: DegradedReason | null };
+  // Stops following the home (the resize listener and the home's observer).
+  dispose(): void;
 }
 
 // Lower-left of the simulation frame, off the terrain (plan "Interaction defaults").
@@ -52,11 +55,12 @@ export async function mountHazbot(surface: Surface): Promise<Hazbot> {
   });
   stage.add(speech);
 
-  // The resting place moves with the layout.
-  window.addEventListener("resize", () => {
-    const h = homeOf(surface);
-    character.setHome(h.x, h.y);
-  });
+  // The resting place moves with the layout: on a window resize, and whenever
+  // the home's own box changes (Layout A: engine=causal narrows the home after
+  // Hazbot has mounted). A Hazbot resting at home goes with it (home-watch.ts).
+  const follow = (): void => rehome(character, homeOf(surface));
+  window.addEventListener("resize", follow);
+  const unwatch = watchHome(surface.home, follow);
 
   return {
     stage,
@@ -64,5 +68,9 @@ export async function mountHazbot(surface: Surface): Promise<Hazbot> {
     speech,
     homePoint: () => homeOf(surface),
     degraded: () => ({ degraded: stage.degraded, reason: stage.degradedReason }),
+    dispose() {
+      window.removeEventListener("resize", follow);
+      unwatch();
+    },
   };
 }

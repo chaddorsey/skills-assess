@@ -42,10 +42,11 @@ const oneRun = (): { r: EvidenceRecord; end: EvidenceEntry } => {
 const small: TimeCourseSeries = { points: 4, holes: 1, nonFinite: 0, area: [0, 1.23456, null, 2.0004], gauges: [[5.4683, 5.4683, 6, 7], [9.8, 9.9, 10, 10.1]] };
 
 describe("the time-course kind", () => {
-  it("is an evidence kind, placed before opening (which stays last)", () => {
+  // `opening` was last until the merge of saved-runs (docs/completion/MERGE-005-012.md); it is now 17, before plan 005's kinds.
+  it("is an evidence kind, placed just before opening", () => {
     expect(EVIDENCE_KINDS).toContain("time-course");
     expect(EVIDENCE_KINDS.indexOf("time-course")).toBe(16);
-    expect(EVIDENCE_KINDS.at(-1)).toBe("opening");
+    expect(EVIDENCE_KINDS.indexOf("opening")).toBe(17);
   });
 });
 

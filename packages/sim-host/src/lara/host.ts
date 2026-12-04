@@ -9,6 +9,15 @@
 // - `interactiveState` is stored, except the signals "nochange" and "touch".
 // - Every incoming message is recorded; an unknown type is recorded and
 //   otherwise ignored. Nothing here throws on a message.
+// - Plan 005, unit V1 (K8): each stored state is also reported with the count
+//   of end events (`SimulationEnded` log messages, or the `endEvent` option)
+//   received so far, and that count as it stood at the latest `hello`. The
+//   simulation sends a run's state after its end event, as a separate message,
+//   so the page can pair the state with the run whose end preceded it; and a
+//   state from a document that has logged no end yet (after the simulation's
+//   own Reload or a page change) has `ends === endsAtHello`, so it is paired
+//   with no earlier run. A hello marks a document; a second hello of the same
+//   document sets the same mark, so counting hellos is never needed.
 //
 // Returns plain data only (plan K2).
 import { ParentEndpoint } from "iframe-phone";
@@ -47,6 +56,19 @@ export interface LaraHostOptions {
   // simulation's (its adapter's `interactiveName`); the page always passes it.
   // Without it, wildfire's name, as before (`initInteractive` in messages.ts).
   readonly interactiveName?: string;
+  // Plan 005, V1: the log action whose arrival is counted for state reports.
+  // Without it, wildfire's `SimulationEnded`.
+  readonly endEvent?: string;
+}
+
+// One stored state, with where it arrived among the end events (plan 005, K8).
+export interface StateReport {
+  readonly state: unknown;
+  readonly at: number;
+  // End events received by this host before this state arrived.
+  readonly ends: number;
+  // `ends` as it stood when the latest `hello` arrived (0 before any).
+  readonly endsAtHello: number;
 }
 
 export interface LaraHost {
@@ -58,6 +80,14 @@ export interface LaraHost {
   state(): unknown;
   // Every message in and out, in order.
   messages(): readonly RecordedMessage[];
+  // Plan 005, V1 (additive). The latest state report (null before any).
+  stateReport(): StateReport | null;
+  // Called for each stored state, with its report; returns an unsubscribe.
+  subscribeState(listener: (report: StateReport) => void): () => void;
+  // Called after each `hello` has been answered; returns an unsubscribe.
+  // A load says hello once or twice (docs/completion/V0.md): whoever registers
+  // something per document must check the document, not count calls.
+  subscribeHello(listener: () => void): () => void;
   dispose(): void;
 }
 
@@ -116,6 +146,22 @@ export function createLaraHost(options: LaraHostOptions): LaraHost {
   const listeners = new Set<(event: StreamEvent) => void>();
   let state: unknown = null;
   let disposed = false;
+  const endEvent = options.endEvent ?? "SimulationEnded";
+  let ends = 0;
+  let endsAtHello = 0;
+  let report: StateReport | null = null;
+  const stateListeners = new Set<(report: StateReport) => void>();
+  const helloListeners = new Set<() => void>();
+  // A failing subscriber must not stop the host or the other subscribers.
+  const notify = (calls: readonly (() => void)[], what: string) => {
+    for (const call of calls) {
+      try {
+        call();
+      } catch (error) {
+        console.error(`LARA host: a ${what} subscriber threw`, error);
+      }
+    }
+  };
 
   const record = (direction: "in" | "out", type: string, content: unknown, at: number) => {
     messages.push({ direction, type, content, at, known: direction === "out" || isKnownClientMessage(type) });
@@ -142,16 +188,26 @@ export function createLaraHost(options: LaraHostOptions): LaraHost {
     onHello: () => {
       if (disposed) return;
       record("in", "hello", undefined, now());
+      endsAtHello = ends;
       send("initInteractive", initInteractive(state, options.interactiveName));
+      notify([...helloListeners], "hello");
     },
     onMessage: (type, content) => {
       if (disposed) return;
       const at = now();
       record("in", type, content, at);
       if (type === "log") {
-        if (isLogContent(content)) emit({ name: content.action, data: content.data, at });
+        if (isLogContent(content)) {
+          if (content.action === endEvent) ends += 1;
+          emit({ name: content.action, data: content.data, at });
+        }
       } else if (type === "interactiveState") {
-        if (!isStateSignal(content)) state = content ?? null;
+        if (!isStateSignal(content)) {
+          state = content ?? null;
+          report = { state, at, ends, endsAtHello };
+          const r = report;
+          notify([...stateListeners].map((l) => () => l(r)), "state");
+        }
       }
       // supportedFeatures, unlockQuestions, height and the rest: recorded
       // above, nothing more to do (the surface owns its own locks, plan K5).
@@ -171,10 +227,25 @@ export function createLaraHost(options: LaraHostOptions): LaraHost {
     events: () => events.slice(),
     state: () => state,
     messages: () => messages.slice(),
+    stateReport: () => report,
+    subscribeState(listener) {
+      stateListeners.add(listener);
+      return () => {
+        stateListeners.delete(listener);
+      };
+    },
+    subscribeHello(listener) {
+      helloListeners.add(listener);
+      return () => {
+        helloListeners.delete(listener);
+      };
+    },
     dispose() {
       if (disposed) return;
       disposed = true;
       listeners.clear();
+      stateListeners.clear();
+      helloListeners.clear();
       endpoint.dispose();
     },
   };

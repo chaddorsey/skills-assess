@@ -231,6 +231,24 @@ describe("nextPage through the dispatcher", () => {
     expect((await dispatch("script")).ok).toBe(true);
   });
 
+  // Plan 005, V8 (assessment A9; amendment 75): no `rung` entry inside a replay interval.
+  it("is rejected with one action-rejected while the replay viewer is open (by the record's own replay entries); the button is disabled too", async () => {
+    mount("a2p3");
+    startRun();
+    endRun();
+    record.append({ kind: "replay", item: "run:x:1", op: "opened", tick: 0 });
+    await flush();
+    const before = lastSeq();
+    expect(await dispatch("script")).toMatchObject({ ok: false, code: "refused", reason: PAGE_CHANGE_REFUSALS["replay-open"] });
+    expect(since(before).map((e) => e.kind)).toEqual(["action-rejected"]);
+    expect(q<HTMLButtonElement>("page-change-next")!.disabled).toBe(true);
+    expect(control.status()).toMatchObject({ blocked: "replay-open", enabled: false });
+    record.append({ kind: "replay", item: "run:x:1", op: "closed", tick: 0 });
+    await flush();
+    expect(q<HTMLButtonElement>("page-change-next")!.disabled).toBe(false);
+    expect((await dispatch("script")).ok).toBe(true);
+  });
+
   it("is rejected with one action-rejected while a statement card is unanswered, and while its picker (Wonder's frame) is open", async () => {
     mount("a2p3");
     startRun();

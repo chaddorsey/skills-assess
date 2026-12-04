@@ -36,8 +36,9 @@ describe("the synthetic records", () => {
 
 describe("claim states and experiences equal the committed expected files", () => {
   const all = loadedFixtures();
-  it("cover both simulations: 10 wildfire records, 8 flood records", () => {
-    expect(all.filter((f) => f.sim === "wildfire-model")).toHaveLength(10);
+  // 11 wildfire since the merge of saved-runs added engine/saved-and-attached.jsonl (docs/completion/MERGE-005-012.md).
+  it("cover both simulations: 11 wildfire records, 8 flood records", () => {
+    expect(all.filter((f) => f.sim === "wildfire-model")).toHaveLength(11);
     expect(all.filter((f) => f.sim === "flooding-model")).toHaveLength(8);
   });
   for (const f of all) {

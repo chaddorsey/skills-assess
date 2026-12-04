@@ -26,8 +26,10 @@ const answer = (o: Partial<Record<string, unknown>> = {}) => ({
 const dismissed = { kind: "opening", openingId: "wildfire-opening", phase: "dismissed", shownSeq: 3 } as const;
 
 describe("openingProblem", () => {
-  it("is its own kind of entry (the owner's Q6), the last of EVIDENCE_KINDS", () => {
-    expect(EVIDENCE_KINDS.at(-1)).toBe("opening");
+  // It was the last of EVIDENCE_KINDS until the merge of saved-runs (docs/completion/MERGE-005-012.md), which keeps
+  // each branch's kinds in their own order, claims-map's first: `opening` is eighteenth of 22.
+  it("is its own kind of entry (the owner's Q6), eighteenth of EVIDENCE_KINDS, after time-course", () => {
+    expect(EVIDENCE_KINDS.indexOf("opening")).toBe(17);
   });
 
   it("accepts the three phases as written, and ignores every other kind", () => {
