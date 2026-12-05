@@ -485,6 +485,18 @@ report. **It did** (see `docs/completion/013-N4.md`, "2026-12-05: applied, then 
 map's line to the sheet's "tour scripts" list. So the entry is not yet committed; the applied diff is kept in
 `docs/completion/013-N4-data/map-entry-applied.diff`.
 
+## Amendment 2026-12-05 (N4), by the orchestrator
+
+The map's line in the sheet's "tour scripts" list is the map row's own tour printed by the generator and is accepted as
+part of that row (the earlier stop condition was the orchestrator's and is met in spirit: every other row and line
+byte-identical). Apply `docs/completion/013-N4-data/map-entry-applied.diff`. **The fixture rule replacing N4's:** a
+change under `fixtures/claims-map/reach/` is accepted only if (a) it is an added `tour:affordance` item for `map`, or
+(b) it is an existing item whose `about` gains `"map"` and/or whose `feeds` gains an entry, with every previously
+present value still present and in the same order; nothing dropped or reworded; checked mechanically by
+`docs/completion/013-N4-data/check-map-fixtures.mjs`. Outcome: the rule is met (checker exit 0), but five existing
+tests not on D5's list fail with the entry applied, so it was reverted and awaits a ruling
+(`docs/completion/013-N4.md`, "2026-12-05 (second)").
+
 ## Amendment 2026-12-05, by the orchestrator
 
 Ruling on N1's bail-out (`docs/completion/013-N1.md`): apply the held step. Flood's adapter `regions` becomes
@@ -499,8 +511,9 @@ are.
 
 **Progress, 2026-12-05 (read the notes for detail):** N1 complete as amended: the adapter switch is applied
 (`docs/completion/013-N1.md`). N2's spec `apps/activity/e2e/flood-places.spec.ts` is written, not run
-(`docs/completion/013-N2.md`). N4: the owner approved the tour (ruling above); applying it changed the sheet's "tour scripts" list
-as well as the map row, so per the orchestrator's condition it was reverted and awaits a ruling; before that, N4 was held because an empty owner answer fails the generator on an APPROVED file and
+(`docs/completion/013-N2.md`). N4: the owner approved the tour; the orchestrator accepted the sheet's tour-scripts line and set a fixture rule
+(met, checker exit 0); applied again it fails five existing tests not on D5's list, so it is reverted and awaits a ruling
+(`docs/completion/013-N4.md`, "2026-12-05 (second)"); before that, N4 was held because an empty owner answer fails the generator on an APPROVED file and
 the regenerated sheet is an owner's review sheet (`docs/completion/013-N4.md`, with the exact proposed entry); its spec
 `apps/activity/e2e/flood-map-tour.spec.ts` is written, not run.
 
