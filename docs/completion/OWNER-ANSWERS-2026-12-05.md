@@ -105,3 +105,54 @@ the design already has. The revisit move stands, with "Why?" added.
 - Still owed to the owner for wording approval: glosses and keys (c1), resource cards (c3), the "about this model"
   note (c4), the opening's scenario text (c5), the reworded ST-F-032 and its separated reason (c9), the "Why?" prompt
   and the evidence request's interface wording (e1, e2).
+
+---
+
+# Second round, 2026-12-05: 19 decisions from the offline check (E2) and the build plan (plan 018)
+
+Put to the owner on the same private review page after plan 018 was drafted (`754f855`); the owner said in chat
+"Answered the open decisions now" and the answers were read back from the page's store the same day. Notes are the
+owner's words, verbatim. "Approve" means the recommendation as stated. The ids in brackets are plan 018's own
+decision numbers ("Owner decisions needed").
+
+| Id | Decision (plan 018) | What was recommended | Answer | Owner's note (verbatim) |
+|---|---|---|---|---|
+| g1-readings (D12) | The orchestrator's readings of e1 and e2: the page's stance surface asks for evidence; "Why?" follows every stance; a reply raises no tier until something reads free text | Confirm all three | **All three are right** | |
+| g2-no-run-stance (D1) | Agree or Disagree may be saved with "None of these" or "I haven't seen it yet", reusing the approved "Which run is your evidence?" | Yes | Approve | |
+| g3-unfinished-runs (D2) | A run stopped or paused after it showed enough for the claim may be picked, labelled differently | Yes | Approve | |
+| g4-cannot-show (D6) | For claims no Flood Explorer run can show: "Why?" only, no run picker, a link to the "about this model" note | Yes | Approve ("Why?" only) | |
+| g5-why-opening (D16) | Ask "Why?" once at the opening, after the first question | Once, after the first question | **Other** | "If we already have three questions in the opening, we don't need a \"Why?\" there." |
+| h1-budget (D4) | Two moves a page visit, one card, none while a run runs, 20 s quiet; "Why?" and the evidence request do not count | Approve | Approve | |
+| h2-priority (D5) | Order: bring a claim back; card at a telling moment; suggested comparison; point at a display; point at the time slider; offer a first run | Approve | Approve | |
+| h3-moment-check (D3) | (a) a separate check for moves at a seen-enough moment; (b) change the reach rule; (c) drop the moves | (a) | Approve (a) | |
+| h4-pair-side (D7) | When a claim and its rival could both be posed at one moment: one card, the science side | Science side | **Other** | "I'm not sure I understand — but when there are family signs posted, there should be a variety of views and generally one that could be properly supported and one compelling one that is not correct/supported/-able" |
+| h5-pause-cards (D8) | A card may show at a pause past the peak; a card still held at leave is offered on return | Both | Approve (both) | |
+| h6-first-run (D9) | Keep the wordless point at Start | Keep | Approve | |
+| h7-ladder (D14) | Look; point with a ring from where the robot stands; walk to the standing spot and point with a ring, or repeat step 2 with an encouraging gesture | Approve | Approve | |
+| h8-moves (D10, D11, D13) | The new moves, the trigger names, and the per-claim seen-enough conditions as product rules | Approve all | Approve | |
+| i1-open-page (D15) | One open page: present map first; rain, storm length, starting water level free; up to 10 levees; graph and three gauges; map switching only when no run is running | Approve | Approve | |
+| i2-plan | Start the build (plan 018), everything behind switches, review gate before anything is on | Start | **Start the build** | |
+| j1-032-reason | The separate reason claim for ST-F-032: Draft A "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while." or Draft B (saturated ground) | Draft A | Approve (Draft A) | "This is the observation -- working with the Lab model would provide room for the B version or a bare mechanism, I'd think" |
+| j2-015-arms | ST-F-015 needs a run in all three periods | All three | Approve | |
+| j3-22366 | Recompute the keyed-item tables after "Both sides" became defensible; mark the old figures superseded | Recompute | Approve | |
+| j4-rain-misconception | MC-F-rain-only-in-river is recorded as not testable in the Flood Explorer; it waits for the Lab model | Accept | Approve | |
+
+## How the three "other" answers are being applied (the orchestrator's readings; the owner may correct them)
+
+- **g5 (D16): no "Why?" at the opening.** The flood opening has two questions today (`packages/contracts/src/opening.ts`,
+  `FLOOD_OPENING.questions`: "know" and "wonder"), not three; the owner was told so. The reading taken: the opening
+  already asks enough, so plan 018 unit I3 builds the scenario caption only and no "Why?" box, and "including the
+  beginning" in answer e2 is met by "Why?" after a student's first stance. Wording rows W1-opening-know-why and
+  W1-opening-wonder-why are withdrawn.
+- **h4 (D7): not decided by the owner; the principle given is about family signs.** The owner's principle: where
+  family signs are posted there is a variety of views, generally one that can be properly supported and one compelling
+  one that cannot. The triads already work this way and plan 018 changes none of them. D7 itself is about the single
+  statement card at a seen-enough moment (the page poses one statement; a claim and its rival are two statements about
+  the same thing). The reading taken, built as a named rule so it is one place to change: the pair is one target, one
+  card per moment, the science side when both are poseable; **and where an approved sibling sign pair exists for the
+  claim on that page, the family's signs (both views) are preferred over the single card.** The second half is new,
+  follows the owner's principle, and is put back to the owner at the review gate (G1) with examples.
+- **j1: Draft A is approved as a statement; Draft B and a bare mechanism wait for the Lab model** (plan 016), where
+  saturated ground can be seen. Draft A enters the stores through the authored files as a new statement on node
+  K-LP-F-C4 (kind `mechanism`), as the sheet `docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md` section 3
+  proposed; the owner's remark that A "is the observation" is recorded on its record.

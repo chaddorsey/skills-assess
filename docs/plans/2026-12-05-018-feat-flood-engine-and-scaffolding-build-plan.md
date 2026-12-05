@@ -1,0 +1,873 @@
+---
+title: "feat: the flood engine and scaffolding, built behind switches (facts and tiers, the stance surface's evidence request and \"Why?\", brought-back claims, the situations table with fixes for E2's nine misfires, ring and walk, the wordless ladder, the open environment's supply, both lenses, offline regression, browser specs, a review gate)"
+type: feat
+status: active (the owner approved starting the build on 2026-12-05; see "Owner's answers, 2026-12-05")
+date: 2026-12-05
+---
+
+# Plan 018: build the flood engine and scaffolding (plan 015, unit E3)
+
+**DRAFT, written 2026-12-05 by a planning agent (Claude Opus 5.5) for the orchestrator (Claude Fable 5.2) and the
+owner, from read-only research in repo `/Users/chaddorsey/Dropbox/dev/hazbot`, worktree
+`/Users/chaddorsey/.hazbot-worktrees/claims-map`, branch `flood-chooser`, HEAD `7644a58`. Nothing in it has been
+started. It governs nothing until the owner approves it; after that, where this document and a goal statement differ,
+this document wins, and where it and the code differ, the code is the fact and the difference goes in a completion
+note.** It is plan 015's unit E3 ("a build plan ... the flood engine as its own plan, in units like wildfire's E0 to
+E10"). Plan 017 (the model behind Hazbot and the family) is ON HOLD by the owner: nothing here calls a model, and
+section "Doors kept open for plan 017" says what is kept readable for it.
+
+**The goal in one sentence:** build, behind switches that default off, the flood engine and scaffolding that plan 015's
+design specifies and the owner approved on 2026-12-05 (evidence tiers from what the simulation showed, a stance
+surface that asks "Which run is your evidence?" and "Why?" and never judges, claims brought back beside later runs, a
+situations table over the claims menu with a fix for each of the offline check's nine misfires, a wordless flood ladder
+that rings and walks, and the open environment's glosses, cards, note, opening, map switching and prerequisite layer),
+recording every act to both the critical-thinking rubric and the systems profile, then stop at a review gate before
+anything is on by default.
+
+## Start here (reading order for an agent with no history)
+
+1. This document, all of it. Then "Standing rules", "Boundaries" and "Bail-outs" twice. Then the unit you are given,
+   and every unit it names under **Depends on**.
+2. Plan 015, `docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md`: its "Handling rules" and every
+   section headed "Owner's …" (they hold the rulings this plan rests on, verbatim: evidence tiers; options 1 and 3 for
+   seen-enough; the new claims; the hold on ST-F-040; coding held part-way).
+3. `docs/completion/OWNER-ANSWERS-2026-12-05.md`: the owner's 38 answers. **e1** ("The interface asks -- the robot is
+   a wordless guide and encourager.") and **e2** ("Make sure we're asking \"Why?\" in all these cases including the
+   beginning. We want to hear at least something from students about rationale.") change the design; e3, e6, e7, e10,
+   c1 to c9, d1 to d5, f1 to f7, k3, l1 to l6, m1 to m4, p1 approve recommendations.
+4. The design, `docs/design/2026-12-05-flood-engine-and-scaffolding-design.md` (revised by unit E1c): sections 2, 2a, 4
+   to 11, 14 (its list of product changes, which this plan turns into units), 15 (what is still open) and 17 (wordings
+   W1 to W14, all DRAFT).
+5. The offline check: `docs/analysis/flood-data/E2-offline-check.md` (misfires M1 to M9, tables E2.0 to E2.7) and
+   `docs/completion/015-E2.md`.
+6. `docs/analysis/flood-data/E1b-concept-map.md` Part 4 and Part 5 (P1 to P4); `docs/completion/015-F1.md` (f4 to f7
+   and the ST-F-032 finding); `docs/pedagogy/SYSTEMS-REASONING-AND-PLAN-010.md` section 8 (rulings S1 to S9).
+7. Code, in this order: `apps/activity/src/engine/external/flood.ts` (`createFloodExternal`), `flood-triggers.ts`
+   (`createFloodTriggerReader`), `recorded.ts` (`createRecordedProposer`, `parseRecordedFile`), `flood-library.ts`;
+   `apps/activity/src/claims/reach.ts` (`deriveClaimsWithinReach`), `menu.ts` (`deriveTransitionMenu`), `pick.ts`
+   (`checkPick`), `snapshot-part.ts` (`buildClaimsPart`, `PAGE_SWITCHES`), `reveal.ts`, `state.ts`, `affordances.ts`;
+   `apps/activity/src/features/flood-statement.ts` (`floodRunChoices`, `floodRunOpen`, `floodPoseProblem`,
+   `mountFloodStatement`), `statement.ts` (`createStatementCard`, `citedDraft`), `statement-words.ts`, `opening.ts`,
+   `engine.ts` (`mountFloodChooser`, `knownSwitches`), `flood-facts.ts`, `ring.ts`, `bar-spot.ts`;
+   `apps/activity/src/engine/ladder/` (`index.ts`, `targets.ts`, `budget.ts`, `fade.ts`, `assist.ts`);
+   `packages/contracts/src/engine.ts` (`FLOOD_PROPOSAL_TRIGGERS`, `LADDER_RUNGS`, `ENGINE_BUDGET`, `EvidenceRef`),
+   `evidence.ts` (`StatementCitedEntry`, `OpeningAnswerEntry`, `TimeCourseEntry`), `actions.ts` (`SOURCES`,
+   `ACTION_SPECS`), `opening.ts` (`FLOOD_OPENING`), `claims/claim-moves.ts` (`MOVES`, `MOVES_NOT_BUILT`);
+   `packages/reporting/src/frameworks.ts` (`FRAMEWORKS`, `EVIDENCE_ITEM_KINDS`);
+   `apps/activity/src/sims/flooding-model/reporting/extractor.ts`;
+   `apps/activity/src/sims/flooding-model/data-replay/e2-offline.test.ts` (the E2 harness).
+8. Plans 014 (`docs/plans/2026-12-04-014-feat-flood-chooser-plan.md`; its "Step 3 without step 4" section is the
+   ladder analysis this plan's L1 and L2 build on) and 016 (`docs/plans/2026-12-05-016-feat-lab-water-model-linked-to-flood-explorer-plan.md`;
+   read only section 6 "Units" for the dependency map below; do not re-plan it).
+9. `tools/e2e/README.md` before any browser run.
+10. Progress is read from `docs/completion/018-<unit>.md` notes and the tests they name, never from memory of a session.
+
+## Why this plan exists
+
+Plan 015 asked for "an engine and scaffolding framing that echoes and ideally reuses our existing architecture in order
+to a) monitor student interactions with the simulation, b) elicit, solicit and monitor student claims, and c) monitor
+their claims in response to their interactions in a manner that ultimately scaffolds them into useful testing of claims
+in ways that are supported by evidence from runs -- ALL WHILE at the same time capturing students' interactions and
+choices in a way that provides ongoing evidence toward a running record of their critical thinking" (the owner,
+2026-12-05, verbatim in plan 015). Stage E designed it (E1, revised E1c), checked it offline (E2) and the owner
+answered the design's open decisions (OWNER-ANSWERS-2026-12-05). This plan is the build, in one-agent units, with the
+nine misfires E2 found fixed before any of it is on.
+
+## Current state, with evidence (read in code at HEAD `7644a58` unless marked)
+
+### What exists and is reused
+
+- **Flood facts** (plan 011): `apps/activity/src/sims/flooding-model/facts/` (`fold.ts`, `consulted.ts`,
+  `difference.ts`, `time-course.ts`, `thinking.ts`, `snapshot.ts`, `snapshot.schema.json`), behind `facts=1`
+  (`features/flood-facts.ts`).
+- **Claims map** (plan 012): claim state `claims/state.ts` `deriveClaimStates`, reveal `claims/reveal.ts`, experiences
+  `claims/experiences.ts`, reach `claims/reach.ts` `deriveClaimsWithinReach`, menu `claims/menu.ts`
+  `deriveTransitionMenu`, pick check `claims/pick.ts` `checkPick`, snapshot part `claims/snapshot-part.ts`
+  `buildClaimsPart`.
+- **Flood chooser** (plan 014): `FLOOD_PROPOSAL_TRIGGERS` in `packages/contracts/src/engine.ts` (run-started, run-ended,
+  setting-changed, graph-shown, tab-shown, map-layer-shown, levee-added, thinking-saved); `createFloodTriggerReader` in
+  `engine/external/flood-triggers.ts`; `createFloodExternal` in `engine/external/flood.ts` (every pick held to the menu
+  through `checkPick`, carried out through the single gate `dispatch({ source: "model" })`, a posing writes one
+  `support` and one `uptake`); `mountFloodChooser` in `features/engine.ts` behind `claims=1` with
+  `model=recorded:<name>`; `pose:flood-card` with the `proposal` channel only when `floodProposals` is set
+  (`claims/menu.ts` line 258 filters `rule` always and `proposal` unless `floodProposals`).
+- **The flood card** (plan 010 C13): `features/flood-statement.ts` `mountFloodStatement` behind `statements=1`, using
+  plan 007's card `features/statement.ts` `createStatementCard`.
+- **The opening** (plan 010 C11): `packages/contracts/src/opening.ts` `FLOOD_OPENING` (page a1p7; questions `know`,
+  `wonder`; `OPENING_QUESTION_IDS` also has `connect`, the system-view question of plan 012 G16), shown with
+  `opening=modal|beside`.
+- **The ring** (`features/ring.ts`, plan 004 S8) and the bar standing spot (`features/bar-spot.ts`, plan 012 FP,
+  owner ruling 17 of 2026-12-04).
+- **The ladder** (wildfire only): `engine/ladder/` with `LADDER_RUNGS` (rungs 1 to 5 wordless; 6 and 7 worded) and
+  `ENGINE_BUDGET` (6 per page visit, 20 s quiet, nothing above rung 2 during a run).
+- **Both lenses** (plan 010): `packages/reporting/src/frameworks.ts` `FRAMEWORKS = [CRITICAL_THINKING,
+  SYSTEMS_REASONING]` (systems indicators S1 to S6, no levels), `EVIDENCE_ITEM_KINDS` E1 to E15; flood's extractor
+  `apps/activity/src/sims/flooding-model/reporting/extractor.ts`.
+- **The E2 harness** `apps/activity/src/sims/flooding-model/data-replay/e2-offline.test.ts` (skipped unless
+  `HAZBOT_FLOOD_DATA` is set; writes only `/Users/chaddorsey/hazbot-data/flood/analysis/e2-out/`), its renderer
+  `tools/flood-data/e2-render.mjs`. Its output `e2-aggregates.json` on the data side has sha1
+  `a59e7b5b68977675ebf53bdad7c181985a6d39ac` (read 2026-12-05 by this agent with `shasum`; the E2 report gives the
+  prefix `a59e7b5b…`).
+
+### Corrections to the design, with their evidence (read the design's matching passages with these in mind)
+
+- **C1. Our record holds the time course only for runs that ended by themselves.** The design (section 4, first
+  paragraph) says "Our own record, unlike Concord's logs, holds the time course (plan 011 F7), so none of the analysis
+  harness's reconstruction is needed." In code, `features/flood-facts.ts` (header, plan 011 F7) appends a `time-course`
+  entry only in its handler of `SimulationEnded` with reason `ByItself`; `TimeCourseEntry` in
+  `packages/contracts/src/evidence.ts` says the same ("Written only ... at most one per run, tied to the run's end
+  entry"). `docs/completion/011-F6.md` section 4 measured that right after Restart the dataset's `points` has length 0.
+  A cut run's outcome at the cut is in the record (the fixture `fixtures/flooding-model/runs-start-restart.jsonl` has
+  `SimulationEnded` `{reason: "SimulationRestarted", outcome: {timeInHours, floodAreaAcres, ...gauge readings}}`), and a
+  pause's outcome is in `SimulationStopped` `{outcome: {timeInHours, floodAreaAcres, ...}}` (same fixtures), but
+  neither says where the peak was. Condition A ("past the flood's peak") therefore cannot be read live at a cut or a
+  pause from what is recorded today. Unit M0 measures whether the series can be read at a pause and at the cut message
+  before the reset; unit F2 is written for either answer.
+- **C2. The evidence request already half-exists, and the card cannot record a stance with nothing behind it.** The
+  design (section 5) calls the evidence request "new". In code the card already asks, after Agree or Disagree,
+  `pickRun: "Which run is your evidence?"` (`features/statement-words.ts`, `STATEMENT_CARD_WORDS`, approved by the owner
+  2026-12-01, plan 007 amendment 20), and an Agree or Disagree cannot be saved without a completed run:
+  `StatementCitedEntry.evidence` is typed `readonly [EvidenceRef, ...EvidenceRef[]]` (`evidence.ts`), `citedDraft` throws
+  "an agree or disagree cites at least one run" (`statement.ts`), and with no completed run the card says `noRunYet`
+  ("No run has finished yet, so there is no run to point to. You can wonder instead."). The picker offers completed
+  runs only (`floodRunChoices`, through `deriveRunCores(entries, floodRunLifecycle)`). So what e1 adds is: the two
+  extra choices ("None of these", "I haven't seen it yet"), a stance recordable without a run, and (if the owner
+  approves) unfinished runs that met a seen-enough moment as citable. W2's draft "Which run shows that?" duplicates an
+  approved string; decision D1 recommends reusing the approved one.
+- **C3. ST-F-032's card wording is already the observation alone.** The design's W8 asks for a rewording. Unit 015-F1
+  found (`docs/completion/015-F1.md`, "c9-032") that the card wording already is "A flood can keep going after the rain
+  stops.", confirmed by the owner 2026-12-03; the owed item is only the separate reason claim, on the sheet
+  `docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md`.
+- **C4. A paused run is still a run in progress, so the card cannot be posed at a pause.** `run-lifecycle.ts` (header:
+  "SimulationStopped (a pause ...)" changes no run) and `flood-statement.ts` `floodRunOpen` (open = started, not ended
+  or reset) mean `floodPoseProblem` refuses "a run is in progress" during a pause. E2's M6 proposal ("let
+  `paused-past-peak` carry the card") therefore changes one of the page's own posing rules: decision D8.
+- **C5. "Interface prompts recorded as a `support` with presenter `activity`" (design section 7) has no source to
+  use.** `SOURCES` in `packages/contracts/src/actions.ts` is `["script", "rules", "model"]`; a prompt that follows the
+  student's own act is chosen by none of them. The precedent for a question the activity asks that names no content is
+  the opening: its answers are stamped `prompted-neutral` with `supportSeq: null` and no support entry
+  (`OpeningAnswerEntry`, `evidence.ts`). This plan follows the precedent (technical decision TD3 below).
+- **C6. A menu can be derived only for a claim within reach, and reach excludes a claim already evidenced.**
+  `deriveTransitionMenu` throws "is not within reach" for such a claim (`claims/menu.ts`), and
+  `deriveClaimsWithinReach` adds the out-of-reach reason `evidenced` when the claim has produced or stated pieces
+  (`claims/reach.ts`). This is the mechanism behind E2's M1.
+
+## Technical decisions taken in this plan (each with the option rejected and why)
+
+- **TD1. Every addition is a separate layer or part behind an option, so that with the option off every pinned fixture
+  and both snapshot schemas keep their bytes.** Tiers are a layer beside claim state (`claims/tiers.ts`), not a new
+  field on today's pieces; seen-enough moments are their own fact list. *Rejected:* a `tier` field on every produced
+  piece (the design's wording, section 4.2): it would change every flood claims fixture under
+  `fixtures/claims-map/` and both schemas at once, and plan 015's owner decision (options 1 and 3) asks that "nothing
+  already built changes meaning". Where a unit must change a schema, it names the schema in its Files list and records
+  old and new sha1.
+- **TD2. A stance with no run is a new answer variant, not two entries.** `StatementUncitedEntry` (response agree or
+  disagree, `evidence: []`, `noEvidence: "not-seen-yet" | "none-of-these" | "cannot-show"`) beside the unchanged
+  `StatementCitedEntry`. *Rejected:* a separate `stance` entry followed by an `evidence-pick` entry: every reader of
+  statement answers (`engine/state/ideas.ts` `ideaState`, `claims/state.ts`, the reporting `statementDrafts`) would
+  have to join two entries, and an unanswered request would leave a stance with no outcome.
+- **TD3. "Why?" replies are their own entry kind, `rationale`, stamped `prompted-neutral`, `supportSeq: null`, no
+  support entry** (the opening's precedent, C5). Fields modelled on `OpeningAnswerEntry`: `stanceSeq` (the answer or
+  opening entry it follows), `question` (the words shown, frozen), `text`, `version`, `previousSeq`. A skip writes
+  nothing (design 5a: "skipping is recorded as no reply"). *Rejected:* a field on the stance entry (the record is
+  append-only and the reply comes after the stance is saved); a `support` per prompt (C5).
+- **TD4. One switch per feature, all off by default; new switch names are proposals, final in the unit that adds
+  them**, added to `PAGE_SWITCHES` in `claims/snapshot-part.ts` only by the unit that needs the menu to know them
+  (that changes both snapshot schemas: named in that unit). Proposed: `tiers=1` (needs `facts=1`), `ask=1` (the
+  evidence request's choices and "Why?" on the card; needs `statements=1`), `why-opening=1`, `revisit=1`,
+  `situations=1` (needs `claims=1` and `statements=1`; replaces the recorded file as the chooser's source),
+  `flood-ladder=1`, `glosses=1`, `resources=1`, `open=1` (the open flood page), and `drafts=1` (shows not-approved
+  wording, marked, for tests and the owner's review only).
+- **TD5. Not-approved wording is never rendered without `drafts=1`.** Every new student-facing string is a row of one
+  generated table with a status; `scaffoldWords(id, search)` returns the text only when the row is approved or
+  `drafts=1` is on, and a surface that gets null renders nothing for that element (so a feature whose wording is not
+  approved is invisible, not half-shown). Under `drafts=1` the element carries `data-wording="draft"` and a visible
+  "[draft]" mark. *Rejected:* shipping placeholders like "[W2]" to students; holding the build until approval (the
+  owner's approval would then be the last blocker).
+- **TD6. Moves at a seen-enough moment are checked by a moment check, not by reach** (if the owner chooses option (a)
+  of D3). `checkMomentPick(part, pick, moment)` accepts a pick whose claim is the moment's own claim (or its
+  counterpart, M4), whose page can reveal it (`ReachPageFact.reveals` of `in-full`, `in-part-only` or
+  `separate-page-piece`), whose move is on a menu derived for it with a new option `atMoment: true` (the menu's
+  within-reach assertion skipped for that claim only), with the channel and `notNow` rules unchanged. Everything else
+  keeps `checkPick`. *Rejected:* widening reach itself (option (b) of D3) as this plan's default, because reach's rule
+  is the owner's (G4 answer 2, "produced or stated pieces") and changing it re-pins every reach fixture.
+- **TD7. The S4 suppression and the attended tier read the current tab differently, on purpose.** For deciding
+  whether to point (S4, fix M5) a display already showing counts as attention; for the attended tier it does not,
+  because the owner's tier definition is that the student "did something that points at it" (plan 015, "Owner's
+  direction on evidence from unfinished runs", item 2) and the graph tab is open on load on every flood page
+  (`pages.json`: `activeTab: graph` on all nine).
+- **TD8. M7 and M9 are structural, not product choices.** S9 is a subset of S9b with the same move, and S6 leads to the
+  same interface prompt as any stance; folding them changes no move a student sees (M7). Live stances come from
+  single-statement cards, so S2 is narrowed to the claim of the last card answer, which is what M9 proposes (the
+  stand-ins' multi-claim answers do not exist live). Both are decided here and listed for the orchestrator's review.
+
+## The situations table, and the fix for each E2 misfire
+
+The table is the chooser's rules over the menu (answer e3, "Approve": "A situations table over the menu whose rows are
+about claims and evidence, applying to any claim, every move an approved statement or a wordless point"). Rows after
+the fixes (situation ids are the design's, section 7):
+
+| Row | Situation (facts and claim state) | Trigger | Move (menu move) | Narrowing |
+|---|---|---|---|---|
+| R-revisit | S9b (and S9 folded in, M7): seen-enough moment for a claim with an earlier stance | `seen-enough` | `revisit-stance` (new; the card poses it with W3, then "Why?") | once per claim per visit; priority 1 (M2) |
+| R-card | S7: seen-enough moment, no stance on the claim or its counterpart (M4) | `seen-enough` | `pose:flood-card` | one card per claim pair per moment (M4); priority 2 |
+| R-suggest | S2: run ended or cut with no seen-enough moment for the claim of the last card answer (M9) | `run-ended`, `run-cut` | `suggest-comparison` (new; a rival statement as a card) | once per claim per visit; priority 3 |
+| R-display | S4: seen-enough moment, no attention signal, the claim's display not already showing (M5) | `seen-enough` | `attend:hazbot` (point at the display; ladder rungs 1 to 3 when `flood-ladder=1`) | priority 4 |
+| R-slider | S1: run cut before any condition | `run-cut` (no condition met); `returned` after a run left open | `attend:hazbot` (point at the time slider) | priority 5 |
+| R-first-run | P0: no run yet on the page at the student's first act | first student act | `offer-first-run` (new; point at Start) | priority 6; D9 |
+| (none) | S3: several settings moved together | (fact only) | none (ruling S4, S7) | |
+| (interface) | S8, S5, S6 (folded, M7): a stance | `stance-given` | not an engine move: the stance surface's evidence request (D1, D6) and "Why?" | not counted against the budget if D4 is approved |
+
+The budget (design section 7; numbers E2 tested; decision D4): at most two engine moves per page visit, at most one a
+card, no card while a run is running (paused: D8), 20 s with no student act before any move, a wordless point dropped
+if the student does the thing first.
+
+For each misfire: the rule change, the alternative and why it is not recommended, the E2 number it must move, and the
+regression check (run by H1 on the harness's own copy of the rule, and by H2 on the product's code; "baseline" is the
+E2 table cell named).
+
+| # | Rule change proposed | Alternative considered, and why not recommended | E2 baseline | Regression check (exact) | Owner decision? |
+|---|---|---|---|---|---|
+| M1 | Picks made at a seen-enough moment about that moment's claim are checked by TD6's moment check (page can reveal it; move on its menu; usable now), not by reach | (b) a reach reading "evidenced, not attested": changes the owner's reach rule and every reach fixture; (c) leave reach and drop these moves: removes the moves the data argues for most | E2.4 (L3): `point-display-S4` accepted 0 of 527, all 527 refused "claim already evidenced"; `pose-card-S7` accepted fewer than 5 of 120 (105 refused evidenced); `revisit-S9b` "withheld" evidenced | In the E2.4 tables (L1 and L3) the column "refused: claim already evidenced" is 0 for `revisit-S9b`, `pose-card-S7`, `point-display-S4`; `point-display-S4` accepted under L3 is greater than 0 | **D3** |
+| M2 | The budget admits candidates in priority order revisit, S7 card, S2, S4, S1, P0 (the order E2 tested) instead of first come first served | a reserved slot for a revisit: not measured by E2, so its effect is unknown; first come first served: 62 of 504 revisits | E2.3: `revisit-S9b` delivered 62 of 504; with priority 348 | With M2 alone switched on, E2.3's "delivered" column equals E2.3's "delivered with priority order" column exactly: 348, 188, 532, 416, 115, 433 | **D5** |
+| M3 | The evidence request is asked only after a stance on a claim a Flood Explorer run can bear on (`FLOOD_CLAIM_MAP` reveal not `cannot-show`, and a statement with a claim record); for the rest "Why?" stands alone, and the card offers no run picker | (b) ask it with a third choice "the model can't show this" (would be a new student string and a choice that names the answer); (c) ask it always: 33% of requests (fully coded) have no right answer | E2.6: asked 3,793 (fully), 1,254 about a claim no run can show; 2,210 (partly), 1,122 | With M3 on: "about a claim no Flood Explorer run can show" = 0 on both rows; "asked" = 2,539 (fully) and 1,088 (partly); the "Why?" table's "answers with a stance" unchanged at 3,073 and 1,536 | **D6** |
+| M4 | A claim and its counterpart (`reveal.kind === "see-counterpart"` in `FLOOD_CLAIM_MAP`) are one target for S7 and S4: at most one card and one point per pair per moment; the card poses the knowledge side when both are poseable on the page | pose only the misconception side (the rival): S7's purpose is a claim the student has not stated, and the counterpart is in the table only through see-counterpart | E2.5: `ST-F-002` is the commonest S7 card, 52 of 120; S7 candidates 1,170 | With M4 on: no visit has an S7 card (or S4 point) for both members of a pair at one moment (count 0); S7 candidates strictly fewer than 1,170 | **D7** (which side) |
+| M5 | For S4, a display already showing counts as attention (the trigger reader's current tab, `flood-triggers.ts`) | leave as proposed: S4 points at the graph while the graph is showing (the tab is open on load) | E2.2: S4 480 visits (14.1%), 1,809 moments; refined 307 (9.0%), 833 | With M5 on: S4 = 307 visits and 833 moments (E2.2's refined line) | no (TD7) |
+| M6 | A card held by a running run may be shown at a pause past the peak (`paused-past-peak`); a card still held when the student leaves is offered at the next entry (`returned`) | at return only: E2 gives no count for returns of held cards, and the moment's state is gone by then | E2.3: 456 cards held until the student left (S7 123, revisit 61, S2 272); 1,659 pauses past the peak in 821 visits | With M6 on: the sum of "a run in progress until the student left" over the three card rows is strictly below 456; cards delivered while a run was running and not paused = 0 | **D8** (changes `floodPoseProblem` for paused runs, C4) |
+| M7 | S9 folded into S9b, S6 into the stance's interface prompts; both kept as recorded facts | keep them as rows: under 5% of visits each, and their moves are the same as S9b's and the stance's | E2.2: S9 0.5% of visits (30 fires), S6 2.3% (102 fires) | With M7 on: no delivered move names S9 or S6 as its situation; the fact counts stay 30 and 102; `revisit-S9b` candidates stay 504 | no (TD8) |
+| M8 | P0 kept as proposed: a wordless point at Start at the first act with no run, after the quiet interval | only at `returned` with no run: fewer offers, but students who never run on a first visit (25% of visits, design section 4.4) would get nothing on it | E2.3: 1,730 candidates, 1,185 overtaken by the student's own Start, 503 delivered | With every fix off except M8's chosen form: `offer-first-run-P0` delivered = 503 (kept) | **D9** |
+| M9 | S2 fires only after a single-statement stance (a card answer), about that statement's claim | keep "the claim last stanced on" over multi-claim stances: picks one claim of several crudely | E2.4: S2 cards about a claim the page cannot reveal: 41 (L1), 39 (L3) | With M9 on (stand-ins restricted to answers coded with exactly one claim): "refused: page cannot reveal the claim" for `suggest-S2` = 0 under L1 and L3 | no (TD8) |
+
+Every number above is from `docs/analysis/flood-data/E2-offline-check.md` as committed (tables E2.2 to E2.6). The
+"withheld" and "fewer than 5" cells stay suppressed in every report this plan writes (counts 1 to 4 never printed).
+
+## Units
+
+Every unit: writes `docs/completion/018-<unit>.md` with commands run, exit codes, counts, pinned values changed (old
+and new) and a "Not verified" section; stages with `git add --pathspec-from-file=<file>` (never `git add -A` or `.`);
+commits only on the plan's branch; runs **the gates** (section "Gates"). Models: **Opus** builds anything touching
+contracts, the record, the engine, the card or shared modules; **Sonnet** for generators, fixtures, sheets, measuring
+scripts and specs written to a stated scenario; **Fable** (the orchestrator) drafts wording and reviews every unit; a
+subagent's report is a claim until the orchestrator has checked it.
+
+### U0: baselines and the E2 anchor
+
+- **Goal:** record every baseline the later units compare against, and show the E2 harness still reproduces E2.
+- **Depends on:** nothing. Model: Sonnet.
+- **Files:** `docs/completion/018-U0.md` only.
+- **Rules:** run each gate at the base commit and record: tsc exit codes (contracts, sim-host, stage, reporting,
+  activity); vitest counts in each of the five (activity with `--maxWorkers=3`); `npm run -s test:scripts` counts;
+  `node scripts/check-no-notify.mjs`; `node scripts/pedagogy-check.mjs` count; gate C; replay sha1; sha1 of
+  `apps/activity/src/engine/external/snapshot.schema.json` and `apps/activity/src/sims/flooding-model/facts/snapshot.schema.json`.
+  Then run the E2 harness exactly as `E2-offline-check.md` "How to rerun" says, into a copy directory (set the
+  harness's output by copying `analysis/e2-out/` to `analysis/e2-anchor/` first; never overwrite E2's own files).
+- **Done when:** every value above is in the note; replay sha1 equals `12bd3575be05cb93bae6d8647ed61e31be975f00`; the
+  harness's new `e2-aggregates.json` has sha1 `a59e7b5b68977675ebf53bdad7c181985a6d39ac`. If it differs, bail out and
+  report both sha1s and the commits between `2f29b4a` and HEAD that touch `apps/activity/src/claims/` or
+  `apps/activity/src/sims/flooding-model/` — do not decide which is right.
+
+### W0: the wording table, its guard, and the owner's review sheet (EARLY: start with U0)
+
+- **Goal:** every student-facing string this plan needs exists as a draft row with a status, a generated sheet the
+  owner can mark, and a guard so no draft reaches a student.
+- **Depends on:** nothing. Models: Fable drafts the text; Sonnet writes the generator and sheet; Opus the guard.
+- **Files:** new `docs/pedagogy/store/authored/scaffold-wording-flood.json` (rows `W1` to `W15`, each `{ id, where,
+  text | null, status: "draft", source }`); new generator `scripts/pedagogy-scaffold-wording.mjs` and its
+  `.test.mjs`, writing `packages/contracts/src/statements/scaffold-wording-flood.ts` (`FLOOD_SCAFFOLD_WORDS`) and the
+  sheet `docs/pedagogy/review/flood-scaffold-wording-2026-12-xx.md` (date of the run); new
+  `apps/activity/src/features/scaffold-words.ts` (`scaffoldWords(id, search)`, TD5) and its test.
+- **Rows** (the design's section 17, plus W15): W1 "Why?" prompt, reply hint, skip control; W2 the evidence request's
+  two new choices ("None of these", "I haven't seen it yet"; the request itself reuses the approved `pickRun` if D1 is
+  approved); W3 the brought-back claim; W4 glosses and keys (one row per gloss, about fourteen; candidates from E1b
+  Part 4); W5 resource cards, one row per card (text, picture, licence status); W6 the "about this model" note; W7 the
+  opening's scenario caption; W8 the reason claim separated from ST-F-032 (C3: points at the existing sheet
+  `flood-st-f-032-rewording-2026-12-05.md`, not a new draft); W9 the risk words; W10 "floodplain"; W11 the four factor
+  names as labels; W12 "permeability"; W13 sibling sign wordings (risk, vulnerability, recurrence); W14 the
+  map-switching labels; W15 the label for an unfinished run in the picker (only if D2 is approved).
+- **Rules:** no statement wording (statements come only from `FLOOD_STATEMENTS`); nothing says right or wrong; no
+  forbidden word of plan 010 design rule 4 (the existing check in `features/sign-wording-length.test.ts` and
+  `claims/no-score.test.ts` are the patterns). The sheet is generated, never hand-edited; the owner's filled copy is
+  never regenerated.
+- **Done when:** the generator run twice gives identical bytes for both outputs; `scaffoldWords` returns null for
+  every row with status `draft` without `drafts=1` and the row's text with it (a test over every row id); a test
+  fails if any row has status `approved` without an `approvedBy` field naming the sheet and answer; pedagogy-check
+  passes; the sheet lists every row with its where, its draft and a blank for the owner.
+
+### W1: read the owner's marks back (whenever the owner returns the sheet; never blocks a build unit)
+
+- **Goal:** approved or edited rows become `approved`, verbatim, through the authored file and the generator.
+- **Depends on:** W0, and the owner's filled sheet. Model: Sonnet.
+- **Files:** `scaffold-wording-flood.json`, the generated table, `docs/completion/018-W1.md` (the owner's marks quoted
+  verbatim, per row).
+- **Done when:** every row the owner marked is `approved` with the owner's exact text (byte comparison against the
+  sheet's answer cell) and `approvedBy`; unmarked rows stay `draft`; no other row changed (diff of the JSON limited to
+  the marked rows). A mark that is not "approve" or an edit (a question, a "maybe") stays `draft` and is listed for the
+  orchestrator — do not interpret it.
+
+### M0: measure the live reads the facts need (browser)
+
+- **Goal:** settle C1 by measurement, and measure what the open page (P2) needs.
+- **Depends on:** U0. Model: Opus. Browser through `tools/e2e/run-queue.sh`, one run at a time.
+- **Files:** new `apps/activity/e2e/flood-live-reads-probe.spec.ts` (opt-in: runs only with `FLOOD_LIVE_PROBE=1`, as
+  `flood-dataset-probe.spec.ts` is a probe), `docs/completion/018-M0.md`, data under `docs/completion/018-M0-data/`
+  (model readings only; no student data exists in a browser run).
+- **Measurements** (each a value or a stated reason it could not be taken), on a2p1 with Heavy rain and storm 3 days
+  (B1's key `a2p1, heavy, 3, medium`: peak hour 95, rain stops hour 96):
+  (1) at a pause after hour 100: the length of `points` and whether it is a prefix of the natural-end series of the
+  same settings; (2) in the bridge's handler of `SimulationEnded` with reason `SimulationRestarted`: the length of
+  `points` (before the reset or after); (3) the same at a `SimulationReloaded`; (4) whether a scrub during a pause
+  changes `points` (011-F6 measured it only after a natural end); (5) for P2: whether the simulation can switch map
+  preset (past, present, future) without a frame reload, and if only by reload, what the record holds across it
+  (events, run state); (6) the hour at which the water-table line reaches the ground's top at the gauge on a2p6 High,
+  Heavy, Medium (the design quotes "hour 39", measured 2026-12-05; re-measure three times).
+- **Done when:** the probe ran with exit 0 once per measurement group (each run's start time, load and result in the
+  note); each measurement has a value or a reason. **Branch rule for F2, fixed now:** if (1) gives a prefix series,
+  F2 reads the series at pauses; if (2) gives the series before the reset, F2 reads it at cuts; for whichever is not
+  readable, F2 uses the recorded outcome only (conditions B, C, E without A's peak, "flooded" and "rain stopped" are
+  readable from `timeInHours`, `floodAreaAcres` and the gauges) and marks A unavailable for that path. If neither (1)
+  nor (2) is readable, bail out and report — do not decide (a generated peak table from our own runs is the obvious
+  alternative and costs many browser hours; that is the owner's call).
+
+### H1: the E2 harness with the nine fixes as switches (analysis only)
+
+- **Goal:** the offline check can run each fix alone and all together, and states each fix's numbers before any
+  product code is written.
+- **Depends on:** U0. Model: Opus. No browser; data side only; no student text read.
+- **Files:** `apps/activity/src/sims/flooding-model/data-replay/e2-offline.test.ts` (an environment variable
+  `HAZBOT_E2_FIXES`, a comma list of `M1`..`M9`, `all`, or empty; output to `analysis/e3-out/<fixes>/`, never to
+  `e2-out/`); `tools/flood-data/e2-render.mjs` (a `--dir` option); new `docs/analysis/flood-data/E3-fixes.md`
+  (aggregates only); `tools/flood-data/README.md` (one row).
+- **Rules:** with `HAZBOT_E2_FIXES` empty, the harness's code path is unchanged; each fix is the rule written in the
+  table above, nothing more; no threshold is chosen from the output.
+- **Done when:** with no fixes, `e2-aggregates.json` sha1 = `a59e7b5b68977675ebf53bdad7c181985a6d39ac`; each fix alone
+  meets its "Regression check" cell in the table above (for M2: the six exact values; for M3: 0, 2,539, 1,088 and the
+  unchanged 3,073 and 1,536; for M5: 307 and 833; for M7: 30, 102, 504; for M8: 503); `all` runs twice with identical
+  bytes; `E3-fixes.md` gives, for `all`, the E2.2 to E2.6 tables; `node tools/flood-data/check-no-ids.mjs
+  /Users/chaddorsey/hazbot-data/flood/flood-2517-completers-selection.json docs/analysis/flood-data/E3-fixes.md` exits 0.
+  A fix that cannot meet its exact cell: bail out and report both values — do not edit the expected number.
+
+### F1: seen-enough conditions as store data
+
+- **Goal:** each flood claim's seen-enough condition lives in the authored store and reaches the generated claim map.
+- **Depends on:** U0. Model: Opus (generator), Sonnet may enter the rows.
+- **Files:** `docs/pedagogy/store/authored/reveal-flood.json` (a `seenEnough` field per entry: one of `A`..`E` as
+  defined in the design's section 4.1, or `water-table-at-surface` for ST-F-034, or absent), `scripts/pedagogy-reveal.mjs`
+  and its test, `scripts/pedagogy-claims-map-table.mjs`, the generated `packages/contracts/src/claims/claim-map.ts`
+  (both schemas if `claim-map.ts` types feed them: named here).
+- **Rules:** the values are exactly the harness's `CLAIM_SEEN` (`e2-offline.test.ts`, the constant after "Seen-enough
+  groups") for its 22 claims, plus ST-F-034; each entry carries `awaitingReview: "plan 018 D13"` until the owner
+  answers D13 (the field exists on dependency edges, `reach.ts` reads `e.awaitingReview`).
+- **Done when:** a test asserts the generated table's `seenEnough` equals `CLAIM_SEEN` for the 22 claims; pedagogy-check
+  passes; with no reader of the new field, every fixture under `fixtures/` is byte-identical (gate C diff empty).
+
+### F2: live facts: seen-enough moments, visits, open runs, one visit rule
+
+- **Goal:** design section 4 items 1, 4, 5, 6 (and item 2's moment, without the tier: that is F3), as facts.
+- **Depends on:** M0, F1. Model: Opus.
+- **Files:** new `apps/activity/src/sims/flooding-model/facts/seen-enough.ts` and test; `features/flood-facts.ts`
+  (series read at a pause and/or cut, per M0's branch rule, written as a `time-course` entry with a new optional
+  `at: "pause" | "cut"` field, absent meaning natural end so existing entries keep their bytes); `packages/contracts/src/evidence.ts`
+  (that optional field); `facts/snapshot.ts` (a `seenEnough` part only with the option `tiers: true`) and the facts
+  schema (named); `engine/external/flood-triggers.ts` (the visit rule, item 6); new synthetic fixtures
+  `fixtures/flooding-model/facts-synthetic-a2p1-cut-past-peak.jsonl` and `facts-synthetic-a2p6-water-table.jsonl`
+  with `.facts.json` expectations.
+- **Rules:** one moment per claim per run, at its first meeting; a pair claim only when both runs met it; time-period
+  claims only when every arm is met (f5, as `reveal.ts` does); a moment's `how` is `cut`, `pause` or `natural end`;
+  never from elapsed time alone. Item 6: the triggers adopt the facts' rule for a leave-and-return.
+- **Done when:** the new fixtures give the literal moments written in the test (claim, condition, run, seq, how);
+  every existing `fixtures/flooding-model/*.facts.json` and `fixtures/claims-map/` file is byte-identical with the option
+  off; plan 014's `engine/external/flood-triggers.test.ts` passes UNEDITED (if item 6 changes any of its literal
+  counts, bail out and report the fixture, old and new count — do not edit the table); facts schema sha1 old and new
+  recorded.
+
+### F3: evidence tiers
+
+- **Goal:** design section 2 and 4.2 to 4.3: per claim, exposed, attended and attested pieces, kept side by side, and
+  the mismatch "cited does not match exposed".
+- **Depends on:** F2, I1. Model: Opus.
+- **Files:** new `apps/activity/src/claims/tiers.ts` (`deriveClaimTiers(entries, map, facts)`), test, synthetic fixture
+  `fixtures/claims-map/tiers-a2p1.jsonl` with `tiers-a2p1.expected.json`.
+- **Rules:** exposed = today's produced pieces plus seen-enough moments (each with its condition and `how`); attended
+  = an exposed piece with an attention signal in its run or before the next run (`tab-shown`, `map-layer-shown`,
+  `TimeSliderChanged` after the run, a pause while the condition holds; never a tab showing on load, TD7); attested =
+  a cited answer (`StatementCitedEntry`) whose cited run holds an exposed piece of the statement's claim; a cited run
+  with no such piece is a `mismatch` entry; an uncited answer (`StatementUncitedEntry`) is `stated-nothing-behind`.
+  Every piece keeps its assistance stamp. No score, no level.
+- **Done when:** the fixture's expected file is met literally; `claims/no-score.test.ts` and `reach-no-score.test.ts`
+  pass UNEDITED and are extended to the new module's output (a new test, the old ones unedited); every pinned claims
+  fixture is byte-identical.
+
+### F4: stance history, path positions, and the snapshot part
+
+- **Goal:** design sections 6 and 9: per claim the stance history (with rationale links), the path position P0 to P6
+  or "stated, nothing behind it", and the claim kind; all in the flood snapshot under `tiers: true`.
+- **Depends on:** F3, I1. Model: Opus.
+- **Files:** new `apps/activity/src/claims/stances.ts`, `claims/path-position.ts`, tests; the claim kinds reach the
+  activity through a generated contracts table (new output of `scripts/reporting-claim-kinds-table.mjs`, or a new
+  generator; `docs/pedagogy/store/authored/claim-kinds.json` is the source); `claims/snapshot-part.ts` (the part under
+  an option) and both schemas (named); fixture expectations for `tiers-a2p1`.
+- **Rules:** positions exactly as the design's section 6 table and as E2's method defines them (P3 = several settings
+  moved together with no one-factor pair; P6 = a stance linked to evidence that fits the claim's kind); an across-period
+  claim with one arm is P2 (f5). A rival stance is recorded as the stance it is, no label of error.
+- **Done when:** literal positions per claim on the fixture; the activity does not import `@hazbot/reporting` (the
+  boundary test `sims/reporting-boundary.test.ts` passes UNEDITED; if the kinds can reach the activity only through
+  reporting, bail out and report); both schema sha1s recorded old and new; every pinned fixture byte-identical with the
+  option off.
+
+### I1: record contracts: the uncited stance and the rationale entry
+
+- **Goal:** TD2 and TD3 in `packages/contracts`, the record, its upgrade and its parser.
+- **Depends on:** U0; D1 for the uncited variant (the rationale entry does not wait for D1). Model: Opus.
+- **Files:** `packages/contracts/src/evidence.ts`, `apps/activity/src/evidence/record.ts`, `upgrade.ts`, `export.ts`
+  (parser), `engine/state/ideas.ts` (an uncited answer is a stance like any other), `claims/state.ts` (an uncited
+  answer is a stated piece with no run), tests, `fixtures/claims-map/stance-uncited-synthetic.jsonl`.
+- **Done when:** every existing `fixtures/**/*.jsonl` round-trips through the parser byte-identically; the synthetic
+  fixture loads without refusal; `deriveFloodFacts` on it equals the same record with the new entries removed; the
+  replay sha1 and both schema sha1s are unchanged unless named; the parser refuses a `rationale` entry whose
+  `stanceSeq` names no stance or opening answer.
+
+### I2: the card: the evidence request's choices and "Why?"
+
+- **Goal:** answers e1 and e2 on the flood card: after Agree or Disagree the approved picker with "None of these" and
+  "I haven't seen it yet" added (D1), unfinished runs that met a moment if D2 is approved, no picker for a claim no run
+  can show (M3, D6), and "Why?" after every answer (Agree, Disagree, Wonder, the opinion answer), never required.
+- **Depends on:** I1, W0, F2 (for D2's runs). Model: Opus.
+- **Files:** `features/statement.ts` (`createStatementCard` options: `evidenceChoices`, `askWhy`), `statement-words.ts`
+  (unchanged: the approved table is not edited; new strings come only through `scaffoldWords`), `features/flood-statement.ts`
+  (behind `ask=1`), tests; e2e `apps/activity/e2e/flood-ask.spec.ts` (with `drafts=1`).
+- **Rules:** wildfire's card behaviour unchanged (its specs pass unedited); without `ask=1` the flood card is exactly
+  today's; Hazbot says nothing (no `say`; e1); a skipped "Why?" writes nothing; a reply is never shown back with any
+  judgement.
+- **Done when:** unit tests: each answer kind followed by a `rationale` only when the student writes one; "I haven't
+  seen it yet" writes one `StatementUncitedEntry` with `noEvidence: "not-seen-yet"` and `assistance:
+  "prompted-content"`; for a statement whose claim is `cannot-show`, no picker; with every W row `draft` and no
+  `drafts=1`, the card renders exactly today's DOM (snapshot test). `flood-ask.spec.ts` passes once through
+  `tools/e2e/run-queue.sh 018-I2 flood-ask`; `statement.spec.ts`, `statement-two-runs.spec.ts`,
+  `statement-opinion.spec.ts`, `flood-statement.spec.ts` pass UNEDITED, one queued run each.
+
+### I3: the opening: its scenario caption and "Why?"
+
+- **Goal:** answer c5 (the opening names the river town and the coming storm) and e2 at the beginning ("including the
+  beginning"), and "Why?" after the system-view question where a page asks it.
+- **Depends on:** I1, W0. Model: Opus (contracts), Sonnet for the spec.
+- **Files:** `packages/contracts/src/opening.ts` (an optional scenario caption id, text only through `scaffoldWords`
+  W7), `features/opening.ts` (behind `why-opening=1`), tests; e2e extension as a new file
+  `apps/activity/e2e/opening-why.spec.ts`.
+- **Rules:** `FLOOD_OPENING`'s approved captions and questions are not edited; where "Why?" is asked at the opening is
+  decision D16 (default built: after `know` only, switchable to after each).
+- **Done when:** `opening.test.ts` and `opening.spec.ts` pass UNEDITED; with the switch on and `drafts=1`, the record
+  gains one `rationale` per reply with `stanceSeq` = the answer's seq; with W7 `draft` and no `drafts=1` no caption
+  element exists.
+
+### I4: bringing a claim back beside a later run
+
+- **Goal:** design section 5, "Bringing a claim back": the card shows the student's earlier stance beside the new run
+  (W3), then the evidence request and "Why?"; the reply is a new stance linked to the earlier one.
+- **Depends on:** F2, F4, I2. Model: Opus.
+- **Files:** `features/statement.ts` (a `revisit` view: earlier stance, the new run), `features/flood-statement.ts`
+  (`revisit(id, runRef, supportSeq)` behind `revisit=1`), `claims/stances.ts` (the link), tests; e2e
+  `apps/activity/e2e/flood-revisit.spec.ts`.
+- **Rules:** posed only through the flood external (S2 of this plan) or the debug handle, under `floodPoseProblem` (as
+  changed by D8 if approved); Hazbot may ring the card (a `pulse` on a page anchor, if the vocabulary allows a page
+  anchor; else nothing) and never speaks.
+- **Done when:** a unit test on a synthetic record (stance, later seen-enough moment, revisit, new answer) gives the
+  literal linked pair in `stances.ts`'s output; `flood-revisit.spec.ts` passes once queued.
+
+### T1: the new triggers
+
+- **Goal:** design section 7's triggers as a second flood trigger list.
+- **Depends on:** F2; D11 for the names (built with E2's names; a rename is a one-line change). Model: Opus.
+- **Files:** `packages/contracts/src/engine.ts` (`FLOOD_SCAFFOLD_TRIGGERS`: `seen-enough`, `run-cut`,
+  `paused-past-peak`, `stance-given`, `page-entered`, `page-left`, `returned`; `FLOOD_PROPOSAL_TRIGGERS` unchanged),
+  `engine/external/flood-triggers.ts` (a reader option `scaffold: true`), tests.
+- **Rules:** `run-ended` stays (design section 7); a natural end that meets a condition fires `run-ended` then
+  `seen-enough` with `how: "natural end"`. `page-entered` acts on nothing visible before the simulation is drawn (plan
+  014 D-B rejected it as a pointing moment for that reason): it is for facts and for `returned`.
+- **Done when:** plan 014's `flood-triggers.test.ts` passes UNEDITED; the new triggers' counts on the F2 fixtures are
+  literal in the test; `parseRecordedFile(json, FLOOD_PROPOSAL_TRIGGERS)` still rejects the new names (recorded files
+  are unchanged).
+
+### S1: the situations table, the scheduler and the moment check (pure)
+
+- **Goal:** the table in section "The situations table" with every fix, as data plus two pure modules.
+- **Depends on:** F4, T1, H1; D3, D4, D5, D6, D7, D8, D9, D10 answered (each built as an option whose default is the
+  recommendation and whose other value is the alternative, so an answer different from the recommendation is a
+  configuration change, not a rebuild). Model: Opus.
+- **Files:** new `apps/activity/src/engine/external/flood-situations.ts` (rows), `flood-scheduler.ts` (budget, priority,
+  quiet, held cards, drop when done unaided), `claims/pick.ts` (`checkMomentPick`, TD6), `claims/menu.ts` (option
+  `atMoment`), `packages/contracts/src/claims/claim-moves.ts` (rows `revisit-stance`, `suggest-comparison`,
+  `offer-first-run`, channels `["rule"]` on flood, behind D10), `claims/menu.ts` (`floodRules` option: keep `rule` on
+  flood only with it), tests.
+- **Rules:** pure (no DOM, no clock: time comes in as entries' `at`); every move is an approved statement or a
+  wordless point; the interface prompts are not moves; nothing here writes words.
+- **Done when:** unit tests reproduce, on synthetic records, one case per row and per fix (the case named after the
+  misfire, e.g. "M4: one card per pair"); with `floodRules` absent every menu fixture is byte-identical;
+  `claims/moves.test.ts`, `menu.test.ts`, `pick.test.ts`, `flood-proposals.test.ts` pass UNEDITED, or the only edits
+  are enumerations of moves, each listed old and new in the note.
+
+### S2: on the page: the situations drive the flood chooser
+
+- **Goal:** behind `situations=1` (with `claims=1` and `statements=1`), the flood external takes its picks from S1 at
+  T1's triggers instead of a recorded file, records each pick's situation, and carries it out through the single gate.
+- **Depends on:** S1, I2, I4. Model: Opus.
+- **Files:** `features/engine.ts` (`mountFloodChooser` accepts a situations source), `engine/external/flood.ts`
+  (supports from a situation carry `source: "rules"`, `decisionKey: "<row>:<triggerSeq>"` as wildfire's policy does),
+  `features/inspector/mount.ts` (header names the source), tests; e2e `apps/activity/e2e/flood-situations.spec.ts`.
+- **Rules:** a pick that fails `checkPick` or `checkMomentPick` is one `action-rejected`, as today; no pick carries
+  words; every dispatched action is below the `operate` tier; nothing presses a simulation control.
+- **Done when:** with `situations=1` absent, `flood-chooser.test.ts`, `flood-chooser.spec.ts` and `claims-demo.spec.ts`
+  pass UNEDITED; `flood-situations.spec.ts` on a2p1: a Heavy, 3-day run watched past hour 96, paused: within 25 s the
+  record gains exactly one `support` with `source: "rules"` and a `decisionKey` naming R-card or R-display (the test
+  names which, from the synthetic expectation), and no `action-dispatched` has tier `operate`.
+
+### L1: generalise the ladder (no wildfire change)
+
+- **Goal:** plan 014's "Step 3 without step 4", L1, now approved by answer e7: `createLadder` takes an optional target
+  table and run lifecycle, defaults wildfire's.
+- **Depends on:** U0. Model: Opus. Can run in parallel with everything before S2.
+- **Files:** `apps/activity/src/engine/ladder/index.ts`, `targets.ts`, `budget.ts` (only if the lifecycle reaches it).
+- **Done when:** `engine/ladder/ladder.test.ts`, `targets.test.ts`, `idea-target.test.ts` and every
+  `engine/*.test.ts` pass UNEDITED; gate C diff empty; replay sha1 and both schema sha1s unchanged.
+
+### L2: the wordless flood ladder, ring and walk
+
+- **Goal:** answers e6 and e7: rungs 1 to 3 on the nine flood affordances with an anchor (plan 014's L2 list),
+  uptake read from the approved affordance table, help-following acts stamped `cued`; every pointing move rings; a walk
+  to the standing spot where one exists (D14).
+- **Depends on:** L1, S2; D14. Model: Opus.
+- **Files:** new `engine/ladder/flood-targets.ts`; `packages/contracts/src/engine.ts` (`FLOOD_LADDER_TARGET_IDS`,
+  separate from `ENGINE_TARGET_IDS`); `evidence.ts` (`SupportEntry.target` widened, type only);
+  `claims/claim-moves.ts` (`ladder:flood-<affordance>` rows, `where` flood, behind D10);
+  `engine/external/flood.ts` (route those picks to the ladder; bind its `assist` only when `flood-ladder=1`); tests;
+  e2e `apps/activity/e2e/flood-ladder.spec.ts`.
+- **Done when:** plan 014's L2 "Done when" list, verbatim in scope (rung 1 climbs to 3 and times out with one `uptake`
+  per `support`; a student `StormDurationUpdated` during rung 2 ends it `taken` and is stamped `cued` with that
+  support's seq; the next episode starts at rung 1; a refused seventh start; rung 3 refused during an open run);
+  every pointing action in the record is accompanied by a `pulse` on the same anchor; with D14's walk, Hazbot's foot
+  is at the `bar-spot.ts` position for bar controls (the existing bar-spot tests' tolerance); `flood-ladder.spec.ts`
+  passes three counted times, queued; screenshots of each rung to `docs/completion/018-L2-shots/`.
+
+### P1: the store: the prerequisite layer, and the three gates removed (answer c8)
+
+- **Goal:** E1b Part 5 P1's `K-F-PRE-<name>` nodes and `needs-idea` / `needs-reading` edges, never gating; and the three
+  gates E1b P4 names removed (ST-F-011 requiring ST-F-008 becomes order-only, with the two readings as `needs-*`
+  edges; ST-F-028 requiring `EXP-F-met-flood-diamond` removed from gating; ST-F-027 requiring
+  `EXP-F-changed-one-setting` replaced by `needs-reading` of the period maps).
+- **Depends on:** U0. Models: Sonnet enters rows from `tools/flood-data/concept-map.json`; Opus changes the
+  generators and `reach.ts` if an edge kind needs reading.
+- **Files:** `docs/pedagogy/store/authored/dependencies-flood.json` and/or `knowledge-edges-flood.json` (whichever
+  holds edges of this kind: decided by reading `scripts/pedagogy-dependencies.mjs` first, stated in the note), the
+  generators, generated `claim-paths.ts`, `claims/reach.ts` (a `needs-*` edge never enters `requires`), the reach
+  fixtures that legitimately change (each listed with the claim and the change).
+- **Done when:** a test asserts no `needs-*` edge has `gates: true`; on every reach fixture, the only changes are the
+  three claims' `requires` lists and their consequences (in or out of reach, menus), each listed; pedagogy-check passes.
+
+### P2: the open flood page and map switching (answers c2, c6)
+
+- **Goal:** one open page for our own environment (decision D15), its "to start" set, and switching between the three
+  maps.
+- **Depends on:** M0 (measurement 5), D15. Model: Opus.
+- **Files:** `apps/activity/src/sims/flooding-model/pages.json` (one new page, behind `open=1`; its params from D15),
+  `packages/contracts/src/sims/flood-page-table.ts`, the map switch control in our page's column (labels W14), tests;
+  e2e `apps/activity/e2e/flood-open.spec.ts`.
+- **Rules:** the nine module pages are unchanged; a switch is refused while a run is running (as l2 for the Lab
+  model); each run's arm (its period) is recorded as today (f5).
+- **Done when:** `page-table.test.ts` passes with the new page listed; `flood-open.spec.ts` switches past to future
+  and back with a run on each, and the record yields two runs with different `activeTimePeriod`; `flood-boots.spec.ts`
+  passes UNEDITED. If M0 found switching possible only by a frame reload that loses the record's run state, bail out
+  and report — do not decide.
+
+### P3: glosses and keys at first use (answers c1, d2, d3, d4)
+
+- **Goal:** the first use of a control or display brings its gloss or key, once (design 6a's rule); "floodplain" only
+  after flooding was seen there (d2); the factor names as labels only (d3); "permeability" on the map key (d4).
+- **Depends on:** W0, F2, P2. Model: Opus.
+- **Files:** new `apps/activity/src/features/glosses.ts` (behind `glosses=1`; a small caption beside the anchor,
+  positioned as `ring.ts` polls the bridge's anchor lookup, never over a control), tests; e2e
+  `apps/activity/e2e/flood-glosses.spec.ts` (with `drafts=1`).
+- **Done when:** a unit test: each gloss shows at the first matching student event and never again on the page visit;
+  "floodplain" never before a seen-enough moment with flooded area; with W4 rows `draft` and no `drafts=1` nothing
+  renders; the spec passes queued; no gloss element overlaps any anchor's rectangle (measured in the spec).
+
+### P4: resource cards, the "about this model" note, recurrence with a data card (answers c3, c4, c7, d1, d5)
+
+- **Goal:** cards and the note in our page's column, brought up by the family (a sibling looks or points at the card's
+  place) when the student's path reaches the idea or a stance needs an outside idea; recurrence and risk raised as
+  sibling claims with their rivals (ST-F-037 against ST-F-038; ST-F-013 against ST-F-012 and ST-F-016), never as
+  testable by a run.
+- **Depends on:** W0, P1, F4. Model: Opus.
+- **Files:** new `apps/activity/src/features/resources.ts` (behind `resources=1`), the content table (generated from
+  the W5 and W6 rows), triads only through `docs/pedagogy/store/authored/triads-flood.json` and its generator (new
+  triads only; approved ones unchanged), tests; e2e `apps/activity/e2e/flood-resources.spec.ts`.
+- **Rules:** never Hazbot, never as a correction; a card whose picture's licence is not established (E1b P3) is not
+  built.
+- **Done when:** unit tests on synthetic records: the card is offered only after its trigger and at most once per visit;
+  no card is offered as a reply to a stance it contradicts (a test with a rival stance); the spec passes queued. If a
+  sibling cannot point at an element of our page without a new action type or target kind, bail out and report (an
+  action is never added in this plan).
+
+### R1: recording to both lenses
+
+- **Goal:** design section 10's items, written by flood's extractor, each to the critical-thinking rubric and the
+  systems profile where it bears on both, unscored, never negative.
+- **Depends on:** I1, F3, F4. Model: Opus.
+- **Files:** `apps/activity/src/sims/flooding-model/reporting/extractor.ts` and its tests, `packages/reporting/src/`
+  only for new item facets (no new framework, no new indicator: `FRAMEWORKS` unchanged), fixtures
+  `fixtures/claims-map/tiers-a2p1.jsonl` reused.
+- **Rules:** a skipped "Why?" is not an item (ruling S4); a reply is an item of kind E5 "Written reasoning", recorded
+  only; the uncited "I haven't seen it yet" followed by the testing run is E4 with the run `cued`; a linked stance pair
+  is E6 "Revision"; "a named limit of the model" (S6) for "I haven't seen it yet" on a claim no run can show.
+- **Done when:** literal items per fixture in the test; `packages/reporting` tests and `boundaries.test.ts` pass
+  UNEDITED; `ct-report.spec.ts` passes UNEDITED, queued.
+
+### H2: offline regression through the product's code
+
+- **Goal:** the E2 harness, with every fix on, using the product's `flood-situations.ts`, `flood-scheduler.ts` and
+  `checkMomentPick` in place of its own copies; then the same E2 tables re-run.
+- **Depends on:** S1, H1, F2, F3, F4. Model: Opus.
+- **Files:** `e2-offline.test.ts` (a switch `HAZBOT_E2_PRODUCT=1`), `docs/analysis/flood-data/E3-regression.md`.
+- **Done when:** at one commit, `HAZBOT_E2_FIXES=all` with and without `HAZBOT_E2_PRODUCT=1` give byte-identical
+  `e2-aggregates.json`; every "Regression check" cell of the fixes table holds; two runs identical; `check-no-ids.mjs`
+  exits 0 on the new document. A difference between the harness's copy and the product: bail out and report the first
+  differing table cell — do not change either to match.
+
+### X1: the milestone spec and the unedited suite
+
+- **Goal:** one scripted student path on a2p1 with every switch on and `drafts=1`: a Heavy 3-day run watched past the
+  peak and paused; the card posed by R-card; Agree citing run 1; a "Why?" reply; a second run cut early; Hazbot's
+  slider point with a ring; "I haven't seen it yet" on a second card; the run it names; the claim brought back; the
+  record's tiers and items as the synthetic expectation says.
+- **Depends on:** S2, I2, I3, I4, L2, P3, P4, R1. Model: Sonnet writes the spec to this scenario; Opus fixes product
+  defects it finds (each a separate commit, named in the note).
+- **Files:** `apps/activity/e2e/m-flood-scaffold.spec.ts`, `docs/completion/018-X1.md`, pictures to
+  `docs/completion/018-X1-shots/`.
+- **Done when:** the spec passes three counted times through `tools/e2e/run-queue.sh 018-X1 m-flood-scaffold`; then,
+  one queued run each, these pass UNEDITED: `flood-statement`, `flood-snapshot`, `flood-actions` (its known failing bar
+  test, `docs/completion/S9.md` 94(f), excepted as before), `flood-chooser`, `claims-demo`, `affordance-tour`,
+  `flood-words`, `opening`, `statement`, `statement-two-runs`, `statement-opinion`, `ct-report`, `inspector`.
+
+### G1: REVIEW GATE (stop here)
+
+- **Goal:** the owner sees what was built before anything is on by default.
+- **Depends on:** X1, H2, W1 (whatever wording is approved by then). Model: Fable.
+- **Files:** `docs/completion/018-G1.md`: per switch, what it does, the URL to see it, pictures (X1, L2), the E3
+  regression tables, the wording rows still draft, and the owner decisions still open.
+- **Done when:** the note exists. **Then stop and report.** Nothing becomes default-on, no switch is removed, and no
+  student sees anything, until the owner's words are recorded in this plan.
+
+## Order, parallelism and models
+
+| Wave | Units (parallel within a wave unless noted) | Waits on the owner |
+|---|---|---|
+| 1 | U0, W0, H1 (after U0's anchor), L1, P1, M0 (browser, queued) | none (W0's sheet goes to the owner at once) |
+| 2 | F1, I1 (rationale part at once; uncited part after D1) | D1 |
+| 3 | F2 (after M0, F1), T1 (after F2) | D11 (names; built with E2's) |
+| 4 | F3, then F4; I2 and I3 (after I1, W0) | D2, D6, D16 |
+| 5 | S1 (after F4, T1, H1); P2 (after M0) | D3 to D10, D15 |
+| 6 | I4, S2, L2 (after L1, S2), P3, P4, R1 | D14 |
+| 7 | H2, X1 (one browser run at a time) | none |
+| 8 | G1 | the owner |
+
+Opus: M0, H1, F1 to F4, I1 to I4, T1, S1, S2, L1, L2, P1 (generators), P2 to P4, R1, H2. Sonnet: U0, W0 (generator and
+sheet), W1, P1 (rows), X1 (spec). Fable: W0's drafts, review of every unit, G1. Browser units (M0, I2, I3, I4, S2,
+L2, P2, P3, P4, R1, X1) queue through `tools/e2e/run-queue.sh`; never two Playwright runs at once on the machine.
+
+## Plan 016 (the Lab water model): what each unit here depends on or unblocks
+
+Plan 016's units are referenced, not re-planned (its section 6).
+
+- **Unblocks 016 L4** (Lab facts "follow plan 015 E1's shape for flood"): F2 fixes the shape of a seen-enough moment
+  (`{claim, condition, run, at, how}`), which L4 copies for Lab state.
+- **Unblocks 016 L6** (holding and citing items from either model): I1's uncited variant and I2's picker options are
+  where a Lab item is cited; the Lab strip's stance gets "Why?" through the same `rationale` entry (answer l1 and e2).
+- **Unblocks 016 L8** (scaffolding moves and triggers, which waits on "plan 015 E1 and E3"): T1's trigger list and S1's
+  situations table and scheduler are what L8's moves join, under the same budget.
+- **Depends on 016 L2 and L5** for the design's "effect → mechanism opens the Lab model" route (section 6a) and for
+  testing ST-F-035 and ST-F-036: P4 offers the Lab model only when `companion=lab:<page>` exists; until then the route
+  is a resource card or the "about this model" note.
+- **Conflict:** 016 L3 changes `packages/contracts/src/evidence.ts`, `evidence/record.ts`, `upgrade.ts` and `export.ts`,
+  as I1 does. Whichever runs second re-reads the other's completion note first and takes its pinned values as the
+  baseline.
+
+## Doors kept open for plan 017 (on hold; nothing here calls a model)
+
+- The facts, tiers, stances, positions and situations are plain JSON in the flood snapshot, so a proposer of any kind
+  reads the same facts.
+- Every engine move goes through `createFloodExternal`'s `propose` and `checkPick` / `checkMomentPick`, so a later
+  `source: "model"` proposer is held to the same table; `source: "rules"` is not made the only source.
+- `rationale` replies are kept, unread, with their stance; a reader of free text (if the owner sets terms, plan 010
+  K4) could later count a reply under "answered about it in words that match" without a new entry kind.
+
+## Gates (every unit)
+
+`npx tsc --noEmit` exit 0 in `packages/contracts`, `packages/sim-host`, `packages/stage`, `packages/reporting`,
+`apps/activity`; `npx vitest run` in the four packages and `cd apps/activity && npx vitest run --maxWorkers=3`, counts
+not below U0's; `npm run -s test:scripts`; `node scripts/check-no-notify.mjs`; `node scripts/pedagogy-check.mjs`; gate
+C: `cd apps/activity && HAZBOT_WRITE_FIXTURES=1 npx vitest run --maxWorkers=3` then `git diff --exit-code --
+fixtures/wildfire-model` (and `fixtures/flooding-model fixtures/claims-map` unless the unit's Files list names a
+fixture there, each change then listed); `cd apps/activity && REPLAY_OUT=<scratch>/replay.json npm run -s replay` then
+`shasum` equals `12bd3575be05cb93bae6d8647ed61e31be975f00`; both snapshot schemas unchanged unless the unit names them.
+Baselines at the time of writing (re-read in U0; do not copy): activity 2653 passed, 6 skipped; test:scripts 230
+(228 pass, 2 skip); pedagogy-check 21 checks (`docs/completion/015-F1.md`, `015-E2.md`).
+
+## Standing rules (carried)
+
+- Hazbot and the family never operate a simulation: no action of tier `operate`; nothing presses, drags or sets
+  anything in the Flood Explorer (or the Lab model); no tab is opened to make anything possible.
+- One action gate: every action through `dispatch`, as today.
+- Only owner-approved statements are posed; only owner-approved wording is shown to a student (TD5).
+- No verdict, score, level or right-or-wrong mark anywhere a student or the record can see; a "Why?" reply is never
+  judged; exploration is never negative evidence (S4); a set-up pattern never raises a procedure statement (S7, plan
+  007 amendment 18).
+- The interface asks; Hazbot is a wordless guide and encourager (e1): no `say`, no `setPrompt`, no words in any entry
+  the flood external writes.
+- Generated stores change only through `docs/pedagogy/store/authored/` and their generators; filled review sheets
+  (`docs/pedagogy/review/answers-*` and the owner's filled copies) are never regenerated or edited.
+- Student data never in the repository: fixtures are synthetic; analysis outputs stay under
+  `/Users/chaddorsey/hazbot-data/flood/analysis/`; documents carry aggregates only, no count from 1 to 4.
+- No push, no remote, no deployment, no model API, no spending, no network from the page.
+- Path-scoped `git add` only; commits on the plan's branch only.
+
+## Boundaries (do not)
+
+- Turn any switch on by default, or remove one, before G1's owner answer.
+- Change wildfire's behaviour, `PROPOSAL_TRIGGERS`, `FLOOD_PROPOSAL_TRIGGERS`, `ENGINE_TARGET_IDS`, `IDEA_TARGET_IDS`,
+  wildfire's recorded files or their pinned lists, or the wildfire ladder's behaviour.
+- Edit `STATEMENT_CARD_WORDS`, `STATEMENT_CARD_WORDS_UNREVIEWED`, `STATEMENT_CARD_WORDS_G15`, `FLOOD_OPENING`'s
+  captions and questions, any approved statement, sign or triad.
+- Add an action type, a target kind, a rejection code or a hold; add a `predicates` or `engine` member to the flood
+  adapter.
+- Change reach's rule (beyond P1's three approved gates and `needs-*` edges) or rank reach by position (decision D17).
+- Put ST-F-040 anywhere (held, answer f2); pose runoff or the levee-as-bank as testable by a run.
+- Read students' free text in any unit (no unit here needs it); write anything student-level into the repository.
+- Edit a test's expected value to make it pass, other than the enumerations a unit's Done-when allows.
+
+## Bail-outs (bail out and report — do not decide)
+
+- U0's E2 anchor sha1 differs from `a59e7b5b68977675ebf53bdad7c181985a6d39ac`.
+- M0 finds neither a pause nor a cut read possible (F2 then has no condition A live).
+- A fix's exact regression value cannot be reproduced (H1), or the product and harness differ (H2).
+- An existing test or spec passes only with a changed expected value (other than allowed enumerations); gate C's
+  wildfire diff is non-empty; the replay sha1 changes; a schema changes in a unit that does not name it.
+- Plan 014's trigger counts change (F2's visit rule, T1).
+- A unit needs a new student-facing string not in W0's table, a change to an approved string, or a statement not
+  approved.
+- A unit needs a new action, target kind or rejection code (P4's sibling pointing, I4's ring on the card).
+- A move can be carried out only by a rule outside the situations table (a timer, a fallback).
+- An owner decision a unit depends on is unanswered when the unit is reached and the unit cannot be built with the
+  recommendation as a switchable default.
+- Map switching needs a frame reload that loses the record's run state (P2).
+- Any spending, any model call, any need for more data or a `cc-data` login.
+
+An honest failure is a completion note that says what was tried, what happened and the measurement; it does not block
+a later unit that does not depend on it.
+
+## Owner's answers, 2026-12-05 (recorded by the orchestrator, Claude Fable 5.2)
+
+All of D1 to D16 were put to the owner and answered the same day; the full table with the owner's verbatim notes is in
+`docs/completion/OWNER-ANSWERS-2026-12-05.md`, "Second round". In short: D1, D2, D3 (a), D4, D5, D6, D8, D9, D10, D11,
+D12, D13, D14, D15 are **approved as recommended**, and the owner chose **"Start the build"**. Three differ:
+
+- **D16: no "Why?" at the opening** (owner: "If we already have three questions in the opening, we don't need a
+  \"Why?\" there."). Unit I3 builds the scenario caption only; the `why-opening` switch is not built.
+- **D7: not decided.** The owner's note states a principle about family signs (a variety of views, one supportable and
+  one compelling but not). Reading taken, built as one named rule: the pair is one target; the science side on a card;
+  where an approved sibling sign pair exists for the claim on that page, the signs are preferred over the card. The
+  second half goes back to the owner at G1.
+- **The ST-F-032 reason claim: Draft A approved**; Draft B waits for the Lab model (plan 016).
+
+D17 (reach questions) stays held until after G1, as recommended. D18 (the wording sheet) is with the owner on a
+separate review page; no unit waits on it (TD5).
+
+## Owner decisions needed (each with a recommendation)
+
+- **D1. A stance with no run.** Let Agree and Disagree be saved with "None of these" or "I haven't seen it yet" (a new
+  answer variant, TD2), reusing the approved "Which run is your evidence?" as the request. This changes plan 007's rule
+  that an Agree or Disagree cites a run (C2). *Recommended: yes*; it is what e1's design needs, and today a student with
+  no run can only Wonder.
+- **D2. Unfinished runs as evidence in the picker.** A run cut or paused after a seen-enough moment for the statement's
+  claim may be cited, labelled differently (W15), recorded with the reserved `EvidenceRef` kind `runPoint` (contracts
+  `engine.ts`: "reserved ... whichever unit first fills one defines them"). *Recommended: yes*; most of what students
+  see is in cut runs (B0: 23% of runs end by themselves), and the owner asked to capture it "in the most true and
+  informative way". Alternative: completed runs only (the exposed tier then can never become attested for cut runs).
+- **D3. M1: how picks at a seen-enough moment are checked.** (a) TD6's moment check; (b) reach keeps a claim "evidenced,
+  not attested" within reach; (c) leave reach and drop these moves. *Recommended: (a).*
+- **D4. The budget, and whether the interface's prompts count against it.** Two engine moves a visit, one card, none
+  while running, 20 s quiet (as E2 tested). *Recommended:* approve those numbers; the evidence request and "Why?" do
+  **not** count (they follow the student's own act, never interrupt). Alternative: they count, which on E2's numbers
+  (about 16 "Why?" per student against 7 engine moves) would leave the engine almost no moves.
+- **D5. M2: priority order** revisit, S7 card, S2, S4, S1, P0. *Recommended: yes* (E2: revisits 62 to 348).
+- **D6. M3: claims no run can show.** *Recommended:* no evidence request for them; "Why?" alone; "I haven't seen it
+  yet" is not offered for them either; the "about this model" note is reachable from the card. Alternatives in the fixes
+  table.
+- **D7. M4: which side of a pair the card poses.** *Recommended:* the knowledge claim when both are poseable on the page.
+- **D8. M6: cards at a pause.** Allow the card while the run is paused past the peak (a change to `floodPoseProblem`,
+  C4), and offer a card still held at leave on the next entry. *Recommended: yes to both.*
+- **D9. M8: the first-run offer.** *Recommended:* keep as proposed (503 delivered in E2); alternative: only on a
+  return with no run.
+- **D10. New rows in the moves table you reviewed (G9):** `revisit-stance`, `suggest-comparison`, `offer-first-run`,
+  `ladder:flood-<affordance>`, and the `rule` channel on flood behind `situations=1`. *Recommended: approve.*
+- **D11. Trigger names** `seen-enough`, `run-cut`, `paused-past-peak`, `stance-given`, `page-entered`, `page-left`,
+  `returned`, and `run-ended` kept beside `seen-enough` (design 15.8). *Recommended: approve as named.*
+- **D12. The readings of e1 and e2** recorded in `OWNER-ANSWERS-2026-12-05.md` "to be checked": the request is part of
+  the surface where the stance was taken; "Why?" follows every stance; a reply feeds no tier until a reader exists.
+  *Recommended: confirm.*
+- **D13. The per-claim seen-enough conditions as product rules** (F1: A to E per claim, as B1 section 2 and E2 used,
+  and the water-table line for ST-F-034). *Recommended: approve.*
+- **D14. The ladder's rungs with ring and walk** (e6, e7). *Recommended:* rung 1 look; rung 2 point with a ring from
+  where Hazbot stands; rung 3 walk to the standing spot (`bar-spot.ts` for bar controls) and point with a ring, or,
+  where there is no standing spot, rung 2 again with an encouraging `emote`.
+- **D15. The open flood page.** *Recommended:* one page, present map at start, rain, storm length and starting water
+  level free, levees available (`maxLevees` as a4p5's 10), the graph and three gauges, map switching among past,
+  present and future when no run is running.
+- **D16. Where "Why?" is asked at the opening.** *Recommended:* once, after "What do you know about floods and what
+  causes them?"; alternative: after each question.
+- **D17. Reach, still open from the design (section 15.5):** accepting stated evidence on prerequisite routes; B3's three
+  contradicted edges as order-only; ranking by position. *Recommended:* hold until after G1; no unit here needs them.
+- **D18. The wording sheet** (W0): W1 to W15, row by row.
+
+## Rejected options (with reasons)
+
+- **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
+- **Hazbot asking the evidence request:** rejected by the owner (e1, "The interface asks").
+- **The family asking it:** the siblings stay a source of claims, never of checks (design section 11).
+- **"Why?" only when a stance changes; a required reply:** rejected in design 5a (the owner asked for it "in all these
+  cases including the beginning"; a required box would turn rationale into a gate).
+- **Reading a seen-enough cut as a run (option 2 of plan 015's seen-enough decision):** rejected by the owner ("agreed
+  on 1 and 3 together"); it would erase the tiers.
+- **A `tier` field on existing pieces; a two-entry stance; a support per interface prompt:** TD1, TD2, TD3.
+- **Widening reach for moment moves as the default:** TD6.
+- **Building the open environment's supply after approval of its wording:** TD5 (placeholders hidden instead).
+- **A generated peak table from our own runs as the default for condition A:** many browser hours; only if M0 bails
+  out and the owner chooses it.
+- **Bundling the situations into wildfire's `propose.ts`:** rejected in plan 014 D-A (risk to wildfire's most pinned
+  module); the flood external stays separate.
+
+## Not verified / assumptions
+
+**Read in code at `7644a58`:** everything in "Current state" and the corrections C1 to C6, with the files and symbols
+named there; `ENGINE_BUDGET`, `LADDER_RUNGS`, `SOURCES`, `EVIDENCE_REF_KINDS`, `PAGE_SWITCHES`, `FLOOD_OPENING`,
+`MOVES_NOT_BUILT` entries; `FRAMEWORKS` and `EVIDENCE_ITEM_KINDS`; the E2 harness's `CLAIM_SEEN` and budget constants;
+the data side's `e2-aggregates.json` sha1 (only `shasum` was run on it; no student file was read).
+
+**Assumed, not checked:**
+- That `readFloodTimeCourse` can be called at a pause or at a cut before the reset (M0 measures it; 011-F6 measured
+  only a natural end, a scrub after it, and after Restart).
+- That the Flood Explorer can change its map preset without reloading the frame (M0 (5)); `preset` is a URL parameter
+  in `pages.json`.
+- That a sibling can look or point at an element of our own page with the existing `siblingLookAt` /
+  `siblingPointAt` and target kinds (P4 and I4 bail out if not).
+- That `scripts/reporting-claim-kinds-table.mjs` can also emit a contracts copy without crossing the reporting boundary
+  (F4 bails out if not).
+- That the harness can take the product's scheduler and moment check unchanged in H2 (it currently implements its own
+  copies of the budget and of plan 014's check).
+- That `deriveRunCores` gives no run number to a cut run (so D2 needs `runPoint`, not `run`); not traced.
+- That E2's numbers for M2 and M5 are reproducible exactly by switches in the harness (H1 checks; its anchor U0 first).
+- Flood e2e timing: `docs/completion/E2E-SPEED-2026-12-05.md` gives `flood-statement` at 0.6 min with native Chrome;
+  specs that watch a whole run (X1, S2, L2) were not timed.
+- The order of wave 2 to 6 assumes the owner answers D1 to D16 together after reading this plan; any answer different
+  from the recommendation is built as the switchable alternative named in S1, not by re-planning.
+- Plan 013 (flood-map pointing) may change the flood menu and its pinned fixtures before or during this plan; whichever
+  runs second re-reads the other's notes and re-pins.
+- Two specs (`apps/activity/e2e/flood-actions.spec.ts`, `m2.spec.ts`) had uncommitted edits by another agent in this
+  worktree when this plan was written; "passes UNEDITED" refers to their committed state at the unit's base commit.
