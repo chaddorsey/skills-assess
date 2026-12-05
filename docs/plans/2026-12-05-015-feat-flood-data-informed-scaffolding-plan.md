@@ -495,6 +495,22 @@ What follows:
   the two: design, Hazbot and family tours, supports, claims and scaffolding, and how comparison and switching enter
   the interface, from the curriculum and the logs. A document only; the owner reviews it before anything is built.
 
+## Owner's hold on ST-F-040, 2026-12-05 (recorded by the orchestrator)
+
+After unit A2c entered the nine statements, the orchestrator asked the owner to confirm the wording of the two extra
+ones (entered on its reading of "Add the first two of the three") and pointed out that ST-F-040 ("A flood can come
+from the river overflowing, or from rain that stays on the land.") says something the Flood Explorer does not model:
+by A2c's reading of the simulation's code, rain never adds water to land cells, so "rain that stays on the land" is
+true of the world and of the Lab water model but not of our main simulation; "Keep it, or hold it until the Lab
+model is in?" The owner's answer, verbatim: "hold on claim 040 BTW until we can confirm/state better".
+
+So **ST-F-040 is on hold**: it is not an approved statement, is not poseable, and takes no part in the claims map,
+reach or menus until the owner confirms or rewords it. New unit **A2d** takes it back out of the statement and claim
+tables (to a held draft in the review addendum and an open gap, following how an unapproved draft is kept: D1 holds),
+and re-pins what A2c pinned for it. ST-F-041's wording ("The bigger a flood is, the less often a flood that big
+happens.") was asked about in the same message and not answered: it stays as entered, marked as the orchestrator's
+reading, until the owner says otherwise.
+
 ## Completion metrics (checkable without judgment)
 
 - A0: the four headline counts equal ORIENTATION's or each difference has a query that explains it.
