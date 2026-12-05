@@ -827,6 +827,9 @@ test("M0-watertable: a2p6 High, Heavy, Medium: the hour the water table reaches 
 // The simulation has no speed control a student can use: `speedMult` is a URL-only
 // config value (default 2) that no page sets; it is read and recorded.
 
+const CUTS_ONLY = process.env.M0_PERIODIC_PART === "cuts";
+const PERIODIC_FILE = CUTS_ONLY ? "periodic-a2p1-cuts.json" : "periodic-a2p1.json";
+
 type PollKind = "full" | "latest" | "incremental";
 interface PollCfg { id: string; kind: PollKind; interval: number }
 const POLLERS: PollCfg[] = [
@@ -979,10 +982,11 @@ test("M0-periodic: option C, a periodic read while running (1 s, 2 s, 5 s; whole
   const ref = JSON.parse(readFileSync(join(OUT, REF_FILE), "utf8")) as { area: (number | null)[] };
 
   // A. Whole natural-end runs: unpolled, and each poller alone (3 runs each).
+  // M0_PERIODIC_PART=cuts skips A (part B alone, written to its own file).
   const natural: any[] = [];
   const configs: { id: string; cfgs: PollCfg[] }[] = [{ id: "unpolled", cfgs: [] }, ...POLLERS.map((p) => ({ id: p.id, cfgs: [p] }))];
   await setA2p1(page, sim);
-  for (let rep = 1; rep <= REPS; rep++) {
+  for (let rep = 1; rep <= (CUTS_ONLY ? 0 : REPS); rep++) {
     for (const c of configs) {
       await setPollers(c.cfgs);
       const f0 = await fc();
@@ -1003,11 +1007,12 @@ test("M0-periodic: option C, a periodic read while running (1 s, 2 s, 5 s; whole
         hoursPerSecond: end.outcomeTimeInHours / seconds,
         seriesIdenticalToReference: same(end.read?.area, ref.area),
         readCostMs: stats(cost),
+        loadAtEnd: load(),
       });
       await setPollers([]);
       await sim.locator('[data-testid="restart-button"]').click();
       await expect.poll(async () => (await simState(page)).started, { timeout: 60_000 }).toBe(false);
-      save("periodic-a2p1.json", { meta, natural });
+      save(PERIODIC_FILE, { meta, natural });
       console.log(`M0 periodic natural ${c.id} rep ${rep} ${JSON.stringify(natural.at(-1))}`);
     }
   }
@@ -1045,13 +1050,15 @@ test("M0-periodic: option C, a periodic read while running (1 s, 2 s, 5 s; whole
             hoursStale: k.hour >= 0 ? H - k.hour : null,
             keptIsPrefixOfTruth: k.area ? same(k.area, ref.area.slice(0, k.area.length)) : null,
             keptMaxIsTruthMaxSoFar: p.kind === "latest" ? k.maxY === Math.max(...(ref.area.slice(0, k.hour + 1) as number[])) : null,
+            keptMaxHour: p.kind === "latest" ? k.maxHour : null,
+            keptMaxAcres: p.kind === "latest" ? k.maxY : null,
             pastThePeak: est.pastThePeak,
             reads: k.reads,
             refused: k.refused,
           };
         }
         cuts.push({ target, button, paused, reason: cut.reason, cutHour: H, truthPastThePeak: truth, readers: per, load: load() });
-        save("periodic-a2p1.json", { meta, natural, cuts });
+        save(PERIODIC_FILE, { meta, natural, cuts });
         console.log(`M0 periodic cut ${JSON.stringify(cuts.at(-1))}`);
       }
     }
@@ -1075,7 +1082,7 @@ test("M0-periodic: option C, a periodic read while running (1 s, 2 s, 5 s; whole
   const rec = await record(page);
   meta.nonStudentEvents = rec.filter((e) => e.kind === "student-event" && e.actor !== undefined && e.actor !== "student").length;
   meta.actionsDispatched = rec.filter((e) => e.kind === "action-dispatched").length;
-  save("periodic-a2p1.json", { meta, natural, cuts, confusion });
+  save(PERIODIC_FILE, { meta, natural, cuts, confusion });
   console.log(`M0 periodic confusion ${JSON.stringify(confusion)}`);
   expect(meta.nonStudentEvents).toBe(0);
   expect(meta.actionsDispatched).toBe(0);
