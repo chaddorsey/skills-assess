@@ -1,0 +1,228 @@
+#!/usr/bin/env node
+// Plan 018, unit W0 (docs/plans/2026-12-05-018-feat-flood-engine-and-scaffolding-build-plan.md, "W0: the wording table,
+// its guard, and the owner's review sheet"; technical decision TD5): the flood scaffolding wording, from the authored
+// table to the two things built from it.
+//   node scripts/pedagogy-scaffold-wording.mjs           write both outputs
+//   node scripts/pedagogy-scaffold-wording.mjs --check   exit 1 if the table fails its checks or an output would change
+//
+// Input (read, never written): docs/pedagogy/store/authored/scaffold-wording-flood.json (rows W1-* to W15-*, each with
+// a status; imported once from the hand-written drafting sheet docs/pedagogy/review/flood-scaffold-wording-2026-12-05.md,
+// which this script never reads or writes).
+// Outputs:
+//  - packages/contracts/src/statements/scaffold-wording-flood.ts: FLOOD_SCAFFOLD_WORDS, one entry per row (id, status,
+//    text, parts, statement). Nothing else from the row is copied: no where, source or alternative is shown.
+//    apps/activity/src/features/scaffold-words.ts reads it and shows a row's words only when the row is approved (or
+//    only reuses approved words) or the page has drafts=1.
+//  - the review sheet named by the table's `sheet` (dated by its `date`, not by the day of the run, so two runs give the
+//    same bytes): every row with its where, draft, alternative, source, flag and status, and a blank for the owner.
+//    A sheet the owner has filled is never regenerated: unit W1 reads the owner's marks back into the authored table.
+//
+// Fails (with every problem named) if: an id is repeated or not of the form W<n>-<name>, or its section is not its
+// prefix; a status is not one of draft, approved, approved-reuse, withdrawn; an approved row has no approvedBy naming
+// the sheet and the answer, or no words; an approved-reuse row has no reuses, or its words are not the exact string in
+// the file it cites, or (for a statement on a sign) the statement is not an approved flood statement whose words are the
+// ones quoted in the row's draft cell; a statement's words are copied into text or parts; a withdrawn row has no
+// answer and note; a draft row's text or parts are not what its draft cell holds; a forbidden word of plan 010 design
+// rule 4 (with fair and confounded, packages/reporting/src/boundaries.test.ts) is in any string a student could see.
+// Output bytes depend on the input only.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ROOT } from './pedagogy/lib.mjs';
+
+export const AUTHORED = 'docs/pedagogy/store/authored/scaffold-wording-flood.json';
+export const TS_OUT = 'packages/contracts/src/statements/scaffold-wording-flood.ts';
+const APPROVED_FLOOD = 'docs/pedagogy/store/approved-statements-flood.json';
+export const STATUSES = ['draft', 'approved', 'approved-reuse', 'withdrawn'];
+export const FORBIDDEN = ['correct', 'incorrect', 'wrong', 'failed', 'mistake', 'properly', 'fair', 'confounded'];
+
+const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+
+// The strings a row's draft cell holds: one quoted string (text), or several (parts), or none (a decision).
+export function wordsOfCell(a) {
+  const one = /^"([^"]*)"$/.exec(a);
+  if (one) return { text: one[1], parts: [] };
+  if (a.startsWith('**')) return { text: null, parts: [] };
+  return { text: null, parts: [...a.matchAll(/"([^"]*)"/g)].map((m) => m[1]) };
+}
+
+function approvedFloodWords(readFile) {
+  const doc = JSON.parse(readFile(APPROVED_FLOOD));
+  const rows = doc.rows ?? doc.statements ?? doc;
+  const m = new Map();
+  for (const r of Array.isArray(rows) ? rows : Object.values(rows)) {
+    if (r.decision === 'approve') m.set(r.id, r.original);
+    else if (r.decision === 'edit') m.set(r.id, r.new_wording);
+  }
+  return m;
+}
+
+export function checkTable(doc, readFile = readRoot) {
+  const errs = [];
+  const e = (m) => errs.push(`W0: ${m}`);
+  const sections = new Set((doc.sections || []).map((s) => s.id));
+  const seen = new Set();
+  let approvedWords = null;
+  const statementWords = () => (approvedWords ??= approvedFloodWords(readFile));
+  for (const r of doc.rows || []) {
+    const id = r.id;
+    if (!/^W\d+-[a-z0-9-]+$/.test(id)) e(`row id "${id}" is not W<n>-<name>`);
+    if (seen.has(id)) e(`row id ${id} appears twice`);
+    seen.add(id);
+    if (!sections.has(r.section) || !id.startsWith(`${r.section}-`)) e(`${id}: section ${r.section} is not its prefix or not a section`);
+    if (!STATUSES.includes(r.status)) e(`${id}: status "${r.status}" is not one of ${STATUSES.join(', ')}`);
+    if (r.text !== null && typeof r.text !== 'string') e(`${id}: text is neither a string nor null`);
+    if (!Array.isArray(r.parts)) e(`${id}: parts is not a list`);
+    const shown = [r.text, ...(r.parts || [])].filter((x) => typeof x === 'string');
+    if (r.status === 'approved') {
+      const by = r.approvedBy;
+      if (!by || typeof by.sheet !== 'string' || !by.sheet || typeof by.answer !== 'string' || !by.answer) e(`${id}: approved with no approvedBy naming the sheet and the answer`);
+      if (!shown.length) e(`${id}: approved with no words`);
+    } else if (r.approvedBy !== undefined) e(`${id}: approvedBy on a row that is ${r.status}`);
+    if (r.status === 'approved-reuse') {
+      if (!r.reuses || !r.reuses.file || !r.reuses.symbol) e(`${id}: approved-reuse with no reuses (file and symbol)`);
+      else if (r.statement) {
+        const words = statementWords().get(r.statement);
+        if (words === undefined) e(`${id}: ${r.statement} is not an approved flood statement`);
+        else if (!r.a.includes(`"${words}"`)) e(`${id}: the draft cell does not quote ${r.statement}'s approved words exactly`);
+        if (r.text !== null || (r.parts || []).length) e(`${id}: a statement's words are copied into the table (they come only from FLOOD_STATEMENTS)`);
+      } else {
+        if (typeof r.text !== 'string') e(`${id}: approved-reuse with no text`);
+        else {
+          let file = '';
+          try { file = readFile(r.reuses.file); } catch { e(`${id}: reuses ${r.reuses.file}, which does not exist`); }
+          if (file && !file.includes(`"${r.text}"`)) e(`${id}: "${r.text}" is not in ${r.reuses.file} (${r.reuses.symbol})`);
+        }
+      }
+    } else if (r.statement !== undefined) e(`${id}: statement on a row that is ${r.status}`);
+    if (r.status === 'withdrawn') {
+      if (!r.withdrawn || !r.withdrawn.answer || !r.withdrawn.note) e(`${id}: withdrawn with no answer and note`);
+    } else if (r.withdrawn !== undefined) e(`${id}: withdrawn reason on a row that is ${r.status}`);
+    if (r.status === 'draft' || r.status === 'withdrawn' || (r.status === 'approved-reuse' && !r.statement)) {
+      const w = wordsOfCell(r.a);
+      if (r.text !== w.text || JSON.stringify(r.parts) !== JSON.stringify(w.parts)) e(`${id}: text and parts are not what the draft cell holds`);
+    }
+    for (const s of shown) for (const f of FORBIDDEN) if (new RegExp(`\\b${f}\\b`, 'i').test(s)) e(`${id}: forbidden word "${f}" in "${s}"`);
+  }
+  for (const s of doc.sections || []) if (!/^W\d+$/.test(s.id)) e(`section id "${s.id}"`);
+  if (typeof doc.sheet !== 'string' || !doc.sheet.startsWith('docs/pedagogy/review/') || doc.sheet === doc.drafting) e(`sheet "${doc.sheet}" must be a new file under docs/pedagogy/review/, not the drafting sheet`);
+  return errs;
+}
+
+export function renderTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${AUTHORED}\`. Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 018, unit W0 (TD5): every new student-facing string of the flood scaffolding, by row id, with its status.',
+    '// apps/activity/src/features/scaffold-words.ts shows a row\'s words only when the row is approved or approved-reuse,',
+    '// or the page has drafts=1; a withdrawn row is never shown. A row naming a statement carries no words: those come only',
+    '// from FLOOD_STATEMENTS.',
+    '',
+    'export type ScaffoldWordStatus = "draft" | "approved" | "approved-reuse" | "withdrawn";',
+    '',
+    'export interface ScaffoldWordRow {',
+    '  readonly id: string;',
+    '  readonly status: ScaffoldWordStatus;',
+    '  readonly text: string | null;',
+    '  readonly parts: readonly string[];',
+    '  readonly statement: string | null;',
+    '}',
+    '',
+    'export const FLOOD_SCAFFOLD_WORDS: readonly ScaffoldWordRow[] = [',
+    ...doc.rows.map((r) => `  ${JSON.stringify({ id: r.id, status: r.status, text: r.text, parts: r.parts, statement: r.statement ?? null })},`),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
+const STATUS_CELL = (r) => {
+  if (r.status === 'withdrawn') return `withdrawn (${r.withdrawn.answer}; the owner: ${r.withdrawn.note})`;
+  if (r.status === 'approved-reuse') return `approved-reuse (${r.reuses.symbol}, \`${r.reuses.file}\`; ${r.reuses.approved})`;
+  if (r.status === 'approved') return `approved (${r.approvedBy.sheet}, ${r.approvedBy.answer})`;
+  return 'draft';
+};
+
+export function renderSheet(doc) {
+  const count = (s) => doc.rows.filter((r) => r.status === s).length;
+  const L = [
+    `# Flood scaffolding wording: review sheet (W1 to W15), generated ${doc.date}`,
+    '',
+    `**Generated** by \`node scripts/pedagogy-scaffold-wording.mjs\` from \`${AUTHORED}\` (plan 018, unit W0). Do not edit`,
+    'by hand: change the authored table and rerun. A copy the owner has filled is never regenerated; unit W1 reads the',
+    'marks back into the table.',
+    '',
+    `The rows, their ids and their cells (where, draft, alternative, source, flag) are the hand-written drafting sheet's,`,
+    `\`${doc.drafting}\`, unchanged; that sheet also holds the drafting agent's checklist (rules,`,
+    'near-collisions, sources not found) and the source abbreviations (`sim:`, `PAGES:`, `CI-`, `CN-F-`) used below.',
+    '',
+    `**Status** (column before the owner's answer): ${STATUSES.map((s) => `**${s}**, ${doc.statuses[s]}`).join(' ')}`,
+    '',
+    `**Counts.** ${doc.rows.length} rows: ${STATUSES.map((s) => `${count(s)} ${s}`).join(', ')}.`,
+    '',
+    '**How to answer.** In each row\'s last column write one of: **approve A**, **approve B**, **edit:** followed by the',
+    'exact words, **drop**, or a question. A row left blank stays draft; a question or "maybe" stays draft (plan 018, W1).',
+    '',
+  ];
+  for (const s of doc.sections) {
+    L.push('---', '', `## ${s.id}. ${s.title}`, '');
+    if (s.intro) L.push(s.intro, '');
+    const rows = doc.rows.filter((r) => r.section === s.id);
+    if (!rows.length) continue;
+    const head = ['Id', ...(s.gapColumn ? ['Gap (concept id)'] : []), 'Where and when', 'Draft (A)', 'Alternative (B)', s.sourceColumn, 'Flag', 'Status', "Owner's answer"];
+    L.push(`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`);
+    for (const r of rows) {
+      const cells = [r.id, ...(s.gapColumn ? [r.gap] : []), r.where, r.a, r.b, r.source, r.flag, STATUS_CELL(r)];
+      L.push(`| ${cells.join(' | ')} | |`);
+    }
+    L.push('');
+  }
+  return L.join('\n');
+}
+
+export function build(readFile = readRoot) {
+  const doc = JSON.parse(readFile(AUTHORED));
+  const errs = checkTable(doc, readFile);
+  if (errs.length) throw new Error(errs.join('\n'));
+  return { doc, ts: renderTs(doc), sheet: renderSheet(doc) };
+}
+
+export function run(readFile = readRoot, root = ROOT) {
+  const { doc, ts, sheet } = build(readFile);
+  for (const [f, t] of [[TS_OUT, ts], [doc.sheet, sheet]]) {
+    mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
+    writeFileSync(path.join(root, f), t);
+  }
+  return [TS_OUT, doc.sheet];
+}
+
+export function checkCommitted(readFile = readRoot) {
+  let out;
+  try {
+    out = build(readFile);
+  } catch (err) {
+    return String(err.message).split('\n');
+  }
+  const errs = [];
+  for (const [f, t] of [[TS_OUT, out.ts], [out.doc.sheet, out.sheet]]) {
+    let have = null;
+    try { have = readFile(f); } catch { /* missing */ }
+    if (have !== t) errs.push(`W0: ${f} differs from what the generator writes (rerun node scripts/pedagogy-scaffold-wording.mjs)`);
+  }
+  return errs;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  if (process.argv.includes('--check')) {
+    const errs = checkCommitted();
+    for (const x of errs) console.error(x);
+    process.exit(errs.length ? 1 : 0);
+  }
+  try {
+    for (const f of run()) console.log(`wrote ${f}`);
+  } catch (err) {
+    console.error(`pedagogy-scaffold-wording: ${err.message}`);
+    process.exit(1);
+  }
+}

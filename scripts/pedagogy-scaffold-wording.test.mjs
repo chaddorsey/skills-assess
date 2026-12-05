@@ -1,0 +1,105 @@
+// Plan 018, unit W0: the flood scaffolding wording table, its generator and its review sheet.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { ROOT } from './pedagogy/lib.mjs';
+import { AUTHORED, TS_OUT, build, checkCommitted, checkTable, renderSheet, renderTs, run, wordsOfCell } from './pedagogy-scaffold-wording.mjs';
+
+const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+const doc = () => JSON.parse(read(AUTHORED));
+const DRAFTING = 'docs/pedagogy/review/flood-scaffold-wording-2026-12-05.md';
+
+// Every row of every "| Id |" table of a sheet, by its column names (the drafting sheet's and the generated one's).
+const COLS = { Id: 'id', 'Gap (concept id)': 'gap', 'Where and when': 'where', 'Draft (A)': 'a', 'Alternative (B)': 'b', Source: 'source', 'Source; picture and licence status': 'source', Flag: 'flag', Status: 'status', "Owner's answer": 'answer' };
+function sheetRows(text) {
+  const out = [];
+  let hdr = null;
+  for (const l of text.split('\n')) {
+    if (l.startsWith('| Id |')) { hdr = l.trim().slice(1, -1).split('|').map((c) => c.trim()); continue; }
+    if (!l.startsWith('|')) { hdr = null; continue; }
+    if (!hdr || l.startsWith('|---') || !l.startsWith('| W')) continue;
+    const cells = l.trim().slice(1, -1).split('|').map((c) => c.trim());
+    assert.equal(cells.length, hdr.length, l.slice(0, 60));
+    out.push(Object.fromEntries(hdr.map((h, i) => [COLS[h], cells[i]])));
+  }
+  return out;
+}
+
+test('the generated sheet reproduces the drafting sheet\'s 88 rows: ids, where, gap, A, B, source and flag, in order', () => {
+  const hand = sheetRows(read(DRAFTING));
+  const gen = sheetRows(read(doc().sheet));
+  assert.equal(hand.length, 88);
+  assert.equal(gen.length, 88);
+  const keys = ['id', 'where', 'gap', 'a', 'b', 'source', 'flag'];
+  const pick = (r) => Object.fromEntries(keys.map((k) => [k, r[k] ?? null]));
+  assert.deepEqual(gen.map(pick), hand.map(pick));
+  assert.ok(hand.every((r) => r.answer === ''), 'the drafting sheet is unfilled');
+  assert.ok(gen.every((r) => r.answer === ''), 'the generated sheet leaves a blank for the owner');
+  assert.deepEqual(gen.map((r) => r.id), doc().rows.map((r) => r.id));
+});
+
+test('two renders, and two command-line runs into fresh directories, give identical bytes; the committed outputs are current', () => {
+  const a = build();
+  const b = build();
+  assert.equal(a.ts, b.ts);
+  assert.equal(a.sheet, b.sheet);
+  const outs = [];
+  for (let i = 0; i < 2; i++) {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'w0-'));
+    run(undefined, dir);
+    outs.push([readFileSync(path.join(dir, TS_OUT), 'utf8'), readFileSync(path.join(dir, a.doc.sheet), 'utf8')]);
+  }
+  assert.deepEqual(outs[0], outs[1]);
+  assert.deepEqual(checkCommitted(), []);
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'pedagogy-scaffold-wording.mjs'), '--check']);
+});
+
+test('statuses: D16 withdraws the opening\'s two "Why?" rows (kept, with the owner\'s words); ten rows only reuse approved words; nothing is approved yet', () => {
+  const d = doc();
+  const by = (s) => d.rows.filter((r) => r.status === s).map((r) => r.id);
+  assert.deepEqual(by('withdrawn'), ['W1-opening-know-why', 'W1-opening-wonder-why']);
+  for (const r of d.rows.filter((x) => x.status === 'withdrawn')) {
+    assert.match(r.withdrawn.answer, /g5-why-opening \(D16\)/);
+    assert.equal(r.withdrawn.note, 'If we already have three questions in the opening, we don\'t need a "Why?" there.');
+  }
+  assert.equal(by('approved-reuse').length, 10);
+  assert.deepEqual(by('approved'), []);
+  assert.equal(by('draft').length, 76);
+  assert.ok(d.rows.every((r) => r.status !== 'approved-reuse' || r.reuses.file), 'each reuse cites its source');
+});
+
+test('a row marked approved without approvedBy naming the sheet and the answer fails the check', () => {
+  const d = doc();
+  const r = d.rows.find((x) => x.id === 'W1-why-prompt');
+  r.status = 'approved';
+  assert.ok(checkTable(d).some((e) => /W1-why-prompt: approved with no approvedBy naming the sheet and the answer/.test(e)));
+  r.approvedBy = { sheet: 'docs/pedagogy/review/flood-scaffold-wording-table-2026-12-05.md', answer: '' };
+  assert.ok(checkTable(d).some((e) => /W1-why-prompt: approved with no approvedBy/.test(e)));
+  r.approvedBy.answer = 'approve A';
+  assert.deepEqual(checkTable(d), []);
+});
+
+test('the check refuses: a forbidden word, a reuse that is not the cited string, statement words copied in, a withdrawn row with no reason, words that differ from the draft cell, a repeated id', () => {
+  const mut = (fn, re) => { const d = doc(); fn(d); assert.ok(checkTable(d).some((e) => re.test(e)), String(re)); };
+  mut((d) => { const r = d.rows.find((x) => x.id === 'W1-reply-label'); r.a = '"Your fair reason"'; r.text = 'Your fair reason'; }, /forbidden word "fair"/);
+  mut((d) => { d.rows.find((x) => x.id === 'W1-saved').text = 'Saved!'; }, /W1-saved: "Saved!" is not in apps\/activity\/src\/features\/flood-words.ts/);
+  mut((d) => { const r = d.rows.find((x) => x.id === 'W13-risk-013'); r.text = 'Risk is higher where a flood is likely and there is more to lose.'; }, /W13-risk-013: a statement's words are copied/);
+  mut((d) => { d.rows.find((x) => x.id === 'W13-risk-013').statement = 'ST-F-040'; }, /ST-F-040 is not an approved flood statement/);
+  mut((d) => { delete d.rows.find((x) => x.id === 'W1-opening-know-why').withdrawn; }, /W1-opening-know-why: withdrawn with no answer and note/);
+  mut((d) => { d.rows.find((x) => x.id === 'W1-why-prompt').text = 'Why do you think so?'; }, /W1-why-prompt: text and parts are not what the draft cell holds/);
+  mut((d) => { d.rows.push({ ...d.rows[0] }); }, /row id W1-why-prompt appears twice/);
+  mut((d) => { d.sheet = d.drafting; }, /must be a new file/);
+});
+
+test('words of a draft cell: one quoted string is text; several are parts; a bold decision has none', () => {
+  assert.deepEqual(wordsOfCell('"Why?"'), { text: 'Why?', parts: [] });
+  assert.deepEqual(wordsOfCell('Title: "Levees". Text: "Levees are high barriers."'), { text: null, parts: ['Levees', 'Levees are high barriers.'] });
+  assert.deepEqual(wordsOfCell('**No words.** A gloss would state "x".'), { text: null, parts: [] });
+  // The generated TypeScript carries only id, status, text, parts and statement.
+  const ts = renderTs(doc());
+  assert.ok(!ts.includes('"where"') && !ts.includes('"source"') && !ts.includes('"b"'));
+  assert.match(renderSheet(doc()), /\*\*Counts\.\*\* 88 rows: 76 draft, 0 approved, 10 approved-reuse, 2 withdrawn\./);
+});
