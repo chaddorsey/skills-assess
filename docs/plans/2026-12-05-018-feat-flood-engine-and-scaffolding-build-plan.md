@@ -920,6 +920,58 @@ hold no ST-F-042 stances.
   factor-claims route (each-factor-first) as the only route, dropping connections-first; **(c)** rank rather than gate
   (ties to D17). *Recommended: (a).* Nothing is changed until the owner answers.
 
+## Amendment 2026-12-05 (M0 and F2), by the orchestrator
+
+Unit M0 is done on branch `flood-map` (worktree `/Users/chaddorsey/.hazbot-worktrees/flood-map`, commits `86303e7`,
+`3ae34c5`; note `docs/completion/018-M0.md`, data `docs/completion/018-M0-data/`). **That branch must be merged into
+`flood-engine` before F2 or P2 starts** (it also carries plan 013; regenerate fixtures and `surface.json`, never
+hand-merge them). What M0 measured, on page a2p1 unless said, and what it changes here:
+
+1. **At a pause the whole series is readable** through the product's own `readFloodTimeCourse` (4 of 4; 113 to 114
+   points; under 0.2 ms). F2 reads the series at pauses, as pre-fixed.
+2. **At a cut (Restart, Reload) the series is already empty when our handler runs** (9 of 9; emptied 1.6 to 1.8 ms
+   before the end message for Restart, 134.7 to 137.7 ms for Reload). The pre-fixed fallback was "recorded outcome
+   only at cuts, condition A unavailable". **That fallback is replaced:** the owner asked that what a student saw in
+   an unfinished run be captured, and most runs are cut (plan 015, "Owner's direction on evidence from unfinished
+   runs"; B0: 23% of runs end by themselves).
+3. **F2 keeps the series by a read-only periodic read while a run is running ("option C").** Once a second, the page
+   reads only the points added since its last read (the "incremental" reader of the probe) and keeps them until the
+   next start; at a cut, condition A and the other seen-enough conditions are judged on the kept series. Nothing is
+   operated: the read is the same read `readFloodTimeCourse` makes. Measured over 36 cuts (12 per pass, 3 passes, all
+   taken at machine load 9.6 or more): the kept series was 0 / 4 / 14 simulated hours stale (min / median / max);
+   "past the peak" was right in 36 of 36 (24 past, 12 not past), never falsely "past"; a read cost under 0.1 ms at
+   the median and 0.1 ms at p95; frames per second, simulated hours per second and run duration were
+   indistinguishable from unpolled runs (low-load runs only, 2 to 4 per reader), and all 36 natural-end series were
+   identical to the reference.
+   *Rejected:* a full read every second (same accuracy, no benefit); every 2 s or 5 s (3 and 10 of 24 "past" cuts
+   missed); the latest point with a running maximum (one miss on a tie, and it never holds the true peak); reading at
+   the cut itself (item 2); reading in the click's capture phase (the series is whole there, but it means listening
+   inside the simulation's frame for the student's click, a wider reach than a read).
+4. **A kept series can only under-claim.** It may be up to about 14 hours stale, so a cut within that distance after
+   the peak can be read as "not past". This was not measured directly (no probe cut fell 0 to 10 hours after the
+   peak). F2 records, with every seen-enough moment taken at a cut, how stale the kept series was (hours between its
+   last point and the cut's recorded hour), and F2's tests include a cut 1, 5 and 10 hours after the peak with the
+   expected result stated as "past only if the kept series reaches the peak".
+5. **F2's completion metrics gain:** with the periodic read on and a run left to end by itself, the kept series
+   equals the `time-course` entry's series for that run exactly; with it off, every existing fixture and the facts
+   schema keep their bytes; a browser spec cuts a run at least 20 simulated hours after the peak by Restart and by
+   Reload and finds the seen-enough moment for condition A in the record both times, and cuts a run before the peak
+   and finds none.
+6. **The cut's recorded outcome is not a point of the series.** A cut's `floodAreaAcres` is the live value between
+   hour ticks (326.838 at hour 113 against 355.643 in the hourly series), and after a scrub the outcome pairs the
+   scrubbed hour with the paused hour's area. F2 never mixes the recorded outcome into the kept series.
+7. **The peak hour.** In the simulation's series for a2p1 (Heavy, 3 days) the peak is at hour 96; this plan and B1
+   quote hour 95. F2 takes the peak from the series it reads, never from a constant; the 95 in B1 is from the
+   converted logs' reconstruction and is left as that document's figure.
+8. **Water-table hour 39** (3 of 3 on a2p6): F1's condition for ST-F-034 stands.
+9. **Map switching (P2 proceeds as written).** The period switches inside the frame with no reload (12 of 12
+   switches; ready in 1.3 to 1.7 s), keeps rain, storm length, map layer and tab, restarts the hour and series, is
+   refused once a run has started (12 of 12), logs `TimePeriodChanged`, and Reload returns to the URL's period. A
+   run's period must be read from `activeTimePeriod`, not `presetName`. No existing page shows the period buttons
+   (every page's preset sets `timePeriodButtons: false`), so the open page must not use a named preset that hides
+   them, or must set `timePeriodButtons=true`. **Not measured, and so P2's first task:** the host and record side of
+   a switch (measured only on the simulation alone), and what happens to levees and the starting water level.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
