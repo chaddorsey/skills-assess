@@ -10,7 +10,8 @@
 // What is copied: ids, kinds, the relation's causes, outcome and condition variable, truth in the model, the
 // counterparts' ids, the reveal conditions (vary with together and either, hold, read without its plain words,
 // minimumRuns, availableOn; a vary item's anyTwo is not copied: the fold already lists each pair of different groups),
-// cannotShow and partCannotShow reasons, the pages of instructionCannotReveal (plan 015 015-F1), and each
+// cannotShow and partCannotShow reasons, the pages of instructionCannotReveal (plan 015 015-F1), the seen-enough
+// condition where an entry has one (plan 018 F1), and each
 // experience's detectability with its `after` or `never`. Plain
 // words, notes, flags and bases are not copied: nothing here is shown to a student.
 //
@@ -107,6 +108,9 @@ export function buildMap(sim, short, readFile = readRoot) {
       trueInModel: c.trueInModel,
       counterparts: (c.counterpart?.statements || []).map((s) => s.id),
       reveal: revealOf(entry, ids, `${short} reveal ${c.id}`),
+      // Plan 018 unit F1: the seen-enough condition, written only where the entry has one (so a record without one,
+      // and every wildfire record, keeps its bytes).
+      ...(entry.seenEnough !== undefined ? { seenEnough: String(entry.seenEnough) } : {}),
     };
   });
   return {

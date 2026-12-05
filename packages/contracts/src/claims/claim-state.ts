@@ -95,6 +95,12 @@ export type ClaimReveal =
   | { readonly kind: "see-counterpart"; readonly counterpart: string; readonly partCannotShow: ClaimPartCannotShow | null }
   | { readonly kind: "cannot-show"; readonly reason: string };
 
+// Plan 018 unit F1 (the owner's answer D13, 2026-12-05): the moment a run has shown enough of a flood claim
+// (design section 4.1): A past the peak; B past the peak and still flooded; C flooded after the rain stopped; D the
+// flood came and went; E past the peak with a gauge above its baseline; and the water-table line at the top of the
+// ground for ST-F-034. Data for unit F2; nothing reads it yet.
+export type SeenEnoughCondition = "A" | "B" | "C" | "D" | "E" | "water-table-at-surface";
+
 // One claim record (G1) with its reveal entry (G3).
 export interface ClaimMapRecord {
   readonly id: string;
@@ -110,6 +116,8 @@ export interface ClaimMapRecord {
   // A misconception statement's counterpart statements (G1); empty otherwise.
   readonly counterparts: readonly string[];
   readonly reveal: ClaimReveal;
+  // Plan 018 F1: present only on flood records that have one (absent on the rest and on every wildfire record).
+  readonly seenEnough?: SeenEnoughCondition;
 }
 
 // One experience (or skill) of G4's vocabulary.
