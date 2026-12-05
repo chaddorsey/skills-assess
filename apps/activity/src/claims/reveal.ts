@@ -49,6 +49,16 @@
 //    "separate-page-run" piece per run that falls in an arm of every factor and
 //    meets the `values` holds (the owner's ruling 3 on G3: runs on two pages are
 //    multiple pieces of evidence, never one revealing comparison).
+//  - Plan 015 unit 015-F1 (the owner's answer f5-period-claims of 2026-12-05,
+//    docs/completion/OWNER-ANSWERS-2026-12-05.md: "Evidence for time-period
+//    claims says which arm it is; a claim needs both arms."): a separate-page
+//    piece names its arm (the run's time period). A flood claim that varies the
+//    time period lists its pieces only when, among them, runs fall in every
+//    group of its time-period factor (both arms; ST-F-015's three); otherwise
+//    the heading has no pieces and a limit names those runs by their start seqs
+//    and which arms were seen. Before 015-F1 one completed run was a piece of
+//    every such claim it fell in (B3's proposal 2,
+//    docs/analysis/flood-data/B3-claims-map.md).
 //  - A value the record cannot give for a condition makes the heading not
 //    derivable for that claim (`unevaluable`), with the reason.
 //  - "placed on one bank" (flood levees; plan 015 unit 015-F1, the owner's
@@ -341,9 +351,12 @@ export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, 
   const missing = new Set<number>();
   const ids = [...new Set([...reveal.vary.map((v) => v.id), ...reveal.hold.map((h) => h.id)])];
 
+  // Each run's time period, by its start seq (015-F1, f5).
+  const periodOf = new Map<number, RunValue>();
   for (const page of record.pages) {
     const runs = page.runs;
     for (const run of runs) {
+      periodOf.set(run.ref.startedSeq, valueOf(run, null, "time-period"));
       for (const id of ids) {
         const zones = run.zones.length > 0 && isZoneSetting(sim, id) ? run.zones.map((z) => z.zoneIndex) : [null];
         if (zones.some((z) => valueOf(run, z, id) === null)) missing.add(run.ref.startedSeq);
@@ -408,7 +421,7 @@ export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, 
           if (g.some((x) => x === null) || g.some((x) => x !== g[0])) inDesign = false;
           for (const v of f) values.push({ id: v.id, value: valueOf(run, null, v.id) ?? "" });
         }
-        if (inDesign) pieces.push({ kind: "separate-page-run", via, run: run.ref, values });
+        if (inDesign) pieces.push({ kind: "separate-page-run", via, run: run.ref, arm: valueOf(run, null, "time-period")!, values });
       }
     }
   }
@@ -439,6 +452,22 @@ export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, 
         "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
       seqs: [],
     });
+    // 015-F1 (f5): a claim that compares time periods needs runs in every arm.
+    const tp = reveal.vary.find((v) => v.id === "time-period")!;
+    const armOf = (seq: number): number | null => groupOf(tp.compare, periodOf.get(seq) ?? null);
+    const seqsOf = (p: ClaimRunPiece): number[] => (p.kind === "runs" ? p.runs.map((r) => r.startedSeq) : [p.run.startedSeq]);
+    const seen = new Set(pieces.flatMap(seqsOf).map(armOf).filter((g): g is number => g !== null));
+    if (pieces.length > 0 && seen.size < tp.compare.length) {
+      const seqs = [...new Set(pieces.flatMap(seqsOf))].sort((x, y) => x - y);
+      const arms = (gs: number[]) => gs.map((g) => tp.compare[g]!.join(" or ")).join(", ");
+      const all = tp.compare.map((_, g) => g);
+      limits.push({
+        what: "time-period arms not all seen",
+        reason: `Runs in an arm of this claim's design were made in ${arms([...seen].sort((x, y) => x - y))} only; it compares ${arms(all)}, and ${arms(all.filter((g) => !seen.has(g)))} has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: "Evidence for time-period claims says which arm it is; a claim needs both arms."), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.`,
+        seqs,
+      });
+      return { unevaluable: null, pieces: [], limits };
+    }
   }
   return { unevaluable: null, pieces: pieces.sort((x, y) => compareKeys(byKey(x), byKey(y))), limits };
 }

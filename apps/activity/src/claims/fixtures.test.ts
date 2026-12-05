@@ -192,6 +192,8 @@ describe("hand-written: flood, the synthetic record (a3p4, a5p4, a4p5)", () => {
       ["a4p5", 2, [{ id: "time-period", value: "present" }]],
       ["a4p5", 3, [{ id: "time-period", value: "present" }]],
     ]);
+    // Plan 015 015-F1 (f5): each piece names its arm; both arms (present, future) are seen, so the pieces are listed.
+    expect(c.produced.pieces.map((p) => (p.kind === "separate-page-run" ? p.arm : null))).toEqual(["present", "future", "present", "present", "present"]);
     expect(c.produced.limits.map((l) => l.what)).toEqual(["time period"]);
     expect(c.stated).toMatchObject({ derivable: true, pieces: [{ page: "a5p4", response: "agree", citedRuns: [1], assistance: "unaided" }] });
   });

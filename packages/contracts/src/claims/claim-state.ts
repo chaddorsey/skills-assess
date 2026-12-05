@@ -190,7 +190,10 @@ export type ClaimRunPiece =
   // One run on one page, kept as its own piece because the comparison needs a
   // setting no single page varies (flood's time period; the owner's ruling 3
   // on G3: runs on two pages are never joined into one revealing comparison).
-  | { readonly kind: "separate-page-run"; readonly via: string | null; readonly run: ClaimRunRef; readonly values: readonly ClaimSettingValue[] };
+  // `arm`: the time period the run is in, the arm of the comparison it is
+  // (plan 015 unit 015-F1, the owner's answer f5-period-claims of 2026-12-05).
+  // Such pieces are listed only once runs in every arm are (see reveal.ts).
+  | { readonly kind: "separate-page-run"; readonly via: string | null; readonly run: ClaimRunRef; readonly arm: ClaimValue; readonly values: readonly ClaimSettingValue[] };
 
 export type ClaimPredictionPiece =
   // A thinking-box version built with the fill-in frame (wildfire), whose

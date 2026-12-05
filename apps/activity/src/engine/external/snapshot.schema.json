@@ -1324,6 +1324,7 @@
             "kind",
             "via",
             "run",
+            "arm",
             "values"
           ],
           "additionalProperties": false,
@@ -1343,6 +1344,9 @@
             },
             "run": {
               "$ref": "#/$defs/claims-run-ref"
+            },
+            "arm": {
+              "$ref": "#/$defs/claims-value"
             },
             "values": {
               "type": "array",

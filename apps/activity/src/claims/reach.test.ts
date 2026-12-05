@@ -126,7 +126,9 @@ describe("hand-written: flood, the synthetic record (ends on a4p5)", () => {
     // Plan 015 A2c (2026-12-05): + ST-F-034 (saturation, revealed on a4p5 through the gauge water-table line; its edge
     // DE-F-24 to ST-F-011 awaits the owner's review and so does not gate, decision D4).
     // Plan 015 015-F1 (f6, 2026-12-05): - ST-F-020 and ST-F-023, now evidenced (run 2's levee is on one bank).
-    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-034"]);
+    // Plan 015 015-F1 (f5, 2026-12-05): + ST-F-015. It compares past, present and future; this record has runs in the
+    // present and future arms only, so it is no longer evidenced (a claim needs every arm).
+    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-015", "ST-F-034"]);
   });
   it("ST-F-011 requires ST-F-008 (DE-F-08), not yet evidenced", () => {
     expect(claim(r, "ST-F-011").outOfReachBecause).toEqual([{ kind: "requires", edge: "DE-F-08", to: "ST-F-008", status: "not-observed" }]);

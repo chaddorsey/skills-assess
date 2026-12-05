@@ -417,80 +417,7 @@
       "produced": {
         "derivable": true,
         "limited": true,
-        "pieces": [
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a3p4",
-              "run": 1,
-              "startedSeq": 5,
-              "endedSeq": 6,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 1,
-              "startedSeq": 32,
-              "endedSeq": 33,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 2,
-              "startedSeq": 35,
-              "endedSeq": 38,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 3,
-              "startedSeq": 42,
-              "endedSeq": 43,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          }
-        ]
+        "pieces": []
       },
       "consulted": {
         "derivable": true,
@@ -542,152 +469,7 @@
       "produced": {
         "derivable": true,
         "limited": true,
-        "pieces": [
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a3p4",
-              "run": 1,
-              "startedSeq": 5,
-              "endedSeq": 6,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a3p4",
-              "run": 2,
-              "startedSeq": 10,
-              "endedSeq": 11,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a5p4",
-              "run": 1,
-              "startedSeq": 16,
-              "endedSeq": 17,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "future"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a5p4",
-              "run": 2,
-              "startedSeq": 21,
-              "endedSeq": 22,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "future"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a5p4",
-              "run": 3,
-              "startedSeq": 24,
-              "endedSeq": 25,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "future"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 1,
-              "startedSeq": 32,
-              "endedSeq": 33,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 2,
-              "startedSeq": 35,
-              "endedSeq": 38,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 3,
-              "startedSeq": 42,
-              "endedSeq": 43,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          }
-        ]
+        "pieces": []
       },
       "consulted": {
         "derivable": true,
@@ -1058,6 +840,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "time-period",
@@ -1076,6 +859,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "future",
             "values": [
               {
                 "id": "time-period",
@@ -1094,6 +878,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "time-period",
@@ -1112,6 +897,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "time-period",
@@ -1130,6 +916,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "time-period",
@@ -1194,6 +981,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "rain-amount",
@@ -1220,6 +1008,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "future",
             "values": [
               {
                 "id": "rain-amount",
@@ -1246,6 +1035,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "future",
             "values": [
               {
                 "id": "rain-amount",
@@ -1302,6 +1092,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "future",
             "values": [
               {
                 "id": "rain-amount",
@@ -1328,6 +1119,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "rain-amount",
@@ -1354,6 +1146,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "rain-amount",
@@ -1380,6 +1173,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "rain-amount",
@@ -1552,52 +1346,7 @@
       "produced": {
         "derivable": true,
         "limited": true,
-        "pieces": [
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 2,
-              "startedSeq": 35,
-              "endedSeq": 38,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "rain-amount",
-                "value": "heavy"
-              },
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 3,
-              "startedSeq": 42,
-              "endedSeq": 43,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "rain-amount",
-                "value": "heavy"
-              },
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          }
-        ]
+        "pieces": []
       },
       "consulted": {
         "derivable": true,
@@ -2224,6 +1973,7 @@
       "ST-F-005",
       "ST-F-006",
       "ST-F-008",
+      "ST-F-015",
       "ST-F-034"
     ],
     "claims": [
@@ -2375,7 +2125,7 @@
         "inReach": false,
         "evidence": {
           "predicted": "pieces",
-          "produced": "pieces",
+          "produced": "empty",
           "consulted": "pieces",
           "stated": "pieces"
         },
@@ -2384,7 +2134,6 @@
           {
             "kind": "evidenced",
             "headings": [
-              "produced",
               "stated"
             ]
           }
@@ -2392,22 +2141,15 @@
       },
       {
         "id": "ST-F-015",
-        "inReach": false,
+        "inReach": true,
         "evidence": {
           "predicted": "empty",
-          "produced": "pieces",
+          "produced": "empty",
           "consulted": "pieces",
           "stated": "empty"
         },
         "reveals": "separate-page-piece",
-        "outOfReachBecause": [
-          {
-            "kind": "evidenced",
-            "headings": [
-              "produced"
-            ]
-          }
-        ]
+        "outOfReachBecause": []
       },
       {
         "id": "ST-F-019",
@@ -2596,18 +2338,12 @@
         "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "pieces",
+          "produced": "empty",
           "consulted": "pieces",
           "stated": "empty"
         },
         "reveals": "not-offered",
         "outOfReachBecause": [
-          {
-            "kind": "evidenced",
-            "headings": [
-              "produced"
-            ]
-          },
           {
             "kind": "page",
             "reveals": "not-offered"

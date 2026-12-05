@@ -299,3 +299,41 @@ describe("levees on one bank (015-F1, f6)", () => {
     ]);
   });
 });
+
+// Plan 015 015-F1, item f5 (the owner's answer f5-period-claims of 2026-12-05, "Evidence for time-period claims says
+// which arm it is; a claim needs both arms."): a separate-page piece names its arm, and a claim that compares time
+// periods lists pieces only when its runs cover every arm.
+describe("time-period claims need every arm (015-F1, f5)", () => {
+  const storm = { rain: "heavy", storm: 3, water: "high" } as const;
+  const record = (pages: readonly (readonly [string, string])[]) => {
+    const r = floodRecord("reveal-period-arms");
+    for (const [page, period] of pages) {
+      r.setRung(page);
+      for (const e of new SyntheticStream().run({ ...storm, period }).events as StreamEvent[]) r.appendStreamEvent(e);
+    }
+    return { r, st: deriveClaimStates(r.entries(), FLOOD_CLAIM_MAP)! };
+  };
+  const startedSeqs = (r: ReturnType<typeof floodRecord>) => r.entries().filter((e) => e.kind === "student-event" && e.name === "SimulationStarted").map((e) => e.seq);
+  it("one present run: no piece of ST-F-027 (present against future), ST-F-014 or ST-F-015; a limit names the run", () => {
+    const { r, st } = record([["a3p4", "present"]]);
+    for (const id of ["ST-F-014", "ST-F-015", "ST-F-027"]) {
+      const h = st.claims.find((c) => c.id === id)!.produced;
+      if (!h.derivable) throw new Error(id);
+      expect(h.pieces, id).toEqual([]);
+      expect(h.limits.find((l) => l.what === "time-period arms not all seen")?.seqs, id).toEqual(startedSeqs(r));
+    }
+  });
+  it("a present and a future run: ST-F-027 lists both, each with its arm; ST-F-015 (three periods) still none", () => {
+    const { st } = record([["a3p4", "present"], ["a5p4", "future"]]);
+    expect(produced(st, "ST-F-027").map((p) => (p.kind === "separate-page-run" ? [p.run.page, p.arm] : null))).toEqual([
+      ["a3p4", "present"],
+      ["a5p4", "future"],
+    ]);
+    expect(produced(st, "ST-F-015")).toEqual([]);
+    expect(produced(st, "ST-F-014")).toEqual([]);
+  });
+  it("past, present and future runs: ST-F-015 lists all three with their arms", () => {
+    const { st } = record([["a1p7", "past"], ["a3p4", "present"], ["a5p4", "future"]]);
+    expect(produced(st, "ST-F-015").map((p) => (p.kind === "separate-page-run" ? p.arm : null))).toEqual(["past", "present", "future"]);
+  });
+});

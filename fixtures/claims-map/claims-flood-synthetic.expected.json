@@ -572,85 +572,22 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a3p4",
-                "run": 1,
-                "startedSeq": 5,
-                "endedSeq": 6,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 1,
-                "startedSeq": 32,
-                "endedSeq": 33,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 2,
-                "startedSeq": 35,
-                "endedSeq": 38,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 3,
-                "startedSeq": 42,
-                "endedSeq": 43,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            }
-          ],
+          "pieces": [],
           "limits": [
             {
               "what": "time period",
               "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
               "seqs": []
+            },
+            {
+              "what": "time-period arms not all seen",
+              "reason": "Runs in an arm of this claim's design were made in present only; it compares past, present, and past has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: \"Evidence for time-period claims says which arm it is; a claim needs both arms.\"), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.",
+              "seqs": [
+                5,
+                32,
+                35,
+                42
+              ]
             }
           ]
         },
@@ -722,157 +659,26 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a3p4",
-                "run": 1,
-                "startedSeq": 5,
-                "endedSeq": 6,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a3p4",
-                "run": 2,
-                "startedSeq": 10,
-                "endedSeq": 11,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p4",
-                "run": 1,
-                "startedSeq": 16,
-                "endedSeq": 17,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "future"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p4",
-                "run": 2,
-                "startedSeq": 21,
-                "endedSeq": 22,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "future"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p4",
-                "run": 3,
-                "startedSeq": 24,
-                "endedSeq": 25,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "future"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 1,
-                "startedSeq": 32,
-                "endedSeq": 33,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 2,
-                "startedSeq": 35,
-                "endedSeq": 38,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 3,
-                "startedSeq": 42,
-                "endedSeq": 43,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            }
-          ],
+          "pieces": [],
           "limits": [
             {
               "what": "time period",
               "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
               "seqs": []
+            },
+            {
+              "what": "time-period arms not all seen",
+              "reason": "Runs in an arm of this claim's design were made in present, future only; it compares past, present, future, and past has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: \"Evidence for time-period claims says which arm it is; a claim needs both arms.\"), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.",
+              "seqs": [
+                5,
+                10,
+                16,
+                21,
+                24,
+                32,
+                35,
+                42
+              ]
             }
           ]
         },
@@ -1357,6 +1163,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "time-period",
@@ -1375,6 +1182,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "future",
               "values": [
                 {
                   "id": "time-period",
@@ -1393,6 +1201,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "time-period",
@@ -1411,6 +1220,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "time-period",
@@ -1429,6 +1239,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "time-period",
@@ -1513,6 +1324,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1539,6 +1351,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "future",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1565,6 +1378,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "future",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1621,6 +1435,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "future",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1647,6 +1462,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1673,6 +1489,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1699,6 +1516,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1930,57 +1748,20 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 2,
-                "startedSeq": 35,
-                "endedSeq": 38,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "rain-amount",
-                  "value": "heavy"
-                },
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 3,
-                "startedSeq": 42,
-                "endedSeq": 43,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "rain-amount",
-                  "value": "heavy"
-                },
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            }
-          ],
+          "pieces": [],
           "limits": [
             {
               "what": "time period",
               "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
               "seqs": []
+            },
+            {
+              "what": "time-period arms not all seen",
+              "reason": "Runs in an arm of this claim's design were made in present only; it compares present, future, and future has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: \"Evidence for time-period claims says which arm it is; a claim needs both arms.\"), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.",
+              "seqs": [
+                35,
+                42
+              ]
             }
           ]
         },
