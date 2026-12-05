@@ -147,6 +147,29 @@ test('the sheets are generated twice to identical bytes and equal the committed 
   }
 });
 
+// Plan 015 A2b (2026-12-05): the owner directed A1's C1 to C5 be integrated; they are listed as owner-directed gaps
+// (their wording is not approved, so they cannot be statements or claim records: plan 012 decision D1).
+test('owner-directed gaps: A1 C1 to C5 on flood only, and what the check requires of each', () => {
+  const directed = (sim) => docOf(sim).gaps.filter((g) => g.kind === 'owner-directed').map((g) => `${g.id} ${g.evidence.a1} ${g.wouldNeed}`);
+  assert.deepEqual(directed(W), []);
+  assert.deepEqual(directed(F), ['GAP-F-15 C1 1', 'GAP-F-16 C2 1', 'GAP-F-17 C3 1', 'GAP-F-18 C4 1', 'GAP-F-19 C5 3']);
+  const mut = (f) => { const d = docOf(F); f(d.gaps.find((g) => g.id === 'GAP-F-16'), d); return checkGaps(d, ctxF); };
+  has(mut((g) => { g.recommendation.mark = 'later'; }), /GAP-F-16: an owner-directed gap is marked author/);
+  has(mut((g) => { g.wouldNeed = 0; }), /GAP-F-16: an owner-directed gap needs at least one new statement/);
+  has(mut((g) => { g.evidence.a1 = 'X2'; }), /GAP-F-16: evidence.a1 is not an A1 proposal id/);
+  has(mut((g) => { g.evidence.a1 = 'C1'; }), /A1 proposal C1 appears in 2 owner-directed gaps/);
+  has(mut((g) => { g.evidence.questions = []; }), /GAP-F-16: an owner-directed gap names no question/);
+  has(mut((g) => { g.evidence.questions[0].id = 'managed_interactive_1'; }), /question managed_interactive_1 is not in tools\/flood-data\/question-map.json/);
+  has(mut((g) => { g.evidence.questions[0].page = 'a2p6'; }), /question managed_interactive_22292 is on a2p5, not a2p6/);
+  has(mut((g) => { g.evidence.pages = ['a2p5']; }), /page a2p5 is not a simulation page of flooding-model/);
+  has(mut((g) => { g.evidence.pages = []; delete g.note; }), /GAP-F-16: no simulation page and no note saying why/);
+  has(mut((g) => { g.closed = { by: ['ST-F-011'], date: '2026-12-05', how: 'x' }; }), /a gap of kind owner-directed cannot be closed/);
+  const sheet = renderSheet(docOf(F), ctxF);
+  assert.match(sheet, /## f\. A claim the module targets that the store lacks/);
+  assert.match(sheet, /Question 22292 \(activity 2, a2p5, no Flood Explorer on this page\)/);
+  assert.doesNotMatch(renderSheet(docOf(W), ctxW), /owner-directed|## f\./);
+});
+
 // Plan 012 G2b (2026-12-03): a gap closed by statements approved since it was listed.
 // Plan 012 G13b (2026-12-03): three of the seven reopened (ST-W-048 withdrawn; ST-F-032 no longer a mechanism).
 test('closed gaps: four still closed, three reopened, and what the check requires of each', () => {

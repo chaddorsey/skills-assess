@@ -9,7 +9,8 @@
     "recommendation is the drafting agent's (Claude Opus 5.5, unit G2), not a decision; owner stays null until the owner marks the entry.",
     "ST-X statements are not approved flood statements (approved-statements-flood.json holds only ST-F rows; G1 found this against the inventory report, section 2.3), so LP-F-P1 has no statement at all.",
     "closed (plan 012 G2b, 2026-12-03): a gap closed by statements approved since it was listed; its text and evidence stay as they were when listed. The owner's marks of 2026-12-03 (docs/completion/012-G2.md, The owner's marks: the recommendations taken in bulk) are recorded there, not in owner, which stays null.",
-    "reopened (plan 012 G13b, 2026-12-03): a gap that was closed and is open again because the statement that closed it was withdrawn or no longer closes it; closedBefore keeps the closing record as it was, and why says what changed. An open gap's lists are compared with the data again."
+    "reopened (plan 012 G13b, 2026-12-03): a gap that was closed and is open again because the statement that closed it was withdrawn or no longer closes it; closedBefore keeps the closing record as it was, and why says what changed. An open gap's lists are compared with the data again.",
+    "owner-directed (plan 015 A2b, 2026-12-05; docs/completion/015-A2b.md): GAP-F-15 to GAP-F-19 are the claims plan 015's unit A1 found the module targets and the store lacks (A1 proposals C1 to C5), which the owner directed be integrated on 2026-12-05 (plan 015, Owner's answers after unit A1). They are listed here, not entered as statements or claim records, because a claim record is an approved statement (plan 012 decision D1) and their wording is not yet approved; the drafts are in docs/pedagogy/review/flood-new-claims-2026-12-05.md. owner stays null: the owner's answer is recorded in plan 015, as the G2 marks are in 012-G2.md."
   ],
   "gaps": [
     {
@@ -197,6 +198,142 @@
       "authoring": "A later plan: claims for those pages and their reveal conditions outside a simulation.",
       "wouldNeed": 0,
       "recommendation": { "mark": "leave out", "why": "Decision D8: out of scope here, recorded as a gap." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-15",
+      "kind": "owner-directed",
+      "missing": "That a flood also affects people whose buildings stay dry (a road cut, the hospital or airport out of reach) is not an approved statement. Its rival idea, ST-F-017, is an approved 'about' statement with no true counterpart.",
+      "evidence": {
+        "a1": "C1",
+        "learningPoints": ["LP-F-C3"],
+        "statements": ["ST-F-017"],
+        "nodes": ["MC-F-only-flooded-places-affected", "K-LP-F-C3"],
+        "teacherGuidance": ["tg:F:17935:1", "tg:F:17988:1"],
+        "quotes": [
+          { "ref": "tg:F:17935:1", "text": "people may be cut off from the places they need to go" },
+          { "ref": "tg:F:17988:1", "text": "will not experience direct flood risks but they will be impacted by the flood" }
+        ],
+        "questions": [
+          { "id": "managed_interactive_22326", "page": "a3p4" },
+          { "id": "managed_interactive_22376", "page": "a5p2" },
+          { "id": "managed_interactive_22379", "page": "a5p2" },
+          { "id": "managed_interactive_22339", "page": "a4p1" }
+        ],
+        "pages": ["a3p4", "a5p2"]
+      },
+      "note": "Can the simulation reveal it: only its observable part. The model computes water, not who is affected (claim-kinds.json, ST-F-017's reason). A run can show a road going under water while the places beside it stay dry (the node's tested_by: Route 8 on Silver City, read on the map with the time slider); that people are cut off is a step beyond the model. ST-F-017 sits in the about list of claims-flood.json, which has no counterpart field, so the pairing is recorded here and on the review sheet. 22339 (a4p1) is on a page with no simulation (GAP-F-14). Pages: ST-F-017's.",
+      "authoring": "One true statement (an 'about' statement, risk-and-consequence, as ST-F-017), drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After the owner approves the wording: an addendum row, statements-flood.json, claim-kinds.json and the about list of claims-flood.json (an about statement has no claim record and no reveal entry).",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "author", "why": "The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): \"those are all quite important and should be integrated into / influence our claims and scaffolding.\"" },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-16",
+      "kind": "owner-directed",
+      "missing": "Saturation, the mechanism under ST-F-011, is not an approved statement: when the ground already holds all the water it can, new rain cannot soak in, so it stays on the land and floods it.",
+      "evidence": {
+        "a1": "C2",
+        "learningPoints": ["LP-F-C4"],
+        "statements": ["ST-F-011", "ST-F-010"],
+        "nodes": ["K-LP-F-C4", "MC-F-start-water-irrelevant", "MC-F-groundwater-lake"],
+        "teacherGuidance": ["tg:F:17902:1", "tg:F:17903:1"],
+        "quotes": [
+          { "ref": "tg:F:17902:1", "text": "the ground is already saturated with all the water it can hold, and the water table rises above the ground level" },
+          { "ref": "tg:F:17903:1", "text": "the ground will be able to absorb less of the water before it becomes saturated" }
+        ],
+        "questions": [
+          { "id": "managed_interactive_22292", "page": "a2p5" },
+          { "id": "managed_interactive_22293", "page": "a2p5" }
+        ],
+        "pages": ["a2p6"]
+      },
+      "note": "Can the simulation reveal it: in part. Each gauge tab draws a cross-section in which the blue area is the water underground and a dark line the top of the water table (docs/pedagogy/flooding-model/PAGES.md, A2P6 text), so a run at a high starting level can show the water table reaching the top of the ground before the land beside the river floods; a2p6 offers all three starting levels and all three gauges. No display shows rain failing to soak in: MC-F-groundwater-lake's tested_by says the simulation shows the water table only as a line in a gauge cross-section. Whether that line is enough to show the mechanism under the owner's mechanism rule (triads-flood.json conventions) is for the owner. Both questions that ask it are on a2p5, whose model is a Lab water model, not the Flood Explorer. Pages: ST-F-011's.",
+      "authoring": "One true mechanism statement on K-LP-F-C4, drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After approval: an addendum row, statements-flood.json, claim-kinds.json, a claim record in claims-flood.json and its reveal entry in reveal-flood.json (a gauge cross-section read, or cannotShow, as the owner rules), and an edge to ST-F-011 in dependencies-flood.json. It would also bear on GAP-F-07 (flood's one true mechanism claim).",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "author", "why": "The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): \"those are all quite important and should be integrated into / influence our claims and scaffolding.\"" },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-17",
+      "kind": "owner-directed",
+      "missing": "Runoff, the mechanism under ST-F-014, is not an approved statement: rain soaks into farmland but cannot soak into pavement, so there it stays on the surface and runs off.",
+      "evidence": {
+        "a1": "C3",
+        "learningPoints": ["LP-F-C4", "LP-F-C7"],
+        "statements": ["ST-F-014"],
+        "nodes": ["K-LP-F-C4", "K-LP-F-C7", "MC-F-rain-only-in-river"],
+        "teacherGuidance": ["tg:F:17921:1", "tg:F:17930:1"],
+        "quotes": [
+          { "ref": "LP-F-C4", "text": "permeability of the land" },
+          { "ref": "tg:F:17921:1", "text": "Water cannot move through the surface and pools on top." },
+          { "ref": "tg:F:17930:1", "text": "This type of land cover cannot soak up any water and instead leaves it on the surface" }
+        ],
+        "questions": [
+          { "id": "managed_interactive_22312", "page": "a3p2" },
+          { "id": "managed_interactive_22313", "page": "a3p2" },
+          { "id": "managed_interactive_22320", "page": "a3p3" },
+          { "id": "managed_interactive_22332", "page": "a3p5" }
+        ],
+        "pages": ["a3p4"]
+      },
+      "note": "Can the simulation reveal it: not the mechanism. The Flood Explorer draws water on the land and counts flooded acres, and its Permeability layer shows where the land is built on (reveal-flood.json, ST-F-014's read), so runs show the effect ST-F-014 states, more pavement and more flooded acres; no placement lets the student change the time period, so the past and present maps are compared across pages or against the page's picture (A1 section 4). No display shows rain soaking in or running off; the drop paths of 22313 come from a3p2's Lab water model. Whether the Flood Explorer leaves rain standing on paved land away from the river is not established. The a3p5 page text adds that floods come two ways (the river overflows, or rain stays on the surface): a second idea, kept out of the draft and put to the owner on the review sheet. Pages: ST-F-014's.",
+      "authoring": "One true mechanism statement (node K-LP-F-C4 recommended, K-LP-F-C7 the alternative), drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After approval: an addendum row, statements-flood.json, claim-kinds.json, a claim record and a reveal entry (cannotShow for the mechanism unless the owner rules otherwise), and an edge to ST-F-014.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "author", "why": "The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): \"those are all quite important and should be integrated into / influence our claims and scaffolding.\"" },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-18",
+      "kind": "owner-directed",
+      "missing": "How a levee works, the mechanism under ST-F-019, is not an approved statement: a levee raises the river bank (it changes the topography), so the river must rise higher before the land behind it floods.",
+      "evidence": {
+        "a1": "C4",
+        "learningPoints": ["LP-F-C7"],
+        "statements": ["ST-F-019", "ST-F-021"],
+        "nodes": ["K-LP-F-C7"],
+        "teacherGuidance": ["tg:F:17964:1"],
+        "quotes": [
+          { "ref": "tg:F:17964:1", "text": "Levees change the topography around a river by raising the banks to a higher elevations than they were naturally." }
+        ],
+        "questions": [
+          { "id": "managed_interactive_22354", "page": "a4p4" },
+          { "id": "managed_interactive_22355", "page": "a4p4" }
+        ],
+        "pages": ["a4p5"]
+      },
+      "note": "Can the simulation reveal it: not the raised bank. Levees are drawn as lines on a flat map (view3d is off on every Silver City page) and every levee is the same 4 m (docs/sims/flooding-model/INVENTORY.md, leveeHeight); no display shows a bank's height. A run shows the effect ST-F-019 states (water kept from the protected place). Whether a gauge cross-section draws a levee placed at its site is not established (the run snapshot records a levee per cross-section; not run). 22354's Teacher Edition also accepts permeability or water table (A1 section 1). Both questions are on a4p4, a page with no simulation. Pages: ST-F-019's.",
+      "authoring": "One true mechanism statement on K-LP-F-C7, drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After approval: an addendum row, statements-flood.json, claim-kinds.json, a claim record and a reveal entry (cannotShow for the mechanism unless the owner rules otherwise), and an edge to ST-F-019.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "author", "why": "The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): \"those are all quite important and should be integrated into / influence our claims and scaffolding.\"" },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-19",
+      "kind": "owner-directed",
+      "missing": "Recurrence is not an approved statement: a '500-year' flood names a small chance each year, not a schedule. MC-F-100yr-schedule and MC-R-event-due, the two rival ideas, are nodes with no statement, so neither the true claim nor its rivals can be posed.",
+      "evidence": {
+        "a1": "C5",
+        "learningPoints": ["LP-F-C5"],
+        "statements": [],
+        "nodes": ["MC-F-100yr-schedule", "MC-R-event-due", "K-LP-F-C5"],
+        "teacherGuidance": ["tg:F:17915:1", "tg:F:17885:1"],
+        "quotes": [
+          { "ref": "tg:F:17915:1", "text": "there's no reason to think this trend will end soon" },
+          { "ref": "tg:F:17885:1", "text": "they also indicate a much more severe flood with water covering a larger extent of land" }
+        ],
+        "questions": [
+          { "id": "managed_interactive_22304", "page": "a2p7" },
+          { "id": "managed_interactive_22305", "page": "a2p7" },
+          { "id": "managed_interactive_22273", "page": "a2p2" },
+          { "id": "managed_interactive_22272", "page": "a2p2" }
+        ],
+        "pages": []
+      },
+      "note": "Can the simulation reveal it: no. Both rival nodes' tested_by entries say none_possible: the 14-day storm simulation covers one storm in one place, so a return period cannot be sampled or compared. Every question that asks it is on a page with no simulation (a2p2, a2p7; A1 section 3 adds a1p3 and a1p8), so it has no simulation page (GAP-F-14). Not a claim about how the model behaves: the nearest 'about' label in claim-kinds.json is variation (chance between repeat trials), for the owner. The owner's C5 also names 'bigger floods are rarer' and 'repeated large floods mean conditions changed': separate ideas, offered on the review sheet as optional further statements.",
+      "authoring": "Three statements, drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md: the true one on K-LP-F-C5 and one rival on each node. After approval: addendum rows, statements-flood.json, claim-kinds.json and the about list of claims-flood.json (no claim records and no reveal entries, if the owner takes the about label).",
+      "wouldNeed": 3,
+      "recommendation": { "mark": "author", "why": "The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): \"those are all quite important and should be integrated into / influence our claims and scaffolding.\"" },
       "owner": null
     }
   ]
