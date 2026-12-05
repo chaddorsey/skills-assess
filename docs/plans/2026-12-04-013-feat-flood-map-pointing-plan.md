@@ -470,6 +470,21 @@ distances follow the simulation (ids keep the drawn spelling, e.g. "Theater"; co
 simulation's own image and data). With these answers N1, N2 and N4 may run. D5 and D6 were still not put to the owner
 as separate questions; N1 and N4 change only what D5 lists, and N4 leaves the map row's owner column empty for D6.
 
+### The owner's ruling on N4's bail-outs, 2026-12-05 (relayed by the orchestrator)
+
+The question put to the owner: a map tour visiting the river at gauge 1 then the river at gauge 2, with the targets
+list and plain wording as drafted in `docs/completion/013-N4.md`; and whether the new row may be added to the tours
+review sheet by regeneration, leaving existing answers as they are. The owner's answer, verbatim:
+
+> "Approve the tour. No need for my added review — go with your recommendation on the row."
+
+The orchestrator's instruction with it: apply the entry exactly as proposed, through the authored file and the
+generator only, the row's owner answer recorded as approved on 2026-12-05 citing that quote, `affordances-flood.json`
+staying APPROVED; regenerate the sheet; and if the sheet's diff touches anything but the map row, stop, revert, and
+report. **It did** (see `docs/completion/013-N4.md`, "2026-12-05: applied, then reverted"): the generator also adds the
+map's line to the sheet's "tour scripts" list. So the entry is not yet committed; the applied diff is kept in
+`docs/completion/013-N4-data/map-entry-applied.diff`.
+
 ## Amendment 2026-12-05, by the orchestrator
 
 Ruling on N1's bail-out (`docs/completion/013-N1.md`): apply the held step. Flood's adapter `regions` becomes
@@ -484,7 +499,8 @@ are.
 
 **Progress, 2026-12-05 (read the notes for detail):** N1 complete as amended: the adapter switch is applied
 (`docs/completion/013-N1.md`). N2's spec `apps/activity/e2e/flood-places.spec.ts` is written, not run
-(`docs/completion/013-N2.md`). N4 held for the owner: an empty owner answer fails the generator on an APPROVED file, and
+(`docs/completion/013-N2.md`). N4: the owner approved the tour (ruling above); applying it changed the sheet's "tour scripts" list
+as well as the map row, so per the orchestrator's condition it was reverted and awaits a ruling; before that, N4 was held because an empty owner answer fails the generator on an APPROVED file and
 the regenerated sheet is an owner's review sheet (`docs/completion/013-N4.md`, with the exact proposed entry); its spec
 `apps/activity/e2e/flood-map-tour.spec.ts` is written, not run.
 
