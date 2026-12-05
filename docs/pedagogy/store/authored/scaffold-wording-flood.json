@@ -1,5 +1,5 @@
 {
-  "_about": "Plan 018, unit W0 (docs/plans/2026-12-05-018-feat-flood-engine-and-scaffolding-build-plan.md, \"W0: the wording table, its guard, and the owner's review sheet\"): every new student-facing string plan 018 needs, one row per string, each with a status. Imported once, cell for cell, from the hand-written drafting sheet docs/pedagogy/review/flood-scaffold-wording-2026-12-05.md (commit e8a5854); the row ids are that sheet's, unchanged, because the owner reviews the same rows by id. Generated from this file by node scripts/pedagogy-scaffold-wording.mjs: the table packages/contracts/src/statements/scaffold-wording-flood.ts (FLOOD_SCAFFOLD_WORDS, read by apps/activity/src/features/scaffold-words.ts) and the review sheet named in sheet below. No student sees a row unless it is approved (or approved-reuse) or the page has drafts=1 (plan 018 TD5).",
+  "_about": "Plan 018, unit W0 (docs/plans/2026-12-05-018-feat-flood-engine-and-scaffolding-build-plan.md, \"W0: the wording table, its guard, and the owner's review sheet\"): every new student-facing string plan 018 needs, one row per string, each with a status. Imported once, cell for cell, from the hand-written drafting sheet docs/pedagogy/review/flood-scaffold-wording-2026-12-05.md (commit e8a5854); the row ids are that sheet's, unchanged, because the owner reviews the same rows by id. Generated from this file by node scripts/pedagogy-scaffold-wording.mjs: the table packages/contracts/src/statements/scaffold-wording-flood.ts (FLOOD_SCAFFOLD_WORDS, read by apps/activity/src/features/scaffold-words.ts) and the review sheet named in sheet below. No student sees a row unless it is approved (or approved-reuse with its place confirmed) or the page has drafts=1 (plan 018 TD5).",
   "date": "2026-12-05",
   "sim": "flooding-model",
   "sheet": "docs/pedagogy/review/flood-scaffold-wording-table-2026-12-05.md",
@@ -7,7 +7,7 @@
   "statuses": {
     "draft": "Not approved. Shown only with drafts=1, marked [draft].",
     "approved": "The owner approved or edited it; text is the owner's exact words. Needs approvedBy naming the sheet and the answer (unit W1).",
-    "approved-reuse": "The row only reuses a string the owner already approved elsewhere (reuses names it; for a statement, statement names it and the words come only from FLOOD_STATEMENTS). The new place is listed for the owner to confirm.",
+    "approved-reuse": "The row only reuses a string the owner already approved elsewhere (reuses names it; for a statement, statement names it and the words come only from FLOOD_STATEMENTS). The new place is listed for the owner to confirm: until the row carries placeConfirmedBy (the owner, the date, the source verbatim), it is shown only with drafts=1, as a draft is (amendment 2026-12-05 (W0), by the orchestrator, plan 018).",
     "withdrawn": "Taken out by an owner answer (withdrawn says which); never shown, not even with drafts=1. Kept, not deleted, so the id stays readable."
   },
   "conventions": [

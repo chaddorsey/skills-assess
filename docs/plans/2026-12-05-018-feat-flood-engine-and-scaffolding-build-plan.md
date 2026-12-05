@@ -818,6 +818,21 @@ commit `4493aff`.
   190 delivered S7 cards (545 of 937 candidates). `pose:sibling-sign` is offered only on wildfire's causal pages today
   (`claim-moves.ts`, `where: [CAUSAL]`), so preferring signs on a flood page needs that row widened (S1, D10) first.
 
+## Amendment 2026-12-05 (W0), by the orchestrator
+
+Recorded by the build agent (Claude Opus 5.5) on the orchestrator's (Claude Fable 5.2) review of unit W0
+(`docs/completion/018-W0.md`, "Amendment 2026-12-05 (W0)").
+
+- **An `approved-reuse` row is treated as a draft until its new place is confirmed.** Its words are approved wording
+  (W1-skip-line, W1-save-button, W1-saved, and the seven W13 sign rows that name approved statements), but its use in
+  the new place is not. Until the authored row (`docs/pedagogy/store/authored/scaffold-wording-flood.json`) carries
+  `placeConfirmedBy` (the owner, the date, and the source verbatim), `scaffoldWords` returns null for it without
+  `drafts=1`, exactly as for a draft, and shows it marked as a draft with `drafts=1`; with `placeConfirmedBy`, it is
+  shown. `node scripts/pedagogy-scaffold-wording.mjs --check` rejects `placeConfirmedBy` without an owner, a date or a
+  source, or on a row that is not `approved-reuse`. The W13 statement-id rows follow the same rule. Unit W1 sets
+  `placeConfirmedBy` when the owner confirms a place. *Rejected:* showing approved-reuse words without `drafts=1` (W0 as
+  first built), because the owner had approved the words, not their new place.
+
 ## Owner decisions needed (each with a recommendation)
 
 - **D1. A stance with no run.** Let Agree and Disagree be saved with "None of these" or "I haven't seen it yet" (a new
@@ -866,6 +881,16 @@ commit `4493aff`.
   `suggest-comparison` may fire on a page that reveals the claim only in part (`in-part-only`): on E2's data that would
   add 313 S2 candidates (and, with every fix on, 546 S2 deliveries instead of 382; `E3-fixes.md` table E3.3). *Recommended:* hold until after G1; no unit here needs them.
 - **D18. The wording sheet** (W0): W1 to W15, row by row.
+- **D19 (for the review gate G1; added 2026-12-05 by the orchestrator after unit P1). ST-F-028 without the factor
+  claims.** With DE-F-06 order-only (answer c8), the route connections-first of ANY-F-028-routes has no gating edge, so
+  it is complete at once, and because either route is enough (owner answer 5 on G4), ST-F-028 (the whole-system claim)
+  is within reach without any of the four factor claims (ST-F-001, 008, 011, 014). Measured (`docs/completion/018-P1.md`,
+  "Fixtures"): on the eight flood fixtures ST-F-028 loses the reason `any-of ANY-F-028-routes` everywhere and comes
+  within reach on a5p2 (`flood-facts-synthetic-a5p2-unknown-days-open-run`, with a new menu: attend:hazbot,
+  attend:sibling, pose:flood-card, tour:affordance); elsewhere the page (`not-offered`) or its own evidence keeps it
+  out. Options: **(a)** accept it (it follows from c8 and from "exploration is never gated"); **(b)** keep the
+  factor-claims route (each-factor-first) as the only route, dropping connections-first; **(c)** rank rather than gate
+  (ties to D17). *Recommended: (a).* Nothing is changed until the owner answers.
 
 ## Rejected options (with reasons)
 

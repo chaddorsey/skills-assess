@@ -3,7 +3,10 @@
 // generated table FLOOD_SCAFFOLD_WORDS (packages/contracts/src/statements/scaffold-wording-flood.ts, from
 // docs/pedagogy/store/authored/scaffold-wording-flood.json by scripts/pedagogy-scaffold-wording.mjs), each with a status.
 //
-//  - approved, approved-reuse: the words are shown (approved-reuse rows only reuse a string the owner already approved).
+//  - approved: the words are shown.
+//  - approved-reuse: the words are approved, but not yet in their new place. Amendment 2026-12-05 (W0), by the
+//    orchestrator (plan 018): until the row's place is confirmed by the owner (`placeConfirmed`, from the authored
+//    row's placeConfirmedBy: owner, date, source verbatim) it is treated exactly as a draft; once confirmed, shown.
 //  - draft: shown only when the page's search has drafts=1 (the owner's review and tests), and then marked: a surface
 //    sets data-wording="draft" and a visible "[draft]" on the element (scaffoldWording's `draft`).
 //  - withdrawn: never shown, not even with drafts=1.
@@ -24,9 +27,10 @@ function rowOf(id: string): ScaffoldWordRow {
 }
 
 // Whether the row's words may be shown on a page with this search, and whether they are shown as a draft.
-function shownAs(r: ScaffoldWordRow, search: string): "approved" | "draft" | null {
-  if (r.status === "approved" || r.status === "approved-reuse") return "approved";
-  if (r.status === "draft" && draftsOn(search)) return "draft";
+export function shownAs(r: ScaffoldWordRow, search: string): "approved" | "draft" | null {
+  if (r.status === "approved") return "approved";
+  if (r.status === "approved-reuse" && r.placeConfirmed) return "approved";
+  if ((r.status === "draft" || r.status === "approved-reuse") && draftsOn(search)) return "draft";
   return null;
 }
 

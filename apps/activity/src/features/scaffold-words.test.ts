@@ -5,7 +5,7 @@ import { FLOOD_SCAFFOLD_WORDS, FLOOD_STATEMENTS } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import { FLOOD_WORDS } from "./flood-words";
 import { STATEMENT_CARD_WORDS_UNREVIEWED } from "./statement-words";
-import { draftsOn, scaffoldWordParts, scaffoldWording, scaffoldWords } from "./scaffold-words";
+import { draftsOn, scaffoldWordParts, scaffoldWording, scaffoldWords, shownAs } from "./scaffold-words";
 
 const NO_DRAFTS = ["", "?statements=1&claims=1&engine=causal", "?drafts=0", "?drafts=true", "?drafts", "?Drafts=1"];
 const DRAFTS = ["?drafts=1", "?statements=1&drafts=1"];
@@ -46,17 +46,19 @@ describe("scaffoldWords: TD5's guard, over every row id", () => {
 
   for (const r of FLOOD_SCAFFOLD_WORDS) {
     it(`${r.id} (${r.status})`, () => {
-      const allowed = r.status === "approved" || r.status === "approved-reuse";
+      // Amendment 2026-12-05 (W0), by the orchestrator: an approved-reuse row is shown without drafts=1 only once its
+      // place is confirmed (none is yet); until then it is a draft (until the amendment: shown whenever approved-reuse).
+      const allowed = r.status === "approved" || (r.status === "approved-reuse" && r.placeConfirmed);
       for (const s of NO_DRAFTS) {
         expect(scaffoldWords(r.id, s)).toBe(allowed ? r.text : null);
         expect(scaffoldWordParts(r.id, s)).toEqual(allowed && r.parts.length ? r.parts : null);
         expect(scaffoldWording(r.id, s)).toEqual(allowed && r.text !== null ? { text: r.text, draft: false } : null);
       }
       for (const s of DRAFTS) {
-        const shown = allowed || r.status === "draft";
+        const shown = allowed || r.status === "draft" || r.status === "approved-reuse";
         expect(scaffoldWords(r.id, s)).toBe(shown ? r.text : null);
         expect(scaffoldWordParts(r.id, s)).toEqual(shown && r.parts.length ? r.parts : null);
-        expect(scaffoldWording(r.id, s)).toEqual(shown && r.text !== null ? { text: r.text, draft: r.status === "draft" } : null);
+        expect(scaffoldWording(r.id, s)).toEqual(shown && r.text !== null ? { text: r.text, draft: !allowed } : null);
       }
     });
   }
@@ -76,6 +78,23 @@ describe("scaffoldWords: TD5's guard, over every row id", () => {
     // A draft with words is shown with drafts=1, marked as a draft.
     expect(scaffoldWording("W1-why-prompt", "?drafts=1")).toEqual({ text: "Why?", draft: true });
     expect(scaffoldWording("W1-why-prompt", "")).toBeNull();
+  });
+
+  it("amendment 2026-12-05 (W0): an approved-reuse row whose place is not confirmed is shown only with drafts=1, as a draft; once confirmed, always", () => {
+    // Real rows: none is confirmed yet, so the three W1 reuse strings are hidden without drafts=1.
+    for (const id of ["W1-skip-line", "W1-save-button", "W1-saved"]) {
+      expect(scaffoldWords(id, "")).toBeNull();
+      expect(scaffoldWording(id, "?drafts=1")).toMatchObject({ draft: true });
+    }
+    // The W13 sign rows follow the same rule (and carry no words of their own).
+    for (const r of FLOOD_SCAFFOLD_WORDS.filter((x) => x.statement !== null)) {
+      expect(shownAs(r, "")).toBeNull();
+      expect(shownAs(r, "?drafts=1")).toBe("draft");
+    }
+    const row = FLOOD_SCAFFOLD_WORDS.find((x) => x.id === "W1-saved")!;
+    expect(row.placeConfirmed).toBe(false);
+    expect(shownAs({ ...row, placeConfirmed: true }, "")).toBe("approved");
+    expect(shownAs({ ...row, placeConfirmed: true }, "?drafts=1")).toBe("approved");
   });
 
   it("an id not in the table throws", () => {

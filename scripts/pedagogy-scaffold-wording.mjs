@@ -95,6 +95,14 @@ export function checkTable(doc, readFile = readRoot) {
         }
       }
     } else if (r.statement !== undefined) e(`${id}: statement on a row that is ${r.status}`);
+    // Amendment 2026-12-05 (W0), by the orchestrator: an approved-reuse row's words are approved but its new place is
+    // not, until the owner confirms it; placeConfirmedBy records that, with its source verbatim.
+    if (r.placeConfirmedBy !== undefined) {
+      const p = r.placeConfirmedBy;
+      if (r.status !== 'approved-reuse') e(`${id}: placeConfirmedBy on a row that is ${r.status}`);
+      if (!p || typeof p.by !== 'string' || !p.by || typeof p.date !== 'string' || !p.date) e(`${id}: placeConfirmedBy with no owner and date`);
+      if (!p || typeof p.source !== 'string' || !p.source.trim()) e(`${id}: placeConfirmedBy with no source`);
+    }
     if (r.status === 'withdrawn') {
       if (!r.withdrawn || !r.withdrawn.answer || !r.withdrawn.note) e(`${id}: withdrawn with no answer and note`);
     } else if (r.withdrawn !== undefined) e(`${id}: withdrawn reason on a row that is ${r.status}`);
@@ -127,10 +135,12 @@ export function renderTs(doc) {
     '  readonly text: string | null;',
     '  readonly parts: readonly string[];',
     '  readonly statement: string | null;',
+    '  // approved-reuse only: the owner confirmed the words in this new place (amendment 2026-12-05 (W0)).',
+    '  readonly placeConfirmed: boolean;',
     '}',
     '',
     'export const FLOOD_SCAFFOLD_WORDS: readonly ScaffoldWordRow[] = [',
-    ...doc.rows.map((r) => `  ${JSON.stringify({ id: r.id, status: r.status, text: r.text, parts: r.parts, statement: r.statement ?? null })},`),
+    ...doc.rows.map((r) => `  ${JSON.stringify({ id: r.id, status: r.status, text: r.text, parts: r.parts, statement: r.statement ?? null, placeConfirmed: r.placeConfirmedBy !== undefined })},`),
     '];',
     '',
   ];
@@ -139,7 +149,7 @@ export function renderTs(doc) {
 
 const STATUS_CELL = (r) => {
   if (r.status === 'withdrawn') return `withdrawn (${r.withdrawn.answer}; the owner: ${r.withdrawn.note})`;
-  if (r.status === 'approved-reuse') return `approved-reuse (${r.reuses.symbol}, \`${r.reuses.file}\`; ${r.reuses.approved})`;
+  if (r.status === 'approved-reuse') return `approved-reuse (${r.reuses.symbol}, \`${r.reuses.file}\`; ${r.reuses.approved}); ${r.placeConfirmedBy ? `place confirmed by ${r.placeConfirmedBy.by}, ${r.placeConfirmedBy.date}: ${r.placeConfirmedBy.source}` : 'new place not yet confirmed: shown only with drafts=1'}`;
   if (r.status === 'approved') return `approved (${r.approvedBy.sheet}, ${r.approvedBy.answer})`;
   return 'draft';
 };

@@ -94,6 +94,20 @@ test('the check refuses: a forbidden word, a reuse that is not the cited string,
   mut((d) => { d.sheet = d.drafting; }, /must be a new file/);
 });
 
+test('amendment 2026-12-05 (W0): placeConfirmedBy needs an owner, a date and a source, and only on an approved-reuse row; the table carries placeConfirmed', () => {
+  const ok = { by: 'the owner (Chad Dorsey)', date: '2026-12-05', source: 'verbatim words' };
+  const mut = (id, p, re) => { const d = doc(); d.rows.find((x) => x.id === id).placeConfirmedBy = p; const errs = checkTable(d); if (re) assert.ok(errs.some((e) => re.test(e)), String(re)); else assert.deepEqual(errs, []); };
+  mut('W1-saved', { by: ok.by, date: ok.date }, /W1-saved: placeConfirmedBy with no source/);
+  mut('W1-saved', { ...ok, source: '  ' }, /W1-saved: placeConfirmedBy with no source/);
+  mut('W1-saved', { source: 'x' }, /W1-saved: placeConfirmedBy with no owner and date/);
+  mut('W1-why-prompt', ok, /W1-why-prompt: placeConfirmedBy on a row that is draft/);
+  mut('W1-saved', ok, null);
+  const d = doc();
+  d.rows.find((x) => x.id === 'W13-risk-013').placeConfirmedBy = ok;
+  assert.match(renderTs(d), /"id":"W13-risk-013"[^\n]*"placeConfirmed":true/);
+  assert.equal((renderTs(doc()).match(/"placeConfirmed":false/g) || []).length, 88);
+});
+
 test('words of a draft cell: one quoted string is text; several are parts; a bold decision has none', () => {
   assert.deepEqual(wordsOfCell('"Why?"'), { text: 'Why?', parts: [] });
   assert.deepEqual(wordsOfCell('Title: "Levees". Text: "Levees are high barriers."'), { text: null, parts: ['Levees', 'Levees are high barriers.'] });
