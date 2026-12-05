@@ -264,7 +264,9 @@ subagent's report is a claim until the orchestrator has checked it.
 - **Done when:** every value above is in the note; replay sha1 equals `12bd3575be05cb93bae6d8647ed61e31be975f00`; the
   harness's new `e2-aggregates.json` has sha1 `a59e7b5b68977675ebf53bdad7c181985a6d39ac` (met at `9beaf01`; **from commit
   `7008ba8` on the no-fix value is `43a2ba1dc2f04df87e27096f2c8db1bccd79f583`**: that commit added the line
-  `"ST-F-042": "mechanism"` to the output's `claimKinds`, and no count differs; Amendment 2026-12-05 (H1)). If it differs, bail out and
+  `"ST-F-042": "mechanism"` to the output's `claimKinds`, and no count differs; **from P1's commit `870a48f` on it is
+  `f3988c8d378b8cc3e095995b42bc891bef81a076`**, P1's gate removal moving only the chooser's reach results; Amendment
+  2026-12-05 (H1)). If it differs, bail out and
   report both sha1s and the commits between `2f29b4a` and HEAD that touch `apps/activity/src/claims/` or
   `apps/activity/src/sims/flooding-model/` — do not decide which is right.
 
@@ -341,8 +343,9 @@ subagent's report is a claim until the orchestrator has checked it.
   (aggregates only); `tools/flood-data/README.md` (one row).
 - **Rules:** with `HAZBOT_E2_FIXES` empty, the harness's code path is unchanged; each fix is the rule written in the
   table above, nothing more; no threshold is chosen from the output.
-- **Done when:** with no fixes, `e2-aggregates.json` sha1 = `a59e7b5b68977675ebf53bdad7c181985a6d39ac` (inputs before
-  `7008ba8`; `43a2ba1dc2f04df87e27096f2c8db1bccd79f583` from it on, see Amendment 2026-12-05 (H1)); each fix alone
+- **Done when:** with no fixes, `e2-aggregates.json` sha1 = `a59e7b5b68977675ebf53bdad7c181985a6d39ac` on the `9b4fe3f`
+  inputs, where every exact cell is judged (`43a2ba1d…` after `7008ba8`, `f3988c8d…` after P1's `870a48f`; see
+  Amendment 2026-12-05 (H1)); each fix alone
   meets its "Regression check" cell in the table above (for M2: the six exact values; for M3, as corrected by
   Amendment 2026-12-05 (H1): 0 excluding ST-F-034, 2,739, 1,106 and the unchanged 3,073 and 1,536; for M5: 307 and 833; for M7: 30, 102, 504; for M8: 503); `all` runs twice with identical
   bytes; `E3-fixes.md` gives, for `all`, the E2.2 to E2.6 tables; `node tools/flood-data/check-no-ids.mjs
@@ -631,7 +634,9 @@ subagent's report is a claim until the orchestrator has checked it.
 - **Files:** `e2-offline.test.ts` (a switch `HAZBOT_E2_PRODUCT=1`), `docs/analysis/flood-data/E3-regression.md`.
 - **Done when:** at one commit, `HAZBOT_E2_FIXES=all,D8-strict` (the harness with the product's pause rule; Amendment
   2026-12-05 (H1)) with and without `HAZBOT_E2_PRODUCT=1` give byte-identical `e2-aggregates.json`, and its values equal
-  `E3-fixes.md` table E3.2's right-hand column; every "Regression check" cell of the fixes table holds; two runs identical; `check-no-ids.mjs`
+  `E3-fixes.md` table E3.2's HEAD column (`all + D8-strict` rows) and that run's chooser tables, i.e. the harness's
+  `all,D8-strict` aggregates at the H2 commit (at `bbd6dfe`: sha1 `e675bb9a9c460ef51f11f6cc20d1eb9a94a099f9`; rerun the
+  harness at H2's commit if the store has changed since, and list what moved); every "Regression check" cell of the fixes table holds; two runs identical; `check-no-ids.mjs`
   exits 0 on the new document. A difference between the harness's copy and the product: bail out and report the first
   differing table cell — do not change either to match.
 
@@ -786,8 +791,9 @@ separate review page; no unit waits on it (TD5).
 ## Amendment 2026-12-05 (H1), by the orchestrator
 
 Recorded by the H1 agent (Claude Opus 5.5) on the orchestrator's (Claude Fable 5.2) rulings of 2026-12-05 on H1's two
-bail-outs. Evidence: `docs/analysis/flood-data/E3-fixes.md` (tables E3.0 to E3.3) and `docs/completion/018-H1.md`; runs at
-commit `4493aff`.
+bail-outs. Evidence: `docs/analysis/flood-data/E3-fixes.md` (tables E3.0 to E3.3) and `docs/completion/018-H1.md`; runs on the
+inputs of commits `9b4fe3f` (judged), `4493aff` and `bbd6dfe` (HEAD), with identical counts below except where the last
+bullet says.
 
 - **M3. The product rule stands as written** (reveal not `cannot-show`, with a claim record): ST-F-034 keeps the
   evidence request, because the owner ruled the gauge cross-section's water-table line counts as showing saturation
@@ -805,15 +811,27 @@ commit `4493aff`.
   removes 315 candidates; the candidate-level identity above holds. Left for the orchestrator. **Rejected alternative:**
   letting S2 fire on `in-part-only` pages; it changes what "within reach" means, which is owner decision D17 (held until
   after G1); added to D17 with its count.
-- **The E2 anchor.** The no-fix sha1 is `43a2ba1dc2f04df87e27096f2c8db1bccd79f583` from commit `7008ba8` on (that commit
-  added `"ST-F-042": "mechanism"` to `claimKinds`; no count differs); `a59e7b5b…` before it. U0 and H1's Done-when are
-  annotated.
+- **Every H1 number on two inputs** (orchestrator's addition). (1) The `9b4fe3f` snapshot, comparable with E2's
+  committed cells: the exact-cell checks are judged here. (2) Current HEAD `bbd6dfe`, after 015-F2 (`7008ba8`), P1
+  (`870a48f`) and L1 (`40b4db7`): its `all,D8-strict` run gives H2's regression values. A middle set at `4493aff` (after
+  `7008ba8`, before P1) separates the two causes. Every field of every switch list's aggregates was compared:
+
+  | Between | What moved | Moved by |
+  |---|---|---|
+  | `9b4fe3f` → `4493aff` | only the line `"ST-F-042": "mechanism"` in `claimKinds` (no count) | ST-F-042 (`7008ba8`) |
+  | `4493aff` → `bbd6dfe` | only the chooser's reach results (E2.4): e.g. with no fix, L1, `suggest-S2` within reach 345 → 427 and "gating prerequisite unmet" 264 → 182; S4 accepted 102 → 108; with every fix on, L1, `suggest-S2` within reach 252 → 311, unmet 102 → 43 (full list: `E3-fixes.md` E3.4) | P1's gate removal (`870a48f`) |
+
+  No situation, candidate, delivery, budget, prompt, position or sign count moved; every E3.0 check reads the same on
+  both inputs.
+- **The E2 anchor.** The no-fix sha1 is `a59e7b5b…` on inputs before `7008ba8`; `43a2ba1dc2f04df87e27096f2c8db1bccd79f583`
+  from `7008ba8` (a `claimKinds` line); `f3988c8d378b8cc3e095995b42bc891bef81a076` from P1's `870a48f` (reach results).
+  U0 and H1's Done-when are annotated.
 - **H2's expected values come from the product's pause rule.** E2's harness treats every pause, and a run left open, as
   "not running": with E2's rules 56 cards were delivered at a pause not past the peak, with every fix on 68 (76 in the
   first version, before M9 was restated). A switch `D8-strict` (a card waits while the run is open unless paused past
   the peak, C4 with D8) was added; with `all,D8-strict` that count is 0, moves delivered 1,698 (1,756 without), cards
-  held until the student left 455. `E3-fixes.md` table E3.2's right-hand column is H2's regression values; H2's
-  Done-when is amended to say so.
+  held until the student left 455 (identical on both inputs). H2's regression values are the HEAD `all,D8-strict` run
+  (`E3-fixes.md` E3.2 and its chooser tables; sha1 `e675bb9a…` at `bbd6dfe`); H2's Done-when is amended to say so.
 - **D7, second half, an input to G1.** With every fix on, an approved sibling sign pair exists on the page for 84 of the
   190 delivered S7 cards (545 of 937 candidates). `pose:sibling-sign` is offered only on wildfire's causal pages today
   (`claim-moves.ts`, `where: [CAUSAL]`), so preferring signs on a flood page needs that row widened (S1, D10) first.
@@ -917,7 +935,7 @@ named there; `ENGINE_BUDGET`, `LADDER_RUNGS`, `SOURCES`, `EVIDENCE_REF_KINDS`, `
 the data side's `e2-aggregates.json` sha1 (only `shasum` was run on it; no student file was read).
 
 **Corrected by Amendment 2026-12-05 (H1):** the E2 anchor sha1 changed with commit `7008ba8` (`43a2ba1d…`, a
-`claimKinds` line only); E2's harness treats pauses as "not running", so H2 compares against the `D8-strict` run;
+`claimKinds` line only) and again with P1's `870a48f` (`f3988c8d…`, reach results only); E2's harness treats pauses as "not running", so H2 compares against the `D8-strict` run;
 M3's and M9's regression cells (see the amendment).
 
 **Assumed, not checked:**
