@@ -19,6 +19,7 @@ import { CRITICAL_THINKING_RUBRIC, WILDFIRE_STATEMENTS } from "@hazbot/contracts
 import { readCtRuleSet, reportFile, reportFileText } from "@hazbot/reporting";
 import { replay } from "../src/sims/reporting-replay/replay";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 import { installNetworkGuard } from "../../../tools/e2e/network-guard";
 
 interface Point { x: number; y: number }
@@ -191,7 +192,7 @@ async function placeSparksA2p3(page: Page, sim: FrameLocator): Promise<void> {
     await sim.locator('[data-testid="spark-button"]').click();
     await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
     const at = (await project(page, spark))!;
-    await page.mouse.click(at.x, at.y);
+    await clickAsStudent(page, at.x, at.y);
     await expect.poll(has, { timeout: 60_000 }).toBe(true);
   }
 }

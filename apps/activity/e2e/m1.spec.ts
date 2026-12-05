@@ -6,6 +6,7 @@
 import type { Page } from "@playwright/test";
 import { PNG } from "pngjs";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 type RGB = [number, number, number];
 interface Point { x: number; y: number }
@@ -50,7 +51,7 @@ test("M1: Hazbot crosses to the simulation, turns to the burn, and the burn ligh
   await sim.locator('[data-testid="spark-button"]').click();
   await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
   const sparkAt = await h<Point>(page, "bridge.projectCell", SPARK);
-  await page.mouse.click(sparkAt.x, sparkAt.y);
+  await clickAsStudent(page, sparkAt.x, sparkAt.y);
   await expect.poll(async () => (await h<any>(page, "bridge.readCellState"))?.sparks ?? [], { timeout: 10_000 }).toContainEqual(SPARK);
   await sim.locator('[data-testid="start-button"]').click();
 

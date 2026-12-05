@@ -5,6 +5,7 @@
 // milestone walk is e2e/m2.spec.ts (Unit E10), not this.
 import type { Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 interface Point { x: number; y: number }
 interface Rect { x: number; y: number; width: number; height: number }
@@ -56,7 +57,7 @@ test("no engine without the switch; with it, row 1 answers a spark", async ({ pa
   await sim.locator('[data-testid="spark-button"]').click();
   await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
   const at = await h<Point>(page, "bridge.projectCell", SPARK);
-  await page.mouse.click(at.x, at.y);
+  await clickAsStudent(page, at.x, at.y);
 
   // Row 1: a support for the thinking box, intent predict, from the rules source.
   await expect

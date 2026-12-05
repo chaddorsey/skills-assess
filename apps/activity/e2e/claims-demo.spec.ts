@@ -39,6 +39,7 @@ import { loadavg } from "node:os";
 import type { FrameLocator, Page } from "@playwright/test";
 import { ACTION_SPECS, FLOOD_ANCHORS, FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, FLOOD_GRAPH_SERIES, FLOOD_REGION_NAMES, MOVES, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, WILDFIRE_STATEMENTS, type ActionType, type EvidenceEntry } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 import { checkPick } from "../src/claims/pick";
 import { buildClaimsPart } from "../src/claims/snapshot-part";
 import { checkSchema } from "../src/engine/external/schema-check";
@@ -107,7 +108,7 @@ async function placeSparks(page: Page, sim: FrameLocator): Promise<void> {
     await sim.locator('[data-testid="spark-button"]').click();
     await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
     const at = await h<Point>(page, "bridge.projectCell", spark);
-    await page.mouse.click(at.x, at.y);
+    await clickAsStudent(page, at.x, at.y);
     await expect.poll(has, { timeout: 60_000 }).toBe(true);
   }
 }

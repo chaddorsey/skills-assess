@@ -6,6 +6,7 @@
 import { writeFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 interface Point { x: number; y: number }
 const SPARKS: Point[] = [{ x: 60, y: 80 }, { x: 180, y: 80 }];
@@ -32,7 +33,7 @@ test("probe: a zone's line on the graph can be located from the graph's own draw
     await sim.locator('[data-testid="spark-button"]').click();
     await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
     const at = await h<Point>(page, "bridge.projectCell", spark);
-    await page.mouse.click(at.x, at.y);
+    await clickAsStudent(page, at.x, at.y);
     await expect.poll(async () => (await h<any>(page, "bridge.readCellState"))?.sparks ?? [], { timeout: 10_000 }).toContainEqual(spark);
   }
   await sim.locator('[data-testid="start-button"]').click();

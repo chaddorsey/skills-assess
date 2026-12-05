@@ -12,6 +12,7 @@
 import { mkdirSync, readFileSync } from "node:fs";
 import type { FrameLocator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 interface Point { x: number; y: number }
 interface Box { x: number; y: number; width: number; height: number }
@@ -41,7 +42,7 @@ async function placeSpark(page: Page, sim: FrameLocator, spark: Point): Promise<
   await sim.locator('[data-testid="spark-button"]').click();
   await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
   const at = await h<Point>(page, "bridge.projectCell", spark);
-  await page.mouse.click(at.x, at.y);
+  await clickAsStudent(page, at.x, at.y);
 }
 
 const right = (b: Box) => b.x + b.width;
