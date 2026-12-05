@@ -34,6 +34,7 @@
 import {
   OPENINGS,
   OPENING_FORMS,
+  OPENING_SCENARIO_CAPTIONS,
   OPENING_WORDS,
   type EvidenceDraft,
   type EvidenceEntry,
@@ -45,6 +46,7 @@ import {
 } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
+import { scaffoldWording } from "./scaffold-words";
 
 // ---- Pure: the switch, the page, versions ---------------------------------------------
 
@@ -189,7 +191,14 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string,
 // Builds the opening's elements. `on.save` is called when the student leaves
 // a field (its `change`) and for both fields on "Start Exploring", then
 // `on.start`; switching between the clip and the questions is local.
-export function buildOpening(content: OpeningContent, form: OpeningForm, on: { save(q: OpeningQuestionId, text: string): void; start(): void }, prefill: Partial<Record<OpeningQuestionId, string>> = {}) {
+// Plan 018, unit I3: `caption`, the scenario caption's words as scaffoldWording gives them (null: none drawn).
+export function buildOpening(
+  content: OpeningContent,
+  form: OpeningForm,
+  on: { save(q: OpeningQuestionId, text: string): void; start(): void },
+  prefill: Partial<Record<OpeningQuestionId, string>> = {},
+  caption: { readonly text: string; readonly draft: boolean } | null = null,
+) {
   const n = ++openingCounter;
   const root = form === "modal" ? el("dialog") : el("section");
   root.className = `opening opening-${form}`;
@@ -208,6 +217,12 @@ export function buildOpening(content: OpeningContent, form: OpeningForm, on: { s
   video.playsInline = true;
   const toQuestions = el("button", { type: "button", class: "opening-link", "data-testid": "opening-to-questions" }, OPENING_WORDS.toQuestions);
   clip.append(video, toQuestions);
+  // Plan 018, I3: the scenario caption under the clip, only when its words may be shown (TD5); a draft is marked.
+  if (caption) {
+    const p = el("p", { class: "opening-caption", "data-testid": "opening-caption" }, caption.draft ? `${caption.text} [draft]` : caption.text);
+    if (caption.draft) p.dataset.wording = "draft";
+    clip.insertBefore(p, toQuestions);
+  }
 
   const questions = el("div", { class: "opening-questions", "data-testid": "opening-questions" });
   questions.hidden = true;
@@ -328,7 +343,10 @@ export function mountOpening(
       state.show();
       const prefill: Partial<Record<OpeningQuestionId, string>> = {};
       for (const q of content.questions) prefill[q.id] = latestAnswer(record.entries(), content.id, q.id)?.text ?? "";
-      built = buildOpening(content, form, { save: (q, t) => state.save(q, t), start: dismiss }, prefill);
+      // Plan 018, I3: the scenario caption (W7), through scaffoldWords only.
+      const captionRow = OPENING_SCENARIO_CAPTIONS[content.id];
+      const caption = captionRow ? scaffoldWording(captionRow, search) : null;
+      built = buildOpening(content, form, { save: (q, t) => state.save(q, t), start: dismiss }, prefill, caption);
       if (form === "modal") {
         const d = built.root as HTMLDialogElement;
         // Escape closes a modal dialog: the same as "Start Exploring".
