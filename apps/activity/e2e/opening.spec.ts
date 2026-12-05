@@ -287,7 +287,10 @@ test("(c) switch off on both first pages (and on, on a page that is not a first 
     // Every feature is mounted in the same task as the record's handle; give the page a moment anyway.
     await page.waitForTimeout(3_000);
     expect(await page.locator('[data-testid="opening"]').count(), url).toBe(0);
-    expect(await page.locator("dialog").count(), url).toBe(0);
+    // No dialog of the opening's. (After the merge of plan 005 on 2026-12-04, an `engine=causal` page holds the
+    // replay viewer's own closed <dialog data-testid="replay-viewer">; that one is not the opening's.)
+    expect(await page.locator('dialog:not([data-testid="replay-viewer"])').count(), url).toBe(0);
+    expect(await page.locator("dialog[open]").count(), url).toBe(0);
     expect(await openingOf(page), url).toEqual([]);
     expect(await page.evaluate(() => (window as any).__hazbot.opening), url).toBeUndefined();
     notes[`c.${url}`] = await page.evaluate(() => (window as any).__hazbot.openingRefused ?? null);
