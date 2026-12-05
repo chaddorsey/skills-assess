@@ -444,6 +444,32 @@ So: D1 no, Hazbot never moves the flood view. D2 as recommended. D3 refuse with 
 therefore not needed unless the owner later asks for an off-view signal). D4 no. D7: the owner will review the names
 when shown with the image crops; they are NOT yet approved. D5 and D6 were not put to the owner and stay open.
 
+## Owner's answers, 2026-12-05 (recorded by the N1 agent, Claude Opus 5.5, from the orchestrator's brief)
+
+The owner answered four questions raised by N0 (`docs/completion/013-N0.md`, "For the owner") on a review page. The
+full record, with the page's item list, is `docs/completion/OWNER-ANSWERS-2026-12-05.md` in the worktree
+`~/.hazbot-worktrees/claims-map` (section "Places on the flood map (plan 013)"; ids m1 to m4). In substance:
+
+- **m1 (approve): all eleven places are pointing targets, each named from its pin's own label** (this answers D7; the
+  ids in N0's table are approved and never change). Past map: General Store only. Present map: Brookside University,
+  Retirement Village, Bend Elementary, Grocery Store, Hospital, Airport. Future map: those six plus 3D Movie Theater,
+  Silver High School, Riverdale Mall, Amusement Park. Ids: `poi-general-store`, `poi-brookside-university`,
+  `poi-retirement-village`, `poi-bend-elementary`, `poi-grocery-store`, `poi-hospital`, `poi-airport`,
+  `poi-3d-movie-theater`, `poi-silver-high-school`, `poi-riverdale-mall`, `poi-amusement-park`.
+- **m2 (include): the river at each of the three gauges is a pointing target** (D2 option (b) is taken:
+  `river-at-gauge-1..3`, present on all three periods' maps; N0 item 7 measured each cell as a river cell in every
+  period).
+- **m3 (approve): a place hidden under the simulation's own controls** (flood's time display, its bottom bar) **is
+  refused like a place off the view, with the reason recorded.** N0 finding 2 showed `visible: true` does not mean the
+  student can see the place; this answer closes that gap.
+- **m4 (approve): on a past page, pointing at the hospital is refused (it is not drawn); the General Store is its own
+  place**, not an alias of the hospital.
+
+Earlier answers stand: D1 no camera moves, D3 refuse off-view (so N3 is not built), D4 no following. Spelling and
+distances follow the simulation (ids keep the drawn spelling, e.g. "Theater"; coordinates come only from the
+simulation's own image and data). With these answers N1, N2 and N4 may run. D5 and D6 were still not put to the owner
+as separate questions; N1 and N4 change only what D5 lists, and N4 leaves the map row's owner column empty for D6.
+
 ## Owner decisions needed first
 
 Each with the recommendation first.
