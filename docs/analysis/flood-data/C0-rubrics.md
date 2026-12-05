@@ -1982,7 +1982,10 @@ Rubric version: C0-draft-1.
 | 3 | Both sides | incorrect | — |  |
 | 4 | No levees are needed | incorrect | — |  |
 
-Correctness: mode `key`. single-answer rule, SCHEME.md section 11
+Correctness: mode `key-two-readings`.  k3 ruled by the owner 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md, item k3-22366, answer "Treat as defensible"): "Both sides" (option 3) is a defensible design, not wrong. The reading `owner-k3` is the one the analysis should use from now on; the literal key is kept so the committed results (scored under it) can be compared. Aggregates already committed under the literal key were NOT recomputed: docs/completion/015-E1c.md lists what would change.
+- Reading `key` (as keyed (the literal key; every result committed before 2026-12-05 used it)): Option 2 (Side of Retirement Village) correct; options 1, 3 and 4 incorrect.
+- Reading `owner-k3` (as the owner ruled (k3, 2026-12-05)): Options 2 (Side of Retirement Village) and 3 (Both sides) correct; options 1 (Side of Waterwork Park) and 4 (No levees are needed) incorrect.
+- **Authoring flag (owner):** key narrower than a defensible design: with enough levees, protecting both banks is defensible (C1-keyed-items.md section 2 flagged it; the owner ruled k3, 2026-12-05). Two readings kept (key, owner-k3); owner-k3 is the reading to use. Option 3 carries no claim indication: choosing both sides does not by itself show ST-F-022.
 
 ### 22369 (a4p7, multiple choice, same-page a4p7)
 

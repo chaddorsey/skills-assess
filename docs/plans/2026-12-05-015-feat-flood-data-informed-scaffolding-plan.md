@@ -568,6 +568,29 @@ activities 3 to 5 are from samples (their size stated) and are provisional until
    image question 22394 (no text in any answer) is left out of text coding; the water-table proxy for saturation
    stays alongside the Lab model (the owner's earlier ruling). Answers on the page are not yet read back.
 
+## The owner's answers to the 38 open decisions, 2026-12-05 (recorded by unit E1c)
+
+The owner answered the review page's 38 open decisions and said in chat: "Open decisions answered. Holding on the model
+integration for the time being." The answers were read back from the page's store the same day and are recorded,
+with each item as it was proposed and the owner's notes verbatim, in **`docs/completion/OWNER-ANSWERS-2026-12-05.md`**;
+that file, not this section, is the record. In short:
+
+- **Two answers change the design:** e1, "The interface asks -- the robot is a wordless guide and encourager."; e2,
+  "Make sure we're asking \"Why?\" in all these cases including the beginning. We want to hear at least something from
+  students about rationale." Every other answer accepts the recommendation (e3, e6, e7 for the build plan, e10; c1 to
+  c9; d1 to d5 split as recommended; l1 to l6; f1, f2 (ST-F-040 kept on hold), f4 to f7, k3; m1 to m4; p1).
+- **e9:** "Run the check on what exists": unit E2 runs on the coding that exists; coding stays on hold and resumes only
+  if a decision depends on activities 3 to 5.
+- **Plan 017 is on hold** by the owner's word above; nothing in it starts.
+- **E1b counts as reviewed** through answers c1 to c9 and d1 to d5, so E2 and E3 may start (the hold in "The owner's
+  direction on the design, the concept map, and the review page", item 2, is lifted).
+- **Unit E1c** (done 2026-12-05; `docs/completion/015-E1c.md`) revised the design
+  (`docs/design/2026-12-05-flood-engine-and-scaffolding-design.md`) for every answer, recorded k3 in the rubric for
+  question 22366 (`tools/flood-data/rubrics/content-mc.mjs`, reading `owner-k3`), and listed what the committed keyed
+  aggregates would change under k3 without recomputing them. **Unit E2** (`docs/completion/015-E2.md`) ran the offline
+  check against the revised design: `docs/analysis/flood-data/E2-offline-check.md`.
+- Still owed to the owner: the student-facing wording listed in the design's section 17 (all DRAFT).
+
 ## Completion metrics (checkable without judgment)
 
 - A0: the four headline counts equal ORIENTATION's or each difference has a query that explains it.
