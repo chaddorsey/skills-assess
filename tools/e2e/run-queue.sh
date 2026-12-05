@@ -1,0 +1,55 @@
+#!/bin/bash
+# Runs Playwright specs one at a time, each alone, holding a machine-wide lock so
+# that only one browser run happens on this machine at once (browser timings
+# and pixel checks are not reliable under a second run). See tools/e2e/README.md.
+#
+# Usage:  tools/e2e/run-queue.sh <label> <spec> [<spec>...]
+#   <spec> is a file name under apps/activity/e2e without ".spec.ts".
+#   Run it from any directory; it runs the specs of the worktree it lives in.
+#
+# Writes to $HAZBOT_E2E_OUT (default /tmp/hazbot-e2e):
+#   e2e-<label>-summary.txt   one line per spec (exit code, duration, commit, counts), then DONE
+#   log-<label>-<spec>.txt    Playwright's list output for that spec
+#   out-<label>-<spec>/       Playwright's output directory (attachments)
+#
+# Environment (all optional):
+#   HAZBOT_E2E_LOCK   lock directory (default /tmp/hazbot-e2e.lock); every runner on
+#                     the machine must use the same one
+#   PORT              dev-server port (default 5302); give each worktree its own
+#   WARM=1            use the warm server on PORT (tools/e2e/warm-server.sh start PORT);
+#                     sets HAZBOT_REUSE_SERVER=1. Without a server on PORT, Playwright
+#                     starts a fresh one as usual
+#   WORKERS           Playwright workers (default 1)
+#   EXTRA             further Playwright flags, e.g. "--grep=pass"
+#   HAZBOT_RENDERER, HAZBOT_GL, HAZBOT_NATIVE   passed through (tools/e2e/fixtures.ts)
+set -u
+REPO=$(cd "$(dirname "$0")/../.." && pwd)
+OUTDIR=${HAZBOT_E2E_OUT:-/tmp/hazbot-e2e}
+LOCK=${HAZBOT_E2E_LOCK:-/tmp/hazbot-e2e.lock}
+PORT=${PORT:-5302}
+mkdir -p "$OUTDIR"
+LABEL=$1; shift
+OUT=$OUTDIR/e2e-$LABEL-summary.txt; : > "$OUT"
+cd "$REPO/apps/activity" || { echo "DONE no apps/activity in $REPO" >> "$OUT"; exit 1; }
+[ "${WARM:-0}" = "1" ] && export HAZBOT_REUSE_SERVER=1
+load(){ sysctl -n vm.loadavg 2>/dev/null | awk '{print $2}' || echo 0; }
+for spec in "$@"; do
+  waited=0; ok=0
+  while [ $waited -lt 14400 ]; do
+    L=$(load); others=$(pgrep -f "node .*bin/playwright test" | wc -l | tr -d ' ')
+    if [ "$others" = "0" ] && awk "BEGIN{exit !($L<=20)}"; then
+      # Atomic: two queues cannot both take a free slot.
+      if mkdir "$LOCK" 2>/dev/null; then echo $$ > "$LOCK/pid"; ok=1; break; fi
+      # A lock whose runner is gone is stale.
+      LP=$(cat "$LOCK/pid" 2>/dev/null); if [ -n "$LP" ] && ! kill -0 "$LP" 2>/dev/null; then rm -rf "$LOCK"; fi
+    fi
+    sleep 4; waited=$((waited+4))
+  done
+  if [ $ok = 0 ]; then echo "$spec NOT RUN: waited 4 h (load $(load))" >> "$OUT"; continue; fi
+  L0=$(load); T0=$(date +%s); START=$(date +%H:%M)
+  # shellcheck disable=SC2086
+  HAZBOT_PORT=$PORT npx playwright test "e2e/$spec.spec.ts" --workers="${WORKERS:-1}" ${EXTRA:-} --output="$OUTDIR/out-$LABEL-$spec" > "$OUTDIR/log-$LABEL-$spec.txt" 2>&1; RC=$?
+  rm -rf "$LOCK"
+  echo "$spec exit=$RC start=$START waited=${waited}s dur=$(( $(date +%s)-T0 ))s commit=$(git rev-parse --short HEAD) renderer=${HAZBOT_RENDERER:-default} warm=${WARM:-0} workers=${WORKERS:-1} load=$L0 -> $(load) :: $(grep -E '^\s+[0-9]+ (passed|failed|skipped|flaky|did not run)' "$OUTDIR/log-$LABEL-$spec.txt" | tr '\n' ';')" >> "$OUT"
+done
+echo "DONE" >> "$OUT"
