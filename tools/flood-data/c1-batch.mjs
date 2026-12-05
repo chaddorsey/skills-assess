@@ -16,12 +16,19 @@
 //                                  non-development students, length tercile, pass-2 sample membership.
 //   c1-batches/sample-pass2.jsonl  the reliability sample (key, question, tercile).
 //   c1-batches/<pass>/<q>/batch-NNN.jsonl and c1-batches/<pass>/manifest.json, for pass1, pass2 and (with --pilot)
-//                                  pilot-pass1 and pilot-pass2. Each batch line: { key, question, text, paired_choice? }.
+//                                  <name>-pass1 and <name>-pass2 (name "pilot" unless --pilot-name is given). Each batch
+//                                  line: { key, question, text, paired_choice? }.
 //   c1-batches/stats.json          counts per question and pass, token estimates.
 // Coders write to <root>/codes/<pass>/<q>/batch-NNN.jsonl (the manifest names each output file).
 //
 // Usage (from the repository root):
 //   node tools/flood-data/c1-batch.mjs [--size 40] [--pilot 22268,22327,...] [--pilot-max N] [--root <dir>]
+//   re-pilot on FRESH texts (scheme C1-pilot-2, docs/analysis/flood-data/C1-pilot.md section 7):
+//   node tools/flood-data/c1-batch.mjs --pilot 22358:40,22327:40,22295:40,22268:20,22293:20,22376:20 --pilot-fresh --pilot-name pilot2
+//     q:n = n texts of question q; --pilot-fresh draws them from the texts NOT in the pass-2 sample (so not in the first
+//     pilot) and not development-only, stratified by length tercile (equal thirds), with a fixed seed; --pilot-name sets
+//     the pass names <name>-pass1 and <name>-pass2. The other outputs (keymap, texts, pass1, pass2) are rewritten
+//     identically except each manifest's scheme_version and token estimates.
 // Prints counts only (texts and batches per question). Never prints a text or an id. Deterministic (fixed seeds).
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -149,7 +156,7 @@ export function drawSample(texts, questions) {
 const outRecordChars = (q) => { // a typical full coding record for this question, to estimate output size
   const s = recordSpec(q);
   const rec = { key: '0123456789abcdef', response_status: 'substantive', claims: Object.fromEntries(s.claims.map((c) => [c.id, 'not-addressed'])), misconceptions: s.misconceptions.slice(0, 1), other_idea_note: null, correctness: 'partially-correct',
-    completeness: Object.fromEntries(s.parts.map((p) => [p, false])), support: 'mechanism-only', mechanism_stated: true, factors_named: s.factors.slice(0, 2), single_cause_for_multi_factor: s.singleCause[0], reasoning: s.reasoning.slice(0, 2), ct_evidence: s.ct.slice(0, 1),
+    completeness: Object.fromEntries(s.parts.map((p) => [p, false])), reports_observation: true, names_source: 'none', compares_conditions: false, mechanism_stated: true, factors_named: s.factors.slice(0, 2), single_cause_for_multi_factor: s.singleCause[0], ct_evidence: s.ct.slice(0, 1),
     question_fields: Object.fromEntries(s.qfields.map((f) => [f.name, f.multi ? f.values.slice(0, 1) : f.values[0]])), coder_confidence: 'high', flag_personal_info: false, reports_technical_problem: false, coder_note: 'paraphrase of about twelve words saying what the answer does and why' };
   return JSON.stringify(rec).length + 1;
 };
@@ -173,7 +180,7 @@ export function writePass({ root, pass, texts, keys, size, fixed }) {
   for (const k of keys) { const t = texts.get(k); if (!byQ.has(t.question)) byQ.set(t.question, []); byQ.get(t.question).push(k); }
   const batches = [];
   for (const q of [...byQ.keys()].sort()) {
-    const ks = shuffle([...byQ.get(q)].sort(), seedOf(pass.replace(/^pilot-/, ''), 'order', q));
+    const ks = shuffle([...byQ.get(q)].sort(), seedOf(pass.replace(/^pilot\d*-/, ''), 'order', q));
     const rubricPath = join(here, 'rubrics', `managed_interactive_${q}.json`); const rubricChars = readFileSync(rubricPath, 'utf8').length; const orc = outRecordChars(q);
     mkdirSync(join(dir, q), { recursive: true });
     const nb = Math.ceil(ks.length / size); // balanced: at most `size` texts per batch, sizes differ by at most one
@@ -195,7 +202,20 @@ export function writePass({ root, pass, texts, keys, size, fixed }) {
   return manifest;
 }
 
-export function run({ root, inputs, size = DEFAULT_SIZE, pilot = null, pilotMax = null, quiet = false }) {
+// Fresh re-pilot texts for one question: n keys not in the pass-2 sample and written by at least one non-development
+// student, equal thirds by length tercile (remainder to the longer thirds), seeded by the pilot name.
+export function drawFresh(sortedTexts, sample, q, n, name) {
+  const elig = sortedTexts.filter((t) => t.question === q && !sample.has(t.key) && t.nondev.size > 0);
+  const thirds = [1, 2, 3].map((k) => elig.filter((t) => t.tercile === k));
+  const alloc = [0, 0, 0];
+  for (let left = Math.min(n, elig.length); left > 0; left--) {
+    const open = [2, 1, 0].filter((i) => alloc[i] < thirds[i].length); if (!open.length) break;
+    const i = open.reduce((b, j) => (alloc[j] < alloc[b] ? j : b), open[0]); alloc[i]++;
+  }
+  return thirds.flatMap((th, i) => shuffle(th, seedOf(name, 'fresh', q, i)).slice(0, alloc[i]).map((t) => t.key));
+}
+
+export function run({ root, inputs, size = DEFAULT_SIZE, pilot = null, pilotMax = null, pilotName = 'pilot', pilotFresh = false, quiet = false }) {
   const { textQs, keymap, texts, missingEpisodes, pairStats } = buildUnits(inputs);
   const questions = textQs.map((r) => r.answer_question_id.replace('managed_interactive_', '')).sort();
   const { sample, perQ } = drawSample(texts, questions);
@@ -210,11 +230,16 @@ export function run({ root, inputs, size = DEFAULT_SIZE, pilot = null, pilotMax 
   const man = { pass1: m1, pass2: m2 };
   if (pilot) {
     const pk = [];
-    const off = pilot.filter((q) => !questions.includes(q));
+    const spec = pilot.map((x) => { const [q, n] = x.split(':'); return { q, n: n ? Number(n) : pilotMax }; });
+    const off = spec.filter((x) => !questions.includes(x.q)).map((x) => x.q);
     if (off.length) throw new Error(`pilot questions not on the coding list: ${off.join(', ')}`);
-    for (const q of pilot) { const ks = sortedTexts.filter((t) => t.question === q && sample.has(t.key)).map((t) => t.key); pk.push(...(pilotMax ? shuffle(ks, seedOf('pilot', q)).slice(0, pilotMax) : ks)); }
-    man['pilot-pass1'] = writePass({ root, pass: 'pilot-pass1', texts, keys: pk.sort(), size, fixed: { covers: `pilot: the pass-2 sample texts of ${pilot.join(', ')}` } });
-    man['pilot-pass2'] = writePass({ root, pass: 'pilot-pass2', texts, keys: pk.sort(), size, fixed: { covers: `pilot: the pass-2 sample texts of ${pilot.join(', ')}` } });
+    for (const { q, n } of spec) {
+      if (pilotFresh) { if (!n) throw new Error('--pilot-fresh needs a count per question (q:n) or --pilot-max'); pk.push(...drawFresh(sortedTexts, sample, q, n, pilotName)); continue; }
+      const ks = sortedTexts.filter((t) => t.question === q && sample.has(t.key)).map((t) => t.key); pk.push(...(n ? shuffle(ks, seedOf('pilot', q)).slice(0, n) : ks));
+    }
+    const covers = pilotFresh ? `${pilotName}: fresh texts (not in the pass-2 sample, not development-only), by length tercile: ${pilot.join(', ')}` : `pilot: the pass-2 sample texts of ${pilot.map((x) => x.split(':')[0]).join(', ')}`;
+    man[`${pilotName}-pass1`] = writePass({ root, pass: `${pilotName}-pass1`, texts, keys: pk.sort(), size, fixed: { covers } });
+    man[`${pilotName}-pass2`] = writePass({ root, pass: `${pilotName}-pass2`, texts, keys: pk.sort(), size, fixed: { covers } });
   }
   // stats (counts per question; written to the data side, printed to stdout)
   const stats = { scheme_version: SCHEME_VERSION, size, questions: questions.length, units: keymap.length, coded_units: keymap.filter((r) => r.key).length, auto_units: keymap.filter((r) => !r.key).length,
@@ -242,7 +267,9 @@ function main() {
   const pilot = opt('--pilot') ? opt('--pilot').split(',').map((s) => s.trim()) : null;
   const root = opt('--root') || AN;
   if (!root.startsWith('/Users/chaddorsey/hazbot-data/flood/analysis')) { console.error('refused: --root must be under /Users/chaddorsey/hazbot-data/flood/analysis'); process.exit(2); }
-  run({ root, inputs: realInputs(), size, pilot, pilotMax: opt('--pilot-max') ? Number(opt('--pilot-max')) : null });
+  const pilotName = opt('--pilot-name') || 'pilot';
+  if (!/^pilot\d*$/.test(pilotName)) { console.error('refused: --pilot-name must be "pilot" followed by digits (e.g. pilot2)'); process.exit(2); }
+  run({ root, inputs: realInputs(), size, pilot, pilotMax: opt('--pilot-max') ? Number(opt('--pilot-max')) : null, pilotName, pilotFresh: a.includes('--pilot-fresh') });
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main();

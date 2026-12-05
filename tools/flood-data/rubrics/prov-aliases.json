@@ -12,9 +12,7 @@
     },
     "PROV-C3": {
       "id": "ST-F-035",
-      "related": [
-        "ST-F-040"
-      ]
+      "related": []
     },
     "PROV-C4": {
       "id": "ST-F-036",

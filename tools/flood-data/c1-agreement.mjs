@@ -18,10 +18,12 @@
 //   pe_g = sum_k pi_k (1 - pi_k) / (q - 1), pi_k = (pA_k + pB_k) / 2, q = size of the field's closed list; PABAK =
 //   (q po - 1) / (q - 1); marginals per pass.
 //   Fields: response_status; correctness (five levels, and collapsed to correct / partially-correct / other); each
-//   candidate claim on the four-way stance AND collapsed with hedged folded into asserted (C0b's recommendation); support;
-//   mechanism_stated; single_cause (where applicable); each single-valued question field; the three flags and
-//   coder_confidence; every multi-select field (misconceptions, completeness parts, factors_named, reasoning, ct_evidence,
-//   multi question fields) as one yes/no field per value, plus a macro average over its values.
+//   candidate claim on the four-way stance AND collapsed with hedged folded into asserted (C0b's recommendation); the
+//   four coded support parts (reports_observation, names_source, compares_conditions, mechanism_stated) and the DERIVED
+//   support (c1-validate's deriveSupport; scheme C1-pilot-2); single_cause (where applicable); each single-valued question
+//   field; the two flags; every multi-select field (misconceptions, completeness parts, factors_named, ct_evidence, multi
+//   question fields) as one yes/no field per value, plus a macro average over its values. coder_confidence is a coder's aid
+//   and is NOT compared (scheme.json agreement_excludes; C1-pilot.md); reasoning is no longer coded.
 // Prevalence rule: kappa is undefined when both passes use one category only (pe = 1), and unstable when one category
 //   holds 90% or more of the pooled codes (the "kappa paradox": high raw agreement, low kappa). Such a field is marked
 //   PREVALENCE and judged on AC1 instead of kappa. A field is FLAGGED when its judged statistic is under 0.6.
@@ -31,7 +33,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { recordSpec, validateRecord, readJsonl, scheme, DEFAULT_ROOT } from './c1-validate.mjs';
+import { recordSpec, validateRecord, readJsonl, scheme, DEFAULT_ROOT, deriveSupport } from './c1-validate.mjs';
 
 export const THRESHOLD = 0.6;
 export const PREVALENCE = 0.9;
@@ -95,17 +97,18 @@ export function items(spec) {
   }
   for (const m of spec.misconceptions) add(`misconceptions[${m}]`, 'misconceptions', ['yes', 'no'], (r) => yes(r.misconceptions, m), { perValue: true });
   for (const p of spec.parts) add(`completeness.${p}`, 'completeness', ['yes', 'no'], (r) => (r.completeness[p] ? 'yes' : 'no'), { perValue: true });
-  add('support', 'support', spec.support, (r) => r.support);
+  add('support', 'support', spec.support, (r) => deriveSupport(r, spec)); // derived, not coded
+  add('reports_observation', 'support-parts', ['yes', 'no'], (r) => (r.reports_observation ? 'yes' : 'no'));
+  add('names_source', 'support-parts', spec.sources, (r) => r.names_source);
+  add('compares_conditions', 'support-parts', ['yes', 'no'], (r) => (r.compares_conditions ? 'yes' : 'no'));
   add('mechanism_stated', 'mechanism_stated', ['yes', 'no'], (r) => (r.mechanism_stated ? 'yes' : 'no'));
   for (const v of spec.factors) add(`factors_named[${v}]`, 'factors_named', ['yes', 'no'], (r) => yes(r.factors_named, v), { perValue: true });
   if (spec.singleCauseApplicable) add('single_cause_for_multi_factor', 'single_cause', spec.singleCause, (r) => r.single_cause_for_multi_factor);
-  for (const v of spec.reasoning) add(`reasoning[${v}]`, 'reasoning', ['yes', 'no'], (r) => yes(r.reasoning, v), { perValue: true });
   for (const v of spec.ct) add(`ct_evidence[${v}]`, 'ct_evidence', ['yes', 'no'], (r) => yes(r.ct_evidence, v), { perValue: true });
   for (const f of spec.qfields) {
     if (f.multi) for (const v of f.values) add(`question_fields.${f.name}[${v}]`, `question_fields.${f.name}`, ['yes', 'no'], (r) => yes(r.question_fields[f.name], v), { perValue: true, monitored: f.monitored });
     else add(`question_fields.${f.name}`, `question_fields.${f.name}`, f.values, (r) => r.question_fields[f.name], { monitored: f.monitored || /risk_basis|justification_basis/.test(f.name) });
   }
-  add('coder_confidence', 'flags', scheme.coder_confidence, (r) => r.coder_confidence);
   add('flag_personal_info', 'flags', ['yes', 'no'], (r) => (r.flag_personal_info ? 'yes' : 'no'));
   add('reports_technical_problem', 'flags', ['yes', 'no'], (r) => (r.reports_technical_problem ? 'yes' : 'no'));
   return I;
@@ -143,8 +146,9 @@ export function agreement({ root, a, b }) {
     dis[q] = [];
     for (const [k, x, y] of rows) {
       const diff = {};
-      for (const f of ['response_status', 'correctness', 'claims', 'misconceptions', 'other_idea_note', 'completeness', 'support', 'mechanism_stated', 'factors_named', 'single_cause_for_multi_factor', 'reasoning', 'ct_evidence', 'question_fields', 'coder_confidence', 'flag_personal_info', 'reports_technical_problem']) {
-        const va = x[f], vb = y[f];
+      const dx = { ...x, support: deriveSupport(x, spec) }, dy = { ...y, support: deriveSupport(y, spec) };
+      for (const f of ['response_status', 'correctness', 'claims', 'misconceptions', 'other_idea_note', 'completeness', 'support', 'reports_observation', 'names_source', 'compares_conditions', 'mechanism_stated', 'factors_named', 'single_cause_for_multi_factor', 'ct_evidence', 'question_fields', 'flag_personal_info', 'reports_technical_problem']) {
+        const va = dx[f], vb = dy[f];
         if (va && typeof va === 'object' && !Array.isArray(va)) { for (const kk of new Set([...Object.keys(va), ...Object.keys(vb || {})])) { const s1 = JSON.stringify(Array.isArray(va[kk]) ? [...va[kk]].sort() : va[kk]), s2 = JSON.stringify(Array.isArray(vb?.[kk]) ? [...vb[kk]].sort() : vb?.[kk]); if (s1 !== s2) diff[`${f}.${kk}`] = [va[kk], vb?.[kk]]; } }
         else { const s1 = JSON.stringify(Array.isArray(va) ? [...va].sort() : va), s2 = JSON.stringify(Array.isArray(vb) ? [...vb].sort() : vb); if (s1 !== s2 && f !== 'other_idea_note') diff[f] = [va, vb]; }
       }
@@ -171,8 +175,8 @@ export function render(out) {
   const T = (h, rows) => { L.push(`| ${h.join(' | ')} |`); L.push(`|${h.map(() => '---').join('|')}|`); for (const r of rows) L.push(`| ${r.join(' | ')} |`); L.push(''); };
   const fld = (Q, name) => Q.fields.find((r) => r.name === name);
   const kj = (r) => (!r || !r.n ? '—' : `${f2(r.kappa)}${r.prevalence ? ` (prev.; AC1 ${f2(r.ac1)})` : ''}`);
-  T(['Q', 'texts in both (n)', 'verdict', 'status κ', 'correctness po', 'correctness κ', 'correctness AC1', 'correctness 3-level κ', 'claims macro κ 4-way', 'claims macro κ hedged=asserted', 'support κ', 'fields flagged (n)'],
-    qs.map((q) => { const Q = out.questions[q]; return [q, N(Q.n), Q.verdict, kj(fld(Q, 'response_status')), f2(fld(Q, 'correctness').po), kj(fld(Q, 'correctness')), f2(fld(Q, 'correctness').ac1), kj(fld(Q, 'correctness (3: correct / partial / other)')), f2(Q.macro['claims-4']?.macro_kappa), f2(Q.macro['claims-collapsed']?.macro_kappa), kj(fld(Q, 'support')), N(Q.flagged.length)]; }));
+  T(['Q', 'texts in both (n)', 'verdict', 'status κ', 'correctness po', 'correctness κ', 'correctness AC1', 'correctness 3-level κ', 'claims macro κ 4-way', 'claims macro κ hedged=asserted', 'support κ (derived)', 'reports_observation κ', 'mechanism κ', 'fields flagged (n)'],
+    qs.map((q) => { const Q = out.questions[q]; return [q, N(Q.n), Q.verdict, kj(fld(Q, 'response_status')), f2(fld(Q, 'correctness').po), kj(fld(Q, 'correctness')), f2(fld(Q, 'correctness').ac1), kj(fld(Q, 'correctness (3: correct / partial / other)')), f2(Q.macro['claims-4']?.macro_kappa), f2(Q.macro['claims-collapsed']?.macro_kappa), kj(fld(Q, 'support')), kj(fld(Q, 'reports_observation')), kj(fld(Q, 'mechanism_stated')), N(Q.flagged.length)]; }));
   L.push('## 2. Fields the owner asked to monitor (risk and M2 justification basis)');
   L.push('');
   const mon = qs.flatMap((q) => out.questions[q].fields.filter((r) => r.monitored && !r.unused).map((r) => [q, r]));

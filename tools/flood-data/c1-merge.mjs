@@ -6,6 +6,8 @@
 //   { "key": "<text key>", "set": { "<field>" or "<field>.<entry>": <value>, ... } }
 //   e.g. { "key": "…", "set": { "correctness": "partially-correct", "claims.ST-F-013": "asserted", "completeness.P3": true } }
 // Every adjudicated record is checked again with c1-validate's record check; an invalid one is not applied (counted).
+// The written codes carry `support` DERIVED from the four coded support parts (c1-validate's deriveSupport, scheme
+// C1-pilot-2), so readers of answer-codes.jsonl see the same support values as before the scheme change.
 // Empty answers are coded automatically: an image answer with no text field -> image-text-absent (nothing else coded);
 // an empty or whitespace text -> blank with SCHEME section 2's blank codes.
 //
@@ -23,7 +25,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { recordSpec, validateRecord, readJsonl, DEFAULT_ROOT } from './c1-validate.mjs';
+import { recordSpec, validateRecord, readJsonl, DEFAULT_ROOT, deriveSupport } from './c1-validate.mjs';
 import { loadPass } from './c1-agreement.mjs';
 
 const N = (n) => (n >= 1 && n <= 4 ? 'fewer than 5' : String(n));
@@ -31,7 +33,7 @@ const P = (n, d) => (!d || (n >= 1 && n <= 4) ? '—' : `${((100 * n) / d).toFix
 
 export function blankRecord(spec, status = 'blank') {
   return { key: null, response_status: status, claims: Object.fromEntries(spec.claims.map((c) => [c.id, 'not-addressed'])), misconceptions: [], other_idea_note: null, correctness: 'off-topic-or-blank',
-    completeness: Object.fromEntries(spec.parts.map((p) => [p, false])), support: 'none', mechanism_stated: false, factors_named: [], single_cause_for_multi_factor: 'not-applicable', reasoning: [], ct_evidence: [],
+    completeness: Object.fromEntries(spec.parts.map((p) => [p, false])), reports_observation: false, names_source: 'none', compares_conditions: false, mechanism_stated: false, factors_named: [], single_cause_for_multi_factor: 'not-applicable', ct_evidence: [],
     question_fields: Object.fromEntries(spec.qfields.map((f) => [f.name, f.multi ? [] : (f.values.find((v) => /^(not-stated|none-stated|no-relation-stated|cannot-tell|none)$/.test(v)) ?? null)])), coder_confidence: 'high', flag_personal_info: false, reports_technical_problem: false, coder_note: null };
 }
 
@@ -76,8 +78,8 @@ export function merge({ root, pass = 'pass1', agreementDir = 'pass1-vs-pass2' })
     if (!specs.has(q)) specs.set(q, recordSpec(q));
     let codes = null, src;
     if (u.auto_status === 'image-text-absent') { src = 'auto-image-text-absent'; codes = { response_status: 'image-text-absent' }; cov.auto_image++; }
-    else if (u.auto_status === 'blank') { src = 'auto-blank'; const b = blankRecord(specs.get(q)); delete b.key; codes = b; cov.auto_blank++; }
-    else if (final.has(u.key)) { const f = final.get(u.key); src = f.src; codes = { ...f.r }; delete codes.key; cov.coded++; }
+    else if (u.auto_status === 'blank') { src = 'auto-blank'; const b = blankRecord(specs.get(q)); delete b.key; codes = { ...b, support: deriveSupport(b, specs.get(q)) }; cov.auto_blank++; }
+    else if (final.has(u.key)) { const f = final.get(u.key); src = f.src; codes = { ...f.r, support: deriveSupport(f.r, specs.get(q)) }; delete codes.key; cov.coded++; }
     else { src = 'missing'; cov.missing++; }
     rows.push({ student_id: u.student_id, run_n: u.run_n, question_id: u.question_id, role: u.role, episode: u.episode, episodes: u.episodes, version_idx: u.version_idx, t: u.t, dev: u.dev, text_key: u.key, code_source: src, question_verdict: verdicts[q] || 'not-measured', codes });
   }

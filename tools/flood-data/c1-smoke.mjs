@@ -13,7 +13,7 @@ import { run } from './c1-batch.mjs';
 import { readJsonl } from './c1-validate.mjs';
 import { agreement } from './c1-agreement.mjs';
 import { merge, blankRecord } from './c1-merge.mjs';
-import { recordSpec } from './c1-validate.mjs';
+import { recordSpec, deriveSupport } from './c1-validate.mjs';
 
 const ROOT = join(AN, 'c1-smoke');
 rmSync(ROOT, { recursive: true, force: true }); mkdirSync(ROOT, { recursive: true });
@@ -66,38 +66,38 @@ check('batch: pilot pass 1 and pass 2 hold the same texts', JSON.stringify(r2.ma
 // ---- 2. hand-written fake coder output: codes per invented example (what each example's `why` says)
 const H = {
   22268: [
-    { correctness: 'correct', claims: { 'ST-F-008': 'asserted', 'ST-F-007': 'asserted' }, support: 'cites-comparison', mechanism_stated: false, factors_named: ['rain-amount', 'storm-length'], single_cause_for_multi_factor: 'no', reasoning: ['compare-runs', 'explain-cause'], completeness: { P1: true, P2: true, P3: true }, question_fields: { relation_form: 'interaction' } },
-    { correctness: 'partially-correct', claims: { 'ST-F-008': 'hedged' }, support: 'assertion-only', factors_named: ['rain-amount', 'storm-length'], single_cause_for_multi_factor: 'no', reasoning: ['explain-cause'], completeness: { P1: true }, question_fields: { relation_form: 'additive' } },
-    { correctness: 'incorrect', claims: { 'ST-F-008': 'denied' }, misconceptions: ['MC-F-heavy-rain-always-floods'], support: 'assertion-only', factors_named: ['rain-amount'], single_cause_for_multi_factor: 'yes', reasoning: ['explain-cause'], question_fields: { relation_form: 'one-factor' } },
+    { correctness: 'correct', claims: { 'ST-F-008': 'asserted', 'ST-F-007': 'asserted' }, reports_observation: true, names_source: 'simulation', compares_conditions: true, mechanism_stated: false, factors_named: ['rain-amount', 'storm-length'], single_cause_for_multi_factor: 'no', completeness: { P1: true, P2: true, P3: true }, question_fields: { relation_form: 'interaction' } },
+    { correctness: 'partially-correct', claims: { 'ST-F-008': 'hedged' }, reports_observation: false, factors_named: ['rain-amount', 'storm-length'], single_cause_for_multi_factor: 'no', completeness: { P1: true }, question_fields: { relation_form: 'additive' } },
+    { correctness: 'incorrect', claims: { 'ST-F-008': 'denied' }, misconceptions: ['MC-F-heavy-rain-always-floods'], reports_observation: false, factors_named: ['rain-amount'], single_cause_for_multi_factor: 'yes', question_fields: { relation_form: 'one-factor' } },
     { response_status: 'joke-or-refusal' },
-    { correctness: 'cannot-tell', support: 'assertion-only', single_cause_for_multi_factor: 'no', coder_confidence: 'low', question_fields: { relation_form: 'no-relation-stated' } },
+    { correctness: 'cannot-tell', reports_observation: false, single_cause_for_multi_factor: 'no', coder_confidence: 'low', question_fields: { relation_form: 'no-relation-stated' } },
   ],
   22269: [
-    { correctness: 'correct', claims: { 'ST-F-008': 'asserted' }, support: 'cites-comparison', factors_named: ['storm-length'], reasoning: ['compare-runs', 'interpret-display'], completeness: { P1: true, P2: true, P3: true }, question_fields: { durations_named_as_not_flooding: ['short'] } },
-    { correctness: 'partially-correct', claims: { 'ST-F-008': 'asserted' }, support: 'assertion-only', factors_named: ['storm-length'], reasoning: ['observe-report'], completeness: { P1: true }, question_fields: { durations_named_as_not_flooding: ['short', 'medium'] } },
-    { correctness: 'incorrect', claims: { 'ST-F-008': 'denied' }, misconceptions: ['MC-F-heavy-rain-always-floods'], support: 'assertion-only', factors_named: ['rain-amount'], reasoning: ['recall'], question_fields: { durations_named_as_not_flooding: ['none-all-flood'] } },
+    { correctness: 'correct', claims: { 'ST-F-008': 'asserted' }, reports_observation: true, names_source: 'simulation', compares_conditions: true, factors_named: ['storm-length'], completeness: { P1: true, P2: true, P3: true }, question_fields: { durations_named_as_not_flooding: ['short'] } },
+    { correctness: 'partially-correct', claims: { 'ST-F-008': 'asserted' }, reports_observation: false, factors_named: ['storm-length'], completeness: { P1: true }, question_fields: { durations_named_as_not_flooding: ['short', 'medium'] } },
+    { correctness: 'incorrect', claims: { 'ST-F-008': 'denied' }, misconceptions: ['MC-F-heavy-rain-always-floods'], reports_observation: false, factors_named: ['rain-amount'], question_fields: { durations_named_as_not_flooding: ['none-all-flood'] } },
     { response_status: 'copied-prompt' },
-    { correctness: 'cannot-tell', support: 'assertion-only', coder_confidence: 'low', question_fields: { durations_named_as_not_flooding: [] } },
+    { correctness: 'cannot-tell', reports_observation: false, coder_confidence: 'low', question_fields: { durations_named_as_not_flooding: [] } },
   ],
   22295: [
-    { correctness: 'correct', claims: { 'ST-F-013': 'asserted', 'ST-F-022': 'asserted', 'PROV-C8': 'asserted' }, support: 'cites-own-run', factors_named: ['people-and-property'], reasoning: ['judge-risk', 'interpret-display'], ct_evidence: ['CT-2.1', 'CT-3.2'], completeness: { P1: true, P2: true, P3: true, P4: true }, question_fields: { risk_basis: 'both', area_named_in_text: 'gauge-3' } },
-    { correctness: 'partially-correct', misconceptions: ['MC-R-risk-is-people-only'], support: 'assertion-only', factors_named: ['people-and-property'], reasoning: ['judge-risk'], completeness: { P1: true, P3: true }, question_fields: { risk_basis: 'population-only', area_named_in_text: 'gauge-3' } },
-    { correctness: 'incorrect', misconceptions: ['MC-R-risk-is-flood-size-only'], support: 'cites-own-run', reasoning: ['judge-risk'], completeness: { P1: true, P2: true }, question_fields: { risk_basis: 'exposure-or-extent-based', area_named_in_text: 'gauge-1' } },
+    { correctness: 'correct', claims: { 'ST-F-013': 'asserted', 'ST-F-022': 'asserted', 'PROV-C8': 'asserted' }, reports_observation: true, names_source: 'simulation', factors_named: ['people-and-property'], ct_evidence: ['CT-2.1', 'CT-3.2'], completeness: { P1: true, P2: true, P3: true, P4: true }, question_fields: { risk_basis: 'both', area_named_in_text: 'gauge-3' } },
+    { correctness: 'partially-correct', misconceptions: ['MC-R-risk-is-people-only'], reports_observation: false, factors_named: ['people-and-property'], completeness: { P1: true, P3: true }, question_fields: { risk_basis: 'population-only', area_named_in_text: 'gauge-3' } },
+    { correctness: 'incorrect', misconceptions: ['MC-R-risk-is-flood-size-only'], reports_observation: true, names_source: 'simulation', completeness: { P1: true, P2: true }, question_fields: { risk_basis: 'exposure-or-extent-based', area_named_in_text: 'gauge-1' } },
     { response_status: 'copied-prompt', question_fields: { risk_basis: 'cannot-tell', area_named_in_text: 'none-stated' } },
-    { correctness: 'cannot-tell', support: 'assertion-only', coder_confidence: 'low', coder_note: 'no area and no readable reason', question_fields: { risk_basis: 'cannot-tell', area_named_in_text: 'none-stated' } },
+    { correctness: 'cannot-tell', reports_observation: false, coder_confidence: 'low', coder_note: 'no area and no readable reason', question_fields: { risk_basis: 'cannot-tell', area_named_in_text: 'none-stated' } },
   ],
 };
 function code(line, variant) {
   const spec = recordSpec(line.question); const i = ex(line.question).indexOf(line.text);
-  const h = i >= 0 ? H[line.question][i] : { correctness: 'partially-correct', claims: { 'ST-F-008': 'asserted' }, support: 'assertion-only', single_cause_for_multi_factor: 'no', question_fields: { relation_form: 'additive' } };
+  const h = i >= 0 ? H[line.question][i] : { correctness: 'partially-correct', claims: { 'ST-F-008': 'asserted' }, reports_observation: false, single_cause_for_multi_factor: 'no', question_fields: { relation_form: 'additive' } };
   const base = blankRecord(spec, h.response_status || 'substantive');
-  if (!h.response_status) Object.assign(base, { correctness: 'cannot-tell', support: 'assertion-only' });
+  if (!h.response_status) Object.assign(base, { correctness: 'cannot-tell' });
   const r = { ...base, ...h, key: line.key, claims: { ...base.claims, ...(h.claims || {}) }, completeness: { ...base.completeness, ...(h.completeness || {}) }, question_fields: { ...base.question_fields, ...(h.question_fields || {}) } };
   delete r.response_status; r.response_status = h.response_status || 'substantive';
   if (variant === 'B' && line.question === '22268' && i === 1) r.correctness = 'incorrect';            // a disagreement on correctness
   if (variant === 'B' && line.question === '22268' && i === 1) r.claims['ST-F-008'] = 'asserted';      // hedged vs asserted
-  if (variant === 'B' && line.question === '22295' && i === 0) r.support = 'cites-comparison';         // a support disagreement
-  const out = {}; for (const f of ['key', 'response_status', 'claims', 'misconceptions', 'other_idea_note', 'correctness', 'completeness', 'support', 'mechanism_stated', 'factors_named', 'single_cause_for_multi_factor', 'reasoning', 'ct_evidence', 'question_fields', 'coder_confidence', 'flag_personal_info', 'reports_technical_problem', 'coder_note']) out[f] = r[f];
+  if (variant === 'B' && line.question === '22295' && i === 0) r.compares_conditions = true;            // a support disagreement (derived)
+  const out = {}; for (const f of ['key', 'response_status', 'claims', 'misconceptions', 'other_idea_note', 'correctness', 'completeness', 'reports_observation', 'names_source', 'compares_conditions', 'mechanism_stated', 'factors_named', 'single_cause_for_multi_factor', 'ct_evidence', 'question_fields', 'coder_confidence', 'flag_personal_info', 'reports_technical_problem', 'coder_note']) out[f] = r[f];
   return out;
 }
 for (const [pass, variant] of [['pass1', 'A'], ['pass2', 'B'], ['pilot-pass1', 'A'], ['pilot-pass2', 'B']]) {
@@ -114,11 +114,12 @@ const brk = good.map((r) => ({ ...r }));
 const long = bl.find((l) => l.text.split(' ').length >= 6); const bi = brk.findIndex((r) => r.key === long.key);
 brk[bi].coder_note = `student says ${long.text.split(' ').slice(0, 6).join(' ')}`;
 brk[bi === 0 ? 1 : 0].correctness = 'mostly-right';
+Object.assign(brk[bi], { reports_observation: false, names_source: 'simulation' });                     // a source with no reported observation
 brk.pop(); brk.push({ ...brk[0] });
 const brokenPath = join(ROOT, 'broken-output.jsonl'); writeFileSync(brokenPath, brk.map((r) => JSON.stringify(r)).join('\n') + '\n');
 const vb = V([b0.batch, brokenPath]);
 check('validate broken output: exit 1', vb.status === 1);
-for (const k of ['note-quotes-text', 'value-not-in-closed-list (correctness)', 'missing-key', 'duplicate-key']) check(`validate broken output: reports ${k}`, vb.stdout.includes(k));
+for (const k of ['note-quotes-text', 'value-not-in-closed-list (correctness)', 'missing-key', 'duplicate-key', 'source-without-observation']) check(`validate broken output: reports ${k}`, vb.stdout.includes(k));
 check('validate output prints no text', !bl.some((l) => vb.stdout.includes(l.text)));
 
 // ---- 4. agreement
@@ -128,6 +129,10 @@ check('agreement: 22268 compared on the sample', q68 && q68.n > 0);
 check('agreement: correctness disagreement found on 22268', ag.dis['22268'].some((d) => d.fields.correctness));
 check('agreement: hedged vs asserted disagrees 4-way but agrees collapsed', ag.dis['22268'].some((d) => d.fields['claims.ST-F-008']) && q68.fields.find((f) => f.name === 'claims.ST-F-008 (hedged=asserted)').po === 1);
 check('agreement: kappa, AC1, PABAK and marginals present', ['kappa', 'ac1', 'pabak', 'margA', 'margB'].every((k) => k in q68.fields.find((f) => f.name === 'correctness')));
+check('agreement: derived support disagrees on 22295 (own run vs comparison) and coder_confidence is not compared', ag.dis['22295'].some((d) => d.fields.support && d.fields.support[0] === 'cites-own-run' && d.fields.support[1] === 'cites-comparison') && !ag.out.questions['22295'].fields.some((f) => f.name === 'coder_confidence'));
+check('derive: support follows the parts (comparison, own run, given material, mechanism, assertion, none)', (() => { const sp = recordSpec('22295'); const b = { response_status: 'substantive', correctness: 'correct', reports_observation: true, names_source: 'none', compares_conditions: false, mechanism_stated: true };
+  return deriveSupport({ ...b, compares_conditions: true }, sp) === 'cites-comparison' && deriveSupport(b, sp) === 'cites-own-run' && deriveSupport({ ...b, names_source: 'given-material' }, sp) === 'cites-given-material'
+    && deriveSupport({ ...b, reports_observation: false }, sp) === 'mechanism-only' && deriveSupport({ ...b, reports_observation: false, mechanism_stated: false }, sp) === 'assertion-only' && deriveSupport({ ...b, correctness: 'off-topic-or-blank' }, sp) === 'none'; })());
 check('agreement: 22269 identical passes give raw agreement 1', ag.out.questions['22269'].fields.every((f) => f.n === 0 || f.po === 1));
 const ar = spawnSync(process.execPath, [join(here, 'c1-agreement.mjs'), '--root', ROOT], { encoding: 'utf8' });
 check('agreement CLI: exit 0 and writes the disagreement list', ar.status === 0 && readJsonl(join(ROOT, 'c1-agreement', 'pass1-vs-pass2', 'disagreements', '22268.jsonl')).rows.length > 0);
@@ -145,6 +150,7 @@ check('merge: one row per keymap unit, none missing', merged.length === keymap.l
 check('merge: the adjudicated value replaces pass 1', merged.filter((r) => r.text_key === dkey).every((r) => r.code_source === 'pass1+adjudicated' && r.codes.claims['ST-F-008'] === 'asserted'));
 check('merge: blank final coded automatically', merged.some((r) => r.student_id === 'smoke-11' && r.code_source === 'auto-blank' && r.codes.correctness === 'off-topic-or-blank'));
 check('merge: the reviser has a settled version coded differently from the final', (() => { const m = merged.filter((r) => r.student_id === 'smoke-12' && r.question_id.endsWith('22268')); return m.length === 3 && m[0].codes.correctness !== m[2].codes.correctness; })());
+check('merge: codes carry the derived support', merged.every((r) => r.code_source === 'auto-image-text-absent' || (r.codes && typeof r.codes.support === 'string')));
 check('merge: the question verdict from agreement is attached', merged.every((r) => r.question_verdict !== 'not-measured'));
 const bad = { key: texts.find((t) => t.question === '22269').key, set: { correctness: 'brilliant' } };
 writeFileSync(join(ROOT, 'codes', 'adjudication', '22269.jsonl'), JSON.stringify(bad) + '\n');

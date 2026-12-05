@@ -9,7 +9,7 @@
 // Exit 0: no errors. Exit 1: errors (listed by kind and count). Exit 2: usage or unreadable input.
 // Prints kinds and counts only. Never prints a student's text, an id or a class id.
 //
-// Exports the record schema (FIELDS, recordSpec, validateRecord) that c1-agreement.mjs and c1-merge.mjs share.
+// Exports the record schema (FIELDS, recordSpec, validateRecord, deriveSupport) that c1-agreement.mjs and c1-merge.mjs share.
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -31,9 +31,13 @@ export function rubric(q) {
 
 // Every field of one coding record, in output order. `kind`: one (one value), many (array of distinct values),
 // map (an object with fixed keys), bool, note (string or null), key.
+// Scheme C1-pilot-2 (docs/analysis/flood-data/C1-pilot.md): `support` and `reasoning` are no longer coded. A coder codes
+// the four parts reports_observation, names_source, compares_conditions and mechanism_stated; `support` is derived from
+// them by deriveSupport() (SCHEME.md section 7), so every later reader keeps the same support values.
 export const FIELDS = ['key', 'response_status', 'claims', 'misconceptions', 'other_idea_note', 'correctness', 'completeness',
-  'support', 'mechanism_stated', 'factors_named', 'single_cause_for_multi_factor', 'reasoning', 'ct_evidence', 'question_fields',
-  'coder_confidence', 'flag_personal_info', 'reports_technical_problem', 'coder_note'];
+  'reports_observation', 'names_source', 'compares_conditions', 'mechanism_stated', 'factors_named', 'single_cause_for_multi_factor',
+  'ct_evidence', 'question_fields', 'coder_confidence', 'flag_personal_info', 'reports_technical_problem', 'coder_note'];
+export const SUPPORT_PARTS = ['reports_observation', 'names_source', 'compares_conditions', 'mechanism_stated'];
 export const NON_SUBSTANTIVE = ['blank', 'dont-know', 'copied-prompt', 'joke-or-refusal'];
 
 // The closed lists for one question, from its rubric and the scheme.
@@ -48,10 +52,10 @@ export function recordSpec(q) {
     correctness: scheme.correctness,
     parts: r.completeness.map((p) => p.id),
     support: [...new Set([...r.support_allowed, 'none'])],
+    sources: scheme.names_source.filter((v) => v === 'none' || (v === 'simulation' ? r.support_allowed.includes('cites-own-run') : r.support_allowed.includes('cites-given-material'))),
     factors: scheme.factors,
     singleCause: [...new Set([...r.single_cause_for_multi_factor.values, 'not-applicable'])],
     singleCauseApplicable: !!r.single_cause_for_multi_factor.applicable,
-    reasoning: scheme.reasoning,
     ct: r.ct_evidence.filter((c) => c.kind !== 'E6').map((c) => c.id),
     qfields: (r.question_fields || []).map((f) => ({ name: f.name, values: f.values, multi: !!f.multi, monitored: !!f.monitored })),
     confidence: scheme.coder_confidence,
@@ -66,6 +70,22 @@ export function quotes(note, text, n = QUOTE_RUN) {
   for (let i = 0; i + n <= t.length; i++) grams.add(t.slice(i, i + n).join(' '));
   for (let i = 0; i + n <= w.length; i++) if (grams.has(w.slice(i, i + n).join(' '))) return true;
   return false;
+}
+
+// The derived support value (SCHEME.md section 7, scheme.json support_derivation): the first step that applies and whose
+// value the rubric allows. Never coded; computed from the record's status, correctness and the four support parts.
+export function deriveSupport(rec, spec) {
+  const ok = (v) => spec.support.includes(v);
+  const s = rec.response_status;
+  if (!['substantive', 'non-english'].includes(s) || rec.correctness === 'off-topic-or-blank' || (s === 'non-english' && rec.correctness === 'cannot-tell')) return 'none';
+  if (rec.compares_conditions === true && ok('cites-comparison')) return 'cites-comparison';
+  if (rec.reports_observation === true) {
+    if (rec.names_source === 'given-material' && ok('cites-given-material')) return 'cites-given-material';
+    if (ok('cites-own-run')) return 'cites-own-run';
+    if (ok('cites-given-material')) return 'cites-given-material';
+  }
+  if (rec.mechanism_stated === true && ok('mechanism-only')) return 'mechanism-only';
+  return 'assertion-only';
 }
 
 // Validate one record. Returns [{kind, field, level}] (level 'error' or 'warning'). `text` is the coded text (for the
@@ -111,11 +131,12 @@ export function validateRecord(rec, spec, text) {
     err('other-wrong-idea-without-note', 'other_idea_note');
   inList(rec.correctness, spec.correctness, 'correctness');
   mapOf(rec.completeness, spec.parts, (v) => { if (typeof v !== 'boolean') err('not-a-boolean', 'completeness'); }, 'completeness');
-  inList(rec.support, spec.support, 'support');
+  bool(rec.reports_observation, 'reports_observation');
+  inList(rec.names_source, spec.sources, 'names_source');
+  bool(rec.compares_conditions, 'compares_conditions');
   bool(rec.mechanism_stated, 'mechanism_stated');
   manyOf(rec.factors_named, spec.factors, 'factors_named');
   inList(rec.single_cause_for_multi_factor, spec.singleCause, 'single_cause_for_multi_factor');
-  manyOf(rec.reasoning, spec.reasoning, 'reasoning');
   manyOf(rec.ct_evidence, spec.ct, 'ct_evidence');
   mapOf(rec.question_fields, spec.qfields.map((f) => f.name), (v, k) => {
     const f = spec.qfields.find((x) => x.name === k);
@@ -133,18 +154,21 @@ export function validateRecord(rec, spec, text) {
   if (NON_SUBSTANTIVE.includes(s)) {
     if (rec.correctness !== 'off-topic-or-blank') err('status-inconsistent:correctness', 'correctness');
     if (!allClaims('not-addressed')) err('status-inconsistent:claims', 'claims');
-    if (rec.support !== 'none') err('status-inconsistent:support', 'support');
-    for (const f of ['misconceptions', 'factors_named', 'reasoning', 'ct_evidence']) if (Array.isArray(rec[f]) && rec[f].length) err(`status-inconsistent:${f}`, f);
+    for (const f of ['misconceptions', 'factors_named', 'ct_evidence']) if (Array.isArray(rec[f]) && rec[f].length) err(`status-inconsistent:${f}`, f);
     if (rec.completeness && typeof rec.completeness === 'object' && Object.values(rec.completeness).some((v) => v === true)) err('status-inconsistent:completeness', 'completeness');
     if (rec.single_cause_for_multi_factor !== undefined && rec.single_cause_for_multi_factor !== 'not-applicable') err('status-inconsistent:single_cause', 'single_cause_for_multi_factor');
-    if (rec.mechanism_stated === true) err('status-inconsistent:mechanism', 'mechanism_stated');
   }
   if (s === 'refers-elsewhere') {
     if (rec.correctness !== 'cannot-tell') err('status-inconsistent:correctness', 'correctness');
     if (!allClaims('not-addressed')) err('status-inconsistent:claims', 'claims');
-    if (rec.support !== 'none') err('status-inconsistent:support', 'support');
   }
-  if (s === 'substantive' && rec.support === 'none') warn('substantive-with-support-none', 'support');
+  // the support parts (SCHEME.md section 7): all off when nothing is coded or the answer is off the question
+  if (NON_SUBSTANTIVE.includes(s) || s === 'refers-elsewhere' || rec.correctness === 'off-topic-or-blank') {
+    if (rec.reports_observation === true || rec.compares_conditions === true || rec.mechanism_stated === true || (rec.names_source !== undefined && rec.names_source !== 'none')) err('support-parts-must-be-off', 'support parts');
+  }
+  // names_source and compares_conditions only qualify a reported observation (steps 2 and 3)
+  if (rec.reports_observation === false && rec.names_source !== undefined && rec.names_source !== 'none') err('source-without-observation', 'names_source');
+  if (rec.reports_observation === false && rec.compares_conditions === true) err('comparison-without-observation', 'compares_conditions');
   if (s === 'substantive' && !spec.singleCauseApplicable && rec.single_cause_for_multi_factor !== undefined && rec.single_cause_for_multi_factor !== 'not-applicable') err('value-not-in-closed-list', 'single_cause_for_multi_factor');
   return P;
 }

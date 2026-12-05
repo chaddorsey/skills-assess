@@ -1,5 +1,5 @@
 {
-  "_about": "Plan 015 unit C0, 2026-12-05: the claims unit A1 proposed (docs/analysis/flood-data/A1-questions-to-claims.md section 6, C1 to C9), under provisional ids so rubrics can code them before they exist in docs/pedagogy/store/. Wording is A1's description in our words, NOT approved student-facing statement text. Status: C1 to C5 were approved by the owner on 2026-12-05 as important and to be integrated into the claims framework (plan 015, 'Owner's answers after unit A1'); a later unit, A2b, gives them store ids, and the rubrics must then be re-pointed from PROV-Cn to those ids (a rename only; no recoding). C6 to C9 were not put to the owner and remain proposals. Nothing here changes the store. Plan 015 unit A2c, 2026-12-05: the owner approved the wording and C1 to C5 were entered in the store, so their status is entered-in-store and store_id names the statement; the rubrics now use the store ids, and prov-aliases.json maps the old ids so codes written under them can be read (a rename only; no answer recoded). related_store_ids lists the other new statements on the same idea (the rivals ST-F-038 and ST-F-039; the owner-added ST-F-040 and ST-F-041). C6 to C9 stay provisional.",
+  "_about": "Plan 015 unit C0, 2026-12-05: the claims unit A1 proposed (docs/analysis/flood-data/A1-questions-to-claims.md section 6, C1 to C9), under provisional ids so rubrics can code them before they exist in docs/pedagogy/store/. Wording is A1's description in our words, NOT approved student-facing statement text. Status: C1 to C5 were approved by the owner on 2026-12-05 as important and to be integrated into the claims framework (plan 015, 'Owner's answers after unit A1'); a later unit, A2b, gives them store ids, and the rubrics must then be re-pointed from PROV-Cn to those ids (a rename only; no recoding). C6 to C9 were not put to the owner and remain proposals. Nothing here changes the store. Plan 015 unit A2c, 2026-12-05: the owner approved the wording and C1 to C5 were entered in the store, so their status is entered-in-store and store_id names the statement; the rubrics now use the store ids, and prov-aliases.json maps the old ids so codes written under them can be read (a rename only; no answer recoded). related_store_ids lists the other new statements on the same idea (the rivals ST-F-038 and ST-F-039; the owner-added ST-F-041). ST-F-040 (floods come two ways) was put on hold by the owner (2026-12-05) and taken out of statements-flood.json; it is a held draft, not a statement, and is no longer listed. C6 to C9 stay provisional.",
   "claims": [
     {
       "id": "PROV-C1",
@@ -21,7 +21,7 @@
       "id": "PROV-C3",
       "status": "entered-in-store",
       "store_id": "ST-F-035",
-      "related_store_ids": ["ST-F-040"],
+      "related_store_ids": [],
       "text": "Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface.",
       "relation_to_store": "The mechanism under ST-F-014.",
       "a1_evidence": ["managed_interactive_22312", "managed_interactive_22332"]

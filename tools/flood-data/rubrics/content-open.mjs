@@ -1386,3 +1386,26 @@ for (const [qid, [note, apply]] of Object.entries(C0B)) {
 // Shared-definition changes reach these rubrics through RISK_BASIS and CERT_FIELDS (made above); they are versioned too.
 for (const qid of ['22295', '22327', '22357', '22384', '22260', '22329', '22370']) OPEN[qid].version = 'C0b-1';
 export const C0B_UNCHANGED = ['22269', '22379', '22256', '22276', '22362', '22368', '22381', '22394', '22397', '22293', '22320'];
+
+// C1-pilot-2 (2026-12-05): changes after the C1 pilot (two coders, 289 real texts on 22268, 22293, 22295, 22327, 22358,
+// 22376). Record with counts and the definitions before and after: docs/analysis/flood-data/C1-pilot.md. The scheme-wide
+// changes (support derived from four coded parts; mechanism_stated, completeness and factors_named tests; reasoning no
+// longer coded) are in SCHEME.md sections 6 to 8 and reach every rubric through it; the rubrics below also changed in
+// their own text (which displays on the page are the student's simulation and which are given; one completeness part;
+// one question field), so they carry version 'C1-pilot-2'. Each note is prefixed "C1-pilot-2:" inside the field it changes.
+const C1P2 = {
+  '22268': (c) => { c.support_note = 'C1-pilot-2: a general statement of when floods happen (if, when, the more ... the more) is not a reported observation even though it sums up the student\'s runs; a past-tense report of one particular run or setting (the heavy short storm did not flood) is (reports_observation yes, derived cites-own-run; two settings set side by side by their outcomes: compares_conditions, derived cites-comparison). The town named only as the setting is not the factor map-or-time-period.'; },
+  '22295': (c) => { c.support_note = 'C1-pilot-2: the snapshot, the graph and the gauges on this page are the student\'s own simulation (names_source simulation). An area\'s or gauge\'s water stated as a fact (it rose highest, it went over the bank) is a reported observation whether or not the snapshot is named. Comparing gauges within one run is not compares_conditions (derived cites-own-run); comparing runs at different water levels is (derived cites-comparison). A reason about what is there (homes, buildings to damage) is not a mechanism.'; },
+  '22327': (c) => {
+    c.support_note = 'C1-pilot-2: the Silverton (past) snapshot is given material (names_source given-material when named); the Silver City run and its map, graph and layers are the student\'s own simulation, and a bare "the map" is the simulation. The own run set against the given Silverton snapshot (or numbers from both), by what flooded, is compares_conditions (derived cites-comparison). Features of the two maps without an outcome (more buildings now) are not an observation. Naming development or pavement as the cause, without saying the water cannot soak in or runs off, is not a mechanism.';
+    c.completeness[0].part = 'which time is at greater risk (C1-pilot-2: named in the text: now, today, present, currently, past, before, back then, used to, Silver City, Silverton, the old or new map; never supplied by the paired choice 22325)';
+  },
+  '22358': (c) => { c.support_note = 'C1-pilot-2: the snapshot (22360) is of the student\'s own run with their own levees (names_source simulation when the snapshot, the model, a run or "my levees" is named). What happened at the hospital or across the river, stated as a fact (protected, stayed dry, flooded, got more water), is a reported observation whether or not the snapshot is named (as C0b ruled for 22390). Saying only that the hospital was protected restates the outcome and is not a mechanism; saying the water was held back and went to the other bank is. Text about levees in a real city is off-topic (all support parts off).'; },
+  '22376': (c) => {
+    c.support_note = 'C1-pilot-2: most answers here predict (would, could, might): those are not observations. A statement of what the run or map showed (the university stayed dry, the roads were under water, a number of acres or days) is reports_observation yes. The flood reaching the roads, so people cannot travel, is the mechanism of an impact; an impact alone, with no link to the water, is not.';
+    const f = c.fields.find((x) => x.name === 'university_flooded_reported');
+    f.definition = 'What the text says about whether the water reached the university itself. C1-pilot-2: flooded = the text says the university, the campus or its buildings are, were or would be flooded, under water or reached by the water (any tense or modal). not-flooded = the text says the university or campus stays or stayed dry, is above or outside the flood, is not flooded, or that people on the campus are not affected by the water. not-stated = anything else, including damage, closure or cancelled classes with no statement that the water reaches the campus, and statements that people can or cannot get there.';
+  },
+};
+for (const [qid, apply] of Object.entries(C1P2)) { apply(OPEN[qid]); OPEN[qid].version = 'C1-pilot-2'; }
+export const C1_PILOT_2_CHANGED = Object.keys(C1P2);

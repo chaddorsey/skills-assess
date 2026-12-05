@@ -20,7 +20,7 @@ and the rubric are everything you need. Where this file and SCHEME.md differ on 
 1. Read SCHEME.md in full, then the rubric. In the rubric use: `prompt`, `context`, `teacher_edition`,
    `prescribed_setup`; `claims` (each with `asserted_when`, `denied_when`, `denial_applicable`, `hedged_when`);
    `misconceptions` (`looks_like`); `correctness.criteria`; `completeness` (part ids); `support_allowed` and
-   `support_note`; `single_cause_for_multi_factor`; `factors_expected`; `question_fields` (each a closed list; `multi`
+   `support_note` (which displays on the page are the student's simulation and which were given); `single_cause_for_multi_factor`; `factors_expected`; `question_fields` (each a closed list; `multi`
    means several values); `ct_evidence` (`counts_when`); `paired_with`; `c0b_changes` (the revised rules: they apply);
    `invented_examples` (invented answers with their intended codes, for calibration only).
 2. Read the batch. One JSON object per line: `key` (an opaque text key), `question`, `text` (the answer), and, for
@@ -44,11 +44,10 @@ and the rubric are everything you need. Where this file and SCHEME.md differ on 
  "other_idea_note":null,
  "correctness":"correct|partially-correct|incorrect|off-topic-or-blank|cannot-tell",
  "completeness":{"<each part id in the rubric>":true},
- "support":"cites-comparison|cites-own-run|cites-given-material|mechanism-only|assertion-only|none",
+ "reports_observation":false,"names_source":"simulation|given-material|none","compares_conditions":false,
  "mechanism_stated":false,
  "factors_named":["rain-amount","storm-length","water-table","land-shape","ground-cover","levees","map-or-time-period","people-and-property","river-flow-upstream","climate"],
  "single_cause_for_multi_factor":"yes|no|not-applicable",
- "reasoning":["predict","observe-report","explain-cause","compare-runs","interpret-display","design-decide","opinion-values","recall","explain-consequence","judge-risk","rate-certainty","pose-question","self-report"],
  "ct_evidence":["<ids from the rubric's ct_evidence list>"],
  "question_fields":{"<each question_fields name>":"<one value>, or [values] when multi"},
  "coder_confidence":"high|low","flag_personal_info":false,"reports_technical_problem":false,"coder_note":null}
@@ -58,10 +57,37 @@ and the rubric are everything you need. Where this file and SCHEME.md differ on 
   has `denial_applicable: false`. Not mentioning a claim is `not-addressed`, never `denied`. If you cannot tell
   asserted from denied, use `hedged` with `coder_confidence: low`. "I think" alone is not a hedge; the claim's own modal
   ("can", "could" on a likelihood question) is not a hedge (SCHEME section 3).
-- `misconceptions`, `factors_named`, `reasoning`, `ct_evidence`: arrays of distinct values, possibly empty. Lists in
+- `misconceptions`, `factors_named`, `ct_evidence`: arrays of distinct values, possibly empty. Lists in
   the block above are the full closed lists; mark only what the text does. Never mark a `ct_evidence` item of kind E6.
-- `completeness`: one boolean for **every** part id in the rubric.
-- `support`: one value, by SCHEME section 7's precedence, from the rubric's `support_allowed` (or `none`).
+- `completeness`: one boolean for **every** part id in the rubric; `true` only when the **text** states the part (the
+  paired choice never supplies a part; an implication counts only where the rubric names it). SCHEME section 6.
+- **What the answer rests on: four fields, decided in this order from the text's own words (SCHEME section 7).** You do
+  NOT write `support` or `reasoning` (scheme C1-pilot-2: `support` is computed from these four; `reasoning` is no
+  longer coded).
+  0. Status not substantive, `refers-elsewhere`, or correctness `off-topic-or-blank`: all four off (`false`, `none`).
+  1. `reports_observation`: `true` when the text (a) points at a display or action and says what it showed or what
+     happened (the model, simulation, run, snapshot, map, graph, gauge, layer, time slider; I saw, I ran, I placed, when
+     I, looking at), or (b) gives a number or reading off a display, or (c) states an OUTCOME (flooded, stayed dry, was
+     reached, rose, overflowed, acres, days, more or less water) as a fact in a particular case: past tense, or present
+     tense about one named place, gauge, bank, map or setting. `false` for general rules, if/when rules, predictions
+     and hypotheticals (will, would, could, might), likelihood or risk or possible damage, features of a place (more
+     buildings, low, near the river), real places elsewhere, and fragments whose tense cannot be read.
+  2. `names_source` (only if 1 is true, else `none`): `simulation` when it names the model, simulation, a run, the
+     student's snapshot, the model's map/graph/gauge/layer/time slider, their levees or a setting they chose;
+     `given-material` when it names page text, a photo, a video, a given picture or snapshot, real data; else `none`.
+     A bare "the map" or "the snapshot" is the simulation unless the rubric's `support_note` says it was given.
+  3. `compares_conditions` (only if 1 is true, else `false`): `true` when the reported outcomes belong to two or more
+     conditions differing in a setting, a map or time period, or levees present or placed differently (or the own run
+     against a given picture), each outcome stated or one stated relative to the other. Places in one run: `false`.
+  4. `mechanism_stated` (on its own): `true` only when the text says what the water or ground does or cannot do between
+     the cause and the outcome (cannot soak in, absorbed, saturated, runs off, flows, pools, held back, pushed or sent
+     elsewhere, nowhere to go, overflows because..., the levee raises the bank), or, for impacts, the flood's link to
+     the impact (a bridge under water, so nobody can get to work). `false` for a cause named with its outcome only
+     (since the town grew), a restated outcome (the wall kept the flood off the shop), or a risk reason about what is
+     there (lots of shops that could be hurt).
+- `factors_named`: only factors named by a word in the text (never the prompt, the paired choice or a pronoun).
+  `map-or-time-period` needs two maps or times set against each other (one place named as the setting is not it);
+  `people-and-property` needs a noun for people or built property (they, them, classes alone are not). SCHEME section 7.
 - `single_cause_for_multi_factor`: `not-applicable` unless the rubric's `applicable` is true.
 - `question_fields`: an object with every field the rubric defines (an empty object when it defines none).
 - `flag_personal_info` and `reports_technical_problem`: SCHEME sections 12 and 1 (C0b).
@@ -69,11 +95,12 @@ and the rubric are everything you need. Where this file and SCHEME.md differ on 
 ## Awkward answers: decide `response_status` first (SCHEME section 2)
 
 - `blank`, `dont-know`, `copied-prompt` (the prompt, or an option's text, copied with nothing added),
-  `joke-or-refusal`: then `correctness: off-topic-or-blank`, every claim `not-addressed`, `support: none`, every list
-  empty, every part `false`, `mechanism_stated: false`, `single_cause_for_multi_factor: not-applicable`, question fields
+  `joke-or-refusal`: then `correctness: off-topic-or-blank`, every claim `not-addressed`, the four support fields off
+  (`reports_observation`, `compares_conditions`, `mechanism_stated` `false`; `names_source` `none`), every list empty,
+  every part `false`, `single_cause_for_multi_factor: not-applicable`, question fields
   at their "not stated" value. A joke that also states a real claim about floods is `substantive`.
-- `refers-elsewhere` ("see above", "same as before"): `correctness: cannot-tell`, claims `not-addressed`,
-  `support: none`. Do not look anything up.
+- `refers-elsewhere` ("see above", "same as before"): `correctness: cannot-tell`, claims `not-addressed`, the four
+  support fields off. Do not look anything up.
 - `non-english`: code it fully if you read the language reliably (`coder_confidence: low` if unsure); otherwise
   `correctness: cannot-tell`, claims `not-addressed`. Never translate the text into any output.
 - `image-text-absent` never applies here (every line has text).
@@ -91,6 +118,6 @@ before this answer)" means there is none: code the text alone.
 Both are `null` or a short paraphrase **in your own words**: at most 20 words, never a quotation, no quotation marks,
 no five consecutive words taken from the text (the validator rejects that), no names, places or details that could
 identify a student. `other_idea_note` is required with `other-wrong-idea` (say what the wrong idea is, e.g. "says
-levees soak up water") and is also used for `contradictory` and `contradicts paired choice`. `coder_note` is optional:
+levees soak up water") and is also used for `contradictory` and `contradicts paired choice`. `coder_confidence` is your own aid (it is not compared with the other coder). `coder_note` is optional:
 use it only for what the codes cannot say (e.g. "two readings possible; chose the literal one"). Most records have
 `coder_note: null`.
