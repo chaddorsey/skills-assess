@@ -1,0 +1,527 @@
+[
+ {
+  "level": "High",
+  "cut": false,
+  "endedReason": "ByItself",
+  "derived": {
+   "gauge1.left.firstHourSaturationAtLeast1": 39,
+   "gauge1.left.firstHourWaterOnLand": 50,
+   "gauge1.left.startSaturation": 0.6666666666666666,
+   "gauge1.left.maxSaturation": 1.000001,
+   "gauge2.left.firstHourSaturationAtLeast1": 39,
+   "gauge2.left.firstHourWaterOnLand": 46,
+   "gauge2.left.startSaturation": 0.6666666666666666,
+   "gauge2.left.maxSaturation": 1.000001,
+   "gauge3.left.firstHourSaturationAtLeast1": 39,
+   "gauge3.left.firstHourWaterOnLand": 43,
+   "gauge3.left.startSaturation": 0.6666666666666666,
+   "gauge3.left.maxSaturation": 1.000001,
+   "gauge1.right.firstHourSaturationAtLeast1": 39,
+   "gauge1.right.firstHourWaterOnLand": 40,
+   "gauge1.right.startSaturation": 0.6666666666666666,
+   "gauge1.right.maxSaturation": 1.000001,
+   "gauge2.right.firstHourSaturationAtLeast1": 39,
+   "gauge2.right.firstHourWaterOnLand": null,
+   "gauge2.right.startSaturation": 0.6666666666666666,
+   "gauge2.right.maxSaturation": 1,
+   "gauge3.right.firstHourSaturationAtLeast1": 39,
+   "gauge3.right.firstHourWaterOnLand": 48,
+   "gauge3.right.startSaturation": 0.6666666666666666,
+   "gauge3.right.maxSaturation": 1.000001,
+   "firstHourFloodedAbove1Acre": 39,
+   "peakFloodAcres": 1500.4654897776013,
+   "gauge1FloodLevelDrawnFirstHour": 40,
+   "hoursSampled": 337
+  },
+  "loggedOutcome": {
+   "timeInDays": 14,
+   "floodAreaAcres": 0,
+   "baselineCrossSections": [
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    }
+   ],
+   "finalCrossSections": [
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "level": "Low",
+  "cut": false,
+  "endedReason": "ByItself",
+  "derived": {
+   "gauge1.left.firstHourSaturationAtLeast1": 69,
+   "gauge1.left.firstHourWaterOnLand": null,
+   "gauge1.left.startSaturation": 0,
+   "gauge1.left.maxSaturation": 1,
+   "gauge2.left.firstHourSaturationAtLeast1": 69,
+   "gauge2.left.firstHourWaterOnLand": null,
+   "gauge2.left.startSaturation": 0,
+   "gauge2.left.maxSaturation": 1,
+   "gauge3.left.firstHourSaturationAtLeast1": 69,
+   "gauge3.left.firstHourWaterOnLand": null,
+   "gauge3.left.startSaturation": 0,
+   "gauge3.left.maxSaturation": 1,
+   "gauge1.right.firstHourSaturationAtLeast1": 69,
+   "gauge1.right.firstHourWaterOnLand": 70,
+   "gauge1.right.startSaturation": 0,
+   "gauge1.right.maxSaturation": 1.000001,
+   "gauge2.right.firstHourSaturationAtLeast1": 69,
+   "gauge2.right.firstHourWaterOnLand": null,
+   "gauge2.right.startSaturation": 0,
+   "gauge2.right.maxSaturation": 1,
+   "gauge3.right.firstHourSaturationAtLeast1": 69,
+   "gauge3.right.firstHourWaterOnLand": null,
+   "gauge3.right.startSaturation": 0,
+   "gauge3.right.maxSaturation": 1,
+   "firstHourFloodedAbove1Acre": 69,
+   "peakFloodAcres": 446.85369955553233,
+   "gauge1FloodLevelDrawnFirstHour": 70,
+   "hoursSampled": 337
+  },
+  "loggedOutcome": {
+   "timeInDays": 14,
+   "floodAreaAcres": 0,
+   "baselineCrossSections": [
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    }
+   ],
+   "finalCrossSections": [
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.2
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.2
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.2
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.2
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.2
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.2
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.2
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.2
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.2
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "level": "High",
+  "cut": true,
+  "endedReason": "SimulationRestarted",
+  "derived": {
+   "gauge1.left.firstHourSaturationAtLeast1": 39,
+   "gauge1.left.firstHourWaterOnLand": null,
+   "gauge1.left.startSaturation": 0.6666666666666666,
+   "gauge1.left.maxSaturation": 1,
+   "gauge2.left.firstHourSaturationAtLeast1": 39,
+   "gauge2.left.firstHourWaterOnLand": null,
+   "gauge2.left.startSaturation": 0.6666666666666666,
+   "gauge2.left.maxSaturation": 1,
+   "gauge3.left.firstHourSaturationAtLeast1": 39,
+   "gauge3.left.firstHourWaterOnLand": null,
+   "gauge3.left.startSaturation": 0.6666666666666666,
+   "gauge3.left.maxSaturation": 1,
+   "gauge1.right.firstHourSaturationAtLeast1": 39,
+   "gauge1.right.firstHourWaterOnLand": 40,
+   "gauge1.right.startSaturation": 0.6666666666666666,
+   "gauge1.right.maxSaturation": 1.000001,
+   "gauge2.right.firstHourSaturationAtLeast1": 39,
+   "gauge2.right.firstHourWaterOnLand": null,
+   "gauge2.right.startSaturation": 0.6666666666666666,
+   "gauge2.right.maxSaturation": 1,
+   "gauge3.right.firstHourSaturationAtLeast1": 39,
+   "gauge3.right.firstHourWaterOnLand": null,
+   "gauge3.right.startSaturation": 0.6666666666666666,
+   "gauge3.right.maxSaturation": 1,
+   "firstHourFloodedAbove1Acre": 39,
+   "peakFloodAcres": 463.0198577777522,
+   "gauge1FloodLevelDrawnFirstHour": 40,
+   "hoursSampled": 43
+  },
+  "loggedOutcome": {
+   "timeInDays": 1.75,
+   "floodAreaAcres": 477.6045,
+   "baselineCrossSections": [
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 0.6667
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    }
+   ],
+   "finalCrossSections": [
+    {
+     "center": {
+      "waterDepth": 0.3853,
+      "waterSaturation": 1
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 1
+     },
+     "right": {
+      "waterDepth": 0.2629,
+      "waterSaturation": 1
+     },
+     "leftLevee": {
+      "waterDepth": 0.4458,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0.1067,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0.047,
+      "waterSaturation": 1
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 1
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 1
+     },
+     "leftLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0,
+      "leveeHeight": 0
+     }
+    },
+    {
+     "center": {
+      "waterDepth": 0.2012,
+      "waterSaturation": 1
+     },
+     "left": {
+      "waterDepth": 0,
+      "waterSaturation": 1
+     },
+     "right": {
+      "waterDepth": 0,
+      "waterSaturation": 1
+     },
+     "leftLevee": {
+      "waterDepth": 0.1992,
+      "leveeHeight": 0
+     },
+     "rightLevee": {
+      "waterDepth": 0.2237,
+      "leveeHeight": 0
+     }
+    }
+   ]
+  }
+ }
+]
