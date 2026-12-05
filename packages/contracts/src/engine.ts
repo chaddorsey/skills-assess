@@ -1478,3 +1478,23 @@ export const PROPOSAL_TRIGGERS = [
   "page-entered",
 ] as const;
 export type ProposalTrigger = (typeof PROPOSAL_TRIGGERS)[number];
+
+// Plan 014, unit T1: the events a recorded proposal may wait for on a FLOOD
+// page (`claims=1` with `model=recorded:<name>`). A SEPARATE list from
+// PROPOSAL_TRIGGERS on purpose: a wildfire file may not name a trigger that
+// never fires there, and the wildfire parser's message stays what it is.
+// Names are wildfire's where the meaning matches. Read by a stateful reader
+// (flood's run lifecycle), apps/activity/src/engine/external/flood-triggers.ts,
+// which says exactly what each fires on. `page-entered` and `levee-removed`
+// are left out (plan 014, D-B; the owner's answer O3).
+export const FLOOD_PROPOSAL_TRIGGERS = [
+  "run-started",
+  "run-ended",
+  "setting-changed",
+  "graph-shown",
+  "tab-shown",
+  "map-layer-shown",
+  "levee-added",
+  "thinking-saved",
+] as const;
+export type FloodProposalTrigger = (typeof FLOOD_PROPOSAL_TRIGGERS)[number];

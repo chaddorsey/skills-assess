@@ -306,7 +306,7 @@ fixtures/claims-map/reach fixtures/claims-map/snapshots fixtures/claims-map/*.ex
 `REPLAY_OUT=<scratch> npm run -s replay` sha1 equals the recorded baseline; both snapshot schemas regenerated twice
 with `HAZBOT_WRITE_SCHEMA=1` give identical bytes equal to the recorded baseline sha1s.
 
-### - [ ] T1: flood triggers (step 1)
+### - [x] T1: flood triggers (step 1)
 
 **Goal.** `FLOOD_PROPOSAL_TRIGGERS` and `createFloodTriggerReader()` as defined in D-B; the recorded proposer and
 parser take a trigger reader and list, defaulting to wildfire's.
