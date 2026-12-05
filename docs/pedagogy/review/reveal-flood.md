@@ -15,10 +15,10 @@ comparison is the counterpart's, the block points there.
 
 | | Count | Claims |
 |---|---|---|
-| Claim records | 26 | |
+| Claim records | 25 | |
 | Revealable (conditions written, own or the counterpart's) | 23 | |
-| Not showable in this simulation (cannotShow) | 3 | ST-F-035, ST-F-036, ST-F-040 |
-| Unknown in the model (with what would settle it) | 8 | ST-F-004, ST-F-011, ST-F-028, ST-F-031, ST-F-034, ST-F-035, ST-F-036, ST-F-040 |
+| Not showable in this simulation (cannotShow) | 2 | ST-F-035, ST-F-036 |
+| Unknown in the model (with what would settle it) | 7 | ST-F-004, ST-F-011, ST-F-028, ST-F-031, ST-F-034, ST-F-035, ST-F-036 |
 | Revealable, but no page offers everything | 5 | ST-F-014, ST-F-015, ST-F-027, ST-F-028, ST-F-031 |
 
 **By page.** "All": the page offers every setting, value, tool and display the claim's comparison needs. "Part": it lacks
@@ -559,13 +559,4 @@ exactly one of them; the claim's block says which.
 - **The simulation cannot show it:** Not posed as testable: the owner's ruling of 2026-12-05 ("use option 3 for now") keeps the levee claim stateable and askable only. A run shows the effect (ST-F-019: water kept from the protected place); no display compares the bank's height with and without a levee. (data: docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md Owner's approval of the new statements, and the Lab water model, 2026-12-05, "runoff and the levee claim are stateable and askable, not posed as testable."; data: docs/pedagogy/review/flood-new-claims-2026-12-05.md C4 (GAP-F-18): a levee raises the bank, the mechanism under ST-F-019, "no display shows a bank's height")
 - **Would settle it (a measurement, not a prediction):** No observation in the running simulation is posed for it. Possible later, for the owner: a gauge's cross-section draws a levee placed at that gauge's bank (read from the code, not run), beside the water line. (reading: No observation in the running simulation is posed for it: the owner ruled it stateable and askable, not testable, for now.)
 - Note: Plan 015 A2c, 2026-12-05. Read from the model's code, not run: a levee is a raised cell (terrain elevation is the ground plus the levee height), and the gauge cross-section shows a levee when one is placed on that gauge's levee cells (cross-section-svg-view.tsx getLeveesClassName). So the model does raise the bank; whether a run can show it to a student is the open question for the owner.
-- Owner: approve | change:
-
-### ST-F-040 · mechanism · knowledge · in the model: unknown
-
-> A flood can come from the river overflowing, or from rain that stays on the land.
-
-- **The simulation cannot show it:** Not posed as testable: the Flood Explorer models only the first way (the river overflowing), and the second, rain that stays on the land, is runoff, which the owner's ruling of 2026-12-05 ("use option 3 for now") keeps stateable and askable only. (data: docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md Owner's approval of the new statements, and the Lab water model, 2026-12-05, "runoff and the levee claim are stateable and askable, not posed as testable."; data: docs/completion/015-A2c.md The model, read from its code, "In the Flood Explorer, rain never adds water to the surface of a land cell")
-- **Would settle it (a measurement, not a prediction):** No observation in the running simulation settles it: in the Flood Explorer every flood comes from the river. The second way is shown in the module only outside the Flood Explorer (a3p2 Lab water model, a3p5 video). (reading: No observation in the running simulation is posed for it: the owner ruled it stateable and askable, not testable, for now.)
-- Note: Plan 015 A2c, 2026-12-05: the first of the two optional statements the owner added on 2026-12-05.
 - Owner: approve | change:

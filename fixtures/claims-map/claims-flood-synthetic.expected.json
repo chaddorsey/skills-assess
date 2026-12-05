@@ -2175,47 +2175,6 @@
           "pieces": [],
           "limits": []
         }
-      },
-      {
-        "id": "ST-F-040",
-        "predicted": {
-          "derivable": true,
-          "pieces": [],
-          "limits": [
-            {
-              "what": "free text",
-              "reason": "Thinking-box versions written without the fill-in frame are stored, never interpreted, so no claim is read from them.",
-              "seqs": [
-                30
-              ]
-            }
-          ]
-        },
-        "produced": {
-          "derivable": false,
-          "reasons": [
-            {
-              "what": "reveal",
-              "reason": "The model cannot show it (G3 cannotShow): Not posed as testable: the Flood Explorer models only the first way (the river overflowing), and the second, rain that stays on the land, is runoff, which the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps stateable and askable only.",
-              "seqs": []
-            }
-          ]
-        },
-        "consulted": {
-          "derivable": false,
-          "reasons": [
-            {
-              "what": "reveal",
-              "reason": "The claim has no reveal conditions: Not posed as testable: the Flood Explorer models only the first way (the river overflowing), and the second, rain that stays on the land, is runoff, which the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps stateable and askable only.",
-              "seqs": []
-            }
-          ]
-        },
-        "stated": {
-          "derivable": true,
-          "pieces": [],
-          "limits": []
-        }
       }
     ]
   },

@@ -41,7 +41,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 | GAP-F-04 | rival-only | leave out | 1 |  |
 | GAP-F-05 | rival-only | leave out | 1 |  |
 | GAP-F-06 | false-only | author | 1 | ST-F-032 (2026-12-03) |
-| GAP-F-07 | claim-kind | leave out | 0 | ST-F-034, ST-F-035, ST-F-036, ST-F-040 (2026-12-05) |
+| GAP-F-07 | claim-kind | leave out | 0 | ST-F-034, ST-F-035, ST-F-036 (2026-12-05) |
 | GAP-F-08 | claim-kind | leave out | 1 |  |
 | GAP-F-09 | three-factors | leave out | 1 |  |
 | GAP-F-10 | over-time | leave out | 0 | ST-F-032 (2026-12-03) |
@@ -51,7 +51,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 | GAP-F-14 | scope | leave out | 0 |  |
 | GAP-F-15 | owner-directed | author | 1 | ST-F-033 (2026-12-05) |
 | GAP-F-16 | owner-directed | author | 1 | ST-F-034 (2026-12-05) |
-| GAP-F-17 | owner-directed | author | 1 | ST-F-035, ST-F-040 (2026-12-05) |
+| GAP-F-17 | owner-directed | author | 1 | reopened 2026-12-05 (was ST-F-035, ST-F-040) |
 | GAP-F-18 | owner-directed | author | 1 | ST-F-036 (2026-12-05) |
 | GAP-F-19 | owner-directed | author | 3 | ST-F-037, ST-F-038, ST-F-039, ST-F-041 (2026-12-05) |
 
@@ -168,7 +168,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **New statements if authored:** 0
 - **Recommendation: leave out.** Not a gap of its own: GAP-F-06 is the missing mechanism.
 - **Reopened on 2026-12-03.** Plan 012 G13b: ST-F-032, which closed it, was shortened at the owner's direction on TR-F-05 (quoted in docs/pedagogy/review/flood-statements-revisions-2026-12-03.md) and is now an effect claim, so ST-F-021 is again flood's only mechanism claim on a knowledge node, and the check requires an open entry for a kind with at most one. (It had been closed on 2026-12-03 by ST-F-032: Closed by GAP-F-06's statement: ST-F-032 is a second mechanism claim on a knowledge node (beside ST-F-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model.)
-- **Closed again on 2026-12-05 by ST-F-034, ST-F-035, ST-F-036, ST-F-040.** Closed again by the owner-approved statements entered in plan 015 A2c (docs/completion/015-A2c.md): ST-F-034, ST-F-035, ST-F-036 and ST-F-040 are mechanism claims on knowledge nodes, so with ST-F-021 flood has five and mechanism is no longer a kind with at most one. Each is unknown in the model; ST-F-035, ST-F-036 and ST-F-040 cannot be revealed by a run (cannotShow: the owner's option 3 of 2026-12-05), and ST-F-034 only through the gauge water-table line, the owner's proxy.
+- **Closed again on 2026-12-05 by ST-F-034, ST-F-035, ST-F-036.** Closed again by the owner-approved statements entered in plan 015 A2c (docs/completion/015-A2c.md): ST-F-034, ST-F-035 and ST-F-036 are mechanism claims on knowledge nodes, so with ST-F-021 flood has four and mechanism is no longer a kind with at most one. Each is unknown in the model; ST-F-035 and ST-F-036 cannot be revealed by a run (cannotShow: the owner's option 3 of 2026-12-05), and ST-F-034 only through the gauge water-table line, the owner's proxy. A2c also listed ST-F-040 here; plan 015 unit A2d (docs/completion/015-A2d.md) took it out of the store when the owner put it on hold on 2026-12-05 ("hold on claim 040 BTW until we can confirm/state better"), and the three that remain close this gap.
 - Owner: author | leave out | later
 
 ### GAP-F-08 · claim-kind
@@ -314,7 +314,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Saturation, the mechanism under ST-F-011, is not an approved statement: when the ground already holds all the water it can, new rain cannot soak in, so it stays on the land and floods it.
 - **Evidence:**
   - LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
-    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-040. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
+    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
   - ST-F-011 (K-LP-F-C4, knowledge; pages a2p6): "When the water table starts high, even a smaller storm can flood the land."
   - ST-F-010 (MC-F-start-water-irrelevant, misconception; pages a2p6): "How wet the ground already is does not matter; only the size of the storm does."
   - Node K-LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
@@ -340,7 +340,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Runoff, the mechanism under ST-F-014, is not an approved statement: rain soaks into farmland but cannot soak into pavement, so there it stays on the surface and runs off.
 - **Evidence:**
   - LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
-    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-040. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
+    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
   - LP-F-C7: "Human actions (building cities, eliminating permeable surfaces) can increase or (building levees or not building near flood-prone areas) decrease flooding risks."
     - Pages that list it: a3p4, a4p5, a4p7, a5p4, a5p5. Statements on its node: ST-F-014, ST-F-019, ST-F-036. Misconception statements that compete with its node: ST-F-015, ST-F-020, ST-F-029.
   - ST-F-014 (K-LP-F-C7, knowledge; pages a3p4): "Building on farmland and paving it can make floods bigger."
@@ -362,7 +362,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** One true mechanism statement (node K-LP-F-C4 recommended, K-LP-F-C7 the alternative), drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After approval: an addendum row, statements-flood.json, claim-kinds.json, a claim record and a reveal entry (cannotShow for the mechanism unless the owner rules otherwise), and an edge to ST-F-014.
 - **New statements if authored:** 1
 - **Recommendation: author.** The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): "those are all quite important and should be integrated into / influence our claims and scaffolding."
-- **Closed on 2026-12-05 by ST-F-035, ST-F-040.** Entered in plan 015 A2c (docs/completion/015-A2c.md): ST-F-035, the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: "approve all the seven drafted statements"), a mechanism claim record on K-LP-F-C4, not posed as testable (cannotShow: option 3); DE-F-25 (it requires ST-F-014) awaits the owner's review. Also ST-F-040, this entry's second idea (floods come two ways): the owner added it on 2026-12-05 ("Add the first two of the three"; the orchestrator read that as approving the wording shown); a mechanism claim record, cannotShow.
+- **Reopened on 2026-12-05.** Plan 015 unit A2d (docs/completion/015-A2d.md): ST-F-040, the second idea of this entry (floods come two ways), was taken out of the store because the owner put it on hold on 2026-12-05, verbatim: "hold on claim 040 BTW until we can confirm/state better" (plan 015, Owner's hold on ST-F-040). By A2c's reading of the model's code, rain never adds water to land cells in the Flood Explorer, so "rain that stays on the land" is not something the main simulation models. Its drafted wording, "A flood can come from the river overflowing, or from rain that stays on the land.", is kept as a held draft in docs/pedagogy/review/flood-statements-additions-2026-12-05.md (section Held), and the id ST-F-040 stays reserved for it: no other statement takes that id. ST-F-035 (runoff, this entry's first idea) stays entered as a claim record; the entry is open again only for the held statement, which is the one new statement wouldNeed counts. It closes again when the owner confirms or rewords the draft and it is entered. (It had been closed on 2026-12-05 by ST-F-035, ST-F-040: Entered in plan 015 A2c (docs/completion/015-A2c.md): ST-F-035, the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: "approve all the seven drafted statements"), a mechanism claim record on K-LP-F-C4, not posed as testable (cannotShow: option 3); DE-F-25 (it requires ST-F-014) awaits the owner's review. Also ST-F-040, this entry's second idea (floods come two ways): the owner added it on 2026-12-05 ("Add the first two of the three"; the orchestrator read that as approving the wording shown); a mechanism claim record, cannotShow.)
 - Owner: author | leave out | later
 
 ### GAP-F-18 · owner-directed

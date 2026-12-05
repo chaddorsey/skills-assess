@@ -3695,40 +3695,6 @@
    "notes": [
     "Plan 015 A2c, 2026-12-05. Read from the model's code, not run: a levee is a raised cell (terrain elevation is the ground plus the levee height), and the gauge cross-section shows a levee when one is placed on that gauge's levee cells (cross-section-svg-view.tsx getLeveesClassName). So the model does raise the bank; whether a run can show it to a student is the open question for the owner."
    ]
-  },
-  {
-   "id": "ST-F-040",
-   "cannotShow": {
-    "reason": "Not posed as testable: the Flood Explorer models only the first way (the river overflowing), and the second, rain that stays on the land, is runoff, which the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps stateable and askable only."
-   },
-   "settles": {
-    "measure": "No observation in the running simulation settles it: in the Flood Explorer every flood comes from the river. The second way is shown in the module only outside the Flood Explorer (a3p2 Lab water model, a3p5 video)."
-   },
-   "basis": {
-    "cannotShow": [
-     {
-      "kind": "data",
-      "file": "docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md",
-      "key": "Owner's approval of the new statements, and the Lab water model, 2026-12-05",
-      "quote": "runoff and the levee claim are stateable and askable, not posed as testable."
-     },
-     {
-      "kind": "data",
-      "file": "docs/completion/015-A2c.md",
-      "key": "The model, read from its code",
-      "quote": "In the Flood Explorer, rain never adds water to the surface of a land cell"
-     }
-    ],
-    "settles": [
-     {
-      "kind": "reading",
-      "reason": "No observation in the running simulation is posed for it: the owner ruled it stateable and askable, not testable, for now."
-     }
-    ]
-   },
-   "notes": [
-    "Plan 015 A2c, 2026-12-05: the first of the two optional statements the owner added on 2026-12-05."
-   ]
   }
  ]
 }

@@ -165,7 +165,9 @@ test('owner-directed gaps: A1 C1 to C5 on flood only, and what the check require
   has(mut((g) => { g.evidence.pages = []; delete g.note; }), /GAP-F-16: no simulation page and no note saying why/);
   // Plan 015 A2c (2026-12-05): the owner approved the wording, the statements were entered and the five gaps closed.
   // Closing needs at least wouldNeed statements, each approved and entered in the claims file (a record or about).
-  assert.deepEqual(docOf(F).gaps.filter((g) => g.kind === 'owner-directed').map((g) => `${g.id} ${g.closed.by.join(' ')}`), ['GAP-F-15 ST-F-033', 'GAP-F-16 ST-F-034', 'GAP-F-17 ST-F-035 ST-F-040', 'GAP-F-18 ST-F-036', 'GAP-F-19 ST-F-037 ST-F-038 ST-F-039 ST-F-041']);
+  // Plan 015 A2d (2026-12-05): the owner put ST-F-040 on hold, so it left the store and GAP-F-17 (A1 C3, its source)
+  // is reopened for it; ST-F-035 stays entered (the closing record keeps both, as closedBefore).
+  assert.deepEqual(docOf(F).gaps.filter((g) => g.kind === 'owner-directed').map((g) => `${g.id} ${g.closed ? g.closed.by.join(' ') : `reopened, was ${g.reopened.closedBefore.by.join(' ')}`}`), ['GAP-F-15 ST-F-033', 'GAP-F-16 ST-F-034', 'GAP-F-17 reopened, was ST-F-035 ST-F-040', 'GAP-F-18 ST-F-036', 'GAP-F-19 ST-F-037 ST-F-038 ST-F-039 ST-F-041']);
   assert.deepEqual(checkGaps(docOf(F), ctxF), []);
   const mut19 = (f) => { const d = docOf(F); f(d.gaps.find((g) => g.id === 'GAP-F-19')); return checkGaps(d, ctxF); };
   has(mut19((g) => { g.closed.by = ['ST-F-037']; }), /GAP-F-19: closed by 1 statement\(s\), but it needs 3/);
@@ -184,11 +186,17 @@ test('closed gaps: four still closed, three reopened, and what the check require
   assert.deepEqual(closed(W), ['GAP-W-12 ST-W-049', 'GAP-W-15 ST-W-050']);
   // Plan 015 A2c (2026-12-05): + GAP-F-07 closed again (reopened 2026-12-03) by the four new mechanism claims, and the
   // five owner-directed gaps closed by the statements entered for them.
-  assert.deepEqual(closed(F), ['GAP-F-06 ST-F-032', 'GAP-F-07 ST-F-034 ST-F-035 ST-F-036 ST-F-040', 'GAP-F-10 ST-F-032', 'GAP-F-15 ST-F-033', 'GAP-F-16 ST-F-034', 'GAP-F-17 ST-F-035 ST-F-040', 'GAP-F-18 ST-F-036', 'GAP-F-19 ST-F-037 ST-F-038 ST-F-039 ST-F-041']);
-  assert.match(renderSheet(docOf(F), ctxF), /\*\*Reopened on 2026-12-03\.\*\*[^\n]*\n- \*\*Closed again on 2026-12-05 by ST-F-034, ST-F-035, ST-F-036, ST-F-040\.\*\*/);
+  // Plan 015 A2d (2026-12-05): ST-F-040 held by the owner and out of the store: GAP-F-07 is closed by the other three,
+  // and GAP-F-17 is reopened (below).
+  assert.deepEqual(closed(F), ['GAP-F-06 ST-F-032', 'GAP-F-07 ST-F-034 ST-F-035 ST-F-036', 'GAP-F-10 ST-F-032', 'GAP-F-15 ST-F-033', 'GAP-F-16 ST-F-034', 'GAP-F-18 ST-F-036', 'GAP-F-19 ST-F-037 ST-F-038 ST-F-039 ST-F-041']);
+  assert.match(renderSheet(docOf(F), ctxF), /\*\*Reopened on 2026-12-03\.\*\*[^\n]*\n- \*\*Closed again on 2026-12-05 by ST-F-034, ST-F-035, ST-F-036\.\*\*/);
   const reopened = (sim) => docOf(sim).gaps.filter((g) => g.reopened).map((g) => `${g.id} ${g.reopened.closedBefore.by.join(' ')}`);
   assert.deepEqual(reopened(W), ['GAP-W-10 ST-W-048', 'GAP-W-19 ST-W-048']);
-  assert.deepEqual(reopened(F), ['GAP-F-07 ST-F-032']);
+  assert.deepEqual(reopened(F), ['GAP-F-07 ST-F-032', 'GAP-F-17 ST-F-035 ST-F-040']);
+  // Plan 015 A2d: GAP-F-17 cannot be closed again by the held ST-F-040, which is no longer an approved statement
+  const d6 = docOf(F);
+  Object.assign(d6.gaps.find((g) => g.id === 'GAP-F-17'), { closed: { by: ['ST-F-035', 'ST-F-040'], date: '2026-12-06', how: 'x' } });
+  has(checkGaps(d6, ctxF), /GAP-F-17: closed by ST-F-040, which is not an approved statement/);
   // closed again by the withdrawn statement: not approved, and its records carry a gap again
   const d = docOf(W);
   const g10 = d.gaps.find((g) => g.id === 'GAP-W-10');

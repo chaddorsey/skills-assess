@@ -1,5 +1,5 @@
 {
- "_about": "Plan 006 P8, flood module statements. Wording is ours (inferred) and needs the owner's and a teacher's eye before a student sees it. None is marked right or wrong.",
+ "_about": "Plan 006 P8, flood module statements. Wording is ours (inferred) and needs the owner's and a teacher's eye before a student sees it. None is marked right or wrong. Reserved id: ST-F-040 is held, not approved (plan 015 unit A2d, 2026-12-05: the owner put it on hold; docs/completion/015-A2d.md). Its draft is kept under \"Held\" in docs/pedagogy/review/flood-statements-additions-2026-12-05.md and gap GAP-F-17 is open for it; it is not in this file, and no other statement takes the id.",
  "statements": [
   {
    "id": "ST-F-001",
@@ -674,24 +674,6 @@
    "source": "docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md",
    "locator": "Owner's approval of the new statements, and the Lab water model, 2026-12-05",
    "inferred_from": "MC-R-event-due, which had no flood statement; a rival of ST-F-037; A2P7 question 22304 (a page with no simulation); no simulation page (the node's tested_by: none_possible); plan 015 A1 proposal C5, gap GAP-F-19; approved as drafted by the owner on 2026-12-05 (\"approve all the seven drafted statements\"); the wording drafted in docs/pedagogy/review/flood-new-claims-2026-12-05.md (plan 015 A2b)"
-  },
-  {
-   "id": "ST-F-040",
-   "text": "A flood can come from the river overflowing, or from rain that stays on the land.",
-   "knowledge": "K-LP-F-C4",
-   "pages": [
-    "lesson:F:a3p4"
-   ],
-   "responses": [
-    "agree and support",
-    "disagree and refute",
-    "wonder and test"
-   ],
-   "poser": "family",
-   "basis": "inferred",
-   "source": "docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md",
-   "locator": "Owner's approval of the new statements, and the Lab water model, 2026-12-05",
-   "inferred_from": "A3P5 page text (a video page): floods can occur in two ways, when rivers overflow and when rain water stays on the surface; the second idea of plan 015 A1 proposal C3 (gap GAP-F-17), offered on docs/pedagogy/review/flood-new-claims-2026-12-05.md (plan 015 A2b) as an optional statement; added by the owner on 2026-12-05 (\"Add the first two of the three\"), read by the orchestrator as approving the wording shown, for the owner to correct if not"
   },
   {
    "id": "ST-F-041",

@@ -52,6 +52,12 @@ What was entered (unit A2c, `docs/completion/015-A2c.md`), through the addendum
 - Gaps GAP-F-15 to GAP-F-19 are closed by the statements entered; GAP-F-07 is closed again by the new mechanism
   claims. The three drafted edges are entered as DE-F-24, DE-F-25 and DE-F-26, awaiting the owner's review (they gate
   nothing until then, decision D4).
+- **Later the same day, ST-F-040 was put on hold** (unit A2d, `docs/completion/015-A2d.md`). The owner, verbatim, on
+  2026-12-05: "hold on claim 040 BTW until we can confirm/state better". ST-F-040 is no longer in the store, so
+  the two entries above that name it no longer describe the store. Its wording is kept unchanged as a held draft
+  under "Held" in `docs/pedagogy/review/flood-statements-additions-2026-12-05.md`, the id ST-F-040 stays reserved
+  for it, and gap GAP-F-17 is reopened for it (ST-F-035 stays entered). GAP-F-07 stays closed by ST-F-034, ST-F-035
+  and ST-F-036.
 
 **How to answer.** Each statement row ends with an Owner cell: keep `approve`, or write `change:` and your wording.
 The questions at the end each have a recommendation; "accept the recommendations" answers them all. The ids are

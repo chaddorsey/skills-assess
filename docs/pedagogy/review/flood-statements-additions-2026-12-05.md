@@ -24,6 +24,12 @@ statements; use option 3 for now, ..." ("Owner's approval of the new statements,
 - ST-F-040 and ST-F-041: the first two of the three optional statements, with the exact wording the owner was
   shown on the review sheet. **The orchestrator read the owner's "Add the first two of the three" as approving
   that wording**; the reviewer cell says so. If the owner meant otherwise, a revisions file corrects the row.
+- **ST-F-040 is held, not approved** (plan 015 unit A2d, 2026-12-05; `docs/completion/015-A2d.md`). After A2c
+  entered it, the owner answered, verbatim, on 2026-12-05: "hold on claim 040 BTW until we can confirm/state
+  better" (plan 015, "Owner's hold on ST-F-040"). Its row is no longer in the table: the reader takes every pipe
+  line as a decided row of a statement in the store, and it accepts only `approve`, `edit` and `drop`, none of
+  which is the owner's answer. The row now stands, with its wording unchanged, under "Held" below, and ST-F-040
+  is out of the store. ST-F-041 stays as entered.
 
 The ids continue flood's sequence (ST-F-032 was the last). The node, pages and responses are the store's
 (`docs/pedagogy/store/authored/statements-flood.json`) and the claim column is
@@ -36,7 +42,7 @@ Every line of this file that begins with a pipe is read as a row, so the table b
 
 Date: 2026-12-05
 
-## Statements (9)
+## Statements (8)
 
 | id | words | node | pages | responses | leads-to | claim | decision | new wording | reviewer |
 |---|---|---|---|---|---|---|---|---|---|
@@ -47,5 +53,24 @@ Date: 2026-12-05
 | ST-F-037 | A 500-year flood has a small chance of happening every year, so two can come close together. | K-LP-F-C5 |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey |
 | ST-F-038 | A 500-year flood comes once every 500 years, so another one cannot come soon. | MC-F-100yr-schedule |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey |
 | ST-F-039 | If there has not been a big flood for a long time, one is due soon. | MC-R-event-due |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey |
-| ST-F-040 | A flood can come from the river overflowing, or from rain that stays on the land. | K-LP-F-C4 | lesson:F:a3p4 | agree and support, disagree and refute, wonder and test | none | claim: mechanism | approve |  | Chad Dorsey (the owner's "Add the first two of the three", read by the orchestrator as approving the wording shown; for the owner to correct) |
 | ST-F-041 | The bigger a flood is, the less often a flood that big happens. | K-LP-F-C5 |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey (the owner's "Add the first two of the three", read by the orchestrator as approving the wording shown; for the owner to correct) |
+
+## Held (1): not approved, not in the store
+
+ST-F-040 was in the table above, decision `approve`, from unit A2c until unit A2d. **Decision now: held**, by the
+owner on 2026-12-05, verbatim: "hold on claim 040 BTW until we can confirm/state better". The reason put to the
+owner (plan 015, "Owner's hold on ST-F-040"): by A2c's reading of the simulation's code, rain never adds water to
+land cells in the Flood Explorer, so "rain that stays on the land" is true of the world and of the Lab water model
+but not of the main simulation.
+
+- **id:** ST-F-040. The id stays reserved for this draft: no other statement takes it, and ST-F-041 keeps its id.
+- **words (unchanged, character for character as A2c entered them):** A flood can come from the river overflowing, or from rain that stays on the land.
+- **as A2c entered it (not reviewed):** node K-LP-F-C4; pages lesson:F:a3p4; responses agree and support, disagree and refute, wonder and test; leads-to none; claim: mechanism.
+- **where it is kept open:** gap GAP-F-17 (A1 proposal C3, `docs/pedagogy/store/authored/gaps-flood.json`),
+  reopened on 2026-12-05 for this statement; ST-F-035, the entry's first idea, stays entered.
+- **what A2c had entered for it** (all removed by A2d; recoverable from commit `deaad05`): the row of
+  `statements-flood.json`, its kind in `claim-kinds.json`, its claim record in `claims-flood.json` (with the
+  reading of the model's code in its flags), its `cannotShow` reveal entry in `reveal-flood.json`, and its
+  `noTriad` entry in `triads-flood.json`.
+- **to enter it later:** once the owner confirms or rewords it, a row goes into a later addendum
+  (`flood-statements-additions-<date>.md`, under the id ST-F-040), and the store entries above are made again.

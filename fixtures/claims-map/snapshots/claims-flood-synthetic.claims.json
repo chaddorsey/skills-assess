@@ -1698,25 +1698,6 @@
         "limited": false,
         "pieces": []
       }
-    },
-    {
-      "id": "ST-F-040",
-      "predicted": {
-        "derivable": true,
-        "limited": true,
-        "pieces": []
-      },
-      "produced": {
-        "derivable": false
-      },
-      "consulted": {
-        "derivable": false
-      },
-      "stated": {
-        "derivable": true,
-        "limited": false,
-        "pieces": []
-      }
     }
   ],
   "experiences": [
@@ -2605,23 +2586,6 @@
       },
       {
         "id": "ST-F-036",
-        "inReach": false,
-        "evidence": {
-          "predicted": "empty",
-          "produced": "not-derivable",
-          "consulted": "not-derivable",
-          "stated": "empty"
-        },
-        "reveals": "cannot-show",
-        "outOfReachBecause": [
-          {
-            "kind": "page",
-            "reveals": "cannot-show"
-          }
-        ]
-      },
-      {
-        "id": "ST-F-040",
         "inReach": false,
         "evidence": {
           "predicted": "empty",

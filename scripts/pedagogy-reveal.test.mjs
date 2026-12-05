@@ -170,8 +170,9 @@ test('summary counts and the claims no page can reveal', () => {
   assert.deepEqual(sw.cannot, ['ST-W-007', 'ST-W-038']);
   // Plan 015 A2c (2026-12-05): flood revealable 22 -> 23 (ST-F-034, through the gauge water-table proxy), cannot 0 -> 3
   // (ST-F-035, 036, 040: the owner's option 3), unknown 4 -> 8 (all four new claim records).
-  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [23, 3, 8, 5]);
-  assert.deepEqual(sf.cannot, ['ST-F-035', 'ST-F-036', 'ST-F-040']);
+  // Plan 015 A2d (2026-12-05): cannot 3 -> 2 and unknown 8 -> 7: ST-F-040 held by the owner and taken out of the store.
+  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [23, 2, 7, 5]);
+  assert.deepEqual(sf.cannot, ['ST-F-035', 'ST-F-036']);
   assert.deepEqual(sf.nowhere, ['ST-F-014', 'ST-F-015', 'ST-F-027', 'ST-F-028', 'ST-F-031']);
 });
 

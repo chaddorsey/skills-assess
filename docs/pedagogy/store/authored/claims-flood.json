@@ -289,8 +289,7 @@
               "ST-F-011",
               "ST-F-032",
               "ST-F-034",
-              "ST-F-035",
-              "ST-F-040"
+              "ST-F-035"
             ]
           }
         ],
@@ -404,8 +403,7 @@
               "ST-F-011",
               "ST-F-032",
               "ST-F-034",
-              "ST-F-035",
-              "ST-F-040"
+              "ST-F-035"
             ]
           }
         ],
@@ -601,8 +599,7 @@
               "ST-F-011",
               "ST-F-032",
               "ST-F-034",
-              "ST-F-035",
-              "ST-F-040"
+              "ST-F-035"
             ]
           }
         ],
@@ -708,8 +705,7 @@
               "ST-F-011",
               "ST-F-032",
               "ST-F-034",
-              "ST-F-035",
-              "ST-F-040"
+              "ST-F-035"
             ]
           }
         ],
@@ -974,8 +970,7 @@
               "ST-F-011",
               "ST-F-032",
               "ST-F-034",
-              "ST-F-035",
-              "ST-F-040"
+              "ST-F-035"
             ]
           },
           {
@@ -2236,75 +2231,6 @@
         "node": "data: docs/pedagogy/store/statements.json statements[ST-F-036].knowledge",
         "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-036].kind",
         "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C7].learning_points",
-        "relation": "reading: drafted from the approved wording, the node text and the teacher edition; the variable ids are the simulation's own",
-        "trueInModel": "data: the evidence listed does not settle what the model does"
-      }
-    },
-    {
-      "id": "ST-F-040",
-      "node": "K-LP-F-C4",
-      "nodeKind": "knowledge",
-      "claimKind": "mechanism",
-      "relation": {
-        "causes": [],
-        "outcome": "flood-area",
-        "direction": null,
-        "condition": null,
-        "mechanism": "water comes onto the land from the river overflowing, or from rain that stays on the land",
-        "plain": "A flood can come from the river overflowing or from rain that stays on the land.",
-        "notes": [
-          "It names two sources of flood water, not a setting: causes is empty and direction null.",
-          "Its node K-LP-F-C4 follows ST-F-035 (A1 proposal C3, whose second idea it is); K-LP-F-C1 (causes and kinds of flood hazard) is the alternative, for the owner."
-        ]
-      },
-      "trueInModel": "unknown",
-      "truth": {
-        "from": [
-          "knowledge-statement",
-          "teacher-edition"
-        ],
-        "evidence": [
-          {
-            "source": "teacher-edition",
-            "entry": "tg:F:17941:1",
-            "quote": "rainwater builds up more quickly to become floodwater during a storm",
-            "settles": "science",
-            "note": "On A3P5, a video page, where the page text names the two ways."
-          }
-        ]
-      },
-      "counterpart": null,
-      "learningPoint": "LP-F-C4",
-      "dimensions": [
-        {
-          "dimension": "space",
-          "via": "flood-area",
-          "basis": "reading",
-          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
-        },
-        {
-          "dimension": "time",
-          "via": "flood-area",
-          "basis": "reading",
-          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
-        }
-      ],
-      "systems": [
-        {
-          "entry": "S1",
-          "basis": "reading",
-          "reason": "It touches a dimension (above)."
-        }
-      ],
-      "flags": [
-        "Read from the model's code, not counted as G1 evidence (upstream flooding-model src/models/engine/flooding-engine.ts addWater and removeWater, calc-water-depth-shader.glsl, src/models/cell.ts; read in plan 015 A2c, not run): only river cells overflow, and rain adds no water to the surface of a land cell, so in the Flood Explorer a flood comes only from the river; the second way is not modelled.",
-        "Not posed as testable: its second half is runoff, which the owner's ruling of 2026-12-05 (\"use option 3 for now\"; plan 015) keeps stateable and askable only. Its reveal entry is cannotShow.",
-        "Plan 015 A2c, 2026-12-05: the first of the two optional statements the owner added (\"Add the first two of the three\"), wording read by the orchestrator as approved; node, pages and kind chosen in A2c, not reviewed."
-      ],
-      "basis": {
-        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-040].knowledge",
-        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-040].kind",
-        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C4].learning_points",
         "relation": "reading: drafted from the approved wording, the node text and the teacher edition; the variable ids are the simulation's own",
         "trueInModel": "data: the evidence listed does not settle what the model does"
       }
