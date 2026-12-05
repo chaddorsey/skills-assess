@@ -1,7 +1,7 @@
 ---
 title: "feat: the flood engine and scaffolding, built behind switches (facts and tiers, the stance surface's evidence request and \"Why?\", brought-back claims, the situations table with fixes for E2's nine misfires, ring and walk, the wordless ladder, the open environment's supply, both lenses, offline regression, browser specs, a review gate)"
 type: feat
-status: draft, awaiting the owner
+status: active (the owner approved starting the build on 2026-12-05; see "Owner's answers, 2026-12-05")
 date: 2026-12-05
 ---
 
@@ -761,6 +761,23 @@ Baselines at the time of writing (re-read in U0; do not copy): activity 2653 pas
 
 An honest failure is a completion note that says what was tried, what happened and the measurement; it does not block
 a later unit that does not depend on it.
+
+## Owner's answers, 2026-12-05 (recorded by the orchestrator, Claude Fable 5.2)
+
+All of D1 to D16 were put to the owner and answered the same day; the full table with the owner's verbatim notes is in
+`docs/completion/OWNER-ANSWERS-2026-12-05.md`, "Second round". In short: D1, D2, D3 (a), D4, D5, D6, D8, D9, D10, D11,
+D12, D13, D14, D15 are **approved as recommended**, and the owner chose **"Start the build"**. Three differ:
+
+- **D16: no "Why?" at the opening** (owner: "If we already have three questions in the opening, we don't need a
+  \"Why?\" there."). Unit I3 builds the scenario caption only; the `why-opening` switch is not built.
+- **D7: not decided.** The owner's note states a principle about family signs (a variety of views, one supportable and
+  one compelling but not). Reading taken, built as one named rule: the pair is one target; the science side on a card;
+  where an approved sibling sign pair exists for the claim on that page, the signs are preferred over the card. The
+  second half goes back to the owner at G1.
+- **The ST-F-032 reason claim: Draft A approved**; Draft B waits for the Lab model (plan 016).
+
+D17 (reach questions) stays held until after G1, as recommended. D18 (the wording sheet) is with the owner on a
+separate review page; no unit waits on it (TD5).
 
 ## Owner decisions needed (each with a recommendation)
 
