@@ -183,6 +183,11 @@ describe("mounted on A2P1 with the card: the demo file, at flood's triggers (fak
     expect(answer).toMatchObject({ posedSeq: posing.seq, assistance: "prompted-content", supportSeq: support.seq });
     expect(uptake).toEqual({ seq: answer.seq + 1, at: expect.any(Number), rung: PAGE, kind: "uptake", supportSeq: support.seq, outcome: "taken" });
 
+    // ST-F-005 has a stated piece now and leaves the claims within reach.
+    const after = (ctx.debug as Record<string, any>).floodChooser.snapshot();
+    expect(after.claims.reach.withinReach).not.toContain("ST-F-005");
+    expect(after.claims.reach.withinReach).toContain("ST-F-008");
+
     // The proposer's results, as plain data.
     const status = (ctx.debug as Record<string, any>).floodChooser.proposer();
     expect(status.results.map((x: { when: string; result: { ok: boolean; code?: string } }) => [x.when, x.result.ok, x.result.code ?? null])).toEqual([
