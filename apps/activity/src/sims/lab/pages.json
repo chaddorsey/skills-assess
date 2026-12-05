@@ -5,8 +5,9 @@
     "sourceActivity": 2,
     "sourcePage": 5,
     "embedRef": "103720",
-    "curriculumUrl": "https://lab.concord.org/embeddable.html#interactives/water/water-table.json",
-    "params": { "interactive": "water-table" }
+    "params": {
+      "interactive": "water-table"
+    }
   },
   {
     "id": "a3p2",
@@ -14,7 +15,8 @@
     "sourceActivity": 3,
     "sourcePage": 2,
     "embedRef": "103723",
-    "curriculumUrl": "https://lab.concord.org/branch/no-fingerprint/embeddable.html#interactives/water/water-permeability.json",
-    "params": { "interactive": "water-permeability" }
+    "params": {
+      "interactive": "water-permeability"
+    }
   }
 ]

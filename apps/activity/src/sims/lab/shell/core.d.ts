@@ -1,6 +1,5 @@
 // Types for core.js (plain JavaScript, served as is from the simulation's bundle).
 
-export declare const MODEL_HOST_PREFIX: string;
 export declare const INTERACTIVES: readonly string[];
 export declare const FOLLOW_ON_CHANGE: readonly string[];
 export declare const FOLLOW_ACTION: readonly string[];

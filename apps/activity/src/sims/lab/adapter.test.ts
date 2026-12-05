@@ -29,7 +29,7 @@ import {
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../../../../..");
 const SEQ678 = JSON.parse(readFileSync(path.join(ROOT, "docs/sims/flooding-model/inputs/concord-sequence-678.json"), "utf8"));
-const definition = (name: string): unknown => JSON.parse(readFileSync(path.join(HERE, "shell/interactives", `${name}.json`), "utf8"));
+const definition = (name: string): unknown => JSON.parse(readFileSync(path.join(ROOT, "docs/sims/lab/inputs/interactives", `${name}.json`), "utf8"));
 const LOCK = JSON.parse(readFileSync(path.join(ROOT, "upstream.lock.json"), "utf8")) as Record<string, { url: string; commit: string }>;
 
 // Every embed in the saved sequence, with its URL, wherever it sits.
@@ -51,14 +51,13 @@ describe("the Lab water model adapter", () => {
     expect(LOCK.lab!.url).toBe("https://github.com/concord-consortium/agentscript-models.git");
   });
 
-  it("has the two pages of sequence 678 that embed the Lab model, with the URLs the sequence embeds", () => {
+  it("has the two pages of sequence 678 that embed the Lab model, each loading the interactive its embed names", () => {
     expect(LAB_PAGES.map((p) => p.id)).toEqual([...LAB_PAGE_IDS]);
     const all = embeds(SEQ678);
     for (const page of LAB_PAGES) {
       const found = all.filter((e) => e.ref === `${page.embedRef}-MwInteractive`);
       expect(found.length, page.id).toBeGreaterThanOrEqual(1);
-      expect(found.every((e) => e.url === page.curriculumUrl), page.id).toBe(true);
-      expect(page.curriculumUrl.endsWith(`#interactives/water/${page.params.interactive}.json`)).toBe(true);
+      for (const e of found) expect(e.url.endsWith(`embeddable.html#interactives/water/${page.params.interactive}.json`), page.id).toBe(true);
     }
   });
 
@@ -133,7 +132,9 @@ describe("the shell's reading of the two interactive definitions", () => {
     const d = definition("water-table") as { models: { onLoad: string[] }[] };
     d.models[0]!.onLoad = [...d.models[0]!.onLoad, "start();"];
     expect(() => readInteractive(d)).toThrow(/unsupported onLoad script/);
-    expect(() => localModelUrl("https://lab.concord.org/x.html")).toThrow(/unsupported model url/);
+    expect(() => localModelUrl("https://example.invalid/x.html")).toThrow(/unsupported model url/);
+    expect(() => localModelUrl("//example.invalid/agentscript/../x.html")).toThrow(/unsupported model url/);
+    expect(localModelUrl("//example.invalid/agentscript/water/lab-embeddable.html#greenSoil=true")).toBe("water/lab-embeddable.html#greenSoil=true");
   });
 
   it("sends the model's properties in Lab's order", () => {

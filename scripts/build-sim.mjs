@@ -36,6 +36,8 @@ export const LAB_STATIC = {
     'air-pollution/bower_components/jqueryui/themes/smoothness'
   ],
   fromRepo: 'apps/activity/src/sims/lab/shell',
+  // The two interactive definitions, verbatim copies of the pinned lab-interactives-site files.
+  definitions: { from: 'docs/sims/lab/inputs/interactives', to: 'interactives' },
   // A model page that still names a CDN was not patched: refuse it.
   cdnPattern: /\/\/(code\.jquery\.com|ajax\.googleapis\.com)\//
 };
@@ -75,6 +77,7 @@ export const installStatic = (repoRoot, cloneDir, spec, outDir) => {
   const missing = spec.fromClone.filter((p) => !existsSync(path.join(cloneDir, p)));
   const shell = path.join(repoRoot, spec.fromRepo);
   if (!existsSync(path.join(shell, 'index.html'))) missing.push(spec.fromRepo + '/index.html');
+  if (spec.definitions && !existsSync(path.join(repoRoot, spec.definitions.from))) missing.push(spec.definitions.from);
   if (missing.length) throw new Error(`missing in the clone or the repo: ${missing.join(', ')}`);
   for (const p of spec.fromClone.filter((f) => f.endsWith('.html'))) {
     if (spec.cdnPattern.test(readFileSync(path.join(cloneDir, p), 'utf8'))) {
@@ -90,6 +93,7 @@ export const installStatic = (repoRoot, cloneDir, spec, outDir) => {
   }
   // Our shell: everything but type declarations.
   cpSync(shell, outDir, { recursive: true, filter: (src) => !src.endsWith('.d.ts') });
+  if (spec.definitions) cpSync(path.join(repoRoot, spec.definitions.from), path.join(outDir, spec.definitions.to), { recursive: true });
   return spec.fromClone.slice();
 };
 

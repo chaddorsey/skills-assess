@@ -211,11 +211,13 @@ const makeLabRoot = (pageHtml) => {
   mkdirSync(path.join(clone, 'lib', 'iframe-phone', 'dist', '.git'), { recursive: true });
   writeFileSync(path.join(clone, 'water', 'index-hi-res.html'), 'not copied');
   const shell = path.join(root, LAB_STATIC.fromRepo);
-  mkdirSync(path.join(shell, 'interactives'), { recursive: true });
+  mkdirSync(shell, { recursive: true });
   writeFileSync(path.join(shell, 'index.html'), 'shell');
   writeFileSync(path.join(shell, 'core.js'), 'core');
   writeFileSync(path.join(shell, 'core.d.ts'), 'types');
-  writeFileSync(path.join(shell, 'interactives', 'water-table.json'), '{}');
+  const defs = path.join(root, LAB_STATIC.definitions.from);
+  mkdirSync(defs, { recursive: true });
+  writeFileSync(path.join(defs, 'water-table.json'), '{}');
   return root;
 };
 

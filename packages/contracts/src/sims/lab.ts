@@ -18,7 +18,8 @@ export const LAB_PAGE_IDS = ["a2p5", "a3p2"] as const;
 export type LabPageId = (typeof LAB_PAGE_IDS)[number];
 
 // The interactive definition each page loads (lab-interactives-site
-// `src/interactives/water/<name>.json`, carried verbatim in the shell).
+// `src/interactives/water/<name>.json`, carried verbatim in
+// `docs/sims/lab/inputs/interactives/` and copied into the bundle).
 export const LAB_INTERACTIVES = ["water-table", "water-permeability"] as const;
 export type LabInteractiveName = (typeof LAB_INTERACTIVES)[number];
 
@@ -29,8 +30,6 @@ export interface LabPage extends SimPage {
   readonly sourcePage: number;
   // The embed's `ref_id` in sequence 678, without "-MwInteractive".
   readonly embedRef: string;
-  // The URL the curriculum embeds (Concord's Lab host); not fetched.
-  readonly curriculumUrl: string;
   readonly params: { readonly interactive: LabInteractiveName };
 }
 

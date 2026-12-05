@@ -6,7 +6,7 @@
 // Concord's Lab framework played around it in the curriculum: it reads the
 // interactive definition (`interactives/water-table.json` and
 // `water-permeability.json`, verbatim copies of lab-interactives-site at
-// d1942de), renders its four controls, drives the model over the model's own
+// d1942de, kept in docs/sims/lab/inputs/interactives/), renders its four controls, drives the model over the model's own
 // iframe-phone channel (the messages of Lab's `iframe-model`,
 // lab `src/lab/models/iframe/modeler.js` at 79ef76b), and logs the student's
 // moves to our LARA host with the names and payloads Lab's LogController,
@@ -16,9 +16,11 @@
 //
 // No DOM here: shell.js does that. Tested by `../shell-core.test.ts`.
 
-// Where the interactive definitions point at the model; the bundle serves the
-// same files from its own root (scripts/build-sim.mjs copies `water/` and `lib/`).
-export const MODEL_HOST_PREFIX = "//models-resources.concord.org/agentscript/";
+// The definitions point at the model on Concord's models host, under
+// `/agentscript/`; the bundle serves the same files from its own root
+// (scripts/build-sim.mjs copies `water/` and `lib/`), so the shell keeps the
+// path after `/agentscript/` and drops the host. Nothing is fetched from it.
+const MODEL_URL = /^\/\/[a-z0-9.-]+\/agentscript\/(water\/[A-Za-z0-9._-]+\.html(?:#[A-Za-z0-9=&_-]*)?)$/;
 
 // The interactive names a page may ask for (`?interactive=<name>`).
 export const INTERACTIVES = ["water-table", "water-permeability"];
@@ -55,10 +57,9 @@ const same = (a, b) => Array.isArray(a) && a.length === b.length && a.every((x, 
 
 // The model page's URL inside the bundle, from the definition's `modelOptions.url`.
 export function localModelUrl(url) {
-  if (typeof url !== "string" || !url.startsWith(MODEL_HOST_PREFIX)) {
-    throw new Error(`unsupported model url ${JSON.stringify(url)}: expected ${MODEL_HOST_PREFIX}...`);
-  }
-  return url.slice(MODEL_HOST_PREFIX.length);
+  const m = typeof url === "string" ? MODEL_URL.exec(url) : null;
+  if (!m) throw new Error(`unsupported model url ${JSON.stringify(url)}: expected //<host>/agentscript/water/<page>.html`);
+  return m[1];
 }
 
 // The definition, reduced to what the shell renders and does. Throws on
