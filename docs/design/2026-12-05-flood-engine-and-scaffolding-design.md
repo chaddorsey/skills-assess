@@ -6,6 +6,14 @@ plan: `docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md` (
 the rulings this design rests on, verbatim). Nothing here is built. No product code changes until the owner has reviewed
 this document with the offline check (unit E2) and a build plan is written (unit E3).
 
+**Revised 2026-12-05, the same day, after the owner wrote:** "make sure we're taking Amy's framework and the systems
+reasoning into account along with the critical thinking -- I think we have both, but our engine may push toward one or
+another. And we need to consider where and how students are introduced to the various concepts as they move through an
+open-format exploration design." The first draft did push toward one: it treated a one-factor pair as the route to
+evidence and a several-settings change as a fault. Sections 2a, 6, 7, 10 and the new section 6a correct that against
+`docs/pedagogy/SYSTEMS-REASONING-AND-PLAN-010.md` (Amy Pallant's framework as the owner recorded it, and the owner's
+21 rulings of 2026-12-01). What changed is listed at the end of section 2a.
+
 **How to read the strength tags.** Every design choice cites a finding. **measured**: a count from the logs.
 **coded**: rests on the answer coding (scheme C1-pilot-2; agreement measured on six questions only; activities 1 and 2
 fully coded, activities 3 to 5 samples: see "Coding held part-way" in the plan). **inferred**: reasoning from those.
@@ -69,6 +77,54 @@ their critical thinking.
   mark anywhere a student or the record can see; nothing is posed that the owner has not approved in wording; a
   mechanism that no run can show is never put on a sign as something to test (TR-F-05 ruling; saturation is testable
   through the water-table proxy, runoff and the levee-as-bank are stateable only until the Lab model is in).
+
+## 2a. Two end metrics, and the framework that keeps the engine from pushing one
+
+The owner ruled on 2026-12-01 (S1) that **both** are end metrics: critical thinking as a crosscutting measure, and
+reasoning within a system; "fair tests are definitely not the only metric for students' progress or their critical
+thinking". The rulings that bind this design, from `docs/pedagogy/SYSTEMS-REASONING-AND-PLAN-010.md` section 8:
+
+| Ruling | What it requires here |
+|---|---|
+| S2: evidence is credible when it **fits the kind of claim** (an effect, a condition, an interaction, a mechanism, the whole) | paths are defined by claim kind (section 6), not by "one factor at a time". A run that changes two things is weak evidence for an effect claim and good evidence for an interaction claim; no run is set up correctly or incorrectly in itself |
+| S3: fair testing alone stops at Analyzing | the record must show relationships (an effect across conditions, two factors together, a part tied to the phenomenon) and the whole, or the engine will only ever collect Analyzing-level evidence |
+| S4: exploration is never negative evidence | no situation in section 7 treats messy runs as a fault; nothing is recorded as a failure to control anything |
+| S5: an Earth-systems profile beside the rubric, evidence only | section 10 writes to both lenses: materials, space and time touched; reasoning across conditions, about interactions, over time, from parts to whole; a named limit of the model |
+| S7 (plan 007 amendment 18): a set-up pattern by itself never raises a statement about procedure; one may be posed only when the student has plainly signalled a wish to test a claim | changing several settings is recorded and raises nothing by itself (section 7, S3) |
+| S8: preconceptions before the first run, as a switch | the opening and the system-view question come first (section 6a) |
+| S9: help by consent, noted for a later plan | flagged in section 7; not designed here |
+
+**Amy's framework, point by point, against this design.**
+
+| Her point | Where this design stands |
+|---|---|
+| The target is reasoning about an Earth system, not procedure; do not slide into a scientific-method checklist | the evidence request asks *what the student saw that bears on their claim*, never whether a comparison was controlled; rival statements are about the phenomenon |
+| Parts only make sense within the whole; one variable cannot be reasoned about without its circumstances | every effect claim has a "does it hold when…" continuation (condition) and a route to the whole-system claim; the engine offers these after an effect claim is attested, so the route upward is toward the system, not toward more pairs (section 6) |
+| Earth-systems reasoning: causality you cannot fully see, change over time, where in space, what materials | the seen-enough conditions already include time (the flood continuing after the rain; came and went) and place (gauges, banks, upstream and downstream of a levee); materials is permeability and the water table. Section 10 records which of the three each piece of evidence touches |
+| Set the phenomenon and context, and surface what students know and want to know, first | the opening (plan 010 C11: know, wonder) and the system-view question (plan 012 G16); section 6a |
+| Free exploration before any cookbook steps | the engine makes no move before the student's own first act on a page, except the opening; nothing is blocked; no move names a setting to choose |
+| Nudges, not directives; after time, an offer of help, not imposed help | wordless rungs first; cards are questions with no verdict; consent-based help is S9, a later plan, and this design's budget (two moves a visit) is the interim restraint |
+| Observations and annotations of what the student attends to, including dynamic capture | the attended tier; saved runs and moments with stance attachments (plan 005) are the closest thing built; richer annotation is units 16 and 17, still unplanned |
+| A storyboard pulling background, questions and findings into one narrative | not designed here. The per-claim record (stance history, evidence by tier, links) is the material a storyboard would be built from |
+| The AI gathers reasoning; it does not deliver answers | every move is a question, a point, or an approved statement to take a stance on; a mechanism the model cannot show is never asserted to the student |
+| Content accuracy | only owner-approved statements are posed; the simulation's code was read for what it can show (rain never adds water to land cells: runoff is not modelled) |
+| Measure the evolution of reasoning toward the goals, following the learner; some will not reach the end | stance history and tier changes per claim over time are exactly this; no completion requirement |
+| Guardrails: the learning goals, what the simulation can and cannot show, what must be brought in from outside | the claims map; the "state only" claims; section 6a says where outside material enters |
+
+**Where the engine could still push one way, and the guard on each.**
+
+1. *Toward critical-thinking procedure:* the evidence request, used alone, rewards citing a run. Guard: its sequel is
+   always a systems move (a condition or the next factor), never another request for more of the same evidence.
+2. *Toward what is easy to detect:* pairs of runs and settings are what the facts see best (the trap named in the
+   systems document, section 4). Guard: time, place and the whole get their own seen-enough conditions and their own
+   moves, so they are as visible to the engine as pairs.
+3. *Toward the claims students can test here:* the Flood Explorer cannot show three mechanisms. Guard: the Lab model
+   (plan 016), and "what the model cannot show" kept as something a student can meet and name (S5's named limit).
+4. *Toward correctness:* coded correctness is in the analysis; nothing in the product holds it. Guard: section 9.
+
+**What changed from the first draft:** path templates are now claim kinds; "confounded" is no longer a position; the
+several-settings situation raises nothing by itself; "controlling variables" is not an evidence item; systems moves
+and the systems profile were added; section 6a is new.
 
 ## 3. Architecture: the wildfire layers, and what flood reuses
 
@@ -151,18 +207,24 @@ earlier one: a revision the record can read. (measured and coded, D2, C3)
 
 For each claim, the route by which a student comes to test it, and where a given student is on it now.
 
-**Path templates.** Five cover the 25 flood claim records, by what the reveal condition needs.
+**Paths by kind of claim** (ruling S2: evidence must fit the claim). Each flood claim is of one kind; the kind says
+what testing it takes and where it leads.
 
-| Template | Claims (examples) | What testing takes | Seen-enough |
-|---|---|---|---|
-| **Single run** | ST-F-001 (heavy rain floods), ST-F-003 (graph reading) | one run under the named setting, read on the map or graph | A or B |
-| **One-factor pair** | ST-F-008 (rain and duration together), ST-F-011 and ST-F-034 (starting water level; saturation), levee claims with and without | two runs differing in exactly one setting, both seen | both runs meet it |
-| **Time course** | ST-F-009, ST-F-032 (the flood continues after the rain) | one run watched past the rain's end | C |
-| **Given picture** | ST-F-014, ST-F-015, ST-F-027 (developed or future land floods more) | the student's run against a picture the page gives, because no page lets them change the map | one arm exposed + the picture consulted |
-| **State only** | ST-F-035, ST-F-036 (runoff; a levee raises the bank), recurrence ST-F-037 to 039, ST-F-041 | nothing in the Flood Explorer; runoff and saturation in the Lab model (plan 016) | none here |
+| Kind | Claims (examples) | Evidence that bears on it | Seen-enough | Where it leads (the systems route) |
+|---|---|---|---|---|
+| **An effect** | ST-F-001 (heavy rain floods the town), ST-F-019 (a levee keeps water off the land behind it) | runs that differ in that factor; or one run where the page fixes the rest | A or B | to its condition: "does that hold when the storm is short, or the water table low?" |
+| **A condition** | ST-F-011 (a high water table lets a smaller storm flood) | the same change tried under two or more circumstances | both circumstances seen | to the interaction it is part of |
+| **An interaction** | ST-F-008 (rain amount and storm length work together), ST-F-023 (protecting one bank can push water to the other) | several runs varying both factors, or both places read in one run. A run that changes two settings **is** evidence here | the runs between them cover both factors | to the whole |
+| **A mechanism** | ST-F-034 (saturation), ST-F-035 (runoff), ST-F-036 (a levee raises the bank) | a run plus what was seen during it, over time: the water-table line for saturation; the Lab model for runoff | state reached and attended | back to the effect it explains |
+| **Change over time** | ST-F-009, ST-F-032 (the flood continues after the rain stops) | one run watched past the rain's end, on the graph or gauge | C or D | to mechanism (why it lingers) and to consequence |
+| **Across maps or periods** | ST-F-014, ST-F-015, ST-F-027 (developed or future land floods more) | the student's run against a picture the page gives, since no page lets them change the map | one arm exposed and the picture consulted | to runoff (mechanism) and to risk |
+| **The whole** | ST-F-028 (rain, the shape of the land, the ground and the water table decide the flood together) | runs across the system, brought together by the student | no single moment: it is attested by linking evidence already held under its parts | this is the top of the route |
+| **Risk and consequence; recurrence** | ST-F-013, ST-F-033, ST-F-037 to 039, ST-F-041 | partly the map (who and what is where), partly outside the model | a road or place under water beside dry places; none for recurrence | outside material (section 6a) |
 
-B3's proposal 2 applies to the given-picture template: one run should not count as evidence for every time-period
-claim at once; the piece should say which arm it is. (measured, B3)
+Two consequences. First, **one-factor comparison is one tool among several**, fitted to effect and condition claims;
+it is never the goal and never asked for by name. Second, B3's proposal 2 stands for the across-periods kind: a piece
+of evidence should say which arm it is, and one run is not evidence for every period claim at once. (ruled S2, S3;
+measured B3)
 
 **Positions on a path.** Derived from facts and claim state, per claim, recomputed at every trigger:
 
@@ -170,11 +232,11 @@ claim at once; the piece should say which arm it is. (measured, B3)
 |---|---|---|---|
 | P0 not started | no run on a page that can reveal the claim | 25% of visits no run at all | offer a first run: point at Start (wordless); if a stance exists, the evidence request's "I haven't seen it yet" already names the run |
 | P1 ran, saw nothing | a run cut before any condition | 17% of visits (188 students) | at the cut or pause: point at the time slider or the graph; "let it run past the rain" only as a statement the student can agree with |
-| P2 one arm seen | one set-up exposed; pair or picture claim needs a second | 18% of visits | suggest the comparison: name the second run through a rival statement ("Would a shorter storm flood the town too?") |
-| P3 confounded | two runs seen that differ in several settings | 16% of visits (209 students; less on pages that prescribe it) | pose the rival pair ("Was it the rain, or the storm length?"); a one-factor run resolves it |
+| P2 part of the evidence seen | one arm, one circumstance or one factor exposed, where the claim's kind needs more | 18% of visits | a phenomenon question that opens the rest, posed as a statement to take a stance on ("A shorter storm would flood the town too."); only for a claim the student has taken a stance on or wondered about (S7) |
+| P3 several factors moved together | runs that differ in several settings | 16% of visits (209 students; less on pages that prescribe it) | **nothing by itself** (ruling S7; exploration is never a fault, S4). These runs are exposure for interaction claims. If the student then takes a stance on a single-factor effect claim, the evidence request follows as for any stance; a statement about how to compare is posed only if they have signalled a wish to test (plan 007 amendment 18) |
 | P4 exposed | the reveal condition met (all arms) | 2,453 runs under L3 | pose the statement card at the moment if no stance (S7); the evidence request if a stance exists |
 | P5 attended | P4 plus an attention signal | most P4 | as P4 |
-| P6 attested | a stance linked to a run that holds the exposure | rare unaided (14 of 116 for ST-F-008) | none; record. A rival or the next claim on the route may follow |
+| P6 attested | a stance linked to evidence that fits the claim's kind | rare unaided (14 of 116 for ST-F-008) | the systems continuation for that kind (the last column above): a condition, the interaction, the mechanism, or the whole. Never a request for more of the same |
 | Stated, nothing behind it | a stance with no exposure piece | 289 of 308 students at least once | the evidence request; then the path from P0 |
 
 **Routes between claims.** `dependencies-flood.json` stays the map of which claim leads to which, with two changes
@@ -188,6 +250,52 @@ evidence) rather than gate on prerequisites. (measured, B1, B3; inferred)
 run: each becomes "stated, nothing behind it" and its path starts at P0 with a concrete testing run. Until a reader
 exists, the first statement card does the same job for one claim.
 
+## 6a. Where and how concepts are introduced in an open-format design
+
+The module introduces each idea on a page, in a fixed order, often away from the simulation: A1 found six of our
+claims first asked for on pages with no Flood Explorer (the water table with the Lab model; developed land after a
+reading; levees and a levee case study after readings; the flood after the rain from a video), and recurrence only
+in readings. An open environment has no such pages. If nothing replaces them, a student can only meet the ideas the
+simulation happens to show, which is the same narrowing section 2a warns about. So introduction is designed, with
+four channels, each already built or planned:
+
+| Channel | What it introduces | When, in open exploration | Built? |
+|---|---|---|---|
+| **The opening** (plan 010 C11; ruling S8) | the phenomenon and its context (a town on a river, a storm coming); what the student already knows and wonders | once, before the first run, as a switch | yes; wording reviewed for wildfire, flood's to review |
+| **The system-view question** (plan 012 G16) | nothing new: it asks how the student thinks the causes connect, and so tells the engine which concepts they already hold | once, at the start of open exploration | built with recorded readers; a real reader waits on K4 |
+| **The family's signs and triads** (plans 008, 012 G13) | a concept as a *claim someone holds*: siblings state ideas, including rival ones, and the student takes a side. This is how a concept the student has not raised enters without anyone telling them it is true | when the student's path reaches the claim (below), or when they have stalled with nothing in reach | signs and 17 triads built; none chooses when |
+| **A second model for mechanisms** (plan 016) | why: saturation and runoff, where they can be seen | when an effect is attested and its mechanism is not: "where could you find out why?" | L0 done; later units await decisions |
+| **Outside material** (not built) | what no model here shows: recurrence and likelihood; who and what is at risk; benefits of floods; real cases | on request or at the route's end; never as a correction | no: a decision for the owner (below) |
+
+**The rule for when a concept enters: just in time, from the student's own path.** A concept is introduced when the
+student is one step from being able to use it, never in a fixed order:
+
+- *Effect → condition:* once an effect claim is attested (P6), a sibling's sign carries its condition
+  ("Even a smaller storm can flood the land when the water table starts high").
+- *Condition → interaction → the whole:* once two factors each have evidence, the family disputes how they combine,
+  and the whole-system statement becomes available. The data says this route is plausible: most students produce the
+  parts' evidence without ever being asked for the whole (B1, B3).
+- *Effect → mechanism:* once an effect is attested and the student wonders (the Wonder answer, or a stance with "I
+  haven't seen it yet" on the mechanism), the route to the Lab model opens.
+- *Time and place:* the first time a run meets a time or place condition unattended (the flood continuing after the
+  rain: 17.5% attended), a wordless point at the display introduces the *thing to look at* before any claim about it.
+- *From the opening:* an idea the student wrote in "know" or "wonder", once readable, is treated as a stance or a
+  wish to test, which is the one case where a how-to-compare statement may be posed (amendment 18).
+
+**What the engine must not do:** introduce a concept by asserting it; introduce the next concept because a clock ran
+out; or hold a concept back until a prerequisite is evidenced by runs (today's reach rule does this and keeps the
+whole-system claim from almost everyone: section 6, routes).
+
+**The concept map this needs (a unit before the build, E1b).** For each of the 25 claim records and the state-only
+statements: its kind; where the module introduces it (activity, page, and by what: reading, video, Lab model, the
+Flood Explorer, a question); which channel introduces it in our environment; what on the student's path opens it;
+and whether any approved statement or triad carries it today. A1's question map holds most of the first half. Gaps
+(a concept the module introduces and we have no channel for) go to the owner. Not done in this draft.
+
+**Decisions this raises for the owner:** whether outside material (readings, a video, a real case) belongs in the
+open environment at all, and if so as something the student can open, or something the family brings up; and whether
+the opening for flood is the place to set the phenomenon, or the first page's own text.
+
 ## 7. Respond: situations, triggers, moves
 
 **Situations.** The engine recognises ten (D2), each a rule over facts and claim state. Base rates are unaided
@@ -196,14 +304,14 @@ students; E2 re-measures every one with the proposed thresholds before any build
 | # | Situation | Students (of 306 to 308) | Needs a read claim | Trigger | Move |
 |---|---|---|---|---|---|
 | S8 | claim stated, nothing behind it | 289 | yes | a stance is given | evidence request |
-| S2 | runs that cannot reveal the page's claim | 270 | no | run cut or ended with no condition met for any claim in reach | suggest the comparison (rival statement) |
+| S2 | runs whose evidence does not yet fit a claim the student holds | 270 (for any claim on the page) | yes, after narrowing | run cut or ended with no condition met for the claim the student last took a stance on | a phenomenon statement that opens the missing part (section 6, P2) |
 | S4 | no display consulted | 225 | no | seen-enough moment with no attention signal | point at the display that reads the claim (wordless: rung 1 to 3) |
-| S3 | several settings changed at once | 209 | no | second run started differing in two or more settings | rival pair statement, once |
+| S3 | several settings moved together | 209 | no | (recorded as a fact; no trigger) | none (S7, S4). Counted as exposure toward interaction claims |
 | S1 | ran, no outcome seen | 188 | no | run cut before any condition; or page left with a run open | point at the time slider or graph |
 | S9b | the revealing run came after the stance | 173 | yes | seen-enough moment for a claim with an earlier stance | bring the claim back |
 | S5 | answered without running | 168 | yes | a stance or a thinking save on a page with no run | evidence request ("I haven't seen it yet" leads to the run) |
 | S7 | exposed claim never stated | 87 | yes | seen-enough moment, no stance on that claim | pose the statement card |
-| S6 | several changed, then a single-cause stance | rare | yes | stance after P3 | rival |
+| S6 | several moved together, then a single-factor stance | rare (fewer than 5) | yes | stance after P3 | the evidence request, as for any stance; the student's own runs then show whether they bear on it |
 | S9 | contradicted by own later run | 7 | yes | seen-enough moment that disagrees with the stance | bring the claim back |
 
 S2 and S8 are near-universal, so as written they would fire for everyone: each is narrowed to **the claim the student
@@ -280,12 +388,19 @@ evidence, each a new item kind for plan 010's extractors, unscored like the rest
 | says "I haven't seen it yet", then makes the testing run | recognising a claim as untested and testing it | the run stamped `cued` by the request |
 | revises a stance when a claim is brought back beside a run | revising in the light of evidence | linked stance pair |
 | keeps a stance when the run agrees | confirming with evidence | attested |
-| makes a one-factor pair unprompted | controlling variables | unaided |
-| makes one after a rival statement | controlling variables, cued | `cued` |
+| tries the same change under a second circumstance | reasoning across conditions (systems profile); evidence relevant to a conclusion (rubric: Analyzing, and Integrating when the relationship is stated) | unaided or `cued` |
+| moves two factors and states how they work together | reasoning about an interaction (systems profile; rubric: Integrating) | unaided or `cued` |
+| links evidence under several parts to the whole-system claim | reasoning from parts to the whole (systems profile; rubric: Extending) | attested by the links |
+| reads the time course or a second place, and says so | reasoning over time, or in space (systems profile) | attended, or attested |
+| meets a claim the model cannot show and says so ("I haven't seen it yet" with no run that could show it; the opinion answer) | a named limit of the model (systems profile; rubric: Extending) | recorded with the claim's kind |
 | chooses "Can't test: this statement is an opinion" on an opinion statement, or on a testable one | telling testable claims from opinions | recorded with the statement's kind, no verdict (ruling 10) |
 | cites a run that does not hold the exposure | (recorded as a mismatch; no inference) | - |
 
-Unaided versus helped is kept on every item, because the data's only base rates are unaided ones.
+Every item is written to both lenses where it bears on both: the critical-thinking rubric (levels are plan 010's to
+assign; a fair pair alone stops at Analyzing, ruling S3) and the Earth-systems profile (evidence only, no levels,
+ruling S5), with which of materials, space and time it touches. No item is negative: a run that fits no claim is
+simply not an item (ruling S4). Unaided versus helped is kept on every item, because the data's only base rates are
+unaided ones.
 
 ## 11. The family
 
@@ -354,7 +469,11 @@ In dependency order; each is a unit-sized change. None is started.
 6. **Ring on every pointing move, walking over where a standing spot exists** (section 7).
 7. **The wordless flood ladder** (section 8): plan 014's step 3, still not approved.
 8. **New trigger names** and that `run-ended` stays beside `seen-enough` (section 7).
-9. Whether to **resume the answer coding** before E2 (activities 3 to 5 are samples; agreement is measured on six
+9. **The balance of the two end metrics** as set out in section 2a: the four guards, and that the sequel to an
+   attested claim is always a systems continuation.
+10. **How concepts are introduced** (section 6a): the four channels, the just-in-time rule, the concept map as a
+    unit before the build, and whether outside material belongs in the open environment.
+11. Whether to **resume the answer coding** before E2 (activities 3 to 5 are samples; agreement is measured on six
    questions), or run E2 on what exists.
 
 ## 16. Not verified, and what only live sessions can settle
