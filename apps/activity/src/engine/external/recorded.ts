@@ -31,7 +31,8 @@
 // order, the visit's `rung` entry first.
 import { PROPOSAL_TRIGGERS, type EvidenceEntry, type FloodProposalTrigger, type ProposalTrigger } from "@hazbot/contracts";
 import type { Cancel } from "../ladder/ports";
-import type { External, ProposalResult } from "./propose";
+import type { FloodProposalResult } from "./flood";
+import type { ProposalResult } from "./propose";
 
 export interface RecordedProposal {
   // Plan 014, T1: a flood file's items name flood's triggers.
@@ -116,7 +117,8 @@ export interface RecordedProposerOptions {
     entries(): readonly EvidenceEntry[];
     subscribe(listener: (entry: EvidenceEntry) => void): () => void;
   };
-  readonly external: Pick<External, "propose">;
+  // Plan 014, P1: or the flood external (flood.ts), whose results include a flood posing.
+  readonly external: { propose(input: unknown): Promise<ProposalResult | FloodProposalResult> };
   readonly items: readonly RecordedProposal[];
   schedule(fn: () => void, ms: number): Cancel;
   readonly debounceMs: number;
@@ -129,7 +131,7 @@ export interface RecordedProposerStatus {
   // Items fired on this page visit.
   readonly fired: number;
   // What each fired proposal came to, newest last (at most 20).
-  readonly results: readonly { readonly when: RecordedProposal["when"]; readonly index: number; readonly result: ProposalResult }[];
+  readonly results: readonly { readonly when: RecordedProposal["when"]; readonly index: number; readonly result: ProposalResult | FloodProposalResult }[];
 }
 
 export interface RecordedProposer {
@@ -140,7 +142,7 @@ export interface RecordedProposer {
 export function createRecordedProposer(opts: RecordedProposerOptions): RecordedProposer {
   const counts = new Map<string, number>();
   const fired = new Set<number>();
-  const results: { when: RecordedProposal["when"]; index: number; result: ProposalResult }[] = [];
+  const results: { when: RecordedProposal["when"]; index: number; result: ProposalResult | FloodProposalResult }[] = [];
   const reader = (opts.triggers ?? wildfireTriggers)();
   let chain: Promise<void> = Promise.resolve();
   let disposed = false;

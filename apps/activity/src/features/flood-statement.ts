@@ -25,7 +25,10 @@
 //    policy row; a statement is posed only through the debug handle
 //    (`window.__hazbot.statement.pose(id)`), as T3's spec posed on wildfire
 //    before T5. WHEN a statement is posed on flood is undecided and is the
-//    owner's.
+//    owner's. Plan 014, unit P1: or by the flood chooser (features/engine.ts
+//    mountFloodChooser, behind `claims=1` with `model=recorded:<name>`), which
+//    carries out a recorded file's `pose:flood-card` pick through `pose(id,
+//    supportSeq)`, within the same rules; its file's triggers decide when.
 //  - The page's own rules, which plan 007 put in the policy row but which are
 //    about the page, not the engine, are checked at posing
 //    (`floodPoseProblem`): the id is an approved flood statement; it is a
@@ -111,7 +114,11 @@ export function floodIdeas(entries: readonly EvidenceEntry[], page: string): Ide
 export interface FloodStatement {
   readonly card: StatementCard;
   // Poses `id` when the page's rules allow it; else records nothing and returns null.
-  pose(id: unknown): { readonly statementId: string; readonly posedSeq: number } | null;
+  // Plan 014, unit P1: `supportSeq` is the flood chooser's `support` for the
+  // posing (its answers then carry it); absent (the debug handle), none.
+  pose(id: unknown, supportSeq?: number | null): { readonly statementId: string; readonly posedSeq: number } | null;
+  // Plan 014, unit P1: why `id` may not be posed now (floodPoseProblem), or null.
+  whyNot(id: unknown): string | null;
 }
 
 // Called from main.ts on every page. Returns null, and creates nothing, unless
@@ -138,13 +145,14 @@ export function mountFloodStatement(
   const form = openingForm(search);
   const rules: FloodPoseRules = { beforeFirstRun: form === "modal" || form === "beside" };
   const whyNot = (id: unknown): string | null => floodPoseProblem(record.entries(), id, page, rules);
-  const pose = (id: unknown) => (whyNot(id) === null ? card.pose(id as string) : null);
+  const pose = (id: unknown, supportSeq: number | null = null) => (whyNot(id) === null ? card.pose(id as string, supportSeq) : null);
   ctx.debug.statement = {
-    pose,
+    // One argument, as before plan 014: the debug handle poses with no support.
+    pose: (id: unknown) => pose(id),
     whyNot,
     card: () => JSON.parse(JSON.stringify(card.shown())) as CardView | null,
     ideas: () => JSON.parse(JSON.stringify(floodIdeas(record.entries(), page))) as Ideas,
     runs: () => floodRunChoices(record.entries()),
   };
-  return { card, pose };
+  return { card, pose, whyNot };
 }

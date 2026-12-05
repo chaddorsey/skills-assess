@@ -28,16 +28,20 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
-import { ENGINE_TIMING, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { createExternal } from "../engine/external/propose";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
+import { createFloodExternal } from "../engine/external/flood";
+import { FLOOD_RECORDED_PROPOSALS } from "../engine/external/flood-library";
+import { createFloodTriggerReader } from "../engine/external/flood-triggers";
 import { SOMETHING_ELSE, CARD_WORDS, type QuestionOption } from "../engine/policy/words";
 import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
 import type { StatementPoser } from "./statement";
+import { floodStatementsOn, type FloodStatement } from "./flood-statement";
 import { pauseForViewer } from "./replay";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
@@ -317,4 +321,102 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     proposer: () => plain({ policy: model.kind === "none" ? "on" : "off", note: proposerNote, ...(proposer?.status() ?? {}) }),
   };
   return engine;
+}
+
+// ---- Plan 014, unit P1: the flood chooser, behind `claims=1` and `model=recorded:<name>` ----
+//
+// Steps 1 and 2 of the owner's direction of 2026-12-04 (plan 014, D-C): on a
+// FLOOD page whose URL carries BOTH `claims=1` and `model=recorded:<name>`
+// naming a file of the flood library (engine/external/flood-library.ts), a
+// recorded proposer replays that file's proposals at flood's triggers
+// (engine/external/flood-triggers.ts), and the flood external
+// (engine/external/flood.ts) carries out each pick, checked against the flood
+// claims menu at that moment: a pointing pick through the single gate as
+// source `model`, a `pose:flood-card` pick through the flood card (only with
+// `statements=1`; without it the menu marks the move `switch-off`). There is
+// no model, no policy, no ladder and no rule of ours: the file's triggers
+// decide when, and each item fires once per page visit.
+//
+// It lives here, not in a module of its own, because this file is the one
+// module that mounts the external interface (actions/import-graph.test.ts:
+// "only features/engine.ts mounts the external interface").
+//
+// Without both switches, on any simulation but flood, nothing of it exists: no
+// module state, no subscription, no debug key. With `claims=1` and a `model=`
+// that names no flood file or is malformed, nothing is mounted and the reason
+// is on `window.__hazbot.floodChooserRefused` (as `statementsRefused`). On
+// wildfire the two parameters keep their meaning (read only by mountEngine).
+// Debug: `window.__hazbot.floodChooser` = { snapshot(menusFor?), propose(input),
+// proposer() }, all plain JSON.
+export interface FloodChooser {
+  readonly name: string;
+  // Items of the file fired on this page visit, and the file's length.
+  status(): { readonly name: string; readonly fired: number; readonly total: number };
+  dispose(): void;
+}
+
+// The page switches the flood chooser's page knows, as G10's menu names them.
+export function floodKnownSwitches(search: string): Partial<Record<PageSwitch, boolean>> {
+  const q = new URLSearchParams(search);
+  return { "statements=1": floodStatementsOn(search), family: q.get("family") !== null, "model=recorded": true };
+}
+
+export function mountFloodChooser(
+  ctx: Pick<FeatureContext, "sim" | "debug">,
+  actions: Pick<Actions, "record" | "dispatcher">,
+  page: string,
+  search: string,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> | null,
+): FloodChooser | null {
+  if (ctx.sim.key !== "flooding-model" || !claimsOn(search)) return null;
+  const model = modelParam(search);
+  if (model.kind === "none") return null;
+  const refuse = (reason: string): null => {
+    ctx.debug.floodChooserRefused = reason;
+    console.warn(reason);
+    return null;
+  };
+  if (model.kind === "invalid") return refuse(`model=${model.value} is refused: the flood chooser takes model=recorded:<name>`);
+  if (!(model.name in FLOOD_RECORDED_PROPOSALS)) {
+    return refuse(`model=recorded:${model.name} is refused: no flood recorded proposals of that name (known: ${Object.keys(FLOOD_RECORDED_PROPOSALS).sort().join(", ")})`);
+  }
+  const file = parseRecordedFile(FLOOD_RECORDED_PROPOSALS[model.name], FLOOD_PROPOSAL_TRIGGERS);
+  if (!file.ok) return refuse(`model=recorded:${model.name} is refused: the file is not valid: ${file.error}`);
+  const external = createFloodExternal({
+    record: actions.record,
+    dispatch: (request) => actions.dispatcher.dispatch(request),
+    page,
+    vocabulary: ctx.sim.vocabulary,
+    switches: floodKnownSwitches(search),
+    ...(floodStatement ? { poser: { whyNot: (id: string) => floodStatement.whyNot(id), pose: (id: string, supportSeq: number) => floodStatement.pose(id, supportSeq) } } : {}),
+  });
+  const proposer = createRecordedProposer({
+    record: actions.record,
+    external,
+    items: file.items,
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    debounceMs: ENGINE_TIMING.debounceMs,
+    triggers: createFloodTriggerReader,
+  });
+  const name = model.name;
+  const status = () => {
+    const s = proposer.status();
+    return { name, fired: s.fired, total: s.total };
+  };
+  ctx.debug.floodChooser = {
+    snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
+    propose: async (input: unknown) => plain(await external.propose(input)),
+    proposer: () => plain({ name, note: `replaying recorded proposals ${name}`, ...proposer.status() }),
+  };
+  return {
+    name,
+    status,
+    dispose() {
+      proposer.dispose();
+      external.dispose();
+    },
+  };
 }

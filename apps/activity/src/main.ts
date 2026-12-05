@@ -22,7 +22,7 @@ import { parseFamily } from "./features/family-port";
 import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
 import { mountStatement, type StatementPoser } from "./features/statement";
-import { chooseEngine, mountEngine, startEngine } from "./features/engine";
+import { chooseEngine, mountEngine, mountFloodChooser, startEngine } from "./features/engine";
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
 import { mountTour } from "./features/tour-mount";
 import { mountAffordanceTour } from "./features/affordance-tour";
@@ -197,7 +197,14 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // the URL carries statements=1 (features/flood-statement.ts). Flood has no
   // engine: a statement is posed only through window.__hazbot.statement.pose,
   // within the page's rules. Without the switch nothing of it is created.
-  mountFloodStatement(ctx, actions.record, page.id, window.location.search);
+  const floodStatement = mountFloodStatement(ctx, actions.record, page.id, window.location.search);
+  // Plan 014, unit P1: the flood chooser, only on a flood page whose URL
+  // carries both claims=1 and model=recorded:<name> naming a flood file
+  // (features/engine.ts mountFloodChooser): a recorded file's picks, checked
+  // against the flood claims menu, carried out at its triggers; a posing goes
+  // through the card above (statements=1). Without both switches nothing of
+  // it is created. Debug: __hazbot.floodChooser.
+  const floodChooser = mountFloodChooser(ctx, actions, page.id, window.location.search, floodStatement);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
   // it to act. Unit F7: under the same switch, each run's time course is read
@@ -214,7 +221,9 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // The inspector (docs/completion/inspector.md), only when the URL carries
   // inspect=1; loaded on demand, so without the switch none of it exists.
   if (new URLSearchParams(window.location.search).get("inspect") === "1") {
-    void import("./features/inspector/mount").then((m) => m.mountInspector({ record: actions.record, engine, debug, sim: key }));
+    void import("./features/inspector/mount").then((m) =>
+      m.mountInspector({ record: actions.record, engine, debug, sim: key, ...(floodChooser ? { floodChooser: () => floodChooser.status() } : {}) }),
+    );
   }
   opening?.attach();
 });

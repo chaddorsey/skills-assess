@@ -416,7 +416,7 @@ for the `say` action, the dispatcher path's records, as wildfire), nothing dispa
 UNEDITED; `actions/import-graph.test.ts` passes unedited and lists `engine/external/flood.ts` among the reached files;
 the gates pass.
 
-### - [ ] P1: on the page (flags, library, mount, inspector)
+### - [x] P1: on the page (flags, library, mount, inspector)
 
 **Goal.** D-C and D-G: the flood chooser mounts behind its flags, replays a bundled flood file, poses through the card.
 **Dependencies.** T1, X1.

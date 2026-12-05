@@ -31,6 +31,7 @@ import {
   evaluationPoints,
   explainAt,
   explainBefore,
+  floodChooserNote,
   genericRuns,
   hasEngine,
   ideasView,
@@ -39,6 +40,7 @@ import {
   parseFile,
   tabAvailable as tabOffered,
   type Derived,
+  type FloodChooserStatus,
   type InspectedEngine,
   type InspectedSim,
   type InspectorTab,
@@ -63,6 +65,9 @@ export interface InspectorDeps {
   // Plan 005, V1: the saved items' content. Absent: this simulation's
   // IndexedDB store, opened on the first export or "Start over".
   readonly content?: ContentStore;
+  // Plan 014, unit P1: the flood chooser's status, given only when it is
+  // mounted; the header then names its file and how many items fired.
+  readonly floodChooser?: () => FloodChooserStatus;
 }
 
 type Tab = InspectorTab;
@@ -354,7 +359,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
     const es = entries();
     // header
     src.textContent = isLive()
-      ? `Live session · page ${pageOf(es) ?? "none"} · ${es.length} entries${deps.engine ? "" : simHasEngine ? " · engine off (no engine=causal)" : " · no engine for this simulation"}`
+      ? `Live session · page ${pageOf(es) ?? "none"} · ${es.length} entries${deps.engine ? "" : simHasEngine ? " · engine off (no engine=causal)" : " · no engine for this simulation"}${floodChooserNote(deps.floodChooser?.())}`
       : `Loaded file · ${es.length} entries`;
     banner.hidden = isLive();
     if (loaded) {

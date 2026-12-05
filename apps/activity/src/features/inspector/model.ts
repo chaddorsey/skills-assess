@@ -845,3 +845,15 @@ export function ideasView(entries: readonly EvidenceEntry[], table: readonly Sta
       : `Only nodes this page's statement table knows are listed; ${unknown.length === 1 ? "this statement is" : "these statements are"} not in it, so no answer to ${unknown.length === 1 ? "it is" : "them is"} filed under a node: ${unknown.join(", ")}.`;
   return { nodes, nodesNote, posings };
 }
+
+// Plan 014, unit P1 (design D-G): what the header adds when the flood chooser
+// is mounted (features/engine.ts mountFloodChooser): its file and how many of
+// its items have fired on this page visit. Empty without it, so the header
+// reads exactly as before.
+export interface FloodChooserStatus {
+  readonly name: string;
+  readonly fired: number;
+  readonly total: number;
+}
+export const floodChooserNote = (status: FloodChooserStatus | null | undefined): string =>
+  status ? ` · flood chooser: replaying recorded proposals ${status.name} (fired ${status.fired} of ${status.total})` : "";
