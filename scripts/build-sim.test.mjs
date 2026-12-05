@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { installBundle, resolveBuild } from './build-sim.mjs';
+import { LAB_STATIC, installBundle, resolveBuild } from './build-sim.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..');
@@ -174,4 +174,69 @@ test('the script runs each key\'s own npm commands, and Connected Bio starts fro
   // Wildfire's dist is not emptied (behaviour unchanged); Connected Bio's is.
   assert.deepEqual(readdirSync(path.join(simDir(root), 'wildfire-model')).sort(), ['fresh.js', 'index.html', 'stale.js']);
   assert.deepEqual(readdirSync(path.join(simDir(root), 'connected-bio-spaces')).sort(), ['fresh.js', 'index.html']);
+});
+
+// Plan 016, unit L0: the Lab water model is a static copy (no install, no build), and its two
+// reference entries are not simulations.
+test('lab copies the pinned model files and our shell; no npm runs', () => {
+  const r = resolveBuild(REPO, 'lab');
+  assert.equal(r.ok, true);
+  assert.equal(r.staticCopy, LAB_STATIC);
+  assert.equal(r.outDir, path.join(REPO, 'apps', 'activity', 'public', 'sim', 'lab'));
+  for (const ref of ['lab-interactives-site', 'lab-framework']) {
+    const x = resolveBuild(REPO, ref);
+    assert.equal(x.ok, false, ref);
+    assert.match(x.message, /is a lock entry but not a simulation/);
+  }
+});
+
+const makeLabRoot = (pageHtml) => {
+  const root = makeRoot();
+  const lock = JSON.parse(readFileSync(path.join(root, 'upstream.lock.json'), 'utf8'));
+  lock.lab = { url: 'https://example.invalid/lab.git', commit: SHA };
+  writeFileSync(path.join(root, 'upstream.lock.json'), JSON.stringify(lock));
+  const clone = path.join(root, 'upstream', 'lab');
+  for (const p of LAB_STATIC.fromClone) {
+    const full = path.join(clone, p);
+    if (/\.[a-z]+$/.test(p) || p.endsWith('LICENSE')) {
+      mkdirSync(path.dirname(full), { recursive: true });
+      writeFileSync(full, p.endsWith('.html') ? pageHtml : p);
+    } else {
+      mkdirSync(full, { recursive: true });
+      writeFileSync(path.join(full, 'f.txt'), p);
+    }
+  }
+  // A submodule's .git file and a file not listed: neither is copied.
+  writeFileSync(path.join(clone, 'lib', 'iframe-phone', '.git'), 'gitdir: x');
+  mkdirSync(path.join(clone, 'lib', 'iframe-phone', 'dist', '.git'), { recursive: true });
+  writeFileSync(path.join(clone, 'water', 'index-hi-res.html'), 'not copied');
+  const shell = path.join(root, LAB_STATIC.fromRepo);
+  mkdirSync(path.join(shell, 'interactives'), { recursive: true });
+  writeFileSync(path.join(shell, 'index.html'), 'shell');
+  writeFileSync(path.join(shell, 'core.js'), 'core');
+  writeFileSync(path.join(shell, 'core.d.ts'), 'types');
+  writeFileSync(path.join(shell, 'interactives', 'water-table.json'), '{}');
+  return root;
+};
+
+test('the lab build writes the listed files and the shell, without .git or type declarations', () => {
+  const root = makeLabRoot('<script src="../air-pollution/bower_components/jquery/dist/jquery.min.js"></script>');
+  const r = build(root, 'lab');
+  assert.equal(r.status, 0, r.stderr);
+  const out = path.join(simDir(root), 'lab');
+  assert.equal(readFileSync(path.join(out, 'index.html'), 'utf8'), 'shell');
+  assert.equal(existsSync(path.join(out, 'core.js')), true);
+  assert.equal(existsSync(path.join(out, 'core.d.ts')), false);
+  assert.equal(existsSync(path.join(out, 'interactives', 'water-table.json')), true);
+  for (const p of LAB_STATIC.fromClone) assert.equal(existsSync(path.join(out, p)), true, p);
+  assert.equal(existsSync(path.join(out, 'lib', 'iframe-phone', 'dist', '.git')), false);
+  assert.equal(existsSync(path.join(out, 'water', 'index-hi-res.html')), false);
+});
+
+test('an unpatched model page (a CDN url) is refused and nothing is written', () => {
+  const root = makeLabRoot('<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>');
+  const r = build(root, 'lab');
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /still loads from a CDN/);
+  assert.equal(existsSync(path.join(simDir(root), 'lab')), false);
 });

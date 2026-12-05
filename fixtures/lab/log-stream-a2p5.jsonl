@@ -1,0 +1,9 @@
+{"name":"StartedModel","data":{"rainProbability":0.5,"template":"state/low-res/water-table-low.json"},"at":1796467601899}
+{"name":"ButtonClicked","data":{"id":"followRainButton","label":"Follow water droplet"},"at":1796467606739}
+{"name":"ButtonClicked","data":{"id":"followRainButton","label":"Stop following"},"at":1796467608605}
+{"name":"StoppedModel","data":{"rainProbability":0.5,"template":"state/low-res/water-table-low.json"},"at":1796467609521}
+{"name":"ReloadedModel","data":{"rainProbability":0.5,"template":"state/low-res/water-table-high.json"},"at":1796467610224}
+{"name":"PulldownChanged","data":{"id":"templatePulldown","selected":"High","label":"Starting Water Level","property":"template","value":"state/low-res/water-table-high.json"},"at":1796467610260}
+{"name":"SliderChanged","data":{"id":"rainSlider","property":"rainProbability","startVal":0.5,"minVal":0.5,"maxVal":1,"endVal":1,"time":0.551},"at":1796467631030}
+{"name":"StartedModel","data":{"rainProbability":1,"template":"state/low-res/water-table-high.json"},"at":1796467632743}
+{"name":"ReloadedModel","data":{"rainProbability":1,"template":"state/low-res/water-table-high.json"},"at":1796467634803}
