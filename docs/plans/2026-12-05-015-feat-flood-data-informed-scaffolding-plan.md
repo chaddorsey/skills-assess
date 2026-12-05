@@ -511,6 +511,37 @@ and re-pins what A2c pinned for it. ST-F-041's wording ("The bigger a flood is, 
 happens.") was asked about in the same message and not answered: it stays as entered, marked as the orchestrator's
 reading, until the owner says otherwise.
 
+## Coding held part-way, 2026-12-05 (recorded by the orchestrator)
+
+**State of unit C1 when held.** Pilot and re-pilot done (`docs/analysis/flood-data/C1-pilot.md`,
+`C1-pilot2-agreement.md`: scheme C1-pilot-2; on 180 fresh texts no field under kappa 0.6; derived `support` 0.76 to
+1.00). The full run was started with Sonnet as the first pass and Opus as the second, and stopped when the session
+hit the account's five-hour usage limit (the orchestrator had about two dozen coders running at once). Finished and
+validated at that point, on the data side under `analysis/codes/`: **first pass 193 of 280 batches, 7,245 of 10,484
+distinct texts**; second pass 8 of 67 batches. Each batch is one file; a batch is done when its output has as many
+lines as its batch file and passes `c1-validate.mjs`. Batches are random partitions of a question's distinct texts
+(seeded shuffle), so a partly coded question is a random sample of its texts.
+
+- **Fully coded (17 questions):** 22247, 22250, 22255, 22256, 22258, 22260, 22268, 22269, 22276, 22293, 22301, 22305,
+  22320, 22355, 22357, 22360, 22362: all of activities 1 and 2 on the coding list (including a2p1, the free-choice
+  page, 22268 and 22269), the Lab-model questions 22293 and 22320, and part of activity 4.
+- **Partly coded (19):** 22295 (7 of 8 batches), 22361 (7/8), 22327 (7/9), 22358 (6/8), 22326, 22332, 22348 (5/8),
+  22329 (5/9), 22367, 22379 (4/9), 22370 (3/9), 22376 (3/8), 22384 (3/9), 22390 (2/9), and one batch each of 22368,
+  22392, 22393, 22397, 22403. **Not started:** 22381.
+- `c1-merge.mjs` run without `--require-complete` gives 14,372 answer-versions coded plus 3,797 blank or textless
+  ones set automatically, of 24,658; 6,489 have no code yet.
+
+The orchestrator asked the owner whether to continue in small waves or hold; the owner, verbatim: "let's hold the
+coding if we can work for the moment with what we have". So **coding is on hold**; the four coders restarted after
+the limit reset were stopped. To resume later: the shard files under `analysis/c1-batches/<pass>/shards/` list every
+batch with its prompt; a coder skips batches whose output is complete; run at most about four coders at a time.
+
+**Working with what we have.** Units C2, C3, D1, D2 and the second half of B4 run now on the coded part, and must
+say for every figure which questions it rests on and whether each was fully or partly coded. Reliability for now
+rests on the pilot and re-pilot (six questions) and the eight second-pass batches; agreement on the other questions
+is not yet measured, and each analysis document must say so. Activities 1 and 2 are complete; findings about
+activities 3 to 5 are from samples (their size stated) and are provisional until coding resumes.
+
 ## Completion metrics (checkable without judgment)
 
 - A0: the four headline counts equal ORIENTATION's or each difference has a query that explains it.
