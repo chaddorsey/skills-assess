@@ -1,7 +1,7 @@
 ---
 title: "feat: pointing at named places on the flood map (vocabulary, locator, off-screen behaviour, the map's tour)"
 type: feat
-status: draft, awaiting the owner
+status: active; unit N0 started 2026-12-05
 date: 2026-12-04
 ---
 
@@ -20,6 +20,15 @@ been executed. No test, browser, network or model call was run to write it.**
 vocabulary of named places on the flood map that `lookAt`, `pointAt` and `moveTo` can reach wherever
 the student's camera currently shows them, with a stated, recorded behaviour when a place is off the
 map's view, without Hazbot or our code ever moving the flood map's camera or operating the simulation.
+
+**Started 2026-12-05 (the orchestrator, Claude Fable 5.2).** Asked whether to use the open browser queue for this
+plan's first unit, the owner answered "yes". Amendments in force: (1) the base is branch `flood-chooser` at the commit
+this note is in (it holds `main` = `8a55913` plus plan 014's flood chooser, which the owner ordered to run before this
+plan, and plan 015's new flood statements), not `main`; (2) the worktree is `~/.hazbot-worktrees/flood-map`, branch
+`flood-map`; (3) the owner's answers of 2026-12-04 are in "Owner's answers" below (D1 no, D2 as recommended, D3
+refuse and record why, D4 no; the place names are not yet approved), so unit N3 is not needed; (4) browser runs go
+only through the gated runner script in the session scratchpad (one Playwright run on the machine at a time). Only
+unit N0 is started; N1 onward wait for N0's findings and the owner's approval of the place names.
 
 ## Start here (reading order for a fresh agent)
 
