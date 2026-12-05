@@ -69,6 +69,18 @@
 //    row lists). One click records the answer: no run, no prediction, no
 //    certainty question; the answer has no `evidence` and no `prediction`
 //    field. Nothing says whether choosing it, or not, is right.
+//  - Plan 018, unit I2 (docs/completion/018-I2.md; the owner's answers e1, e2, D1, D6): two options, used by the
+//    flood card behind `ask=1` only; absent (wildfire, and flood without the switch), the card is exactly as before.
+//    `evidenceChoices`: the approved picker ("Which run is your evidence?") gains "None of these" (with at least one
+//    run) and "I haven't seen it yet" (always), each recording an uncited answer (StatementUncitedEntry); with no
+//    completed run, Agree and Disagree open the picker if "I haven't seen it yet" can be drawn. For a statement no
+//    run can bear on (`bearsOnRuns` false: M3 and D6), Agree and Disagree open no picker and record an uncited
+//    answer `cannot-show`. `askWhy`: after every answer (Agree, Disagree, Wonder unless `whyAfterWonder` is false,
+//    the opinion answer) a "Why?" box: a reply writes one `rationale` entry; Skip writes nothing; the reply is never
+//    shown back. Every new string comes only through `scaffoldWording` (features/scaffold-words.ts, TD5): an element
+//    whose words may not be shown is not drawn, so with every row still a draft and no `drafts=1` the card's DOM is
+//    exactly today's; with `drafts=1` each drafted element carries data-wording="draft" and a visible "[draft]".
+//    Hazbot says nothing (no action is dispatched by the card).
 //
 // The first half of the file is pure (no DOM) and is what most tests cover.
 import {
@@ -78,6 +90,7 @@ import {
   WILDFIRE_STATEMENTS,
   type Certainty,
   type EvidenceDraft,
+  type NoEvidenceReason,
   type EvidenceEntry,
   type SiblingId,
   type SignPickEntry,
@@ -89,6 +102,7 @@ import {
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 import { createFamilyPoser, signWordsFor, type FamilyDispatch, type FamilyPosing, type SignWordings } from "./statement-family";
+import { scaffoldWording } from "./scaffold-words";
 import { runChoices as wildfireRunChoices } from "./thinking";
 import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_G15 as WG15, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
 
@@ -192,6 +206,29 @@ export function wonderDraft(posing: PosingRef, text: string, certainty: Certaint
   };
 }
 
+// Plan 018, unit I2 (TD2; the owner's answer D1): an agree or disagree with no run behind it, the reason in
+// `noEvidence`. The same stamp as any answer on the card.
+export function uncitedDraft(posing: PosingRef, response: "agree" | "disagree", noEvidence: NoEvidenceReason, certainty: Certainty | null = null): StatementDraft {
+  return {
+    kind: "statement",
+    statementId: posing.statementId,
+    posedSeq: posing.seq,
+    response,
+    evidence: [],
+    noEvidence,
+    prediction: null,
+    assistance: "prompted-content",
+    supportSeq: posing.supportSeq ?? null,
+    ...withCertainty(certainty),
+  };
+}
+
+// Plan 018, unit I2 (TD3): the student's reply to "Why?" after the answer at `stanceSeq`. `question` is the words
+// shown. Stamped `prompted-neutral` with no support: a question the activity asked that names no content.
+export function rationaleDraft(stanceSeq: number, question: string, text: string): Extract<EvidenceDraft, { kind: "rationale" }> {
+  return { kind: "rationale", stanceSeq, question, text: text.trim(), version: 1, previousSeq: null, assistance: "prompted-neutral", supportSeq: null };
+}
+
 // Plan 012, unit G15: "Can't test -- this statement is an opinion." No
 // evidence list and no prediction; the card asks no certainty with it.
 export function opinionDraft(posing: PosingRef): StatementDraft {
@@ -271,7 +308,8 @@ const pickedSign = (entries: readonly EvidenceEntry[], posing: StatementPosedByS
 
 // ---- The card -----------------------------------------------------------------------------
 
-export type CardMode = "ask" | "cite" | "wonder";
+// Plan 018, I2: "why" while the "Why?" box is open after an answer.
+export type CardMode = "ask" | "cite" | "wonder" | "why";
 
 // What the card shows now, as plain data (tests, the debug handle).
 export interface CardView {
@@ -347,6 +385,42 @@ export interface StatementCardOptions {
   // Plan 012 G13c: the sign wordings a sibling's posing of `table`'s
   // statements may have shown. Absent, wildfire's.
   readonly signWordings?: SignWordings;
+  // Plan 018, unit I2: the evidence request's two new choices (D1) and, for a statement no run can bear on, no
+  // picker (M3, D6). Absent, the card is exactly as before.
+  readonly evidenceChoices?: EvidenceChoicesOptions;
+  // Plan 018, unit I2: "Why?" after every answer (e2). Absent, no box.
+  readonly askWhy?: AskWhyOptions;
+}
+
+export interface EvidenceChoicesOptions {
+  // The page's search, for TD5's `drafts=1`.
+  readonly search: string;
+  // Whether a run in this simulation can bear on the statement (M3: a claim record whose reveal is not cannot-show).
+  readonly bearsOnRuns: (statementId: string) => boolean;
+  // Plan 018 D2 (approved): unfinished runs that met a seen-enough moment, labelled W15, citable as `runPoint`.
+  // NOT YET: it needs unit F2's seen-enough moments, which are not built; nothing passes this, and the card ignores
+  // it (docs/completion/018-I2.md).
+  readonly unfinishedRuns?: never;
+}
+
+export interface AskWhyOptions {
+  readonly search: string;
+  // Wording row W1-why-after-wonder, draft A: ask "Why?" after Wonder too (default). One switchable place.
+  readonly whyAfterWonder?: boolean;
+}
+
+// The words of a W row on this page (TD5), with the draft mark when they are a draft; null when not allowed.
+function wordsOf(id: string, search: string): { readonly text: string; readonly draft: boolean } | null {
+  return scaffoldWording(id, search);
+}
+
+// Puts a W row's words on `node` (as text, or as an attribute), marking a draft (TD5): data-wording="draft" and a
+// visible "[draft]".
+function setWords(node: HTMLElement, w: { readonly text: string; readonly draft: boolean }, attr?: string): void {
+  const shown = w.draft ? `${w.text} [draft]` : w.text;
+  if (attr) node.setAttribute(attr, shown);
+  else node.textContent = shown;
+  if (w.draft) node.dataset.wording = "draft";
 }
 
 // One completed run the picker offers.
@@ -449,6 +523,29 @@ export function createStatementCard(
     const citeCertainty = options.certainty ? certaintyControl(`${id}-cite`, "statement-cite") : null;
     if (citeCertainty) cite.append(citeCertainty.root);
     cite.append(citeRow);
+    // Plan 018, I2: the two new choices, each drawn only when its words may be shown (TD5).
+    const ec = options.evidenceChoices;
+    // D6 is "Why?" only, no picker: so the picker is dropped only when the "Why?" box can be drawn (TD5); until its
+    // words may be shown, a statement no run can bear on keeps today's picker.
+    const whyDrawable = (aw: AskWhyOptions | undefined): boolean =>
+      aw !== undefined && ["W1-why-prompt", "W1-save-button", "W1-skip-button"].every((w) => wordsOf(w, aw.search) !== null);
+    const noPicker = ec !== undefined && !ec.bearsOnRuns(posing.statementId) && whyDrawable(options.askWhy);
+    const choiceButton = (rowId: string, reason: NoEvidenceReason, testId: string): HTMLButtonElement | null => {
+      if (!ec || !ec.bearsOnRuns(posing.statementId)) return null;
+      const w = wordsOf(rowId, ec.search);
+      if (!w) return null;
+      const b = el("button", { type: "button", class: "statement-card-choice-button", "data-testid": testId, "data-no-evidence": reason });
+      setWords(b, w);
+      return b;
+    };
+    const noneOfThese = choiceButton("W2-none-of-these", "none-of-these", "statement-none-of-these");
+    const notSeen = choiceButton("W2-not-seen", "not-seen-yet", "statement-not-seen");
+    if (noneOfThese || notSeen) {
+      const choices = el("div", { class: "statement-card-row statement-card-choices", "data-testid": "statement-no-evidence-choices" });
+      if (noneOfThese) choices.append(noneOfThese);
+      if (notSeen) choices.append(notSeen);
+      cite.insertBefore(choices, citeRow);
+    }
 
     // -- the prediction frame (wonder)
     const frame = el("fieldset", { class: "statement-card-frame", "data-testid": "statement-frame", hidden: "" });
@@ -472,7 +569,42 @@ export function createStatementCard(
     const status = el("p", { class: "statement-card-status", role: "status", "aria-live": "polite", "data-testid": "statement-status" });
     const close = el("button", { type: "button", class: "statement-card-close", "data-testid": "statement-close", hidden: "" }, W.close);
 
-    root.append(text, buttons, noRun, cite, frame, status, close);
+    // Plan 018, I2: the "Why?" box, built only when its prompt, Save and Skip may all be shown (TD5).
+    const aw = options.askWhy;
+    const whyPrompt = aw ? wordsOf("W1-why-prompt", aw.search) : null;
+    const whySave = aw ? wordsOf("W1-save-button", aw.search) : null;
+    const whySkip = aw ? wordsOf("W1-skip-button", aw.search) : null;
+    const why =
+      aw && whyPrompt && whySave && whySkip
+        ? (() => {
+            const box = el("div", { class: "statement-card-why", "data-testid": "statement-why", hidden: "" });
+            const promptId = `${id}-why`;
+            const prompt = el("p", { class: "statement-card-why-prompt", id: promptId, "data-testid": "statement-why-prompt" });
+            setWords(prompt, whyPrompt);
+            const input = el("textarea", { id: `${promptId}-text`, rows: "2", maxlength: "500", "data-testid": "statement-why-text", "aria-describedby": promptId });
+            const label = wordsOf("W1-reply-label", aw.search);
+            if (label) setWords(input, label, "aria-label");
+            const placeholder = wordsOf("W1-reply-placeholder", aw.search);
+            if (placeholder) setWords(input, placeholder, "placeholder");
+            box.append(prompt, input);
+            const skipLine = wordsOf("W1-skip-line", aw.search);
+            if (skipLine) {
+              const p = el("p", { class: "statement-card-hint", "data-testid": "statement-why-skip-line" });
+              setWords(p, skipLine);
+              box.append(p);
+            }
+            const save = el("button", { type: "button", "data-testid": "statement-why-save" });
+            setWords(save, whySave);
+            const skip = el("button", { type: "button", class: "statement-card-back", "data-testid": "statement-why-skip" });
+            setWords(skip, whySkip);
+            const row = el("div", { class: "statement-card-row" });
+            row.append(save, skip);
+            box.append(row);
+            return { box, input, save, skip, question: whyPrompt.text };
+          })()
+        : null;
+
+    root.append(text, buttons, noRun, cite, frame, ...(why ? [why.box] : []), status, close);
     region.prepend(root);
 
     const clearBlanks = (): void => {
@@ -511,12 +643,17 @@ export function createStatementCard(
         const answered = answersTo(record.entries(), posing.seq).length > 0;
         root.classList.toggle("statement-card-quiet", answered);
         root.dataset.mode = state.mode;
-        agree.disabled = none;
-        disagree.disabled = none;
+        // Plan 018, I2: with no run, Agree and Disagree are on when the student can still answer them: "I haven't
+        // seen it yet" is drawn, or no run can bear on the statement (D6). Otherwise as before.
+        const canStanceWithoutRun = notSeen !== null || noPicker;
+        agree.disabled = none && !canStanceWithoutRun;
+        disagree.disabled = none && !canStanceWithoutRun;
         noRun.hidden = !none;
         buttons.hidden = state.mode !== "ask";
         cite.hidden = state.mode !== "cite";
         frame.hidden = state.mode !== "wonder";
+        if (why) why.box.hidden = state.mode !== "why";
+        if (noneOfThese) noneOfThese.hidden = none;
         close.hidden = !answered || state.mode !== "ask";
         // The picker's choices, keeping the one already chosen (as the thinking box does).
         const chosen = runSelect.value;
@@ -539,7 +676,18 @@ export function createStatementCard(
       },
     };
 
-    const afterAnswer = (): void => {
+    const afterAnswer = (answer?: EvidenceEntry, response?: StatementResponse): void => {
+      // Plan 018, I2: "Why?" after the answer, when the box exists (and, after Wonder, unless switched off).
+      if (why && answer && !(response === "wonder" && aw?.whyAfterWonder === false)) {
+        whyFor = answer.seq;
+        why.input.value = "";
+        state.mode = "why";
+        state.citing = null;
+        state.note = W.saved;
+        state.update();
+        why.input.focus();
+        return;
+      }
       state.mode = "ask";
       state.citing = null;
       state.note = W.saved;
@@ -547,9 +695,49 @@ export function createStatementCard(
       // Keep the keyboard on the card.
       buttons.querySelector<HTMLButtonElement>("button:not([disabled])")?.focus();
     };
+    // Plan 018, I2: the answer the open "Why?" follows.
+    let whyFor: number | null = null;
+    const endWhy = (): void => {
+      whyFor = null;
+      state.mode = "ask";
+      state.update();
+      buttons.querySelector<HTMLButtonElement>("button:not([disabled])")?.focus();
+    };
+    if (why) {
+      why.save.addEventListener("click", () => {
+        const reply = why.input.value.trim();
+        // An empty reply is a skip: nothing is written.
+        if (whyFor !== null && reply !== "") record.append(rationaleDraft(whyFor, why.question, reply));
+        why.input.value = "";
+        const saved = aw ? wordsOf("W1-saved", aw.search) : null;
+        state.note = saved ? (saved.draft ? `${saved.text} [draft]` : saved.text) : W.saved;
+        endWhy();
+      });
+      why.skip.addEventListener("click", () => {
+        why.input.value = "";
+        state.note = null;
+        endWhy();
+      });
+    }
+    // Plan 018, I2: an uncited answer (D1; D6's cannot-show).
+    const saveUncited = (reason: NoEvidenceReason): void => {
+      if (state.citing === null) return;
+      const response = state.citing;
+      const e = record.append(uncitedDraft(posing, response, reason, citeCertainty?.value() ?? null));
+      citeCertainty?.clear();
+      afterAnswer(e, response);
+    };
+    noneOfThese?.addEventListener("click", () => saveUncited("none-of-these"));
+    notSeen?.addEventListener("click", () => saveUncited("not-seen-yet"));
 
     const openCite = (response: "agree" | "disagree"): void => {
-      if (runChoices(record.entries()).length === 0) return;
+      // Plan 018, I2 (M3, D6): no picker for a statement no run can bear on; the stance is recorded as it is.
+      if (noPicker) {
+        const e = record.append(uncitedDraft(posing, response, "cannot-show"));
+        afterAnswer(e, response);
+        return;
+      }
+      if (runChoices(record.entries()).length === 0 && notSeen === null) return;
       state.mode = "cite";
       state.citing = response;
       state.note = null;
@@ -574,9 +762,10 @@ export function createStatementCard(
         runSelect.focus();
         return;
       }
-      record.append(citedDraft(posing, state.citing, runs, citeCertainty?.value() ?? null));
+      const response = state.citing;
+      const answer = record.append(citedDraft(posing, response, runs, citeCertainty?.value() ?? null));
       citeCertainty?.clear();
-      afterAnswer();
+      afterAnswer(answer, response);
     });
     citeBack.addEventListener("click", () => {
       const was = state.citing;
@@ -602,9 +791,9 @@ export function createStatementCard(
         Object.values(blanks).find((i) => i.value.trim() === "")?.focus();
         return;
       }
-      record.append(wonderDraft(posing, sentence, frameCertainty?.value() ?? null));
+      const answer = record.append(wonderDraft(posing, sentence, frameCertainty?.value() ?? null));
       clearBlanks();
-      afterAnswer();
+      afterAnswer(answer, "wonder");
     });
     frameBack.addEventListener("click", () => {
       clearBlanks();
@@ -615,8 +804,8 @@ export function createStatementCard(
     });
     // Plan 012, G15: one click records it; nothing to cite, nothing to predict.
     opinion?.addEventListener("click", () => {
-      record.append(opinionDraft(posing));
-      afterAnswer();
+      const answer = record.append(opinionDraft(posing));
+      afterAnswer(answer, "opinion");
     });
     close.addEventListener("click", remove);
 

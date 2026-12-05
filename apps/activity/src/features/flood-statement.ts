@@ -39,7 +39,13 @@
 //    page's entries with the flood table. Flood has no learner state (that
 //    needs facts, which flood does not derive), so `ideas` is offered alone on
 //    the debug handle; no `shown-by` items (they come from facts).
-import { FLOOD_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
+//  - Plan 018, unit I2 (docs/completion/018-I2.md): with `ask=1` as well, the card gets the evidence request's two
+//    new choices and "Why?" after every answer (statement.ts `evidenceChoices`, `askWhy`), every new string through
+//    `scaffoldWords` (drawn only when approved or with `drafts=1`); a statement no Flood Explorer run can bear on
+//    (`floodBearsOnRuns`: no claim record, or its reveal cannot-show) gets no picker (M3, D6). D6's link to the
+//    "about this model" note is not drawn: the note is unit P4's, and neither its wording row nor its target exists
+//    yet. Without `ask=1` the flood card is exactly as before.
+import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
 import type { EvidenceRecord } from "../evidence/record";
 import { upgradeEntry } from "../evidence/upgrade";
@@ -57,6 +63,20 @@ export const FLOOD_STATEMENTS_PARAM = "statements";
 export const floodStatementsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_STATEMENTS_PARAM) === "1";
 
 const FLOOD_KEY = "flooding-model";
+
+// Plan 018, unit I2: the card's evidence request and "Why?" (TD4: one switch per feature, off by default).
+export const FLOOD_ASK_PARAM = "ask";
+export const floodAskOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_ASK_PARAM) === "1";
+
+// Plan 018, unit I2 (M3, as amended 2026-12-05 (H1); D6): whether a Flood Explorer run can bear on the statement: it
+// has a claim record whose reveal (its counterpart's, for a misconception that points at one) is not cannot-show.
+export function floodBearsOnRuns(statementId: string): boolean {
+  const byId = new Map(FLOOD_CLAIM_MAP.claims.map((c) => [c.id, c]));
+  const rec = byId.get(statementId);
+  if (!rec) return false;
+  const reveal = rec.reveal.kind === "see-counterpart" ? byId.get(rec.reveal.counterpart)?.reveal : rec.reveal;
+  return reveal !== undefined && reveal.kind !== "cannot-show";
+}
 
 // The set-up of a run as the picker describes it: the inspector's own lines
 // for flood (run-data.ts `format`), the set-up part only.
@@ -138,9 +158,12 @@ export function mountFloodStatement(
     return null;
   }
   ctx.surface.root.dataset.statements = "flood";
+  const ask = floodAskOn(search);
   const card = createStatementCard(ctx.surface.thinking, record, FLOOD_STATEMENTS, {
     certainty: certaintyOn(search),
     runChoices: floodRunChoices,
+    // Plan 018, I2: only with ask=1.
+    ...(ask ? { evidenceChoices: { search, bearsOnRuns: floodBearsOnRuns }, askWhy: { search } } : {}),
   });
   const form = openingForm(search);
   const rules: FloodPoseRules = { beforeFirstRun: form === "modal" || form === "beside" };
