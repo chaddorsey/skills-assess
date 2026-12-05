@@ -51,10 +51,10 @@
       "hedged_when": "As SCHEME.md section 3: stated as only possible or uncertain, or both asserted and denied (note \"contradictory\")."
     },
     {
-      "id": "PROV-C5",
-      "statement": "Recurrence: a '500-year' (or '100-year') flood names a likelihood, not a schedule; bigger floods are rarer; several large floods close together mean the conditions have changed, so another can come soon.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-037",
+      "statement": "A 500-year flood has a small chance of happening every year, so two can come close together.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0 (not in A1's map for this question; the answer can plainly state it)",
       "asserted_when": "Says that because these areas have flooded before, they are likely to flood again (a flood is a likelihood, it can happen again soon), or that floods there are not \"used up\".",
       "denied_when": "Says that because they just flooded, they will not flood again for a long time, or only after a set number of years.",
@@ -66,14 +66,14 @@
     {
       "id": "MC-R-event-due",
       "node_text": "After a big flood or earthquake another cannot happen soon, or after a long gap one is \"due\"; streaks must end (our wording)",
-      "statement": null,
+      "statement": "ST-F-039",
       "source": "A1 map (partial: a reason of the form 'floods are rare/random' shows it)",
       "looks_like": "A big flood just happened, so another cannot happen soon; or floods are rare and random so these areas are not likely to flood again."
     },
     {
       "id": "MC-F-100yr-schedule",
       "node_text": "A 100-year flood comes once every 100 years on a schedule, so after one has just happened another is unlikely, and after a long quiet spell one is due (our wording)",
-      "statement": null,
+      "statement": "ST-F-038",
       "source": "A1 map via paired 22257",
       "looks_like": "Floods come on a schedule (once every so many years), so the next one is far off."
     }
@@ -163,19 +163,19 @@
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "correct",
       "text": "Yes, they are still low and right next to the river and the land will not change, so the next big storm will flood them again.",
-      "why": "P1, P2, P3; ST-F-001 asserted; PROV-C5 not-addressed."
+      "why": "P1, P2, P3; ST-F-001 asserted; ST-F-037 not-addressed."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "partially-correct",
       "text": "Yes because they already flooded once so it can happen again.",
-      "why": "Past only, no topography; PROV-C5 asserted."
+      "why": "Past only, no topography; ST-F-037 asserted."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "incorrect",
       "text": "No, a flood that big only happens every hundred years so it will not be back for a long time.",
-      "why": "MC-F-100yr-schedule shown; PROV-C5 denied."
+      "why": "MC-F-100yr-schedule shown; ST-F-037 denied."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",

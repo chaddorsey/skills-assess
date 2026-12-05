@@ -231,6 +231,23 @@
      "quote": "If I try to protect areas farther up river"
     }
    ]
+  },
+  {
+   "id": "before-land-floods",
+   "kind": "time",
+   "plain": "from the start of a run until water first spreads onto the land beside the river",
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/pedagogy/review/flood-new-claims-2026-12-05.md",
+     "key": "C2 (GAP-F-16): saturation, the mechanism under ST-F-011",
+     "quote": "can show that line reaching the top of the ground before the land floods"
+    },
+    {
+     "kind": "reading",
+     "reason": "The moment the owner's proxy for saturation is read at (plan 015, 2026-12-05: the water-table line \"is intended as a proxy for that\"): the line reaching the top of the ground, before water lies on the land."
+    }
+   ]
   }
  ],
  "entries": [
@@ -3418,6 +3435,299 @@
    "flags": [
     "G1: the record cannot show it (run-data.ts keeps the flooded area only at the end of a run); the simulation's graph and time slider can. Reading it from a record waits on plan 011 F7.",
     "The days of a short storm are not established (plan 011 F1: null until measured in F6)."
+   ]
+  },
+  {
+   "id": "ST-F-034",
+   "comparison": "runs",
+   "vary": [
+    {
+     "setting": "starting-water-level",
+     "compare": [
+      [
+       "low"
+      ],
+      [
+       "high"
+      ]
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "setting": "rain-amount",
+     "same": true
+    },
+    {
+     "setting": "storm-length",
+     "same": true
+    },
+    {
+     "setting": "time-period",
+     "same": true
+    }
+   ],
+   "read": [
+    {
+     "display": "gauge1",
+     "at": [
+      "gauge-1"
+     ],
+     "when": "before-land-floods",
+     "what": "the water-table line in the cross-section (the dark line over the blue water underground): whether it reaches the top of the ground before water spreads onto the land beside the river"
+    },
+    {
+     "display": "gauge2",
+     "at": [
+      "gauge-2"
+     ],
+     "when": "before-land-floods",
+     "what": "the water-table line in the cross-section (the dark line over the blue water underground): whether it reaches the top of the ground before water spreads onto the land beside the river"
+    },
+    {
+     "display": "gauge3",
+     "at": [
+      "gauge-3"
+     ],
+     "when": "before-land-floods",
+     "what": "the water-table line in the cross-section (the dark line over the blue water underground): whether it reaches the top of the ground before water spreads onto the land beside the river"
+    },
+    {
+     "display": "graph",
+     "outcome": "flood-area",
+     "when": "peak",
+     "what": "the flooded acres"
+    }
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "A low and a high starting level, the storm the same.",
+   "availableOn": [
+    {
+     "page": "a2p6",
+     "timePeriod": "past",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a4p5",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a4p7",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a5p2",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a5p4",
+     "timePeriod": "future",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "timePeriod": "future",
+     "offers": "all"
+    }
+   ],
+   "settles": {
+    "measure": "With the storm and the map held, run at the low and at the high starting level. On each gauge tab, step the time slider through the run and record the day the water-table line in the cross-section reaches the top of the ground and the day water first lies on the land in the cross-section; record the peak flooded acres on the graph."
+   },
+   "partCannotShow": {
+    "what": "rain failing to soak in",
+    "reason": "No display shows rain soaking in or failing to: the cross-section shows the water table only as a line, which the owner accepted on 2026-12-05 as the proxy for the ground being full (plan 015, option 3).",
+    "basis": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/misconceptions.json",
+      "key": "nodes[MC-F-groundwater-lake].tested_by[flooding-model]",
+      "quote": "flood simulation shows the water table only as a line in a gauge cross-section"
+     },
+     {
+      "kind": "data",
+      "file": "docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md",
+      "key": "Owner's answers on the five new claims (unit A2b), 2026-12-05",
+      "quote": "2) yes - it's intended as a proxy for that"
+     }
+    ]
+   },
+   "basis": {
+    "vary": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/teacher-guidance.json",
+      "key": "entries[tg:F:17903:1].expects",
+      "quote": "If the water table is already high, however, then the likelihood of flooding is increased"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/review/flood-new-claims-2026-12-05.md",
+      "key": "C2 (GAP-F-16): saturation, the mechanism under ST-F-011",
+      "quote": "compare a low with a high starting level, with the same storm"
+     }
+    ],
+    "hold": [
+     {
+      "kind": "reading",
+      "reason": "The same storm and map in both runs, so the starting level is the only change."
+     }
+    ],
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/flooding-model/PAGES.md",
+      "key": "line 903",
+      "quote": "In the cross-section view of each gauge, the blue colored area shows the water underground and the dark blue line is the top of the water table."
+     },
+     {
+      "kind": "data",
+      "file": "docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md",
+      "key": "Owner's answers on the five new claims (unit A2b), 2026-12-05",
+      "quote": "2) yes - it's intended as a proxy for that"
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/review/flood-new-claims-2026-12-05.md",
+      "key": "C2 (GAP-F-16): saturation, the mechanism under ST-F-011",
+      "quote": "Read the flooded acres at the peak too."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "A mechanism read through its effect at two starting levels: two runs."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "apps/activity/src/sims/flooding-model/pages.json and the defaults in docs/sims/flooding-model/INVENTORY.md (FLOOD_SOURCES) by floodPagesFromPagesJson and deriveAvailability in scripts/pedagogy-reveal.mjs, until FLOOD_PAGE_TABLE (branch flood-facts) is on this branch"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "reading",
+      "reason": "The measurement the conditions above describe; it records days and acres and states no result."
+     }
+    ]
+   },
+   "notes": [
+    "Plan 015 A2c, 2026-12-05. The owner accepted the gauge cross-section's water-table line as the proxy for saturation (\"it's intended as a proxy for that\") and chose option 3 for now. The conditions are the review sheet's draft (docs/pedagogy/review/flood-new-claims-2026-12-05.md, C2).",
+    "Read from the model's code, not run (upstream flooding-model cross-section-svg-view.tsx getSegmentProgress; flooding-engine.ts addWater): each of the cross-section's three cells is drawn from its saturation plus its water depth; from 0 to 1 only the water-table line moves (states LOW, MED, HI, CREST), and above 1 water stands above the ground (FLOOD4). Every cell's saturation starts at the starting level (low 0, medium 1/3, high 2/3) and rises with the rain, and the river overflows only once saturation passes 1, so in any run that floods, the line reaches the top of the ground first; at the high level it starts two thirds of the way up."
+   ],
+   "flags": [
+    "What the record can show: the logged outcome (SimulationEnded, and SimulationStopped) carries each gauge's cross-section at the run's start and at its end or cut (baselineCrossSections and finalCrossSections: waterSaturation and waterDepth of the left, centre and right cells), not its course, so not the moment the line reached the top before the land flooded. run-data.ts copies neither into the run record; the evidence entry (the run's endedSeq) keeps the payload. By the code, once the rain stops saturation falls back to the starting level plus 0.2 (at most the high level), so a run that ended by itself on day 14 does not show the full ground; a run cut while flooded shows saturation 1 with water above the land cells. Measured: nothing (the probe apps/activity/e2e/flood-saturation-probe.spec.ts is written, not run).",
+    "Whether a student opened a gauge tab is in the record (the consulted fold, gauge-tab); whether they stepped the time slider to the moment, or looked at the cross-section rather than the River Stage chart beside it, is not."
+   ]
+  },
+  {
+   "id": "ST-F-035",
+   "cannotShow": {
+    "reason": "Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps runoff stateable and askable only. No display shows rain soaking into farmland or running off pavement; a run shows only the effect (ST-F-014: more flooded acres on the more paved map)."
+   },
+   "settles": {
+    "measure": "No observation in the running simulation settles it: no display shows rain soaking in or running off. The effect is ST-F-014's comparison; the module shows the process with the Lab water model on a3p2 (plan 016, to be drafted)."
+   },
+   "basis": {
+    "cannotShow": [
+     {
+      "kind": "data",
+      "file": "docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md",
+      "key": "Owner's approval of the new statements, and the Lab water model, 2026-12-05",
+      "quote": "runoff and the levee claim are stateable and askable, not posed as testable."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/review/flood-new-claims-2026-12-05.md",
+      "key": "C3 (GAP-F-17): runoff, the mechanism under ST-F-014",
+      "quote": "Nothing on screen shows rain soaking in or running off."
+     }
+    ],
+    "settles": [
+     {
+      "kind": "reading",
+      "reason": "No observation in the running simulation is posed for it: the owner ruled it stateable and askable, not testable, for now."
+     }
+    ]
+   },
+   "notes": [
+    "Plan 015 A2c, 2026-12-05. Read from the model's code, not run: rain adds no water to the surface of a land cell, and a cell's permeability drains the floodwater standing on it; see the claim record's flags."
+   ]
+  },
+  {
+   "id": "ST-F-036",
+   "cannotShow": {
+    "reason": "Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps the levee claim stateable and askable only. A run shows the effect (ST-F-019: water kept from the protected place); no display compares the bank's height with and without a levee."
+   },
+   "settles": {
+    "measure": "No observation in the running simulation is posed for it. Possible later, for the owner: a gauge's cross-section draws a levee placed at that gauge's bank (read from the code, not run), beside the water line."
+   },
+   "basis": {
+    "cannotShow": [
+     {
+      "kind": "data",
+      "file": "docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md",
+      "key": "Owner's approval of the new statements, and the Lab water model, 2026-12-05",
+      "quote": "runoff and the levee claim are stateable and askable, not posed as testable."
+     },
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/review/flood-new-claims-2026-12-05.md",
+      "key": "C4 (GAP-F-18): a levee raises the bank, the mechanism under ST-F-019",
+      "quote": "no display shows a bank's height"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "reading",
+      "reason": "No observation in the running simulation is posed for it: the owner ruled it stateable and askable, not testable, for now."
+     }
+    ]
+   },
+   "notes": [
+    "Plan 015 A2c, 2026-12-05. Read from the model's code, not run: a levee is a raised cell (terrain elevation is the ground plus the levee height), and the gauge cross-section shows a levee when one is placed on that gauge's levee cells (cross-section-svg-view.tsx getLeveesClassName). So the model does raise the bank; whether a run can show it to a student is the open question for the owner."
+   ]
+  },
+  {
+   "id": "ST-F-040",
+   "cannotShow": {
+    "reason": "Not posed as testable: the Flood Explorer models only the first way (the river overflowing), and the second, rain that stays on the land, is runoff, which the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps stateable and askable only."
+   },
+   "settles": {
+    "measure": "No observation in the running simulation settles it: in the Flood Explorer every flood comes from the river. The second way is shown in the module only outside the Flood Explorer (a3p2 Lab water model, a3p5 video)."
+   },
+   "basis": {
+    "cannotShow": [
+     {
+      "kind": "data",
+      "file": "docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md",
+      "key": "Owner's approval of the new statements, and the Lab water model, 2026-12-05",
+      "quote": "runoff and the levee claim are stateable and askable, not posed as testable."
+     },
+     {
+      "kind": "data",
+      "file": "docs/completion/015-A2c.md",
+      "key": "The model, read from its code",
+      "quote": "In the Flood Explorer, rain never adds water to the surface of a land cell"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "reading",
+      "reason": "No observation in the running simulation is posed for it: the owner ruled it stateable and askable, not testable, for now."
+     }
+    ]
+   },
+   "notes": [
+    "Plan 015 A2c, 2026-12-05: the first of the two optional statements the owner added on 2026-12-05."
    ]
   }
  ]

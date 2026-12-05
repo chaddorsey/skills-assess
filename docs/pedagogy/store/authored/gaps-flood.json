@@ -10,7 +10,8 @@
     "ST-X statements are not approved flood statements (approved-statements-flood.json holds only ST-F rows; G1 found this against the inventory report, section 2.3), so LP-F-P1 has no statement at all.",
     "closed (plan 012 G2b, 2026-12-03): a gap closed by statements approved since it was listed; its text and evidence stay as they were when listed. The owner's marks of 2026-12-03 (docs/completion/012-G2.md, The owner's marks: the recommendations taken in bulk) are recorded there, not in owner, which stays null.",
     "reopened (plan 012 G13b, 2026-12-03): a gap that was closed and is open again because the statement that closed it was withdrawn or no longer closes it; closedBefore keeps the closing record as it was, and why says what changed. An open gap's lists are compared with the data again.",
-    "owner-directed (plan 015 A2b, 2026-12-05; docs/completion/015-A2b.md): GAP-F-15 to GAP-F-19 are the claims plan 015's unit A1 found the module targets and the store lacks (A1 proposals C1 to C5), which the owner directed be integrated on 2026-12-05 (plan 015, Owner's answers after unit A1). They are listed here, not entered as statements or claim records, because a claim record is an approved statement (plan 012 decision D1) and their wording is not yet approved; the drafts are in docs/pedagogy/review/flood-new-claims-2026-12-05.md. owner stays null: the owner's answer is recorded in plan 015, as the G2 marks are in 012-G2.md."
+    "owner-directed (plan 015 A2b, 2026-12-05; docs/completion/015-A2b.md): GAP-F-15 to GAP-F-19 are the claims plan 015's unit A1 found the module targets and the store lacks (A1 proposals C1 to C5), which the owner directed be integrated on 2026-12-05 (plan 015, Owner's answers after unit A1). They are listed here, not entered as statements or claim records, because a claim record is an approved statement (plan 012 decision D1) and their wording is not yet approved; the drafts are in docs/pedagogy/review/flood-new-claims-2026-12-05.md. owner stays null: the owner's answer is recorded in plan 015, as the G2 marks are in 012-G2.md.",
+    "owner-directed closed (plan 015 A2c, 2026-12-05; docs/completion/015-A2c.md): after the owner approved the wording, the statements were entered and GAP-F-15 to GAP-F-19 closed, as GAP-F-06 was by ST-F-032; the check requires each closing statement to be a claim record or an about entry of claims-flood.json, and at least wouldNeed of them. GAP-F-07 (claim kind mechanism), reopened on 2026-12-03, was closed again on 2026-12-05 by the new mechanism claims; it keeps its reopened record, and a gap may hold both only when closed is dated after the reopening."
   ],
   "gaps": [
     {
@@ -95,6 +96,7 @@
       "wouldNeed": 0,
       "recommendation": { "mark": "leave out", "why": "Not a gap of its own: GAP-F-06 is the missing mechanism." },
       "reopened": { "date": "2026-12-03", "closedBefore": { "by": ["ST-F-032"], "date": "2026-12-03", "how": "Closed by GAP-F-06's statement: ST-F-032 is a second mechanism claim on a knowledge node (beside ST-F-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model." }, "why": "Plan 012 G13b: ST-F-032, which closed it, was shortened at the owner's direction on TR-F-05 (quoted in docs/pedagogy/review/flood-statements-revisions-2026-12-03.md) and is now an effect claim, so ST-F-021 is again flood's only mechanism claim on a knowledge node, and the check requires an open entry for a kind with at most one." },
+      "closed": { "by": ["ST-F-034", "ST-F-035", "ST-F-036", "ST-F-040"], "date": "2026-12-05", "how": "Closed again by the owner-approved statements entered in plan 015 A2c (docs/completion/015-A2c.md): ST-F-034, ST-F-035, ST-F-036 and ST-F-040 are mechanism claims on knowledge nodes, so with ST-F-021 flood has five and mechanism is no longer a kind with at most one. Each is unknown in the model; ST-F-035, ST-F-036 and ST-F-040 cannot be revealed by a run (cannotShow: the owner's option 3 of 2026-12-05), and ST-F-034 only through the gauge water-table line, the owner's proxy." },
       "owner": null
     },
     {
@@ -178,9 +180,9 @@
     {
       "id": "GAP-F-13",
       "kind": "about-group",
-      "missing": "Not a gap in itself: 10 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits). The question is whether any should become a claim.",
+      "missing": "Not a gap in itself: 15 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05.)",
       "evidence": {
-        "statements": ["ST-F-003", "ST-F-007", "ST-F-012", "ST-F-013", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-022", "ST-F-024", "ST-F-025"]
+        "statements": ["ST-F-003", "ST-F-007", "ST-F-012", "ST-F-013", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-022", "ST-F-024", "ST-F-025", "ST-F-033", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041"]
       },
       "authoring": "No new statement: a claim kind given in authored/claim-kinds.json and a claim record added in authored/claims-flood.json for any the owner names.",
       "wouldNeed": 0,
@@ -226,6 +228,7 @@
       "authoring": "One true statement (an 'about' statement, risk-and-consequence, as ST-F-017), drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After the owner approves the wording: an addendum row, statements-flood.json, claim-kinds.json and the about list of claims-flood.json (an about statement has no claim record and no reveal entry).",
       "wouldNeed": 1,
       "recommendation": { "mark": "author", "why": "The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): \"those are all quite important and should be integrated into / influence our claims and scaffolding.\"" },
+      "closed": { "by": ["ST-F-033"], "date": "2026-12-05", "how": "Entered in plan 015 A2c (docs/completion/015-A2c.md): the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: \"approve all the seven drafted statements\"); ST-F-033 is an about statement (risk and consequence), in the about list of claims-flood.json with no claim record, as ST-F-017. The addendum row is in docs/pedagogy/review/flood-statements-additions-2026-12-05.md." },
       "owner": null
     },
     {
@@ -252,6 +255,7 @@
       "authoring": "One true mechanism statement on K-LP-F-C4, drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After approval: an addendum row, statements-flood.json, claim-kinds.json, a claim record in claims-flood.json and its reveal entry in reveal-flood.json (a gauge cross-section read, or cannotShow, as the owner rules), and an edge to ST-F-011 in dependencies-flood.json. It would also bear on GAP-F-07 (flood's one true mechanism claim).",
       "wouldNeed": 1,
       "recommendation": { "mark": "author", "why": "The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): \"those are all quite important and should be integrated into / influence our claims and scaffolding.\"" },
+      "closed": { "by": ["ST-F-034"], "date": "2026-12-05", "how": "Entered in plan 015 A2c (docs/completion/015-A2c.md): the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: \"approve all the seven drafted statements\"); ST-F-034 is a mechanism claim record on K-LP-F-C4 with a reveal entry that reads the gauge cross-section's water-table line (the owner: \"it's intended as a proxy for that\"), and DE-F-24 (it requires ST-F-011) awaits the owner's review." },
       "owner": null
     },
     {
@@ -281,6 +285,7 @@
       "authoring": "One true mechanism statement (node K-LP-F-C4 recommended, K-LP-F-C7 the alternative), drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After approval: an addendum row, statements-flood.json, claim-kinds.json, a claim record and a reveal entry (cannotShow for the mechanism unless the owner rules otherwise), and an edge to ST-F-014.",
       "wouldNeed": 1,
       "recommendation": { "mark": "author", "why": "The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): \"those are all quite important and should be integrated into / influence our claims and scaffolding.\"" },
+      "closed": { "by": ["ST-F-035", "ST-F-040"], "date": "2026-12-05", "how": "Entered in plan 015 A2c (docs/completion/015-A2c.md): ST-F-035, the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: \"approve all the seven drafted statements\"), a mechanism claim record on K-LP-F-C4, not posed as testable (cannotShow: option 3); DE-F-25 (it requires ST-F-014) awaits the owner's review. Also ST-F-040, this entry's second idea (floods come two ways): the owner added it on 2026-12-05 (\"Add the first two of the three\"; the orchestrator read that as approving the wording shown); a mechanism claim record, cannotShow." },
       "owner": null
     },
     {
@@ -306,6 +311,7 @@
       "authoring": "One true mechanism statement on K-LP-F-C7, drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After approval: an addendum row, statements-flood.json, claim-kinds.json, a claim record and a reveal entry (cannotShow for the mechanism unless the owner rules otherwise), and an edge to ST-F-019.",
       "wouldNeed": 1,
       "recommendation": { "mark": "author", "why": "The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): \"those are all quite important and should be integrated into / influence our claims and scaffolding.\"" },
+      "closed": { "by": ["ST-F-036"], "date": "2026-12-05", "how": "Entered in plan 015 A2c (docs/completion/015-A2c.md): the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: \"approve all the seven drafted statements\"); ST-F-036 is a mechanism claim record on K-LP-F-C7, not posed as testable (cannotShow: option 3); DE-F-26 (it requires ST-F-019) awaits the owner's review." },
       "owner": null
     },
     {
@@ -334,6 +340,7 @@
       "authoring": "Three statements, drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md: the true one on K-LP-F-C5 and one rival on each node. After approval: addendum rows, statements-flood.json, claim-kinds.json and the about list of claims-flood.json (no claim records and no reveal entries, if the owner takes the about label).",
       "wouldNeed": 3,
       "recommendation": { "mark": "author", "why": "The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): \"those are all quite important and should be integrated into / influence our claims and scaffolding.\"" },
+      "closed": { "by": ["ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041"], "date": "2026-12-05", "how": "Entered in plan 015 A2c (docs/completion/015-A2c.md): ST-F-037 and its rivals ST-F-038 (MC-F-100yr-schedule) and ST-F-039 (MC-R-event-due), the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: \"approve all the seven drafted statements\"); and ST-F-041 (bigger floods are rarer), the owner added it on 2026-12-05 (\"Add the first two of the three\"; the orchestrator read that as approving the wording shown). All four are about statements (variation) with no simulation page, so no claim record and no reveal entry." },
       "owner": null
     }
   ]

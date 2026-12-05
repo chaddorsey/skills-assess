@@ -41,10 +41,16 @@
       "feedback": "Correct! 10-year floods are expected to occur on average about once every 10 years.",
       "indicates": [
         {
-          "id": "PROV-C5",
+          "id": "ST-F-037",
           "as": "asserted",
           "strength": "partial",
-          "provisional": true
+          "provisional": false
+        },
+        {
+          "id": "ST-F-041",
+          "as": "asserted",
+          "strength": "partial",
+          "provisional": false
         }
       ]
     },
@@ -68,10 +74,16 @@
           "provisional": false
         },
         {
-          "id": "PROV-C5",
+          "id": "ST-F-037",
           "as": "denied",
           "strength": "partial",
-          "provisional": true
+          "provisional": false
+        },
+        {
+          "id": "ST-F-041",
+          "as": "denied",
+          "strength": "partial",
+          "provisional": false
         }
       ]
     }
@@ -83,5 +95,7 @@
   "pair": null,
   "ct_evidence": [],
   "authoring_flags": [],
-  "notes": []
+  "notes": [
+    "Plan 015 A2c (2026-12-05): PROV-C5 renamed ST-F-037; ST-F-041 (the bigger a flood, the less often; an owner-added statement whose idea PROV-C5 carried) added beside it at the same strength, on the provisional row only."
+  ]
 }

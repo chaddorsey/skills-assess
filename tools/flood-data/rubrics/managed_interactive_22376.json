@@ -34,10 +34,10 @@
   "prescribed_setup": "Silver City; extreme rain, very long storm, high starting water level.",
   "claims": [
     {
-      "id": "PROV-C1",
-      "statement": "A flood affects people beyond the flooded places: roads are cut, and services and other people are out of reach.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-033",
+      "statement": "A flood can affect people whose buildings stay dry, by cutting off the roads they need.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0",
       "asserted_when": "Says people at the university are affected even if it is not flooded (roads closed, cannot reach other places, cannot get home or to class, supplies or help cut off).",
       "denied_when": "Says they are not affected because the university did not flood.",
@@ -136,7 +136,7 @@
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "correct",
       "text": "The university stays dry but the roads around it are under water, so students cannot get to the hospital or go home.",
-      "why": "PROV-C1 asserted."
+      "why": "ST-F-033 asserted."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",
@@ -148,7 +148,7 @@
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "incorrect",
       "text": "It would not affect them because the university does not flood.",
-      "why": "MC-F-only-flooded-places-affected; PROV-C1 denied."
+      "why": "MC-F-only-flooded-places-affected; ST-F-033 denied."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",

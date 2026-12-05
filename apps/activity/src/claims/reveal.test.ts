@@ -94,10 +94,15 @@ describe("what is derivable, per claim", () => {
       ["ST-W-038", ["reveal"]],
     ]);
   });
-  it("flood: ST-F-020 and ST-F-023 (a levee on one bank is not in the record)", () => {
+  // Plan 015 A2c (2026-12-05): + ST-F-035, ST-F-036 and ST-F-040, which G3 marks cannotShow (the owner's option 3:
+  // runoff and the levee claim stateable and askable, not testable).
+  it("flood: ST-F-020 and ST-F-023 (a levee on one bank is not in the record), and the three claims not posed as testable", () => {
     expect(notDerivable("flooding-model")).toEqual([
       ["ST-F-020", ["levees placed on one bank"]],
       ["ST-F-023", ["levees placed on one bank"]],
+      ["ST-F-035", ["reveal"]],
+      ["ST-F-036", ["reveal"]],
+      ["ST-F-040", ["reveal"]],
     ]);
   });
   it("every misconception that points at its counterpart is evaluated with the counterpart's conditions, `via` naming it", () => {

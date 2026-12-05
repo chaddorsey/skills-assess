@@ -6,17 +6,17 @@ Every rubric was drawn from the authoring (prompts, options, keys, feedback, Tea
 
 The code scheme (what every value means, how awkward answers are handled, how revisions are classified) is `tools/flood-data/rubrics/SCHEME.md`. The machine-readable rubrics are `tools/flood-data/rubrics/managed_interactive_<id>.json`.
 
-**Owner rulings applied (2026-12-05, plan 015 "Owner's answers after unit A1"):** (1) M2: on 22325 and 22327 a population-only justification is coded as the misconception (MC-R-risk-is-people-only); the descriptive field `m2_justification_basis` is kept and its counts are to be monitored. (2) A1's C1 to C5 are approved as claims to integrate; they appear as first-class candidate claims under `PROV-C1` .. `PROV-C5` until the store gives them ids. C6 to C9 remain unapproved proposals, codable and marked `proposal-not-approved`.
+**Owner rulings applied (2026-12-05, plan 015 "Owner's answers after unit A1"):** (1) M2: on 22325 and 22327 a population-only justification is coded as the misconception (MC-R-risk-is-people-only); the descriptive field `m2_justification_basis` is kept and its counts are to be monitored. (2) A1's C1 to C5 are approved as claims to integrate; they were coded as first-class candidate claims under `PROV-C1` .. `PROV-C5` and, since their wording was approved and entered (unit A2c, 2026-12-05), carry the store ids ST-F-033 to ST-F-037 (`prov-aliases.json` maps the old ids). C6 to C9 remain unapproved proposals, codable and marked `proposal-not-approved`.
 
 ## Provisional claims
 
 | Id | Status | Our description (not approved statement wording) |
 |---|---|---|
-| PROV-C1 | owner-approved-awaiting-store-id | A flood affects people beyond the flooded places: roads are cut, and services and other people are out of reach. |
-| PROV-C2 | owner-approved-awaiting-store-id | Saturation: when the ground is already full of water, rain cannot soak in, so it runs off and floods. |
-| PROV-C3 | owner-approved-awaiting-store-id | Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface. |
-| PROV-C4 | owner-approved-awaiting-store-id | A levee raises the river bank (it changes the topography), so more water is needed before the land behind it floods. |
-| PROV-C5 | owner-approved-awaiting-store-id | Recurrence: a '500-year' (or '100-year') flood names a likelihood, not a schedule; bigger floods are rarer; several large floods close together mean the conditions have changed, so another can come soon. |
+| PROV-C1 | entered-in-store as ST-F-033 | A flood affects people beyond the flooded places: roads are cut, and services and other people are out of reach. |
+| PROV-C2 | entered-in-store as ST-F-034 | Saturation: when the ground is already full of water, rain cannot soak in, so it runs off and floods. |
+| PROV-C3 | entered-in-store as ST-F-035 | Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface. |
+| PROV-C4 | entered-in-store as ST-F-036 | A levee raises the river bank (it changes the topography), so more water is needed before the land behind it floods. |
+| PROV-C5 | entered-in-store as ST-F-037 | Recurrence: a '500-year' (or '100-year') flood names a likelihood, not a schedule; bigger floods are rarer; several large floods close together mean the conditions have changed, so another can come soon. |
 | PROV-C6 | proposal-not-approved | A permeable buffer (green space, a park) between the river and the city lowers flood damage. |
 | PROV-C7 | proposal-not-approved | Floods also bring benefits; a flood is a natural event that becomes a hazard where people are. |
 | PROV-C8 | proposal-not-approved | Reading a gauge: a river level (stage) or discharge above normal, or water over the bank in a gauge's cross-section, means flooding there. |
@@ -128,12 +128,12 @@ Rubric version: C0b-1. **C0b change:** The prediction (P1) may be implied: a rea
 | Candidate claim | Source | Asserted when | Denied when |
 |---|---|---|---|
 | **ST-F-001**: The areas next to the river and lower than it are the ones that flood. | A1 map (direct: TE exemplar: close to the river and low, so water from higher ground flows there) | Says the areas will flood again because they are low, flat or next to the river, or because water from higher ground flows into them. | Says the low areas by the river are no more likely to flood than anywhere else. |
-| **PROV-C5** (provisional, owner-approved-awaiting-store-id): Recurrence: a '500-year' (or '100-year') flood names a likelihood, not a schedule; bigger floods are rarer; several large floods close together mean the conditions have changed, so another can come soon. | C0 (not in A1's map for this question; the answer can plainly state it) | Says that because these areas have flooded before, they are likely to flood again (a flood is a likelihood, it can happen again soon), or that floods there are not "used up". | Says that because they just flooded, they will not flood again for a long time, or only after a set number of years. |
+| **ST-F-037**: A 500-year flood has a small chance of happening every year, so two can come close together. | C0 (not in A1's map for this question; the answer can plainly state it) | Says that because these areas have flooded before, they are likely to flood again (a flood is a likelihood, it can happen again soon), or that floods there are not "used up". | Says that because they just flooded, they will not flood again for a long time, or only after a set number of years. |
 
 | Misconception | Statement | Looks like here |
 |---|---|---|
-| MC-R-event-due | — | A big flood just happened, so another cannot happen soon; or floods are rare and random so these areas are not likely to flood again. |
-| MC-F-100yr-schedule | — | Floods come on a schedule (once every so many years), so the next one is far off. |
+| MC-R-event-due | ST-F-039 | A big flood just happened, so another cannot happen soon; or floods are rare and random so these areas are not likely to flood again. |
+| MC-F-100yr-schedule | ST-F-038 | Floods come on a schedule (once every so many years), so the next one is far off. |
 
 Correctness:
 
@@ -154,9 +154,9 @@ INVENTED example answers (not real):
 
 | Level | INVENTED answer | Why |
 |---|---|---|
-| correct | Yes, they are still low and right next to the river and the land will not change, so the next big storm will flood them again. | P1, P2, P3; ST-F-001 asserted; PROV-C5 not-addressed. |
-| partially-correct | Yes because they already flooded once so it can happen again. | Past only, no topography; PROV-C5 asserted. |
-| incorrect | No, a flood that big only happens every hundred years so it will not be back for a long time. | MC-F-100yr-schedule shown; PROV-C5 denied. |
+| correct | Yes, they are still low and right next to the river and the land will not change, so the next big storm will flood them again. | P1, P2, P3; ST-F-001 asserted; ST-F-037 not-addressed. |
+| partially-correct | Yes because they already flooded once so it can happen again. | Past only, no topography; ST-F-037 asserted. |
+| incorrect | No, a flood that big only happens every hundred years so it will not be back for a long time. | MC-F-100yr-schedule shown; ST-F-037 denied. |
 | off-topic-or-blank | I hope nobody got hurt. | Not about the question. |
 | cannot-tell | Maybe because of that. | No referent for the reason. |
 
@@ -315,15 +315,15 @@ Rubric version: C0b-1. **C0b change:** On this likelihood question "could", "pos
 
 | Candidate claim | Source | Asserted when | Denied when |
 |---|---|---|---|
-| **PROV-C5** (provisional, owner-approved-awaiting-store-id): Recurrence: a '500-year' (or '100-year') flood names a likelihood, not a schedule; bigger floods are rarer; several large floods close together mean the conditions have changed, so another can come soon. | C0 | Says another big flood can or is likely to come soon because the name is a likelihood not a schedule, because several came close together recently, or because conditions have changed (the trend will continue). | Says a 500-year flood happens only once in 500 years (or so many have happened that the next is far off), so not soon. |
+| **ST-F-037**: A 500-year flood has a small chance of happening every year, so two can come close together. | C0 | Says another big flood can or is likely to come soon because the name is a likelihood not a schedule, because several came close together recently, or because conditions have changed (the trend will continue). | Says a 500-year flood happens only once in 500 years (or so many have happened that the next is far off), so not soon. |
 | **ST-F-026**: A heavier storm from a warmer climate can make floods bigger and longer. | A1 map (loose: a reason may name heavier rain) | Gives more or heavier rain (or a changing climate) as a reason another big flood is likely. | Says changes in rain have nothing to do with how often big floods come. |
 | **ST-F-011**: When the water table starts high, even a smaller storm can flood the land. | A1 map (loose: or a high water table) | Gives a high water table or already-wet ground as a reason. | Says the water table does not matter. |
-| **PROV-C2** (provisional, owner-approved-awaiting-store-id): Saturation: when the ground is already full of water, rain cannot soak in, so it runs off and floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the ground is full or saturated so it cannot soak up more rain, making floods likelier. | Says wet ground soaks up more water and so prevents floods. |
+| **ST-F-034**: When the ground is already full of water, new rain cannot soak in, so it floods the land. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the ground is full or saturated so it cannot soak up more rain, making floods likelier. | Says wet ground soaks up more water and so prevents floods. |
 
 | Misconception | Statement | Looks like here |
 |---|---|---|
-| MC-F-100yr-schedule | — | A 500-year flood comes once every 500 years on a schedule. |
-| MC-R-event-due | — | So many floods just happened that the streak must end; or a flood is not due for a long time. |
+| MC-F-100yr-schedule | ST-F-038 | A 500-year flood comes once every 500 years on a schedule. |
+| MC-R-event-due | ST-F-039 | So many floods just happened that the streak must end; or a flood is not due for a long time. |
 
 Correctness:
 
@@ -344,9 +344,9 @@ INVENTED example answers (not real):
 
 | Level | INVENTED answer | Why |
 |---|---|---|
-| correct | Yes. It has already happened four times in a short time, so "500 year" is just how likely it is, not a timetable, and it is raining more there now. | PROV-C5 and ST-F-026 asserted. |
+| correct | Yes. It has already happened four times in a short time, so "500 year" is just how likely it is, not a timetable, and it is raining more there now. | ST-F-037 and ST-F-026 asserted. |
 | partially-correct | Yes because floods happen a lot. | Vague reason. |
-| incorrect | No, it is a 500 year flood so it will not come again until 500 years from now. | MC-F-100yr-schedule; PROV-C5 denied. |
+| incorrect | No, it is a 500 year flood so it will not come again until 500 years from now. | MC-F-100yr-schedule; ST-F-037 denied. |
 | off-topic-or-blank | My grandma lives near a river. | Substantive but about something else; also flag_personal_info yes. |
 | cannot-tell | Because of the thing we learned. | Unreadable reason, no prediction. |
 
@@ -363,7 +363,7 @@ Rubric version: C0b-1. **C0b change:** The boundary between a road's own users a
 
 | Candidate claim | Source | Asserted when | Denied when |
 |---|---|---|---|
-| **PROV-C1** (provisional, owner-approved-awaiting-store-id): A flood affects people beyond the flooded places: roads are cut, and services and other people are out of reach. | C0 | Says the flooded road affects people beyond the flooded spot: people across the region cannot get in, out or to places they need (hospital, airport, work, stores, school), supplies or help cannot arrive. | Says only people living on or beside Route 8 are affected, or that the rest of the region is fine. |
+| **ST-F-033**: A flood can affect people whose buildings stay dry, by cutting off the roads they need. | C0 | Says the flooded road affects people beyond the flooded spot: people across the region cannot get in, out or to places they need (hospital, airport, work, stores, school), supplies or help cannot arrive. | Says only people living on or beside Route 8 are affected, or that the rest of the region is fine. |
 | **ST-F-022**: A flood at the hospital would hurt more people than a flood in an empty field. | A1 map (partial: who is hurt by a road being cut) | Ties how bad it is to who or what depends on the road (many people, the hospital, the airport). | Says it makes no difference who or what is cut off. |
 
 | Misconception | Statement | Looks like here |
@@ -389,9 +389,9 @@ INVENTED example answers (not real):
 
 | Level | INVENTED answer | Why |
 |---|---|---|
-| correct | Route 8 goes under water so nobody can drive on it, which means people in the rest of the city cannot get to the airport or hospital on that side. | P1 and P2; PROV-C1 asserted. |
+| correct | Route 8 goes under water so nobody can drive on it, which means people in the rest of the city cannot get to the airport or hospital on that side. | P1 and P2; ST-F-033 asserted. |
 | partially-correct | The road floods. | P1 only. |
-| incorrect | Only the houses right on Route 8 get hurt, everybody else is fine. | MC-F-only-flooded-places-affected; PROV-C1 denied. |
+| incorrect | Only the houses right on Route 8 get hurt, everybody else is fine. | MC-F-only-flooded-places-affected; ST-F-033 denied. |
 | off-topic-or-blank | I do not like floods. | Not about the question. |
 | cannot-tell | It goes bad for them. | No road state, no clear who. |
 
@@ -412,7 +412,7 @@ Rubric version: C0b-1. **C0b change:** Correctness reads the time period from th
 |---|---|---|---|
 | **ST-F-013**: Risk is higher where a flood is likely and there is more to lose. | A1 map (direct: the prompt asks for likelihood and people/property together) | Says Silver City is at greater risk because BOTH flooding is bigger or likelier AND there are more people or property. | Says one of the two does not matter for risk (for example "the flooding is the same, so the risk is only about people"). |
 | **ST-F-014**: Building on farmland and paving it can make floods bigger. | A1 map (direct: likelihood rises with urbanisation) | Says the development (buildings, roads, pavement, less farmland, impervious or less permeable ground) makes Silver City flood more, bigger or more often. | Says development does not change how much it floods, or that the flood is the same in both. |
-| **PROV-C3** (provisional, owner-approved-awaiting-store-id): Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface. | C0 (not in A1's map for this question; the answer can plainly state it) | Gives the runoff mechanism: pavement, roads or buildings stop rain soaking in, so water stays on the surface or runs off. | Says pavement soaks up water as well as fields do. |
+| **ST-F-035**: Rain soaks into farmland, but on pavement it cannot soak in, so it runs off. | C0 (not in A1's map for this question; the answer can plainly state it) | Gives the runoff mechanism: pavement, roads or buildings stop rain soaking in, so water stays on the surface or runs off. | Says pavement soaks up water as well as fields do. |
 | **PROV-C9** (provisional, proposal-not-approved): Duration as an outcome: the same storm floods for longer on the developed (present) or future map. | C0 | Says the flood lasts longer now (code duration here, not under ST-F-014). | Says the flood lasts less long now or the same time. |
 
 | Misconception | Statement | Looks like here |
@@ -440,7 +440,7 @@ INVENTED example answers (not real):
 
 | Level | INVENTED answer | Why |
 |---|---|---|
-| correct | Silver City, because all the new roads and buildings mean the rain cannot soak in so more land flooded in my run than in the old picture, and there are way more homes and a hospital there now to get damaged. | Basis both; ST-F-013, ST-F-014, PROV-C3 asserted; cites-comparison. |
+| correct | Silver City, because all the new roads and buildings mean the rain cannot soak in so more land flooded in my run than in the old picture, and there are way more homes and a hospital there now to get damaged. | Basis both; ST-F-013, ST-F-014, ST-F-035 asserted; cites-comparison. |
 | partially-correct | Silver City now because there are a lot more people living there. | Population-only (M2 ruling): MC-R-risk-is-people-only shown. |
 | incorrect | The flood is the same size both times, the only difference is there are more people now. | MC-F-flood-size-fixed-by-storm; ST-F-014 denied. |
 | off-topic-or-blank | Consider both changes in the likelihood of flooding. | copied-prompt. |
@@ -462,7 +462,7 @@ Rubric version: C0b-1. **C0b change:** The certainty may come from the paired ra
 |---|---|---|---|
 | **ST-F-018**: I can say how sure I am and then explain why using what the model showed. | A1 map (direct: explain certainty with evidence from the model) | The answer gives (or plainly implies) how sure the student is AND explains it with something the model showed (more acres, a longer flood, the map, the permeability layer). | not applicable here (a practice; it has no stated opposite in this question). |
 | **ST-F-025**: I can be fairly sure about what the model shows and still not sure about a real flood. | A1 map (partial: the TE exemplar: students may wonder whether parks or green space change it (what the model does and does not settle)) | Separates confidence in what the model showed from confidence about a real flood (the model leaves things out; real life could differ; parks or green space might change it). | Says the model shows exactly what would happen in real life. |
-| **PROV-C3** (provisional, owner-approved-awaiting-store-id): Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface. | C0 (not in A1's map for this question; the answer can plainly state it) | Gives the runoff mechanism (paved areas do not let water soak in) as the reason for being sure. | Says paving does not change how water soaks in. |
+| **ST-F-035**: Rain soaks into farmland, but on pavement it cannot soak in, so it runs off. | C0 (not in A1's map for this question; the answer can plainly state it) | Gives the runoff mechanism (paved areas do not let water soak in) as the reason for being sure. | Says paving does not change how water soaks in. |
 | **PROV-C6** (provisional, proposal-not-approved): A permeable buffer (green space, a park) between the river and the city lowers flood damage. | C0 (not in A1's map for this question; the answer can plainly state it) | Says parks or green space between the river and the city would lower flooding or damage (marked: proposal-not-approved). | Says green space makes no difference. |
 
 | Misconception | Statement | Looks like here |
@@ -512,7 +512,7 @@ Rubric version: C0b-1. **C0b change:** The link to the levees' location (P3) may
 | **ST-F-019**: A levee can keep water away from the place it protects. | A1 map (direct: levees blocked water from the hospital) | Says the levees kept water from the hospital (or that levees keep water away from what they protect). | Says levees cannot keep water away. A report that these levees did not protect the hospital is recorded in hospital_outcome_reported, not as a denial. |
 | **ST-F-021**: Where I put a levee matters, because water can go around the end of it. | A1 map (direct: TE exemplar: levees must extend far enough up and down stream or water goes around) | Says the location or length of the levees decided the result, or water went around their ends. | Says location does not matter. |
 | **ST-F-023**: Protecting one side of the river can push more water onto the other side. | A1 map (direct: the prompt asks about the area across the river) | Says the area across the river got more water or flooded more because of the levees (water was pushed or went to the other side). | Says levees on one side cannot affect the other side. A report that the other side looked the same in this run is recorded in across_river_reported, not as a denial. |
-| **PROV-C4** (provisional, owner-approved-awaiting-store-id): A levee raises the river bank (it changes the topography), so more water is needed before the land behind it floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the levees raise the bank so water stays in the river. | Says the levees do not change how high the water must rise. |
+| **ST-F-036**: A levee makes the river bank higher, so the river has to rise more before the land behind it floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the levees raise the bank so water stays in the river. | Says the levees do not change how high the water must rise. |
 
 | Misconception | Statement | Looks like here |
 |---|---|---|
@@ -560,7 +560,7 @@ Rubric version: C0b-1. **C0b change:** Text that describes the flood but names n
 |---|---|---|---|
 | **ST-F-019**: A levee can keep water away from the place it protects. | A1 map (direct: the snapshot shows whether the levees kept water from the hospital) | Says the levees kept water away from (protected) the hospital, or that levees keep water out. | Says levees in general cannot keep water away. A report that this placement did not protect the hospital is NOT a denial: record it in hospital_outcome_reported. |
 | **ST-F-021**: Where I put a levee matters, because water can go around the end of it. | A1 map (partial: where the levees were placed) | Says where the levees are matters, they must be long enough, or water went around their ends. | Says it does not matter where levees are put. |
-| **PROV-C4** (provisional, owner-approved-awaiting-store-id): A levee raises the river bank (it changes the topography), so more water is needed before the land behind it floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the levees make the bank higher so water stays in the river. | Says levees do not change the height of the bank. |
+| **ST-F-036**: A levee makes the river bank higher, so the river has to rise more before the land behind it floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the levees make the bank higher so water stays in the river. | Says levees do not change the height of the bank. |
 
 Correctness:
 
@@ -738,7 +738,7 @@ Rubric version: C0b-1. **C0b change:** A vague impact on people, with no specifi
 
 | Candidate claim | Source | Asserted when | Denied when |
 |---|---|---|---|
-| **PROV-C1** (provisional, owner-approved-awaiting-store-id): A flood affects people beyond the flooded places: roads are cut, and services and other people are out of reach. | C0 | Says people at the university are affected even if it is not flooded (roads closed, cannot reach other places, cannot get home or to class, supplies or help cut off). | Says they are not affected because the university did not flood. |
+| **ST-F-033**: A flood can affect people whose buildings stay dry, by cutting off the roads they need. | C0 | Says people at the university are affected even if it is not flooded (roads closed, cannot reach other places, cannot get home or to class, supplies or help cut off). | Says they are not affected because the university did not flood. |
 | **ST-F-022**: A flood at the hospital would hurt more people than a flood in an empty field. | A1 map (partial: harm to people who are not flooded) | Ties the size of the impact to how many people are at the university. | Says the number of people there does not matter. |
 
 | Misconception | Statement | Looks like here |
@@ -764,9 +764,9 @@ INVENTED example answers (not real):
 
 | Level | INVENTED answer | Why |
 |---|---|---|
-| correct | The university stays dry but the roads around it are under water, so students cannot get to the hospital or go home. | PROV-C1 asserted. |
+| correct | The university stays dry but the roads around it are under water, so students cannot get to the hospital or go home. | ST-F-033 asserted. |
 | partially-correct | Their classrooms would get flooded and books ruined. | Direct impacts only. |
-| incorrect | It would not affect them because the university does not flood. | MC-F-only-flooded-places-affected; PROV-C1 denied. |
+| incorrect | It would not affect them because the university does not flood. | MC-F-only-flooded-places-affected; ST-F-033 denied. |
 | off-topic-or-blank | I want to go to college. | Not about the question. |
 | cannot-tell | Bad. | No impact described. |
 
@@ -784,7 +784,7 @@ Rubric version: C0-draft-1.
 | Candidate claim | Source | Asserted when | Denied when |
 |---|---|---|---|
 | **ST-F-022**: A flood at the hospital would hurt more people than a flood in an empty field. | A1 map (direct: justifies who is hurt most) | Justifies the places by how many people use or depend on them (patients, students, travellers, residents, elderly people), or contrasts them with an empty place. | Says a flood in an empty place harms as many people as one in a busy place. |
-| **PROV-C1** (provisional, owner-approved-awaiting-store-id): A flood affects people beyond the flooded places: roads are cut, and services and other people are out of reach. | C0 | Counts people beyond the flooded building: travellers stranded, staff who cannot get in, families who cannot visit, people who need the service. | Says only the people inside the flooded places are affected. |
+| **ST-F-033**: A flood can affect people whose buildings stay dry, by cutting off the roads they need. | C0 | Counts people beyond the flooded building: travellers stranded, staff who cannot get in, families who cannot visit, people who need the service. | Says only the people inside the flooded places are affected. |
 
 | Misconception | Statement | Looks like here |
 |---|---|---|
@@ -809,7 +809,7 @@ INVENTED example answers (not real):
 
 | Level | INVENTED answer | Why |
 |---|---|---|
-| correct | Lots of sick people are in the hospital and the doctors could not get to work, and the school has hundreds of kids, but nobody lives in the fields. | ST-F-022 and PROV-C1 asserted. |
+| correct | Lots of sick people are in the hospital and the doctors could not get to work, and the school has hundreds of kids, but nobody lives in the fields. | ST-F-022 and ST-F-033 asserted. |
 | partially-correct | Because those places are important. | No people-based reason. |
 | incorrect | Those are the places that get the deepest water. | Flood size only. |
 | off-topic-or-blank | Explain your answer. | copied-prompt. |
@@ -834,7 +834,7 @@ Rubric version: C0b-1. **C0b change:** Correctness reads the period from the pai
 | **ST-F-014**: Building on farmland and paving it can make floods bigger. | A1 map (direct: TE exemplar: permeability is the biggest factor) | Says the development (more buildings and roads, less permeability) causes the bigger flood. | Says development does not change the flooding. |
 | **ST-F-013**: Risk is higher where a flood is likely and there is more to lose. | A1 map (partial: the prompt asks for likelihood and people/property) | Judges risk by both the flood and the people or property. | Says one of the two does not matter. |
 | **ST-F-028**: Rain, the shape of the land, the ground and the water table all decide the flood together. | A1 map (partial: the exemplar reads the change against the Flood Diamond (other factors unchanged)) | Reads the change against the Flood Diamond: the other factors (rain, land, water table) are the same, only permeability changed. | not applicable here. |
-| **PROV-C3** (provisional, owner-approved-awaiting-store-id): Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface. | C0 (not in A1's map for this question; the answer can plainly state it) | Gives the runoff mechanism. | Says pavement soaks in water like fields. |
+| **ST-F-035**: Rain soaks into farmland, but on pavement it cannot soak in, so it runs off. | C0 (not in A1's map for this question; the answer can plainly state it) | Gives the runoff mechanism. | Says pavement soaks in water like fields. |
 | **PROV-C9** (provisional, proposal-not-approved): Duration as an outcome: the same storm floods for longer on the developed (present) or future map. | C0 | Says the flood lasts longer in Silver Metropolis. | Says it lasts the same or less. |
 
 | Misconception | Statement | Looks like here |
@@ -885,7 +885,7 @@ Rubric version: C0b-1. **C0b change:** A report of which places stayed dry or fl
 | **ST-F-031**: Extreme rain and more pavement together make the city harder to protect. | A1 map (partial: TE exemplar: the city floods wherever the levees go, too much water and impermeable ground) | Says the city still floods (is hard to protect) because of BOTH the extreme rain (too much water) AND the paved or developed ground. | Says extreme rain and development make no difference to protecting the city. |
 | **ST-F-022**: A flood at the hospital would hurt more people than a flood in an empty field. | A1 map (partial: protecting the most people) | Judges effectiveness by protecting the places with the most people (hospital, school, homes) rather than empty places. | not applicable here. |
 | **PROV-C8** (provisional, proposal-not-approved): Reading a gauge: a river level (stage) or discharge above normal, or water over the bank in a gauge's cross-section, means flooding there. | C0 (not in A1's map for this question; the answer can plainly state it) | Reads the gauges: water over the bank or high at a gauge means flooding there. | Reads a gauge the opposite way. |
-| **PROV-C4** (provisional, owner-approved-awaiting-store-id): A levee raises the river bank (it changes the topography), so more water is needed before the land behind it floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the levees raise the banks but the water rose higher than them. | Says levees do not change the bank height. |
+| **ST-F-036**: A levee makes the river bank higher, so the river has to rise more before the land behind it floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the levees raise the banks but the water rose higher than them. | Says levees do not change the bank height. |
 
 | Misconception | Statement | Looks like here |
 |---|---|---|
@@ -979,7 +979,7 @@ Rubric version: C0b-1. **C0b change:** Both factors named, each with an effect o
 | **ST-F-028**: Rain, the shape of the land, the ground and the water table all decide the flood together. | A1 map (partial: two of the four factors moving toward extremes) | Frames them as Flood Diamond factors (precipitation, permeability) acting together or moving to extremes. | not applicable here. |
 | **ST-F-026**: A heavier storm from a warmer climate can make floods bigger and longer. | C0 (not in A1's map for this question; the answer can plainly state it) | Says heavier or extreme rain makes floods bigger or longer. | Says more rain does not make floods bigger. |
 | **ST-F-014**: Building on farmland and paving it can make floods bigger. | C0 (not in A1's map for this question; the answer can plainly state it) | Says development or paving makes floods bigger. | Says development does not change floods. |
-| **PROV-C3** (provisional, owner-approved-awaiting-store-id): Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface. | C0 (not in A1's map for this question; the answer can plainly state it) | Gives the runoff mechanism. | Says pavement soaks in water. |
+| **ST-F-035**: Rain soaks into farmland, but on pavement it cannot soak in, so it runs off. | C0 (not in A1's map for this question; the answer can plainly state it) | Gives the runoff mechanism. | Says pavement soaks in water. |
 
 | Misconception | Statement | Looks like here |
 |---|---|---|
@@ -1003,7 +1003,7 @@ INVENTED example answers (not real):
 
 | Level | INVENTED answer | Why |
 |---|---|---|
-| correct | Extreme rain dumps way more water, and with all the pavement it cannot soak in, so together there is more water than the levees can hold back. | P1, P2a, P3; ST-F-031 asserted; PROV-C3 asserted. |
+| correct | Extreme rain dumps way more water, and with all the pavement it cannot soak in, so together there is more water than the levees can hold back. | P1, P2a, P3; ST-F-031 asserted; ST-F-035 asserted. |
 | partially-correct | Extreme rain means more water. | One factor; single_cause yes. |
 | incorrect | Cities have drains so urbanization makes floods smaller. | Wrong direction for urbanization. |
 | off-topic-or-blank | Explain how extreme rainfall and urbanization increases the challenge. | copied-prompt. |
@@ -1087,13 +1087,13 @@ Rubric version: C0-draft-1.
 |---|---|---|---|
 | **ST-F-026**: A heavier storm from a warmer climate can make floods bigger and longer. | A1 map (partial: TE exemplar names increasing precipitation) | Names more or heavier rain, or a changing climate, as a cause. | Says rain has nothing to do with it. |
 | **ST-F-014**: Building on farmland and paving it can make floods bigger. | A1 map (partial: TE exemplar names land use and impervious surfaces) | Names building, paving or land-use change as a cause. | Says building does not affect floods. |
-| **PROV-C5** (provisional, owner-approved-awaiting-store-id): Recurrence: a '500-year' (or '100-year') flood names a likelihood, not a schedule; bigger floods are rarer; several large floods close together mean the conditions have changed, so another can come soon. | C0 | Says repeated big floods mean conditions changed, or that "500-year" is a likelihood that can come more often. | Says 500-year floods come on a schedule. |
-| **PROV-C2** (provisional, owner-approved-awaiting-store-id): Saturation: when the ground is already full of water, rain cannot soak in, so it runs off and floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Says saturated or already-wet ground could not absorb the rain. | Says wet ground absorbs more. |
+| **ST-F-037**: A 500-year flood has a small chance of happening every year, so two can come close together. | C0 | Says repeated big floods mean conditions changed, or that "500-year" is a likelihood that can come more often. | Says 500-year floods come on a schedule. |
+| **ST-F-034**: When the ground is already full of water, new rain cannot soak in, so it floods the land. | C0 (not in A1's map for this question; the answer can plainly state it) | Says saturated or already-wet ground could not absorb the rain. | Says wet ground absorbs more. |
 
 | Misconception | Statement | Looks like here |
 |---|---|---|
-| MC-F-100yr-schedule | — | It was bad luck because they are supposed to come once every 500 years. |
-| MC-R-event-due | — | Floods were "due" or streaks happen by chance. |
+| MC-F-100yr-schedule | ST-F-038 | It was bad luck because they are supposed to come once every 500 years. |
+| MC-R-event-due | ST-F-039 | Floods were "due" or streaks happen by chance. |
 
 Correctness:
 
@@ -1152,7 +1152,7 @@ Rubric version: C0b-1. **C0b change:** A bare definition of permeability (what i
 | Candidate claim | Source | Asserted when | Denied when |
 |---|---|---|---|
 | **ST-F-014**: Building on farmland and paving it can make floods bigger. | A1 map (partial: low permeability makes water build up quickly; the page names a second way floods happen (water staying on the surface), which no claim of ours names) | Says lower permeability (pavement, development) makes flooding more likely or bigger. | Says permeability makes no difference, or higher permeability floods more. |
-| **PROV-C3** (provisional, owner-approved-awaiting-store-id): Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface. | C0 | Says water cannot soak into low-permeability ground, so it stays on the surface or runs off and builds up. | Says impermeable ground absorbs water. |
+| **ST-F-035**: Rain soaks into farmland, but on pavement it cannot soak in, so it runs off. | C0 | Says water cannot soak into low-permeability ground, so it stays on the surface or runs off and builds up. | Says impermeable ground absorbs water. |
 
 Correctness:
 
@@ -1276,7 +1276,7 @@ Rubric version: C0-draft-1.
 | Candidate claim | Source | Asserted when | Denied when |
 |---|---|---|---|
 | **ST-F-027**: The same storm on the future map will flood Silver Metropolis worse than Silver City today. | A1 map (loose: the land change behind the future-map claim) | The description predicts or says the changes will make the same storm flood worse. | Says the changes will not change flooding. |
-| **PROV-C3** (provisional, owner-approved-awaiting-store-id): Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the new pavement or buildings will stop water soaking in. | Says pavement soaks in water. |
+| **ST-F-035**: Rain soaks into farmland, but on pavement it cannot soak in, so it runs off. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the new pavement or buildings will stop water soaking in. | Says pavement soaks in water. |
 
 Correctness:
 
@@ -1337,7 +1337,7 @@ Rubric version: C0-draft-1.
 | **ST-F-014**: Building on farmland and paving it can make floods bigger. | A1 map (loose: reduced development in floodplains is another) | Proposes less building or paving (or more permeable ground) because development makes floods bigger. | Says development does not matter. |
 | **PROV-C6** (provisional, proposal-not-approved): A permeable buffer (green space, a park) between the river and the city lowers flood damage. | C0 | Proposes parks or green space by the river as a buffer (marked: proposal-not-approved). | Says green space makes no difference. |
 | **PROV-C8** (provisional, proposal-not-approved): Reading a gauge: a river level (stage) or discharge above normal, or water over the bank in a gauge's cross-section, means flooding there. | C0 (not in A1's map for this question; the answer can plainly state it) | Proposes river gauges or monitoring to warn when the river is high. | not applicable here. |
-| **PROV-C4** (provisional, owner-approved-awaiting-store-id): A levee raises the river bank (it changes the topography), so more water is needed before the land behind it floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Explains a levee as raising the bank. | not applicable here. |
+| **ST-F-036**: A levee makes the river bank higher, so the river has to rise more before the land behind it floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Explains a levee as raising the bank. | not applicable here. |
 
 Correctness:
 
@@ -1404,7 +1404,7 @@ Rubric version: C0-draft-1.
 | Candidate claim | Source | Asserted when | Denied when |
 |---|---|---|---|
 | **ST-F-011**: When the water table starts high, even a smaller storm can flood the land. | A1 map (direct: TE exemplar: a high water table means less absorption before saturation, so flooding is more likely) | Says a higher water table makes flooding more likely (even with less rain). | Says the water table height does not matter, or a higher table makes flooding less likely. |
-| **PROV-C2** (provisional, owner-approved-awaiting-store-id): Saturation: when the ground is already full of water, rain cannot soak in, so it runs off and floods. | C0 | Says with a high water table the ground is already full or saturated, so it cannot absorb the rain. | Says ground that is already wet can still soak up as much rain. |
+| **ST-F-034**: When the ground is already full of water, new rain cannot soak in, so it floods the land. | C0 | Says with a high water table the ground is already full or saturated, so it cannot absorb the rain. | Says ground that is already wet can still soak up as much rain. |
 
 | Misconception | Statement | Looks like here |
 |---|---|---|
@@ -1437,7 +1437,7 @@ Rubric version: C0-draft-1.
 | Candidate claim | Source | Asserted when | Denied when |
 |---|---|---|---|
 | **ST-F-014**: Building on farmland and paving it can make floods bigger. | A1 map (direct: TE exemplar: development adds impermeable surface next to the river, so more flooding) | Predicts development increases flooding, for a reason about the ground or the water. | Predicts development will not change flooding. |
-| **PROV-C3** (provisional, owner-approved-awaiting-store-id): Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface. | C0 | Gives the runoff mechanism. | Says pavement soaks up water. |
+| **ST-F-035**: Rain soaks into farmland, but on pavement it cannot soak in, so it runs off. | C0 | Gives the runoff mechanism. | Says pavement soaks up water. |
 
 | Misconception | Statement | Looks like here |
 |---|---|---|
@@ -1472,7 +1472,7 @@ Rubric version: C0b-1. **C0b change:** A delay in the water's travel, drainage o
 | Candidate claim | Source | Asserted when | Denied when |
 |---|---|---|---|
 | **ST-F-032**: A flood can keep going after the rain stops, because water is still flowing down the river from upstream. | A1 map (direct: TE exemplar: water from upstream keeps flooding after the rain stops) | Says flooding goes on or starts after the rain stops because water is still coming down the river (from upstream, from rain that fell elsewhere, runoff still reaching the river). | Says flooding cannot happen after the rain stops. |
-| **PROV-C2** (provisional, owner-approved-awaiting-store-id): Saturation: when the ground is already full of water, rain cannot soak in, so it runs off and floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the ground is saturated so the water cannot soak in and stays. | Says the ground soaks it all up once the rain stops. |
+| **ST-F-034**: When the ground is already full of water, new rain cannot soak in, so it floods the land. | C0 (not in A1's map for this question; the answer can plainly state it) | Says the ground is saturated so the water cannot soak in and stays. | Says the ground soaks it all up once the rain stops. |
 
 | Misconception | Statement | Looks like here |
 |---|---|---|
@@ -1506,7 +1506,7 @@ Rubric version: C0b-1. **C0b change:** A physical obstacle (a barrier or wall th
 | Candidate claim | Source | Asserted when | Denied when |
 |---|---|---|---|
 | **ST-F-019**: A levee can keep water away from the place it protects. | A1 map (direct: how a levee reduces damage: TE exemplar, it raises the banks) | Says a levee keeps water away from the places behind it. | Says levees cannot keep water out. |
-| **PROV-C4** (provisional, owner-approved-awaiting-store-id): A levee raises the river bank (it changes the topography), so more water is needed before the land behind it floods. | C0 | Says a levee raises the bank or changes the topography, so the water must rise higher before it floods the land behind. | Says a levee does not change the height the water must reach. |
+| **ST-F-036**: A levee makes the river bank higher, so the river has to rise more before the land behind it floods. | C0 | Says a levee raises the bank or changes the topography, so the water must rise higher before it floods the land behind. | Says a levee does not change the height the water must reach. |
 
 Correctness:
 
@@ -1537,7 +1537,7 @@ Rubric version: C0b-1. **C0b change:** A general statement that a changing clima
 | **ST-F-026**: A heavier storm from a warmer climate can make floods bigger and longer. | A1 map (direct: TE exemplar: heavier downpours raise flood risk) | Says warming brings heavier or more frequent rain, so floods are bigger or more frequent. | Says climate change does not affect floods. |
 | **ST-F-031**: Extreme rain and more pavement together make the city harder to protect. | A1 map (loose: if the answer adds development) | Adds that development together with heavier rain makes places harder to protect. | not applicable here. |
 | **ST-F-011**: When the water table starts high, even a smaller storm can flood the land. | A1 map (loose: TE exemplar: the water table never falls) | Says more rain keeps the water table high, raising flood likelihood. | Says the water table does not matter. |
-| **PROV-C2** (provisional, owner-approved-awaiting-store-id): Saturation: when the ground is already full of water, rain cannot soak in, so it runs off and floods. | C0 (not in A1's map for this question; the answer can plainly state it) | Says saturated ground cannot absorb more rain. | Says wet ground absorbs more. |
+| **ST-F-034**: When the ground is already full of water, new rain cannot soak in, so it floods the land. | C0 (not in A1's map for this question; the answer can plainly state it) | Says saturated ground cannot absorb more rain. | Says wet ground absorbs more. |
 
 | Misconception | Statement | Looks like here |
 |---|---|---|
@@ -1719,10 +1719,11 @@ Rubric version: C0-draft-1.
 
 | # | Option | Key | Indicates | Feedback |
 |---|---|---|---|---|
-| 1 | 10-year flood | correct | PROV-C5 asserted (partial) | Correct! 10-year floods are expected to occur on average about once every 10 years. |
-| 2 | 500-year flood | incorrect | MC-F-100yr-schedule shown (partial); MC-R-format-longer-likelier shown (loose); PROV-C5 denied (partial) | Although there were several 500-year floods in Elkader, this was a very unlikely occurrence. 500-year floods are only expected to happen once every 500 years. |
+| 1 | 10-year flood | correct | ST-F-037 asserted (partial); ST-F-041 asserted (partial) | Correct! 10-year floods are expected to occur on average about once every 10 years. |
+| 2 | 500-year flood | incorrect | MC-F-100yr-schedule shown (partial); MC-R-format-longer-likelier shown (loose); ST-F-037 denied (partial); ST-F-041 denied (partial) | Although there were several 500-year floods in Elkader, this was a very unlikely occurrence. 500-year floods are only expected to happen once every 500 years. |
 
 Correctness: mode `key`. single-answer rule, SCHEME.md section 11
+- Note: Plan 015 A2c (2026-12-05): PROV-C5 renamed ST-F-037; ST-F-041 (the bigger a flood, the less often; an owner-added statement whose idea PROV-C5 carried) added beside it at the same strength, on the provisional row only.
 
 ### 22290 (a2p5, multiple choice, follows a2p1)
 
@@ -1824,7 +1825,7 @@ Rubric version: C0-draft-1.
 |---|---|---|---|---|
 | 1 | The area received higher than normal amounts of rain | correct | ST-F-026 asserted (partial) |  |
 | 2 | The topography of the area changed | incorrect | — |  |
-| 3 | The water table was higher than normal | correct | ST-F-011 asserted (partial); PROV-C2 asserted (loose) |  |
+| 3 | The water table was higher than normal | correct | ST-F-011 asserted (partial); ST-F-034 asserted (loose) |  |
 | 4 | The weather was much colder in the years of bad flooding | incorrect | — |  |
 
 Correctness: mode `key`. multi-select rule, SCHEME.md section 11
@@ -1842,8 +1843,8 @@ Rubric version: C0-draft-1.
 
 | # | Option | Key | Indicates | Feedback |
 |---|---|---|---|---|
-| 1 | Yes | correct | PROV-C5 asserted (direct) |  |
-| 2 | No | incorrect | MC-F-100yr-schedule shown (direct); MC-R-event-due shown (direct); PROV-C5 denied (direct) |  |
+| 1 | Yes | correct | ST-F-037 asserted (direct) |  |
+| 2 | No | incorrect | MC-F-100yr-schedule shown (direct); MC-R-event-due shown (direct); ST-F-037 denied (direct) |  |
 
 Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 
@@ -1955,7 +1956,7 @@ Rubric version: C0-draft-1.
 | # | Option | Key | Indicates | Feedback |
 |---|---|---|---|---|
 | 1 | It changes the precipitation that falls into the area | incorrect | — |  |
-| 2 | It changes the topography around the river | correct | PROV-C4 asserted (direct); ST-F-019 asserted (partial) |  |
+| 2 | It changes the topography around the river | correct | ST-F-036 asserted (direct); ST-F-019 asserted (partial) |  |
 | 3 | It changes the permeability near the river | incorrect | — |  |
 | 4 | It changes the water table of the area | incorrect | — |  |
 

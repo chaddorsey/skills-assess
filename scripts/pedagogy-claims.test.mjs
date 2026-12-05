@@ -22,7 +22,9 @@ test('every approved statement is in exactly one of the two lists, and the count
   // Plan 012 G2b (2026-12-03): 28 -> 31 and 21 -> 22, the four statements the owner approved (ST-W-048 to 050, ST-F-032).
   // Plan 012 G13b (2026-12-03): 31 -> 30, ST-W-048 withdrawn by the owner.
   // Plan 012 G5c (2026-12-03): 30 -> 28, ST-W-023 and ST-W-029 retired by the owner.
-  for (const [sim, ctx, claims, about] of [[W, ctxW, 28, 25], [F, ctxF, 22, 10]]) {
+  // Plan 015 A2c (2026-12-05): flood 22 -> 26 claims and 10 -> 15 about, the nine statements the owner approved
+  // (ST-F-034, 035, 036, 040 claim records; ST-F-033, 037, 038, 039, 041 about statements).
+  for (const [sim, ctx, claims, about] of [[W, ctxW, 28, 25], [F, ctxF, 26, 15]]) {
     const d = docOf(sim);
     const ids = [...d.claims, ...d.about].map((r) => r.id);
     assert.equal(new Set(ids).size, ids.length);

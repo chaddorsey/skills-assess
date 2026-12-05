@@ -102,6 +102,9 @@ export const FLOOD_CLAIM_PATHS: ClaimPaths = {
     {"id":"DE-F-21","from":"ST-F-026","to":"ST-F-023","toKind":"claim","kind":"curricular-order","basis":"implied-by-order","strength":"order-only","pushedDown":false,"route":null,"gates":false,"awaitingReview":null},
     {"id":"DE-F-22","from":"ST-F-027","to":"ST-F-026","toKind":"claim","kind":"curricular-order","basis":"implied-by-order","strength":"order-only","pushedDown":false,"route":null,"gates":false,"awaitingReview":null},
     {"id":"DE-F-23","from":"ST-F-030","to":"ST-F-023","toKind":"claim","kind":"curricular-order","basis":"implied-by-order","strength":"order-only","pushedDown":false,"route":null,"gates":false,"awaitingReview":null},
+    {"id":"DE-F-24","from":"ST-F-034","to":"ST-F-011","toKind":"claim","kind":"conceptual","basis":"inferred","strength":"requires","pushedDown":false,"route":null,"gates":false,"awaitingReview":"dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""},
+    {"id":"DE-F-25","from":"ST-F-035","to":"ST-F-014","toKind":"claim","kind":"conceptual","basis":"inferred","strength":"requires","pushedDown":false,"route":null,"gates":false,"awaitingReview":"dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""},
+    {"id":"DE-F-26","from":"ST-F-036","to":"ST-F-019","toKind":"claim","kind":"conceptual","basis":"inferred","strength":"requires","pushedDown":false,"route":null,"gates":false,"awaitingReview":"dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""},
   ],
   "anyOf": [
     {"id":"ANY-F-028-routes","from":"ST-F-028","routes":["each-factor-first","connections-first"]},
@@ -125,7 +128,7 @@ export const FLOOD_CLAIM_PATHS: ClaimPaths = {
     {"id":"TR-F-15","target":"ST-F-026","serves":["ST-F-026"],"kind":"two-rivals","needs":[],"retired":false,"withoutTarget":false,"positions":[{"ref":"ST-F-026","proposed":false,"stance":"target","endsAt":"confirms-target","signWords":"table","wordsInTable":true},{"ref":"ST-F-006","proposed":false,"stance":"against","endsAt":"refutes-rival","signWords":"table","wordsInTable":true},{"ref":"ST-F-009","proposed":false,"stance":"against","endsAt":"refutes-rival","signWords":"table","wordsInTable":true}],"fits":{"interestSettings":["rain-amount","storm-length"],"interestWonders":["ST-F-026"],"hasReaderWords":true,"holdsStatements":["ST-F-008"],"holdsExperiences":["read-the-graph"],"notYetStatements":["ST-F-026"],"notYetExperiences":[],"pages":["a5p2","a5p4","a5p5"],"openExplorationOnly":false},"alternativeTo":[]},
     {"id":"TR-F-16","target":"ST-F-028","serves":["ST-F-028"],"kind":"whole-and-parts","needs":[],"retired":false,"withoutTarget":false,"positions":[{"ref":"ST-F-028","proposed":false,"stance":"target","endsAt":"confirms-target","signWords":"table","wordsInTable":true},{"ref":"ST-F-015","proposed":false,"stance":"against","endsAt":"refutes-rival","signWords":"table","wordsInTable":true},{"ref":"ST-F-010","proposed":false,"stance":"against","endsAt":"refutes-rival","signWords":"table","wordsInTable":true}],"fits":{"interestSettings":["rain-amount","starting-water-level"],"interestWonders":["ST-F-028"],"hasReaderWords":true,"holdsStatements":["ST-F-008","ST-F-014"],"holdsExperiences":["compared-two-runs"],"notYetStatements":["ST-F-028"],"notYetExperiences":[],"pages":[],"openExplorationOnly":true},"alternativeTo":[]},
   ],
-  "noTriad": [],
+  "noTriad": ["ST-F-034","ST-F-035","ST-F-036","ST-F-040"],
   "experienceMapping": [
     {"name":"made-prediction-then-ran","targets":["EXP-F-predicted-then-ran"]},
     {"name":"compared-two-runs","targets":["EXP-F-changed-one-setting"]},

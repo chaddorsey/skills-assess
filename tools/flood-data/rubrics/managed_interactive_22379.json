@@ -50,10 +50,10 @@
       "hedged_when": "As SCHEME.md section 3: stated as only possible or uncertain, or both asserted and denied (note \"contradictory\")."
     },
     {
-      "id": "PROV-C1",
-      "statement": "A flood affects people beyond the flooded places: roads are cut, and services and other people are out of reach.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-033",
+      "statement": "A flood can affect people whose buildings stay dry, by cutting off the roads they need.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0",
       "asserted_when": "Counts people beyond the flooded building: travellers stranded, staff who cannot get in, families who cannot visit, people who need the service.",
       "denied_when": "Says only the people inside the flooded places are affected.",
@@ -143,7 +143,7 @@
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "correct",
       "text": "Lots of sick people are in the hospital and the doctors could not get to work, and the school has hundreds of kids, but nobody lives in the fields.",
-      "why": "ST-F-022 and PROV-C1 asserted."
+      "why": "ST-F-022 and ST-F-033 asserted."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",

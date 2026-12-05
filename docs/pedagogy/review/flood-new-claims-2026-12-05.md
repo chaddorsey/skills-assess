@@ -19,6 +19,40 @@ in `gaps-flood.md`, section f), and its wording is drafted below. **Once you app
 enters everything mechanically, as plan 012's unit G2b did for ST-F-032.** That covers the statement rows, the claim
 kinds, the claim records, the reveal entries and the dependency edges, all drafted below.
 
+## Answered and entered (added by unit A2c, 2026-12-05)
+
+The sheet below is kept as the owner saw it; nothing in it was reworded. The owner's answers, verbatim (plan 015,
+"Owner's answers on the five new claims (unit A2b)" and "Owner's approval of the new statements, and the Lab water
+model"):
+
+- On the questions: "1) agreed, I think, but where do those statements come from? The curriculum? If so, let's think a
+  bit more about it; 2) yes - it's intended as a proxy for that; 3) Add the first two of the three."
+- On the seven wordings: "approve all the seven drafted statements; use option 3 for now, but do the measuring and
+  also draft a plan for including and linking the Lab model to the flood explorer ..."
+
+What was entered (unit A2c, `docs/completion/015-A2c.md`), through the addendum
+`docs/pedagogy/review/flood-statements-additions-2026-12-05.md` (decision `approve`, reviewer Chad Dorsey, date
+2026-12-05):
+
+- **ST-F-033 to ST-F-039: approved as drafted**, with the words in the table below, character for character.
+- **ST-F-040** "A flood can come from the river overflowing, or from rain that stays on the land." and **ST-F-041**
+  "The bigger a flood is, the less often a flood that big happens.": the first two of the three optional
+  statements. **The orchestrator read the owner's "Add the first two of the three" as approving the wording shown
+  here**; the addendum's reviewer cell says so. If that is not what the owner meant, a revisions file corrects it.
+  Their node, pages and kind were chosen in A2c and are not reviewed (ST-F-040: K-LP-F-C4, a3p4, mechanism; ST-F-041:
+  K-LP-F-C5, no simulation page, about: variation).
+- **Question 2 (saturation):** the water-table line counts ("it's intended as a proxy for that"). ST-F-034's reveal
+  entry reads the gauge cross-section's water-table line, low against high starting level.
+- **Option 3 for now:** ST-F-035 (runoff), ST-F-036 (levee) and ST-F-040 are stateable and askable, not posed as
+  testable: their reveal entries are `cannotShow` with the owner's ruling as the reason, so no menu or chooser move
+  reaches them, and none is on a triad (the ruling on TR-F-05 stands).
+- **Questions 3 to 6** were not answered one by one. A2c entered the drafts' recommendations: C3 on K-LP-F-C4; C1 as an
+  about statement; C5 labelled variation; the pages as drafted. They stay open for the owner, with the open part of
+  question 1 (whether these mechanisms should become testable by other means, plan 016).
+- Gaps GAP-F-15 to GAP-F-19 are closed by the statements entered; GAP-F-07 is closed again by the new mechanism
+  claims. The three drafted edges are entered as DE-F-24, DE-F-25 and DE-F-26, awaiting the owner's review (they gate
+  nothing until then, decision D4).
+
 **How to answer.** Each statement row ends with an Owner cell: keep `approve`, or write `change:` and your wording.
 The questions at the end each have a recommendation; "accept the recommendations" answers them all. The ids are
 **reserved, not yet in the store**: they continue flood's numbering (ST-F-032 is the last).

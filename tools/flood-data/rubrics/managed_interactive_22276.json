@@ -57,10 +57,10 @@
       "hedged_when": "As SCHEME.md section 3: stated as only possible or uncertain, or both asserted and denied (note \"contradictory\")."
     },
     {
-      "id": "PROV-C5",
-      "statement": "Recurrence: a '500-year' (or '100-year') flood names a likelihood, not a schedule; bigger floods are rarer; several large floods close together mean the conditions have changed, so another can come soon.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-037",
+      "statement": "A 500-year flood has a small chance of happening every year, so two can come close together.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0",
       "asserted_when": "Says repeated big floods mean conditions changed, or that \"500-year\" is a likelihood that can come more often.",
       "denied_when": "Says 500-year floods come on a schedule.",
@@ -68,10 +68,10 @@
       "hedged_when": "As SCHEME.md section 3: stated as only possible or uncertain, or both asserted and denied (note \"contradictory\")."
     },
     {
-      "id": "PROV-C2",
-      "statement": "Saturation: when the ground is already full of water, rain cannot soak in, so it runs off and floods.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-034",
+      "statement": "When the ground is already full of water, new rain cannot soak in, so it floods the land.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0 (not in A1's map for this question; the answer can plainly state it)",
       "asserted_when": "Says saturated or already-wet ground could not absorb the rain.",
       "denied_when": "Says wet ground absorbs more.",
@@ -83,14 +83,14 @@
     {
       "id": "MC-F-100yr-schedule",
       "node_text": "A 100-year flood comes once every 100 years on a schedule, so after one has just happened another is unlikely, and after a long quiet spell one is due (our wording)",
-      "statement": null,
+      "statement": "ST-F-038",
       "source": "A1 map (partial: an answer that it was bad luck because floods come on a schedule)",
       "looks_like": "It was bad luck because they are supposed to come once every 500 years."
     },
     {
       "id": "MC-R-event-due",
       "node_text": "After a big flood or earthquake another cannot happen soon, or after a long gap one is \"due\"; streaks must end (our wording)",
-      "statement": null,
+      "statement": "ST-F-039",
       "source": "A1 map (loose: as above)",
       "looks_like": "Floods were \"due\" or streaks happen by chance."
     }
@@ -155,7 +155,8 @@
   "authoring_flags": [],
   "reveal_entries": [
     "ST-F-026",
-    "ST-F-014"
+    "ST-F-014",
+    "ST-F-034"
   ],
   "invented_examples": []
 }

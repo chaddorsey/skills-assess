@@ -665,6 +665,12 @@
     },
     "MC-F-levees-stop-all": {
       "status": "not-observed"
+    },
+    "MC-F-100yr-schedule": {
+      "status": "not-observed"
+    },
+    "MC-R-event-due": {
+      "status": "not-observed"
     }
   },
   "statements": [
@@ -724,6 +730,22 @@
       "about": "risk-and-consequence",
       "responses": [
         "agree",
+        "wonder"
+      ],
+      "posed": false,
+      "answered": false,
+      "posedSeqs": [],
+      "answers": []
+    },
+    {
+      "id": "ST-F-036",
+      "nodeId": "K-LP-F-C7",
+      "nodeKind": "knowledge",
+      "claim": "mechanism",
+      "about": null,
+      "responses": [
+        "agree",
+        "disagree",
         "wonder"
       ],
       "posed": false,

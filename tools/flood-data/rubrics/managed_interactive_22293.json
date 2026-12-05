@@ -44,10 +44,10 @@
       "hedged_when": "As SCHEME.md section 3: stated as only possible or uncertain, or both asserted and denied (note \"contradictory\")."
     },
     {
-      "id": "PROV-C2",
-      "statement": "Saturation: when the ground is already full of water, rain cannot soak in, so it runs off and floods.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-034",
+      "statement": "When the ground is already full of water, new rain cannot soak in, so it floods the land.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0",
       "asserted_when": "Says with a high water table the ground is already full or saturated, so it cannot absorb the rain.",
       "denied_when": "Says ground that is already wet can still soak up as much rain.",
@@ -116,7 +116,8 @@
   ],
   "authoring_flags": [],
   "reveal_entries": [
-    "ST-F-011"
+    "ST-F-011",
+    "ST-F-034"
   ],
   "invented_examples": []
 }

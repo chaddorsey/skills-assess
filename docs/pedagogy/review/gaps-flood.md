@@ -41,7 +41,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 | GAP-F-04 | rival-only | leave out | 1 |  |
 | GAP-F-05 | rival-only | leave out | 1 |  |
 | GAP-F-06 | false-only | author | 1 | ST-F-032 (2026-12-03) |
-| GAP-F-07 | claim-kind | leave out | 0 | reopened 2026-12-03 (was ST-F-032) |
+| GAP-F-07 | claim-kind | leave out | 0 | ST-F-034, ST-F-035, ST-F-036, ST-F-040 (2026-12-05) |
 | GAP-F-08 | claim-kind | leave out | 1 |  |
 | GAP-F-09 | three-factors | leave out | 1 |  |
 | GAP-F-10 | over-time | leave out | 0 | ST-F-032 (2026-12-03) |
@@ -49,11 +49,11 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 | GAP-F-12 | not-in-sources | leave out | 0 |  |
 | GAP-F-13 | about-group | leave out | 0 |  |
 | GAP-F-14 | scope | leave out | 0 |  |
-| GAP-F-15 | owner-directed | author | 1 |  |
-| GAP-F-16 | owner-directed | author | 1 |  |
-| GAP-F-17 | owner-directed | author | 1 |  |
-| GAP-F-18 | owner-directed | author | 1 |  |
-| GAP-F-19 | owner-directed | author | 3 |  |
+| GAP-F-15 | owner-directed | author | 1 | ST-F-033 (2026-12-05) |
+| GAP-F-16 | owner-directed | author | 1 | ST-F-034 (2026-12-05) |
+| GAP-F-17 | owner-directed | author | 1 | ST-F-035, ST-F-040 (2026-12-05) |
+| GAP-F-18 | owner-directed | author | 1 | ST-F-036 (2026-12-05) |
+| GAP-F-19 | owner-directed | author | 3 | ST-F-037, ST-F-038, ST-F-039, ST-F-041 (2026-12-05) |
 
 **How each kind is found in the data** (the check, `checkGaps`, re-derives every list and count):
 
@@ -168,6 +168,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **New statements if authored:** 0
 - **Recommendation: leave out.** Not a gap of its own: GAP-F-06 is the missing mechanism.
 - **Reopened on 2026-12-03.** Plan 012 G13b: ST-F-032, which closed it, was shortened at the owner's direction on TR-F-05 (quoted in docs/pedagogy/review/flood-statements-revisions-2026-12-03.md) and is now an effect claim, so ST-F-021 is again flood's only mechanism claim on a knowledge node, and the check requires an open entry for a kind with at most one. (It had been closed on 2026-12-03 by ST-F-032: Closed by GAP-F-06's statement: ST-F-032 is a second mechanism claim on a knowledge node (beside ST-F-021), so mechanism is no longer a kind with at most one. Its claim record leaves it unknown in the model.)
+- **Closed again on 2026-12-05 by ST-F-034, ST-F-035, ST-F-036, ST-F-040.** Closed again by the owner-approved statements entered in plan 015 A2c (docs/completion/015-A2c.md): ST-F-034, ST-F-035, ST-F-036 and ST-F-040 are mechanism claims on knowledge nodes, so with ST-F-021 flood has five and mechanism is no longer a kind with at most one. Each is unknown in the model; ST-F-035, ST-F-036 and ST-F-040 cannot be revealed by a run (cannotShow: the owner's option 3 of 2026-12-05), and ST-F-034 only through the gauge water-table line, the owner's proxy.
 - Owner: author | leave out | later
 
 ### GAP-F-08 · claim-kind
@@ -245,7 +246,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 
 ### GAP-F-13 · about-group
 
-- **Missing:** Not a gap in itself: 10 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits). The question is whether any should become a claim.
+- **Missing:** Not a gap in itself: 15 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05.)
 - **Evidence:**
   - ST-F-003 (K-LP-F-P3, knowledge; pages a1p7): "The highest point on the flood line is the most acres that flooded."
   - ST-F-007 (K-LP-F-R3, knowledge; pages a2p1, a2p6): "To see what the rain does, I should change only one setting at a time."
@@ -257,6 +258,11 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
   - ST-F-022 (K-LP-F-C3, knowledge; pages a4p5, a5p2): "A flood at the hospital would hurt more people than a flood in an empty field."
   - ST-F-024 (MC-R-wait-for-certainty, misconception; pages a4p7): "If I cannot be completely sure the levees work, it is better to wait than to build them."
   - ST-F-025 (K-LP-F-C5, knowledge; pages a4p7): "I can be fairly sure about what the model shows and still not sure about a real flood."
+  - ST-F-033 (K-LP-F-C3, knowledge; pages a3p4, a5p2): "A flood can affect people whose buildings stay dry, by cutting off the roads they need."
+  - ST-F-037 (K-LP-F-C5, knowledge; pages none): "A 500-year flood has a small chance of happening every year, so two can come close together."
+  - ST-F-038 (MC-F-100yr-schedule, misconception; pages none): "A 500-year flood comes once every 500 years, so another one cannot come soon."
+  - ST-F-039 (MC-R-event-due, misconception; pages none): "If there has not been a big flood for a long time, one is due soon."
+  - ST-F-041 (K-LP-F-C5, knowledge; pages none): "The bigger a flood is, the less often a flood that big happens."
 - **Authoring it would involve:** No new statement: a claim kind given in authored/claim-kinds.json and a claim record added in authored/claims-flood.json for any the owner names.
 - **New statements if authored:** 0
 - **Recommendation: leave out.** G1's review kept them apart (decision D1). The nearest to claims are the risk statements (ST-F-012, ST-F-013, ST-F-016), which are about judging risk rather than how the model behaves.
@@ -282,7 +288,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** That a flood also affects people whose buildings stay dry (a road cut, the hospital or airport out of reach) is not an approved statement. Its rival idea, ST-F-017, is an approved 'about' statement with no true counterpart.
 - **Evidence:**
   - LP-F-C3: "Flood hazards can cause damages and losses (negative impacts) to (man-made and environmental) resources important to humans."
-    - Pages that list it: a4p5, a5p2, a5p5. Statements on its node: ST-F-022. Misconception statements that compete with its node: ST-F-017.
+    - Pages that list it: a4p5, a5p2, a5p5. Statements on its node: ST-F-022, ST-F-033. Misconception statements that compete with its node: ST-F-017.
   - ST-F-017 (MC-F-only-flooded-places-affected, misconception; pages a3p4, a5p2): "A flood only affects people whose buildings are under water."
   - Node MC-F-only-flooded-places-affected: "A flood only affects people whose homes or workplaces are under water (our wording)"
   - Node K-LP-F-C3: "Flood hazards can cause damages and losses (negative impacts) to (man-made and environmental) resources important to humans."
@@ -300,6 +306,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** One true statement (an 'about' statement, risk-and-consequence, as ST-F-017), drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After the owner approves the wording: an addendum row, statements-flood.json, claim-kinds.json and the about list of claims-flood.json (an about statement has no claim record and no reveal entry).
 - **New statements if authored:** 1
 - **Recommendation: author.** The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): "those are all quite important and should be integrated into / influence our claims and scaffolding."
+- **Closed on 2026-12-05 by ST-F-033.** Entered in plan 015 A2c (docs/completion/015-A2c.md): the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: "approve all the seven drafted statements"); ST-F-033 is an about statement (risk and consequence), in the about list of claims-flood.json with no claim record, as ST-F-017. The addendum row is in docs/pedagogy/review/flood-statements-additions-2026-12-05.md.
 - Owner: author | leave out | later
 
 ### GAP-F-16 · owner-directed
@@ -307,7 +314,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Saturation, the mechanism under ST-F-011, is not an approved statement: when the ground already holds all the water it can, new rain cannot soak in, so it stays on the land and floods it.
 - **Evidence:**
   - LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
-    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
+    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-040. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
   - ST-F-011 (K-LP-F-C4, knowledge; pages a2p6): "When the water table starts high, even a smaller storm can flood the land."
   - ST-F-010 (MC-F-start-water-irrelevant, misconception; pages a2p6): "How wet the ground already is does not matter; only the size of the storm does."
   - Node K-LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
@@ -325,6 +332,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** One true mechanism statement on K-LP-F-C4, drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After approval: an addendum row, statements-flood.json, claim-kinds.json, a claim record in claims-flood.json and its reveal entry in reveal-flood.json (a gauge cross-section read, or cannotShow, as the owner rules), and an edge to ST-F-011 in dependencies-flood.json. It would also bear on GAP-F-07 (flood's one true mechanism claim).
 - **New statements if authored:** 1
 - **Recommendation: author.** The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): "those are all quite important and should be integrated into / influence our claims and scaffolding."
+- **Closed on 2026-12-05 by ST-F-034.** Entered in plan 015 A2c (docs/completion/015-A2c.md): the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: "approve all the seven drafted statements"); ST-F-034 is a mechanism claim record on K-LP-F-C4 with a reveal entry that reads the gauge cross-section's water-table line (the owner: "it's intended as a proxy for that"), and DE-F-24 (it requires ST-F-011) awaits the owner's review.
 - Owner: author | leave out | later
 
 ### GAP-F-17 · owner-directed
@@ -332,9 +340,9 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Runoff, the mechanism under ST-F-014, is not an approved statement: rain soaks into farmland but cannot soak into pavement, so there it stays on the surface and runs off.
 - **Evidence:**
   - LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
-    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
+    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-040. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
   - LP-F-C7: "Human actions (building cities, eliminating permeable surfaces) can increase or (building levees or not building near flood-prone areas) decrease flooding risks."
-    - Pages that list it: a3p4, a4p5, a4p7, a5p4, a5p5. Statements on its node: ST-F-014, ST-F-019. Misconception statements that compete with its node: ST-F-015, ST-F-020, ST-F-029.
+    - Pages that list it: a3p4, a4p5, a4p7, a5p4, a5p5. Statements on its node: ST-F-014, ST-F-019, ST-F-036. Misconception statements that compete with its node: ST-F-015, ST-F-020, ST-F-029.
   - ST-F-014 (K-LP-F-C7, knowledge; pages a3p4): "Building on farmland and paving it can make floods bigger."
   - Node K-LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
   - Node K-LP-F-C7: "Human actions (building cities, eliminating permeable surfaces) can increase or (building levees or not building near flood-prone areas) decrease flooding risks."
@@ -354,6 +362,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** One true mechanism statement (node K-LP-F-C4 recommended, K-LP-F-C7 the alternative), drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After approval: an addendum row, statements-flood.json, claim-kinds.json, a claim record and a reveal entry (cannotShow for the mechanism unless the owner rules otherwise), and an edge to ST-F-014.
 - **New statements if authored:** 1
 - **Recommendation: author.** The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): "those are all quite important and should be integrated into / influence our claims and scaffolding."
+- **Closed on 2026-12-05 by ST-F-035, ST-F-040.** Entered in plan 015 A2c (docs/completion/015-A2c.md): ST-F-035, the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: "approve all the seven drafted statements"), a mechanism claim record on K-LP-F-C4, not posed as testable (cannotShow: option 3); DE-F-25 (it requires ST-F-014) awaits the owner's review. Also ST-F-040, this entry's second idea (floods come two ways): the owner added it on 2026-12-05 ("Add the first two of the three"; the orchestrator read that as approving the wording shown); a mechanism claim record, cannotShow.
 - Owner: author | leave out | later
 
 ### GAP-F-18 · owner-directed
@@ -361,7 +370,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** How a levee works, the mechanism under ST-F-019, is not an approved statement: a levee raises the river bank (it changes the topography), so the river must rise higher before the land behind it floods.
 - **Evidence:**
   - LP-F-C7: "Human actions (building cities, eliminating permeable surfaces) can increase or (building levees or not building near flood-prone areas) decrease flooding risks."
-    - Pages that list it: a3p4, a4p5, a4p7, a5p4, a5p5. Statements on its node: ST-F-014, ST-F-019. Misconception statements that compete with its node: ST-F-015, ST-F-020, ST-F-029.
+    - Pages that list it: a3p4, a4p5, a4p7, a5p4, a5p5. Statements on its node: ST-F-014, ST-F-019, ST-F-036. Misconception statements that compete with its node: ST-F-015, ST-F-020, ST-F-029.
   - ST-F-019 (K-LP-F-C7, knowledge; pages a4p5): "A levee can keep water away from the place it protects."
   - ST-F-021 (K-LP-F-P5, knowledge; pages a4p5): "Where I put a levee matters, because water can go around the end of it."
   - Node K-LP-F-C7: "Human actions (building cities, eliminating permeable surfaces) can increase or (building levees or not building near flood-prone areas) decrease flooding risks."
@@ -375,6 +384,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** One true mechanism statement on K-LP-F-C7, drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md. After approval: an addendum row, statements-flood.json, claim-kinds.json, a claim record and a reveal entry (cannotShow for the mechanism unless the owner rules otherwise), and an edge to ST-F-019.
 - **New statements if authored:** 1
 - **Recommendation: author.** The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): "those are all quite important and should be integrated into / influence our claims and scaffolding."
+- **Closed on 2026-12-05 by ST-F-036.** Entered in plan 015 A2c (docs/completion/015-A2c.md): the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: "approve all the seven drafted statements"); ST-F-036 is a mechanism claim record on K-LP-F-C7, not posed as testable (cannotShow: option 3); DE-F-26 (it requires ST-F-019) awaits the owner's review.
 - Owner: author | leave out | later
 
 ### GAP-F-19 · owner-directed
@@ -382,7 +392,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Recurrence is not an approved statement: a '500-year' flood names a small chance each year, not a schedule. MC-F-100yr-schedule and MC-R-event-due, the two rival ideas, are nodes with no statement, so neither the true claim nor its rivals can be posed.
 - **Evidence:**
   - LP-F-C5: "Predicting the likelihood of flood occurrences and how much impact they incur involves uncertainty. Uncertainty is caused by unpredictability in flooding behaviors and in human behaviors (ontic uncertainty)...however flooding is more predictable than any other types of hazards."
-    - Pages that list it: a3p4, a4p7. Statements on its node: ST-F-025. Misconception statements that compete with its node: none.
+    - Pages that list it: a3p4, a4p7. Statements on its node: ST-F-025, ST-F-037, ST-F-041. Misconception statements that compete with its node: ST-F-038, ST-F-039.
   - Node MC-F-100yr-schedule: "A 100-year flood comes once every 100 years on a schedule, so after one has just happened another is unlikely, and after a long quiet spell one is due (our wording)"
   - Node MC-R-event-due: "After a big flood or earthquake another cannot happen soon, or after a long gap one is "due"; streaks must end (our wording)"
   - Node K-LP-F-C5: "Predicting the likelihood of flood occurrences and how much impact they incur involves uncertainty. Uncertainty is caused by unpredictability in flooding behaviors and in human behaviors (ontic uncertainty)...however flooding is more predictable than any other types of hazards."
@@ -400,4 +410,5 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Authoring it would involve:** Three statements, drafted for the owner in docs/pedagogy/review/flood-new-claims-2026-12-05.md: the true one on K-LP-F-C5 and one rival on each node. After approval: addendum rows, statements-flood.json, claim-kinds.json and the about list of claims-flood.json (no claim records and no reveal entries, if the owner takes the about label).
 - **New statements if authored:** 3
 - **Recommendation: author.** The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): "those are all quite important and should be integrated into / influence our claims and scaffolding."
+- **Closed on 2026-12-05 by ST-F-037, ST-F-038, ST-F-039, ST-F-041.** Entered in plan 015 A2c (docs/completion/015-A2c.md): ST-F-037 and its rivals ST-F-038 (MC-F-100yr-schedule) and ST-F-039 (MC-R-event-due), the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: "approve all the seven drafted statements"); and ST-F-041 (bigger floods are rarer), the owner added it on 2026-12-05 ("Add the first two of the three"; the orchestrator read that as approving the wording shown). All four are about statements (variation) with no simulation page, so no claim record and no reveal entry.
 - Owner: author | leave out | later

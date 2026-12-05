@@ -33,7 +33,10 @@ test('every authored edge, group and triad is carried, in order; only reviewed r
   const [w, f] = TABLES.map(({ sim, short }) => buildPaths(sim, short));
   // As of 2026-12-03: wildfire 14 requires edges, all gating (plan 012 G10b: DE-W-26, the 15th, awaiting review, was
   // dropped by the owner and removed; AWAITING_REVIEW is empty), flood 16 (DE-F-05 made order-only by the owner).
-  assert.deepEqual(AWAITING_REVIEW, {});
+  // Plan 015 A2c (2026-12-05): flood + DE-F-24, 25, 26 (inferred requires edges from the new mechanisms to their
+  // effects), awaiting the owner's review, so they gate nothing (D4); flood's gating count stays 16.
+  assert.deepEqual(Object.keys(AWAITING_REVIEW), ['DE-F-24', 'DE-F-25', 'DE-F-26']);
+  assert.deepEqual(f.edges.filter((e) => e.awaitingReview).map((e) => [e.id, e.from, e.to, e.gates]), [['DE-F-24', 'ST-F-034', 'ST-F-011', false], ['DE-F-25', 'ST-F-035', 'ST-F-014', false], ['DE-F-26', 'ST-F-036', 'ST-F-019', false]]);
   assert.equal(w.edges.filter((e) => e.strength === 'requires').length, 14);
   assert.equal(w.edges.filter((e) => e.gates).length, 14);
   assert.ok(!w.edges.some((e) => e.id === 'DE-W-26'));

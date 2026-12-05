@@ -40,10 +40,10 @@
       "feedback": null,
       "indicates": [
         {
-          "id": "PROV-C5",
+          "id": "ST-F-037",
           "as": "asserted",
           "strength": "direct",
-          "provisional": true
+          "provisional": false
         }
       ]
     },
@@ -67,10 +67,10 @@
           "provisional": false
         },
         {
-          "id": "PROV-C5",
+          "id": "ST-F-037",
           "as": "denied",
           "strength": "direct",
-          "provisional": true
+          "provisional": false
         }
       ]
     }

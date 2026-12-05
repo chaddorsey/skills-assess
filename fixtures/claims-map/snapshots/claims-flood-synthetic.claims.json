@@ -1609,6 +1609,114 @@
         "limited": false,
         "pieces": []
       }
+    },
+    {
+      "id": "ST-F-034",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "consulted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "page": "a3p4",
+            "display": "gauge1",
+            "which": "gauge1",
+            "seq": 8,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          {
+            "page": "a5p4",
+            "display": "gauge2",
+            "which": "gauge2",
+            "seq": 19,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          {
+            "page": "a5p4",
+            "display": "graph",
+            "which": null,
+            "seq": 20,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          }
+        ]
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
+      "id": "ST-F-035",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": false
+      },
+      "consulted": {
+        "derivable": false
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
+      "id": "ST-F-036",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": false
+      },
+      "consulted": {
+        "derivable": false
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
+      "id": "ST-F-040",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": false
+      },
+      "consulted": {
+        "derivable": false
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
     }
   ],
   "experiences": [
@@ -2070,7 +2178,8 @@
       "ST-F-006",
       "ST-F-008",
       "ST-F-020",
-      "ST-F-023"
+      "ST-F-023",
+      "ST-F-034"
     ],
     "claims": [
       {
@@ -2462,6 +2571,69 @@
             "headings": [
               "produced"
             ]
+          }
+        ]
+      },
+      {
+        "id": "ST-F-034",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "reveals": "in-full",
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-F-035",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "reveals": "cannot-show",
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
+      },
+      {
+        "id": "ST-F-036",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "reveals": "cannot-show",
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
+      },
+      {
+        "id": "ST-F-040",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "reveals": "cannot-show",
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
           }
         ]
       }

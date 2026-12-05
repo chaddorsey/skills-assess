@@ -35,10 +35,10 @@
   "prescribed_setup": "Silver City; heavy rain, long storm, high starting water level.",
   "claims": [
     {
-      "id": "PROV-C1",
-      "statement": "A flood affects people beyond the flooded places: roads are cut, and services and other people are out of reach.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-033",
+      "statement": "A flood can affect people whose buildings stay dry, by cutting off the roads they need.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0",
       "asserted_when": "Says the flooded road affects people beyond the flooded spot: people across the region cannot get in, out or to places they need (hospital, airport, work, stores, school), supplies or help cannot arrive.",
       "denied_when": "Says only people living on or beside Route 8 are affected, or that the rest of the region is fine.",
@@ -137,7 +137,7 @@
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "correct",
       "text": "Route 8 goes under water so nobody can drive on it, which means people in the rest of the city cannot get to the airport or hospital on that side.",
-      "why": "P1 and P2; PROV-C1 asserted."
+      "why": "P1 and P2; ST-F-033 asserted."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",
@@ -149,7 +149,7 @@
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "incorrect",
       "text": "Only the houses right on Route 8 get hurt, everybody else is fine.",
-      "why": "MC-F-only-flooded-places-affected; PROV-C1 denied."
+      "why": "MC-F-only-flooded-places-affected; ST-F-033 denied."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",

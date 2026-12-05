@@ -157,13 +157,13 @@ L.push('Every rubric was drawn from the authoring (prompts, options, keys, feedb
 L.push('');
 L.push('The code scheme (what every value means, how awkward answers are handled, how revisions are classified) is `tools/flood-data/rubrics/SCHEME.md`. The machine-readable rubrics are `tools/flood-data/rubrics/managed_interactive_<id>.json`.');
 L.push('');
-L.push('**Owner rulings applied (2026-12-05, plan 015 "Owner\'s answers after unit A1"):** (1) M2: on 22325 and 22327 a population-only justification is coded as the misconception (MC-R-risk-is-people-only); the descriptive field `m2_justification_basis` is kept and its counts are to be monitored. (2) A1\'s C1 to C5 are approved as claims to integrate; they appear as first-class candidate claims under `PROV-C1` .. `PROV-C5` until the store gives them ids. C6 to C9 remain unapproved proposals, codable and marked `proposal-not-approved`.');
+L.push('**Owner rulings applied (2026-12-05, plan 015 "Owner\'s answers after unit A1"):** (1) M2: on 22325 and 22327 a population-only justification is coded as the misconception (MC-R-risk-is-people-only); the descriptive field `m2_justification_basis` is kept and its counts are to be monitored. (2) A1\'s C1 to C5 are approved as claims to integrate; they were coded as first-class candidate claims under `PROV-C1` .. `PROV-C5` and, since their wording was approved and entered (unit A2c, 2026-12-05), carry the store ids ST-F-033 to ST-F-037 (`prov-aliases.json` maps the old ids). C6 to C9 remain unapproved proposals, codable and marked `proposal-not-approved`.');
 L.push('');
 L.push('## Provisional claims');
 L.push('');
 L.push('| Id | Status | Our description (not approved statement wording) |');
 L.push('|---|---|---|');
-for (const p of Object.values(prov)) L.push(`| ${p.id} | ${p.status} | ${esc(p.text)} |`);
+for (const p of Object.values(prov)) L.push(`| ${p.id} | ${p.status}${p.store_id ? ` as ${p.store_id}` : ''} | ${esc(p.text)} |`);
 L.push('');
 const counts = {};
 for (const r of rubrics) counts[r.tier] = (counts[r.tier] || 0) + 1;

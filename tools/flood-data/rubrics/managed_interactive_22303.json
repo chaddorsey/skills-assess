@@ -69,10 +69,10 @@
           "provisional": false
         },
         {
-          "id": "PROV-C2",
+          "id": "ST-F-034",
           "as": "asserted",
           "strength": "loose",
-          "provisional": true
+          "provisional": false
         }
       ]
     },

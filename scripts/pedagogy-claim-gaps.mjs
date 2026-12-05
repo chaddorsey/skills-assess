@@ -30,7 +30,8 @@
 //   reopened      (optional; plan 012 G13b, 2026-12-03) { date, closedBefore: { by, date, how }, why }: a gap
 //                 that was closed and is open again (the closing statement was withdrawn, or no longer closes
 //                 it). closedBefore keeps the closing record as it was; the gap is open, so its lists are
-//                 compared with the data again. Never together with closed.
+//                 compared with the data again. Together with closed only when closed is dated after the
+//                 reopening (plan 015 A2c, 2026-12-05: closed again, both records kept).
 //
 // Kind owner-directed (plan 015, unit A2b, 2026-12-05). A claim the flood module targets that the store lacks,
 // found by plan 015's unit A1 (docs/analysis/flood-data/A1-questions-to-claims.md section 6, proposals C1 to
@@ -40,7 +41,8 @@
 // tools/flood-data/question-map.json (A1's machine-readable map) on that page; and evidence.pages, the
 // simulation pages where it would be posed (each a page of this simulation in lesson.json; may be empty, and
 // the note then says why). The wording is drafted on a review sheet for the owner, never in this file. It
-// cannot be closed yet: the rule for closing it is for the unit that enters its approved statements.
+// Closing it (plan 015 A2c, 2026-12-05, the unit that entered the approved statements): closed.by lists at least
+// wouldNeed approved statements, and each is in the claims file, as a claim record or in its about list.
 // Output bytes depend on the inputs only.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -85,8 +87,10 @@ export const SCOPES = { 'wildfire-model': ['non-simulation-pages', 'connected-bi
 //              statements include one of the closing statements;
 //  claim-kind: the kind is no longer one with at most one claim on a knowledge node, and a closing
 //              statement is a knowledge claim of that kind;
-//  over-time:  a closing statement is a knowledge claim carrying S4.
-export const CLOSABLE = ['false-only', 'claim-kind', 'over-time'];
+//  over-time:  a closing statement is a knowledge claim carrying S4;
+//  owner-directed (plan 015 A2c, 2026-12-05): at least wouldNeed closing statements, each a claim record or an
+//              about entry of the claims file (so its approved wording has entered the store).
+export const CLOSABLE = ['false-only', 'claim-kind', 'over-time', 'owner-directed'];
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -209,7 +213,7 @@ export function checkGaps(doc, ctx) {
     if (!g.closed) for (const x of ev.g1Gaps || []) if (!(x in d.g1Gaps)) e(`${id}: ${x} has no G1 gap record (counterpart.gap) in ${S.claims}`);
     if (g.reopened) {
       const r = g.reopened, cb = r.closedBefore || {};
-      if (g.closed) e(`${id}: both closed and reopened`);
+      if (g.closed && !(String(g.closed.date || '') > String(r.date || ''))) e(`${id}: both closed and reopened`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date || '')) e(`${id}: reopened with no date`);
       if (!r.why || !String(r.why).trim()) e(`${id}: reopened with no "why"`);
       if (!(cb.by || []).length || !/^\d{4}-\d{2}-\d{2}$/.test(cb.date || '') || !cb.how) e(`${id}: reopened without the closing record it replaces (closedBefore: { by, date, how })`);
@@ -234,6 +238,11 @@ export function checkGaps(doc, ctx) {
         if (!knowledgeOf(k).length) e(`${id}: closed, but none of ${by.join(', ')} is a ${k} claim on a knowledge node`);
       }
       if (g.kind === 'over-time' && !knowledgeOf().some((x) => d.overTime.includes(x))) e(`${id}: closed, but none of ${by.join(', ')} is a knowledge claim carrying S4`);
+      if (g.kind === 'owner-directed') {
+        const entered = new Set([...ctx.claims.claims, ...(ctx.claims.about || [])].map((r) => r.id));
+        if (by.length < g.wouldNeed) e(`${id}: closed by ${by.length} statement(s), but it needs ${g.wouldNeed}`);
+        for (const x of by) if (!entered.has(x)) e(`${id}: closed by ${x}, which is neither a claim record nor an about entry of ${S.claims}`);
+      }
     }
     for (const q of ev.quotes || []) {
       if (g.closed && /^gap:/.test(q.ref)) continue;
@@ -444,8 +453,11 @@ export function renderSheet(doc, ctx) {
       L.push(`- **Authoring it would involve:** ${g.authoring}`);
       L.push(`- **New statements if authored:** ${g.wouldNeed}`);
       L.push(`- **Recommendation: ${g.recommendation.mark}.** ${g.recommendation.why}`);
-      if (g.closed) L.push(`- **Closed on ${g.closed.date} by ${g.closed.by.join(', ')}.** ${g.closed.how}`);
+      // A gap closed again after it was reopened (plan 015 A2c) prints the reopening first, in date order.
+      const closedLine = g.closed ? `- **Closed${g.reopened ? ' again' : ''} on ${g.closed.date} by ${g.closed.by.join(', ')}.** ${g.closed.how}` : null;
+      if (closedLine && !g.reopened) L.push(closedLine);
       if (g.reopened) L.push(`- **Reopened on ${g.reopened.date}.** ${g.reopened.why} (It had been closed on ${g.reopened.closedBefore.date} by ${g.reopened.closedBefore.by.join(', ')}: ${g.reopened.closedBefore.how})`);
+      if (closedLine && g.reopened) L.push(closedLine);
       L.push(`- Owner: ${g.owner ?? 'author | leave out | later'}`);
       L.push('');
     }

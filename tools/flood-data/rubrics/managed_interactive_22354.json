@@ -50,10 +50,10 @@
       "feedback": null,
       "indicates": [
         {
-          "id": "PROV-C4",
+          "id": "ST-F-036",
           "as": "asserted",
           "strength": "direct",
-          "provisional": true
+          "provisional": false
         },
         {
           "id": "ST-F-019",

@@ -79,10 +79,10 @@
       "hedged_when": "As SCHEME.md section 3: stated as only possible or uncertain, or both asserted and denied (note \"contradictory\")."
     },
     {
-      "id": "PROV-C3",
-      "statement": "Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-035",
+      "statement": "Rain soaks into farmland, but on pavement it cannot soak in, so it runs off.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0 (not in A1's map for this question; the answer can plainly state it)",
       "asserted_when": "Gives the runoff mechanism.",
       "denied_when": "Says pavement soaks in water.",
@@ -178,14 +178,15 @@
     "ST-F-031",
     "ST-F-028",
     "ST-F-026",
-    "ST-F-014"
+    "ST-F-014",
+    "ST-F-035"
   ],
   "invented_examples": [
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "correct",
       "text": "Extreme rain dumps way more water, and with all the pavement it cannot soak in, so together there is more water than the levees can hold back.",
-      "why": "P1, P2a, P3; ST-F-031 asserted; PROV-C3 asserted."
+      "why": "P1, P2a, P3; ST-F-031 asserted; ST-F-035 asserted."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",

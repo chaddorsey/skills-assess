@@ -123,7 +123,9 @@ describe("hand-written: flood, the synthetic record (ends on a4p5)", () => {
   const r = reachOf("flooding-model", fixture("claims-flood-synthetic").entries());
   it("the list within reach", () => {
     expect(r.page).toBe("a4p5");
-    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-020", "ST-F-023"]);
+    // Plan 015 A2c (2026-12-05): + ST-F-034 (saturation, revealed on a4p5 through the gauge water-table line; its edge
+    // DE-F-24 to ST-F-011 awaits the owner's review and so does not gate, decision D4).
+    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-020", "ST-F-023", "ST-F-034"]);
   });
   it("ST-F-011 requires ST-F-008 (DE-F-08), not yet evidenced", () => {
     expect(claim(r, "ST-F-011").outOfReachBecause).toEqual([{ kind: "requires", edge: "DE-F-08", to: "ST-F-008", status: "not-observed" }]);

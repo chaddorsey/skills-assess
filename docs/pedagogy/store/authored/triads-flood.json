@@ -2633,5 +2633,26 @@
       ]
     }
   ],
-  "noTriad": []
+  "noTriad": [
+    {
+      "claim": "ST-F-034",
+      "reason": "A mechanism entered in plan 015 A2c from the owner-approved wording; the earlier ruling on TR-F-05 stands (the owner, 2026-12-03: \"Take out mechanism that can't be proven correct.\"), and plan 015 unit A2c (2026-12-05) adds none of the new statements to a triad. Its reveal reads the gauge cross-section's water-table line, the proxy the owner accepted (plan 015, 2026-12-05).",
+      "needs": "an owner decision to pose it on a sign, revealed through the water-table proxy."
+    },
+    {
+      "claim": "ST-F-035",
+      "reason": "A mechanism the Flood Explorer does not show (G3 cannotShow: the owner's option 3 of 2026-12-05 keeps runoff stateable and askable, not testable); the earlier ruling on TR-F-05 stands (the owner, 2026-12-03: \"Take out mechanism that can't be proven correct.\"), and plan 015 unit A2c (2026-12-05) adds none of the new statements to a triad.",
+      "needs": "a run that shows rain soaking in or running off (for example the module's Lab water model, plan 016), and an owner decision."
+    },
+    {
+      "claim": "ST-F-036",
+      "reason": "A mechanism not posed as testable (G3 cannotShow: the owner's option 3 of 2026-12-05 keeps the levee claim stateable and askable, not testable); the earlier ruling on TR-F-05 stands (the owner, 2026-12-03: \"Take out mechanism that can't be proven correct.\"), and plan 015 unit A2c (2026-12-05) adds none of the new statements to a triad.",
+      "needs": "a display that shows the bank raised by a levee, and an owner decision."
+    },
+    {
+      "claim": "ST-F-040",
+      "reason": "Not posed as testable (G3 cannotShow: the Flood Explorer models only the river overflowing, and rain staying on the land is runoff, option 3 of 2026-12-05); the earlier ruling on TR-F-05 stands (the owner, 2026-12-03: \"Take out mechanism that can't be proven correct.\"), and plan 015 unit A2c (2026-12-05) adds none of the new statements to a triad.",
+      "needs": "a run that shows rain staying on the land, and an owner decision."
+    }
+  ]
 }

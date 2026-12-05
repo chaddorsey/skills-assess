@@ -14,6 +14,7 @@ Files in `tools/flood-data/rubrics/`:
 | `SCHEME.md` | This file: what every code means and how a coder applies it. |
 | `scheme.json` | The closed lists below, spelled exactly; `check.mjs` tests every rubric against it. |
 | `provisional-claims.json` | A1's proposed claims C1 to C9 under ids `PROV-C1` .. `PROV-C9`, with their status. |
+| `prov-aliases.json` | Plan 015 A2c (2026-12-05): `PROV-C1` .. `PROV-C5` -> the store ids they became, so codes written under the old ids can be read. |
 | `content-open.mjs`, `content-mc.mjs` | The authored rubric content (the source). Edit these, then rebuild. |
 | `build.mjs` | Merges the content with `tools/flood-data/question-map.json` (prompt, options, key, Teacher Edition text, page) and writes one `<answer_question_id>.json` per coded question, plus `docs/analysis/flood-data/C0-rubrics.md`. |
 | `check.mjs` | The self-check (ids exist, coding list covered, closed lists respected). Exits 1 on any failure. |
@@ -137,6 +138,14 @@ Ids `PROV-C1` .. `PROV-C9`, defined in `provisional-claims.json`. **They are not
   answer is recoded.
   - C1 a flood affects people beyond the flooded places; C2 saturation; C3 runoff on pavement; C4 a levee raises the
     bank; C5 recurrence as a likelihood, not a schedule.
+  - **Renamed on 2026-12-05 (plan 015 unit A2c).** The owner approved the wording and the statements were entered in
+    the store, so the rubrics now use the store ids: `PROV-C1` is ST-F-033, `PROV-C2` ST-F-034, `PROV-C3` ST-F-035,
+    `PROV-C4` ST-F-036, `PROV-C5` ST-F-037 (status `entered-in-store` in `provisional-claims.json`). No answer was
+    recoded. `prov-aliases.json` maps the old ids, so codes written under them before the rename can be read. The
+    rivals ST-F-038 (MC-F-100yr-schedule) and ST-F-039 (MC-R-event-due) appear as the `statement` of those
+    misconception entries in the open rubrics (the build reads it from the store). The owner-added ST-F-041 (bigger
+    floods are rarer) is an extra indication on 22273 only, beside ST-F-037. The owner-added ST-F-040 (floods come two
+    ways) is on no rubric: no provisional row carried that idea on its own.
 - **`PROV-C6` .. `PROV-C9` are unapproved proposals.** They are codable so the data can show how often students state
   them; they carry the marker `proposal-not-approved` everywhere they appear. C6 green space as a buffer; C7 floods
   have benefits (on no coded question); C8 reading a gauge; C9 duration as an outcome.

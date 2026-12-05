@@ -19,7 +19,7 @@
   "mc_option_key": ["correct", "incorrect", "no-key"],
   "indication_as": ["asserted", "denied", "shown", "experience"],
   "indication_strength": ["direct", "partial", "loose"],
-  "provisional_status": ["owner-approved-awaiting-store-id", "proposal-not-approved"],
+  "provisional_status": ["owner-approved-awaiting-store-id", "proposal-not-approved", "entered-in-store"],
   "revision": {
     "claim_change": ["same", "added", "dropped", "reversed", "firmed", "softened"],
     "misconception_change": ["same", "appeared", "disappeared"],

@@ -50,10 +50,10 @@
       "hedged_when": "As SCHEME.md section 3: stated as only possible or uncertain, or both asserted and denied (note \"contradictory\")."
     },
     {
-      "id": "PROV-C4",
-      "statement": "A levee raises the river bank (it changes the topography), so more water is needed before the land behind it floods.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-036",
+      "statement": "A levee makes the river bank higher, so the river has to rise more before the land behind it floods.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0",
       "asserted_when": "Says a levee raises the bank or changes the topography, so the water must rise higher before it floods the land behind.",
       "denied_when": "Says a levee does not change the height the water must reach.",
@@ -114,7 +114,8 @@
   ],
   "authoring_flags": [],
   "reveal_entries": [
-    "ST-F-019"
+    "ST-F-019",
+    "ST-F-036"
   ],
   "invented_examples": []
 }

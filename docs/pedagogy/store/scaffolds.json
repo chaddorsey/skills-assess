@@ -2572,7 +2572,8 @@
     "ST-F-010",
     "ST-F-011",
     "ST-F-012",
-    "ST-F-013"
+    "ST-F-013",
+    "ST-F-034"
    ],
    "not_possible": [
     "needs:flood run comparison (no derived facts)",
@@ -2737,6 +2738,9 @@
     "ST-F-016",
     "ST-F-017",
     "ST-F-018",
+    "ST-F-033",
+    "ST-F-035",
+    "ST-F-040",
     "ST-X-002"
    ],
    "not_possible": [
@@ -2885,7 +2889,8 @@
     "ST-F-019",
     "ST-F-020",
     "ST-F-021",
-    "ST-F-022"
+    "ST-F-022",
+    "ST-F-036"
    ],
    "not_possible": [
     "needs:flood run comparison (no derived facts)",
@@ -3182,7 +3187,8 @@
     "ST-F-017",
     "ST-F-022",
     "ST-F-026",
-    "ST-F-032"
+    "ST-F-032",
+    "ST-F-033"
    ],
    "not_possible": [
     "needs:flood run comparison (no derived facts)",

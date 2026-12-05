@@ -10,7 +10,8 @@
       "ST-F-006",
       "ST-F-008",
       "ST-F-020",
-      "ST-F-023"
+      "ST-F-023",
+      "ST-F-034"
     ],
     "claims": [
       {
@@ -974,6 +975,143 @@
             "headings": [
               "produced"
             ]
+          }
+        ]
+      },
+      {
+        "id": "ST-F-034",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-F-24",
+            "to": "ST-F-011",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": false,
+            "status": "not-observed",
+            "reason": "dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""
+          }
+        ],
+        "page": {
+          "page": "a4p5",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a2p6",
+            "a3p4",
+            "a4p5",
+            "a4p7",
+            "a5p2",
+            "a5p4",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-F-035",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-F-25",
+            "to": "ST-F-014",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": false,
+            "status": "observed",
+            "reason": "dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""
+          }
+        ],
+        "page": {
+          "page": "a4p5",
+          "reveals": "cannot-show",
+          "via": null,
+          "missing": [],
+          "inFullOn": []
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
+      },
+      {
+        "id": "ST-F-036",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-F-26",
+            "to": "ST-F-019",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": false,
+            "status": "observed",
+            "reason": "dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""
+          }
+        ],
+        "page": {
+          "page": "a4p5",
+          "reveals": "cannot-show",
+          "via": null,
+          "missing": [],
+          "inFullOn": []
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
+      },
+      {
+        "id": "ST-F-040",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a4p5",
+          "reveals": "cannot-show",
+          "via": null,
+          "missing": [],
+          "inFullOn": []
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
           }
         ]
       }
@@ -2196,6 +2334,147 @@
         {
           "id": "dispute-triad",
           "unit": "G13-posing"
+        },
+        {
+          "id": "flood-posing-rule",
+          "unit": "owner-plan-010-C13"
+        }
+      ]
+    },
+    "ST-F-034": {
+      "sim": "flooding-model",
+      "page": "a4p5",
+      "claim": "ST-F-034",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "starting-water-level",
+            "gauge1",
+            "gauge2",
+            "gauge3",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "starting-water-level",
+            "gauge1",
+            "gauge2",
+            "gauge3",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "starting-water-level",
+            "gauge3"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "pose:flood-card",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-034"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "statements=1"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-034",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        }
+      ],
+      "triads": [],
+      "notBuilt": [
+        {
+          "id": "system-view-question",
+          "unit": "G16"
         },
         {
           "id": "flood-posing-rule",

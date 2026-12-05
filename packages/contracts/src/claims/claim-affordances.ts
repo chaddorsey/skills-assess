@@ -93,4 +93,8 @@ export const FLOOD_CLAIM_AFFORDANCES: readonly ClaimAffordances[] = [
   {"claim":"ST-F-030","from":null,"needs":[{"affordance":"levees","via":["vary"]},{"affordance":"map","via":["read"]}]},
   {"claim":"ST-F-031","from":null,"needs":[{"affordance":"rain-amount","via":["vary"]},{"affordance":"levees","via":["hold"]},{"affordance":"time-period","via":["vary"]},{"affordance":"graph","via":["read"]},{"affordance":"map","via":["read"]}]},
   {"claim":"ST-F-032","from":null,"needs":[{"affordance":"storm-length","via":["hold"]},{"affordance":"graph","via":["read"]},{"affordance":"time-slider","via":["read"]}]},
+  {"claim":"ST-F-034","from":null,"needs":[{"affordance":"starting-water-level","via":["vary"]},{"affordance":"graph","via":["read"]},{"affordance":"gauge1","via":["read"]},{"affordance":"gauge2","via":["read"]},{"affordance":"gauge3","via":["read"]}]},
+  {"claim":"ST-F-035","from":null,"needs":[]},
+  {"claim":"ST-F-036","from":null,"needs":[]},
+  {"claim":"ST-F-040","from":null,"needs":[]},
 ];

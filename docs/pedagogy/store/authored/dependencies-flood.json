@@ -6,7 +6,7 @@
   "reveal": "docs/pedagogy/store/authored/reveal-flood.json",
   "gaps": "docs/pedagogy/store/authored/gaps-flood.json",
   "reviewed_by_owner": true,
-  "review": { "date": "2026-12-03", "by": "the owner", "how": "Eight questions put by the orchestrator with a recommendation on each, a condensed form of the nine in docs/completion/012-G4.md; the sheet was not marked line by line. Recorded in docs/completion/012-G4.md, The owner's review (2026-12-03).", "answer": "1) yes; 2) agree; 3) approve; 4) approve; 5) keep -- and explain further; 6) accept; 7) keep; 8) add to the facts unit, yes.", "applied": "The review lists stand: every listed requires edge is kept as requires, except DE-F-05 (the whole claim ST-F-028 requiring the map claim ST-F-027), which is now order-only. Prerequisite met by produced runs (including per-page evidence) or stated or agreed, not a prediction alone; a rival does not inherit its counterpart's edges; derived display and tool needs never gate; the connections-first route to ST-F-028 is kept (owner answer 5); ST-F-008 stands for the rain factor (owner answer 6). Applied in plan 012 G13b." },
+  "review": { "date": "2026-12-03", "by": "the owner", "how": "Eight questions put by the orchestrator with a recommendation on each, a condensed form of the nine in docs/completion/012-G4.md; the sheet was not marked line by line. Recorded in docs/completion/012-G4.md, The owner's review (2026-12-03).", "answer": "1) yes; 2) agree; 3) approve; 4) approve; 5) keep -- and explain further; 6) accept; 7) keep; 8) add to the facts unit, yes.", "applied": "The review lists stand: every listed requires edge is kept as requires, except DE-F-05 (the whole claim ST-F-028 requiring the map claim ST-F-027), which is now order-only. Prerequisite met by produced runs (including per-page evidence) or stated or agreed, not a prediction alone; a rival does not inherit its counterpart's edges; derived display and tool needs never gate; the connections-first route to ST-F-028 is kept (owner answer 5); ST-F-008 stands for the rain factor (owner answer 6). Applied in plan 012 G13b. Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26 (ST-F-034 requires ST-F-011, ST-F-035 requires ST-F-014, ST-F-036 requires ST-F-019, each inferred), which entered with plan 015 unit A2c on 2026-12-05 after that answer; they are on the sheet's review list and gate nothing until the owner reviews them (decision D4)." },
   "conventions": [
     "As dependencies-wildfire.json: kinds, bases and strengths; conceptual edges only where a claim's own content presupposes another claim's; rival ideas (misconception statements) are not given their counterpart's edges; pushedDown marks a statement-level mapping that is the drafting agent's reading; displays and tools a reveal uses are derived (order-only); curricular-order edges join each true claim to a true claim of an earlier simulation page.",
     "Flood's page-side facts (plan 011 F3) are on branch flood-facts, not here. An experience is 'today' when the record holds the student's event and a report descriptor already derives it from the record (packages/reporting/src/descriptors.ts, flood's extractor); the note says what F3's page-side fold would add.",
@@ -295,6 +295,21 @@
     {
       "id": "DE-F-23", "from": "ST-F-030", "to": "ST-F-023", "kind": "curricular-order", "basis": "implied-by-order", "strength": "order-only",
       "reasoning": "a5p5 comes after a4p7, where the other bank is the question; downstream is a5p5's."
+    },
+    {
+      "id": "DE-F-24", "from": "ST-F-034", "to": "ST-F-011", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "ST-F-034 (a mechanism: ground already full of water cannot take in new rain) explains the effect ST-F-011 states (a high water table lets even a smaller storm flood, a2p6); a mechanism requires its effect, as DE-W-25 did. Drafted in plan 015 A2b, entered in A2c (2026-12-05); awaiting the owner's review (D4: it gates nothing until then).",
+      "support": [{ "file": "docs/pedagogy/review/flood-new-claims-2026-12-05.md", "locator": "C2 (GAP-F-16), Edges (draft)", "quote": "C2 requires ST-F-011 (conceptual, inferred: the mechanism explains that effect)" }]
+    },
+    {
+      "id": "DE-F-25", "from": "ST-F-035", "to": "ST-F-014", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "ST-F-035 (a mechanism: rain soaks into farmland and runs off pavement) explains the effect ST-F-014 states (building on and paving farmland makes floods bigger, a3p4). Drafted in plan 015 A2b, entered in A2c (2026-12-05); awaiting the owner's review (D4: it gates nothing until then).",
+      "support": [{ "file": "docs/pedagogy/review/flood-new-claims-2026-12-05.md", "locator": "C3 (GAP-F-17), Edges (draft)", "quote": "C3 requires ST-F-014 (conceptual, inferred)" }]
+    },
+    {
+      "id": "DE-F-26", "from": "ST-F-036", "to": "ST-F-019", "kind": "conceptual", "basis": "inferred", "strength": "requires",
+      "reasoning": "ST-F-036 (a mechanism: a levee raises the bank) explains the effect ST-F-019 states (a levee keeps water away from the place it protects, a4p5). Drafted in plan 015 A2b, entered in A2c (2026-12-05); awaiting the owner's review (D4: it gates nothing until then).",
+      "support": [{ "file": "docs/pedagogy/review/flood-new-claims-2026-12-05.md", "locator": "C4 (GAP-F-18), Edges (draft)", "quote": "C4 requires ST-F-019 (conceptual, inferred)" }]
     }
   ],
   "learningPointEdges": [

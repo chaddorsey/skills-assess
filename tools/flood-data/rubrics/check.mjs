@@ -142,11 +142,21 @@ need('22267', (r) => r.correctness.mode === 'key-two-readings', 'two readings mi
 for (const qid of ['22251', '22252', '22298', '22299', '22300', '22295', '22390', '22388', '22383']) need(qid, flagged(/question-mark/), 'question-mark URL flag missing');
 for (const qid of ['22325', '22327']) need(qid, (r) => /M2/.test(r.owner_ruling_m2 || ''), 'M2 ruling note missing');
 need('22327', (r) => r.question_fields.some((f) => f.name === 'm2_justification_basis' && JSON.stringify(f.values) === JSON.stringify(scheme.m2_justification_basis) && f.monitored), 'm2_justification_basis field missing, wrong, or without the monitoring note');
-// provisional approved claims are used as first-class candidates somewhere
+// C1 to C5 were entered in the store (plan 015 A2c, 2026-12-05): each is entered-in-store with a store id, the alias
+// table maps it to that id, no rubric uses the old id, and the store id is a first-class candidate somewhere.
+const aliases = rd('tools/flood-data/rubrics/prov-aliases.json').aliases;
+const usesId = (r, x) => (r.claims || []).some((c) => c.id === x) || (r.options || []).some((o) => o.indicates.some((i) => i.id === x)) || (r.indicates || []).some((i) => i.id === x);
 for (const pid of ['PROV-C1', 'PROV-C2', 'PROV-C3', 'PROV-C4', 'PROV-C5']) {
-  if (prov[pid].status !== 'owner-approved-awaiting-store-id') err(pid, 'status should be owner-approved-awaiting-store-id');
-  if (!Object.values(rubrics).some((r) => (r.claims || []).some((c) => c.id === pid))) err(pid, 'not a candidate claim in any open rubric');
+  const sid = prov[pid].store_id;
+  if (prov[pid].status !== 'entered-in-store') err(pid, 'status should be entered-in-store');
+  if (!stIds.has(sid)) err(pid, `store_id ${sid} is not a statement of statements-flood.json`);
+  if (aliases[pid]?.id !== sid) err(pid, `prov-aliases.json maps it to ${aliases[pid]?.id}, provisional-claims.json to ${sid}`);
+  for (const x of [...(aliases[pid]?.related || []), ...(prov[pid].related_store_ids || [])]) if (!stIds.has(x)) err(pid, `related ${x} is not a statement of statements-flood.json`);
+  if (JSON.stringify(aliases[pid]?.related || []) !== JSON.stringify(prov[pid].related_store_ids || [])) err(pid, 'related ids differ between prov-aliases.json and provisional-claims.json');
+  for (const [qid, r] of Object.entries(rubrics)) if (usesId(r, pid)) err(qid, `uses ${pid}, which is now ${sid} (prov-aliases.json)`);
+  if (!Object.values(rubrics).some((r) => (r.claims || []).some((c) => c.id === sid))) err(pid, `${sid} is not a candidate claim in any open rubric`);
 }
+for (const pid of Object.keys(aliases)) if (!['PROV-C1', 'PROV-C2', 'PROV-C3', 'PROV-C4', 'PROV-C5'].includes(pid)) err(pid, 'aliased, but only C1 to C5 were entered in the store');
 for (const pid of ['PROV-C6', 'PROV-C7', 'PROV-C8', 'PROV-C9']) if (prov[pid].status !== 'proposal-not-approved') err(pid, 'status should be proposal-not-approved');
 
 // SCHEME.md names every closed-list value

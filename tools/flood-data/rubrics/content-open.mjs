@@ -99,7 +99,7 @@ export const OPEN = {
     paired_with: [{ id: '22257', relation: 'the yes/no this answer explains (key Yes)' }],
     claims: [
       { id: 'ST-F-001', asserted_when: 'Says the areas will flood again because they are low, flat or next to the river, or because water from higher ground flows into them.', denied_when: 'Says the low areas by the river are no more likely to flood than anywhere else.' },
-      { id: 'PROV-C5', source: 'C0', asserted_when: 'Says that because these areas have flooded before, they are likely to flood again (a flood is a likelihood, it can happen again soon), or that floods there are not "used up".', denied_when: 'Says that because they just flooded, they will not flood again for a long time, or only after a set number of years.' },
+      { id: 'ST-F-037', source: 'C0', asserted_when: 'Says that because these areas have flooded before, they are likely to flood again (a flood is a likelihood, it can happen again soon), or that floods there are not "used up".', denied_when: 'Says that because they just flooded, they will not flood again for a long time, or only after a set number of years.' },
     ],
     misconceptions: [
       { id: 'MC-R-event-due', looks_like: 'A big flood just happened, so another cannot happen soon; or floods are rare and random so these areas are not likely to flood again.' },
@@ -127,9 +127,9 @@ export const OPEN = {
       { id: 'SR-S4', kind: 'E5', counts_when: 'Reasons about change or no change over time (land stays the same; floods recur).' },
     ],
     examples: [
-      { level: 'correct', text: 'Yes, they are still low and right next to the river and the land will not change, so the next big storm will flood them again.', why: 'P1, P2, P3; ST-F-001 asserted; PROV-C5 not-addressed.' },
-      { level: 'partially-correct', text: 'Yes because they already flooded once so it can happen again.', why: 'Past only, no topography; PROV-C5 asserted.' },
-      { level: 'incorrect', text: 'No, a flood that big only happens every hundred years so it will not be back for a long time.', why: 'MC-F-100yr-schedule shown; PROV-C5 denied.' },
+      { level: 'correct', text: 'Yes, they are still low and right next to the river and the land will not change, so the next big storm will flood them again.', why: 'P1, P2, P3; ST-F-001 asserted; ST-F-037 not-addressed.' },
+      { level: 'partially-correct', text: 'Yes because they already flooded once so it can happen again.', why: 'Past only, no topography; ST-F-037 asserted.' },
+      { level: 'incorrect', text: 'No, a flood that big only happens every hundred years so it will not be back for a long time.', why: 'MC-F-100yr-schedule shown; ST-F-037 denied.' },
       { level: 'off-topic-or-blank', text: 'I hope nobody got hurt.', why: 'Not about the question.' },
       { level: 'cannot-tell', text: 'Maybe because of that.', why: 'No referent for the reason.' },
     ],
@@ -273,10 +273,10 @@ export const OPEN = {
     context: 'a2p7, the Turkey River case (four 500-year floods in 27 years). Explains the yes/no of 22304 ("another 500-year flood soon?", key Yes; Teacher Edition: based on the data there is no reason to think the trend will end soon). The page says the student has seen how precipitation, topography and the water table influence flooding.',
     paired_with: [{ id: '22304', relation: 'the yes/no this answer explains (key Yes)' }, { id: '22303', relation: 'causes chosen (rain, water table keyed)' }],
     claims: [
-      { id: 'PROV-C5', asserted_when: 'Says another big flood can or is likely to come soon because the name is a likelihood not a schedule, because several came close together recently, or because conditions have changed (the trend will continue).', denied_when: 'Says a 500-year flood happens only once in 500 years (or so many have happened that the next is far off), so not soon.' },
+      { id: 'ST-F-037', asserted_when: 'Says another big flood can or is likely to come soon because the name is a likelihood not a schedule, because several came close together recently, or because conditions have changed (the trend will continue).', denied_when: 'Says a 500-year flood happens only once in 500 years (or so many have happened that the next is far off), so not soon.' },
       { id: 'ST-F-026', asserted_when: 'Gives more or heavier rain (or a changing climate) as a reason another big flood is likely.', denied_when: 'Says changes in rain have nothing to do with how often big floods come.' },
       { id: 'ST-F-011', asserted_when: 'Gives a high water table or already-wet ground as a reason.', denied_when: 'Says the water table does not matter.' },
-      { id: 'PROV-C2', source: 'C0', asserted_when: 'Says the ground is full or saturated so it cannot soak up more rain, making floods likelier.', denied_when: 'Says wet ground soaks up more water and so prevents floods.' },
+      { id: 'ST-F-034', source: 'C0', asserted_when: 'Says the ground is full or saturated so it cannot soak up more rain, making floods likelier.', denied_when: 'Says wet ground soaks up more water and so prevents floods.' },
     ],
     misconceptions: [
       { id: 'MC-F-100yr-schedule', looks_like: 'A 500-year flood comes once every 500 years on a schedule.' },
@@ -304,9 +304,9 @@ export const OPEN = {
       { id: 'SR-S4', kind: 'E5', counts_when: 'Reasons about a trend over time.' },
     ],
     examples: [
-      { level: 'correct', text: 'Yes. It has already happened four times in a short time, so "500 year" is just how likely it is, not a timetable, and it is raining more there now.', why: 'PROV-C5 and ST-F-026 asserted.' },
+      { level: 'correct', text: 'Yes. It has already happened four times in a short time, so "500 year" is just how likely it is, not a timetable, and it is raining more there now.', why: 'ST-F-037 and ST-F-026 asserted.' },
       { level: 'partially-correct', text: 'Yes because floods happen a lot.', why: 'Vague reason.' },
-      { level: 'incorrect', text: 'No, it is a 500 year flood so it will not come again until 500 years from now.', why: 'MC-F-100yr-schedule; PROV-C5 denied.' },
+      { level: 'incorrect', text: 'No, it is a 500 year flood so it will not come again until 500 years from now.', why: 'MC-F-100yr-schedule; ST-F-037 denied.' },
       { level: 'off-topic-or-blank', text: 'My grandma lives near a river.', why: 'Substantive but about something else; also flag_personal_info yes.' },
       { level: 'cannot-tell', text: 'Because of the thing we learned.', why: 'Unreadable reason, no prediction.' },
     ],
@@ -321,7 +321,7 @@ export const OPEN = {
     claims: [
       { id: 'ST-F-013', asserted_when: 'Says Silver City is at greater risk because BOTH flooding is bigger or likelier AND there are more people or property.', denied_when: 'Says one of the two does not matter for risk (for example "the flooding is the same, so the risk is only about people").' },
       { id: 'ST-F-014', asserted_when: 'Says the development (buildings, roads, pavement, less farmland, impervious or less permeable ground) makes Silver City flood more, bigger or more often.', denied_when: 'Says development does not change how much it floods, or that the flood is the same in both.' },
-      { id: 'PROV-C3', source: 'C0', asserted_when: 'Gives the runoff mechanism: pavement, roads or buildings stop rain soaking in, so water stays on the surface or runs off.', denied_when: 'Says pavement soaks up water as well as fields do.' },
+      { id: 'ST-F-035', source: 'C0', asserted_when: 'Gives the runoff mechanism: pavement, roads or buildings stop rain soaking in, so water stays on the surface or runs off.', denied_when: 'Says pavement soaks up water as well as fields do.' },
       { id: 'PROV-C9', asserted_when: 'Says the flood lasts longer now (code duration here, not under ST-F-014).', denied_when: 'Says the flood lasts less long now or the same time.' },
     ],
     misconceptions: [
@@ -353,7 +353,7 @@ export const OPEN = {
       { id: 'SR-S2', kind: 'E5', counts_when: 'Reasons across the two maps as conditions.' },
     ],
     examples: [
-      { level: 'correct', text: 'Silver City, because all the new roads and buildings mean the rain cannot soak in so more land flooded in my run than in the old picture, and there are way more homes and a hospital there now to get damaged.', why: 'Basis both; ST-F-013, ST-F-014, PROV-C3 asserted; cites-comparison.' },
+      { level: 'correct', text: 'Silver City, because all the new roads and buildings mean the rain cannot soak in so more land flooded in my run than in the old picture, and there are way more homes and a hospital there now to get damaged.', why: 'Basis both; ST-F-013, ST-F-014, ST-F-035 asserted; cites-comparison.' },
       { level: 'partially-correct', text: 'Silver City now because there are a lot more people living there.', why: 'Population-only (M2 ruling): MC-R-risk-is-people-only shown.' },
       { level: 'incorrect', text: 'The flood is the same size both times, the only difference is there are more people now.', why: 'MC-F-flood-size-fixed-by-storm; ST-F-014 denied.' },
       { level: 'off-topic-or-blank', text: 'Consider both changes in the likelihood of flooding.', why: 'copied-prompt.' },
@@ -369,7 +369,7 @@ export const OPEN = {
     claims: [
       ST018('the model showed (more acres, a longer flood, the map, the permeability layer)'),
       { id: 'ST-F-025', asserted_when: 'Separates confidence in what the model showed from confidence about a real flood (the model leaves things out; real life could differ; parks or green space might change it).', denied_when: 'Says the model shows exactly what would happen in real life.' },
-      { id: 'PROV-C3', source: 'C0', asserted_when: 'Gives the runoff mechanism (paved areas do not let water soak in) as the reason for being sure.', denied_when: 'Says paving does not change how water soaks in.' },
+      { id: 'ST-F-035', source: 'C0', asserted_when: 'Gives the runoff mechanism (paved areas do not let water soak in) as the reason for being sure.', denied_when: 'Says paving does not change how water soaks in.' },
       { id: 'PROV-C6', source: 'C0', asserted_when: 'Says parks or green space between the river and the city would lower flooding or damage (marked: proposal-not-approved).', denied_when: 'Says green space makes no difference.' },
     ],
     misconceptions: [{ id: 'MC-R-wait-for-certainty', looks_like: 'Says that because one cannot be sure, nothing can be decided or done.' }],
@@ -409,7 +409,7 @@ export const OPEN = {
     context: 'a3p4. Silver City run (heavy, long, high). Route 8 is in the bottom right corner of the map. Teacher Edition: Route 8 is blocked by water; homes and businesses there flood; people cannot drive in or out; people across the region may be cut off from the airport, hospital and other places.',
     run_dependent: true, prescribed_setup: 'Silver City; heavy rain, long storm, high starting water level.',
     claims: [
-      { id: 'PROV-C1', asserted_when: 'Says the flooded road affects people beyond the flooded spot: people across the region cannot get in, out or to places they need (hospital, airport, work, stores, school), supplies or help cannot arrive.', denied_when: 'Says only people living on or beside Route 8 are affected, or that the rest of the region is fine.' },
+      { id: 'ST-F-033', asserted_when: 'Says the flooded road affects people beyond the flooded spot: people across the region cannot get in, out or to places they need (hospital, airport, work, stores, school), supplies or help cannot arrive.', denied_when: 'Says only people living on or beside Route 8 are affected, or that the rest of the region is fine.' },
       { id: 'ST-F-022', asserted_when: 'Ties how bad it is to who or what depends on the road (many people, the hospital, the airport).', denied_when: 'Says it makes no difference who or what is cut off.' },
     ],
     misconceptions: [{ id: 'MC-F-only-flooded-places-affected', looks_like: 'Only the people whose homes or buildings on Route 8 are under water are affected.' }],
@@ -433,9 +433,9 @@ export const OPEN = {
       { id: 'CT-2.1', kind: 'E5', counts_when: 'Connects the map observation to consequences for people elsewhere.' },
     ],
     examples: [
-      { level: 'correct', text: 'Route 8 goes under water so nobody can drive on it, which means people in the rest of the city cannot get to the airport or hospital on that side.', why: 'P1 and P2; PROV-C1 asserted.' },
+      { level: 'correct', text: 'Route 8 goes under water so nobody can drive on it, which means people in the rest of the city cannot get to the airport or hospital on that side.', why: 'P1 and P2; ST-F-033 asserted.' },
       { level: 'partially-correct', text: 'The road floods.', why: 'P1 only.' },
-      { level: 'incorrect', text: 'Only the houses right on Route 8 get hurt, everybody else is fine.', why: 'MC-F-only-flooded-places-affected; PROV-C1 denied.' },
+      { level: 'incorrect', text: 'Only the houses right on Route 8 get hurt, everybody else is fine.', why: 'MC-F-only-flooded-places-affected; ST-F-033 denied.' },
       { level: 'off-topic-or-blank', text: 'I do not like floods.', why: 'Not about the question.' },
       { level: 'cannot-tell', text: 'It goes bad for them.', why: 'No road state, no clear who.' },
     ],
@@ -450,7 +450,7 @@ export const OPEN = {
     claims: [
       { id: 'ST-F-019', asserted_when: 'Says the levees kept water away from (protected) the hospital, or that levees keep water out.', denied_when: 'Says levees in general cannot keep water away. A report that this placement did not protect the hospital is NOT a denial: record it in hospital_outcome_reported.' },
       { id: 'ST-F-021', asserted_when: 'Says where the levees are matters, they must be long enough, or water went around their ends.', denied_when: 'Says it does not matter where levees are put.' },
-      { id: 'PROV-C4', source: 'C0', asserted_when: 'Says the levees make the bank higher so water stays in the river.', denied_when: 'Says levees do not change the height of the bank.' },
+      { id: 'ST-F-036', source: 'C0', asserted_when: 'Says the levees make the bank higher so water stays in the river.', denied_when: 'Says levees do not change the height of the bank.' },
     ],
     misconceptions: [],
     correctness: { mode: 'single', criteria: {
@@ -488,7 +488,7 @@ export const OPEN = {
       { id: 'ST-F-019', asserted_when: 'Says the levees kept water from the hospital (or that levees keep water away from what they protect).', denied_when: 'Says levees cannot keep water away. A report that these levees did not protect the hospital is recorded in hospital_outcome_reported, not as a denial.' },
       { id: 'ST-F-021', asserted_when: 'Says the location or length of the levees decided the result, or water went around their ends.', denied_when: 'Says location does not matter.' },
       { id: 'ST-F-023', asserted_when: 'Says the area across the river got more water or flooded more because of the levees (water was pushed or went to the other side).', denied_when: 'Says levees on one side cannot affect the other side. A report that the other side looked the same in this run is recorded in across_river_reported, not as a denial.' },
-      { id: 'PROV-C4', source: 'C0', asserted_when: 'Says the levees raise the bank so water stays in the river.', denied_when: 'Says the levees do not change how high the water must rise.' },
+      { id: 'ST-F-036', source: 'C0', asserted_when: 'Says the levees raise the bank so water stays in the river.', denied_when: 'Says the levees do not change how high the water must rise.' },
     ],
     misconceptions: [{ id: 'MC-F-levee-no-side-effect', looks_like: 'Says or implies in general that levees only help and cannot make anything worse elsewhere. Not coded for a mere report that the other side looked unchanged in this run.' }],
     correctness: { mode: 'single', criteria: {
@@ -653,7 +653,7 @@ export const OPEN = {
     paired_with: [{ id: '22375', relation: 'places chosen (multi-select)' }],
     claims: [
       { id: 'ST-F-022', asserted_when: 'Justifies the places by how many people use or depend on them (patients, students, travellers, residents, elderly people), or contrasts them with an empty place.', denied_when: 'Says a flood in an empty place harms as many people as one in a busy place.' },
-      { id: 'PROV-C1', asserted_when: 'Counts people beyond the flooded building: travellers stranded, staff who cannot get in, families who cannot visit, people who need the service.', denied_when: 'Says only the people inside the flooded places are affected.' },
+      { id: 'ST-F-033', asserted_when: 'Counts people beyond the flooded building: travellers stranded, staff who cannot get in, families who cannot visit, people who need the service.', denied_when: 'Says only the people inside the flooded places are affected.' },
     ],
     misconceptions: [
       { id: 'MC-F-only-flooded-places-affected', looks_like: 'Counts only the people inside the flooded buildings.' },
@@ -679,7 +679,7 @@ export const OPEN = {
       { id: 'CT-2.1', kind: 'E5', counts_when: 'Combines numbers of people with dependence beyond the site.' },
     ],
     examples: [
-      { level: 'correct', text: 'Lots of sick people are in the hospital and the doctors could not get to work, and the school has hundreds of kids, but nobody lives in the fields.', why: 'ST-F-022 and PROV-C1 asserted.' },
+      { level: 'correct', text: 'Lots of sick people are in the hospital and the doctors could not get to work, and the school has hundreds of kids, but nobody lives in the fields.', why: 'ST-F-022 and ST-F-033 asserted.' },
       { level: 'partially-correct', text: 'Because those places are important.', why: 'No people-based reason.' },
       { level: 'incorrect', text: 'Those are the places that get the deepest water.', why: 'Flood size only.' },
       { level: 'off-topic-or-blank', text: 'Explain your answer.', why: 'copied-prompt.' },
@@ -692,7 +692,7 @@ export const OPEN = {
     context: 'a5p2, extreme rain run. Teacher Edition: Brookside University is not flooded, but its students and staff are impacted: they cannot reach the airport, hospital or mall because of road closures, and friends and family across town are unreachable.',
     run_dependent: true, prescribed_setup: 'Silver City; extreme rain, very long storm, high starting water level.',
     claims: [
-      { id: 'PROV-C1', asserted_when: 'Says people at the university are affected even if it is not flooded (roads closed, cannot reach other places, cannot get home or to class, supplies or help cut off).', denied_when: 'Says they are not affected because the university did not flood.' },
+      { id: 'ST-F-033', asserted_when: 'Says people at the university are affected even if it is not flooded (roads closed, cannot reach other places, cannot get home or to class, supplies or help cut off).', denied_when: 'Says they are not affected because the university did not flood.' },
       { id: 'ST-F-022', asserted_when: 'Ties the size of the impact to how many people are at the university.', denied_when: 'Says the number of people there does not matter.' },
     ],
     misconceptions: [{ id: 'MC-F-only-flooded-places-affected', looks_like: 'Says they are fine because the university did not flood; or only describes harm if the buildings flood.' }],
@@ -716,9 +716,9 @@ export const OPEN = {
       { id: 'CT-4.1', kind: 'E5', counts_when: 'Applies the general idea (floods cut people off) to this place.' },
     ],
     examples: [
-      { level: 'correct', text: 'The university stays dry but the roads around it are under water, so students cannot get to the hospital or go home.', why: 'PROV-C1 asserted.' },
+      { level: 'correct', text: 'The university stays dry but the roads around it are under water, so students cannot get to the hospital or go home.', why: 'ST-F-033 asserted.' },
       { level: 'partially-correct', text: 'Their classrooms would get flooded and books ruined.', why: 'Direct impacts only.' },
-      { level: 'incorrect', text: 'It would not affect them because the university does not flood.', why: 'MC-F-only-flooded-places-affected; PROV-C1 denied.' },
+      { level: 'incorrect', text: 'It would not affect them because the university does not flood.', why: 'MC-F-only-flooded-places-affected; ST-F-033 denied.' },
       { level: 'off-topic-or-blank', text: 'I want to go to college.', why: 'Not about the question.' },
       { level: 'cannot-tell', text: 'Bad.', why: 'No impact described.' },
     ],
@@ -734,7 +734,7 @@ export const OPEN = {
       { id: 'ST-F-014', asserted_when: 'Says the development (more buildings and roads, less permeability) causes the bigger flood.', denied_when: 'Says development does not change the flooding.' },
       { id: 'ST-F-013', asserted_when: 'Judges risk by both the flood and the people or property.', denied_when: 'Says one of the two does not matter.' },
       { id: 'ST-F-028', asserted_when: 'Reads the change against the Flood Diamond: the other factors (rain, land, water table) are the same, only permeability changed.', denied_when: 'not applicable here.' },
-      { id: 'PROV-C3', source: 'C0', asserted_when: 'Gives the runoff mechanism.', denied_when: 'Says pavement soaks in water like fields.' },
+      { id: 'ST-F-035', source: 'C0', asserted_when: 'Gives the runoff mechanism.', denied_when: 'Says pavement soaks in water like fields.' },
       { id: 'PROV-C9', asserted_when: 'Says the flood lasts longer in Silver Metropolis.', denied_when: 'Says it lasts the same or less.' },
     ],
     misconceptions: [
@@ -785,7 +785,7 @@ export const OPEN = {
       { id: 'ST-F-031', asserted_when: 'Says the city still floods (is hard to protect) because of BOTH the extreme rain (too much water) AND the paved or developed ground.', denied_when: 'Says extreme rain and development make no difference to protecting the city.' },
       { id: 'ST-F-022', asserted_when: 'Judges effectiveness by protecting the places with the most people (hospital, school, homes) rather than empty places.', denied_when: 'not applicable here.' },
       { id: 'PROV-C8', source: 'C0', asserted_when: 'Reads the gauges: water over the bank or high at a gauge means flooding there.', denied_when: 'Reads a gauge the opposite way.' },
-      { id: 'PROV-C4', source: 'C0', asserted_when: 'Says the levees raise the banks but the water rose higher than them.', denied_when: 'Says levees do not change the bank height.' },
+      { id: 'ST-F-036', source: 'C0', asserted_when: 'Says the levees raise the banks but the water rose higher than them.', denied_when: 'Says levees do not change the bank height.' },
     ],
     misconceptions: [{ id: 'MC-F-levees-stop-all', looks_like: 'Says the levees kept the whole city or everyone dry in extreme rain, or that enough levees could.' }],
     correctness: { mode: 'single', criteria: {
@@ -871,7 +871,7 @@ export const OPEN = {
       { id: 'ST-F-028', asserted_when: 'Frames them as Flood Diamond factors (precipitation, permeability) acting together or moving to extremes.', denied_when: 'not applicable here.' },
       { id: 'ST-F-026', source: 'C0', asserted_when: 'Says heavier or extreme rain makes floods bigger or longer.', denied_when: 'Says more rain does not make floods bigger.' },
       { id: 'ST-F-014', source: 'C0', asserted_when: 'Says development or paving makes floods bigger.', denied_when: 'Says development does not change floods.' },
-      { id: 'PROV-C3', source: 'C0', asserted_when: 'Gives the runoff mechanism.', denied_when: 'Says pavement soaks in water.' },
+      { id: 'ST-F-035', source: 'C0', asserted_when: 'Gives the runoff mechanism.', denied_when: 'Says pavement soaks in water.' },
     ],
     misconceptions: [{ id: 'MC-F-levees-stop-all', looks_like: 'Says enough levees would still solve it.' }],
     correctness: { mode: 'single', criteria: {
@@ -897,7 +897,7 @@ export const OPEN = {
       { id: 'CT-2.1', kind: 'E5', counts_when: 'Synthesises the two factors.' },
     ],
     examples: [
-      { level: 'correct', text: 'Extreme rain dumps way more water, and with all the pavement it cannot soak in, so together there is more water than the levees can hold back.', why: 'P1, P2a, P3; ST-F-031 asserted; PROV-C3 asserted.' },
+      { level: 'correct', text: 'Extreme rain dumps way more water, and with all the pavement it cannot soak in, so together there is more water than the levees can hold back.', why: 'P1, P2a, P3; ST-F-031 asserted; ST-F-035 asserted.' },
       { level: 'partially-correct', text: 'Extreme rain means more water.', why: 'One factor; single_cause yes.' },
       { level: 'incorrect', text: 'Cities have drains so urbanization makes floods smaller.', why: 'Wrong direction for urbanization.' },
       { level: 'off-topic-or-blank', text: 'Explain how extreme rainfall and urbanization increases the challenge.', why: 'copied-prompt.' },
@@ -960,8 +960,8 @@ export const OPEN = {
     claims: [
       { id: 'ST-F-026', asserted_when: 'Names more or heavier rain, or a changing climate, as a cause.', denied_when: 'Says rain has nothing to do with it.' },
       { id: 'ST-F-014', asserted_when: 'Names building, paving or land-use change as a cause.', denied_when: 'Says building does not affect floods.' },
-      { id: 'PROV-C5', asserted_when: 'Says repeated big floods mean conditions changed, or that "500-year" is a likelihood that can come more often.', denied_when: 'Says 500-year floods come on a schedule.' },
-      { id: 'PROV-C2', source: 'C0', asserted_when: 'Says saturated or already-wet ground could not absorb the rain.', denied_when: 'Says wet ground absorbs more.' },
+      { id: 'ST-F-037', asserted_when: 'Says repeated big floods mean conditions changed, or that "500-year" is a likelihood that can come more often.', denied_when: 'Says 500-year floods come on a schedule.' },
+      { id: 'ST-F-034', source: 'C0', asserted_when: 'Says saturated or already-wet ground could not absorb the rain.', denied_when: 'Says wet ground absorbs more.' },
     ],
     misconceptions: [
       { id: 'MC-F-100yr-schedule', looks_like: 'It was bad luck because they are supposed to come once every 500 years.' },
@@ -1010,7 +1010,7 @@ export const OPEN = {
     context: 'a3p5, after a flash-flood video. The page says floods happen two ways: rivers overflow, and rain water stays on the surface when the ground cannot absorb it. Teacher Edition: low permeability makes rainwater build up quickly; such areas are more likely to flash flood.',
     claims: [
       { id: 'ST-F-014', asserted_when: 'Says lower permeability (pavement, development) makes flooding more likely or bigger.', denied_when: 'Says permeability makes no difference, or higher permeability floods more.' },
-      { id: 'PROV-C3', asserted_when: 'Says water cannot soak into low-permeability ground, so it stays on the surface or runs off and builds up.', denied_when: 'Says impermeable ground absorbs water.' },
+      { id: 'ST-F-035', asserted_when: 'Says water cannot soak into low-permeability ground, so it stays on the surface or runs off and builds up.', denied_when: 'Says impermeable ground absorbs water.' },
     ],
     misconceptions: [],
     correctness: { mode: 'single', criteria: {
@@ -1107,7 +1107,7 @@ export const OPEN = {
     context: 'a5p3. Image question: circle the areas of the Silver Metropolis map that changed most, and describe the drawing. A1 ties it loosely to ST-F-027 (the land change behind the future-map claim).',
     claims: [
       { id: 'ST-F-027', asserted_when: 'The description predicts or says the changes will make the same storm flood worse.', denied_when: 'Says the changes will not change flooding.' },
-      { id: 'PROV-C3', source: 'C0', asserted_when: 'Says the new pavement or buildings will stop water soaking in.', denied_when: 'Says pavement soaks in water.' },
+      { id: 'ST-F-035', source: 'C0', asserted_when: 'Says the new pavement or buildings will stop water soaking in.', denied_when: 'Says pavement soaks in water.' },
     ],
     misconceptions: [],
     correctness: { mode: 'single', criteria: {
@@ -1153,7 +1153,7 @@ export const OPEN = {
       { id: 'ST-F-014', asserted_when: 'Proposes less building or paving (or more permeable ground) because development makes floods bigger.', denied_when: 'Says development does not matter.' },
       { id: 'PROV-C6', asserted_when: 'Proposes parks or green space by the river as a buffer (marked: proposal-not-approved).', denied_when: 'Says green space makes no difference.' },
       { id: 'PROV-C8', source: 'C0', asserted_when: 'Proposes river gauges or monitoring to warn when the river is high.', denied_when: 'not applicable here.' },
-      { id: 'PROV-C4', source: 'C0', asserted_when: 'Explains a levee as raising the bank.', denied_when: 'not applicable here.' },
+      { id: 'ST-F-036', source: 'C0', asserted_when: 'Explains a levee as raising the bank.', denied_when: 'not applicable here.' },
     ],
     misconceptions: [],
     correctness: { mode: 'single', criteria: {
@@ -1199,7 +1199,7 @@ export const OPEN = {
     context: 'a2p5, with the Lab water model (a simulation the student operates). How the height of the water table contributes to the likelihood of flooding. Teacher Edition: a low water table lets the ground absorb a lot; a high one means less absorption before saturation, so flooding is more likely.',
     claims: [
       { id: 'ST-F-011', asserted_when: 'Says a higher water table makes flooding more likely (even with less rain).', denied_when: 'Says the water table height does not matter, or a higher table makes flooding less likely.' },
-      { id: 'PROV-C2', asserted_when: 'Says with a high water table the ground is already full or saturated, so it cannot absorb the rain.', denied_when: 'Says ground that is already wet can still soak up as much rain.' },
+      { id: 'ST-F-034', asserted_when: 'Says with a high water table the ground is already full or saturated, so it cannot absorb the rain.', denied_when: 'Says ground that is already wet can still soak up as much rain.' },
     ],
     misconceptions: [{ id: 'MC-F-start-water-irrelevant', looks_like: 'How wet the ground already is does not matter; only the storm does.' }],
     correctness: { mode: 'single', criteria: {
@@ -1222,7 +1222,7 @@ export const OPEN = {
     context: 'a3p3, no simulation: comparing the Silverton map (1800s) with Silver City (today). Would urban development increase the likelihood of flooding? Teacher Edition: yes; paved roads, parking lots and buildings by the river cannot soak up water, so more flooding. A prediction tested on a3p4 (pairs with 22324, 22327 for revisions).',
     claims: [
       { id: 'ST-F-014', asserted_when: 'Predicts development increases flooding, for a reason about the ground or the water.', denied_when: 'Predicts development will not change flooding.' },
-      { id: 'PROV-C3', asserted_when: 'Gives the runoff mechanism.', denied_when: 'Says pavement soaks up water.' },
+      { id: 'ST-F-035', asserted_when: 'Gives the runoff mechanism.', denied_when: 'Says pavement soaks up water.' },
     ],
     misconceptions: [{ id: 'MC-F-flood-size-fixed-by-storm', looks_like: 'No: the storm decides the flood, the map does not.' }],
     correctness: { mode: 'single', criteria: {
@@ -1245,7 +1245,7 @@ export const OPEN = {
     context: 'a4p3, a video of a flood on a sunny day. How can flooding happen after it stops raining? Teacher Edition: water from upstream keeps flooding as it flows down river. Teacher tip: the Flood Explorer does not address what happens up river. The module\'s only direct ask for ST-F-032.',
     claims: [
       { id: 'ST-F-032', asserted_when: 'Says flooding goes on or starts after the rain stops because water is still coming down the river (from upstream, from rain that fell elsewhere, runoff still reaching the river).', denied_when: 'Says flooding cannot happen after the rain stops.' },
-      { id: 'PROV-C2', source: 'C0', asserted_when: 'Says the ground is saturated so the water cannot soak in and stays.', denied_when: 'Says the ground soaks it all up once the rain stops.' },
+      { id: 'ST-F-034', source: 'C0', asserted_when: 'Says the ground is saturated so the water cannot soak in and stays.', denied_when: 'Says the ground soaks it all up once the rain stops.' },
     ],
     misconceptions: [{ id: 'MC-F-floods-stop-with-rain', looks_like: 'When the rain stops the flood is over (rejects the premise).' }],
     correctness: { mode: 'single', criteria: {
@@ -1268,7 +1268,7 @@ export const OPEN = {
     paired_with: [{ id: '22354', relation: 'Flood Diamond side chosen' }],
     claims: [
       { id: 'ST-F-019', asserted_when: 'Says a levee keeps water away from the places behind it.', denied_when: 'Says levees cannot keep water out.' },
-      { id: 'PROV-C4', asserted_when: 'Says a levee raises the bank or changes the topography, so the water must rise higher before it floods the land behind.', denied_when: 'Says a levee does not change the height the water must reach.' },
+      { id: 'ST-F-036', asserted_when: 'Says a levee raises the bank or changes the topography, so the water must rise higher before it floods the land behind.', denied_when: 'Says a levee does not change the height the water must reach.' },
     ],
     misconceptions: [],
     correctness: { mode: 'single', criteria: {
@@ -1292,7 +1292,7 @@ export const OPEN = {
       { id: 'ST-F-026', asserted_when: 'Says warming brings heavier or more frequent rain, so floods are bigger or more frequent.', denied_when: 'Says climate change does not affect floods.' },
       { id: 'ST-F-031', asserted_when: 'Adds that development together with heavier rain makes places harder to protect.', denied_when: 'not applicable here.' },
       { id: 'ST-F-011', asserted_when: 'Says more rain keeps the water table high, raising flood likelihood.', denied_when: 'Says the water table does not matter.' },
-      { id: 'PROV-C2', source: 'C0', asserted_when: 'Says saturated ground cannot absorb more rain.', denied_when: 'Says wet ground absorbs more.' },
+      { id: 'ST-F-034', source: 'C0', asserted_when: 'Says saturated ground cannot absorb more rain.', denied_when: 'Says wet ground absorbs more.' },
     ],
     misconceptions: [
       { id: 'MC-R-climate-only-warming-or-weird', looks_like: 'Climate change means only warming, or causes unrelated things (earthquakes, acid rain).' },

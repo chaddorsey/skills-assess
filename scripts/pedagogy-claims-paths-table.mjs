@@ -40,8 +40,12 @@ export const inputsOf = (short) => ({
 // Requires edges the owner's review of G4 may not cover, each with the words of the authored file that say so
 // (dependencies-<sim>.json `review.applied`). Empty since 2026-12-03 (plan 012 G10b): the one entry, DE-W-26
 // ("Not established: whether the answer covers DE-W-26"), was dropped by the owner ("1) drop it") and the edge
-// removed from dependencies-wildfire.json, so nothing awaits review.
-export const AWAITING_REVIEW = {};
+// removed from dependencies-wildfire.json, so nothing awaited review until 2026-12-05. Plan 015 unit A2c
+// (2026-12-05) entered three inferred requires edges with the owner-approved statements ST-F-034, 035 and 036
+// (the mechanisms under ST-F-011, 014 and 019, drafted in A2b); the owner has not reviewed them, so they are
+// listed here and gate nothing (decision D4) until the owner does.
+const A2C_PENDING = 'Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26';
+export const AWAITING_REVIEW = { 'DE-F-24': A2C_PENDING, 'DE-F-25': A2C_PENDING, 'DE-F-26': A2C_PENDING };
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 

@@ -45,10 +45,10 @@
   "prescribed_setup": null,
   "claims": [
     {
-      "id": "PROV-C5",
-      "statement": "Recurrence: a '500-year' (or '100-year') flood names a likelihood, not a schedule; bigger floods are rarer; several large floods close together mean the conditions have changed, so another can come soon.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-037",
+      "statement": "A 500-year flood has a small chance of happening every year, so two can come close together.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0",
       "asserted_when": "Says another big flood can or is likely to come soon because the name is a likelihood not a schedule, because several came close together recently, or because conditions have changed (the trend will continue).",
       "denied_when": "Says a 500-year flood happens only once in 500 years (or so many have happened that the next is far off), so not soon.",
@@ -78,10 +78,10 @@
       "hedged_when": "As SCHEME.md section 3: stated as only possible or uncertain, or both asserted and denied (note \"contradictory\")."
     },
     {
-      "id": "PROV-C2",
-      "statement": "Saturation: when the ground is already full of water, rain cannot soak in, so it runs off and floods.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-034",
+      "statement": "When the ground is already full of water, new rain cannot soak in, so it floods the land.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0 (not in A1's map for this question; the answer can plainly state it)",
       "asserted_when": "Says the ground is full or saturated so it cannot soak up more rain, making floods likelier.",
       "denied_when": "Says wet ground soaks up more water and so prevents floods.",
@@ -93,14 +93,14 @@
     {
       "id": "MC-F-100yr-schedule",
       "node_text": "A 100-year flood comes once every 100 years on a schedule, so after one has just happened another is unlikely, and after a long quiet spell one is due (our wording)",
-      "statement": null,
+      "statement": "ST-F-038",
       "source": "A1 map (direct: the reason for a 'No')",
       "looks_like": "A 500-year flood comes once every 500 years on a schedule."
     },
     {
       "id": "MC-R-event-due",
       "node_text": "After a big flood or earthquake another cannot happen soon, or after a long gap one is \"due\"; streaks must end (our wording)",
-      "statement": null,
+      "statement": "ST-F-039",
       "source": "A1 map (direct: same)",
       "looks_like": "So many floods just happened that the streak must end; or a flood is not due for a long time."
     }
@@ -185,14 +185,15 @@
   "authoring_flags": [],
   "reveal_entries": [
     "ST-F-026",
-    "ST-F-011"
+    "ST-F-011",
+    "ST-F-034"
   ],
   "invented_examples": [
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "correct",
       "text": "Yes. It has already happened four times in a short time, so \"500 year\" is just how likely it is, not a timetable, and it is raining more there now.",
-      "why": "PROV-C5 and ST-F-026 asserted."
+      "why": "ST-F-037 and ST-F-026 asserted."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",
@@ -204,7 +205,7 @@
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "incorrect",
       "text": "No, it is a 500 year flood so it will not come again until 500 years from now.",
-      "why": "MC-F-100yr-schedule; PROV-C5 denied."
+      "why": "MC-F-100yr-schedule; ST-F-037 denied."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",

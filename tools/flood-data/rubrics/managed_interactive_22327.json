@@ -72,10 +72,10 @@
       "hedged_when": "As SCHEME.md section 3: stated as only possible or uncertain, or both asserted and denied (note \"contradictory\")."
     },
     {
-      "id": "PROV-C3",
-      "statement": "Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface.",
-      "provisional": true,
-      "provisional_status": "owner-approved-awaiting-store-id",
+      "id": "ST-F-035",
+      "statement": "Rain soaks into farmland, but on pavement it cannot soak in, so it runs off.",
+      "provisional": false,
+      "provisional_status": null,
       "source": "C0 (not in A1's map for this question; the answer can plainly state it)",
       "asserted_when": "Gives the runoff mechanism: pavement, roads or buildings stop rain soaking in, so water stays on the surface or runs off.",
       "denied_when": "Says pavement soaks up water as well as fields do.",
@@ -200,14 +200,15 @@
   ],
   "authoring_flags": [],
   "reveal_entries": [
-    "ST-F-014"
+    "ST-F-014",
+    "ST-F-035"
   ],
   "invented_examples": [
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",
       "level": "correct",
       "text": "Silver City, because all the new roads and buildings mean the rain cannot soak in so more land flooded in my run than in the old picture, and there are way more homes and a hospital there now to get damaged.",
-      "why": "Basis both; ST-F-013, ST-F-014, PROV-C3 asserted; cites-comparison."
+      "why": "Basis both; ST-F-013, ST-F-014, ST-F-035 asserted; cites-comparison."
     },
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",

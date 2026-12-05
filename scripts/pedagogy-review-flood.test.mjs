@@ -41,9 +41,10 @@ test('the flood generator is byte-identical on two runs, also through the comman
 });
 
 // Plan 012 G2b (2026-12-03): 31 -> 32, ST-F-032 approved by the owner (recorded in an addendum to the filled sheet).
-test('the flood sheet has 32 statement rows and the ask rows, all decisions empty, each statement with a claim kind or about label', () => {
+// Plan 015 A2c (2026-12-05): 32 -> 41, ST-F-033 to ST-F-041 approved by the owner (flood-statements-additions-2026-12-05.md).
+test('the flood sheet has 41 statement rows and the ask rows, all decisions empty, each statement with a claim kind or about label', () => {
   const { statements, asks } = buildRows('flood');
-  assert.equal(statements.length, 32);
+  assert.equal(statements.length, 41);
   assert.ok(statements.every((s) => s.id.startsWith('ST-F-')));
   assert.ok(statements.every((s) => /^(claim|about): [a-z-]+$/.test(s.claim)), 'every statement has claim: <kind> or about: <label>');
   assert.ok(asks.length >= 9);
@@ -51,9 +52,9 @@ test('the flood sheet has 32 statement rows and the ask rows, all decisions empt
   const wild = buildRows().asks.map((a) => a.id);
   assert.ok(asks.every((a) => !wild.includes(a.id)), 'flood ask ids never collide with wildfire ask ids');
   const { rows } = parseSheet(flood());
-  assert.equal(rows.length, 32 + asks.length);
+  assert.equal(rows.length, 41 + asks.length);
   assert.ok(rows.every((r) => r.decision === '' && r.newWording === '' && r.reviewer === ''));
-  assert.equal(rows.filter((r) => r.id.startsWith('ST-F-')).length, 32);
+  assert.equal(rows.filter((r) => r.id.startsWith('ST-F-')).length, 41);
 });
 
 test('the flood reader rejects the blank sheet naming the first blank row, and writes nothing', () => {
