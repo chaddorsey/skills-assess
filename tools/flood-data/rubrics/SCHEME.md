@@ -1,8 +1,10 @@
 # The common code scheme for flood answers (plan 015, unit C0)
 
 Plan 015 unit C0, drafting half. Written 2026-12-05 by the C0 agent (Claude Opus 5.5) in worktree
-`~/.hazbot-worktrees/claims-map`, branch `flood-chooser`. **Written from curriculum sources only. No student answer was
-read.** The plan's revision against a small development sample is a separate unit. **NOT reviewed by the owner.**
+`~/.hazbot-worktrees/claims-map`, branch `flood-chooser`. **Written from curriculum sources only, before any student
+answer was read.** Revised once by unit C0b (2026-12-05) after trying the open and image rubrics on a development sample
+of 30 students' real answers: the changes to this file are marked "C0b" and are recorded, with counts and without quoting
+any answer, in `docs/analysis/flood-data/C0b-rubric-revision.md`. **NOT reviewed by the owner.**
 Plan 015 governs; where this file and the plan differ, the plan wins.
 
 Files in `tools/flood-data/rubrics/`:
@@ -52,6 +54,11 @@ A coder writes, for one version of one answer, exactly these fields. Codes are w
 | question-specific fields | as the rubric defines, each a closed list | as defined |
 | `coder_confidence` | `high`, `low` | one |
 | `flag_personal_info` | yes or no | one |
+| `reports_technical_problem` | yes or no (C0b) | one |
+
+**C0b: `reports_technical_problem`** is yes when the answer says the simulation, the model or an image did not work, lagged, would not play or could not be seen. It is coded whatever the response status (such answers are often `dont-know` or in another language). It exists so that unit D1 does not read such an answer as a misreading of a run; it occurred for more than one development student.
+
+**C0b: reading an answer against its paired choice.** Many answers to "explain your answer" questions name no area, time or option: the student relies on the choice made in the paired question, which the coder is given. When the text names none, read it as explaining the paired choice, and judge correctness with that choice. When the text names a different one from the paired choice, code what the text says and add `other_idea_note: contradicts paired choice`.
 
 **Code each version blind.** A coder codes each saved version on its own, without the codes of the other versions of
 the same answer and without the student's other answers, except where a rubric names a **paired question** whose
@@ -67,7 +74,7 @@ Decide `response_status` first. Only `substantive` and `non-english` answers are
 |---|---|---|
 | `blank` | empty, whitespace, punctuation only, or a single character | `correctness = off-topic-or-blank`, every claim `not-addressed`, `support = none`, every list empty, every part absent, `single_cause = not-applicable`. Nothing else. |
 | `dont-know` | "I don't know", "not sure", "idk", "?" with nothing else | As `blank`. Kept apart from blank because "I do not know" is a statement about the student's state. |
-| `copied-prompt` | the prompt's text, or its first sentence, copied with nothing added (allow changed capitals, punctuation, one or two words) | As `blank`. **A claim stated by the prompt is not the student's claim** (22250's prompt says more than one area flooded). If something is added to copied text, the status is `substantive` and only the added part is coded. |
+| `copied-prompt` | the prompt's text, or its first sentence, or (C0b) the text of one of the question's options, copied with nothing added (allow changed capitals, punctuation, one or two words) | As `blank`. **A claim stated by the prompt is not the student's claim** (22250's prompt says more than one area flooded). If something is added to copied text, the status is `substantive` and only the added part is coded. |
 | `refers-elsewhere` | "see above", "same as before", "look at my snapshot" with nothing else | `correctness = cannot-tell`; claims `not-addressed`; `support = none`. The coder does not look up the other answer. |
 | `joke-or-refusal` | a joke, an insult, a refusal, a nonsense string, a meme with no attempt at the question | As `blank`. **If a joke answer also carries a real claim about floods, the status is `substantive`** and the claim is coded; the joke is ignored. |
 | `non-english` | the answer is in another language | Code it fully if the coder reads the language reliably; set `coder_confidence = low` if not sure. Never translate the answer into any output. If the coder cannot read it, status stays `non-english`, `correctness = cannot-tell`, claims `not-addressed`. |
@@ -82,6 +89,8 @@ completeness parts are absent. A short answer that does not answer the question 
 the rubric says so, otherwise `cannot-tell`.
 
 **Spelling, grammar and typing errors** never change a code. Code what the student plainly means.
+
+**C0b: generic or pasted text.** A noticeable share of development answers read as general text not written about this module: polished definitions, lists of causes for a real city or river elsewhere, an answer that belongs to another question, an assistant's boilerplate that answers nothing, or the same text in two questions. The coder never judges who wrote an answer and there is no status for it. Code what the text says, for this question: a general statement that bears on the question is coded like any other (it usually lacks the run evidence and the specifics the rubric asks for); text about another place or another question, and boilerplate that answers nothing, are `substantive` with `correctness = off-topic-or-blank`. A fragment cut off mid-sentence is coded on what it states.
 
 ## 3. `claims`: stance toward each candidate claim
 
@@ -105,6 +114,7 @@ asserting and as denying that claim. The general rules:
   `other_idea_note: contradictory`). The filler "I think" alone does **not** make a claim hedged. A modal that is part
   of the claim's own wording is not a hedge ("a levee **can** keep water away").
 - **`not-addressed`**: anything else.
+- **C0b: a hedge changes the stance, not the correctness**, unless the rubric says otherwise. On questions whose claim is itself a likelihood (will these areas flood again, could another big flood come soon, how might the levee have made it worse) "could", "possible", "a chance" and "likely" are the claim's own wording, not a hedge.
 - **A report of what happened in the student's own run is not a general denial.** "My levees did not keep the hospital
   dry" reports one placement; it does not deny ST-F-019 ("a levee **can** keep water away"). Rubrics give such reports
   their own question-specific fields (for example `hospital_outcome_reported`), so later units can compare the report
@@ -294,10 +304,11 @@ experience, each with A1's strength (`direct`, `partial`, `loose`).
   anywhere and never used as examples. (Nothing is quoted from any answer in any case: handling rule 2.)
 - No coder output ever contains the answer's words. Notes paraphrase.
 
-## 13. Known limits of this scheme (before any real answer)
+## 13. Known limits of this scheme
 
-- No rubric has met a real answer. Every criterion is a reading of the curriculum and our store; the development
-  sample may change any of them.
+- Before C0b no rubric had met a real answer. C0b tried the 38 open and image rubrics on 30 development students'
+  answers and revised 27; its judgements of which fields look unreliable are in `C0b-rubric-revision.md`. Those 30
+  students are excluded from every later reliability sample.
 - Reliability is unknown until unit C1. The hardest fields are expected to be `hedged` against `asserted`,
   `partially-correct` against `incorrect`, and `support` on short answers.
 - Image questions code text only. Where the prompt does not ask for a description (22256, 22362, 22394), most answers

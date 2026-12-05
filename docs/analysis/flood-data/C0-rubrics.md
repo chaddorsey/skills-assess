@@ -2,7 +2,7 @@
 
 Plan 015, unit C0, drafting half. Written 2026-12-05 by the C0 agent (Claude Opus 5.5) in worktree `~/.hazbot-worktrees/claims-map`, branch `flood-chooser`. **Generated** by `tools/flood-data/rubrics/build.mjs` from the authored content and `tools/flood-data/question-map.json`; do not edit by hand.
 
-**No student answer was read.** Every rubric is drawn from the authoring (prompts, options, keys, feedback, Teacher Edition exemplars and tips), the teacher materials and our store. Every example answer below is **INVENTED** by the C0 agent to show where the boundaries lie; none is real. The Teacher Edition text quoted is curriculum text. **Not reviewed by the owner; reliability unknown until unit C1.**
+Every rubric was drawn from the authoring (prompts, options, keys, feedback, Teacher Edition exemplars and tips), the teacher materials and our store **before any student answer was read** (unit C0). Unit C0b then tried the open and image rubrics once against a development sample of 30 students' real answers and revised 27 of the 38; each revised rubric shows version C0b-1 and its changes, described without quoting any answer (record: `docs/analysis/flood-data/C0b-rubric-revision.md`). Every example answer below is **INVENTED** by the C0 agent to show where the boundaries lie; none is real, and C0b added none. The Teacher Edition text quoted is curriculum text. **Not reviewed by the owner; reliability unknown until unit C1.**
 
 The code scheme (what every value means, how awkward answers are handled, how revisions are classified) is `tools/flood-data/rubrics/SCHEME.md`. The machine-readable rubrics are `tools/flood-data/rubrics/managed_interactive_<id>.json`.
 
@@ -35,6 +35,8 @@ The code scheme (what every value means, how awkward answers are handled, how re
 
 **Prompt:** More than one area on the map flooded. Explain why these areas flooded in addition to the one you predicted.
 
+Rubric version: C0b-1. **C0b change:** Elevation, height, slope or "the topography" named as what decides, without saying which way (no low or flat), now goes to partially-correct, not cannot-tell; cannot-tell keeps the bare one-word answer and answers that only say the areas are like the predicted one or name no feature. ST-F-001 is not asserted without a direction.
+
 - Teacher Edition, exemplar: The other areas that flooded had similar topography to the area that I chose. They were all low-lying flat areas next to the river.
 - Context: a1p7. The student ran one prescribed storm on Silverton (heavy rain, long storm, medium starting water level) to check the prediction made on a1p6 (22246, key: area C, the flat low area). The prompt itself states that more than one area flooded.
 - Coded: The whole answer text.
@@ -53,10 +55,10 @@ The code scheme (what every value means, how awkward answers are handled, how re
 Correctness:
 
 - `correct`: Explains the other flooded areas by their topography in ST-F-001's sense: low, low-lying or flat land (at about the river's level), with or without nearness to the river.
-- `partially-correct`: A true but incomplete spatial reason: only that the areas are near or next to the river; or only that water "spread out" there; or a topography reason with a wrong extra reason alongside.
+- `partially-correct`: A true but incomplete spatial reason: only that the areas are near or next to the river; or only that water "spread out" there; or a topography reason with a wrong extra reason alongside. C0b: also elevation, height, slope or topography named as what decides without saying which way (ST-F-001 then not-addressed).
 - `incorrect`: No reason about WHERE (only "it rained a lot", "the river overflowed"), or a wrong reason (high or steep ground floods first; people or buildings made it flood; the model is random).
 - `off-topic-or-blank`: Set by response_status, or an answer about something other than why the areas flooded.
-- `cannot-tell`: A vague locator with no feature named ("because of where they are", "because of the land there") that could mean height or something else.
+- `cannot-tell`: A locator with no feature named (where they are; that they resemble the predicted area) that could mean height or something else.
 
 Completeness: P1 names a land-shape feature of the flooded areas (low, flat, elevation, slope) (required); P2 names nearness to the river; P3 relates the other areas to the predicted one (similar ground, same as the one I chose).
 
@@ -78,6 +80,8 @@ INVENTED example answers (not real):
 
 **Prompt:** Using topography, explain why some areas along the river flooded and not others.
 
+Rubric version: C0b-1. **C0b change:** Same boundary as 22250: topography, elevation or height named as what decides without a direction moves from cannot-tell to partially-correct when it is stated as a reason; cannot-tell is kept for the bare word alone and for answers whose referent cannot be told (which areas the stated height belongs to).
+
 - Teacher Edition, exemplar: Similar to the situation in Silverton from the Flood Explorer, the low-lying flat areas near the river in this part of Omaha also flooded. The areas that are on higher ground and up steep slopes don't flood as easily.
 - Context: a1p8. A satellite picture of the Missouri River at Omaha. The page text says topography decides which areas flood and changes very little over time. The student ran the a1p7 model one page earlier.
 - Coded: The whole answer text.
@@ -89,10 +93,10 @@ INVENTED example answers (not real):
 Correctness:
 
 - `correct`: Uses topography: the flooded areas are low or flat land near the river, and/or the dry areas are higher or steeper.
-- `partially-correct`: Topography named but vague about direction ("because of the topography", "the slope") with nearness to the river; or nearness to the river only.
+- `partially-correct`: Topography, elevation, height or slope named as what decides, without saying which way (with or without nearness to the river); or nearness to the river only.
 - `incorrect`: Does not use topography (only soil, buildings, rain), or uses it the wrong way round (high or steep land floods).
 - `off-topic-or-blank`: Set by response_status, or not about why some areas flooded.
-- `cannot-tell`: Names topography with no direction and nothing else ("it was the topography").
+- `cannot-tell`: The bare word ("Topography.") with nothing else, or a height or slope stated where the coder cannot tell which areas it belongs to (flooded or dry).
 
 Completeness: P1 flooded areas are low or flat (required); P2 areas not flooded are higher or steeper; P3 nearness to the river.
 
@@ -114,6 +118,8 @@ INVENTED example answers (not real):
 
 **Prompt:** Explain why, or why not, these same areas are likely to flood in the future.
 
+Rubric version: C0b-1. **C0b change:** The prediction (P1) may be implied: a reason that only makes sense as a yes (the land has not changed, the areas are still low or flat) counts as stating that the areas will flood again, and the paired yes/no 22257 is supplied. That the land or the areas do not change counts as the topography reason (P3 satisfies P2). The draft sent these answers to partially-correct for not restating the yes.
+
 - Teacher Edition, exemplar: These same areas are likely to flood again because they are close to the river. In addition, they are low areas which means water from higher elevations will flow into these areas.
 - Context: a1p8. Follows the yes/no 22257 ("Is it likely that the same areas will flood again in the next heavy rainstorm?", key: Yes). The page says topography changes very little over time.
 - Coded: The whole answer text.
@@ -131,13 +137,13 @@ INVENTED example answers (not real):
 
 Correctness:
 
-- `correct`: Says they are likely to flood again AND gives a topography reason (low, flat, near the river; the land does not change).
+- `correct`: Says they are likely to flood again AND gives a topography reason (low, flat, near the river; the land does not change). C0b: the yes may be implied by the reason (see P1); "the land does not change" is a topography reason.
 - `partially-correct`: Says likely again with a reason that is only the past ("they flooded before") or only rain; or gives the topography reason but leaves the prediction hedged or unstated.
 - `incorrect`: Says they are not likely to flood again, or gives a schedule or "already happened" reason.
 - `off-topic-or-blank`: Set by response_status, or not about whether these areas flood again.
 - `cannot-tell`: States a yes or no with a reason the coder cannot read either way.
 
-Completeness: P1 states whether the areas are likely to flood again (required); P2 gives a topography reason (required); P3 notes the land changes little over time.
+Completeness: P1 states whether the areas are likely to flood again (stated, or implied by a reason that only makes sense as a yes or no; the paired 22257 choice is supplied) (required); P2 gives a topography reason (low, flat, near the river; or that the land or the areas stay the same) (required); P3 notes the land changes little over time.
 
 Support possible: cites-comparison, cites-own-run, cites-given-material, mechanism-only, assertion-only, none. Single cause for several factors: not applicable. Factors expected: land-shape, rain-amount. Reasoning expected (A1): explain-cause.
 
@@ -158,6 +164,8 @@ INVENTED example answers (not real):
 
 **Prompt:** From the investigations you conducted with the model, how do the Amount of Rain and Storm Duration affect the likelihood that people in the Silverton area will experience flooding?
 
+Rubric version: C0b-1. **C0b change:** Wording that the two factors combine, act together or multiply, with no statement that one factor alone is not enough, is now placed: partially-correct (relation_form additive). An answer that puts a third factor (the starting water level) in place of the two asked about is incorrect. Saying that either factor alone, if large enough, makes a flood is the misconception (incorrect); saying that either factor alone raises the likelihood is additive (partially-correct).
+
 - Teacher Edition, exemplar: From the investigations in the model, I found that the Storm Duration and Amount of Rain are connected in the way that they affect the risk of flooding to people in the Silverton area. Heavy rain does not cause flooding unless it continues for a medium to long Storm Duration, and a long Storm Duration doesn't cause flooding if there is only a light rain falling. It takes a combination of amount and duration of rain to increase the risk of flooding in Silverton.
 - Context: a2p1. After the student's own runs varying rain amount and storm duration (water level held at medium). Teacher Edition exemplar: the two are connected; heavy rain does not flood unless the storm lasts medium to long, and a long storm does not flood with light rain; it takes a combination. The summary-table guide adds: light rain never resulted in a flood.
 - Coded: The whole answer text.
@@ -175,9 +183,9 @@ INVENTED example answers (not real):
 
 Correctness:
 
-- `correct`: Both factors raise the likelihood of flooding AND the answer says they depend on each other (one alone is not enough; heavy-but-short or light-but-long does not flood; it takes both).
-- `partially-correct`: Both factors named as raising flooding, but independently ("more rain and longer storms mean more floods"); or one factor's effect described correctly and the other not mentioned.
-- `incorrect`: One factor alone decides (shows either misconception); a factor has the wrong direction (more rain, less flooding); or neither matters.
+- `correct`: Both factors raise the likelihood of flooding AND the answer says they depend on each other (one alone is not enough; heavy-but-short or light-but-long does not flood; it takes both). C0b: the dependence must be stated (one alone is not enough, or a heavy-but-short or light-but-long case that does not flood); "combined" alone is not enough.
+- `partially-correct`: Both factors named as raising flooding, but independently ("more rain and longer storms mean more floods"); or one factor's effect described correctly and the other not mentioned. C0b: includes "combined", "together" or "multiplied" wording that never says one factor alone is not enough (relation_form additive), and either factor alone said to raise the likelihood.
+- `incorrect`: One factor alone decides (shows either misconception); a factor has the wrong direction (more rain, less flooding); or neither matters. C0b: also either factor alone said to be enough for a flood, and answers that put another factor (the starting water level) in place of the two asked about.
 - `off-topic-or-blank`: Set by response_status, or not about rain and duration.
 - `cannot-tell`: Names both with no direction or relation ("they both affect it in different ways").
 
@@ -201,6 +209,8 @@ INVENTED example answers (not real):
 ### 22269 (a2p1, open response, same-page a2p1)
 
 **Prompt:** Set the amount of rain to heavy and starting water level to medium . Don’t change these! Experiment with different “storm durations” Under which storm duration does heavy rain not lead to flooding?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, exemplar: Heavy rain with a short duration does not produce flooding.
 - Context: a2p1, the only placement where the student chooses the storm. This prompt holds heavy rain and a medium starting water level and asks the student to vary the storm duration (short, medium, long; Very Long is not offered on a2p1). Teacher Edition: heavy rain with a short duration does not flood.
@@ -245,6 +255,8 @@ INVENTED example answers (not real):
 
 **Prompt:** Use the snapshot to explain your answer to Question 21.
 
+Rubric version: C0b-1. **C0b change:** Correctness now reads the area from the paired choice 22300 when the text names none. Two cases the draft did not place: gauge 1 with any reason is incorrect (the undeveloped area holds nothing to damage); gauge 2 without both kinds of reason is incorrect. The shared risk_basis rules (conditional flooding is not a flooding reason; damage alone is not a population reason) apply.
+
 - Teacher Edition, exemplar: The area with the most risk of flood damage is definitely around Gauge 3. This is an area where people live. Homes and roads will be flooded. Also, the General Store is right next to the river and is going to flood! People may be trapped in their homes or unable to get to the store. If the starting water table was lower, the store is less likely to flood.
 - Context: a2p6. Explains the choice made in 22300 ("Question 21": which area is at the highest risk of flood damage at a medium starting water level, considering likelihood and damage; key: near the edge of Silverton, gauge 3) using the student's snapshot. The page prescribes heavy rain, medium storm, three runs at low, medium and high water level, and the three gauges.
 - Coded: The whole answer text.
@@ -263,11 +275,11 @@ INVENTED example answers (not real):
 | MC-R-risk-is-flood-size-only | ST-F-012 | The reason is only that the area floods the most or the water is highest there, with nothing about people or property (often with gauge 1). |
 | MC-R-risk-is-people-only | ST-F-016 | The reason is only that people live there, with nothing about whether or how much it floods. |
 
-Correctness:
+Correctness (C0b: when the text names no area, time or option, read it as explaining the paired choice supplied with it; when the text names a different one from the paired choice, code what the text says and add other_idea_note "contradicts paired choice".):
 
 - `correct`: Explains gauge 3 (the town) with both a flooding reason (the snapshot or gauge shows water at or over the bank there) and a people-or-property reason.
-- `partially-correct`: Gauge 3 with only one of the two reasons; or gauge 2 (the farm) justified by both flooding and property.
-- `incorrect`: Gauge 1 justified by flood size alone; "no risk anywhere"; or a reason that contradicts the choice.
+- `partially-correct`: Gauge 3 with only one of the two reasons; or gauge 2 (the farm) justified by both flooding and property. C0b: damage stated only as conditional on a flood is a people-or-property reason only (risk_basis rule b).
+- `incorrect`: Gauge 1 justified by flood size alone; "no risk anywhere"; or a reason that contradicts the choice. C0b: gauge 1 with any reason (the undeveloped area holds nothing to damage); gauge 2 with fewer than both kinds of reason.
 - `off-topic-or-blank`: Set by response_status, or not about the risk choice.
 - `cannot-tell`: The area meant cannot be identified and the reason is vague.
 
@@ -275,7 +287,7 @@ Completeness: P1 names the area (or gauge) chosen (required); P2 a flooding or l
 
 Support possible: cites-comparison, cites-own-run, cites-given-material, mechanism-only, assertion-only, none. Comparing gauges within one run is cites-own-run; comparing runs at different water levels is cites-comparison. Single cause for several factors: not applicable. Factors expected: people-and-property, water-table, land-shape. Reasoning expected (A1): judge-risk, explain-cause.
 
-- Field `risk_basis` (one of population-only, exposure-or-extent-based, both, neither-or-other, cannot-tell): What the risk judgement rests on. population-only: only who or what is there (more people, homes, buildings, hospital, airport, things to lose), with nothing about how likely, how big or how long the flood is. exposure-or-extent-based: only the flood itself (the place floods, more acres, floods longer, more likely, lower ground, less permeable ground), nothing about who is there. both: at least one reason of each kind. neither-or-other: a reason of neither kind. cannot-tell: the coder cannot place the reason. Buildings or homes named only as things that get damaged or hold people count as population; named as pavement or surfaces that stop water soaking in they count as exposure-or-extent.
+- Field `risk_basis` (one of population-only, exposure-or-extent-based, both, neither-or-other, cannot-tell): What the risk judgement rests on. population-only: only who or what is there (more people, homes, buildings, hospital, airport, things to lose), with nothing about how likely, how big or how long the flood is. exposure-or-extent-based: only the flood itself (the place floods, more acres, floods longer, more likely, lower ground, less permeable ground), nothing about who is there. both: at least one reason of each kind. neither-or-other: a reason of neither kind. cannot-tell: the coder cannot place the reason. Buildings or homes named only as things that get damaged or hold people count as population; named as pavement or surfaces that stop water soaking in they count as exposure-or-extent. Rules added by C0b (development sample, 2026-12-05), because real answers fell between the values: (a) only reasons about the area or time CHOSEN count (an answer that weighs another place as flooding more but this one as having more to lose has a population reason only for the chosen place); (b) a flooding reason says the place floods, is likely to flood, or that water reaches it; a conditional statement of damage in case of a flood is not a flooding reason; (c) damage, danger or harm named without saying who or what is there is not a population reason, and people counted as affected only because a bigger area floods is an extent reason; (d) technical vocabulary for people or property at stake (the hazard-science sense of exposure, valuables or communities in the flood's path) is a population reason.
 - Field `area_named_in_text` (one of gauge-1, gauge-2, gauge-3, several, none-stated): The area the text names (undeveloped = gauge 1, farm = gauge 2, town or Silverton = gauge 3).
 - CT evidence: CT-2.1/E5 when Combines the flooding evidence with what is at stake.; CT-3.2/E4 when Cites the snapshot or a gauge reading.; SR-S1/E5 when Names places (gauges, the town, the farm).
 - **Authoring flag (owner):** question-mark URL keys on a2p6 (A1 section 4, item 1; also the line break, item 2). If Concord's page did not apply `?rainStrength`, `?veryLongStorm` and `?view3d`, the student's runs used default rain strengths and the gauge outcomes at medium may differ from the Teacher Edition. Correctness is coded against the Teacher Edition; run_dependent is true so D1 checks the student's own runs (B0 settles which reading held).
@@ -293,6 +305,8 @@ INVENTED example answers (not real):
 ### 22305 (a2p7, open response, follows a2p6)
 
 **Prompt:** Why or why not?
+
+Rubric version: C0b-1. **C0b change:** On this likelihood question "could", "possible", "a chance" or "likely" are the claim's own modal (SCHEME section 3), not a hedge: a yes stated that way with a good reason is correct; the draft's "a hedged yes with a good reason" is removed from partially-correct. A recurring pattern is placed: the answer gives the annual-probability meaning and treats floods as independent, so recent floods make another neither more nor less likely; that is partially-correct (right about the name, misses that four floods in 27 years signal changed conditions), as is the definition alone.
 
 - Teacher Edition, exemplar: Students' answers will vary. Exemplar answers will show evidence of students using their learning from this module to explain their reasoning for the predictions they made.
 - Context: a2p7, the Turkey River case (four 500-year floods in 27 years). Explains the yes/no of 22304 ("another 500-year flood soon?", key Yes; Teacher Edition: based on the data there is no reason to think the trend will end soon). The page says the student has seen how precipitation, topography and the water table influence flooding.
@@ -313,8 +327,8 @@ INVENTED example answers (not real):
 
 Correctness:
 
-- `correct`: Yes (or likely) with a reason from the recent record (they keep happening; the trend continues) or a changed condition (more rain, high water table, development, climate).
-- `partially-correct`: Yes with no reason or only a vague one ("floods happen"); a hedged yes with a good reason; or No with a reason that is not about a schedule (levees or repairs will prevent it).
+- `correct`: Yes (or likely) with a reason from the recent record (they keep happening; the trend continues) or a changed condition (more rain, high water table, development, climate). C0b: a yes stated as a possibility or a chance counts as yes here (a likelihood is the claim itself).
+- `partially-correct`: Yes with no reason or only a vague one ("floods happen"); No with a reason that is not about a schedule (levees or repairs will prevent it); C0b: the independence answer (the name read as a fixed small chance each year, with recent floods treated as making another neither more nor less likely) and the definition of the term alone.
 - `incorrect`: No with schedule or "not due" reasoning; or a reason that contradicts the yes.
 - `off-topic-or-blank`: Set by response_status, or not about whether another flood is likely.
 - `cannot-tell`: Neither the prediction nor the reason can be read.
@@ -340,6 +354,8 @@ INVENTED example answers (not real):
 
 **Prompt:** During the flood in Silver City, what happens along Route 8 shown in the bottom right corner of the map? How does this affect people throughout the whole Silver City region?
 
+Rubric version: C0b-1. **C0b change:** The boundary between a road's own users and the region is now drawn: an effect limited to people using the road itself, with no place or service that people cannot reach, is partially-correct; correct needs an effect beyond the road itself (getting in or out of the city, reaching services, emergency access, travel across the region).
+
 - Teacher Edition, exemplar: Route 8 becomes completely blocked by water during the flood. The homes and businesses in this area will likely be flooded. In addition, people cannot drive on this road to get into or out of the town--if they do the flood waters could sweep them away. Finally, people may be cut off from the places they need to go (airport, hospital, etc.).
 - Context: a3p4. Silver City run (heavy, long, high). Route 8 is in the bottom right corner of the map. Teacher Edition: Route 8 is blocked by water; homes and businesses there flood; people cannot drive in or out; people across the region may be cut off from the airport, hospital and other places.
 - Coded: The whole answer text.
@@ -357,7 +373,7 @@ INVENTED example answers (not real):
 Correctness:
 
 - `correct`: Says Route 8 floods or is blocked AND describes an effect on people beyond the flooded spot (access, travel, services, evacuation).
-- `partially-correct`: Only one of the two: the road floods with no wider effect, or a wider effect without saying what happens to the road; or effects limited to people near the road.
+- `partially-correct`: Only one of the two: the road floods with no wider effect, or a wider effect without saying what happens to the road; or effects limited to people near the road. C0b: an effect limited to the road's own users, with no place or service that people cannot reach, counts as no wider effect.
 - `incorrect`: Says the road stays dry with no effect, or that nobody beyond the flooded area is affected.
 - `off-topic-or-blank`: Set by response_status, or not about Route 8.
 - `cannot-tell`: The coder cannot tell what is said to happen to the road or to whom.
@@ -383,6 +399,8 @@ INVENTED example answers (not real):
 
 **Prompt:** Explain your answer to the previous question. Consider both changes in the likelihood of flooding and the people/properties resulting from urbanization.
 
+Rubric version: C0b-1. **C0b change:** Correctness reads the time period from the paired choice 22325 when the text names none (a text that argues for now under a choice of the past is incorrect, as the choice is). The shared risk_basis rules decide most real answers here: damage or danger named without who or what is there, and more people affected only because more area floods, are exposure-or-extent reasons; technical words for people or property at stake are population reasons.
+
 - Teacher Edition, exemplar: Silver City is more urbanized than Silverton. There is a hospital and an airport in Silver City plus many more homes and impervious surfaces.
 - Context: a3p4. Explains 22325 ("Question 14": which time would people be at greater risk of flood damage; key: Silver City now). The student compared a given snapshot of Silverton (past) with their own Silver City run (heavy, long, high). The prompt asks for both the change in likelihood of flooding and the people/properties resulting from urbanization. The Teacher Edition explanation of 22325 is population-only; its exemplar for this question names a hospital, an airport, more homes and impervious surfaces.
 - Coded: The whole answer text.
@@ -402,10 +420,10 @@ INVENTED example answers (not real):
 | MC-R-risk-is-people-only | ST-F-016 | OWNER RULING M2 (2026-12-05): shown exactly when m2_justification_basis is population-only. The answer justifies greater risk only by more people, homes, buildings or important places, with nothing about the flood being bigger, longer or likelier. |
 | MC-F-flood-size-fixed-by-storm | ST-F-015 | Says the same storm makes the same flood on both maps, so only the people differ. |
 
-Correctness (M2 ruled by the owner 2026-12-05: a population-only justification is coded as the misconception (ST-F-016's rival idea).):
+Correctness (M2 ruled by the owner 2026-12-05: a population-only justification is coded as the misconception (ST-F-016's rival idea).) (C0b: when the text names no area, time or option, read it as explaining the paired choice supplied with it; when the text names a different one from the paired choice, code what the text says and add other_idea_note "contradicts paired choice".):
 
 - `correct`: Silver City now, justified by BOTH a bigger, longer or likelier flood (from the run, the graph, or development and impervious ground) AND more people or property (m2_justification_basis = both).
-- `partially-correct`: Silver City now with only one kind of reason: population-only (also code MC-R-risk-is-people-only) or exposure-or-extent-based only.
+- `partially-correct`: Silver City now with only one kind of reason: population-only (also code MC-R-risk-is-people-only) or exposure-or-extent-based only. C0b: m2_justification_basis follows the shared rules (a) to (d) of its definition.
 - `incorrect`: Says Silverton in the past, the same, or no risk; or says explicitly that the flooding is the same and only the people differ (MC-F-flood-size-fixed-by-storm).
 - `off-topic-or-blank`: Set by response_status, or not about the risk comparison.
 - `cannot-tell`: The time period meant and the reason cannot be read.
@@ -415,7 +433,7 @@ Completeness: P1 which time is at greater risk (required); P2 the change in like
 
 Support possible: cites-comparison, cites-own-run, cites-given-material, mechanism-only, assertion-only, none. Setting the own run against the given Silverton snapshot (or numbers from both) is cites-comparison. Single cause for several factors: not applicable. Factors expected: ground-cover, people-and-property, map-or-time-period. Reasoning expected (A1): judge-risk, explain-cause.
 
-- Field `m2_justification_basis` (one of population-only, exposure-or-extent-based, both, neither-or-other, cannot-tell): What the risk judgement rests on. population-only: only who or what is there (more people, homes, buildings, hospital, airport, things to lose), with nothing about how likely, how big or how long the flood is. exposure-or-extent-based: only the flood itself (the place floods, more acres, floods longer, more likely, lower ground, less permeable ground), nothing about who is there. both: at least one reason of each kind. neither-or-other: a reason of neither kind. cannot-tell: the coder cannot place the reason. Buildings or homes named only as things that get damaged or hold people count as population; named as pavement or surfaces that stop water soaking in they count as exposure-or-extent. The owner asked that the counts of each value be monitored (plan 015, Owner's answers after unit A1): C1 reports them per question so the M2 ruling can be revisited.
+- Field `m2_justification_basis` (one of population-only, exposure-or-extent-based, both, neither-or-other, cannot-tell): What the risk judgement rests on. population-only: only who or what is there (more people, homes, buildings, hospital, airport, things to lose), with nothing about how likely, how big or how long the flood is. exposure-or-extent-based: only the flood itself (the place floods, more acres, floods longer, more likely, lower ground, less permeable ground), nothing about who is there. both: at least one reason of each kind. neither-or-other: a reason of neither kind. cannot-tell: the coder cannot place the reason. Buildings or homes named only as things that get damaged or hold people count as population; named as pavement or surfaces that stop water soaking in they count as exposure-or-extent. Rules added by C0b (development sample, 2026-12-05), because real answers fell between the values: (a) only reasons about the area or time CHOSEN count (an answer that weighs another place as flooding more but this one as having more to lose has a population reason only for the chosen place); (b) a flooding reason says the place floods, is likely to flood, or that water reaches it; a conditional statement of damage in case of a flood is not a flooding reason; (c) damage, danger or harm named without saying who or what is there is not a population reason, and people counted as affected only because a bigger area floods is an extent reason; (d) technical vocabulary for people or property at stake (the hazard-science sense of exposure, valuables or communities in the flood's path) is a population reason. The owner asked that the counts of each value be monitored (plan 015, Owner's answers after unit A1): C1 reports them per question so the M2 ruling can be revisited.
 - CT evidence: CT-2.1/E5 when Brings likelihood and consequence together (basis both).; CT-3.2/E4 when Cites the run or graph (acres, days).; SR-S2/E5 when Reasons across the two maps as conditions.
 
 INVENTED example answers (not real):
@@ -431,6 +449,8 @@ INVENTED example answers (not real):
 ### 22329 (a3p4, open response, same-page a3p4)
 
 **Prompt:** Using evidence from the model, explain why you are certain or uncertain about the greater risk time period that you chose.
+
+Rubric version: C0b-1. **C0b change:** The certainty may come from the paired rating 22328 when the text states none. A general statement that risk or forecasts are uncertain, naming no limit of the model and no evidence, is now placed: incorrect when it is the only reason (it does not use the model), with certainty_reason_kinds general-uncertainty. Two new reason kinds (general-knowledge, general-uncertainty).
 
 - Teacher Edition, exemplar: Answers will vary. Students may start to wonder if parks or green spaces could be making a difference in parts of Silver City today. Here is a sample student response: "Over time the area was urbanized and there are now more paved areas that do not allow water to flow through, leading to more floods."
 - Context: a3p4. Follows the certainty rating 22328 about the greater-risk time period. Asks for evidence from the model. Teacher Edition: answers vary; students may wonder whether parks or green spaces make a difference; its sample ties certainty to more paved areas causing more floods.
@@ -449,11 +469,11 @@ INVENTED example answers (not real):
 |---|---|---|
 | MC-R-wait-for-certainty | ST-F-024 | Says that because one cannot be sure, nothing can be decided or done. |
 
-Correctness:
+Correctness (C0b: when the text names no area, time or option, read it as explaining the paired choice supplied with it; when the text names a different one from the paired choice, code what the text says and add other_idea_note "contradicts paired choice".):
 
 - `correct`: States (or plainly implies) a certainty and explains it with specific model evidence (more acres or days on the graph, more flooded area on the map, more development or less permeability shown), or with a named limit of the model.
 - `partially-correct`: Refers to the model only vaguely ("the model showed it"); or explains with reasoning (more people, more pavement) but no model evidence.
-- `incorrect`: Personal reasons only ("I just know", "it makes sense"), or misreads the model (says Silverton flooded more).
+- `incorrect`: Personal reasons only ("I just know", "it makes sense"), or misreads the model (says Silverton flooded more). C0b: also a general statement that risk or the future is uncertain, naming no limit of the model and no evidence, as the only reason (general-uncertainty).
 - `off-topic-or-blank`: Set by response_status, or not about certainty or the risk choice.
 - `cannot-tell`: Neither the certainty nor its reason can be read.
 
@@ -462,7 +482,7 @@ Completeness: P1 a certainty level (required); P2 model evidence (required); P3 
 Support possible: cites-comparison, cites-own-run, cites-given-material, mechanism-only, assertion-only, none. Single cause for several factors: not applicable. Factors expected: ground-cover, map-or-time-period, people-and-property. Reasoning expected (A1): rate-certainty, explain-cause.
 
 - Field `certainty_stated` (one of certain, uncertain, mixed, not-stated): The certainty the text states (the paired rating is supplied separately and is not copied here). "mixed": sure of one part, unsure of another.
-- Field `certainty_reason_kinds` (many of model-evidence, given-material-evidence, personal, structural, metrical, temporal, translational, none-given): What the certainty rests on, using the uncertainty types of the teacher guide "Teaching Uncertainty and Risk" (docs/inputs/teacher/flooding-model/gdoc-1IIZ0...): model-evidence (what a run showed); given-material-evidence (photos, maps, page text); personal ("I just know", a feeling, own experience); structural (the model leaves things out or is simpler than real life); metrical (reading or measuring was hard or rough); temporal (the future may differ from the past, things change); translational (people may act differently, communicating it). none-given when no reason is stated.
+- Field `certainty_reason_kinds` (many of model-evidence, given-material-evidence, personal, structural, metrical, temporal, translational, general-knowledge, general-uncertainty, none-given): What the certainty rests on, using the uncertainty types of the teacher guide "Teaching Uncertainty and Risk" (docs/inputs/teacher/flooding-model/gdoc-1IIZ0...): model-evidence (what a run showed); given-material-evidence (photos, maps, page text); personal ("I just know", a feeling, own experience); structural (the model leaves things out or is simpler than real life); metrical (reading or measuring was hard or rough); temporal (the future may differ from the past, things change); translational (people may act differently, communicating it). Added by C0b (development sample, 2026-12-05): general-knowledge (what the student knows about floods or levees in general, not from this model or page: levees have a design capacity, levees can fail, how rain behaves); general-uncertainty (forecasts, weather or risk are uncertain in general, naming no limit of the model and no evidence). none-given when no reason is stated.
 - CT evidence: CT-2.2/E5 when Weighs how strong the model evidence is.; SR-S6/E5 when ST-F-025 asserted (a named limit of the model).; CT-1.1/E5 when Poses a question that would close a gap (would parks change it?).; CT-3.2/E4 when Cites a specific model reading.
 
 INVENTED example answers (not real):
@@ -478,6 +498,8 @@ INVENTED example answers (not real):
 ### 22358 (a4p5, open response, same-page a4p5)
 
 **Prompt:** Using the evidence from the snapshot, explain how the location of the levees affected the hospital and the area across the river.
+
+Rubric version: C0b-1. **C0b change:** The link to the levees' location (P3) may be implied: saying the water was kept from the hospital and sent to the other bank ties the effect to the levees being on the hospital's side. An answer that names no area but describes a protective effect is partially-correct (the levees were placed to protect the hospital, so it counts as P1); one that only says the water was redirected is partially-correct (P2).
 
 - Teacher Edition, exemplar: From the snapshot, you can see that the levees blocked water from reaching the hospital. The levees needed to be placed far enough up and down stream to block water or else it could go around and still reach the hospital.
 - Context: a4p5. Using the 22360 snapshot, explain how the location of the levees affected the hospital and the area across the river. Teacher Edition: the levees blocked water from the hospital; they must reach far enough up and down stream or water goes around them.
@@ -498,8 +520,8 @@ INVENTED example answers (not real):
 
 Correctness:
 
-- `correct`: Addresses BOTH the hospital (protected, or not, because of where the levees were) AND the area across the river (more water or flooding there), linked to the levees' location.
-- `partially-correct`: Addresses only one of the two areas; or both with no link to where the levees were.
+- `correct`: Addresses BOTH the hospital (protected, or not, because of where the levees were) AND the area across the river (more water or flooding there), linked to the levees' location. C0b: the link may be implied by the water being sent to the other bank.
+- `partially-correct`: Addresses only one of the two areas; or both with no link to where the levees were. C0b: also a protective effect with no area named (counts as the hospital, P1), or a redirection with no area named.
 - `incorrect`: States an effect the model does not produce by the store's reading (levees on the hospital side lower the water across the river; levees caused the hospital to flood more) or says levees had no effect anywhere.
 - `off-topic-or-blank`: Set by response_status, or not about the levees.
 - `cannot-tell`: Cannot tell which area or effect is meant.
@@ -526,6 +548,8 @@ INVENTED example answers (not real):
 
 **Prompt:** After placing levees to protect the hospital, run the model. Make sure the Flood Explorer is set for a long storm with heavy rain and a high starting water level. Take a snapshot when the river is at its highest point during the flood. Describe the drawing.
 
+Rubric version: C0b-1. **C0b change:** Text that describes the flood but names neither where the levees are nor what happened at the hospital is now incorrect (it does not describe what was asked); text that describes only water elsewhere (across the river, downstream) is partially-correct.
+
 - Teacher Edition, teacherTip: Students should have levees placed along the east side of the river near the hospital. The water may look like it has flooded the banks at the gauge 3 cross section, but that is a little farther downstream than the hospital.
 - Context: a4p5. Image question: the student places levees to protect the hospital, runs heavy, long, high, takes a snapshot at the flood's peak and describes the drawing. Teacher tip: levees go along the east side of the river near the hospital; water at the gauge 3 cross-section is farther downstream than the hospital.
 - Coded: The accompanying text only. The drawing (snapshot) is NOT coded.
@@ -541,8 +565,8 @@ INVENTED example answers (not real):
 Correctness:
 
 - `correct`: The text says where the levees are (relative to the hospital or the river) AND what the water did at the hospital at the peak.
-- `partially-correct`: Only one of the two.
-- `incorrect`: Describes a different task (no levees placed; another moment, such as after the water drained) or contradicts itself.
+- `partially-correct`: Only one of the two. C0b: also water elsewhere only (P3 without P1 or P2).
+- `incorrect`: Describes a different task (no levees placed; another moment, such as after the water drained) or contradicts itself. C0b: also text that describes the flood but names neither the levees' place nor the hospital.
 - `off-topic-or-blank`: Set by response_status, or text unrelated to the drawing.
 - `cannot-tell`: Text such as "here it is" or "the circled part" with nothing describable.
 
@@ -567,6 +591,8 @@ INVENTED example answers (not real):
 
 **Prompt:** How might the levees around Valley Park have made the impacts of flooding worse for Fenton?
 
+Rubric version: C0b-1. **C0b change:** A second mechanism occurs often and is physically sound: the levee confines or constricts the river so the water rises higher or flows faster downstream. It now counts as P1 (the levee blocked or contained the water); with Fenton (or downstream) named as getting more or worse flooding it is correct.
+
 - Teacher Edition, exemplar: By building a large levee around Valley Park, the water from the river was contained and had no way to flow into that town. The rising flood waters were blocked by barriers. Because water always flows down river, the water flowed toward Fenton and flooded the town.
 - Context: a4p6, no simulation: the Valley Park levee (Meramec River, Missouri) and the 2017 flood in Fenton, downstream. Teacher Edition: the levee contained the water, which had nowhere to go in Valley Park and flowed down river to Fenton.
 - Coded: The whole answer text.
@@ -582,13 +608,13 @@ INVENTED example answers (not real):
 
 Correctness:
 
-- `correct`: Water kept out of Valley Park had to go somewhere and flowed on downstream to Fenton, raising the flood there.
+- `correct`: Water kept out of Valley Park had to go somewhere and flowed on downstream to Fenton, raising the flood there. C0b: the constriction mechanism (confined channel, water higher or faster) with Fenton or downstream named is correct.
 - `partially-correct`: Says the water "went to Fenton" without why (blocked, contained, downstream); or gives the mechanism without saying Fenton got more water.
 - `incorrect`: A wrong mechanism (the levee broke onto Fenton, the levee caused more rain) or a rejection of the premise.
 - `off-topic-or-blank`: Set by response_status, or not about the two towns.
 - `cannot-tell`: Cannot tell what the levee is said to do.
 
-Completeness: P1 the levee blocked or contained water at Valley Park (required); P2 the water went downstream to Fenton (required).
+Completeness: P1 the levee blocked or contained water at Valley Park (C0b: or confined or constricted the river so the water rose higher or ran faster) (required); P2 the water went downstream to Fenton (required).
 
 Support possible: cites-comparison, cites-own-run, cites-given-material, mechanism-only, assertion-only, none. The map and flood-extent graphic are cites-given-material; drawing on the a4p5 levee runs is cites-own-run. Single cause for several factors: not applicable. Factors expected: levees, river-flow-upstream. Reasoning expected (A1): explain-cause.
 
@@ -608,6 +634,8 @@ INVENTED example answers (not real):
 
 **Prompt:** Explain how the levees you built change the risk of flood damage on both sides of the river.
 
+Rubric version: C0b-1. **C0b change:** Two cases placed. Levees on both sides with a statement that the water went nowhere else or harmed no one is incorrect (MC-F-levee-no-side-effect). A general mechanism that names no side is partially-correct when it says the risk is moved elsewhere, otherwise cannot-tell.
+
 - Teacher Edition, exemplar: The water will flow somewhere. If there is a levee on one side of a river, the water will flow to fill the other side. The people who live and work on the side of the river without levees are more at risk of flood hazards.
 - Context: a4p7. The student ran several experiments (heavy, long, medium) placing levees to minimize risk; 22366 asked which side of gauge 1 to protect (key: the Retirement Village side; the park is uninhabited). Teacher Edition: water fills the other side; people on the side without levees are at more risk.
 - Coded: The whole answer text.
@@ -626,8 +654,8 @@ INVENTED example answers (not real):
 Correctness:
 
 - `correct`: Protected side: risk lower; unprotected side: risk higher (water goes there), linked to the levees. If the student leveed both sides, a correct answer says both are protected and where the water went instead.
-- `partially-correct`: Only one side addressed; or both sides with no reason.
-- `incorrect`: Risk lower on both sides because of one-sided levees; risk higher on the protected side; or no effect.
+- `partially-correct`: Only one side addressed; or both sides with no reason. C0b: also a general mechanism that names no side but says risk is moved elsewhere.
+- `incorrect`: Risk lower on both sides because of one-sided levees; risk higher on the protected side; or no effect. C0b: also both sides leveed with the water said to go nowhere else or harm no one (MC-F-levee-no-side-effect).
 - `off-topic-or-blank`: Set by response_status, or not about the levees' effect.
 - `cannot-tell`: Cannot tell which side is meant.
 
@@ -652,6 +680,8 @@ INVENTED example answers (not real):
 ### 22370 (a4p7, open response, same-page a4p7)
 
 **Prompt:** Using evidence from the model, explain why you are certain or uncertain that the levees you constructed would minimize the flood damage risks.
+
+Rubric version: C0b-1. **C0b change:** Only the two new certainty_reason_kinds values (general-knowledge for what real levees can do, general-uncertainty). Real-world levee limits without model evidence were already partially-correct (reasoning without model evidence).
 
 - Teacher Edition, exemplar: Student answers will vary. Some students may feel certain if they are confident of the direction the water will flow after experimenting with the Flood Explorer. Others may not have the same level of confidence in the Flood Explorer to accurately model the protection the levees provide. Here is a sample student response: "It helped the Waterworks Park because there was not as much water going to that area but the levee in the retirement village did not do much, so not certain that it helped much."
 - Context: a4p7. Follows the certainty rating 22369 about whether the levees minimized risk. Teacher Edition: some students feel certain because they know where the water goes after experimenting; others doubt the model's accuracy for levees.
@@ -682,7 +712,7 @@ Completeness: P1 a certainty level (required); P2 model evidence (required); P3 
 Support possible: cites-comparison, cites-own-run, cites-given-material, mechanism-only, assertion-only, none. Single cause for several factors: not applicable. Factors expected: levees. Reasoning expected (A1): rate-certainty, explain-cause.
 
 - Field `certainty_stated` (one of certain, uncertain, mixed, not-stated): The certainty the text states (the paired rating is supplied separately and is not copied here). "mixed": sure of one part, unsure of another.
-- Field `certainty_reason_kinds` (many of model-evidence, given-material-evidence, personal, structural, metrical, temporal, translational, none-given): What the certainty rests on, using the uncertainty types of the teacher guide "Teaching Uncertainty and Risk" (docs/inputs/teacher/flooding-model/gdoc-1IIZ0...): model-evidence (what a run showed); given-material-evidence (photos, maps, page text); personal ("I just know", a feeling, own experience); structural (the model leaves things out or is simpler than real life); metrical (reading or measuring was hard or rough); temporal (the future may differ from the past, things change); translational (people may act differently, communicating it). none-given when no reason is stated.
+- Field `certainty_reason_kinds` (many of model-evidence, given-material-evidence, personal, structural, metrical, temporal, translational, general-knowledge, general-uncertainty, none-given): What the certainty rests on, using the uncertainty types of the teacher guide "Teaching Uncertainty and Risk" (docs/inputs/teacher/flooding-model/gdoc-1IIZ0...): model-evidence (what a run showed); given-material-evidence (photos, maps, page text); personal ("I just know", a feeling, own experience); structural (the model leaves things out or is simpler than real life); metrical (reading or measuring was hard or rough); temporal (the future may differ from the past, things change); translational (people may act differently, communicating it). Added by C0b (development sample, 2026-12-05): general-knowledge (what the student knows about floods or levees in general, not from this model or page: levees have a design capacity, levees can fail, how rain behaves); general-uncertainty (forecasts, weather or risk are uncertain in general, naming no limit of the model and no evidence). none-given when no reason is stated.
 - CT evidence: CT-2.2/E5 when Weighs how strong the model evidence is.; SR-S6/E5 when ST-F-025 asserted.; CT-3.2/E4 when Cites a specific run or reading.; CT-3.1/E5 when Weighs a downside against the benefit.
 
 INVENTED example answers (not real):
@@ -698,6 +728,8 @@ INVENTED example answers (not real):
 ### 22376 (a5p2, open response, same-page a5p2)
 
 **Prompt:** How might the extreme flood have impacted the people going to school or working at Brookside University?
+
+Rubric version: C0b-1. **C0b change:** A vague impact on people, with no specific direct or indirect effect named, is now placed: partially-correct (P1 without P2).
 
 - Teacher Edition, exemplar: Students and professors at Brookside University will not experience direct flood risks but they will be impacted by the flood. They will not be able to reach the airport, hospital or mall due to road closures! Their friends and family may be on the opposite side of town making them unreachable as well.
 - Context: a5p2, extreme rain run. Teacher Edition: Brookside University is not flooded, but its students and staff are impacted: they cannot reach the airport, hospital or mall because of road closures, and friends and family across town are unreachable.
@@ -716,7 +748,7 @@ INVENTED example answers (not real):
 Correctness:
 
 - `correct`: Describes indirect impacts (access cut off, travel, services, classes, family), with or without saying the university itself flooded.
-- `partially-correct`: Describes only direct impacts (the buildings flood, things are ruined), treating the university as flooded.
+- `partially-correct`: Describes only direct impacts (the buildings flood, things are ruined), treating the university as flooded. C0b: also a vague impact on people with no specific effect named.
 - `incorrect`: Says there is no impact.
 - `off-topic-or-blank`: Set by response_status, or unrelated.
 - `cannot-tell`: Unreadable.
@@ -741,6 +773,8 @@ INVENTED example answers (not real):
 ### 22379 (a5p2, open response, same-page a5p2)
 
 **Prompt:** Explain your answer.
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, exemplar: Student answers will vary. Students selecting the airport may explain that more people than just living in the city will be affected as travelers visiting could be stranded. Those choosing the hospital may explain that in addition to the patients, the ability of staff to come and go and families to visit would be severely reduced, increasing the overall number of people affected. With this response, students should provide justifications for the selections they choose in Question #5.
 - Context: a5p2. Explains 22375 (which places, if flooded, would impact the most people; every option keyed except Bend Fields, the only unpopulated place). Teacher Edition: answers vary; the airport strands travellers; the hospital cuts off staff and visitors as well as patients.
@@ -785,6 +819,8 @@ INVENTED example answers (not real):
 
 **Prompt:** Explain your answer to the previous question. Consider both changes in the likelihood of flooding and the people/properties resulting from urbanization.
 
+Rubric version: C0b-1. **C0b change:** Correctness reads the period from the paired choice 22385 when the text names none. The shared risk_basis rules: abstract terms for people and property at stake count as population reasons; damage alone does not.
+
 - Teacher Edition, exemplar: Permeability is the biggest factor involved in the more extensive flooding in Silver Metropolis. Over time, there have been a lot more buildings and roads built along the river. The permeability has decreased. The other factors in the Flood Diamond haven't changed between these two experiments.
 - Teacher Edition, teacherTip: If students have trouble answering this question, point them to the permeability map key. Silver Metropolis has much more development along the river and much less permeability.
 - Context: a5p4. Explains 22385 (who is at greater risk; key: Silver Metropolis in the future). The student compared a given Silver City snapshot with their own Silver Metropolis run (heavy, long, high; the page opens on the permeability layer). Teacher Edition: permeability is the biggest factor; more buildings and roads along the river; the other Flood Diamond factors are unchanged. Its explanation of 22385 gives both reasons (more extent and duration from development; more people).
@@ -806,7 +842,7 @@ INVENTED example answers (not real):
 | MC-R-risk-is-people-only | ST-F-016 | Greater risk only because more people live there, nothing about the flood. |
 | MC-F-flood-size-fixed-by-storm | ST-F-015 | The flood is the same; only the population changed. |
 
-Correctness:
+Correctness (C0b: when the text names no area, time or option, read it as explaining the paired choice supplied with it; when the text names a different one from the paired choice, code what the text says and add other_idea_note "contradicts paired choice".):
 
 - `correct`: Silver Metropolis, with BOTH a bigger or longer flood (ideally tied to development or permeability) AND more people or property.
 - `partially-correct`: One kind of reason only (population-only, or flood-only); or a bigger flood with no cause and no people.
@@ -819,7 +855,7 @@ Completeness: P1 which period is at greater risk (required); P2 change in floodi
 
 Support possible: cites-comparison, cites-own-run, cites-given-material, mechanism-only, assertion-only, none. The own run against the given Silver City snapshot is cites-comparison; the permeability layer is part of the own run. Single cause for several factors: not applicable. Factors expected: ground-cover, people-and-property, map-or-time-period. Reasoning expected (A1): judge-risk, explain-cause.
 
-- Field `risk_basis` (one of population-only, exposure-or-extent-based, both, neither-or-other, cannot-tell): What the risk judgement rests on. population-only: only who or what is there (more people, homes, buildings, hospital, airport, things to lose), with nothing about how likely, how big or how long the flood is. exposure-or-extent-based: only the flood itself (the place floods, more acres, floods longer, more likely, lower ground, less permeable ground), nothing about who is there. both: at least one reason of each kind. neither-or-other: a reason of neither kind. cannot-tell: the coder cannot place the reason. Buildings or homes named only as things that get damaged or hold people count as population; named as pavement or surfaces that stop water soaking in they count as exposure-or-extent.
+- Field `risk_basis` (one of population-only, exposure-or-extent-based, both, neither-or-other, cannot-tell): What the risk judgement rests on. population-only: only who or what is there (more people, homes, buildings, hospital, airport, things to lose), with nothing about how likely, how big or how long the flood is. exposure-or-extent-based: only the flood itself (the place floods, more acres, floods longer, more likely, lower ground, less permeable ground), nothing about who is there. both: at least one reason of each kind. neither-or-other: a reason of neither kind. cannot-tell: the coder cannot place the reason. Buildings or homes named only as things that get damaged or hold people count as population; named as pavement or surfaces that stop water soaking in they count as exposure-or-extent. Rules added by C0b (development sample, 2026-12-05), because real answers fell between the values: (a) only reasons about the area or time CHOSEN count (an answer that weighs another place as flooding more but this one as having more to lose has a population reason only for the chosen place); (b) a flooding reason says the place floods, is likely to flood, or that water reaches it; a conditional statement of damage in case of a flood is not a flooding reason; (c) damage, danger or harm named without saying who or what is there is not a population reason, and people counted as affected only because a bigger area floods is an extent reason; (d) technical vocabulary for people or property at stake (the hazard-science sense of exposure, valuables or communities in the flood's path) is a population reason.
 - CT evidence: CT-2.1/E5 when risk_basis is both.; CT-3.2/E4 when Cites the run or graph.; SR-S2/E5 when Reasons across the two maps.; SR-S5/E5 when ST-F-028 asserted (one factor changed, the rest held).
 
 INVENTED example answers (not real):
@@ -835,6 +871,8 @@ INVENTED example answers (not real):
 ### 22390 (a5p5, open response, same-page a5p5)
 
 **Prompt:** Were the levees you built effective in protecting the most number of people in the extreme rain experiment? Based on your snapshot, and your examination of all three gauges, explain your answer.
+
+Rubric version: C0b-1. **C0b change:** A report of which places stayed dry or flooded in the student's run counts as evidence from the run (support cites-own-run), whether or not the snapshot or a gauge is named. A bare judgement with neither evidence nor people is now placed: partially-correct.
 
 - Teacher Edition, exemplar: Answers will vary. Students should describe why they chose to protect the locations they did. It could be because they deem those areas to be most at risk, or the most important areas in town. It could be because those locations are in lower elevation areas or high population areas. Students will likely find that no matter where they put the levees, the city still flooded in an extreme rainstorm. There is too much water and the ground is impermeable.
 - Context: a5p5, the most open placement: 10 levees, extreme rain, long storm, medium water level on Silver Metropolis, protecting as many people as possible, judged from the snapshot and all three gauges. Teacher Edition: answers vary; students should explain what they chose to protect; wherever the levees go, the city still floods in extreme rain (too much water, impermeable ground).
@@ -856,12 +894,12 @@ INVENTED example answers (not real):
 Correctness:
 
 - `correct`: A judgement (yes for named places, partly, or no) grounded in what the snapshot or gauges showed AND stated in terms of the people protected or not.
-- `partially-correct`: Judgement with evidence but no people; or with people but no evidence.
+- `partially-correct`: Judgement with evidence but no people; or with people but no evidence. C0b: also a judgement alone (yes, partly, no) with neither evidence nor people.
 - `incorrect`: Claims the whole city or everyone stayed dry (MC-F-levees-stop-all); or a judgement that contradicts its own stated evidence.
 - `off-topic-or-blank`: Set by response_status, or unrelated.
 - `cannot-tell`: No readable judgement.
 
-Completeness: P1 a judgement of effectiveness (required); P2 evidence from the snapshot or gauges (required); P3 who was or was not protected (required); P4 why the levees fell short (rain, ground, placement, number).
+Completeness: P1 a judgement of effectiveness (required); P2 evidence from the run: the snapshot, a gauge, the graph, or a report of which places stayed dry or flooded (C0b) (required); P3 who was or was not protected (required); P4 why the levees fell short (rain, ground, placement, number).
 
 Support possible: cites-comparison, cites-own-run, cites-given-material, mechanism-only, assertion-only, none. Single cause for several factors: not applicable. Factors expected: levees, rain-amount, ground-cover, people-and-property. Reasoning expected (A1): design-decide, judge-risk, interpret-display.
 
@@ -884,6 +922,8 @@ INVENTED example answers (not real):
 
 **Prompt:** Describe any unintended consequences by the levees you constructed.
 
+Rubric version: C0b-1. **C0b change:** Other places said to flood more, worse or instead (because of the levees) now counts as the link to the levees moving water; other places merely said to have flooded stays partially-correct. An answer that only says the levees fell short (did not stop all the flooding) names no consequence: incorrect, with a new consequence_reported value levees-fell-short.
+
 - Teacher Edition, exemplar: If I try to protect areas farther up river, there is more water down river. No matter where I place levees in this extreme experiment, there is flooding.
 - Context: a5p5. Unintended consequences of the student's 10 levees. Teacher Edition: protecting areas farther up river puts more water down river; in this extreme experiment there is flooding wherever the levees go.
 - Coded: The whole answer text.
@@ -900,9 +940,9 @@ INVENTED example answers (not real):
 
 Correctness:
 
-- `correct`: Names a flood consequence elsewhere (more water downstream, the other bank, unprotected places flooded) linked to the levees moving water.
+- `correct`: Names a flood consequence elsewhere (more water downstream, the other bank, unprotected places flooded) linked to the levees moving water. C0b: other places said to flood more, worse or instead counts as the link.
 - `partially-correct`: A consequence elsewhere without the link ("other places flooded"); or only non-flood consequences (cost, blocked views or access).
-- `incorrect`: None observed, or the levees made everything better (Teacher Edition: there is flooding wherever the levees go).
+- `incorrect`: None observed, or the levees made everything better (Teacher Edition: there is flooding wherever the levees go). C0b: also an answer that only says the levees fell short (consequence_reported levees-fell-short).
 - `off-topic-or-blank`: Set by response_status, or unrelated.
 - `cannot-tell`: Unreadable consequence.
 
@@ -910,7 +950,7 @@ Completeness: P1 a consequence named (required); P2 where it happened (required)
 
 Support possible: cites-comparison, cites-own-run, cites-given-material, mechanism-only, assertion-only, none. Single cause for several factors: not applicable. Factors expected: levees, river-flow-upstream. Reasoning expected (A1): explain-cause.
 
-- Field `consequence_reported` (many of downstream-more-water, other-bank-more-water, other-place-flooded-unspecified, none-observed, non-flood-consequence, not-stated): The consequences the text reports.
+- Field `consequence_reported` (many of downstream-more-water, other-bank-more-water, other-place-flooded-unspecified, none-observed, non-flood-consequence, levees-fell-short, not-stated): The consequences the text reports. C0b: levees-fell-short = only that the levees did not stop all the flooding.
 - CT evidence: CT-3.1/E5 when Names a downside of the student's own design.; SR-S1/E5 when Reasons across places.; CT-3.2/E4 when Cites the run.
 
 INVENTED example answers (not real):
@@ -926,6 +966,8 @@ INVENTED example answers (not real):
 ### 22393 (a5p5, open response, same-page a5p5)
 
 **Prompt:** Explain how extreme rainfall and urbanization increases the challenge of protecting the people of Silver City from the flooding?
+
+Rubric version: C0b-1. **C0b change:** Both factors named, each with an effect on the water (more water, more runoff, less soaking in), counts as explaining both; the draft could not tell this from "names both with no how".
 
 - Teacher Edition, exemplar: Extreme precipitation from climate change and low permeability from land development together increase risk. These are two parts of the flood diamond and as they move toward extremes, the risk of flooding does as well.
 - Context: a5p5. Why extreme rainfall and urbanization make it harder to protect the people of Silver City. Teacher Edition: extreme precipitation (climate change) and low permeability (development) together increase risk; two parts of the Flood Diamond moving toward extremes. A1 notes the comparison ST-F-031's reveal needs (present map, heavy rain) is not on this page.
@@ -945,7 +987,7 @@ INVENTED example answers (not real):
 
 Correctness:
 
-- `correct`: Explains both: extreme rain means more water; urbanization means less absorption (more runoff) and/or more people and property at stake; together harder to protect.
+- `correct`: Explains both: extreme rain means more water; urbanization means less absorption (more runoff) and/or more people and property at stake; together harder to protect. C0b: both named, each with an effect on the water (more water, more runoff, less soaking in), counts as explaining both.
 - `partially-correct`: Explains one of the two, or names both with no how.
 - `incorrect`: A wrong mechanism (urbanization reduces flooding; extreme rain irrelevant) or says it is not harder.
 - `off-topic-or-blank`: Set by response_status, or unrelated.
@@ -972,6 +1014,8 @@ INVENTED example answers (not real):
 ### 22256 (a1p8, image question, follows a1p7)
 
 **Prompt:** Look at the satellite image to the right. Take a snapshot and circle the areas that give evidence for your explanation.
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, teacherTip: There is a ridgeline separating the floodplain from the higher topography areas along both sides. The ridge is most obvious in the top left of the photo.
 - Context: a1p8. Image question on the Omaha satellite picture: circle the areas that give evidence for the topography explanation (22255). The prompt does not ask for a description, so many answers may have no text. Teacher tip: a ridgeline separates the floodplain from higher ground.
@@ -1000,6 +1044,8 @@ Support possible: cites-given-material, cites-own-run, mechanism-only, assertion
 
 **Prompt:** Using evidence from the photos, explain why you are certain or uncertain about the areas of future flooding.
 
+Rubric version: C0b-1. **C0b change:** A vague reference to the photos with no feature named is now partially-correct; the two new certainty_reason_kinds values.
+
 - Teacher Edition, exemplar: Some students may just write that they are certain because “they know.” Others may cite that the reason they are certain is because the land is flat or that the soil is permeable. It is our goal throughout the module to move students from explanations of personal uncertainty toward explanations of uncertainty that exhibit scientific reasoning.
 - Teacher Edition, teacherTip: If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data. For more tips, see our guide to Teaching Uncertainty and Risk .
 - Context: a1p8. Follows the certainty rating 22259 on whether these areas will flood in future; asks for evidence from the photos. Teacher Edition: some students write they are certain because "they know"; others cite flat land or permeable soil; the goal is to move from personal toward scientific reasons for uncertainty.
@@ -1014,7 +1060,7 @@ Support possible: cites-given-material, cites-own-run, mechanism-only, assertion
 Correctness:
 
 - `correct`: A certainty explained with evidence from the photos (or the model).
-- `partially-correct`: A reason without evidence (general reasoning only).
+- `partially-correct`: A reason without evidence (general reasoning only). C0b: also a vague reference to the photos with no feature named.
 - `incorrect`: Personal reasons only ("I just know").
 - `off-topic-or-blank`: Set by response_status.
 - `cannot-tell`: Unreadable.
@@ -1024,12 +1070,14 @@ Completeness: P1 a certainty level (required); P2 evidence from the photos or th
 Support possible: cites-comparison, cites-own-run, cites-given-material, mechanism-only, assertion-only, none. Single cause for several factors: not applicable. Factors expected: land-shape. Reasoning expected (A1): rate-certainty, explain-cause.
 
 - Field `certainty_stated` (one of certain, uncertain, mixed, not-stated): The certainty the text states (the paired rating is supplied separately and is not copied here). "mixed": sure of one part, unsure of another.
-- Field `certainty_reason_kinds` (many of model-evidence, given-material-evidence, personal, structural, metrical, temporal, translational, none-given): What the certainty rests on, using the uncertainty types of the teacher guide "Teaching Uncertainty and Risk" (docs/inputs/teacher/flooding-model/gdoc-1IIZ0...): model-evidence (what a run showed); given-material-evidence (photos, maps, page text); personal ("I just know", a feeling, own experience); structural (the model leaves things out or is simpler than real life); metrical (reading or measuring was hard or rough); temporal (the future may differ from the past, things change); translational (people may act differently, communicating it). none-given when no reason is stated.
+- Field `certainty_reason_kinds` (many of model-evidence, given-material-evidence, personal, structural, metrical, temporal, translational, general-knowledge, general-uncertainty, none-given): What the certainty rests on, using the uncertainty types of the teacher guide "Teaching Uncertainty and Risk" (docs/inputs/teacher/flooding-model/gdoc-1IIZ0...): model-evidence (what a run showed); given-material-evidence (photos, maps, page text); personal ("I just know", a feeling, own experience); structural (the model leaves things out or is simpler than real life); metrical (reading or measuring was hard or rough); temporal (the future may differ from the past, things change); translational (people may act differently, communicating it). Added by C0b (development sample, 2026-12-05): general-knowledge (what the student knows about floods or levees in general, not from this model or page: levees have a design capacity, levees can fail, how rain behaves); general-uncertainty (forecasts, weather or risk are uncertain in general, naming no limit of the model and no evidence). none-given when no reason is stated.
 - CT evidence: CT-2.2/E5 when Weighs the evidence.; CT-3.2/E5 when Rests on evidence rather than feeling.; SR-S6/E5 when ST-F-025 asserted.
 
 ### 22276 (a2p2, open response, follows a2p1)
 
 **Prompt:** What do you think caused the Turkey River to flood at a 500-year level so many times?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, exemplar: Students' answers will vary as they brainstorm about possible causes for this series of historic floods. Students may mention that over time, changes in local land use, increases in impervious surfaces, and increasing precipitation due to climate change all could be factors influencing the greater frequency of 500-year floods.
 - Context: a2p2. The Turkey River at Elkader flooded at a 500-year level several times. A brainstorm. Teacher Edition: changes in land use, more impervious surfaces, more precipitation from climate change. Elicits ST-F-014 one activity before the module teaches it.
@@ -1065,6 +1113,8 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 
 **Prompt:** Take a snapshot to support your answer to Question 21. Describe the drawing.
 
+Rubric version: C0b-1. **C0b change:** The tie to the risk choice (P2) is met when what is described supports the paired choice 22300 (supplied); a description of a run at another setting is partially-correct.
+
 - Context: a2p6. Image question: a snapshot supporting "Question 21" (22300, the highest-risk area at a medium water level; key gauge 3), with a description.
 - Coded: The accompanying text only. The drawing (snapshot) is NOT coded.
 - Run-dependent: prescribed set-up Silverton; heavy, medium storm; medium starting water level.
@@ -1075,10 +1125,10 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 | **ST-F-013**: Risk is higher where a flood is likely and there is more to lose. | A1 map (partial: a snapshot as evidence for the risk choice) | The description shows both flooding at the chosen area and people or property there. | not applicable here. |
 | **PROV-C8** (provisional, proposal-not-approved): Reading a gauge: a river level (stage) or discharge above normal, or water over the bank in a gauge's cross-section, means flooding there. | C0 (not in A1's map for this question; the answer can plainly state it) | Reads a gauge: water at or over the bank means flooding there. | Reads a gauge the opposite way. |
 
-Correctness:
+Correctness (C0b: when the text names no area, time or option, read it as explaining the paired choice supplied with it; when the text names a different one from the paired choice, code what the text says and add other_idea_note "contradicts paired choice".):
 
-- `correct`: Describes the snapshot as showing water at or over the bank (or flooding) at the chosen area, tied to the risk choice.
-- `partially-correct`: Describes the snapshot without tying it to the choice.
+- `correct`: Describes the snapshot as showing water at or over the bank (or flooding) at the chosen area, tied to the risk choice. C0b: the tie is met when the description supports the paired choice.
+- `partially-correct`: Describes the snapshot without tying it to the choice. C0b: includes a run at another setting.
 - `incorrect`: Description contradicts the choice (shows no flooding where risk is said to be highest, with no other reason).
 - `off-topic-or-blank`: Set by response_status.
 - `cannot-tell`: Nothing describable.
@@ -1093,6 +1143,8 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 
 **Prompt:** Explain how permeability relates to the likelihood of flash flooding.
 
+Rubric version: C0b-1. **C0b change:** A bare definition of permeability (what it is, with no consequence for the water) is now incorrect (it does not relate permeability to flooding); a definition that adds what happens to the water (soaks in, runs off) is partially-correct (mechanism only).
+
 - Teacher Edition, exemplar: Because developed areas have low permeability, rainwater builds up more quickly to become floodwater during a storm. Areas with low permeability are more likely to experience flash flooding than areas with high permeability.
 - Context: a3p5, after a flash-flood video. The page says floods happen two ways: rivers overflow, and rain water stays on the surface when the ground cannot absorb it. Teacher Edition: low permeability makes rainwater build up quickly; such areas are more likely to flash flood.
 - Coded: The whole answer text.
@@ -1105,8 +1157,8 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 Correctness:
 
 - `correct`: Lower permeability means water cannot soak in, so it builds up fast and flash flooding is more likely (direction and mechanism).
-- `partially-correct`: Direction only, or mechanism only with no link to flash floods.
-- `incorrect`: Reversed direction, or unrelated.
+- `partially-correct`: Direction only, or mechanism only with no link to flash floods. C0b: a definition plus what happens to the water is mechanism only.
+- `incorrect`: Reversed direction, or unrelated. C0b: also a bare definition of permeability with no consequence for the water.
 - `off-topic-or-blank`: Set by response_status.
 - `cannot-tell`: Unreadable.
 
@@ -1119,6 +1171,8 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 ### 22357 (a4p5, open response, same-page a4p5)
 
 **Prompt:** Why would you choose that location to protect? Explain your answer.
+
+Rubric version: C0b-1. **C0b change:** Only the shared risk_basis rules changed (conditional flooding, damage alone, technical words). Most development answers justified the choice by who is there alone; the criteria were applicable as written.
 
 - Teacher Edition, exemplar: Answers will vary. Students may decide to protect different areas but should include a rationale in their answers.
 - Context: a4p5. Why the student chose the location in 22356 (one more place to protect: Bend Fields, Grocery Store, Bend Elementary, Retirement Village, Waterworks Park; no key). Teacher Edition: answers vary but should include a rationale.
@@ -1147,12 +1201,14 @@ Completeness: P1 names the place (required); P2 a flooding reason; P3 a people-o
 
 Support possible: cites-comparison, cites-own-run, cites-given-material, mechanism-only, assertion-only, none. Single cause for several factors: not applicable. Factors expected: people-and-property, levees. Reasoning expected (A1): judge-risk, opinion-values.
 
-- Field `risk_basis` (one of population-only, exposure-or-extent-based, both, neither-or-other, cannot-tell): What the risk judgement rests on. population-only: only who or what is there (more people, homes, buildings, hospital, airport, things to lose), with nothing about how likely, how big or how long the flood is. exposure-or-extent-based: only the flood itself (the place floods, more acres, floods longer, more likely, lower ground, less permeable ground), nothing about who is there. both: at least one reason of each kind. neither-or-other: a reason of neither kind. cannot-tell: the coder cannot place the reason. Buildings or homes named only as things that get damaged or hold people count as population; named as pavement or surfaces that stop water soaking in they count as exposure-or-extent.
+- Field `risk_basis` (one of population-only, exposure-or-extent-based, both, neither-or-other, cannot-tell): What the risk judgement rests on. population-only: only who or what is there (more people, homes, buildings, hospital, airport, things to lose), with nothing about how likely, how big or how long the flood is. exposure-or-extent-based: only the flood itself (the place floods, more acres, floods longer, more likely, lower ground, less permeable ground), nothing about who is there. both: at least one reason of each kind. neither-or-other: a reason of neither kind. cannot-tell: the coder cannot place the reason. Buildings or homes named only as things that get damaged or hold people count as population; named as pavement or surfaces that stop water soaking in they count as exposure-or-extent. Rules added by C0b (development sample, 2026-12-05), because real answers fell between the values: (a) only reasons about the area or time CHOSEN count (an answer that weighs another place as flooding more but this one as having more to lose has a population reason only for the chosen place); (b) a flooding reason says the place floods, is likely to flood, or that water reaches it; a conditional statement of damage in case of a flood is not a flooding reason; (c) damage, danger or harm named without saying who or what is there is not a population reason, and people counted as affected only because a bigger area floods is an extent reason; (d) technical vocabulary for people or property at stake (the hazard-science sense of exposure, valuables or communities in the flood's path) is a population reason.
 - CT evidence: CT-2.1/E5 when risk_basis is both.
 
 ### 22362 (a4p6, image question, follows a4p5)
 
 **Prompt:** If you lived in Fenton, where would you place levees to protect your town? Click "Take Snapshot" and draw the levees onto the image.
+
+Rubric version: C0-draft-1.
 
 - Context: a4p6, no simulation. Image question: where would the student place levees to protect Fenton (drawn on the image). The prompt does not ask for a description.
 - Coded: The accompanying text only. The drawing (snapshot) is NOT coded.
@@ -1179,6 +1235,8 @@ Support possible: cites-given-material, cites-own-run, mechanism-only, assertion
 ### 22368 (a4p7, image question, same-page a4p7)
 
 **Prompt:** Add levees to the location(s) you choose in the prior question. Run the model. Take a snapshot of Gauge 1 when the water is at its highest level. Describe the drawing.
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, teacherTip: The levees may not hold the water during heavy rainfall but they can lesson the amount of flooding.
 - Context: a4p7. Image question: snapshot of gauge 1 at the peak with the student's levees, with a description. Teacher tip: levees may not hold the water in heavy rain but can lessen flooding.
@@ -1210,6 +1268,8 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 
 **Prompt:** Take a snapshot of the new Silver Metropolis map. Circle the areas that have changed the most. Describe the drawing.
 
+Rubric version: C0-draft-1.
+
 - Context: a5p3. Image question: circle the areas of the Silver Metropolis map that changed most, and describe the drawing. A1 ties it loosely to ST-F-027 (the land change behind the future-map claim).
 - Coded: The accompanying text only. The drawing (snapshot) is NOT coded.
 
@@ -1237,6 +1297,8 @@ Support possible: cites-given-material, cites-own-run, mechanism-only, assertion
 
 **Prompt:** Place the 10 levees to reduce the impacts of flooding to the most number of people. When you are satisfied with where you placed the levees, run the model. Take a snapshot showing the location of the levees that you placed.
 
+Rubric version: C0-draft-1.
+
 - Context: a5p5. Image question: a snapshot showing where the student placed the 10 levees. The prompt does not ask for a description.
 - Coded: The accompanying text only. The drawing (snapshot) is NOT coded.
 - Paired with: 22390 (effectiveness judgement)
@@ -1262,6 +1324,8 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 ### 22397 (a5p6, open response, follows a5p5)
 
 **Prompt:** If you were a city official in Cedar Rapids, what changes would you suggest to decrease the risk of flood impacts in the future?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, exemplar: Students may write different responses to this question, but exemplar answers should include discussions of how to reduce the impacts of flooding on communities. They may suggest levees, stream monitoring, reduced development in floodplains, and/or other solutions.
 - Context: a5p6, Cedar Rapids hazard map. As a city official, what changes would decrease the risk of flood impacts? Teacher Edition: levees, stream monitoring, reduced development in floodplains, and other solutions.
@@ -1295,6 +1359,8 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 ### 22247 (a1p6, open response)
 
 **Prompt:** Explain your prediction. What is it about the topography that made you choose this area as most likely to flood first?
+
+Rubric version: C0b-1. **C0b change:** Correctness judges the reason: a flat or low reason given for an area other than C is correct here (whether the area was right is 22246's key); the draft did not say.
 **Hint:** Topography is the slope of the land.
 
 - Teacher Edition, exemplar: Area C is the flattest area on the map, and it appears to be at the same level as the river. Areas A, B, and D are all uphill of the river, so area C is the most likely to flood first if the river water begins to rise.
@@ -1310,7 +1376,7 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 |---|---|---|
 | MC-F-one-place-floods | ST-F-002 | Says only the chosen spot will flood and the rest stay dry (a prediction; checkable on a1p7). |
 
-Correctness:
+Correctness (C0b: correctness judges the topography reason only; whether the chosen area was right is scored from 22246's key.):
 
 - `correct`: A topography reason consistent with ST-F-001 (flat, low, level with the river).
 - `partially-correct`: Topography named without direction ("because of the slope"), or nearness to the river only.
@@ -1328,6 +1394,8 @@ Support possible: cites-given-material, mechanism-only, assertion-only, none. No
 ### 22293 (a2p5, open response, follows a2p1)
 
 **Prompt:** The Water Table is a factor in the Flood Diamond. How does the height of a water table contribute to the likelihood of flooding?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, exemplar: If rainfall begins when the water table is low, then the ground will be able to absorb a lot of water and reduce the likelihood of flooding. If the water table is already high, however, then the likelihood of flooding is increased because the ground will be able to absorb less of the water before it becomes saturated.
 - Context: a2p5, with the Lab water model (a simulation the student operates). How the height of the water table contributes to the likelihood of flooding. Teacher Edition: a low water table lets the ground absorb a lot; a high one means less absorption before saturation, so flooding is more likely.
@@ -1359,6 +1427,8 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 ### 22320 (a3p3, open response, follows a2p6)
 
 **Prompt:** Would the likelihood of flooding increase as a result of the development of urban areas in Silver City? Why or why not?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, exemplar: Yes, I think the likelihood of flooding would increase due to urban development. There are now paved roads, parking lots, buildings, and other impermeable surfaces right next to the river. This type of land cover cannot soak up any water and instead leaves it on the surface, meaning there would be more flooding.
 - Context: a3p3, no simulation: comparing the Silverton map (1800s) with Silver City (today). Would urban development increase the likelihood of flooding? Teacher Edition: yes; paved roads, parking lots and buildings by the river cannot soak up water, so more flooding. A prediction tested on a3p4 (pairs with 22324, 22327 for revisions).
@@ -1392,6 +1462,8 @@ Support possible: cites-given-material, cites-own-run, mechanism-only, assertion
 
 **Prompt:** A rainstorm caused this flood but it is sunny in the video. Explain how flooding can happen after it stops raining.
 
+Rubric version: C0b-1. **C0b change:** A delay in the water's travel, drainage or flow, without the river being named, counts as water still coming (P1): correct.
+
 - Teacher Edition, exemplar: Even after the rain has stopped, water from upstream can cause flooding for a long time as it flows down the river.
 - Teacher Edition, teacherTip: In our Flood Explorer model, we do not address what happens up river. However, you can discuss this with students and elicit their ideas. How might heavy rain far up the river impact those living miles and miles downstream?
 - Context: a4p3, a video of a flood on a sunny day. How can flooding happen after it stops raining? Teacher Edition: water from upstream keeps flooding as it flows down river. Teacher tip: the Flood Explorer does not address what happens up river. The module's only direct ask for ST-F-032.
@@ -1408,7 +1480,7 @@ Support possible: cites-given-material, cites-own-run, mechanism-only, assertion
 
 Correctness:
 
-- `correct`: Water still flowing down the river from upstream (or runoff still reaching the river) raises or keeps the flood after the rain stops.
+- `correct`: Water still flowing down the river from upstream (or runoff still reaching the river) raises or keeps the flood after the rain stops. C0b: a delay in the water's travel or flow counts, without the river being named.
 - `partially-correct`: Explains only persistence (water cannot drain or soak in and stays), or a true other cause (snowmelt, a dam release) not the one the page shows.
 - `incorrect`: Says it cannot happen, or an unrelated cause.
 - `off-topic-or-blank`: Set by response_status.
@@ -1424,6 +1496,8 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 
 **Prompt:** Using your answer to the previous question, explain how a levee can reduce flood damage.
 
+Rubric version: C0b-1. **C0b change:** A physical obstacle (a barrier or wall that blocks, holds back or contains the water) counts as a mechanism; a statement that the levee protects or keeps water out, without how, stays partially-correct.
+
 - Teacher Edition, exemplar: Levees change the topography around a river by raising the banks to a higher elevations than they were naturally.
 - Context: a4p4, no simulation. Using 22354 (which Flood Diamond side a levee changes most; key topography, Teacher Edition accepts permeability or water table), explain how a levee reduces flood damage. Teacher Edition exemplar: levees raise the banks higher than they were.
 - Coded: The whole answer text.
@@ -1436,7 +1510,7 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 
 Correctness:
 
-- `correct`: A plausible mechanism by which a levee keeps water from the protected area (a raised bank or barrier; Teacher Edition also accepts reasoning via permeability or the water table).
+- `correct`: A plausible mechanism by which a levee keeps water from the protected area (a raised bank or barrier; Teacher Edition also accepts reasoning via permeability or the water table). C0b: barrier, wall, blocks, holds back or contains counts as a mechanism.
 - `partially-correct`: Says it protects or reduces damage with no mechanism.
 - `incorrect`: A wrong mechanism (it absorbs the rain, it lowers the rain).
 - `off-topic-or-blank`: Set by response_status.
@@ -1451,6 +1525,8 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 ### 22403 (a5p7, open response, follows a5p5)
 
 **Prompt:** In what ways do changes in climate, such as temperature and precipitation, affect the risk of experiencing flood damage in the U.S.?
+
+Rubric version: C0b-1. **C0b change:** A general statement that a changing climate dries places out so floods are fewer, with no region named, is now partially-correct (the regional answer, wetter places more and drier places fewer, stays correct).
 
 - Teacher Edition, exemplar: Climate change is contributing to the increased risk of flooding in many of parts of the U.S. by: - Causing more heavy downpours, which overload a city's flood defense system like levees and dams. - Causing more precipitation throughout the entire year. The water table never falls and therefore is always near or at the surface of the land.
 - Context: a5p7, after a map of regional flood trends (largest decrease: Southwest). How do changes in climate affect the risk of flood damage in the U.S.? Teacher Edition: more heavy downpours overload flood defences; more precipitation all year keeps the water table near the surface.
@@ -1472,7 +1548,7 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 Correctness:
 
 - `correct`: Warming brings more water vapour or heavier, more frequent rain, so more or bigger floods and more risk; or a regional answer (wetter regions more, drier regions fewer).
-- `partially-correct`: Says climate change raises flood risk with no mechanism, or a vague mechanism ("it is hotter").
+- `partially-correct`: Says climate change raises flood risk with no mechanism, or a vague mechanism ("it is hotter"). C0b: also drying named as lowering floods with no region.
 - `incorrect`: No effect, or a misconception as the reason.
 - `off-topic-or-blank`: Set by response_status.
 - `cannot-tell`: Unreadable.
@@ -1488,6 +1564,8 @@ Support possible: cites-comparison, cites-own-run, cites-given-material, mechani
 ### 22246 (a1p6, multiple choice)
 
 **Prompt:** Look at the map and make a prediction. If there was a large rain storm, and the river water began to rise, which area on the map do you think is likely to flood first?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, correctExplanation: C is the area that is likely to flood first.
 - Context: a1p6 prediction before the first run.
@@ -1507,6 +1585,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 
 **Prompt:** Run the model and watch the area along the river. Did the area you predicted on the prior page flood in the model?
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, teacherTip: There is no correct answer to this question. Students may, or may not, have made an accurate prediction.
 - Context: a1p7: did the predicted area flood?
 - Run-dependent: prescribed set-up Silverton; heavy, long, medium.
@@ -1522,6 +1602,8 @@ Correctness: mode `no-key`. Teacher tip: there is no correct answer.
 ### 22251 (a1p7, multiple choice, same-page a1p7)
 
 **Prompt:** Examine the graph. What is the maximum total area flooded?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, correctExplanation: About 1400 acres flood.
 - Teacher Edition, teacherTip: Make sure students have set the Amount of Rain and Storm Duration to their maximum setting. They should keep the Starting Water Level at medium.
@@ -1544,6 +1626,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 
 **Prompt:** Examine the graph. Approximately how many days did Silverton experience flooding?
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, correctExplanation: Silverton experienced flooding for approximately 4 days.
 - Teacher Edition, teacherTip: If students have trouble reading the graph, consider projecting the model in front of the classroom. Explain the relationship between the flooding on the map and the graph.
 - Context: a1p7 graph reading: days flooded.
@@ -1564,6 +1648,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 
 **Prompt:** How certain are you about the likelihood of flooding in these areas?
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, correctExplanation: There is no correct answer to this question. *Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.
 - Teacher Edition, teacherTip: If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data. For more tips, see our guide to Teaching Uncertainty and Risk .
 - Context: a1p8 certainty rating.
@@ -1581,6 +1667,8 @@ Correctness: mode `no-key`. Teacher Edition: there is no correct answer; flood r
 ### 22266 (a2p1, multiple choice, same-page a2p1)
 
 **Prompt:** Run the model selecting heavy rain and a long duration storm. (Keep the Starting Water Level at medium.) What is the maximum number of acres flooded during the storm?
+
+Rubric version: C0-draft-1.
 **Hint:** Hover over the graph line with your mouse to see the exact number of acres flooded. You can also use the Time (days) slider below the graph to rewind and replay the flood!
 
 - Teacher Edition, correctExplanation: About 1400 acres are flooded. If students come up with incorrect responses, make sure that they are not adjusting the starting water level. That setting should be kept at medium for this investigation.
@@ -1600,6 +1688,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 ### 22267 (a2p1, multiple choice, same-page a2p1)
 
 **Prompt:** Do other combinations of Amount of Rain and Storm Duration cause flooding? Which of these scenarios results in flooding?
+
+Rubric version: C0-draft-1.
 **Hint:** Run three experiments by adjusting the Amount of Rain and Storm Duration. One with a very long storm and light rain, one with a long storm and medium rain, and one with a short storm with heavy rain. Make sure to look at the acres flooded graph for each experiment.
 
 - Teacher Edition, correctExplanation: A long duration storm with a medium amount of rain will produce a flood in the Flood Explorer model. The other scenarios will not.
@@ -1622,6 +1712,8 @@ Correctness: mode `key-two-readings`.
 
 **Prompt:** Which flood is more likely to occur?
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, correctExplanation: A 10-year flood is projected to occur once every ten years. These projections are based on historical data.
 - Context: a2p2: which flood is more likely, 10-year or 500-year.
 
@@ -1635,6 +1727,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 ### 22290 (a2p5, multiple choice, follows a2p1)
 
 **Prompt:** Which of the following occurs when rain falls?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, correctExplanation: The water table is the top of the water level both in the river and underground near the river. When rain falls it increases.
 - Context: a2p5 (Lab water model): what happens to the water table when rain falls.
@@ -1653,6 +1747,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 ### 22298 (a2p6, multiple choice, same-page a2p6)
 
 **Prompt:** When the starting water level is low , which area(s) are likely to flood? Select all that apply.
+
+Rubric version: C0-draft-1.
 **Hint:** Remember to set the Amount of Rain to Heavy and the Storm Duration to Medium!
 
 - Teacher Edition, correctExplanation: None of the areas are likely to flood when the starting water level is low.
@@ -1673,6 +1769,8 @@ Correctness: mode `key`. multi-select rule, SCHEME.md section 11
 ### 22299 (a2p6, multiple choice, same-page a2p6)
 
 **Prompt:** When the starting water level is high , which area(s) are likely to flood? Select all that apply.
+
+Rubric version: C0-draft-1.
 **Hint:** Remember to set the Amount of Rain to Heavy and the Storm Duration to Medium!
 
 - Teacher Edition, correctExplanation: All of the areas are likely to experience flooding when the water table is high. The flooding is more dramatic at stream gauges 1 and 3.
@@ -1693,6 +1791,8 @@ Correctness: mode `key`. multi-select rule, SCHEME.md section 11
 ### 22300 (a2p6, multiple choice, same-page a2p6)
 
 **Prompt:** Which area would be at the highest risk of flood damage when the water level is medium ? Remember to check the water level at all three gauges! Consider both the likelihood of flooding and the damage flooding can cause in the area.
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, correctExplanation: When thinking about both the likelihood of flooding and the potential damage, the area around gauge 3 is at the highest risk. People and their property would be impacted by a flood in this area.
 - Context: a2p6: highest risk of flood damage at a medium water level (key: gauge 3, the town).
@@ -1715,6 +1815,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 
 **Prompt:** What could have caused the Turkey River to flood to a 500 year level four times in 27 years? Check all that apply.
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, correctExplanation: A lot of rain and a high water table are two possible causes.
 - Context: a2p7: causes of four 500-year floods in 27 years (keys: more rain, high water table).
 
@@ -1732,6 +1834,8 @@ Correctness: mode `key`. multi-select rule, SCHEME.md section 11
 
 **Prompt:** Based on the number of large floods in the recent past, do you think it is likely that the Turkey River will have another 500 year flood soon?
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, correctExplanation: Even though it's called a 500 year flood, based on the data, there's no reason to think this trend will end soon.
 - Context: a2p7: another 500-year flood soon? (key Yes).
 - Pair rule (with 22305): The reason is read in 22305.
@@ -1746,6 +1850,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 ### 22323 (a3p4, multiple choice, same-page a3p4)
 
 **Prompt:** Compare the Acres Flooded vs. Time graphs for Silverton in the past and Silver City now. How does the flooding duration ( number of days flooded ) change between the two maps?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, correctExplanation: The flood lasts longer in the present.
 - Context: a3p4: how flood duration changes, Silverton (given snapshot) against Silver City (own run).
@@ -1765,6 +1871,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 
 **Prompt:** Compare the Acres Flooded vs. Time graphs for Silverton in the past and Silver City now. How does the number of acres flooded change between the two?
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, correctExplanation: The flood covers more acres in the present.
 - Context: a3p4: how the acres flooded change between the two maps.
 - Run-dependent: prescribed set-up Silver City; heavy, long, high.
@@ -1781,6 +1889,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 ### 22325 (a3p4, multiple choice, same-page a3p4)
 
 **Prompt:** Based on the model run for Silver City and Silverton, during which time would people be at a greater risk of flood damage?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, correctExplanation: There are more people in Silver City than in Silverton. More people are now at risk of a flood than were in the past.
 - Context: a3p4: which time would people be at greater risk (key: Silver City now). Its Teacher Edition explanation is population-only (A1 item M2).
@@ -1801,6 +1911,8 @@ Correctness: mode `key`.  M2 ruled by the owner 2026-12-05: a population-only ju
 
 **Prompt:** How certain are you that the people living in the time period that you chose in Question 14 are likely to experience a greater risk of flood damage?
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, correctExplanation: There is no correct answer to this question. *Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.
 - Teacher Edition, teacherTip: If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data. For more tips, see our guide to Teaching Uncertainty and Risk .
 - Context: a3p4 certainty rating.
@@ -1820,6 +1932,8 @@ Correctness: mode `no-key`. Teacher Edition: there is no correct answer; flood r
 
 **Prompt:** While any one factor in the Flood Diamond could cause a flood, what combination of conditions would produce the most extreme floods? Fill in the blanks with high or low . Precipitation must be [blank-1]. Level of terrain must be [blank-2]. Permeability must be [blank-3]. Water table must be [blank-4].
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, exemplar: Precipitation must be: HIGH Level of terrain must be: LOW Permeability must be: LOW Water table must be: HIGH
 - Context: a3p6 fill-in: the combination of Flood Diamond conditions that gives the most extreme floods.
 
@@ -1832,6 +1946,8 @@ Correctness: mode `key`. fill-in rule below (fill.rule).
 ### 22354 (a4p4, multiple choice, follows a3p4)
 
 **Prompt:** Which side of the Flood Diamond does building a levee change the most around the river?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, correctExplanation: Students may select topography, permeability, or water table. Topography is the response that we are looking for as that is the most immediate change. However, in the next question, students may explain their reasoning for the other choices.
 - Context: a4p4: which Flood Diamond side a levee changes most.
@@ -1852,6 +1968,8 @@ Correctness: mode `key-two-readings`.
 
 **Prompt:** Gauge 1 is installed on the river between Waterwork Park and Retirement Village. Where should the levees be built?
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, correctExplanation: The retirement village is a vulnerable location that would benefit from the addition of levees. The park is uninhabited and, therefore, the risk to people is lower.
 - Context: a4p7: where levees at gauge 1 should go (key: Retirement Village side).
 - Run-dependent: prescribed set-up Silver City; heavy, long, medium.
@@ -1868,6 +1986,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 ### 22369 (a4p7, multiple choice, same-page a4p7)
 
 **Prompt:** How certain are you that levees minimized risks of flood damages in this area?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, correctExplanation: There is no correct answer to this question. *Flood risk is inherently uncertain* and impacts depend on multiple scientific, situational, and personal factors.
 - Teacher Edition, teacherTip: If students struggle with this question, take some time to discuss the ways that explanations in science evolve based on new data. For more tips, see our guide to Teaching Uncertainty and Risk .
@@ -1886,6 +2006,8 @@ Correctness: mode `no-key`. Teacher Edition: there is no correct answer; flood r
 ### 22375 (a5p2, multiple choice, same-page a5p2)
 
 **Prompt:** In an extreme rainfall event, many places will flood. Which of the following places, if they flooded, are likely to impact the most people? Check all that apply.
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, correctExplanation: Students may have different answers for this question. They will justify them in the free response answer for Question 6. However, of all these locations, Bend Fields is the only one that isn't populated.
 - Context: a5p2: places that, if flooded, impact the most people (multi-select; all keyed except Bend Fields).
@@ -1907,6 +2029,8 @@ Correctness: mode `key`. multi-select rule, SCHEME.md section 11
 
 **Prompt:** Record the number of acres flooded in each experiment. In the heavy and long rainfall experiment, [blank-1] acres were flooded. In the extreme and very long rainfall experiment, [blank-2] acres were flooded.
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, exemplar: The answers are approximately 1800 and 3250 acres respectively.
 - Context: a5p2 fill-in: acres flooded in the heavy-and-long run ([blank-1]) and the extreme-and-very-long run ([blank-2]).
 - Run-dependent: prescribed set-up Silver City; run 1 heavy, long, high; run 2 extreme, very long, high.
@@ -1925,6 +2049,8 @@ Correctness: mode `key-two-readings`. fill-in readings below (fill.readings); bo
 
 **Prompt:** How many days did the Silver City area stay flooded in each rainfall experiment?
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, correctExplanation: In the extreme case, there is flooding for more than 11 days.
 - Context: a5p2: days flooded in each run.
 - Run-dependent: prescribed set-up Silver City; heavy, long, high; then extreme, very long, high.
@@ -1940,6 +2066,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 ### 22383 (a5p4, multiple choice, same-page a5p4)
 
 **Prompt:** Examine the graphs for both maps. Which map was flooded for a longer amount of time (number of days)?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, correctExplanation: Both experienced flooding but the Silver Metropolis map experienced more time flooded than Silver City.
 - Context: a5p4: which map floods for longer.
@@ -1958,6 +2086,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 
 **Prompt:** Based on the model run for Silver Metropolis compared to Silver City, who would be at a greater risk of flood damage?
 
+Rubric version: C0-draft-1.
+
 - Teacher Edition, correctExplanation: Due to the increased in developed land and impermeable surfaces, the extent and duration of flooding will be greater in Silver Metropolis. In addition, due to the population increase, there will be significantly more people living in the area who would be at risk.
 - Context: a5p4: who is at greater risk (key: Silver Metropolis in the future). Its Teacher Edition explanation gives both reasons (not an M2 item).
 - Run-dependent: prescribed set-up Silver Metropolis; heavy, long, high.
@@ -1975,6 +2105,8 @@ Correctness: mode `key`. single-answer rule, SCHEME.md section 11
 ### 22388 (a5p4, multiple choice, same-page a5p4)
 
 **Prompt:** Examine the graphs for both maps. Which map shows flooding over a larger area (number of acres flooded)?
+
+Rubric version: C0-draft-1.
 
 - Teacher Edition, correctExplanation: Both experienced flooding but the Silver Metropolis map experienced more acres flooded than Silver City.
 - Context: a5p4: which map floods a larger area.
