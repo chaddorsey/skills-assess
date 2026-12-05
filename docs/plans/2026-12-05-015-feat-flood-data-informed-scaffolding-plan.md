@@ -1,0 +1,332 @@
+---
+title: "feat: flood scaffolding designed from student data (framework check, log replay, response coding, revision analysis, engine design)"
+type: feat
+status: draft, started on the owner's instruction of 2026-12-05; units A0 and A1 running; owner decisions Q1 to Q5 open
+date: 2026-12-05
+---
+
+# Plan 015: flood scaffolding designed from student data
+
+Written 2026-12-05 by the orchestrator (Claude Fable 5.2) in repo `/Users/chaddorsey/Dropbox/dev/hazbot`, worktree
+`~/.hazbot-worktrees/claims-map`, branch `flood-chooser` (cut from `main` = `8a55913`, which holds plans 005 and 012).
+This document governs the work; a goal statement or a chat message never does. Where they differ, this document wins.
+
+**The goal in one sentence:** use the logs, answers and answer revisions of 308 students on Concord's flood module to
+check and correct our flood claims framework, find where students' inquiry stalls or goes wrong and what moves them,
+and turn that into a specified flood engine and family scaffolding that reuse the wildfire architecture and keep
+writing evidence toward a running record of each student's critical thinking.
+
+## Start here (reading order for a fresh agent)
+
+1. This plan, whole. Then "Handling rules" below, twice.
+2. `/Users/chaddorsey/hazbot-data/flood/ORIENTATION.md` (outside the repository): what the data is, the cohort, the
+   `cc-data` tool, join keys, known pitfalls. It is the authority on the data; this plan does not repeat it.
+3. What already exists for flood in this repository (do not rebuild any of it; check it and extend it):
+   - the claims framework, `docs/pedagogy/store/authored/`: `claims-flood.json`, `statements-flood.json` (32
+     statements `ST-F-001`..`ST-F-032`), `misconceptions-flood.json`, `knowledge-edges-flood.json`,
+     `dependencies-flood.json` (17 experiences, 23 edges), `reveal-flood.json` (which runs can reveal which claim),
+     `gaps-flood.json`, `triads-flood.json` (17 family dispute triads), `affordances-flood.json`,
+     `lesson-flooding-model.json`, `guidance-flooding-model.json`, `scaffolds-flooding-model.json`, `ct-rubric.json`,
+     `ct-evidence.json`; generated copies under `docs/pedagogy/store/` and `packages/contracts/src/claims/`;
+   - the flood page table `packages/contracts/src/sims/flood-page-table.ts` and `apps/activity/src/sims/flooding-model/pages.json`
+     (pages `a1p7`, `a2p1`, `a2p6`, `a3p4`, `a4p5`, `a4p7`, `a5p2`, `a5p4`, `a5p5`: the nine Flood Explorer placements,
+     which are the nine Flood Explorer rows of ORIENTATION section 2);
+   - the record readers: flood facts (`apps/activity/src/sims/flooding-model/facts/`, plan 011), claim state, experiences,
+     reach and menu (`apps/activity/src/claims/`, plan 012), flood triggers and the flood chooser
+     (`apps/activity/src/engine/external/flood-triggers.ts`, `flood.ts`, plan 014), the critical-thinking evidence and
+     reporting layer (`packages/reporting/`, plan 010);
+   - the authoring snapshot `docs/research/sequence_678.json`, `activity_12807..12811.json` (also in the data folder's
+     `authoring/`), the teacher materials under `docs/inputs/teacher/`, and `docs/research/pedagogy/`.
+4. How wildfire was done, which this plan mirrors: plan 003 (engine E0 to E10, `docs/GOAL-ENGINE-E0-E10.md`), the
+   student-session replay of unit E9 (aggregates only, run outside the repository), `docs/research/2-island-derivations.md`,
+   plan 010 (evidence and reporting), plan 012 (claims map, reach, menu, moves).
+5. `docs/completion/OWNER-RULINGS-2026-12-04.md` for rulings in force, and the `docs/completion/015-*.md` notes for
+   progress. Progress is read from those notes and from `/Users/chaddorsey/hazbot-data/flood/analysis/LOG.md`, never
+   from memory of a session.
+
+## Why this plan exists (the owner, 2026-12-05, verbatim extracts)
+
+"Our ultimate goal is to design the supports needed to scaffold students engaged in open-ended inquiry with the flood
+module. We wish to do so in an informed way based on the data. This scaffolding should be baked into the engine and our
+family responses/scaffolding, and should include both reaction to / analysis of interaction with the simulation and
+related inference of students' mental model state as inferred from their responses and revisions to them in response to
+simulation revisits. All of this should be overlaid onto an informed pedagogical framework of claims / knowledge-graph
+states underlying the activity structure and simulation interactions."
+
+"the primary goal of the work is to generate an engine and scaffolding framing that echoes and ideally reuses our
+existing architecture in order to a) monitor student interactions with the simulation, b) elicit, solicit and monitor
+student claims, and c) monitor their claims in response to their interactions in a manner that ultimately scaffolds them
+into useful testing of claims in ways that are supported by evidence from runs -- ALL WHILE at the same time capturing
+students' interactions and choices in a way that provides ongoing evidence toward a running record of their critical
+thinking."
+
+"This work should be documented as you go, so we can analyze it separately for processes and correctness". "we should
+be influenced more by the prior wildfire work/approach/infrastructure so that our engine, process, and structures remain
+compatible". "make a plan that uses Fable reasoning in places where it is needed, but dispatches to subagents of
+appropriate sophistication for tasks that do not require it, and leverage cc-data for data parsing".
+
+The owner also sketched a possible sequence (extract the framework from the activity and teacher guide; organise
+knowledge statements and claims; connect them to simulation states and evidence chains; then cluster responses, cluster
+log interactions, connect the two, and connect response revisions to simulation interactions), "though we should be
+influenced more by the prior wildfire work". This plan keeps that sequence but starts each step from what plans 006,
+011, 012 and 014 already built, so the first three steps are a check against the authoring and the data, not a rebuild.
+
+## Handling rules (student data; these override convenience)
+
+From ORIENTATION section 1, plus this project's standing rules. Every unit carries them.
+
+1. **Two places, never mixed.**
+   - **Data side:** `/Users/chaddorsey/hazbot-data/flood/analysis/` (to be created; outside Dropbox). Everything that
+     holds a student id, a learner-run id, a class id, one student's events or answers, or any student's words lives
+     here and nowhere else. `learn.concord.org/` under the data root is read-only.
+   - **Repository side** (this repository is inside Dropbox): only code, SQL, rubrics, and **aggregates**: counts,
+     rates, distributions, cluster descriptions in our own words, with no student id, no class id, no teacher name,
+     and no cell smaller than 5 students (report "fewer than 5"). Never a student's sentence. Paraphrased patterns only.
+2. **No raw student text in chat, in a commit, in a completion note, or in a subagent's report to the orchestrator.**
+   A report quotes categories and counts.
+3. **No model API, no outside service, no spending.** Nothing from the data root is sent anywhere. `cc-data login`,
+   new report runs and re-downloads are the owner's alone (they are billed queries): if more data seems needed, bail
+   out and report.
+4. **Whether agents may read students' free-text answers at all is the owner's decision (Q1).** Until Q1 is answered,
+   no unit reads `answer_text`, `answer`, or the `answer_text` log parameter; units work on events, timings, counts,
+   multiple-choice option ids and text lengths only.
+5. Teacher columns (`report_prompts`, `reports`, the two raw report CSVs) are never selected.
+6. The four two-class students and the two students with gaps are handled as ORIENTATION sections 3, 5 and 8 say.
+   Every query uses the cohort CTE of ORIENTATION section 5; every result states its denominator.
+7. The earlier standing rules stay: Hazbot and the family never operate a simulation; generated stores change through
+   `docs/pedagogy/store/authored/` and the generators; owner-approved wording is never altered; path-scoped `git add`;
+   each unit writes `docs/completion/015-<unit>.md` with a "Not verified" section; no push, no remote, no deployment.
+
+## Documentation as we go (so process and correctness can be checked separately)
+
+- `/Users/chaddorsey/hazbot-data/flood/analysis/LOG.md`: an append-only lab notebook on the data side. One entry per
+  query batch or script run: date, unit, the question asked, the exact command or SQL file and its git commit, row
+  counts in and out, the denominator, what was found, what was wrong and corrected (with the measurement).
+- `tools/flood-data/` in the repository: every SQL file and script, with a README saying how to run each against
+  `CC_DATA_ROOT=/Users/chaddorsey/hazbot-data/flood`. Scripts read from the data root and write only under
+  `analysis/`. A script that would write student-level output into the repository is a defect.
+- `docs/analysis/flood-data/` in the repository: the aggregate findings, one file per unit, each with the method, the
+  numbers, the denominators, the known weaknesses, and "what this means for the engine". These are what the owner reads.
+- Every finding that feeds the engine design is tagged with its strength: **measured** (a count from the data),
+  **coded** (rests on response coding, with the agreement rate), or **inferred** (our reasoning).
+
+## What the data can and cannot tell us
+
+- It can show what students did with the simulation, what they wrote, how they revised, in what order, on the nine
+  pages our own page table already describes.
+- These students had **no Hazbot and no scaffolding of ours**. The data shows where help is needed and what unaided
+  behaviour looks like; it cannot show whether our help works. That needs sessions with the engine on.
+- The logs lack some things our record has (which graph line was read; gauge tab detail beyond `SidePanelTabChanged`;
+  no thinking box, no statement cards). Unit B0 lists exactly which of our facts the logs can and cannot produce.
+- The module is a guided sequence, not open-ended inquiry. Open-ended behaviour is inferred from the freer pages
+  (unit A1 identifies which of the nine placements leave the student's set-up free) and must be labelled as such.
+- The cohort is completers (at least 95% of questions answered). Students who gave up are absent.
+
+## The work, in five stages
+
+Stage letters are also the unit prefixes. Each unit names the model it is meant for: **Fable** (the orchestrator:
+design, adjudication, review of every unit, anything the owner will read), **Opus** (analysis design, rubrics,
+converter, careful coding), **Sonnet** (SQL through `cc-data`, tabulation, running prepared scripts), **Haiku**
+(mechanical checks). Units in one stage that share no output may run in parallel; nothing here needs a browser.
+
+### Stage A: ground (framework and data, checked against each other)
+
+- **A0: Data profile, no text.** Model: Sonnet, with `cc-data`. Create `analysis/` and `LOG.md`; confirm the
+  ORIENTATION counts (805,717 events, 307 students with logs, 39,353 final answers, 83,584 history versions) or report
+  the difference; per Flood Explorer placement (the nine `interactive_id`s): students who ran it, runs per student
+  (distribution), natural ends against Restart and Reload, each event type's count, time between first and last event;
+  per question: answer type, students answered, versions per student (distribution), median text length for open
+  responses (length only). **Done when:** `tools/flood-data/a0-profile.sql` (or files) run from a clean shell; the
+  four headline counts match ORIENTATION or the mismatch is explained with a query; `docs/analysis/flood-data/A0-profile.md`
+  holds only aggregates with denominators; no query selects answer text or a teacher column.
+- **A1: The module against our framework.** Model: Opus. No student data. From the authoring snapshot and the teacher
+  materials: every question (128 current, plus how the 25 older ids map), its page, its prompt, its type, its options
+  and keyed answer where one exists, the Flood Explorer placement it follows and that placement's configuration; then
+  for each question, which of our claims (`ST-F-*`), misconceptions and experiences it elicits, or "none of ours" with
+  what it asks instead; for each of our claims, which questions elicit it, and which claims no question elicits; the
+  learning goals and the arc across the five activities as the teacher materials state them, against
+  `lesson-flooding-model.json` and `knowledge-edges-flood.json`; which placements leave the set-up free (the nearest
+  thing to open inquiry). **Done when:** `docs/analysis/flood-data/A1-questions-to-claims.md` and a machine-readable
+  `tools/flood-data/question-map.json` exist; every one of the 128 current questions has a row; every `ST-F-*` id used
+  exists in `statements-flood.json`; proposed framework changes (a claim missing, a claim nothing elicits, an edge that
+  the module's order contradicts) are listed as proposals for the owner and **not applied**.
+- **A2: Framework review gate.** Model: Fable, then the owner. The orchestrator reviews A1, decides nothing about the
+  framework itself, and puts the proposed additions and corrections to the owner (a review page, as for plan 012's
+  sheets). Approved changes go into `docs/pedagogy/store/authored/` through the generators in a small unit A2b.
+
+### Stage B: what students did with the simulation
+
+- **B0: Log to record converter.** Model: Opus. A script on the data side that turns one student's events on one
+  Flood Explorer placement into our record format (the `student-event` entries our flood adapter writes, `rung` entries
+  for page changes, and answer saves as their own neutral entries), so that our own readers run on it unchanged. It
+  states, event by event, what maps exactly, what maps with a caveat, and what cannot be produced. **Done when:** for a
+  sample of 20 students the converted records load through `apps/activity/src/evidence/export.ts`'s parser without
+  refusal; the run counts our flood run lifecycle derives equal an independent SQL count of `SimulationStarted` and
+  natural `SimulationEnded` for the same students and placements (exact, or each difference explained); a table in
+  `docs/analysis/flood-data/B0-converter.md` lists every log event and every fact with its mapping status; converted
+  records are written only under `analysis/records/`.
+- **B1: Replay through our readers.** Model: Sonnet to run, Opus to write the harness. Every cohort student, every
+  placement, through flood facts, claim state, experiences, reach, the menu and the flood triggers (the wildfire E9
+  pattern: a harness that is skipped without an environment variable naming the data root, and writes aggregates with
+  no ids). **Done when:** `docs/analysis/flood-data/B1-replay.md` gives, per placement: how many students produced
+  each experience; per claim, how many had it within reach, how many produced revealing runs (`reveal-flood.json`),
+  how many consulted the display that reads it; how often each trigger fired per student; and the harness is
+  byte-deterministic on two runs.
+- **B2: Interaction features and types.** Model: Opus for the feature design, Sonnet for the SQL. Per student and
+  placement: number of runs, settings changed between consecutive runs (none, one, several), one-factor pairs, repeats,
+  abandoned runs, use of the graph, gauges, map layers, time slider, levees placed and moved, time on the simulation,
+  whether the set-up followed the page's instruction. Then a small number of interpretable interaction types
+  (a rule-based typology first, in the terms our facts already use; a statistical clustering only as a check on it).
+  **Done when:** every feature has a definition, a query and a distribution in `B2-interactions.md`; each type has a
+  rule, a size, and three paraphrased sketches of what such a session looks like; type sizes sum to the denominator.
+- **B3: Does the claims map hold?** Model: Opus, reviewed by Fable. From B1: for each dependency edge, among students
+  who produced evidence for the dependent claim, the share who had produced the prerequisite first; edges the data
+  contradicts; experiences the triads assume that few students have. **Done when:** every edge of
+  `dependencies-flood.json` has a row with counts; nothing in the store is changed (proposals go to the owner).
+
+### Stage C: what students wrote, and how it changed (needs Q1)
+
+- **C0: Rubrics.** Model: Opus drafts, Fable reviews, the owner approves a sample. For each open-response and image
+  question that A1 ties to one or more claims: the claims an answer could state, what counts as stating each, what
+  counts as correct, partially correct, incorrect, off-topic, and which misconception each wrong pattern shows; for
+  multiple-choice and fill-in questions, correctness from the authoring's key. Written from the authoring, the teacher
+  materials and our store, **before** reading student answers, then revised once against a small development sample.
+  **Done when:** `tools/flood-data/rubrics/` holds one rubric per coded question; the owner has approved the rubrics
+  for the questions chosen in Q3.
+- **C1: Coding.** Model: Opus codes, a second independent Opus pass codes a sample, Fable adjudicates disagreements
+  and decides whether a rubric is usable. Each final answer and each saved version of the coded questions gets: claims
+  stated, correctness, completeness, misconception shown, and whether the answer cites something from a run. Codes are
+  written to `analysis/codes/` keyed by learner run and question; no answer text leaves the data side. **Done when:**
+  agreement between the two passes on a random 15% is reported per question (Cohen's kappa and raw agreement); a
+  question below kappa 0.6 is reported as not reliably codable and excluded from Stage D rather than patched; the
+  aggregate table in `C1-responses.md` gives the code distribution per question.
+- **C2: Response types.** Model: Opus. Per question and per activity: the types of answer that occur (by claims stated
+  and correctness), their sizes, and per student a profile across questions. **Done when:** `C2-response-types.md`
+  gives each type a rule in terms of C1's codes, a size, and a paraphrased description; no quotation.
+- **C3: Revisions.** Model: Opus for the method, Sonnet for the joins. For each revision of a coded answer (consecutive
+  saved versions): the change in codes (better, worse, unchanged, different claim), and what the student did between
+  the two saves: nothing, a simulation visit with no run, new runs (and whether those runs could reveal the claim, by
+  `reveal-flood.json`), a visit to another page. **Done when:** `C3-revisions.md` gives, per question and overall, the
+  cross-table of "what happened between versions" by "direction of change" with counts, and states how a revision is
+  told apart from typing in progress (a rule on time gaps and focus events, measured, with its error cases).
+
+### Stage D: connecting the two
+
+- **D1: Interactions against responses.** Model: Opus, reviewed by Fable. Interaction types (B2) and facts (B1)
+  against response codes (C1) for the questions that follow each placement: which interaction patterns go with
+  complete and correct claims, which with a named misconception, which with a claim stated but unsupported by any run
+  the student made. Reported as rates with intervals, with class as a grouping factor (38 classes, a dozen hold most
+  students), and with the plain warning that these are associations among unscaffolded students.
+- **D2: Stalls, and what precedes a change.** Model: Opus, reviewed by Fable. The recurring situations in which a
+  student's inquiry stops short (runs that cannot reveal the claim asked about; several settings changed at once then
+  a single-cause answer; no display consulted; an answer never revised after contrary runs), each with a definition in
+  terms of our record, a base rate, and what followed. And, from C3, the simulation activity that most often precedes
+  an improvement. **Done when:** every situation in `D2-stalls.md` is defined so the flood triggers and facts could
+  detect it, and has a count and a denominator.
+
+### Stage E: the engine and scaffolding design (Fable, with the owner)
+
+- **E1: Design document.** Model: Fable. From A to D, a specification of the flood engine and family scaffolding in
+  the wildfire engine's own layers, saying for each what is reused, what is new, and which finding justifies it:
+  - **monitor** (facts, claim state, reach: already built; additions the data showed are needed);
+  - **elicit and solicit claims** (where and how a claim is asked for: the opening and system-view questions of plans
+    010 and 012, statement cards, family signs and triads; which claims at which moments, from D1 and D2);
+  - **respond** (a flood policy as rules over triggers and facts, each rule tied to a D2 situation with its base rate,
+    or the decision that the menu-driven chooser of plan 014 is enough; a flood ladder calibrated from unaided base
+    rates; budgets);
+  - **mental-model inference** (what the engine may conclude about a student's model from what they state and how
+    they revise after runs: as claim-state evidence with its source and assistance stamp, never as a score);
+  - **the running record of critical thinking** (which student acts and choices write which evidence items of plan
+    010's rubric, including the new moments this design adds);
+  - **the family** (which triads and sign wordings serve which situations).
+  Every rule or threshold cites a finding and its strength (measured, coded, inferred). What the data could not settle
+  is listed as a question for a study with the engine on.
+- **E2: Offline check.** Model: Opus builds, Fable reads. The proposed triggers and rules, and plan 014's chooser, run
+  over the converted records: how often each would have acted, when, about what, how many times per student per page.
+  A rule that would fire for almost nobody or almost everybody is revised or dropped before any build.
+- **E3: Owner review gate, then a build plan.** The owner reviews E1 with E2's numbers. Only then is a build plan
+  written (the flood engine as its own plan, in units like wildfire's E0 to E10). **This plan builds no product code**
+  beyond the analysis tools and the replay harness.
+
+## Order, parallelism and what waits on the owner
+
+- Now, in parallel, needing no decision: **A0** and **A1**.
+- After A0: **B0**, then **B1**, **B2** (parallel), then **B3**.
+- After A1: **A2** (owner review), and **C0** drafting.
+- **C1, C2, C3, D1, D2 need Q1** (may agents read student text). If Q1 is "no", Stage C is replaced by its
+  text-free part (multiple-choice and fill-in correctness, revision timing and counts, text length), and Stages D and
+  E say plainly what could not be inferred.
+- Stage E after D. Plans 013 and 014 are independent of this plan; 014's chooser is an input to E2.
+
+## Owner decisions (put to the owner on 2026-12-05; record each answer here, verbatim, with its date)
+
+- **Q1. May agents in this session (Claude models, running on the owner's machine through Claude Code) read students'
+  free-text answers in order to code them?** The text would pass through the model provider as part of this session,
+  like everything else an agent reads; it would not be written anywhere but the data side. The orientation guide is
+  addressed to an analysing agent and restricts where text is written and pasted, not whether it is read; the
+  orchestrator still treats this as the owner's call because the answers can contain names. Recommended: yes, with
+  the rules above. Alternative: no text is read; Stage C shrinks as described.
+- **Q2. Derived per-student files live only under `/Users/chaddorsey/hazbot-data/flood/analysis/`, and the
+  repository gets aggregates with no cell under 5.** Recommended: yes.
+- **Q3. Which questions to code first.** Recommended: the open-response and image questions on, or directly after,
+  the nine Flood Explorer pages (A1 gives the exact list), all activities; other questions only for correctness from
+  the key.
+- **Q4. Who settles "correct".** Recommended: rubrics drafted from the authoring keys, the teacher materials and our
+  store; the owner approves the rubric for each coded question (a review page), and adjudicates the questions where
+  the two coding passes disagree most.
+- **Q5. What "open-ended inquiry" is the target.** The module is guided. Recommended: design for the freer placements
+  A1 identifies and for the open-exploration page that plans 010 and 012 anticipate, and say in E1 which findings
+  transfer from guided pages by inference only.
+
+## Completion metrics (checkable without judgment)
+
+- A0: the four headline counts equal ORIENTATION's or each difference has a query that explains it.
+- A1: 128 of 128 current questions mapped; every claim id valid; zero store files changed.
+- B0: 20 of 20 sample records parse; run counts equal the SQL count or each difference is listed.
+- B1: two runs of the harness give identical bytes; the harness exits 0 and writes nothing without the data root set.
+- C1: kappa reported for every coded question; questions under 0.6 excluded from Stage D.
+- Every `docs/analysis/flood-data/*.md`: a script (`tools/flood-data/check-no-ids.mjs`, written in A0) finds no
+  7-digit student id from the selection file, no class id, no `run_remote_endpoint`, and no cell count from 1 to 4.
+- No file under the repository contains a student's sentence (checked by review, since no script can prove it).
+
+## Boundaries (do not)
+
+- Do not write anything student-level into the repository, `~/dev`, `~/Dropbox`, or a scratch directory outside the
+  data root's `analysis/`.
+- Do not log in to `cc-data`, create report runs, or download.
+- Do not change `docs/pedagogy/store/authored/`, any owner-approved wording, or any product code in this plan, except
+  through an owner-approved unit (A2b) and the analysis tools and replay harness.
+- Do not present an association among unscaffolded students as an effect of scaffolding.
+- Do not report a cluster, type or stall without its rule, its count and its denominator.
+
+## Bail-outs (bail out and report; do not decide)
+
+- The headline counts cannot be reproduced.
+- A reader of ours refuses converted records for a reason that would need a product change.
+- Coding agreement is under 0.6 on most questions (the rubric approach is not working).
+- Anything that would need more data, a login, a model call, or spend.
+- A finding that contradicts an owner-approved part of the framework (a ruling, an approved triad, an approved tour).
+
+## Rejected options, and why
+
+- **Rebuilding the framework from the materials first, as a fresh list.** Rejected: plans 006 and 012 already hold a
+  reviewed claims map for flood; a fresh list would fork it. A1 checks it against the authoring instead.
+- **Statistical clustering as the primary description** of interactions or responses. Rejected as primary: clusters
+  without rules cannot become triggers. Rule-based types in the engine's own vocabulary come first; clustering checks
+  them.
+- **Coding responses by keyword matching.** Rejected: plan 012 already decided cue words are never matched; it cannot
+  tell a claim stated from a claim denied.
+- **Converting logs straight into engine rules without the claims layer.** Rejected: the owner asked for the
+  scaffolding to be "overlaid onto" the claims framework, and wildfire's hand-written policy is the expensive part we
+  want to avoid repeating.
+- **Copying a sample of the data into the repository for tests.** Rejected by the handling rules. Tests use synthetic
+  records shaped like the real ones.
+
+## Not verified / assumptions
+
+- That the nine placements' configurations in the authoring equal what our page table holds (A1 checks).
+- That log event names and payloads equal what our flood adapter records today (B0 checks; the logs span 2023 to 2026
+  and the simulation may have changed).
+- That 308 completers from 38 mixed classes (university to middle school) can be analysed together (D1 groups by
+  class; whether level is known per class is not established).
+- That answer revisions can be told apart from typing in progress (C3 measures this).
