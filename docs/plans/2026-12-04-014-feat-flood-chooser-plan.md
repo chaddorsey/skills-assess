@@ -347,7 +347,7 @@ message.
 `engine/external/recorded.test.ts`, `propose.test.ts`, `claims-demo.test.ts` pass UNEDITED; the gates pass. A count
 that differs from the table: bail out and report both values (see "Bail-outs") — do not edit the expected number.
 
-### - [ ] M1: the flood menu offers the proposal channel behind an option
+### - [x] M1: the flood menu offers the proposal channel behind an option
 
 **Goal.** D-D and D-F's type change; a synthetic record for the A2P1 moment.
 **Dependencies.** None (parallel with T1).

@@ -253,7 +253,7 @@ export const MOVES: readonly MoveEntry[] = [
     reachesBasis: POINTABLE_BASIS,
     menu: { offered: true },
     limits: [
-      "A script is chosen by the page URL at load (`?script=`); a proposal needs wildfire with engine=causal and model=recorded:<name>. Flood has no proposal path.",
+      "A script is chosen by the page URL at load (`?script=`); a proposal needs wildfire with engine=causal and model=recorded:<name>, or (plan 014) a flood page with claims=1 and model=recorded:<name> (the flood chooser: a recorded file's picks only, at its triggers; no rule).",
       "Flood has no predicates: a flood script may not wait on the simulation.",
     ],
     code: [
@@ -348,7 +348,7 @@ export const MOVES: readonly MoveEntry[] = [
       "Offered only when the menu is given the affordance use facts (claims/menu.ts MenuOptions.affordanceUse); the snapshot's builder gives them.",
       "An affordance whose use the record cannot show (wildfire map, town markers) is offered whenever a claim needs it: the record never shows it used.",
       "Three affordances have no tour (no anchor): wildfire burn-index, flood time-period and map.",
-      "Flood has no proposal path: a flood tour is set going only at page load.",
+      "On flood a tour is set going at page load, or (plan 014) carried as a recorded proposal's actions with a pick on a flood page with claims=1 and model=recorded:<name> (the flood chooser; no rule).",
     ],
     code: [
       { file: F.affordanceTour, symbol: "mountAffordanceTour" },
@@ -422,8 +422,8 @@ export const MOVES: readonly MoveEntry[] = [
     tier: null,
     actions: [],
     rung: null,
-    channels: ["debug-handle"],
-    trigger: "Only the debug handle (window.__hazbot.statement.pose); flood has no engine and no policy row. Refused (floodPoseProblem) unless the statement is of this page, no run is open, and a run is completed (or the opening switch is on). When a flood statement is posed is the owner's to decide.",
+    channels: ["proposal", "debug-handle"],
+    trigger: "The debug handle (window.__hazbot.statement.pose), or (plan 014) a recorded proposal's pick naming the statement as an intent at rung 6, on a flood page with claims=1 and model=recorded:<name> (the flood chooser, at the file's triggers); flood has no engine and no policy row. Refused (floodPoseProblem) unless the statement is of this page, no run is open, and a run is completed (or the opening switch is on). No rule of ours decides when: the owner's to decide.",
     switches: ["statements=1"],
     writes: ["statement"],
     assistance: "prompted-content",
@@ -436,7 +436,9 @@ export const MOVES: readonly MoveEntry[] = [
     reaches: [],
     reachesBasis: "Matched by the claim's own statement id.",
     menu: { offered: true },
-    limits: ["No script, rule or proposal reaches it today."],
+    limits: [
+      "No script or rule reaches it. A proposal reaches it only through the flood chooser (plan 014: claims=1 and model=recorded:<name>), whose posing writes one support (rung 6, source model) and one uptake, so the answer carries that supportSeq; the debug handle's posing writes no support.",
+    ],
     code: [
       { file: F.floodStatement, symbol: "mountFloodStatement" },
       { file: F.floodStatement, symbol: "floodPoseProblem" },

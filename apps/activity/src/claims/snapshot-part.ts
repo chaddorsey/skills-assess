@@ -74,6 +74,9 @@ export interface ClaimsInput {
   // Plan 012, G12: the claims whose menus are carried (claim ids of the map).
   // Absent or empty: no menu is carried.
   readonly menusFor?: readonly string[];
+  // Plan 014, D-D: the flood chooser is on; the menus offer flood moves'
+  // `proposal` channel (G10 MenuOptions.floodProposals). Absent: as before.
+  readonly floodProposals?: boolean;
 }
 
 const heading = <P>(h: ClaimHeading<P>): ClaimSnapshotHeading<P> =>
@@ -119,6 +122,7 @@ export function buildClaimsPart(entries: readonly EvidenceEntry[], page: string 
     ...(input.interest ? { interest: input.interest } : {}),
     ...(input.switches ? { switches: input.switches } : {}),
     ...(input.moves ? { moves: input.moves } : {}),
+    ...(input.floodProposals === true ? { floodProposals: true } : {}),
   };
   const part: ClaimsSnapshot = {
     sim: map.sim,

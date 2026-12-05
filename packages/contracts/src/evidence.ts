@@ -11,6 +11,7 @@ import type {
   ElicitationResponse,
   EngineTargetId,
   EvidenceRef,
+  FloodIdeaTargetId,
   IdeaSource,
   IdeaTargetId,
   IntentName,
@@ -213,7 +214,10 @@ export interface SupportEntry extends EntryBase {
   // Plan 007 amendment 15: a support may be about an idea (unit T5 poses a
   // statement as the ask rung's support; the target is the statement's id).
   // Only the type widens; no existing entry's bytes change.
-  readonly target: EngineTargetId | IdeaTargetId;
+  // Plan 014, D-F: a flood statement posed by the flood chooser (a recorded
+  // proposal's pick of pose:flood-card) is the ask rung's support too, its
+  // target the flood statement's id. Again only the type widens.
+  readonly target: EngineTargetId | IdeaTargetId | FloodIdeaTargetId;
   readonly ladderRung: LadderRung;
   // Who chose it: `rules` is the engine's policy, `model` an external proposer.
   readonly source: Source;

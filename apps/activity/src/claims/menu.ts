@@ -97,6 +97,13 @@ export interface MenuOptions {
   // Plan 012 R1: G7's experience facts (claims/experiences.ts deriveExperiences).
   // Absent: the triads' experience names are listed, not evaluated.
   readonly experiences?: ExperienceFacts;
+  // Plan 014, D-D: the flood chooser is on (a flood page with `claims=1` and
+  // `model=recorded:<name>`, features/engine.ts mountFloodChooser), so a
+  // recorded proposal can set a flood move going: on flood only `rule` is
+  // stripped from a move's channels (there is still no flood policy). Absent
+  // or false: exactly the filtering before plan 014 (`rule` and `proposal`).
+  // Read on flood only.
+  readonly floodProposals?: boolean;
 }
 
 // Plan 012 R1: a triad experience name against G7's facts through the approved
@@ -244,9 +251,11 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
     }
     const fed = feeds.map((heading) => ({ heading, now: presenceOf(heading) }));
     if (fed.length > 0 && fed.every((f) => f.now === "not-derivable")) for (const f of fed) notNow.push({ kind: "heading-not-derivable", heading: f.heading });
-    // Flood has no engine (its adapter names none): neither the engine's rules
-    // nor an external proposal reach a flood page.
-    const channels = sim === "flooding-model" ? move.channels.filter((c) => c !== "rule" && c !== "proposal") : move.channels;
+    // Flood has no engine (its adapter names none): the engine's rules never
+    // reach a flood page, and an external proposal reaches one only through
+    // the flood chooser (plan 014, `floodProposals`).
+    const channels =
+      sim === "flooding-model" ? move.channels.filter((c) => c !== "rule" && (c !== "proposal" || options.floodProposals === true)) : move.channels;
     if (!channels.some((c) => CHOOSER_CHANNELS.includes(c))) notNow.push({ kind: "no-chooser-channel", channels });
     items.push({
       index,
