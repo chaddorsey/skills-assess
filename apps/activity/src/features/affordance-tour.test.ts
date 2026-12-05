@@ -53,7 +53,6 @@ describe("the switch", () => {
       [wildfireAdapter, "a2p3", "?affordance=nonesuch", /no affordance of wildfire-model has that id/],
       [wildfireAdapter, "a3p4", "?affordance=burn-index", /it has no tour \(no anchor/],
       [floodAdapter, "a2p1", "?affordance=time-period", /it has no tour \(no anchor/],
-      [floodAdapter, "a2p1", "?affordance=map", /it has no tour \(no anchor/],
       [wildfireAdapter, "a2p3", "?affordance=fireline-button", /its tour's targets are not on page a2p3 \(its pages: a4p4, a4p6, a5p5\)/],
       [floodAdapter, "a2p1", "?affordance=levees", /not on page a2p1/],
       [wildfireAdapter, "a2p3", "?affordance=graph&tour=1", /tour=1 is on \(one tour at a time\)/],
@@ -67,6 +66,30 @@ describe("the switch", () => {
     }
     expect(affordanceTourFor("connected-bio-spaces", "graph", "p1")).toEqual({ ok: false, reason: 'affordance=graph is refused: the simulation "connected-bio-spaces" has no affordance table' });
   });
+});
+
+// Plan 013 (amendment to D5 of 2026-12-05): the flood map has a tour now (the
+// owner approved it on 2026-12-05); `?affordance=map` on a2p1 plays it, where
+// it was refused "it has no tour (no anchor)". The flood "no tour" refusal stays
+// covered above by time-period, which still has none.
+describe("flood's map tour (plan 013)", () => {
+  it("floodAdapter a2p1 affordance=map: looks at and points at the river at gauge 1, then at gauge 2, clears and goes home", async () => {
+    expect(FLOOD_AFFORDANCES.find((a) => a.id === "time-period")!.tour).toBeNull();
+    const p = page(floodAdapter, "a2p1");
+    const tour = p.mount("?affordance=map");
+    expect(tour, String(p.debug.affordanceTourRefused)).not.toBeNull();
+    await expect.poll(() => tour!.status().visits[0]?.end ?? null, { timeout: 15_000, interval: 100 }).toBe("finished");
+    expect(p.requests.map((r) => r.action.type)).toEqual(["lookAt", "pointAt", "lookAt", "pointAt", "clearPulse", "goHome"]);
+    for (const r of p.requests) {
+      expect(r.source).toBe("script");
+      expect(ACTION_SPECS[r.action.type].words).toBe(false);
+    }
+    expect(p.requests.slice(0, 4).map((r) => (r.action as { target: { region: { name: string } } }).target.region.name)).toEqual([
+      "river-at-gauge-1", "river-at-gauge-1", "river-at-gauge-2", "river-at-gauge-2",
+    ]);
+    expect(p.debug.affordanceTourRefused).toBeUndefined();
+    tour!.dispose();
+  }, 20_000);
 });
 
 describe("on: plays the affordance's tour once the page is ready, wordless, as source script", () => {

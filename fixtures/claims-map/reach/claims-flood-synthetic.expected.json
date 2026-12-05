@@ -1158,10 +1158,15 @@
             {
               "heading": "produced",
               "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "not-derivable"
             }
           ],
           "about": [
-            "rain-amount"
+            "rain-amount",
+            "map"
           ],
           "addresses": [],
           "triads": [],
@@ -1958,6 +1963,26 @@
           "notNow": []
         },
         {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
           "move": "pose:flood-card",
           "rung": null,
           "feeds": [
@@ -2184,6 +2209,31 @@
               "kind": "heading-not-derivable",
               "heading": "produced"
             },
+            {
+              "kind": "heading-not-derivable",
+              "heading": "consulted"
+            }
+          ]
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "not-derivable"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": [
             {
               "kind": "heading-not-derivable",
               "heading": "consulted"

@@ -1134,6 +1134,7 @@
             "rain-amount",
             "storm-length",
             "starting-water-level",
+            "map",
             "time-slider"
           ],
           "addresses": [],
@@ -1300,6 +1301,7 @@
             "rain-amount",
             "storm-length",
             "starting-water-level",
+            "map",
             "time-slider"
           ],
           "addresses": [],
@@ -2506,7 +2508,8 @@
             }
           ],
           "about": [
-            "gauge1"
+            "gauge1",
+            "map"
           ],
           "addresses": [],
           "triads": [],
@@ -2743,6 +2746,31 @@
               "kind": "heading-not-derivable",
               "heading": "produced"
             },
+            {
+              "kind": "heading-not-derivable",
+              "heading": "consulted"
+            }
+          ]
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "not-derivable"
+            }
+          ],
+          "about": [
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": [
             {
               "kind": "heading-not-derivable",
               "heading": "consulted"

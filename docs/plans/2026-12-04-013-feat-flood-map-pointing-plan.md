@@ -485,6 +485,23 @@ report. **It did** (see `docs/completion/013-N4.md`, "2026-12-05: applied, then 
 map's line to the sheet's "tour scripts" list. So the entry is not yet committed; the applied diff is kept in
 `docs/completion/013-N4-data/map-entry-applied.diff`.
 
+## Amendment to D5, 2026-12-05, by the orchestrator
+
+The five tests that failed with the map entry applied all pin "the flood map has no tour", which is exactly what the
+owner's approval of 2026-12-05 changes, so repinning them is the intended effect. D5's list is extended by exactly:
+
+1. `scripts/pedagogy-affordances.test.mjs` lines 37 and 104: every row except the flood `map` row is still checked
+   against `docs/pedagogy/review/answers-2026-12-04-tours/responses.json` exactly as before; the `map` row is checked
+   against a new record beside it, `docs/pedagogy/review/answers-2026-12-05-tours/responses.json` (same shape, only
+   `f-map`, the owner's verbatim words, relayed in chat by the orchestrator).
+2. `apps/activity/src/claims/affordances.test.ts`: flood `map` removed from the no-tour pin, with a positive pin of its
+   tour (river at gauge 1, then gauge 2); and the test's `onEntry` model taught the new regions by running the real
+   `floodMapLocator` for each page's period, the assertion that every tour target is on screen at entry kept.
+3. `apps/activity/src/features/affordance-tour.test.ts`: the a2p1 `?affordance=map` case now expects the tour; the flood
+   "no tour" refusal stays covered by `time-period`, which still has none.
+
+Nothing else changes.
+
 ## Amendment 2026-12-05 (N4), by the orchestrator
 
 The map's line in the sheet's "tour scripts" list is the map row's own tour printed by the generator and is accepted as
@@ -511,11 +528,10 @@ are.
 
 **Progress, 2026-12-05 (read the notes for detail):** N1 complete as amended: the adapter switch is applied
 (`docs/completion/013-N1.md`). N2's spec `apps/activity/e2e/flood-places.spec.ts` is written, not run
-(`docs/completion/013-N2.md`). N4: the owner approved the tour; the orchestrator accepted the sheet's tour-scripts line and set a fixture rule
-(met, checker exit 0); applied again it fails five existing tests not on D5's list, so it is reverted and awaits a ruling
-(`docs/completion/013-N4.md`, "2026-12-05 (second)"); before that, N4 was held because an empty owner answer fails the generator on an APPROVED file and
-the regenerated sheet is an owner's review sheet (`docs/completion/013-N4.md`, with the exact proposed entry); its spec
-`apps/activity/e2e/flood-map-tour.spec.ts` is written, not run.
+(`docs/completion/013-N2.md`). N4's non-browser work is complete under the owner's approval and the orchestrator's
+amendments: the `map` entry has its tour, the sheet and the table are regenerated, the six claims-map reach fixtures
+pass `docs/completion/013-N4-data/check-map-fixtures.mjs`, and the five pinned tests are repinned
+(`docs/completion/013-N4.md`). Still owed: every browser run (listed in 013-N2.md and 013-N4.md).
 
 ## Owner decisions needed first
 
