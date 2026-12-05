@@ -7,6 +7,7 @@ import {
   FLOOD_CLAIM_MAP,
   FLOOD_CLAIM_PATHS,
   FLOOD_PAGE_IDS,
+  FLOOD_STATEMENTS,
   FLOOD_STORM_LENGTHS,
   type AffordanceUseFacts,
   type ClaimEvidenceStates,
@@ -51,6 +52,31 @@ const REPO = fileURLToPath(new URL("../../../../../../", import.meta.url));
 const MAP = FLOOD_CLAIM_MAP;
 const PATHS = FLOOD_CLAIM_PATHS;
 const PAGES: readonly string[] = FLOOD_PAGE_IDS;
+
+// ---- Plan 018, unit H1: the nine fixes of E2's misfires as switches (docs/plans/2026-12-05-018-feat-flood-engine-
+// and-scaffolding-build-plan.md, "The situations table, and the fix for each E2 misfire"). HAZBOT_E2_FIXES is a comma
+// list of M1..M9, "all" (M1 to M9), and D7-signs (a separate switch: the owner's D7 note read as "prefer an approved
+// sibling sign pair over the card where one exists for the claim on that page"; it only counts the S7 cards it would
+// replace). Unset: E2's code path and E2's output directory, unchanged. Set (even to the empty string): output to
+// analysis/e3-out/<fixes>/ ("none" for the empty list), never to e2-out/. With the empty list every rule is E2's and the
+// aggregates are byte-identical to E2's. Each fix is the plan's rule, nothing more; results: docs/analysis/flood-data/E3-fixes.md.
+const FIX_IDS = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9"] as const;
+const SWITCH_IDS = [...FIX_IDS, "D7-signs"] as const;
+const FIXES_RAW = process.env.HAZBOT_E2_FIXES;
+const FIXES: ReadonlySet<string> = (() => {
+  if (FIXES_RAW === undefined) return new Set<string>();
+  const out = new Set<string>();
+  for (const t of FIXES_RAW.split(",").map((s) => s.trim()).filter(Boolean)) {
+    if (t === "all") for (const m of FIX_IDS) out.add(m);
+    else if ((SWITCH_IDS as readonly string[]).includes(t)) out.add(t);
+    else throw new Error(`HAZBOT_E2_FIXES: unknown switch ${t} (known: ${SWITCH_IDS.join(", ")}, all)`);
+  }
+  return out;
+})();
+const fix = (id: (typeof SWITCH_IDS)[number]): boolean => FIXES.has(id);
+const FIXES_LABEL =
+  FIXES_RAW === undefined ? null : FIXES.size === 0 ? "none" : FIX_IDS.every((m) => FIXES.has(m)) ? ["all", ...[...FIXES].filter((x) => !(FIX_IDS as readonly string[]).includes(x)).sort()].join("+") : [...FIXES].sort().join("+");
+const FIXES_ON = FIXES.size > 0;
 
 // ---- Seen-enough groups: B1's (b1-replay.test.ts CLAIM_SEEN; B1-replay.md section 2), unchanged.
 type Group = "A" | "B" | "C" | "D" | "E";
@@ -176,6 +202,34 @@ function displaysOf(id: string): string[] {
   if (r.kind === "see-counterpart") r = claimRow((r as { counterpart: string }).counterpart)!.reveal;
   return r.kind === "conditions" ? [...new Set(r.read.map((x) => x.display))].sort() : [];
 }
+// H1, M4: a claim and its counterpart (reveal see-counterpart) are one target. Both directions.
+const COUNTERPART: ReadonlyMap<string, string> = new Map(
+  MAP.claims.flatMap((c) => {
+    const r = c.reveal as { kind: string; counterpart?: string };
+    return r.kind === "see-counterpart" && r.counterpart ? [[c.id, r.counterpart] as const, [r.counterpart, c.id] as const] : [];
+  }),
+);
+// H1, M4 (D7's reading): the card poses the knowledge side when both are poseable on the page (the statement's pages);
+// otherwise the side that is poseable; with neither, the knowledge side.
+const poseableOnPage = (id: string, page: string): boolean => (FLOOD_STATEMENTS as readonly { id: string; pages: readonly string[] }[]).find((s) => s.id === id)?.pages.includes(page) ?? false;
+function pairCardClaim(a: string, b: string, page: string): string {
+  const [k, m] = claimRow(a)?.nodeKind === "misconception" ? [b, a] : [a, b];
+  if (poseableOnPage(k, page)) return k;
+  if (poseableOnPage(m, page)) return m;
+  return k;
+}
+const knowledgeSide = (a: string, b: string): string => (claimRow(a)?.nodeKind === "misconception" ? b : a);
+// H1, M3: a claim a Flood Explorer run can bear on: a claim record whose reveal is not cannot-show.
+const runCanBear = (c: string): boolean => {
+  const r = claimRow(c);
+  return r !== undefined && r.reveal.kind !== "cannot-show";
+};
+// H1, D7-signs: an approved sibling sign pair for a claim on a page: a triad not retired, serving the claim, offered on
+// the page (its fits.pages), with at least two signs whose wording is approved (wordsInTable), one of them the claim.
+const signPairFor = (claim: string, page: string): boolean =>
+  PATHS.triads.some(
+    (t) => !t.retired && t.serves.includes(claim) && t.fits.pages.includes(page) && t.positions.filter((p) => p.wordsInTable).length >= 2 && t.positions.some((p) => p.ref === claim && p.wordsInTable),
+  );
 
 // ---- Data-side inputs
 const readJsonl = (f: string): Obj[] => readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Obj);
@@ -226,7 +280,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
   it("runs the situations, triggers, budget, interface prompts and the chooser check; writes on the data side only", () => {
     const AN = path.join(ROOT!, "analysis");
     const recDir = path.join(AN, "records");
-    const outDir = path.join(AN, "e2-out");
+    const outDir = FIXES_LABEL === null ? path.join(AN, "e2-out") : path.join(AN, "e3-out", FIXES_LABEL);
     for (const f of [path.join(AN, "b1-out", "curves.json"), path.join(AN, "codes", "merged", "answer-codes.jsonl"), path.join(AN, "c3-out", "page-visits.csv")]) {
       if (!existsSync(f)) throw new Error(`E2 needs ${path.relative(ROOT!, f)} (run B1, the C1 merge and C3 first)`);
     }
@@ -320,6 +374,15 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
       studentsWithEvents: 0,
       records: 0,
       refusals: 0,
+      // H1 only (written only when a fix is on): what each fix's regression check reads beyond E2's tables.
+      h1: {
+        deliveredBySituation: {} as Record<string, number>,
+        pairBothAtOneMoment: { candidatesS7: 0, candidatesS4: 0, deliveredS7: 0, deliveredS4: 0 },
+        cardsDeliveredAtAPause: { pastThePeak: 0, notPastThePeak: 0 },
+        heldToTheNextEntry: 0,
+        heldOfferedAtTheNextEntry: 0,
+        signs: { s7Candidates: 0, s7CandidatesWithAPair: 0, s7Delivered: 0, s7DeliveredWithAPair: 0, byClaim: {} as Record<string, number> },
+      },
     };
     const tally = (bag: Record<string, Record<string, { fires: number; visits: number; students: number }>>, page: string, name: string, fires: number, studentSet: Map<string, Set<string>>, o: string): void => {
       if (fires === 0) return;
@@ -374,13 +437,28 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         L1: { states: derived.get("L1")!, exps: deriveExperiences(variants.get("L1")!, MAP)!, aff: deriveAffordanceUse(variants.get("L1")!, "flooding-model"), scale: 1 },
         L3: { states: l3States, exps: deriveExperiences(variants.get("A")!, MAP)!, aff: deriveAffordanceUse(variants.get("A")!, "flooding-model"), scale: 2 },
       } as const;
-      const chooserCheck = (which: "L1" | "L3", page: string, claim: string | null, move: string | null, seq: number): string => {
+      const chooserCheck = (which: "L1" | "L3", page: string, claim: string | null, move: string | null, seq: number, atMoment = false): string => {
         const L = lens[which];
         const t = seq * L.scale;
         const states: ClaimEvidenceStates = { ...L.states, claims: L.states.claims.map((c) => ({ ...c, predicted: hAt(c.predicted, seqT, t), produced: hAt(c.produced, runPieceT, t), consulted: hAt(c.consulted, seqT, t), stated: hAt(c.stated, seqT, t) })) };
         const exps: ExperienceFacts = { ...L.exps, experiences: L.exps.experiences.map((x) => (x.observable ? { ...x, pieces: x.pieces.filter((p) => Math.max(...p.seqs) <= t) } : x)), skills: L.exps.skills.map((x) => (x.observable ? { ...x, pieces: x.pieces.filter((p) => Math.max(...p.seqs) <= t) } : x)) };
         const aff: AffordanceUseFacts = { ...L.aff, affordances: L.aff.affordances.map((a) => (a.observable ? { ...a, pieces: a.pieces.filter((p) => p.seq <= t), used: a.pieces.some((p) => p.seq <= t) } : a)) };
         const reach = deriveClaimsWithinReach(MAP, PATHS, states, exps, page);
+        // H1, M1 (TD6, the owner's D3 (a)): a pick made at a seen-enough moment about that moment's claim is checked by
+        // the moment check, not by reach: the page can reveal the claim (in-full, in-part-only or separate-page-piece),
+        // the move is on a menu derived for it with reach's within-reach assertion skipped for that claim only, and the
+        // channel and not-now rules are unchanged.
+        if (atMoment && claim !== null) {
+          const facts = reach.claims.find((x) => x.id === claim);
+          if (!facts) return "moment: not a claim of the map";
+          if (!["in-full", "in-part-only", "separate-page-piece"].includes(facts.page.reveals)) return `moment: page ${facts.page.reveals}`;
+          if (move === null) return "new-move-at-moment";
+          const patched = { ...reach, withinReach: reach.withinReach.includes(claim) ? reach.withinReach : [...reach.withinReach, claim], claims: reach.claims.map((x) => (x.id === claim ? { ...x, inReach: true, outOfReachBecause: [] } : x)) };
+          const m = deriveTransitionMenu(MAP, PATHS, patched, claim, { affordanceUse: aff, experiences: exps, floodProposals: true });
+          const item = m.items.find((i) => i.move === move);
+          if (!item) return "not-on-menu";
+          return item.notNow.length === 0 ? "accepted" : `not-now:${item.notNow.map((n) => n.kind).sort().join("+")}`;
+        }
         const tryClaim = (c: string): string => {
           if (!reach.withinReach.includes(c)) {
             const why = reach.claims.find((x) => x.id === c)?.outOfReachBecause ?? [];
@@ -604,6 +682,9 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
           if (revealable(c) && onPage && PAGE_CLAIMS[onPage]!.includes(c)) bump((A.why[`byPosition|${s.coding}`] ??= {}), positionOf(c, onPage, s.t));
           else bump((A.why[`byPosition|${s.coding}`] ??= {}), "no page that can reveal it");
           if (v !== "asserted" && v !== "denied") continue;
+          // H1, M3 (D6): the evidence request only after a stance on a claim a Flood Explorer run can bear on; for the
+          // rest "Why?" (counted above) stands alone.
+          if (fix("M3") && !runCanBear(c)) continue;
           evidenceN += 1;
           const ev = (A.evidence[s.coding] ??= {});
           bump(ev, "asked");
@@ -630,6 +711,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
       let sitTotal = 0;
       let deliveredTotal = 0;
       const pagesSeen = new Set<string>();
+      const heldForReturn = new Map<string, Candidate[]>(); // H1, M6: cards held by a run at leave, per page
       const leftOpenBefore = new Set<string>(); // pages left with a run open, not past the peak (S1 at the next entry)
       for (const v of visits) {
         pagesSeen.add(v.page);
@@ -666,24 +748,72 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
           cands.push(c);
         };
         const latestStance = (c: string, t: number) => [...placed].reverse().find((s) => s.t <= t && s.claims[c] !== undefined) ?? null;
+        // H1, M6 (D8): cards held by a run when the student last left this page are offered at this entry (`returned`).
+        for (const c of heldForReturn.get(v.page) ?? []) {
+          A.h1.heldOfferedAtTheNextEntry++;
+          add({ ...c, at: v.startAt });
+        }
+        heldForReturn.delete(v.page);
+        // H1, M5: for S4 a display already showing counts as attention (TD7).
+        const unattended = (m: Moment) => (fix("M5") ? !m.attendedRefined : !m.attended);
+        const revisit = (m: Moment, st: Stance) => {
+          const val = st.claims[m.claim]!;
+          const contradicted = (!isMisc(m.claim) && val === "denied") || (isMisc(m.claim) && val === "asserted");
+          bump(sit, "S9b");
+          if (contradicted) bump(sit, "S9");
+          // H1, M7: S9 folded into S9b (kept as a recorded fact above); the move names S9b.
+          add({ kind: "revisit-S9b", claim: m.claim, at: m.at, situation: contradicted && !fix("M7") ? "S9" : "S9b", contradicted });
+        };
+        const pairDone = new Set<string>();
         for (const m of vMoments) {
+          const cp = fix("M4") ? COUNTERPART.get(m.claim) : undefined;
+          if (cp !== undefined) {
+            // H1, M4 (D7's reading): the pair is one target: at most one card and one point per pair per moment.
+            const k = `${m.seq}|${[m.claim, cp].sort().join("~")}`;
+            if (pairDone.has(k)) continue;
+            pairDone.add(k);
+            const members = vMoments.filter((x) => x.seq === m.seq && (x.claim === m.claim || x.claim === cp));
+            let stanced = false;
+            for (const x of members) {
+              const st = latestStance(x.claim, x.at);
+              if (st) {
+                stanced = true;
+                revisit(x, st);
+              }
+            }
+            if (!stanced && !latestStance(m.claim, m.at) && !latestStance(cp, m.at)) {
+              bump(sit, "S7");
+              add({ kind: "pose-card-S7", claim: pairCardClaim(m.claim, cp, v.page), at: m.at, situation: "S7" });
+            }
+            for (const x of members) {
+              if (!x.attended) A.s4Variant.proposed.fires++;
+              if (!x.attendedRefined) A.s4Variant.refined.fires++;
+            }
+            if (members.some(unattended)) {
+              bump(sit, "S4");
+              add({ kind: "point-display-S4", claim: knowledgeSide(m.claim, cp), at: m.at, situation: "S4" });
+            }
+            continue;
+          }
           const st = latestStance(m.claim, m.at);
-          if (st) {
-            const val = st.claims[m.claim]!;
-            const contradicted = (!isMisc(m.claim) && val === "denied") || (isMisc(m.claim) && val === "asserted");
-            bump(sit, "S9b");
-            if (contradicted) bump(sit, "S9");
-            add({ kind: "revisit-S9b", claim: m.claim, at: m.at, situation: contradicted ? "S9" : "S9b", contradicted });
-          } else {
+          if (st) revisit(m, st);
+          else {
             bump(sit, "S7");
             add({ kind: "pose-card-S7", claim: m.claim, at: m.at, situation: "S7" });
           }
-          if (!m.attended) {
+          if (!m.attended) A.s4Variant.proposed.fires++;
+          if (unattended(m)) {
             bump(sit, "S4");
-            A.s4Variant.proposed.fires++;
             add({ kind: "point-display-S4", claim: m.claim, at: m.at, situation: "S4" });
           }
           if (!m.attendedRefined) A.s4Variant.refined.fires++;
+        }
+        if (FIXES_ON) {
+          // H1, M4's check: candidates (and below, delivered moves) for both members of a pair at one moment.
+          for (const [kind, key] of [["pose-card-S7", "candidatesS7"], ["point-display-S4", "candidatesS4"]] as const) {
+            const xs = cands.filter((c) => c.kind === kind);
+            if (xs.some((a) => COUNTERPART.has(a.claim ?? "") && xs.some((b) => b.claim === COUNTERPART.get(a.claim!) && b.at === a.at))) A.h1.pairBothAtOneMoment[key]++;
+          }
         }
         if (vMoments.some((m) => !m.attended)) A.s4Variant.proposed.visits++;
         if (vMoments.some((m) => !m.attendedRefined)) A.s4Variant.refined.visits++;
@@ -706,7 +836,9 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         // S2: a run ended or cut with no seen-enough moment for the claim the student last took a stance on.
         for (const r of ended) {
           const t = atOf(r.endSeq!);
-          const last = [...placed].reverse().find((s) => s.t <= t && Object.keys(s.claims).some((c) => PAGE_CLAIMS[v.page]!.includes(c)));
+          // H1, M9: S2 only after a single-statement stance (live: a card answer), about that statement's claim; the
+          // stand-ins are restricted to answers coded with exactly one claim.
+          const last = [...placed].reverse().find((s) => s.t <= t && (!fix("M9") || Object.keys(s.claims).length === 1) && Object.keys(s.claims).some((c) => PAGE_CLAIMS[v.page]!.includes(c)));
           if (!last) continue;
           const c = Object.keys(last.claims).filter((x) => PAGE_CLAIMS[v.page]!.includes(x)).sort()[0]!;
           if (moments.some((m) => m.claim === c && m.runStarts.includes(r.startedSeq))) continue;
@@ -770,6 +902,12 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
             if (looked) why = "student did it unaided first (looked)";
           }
           if (!why && !(T < v.leaveAt)) why = CARD.has(c.kind) && runningAt(v.page, Math.max(c.at, v.leaveAt - 1)) ? "a run in progress until the student left" : "no quiet moment before the student left";
+          // H1, M6 (D8): a card still held by a run when the student leaves is offered at the next entry to the page.
+          if (fix("M6") && why === "a run in progress until the student left" && visits.some((w) => w.page === v.page && w.startSeq > v.endSeq)) {
+            why = "held: offered at the next entry";
+            A.h1.heldToTheNextEntry++;
+            (heldForReturn.get(v.page) ?? heldForReturn.set(v.page, []).get(v.page)!).push(c);
+          }
           timed.push({ c, T: why ? null : T, why });
         }
         // Variant "priority" (not in the design; tested as a proposal): when the budget cannot take every candidate,
@@ -787,8 +925,11 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
           A.priorityPerVisit.push(d);
         }
         timed.sort((a, b) => (a.T ?? Infinity) - (b.T ?? Infinity) || a.c.at - b.c.at || a.c.kind.localeCompare(b.c.kind));
+        // H1, M2 (D5): the budget admits candidates in the priority order, then time (the variant E2 ran beside it).
+        if (fix("M2")) timed.sort((a, b) => PRIORITY.indexOf(a.c.kind) - PRIORITY.indexOf(b.c.kind) || (a.T ?? Infinity) - (b.T ?? Infinity));
         let delivered = 0;
         let cards = 0;
+        const deliveredHere: Candidate[] = [];
         for (const x of timed) {
           const row = (A.candidates[x.c.kind] ??= {});
           bump(row, "candidates");
@@ -809,10 +950,40 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
           bump(row, "delivered");
           if (CARD.has(x.c.kind) && runningAt(v.page, x.T)) A.cardsDuringRun++;
           const seq = Math.max(v.startSeq, Math.min(v.endSeq, seqAt(x.T)));
-          for (const L of ["L1", "L3"] as const) bump(((A.chooser[L] ??= {})[x.c.kind] ??= {}), chooserCheck(L, v.page, x.c.claim, MENU_MOVE[x.c.kind], seq));
+          const atMoment = fix("M1") && (x.c.kind === "pose-card-S7" || x.c.kind === "point-display-S4" || x.c.kind === "revisit-S9b");
+          for (const L of ["L1", "L3"] as const) bump(((A.chooser[L] ??= {})[x.c.kind] ??= {}), chooserCheck(L, v.page, x.c.claim, MENU_MOVE[x.c.kind], seq, atMoment));
+          if (FIXES_ON) {
+            deliveredHere.push(x.c);
+            bump(A.h1.deliveredBySituation, x.c.situation);
+            if (CARD.has(x.c.kind)) {
+              // A card shown while the page's run is open but not running (a pause): past the peak or not (C4, D8).
+              const open = runs.find((r) => r.page === v.page && atOf(r.startedSeq) <= x.T! && (r.endSeq === null || atOf(r.endSeq) > x.T!));
+              if (open && !runningAt(v.page, x.T)) {
+                const past = pauses.some((p) => p.runStart === open.startedSeq && p.seen.A && atOf(p.seq) <= x.T!);
+                A.h1.cardsDeliveredAtAPause[past ? "pastThePeak" : "notPastThePeak"]++;
+              }
+            }
+            if (x.c.kind === "pose-card-S7") {
+              A.h1.signs.s7Delivered++;
+              if (fix("D7-signs") && signPairFor(x.c.claim!, v.page)) {
+                A.h1.signs.s7DeliveredWithAPair++;
+                bump(A.h1.signs.byClaim, x.c.claim!);
+              }
+            }
+          }
           bump((A.deliveredByKindClaimKind[x.c.kind] ??= {}), x.c.claim ? kindOf(x.c.claim) : "no claim named");
           bump((A.deliveredByKindPosition[x.c.kind] ??= {}), x.c.claim ? positionOf(x.c.claim, v.page, x.T) : "no claim named");
           if (x.c.claim) bump((A.deliveredByClaim[x.c.kind] ??= {}), x.c.claim);
+        }
+        if (FIXES_ON) {
+          for (const [kind, key] of [["pose-card-S7", "deliveredS7"], ["point-display-S4", "deliveredS4"]] as const) {
+            const xs = deliveredHere.filter((c) => c.kind === kind);
+            if (xs.some((a) => COUNTERPART.has(a.claim ?? "") && xs.some((b) => b.claim === COUNTERPART.get(a.claim!) && b.at === a.at))) A.h1.pairBothAtOneMoment[key]++;
+          }
+          for (const c of cands.filter((c) => c.kind === "pose-card-S7")) {
+            A.h1.signs.s7Candidates++;
+            if (fix("D7-signs") && signPairFor(c.claim!, v.page)) A.h1.signs.s7CandidatesWithAPair++;
+          }
         }
         A.candidatesPerVisit.push(cands.length);
         A.deliveredPerVisit.push(delivered);
@@ -846,7 +1017,8 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
     A.stanceCoverage.settledCodedSubstantive = settledCoded;
 
     const out = {
-      unit: "015-E2",
+      unit: FIXES_ON ? "018-H1" : "015-E2",
+      ...(FIXES_ON ? { fixes: [...FIXES].sort() } : {}),
       records: A.records,
       refusals: A.refusals,
       studentsWithEvents: A.studentsWithEvents,
@@ -878,6 +1050,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
       positionsAtExit: Object.fromEntries(Object.entries(A.positionsAtExit).sort().map(([p, v]) => [p, sorted(Object.fromEntries(Object.entries(v).map(([c, x]) => [c, sorted(x)])))])),
       statedNothing: sorted(Object.fromEntries(Object.entries(A.statedNothing).map(([k, v]) => [k, sorted(v)]))),
       kindPaths: sorted(Object.fromEntries(Object.entries(A.kindPaths).map(([k, v]) => [k, sorted(v)]))),
+      ...(FIXES_ON ? { h1: { ...A.h1, deliveredBySituation: sorted(A.h1.deliveredBySituation), signs: { ...A.h1.signs, byClaim: sorted(A.h1.signs.byClaim) } } } : {}),
     };
     // The design's hard rule: never a card while a run is in progress.
     expect(out.cardsDuringRun).toBe(0);

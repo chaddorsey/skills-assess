@@ -6,17 +6,30 @@
 // suppressed (partition). No id and no text is read or written.
 //   node tools/flood-data/e2-render.mjs            # prints the tables to analysis/e2-out/tables.md only
 //   node tools/flood-data/e2-render.mjs --report   # also splices them into the repository document
-import { readFileSync, writeFileSync } from 'node:fs';
+// Plan 018 unit H1 (the fixes as switches; the harness writes analysis/e3-out/<fixes>/ when HAZBOT_E2_FIXES is set):
+//   --dir <dir>       read <dir>/e2-aggregates.json and write <dir>/tables.md (relative to analysis/; default e2-out)
+//   --only <a>-<b>    only tables E2.<a> to E2.<b>
+//   --checks <dir>    put the per-fix regression checks (plan 018's fixes table) over <dir>/<fixes>/ first
+//   --doc <path>      with --report, splice into this repository document instead of E2-offline-check.md
+// Without these options the output is E2's, byte for byte.
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AN, N, table, partition, splice } from './c2-lib.mjs';
 
-const a = JSON.parse(readFileSync(join(AN, 'e2-out/e2-aggregates.json'), 'utf8'));
+const opt = (k) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : null; };
+const DIR = opt('--dir') ?? 'e2-out';
+const ONLY = opt('--only') ? opt('--only').split('-').map(Number) : null;
+const CHECKS = opt('--checks');
+const DOC = opt('--doc') ?? 'docs/analysis/flood-data/E2-offline-check.md';
+const a = JSON.parse(readFileSync(join(AN, DIR, 'e2-aggregates.json'), 'utf8'));
 const PAGES = ['a1p7', 'a2p1', 'a2p6', 'a3p4', 'a4p5', 'a4p7', 'a5p2', 'a5p4', 'a5p5'];
 const VISITS = Object.values(a.visitsPerPage).reduce((s, x) => s + x, 0);
 const STUDENTS = a.studentsWithEvents;
 const pct = (k, n) => (!n ? '—' : k >= 1 && k <= 4 ? '—' : `${((100 * k) / n).toFixed(1)}%`);
-const T = [];
-const H = (s) => T.push(`\n### ${s}\n`);
+const SECTIONS = [];
+let T = [];
+const H = (s) => { T = [`\n### ${s}\n`]; SECTIONS.push({ n: Number(/^E2\.(\d)/.exec(s)[1]), lines: T }); };
 
 H('E2.0 Coverage');
 T.push(table(['what', 'count (n)', 'denominator'], [
@@ -70,6 +83,8 @@ T.push(`\nPer student, all situations S1 to S9 summed: median ${a.perStudent.sit
 H('E2.3 Moves against the budget (two engine moves a visit, one card, none while a run is in progress, 20 s of quiet)');
 const KINDS = ['revisit-S9b', 'pose-card-S7', 'suggest-S2', 'point-display-S4', 'point-slider-S1', 'offer-first-run-P0'];
 const REASONS = ['delivered', 'suppressed: budget (two moves already this visit)', 'suppressed: budget (one card already this visit)', 'suppressed: a run in progress until the student left', 'suppressed: no quiet moment before the student left', 'suppressed: student did it unaided first (a run started)', 'suppressed: student did it unaided first (looked)'];
+// H1, M6: a card held by a run at leave and offered at the next entry (a column only when it occurs).
+if (KINDS.some((k) => a.candidates[k]?.['suppressed: held: offered at the next entry'])) REASONS.splice(4, 0, 'suppressed: held: offered at the next entry');
 const short = (r) => r.replace('suppressed: ', '').replace('budget (two moves already this visit)', 'two moves already').replace('budget (one card already this visit)', 'one card already').replace('student did it unaided first ', 'did it unaided ');
 T.push(table(['move (situation)', 'candidates (n)', ...REASONS.map((r) => `${short(r)} (n)`), 'delivered with priority order (n)'],
   KINDS.map((k) => { const c = a.candidates[k] || {}; return [k, N(c.candidates || 0), ...partition(REASONS.map((r) => c[r] || 0)), N(a.priorityDelivered[k]?.delivered || 0)]; })));
@@ -80,8 +95,11 @@ T.push(table(['page', 'visits (n)', 'none (n)', 'one (n)', 'two (n)', 'moves del
 T.push(`\nCandidates per visit before the budget: median ${a.candidatesPerVisit.median}, quartiles ${a.candidatesPerVisit.q1} to ${a.candidatesPerVisit.q3}, ${N(a.candidatesPerVisit.sum)} in all. Per student, moves delivered: median ${a.perStudent.delivered.median}, quartiles ${a.perStudent.delivered.q1} to ${a.perStudent.delivered.q3}.`);
 
 H('E2.4 Plan 014\'s chooser on the delivered moves (the claims menu: within reach, on the menu, usable now)');
-const bucket = (r) => r === 'accepted' ? 'accepted' : r === 'new-move-claim-in-reach' ? 'new move (not on the menu), claim within reach' : r.startsWith('not-now') ? 'on the menu, not usable now (statement not on the page)' : /evidenced/.test(r) ? 'refused: claim already evidenced (reach excludes it)' : /page/.test(r) && !/requires|any-of/.test(r) ? 'refused: page cannot reveal the claim' : 'refused: a gating prerequisite unmet';
+const bucket = (r) => r === 'accepted' ? 'accepted' : r === 'new-move-claim-in-reach' ? 'new move (not on the menu), claim within reach' : r === 'new-move-at-moment' ? 'new move (not on the menu), moment check passed' : r === 'not-on-menu' ? 'refused: not on the claim\'s menu' : r.startsWith('not-now') ? 'on the menu, not usable now (statement not on the page)' : /evidenced/.test(r) ? 'refused: claim already evidenced (reach excludes it)' : /page/.test(r) && !/requires|any-of/.test(r) ? 'refused: page cannot reveal the claim' : 'refused: a gating prerequisite unmet';
 const BUCKETS = ['accepted', 'new move (not on the menu), claim within reach', 'on the menu, not usable now (statement not on the page)', 'refused: claim already evidenced (reach excludes it)', 'refused: a gating prerequisite unmet', 'refused: page cannot reveal the claim'];
+// H1, M1: the moment check's results (columns only when they occur).
+const used = (x) => ['L1', 'L3'].some((L) => Object.values(a.chooser[L] || {}).some((r) => Object.keys(r).some((k) => bucket(k) === x)));
+for (const x of ['new move (not on the menu), moment check passed', 'refused: not on the claim\'s menu']) if (used(x)) BUCKETS.splice(2, 0, x);
 for (const L of ['L1', 'L3']) {
   T.push(`\nReaders ${L === 'L1' ? 'as built (L1: natural ends only)' : 'with seen-enough cuts (L3, B1)'}:\n`);
   T.push(table(['move', 'menu move', 'delivered (n)', ...BUCKETS.map((b) => `${b} (n)`)], KINDS.map((k) => {
@@ -104,7 +122,7 @@ H('E2.6 The interface\'s "Why?" prompt (answer e2) and evidence request (answer 
 const W = (c) => a.why[`answers|${c}`] || {};
 T.push(table(['coding of the question', 'answers with a stance: "Why?" asked (n)', 'answer already gives a reason (n)', 'share already giving a reason', 'saved during a Flood Explorer visit (n)'],
   ['fully', 'partly'].map((c) => [c, N(W(c).answers || 0), N(W(c).alreadyGivesAReason || 0), pct(W(c).alreadyGivesAReason || 0, W(c).answers || 0), N(W(c).onSimulationPage || 0)])));
-T.push(`\n"Why?" per student (all coded questions): median ${a.perStudent.why.median}, quartiles ${a.perStudent.why.q1} to ${a.perStudent.why.q3}; fully coded questions only: median ${a.perStudent.whyFully.median}, quartiles ${a.perStudent.whyFully.q1} to ${a.perStudent.whyFully.q3}. Plus one at the opening per student (not in the data) and one per delivered revisit.`);
+T.push(`\n"Why?" per student (all coded questions): median ${a.perStudent.why.median}, quartiles ${a.perStudent.why.q1} to ${a.perStudent.why.q3}; fully coded questions only: median ${a.perStudent.whyFully.median}, quartiles ${a.perStudent.whyFully.q1} to ${a.perStudent.whyFully.q3}. ${a.fixes ? 'No "Why?" at the opening (the owner\'s D16); plus one per delivered revisit.' : 'Plus one at the opening per student (not in the data) and one per delivered revisit.'}`);
 const KINDS2 = ['effect', 'condition', 'interaction', 'mechanism', 'whole', 'no kind (an about statement)'];
 T.push('\nStances the "Why?" would follow, by claim kind and by the stance taken:\n');
 T.push(table(['coding', ...KINDS2.map((k) => `${k} (n)`), 'asserted (n)', 'denied (n)', 'hedged (n)'], ['fully', 'partly'].map((c) => [c, ...KINDS2.map((k) => N(a.why[`byKind|${c}`]?.[k] || 0)), ...['asserted', 'denied', 'hedged'].map((s) => N(a.why[`byStance|${c}`]?.[s] || 0))])));
@@ -132,7 +150,71 @@ T.push('\nPaths by claim kind (per student: the best position reached on any pag
 const KP = ['followed (best P6)', 'followed (best P5)', 'followed (best P4)', 'left at P3', 'left at P2', 'left at P1', 'left at P0'];
 T.push(table(['kind', 'students (n)', ...KP.map((x) => `${x} (n)`)], ['effect', 'condition', 'interaction', 'mechanism', 'whole'].map((k) => { const d = a.kindPaths[k] || {}; return [k, N(KP.reduce((s, x) => s + (d[x] || 0), 0)), ...partition(KP.map((x) => d[x] || 0))]; })));
 
-const body = T.join('\n') + '\n';
-writeFileSync(join(AN, 'e2-out/tables.md'), body);
-const spliced = splice('docs/analysis/flood-data/E2-offline-check.md', body);
-console.log(`e2-render: tables -> ${join(AN, 'e2-out/tables.md')}${spliced ? '; spliced into docs/analysis/flood-data/E2-offline-check.md' : ''}`);
+// ---- H1: the regression check of each fix (plan 018, the fixes table's "Regression check" column), measured.
+const CH = [];
+if (CHECKS) {
+  const L = (d) => { const f = join(AN, CHECKS, d, 'e2-aggregates.json'); return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null; };
+  const rows = [];
+  const row = (fix, what, expected, measured, met) => rows.push([fix, what, expected, measured, met === null ? 'not run' : met ? 'met' : '**not met**']);
+  const sha = (d) => { const f = join(AN, CHECKS, d, 'e2-aggregates.json'); return existsSync(f) ? createHash('sha1').update(readFileSync(f)).digest('hex') : null; };
+  const s0 = sha('none');
+  row('none', 'sha1 of e2-aggregates.json', 'a59e7b5b68977675ebf53bdad7c181985a6d39ac', s0 ?? '—', s0 === null ? null : s0 === 'a59e7b5b68977675ebf53bdad7c181985a6d39ac');
+  const ev = (x, L, k) => Object.entries(x.chooser[L]?.[k] || {}).filter(([r]) => /evidenced/.test(r)).reduce((s, [, c]) => s + c, 0);
+  const inBucket = (x, L, k, b) => Object.entries(x.chooser[L]?.[k] || {}).filter(([r]) => bucket(r) === b).reduce((s, [, c]) => s + c, 0);
+  let x = L('M1');
+  if (x) {
+    for (const L2 of ['L1', 'L3']) for (const k of ['revisit-S9b', 'pose-card-S7', 'point-display-S4']) row('M1', `${L2} ${k}: refused, claim already evidenced`, '0', N(ev(x, L2, k)), ev(x, L2, k) === 0);
+    const acc = inBucket(x, 'L3', 'point-display-S4', 'accepted');
+    // Printed as a comparison only: the exact count beside E2.4's delivered count would reveal a count under 5.
+    row('M1', 'L3 point-display-S4: accepted', 'greater than 0', acc > 0 ? 'greater than 0' : N(acc), acc > 0);
+  } else row('M1', '', '', '', null);
+  x = L('M2');
+  const exp2 = { 'revisit-S9b': 348, 'pose-card-S7': 188, 'suggest-S2': 532, 'point-display-S4': 416, 'point-slider-S1': 115, 'offer-first-run-P0': 433 };
+  if (x) for (const [k, e] of Object.entries(exp2)) { const m = x.candidates[k]?.delivered || 0; row('M2', `${k}: delivered`, String(e), N(m), m === e && (x.priorityDelivered[k]?.delivered || 0) === e); }
+  x = L('M3');
+  if (x) {
+    for (const [c, e] of [['fully', 2539], ['partly', 1088]]) { const m = x.evidence[c]?.asked || 0; row('M3', `evidence request asked (${c})`, String(e), N(m), m === e); }
+    for (const c of ['fully', 'partly']) { const m = x.evidence[c]?.claimNoRunHereCanShow || 0; row('M3', `asked about a claim no Flood Explorer run can show (${c})`, '0', N(m), m === 0); }
+    for (const [c, e] of [['fully', 3073], ['partly', 1536]]) { const m = x.why[`answers|${c}`]?.answers || 0; row('M3', `"Why?" answers with a stance (${c})`, String(e), N(m), m === e); }
+  }
+  x = L('M4');
+  if (x) {
+    for (const k of ['candidatesS7', 'candidatesS4', 'deliveredS7', 'deliveredS4']) { const m = x.h1.pairBothAtOneMoment[k]; row('M4', `visits with ${k.replace('candidates', 'candidate ').replace('delivered', 'delivered ')} moves for both members of a pair at one moment`, '0', N(m), m === 0); }
+    const m = x.candidates['pose-card-S7']?.candidates || 0;
+    row('M4', 'pose-card-S7 candidates', 'fewer than 1170', N(m), m < 1170);
+  }
+  x = L('M5');
+  if (x) { const r = x.situations.all?.S4 || {}; row('M5', 'S4 visits', '307', N(r.visits || 0), r.visits === 307); row('M5', 'S4 moments (fires)', '833', N(r.fires || 0), r.fires === 833); }
+  x = L('M6');
+  if (x) {
+    const m = ['revisit-S9b', 'pose-card-S7', 'suggest-S2'].reduce((s, k) => s + (x.candidates[k]?.['suppressed: a run in progress until the student left'] || 0), 0);
+    row('M6', 'cards held by a run in progress until the student left (three card rows)', 'fewer than 456', N(m), m < 456);
+    row('M6', 'cards delivered while a run was running (not paused)', '0', N(x.cardsDuringRun), x.cardsDuringRun === 0);
+  }
+  x = L('M7');
+  if (x) {
+    for (const s of ['S9', 'S6']) { const m = x.h1.deliveredBySituation[s] || 0; row('M7', `delivered moves naming ${s} as their situation`, '0', N(m), m === 0); }
+    for (const [s, e] of [['S9', 30], ['S6', 102]]) { const m = x.situations.all?.[s]?.fires || 0; row('M7', `${s} fact (fires)`, String(e), N(m), m === e); }
+    const m = x.candidates['revisit-S9b']?.candidates || 0;
+    row('M7', 'revisit-S9b candidates', '504', N(m), m === 504);
+  }
+  x = L('M8');
+  if (x) { const m = x.candidates['offer-first-run-P0']?.delivered || 0; row('M8', 'offer-first-run-P0 delivered', '503', N(m), m === 503); }
+  x = L('M9');
+  if (x) for (const L2 of ['L1', 'L3']) { const m = inBucket(x, L2, 'suggest-S2', 'refused: page cannot reveal the claim'); row('M9', `${L2} suggest-S2: refused, page cannot reveal the claim`, '0', N(m), m === 0); }
+  CH.push('\n### E3.0 Each fix alone against its regression check\n');
+  CH.push(table(['fix', 'check', 'expected (plan 018)', 'measured', 'result'], rows));
+  const sg = L('all+D7-signs')?.h1?.signs;
+  if (sg) {
+    CH.push('\n### E3.1 D7, second half: an approved sibling sign pair in place of the card (with every fix on)\n');
+    CH.push(table(['what', 'count (n)', 'denominator (n)'], [
+      ['S7 cards delivered that an approved sibling sign pair on the page would replace', N(sg.s7DeliveredWithAPair), `${N(sg.s7Delivered)} S7 cards delivered`],
+      ['S7 candidates with such a pair', N(sg.s7CandidatesWithAPair), `${N(sg.s7Candidates)} S7 candidates`],
+    ]));
+  }
+}
+
+const body = [...CH, ...SECTIONS.filter((s) => !ONLY || (s.n >= ONLY[0] && s.n <= ONLY[1])).flatMap((s) => s.lines)].join('\n') + '\n';
+writeFileSync(join(AN, DIR, 'tables.md'), body);
+const spliced = splice(DOC, body);
+console.log(`e2-render: tables -> ${join(AN, DIR, 'tables.md')}${spliced ? `; spliced into ${DOC}` : ''}`);
