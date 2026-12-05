@@ -13,6 +13,7 @@ import type {
 } from "@hazbot/contracts";
 import { createRunTracker, trackerOf } from "./runs";
 import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
+import { orderedRationale, rationaleLinkProblem, rationaleProblem } from "./rationale";
 import { orderedSavedRun, savedRunLinkProblem, savedRunProblem } from "./saved";
 import { orderedStatement, statementLinkProblem, statementProblem } from "./statement";
 import { orderedTimeCourse, timeCourseLinkProblem, timeCourseProblem } from "./time-course";
@@ -192,6 +193,13 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = openingProblem(draft) ?? openingLinkProblem(draft, log);
       if (problem !== null) throw new Error(`opening entry refused: ${problem}`);
       return orderedOpening(draft);
+    }
+    if (draft.kind === "rationale") {
+      // Plan 018, I1: a malformed reply to "Why?", or one following no stance or opening answer (or the wrong
+      // earlier version), is refused before it takes a seq (rationale.ts). The appender supplies the stamp.
+      const problem = rationaleProblem(draft) ?? rationaleLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`rationale entry refused: ${problem}`);
+      return orderedRationale(draft);
     }
     if (draft.kind === "time-course") {
       // Plan 011, F7: a malformed time-course entry, or one naming no earlier

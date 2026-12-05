@@ -1,6 +1,7 @@
 import { CONTENT_PIECES, type EvidenceEntry } from "@hazbot/contracts";
 import { openingLinkProblem, openingProblem } from "./opening";
 import type { ContentLine } from "./content";
+import { rationaleLinkProblem, rationaleProblem } from "./rationale";
 import { savedRunLinkProblem, savedRunProblem } from "./saved";
 import { statementLinkProblem, statementProblem } from "./statement";
 import { timeCourseLinkProblem, timeCourseProblem } from "./time-course";
@@ -71,6 +72,9 @@ export function parseExport(text: string): { entries: EvidenceEntry[]; content: 
     if (opening !== null) throw new Error(`line ${i + 1}: opening entry refused: ${opening}`);
     const timeCourse = timeCourseProblem(entry) ?? timeCourseLinkProblem(entry, out);
     if (timeCourse !== null) throw new Error(`line ${i + 1}: time-course entry refused: ${timeCourse}`);
+    // Plan 018, I1: a reply to "Why?" (rationale.ts).
+    const rationale = rationaleProblem(entry) ?? rationaleLinkProblem(entry, out);
+    if (rationale !== null) throw new Error(`line ${i + 1}: rationale entry refused: ${rationale}`);
     const savedProblem = savedRunProblem(entry) ?? savedRunLinkProblem(entry, out);
     if (savedProblem !== null) throw new Error(`line ${i + 1}: ${(entry as { kind: string }).kind} entry refused: ${savedProblem}`);
     out.push(entry);

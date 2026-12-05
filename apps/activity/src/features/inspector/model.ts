@@ -270,6 +270,9 @@ export function summaryOf(e: EvidenceEntry): string {
     case "replay":
       if (e.op === "checked") return `replay of ${e.item} checked at tick ${e.tick}: ${e.result} (${e.engine.family} ${e.engine.major})`;
       return `replay of ${e.item} ${e.op}${e.tick !== null ? ` at tick ${e.tick}` : ""}`;
+    // Plan 018, I1: a reply to "Why?", as written (as the opening's answers are shown).
+    case "rationale":
+      return `why (#${e.stanceSeq}) v${e.version}: "${clip(e.text, 50)}"`;
   }
 }
 

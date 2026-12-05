@@ -64,6 +64,8 @@ export const EVIDENCE_KINDS = [
   "attachment",
   // Added by plan 005, unit V8 (K3, K13; owner's answer B1).
   "replay",
+  // Added by plan 018, unit I1 (technical decision TD3): a reply to "Why?".
+  "rationale",
 ] as const;
 export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
 
@@ -354,9 +356,23 @@ export interface StatementWonderEntry extends StatementAnswerBase, AssistanceSta
 export interface StatementOpinionEntry extends StatementAnswerBase, AssistanceStamp {
   readonly response: Extract<StatementResponse, "opinion">;
 }
+// Plan 018, unit I1 (technical decision TD2; the owner's answer D1 of 2026-12-05, g2-no-run-stance: Approve): an
+// Agree or Disagree saved with no run behind it, the student having answered the approved evidence request ("Which
+// run is your evidence?") with "None of these" or "I haven't seen it yet" (or, for a claim no run can show,
+// `cannot-show`, which plan 018 D6 keeps off the card today). The same shape as a cited answer, with an empty
+// `evidence` list and the reason in `noEvidence`, written after `evidence`. A cited answer never has `noEvidence`, so
+// every answer written before I1 reads and writes byte for byte as before. No verdict: the reason is the student's.
+export const NO_EVIDENCE_REASONS = ["not-seen-yet", "none-of-these", "cannot-show"] as const;
+export type NoEvidenceReason = (typeof NO_EVIDENCE_REASONS)[number];
+export interface StatementUncitedEntry extends StatementAnswerBase, AssistanceStamp {
+  readonly response: Extract<StatementResponse, "agree" | "disagree">;
+  readonly evidence: readonly [];
+  readonly noEvidence: NoEvidenceReason;
+  readonly prediction: null;
+}
 // An answer's `assistance` is supplied by whoever appends it, as for
 // ElicitationEntry; the record does not stamp it.
-export type StatementAnsweredEntry = StatementCitedEntry | StatementWonderEntry | StatementOpinionEntry;
+export type StatementAnsweredEntry = StatementCitedEntry | StatementUncitedEntry | StatementWonderEntry | StatementOpinionEntry;
 export type StatementEntry = StatementPosedEntry | StatementAnsweredEntry;
 
 // The pre-simulation opening (plan 010, unit C11; opening.ts), its own kind
@@ -403,6 +419,24 @@ export interface OpeningDismissedEntry extends OpeningBase {
   readonly shownSeq: number;
 }
 export type OpeningEntry = OpeningShownEntry | OpeningAnswerEntry | OpeningDismissedEntry;
+
+// Plan 018, unit I1 (technical decision TD3; the owner's answers e2 and D12): the student's reply to the interface's
+// "Why?", its own kind, modelled on OpeningAnswerEntry. Written only when the student writes something: a skipped
+// "Why?" writes nothing. `stanceSeq` is the entry it follows: a statement answer (any response, a brought-back claim's
+// new answer included), or an opening answer (the shape allows it; by the owner's answer D16 the opening asks no
+// "Why?", so nothing writes one today). `question` is the words shown, frozen as asked. Versions count from 1 per
+// stance; `previousSeq` is the version before, null for version 1. The stamp is always `prompted-neutral` with
+// `supportSeq: null`: a question the activity asked that names no content, with no support entry (as the opening's).
+// The text is the student's own, kept only in the local record and never judged, scored or read (plan 018, "Doors
+// kept open for plan 017"). No field here is a score, a verdict or a rating.
+export interface RationaleEntry extends EntryBase, AssistanceStamp {
+  readonly kind: "rationale";
+  readonly stanceSeq: number;
+  readonly question: string;
+  readonly text: string;
+  readonly version: number;
+  readonly previousSeq: number | null;
+}
 
 // A finished run's time course (plan 011, unit F7; decisions D6, D8, D10),
 // read from the simulation's OWN datasets by our page at the moment it handles
@@ -612,7 +646,8 @@ export type EvidenceEntry =
   | SavedEntry
   | UnsavedEntry
   | AttachmentEntry
-  | ReplayEntry;
+  | ReplayEntry
+  | RationaleEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a
 // stream event (default student / null), and the assistance stamp of a
