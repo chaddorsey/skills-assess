@@ -20,10 +20,10 @@ A triad is three signs, one per sibling. The student picks one sign and tries to
 | With the target claim on a sign | 16 |
 | Without the target on a sign (every sign a rival or untestable; why is on each) | 1: TR-F-17 |
 | Needing the card's fourth answer, "Can't test -- this statement is an opinion." (unit G15, not built) | 6: TR-F-01, TR-F-04, TR-F-17, TR-F-08, TR-F-10, TR-F-11 |
-| Claim records | 25 |
+| Claim records | 26 |
 | Claim records served by a triad | 22 |
 | Targets with several triads | ST-F-008 (TR-F-03, TR-F-04, TR-F-17), ST-F-023 (TR-F-09, TR-F-10) |
-| Claim records with no triad | ST-F-034, ST-F-035, ST-F-036 (reasons below) |
+| Claim records with no triad | ST-F-034, ST-F-035, ST-F-036, ST-F-042 (reasons below) |
 | Triads with a sign no run can settle (opinion or outside the model) | TR-F-01 (opinion), TR-F-04 (opinion), TR-F-17 (opinion), TR-F-08 (opinion), TR-F-10 (opinion), TR-F-11 (opinion) |
 | Statements on a sign, unmeasured for stagger sign fit | 24 of 24: ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-007, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-024, ST-F-026, ST-F-027, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032 |
 | Triads with a sign whose statement lacks agree or disagree | TR-F-11 (ST-F-024 has no agree) |
@@ -459,6 +459,7 @@ Owner: keep | change: | drop
 - **ST-F-034** "When the ground is already full of water, new rain cannot soak in, so it floods the land.": A mechanism entered in plan 015 A2c from the owner-approved wording; the earlier ruling on TR-F-05 stands (the owner, 2026-12-03: "Take out mechanism that can't be proven correct."), and plan 015 unit A2c (2026-12-05) adds none of the new statements to a triad. Its reveal reads the gauge cross-section's water-table line, the proxy the owner accepted (plan 015, 2026-12-05). Needs: an owner decision to pose it on a sign, revealed through the water-table proxy.
 - **ST-F-035** "Rain soaks into farmland, but on pavement it cannot soak in, so it runs off.": A mechanism the Flood Explorer does not show (G3 cannotShow: the owner's option 3 of 2026-12-05 keeps runoff stateable and askable, not testable); the earlier ruling on TR-F-05 stands (the owner, 2026-12-03: "Take out mechanism that can't be proven correct."), and plan 015 unit A2c (2026-12-05) adds none of the new statements to a triad. Needs: a run that shows rain soaking in or running off (for example the module's Lab water model, plan 016), and an owner decision.
 - **ST-F-036** "A levee makes the river bank higher, so the river has to rise more before the land behind it floods.": A mechanism not posed as testable (G3 cannotShow: the owner's option 3 of 2026-12-05 keeps the levee claim stateable and askable, not testable); the earlier ruling on TR-F-05 stands (the owner, 2026-12-03: "Take out mechanism that can't be proven correct."), and plan 015 unit A2c (2026-12-05) adds none of the new statements to a triad. Needs: a display that shows the bank raised by a levee, and an owner decision.
+- **ST-F-042** "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.": A mechanism entered in plan 018 unit 015-F2 (2026-12-05) from the owner-approved Draft A of docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md, the reason for ST-F-032; the earlier ruling on TR-F-05 stands (the owner, 2026-12-03: "Take out mechanism that can't be proven correct."), and the unit adds it to no triad. Its reveal reads the graph's flooded-acres line after the rain ends. Needs: an owner decision to pose it on a sign, beside ST-F-032 (TR-F-05's target).
 
 ## Proposals (approved ones are in no table; none is shown to any student)
 

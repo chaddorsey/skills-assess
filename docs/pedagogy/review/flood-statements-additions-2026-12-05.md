@@ -33,6 +33,13 @@ statements; use option 3 for now, ..." ("Owner's approval of the new statements,
 - **ST-F-041's wording is confirmed by the owner** (2026-12-05, `docs/completion/OWNER-ANSWERS-2026-12-05.md`,
   item f1-st041, "ST-F-041 wording: 'The bigger a flood is, the less often a flood that big happens.'": Approve).
   The reviewer cell says so; the wording is unchanged (plan 015 unit 015-F1, `docs/completion/015-F1.md`).
+- **ST-F-042, the reason for ST-F-032, approved by the owner** (2026-12-05, `docs/completion/OWNER-ANSWERS-2026-12-05.md`,
+  second round, item j1-032-reason: "Approve (Draft A)", with the note, verbatim: "This is the observation --
+  working with the Lab model would provide room for the B version or a bare mechanism, I'd think"). The words are
+  Draft A of the review sheet `docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md` (section 3), character
+  for character; node, pages, responses and kind are that sheet's proposed record (pages as ST-F-032's). The id is
+  the next free one: ST-F-040 stays reserved for the held draft. Draft B is not entered. Written here by plan 018's
+  unit 015-F2 (`docs/completion/018-015-F2.md`), as A2c wrote the rows above.
 
 The ids continue flood's sequence (ST-F-032 was the last). The node, pages and responses are the store's
 (`docs/pedagogy/store/authored/statements-flood.json`) and the claim column is
@@ -45,7 +52,7 @@ Every line of this file that begins with a pipe is read as a row, so the table b
 
 Date: 2026-12-05
 
-## Statements (8)
+## Statements (9)
 
 | id | words | node | pages | responses | leads-to | claim | decision | new wording | reviewer |
 |---|---|---|---|---|---|---|---|---|---|
@@ -57,6 +64,7 @@ Date: 2026-12-05
 | ST-F-038 | A 500-year flood comes once every 500 years, so another one cannot come soon. | MC-F-100yr-schedule |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey |
 | ST-F-039 | If there has not been a big flood for a long time, one is due soon. | MC-R-event-due |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey |
 | ST-F-041 | The bigger a flood is, the less often a flood that big happens. | K-LP-F-C5 |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey (the owner's "Add the first two of the three", read by the orchestrator as approving the wording shown; confirmed by the owner 2026-12-05, f1-st041: Approve) |
+| ST-F-042 | After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while. | K-LP-F-C4 | lesson:F:a1p7, lesson:F:a2p1, lesson:F:a5p2 | agree and support, disagree and refute, wonder and test | none | claim: mechanism | approve |  | Chad Dorsey (Draft A of flood-st-f-032-rewording-2026-12-05.md; OWNER-ANSWERS-2026-12-05.md, j1-032-reason: Approve (Draft A)) |
 
 ## Held (1): not approved, not in the store
 

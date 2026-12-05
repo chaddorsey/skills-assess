@@ -1087,6 +1087,44 @@
             "reveals": "cannot-show"
           }
         ]
+      },
+      {
+        "id": "ST-F-042",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "pieces",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a4p5",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a1p7",
+            "a2p1",
+            "a2p6",
+            "a3p4",
+            "a4p5",
+            "a4p7",
+            "a5p2",
+            "a5p4",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
       }
     ]
   },

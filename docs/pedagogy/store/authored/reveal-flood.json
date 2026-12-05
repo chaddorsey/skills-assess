@@ -3724,6 +3724,107 @@
    "notes": [
     "Plan 015 A2c, 2026-12-05. Read from the model's code, not run: a levee is a raised cell (terrain elevation is the ground plus the levee height), and the gauge cross-section shows a levee when one is placed on that gauge's levee cells (cross-section-svg-view.tsx getLeveesClassName). So the model does raise the bank; whether a run can show it to a student is the open question for the owner."
    ]
+  },
+  {
+   "id": "ST-F-042",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "graph",
+     "outcome": "flood-area",
+     "when": "after-rain-ends",
+     "what": "the flooded-acres line from the moment the rain ends onward, as the water on the land drains away"
+    }
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run, read after the rain ends.",
+   "availableOn": [
+    {
+     "page": "a1p7",
+     "timePeriod": "past",
+     "offers": "all"
+    },
+    {
+     "page": "a2p1",
+     "timePeriod": "past",
+     "offers": "all"
+    },
+    {
+     "page": "a2p6",
+     "timePeriod": "past",
+     "offers": "all"
+    },
+    {
+     "page": "a3p4",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a4p5",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a4p7",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a5p2",
+     "timePeriod": "present",
+     "offers": "all"
+    },
+    {
+     "page": "a5p4",
+     "timePeriod": "future",
+     "offers": "all"
+    },
+    {
+     "page": "a5p5",
+     "timePeriod": "future",
+     "offers": "all"
+    }
+   ],
+   "settles": {
+    "measure": "In one run, record the day the rain stops (the time display's background stops showing rain) and the day the flooded acres on the graph first fall back below 1 acre after it."
+   },
+   "basis": {
+    "read": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md",
+      "key": "section 3, proposed record",
+      "quote": "drain time through the graph's flooded-acres line after the rain ends"
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "A comparison between times in one run, as ST-F-032's."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "apps/activity/src/sims/flooding-model/pages.json and the defaults in docs/sims/flooding-model/INVENTORY.md (FLOOD_SOURCES) by floodPagesFromPagesJson and deriveAvailability in scripts/pedagogy-reveal.mjs, until FLOOD_PAGE_TABLE (branch flood-facts) is on this branch"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "reading",
+      "reason": "The measurement the conditions above describe; it records days and acres and states no result."
+     }
+    ]
+   },
+   "notes": [
+    "Plan 018 unit 015-F2, 2026-12-05: the reason for ST-F-032, approved by the owner as the review sheet's Draft A. The conditions are the sheet's (section 3): drain time read through the graph's flooded-acres line after the rain ends, which ST-F-032's own conditions also read. No storm is held: any storm gives a time after the rain ends. The gauge cross-section's water-table line belongs to Draft B (saturated ground), which waits for the Lab water model (plan 016), and is not read here."
+   ],
+   "flags": [
+    "The graph shows the flooded area falling after the rain, not the water draining as such; that the fall is drainage is the claim, read from the model's code (the review sheet's section 4), not from a display.",
+    "The record cannot show it: run-data.ts keeps the flooded area only at the end of a run (G1's flag on ST-F-009); the time-course entry of plan 011 F7 holds the series only for a run that ended by itself."
+   ]
   }
  ]
 }

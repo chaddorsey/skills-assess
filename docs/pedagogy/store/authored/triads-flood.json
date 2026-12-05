@@ -2648,6 +2648,11 @@
       "claim": "ST-F-036",
       "reason": "A mechanism not posed as testable (G3 cannotShow: the owner's option 3 of 2026-12-05 keeps the levee claim stateable and askable, not testable); the earlier ruling on TR-F-05 stands (the owner, 2026-12-03: \"Take out mechanism that can't be proven correct.\"), and plan 015 unit A2c (2026-12-05) adds none of the new statements to a triad.",
       "needs": "a display that shows the bank raised by a levee, and an owner decision."
+    },
+    {
+      "claim": "ST-F-042",
+      "reason": "A mechanism entered in plan 018 unit 015-F2 (2026-12-05) from the owner-approved Draft A of docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md, the reason for ST-F-032; the earlier ruling on TR-F-05 stands (the owner, 2026-12-03: \"Take out mechanism that can't be proven correct.\"), and the unit adds it to no triad. Its reveal reads the graph's flooded-acres line after the rain ends.",
+      "needs": "an owner decision to pose it on a sign, beside ST-F-032 (TR-F-05's target)."
     }
   ]
 }

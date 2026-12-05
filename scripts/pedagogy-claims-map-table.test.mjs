@@ -40,7 +40,8 @@ test('one record per claim record, in the claims file order, each with its revea
   const [w, f] = build().map((t) => t.map);
   assert.equal(w.claims.length, 28);
   // Plan 015 A2d (2026-12-05): 26 -> 25, ST-F-040 held by the owner and taken out; two cannot show.
-  assert.equal(f.claims.length, 25);
+  // Plan 018 unit 015-F2 (2026-12-05): 25 -> 26, ST-F-042 (ST-F-032's reason, the owner's Draft A) entered with reveal conditions; still two cannot show.
+  assert.equal(f.claims.length, 26);
   assert.deepEqual(w.claims.filter((c) => c.reveal.kind === 'cannot-show').map((c) => c.id), ['ST-W-007', 'ST-W-038']);
   assert.deepEqual(f.claims.filter((c) => c.reveal.kind === 'cannot-show').map((c) => c.id), ['ST-F-035', 'ST-F-036']);
 });

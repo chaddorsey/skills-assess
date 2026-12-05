@@ -25,14 +25,15 @@ test('every claim record has a triad or a stated reason, and the counts are thos
   // Plan 015 A2c (2026-12-05): flood 22 -> 26, the new mechanisms ST-F-034, 035, 036, 040, each in noTriad (the ruling
   // on TR-F-05 stands: none of the new statements is put on a triad).
   // Plan 015 A2d (2026-12-05): flood 26 -> 25, ST-F-040 held by the owner and taken out (and so out of noTriad).
-  for (const [sim, ctx, n] of [[W, ctxW, 28], [F, ctxF, 25]]) {
+  // Plan 018 unit 015-F2 (2026-12-05): flood 25 -> 26, ST-F-042 (ST-F-032's reason) in noTriad (the ruling on TR-F-05 stands).
+  for (const [sim, ctx, n] of [[W, ctxW, 28], [F, ctxF, 26]]) {
     const d = docOf(sim);
     assert.equal(ctx.claims.size, n);
     const served = new Set(d.triads.flatMap((t) => t.serves));
     const none = new Set(d.noTriad.map((x) => x.claim));
     for (const id of ctx.claims.keys()) assert.ok(served.has(id) !== none.has(id), `${id}: served ${served.has(id)}, noTriad ${none.has(id)}`);
   }
-  assert.deepEqual(docOf(F).noTriad.map((x) => x.claim), ['ST-F-034', 'ST-F-035', 'ST-F-036']);
+  assert.deepEqual(docOf(F).noTriad.map((x) => x.claim), ['ST-F-034', 'ST-F-035', 'ST-F-036', 'ST-F-042']);
   const d = docOf(F);
   for (const t of d.triads) t.serves = t.serves.filter((x) => x !== 'ST-F-021');
   has(checkTriads(d, ctxF), /claim record ST-F-021 has no triad and no stated reason/);

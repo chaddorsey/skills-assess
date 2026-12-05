@@ -252,6 +252,8 @@ describe("one fixture, literal values: facts-synthetic-a2p1-more-rain-then-two-c
       { id: "ST-F-009", nodeId: row("ST-F-009").nodeId, nodeKind: row("ST-F-009").nodeKind, claim: "mechanism", about: null, responses: ["agree", "disagree", "wonder"], posed: false, answered: false, posedSeqs: [], answers: [] },
       // Added at the merge of flood-facts into claims-map: plan 012 G2b put ST-F-032 on a1p7, a2p1 and a5p2.
       { id: "ST-F-032", nodeId: "K-LP-F-C4", nodeKind: "knowledge", claim: "effect", about: null, responses: ["agree", "disagree", "wonder"], posed: false, answered: false, posedSeqs: [], answers: [] },
+      // Plan 018 unit 015-F2 (2026-12-05): + ST-F-042, ST-F-032's reason (the owner's Draft A), on ST-F-032's pages a1p7, a2p1, a5p2.
+      { id: "ST-F-042", nodeId: "K-LP-F-C4", nodeKind: "knowledge", claim: "mechanism", about: null, responses: ["agree", "disagree", "wonder"], posed: false, answered: false, posedSeqs: [], answers: [] },
     ]);
     expect(s.conditions).toEqual({ runOpen: false, runCompletedInRecord: true, posingAwaitingAnswer: { statementId: "ST-F-006", posedSeq: 21 } });
     expect(s.ideas["MC-F-heavy-rain-always-floods"]).toEqual({

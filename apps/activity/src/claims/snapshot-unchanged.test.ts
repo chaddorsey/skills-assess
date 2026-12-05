@@ -7,6 +7,9 @@
 // eight flood files only. The nine statements the owner approved add, and only add, two node entries
 // (MC-F-100yr-schedule, MC-R-event-due) and the new statement posed on the fixture's page (a2p6 ST-F-034, a4p5
 // ST-F-036, a5p2 ST-F-033); every line of the old bytes is kept. The wildfire files are unchanged.
+// Re-pinned a second time, by hand, on 2026-12-05 (plan 018 unit 015-F2, docs/completion/018-015-F2.md): five flood
+// files only (a1p7 two, a2p1 two, a5p2 one). ST-F-042, the owner-approved reason for ST-F-032, is on ST-F-032's pages
+// a1p7, a2p1 and a5p2, so it adds, and only adds, one statement entry on each; every line of the old bytes is kept.
 // With a claim table, the snapshot is the same bytes with one key, `claims`,
 // added last.
 import { readdirSync, readFileSync } from "node:fs";

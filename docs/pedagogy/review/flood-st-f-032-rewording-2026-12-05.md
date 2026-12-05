@@ -109,7 +109,7 @@ students, and whether either should be posed as testable. Those are the owner's.
 
 Write on each line. Nothing enters a store until this is filled.
 
-- ST-F-032's wording (section 2): keep "A flood can keep going after the rain stops." | change to: ___________
-- The separate reason claim (section 3): Draft A | Draft B | reworded: ___________ | do not add
-- If added: pose it as testable through the graph and the water-table line, or state-only: ___________
-- Reviewer and date: ___________
+- ST-F-032's wording (section 2): keep "A flood can keep going after the rain stops." | change to: **not asked in the owner's second round; the approved wording stands, unchanged.**
+- The separate reason claim (section 3): Draft A | Draft B | reworded: ___________ | do not add — **Draft A.** The owner, 2026-12-05 (`docs/completion/OWNER-ANSWERS-2026-12-05.md`, second round, item j1-032-reason: "Approve (Draft A)"), note verbatim: "This is the observation -- working with the Lab model would provide room for the B version or a bare mechanism, I'd think". Draft B and a bare mechanism wait for the Lab water model (plan 016).
+- If added: pose it as testable through the graph and the water-table line, or state-only: **not answered separately by the owner.** Entered (plan 018 unit 015-F2) with reveal conditions through the graph's flooded-acres line after the rain ends, as section 3 proposed for drain time; the water-table line is Draft B's and is not read.
+- Reviewer and date: **Chad Dorsey (the owner), 2026-12-05, on the private review page; written here by plan 018 unit 015-F2 (`docs/completion/018-015-F2.md`). Entered as ST-F-042 (ST-F-040 stays reserved for the held draft).**

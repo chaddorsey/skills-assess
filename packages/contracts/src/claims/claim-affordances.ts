@@ -96,4 +96,5 @@ export const FLOOD_CLAIM_AFFORDANCES: readonly ClaimAffordances[] = [
   {"claim":"ST-F-034","from":null,"needs":[{"affordance":"starting-water-level","via":["vary"]},{"affordance":"graph","via":["read"]},{"affordance":"gauge1","via":["read"]},{"affordance":"gauge2","via":["read"]},{"affordance":"gauge3","via":["read"]}]},
   {"claim":"ST-F-035","from":null,"needs":[]},
   {"claim":"ST-F-036","from":null,"needs":[]},
+  {"claim":"ST-F-042","from":null,"needs":[{"affordance":"graph","via":["read"]}]},
 ];

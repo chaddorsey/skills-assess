@@ -690,6 +690,26 @@
    "source": "docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md",
    "locator": "Owner's approval of the new statements, and the Lab water model, 2026-12-05",
    "inferred_from": "A2P2 questions 22272 and 22273 (a page with no simulation: the 500-year flood covers a greater area; the 10-year flood is more likely); part of plan 015 A1 proposal C5 (gap GAP-F-19), offered on docs/pedagogy/review/flood-new-claims-2026-12-05.md (plan 015 A2b) as an optional statement; no simulation page; added by the owner on 2026-12-05 (\"Add the first two of the three\"), read by the orchestrator as approving the wording shown; the wording confirmed by the owner on 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md, f1-st041: Approve)"
+  },
+  {
+   "id": "ST-F-042",
+   "text": "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.",
+   "knowledge": "K-LP-F-C4",
+   "pages": [
+    "lesson:F:a1p7",
+    "lesson:F:a2p1",
+    "lesson:F:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md",
+   "locator": "section 3, Draft A (drain time); section 5, the owner's answer",
+   "inferred_from": "The reason for ST-F-032 (a flood can keep going after the rain stops), raised as a separate claim at the owner's answer c9-032 of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md); the reason as the Flood Explorer has it, read from its code (the review sheet's section 4: no upstream inflow; standing water drains at the place's permeability rate once the rain stops), not the Teacher Edition's water from upstream (tg:F:17959:1), which the model lacks; Draft A approved by the owner on 2026-12-05 (OWNER-ANSWERS-2026-12-05.md, second round, j1-032-reason: Approve (Draft A), with the note \"This is the observation -- working with the Lab model would provide room for the B version or a bare mechanism, I'd think\"); Draft B waits for the Lab water model (plan 016); ST-F-040 stays reserved for the held draft, so this takes the next free id (plan 018 unit 015-F2, docs/completion/018-015-F2.md)"
   }
  ]
 }

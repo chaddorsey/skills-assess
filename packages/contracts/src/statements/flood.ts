@@ -332,9 +332,17 @@ export const FLOOD_STATEMENTS = [
     pages: [],
     responses: ["agree", "disagree", "wonder"],
   },
+  {
+    id: "ST-F-042",
+    words: "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.",
+    nodeId: "K-LP-F-C4",
+    nodeKind: "knowledge",
+    pages: ["a1p7", "a2p1", "a5p2"],
+    responses: ["agree", "disagree", "wonder"],
+  },
 ] as const satisfies readonly StatementRow[];
 
-export const FLOOD_STATEMENT_IDS = ["ST-F-001", "ST-F-002", "ST-F-003", "ST-F-004", "ST-F-005", "ST-F-006", "ST-F-007", "ST-F-008", "ST-F-009", "ST-F-010", "ST-F-011", "ST-F-012", "ST-F-013", "ST-F-014", "ST-F-015", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-019", "ST-F-020", "ST-F-021", "ST-F-022", "ST-F-023", "ST-F-024", "ST-F-025", "ST-F-026", "ST-F-027", "ST-F-028", "ST-F-029", "ST-F-030", "ST-F-031", "ST-F-032", "ST-F-033", "ST-F-034", "ST-F-035", "ST-F-036", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041"] as const;
+export const FLOOD_STATEMENT_IDS = ["ST-F-001", "ST-F-002", "ST-F-003", "ST-F-004", "ST-F-005", "ST-F-006", "ST-F-007", "ST-F-008", "ST-F-009", "ST-F-010", "ST-F-011", "ST-F-012", "ST-F-013", "ST-F-014", "ST-F-015", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-019", "ST-F-020", "ST-F-021", "ST-F-022", "ST-F-023", "ST-F-024", "ST-F-025", "ST-F-026", "ST-F-027", "ST-F-028", "ST-F-029", "ST-F-030", "ST-F-031", "ST-F-032", "ST-F-033", "ST-F-034", "ST-F-035", "ST-F-036", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041", "ST-F-042"] as const;
 
 export const FLOOD_STATEMENT_KIND: Readonly<Record<string, FloodStatementKind>> = {
   "ST-F-001": { claim: "effect" },
@@ -377,4 +385,5 @@ export const FLOOD_STATEMENT_KIND: Readonly<Record<string, FloodStatementKind>> 
   "ST-F-038": { about: "variation" },
   "ST-F-039": { about: "variation" },
   "ST-F-041": { about: "variation" },
+  "ST-F-042": { claim: "mechanism" },
 };

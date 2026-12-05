@@ -615,6 +615,22 @@
       "answered": false,
       "posedSeqs": [],
       "answers": []
+    },
+    {
+      "id": "ST-F-042",
+      "nodeId": "K-LP-F-C4",
+      "nodeKind": "knowledge",
+      "claim": "mechanism",
+      "about": null,
+      "responses": [
+        "agree",
+        "disagree",
+        "wonder"
+      ],
+      "posed": false,
+      "answered": false,
+      "posedSeqs": [],
+      "answers": []
     }
   ],
   "conditions": {

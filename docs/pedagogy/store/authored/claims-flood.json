@@ -289,7 +289,8 @@
               "ST-F-011",
               "ST-F-032",
               "ST-F-034",
-              "ST-F-035"
+              "ST-F-035",
+              "ST-F-042"
             ]
           }
         ],
@@ -403,7 +404,8 @@
               "ST-F-011",
               "ST-F-032",
               "ST-F-034",
-              "ST-F-035"
+              "ST-F-035",
+              "ST-F-042"
             ]
           }
         ],
@@ -599,7 +601,8 @@
               "ST-F-011",
               "ST-F-032",
               "ST-F-034",
-              "ST-F-035"
+              "ST-F-035",
+              "ST-F-042"
             ]
           }
         ],
@@ -705,7 +708,8 @@
               "ST-F-011",
               "ST-F-032",
               "ST-F-034",
-              "ST-F-035"
+              "ST-F-035",
+              "ST-F-042"
             ]
           }
         ],
@@ -970,7 +974,8 @@
               "ST-F-011",
               "ST-F-032",
               "ST-F-034",
-              "ST-F-035"
+              "ST-F-035",
+              "ST-F-042"
             ]
           },
           {
@@ -2233,6 +2238,81 @@
         "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C7].learning_points",
         "relation": "reading: drafted from the approved wording, the node text and the teacher edition; the variable ids are the simulation's own",
         "trueInModel": "data: the evidence listed does not settle what the model does"
+      }
+    },
+    {
+      "id": "ST-F-042",
+      "node": "K-LP-F-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "storm-length"
+        ],
+        "outcome": "flood-area",
+        "direction": null,
+        "condition": null,
+        "mechanism": "the water already on the land takes time to drain away after the rain stops",
+        "plain": "After the rain stops, the water standing on the land drains away over time, so the flooded area goes on for a while.",
+        "notes": [
+          "The reason for ST-F-032's effect (a flood can keep going after the rain stops), raised as its own claim at the owner's answer c9-032 of 2026-12-05; read, as ST-F-032 is, as the flooded area over time after the storm ends (storm-length sets when the rain stops).",
+          "Direction is null: the claim says the flood lasts a while after the rain because the water takes time to drain, not that a longer or shorter storm raises or lowers it.",
+          "Drain time only (the review sheet's Draft A). Draft B (the ground under the floodwater still full of water) and a bare mechanism wait for the Lab water model (plan 016), as the owner noted on approving A."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement"
+        ],
+        "evidence": []
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "storm-length",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "It is about how a flood goes on after the rain, over time, as ST-F-032 is."
+        }
+      ],
+      "flags": [
+        "Read from the model's code, not counted as G1 evidence (upstream flooding-model, read in plan 015 unit 015-F1 for the review sheet docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md section 4, not run): no water enters across the map's edge (no upstream inflow); after the rain the river's overflow falls by a fixed amount each step (simulation.ts currentRiverWaterIncrement, -0.0025 when sunny); standing water drains by the place's permeability (flooding-engine.ts removeWater), ten times more slowly while rain falls (floodPermeabilityMult 0.1) and at the full rate after. G1's rule counts tested_by and teacher-edition evidence only, so this reading does not set trueInModel.",
+        "No source of the store states this reason: the Teacher Edition's reason for a flood going on after the rain (tg:F:17959:1, water from upstream) is one the Flood Explorer does not have, so it is not listed as evidence here.",
+        "The owner, approving Draft A on 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md, second round, j1-032-reason), verbatim: \"This is the observation -- working with the Lab model would provide room for the B version or a bare mechanism, I'd think\". Entered as a mechanism, as the review sheet proposed; whether the kind should follow the owner's \"the observation\" is open for the owner.",
+        "Plan 018 unit 015-F2, 2026-12-05 (docs/completion/018-015-F2.md): entered from the owner-approved wording. Id ST-F-042: ST-F-040 stays reserved for the held draft. No dependency edge and no triad were drafted for it."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-042].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-042].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the review sheet's code reading and ST-F-032's relation; the variable ids are the simulation's own",
+        "trueInModel": "data: no evidence listed settles what the model does"
       }
     }
   ],

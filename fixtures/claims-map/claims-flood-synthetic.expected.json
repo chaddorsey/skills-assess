@@ -2024,6 +2024,158 @@
           "pieces": [],
           "limits": []
         }
+      },
+      {
+        "id": "ST-F-042",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "free text",
+              "reason": "Thinking-box versions written without the fill-in frame are stored, never interpreted, so no claim is read from them.",
+              "seqs": [
+                30
+              ]
+            }
+          ]
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a3p4",
+                "run": 1,
+                "startedSeq": 5,
+                "endedSeq": 6,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a3p4",
+                "run": 2,
+                "startedSeq": 10,
+                "endedSeq": 11,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a5p4",
+                "run": 1,
+                "startedSeq": 16,
+                "endedSeq": 17,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a5p4",
+                "run": 2,
+                "startedSeq": 21,
+                "endedSeq": 22,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a5p4",
+                "run": 3,
+                "startedSeq": 24,
+                "endedSeq": 25,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a4p5",
+                "run": 1,
+                "startedSeq": 32,
+                "endedSeq": 33,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a4p5",
+                "run": 2,
+                "startedSeq": 35,
+                "endedSeq": 38,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a4p5",
+                "run": 3,
+                "startedSeq": 42,
+                "endedSeq": 43,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          ],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a5p4",
+              "display": "graph",
+              "which": null,
+              "seq": 20,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph on screen at load",
+              "reason": "The Total Flood Area graph is the active tab when every flood page loads (pages.json activeTab=graph), so it can be read with no event; only the student's return to the tab is recorded. A display counts only when the student's own event opened or moved it. What was on screen without such an event (the tab or map layer showing at load, the graph left open) is not in the record.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
       }
     ]
   },

@@ -1127,6 +1127,75 @@
           "pieces": [],
           "limits": []
         }
+      },
+      {
+        "id": "ST-F-042",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a4p5",
+                "run": 1,
+                "startedSeq": 3,
+                "endedSeq": 4,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a4p5",
+                "run": 2,
+                "startedSeq": 7,
+                "endedSeq": 11,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a4p5",
+                "run": 3,
+                "startedSeq": 16,
+                "endedSeq": 17,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          ],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "graph on screen at load",
+              "reason": "The Total Flood Area graph is the active tab when every flood page loads (pages.json activeTab=graph), so it can be read with no event; only the student's return to the tab is recorded. A display counts only when the student's own event opened or moved it. What was on screen without such an event (the tab or map layer showing at load, the graph left open) is not in the record.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
       }
     ]
   },

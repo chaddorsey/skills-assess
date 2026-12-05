@@ -2275,7 +2275,8 @@
     "ST-F-003",
     "ST-F-004",
     "ST-F-009",
-    "ST-F-032"
+    "ST-F-032",
+    "ST-F-042"
    ],
    "not_possible": [
     "needs:highlight on flood map",
@@ -2423,6 +2424,7 @@
     "ST-F-008",
     "ST-F-009",
     "ST-F-032",
+    "ST-F-042",
     "ST-X-001",
     "ST-X-003",
     "ST-X-005"
@@ -3187,7 +3189,8 @@
     "ST-F-022",
     "ST-F-026",
     "ST-F-032",
-    "ST-F-033"
+    "ST-F-033",
+    "ST-F-042"
    ],
    "not_possible": [
     "needs:flood run comparison (no derived facts)",

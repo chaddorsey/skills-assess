@@ -94,6 +94,7 @@
     "ST-F-034": { "kind": "mechanism", "reason": "A because claim: ground already full of water cannot take in new rain, so the rain floods the land. (plan 015 A2c, 2026-12-05; not reviewed)" },
     "ST-F-035": { "kind": "mechanism", "reason": "A process: rain soaking into farmland and running off pavement. (plan 015 A2c, 2026-12-05; not reviewed)" },
     "ST-F-036": { "kind": "mechanism", "reason": "A because claim: a levee raises the bank, so the river must rise more before the land behind it floods. (plan 015 A2c, 2026-12-05; not reviewed)" },
+    "ST-F-042": { "kind": "mechanism", "reason": "A because claim: the water already on the land takes time to drain away, so the flood goes on after the rain (the reason for ST-F-032's effect). Kind as the review sheet docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md section 3 proposed; the owner, approving it on 2026-12-05, called it \"the observation\" (OWNER-ANSWERS-2026-12-05.md, j1-032-reason). (plan 018 unit 015-F2, 2026-12-05; kind not reviewed)" },
     "ST-W-001": { "kind": "effect", "reason": "Drought level as the cause, spread as the outcome; a pair of runs differing in drought bears on it." },
     "ST-W-003": { "kind": "effect", "reason": "Denies an effect of spark position within a zone; a pair differing only in spark position bears on it." },
     "ST-W-006": { "kind": "effect", "reason": "The section 5 example of an effect." },

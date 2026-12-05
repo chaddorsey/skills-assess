@@ -511,6 +511,15 @@
    "reviewer": "Chad Dorsey (the owner's \"Add the first two of the three\", read by the orchestrator as approving the wording shown; confirmed by the owner 2026-12-05, f1-st041: Approve)",
    "date": "2026-12-05",
    "about": "variation"
+  },
+  {
+   "id": "ST-F-042",
+   "decision": "approve",
+   "original": "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey (Draft A of flood-st-f-032-rewording-2026-12-05.md; OWNER-ANSWERS-2026-12-05.md, j1-032-reason: Approve (Draft A))",
+   "date": "2026-12-05",
+   "claim": "mechanism"
   }
  ]
 }

@@ -36,12 +36,12 @@ Authored edges by kind and basis (provisional edges, keyed by a proposed gap sta
 | | Count | Ids |
 |---|---|---|
 | Authored edges | 26 | 0 of them provisional |
-| Derived from G3 (displays and tools a reveal uses; order-only) | 37 | listed under each claim |
+| Derived from G3 (displays and tools a reveal uses; order-only) | 38 | listed under each claim |
 | `requires` edges for your review | 18 | DE-F-01, DE-F-02, DE-F-03, DE-F-04, DE-F-07, DE-F-08, DE-F-09, DE-F-10, DE-F-11, DE-F-12, DE-F-13, DE-F-14, DE-F-15, DE-F-16, DE-F-17, DE-F-24, DE-F-25, DE-F-26 |
 | Alternative-route groups ("any of") | 1 | ANY-F-028-routes |
-| Entry claims (require no other claim) | 12 | ST-F-001, ST-F-002, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-014, ST-F-015, ST-F-019, ST-F-026, ST-F-032 |
-| Top claims (no claim requires them) | 18 | ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-020, ST-F-021, ST-F-023, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032, ST-F-034, ST-F-035, ST-F-036 |
-| Standing alone (both) | 7 | ST-F-002, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-032 |
+| Entry claims (require no other claim) | 13 | ST-F-001, ST-F-002, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-014, ST-F-015, ST-F-019, ST-F-026, ST-F-032, ST-F-042 |
+| Top claims (no claim requires them) | 19 | ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-020, ST-F-021, ST-F-023, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032, ST-F-034, ST-F-035, ST-F-036, ST-F-042 |
+| Standing alone (both) | 8 | ST-F-002, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-032, ST-F-042 |
 | Experiences detectable today | 11 | EXP-F-ran, EXP-F-changed-one-setting, EXP-F-repeated-setup, EXP-F-opened-graph, EXP-F-opened-gauge, EXP-F-moved-time-slider, EXP-F-opened-map-layer, EXP-F-placed-levee, EXP-F-ran-with-levee, EXP-F-saw-flood-after-rain, EXP-F-answered-opening |
 | Experiences detectable after | 0 |  |
 | Experiences detectable never | 6 | EXP-F-predicted-then-ran, EXP-F-saw-other-bank-worse, EXP-F-compared-given-picture, EXP-F-met-flood-diamond, EXP-F-saw-levees-not-keep-dry, EXP-F-surprising-outcome |
@@ -156,7 +156,7 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
   - detectable today: event `SidePanelTabChanged`, report `opened-the-graph`
   - source: docs/pedagogy/flooding-model/TEACHER-EDITION.md, line 249, te:F:17861 (A1P7): "Examine the graph. What is the maximum total area flooded?"
   - note: Every flood page opens with the graph as the active tab (pages.json activeTab=graph), so a student can read it without an event; only a return to the tab is recorded (plan 011 F3, not observable: display-on-screen-without-an-event).
-  - needed by: ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-026, ST-F-027, ST-F-028, ST-F-031, ST-F-032, ST-F-034
+  - needed by: ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-026, ST-F-027, ST-F-028, ST-F-031, ST-F-032, ST-F-034, ST-F-042
 - **EXP-F-opened-gauge**: opened a stream gauge's tab (its cross-section of the river) (affordances: `gauge1`, `gauge2`, `gauge3`)
   - detectable today: event `SidePanelTabChanged`, report `opened-a-gauge`
   - source: docs/pedagogy/flooding-model/PAGES.md, line 901, A2P6 text block: "At each stream gauge, you can see a cross section view of the river in the Flood Explorer."
@@ -474,6 +474,13 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
   - also: docs/pedagogy/review/flood-new-claims-2026-12-05.md, C4 (GAP-F-18), Edges (draft): "C4 requires ST-F-019 (conceptual, inferred)"
   - in the review list below
 - Displays and tools: none (G3: the simulation cannot show it).
+
+### ST-F-042 · mechanism · knowledge
+
+> After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.
+
+- No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
+- Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `graph`
 
 ## The store's learning-point edges, and what became of each
 
