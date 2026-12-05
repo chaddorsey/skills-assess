@@ -6,7 +6,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, copyFileSync, rmSy
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { syncUpstream, DISABLED_PUSH_URL } from './upstream-sync.mjs';
+import { syncUpstream, readLock, DISABLED_PUSH_URL } from './upstream-sync.mjs';
 
 const ID = {
   GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@invalid', GIT_AUTHOR_DATE: '2020-01-01T00:00:00Z',
@@ -150,4 +150,82 @@ test('patch 0002 touches only src/index.tsx, forwards the allow-list, and expose
     assert.ok(added.includes(kept), kept);
   }
   assert.equal(/window/.test(added), false, 'the stores are not exposed on window');
+});
+
+// Plan 016, unit L0: a lock entry may name the submodules it needs, by path, with an https url
+// (the Lab water model's repository declares agentscript at a git:// url GitHub no longer serves).
+// Only the named submodules are checked out, each at the commit the superproject records.
+const makeSubmoduleWorld = () => {
+  const w = makeWorld();
+  const subs = {};
+  for (const name of ['lib-a', 'lib-b']) {
+    const sub = path.join(w.dir, name);
+    mkdirSync(sub);
+    git(sub, 'init', '-q', '-b', 'main');
+    writeFileSync(path.join(sub, 'x.txt'), `${name} one\n`);
+    git(sub, 'add', '.');
+    git(sub, 'commit', '-q', '-m', 'one');
+    subs[name] = { dir: sub, first: git(sub, 'rev-parse', 'HEAD') };
+    writeFileSync(path.join(sub, 'x.txt'), `${name} two\n`);
+    git(sub, 'commit', '-q', '-am', 'two');
+  }
+  // The superproject records each submodule at its FIRST commit, under a url nobody can reach.
+  const work = path.join(w.dir, 'super-work');
+  git(w.dir, 'clone', '-q', w.origin, work);
+  for (const name of ['lib-a', 'lib-b']) {
+    execFileSync('git', ['-C', work, '-c', 'protocol.file.allow=always', 'submodule', 'add', '-q', subs[name].dir, `lib/${name}`], { env: { ...process.env, ...ID }, stdio: 'ignore' });
+    git(path.join(work, 'lib', name), 'checkout', '-q', subs[name].first);
+    git(work, 'config', '-f', '.gitmodules', `submodule.lib/${name}.url`, `git://unreachable.invalid/${name}.git`);
+  }
+  git(work, 'add', '.');
+  git(work, 'commit', '-q', '-m', 'submodules');
+  const commit = git(work, 'rev-parse', 'HEAD');
+  git(work, 'push', '-q', w.origin, 'HEAD:refs/heads/with-subs');
+  rmSync(w.patchesDir, { recursive: true });
+  return { ...w, commit, subs };
+};
+
+test('named submodules are checked out at the recorded commits from the lock\'s urls; others stay absent', () => {
+  const w = makeSubmoduleWorld();
+  const o = { cloneDir: w.cloneDir, patchesDir: w.patchesDir, url: w.origin, commit: w.commit, submodules: { 'lib/lib-a': w.subs['lib-a'].dir } };
+  const a = syncUpstream(o);
+  assert.deepEqual(a.submoduleHeads, { 'lib/lib-a': w.subs['lib-a'].first });
+  assert.equal(readFileSync(path.join(w.cloneDir, 'lib', 'lib-a', 'x.txt'), 'utf8'), 'lib-a one\n');
+  assert.deepEqual(readdirSync(path.join(w.cloneDir, 'lib', 'lib-b')), []);
+  assert.equal(git(path.join(w.cloneDir, 'lib', 'lib-a'), 'remote', 'get-url', '--push', 'origin'), DISABLED_PUSH_URL);
+  // Twice: the same heads, and a dirtied submodule is cleaned.
+  writeFileSync(path.join(w.cloneDir, 'lib', 'lib-a', 'x.txt'), 'dirty\n');
+  const b = syncUpstream(o);
+  assert.equal(b.head, a.head);
+  assert.deepEqual(b.submoduleHeads, a.submoduleHeads);
+  assert.equal(readFileSync(path.join(w.cloneDir, 'lib', 'lib-a', 'x.txt'), 'utf8'), 'lib-a one\n');
+});
+
+test('a submodule path that is not a submodule at the pin fails the sync, naming it', () => {
+  const w = makeSubmoduleWorld();
+  assert.throws(
+    () => syncUpstream({ cloneDir: w.cloneDir, patchesDir: w.patchesDir, url: w.origin, commit: w.commit, submodules: { 'a.txt': w.subs['lib-a'].dir } }),
+    /submodule a\.txt is not a submodule at HEAD/
+  );
+});
+
+test('readLock accepts submodules only as relative paths to https urls', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'hazbot-lock-'));
+  const lockPath = path.join(dir, 'lock.json');
+  const sha = 'b'.repeat(40);
+  const write = (submodules) => writeFileSync(lockPath, JSON.stringify({ k: { url: 'https://example.invalid/k.git', commit: sha, submodules } }));
+  write({ 'lib/x': 'https://example.invalid/x.git' });
+  assert.deepEqual(readLock(lockPath, 'k').submodules, { 'lib/x': 'https://example.invalid/x.git' });
+  for (const bad of [{ 'lib/x': 'git://example.invalid/x.git' }, { '../x': 'https://example.invalid/x.git' }, ['lib/x'], null]) {
+    write(bad);
+    assert.throws(() => readLock(lockPath, 'k'), /submodules must map relative paths to https urls/);
+  }
+});
+
+test('the real lock pins the Lab water model with exactly the three submodules its page loads', () => {
+  const lock = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'upstream.lock.json'), 'utf8'));
+  assert.equal(lock.lab.url, 'https://github.com/concord-consortium/agentscript-models.git');
+  assert.equal(lock.lab.commit, 'bf713f1392aaf3da13dbe8cde1f3790b4fc5a84e');
+  assert.deepEqual(Object.keys(lock.lab.submodules).sort(), ['lib/agentscript', 'lib/iframe-phone', 'lib/shutterbug.js']);
+  assert.deepEqual(readdirSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'patches', 'lab')), ['0001-local-jquery.patch']);
 });
