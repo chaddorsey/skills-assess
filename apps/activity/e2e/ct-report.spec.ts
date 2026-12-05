@@ -209,6 +209,21 @@ async function raiseZone2Drought(page: Page, sim: FrameLocator): Promise<void> {
   await expect(sim.locator('[data-testid="terrain-panel-container"]')).toHaveCount(0);
   const set = await simFrame(page).evaluate(() => (window as any).sim.zones.map((z: any) => z.droughtLevel));
   expect(set[1], "zone 2's drought is higher than zone 1's").toBeGreaterThan(set[0]);
+  // The cells are rebuilt after the terrain changes, and until then the bridge
+  // reads no sparks although the simulation still holds them (as m2.spec.ts's
+  // setUpFairTest, 3d5c92d). Without this wait placeSparksA2p3 saw no spark,
+  // pressed the Spark button the simulation had disabled (both sparks still
+  // held) and waited out the test's limit (2026-12-05, run gfc1: 17 min on
+  // the disabled button; docs/completion/E2E-GATE-2026-12-05.md).
+  await page.waitForFunction(
+    () => {
+      const frame = document.querySelector('[data-testid="sim-frame"]') as HTMLIFrameElement;
+      const held = ((frame.contentWindow as any).sim.sparks ?? []).length;
+      return ((window as any).__hazbot.bridge.readCellState()?.sparks ?? []).length === held;
+    },
+    undefined,
+    { timeout: 60_000, polling: 250 },
+  );
 }
 
 test("two wildfire pages, one learner: a report, three pages, and every rating traced to the records", async ({ page, context, browser }) => {
