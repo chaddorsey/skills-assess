@@ -6,6 +6,27 @@ id, no student text; counts of 1 to 4 are written "fewer than 5"; "withheld" mar
 "fewer than 5" cell cannot be recovered from its row total; a header ending " (n)" is a count column. Tags: **measured**,
 **coded**, **inferred**.
 
+## Rescored 2026-12-05: multiple-choice item 22366 under the owner's ruling k3
+
+On 2026-12-05 the owner ruled option 3 of 22366 ("Both sides") a defensible design, not wrong
+(`docs/completion/OWNER-ANSWERS-2026-12-05.md`, item k3, "Treat as defensible"; rubric reading `owner-k3`).
+`tools/flood-data/c1-keyed.mjs` now scores 22366 under that reading, and this document's multiple-choice tables were
+regenerated from it (`node tools/flood-data/c1-keyed.mjs`, then `node tools/flood-data/c3-revisions.mjs --report`); the
+table gains a `right→right` column for changes between the two correct options. **The earlier version of this document
+used the literal key (option 2 only); the figures below are superseded.** Nothing outside the multiple-choice tables
+and the finding that quotes them changed (the coded revisions do not read the key: `analysis/c3-out/revisions.jsonl`
+is byte-identical before and after).
+
+| figure (multiple-choice choice changes) | literal key (superseded) | owner-k3 (now) |
+|---|---|---|
+| all: wrong→right (n) | 167 | 151 |
+| all: right→wrong (n) | 91 | 74 |
+| all: right→right (n) (new column) | — | 33 |
+| after new runs: wrong→right, right→wrong (n) | 71, 43 | 56, 30 |
+| after new runs: right→right (n) | — | 28 |
+| after a Flood Explorer visit without a run: wrong→right, right→wrong (n) | 51, 28 | 50, 24 |
+| item 22366 (40 changes): wrong→right, right→wrong (n) | 19, 21 | fewer than 5, fewer than 5 |
+
 ## Method
 
 - **What a revision is** (the episode rule of `C1-text-sizing.md` section 4, unchanged): consecutive saved versions of one
@@ -57,10 +78,11 @@ id, no student text; counts of 1 to 4 are written "fewer than 5"; "withheld" mar
   run that met the seen-enough condition of a claim the question carries 29% (21 revisions). The intervals overlap
   everywhere. New runs come before only 43 of 269 coded revisions on fully coded questions.
 - **Multiple-choice changes move toward the key, most after runs** (measured, keyed items): 452 choice changes; after new
-  runs 71 wrong to right against 43 right to wrong (174 changes); after a visit without a run 51 against 28; after another
-  page 33 against 16. 22300 and 22366 account for many right-to-wrong changes; C1-keyed-items section 2 flags both
-  (22366: "both sides" is chosen as often as the keyed side and is a defensible design; 22300: students change their
-  minds against the key in both directions).
+  runs 56 wrong to right against 30 right to wrong (174 changes, 28 more of them between the two correct options of
+  22366); after a visit without a run 50 against 24; after another page 33 against 16. 22300 accounts for many
+  right-to-wrong changes (students change their minds against the key in both directions). 22366's changes are now
+  mostly between its two correct options: the owner ruled "Both sides" a defensible design (k3; note "Rescored
+  2026-12-05" above).
 - **The episode rule holds up against the codes** (coded): boundaries set by a pause alone yield code changes in most
   cases (extension after a pause: 70% change a code), so the 120-second rule is not mainly splitting one thought in two;
   small edits rarely change a code whatever decided the boundary (63% to 88% no code change).
@@ -276,15 +298,15 @@ Of 52 coded revisions with new runs between the saves, 26 had a run between that
 
 Choice changes between consecutive settled answers on keyed items: 452, by 191 students, on 26 items. Fill-in items are left out (no choice set).
 
-| what happened between | changes (n) | wrong→right (n) | partly→right (n) | wrong→partly (n) | right→wrong (n) | right→partly (n) | partly→wrong (n) | wrong→wrong (n) | partly→partly (n) | no key (n) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| nothing recorded | 13 | 7 | 0 | 0 | fewer than 5 | 0 | 0 | fewer than 5 | fewer than 5 | fewer than 5 |
-| another page or question | 107 | 33 | 9 | fewer than 5 | 16 | 0 | 0 | 13 | 16 | 16 |
-| Lab-model visit | 7 | 5 | 0 | 0 | fewer than 5 | 0 | 0 | fewer than 5 | 0 | 0 |
-| Flood Explorer visit, no run | 151 | 51 | 12 | fewer than 5 | 28 | fewer than 5 | fewer than 5 | 23 | 22 | 9 |
-| new runs | 174 | 71 | 8 | 0 | 43 | 0 | 0 | 27 | 12 | 13 |
-| new runs, seen-enough for a claim the item indicates | 56 | 20 | 7 | 0 | 14 | 0 | 0 | 13 | fewer than 5 | 0 |
-| all | 452 | 167 | 29 | 6 | 91 | fewer than 5 | fewer than 5 | 65 | 51 | 39 |
+| what happened between | changes (n) | wrong→right (n) | partly→right (n) | wrong→partly (n) | right→wrong (n) | right→partly (n) | partly→wrong (n) | wrong→wrong (n) | partly→partly (n) | right→right (n) | no key (n) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| nothing recorded | 13 | 7 | 0 | 0 | fewer than 5 | 0 | 0 | fewer than 5 | fewer than 5 | 0 | fewer than 5 |
+| another page or question | 107 | 33 | 9 | fewer than 5 | 16 | 0 | 0 | 13 | 16 | 0 | 16 |
+| Lab-model visit | 7 | 5 | 0 | 0 | fewer than 5 | 0 | 0 | fewer than 5 | 0 | 0 | 0 |
+| Flood Explorer visit, no run | 151 | 50 | 12 | fewer than 5 | 24 | fewer than 5 | fewer than 5 | 23 | 22 | 5 | 9 |
+| new runs | 174 | 56 | 8 | 0 | 30 | 0 | 0 | 27 | 12 | 28 | 13 |
+| new runs, seen-enough for a claim the item indicates | 56 | 20 | 7 | 0 | 14 | 0 | 0 | 13 | fewer than 5 | 0 | 0 |
+| all | 452 | 151 | 29 | 6 | 74 | fewer than 5 | fewer than 5 | 65 | 51 | 33 | 39 |
 
 | item | changes (n) | wrong→right (n) | right→wrong (n) | with new runs between (n) |
 |---|---|---|---|---|
@@ -307,7 +329,7 @@ Choice changes between consecutive settled answers on keyed items: 452, by 191 s
 | 22325 | 5 | fewer than 5 | fewer than 5 | 0 |
 | 22328 | 7 | 0 | 0 | fewer than 5 |
 | 22354 | 12 | 7 | fewer than 5 | 0 |
-| 22366 | 40 | 19 | 21 | 30 |
+| 22366 | 40 | fewer than 5 | fewer than 5 | 30 |
 | 22369 | 14 | 0 | 0 | 5 |
 | 22375 | 41 | 0 | 0 | 10 |
 | 22378 | 23 | 15 | 8 | 17 |

@@ -32,6 +32,16 @@ function scoreSet(r, set, accept) {
   return hit > 0 ? 'partially-correct' : 'incorrect';
 }
 const pos = (r, id) => r.options.find((o) => o.option_id === id)?.position;
+// Plan 015 unit K3 (run under plan 018, 2026-12-05): the owner's ruling k3 on 22366 ("Treat as defensible",
+// docs/completion/OWNER-ANSWERS-2026-12-05.md; rubric reading `owner-k3` in tools/flood-data/rubrics/content-mc.mjs):
+// options 2 (Side of Retirement Village) and 3 (Both sides) correct. That reading is the one scored (`c`); the literal
+// key is kept beside it (`c_key`) so the superseded figures can be shown next to the new ones.
+const READ_AS = { managed_interactive_22366: { reading: 'owner-k3', positions: [2, 3], ruled: '2026-12-05' } };
+for (const [q, ra] of Object.entries(READ_AS)) {
+  if (!(rubrics[q]?.correctness?.readings || []).some((x) => x.id === ra.reading)) throw new Error(`${q}: the rubric has no reading ${ra.reading}`);
+}
+const acceptOf = (r) => (READ_AS[r.answer_question_id] ? r.options.filter((o) => READ_AS[r.answer_question_id].positions.includes(o.position)).map((o) => o.option_id) : undefined);
+const keyLabel = (r, o) => (READ_AS[r.answer_question_id] ? (READ_AS[r.answer_question_id].positions.includes(o.position) ? 'correct' : 'incorrect') : o.key);
 
 function blanks(v) {
   const a = deep(v.answer_json); const s = a && deep(a.interactiveState);
@@ -70,12 +80,14 @@ for (const e of items) {
     const nonEmpty = seq.filter((s) => s.length);
     const first = nonEmpty[0] || [];
     const fin = choices(e.final);
-    rec.first = { choices: first, positions: first.map((c) => pos(r, c)), c: scoreSet(r, first) };
+    const acc = acceptOf(r);
+    const withKey = (o, set) => (acc ? { ...o, c_key: scoreSet(r, set) } : o);
+    rec.first = withKey({ choices: first, positions: first.map((c) => pos(r, c)), c: scoreSet(r, first, acc) }, first);
     const settledSeq = episodes(e).map((ep) => choices(ep[ep.length - 1])).filter((x) => x.length);
     const sf = settledSeq[0] || [];
-    rec.settled_first = { choices: sf, positions: sf.map((c) => pos(r, c)), c: scoreSet(r, sf) };
-    rec.final = { choices: fin, positions: fin.map((c) => pos(r, c)), c: scoreSet(r, fin) };
-    rec.versions = seq.map((s) => ({ positions: s.map((c) => pos(r, c)), c: scoreSet(r, s) }));
+    rec.settled_first = withKey({ choices: sf, positions: sf.map((c) => pos(r, c)), c: scoreSet(r, sf, acc) }, sf);
+    rec.final = withKey({ choices: fin, positions: fin.map((c) => pos(r, c)), c: scoreSet(r, fin, acc) }, fin);
+    rec.versions = seq.map((s) => withKey({ positions: s.map((c) => pos(r, c)), c: scoreSet(r, s, acc) }, s));
     const distinct = new Set(nonEmpty.map((s) => s.join(',')));
     rec.ever_changed = distinct.size > 1;
     rec.final_differs_from_first = first.join(',') !== fin.join(',') && fin.length > 0 && first.length > 0;
@@ -121,6 +133,7 @@ const dir = (a, b) => {
 };
 
 const summary = [];
+const superseded = []; // K3: per item read under a ruling, the literal-key figures beside the new ones
 let totFirstC = 0, totFinalC = 0, totDen = 0;
 const sections = [];
 for (const r of order) {
@@ -134,12 +147,12 @@ for (const r of order) {
   S.push('');
   let firstC = 0, finalC = 0, hasKey = true;
   if (r.type === 'multiple_choice') {
-    const keyedOpts = r.options.filter((o) => o.key === 'correct');
+    const keyedOpts = r.options.filter((o) => keyLabel(r, o) === 'correct');
     hasKey = keyedOpts.length > 0;
     const rows = r.options.map((o) => {
       const f1 = xs.filter((x) => x.first.positions.includes(o.position)).length;
       const ff = xs.filter((x) => x.final.positions.includes(o.position)).length;
-      return [o.position, short(o.text, 70), o.key, ind(o), N(f1), P(f1, d), N(ff), P(ff, d)];
+      return [o.position, short(o.text, 70), keyLabel(r, o) === o.key ? o.key : `${keyLabel(r, o)} (literal key: ${o.key})`, ind(o), N(f1), P(f1, d), N(ff), P(ff, d)];
     });
     const blankF = xs.filter((x) => !x.final.choices.length).length;
     rows.push(['—', '(nothing chosen)', '', '', N(xs.filter((x) => !x.first.choices.length).length), '', N(blankF), '']);
@@ -157,9 +170,16 @@ for (const r of order) {
       const ch = xs.filter((x) => x.final_differs_from_first);
       const ev = xs.filter((x) => x.ever_changed).length;
       const dd = {}; for (const x of ch) { const k = dir(x.first.c, x.final.c); dd[k] = (dd[k] || 0) + 1; }
-      S.push(`Changes: ${N(ev)} of ${d} students chose more than one answer across their saved versions; ${N(ch.length)} ended on a different answer from their first. Of those: wrong→right ${N(dd['wrong→right'] || 0)}, right→wrong ${N(dd['right→wrong'] || 0)}, wrong→wrong ${N(dd['wrong→wrong'] || 0)}${r.multiple_answers ? `, other changes within the same correctness level ${N(dd['same-level'] || 0)}` : ''}. (Direction is by correctness level, first saved version against final; on a select-all item "wrong" means not exactly the keyed set.)`);
-      const counts = r.options.map((o) => ({ n: xs.filter((x) => x.final.positions.includes(o.position)).length, pos: o.position, key: o.key }));
+      S.push(`Changes: ${N(ev)} of ${d} students chose more than one answer across their saved versions; ${N(ch.length)} ended on a different answer from their first. Of those: wrong→right ${N(dd['wrong→right'] || 0)}, right→wrong ${N(dd['right→wrong'] || 0)}, wrong→wrong ${N(dd['wrong→wrong'] || 0)}${r.multiple_answers || READ_AS[q] ? `, other changes within the same correctness level ${N(dd['same-level'] || 0)}` : ''}. (Direction is by correctness level, first saved version against final; on a select-all item "wrong" means not exactly the keyed set.)`);
+      const counts = r.options.map((o) => ({ n: xs.filter((x) => x.final.positions.includes(o.position)).length, pos: o.position, key: keyLabel(r, o) }));
       const sc = xs.filter((x) => x.settled_first.c === 'correct').length;
+      if (READ_AS[q]) {
+        const kc = (k) => xs.filter((x) => x[k].c_key === 'correct').length;
+        const dk = {}; for (const x of ch) { const k = dir(x.first.c_key, x.final.c_key); dk[k] = (dk[k] || 0) + 1; }
+        superseded.push({ q, d, reading: READ_AS[q].reading, ruled: READ_AS[q].ruled, check: !!qmap[q]?.check_answer_enabled,
+          first: [kc('first'), firstC], settled: [kc('settled_first'), sc], final: [kc('final'), finalC],
+          up: [dk['wrong→right'] || 0, dd['wrong→right'] || 0], down: [dk['right→wrong'] || 0, dd['right→wrong'] || 0], lateral: [dk['wrong→wrong'] || 0, dd['wrong→wrong'] || 0], same: [dk['same-level'] || 0, dd['same-level'] || 0] });
+      }
       summary.push({ q, page: r.page_id, d, firstC, settledC: sc, finalC, changed: ch.length, ever: ev, up: dd['wrong→right'] || 0, down: dd['right→wrong'] || 0, lateral: dd['wrong→wrong'] || 0, modalFinal: counts.reduce((m, c) => (c.n > m.n ? c : m), { n: -1 }), check: !!qmap[q]?.check_answer_enabled });
       totFirstC += firstC; totFinalC += finalC; totDen += d;
     } else {
@@ -173,6 +193,7 @@ for (const r of order) {
       S.push('');
       S.push(`Second reading (\`teacher-edition\`: topography, permeability or water table acceptable): correct at first ${N(a)} (${P(a, d)}), at final ${N(b)} (${P(b, d)}) of ${d}.`);
     }
+    if (READ_AS[q]) { S.push(''); S.push(`Scored under the reading \`${READ_AS[q].reading}\` (the owner's ruling of ${READ_AS[q].ruled}: options ${READ_AS[q].positions.join(' and ')} correct). The Key column gives that reading, with the literal key where it differs; the literal key's figures are in the note "Rescored ${READ_AS[q].ruled}" at the top.`); }
     if (q.endsWith('22267')) { const u = xs.filter((x) => x.final.untested_belief).length; S.push(''); S.push(`Reading \`runnable-only\`: ${N(u)} of ${d} final answers chose option 1 (a storm a2p1 does not offer), recorded as an untested belief rather than a reading of a run.`); }
     if (q.endsWith('22375')) { const u = xs.filter((x) => x.final.bend_fields_selected).length; S.push(''); S.push(`Derived \`bend_fields_selected\` (the rubric's ST-F-022 signal): ${N(u)} of ${d} final answers (${P(u, d)}) ticked Bend Fields.`); }
   } else if (q.endsWith('22336')) {
@@ -243,12 +264,12 @@ const pairs = [];
     if (C && yes) cYes++; else if (C) cNo++; else if (yes) oYes++; else oNo++; }
   pairs.push(['22246 with 22249 (prediction, then "did it flood?")', `predicted C and said yes: ${N(cYes)}; predicted C and said no (pair_flag predicted-C-reported-not-flooded, inconsistent with the model): ${N(cNo)}; predicted A, B or D and said no (the expected surprise): ${N(oNo)}; predicted A, B or D and said yes: ${N(oYes)}`, den]);
 }
-const certCross = (pc, pk, label) => {
+const certCross = (pc, pk, label, field = 'c') => {
   const rows = []; const lab = ['Very certain', 'Somewhat certain', 'Somewhat uncertain', 'Very uncertain'];
   for (let i = 1; i <= 4; i++) {
     const xs = [...pc.values()].filter((x) => x.final.positions[0] === i);
     const withK = xs.map((x) => pk && pk.get(x.student_id)).filter((y) => y && y.final.choices.length);
-    const c = withK.filter((y) => y.final.c === 'correct').length;
+    const c = withK.filter((y) => y.final[field] === 'correct').length;
     rows.push([lab[i - 1], N(xs.length), pk ? N(withK.length) : '', pk ? N(c) : '', pk ? P(c, withK.length) : '']);
   }
   return `**${label}**\n\n` + table(['Rating at final', 'students (n)', pk ? 'with the paired keyed item (n)' : '', pk ? 'paired item correct (n)' : '', pk ? 'correct %' : ''].filter(Boolean), rows.map((r) => (pk ? r : r.slice(0, 2))));
@@ -257,6 +278,8 @@ const certCross = (pc, pk, label) => {
 L.push('# C1, keyed items: multiple choice and fill-in scored from the key');
 L.push('');
 L.push('Plan 015, unit C1 (key-scored part), run 2026-12-05 by the C0b/C1 agent (Claude Opus 5.5) in worktree `~/.hazbot-worktrees/claims-map`, branch `flood-chooser`. **Generated** by `tools/flood-data/c1-keyed.mjs`; do not edit by hand. Aggregates only: no student id, no class id, no student text; a count of 1 to 4 is written "fewer than 5" and its percentage "—"; a column whose header ends in " (n)" is a count column. All numbers are **measured** (mechanical scoring by the rubric keys of `tools/flood-data/rubrics/`, no judgment).');
+L.push('');
+L.push('@@RESCORED@@');
 L.push('');
 L.push('## Method');
 L.push('');
@@ -329,10 +352,46 @@ const notes = [
   `- **22246 with 22249 (the yes/no may be read as "did anything flood?").** ${N(cnt('22249', (x) => true))} students answered 22249; among those who predicted area A, B or D (uphill, per the Teacher Edition), more said their area flooded than did not (section 3). Either many runs flooded those areas, or students read 22249 as "did it flood?". Unit D1 can settle which from the runs; until then 22249 should not be read as a report on the predicted area.`,
   `- **22298 (low water level, key: no flooding anywhere).** ${P(S('22298').finalC, S('22298').d)} correct at final; ${N(cnt('22298', (x) => x.final.positions.includes(1)))} students ticked the undeveloped area (gauge 1). B0 found a2p6's authored heavy rain strength was in force, so the key should hold for students who ran the prescribed low-water storm; whether these students' own runs flooded gauge 1 is a run question for D1 (run-dependent). Not a misread key on present evidence, but the item with the largest gap between key and choices.`,
   `- **22323 (flood duration, past against now).** ${P(S('22323').finalC, S('22323').d)} chose "longer now"; about a quarter each chose "same duration" and "longer in the past". The difference in duration between the given snapshot and the student's run may be small in the model; fewer than 5 development answers (C0b) said in words that the durations were about the same. Check the logged run durations (B1) before reading the other options as misconceptions.`,
-  `- **22366 (where to put levees at gauge 1).** "Both sides" (${N(cnt('22366', (x) => x.final.positions.includes(3)))}) is chosen about as often as the keyed Retirement Village side (${N(cnt('22366', (x) => x.final.positions.includes(2)))}). With enough levees, protecting both banks is a defensible design (the open answers 22367 show many such students reasoning about both sides); the key encodes the Teacher Edition's point that the park is uninhabited and should take the water. Flag for the owner: whether "both sides" is incorrect or a different, defensible choice.`,
+  `- **22366 (where to put levees at gauge 1; ruled by the owner, k3, 2026-12-05).** "Both sides" (${N(cnt('22366', (x) => x.final.positions.includes(3)))}) is chosen about as often as the keyed Retirement Village side (${N(cnt('22366', (x) => x.final.positions.includes(2)))}). With enough levees, protecting both banks is a defensible design (the open answers 22367 show many such students reasoning about both sides); the key encodes the Teacher Edition's point that the park is uninhabited and should take the water. This document flagged it for the owner; the owner ruled "Both sides" a defensible design (answer "Treat as defensible"), and 22366 is now scored under the reading \`owner-k3\` (options 2 and 3 correct): ${P(S('22366').finalC, S('22366').d)} correct at final. Option 3 still carries no claim indication.`,
   `- **22300 and 22304** move in both directions (22300: ${N(S('22300').up)} wrong→right against ${N(S('22300').down)} right→wrong; 22304: ${N(S('22304').down)} students moved from yes to no). Nothing suggests a misread key; these are the items where students changed their minds against the key most often.`,
   `- **22251** (feedback says about 2000 acres, key 1400): no sign of the contradiction in the choices; ${P(S('22251').finalC, S('22251').d)} end on the key (check-answer item).`,
 ];
-writeFileSync(join(REPO, 'docs/analysis/flood-data/C1-keyed-items.md'), md.replace('@@FLAGS@@', 'Mechanical rule (the most chosen final option is not keyed, or under 40% correct at final): ' + (flags.length ? flags.map((f) => f.replace(/^- /, '')).join(' ') : 'none') + '\n\nRead against the data (inferred):\n\n' + notes.join('\n')));
+// K3: the dated note on superseded figures (old values recomputed here under the literal key).
+const R = [];
+for (const x of superseded) {
+  const pr = ([o, n]) => [`${N(o)} (${P(o, x.d)})`, `${N(n)} (${P(n, x.d)})`];
+  const cn = ([o, n]) => [N(o), N(n)];
+  R.push(`## Rescored ${x.ruled}: item ${sid(x.q)} under the owner's ruling k3`);
+  R.push('');
+  R.push(`On ${x.ruled} the owner ruled option 3 of ${sid(x.q)} ("Both sides") a defensible design, not wrong (\`docs/completion/OWNER-ANSWERS-2026-12-05.md\`, item k3, answer "Treat as defensible"; rubric reading \`${x.reading}\` in \`tools/flood-data/rubrics/content-mc.mjs\`). This document now scores ${sid(x.q)} under that reading. **The earlier versions of this document (commit \`8ce5213\` and before) used the literal key (option 2 only); their figures for ${sid(x.q)}, the pooled totals and the 22369 certainty table are superseded.** The old values below are recomputed by this tool under the literal key, from the same data. Nothing else in the document depends on ${sid(x.q)}'s key.`);
+  R.push('');
+  const tot = (k, t) => [t - x[k][1] + x[k][0], t];
+  const totS = summary.reduce((t, s) => t + s.settledC, 0);
+  const nfx = summary.filter((s) => !s.check); const nfD = nfx.reduce((t, s) => t + s.d, 0);
+  const nfT = (k) => nfx.reduce((t, s) => t + s[k], 0);
+  const rows = [
+    [`${sid(x.q)} correct at the first saved version (of ${x.d})`, ...pr(x.first)],
+    [`${sid(x.q)} correct at the first settled answer (of ${x.d})`, ...pr(x.settled)],
+    [`${sid(x.q)} correct at final (of ${x.d})`, ...pr(x.final)],
+    [`${sid(x.q)} changes: wrong→right (n)`, ...cn(x.up)],
+    [`${sid(x.q)} changes: right→wrong (n)`, ...cn(x.down)],
+    [`${sid(x.q)} changes: wrong→wrong (n)`, ...cn(x.lateral)],
+    [`${sid(x.q)} changes within one correctness level (n)`, ...cn(x.same)],
+    [`all keyed items pooled, correct at the first saved version (of ${totDen})`, ...tot('first', totFirstC).map((v) => `${v} (${P(v, totDen)})`)],
+    [`all keyed items pooled, correct at the first settled answer (of ${totDen})`, ...tot('settled', totS).map((v) => `${v} (${P(v, totDen)})`)],
+    [`all keyed items pooled, correct at final (of ${totDen})`, ...tot('final', totFinalC).map((v) => `${v} (${P(v, totDen)})`)],
+  ];
+  if (!x.check) rows.push(
+    [`items without a check-answer button, correct at the first saved version (of ${nfD})`, ...[nfT('firstC') - x.first[1] + x.first[0], nfT('firstC')].map((v) => P(v, nfD))],
+    [`items without a check-answer button, correct at the first settled answer (of ${nfD})`, ...[nfT('settledC') - x.settled[1] + x.settled[0], nfT('settledC')].map((v) => P(v, nfD))],
+    [`items without a check-answer button, correct at final (of ${nfD})`, ...[nfT('finalC') - x.final[1] + x.final[0], nfT('finalC')].map((v) => P(v, nfD))],
+  );
+  R.push(table(['figure', 'literal key (superseded)', `${x.reading} (now)`], rows));
+  R.push('');
+  R.push('The 22369 certainty table (section 3), paired item correct, literal key (superseded):');
+  R.push('');
+  R.push(certCross(p369, p366, '22369 certainty against 22366 correct, literal key (superseded)', 'c_key'));
+}
+writeFileSync(join(REPO, 'docs/analysis/flood-data/C1-keyed-items.md'), md.replace('@@RESCORED@@', R.join('\n')).replace('@@FLAGS@@', 'Mechanical rule (the most chosen final option is not keyed, or under 40% correct at final): ' + (flags.length ? flags.map((f) => f.replace(/^- /, '')).join(' ') : 'none') + '\n\nRead against the data (inferred):\n\n' + notes.join('\n')));
 console.log(`scored ${recs.length} student-item answers over ${byQ.size} items; set aside ${setAside}; first ${totFirstC}/${totDen}, final ${totFinalC}/${totDen}`);
 console.log(flags.join('\n'));

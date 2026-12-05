@@ -2,6 +2,37 @@
 
 Plan 015, unit C1 (key-scored part), run 2026-12-05 by the C0b/C1 agent (Claude Opus 5.5) in worktree `~/.hazbot-worktrees/claims-map`, branch `flood-chooser`. **Generated** by `tools/flood-data/c1-keyed.mjs`; do not edit by hand. Aggregates only: no student id, no class id, no student text; a count of 1 to 4 is written "fewer than 5" and its percentage "—"; a column whose header ends in " (n)" is a count column. All numbers are **measured** (mechanical scoring by the rubric keys of `tools/flood-data/rubrics/`, no judgment).
 
+## Rescored 2026-12-05: item 22366 under the owner's ruling k3
+
+On 2026-12-05 the owner ruled option 3 of 22366 ("Both sides") a defensible design, not wrong (`docs/completion/OWNER-ANSWERS-2026-12-05.md`, item k3, answer "Treat as defensible"; rubric reading `owner-k3` in `tools/flood-data/rubrics/content-mc.mjs`). This document now scores 22366 under that reading. **The earlier versions of this document (commit `8ce5213` and before) used the literal key (option 2 only); their figures for 22366, the pooled totals and the 22369 certainty table are superseded.** The old values below are recomputed by this tool under the literal key, from the same data. Nothing else in the document depends on 22366's key.
+
+| figure | literal key (superseded) | owner-k3 (now) |
+|---|---|---|
+| 22366 correct at the first saved version (of 308) | 144 (46.8%) | 278 (90.3%) |
+| 22366 correct at the first settled answer (of 308) | 143 (46.4%) | 282 (91.6%) |
+| 22366 correct at final (of 308) | 141 (45.8%) | 281 (91.2%) |
+| 22366 changes: wrong→right (n) | 17 | 8 |
+| 22366 changes: right→wrong (n) | 20 | 5 |
+| 22366 changes: wrong→wrong (n) | 0 | 0 |
+| 22366 changes within one correctness level (n) | 8 | 32 |
+| all keyed items pooled, correct at the first saved version (of 7367) | 4029 (54.7%) | 4163 (56.5%) |
+| all keyed items pooled, correct at the first settled answer (of 7367) | 4913 (66.7%) | 5052 (68.6%) |
+| all keyed items pooled, correct at final (of 7367) | 5154 (70.0%) | 5294 (71.9%) |
+| items without a check-answer button, correct at the first saved version (of 5529) | 50.5% | 52.9% |
+| items without a check-answer button, correct at the first settled answer (of 5529) | 57.0% | 59.5% |
+| items without a check-answer button, correct at final (of 5529) | 60.6% | 63.1% |
+
+The 22369 certainty table (section 3), paired item correct, literal key (superseded):
+
+**22369 certainty against 22366 correct, literal key (superseded)**
+
+| Rating at final | students (n) | with the paired keyed item (n) | paired item correct (n) | correct % |
+|---|---|---|---|---|
+| Very certain | 81 | 81 | 44 | 54.3% |
+| Somewhat certain | 145 | 145 | 63 | 43.4% |
+| Somewhat uncertain | 51 | 51 | 18 | 35.3% |
+| Very uncertain | 30 | 30 | 15 | 50.0% |
+
 ## Method
 
 - **Items:** the 28 rubrics of tier `mc-fill-in` (26 multiple choice, 2 fill-in; 3 certainty ratings and 22249 have no key). Rubric version: the C0 draft keys, unchanged by C0b (C0b revised open rubrics only).
@@ -15,7 +46,7 @@ Plan 015, unit C1 (key-scored part), run 2026-12-05 by the C0b/C1 agent (Claude 
 
 ## 1. Headline
 
-Over the 24 keyed items (22377 under its `exemplar` reading), summing student-item pairs: **54.7% correct at the first saved version, 66.7% at the first settled answer, and 70.0% at the final** (4029, 4913 and 5154 of 7367). The **first settled answer** is the last version of the first episode under the revision rule of C1-text-sizing.md section 4 (a pause of 120 s, a run-related simulation event or another question saved ends an episode); it removes the clicks of a select-all item or the half-typed blanks of a fill-in that the first saved version catches. Items with the authoring's **check-answer** button (the student can check and change until right) are marked; their movement is feedback-driven.
+Over the 24 keyed items (22377 under its `exemplar` reading), summing student-item pairs: **56.5% correct at the first saved version, 68.6% at the first settled answer, and 71.9% at the final** (4163, 5052 and 5294 of 7367). The **first settled answer** is the last version of the first episode under the revision rule of C1-text-sizing.md section 4 (a pause of 120 s, a run-related simulation event or another question saved ends an episode); it removes the clicks of a select-all item or the half-typed blanks of a fill-in that the first saved version catches. Items with the authoring's **check-answer** button (the student can check and change until right) are marked; their movement is feedback-driven.
 
 | Item | page | check answer | students (n) | correct first saved | correct first settled | correct final | ended on a different answer (n) | wrong→right (n) | right→wrong (n) | wrong→wrong (n) | most chosen final option |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -34,7 +65,7 @@ Over the 24 keyed items (22377 under its `exemplar` reading), summing student-it
 | 22354 | a4p4 | no | 308 | 62.7% | 70.5% | 71.4% | 52 | 37 | 10 | 0 | 2 (correct) |
 | 22323 | a3p4 | no | 304 | 43.8% | 46.4% | 45.7% | 51 | 23 | 17 | 0 | 2 (correct) |
 | 22267 | a2p1 | no | 308 | 71.4% | 74.0% | 75.6% | 45 | 27 | 14 | 0 | 2 (correct) |
-| 22366 | a4p7 | no | 308 | 46.8% | 46.4% | 45.8% | 45 | 17 | 20 | 0 | 2 (correct) |
+| 22366 | a4p7 | no | 308 | 90.3% | 91.6% | 91.2% | 45 | 8 | 5 | 0 | 2 (correct) |
 | 22246 | a1p6 | no | 308 | 58.1% | 62.0% | 64.6% | 43 | 27 | 7 | 0 | 3 (correct) |
 | 22385 | a5p4 | no | 308 | 76.0% | 82.8% | 83.4% | 38 | 29 | 6 | 0 | 2 (correct) |
 | 22378 | a5p2 | no | 307 | 67.1% | 66.4% | 68.7% | 34 | 18 | 13 | 0 | 2 (correct) |
@@ -44,7 +75,7 @@ Over the 24 keyed items (22377 under its `exemplar` reading), summing student-it
 | 22304 | a2p7 | no | 308 | 87.0% | 84.4% | 84.1% | 17 | fewer than 5 | 13 | 0 | 1 (correct) |
 | 22273 | a2p2 | yes | 307 | 95.8% | 99.7% | 99.7% | 12 | 12 | 0 | 0 | 1 (correct) |
 
-With a check-answer button (6 items): correct first saved 67.4%, final 98.2%. Without (18 items): first saved 50.5%, first settled 57.0%, final 60.6%.
+With a check-answer button (6 items): correct first saved 67.4%, final 98.2%. Without (18 items): first saved 52.9%, first settled 59.5%, final 63.1%.
 
 Sorted by how many students ended on a different answer from their first. "Most chosen final option" is the option position with the most final choices and its key.
 
@@ -59,7 +90,7 @@ Read against the data (inferred):
 - **22246 with 22249 (the yes/no may be read as "did anything flood?").** 306 students answered 22249; among those who predicted area A, B or D (uphill, per the Teacher Edition), more said their area flooded than did not (section 3). Either many runs flooded those areas, or students read 22249 as "did it flood?". Unit D1 can settle which from the runs; until then 22249 should not be read as a report on the predicted area.
 - **22298 (low water level, key: no flooding anywhere).** 43.2% correct at final; 114 students ticked the undeveloped area (gauge 1). B0 found a2p6's authored heavy rain strength was in force, so the key should hold for students who ran the prescribed low-water storm; whether these students' own runs flooded gauge 1 is a run question for D1 (run-dependent). Not a misread key on present evidence, but the item with the largest gap between key and choices.
 - **22323 (flood duration, past against now).** 45.7% chose "longer now"; about a quarter each chose "same duration" and "longer in the past". The difference in duration between the given snapshot and the student's run may be small in the model; fewer than 5 development answers (C0b) said in words that the durations were about the same. Check the logged run durations (B1) before reading the other options as misconceptions.
-- **22366 (where to put levees at gauge 1).** "Both sides" (140) is chosen about as often as the keyed Retirement Village side (141). With enough levees, protecting both banks is a defensible design (the open answers 22367 show many such students reasoning about both sides); the key encodes the Teacher Edition's point that the park is uninhabited and should take the water. Flag for the owner: whether "both sides" is incorrect or a different, defensible choice.
+- **22366 (where to put levees at gauge 1; ruled by the owner, k3, 2026-12-05).** "Both sides" (140) is chosen about as often as the keyed Retirement Village side (141). With enough levees, protecting both banks is a defensible design (the open answers 22367 show many such students reasoning about both sides); the key encodes the Teacher Edition's point that the park is uninhabited and should take the water. This document flagged it for the owner; the owner ruled "Both sides" a defensible design (answer "Treat as defensible"), and 22366 is now scored under the reading `owner-k3` (options 2 and 3 correct): 91.2% correct at final. Option 3 still carries no claim indication.
 - **22300 and 22304** move in both directions (22300: 20 wrong→right against 22 right→wrong; 22304: 13 students moved from yes to no). Nothing suggests a misread key; these are the items where students changed their minds against the key most often.
 - **22251** (feedback says about 2000 acres, key 1400): no sign of the contradiction in the choices; 98.7% end on the key (check-answer item).
 
@@ -83,10 +114,10 @@ Read against the data (inferred):
 
 | Rating at final | students (n) | with the paired keyed item (n) | paired item correct (n) | correct % |
 |---|---|---|---|---|
-| Very certain | 81 | 81 | 44 | 54.3% |
-| Somewhat certain | 145 | 145 | 63 | 43.4% |
-| Somewhat uncertain | 51 | 51 | 18 | 35.3% |
-| Very uncertain | 30 | 30 | 15 | 50.0% |
+| Very certain | 81 | 81 | 75 | 92.6% |
+| Somewhat certain | 145 | 145 | 136 | 93.8% |
+| Somewhat uncertain | 51 | 51 | 41 | 80.4% |
+| Very uncertain | 30 | 30 | 28 | 93.3% |
 
 **22259 certainty (about the likelihood of flooding in these areas; its paired yes/no 22257 is not a coded item)**
 
@@ -276,8 +307,8 @@ Denominator: 307 of 308 students with a final answer; 30 of them have no saved v
 
 | # | Option | Key | Indicates (rubric) | first version (n) | first % | final (n) | final % |
 |---|---|---|---|---|---|---|---|
-| 1 | 10-year flood | correct | PROV-C5 asserted (partial) | 294 | 95.8% | 306 | 99.7% |
-| 2 | 500-year flood | incorrect | MC-F-100yr-schedule shown (partial); MC-R-format-longer-likelier shown (loose); PROV-C5 denied (partial) | 13 | 4.2% | fewer than 5 | — |
+| 1 | 10-year flood | correct | ST-F-037 asserted (partial); ST-F-041 asserted (partial) | 294 | 95.8% | 306 | 99.7% |
+| 2 | 500-year flood | incorrect | MC-F-100yr-schedule shown (partial); MC-R-format-longer-likelier shown (loose); ST-F-037 denied (partial); ST-F-041 denied (partial) | 13 | 4.2% | fewer than 5 | — |
 | — | (nothing chosen) |  |  | 0 |  | 0 |  |
 
 
@@ -408,7 +439,7 @@ Denominator: 308 of 308 students with a final answer; 30 of them have no saved v
 |---|---|---|---|---|---|---|---|
 | 1 | The area received higher than normal amounts of rain | correct | ST-F-026 asserted (partial) | 263 | 85.4% | 301 | 97.7% |
 | 2 | The topography of the area changed | incorrect | — | 86 | 27.9% | 12 | 3.9% |
-| 3 | The water table was higher than normal | correct | ST-F-011 asserted (partial); PROV-C2 asserted (loose) | 166 | 53.9% | 299 | 97.1% |
+| 3 | The water table was higher than normal | correct | ST-F-011 asserted (partial); ST-F-034 asserted (loose) | 166 | 53.9% | 299 | 97.1% |
 | 4 | The weather was much colder in the years of bad flooding | incorrect | — | 60 | 19.5% | 9 | 2.9% |
 | — | (nothing chosen) |  |  | 0 |  | 0 |  |
 
@@ -431,8 +462,8 @@ Denominator: 308 of 308 students with a final answer; 30 of them have no saved v
 
 | # | Option | Key | Indicates (rubric) | first version (n) | first % | final (n) | final % |
 |---|---|---|---|---|---|---|---|
-| 1 | Yes | correct | PROV-C5 asserted (direct) | 268 | 87.0% | 259 | 84.1% |
-| 2 | No | incorrect | MC-F-100yr-schedule shown (direct); MC-R-event-due shown (direct); PROV-C5 denied (direct) | 40 | 13.0% | 49 | 15.9% |
+| 1 | Yes | correct | ST-F-037 asserted (direct) | 268 | 87.0% | 259 | 84.1% |
+| 2 | No | incorrect | MC-F-100yr-schedule shown (direct); MC-R-event-due shown (direct); ST-F-037 denied (direct) | 40 | 13.0% | 49 | 15.9% |
 | — | (nothing chosen) |  |  | 0 |  | 0 |  |
 
 
@@ -571,7 +602,7 @@ Denominator: 308 of 308 students with a final answer; fewer than 5 of them have 
 | # | Option | Key | Indicates (rubric) | first version (n) | first % | final (n) | final % |
 |---|---|---|---|---|---|---|---|
 | 1 | It changes the precipitation that falls into the area | incorrect | — | 23 | 7.5% | 10 | 3.2% |
-| 2 | It changes the topography around the river | correct | PROV-C4 asserted (direct); ST-F-019 asserted (partial) | 193 | 62.7% | 220 | 71.4% |
+| 2 | It changes the topography around the river | correct | ST-F-036 asserted (direct); ST-F-019 asserted (partial) | 193 | 62.7% | 220 | 71.4% |
 | 3 | It changes the permeability near the river | incorrect | — | 44 | 14.3% | 30 | 9.7% |
 | 4 | It changes the water table of the area | incorrect | — | 48 | 15.6% | 48 | 15.6% |
 | — | (nothing chosen) |  |  | 0 |  | 0 |  |
@@ -589,7 +620,7 @@ Second reading (`teacher-edition`: topography, permeability or water table accep
 
 - Authoring flag from the rubric: key narrower than the Teacher Edition (A1 section 1).
 
-### 22366 (a4p7, multiple choice; correctness mode `key`)
+### 22366 (a4p7, multiple choice; correctness mode `key-two-readings`)
 
 Prompt (curriculum text): Gauge 1 is installed on the river between Waterwork Park and Retirement Village. Where should the levees be built?
 
@@ -599,18 +630,22 @@ Denominator: 308 of 308 students with a final answer; fewer than 5 of them have 
 |---|---|---|---|---|---|---|---|
 | 1 | Side of Waterwork Park | incorrect | MC-R-risk-is-flood-size-only shown (loose) | 18 | 5.8% | 17 | 5.5% |
 | 2 | Side of Retirement Village | correct | ST-F-022 asserted (direct); ST-F-013 asserted (partial) | 144 | 46.8% | 141 | 45.8% |
-| 3 | Both sides | incorrect | — | 134 | 43.5% | 140 | 45.5% |
+| 3 | Both sides | correct (literal key: incorrect) | — | 134 | 43.5% | 140 | 45.5% |
 | 4 | No levees are needed | incorrect | — | 12 | 3.9% | 10 | 3.2% |
 | — | (nothing chosen) |  |  | 0 |  | 0 |  |
 
 
 | Correctness | first version (n) | first % | final (n) | final % |
 |---|---|---|---|---|
-| correct | 144 | 46.8% | 141 | 45.8% |
-| incorrect | 164 | 53.2% | 167 | 54.2% |
+| correct | 278 | 90.3% | 281 | 91.2% |
+| incorrect | 30 | 9.7% | 27 | 8.8% |
 | off-topic-or-blank | 0 | 0.0% | 0 | 0.0% |
 
-Changes: 49 of 308 students chose more than one answer across their saved versions; 45 ended on a different answer from their first. Of those: wrong→right 17, right→wrong 20, wrong→wrong 0. (Direction is by correctness level, first saved version against final; on a select-all item "wrong" means not exactly the keyed set.)
+Changes: 49 of 308 students chose more than one answer across their saved versions; 45 ended on a different answer from their first. Of those: wrong→right 8, right→wrong 5, wrong→wrong 0, other changes within the same correctness level 32. (Direction is by correctness level, first saved version against final; on a select-all item "wrong" means not exactly the keyed set.)
+
+Scored under the reading `owner-k3` (the owner's ruling of 2026-12-05: options 2 and 3 correct). The Key column gives that reading, with the literal key where it differs; the literal key's figures are in the note "Rescored 2026-12-05" at the top.
+
+- Authoring flag from the rubric: key narrower than a defensible design: with enough levees, protecting both banks is defensible (C1-keyed-items.md section 2 flagged it; the owner ruled k3, 2026-12-05).
 
 - Run-dependent: scored against the prescribed set-up (Silver City; heavy, long, medium.); whether a "wrong" choice matches the student's own run is unit D1's check.
 

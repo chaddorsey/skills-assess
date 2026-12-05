@@ -207,7 +207,9 @@ for (const e of items) {
 }
 writeFileSync(join(OUT, 'mc-changes.jsonl'), mc.map((x) => JSON.stringify(x)).join('\n') + '\n');
 H(`### Multiple choice and fill-in: choice changes between settled answers (same episode rule), by what happened between\n\nChoice changes between consecutive settled answers on keyed items: ${mc.length}, by ${new Set(mc.map((x) => x.s)).size} students, on ${new Set(mc.map((x) => x.q)).size} items. Fill-in items are left out (no choice set).`);
-const MD = ['wrong→right', 'partly→right', 'wrong→partly', 'right→wrong', 'right→partly', 'partly→wrong', 'wrong→wrong', 'partly→partly', 'no key'];
+// K3 (2026-12-05): with two correct options on 22366 (reading owner-k3, c1-keyed.mjs), a change between them is
+// right→right; the column appears only when such a change exists, so the table still partitions its row total.
+const MD = ['wrong→right', 'partly→right', 'wrong→partly', 'right→wrong', 'right→partly', 'partly→wrong', 'wrong→wrong', 'partly→partly', ...(mc.some((x) => x.dir === 'right→right') ? ['right→right'] : []), 'no key'];
 T.push(table(['what happened between', 'changes (n)', ...MD.map((d) => `${d} (n)`)], [...CATS.map((c) => { const s = mc.filter((x) => x.cat === c); return [c, N(s.length), ...MD.map((d) => N(s.filter((x) => x.dir === d).length))]; }), ['new runs, seen-enough for a claim the item indicates', N(mc.filter((x) => x.seenEnough).length), ...MD.map((d) => N(mc.filter((x) => x.seenEnough && x.dir === d).length))], ['all', N(mc.length), ...MD.map((d) => N(mc.filter((x) => x.dir === d).length))]]));
 T.push('\n' + table(['item', 'changes (n)', 'wrong→right (n)', 'right→wrong (n)', 'with new runs between (n)'], [...new Set(mc.map((x) => x.q))].sort().map((q) => { const s = mc.filter((x) => x.q === q); return [q, N(s.length), N(s.filter((x) => x.dir === 'wrong→right').length), N(s.filter((x) => x.dir === 'right→wrong').length), N(s.filter((x) => x.cat === 'new runs').length)]; })));
 
