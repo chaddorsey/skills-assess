@@ -230,13 +230,13 @@ E2 table cell named).
 |---|---|---|---|---|---|
 | M1 | Picks made at a seen-enough moment about that moment's claim are checked by TD6's moment check (page can reveal it; move on its menu; usable now), not by reach | (b) a reach reading "evidenced, not attested": changes the owner's reach rule and every reach fixture; (c) leave reach and drop these moves: removes the moves the data argues for most | E2.4 (L3): `point-display-S4` accepted 0 of 527, all 527 refused "claim already evidenced"; `pose-card-S7` accepted fewer than 5 of 120 (105 refused evidenced); `revisit-S9b` "withheld" evidenced | In the E2.4 tables (L1 and L3) the column "refused: claim already evidenced" is 0 for `revisit-S9b`, `pose-card-S7`, `point-display-S4`; `point-display-S4` accepted under L3 is greater than 0 | **D3** |
 | M2 | The budget admits candidates in priority order revisit, S7 card, S2, S4, S1, P0 (the order E2 tested) instead of first come first served | a reserved slot for a revisit: not measured by E2, so its effect is unknown; first come first served: 62 of 504 revisits | E2.3: `revisit-S9b` delivered 62 of 504; with priority 348 | With M2 alone switched on, E2.3's "delivered" column equals E2.3's "delivered with priority order" column exactly: 348, 188, 532, 416, 115, 433 | **D5** |
-| M3 | The evidence request is asked only after a stance on a claim a Flood Explorer run can bear on (`FLOOD_CLAIM_MAP` reveal not `cannot-show`, and a statement with a claim record); for the rest "Why?" stands alone, and the card offers no run picker | (b) ask it with a third choice "the model can't show this" (would be a new student string and a choice that names the answer); (c) ask it always: 33% of requests (fully coded) have no right answer | E2.6: asked 3,793 (fully), 1,254 about a claim no run can show; 2,210 (partly), 1,122 | With M3 on: "about a claim no Flood Explorer run can show" = 0 on both rows; "asked" = 2,539 (fully) and 1,088 (partly); the "Why?" table's "answers with a stance" unchanged at 3,073 and 1,536 | **D6** |
+| M3 | The evidence request is asked only after a stance on a claim a Flood Explorer run can bear on (`FLOOD_CLAIM_MAP` reveal not `cannot-show`, and a statement with a claim record); for the rest "Why?" stands alone, and the card offers no run picker | (b) ask it with a third choice "the model can't show this" (would be a new student string and a choice that names the answer); (c) ask it always: 33% of requests (fully coded) have no right answer | E2.6: asked 3,793 (fully), 1,254 about a claim no run can show; 2,210 (partly), 1,122 | ~~With M3 on: "about a claim no Flood Explorer run can show" = 0 on both rows; "asked" = 2,539 (fully) and 1,088 (partly)~~ (superseded by Amendment 2026-12-05 (H1): those cells were the harness's reading, which counts ST-F-034 as no-run-can-show; the product rule keeps ST-F-034's request). **Corrected:** with M3 on, "about a claim no Flood Explorer run can show" **excluding ST-F-034** = 0 on both rows (ST-F-034 reported as its own column); "asked" = 2,739 (fully) and 1,106 (partly); the "Why?" table's "answers with a stance" unchanged at 3,073 and 1,536 | **D6** |
 | M4 | A claim and its counterpart (`reveal.kind === "see-counterpart"` in `FLOOD_CLAIM_MAP`) are one target for S7 and S4: at most one card and one point per pair per moment; the card poses the knowledge side when both are poseable on the page | pose only the misconception side (the rival): S7's purpose is a claim the student has not stated, and the counterpart is in the table only through see-counterpart | E2.5: `ST-F-002` is the commonest S7 card, 52 of 120; S7 candidates 1,170 | With M4 on: no visit has an S7 card (or S4 point) for both members of a pair at one moment (count 0); S7 candidates strictly fewer than 1,170 | **D7** (which side) |
 | M5 | For S4, a display already showing counts as attention (the trigger reader's current tab, `flood-triggers.ts`) | leave as proposed: S4 points at the graph while the graph is showing (the tab is open on load) | E2.2: S4 480 visits (14.1%), 1,809 moments; refined 307 (9.0%), 833 | With M5 on: S4 = 307 visits and 833 moments (E2.2's refined line) | no (TD7) |
 | M6 | A card held by a running run may be shown at a pause past the peak (`paused-past-peak`); a card still held when the student leaves is offered at the next entry (`returned`) | at return only: E2 gives no count for returns of held cards, and the moment's state is gone by then | E2.3: 456 cards held until the student left (S7 123, revisit 61, S2 272); 1,659 pauses past the peak in 821 visits | With M6 on: the sum of "a run in progress until the student left" over the three card rows is strictly below 456; cards delivered while a run was running and not paused = 0 | **D8** (changes `floodPoseProblem` for paused runs, C4) |
 | M7 | S9 folded into S9b, S6 into the stance's interface prompts; both kept as recorded facts | keep them as rows: under 5% of visits each, and their moves are the same as S9b's and the stance's | E2.2: S9 0.5% of visits (30 fires), S6 2.3% (102 fires) | With M7 on: no delivered move names S9 or S6 as its situation; the fact counts stay 30 and 102; `revisit-S9b` candidates stay 504 | no (TD8) |
 | M8 | P0 kept as proposed: a wordless point at Start at the first act with no run, after the quiet interval | only at `returned` with no run: fewer offers, but students who never run on a first visit (25% of visits, design section 4.4) would get nothing on it | E2.3: 1,730 candidates, 1,185 overtaken by the student's own Start, 503 delivered | With every fix off except M8's chosen form: `offer-first-run-P0` delivered = 503 (kept) | **D9** |
-| M9 | S2 fires only after a single-statement stance (a card answer), about that statement's claim | keep "the claim last stanced on" over multi-claim stances: picks one claim of several crudely | E2.4: S2 cards about a claim the page cannot reveal: 41 (L1), 39 (L3) | With M9 on (stand-ins restricted to answers coded with exactly one claim): "refused: page cannot reveal the claim" for `suggest-S2` = 0 under L1 and L3 | no (TD8) |
+| M9 | S2 fires only after a single-statement stance (a card answer), about that statement's claim; **and (Amendment 2026-12-05 (H1)) only for a claim that passes reach's page test as reach has it today** (`in-full` or `separate-page-piece`; `in-part-only` and `instruction-cannot-reveal` pages give no S2 candidate; reach's rule unchanged) | keep "the claim last stanced on" over multi-claim stances: picks one claim of several crudely | E2.4: S2 cards about a claim the page cannot reveal: 41 (L1), 39 (L3) | ~~With M9 on (stand-ins restricted to answers coded with exactly one claim): "refused: page cannot reveal the claim" for `suggest-S2` = 0 under L1 and L3~~ (superseded by Amendment 2026-12-05 (H1): the narrowing alone gave 72 (L1) and 66 (L3); the refusals come from reach's page reason, not from claim choice). **Corrected:** with M9 on (narrowing and page test), "refused: page cannot reveal the claim" for `suggest-S2` = 0 under L1 and L3, and S2 candidates fall by exactly the number previously refused for that reason plus those removed by the single-claim narrowing (both components reported; see the amendment for how this was measured) | no (TD8) |
 
 Every number above is from `docs/analysis/flood-data/E2-offline-check.md` as committed (tables E2.2 to E2.6). The
 "withheld" and "fewer than 5" cells stay suppressed in every report this plan writes (counts 1 to 4 never printed).
@@ -262,7 +262,9 @@ subagent's report is a claim until the orchestrator has checked it.
   Then run the E2 harness exactly as `E2-offline-check.md` "How to rerun" says, into a copy directory (set the
   harness's output by copying `analysis/e2-out/` to `analysis/e2-anchor/` first; never overwrite E2's own files).
 - **Done when:** every value above is in the note; replay sha1 equals `12bd3575be05cb93bae6d8647ed61e31be975f00`; the
-  harness's new `e2-aggregates.json` has sha1 `a59e7b5b68977675ebf53bdad7c181985a6d39ac`. If it differs, bail out and
+  harness's new `e2-aggregates.json` has sha1 `a59e7b5b68977675ebf53bdad7c181985a6d39ac` (met at `9beaf01`; **from commit
+  `7008ba8` on the no-fix value is `43a2ba1dc2f04df87e27096f2c8db1bccd79f583`**: that commit added the line
+  `"ST-F-042": "mechanism"` to the output's `claimKinds`, and no count differs; Amendment 2026-12-05 (H1)). If it differs, bail out and
   report both sha1s and the commits between `2f29b4a` and HEAD that touch `apps/activity/src/claims/` or
   `apps/activity/src/sims/flooding-model/` — do not decide which is right.
 
@@ -339,9 +341,10 @@ subagent's report is a claim until the orchestrator has checked it.
   (aggregates only); `tools/flood-data/README.md` (one row).
 - **Rules:** with `HAZBOT_E2_FIXES` empty, the harness's code path is unchanged; each fix is the rule written in the
   table above, nothing more; no threshold is chosen from the output.
-- **Done when:** with no fixes, `e2-aggregates.json` sha1 = `a59e7b5b68977675ebf53bdad7c181985a6d39ac`; each fix alone
-  meets its "Regression check" cell in the table above (for M2: the six exact values; for M3: 0, 2,539, 1,088 and the
-  unchanged 3,073 and 1,536; for M5: 307 and 833; for M7: 30, 102, 504; for M8: 503); `all` runs twice with identical
+- **Done when:** with no fixes, `e2-aggregates.json` sha1 = `a59e7b5b68977675ebf53bdad7c181985a6d39ac` (inputs before
+  `7008ba8`; `43a2ba1dc2f04df87e27096f2c8db1bccd79f583` from it on, see Amendment 2026-12-05 (H1)); each fix alone
+  meets its "Regression check" cell in the table above (for M2: the six exact values; for M3, as corrected by
+  Amendment 2026-12-05 (H1): 0 excluding ST-F-034, 2,739, 1,106 and the unchanged 3,073 and 1,536; for M5: 307 and 833; for M7: 30, 102, 504; for M8: 503); `all` runs twice with identical
   bytes; `E3-fixes.md` gives, for `all`, the E2.2 to E2.6 tables; `node tools/flood-data/check-no-ids.mjs
   /Users/chaddorsey/hazbot-data/flood/flood-2517-completers-selection.json docs/analysis/flood-data/E3-fixes.md` exits 0.
   A fix that cannot meet its exact cell: bail out and report both values — do not edit the expected number.
@@ -626,8 +629,9 @@ subagent's report is a claim until the orchestrator has checked it.
   `checkMomentPick` in place of its own copies; then the same E2 tables re-run.
 - **Depends on:** S1, H1, F2, F3, F4. Model: Opus.
 - **Files:** `e2-offline.test.ts` (a switch `HAZBOT_E2_PRODUCT=1`), `docs/analysis/flood-data/E3-regression.md`.
-- **Done when:** at one commit, `HAZBOT_E2_FIXES=all` with and without `HAZBOT_E2_PRODUCT=1` give byte-identical
-  `e2-aggregates.json`; every "Regression check" cell of the fixes table holds; two runs identical; `check-no-ids.mjs`
+- **Done when:** at one commit, `HAZBOT_E2_FIXES=all,D8-strict` (the harness with the product's pause rule; Amendment
+  2026-12-05 (H1)) with and without `HAZBOT_E2_PRODUCT=1` give byte-identical `e2-aggregates.json`, and its values equal
+  `E3-fixes.md` table E3.2's right-hand column; every "Regression check" cell of the fixes table holds; two runs identical; `check-no-ids.mjs`
   exits 0 on the new document. A difference between the harness's copy and the product: bail out and report the first
   differing table cell — do not change either to match.
 
@@ -779,6 +783,41 @@ D12, D13, D14, D15 are **approved as recommended**, and the owner chose **"Start
 D17 (reach questions) stays held until after G1, as recommended. D18 (the wording sheet) is with the owner on a
 separate review page; no unit waits on it (TD5).
 
+## Amendment 2026-12-05 (H1), by the orchestrator
+
+Recorded by the H1 agent (Claude Opus 5.5) on the orchestrator's (Claude Fable 5.2) rulings of 2026-12-05 on H1's two
+bail-outs. Evidence: `docs/analysis/flood-data/E3-fixes.md` (tables E3.0 to E3.3) and `docs/completion/018-H1.md`; runs at
+commit `4493aff`.
+
+- **M3. The product rule stands as written** (reveal not `cannot-show`, with a claim record): ST-F-034 keeps the
+  evidence request, because the owner ruled the gauge cross-section's water-table line counts as showing saturation
+  (plan 015, "Owner's answers on the five new claims (unit A2b)", (2)). The first cells (2,539, 1,088, 0) were the
+  harness's own reading (`CLAIM_SEEN`, which has no group for ST-F-034), not the product's. Measured with M3 on: asked
+  2,739 (fully) and 1,106 (partly); "no run can show" 200 and 18, **all of them about ST-F-034** (the harness now counts
+  them per claim); excluding ST-F-034, 0 on both rows; "Why?" 3,073 and 1,536. The fixes table's M3 cell is corrected.
+- **M9. Restated.** The first reading (narrowing to single-claim answers) left 72 (L1) and 66 (L3) refusals of the kind
+  "page cannot reveal the claim", all from reach's page reason (`in-part-only`, and fewer than 5
+  `instruction-cannot-reveal`), none from claim choice. M9 is now the narrowing plus reach's page test (no change to
+  reach). Measured with M9 on: those refusals 0 under L1 and L3; S2 candidates 1,376 (E2) − 288 removed + 296 added by
+  the narrowing (it changes which answer's claim is picked) − 315 removed by the page test (313 `in-part-only`) =
+  1,069, exactly as counted. **The second check as the orchestrator phrased it ("fall by exactly the number previously
+  refused for that reason") does not hold literally:** the 72 and 66 refusals are delivered moves, the page test
+  removes 315 candidates; the candidate-level identity above holds. Left for the orchestrator. **Rejected alternative:**
+  letting S2 fire on `in-part-only` pages; it changes what "within reach" means, which is owner decision D17 (held until
+  after G1); added to D17 with its count.
+- **The E2 anchor.** The no-fix sha1 is `43a2ba1dc2f04df87e27096f2c8db1bccd79f583` from commit `7008ba8` on (that commit
+  added `"ST-F-042": "mechanism"` to `claimKinds`; no count differs); `a59e7b5b…` before it. U0 and H1's Done-when are
+  annotated.
+- **H2's expected values come from the product's pause rule.** E2's harness treats every pause, and a run left open, as
+  "not running": with E2's rules 56 cards were delivered at a pause not past the peak, with every fix on 68 (76 in the
+  first version, before M9 was restated). A switch `D8-strict` (a card waits while the run is open unless paused past
+  the peak, C4 with D8) was added; with `all,D8-strict` that count is 0, moves delivered 1,698 (1,756 without), cards
+  held until the student left 455. `E3-fixes.md` table E3.2's right-hand column is H2's regression values; H2's
+  Done-when is amended to say so.
+- **D7, second half, an input to G1.** With every fix on, an approved sibling sign pair exists on the page for 84 of the
+  190 delivered S7 cards (545 of 937 candidates). `pose:sibling-sign` is offered only on wildfire's causal pages today
+  (`claim-moves.ts`, `where: [CAUSAL]`), so preferring signs on a flood page needs that row widened (S1, D10) first.
+
 ## Owner decisions needed (each with a recommendation)
 
 - **D1. A stance with no run.** Let Agree and Disagree be saved with "None of these" or "I haven't seen it yet" (a new
@@ -823,7 +862,9 @@ separate review page; no unit waits on it (TD5).
 - **D16. Where "Why?" is asked at the opening.** *Recommended:* once, after "What do you know about floods and what
   causes them?"; alternative: after each question.
 - **D17. Reach, still open from the design (section 15.5):** accepting stated evidence on prerequisite routes; B3's three
-  contradicted edges as order-only; ranking by position. *Recommended:* hold until after G1; no unit here needs them.
+  contradicted edges as order-only; ranking by position; and (added by Amendment 2026-12-05 (H1)) whether S2's
+  `suggest-comparison` may fire on a page that reveals the claim only in part (`in-part-only`): on E2's data that would
+  add 313 S2 candidates (and, with every fix on, 546 S2 deliveries instead of 382; `E3-fixes.md` table E3.3). *Recommended:* hold until after G1; no unit here needs them.
 - **D18. The wording sheet** (W0): W1 to W15, row by row.
 
 ## Rejected options (with reasons)
@@ -849,6 +890,10 @@ separate review page; no unit waits on it (TD5).
 named there; `ENGINE_BUDGET`, `LADDER_RUNGS`, `SOURCES`, `EVIDENCE_REF_KINDS`, `PAGE_SWITCHES`, `FLOOD_OPENING`,
 `MOVES_NOT_BUILT` entries; `FRAMEWORKS` and `EVIDENCE_ITEM_KINDS`; the E2 harness's `CLAIM_SEEN` and budget constants;
 the data side's `e2-aggregates.json` sha1 (only `shasum` was run on it; no student file was read).
+
+**Corrected by Amendment 2026-12-05 (H1):** the E2 anchor sha1 changed with commit `7008ba8` (`43a2ba1d…`, a
+`claimKinds` line only); E2's harness treats pauses as "not running", so H2 compares against the `D8-strict` run;
+M3's and M9's regression cells (see the amendment).
 
 **Assumed, not checked:**
 - That `readFloodTimeCourse` can be called at a pause or at a cut before the reset (M0 measures it; 011-F6 measured

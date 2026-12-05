@@ -61,7 +61,10 @@ const PAGES: readonly string[] = FLOOD_PAGE_IDS;
 // analysis/e3-out/<fixes>/ ("none" for the empty list), never to e2-out/. With the empty list every rule is E2's and the
 // aggregates are byte-identical to E2's. Each fix is the plan's rule, nothing more; results: docs/analysis/flood-data/E3-fixes.md.
 const FIX_IDS = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9"] as const;
-const SWITCH_IDS = [...FIX_IDS, "D7-signs"] as const;
+// Orchestrator's amendment 2026-12-05 (H1): M9 is narrowing plus reach's page test; "M9-narrow" keeps the narrowing
+// alone (the first reading) so the two components can be measured apart; "D8-strict" is the product's pause rule (C4
+// with D8: a card at a pause only once the run is past the peak; a run left open counts as in progress), for H2.
+const SWITCH_IDS = [...FIX_IDS, "D7-signs", "M9-narrow", "D8-strict"] as const;
 const FIXES_RAW = process.env.HAZBOT_E2_FIXES;
 const FIXES: ReadonlySet<string> = (() => {
   if (FIXES_RAW === undefined) return new Set<string>();
@@ -77,6 +80,8 @@ const fix = (id: (typeof SWITCH_IDS)[number]): boolean => FIXES.has(id);
 const FIXES_LABEL =
   FIXES_RAW === undefined ? null : FIXES.size === 0 ? "none" : FIX_IDS.every((m) => FIXES.has(m)) ? ["all", ...[...FIXES].filter((x) => !(FIX_IDS as readonly string[]).includes(x)).sort()].join("+") : [...FIXES].sort().join("+");
 const FIXES_ON = FIXES.size > 0;
+// Reach's page fact depends only on the map and the page (reach.ts pageFact), so it is cached across students.
+const PAGE_REVEAL = new Map<string, string>();
 
 // ---- Seen-enough groups: B1's (b1-replay.test.ts CLAIM_SEEN; B1-replay.md section 2), unchanged.
 type Group = "A" | "B" | "C" | "D" | "E";
@@ -381,6 +386,8 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         cardsDeliveredAtAPause: { pastThePeak: 0, notPastThePeak: 0 },
         heldToTheNextEntry: 0,
         heldOfferedAtTheNextEntry: 0,
+        noRunCanShowByClaim: {} as Record<string, Record<string, number>>,
+        s2: { narrowRemoved: 0, narrowAdded: 0, pageTestOut: {} as Record<string, number> },
         signs: { s7Candidates: 0, s7CandidatesWithAPair: 0, s7Delivered: 0, s7DeliveredWithAPair: 0, byClaim: {} as Record<string, number> },
       },
     };
@@ -437,6 +444,11 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         L1: { states: derived.get("L1")!, exps: deriveExperiences(variants.get("L1")!, MAP)!, aff: deriveAffordanceUse(variants.get("L1")!, "flooding-model"), scale: 1 },
         L3: { states: l3States, exps: deriveExperiences(variants.get("A")!, MAP)!, aff: deriveAffordanceUse(variants.get("A")!, "flooding-model"), scale: 2 },
       } as const;
+      const pageRevealOf = (c: string, page: string): string => {
+        const k = `${page}|${c}`;
+        if (!PAGE_REVEAL.has(k)) for (const x of deriveClaimsWithinReach(MAP, PATHS, lens.L1.states, lens.L1.exps, page).claims) PAGE_REVEAL.set(`${page}|${x.id}`, x.page.reveals);
+        return PAGE_REVEAL.get(k)!;
+      };
       const chooserCheck = (which: "L1" | "L3", page: string, claim: string | null, move: string | null, seq: number, atMoment = false): string => {
         const L = lens[which];
         const t = seq * L.scale;
@@ -547,6 +559,23 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         if (runAt !== null) iv.push({ from: runAt, to: Number.POSITIVE_INFINITY });
       }
       const runningAt = (page: string, t: number) => (running[page] ?? []).some((r) => r.from <= t && t < r.to);
+      // H1 amendment (D8-strict, for H2): the product's rule. A card waits while a run is running, and also while the
+      // page's run is open but not running (a pause, or a run left open) unless that run was paused past the peak.
+      const openRunAt = (page: string, t: number) => runs.find((r) => r.page === page && atOf(r.startedSeq) <= t && (r.endSeq === null || atOf(r.endSeq) > t));
+      const cardBlocked = (page: string, t: number): boolean => {
+        if (runningAt(page, t)) return true;
+        if (!fix("D8-strict")) return false;
+        const r = openRunAt(page, t);
+        return !!r && !pauses.some((p) => p.runStart === r.startedSeq && p.seen.A && atOf(p.seq) <= t);
+      };
+      const pageTimes = new Map<string, number[]>();
+      const nextUnblocked = (page: string, t: number): number => {
+        if (!cardBlocked(page, t)) return t;
+        let ts = pageTimes.get(page);
+        if (!ts) pageTimes.set(page, (ts = [...new Set(entries.filter((e) => e.kind === "rung" || e.rung === page).map((e) => e.at))].sort((a, b) => a - b)));
+        for (const x of ts) if (x > t && !cardBlocked(page, x)) return x;
+        return Number.POSITIVE_INFINITY;
+      };
       const nextNotRunning = (page: string, t: number) => (running[page] ?? []).find((r) => r.from <= t && t < r.to)?.to ?? t;
 
       // ---- Seen-enough moments: every L3 produced piece, timed at the first pause that met the claim's group
@@ -689,7 +718,11 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
           const ev = (A.evidence[s.coding] ??= {});
           bump(ev, "asked");
           bump((A.evidence[`byKind|${s.coding}`] ??= {}), kindOf(c));
-          if (!revealable(c)) bump(ev, "claimNoRunHereCanShow");
+          if (!revealable(c)) {
+            bump(ev, "claimNoRunHereCanShow");
+            // H1 amendment (M3): which claims the residual requests are about, so the check excluding ST-F-034 is mechanical.
+            if (FIXES_ON) bump((A.h1.noRunCanShowByClaim[s.coding] ??= {}), c);
+          }
           else if (exposedBefore(c, s.t)) {
             bump(ev, "exposedBefore");
             if (s.obs) bump(ev, "exposedBeforeAndReportsObservation");
@@ -834,14 +867,38 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
           leftOpenBefore.add(v.page);
         }
         // S2: a run ended or cut with no seen-enough moment for the claim the student last took a stance on.
+        // H1, M9: S2 only after a single-statement stance (live: a card answer), about that statement's claim; the
+        // stand-ins are restricted to answers coded with exactly one claim (M9 and M9-narrow).
+        const s2Pick = (r: Run, narrow: boolean): string | null => {
+          const t = atOf(r.endSeq!);
+          const last = [...placed].reverse().find((s) => s.t <= t && (!narrow || Object.keys(s.claims).length === 1) && Object.keys(s.claims).some((c) => PAGE_CLAIMS[v.page]!.includes(c)));
+          if (!last) return null;
+          const c = Object.keys(last.claims).filter((x) => PAGE_CLAIMS[v.page]!.includes(x)).sort()[0]!;
+          return moments.some((m) => m.claim === c && m.runStarts.includes(r.startedSeq)) ? null : c;
+        };
+        const narrowS2 = fix("M9") || fix("M9-narrow");
+        if (narrowS2) {
+          // The narrowing's own effect, as candidate claims per visit: E2's pick against the narrowed pick.
+          const e2Set = new Set(ended.map((r) => s2Pick(r, false)).filter((c): c is string => c !== null));
+          const nSet = new Set(ended.map((r) => s2Pick(r, true)).filter((c): c is string => c !== null));
+          A.h1.s2.narrowRemoved += [...e2Set].filter((c) => !nSet.has(c)).length;
+          A.h1.s2.narrowAdded += [...nSet].filter((c) => !e2Set.has(c)).length;
+        }
+        const pageOut = new Set<string>();
         for (const r of ended) {
           const t = atOf(r.endSeq!);
-          // H1, M9: S2 only after a single-statement stance (live: a card answer), about that statement's claim; the
-          // stand-ins are restricted to answers coded with exactly one claim.
-          const last = [...placed].reverse().find((s) => s.t <= t && (!fix("M9") || Object.keys(s.claims).length === 1) && Object.keys(s.claims).some((c) => PAGE_CLAIMS[v.page]!.includes(c)));
-          if (!last) continue;
-          const c = Object.keys(last.claims).filter((x) => PAGE_CLAIMS[v.page]!.includes(x)).sort()[0]!;
-          if (moments.some((m) => m.claim === c && m.runStarts.includes(r.startedSeq))) continue;
+          const c = s2Pick(r, narrowS2);
+          if (c === null) continue;
+          // H1 amendment (M9): a candidate only for a claim that passes reach's page test as reach has it today
+          // (in-full or separate-page-piece); in-part-only and instruction-cannot-reveal pages give no S2 candidate.
+          if (fix("M9")) {
+            const rv = pageRevealOf(c, v.page);
+            if (rv !== "in-full" && rv !== "separate-page-piece") {
+              if (!pageOut.has(c)) bump(A.h1.s2.pageTestOut, rv);
+              pageOut.add(c);
+              continue;
+            }
+          }
           bump(sit, "S2");
           add({ kind: "suggest-S2", claim: c, at: t, situation: "S2" });
         }
@@ -879,8 +936,8 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
             const lastAct = acts.filter((a) => a <= T).pop() ?? v.startAt;
             if (T < lastAct + QUIET_MS) T = lastAct + QUIET_MS;
             if (acts.some((a) => a > lastAct && a <= T)) continue;
-            if (CARD.has(c.kind) && runningAt(v.page, T)) {
-              const nt = nextNotRunning(v.page, T);
+            if (CARD.has(c.kind) && cardBlocked(v.page, T)) {
+              const nt = fix("D8-strict") ? nextUnblocked(v.page, T) : nextNotRunning(v.page, T);
               if (!Number.isFinite(nt)) {
                 T = Number.POSITIVE_INFINITY;
                 break;
@@ -901,7 +958,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
             });
             if (looked) why = "student did it unaided first (looked)";
           }
-          if (!why && !(T < v.leaveAt)) why = CARD.has(c.kind) && runningAt(v.page, Math.max(c.at, v.leaveAt - 1)) ? "a run in progress until the student left" : "no quiet moment before the student left";
+          if (!why && !(T < v.leaveAt)) why = CARD.has(c.kind) && cardBlocked(v.page, Math.max(c.at, v.leaveAt - 1)) ? "a run in progress until the student left" : "no quiet moment before the student left";
           // H1, M6 (D8): a card still held by a run when the student leaves is offered at the next entry to the page.
           if (fix("M6") && why === "a run in progress until the student left" && visits.some((w) => w.page === v.page && w.startSeq > v.endSeq)) {
             why = "held: offered at the next entry";

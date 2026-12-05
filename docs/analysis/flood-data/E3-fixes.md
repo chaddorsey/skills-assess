@@ -9,65 +9,67 @@ changed.** Aggregates only; counts from 1 to 4 print as "fewer than 5".
 
 ```bash
 cd apps/activity && HAZBOT_E2_FIXES=<list> HAZBOT_FLOOD_DATA=/Users/chaddorsey/hazbot-data/flood npx vitest run --maxWorkers=3 src/sims/flooding-model/data-replay/e2-offline.test.ts
-# <list>: "" (no fix), M1 .. M9 one at a time, all, and all,D7-signs; each writes analysis/e3-out/<fixes>/
+# <list>: "" (no fix); M1 .. M9 one at a time; M9-narrow; all; all,D7-signs; all,D8-strict;
+#         M1,M2,M3,M4,M5,M6,M7,M8,M9-narrow. Each writes analysis/e3-out/<fixes>/
 cd ../.. && node tools/flood-data/e2-render.mjs --dir e3-out/all --checks e3-out --only 2-6 --doc docs/analysis/flood-data/E3-fixes.md --report
 ```
 
 `HAZBOT_E2_FIXES` unset runs E2 exactly as before, into `analysis/e2-out/`. Set (even empty), the output goes to
-`analysis/e3-out/<fixes>/` (`none`, `M1`, …, `all`, `all+D7-signs`). The harness inputs are E2's (B0's records, B1's
-curves, the C1 merged codes, C3's page visits) and the repository's claims map, paths, statements and
-`claim-kinds.json`. **The runs below were made on a snapshot of commit `9b4fe3f` with this unit's harness**, because
-another unit had uncommitted edits to the store in the worktree at the time. That unit then committed them as
-`7008ba8` (ST-F-042, the reason claim of ST-F-032): rerun at `7008ba8`, every switch's aggregates are identical to
-those below except one added line in the `claimKinds` listing (`"ST-F-042": "mechanism"`), so with no fix the sha1 is
-then `43a2ba1dc2f04df87e27096f2c8db1bccd79f583`, not E2's `a59e7b5b…`; no count changes (completion note).
+`analysis/e3-out/<fixes>/`. The harness inputs are E2's (B0's records, B1's curves, the C1 merged codes, C3's page
+visits) and the repository's claims map, paths, statements and `claim-kinds.json`. **The tables below were made at
+commit `4493aff`** (a snapshot of that commit with this unit's harness, because another unit had uncommitted store
+edits in the worktree). With no fix the aggregates equal E2's except the line `"ST-F-042": "mechanism"` in
+`claimKinds`, added by commit `7008ba8`; so the no-fix sha1 is `43a2ba1dc2f04df87e27096f2c8db1bccd79f583` from that
+commit on (`a59e7b5b…` before it). No count differs.
 
-## What each switch does in the harness (the plan's rule, nothing more)
+**Corrected 2026-12-05 (amendment by the orchestrator, recorded in plan 018 as "Amendment 2026-12-05 (H1)").** The
+first version of this document (commit `13196a5`) reported M3 and M9 as bail-outs. The orchestrator ruled: M3's rule
+stands and its check is restated (excluding ST-F-034); M9 is restated (the narrowing plus reach's page test). Two
+switches were added: `M9-narrow` (the first M9, the narrowing alone, kept to measure its component) and `D8-strict`
+(the product's pause rule, for H2). The first version's M9 results (72 and 66 refusals) are those of `M9-narrow`.
+
+## What each switch does in the harness
 
 | Switch | Rule as built in the harness |
 |---|---|
 | M1 (D3 (a), TD6) | A delivered revisit, S7 card or S4 point (all made at a seen-enough moment, about its claim) is checked by the moment check instead of reach: the page can reveal the claim (`in-full`, `in-part-only` or `separate-page-piece`); the move is on a menu derived with the within-reach assertion skipped for that claim only; channels and not-now unchanged. A revisit (no menu move yet) passes when the page can reveal the claim. |
 | M2 (D5) | The budget admits candidates in the order revisit, S7, S2, S4, S1, P0, then time. |
-| M3 (D6) | The evidence request is counted only after a stance on a claim with a claim record whose reveal is not `cannot-show` (`FLOOD_CLAIM_MAP`); "Why?" is unchanged. |
+| M3 (D6) | The evidence request is counted only after a stance on a claim with a claim record whose reveal is not `cannot-show` (`FLOOD_CLAIM_MAP`); "Why?" is unchanged. ST-F-034 keeps the request (the owner's A2b ruling (2): the gauge cross-section's water-table line shows saturation). |
 | M4 (D7, the plan's reading) | A claim and its counterpart (`see-counterpart`) are one target: at a moment, one S7 card for the pair when neither has a stance (the knowledge side when both are poseable on the page, else the poseable side, else the knowledge side) and one S4 point (knowledge side); revisits per member with a stance, as before. |
 | M5 (TD7) | For S4, the claim's display already showing (the current tab; the graph on load) counts as attention. |
-| M6 (D8) | A card held by a run when the student leaves is offered at the next entry to the page (`returned`). The other half, "a card at a pause past the peak", changes nothing here: E2's harness already treats every pause as "not running" (see "What the switches showed", item 4). |
+| M6 (D8) | A card held by a run when the student leaves is offered at the next entry to the page (`returned`). The other half, "a card at a pause past the peak", changes nothing here unless `D8-strict` is on: E2's harness treats every pause as "not running". |
 | M7 (TD8) | A revisit names S9b as its situation even when the earlier stance disagrees; S9 and S6 stay recorded facts. |
 | M8 (D9) | P0 kept as proposed: the switch changes nothing. |
-| M9 (TD8) | S2 looks only at stand-in answers coded with exactly one claim. |
+| M9 (TD8, restated) | S2 looks only at stand-in answers coded with exactly one claim, and is a candidate only for a claim that passes reach's page test as reach has it today (`in-full` or `separate-page-piece`; `in-part-only` and `instruction-cannot-reveal` give no S2). No change to reach. |
+| M9-narrow | The narrowing alone (the first M9); used only to measure the components. |
+| D8-strict (for H2) | A card waits while the page's run is running, and also while it is open but not running (a pause, or a run left open) unless the run was paused past the peak (C4 with D8). |
 | D7-signs (D7, second half; reported apart) | Counts the delivered S7 cards for which an approved sibling sign pair exists on that page (a triad not retired, serving the card's claim, offered on the page, with at least two signs of approved wording, one of them the claim). It changes no delivery. |
 
 ## What the switches showed
 
-1. **Seven of nine fixes meet their regression check exactly** (table E3.0): M1, M2, M4, M5, M6, M7, M8. With no
-   fix the aggregates are byte-identical to E2's (`a59e7b5b…`).
-2. **M3 does not meet its cells (bail-out).** The plan's rule ("reveal not `cannot-show`, and a claim record") asks
-   the evidence request after 2,739 stances on fully coded questions and 1,106 on partly coded ones, and 200 and 18 of
-   them are counted "about a claim no Flood Explorer run can show"; the plan's cells are 2,539, 1,088 and 0. The
-   difference is ST-F-034 (the water table reaching the surface): its reveal has conditions (the water-table line,
-   which F1 is to add as its seen-enough condition), but E2's harness counts it as a claim no run can show because the
-   logs cannot show the water-table line. The cells equal E2's arithmetic for the harness's own reading
-   (3,793 − 1,254 = 2,539; 2,210 − 1,122 = 1,088). Which reading is meant is not decided here.
-3. **M9 does not meet its cells (bail-out).** With S2 restricted to single-claim answers, `suggest-S2` refusals of
-   the kind "page cannot reveal the claim" are 72 under L1 and 66 under L3 (E2: 41 and 39); the plan's cells are 0.
-   Traced: every such refusal in E2 and nearly every one under M9 is reach's page reason `in-part-only` (the page
-   offers only part of the claim's conditions), with fewer than 5 `instruction-cannot-reveal` under M9; none comes
-   from picking the wrong claim of a multi-claim answer. Narrowing the stance does not touch them.
-4. **E2's model shows cards at any pause.** The harness's "running" ends at every pause, so cards were already shown
-   at pauses in E2. With E2's rules (the M8 run), 56 cards were delivered at a pause not past the peak and 277 past
-   it; with every fix on, 76 and 318 (held cards offered at a return land on a run left open, which the harness also
-   counts as a pause). The product's rule (C4: a paused run is a run in progress; D8: a card only at a pause past the
-   peak) is stricter, so H2 (the product's scheduler) should expect fewer cards at pauses than these tables.
+1. **Every fix meets its check as corrected by the amendment** (table E3.0), with one exception in how M9's second
+   check was phrased (item 3).
+2. **M3:** all 200 (fully coded) and 18 (partly coded) residual "no run can show" requests are about ST-F-034 and no
+   other claim; excluding it the residual is 0. Asked: 2,739 and 1,106. "Why?" unchanged at 3,073 and 1,536.
+3. **M9:** "page cannot reveal the claim" refusals of `suggest-S2` are 0 under L1 and L3. S2 candidates: E2's 1,376;
+   the narrowing removes 288 and adds 296 (it changes which answer's claim is picked), giving 1,384; the page test
+   removes 315 (313 `in-part-only`, fewer than 5 `instruction-cannot-reveal`), giving 1,069, exactly as counted. The
+   amendment phrased the second check as "fall by exactly the number previously refused for that reason"; those
+   refusals (72 under L1, 66 under L3, under the narrowing alone) are counts of **delivered** moves, while the page test
+   removes 315 **candidates**, so that equality does not hold as phrased. The candidate-level identity does.
+4. **The pause rule (E3.2).** With E2's model (the M8 run) 56 cards were delivered at a pause not past the peak; with
+   every fix on, 68. With `D8-strict` that count is 0, moves delivered fall from 1,756 to 1,698, and cards held by a
+   run until the student left rise from 360 to 455. The `all + D8-strict` column is H2's regression values.
 5. **D7's second half (E3.1):** with every fix on, an approved sibling sign pair exists on the page for 84 of the 190
-   delivered S7 cards. Note that the menu's `pose:sibling-sign` is offered only on wildfire's causal pages today
-   (`claim-moves.ts`, `where: [CAUSAL]`), so on a flood page the chooser would refuse it; the count says how many
-   cards the owner's preference would touch, not that the move exists.
-6. **Every fix on** (tables E2.2 to E2.6 below): 1,920 of 5,708 candidate moves delivered, admitted in the priority
-   order (M2), so the "delivered" and "delivered with priority order" columns of E2.3 agree and the per-visit table's
-   "first come, first served" label does not apply to this run; revisits 351; the chooser accepts all but fewer than 5
-   of the 260 S4 points and 122 of the 190 S7 cards (most of the rest are on the menu but their statement is not on the
-   page); no "claim already evidenced" refusal remains on moment moves. "Why?" counts are E2's; per the owner's D16
-   there is no "Why?" at the opening, and none is added.
+   delivered S7 cards. The menu's `pose:sibling-sign` is offered only on wildfire's causal pages today
+   (`claim-moves.ts`, `where: [CAUSAL]`), so on a flood page the chooser would refuse it.
+6. **Rejected alternative for M9 (E3.3; owner decision D17):** letting S2 fire on `in-part-only` pages would add 313
+   S2 candidates; with every fix on, S2 deliveries would be 546 instead of 382.
+7. **Every fix on** (tables E2.2 to E2.6 below): 1,756 of 5,389 candidate moves delivered, admitted in the priority
+   order (M2), so E2.3's "delivered" and "delivered with priority order" agree and the per-visit table's "first come,
+   first served" label does not apply; revisits 351; the chooser accepts all but fewer than 5 of the 260 S4 points and
+   122 of the 190 S7 cards (most of the rest are on the menu but their statement is not on the page); no "claim already
+   evidenced" refusal remains on moment moves. Per the owner's D16 there is no "Why?" at the opening, and none is added.
 
 ## Tables (generated)
 
@@ -77,7 +79,8 @@ then `43a2ba1dc2f04df87e27096f2c8db1bccd79f583`, not E2's `a59e7b5b…`; no coun
 
 | fix | check | expected (plan 018) | measured | result |
 |---|---|---|---|---|
-| none | sha1 of e2-aggregates.json | a59e7b5b68977675ebf53bdad7c181985a6d39ac | a59e7b5b68977675ebf53bdad7c181985a6d39ac | met |
+| none (superseded) | sha1 of e2-aggregates.json, inputs before 7008ba8 | a59e7b5b68977675ebf53bdad7c181985a6d39ac | 43a2ba1dc2f04df87e27096f2c8db1bccd79f583 | superseded (amendment 2026-12-05) |
+| none | sha1 of e2-aggregates.json, inputs from 7008ba8 on | 43a2ba1dc2f04df87e27096f2c8db1bccd79f583 | 43a2ba1dc2f04df87e27096f2c8db1bccd79f583 | met |
 | M1 | L1 revisit-S9b: refused, claim already evidenced | 0 | 0 | met |
 | M1 | L1 pose-card-S7: refused, claim already evidenced | 0 | 0 | met |
 | M1 | L1 point-display-S4: refused, claim already evidenced | 0 | 0 | met |
@@ -91,10 +94,14 @@ then `43a2ba1dc2f04df87e27096f2c8db1bccd79f583`, not E2's `a59e7b5b…`; no coun
 | M2 | point-display-S4: delivered | 416 | 416 | met |
 | M2 | point-slider-S1: delivered | 115 | 115 | met |
 | M2 | offer-first-run-P0: delivered | 433 | 433 | met |
-| M3 | evidence request asked (fully) | 2539 | 2739 | **not met** |
-| M3 | evidence request asked (partly) | 1088 | 1106 | **not met** |
-| M3 | asked about a claim no Flood Explorer run can show (fully) | 0 | 200 | **not met** |
-| M3 | asked about a claim no Flood Explorer run can show (partly) | 0 | 18 | **not met** |
+| M3 | evidence request asked (fully) | 2739 | 2739 | met |
+| M3 | evidence request asked (partly) | 1106 | 1106 | met |
+| M3 (superseded) | evidence request asked (fully): the harness's reading, not the product's | 2539 | 2739 | superseded (amendment 2026-12-05) |
+| M3 (superseded) | evidence request asked (partly): the harness's reading, not the product's | 1088 | 1106 | superseded (amendment 2026-12-05) |
+| M3 (superseded) | asked about a claim no Flood Explorer run can show (fully), all claims | 0 | 200 | superseded (amendment 2026-12-05) |
+| M3 | asked about a claim no Flood Explorer run can show (fully), excluding ST-F-034 [ST-F-034: 200] | 0 | 0 | met |
+| M3 (superseded) | asked about a claim no Flood Explorer run can show (partly), all claims | 0 | 18 | superseded (amendment 2026-12-05) |
+| M3 | asked about a claim no Flood Explorer run can show (partly), excluding ST-F-034 [ST-F-034: 18] | 0 | 0 | met |
 | M3 | "Why?" answers with a stance (fully) | 3073 | 3073 | met |
 | M3 | "Why?" answers with a stance (partly) | 1536 | 1536 | met |
 | M4 | visits with candidate S7 moves for both members of a pair at one moment | 0 | 0 | met |
@@ -112,8 +119,10 @@ then `43a2ba1dc2f04df87e27096f2c8db1bccd79f583`, not E2's `a59e7b5b…`; no coun
 | M7 | S6 fact (fires) | 102 | 102 | met |
 | M7 | revisit-S9b candidates | 504 | 504 | met |
 | M8 | offer-first-run-P0 delivered | 503 | 503 | met |
-| M9 | L1 suggest-S2: refused, page cannot reveal the claim | 0 | 72 | **not met** |
-| M9 | L3 suggest-S2: refused, page cannot reveal the claim | 0 | 66 | **not met** |
+| M9 | L1 suggest-S2: refused, page cannot reveal the claim | 0 | 0 | met |
+| M9 | L3 suggest-S2: refused, page cannot reveal the claim | 0 | 0 | met |
+| M9 | suggest-S2 candidates = E2's 1376 − narrowing removed 288 + narrowing added 296 − page test removed 315 | 1069 | 1069 | met |
+| M9 | page test removed (candidates) against the moves refused for that reason under the narrowing alone (delivered, L1 / L3) | 72 / 66 (as phrased in the amendment) | 315 | **not met** |
 
 ### E3.1 D7, second half: an approved sibling sign pair in place of the card (with every fix on)
 
@@ -122,12 +131,46 @@ then `43a2ba1dc2f04df87e27096f2c8db1bccd79f583`, not E2's `a59e7b5b…`; no coun
 | S7 cards delivered that an approved sibling sign pair on the page would replace | 84 | 190 S7 cards delivered |
 | S7 candidates with such a pair | 545 | 937 S7 candidates |
 
+### E3.2 H2's regression values: every fix on, with the product's pause rule (D8-strict)
+
+E2's harness treats every pause, and a run left open, as "not running". `D8-strict` holds a card while the page's run is open unless it was paused past the peak (C4 with D8). The right-hand column is what H2, run through the product's scheduler, must reproduce.
+
+| figure | all (n) | all + D8-strict (n) |
+|---|---|---|
+| revisit-S9b: candidates | 507 | 512 |
+| pose-card-S7: candidates | 937 | 953 |
+| suggest-S2: candidates | 1090 | 1105 |
+| point-display-S4: candidates | 462 | 462 |
+| point-slider-S1: candidates | 663 | 663 |
+| offer-first-run-P0: candidates | 1730 | 1730 |
+| revisit-S9b: delivered | 351 | 342 |
+| pose-card-S7: delivered | 190 | 186 |
+| suggest-S2: delivered | 382 | 334 |
+| point-display-S4: delivered | 260 | 262 |
+| point-slider-S1: delivered | 117 | 117 |
+| offer-first-run-P0: delivered | 456 | 457 |
+| moves delivered, all kinds | 1756 | 1698 |
+| cards delivered at a pause past the peak | 280 | 284 |
+| cards delivered at a pause not past the peak (or a run left open) | 68 | 0 |
+| cards delivered while a run was running | 0 | 0 |
+| cards held by a run until the student left (three card rows) | 360 | 455 |
+| cards held to the next entry (M6) | 42 | 88 |
+
+### E3.3 Rejected alternative for M9 (owner decision D17): S2 also on pages that reveal the claim only in part
+
+| figure | count (n) |
+|---|---|
+| suggest-S2 candidates the page test removes, page reveals in-part-only | 313 |
+| suggest-S2 candidates the page test removes, instruction-cannot-reveal | fewer than 5 |
+| suggest-S2 delivered with every fix on but the page test (M1 to M8, M9-narrow) | 546 |
+| suggest-S2 delivered with every fix on | 382 |
+
 ### E2.2 Situations: how often each holds, per page visit and per student
 
 | situation | what | rests on | visits (n) | share of 3400 visits | flag (design section 13: under 5% or over 60%) | students (n), of 306 | fires (n) |
 |---|---|---|---|---|---|---|---|
 | S8 | claim stated, nothing behind it | coded stand-in | 1068 | 31.4% |  | 274 | 1912 |
-| S2 | run ended or cut without the stance claim's evidence | coded stand-in + record | 1297 | 38.1% |  | 239 | 2913 |
+| S2 | run ended or cut without the stance claim's evidence | coded stand-in + record | 984 | 28.9% |  | 233 | 2244 |
 | S7 | seen-enough moment, no stance on the claim | record (+ coded for "no stance") | 394 | 11.6% |  | 160 | 1702 |
 | S9b | seen-enough moment for a claim with an earlier stance | coded stand-in + record | 401 | 11.8% |  | 156 | 865 |
 | S9 | of S9b, the earlier stance disagrees with the run | coded stand-in + record | 16 | 0.5% | under 5% | 12 | 30 |
@@ -145,7 +188,7 @@ Share of each page's visits in which the situation holds:
 | situation | a1p7 | a2p1 | a2p6 | a3p4 | a4p5 | a4p7 | a5p2 | a5p4 | a5p5 |
 |---|---|---|---|---|---|---|---|---|---|
 | S8 | 33.4% | 49.3% | 25.3% | 44.7% | 54.3% | 18.9% | 29.0% | 12.9% | 9.8% |
-| S2 | 38.8% | 48.0% | 47.7% | 22.0% | 40.5% | 34.0% | 54.3% | 23.3% | 33.8% |
+| S2 | 38.8% | 47.8% | 38.7% | 17.9% | 40.3% | 33.4% | 4.3% | 1.6% | 33.8% |
 | S7 | 4.1% | 31.1% | 7.2% | — | 6.2% | 8.9% | 1.9% | 19.2% | 27.9% |
 | S9b | 11.1% | 26.1% | 13.7% | 3.6% | 10.9% | 19.7% | 12.2% | — | 6.9% |
 | S9 | — | 0.0% | — | — | — | — | — | 0.0% | 0.0% |
@@ -160,7 +203,7 @@ Share of each page's visits in which the situation holds:
 
 S4 as proposed against S4 refined (the claim's display already showing counts as attention; the graph tab is open on load): proposed 480 visits (14.1%), 1809 moments; refined 307 visits (9.0%), 833 moments.
 
-Per student, all situations S1 to S9 summed: median 28, quartiles 10 to 45, over 306 students.
+Per student, all situations S1 to S9 summed: median 25, quartiles 10 to 43, over 306 students.
 
 ### E2.3 Moves against the budget (two engine moves a visit, one card, none while a run is in progress, 20 s of quiet)
 
@@ -168,7 +211,7 @@ Per student, all situations S1 to S9 summed: median 28, quartiles 10 to 45, over
 |---|---|---|---|---|---|---|---|---|---|---|
 | revisit-S9b | 507 | 351 | 0 | 83 | 58 | fewer than 5 | withheld | 0 | 0 | 351 |
 | pose-card-S7 | 937 | 190 | 0 | 617 | 93 | 7 | 30 | 0 | 0 | 190 |
-| suggest-S2 | 1409 | 546 | 0 | 543 | 237 | 36 | 47 | 0 | 0 | 546 |
+| suggest-S2 | 1090 | 382 | 0 | 435 | 209 | 32 | 32 | 0 | 0 | 382 |
 | point-display-S4 | 462 | 260 | 105 | 0 | 0 | 0 | 8 | 0 | 89 | 260 |
 | point-slider-S1 | 663 | 117 | 7 | 0 | 0 | 0 | 47 | 492 | 0 | 117 |
 | offer-first-run-P0 | 1730 | 456 | 47 | 0 | 0 | 0 | 42 | 1185 | 0 | 456 |
@@ -181,16 +224,16 @@ Engine moves delivered per visit (first come, first served):
 |---|---|---|---|---|---|
 | a1p7 | 389 | 220 | 117 | 52 | 221 |
 | a2p1 | 379 | 195 | 96 | 88 | 272 |
-| a2p6 | 388 | 217 | 115 | 56 | 227 |
-| a3p4 | 418 | 256 | 144 | 18 | 180 |
-| a4p5 | 385 | 192 | 148 | 45 | 238 |
+| a2p6 | 388 | 226 | 111 | 51 | 213 |
+| a3p4 | 418 | 264 | 140 | 14 | 168 |
+| a4p5 | 385 | 192 | 149 | 44 | 237 |
 | a4p7 | 371 | 204 | 105 | 62 | 229 |
-| a5p2 | 376 | 182 | 164 | 30 | 224 |
-| a5p4 | 318 | 227 | 81 | 10 | 101 |
+| a5p2 | 376 | 300 | 59 | 17 | 93 |
+| a5p4 | 318 | 231 | 79 | 8 | 95 |
 | a5p5 | 376 | 210 | 104 | 62 | 228 |
-| all | 3400 | 1903 | 1074 | 423 | 1920 |
+| all | 3400 | 2042 | 960 | 398 | 1756 |
 
-Candidates per visit before the budget: median 1, quartiles 0 to 2, 5708 in all. Per student, moves delivered: median 6, quartiles 2 to 10.
+Candidates per visit before the budget: median 1, quartiles 0 to 2, 5389 in all. Per student, moves delivered: median 5, quartiles 2 to 9.
 
 ### E2.4 Plan 014's chooser on the delivered moves (the claims menu: within reach, on the menu, usable now)
 
@@ -201,7 +244,7 @@ Readers as built (L1: natural ends only):
 |---|---|---|---|---|---|---|---|---|---|
 | revisit-S9b | none yet | 351 | 0 | 0 | withheld | 0 | 0 | 0 | fewer than 5 |
 | pose-card-S7 | pose:flood-card | 190 | 122 | 0 | 0 | withheld | 0 | 0 | fewer than 5 |
-| suggest-S2 | none yet | 546 | 0 | 252 | 0 | 0 | 32 | 205 | 57 |
+| suggest-S2 | none yet | 382 | 0 | 252 | 0 | 0 | 28 | 102 | 0 |
 | point-display-S4 | attend:hazbot | 260 | withheld | 0 | 0 | 0 | 0 | 0 | fewer than 5 |
 | point-slider-S1 | attend:hazbot | 117 | 117 | 0 | 0 | 0 | 0 | 0 | 0 |
 | offer-first-run-P0 | none yet | 456 | 0 | 456 | 0 | 0 | 0 | 0 | 0 |
@@ -212,7 +255,7 @@ Readers with seen-enough cuts (L3, B1):
 |---|---|---|---|---|---|---|---|---|---|
 | revisit-S9b | none yet | 351 | 0 | 0 | withheld | 0 | 0 | 0 | fewer than 5 |
 | pose-card-S7 | pose:flood-card | 190 | 122 | 0 | 0 | withheld | 0 | 0 | fewer than 5 |
-| suggest-S2 | none yet | 546 | 0 | 250 | 0 | 0 | 72 | 173 | 51 |
+| suggest-S2 | none yet | 382 | 0 | 250 | 0 | 0 | 55 | 77 | 0 |
 | point-display-S4 | attend:hazbot | 260 | withheld | 0 | 0 | 0 | 0 | 0 | fewer than 5 |
 | point-slider-S1 | attend:hazbot | 117 | 117 | 0 | 0 | 0 | 0 | 0 | 0 |
 | offer-first-run-P0 | none yet | 456 | 0 | 456 | 0 | 0 | 0 | 0 | 0 |
@@ -223,7 +266,7 @@ Readers with seen-enough cuts (L3, B1):
 |---|---|---|---|---|---|---|
 | revisit-S9b | 292 | 39 | 17 | fewer than 5 | 0 | 0 |
 | pose-card-S7 | 15 | 130 | 23 | 14 | 8 | 0 |
-| suggest-S2 | 420 | 64 | 61 | fewer than 5 | 0 | 0 |
+| suggest-S2 | 255 | 65 | 61 | fewer than 5 | 0 | 0 |
 | point-display-S4 | 144 | 30 | 63 | 21 | fewer than 5 | 0 |
 | point-slider-S1 | 0 | 0 | 0 | 0 | 0 | 117 |
 | offer-first-run-P0 | 0 | 0 | 0 | 0 | 0 | 456 |
@@ -234,7 +277,7 @@ Path position of the claim when the move was delivered:
 |---|---|---|---|---|---|---|---|---|
 | revisit-S9b | 0 | 0 | 0 | 0 | 194 | 154 | fewer than 5 | 0 |
 | pose-card-S7 | 0 | 0 | 0 | 0 | 125 | 65 | 0 | 0 |
-| suggest-S2 | 0 | 63 | 288 | 195 | 0 | 0 | 0 | 0 |
+| suggest-S2 | 0 | 57 | 232 | 93 | 0 | 0 | 0 | 0 |
 | point-display-S4 | 0 | 0 | 0 | 0 | 236 | 22 | fewer than 5 | 0 |
 | point-slider-S1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 117 |
 | offer-first-run-P0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 456 |
@@ -250,18 +293,18 @@ Per claim:
 | ST-F-008 | interaction | 10 | 0 | 61 | 0 |
 | ST-F-009 | mechanism | 0 | 7 | 0 | fewer than 5 |
 | ST-F-010 | effect | 0 | fewer than 5 | 0 | 0 |
-| ST-F-011 | condition | 39 | 5 | 64 | fewer than 5 |
+| ST-F-011 | condition | 39 | 5 | 65 | fewer than 5 |
 | ST-F-014 | effect | 70 | fewer than 5 | 31 | fewer than 5 |
 | ST-F-015 | condition | 0 | 75 | 0 | fewer than 5 |
-| ST-F-019 | effect | 24 | fewer than 5 | 85 | 16 |
+| ST-F-019 | effect | 24 | fewer than 5 | 55 | 16 |
 | ST-F-020 | effect | 0 | 0 | 0 | fewer than 5 |
 | ST-F-021 | mechanism | fewer than 5 | 7 | fewer than 5 | 20 |
-| ST-F-023 | effect | fewer than 5 | 0 | 33 | 0 |
-| ST-F-026 | effect | fewer than 5 | fewer than 5 | 29 | fewer than 5 |
+| ST-F-023 | effect | fewer than 5 | 0 | fewer than 5 | 0 |
+| ST-F-026 | effect | fewer than 5 | fewer than 5 | 0 | fewer than 5 |
 | ST-F-027 | condition | 0 | 11 | 0 | 0 |
 | ST-F-028 | whole | 0 | 8 | 0 | fewer than 5 |
 | ST-F-029 | condition | 0 | 27 | 0 | 22 |
-| ST-F-030 | effect | 0 | 0 | 115 | 0 |
+| ST-F-030 | effect | 0 | 0 | 38 | 0 |
 | ST-F-031 | interaction | 0 | fewer than 5 | 0 | fewer than 5 |
 | ST-F-032 | effect | 0 | 0 | 19 | 0 |
 
@@ -289,6 +332,9 @@ Path position of the claim on its page when the stance was taken:
 | partly | 369 | 138 | 435 | 101 | 20 | 12 | 27 | 1138 |
 
 The evidence request (after an agree or disagree):
+
+
+Of the requests "about a claim no Flood Explorer run can show", about ST-F-034 (which a run can show by the water-table line, the owner's A2b ruling (2)): fully 200 of 200; partly 18 of 18.
 
 | coding | asked (n) | about a claim no Flood Explorer run can show (n) | claim exposed before the stance (n) | of which the answer reports an observation (n) | nothing behind it (n) |
 |---|---|---|---|---|---|

@@ -131,6 +131,7 @@ const POS2 = ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'no page that can reveal
 T.push(table(['coding', ...POS2.map((p) => `${p} (n)`)], ['fully', 'partly'].map((c) => [c, ...POS2.map((p) => N(a.why[`byPosition|${c}`]?.[p] || 0))])));
 T.push('\nThe evidence request (after an agree or disagree):\n');
 const E = (c) => a.evidence[c] || {};
+if (a.h1) T.push(`\nOf the requests "about a claim no Flood Explorer run can show", about ST-F-034 (which a run can show by the water-table line, the owner's A2b ruling (2)): fully ${N(a.h1.noRunCanShowByClaim?.fully?.['ST-F-034'] || 0)} of ${N(a.evidence.fully?.claimNoRunHereCanShow || 0)}; partly ${N(a.h1.noRunCanShowByClaim?.partly?.['ST-F-034'] || 0)} of ${N(a.evidence.partly?.claimNoRunHereCanShow || 0)}.\n`);
 T.push(table(['coding', 'asked (n)', 'about a claim no Flood Explorer run can show (n)', 'claim exposed before the stance (n)', 'of which the answer reports an observation (n)', 'nothing behind it (n)'],
   ['fully', 'partly'].map((c) => [c, N(E(c).asked || 0), ...partition([E(c).claimNoRunHereCanShow || 0, E(c).exposedBefore || 0, E(c).nothingBehindIt || 0]).slice(0, 2), N(E(c).exposedBeforeAndReportsObservation || 0), partition([E(c).claimNoRunHereCanShow || 0, E(c).exposedBefore || 0, E(c).nothingBehindIt || 0])[2]])));
 T.push('\nWhere "nothing behind it" stances stood on the claim\'s path (the run the request\'s "I haven\'t seen it yet" would lead to):\n');
@@ -155,10 +156,13 @@ const CH = [];
 if (CHECKS) {
   const L = (d) => { const f = join(AN, CHECKS, d, 'e2-aggregates.json'); return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null; };
   const rows = [];
-  const row = (fix, what, expected, measured, met) => rows.push([fix, what, expected, measured, met === null ? 'not run' : met ? 'met' : '**not met**']);
+  const row = (fix, what, expected, measured, met) => rows.push([fix, what, expected, measured, met === 'superseded' ? 'superseded (amendment 2026-12-05)' : met === null ? 'not run' : met ? 'met' : '**not met**']);
   const sha = (d) => { const f = join(AN, CHECKS, d, 'e2-aggregates.json'); return existsSync(f) ? createHash('sha1').update(readFileSync(f)).digest('hex') : null; };
   const s0 = sha('none');
-  row('none', 'sha1 of e2-aggregates.json', 'a59e7b5b68977675ebf53bdad7c181985a6d39ac', s0 ?? '—', s0 === null ? null : s0 === 'a59e7b5b68977675ebf53bdad7c181985a6d39ac');
+  // Amendment 2026-12-05 (H1): commit 7008ba8 added "ST-F-042": "mechanism" to claimKinds (no count changed), so the
+  // no-fix anchor is 43a2ba1d… from that commit on; a59e7b5b… (E2's, and U0's at 9beaf01) is kept as superseded.
+  row('none (superseded)', 'sha1 of e2-aggregates.json, inputs before 7008ba8', 'a59e7b5b68977675ebf53bdad7c181985a6d39ac', s0 ?? '—', 'superseded');
+  row('none', 'sha1 of e2-aggregates.json, inputs from 7008ba8 on', '43a2ba1dc2f04df87e27096f2c8db1bccd79f583', s0 ?? '—', s0 === null ? null : s0 === '43a2ba1dc2f04df87e27096f2c8db1bccd79f583');
   const ev = (x, L, k) => Object.entries(x.chooser[L]?.[k] || {}).filter(([r]) => /evidenced/.test(r)).reduce((s, [, c]) => s + c, 0);
   const inBucket = (x, L, k, b) => Object.entries(x.chooser[L]?.[k] || {}).filter(([r]) => bucket(r) === b).reduce((s, [, c]) => s + c, 0);
   let x = L('M1');
@@ -173,8 +177,15 @@ if (CHECKS) {
   if (x) for (const [k, e] of Object.entries(exp2)) { const m = x.candidates[k]?.delivered || 0; row('M2', `${k}: delivered`, String(e), N(m), m === e && (x.priorityDelivered[k]?.delivered || 0) === e); }
   x = L('M3');
   if (x) {
-    for (const [c, e] of [['fully', 2539], ['partly', 1088]]) { const m = x.evidence[c]?.asked || 0; row('M3', `evidence request asked (${c})`, String(e), N(m), m === e); }
-    for (const c of ['fully', 'partly']) { const m = x.evidence[c]?.claimNoRunHereCanShow || 0; row('M3', `asked about a claim no Flood Explorer run can show (${c})`, '0', N(m), m === 0); }
+    for (const [c, e] of [['fully', 2739], ['partly', 1106]]) { const m = x.evidence[c]?.asked || 0; row('M3', `evidence request asked (${c})`, String(e), N(m), m === e); }
+    // Amendment 2026-12-05 (H1), by the orchestrator: ST-F-034 keeps the request (the owner's A2b ruling (2)); the
+    // check is the residual excluding ST-F-034. The first cells (2,539 / 1,088 / 0) are kept as superseded rows.
+    for (const [c, e] of [['fully', 2539], ['partly', 1088]]) row('M3 (superseded)', `evidence request asked (${c}): the harness's reading, not the product's`, String(e), N(x.evidence[c]?.asked || 0), 'superseded');
+    for (const c of ['fully', 'partly']) {
+      const m = x.evidence[c]?.claimNoRunHereCanShow || 0; const b = x.h1?.noRunCanShowByClaim?.[c] || {}; const f34 = b['ST-F-034'] || 0;
+      row('M3 (superseded)', `asked about a claim no Flood Explorer run can show (${c}), all claims`, '0', N(m), 'superseded');
+      row('M3', `asked about a claim no Flood Explorer run can show (${c}), excluding ST-F-034 [ST-F-034: ${N(f34)}]`, '0', N(m - f34), m - f34 === 0);
+    }
     for (const [c, e] of [['fully', 3073], ['partly', 1536]]) { const m = x.why[`answers|${c}`]?.answers || 0; row('M3', `"Why?" answers with a stance (${c})`, String(e), N(m), m === e); }
   }
   x = L('M4');
@@ -201,7 +212,14 @@ if (CHECKS) {
   x = L('M8');
   if (x) { const m = x.candidates['offer-first-run-P0']?.delivered || 0; row('M8', 'offer-first-run-P0 delivered', '503', N(m), m === 503); }
   x = L('M9');
-  if (x) for (const L2 of ['L1', 'L3']) { const m = inBucket(x, L2, 'suggest-S2', 'refused: page cannot reveal the claim'); row('M9', `${L2} suggest-S2: refused, page cannot reveal the claim`, '0', N(m), m === 0); }
+  if (x) {
+    for (const L2 of ['L1', 'L3']) { const m = inBucket(x, L2, 'suggest-S2', 'refused: page cannot reveal the claim'); row('M9', `${L2} suggest-S2: refused, page cannot reveal the claim`, '0', N(m), m === 0); }
+    // Amendment 2026-12-05: M9 = narrowing + reach's page test. Candidate components, per visit, distinct claims.
+    const e0 = L('none')?.candidates['suggest-S2']?.candidates; const nw = L('M9-narrow');
+    const s2 = x.h1.s2; const pt = Object.values(s2.pageTestOut).reduce((a, b) => a + b, 0); const m = x.candidates['suggest-S2']?.candidates || 0;
+    if (e0 !== undefined) row('M9', `suggest-S2 candidates = E2's ${e0} − narrowing removed ${s2.narrowRemoved} + narrowing added ${s2.narrowAdded} − page test removed ${pt}`, String(e0 - s2.narrowRemoved + s2.narrowAdded - pt), N(m), m === e0 - s2.narrowRemoved + s2.narrowAdded - pt);
+    if (nw) { const ref = ['L1', 'L3'].map((L2) => inBucket(nw, L2, 'suggest-S2', 'refused: page cannot reveal the claim')); row('M9', `page test removed (candidates) against the moves refused for that reason under the narrowing alone (delivered, L1 / L3)`, `${ref[0]} / ${ref[1]} (as phrased in the amendment)`, N(pt), pt === ref[0] && pt === ref[1]); }
+  }
   CH.push('\n### E3.0 Each fix alone against its regression check\n');
   CH.push(table(['fix', 'check', 'expected (plan 018)', 'measured', 'result'], rows));
   const sg = L('all+D7-signs')?.h1?.signs;
@@ -210,6 +228,37 @@ if (CHECKS) {
     CH.push(table(['what', 'count (n)', 'denominator (n)'], [
       ['S7 cards delivered that an approved sibling sign pair on the page would replace', N(sg.s7DeliveredWithAPair), `${N(sg.s7Delivered)} S7 cards delivered`],
       ['S7 candidates with such a pair', N(sg.s7CandidatesWithAPair), `${N(sg.s7Candidates)} S7 candidates`],
+    ]));
+  }
+}
+
+if (CHECKS) {
+  const L = (d) => { const f = join(AN, CHECKS, d, 'e2-aggregates.json'); return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null; };
+  const a1 = L('all'), a2 = L('all+D8-strict'), a3 = L('M1+M2+M3+M4+M5+M6+M7+M8+M9-narrow');
+  if (a1 && a2) {
+    CH.push('\n### E3.2 H2\'s regression values: every fix on, with the product\'s pause rule (D8-strict)\n');
+    CH.push('E2\'s harness treats every pause, and a run left open, as "not running". `D8-strict` holds a card while the page\'s run is open unless it was paused past the peak (C4 with D8). The right-hand column is what H2, run through the product\'s scheduler, must reproduce.\n');
+    const K = ['revisit-S9b', 'pose-card-S7', 'suggest-S2', 'point-display-S4', 'point-slider-S1', 'offer-first-run-P0'];
+    const rw = (label, f) => [label, N(f(a1)), N(f(a2))];
+    CH.push(table(['figure', 'all (n)', 'all + D8-strict (n)'], [
+      ...K.map((k) => rw(`${k}: candidates`, (a) => a.candidates[k]?.candidates || 0)),
+      ...K.map((k) => rw(`${k}: delivered`, (a) => a.candidates[k]?.delivered || 0)),
+      rw('moves delivered, all kinds', (a) => K.reduce((t, k) => t + (a.candidates[k]?.delivered || 0), 0)),
+      rw('cards delivered at a pause past the peak', (a) => a.h1.cardsDeliveredAtAPause.pastThePeak),
+      rw('cards delivered at a pause not past the peak (or a run left open)', (a) => a.h1.cardsDeliveredAtAPause.notPastThePeak),
+      rw('cards delivered while a run was running', (a) => a.cardsDuringRun),
+      rw('cards held by a run until the student left (three card rows)', (a) => ['revisit-S9b', 'pose-card-S7', 'suggest-S2'].reduce((t, k) => t + (a.candidates[k]?.['suppressed: a run in progress until the student left'] || 0), 0)),
+      rw('cards held to the next entry (M6)', (a) => a.h1.heldToTheNextEntry),
+    ]));
+  }
+  if (a1 && a3) {
+    CH.push('\n### E3.3 Rejected alternative for M9 (owner decision D17): S2 also on pages that reveal the claim only in part\n');
+    const pt = a1.h1.s2.pageTestOut;
+    CH.push(table(['figure', 'count (n)'], [
+      ['suggest-S2 candidates the page test removes, page reveals in-part-only', N(pt['in-part-only'] || 0)],
+      ['suggest-S2 candidates the page test removes, instruction-cannot-reveal', N(pt['instruction-cannot-reveal'] || 0)],
+      ['suggest-S2 delivered with every fix on but the page test (M1 to M8, M9-narrow)', N(a3.candidates['suggest-S2']?.delivered || 0)],
+      ['suggest-S2 delivered with every fix on', N(a1.candidates['suggest-S2']?.delivered || 0)],
     ]));
   }
 }
