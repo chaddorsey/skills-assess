@@ -699,7 +699,12 @@ export function mountActions(
         const region = bridge.region(target.region);
         if (!region) return null;
         const p = bridge.projectCell(region.centroid);
-        return p && p.visible ? { x: p.x, y: p.y } : null;
+        if (!p || !p.visible) return null;
+        // Plan 013 (the owner's answer m3): a place under the simulation's own
+        // controls (flood's time display, its bottom bar) is refused like one
+        // off the view; only for the regions the locator calls coverable.
+        if (bridge.regionCovered(target.region, { x: p.x, y: p.y })) return null;
+        return { x: p.x, y: p.y };
       }
       case "graph":
         // Plan 004 amendment 88(b): a graph target is read from the simulation's

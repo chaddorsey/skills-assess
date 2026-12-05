@@ -173,7 +173,7 @@ code refuses there):
 | Target kind | Wildfire | Flood | Connected Bio |
 |---|---|---|---|
 | a control | 13 id(s): lookAt, pointAt, pulse, cover, hold | 17 id(s): lookAt, pointAt, pulse; not cover, hold | 5 id(s): lookAt, pointAt, pulse; not cover, hold |
-| a region of the model | 5 id(s): lookAt, pointAt, view, highlight | 3 id(s): lookAt, pointAt; not view, highlight | **none** |
+| a region of the model | 5 id(s): lookAt, pointAt, view, highlight | 17 id(s): lookAt, pointAt; not view, highlight | **none** |
 | a graph series or point | 3 id(s): lookAt, pointAt, openGraph, setGraphRange, highlightGraph | 1 id(s): lookAt, pointAt; not openGraph, setGraphRange, highlightGraph | **none** |
 | a run | runs derived with engine facts; no action targets a run | runs derived, no facts; no action targets a run | **none**: no run is derived |
 | a saved run (plan 005) | **none** (plan 005 not built) | **none** (plan 005 not built) | **none** (plan 005 not built) |

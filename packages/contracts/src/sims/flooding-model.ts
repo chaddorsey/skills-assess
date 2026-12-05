@@ -75,7 +75,19 @@ export const FLOOD_ANCHORS = {
 
 // The map's gauge markers, as regions (one each; drawn only when the page has
 // that gauge's tab). Located by `packages/sim-host/src/sims/flooding-model/`.
-export const FLOOD_REGION_NAMES = ["gauge-1", "gauge-2", "gauge-3"] as const;
+// Plan 013, unit N1 (the owner's answers m1 and m2 of 2026-12-05): then the
+// river at each gauge's site (`river-at-gauge-N`, the preset's own
+// `riverGauge` point, on every page), then the eleven points of interest drawn
+// on the period maps (`poi-<label>`, each id from its pin's own label, measured
+// in `docs/completion/013-N0.md`). Located by `places.ts` in that folder.
+// Names are appended only; an approved id never changes.
+export const FLOOD_REGION_NAMES = [
+  "gauge-1", "gauge-2", "gauge-3",
+  "river-at-gauge-1", "river-at-gauge-2", "river-at-gauge-3",
+  "poi-general-store",
+  "poi-brookside-university", "poi-retirement-village", "poi-bend-elementary", "poi-grocery-store", "poi-hospital", "poi-airport",
+  "poi-3d-movie-theater", "poi-silver-high-school", "poi-riverdale-mall", "poi-amusement-park",
+] as const;
 
 // The Graph tab's one line, "Total Flood Area vs. Time" (FLOOD §5). Its zone
 // is its position here, from 1.

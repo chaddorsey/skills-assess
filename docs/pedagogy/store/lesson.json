@@ -3197,13 +3197,17 @@
       "AddRemoveLeveeModeDisabled",
       "AddRemoveLeveeModeEnabled",
       "LeveeAdded",
+      "MapLayerChanged",
+      "PlacesLayerShow",
       "RainIntensityUpdated",
+      "SidePanelTabChanged",
       "SimulationEnded",
       "SimulationMouseEnter",
       "SimulationRestarted",
       "SimulationStarted",
       "SimulationStopped",
-      "StormDurationUpdated"
+      "StormDurationUpdated",
+      "TimeSliderChanged"
      ]
     }
    ],
@@ -3370,13 +3374,17 @@
       "AddRemoveLeveeModeDisabled",
       "AddRemoveLeveeModeEnabled",
       "LeveeAdded",
+      "MapLayerChanged",
+      "PlacesLayerShow",
       "RainIntensityUpdated",
+      "SidePanelTabChanged",
       "SimulationEnded",
       "SimulationMouseEnter",
       "SimulationRestarted",
       "SimulationStarted",
       "SimulationStopped",
-      "StormDurationUpdated"
+      "StormDurationUpdated",
+      "TimeSliderChanged"
      ]
     }
    ],
@@ -3581,13 +3589,17 @@
       "AddRemoveLeveeModeDisabled",
       "AddRemoveLeveeModeEnabled",
       "LeveeAdded",
+      "MapLayerChanged",
+      "PlacesLayerShow",
       "RainIntensityUpdated",
+      "SidePanelTabChanged",
       "SimulationEnded",
       "SimulationMouseEnter",
       "SimulationRestarted",
       "SimulationStarted",
       "SimulationStopped",
-      "StormDurationUpdated"
+      "StormDurationUpdated",
+      "TimeSliderChanged"
      ]
     }
    ],
@@ -3809,13 +3821,17 @@
       "AddRemoveLeveeModeDisabled",
       "AddRemoveLeveeModeEnabled",
       "LeveeAdded",
+      "MapLayerChanged",
+      "PlacesLayerShow",
       "RainIntensityUpdated",
+      "SidePanelTabChanged",
       "SimulationEnded",
       "SimulationMouseEnter",
       "SimulationRestarted",
       "SimulationStarted",
       "SimulationStopped",
-      "StormDurationUpdated"
+      "StormDurationUpdated",
+      "TimeSliderChanged"
      ]
     }
    ],
@@ -3987,13 +4003,17 @@
       "AddRemoveLeveeModeDisabled",
       "AddRemoveLeveeModeEnabled",
       "LeveeAdded",
+      "MapLayerChanged",
+      "PlacesLayerShow",
       "RainIntensityUpdated",
+      "SidePanelTabChanged",
       "SimulationEnded",
       "SimulationMouseEnter",
       "SimulationRestarted",
       "SimulationStarted",
       "SimulationStopped",
-      "StormDurationUpdated"
+      "StormDurationUpdated",
+      "TimeSliderChanged"
      ]
     }
    ],
@@ -4166,13 +4186,17 @@
       "AddRemoveLeveeModeDisabled",
       "AddRemoveLeveeModeEnabled",
       "LeveeAdded",
+      "MapLayerChanged",
+      "PlacesLayerShow",
       "RainIntensityUpdated",
+      "SidePanelTabChanged",
       "SimulationEnded",
       "SimulationMouseEnter",
       "SimulationRestarted",
       "SimulationStarted",
       "SimulationStopped",
-      "StormDurationUpdated"
+      "StormDurationUpdated",
+      "TimeSliderChanged"
      ]
     }
    ],
@@ -4330,13 +4354,17 @@
       "AddRemoveLeveeModeDisabled",
       "AddRemoveLeveeModeEnabled",
       "LeveeAdded",
+      "MapLayerChanged",
+      "PlacesLayerShow",
       "RainIntensityUpdated",
+      "SidePanelTabChanged",
       "SimulationEnded",
       "SimulationMouseEnter",
       "SimulationRestarted",
       "SimulationStarted",
       "SimulationStopped",
-      "StormDurationUpdated"
+      "StormDurationUpdated",
+      "TimeSliderChanged"
      ]
     }
    ],
@@ -4502,13 +4530,17 @@
       "AddRemoveLeveeModeDisabled",
       "AddRemoveLeveeModeEnabled",
       "LeveeAdded",
+      "MapLayerChanged",
+      "PlacesLayerShow",
       "RainIntensityUpdated",
+      "SidePanelTabChanged",
       "SimulationEnded",
       "SimulationMouseEnter",
       "SimulationRestarted",
       "SimulationStarted",
       "SimulationStopped",
-      "StormDurationUpdated"
+      "StormDurationUpdated",
+      "TimeSliderChanged"
      ]
     }
    ],
@@ -4659,13 +4691,17 @@
       "AddRemoveLeveeModeDisabled",
       "AddRemoveLeveeModeEnabled",
       "LeveeAdded",
+      "MapLayerChanged",
+      "PlacesLayerShow",
       "RainIntensityUpdated",
+      "SidePanelTabChanged",
       "SimulationEnded",
       "SimulationMouseEnter",
       "SimulationRestarted",
       "SimulationStarted",
       "SimulationStopped",
-      "StormDurationUpdated"
+      "StormDurationUpdated",
+      "TimeSliderChanged"
      ]
     }
    ],

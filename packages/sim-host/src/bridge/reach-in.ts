@@ -131,6 +131,11 @@ export interface ReachIn {
   find(locator: AnchorLocator): Reach<Element | null>;
   // The simulation's `<canvas>` rectangle, in the iframe's own viewport pixels.
   canvasRect(): Reach<Rect>;
+  // PLAN 013 ADDITION (the owner's answer m3): whether the topmost element at
+  // a point (the iframe's own viewport pixels) is that canvas, i.e. none of the
+  // simulation's own controls is drawn over the map there. Read only
+  // (`elementFromPoint`); false outside the document's viewport.
+  canvasShownAt(x: number, y: number): Reach<boolean>;
   status(): Reach<SimStatus>;
   // PLAN 004, S7: the live model once its data is ready (see LiveModel). For a
   // simulation's own reader (wildfire's cell state, `../sims/wildfire-model/`).
@@ -372,6 +377,15 @@ export function createReachIn(iframe: HTMLIFrameElement): ReachIn {
       const r = canvas.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return no("no-canvas");
       return ok({ x: r.left, y: r.top, width: r.width, height: r.height });
+    },
+
+    canvasShownAt(x, y) {
+      const d = doc();
+      if (!d.ok) return d;
+      // The same canvas as canvasRect; the test N0's probe used ("seen").
+      const canvas = d.value.querySelector('canvas[data-engine^="three.js"]') ?? d.value.querySelector("canvas");
+      if (!canvas) return no("no-canvas");
+      return ok(d.value.elementFromPoint(x, y) === canvas);
     },
 
     status() {

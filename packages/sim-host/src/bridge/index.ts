@@ -36,6 +36,7 @@ import type {
   GraphRangeControl,
   GraphSnapshot,
   HighlightRequest,
+  Point,
   Projected,
   Region,
   RegionRef,
@@ -94,6 +95,11 @@ export interface Bridge {
   regions(): readonly Region[];
   // One region; an omitted index means 0. Null when there is none.
   region(ref: RegionRef): Region | null;
+  // Plan 013 (the owner's answer m3): true when the region is one its locator
+  // calls coverable and `point` (host-page viewport pixels, where the region
+  // projects) lies under one of the simulation's own controls rather than its
+  // canvas. False for every other region, and while the frame cannot be read.
+  regionCovered(ref: RegionRef, point: Point): boolean;
 
   // A cell (its terrain vertex, at the cell's elevation) in viewport pixels.
   projectCell(cell: CellRef): Projected | null;
@@ -290,6 +296,12 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
     readCellState: () => parts.regions?.cellState?.(reach) ?? null,
     regions,
     region: (ref) => findRegion(regions(), ref),
+    regionCovered(ref, point) {
+      if (!parts.regions?.coverable?.(ref.name)) return false;
+      const frame = reach.frameRect();
+      const shown = reach.canvasShownAt(point.x - frame.x, point.y - frame.y);
+      return shown.ok && !shown.value;
+    },
     projectCell: (cell) => projectCell(reach, cell),
     projectCells: (cells) => projectCells(reach, cells),
     camera: {
