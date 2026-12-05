@@ -20,12 +20,15 @@ function claimSeen() {
   return Object.fromEntries([...m[1].matchAll(/"(ST-F-\d{3})": "([A-E])"/g)].map((x) => [x[1], x[2]]));
 }
 
-test('the generated table\'s seenEnough equals the harness\'s CLAIM_SEEN for its 22 claims, plus ST-F-034; no other record has one', () => {
+test('the generated table\'s seenEnough equals the harness\'s CLAIM_SEEN for its 22 claims, plus ST-F-034 and ST-F-042 (= ST-F-032\'s); no other record has one', () => {
   const seen = claimSeen();
   assert.equal(Object.keys(seen).length, 22);
   const map = build().find((t) => t.sim === F).map;
   const got = Object.fromEntries(map.claims.filter((c) => c.seenEnough !== undefined).map((c) => [c.id, c.seenEnough]));
-  assert.deepEqual(got, { ...seen, 'ST-F-034': 'water-table-at-surface' });
+  // Amendment 2026-12-05 (F1), by the orchestrator: + ST-F-042, given ST-F-032's condition (its reveal reads the same
+  // flooded-acres line after the rain ends); the harness's own table is not changed (it has no ST-F-042 stances).
+  assert.equal(seen['ST-F-032'], 'C');
+  assert.deepEqual(got, { ...seen, 'ST-F-034': 'water-table-at-surface', 'ST-F-042': seen['ST-F-032'] });
   // The committed table says the same (one record's line, as written).
   assert.match(read('packages/contracts/src/claims/claim-map.ts'), /"id":"ST-F-032"[^\n]*"seenEnough":"C"/);
   // Wildfire records carry no seenEnough.

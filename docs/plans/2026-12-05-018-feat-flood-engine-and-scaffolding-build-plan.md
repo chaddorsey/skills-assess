@@ -851,6 +851,16 @@ Recorded by the build agent (Claude Opus 5.5) on the orchestrator's (Claude Fabl
   `placeConfirmedBy` when the owner confirms a place. *Rejected:* showing approved-reuse words without `drafts=1` (W0 as
   first built), because the owner had approved the words, not their new place.
 
+## Amendment 2026-12-05 (F1), by the orchestrator
+
+Recorded by the build agent (Claude Opus 5.5) on the orchestrator's (Claude Fable 5.2) review of unit F1
+(`docs/completion/018-F1.md`). **ST-F-042** (ST-F-032's reason, entered by unit 015-F2 after the offline harness's
+table was made) **gets ST-F-032's seen-enough condition, C** (flooded after the rain stopped), because its reveal
+reads the same flooded-acres line after the rain ends. F1's rule becomes "the harness's `CLAIM_SEEN` plus ST-F-034
+(water-table-at-surface) plus ST-F-042 (= ST-F-032's)", entered through `reveal-flood.json` and the generator, and
+F1's test asserts it. The harness's own `CLAIM_SEEN` (`e2-offline.test.ts`) is not changed: the converted records
+hold no ST-F-042 stances.
+
 ## Owner decisions needed (each with a recommendation)
 
 - **D1. A stance with no run.** Let Agree and Disagree be saved with "None of these" or "I haven't seen it yet" (a new

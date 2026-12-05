@@ -21,7 +21,7 @@
   "availableOn is derived from the page tables by scripts/pedagogy-reveal.mjs and checked to be equal: offers all where the page offers every value, tool, display and zone arrangement needed; offers part where exactly one of them is missing (missing names it).",
   "cannotShow quotes the source that says the model lacks the view (a tested_by needs or none_possible). settles (unknown claims only, the owner's ruling on G1's question 2) is a measurement someone could take in the running simulation, never a prediction.",
   "basis per field: data (file, key and a quote that the check finds in the file), reading (with a reason), or derived (availableOn only).",
-  "seenEnough (flood only; plan 018 unit F1, docs/completion/018-F1.md): the moment a run has shown enough of the claim, one of A (past the flood's peak), B (past the peak and still flooded), C (flooded after the rain stopped), D (the flood came and went), E (past the peak with a gauge above its baseline), as the design's section 4.1 defines them (docs/design/2026-12-05-flood-engine-and-scaffolding-design.md; B1 section 2), or water-table-at-surface (the gauge's water-table line at the top of the ground, ST-F-034). The values are the offline harness's CLAIM_SEEN (apps/activity/src/sims/flooding-model/data-replay/e2-offline.test.ts) for its 22 claims, unchanged, plus ST-F-034. Absent where no condition is set (ST-F-002, which its counterpart reveals; ST-F-035 and 036, which cannot be shown; ST-F-042, entered after the harness's table). Nothing reads the field yet (unit F2 will)."
+  "seenEnough (flood only; plan 018 unit F1, docs/completion/018-F1.md): the moment a run has shown enough of the claim, one of A (past the flood's peak), B (past the peak and still flooded), C (flooded after the rain stopped), D (the flood came and went), E (past the peak with a gauge above its baseline), as the design's section 4.1 defines them (docs/design/2026-12-05-flood-engine-and-scaffolding-design.md; B1 section 2), or water-table-at-surface (the gauge's water-table line at the top of the ground, ST-F-034). The values are the offline harness's CLAIM_SEEN (apps/activity/src/sims/flooding-model/data-replay/e2-offline.test.ts) for its 22 claims, unchanged, plus ST-F-034. Absent where no condition is set (ST-F-035 and 036, which cannot be shown); ST-F-002 has the harness's B although its counterpart reveals it. ST-F-042 is not in the harness's table, which was built before it was entered and has no ST-F-042 stances, and is given ST-F-032's C by the orchestrator's amendment 2026-12-05 (F1), since its reveal reads the same flooded-acres line after the rain ends; the harness's own table is not changed. Nothing reads the field yet (unit F2 will)."
  ],
  "named": [
   {
@@ -3752,6 +3752,7 @@
   },
   {
    "id": "ST-F-042",
+   "seenEnough": "C",
    "comparison": "within-run",
    "vary": [],
    "hold": [],
