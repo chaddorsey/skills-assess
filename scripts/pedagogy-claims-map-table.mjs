@@ -10,7 +10,8 @@
 // What is copied: ids, kinds, the relation's causes, outcome and condition variable, truth in the model, the
 // counterparts' ids, the reveal conditions (vary with together and either, hold, read without its plain words,
 // minimumRuns, availableOn; a vary item's anyTwo is not copied: the fold already lists each pair of different groups),
-// cannotShow and partCannotShow reasons, and each experience's detectability with its `after` or `never`. Plain
+// cannotShow and partCannotShow reasons, the pages of instructionCannotReveal (plan 015 015-F1), and each
+// experience's detectability with its `after` or `never`. Plain
 // words, notes, flags and bases are not copied: nothing here is shown to a student.
 //
 // Fails (exit 1), naming the record, if:
@@ -66,6 +67,7 @@ export function revealOf(entry, ids, label) {
     minimumRuns: entry.minimumRuns,
     availableOn: (entry.availableOn || []).map((a) => ({ page: a.page, offers: a.offers, missing: [...(a.missing || [])] })),
     partCannotShow: partOf(entry.partCannotShow),
+    instructionCannotReveal: (entry.instructionCannotReveal || []).map((c) => String(c.page)),
   };
 }
 

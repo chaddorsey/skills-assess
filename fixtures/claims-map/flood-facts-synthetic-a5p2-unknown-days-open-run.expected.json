@@ -291,31 +291,19 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 1,
-                "startedSeq": 3,
-                "endedSeq": 4,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            }
-          ],
+          "pieces": [],
           "limits": [
             {
               "what": "time period",
               "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
               "seqs": []
+            },
+            {
+              "what": "time-period arms not all seen",
+              "reason": "Runs in an arm of this claim's design were made in present only; it compares past, present, and past has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: \"Evidence for time-period claims says which arm it is; a claim needs both arms.\"), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.",
+              "seqs": [
+                3
+              ]
             }
           ]
         },
@@ -350,67 +338,21 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 1,
-                "startedSeq": 3,
-                "endedSeq": 4,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 2,
-                "startedSeq": 6,
-                "endedSeq": 7,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 3,
-                "startedSeq": 9,
-                "endedSeq": 10,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            }
-          ],
+          "pieces": [],
           "limits": [
             {
               "what": "time period",
               "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
               "seqs": []
+            },
+            {
+              "what": "time-period arms not all seen",
+              "reason": "Runs in an arm of this claim's design were made in present only; it compares past, present, future, and past, future has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: \"Evidence for time-period claims says which arm it is; a claim needs both arms.\"), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.",
+              "seqs": [
+                3,
+                6,
+                9
+              ]
             }
           ]
         },
@@ -467,14 +409,9 @@
           "limits": []
         },
         "produced": {
-          "derivable": false,
-          "reasons": [
-            {
-              "what": "levees placed on one bank",
-              "reason": "A run records each levee's x, y and river-bank segment index (plan 011 D3), not which bank of the river it is on; no table in the code maps a position or segment to a bank (G3's question 11 left reading positions as these descriptions to G6).",
-              "seqs": []
-            }
-          ]
+          "derivable": true,
+          "pieces": [],
+          "limits": []
         },
         "consulted": {
           "derivable": true,
@@ -535,14 +472,9 @@
           "limits": []
         },
         "produced": {
-          "derivable": false,
-          "reasons": [
-            {
-              "what": "levees placed on one bank",
-              "reason": "A run records each levee's x, y and river-bank segment index (plan 011 D3), not which bank of the river it is on; no table in the code maps a position or segment to a bank (G3's question 11 left reading positions as these descriptions to G6).",
-              "seqs": []
-            }
-          ]
+          "derivable": true,
+          "pieces": [],
+          "limits": []
         },
         "consulted": {
           "derivable": false,
@@ -604,31 +536,19 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 1,
-                "startedSeq": 3,
-                "endedSeq": 4,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            }
-          ],
+          "pieces": [],
           "limits": [
             {
               "what": "time period",
               "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
               "seqs": []
+            },
+            {
+              "what": "time-period arms not all seen",
+              "reason": "Runs in an arm of this claim's design were made in present only; it compares present, future, and future has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: \"Evidence for time-period claims says which arm it is; a claim needs both arms.\"), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.",
+              "seqs": [
+                3
+              ]
             }
           ]
         },
@@ -658,65 +578,20 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 1,
-                "startedSeq": 3,
-                "endedSeq": 4,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "rain-amount",
-                  "value": "heavy"
-                },
-                {
-                  "id": "starting-water-level",
-                  "value": "high"
-                },
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p2",
-                "run": 2,
-                "startedSeq": 6,
-                "endedSeq": 7,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "rain-amount",
-                  "value": "extreme"
-                },
-                {
-                  "id": "starting-water-level",
-                  "value": "high"
-                },
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            }
-          ],
+          "pieces": [],
           "limits": [
             {
               "what": "time period",
               "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
               "seqs": []
+            },
+            {
+              "what": "time-period arms not all seen",
+              "reason": "Runs in an arm of this claim's design were made in present only; it compares present, future, and future has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: \"Evidence for time-period claims says which arm it is; a claim needs both arms.\"), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.",
+              "seqs": [
+                3,
+                6
+              ]
             }
           ]
         },

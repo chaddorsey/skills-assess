@@ -12,6 +12,7 @@ export * from "./sims/flood-page-table";
 export * from "./sims/flood-facts";
 export * from "./sims/flood-snapshot";
 export * from "./sims/flood-time-course";
+export * from "./sims/flood-levee-banks";
 export * from "./sims/connected-bio-spaces";
 export * from "./sims/wildfire-page-table";
 export * from "./statements/wildfire";

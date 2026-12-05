@@ -542,6 +542,55 @@ rests on the pilot and re-pilot (six questions) and the eight second-pass batche
 is not yet measured, and each analysis document must say so. Activities 1 and 2 are complete; findings about
 activities 3 to 5 are from samples (their size stated) and are provisional until coding resumes.
 
+## The owner's direction on the design, the concept map, and the review page, 2026-12-05 (recorded by the orchestrator)
+
+1. On the first draft of the design (`docs/design/2026-12-05-flood-engine-and-scaffolding-design.md`), the owner,
+   verbatim: "And make sure we're taking Amy's framework and the systems reasoning into account along with the
+   critical thinking -- I think we have both, but our engine may push toward one or another. And we need to consider
+   where and how students are introduced to the various concepts as they move through an open-format exploration
+   design." The design was revised the same day (commit `7425775`: sections 2a and 6a, claim kinds in section 6).
+2. Then, verbatim: "Definitely do the concept mapping / knowledge graphing before we get much farther. Also inventory
+   the other content students are exposed to, the information involved, and where it fits in the concept map /
+   knowledge graph. We want to determine in particular what ideas will not come from the simulations themselves but
+   are critical and/or prerequisite for understanding/interpreting the simulation and the phenomena and what
+   consequently we need to do to provide that information to students in a form that is organic and doesn't break
+   flow but ensures that they get what they need in their exploration and journey." This is **unit E1b**, started
+   2026-12-05: `docs/analysis/flood-data/E1b-concept-map.md`, `tools/flood-data/concept-map.json`. **Units E2 and E3
+   do not start until E1b is reviewed**, and the design's sections 6 and 6a are revised from it.
+3. The owner asked for a page to answer open decisions on, then: "Based on the above revisions, make any changes
+   needed in the Open Decisions document and republish so I'm not answering things that aren't relevant or useful".
+   The page (https://claude.ai/artifact/Mz9ezk9AwrKL5DgLhcXaCc, collection `answers`) now holds twenty decisions.
+   Removed as waiting on the concept map: how concepts are introduced; outside material; how "within reach" works;
+   A1's four smaller candidate claims. Removed as settled by the offline check first: the budget and narrowing; the
+   trigger names. **Decided by the orchestrator, for the owner to overrule** (stated on the page): fill-in 22377 is
+   scored with the key's two values swapped (as the teacher edition has them) and a 10% tolerance (under the literal
+   key no student is correct; `C1-keyed-items.md`); multi-select 22375 is scored by its one distinguishing option;
+   image question 22394 (no text in any answer) is left out of text coding; the water-table proxy for saturation
+   stays alongside the Lab model (the owner's earlier ruling). Answers on the page are not yet read back.
+
+## The owner's answers to the 38 open decisions, 2026-12-05 (recorded by unit E1c)
+
+The owner answered the review page's 38 open decisions and said in chat: "Open decisions answered. Holding on the model
+integration for the time being." The answers were read back from the page's store the same day and are recorded,
+with each item as it was proposed and the owner's notes verbatim, in **`docs/completion/OWNER-ANSWERS-2026-12-05.md`**;
+that file, not this section, is the record. In short:
+
+- **Two answers change the design:** e1, "The interface asks -- the robot is a wordless guide and encourager."; e2,
+  "Make sure we're asking \"Why?\" in all these cases including the beginning. We want to hear at least something from
+  students about rationale." Every other answer accepts the recommendation (e3, e6, e7 for the build plan, e10; c1 to
+  c9; d1 to d5 split as recommended; l1 to l6; f1, f2 (ST-F-040 kept on hold), f4 to f7, k3; m1 to m4; p1).
+- **e9:** "Run the check on what exists": unit E2 runs on the coding that exists; coding stays on hold and resumes only
+  if a decision depends on activities 3 to 5.
+- **Plan 017 is on hold** by the owner's word above; nothing in it starts.
+- **E1b counts as reviewed** through answers c1 to c9 and d1 to d5, so E2 and E3 may start (the hold in "The owner's
+  direction on the design, the concept map, and the review page", item 2, is lifted).
+- **Unit E1c** (done 2026-12-05; `docs/completion/015-E1c.md`) revised the design
+  (`docs/design/2026-12-05-flood-engine-and-scaffolding-design.md`) for every answer, recorded k3 in the rubric for
+  question 22366 (`tools/flood-data/rubrics/content-mc.mjs`, reading `owner-k3`), and listed what the committed keyed
+  aggregates would change under k3 without recomputing them. **Unit E2** (`docs/completion/015-E2.md`) ran the offline
+  check against the revised design: `docs/analysis/flood-data/E2-offline-check.md`.
+- Still owed to the owner: the student-facing wording listed in the design's section 17 (all DRAFT).
+
 ## Completion metrics (checkable without judgment)
 
 - A0: the four headline counts equal ORIENTATION's or each difference has a query that explains it.

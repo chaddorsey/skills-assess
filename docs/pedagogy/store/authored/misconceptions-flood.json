@@ -65,7 +65,8 @@
    "tested_by": [
     {
      "sim": "flooding-model",
-     "experiment": "Run the same storm on the past Silverton map and the present Silver City map; the river and the rain falling on it are similar, but the land around it is paved in one, so the flooded acres on the graph differ. That change can only come from rain falling on the land.",
+     "needs": "a model in which rain lands on the ground and can run off it into the river (the flood simulation adds no rain to any land cell's surface)",
+     "experiment": "Run the same storm on the past Silverton map and the present Silver City map and compare the flooded acres on the graph. In this simulation the difference does not come from rain falling on the land: the storm raises every cell's saturation by one amount, wherever the cell is, and only river cells overflow onto the land (upstream flooding-model src/models/engine/flooding-engine.ts addWater; calc-water-depth-shader.glsl does the same on the GPU). The two maps load their own elevation, river and permeability pictures (src/presets.ts getSilverCityPreset), and a cell's permeability drains the floodwater standing on it (flooding-engine.ts removeWater), so the difference comes from the land's shape and permeability acting on water from the river. No run can show whether rain on the land raises the river. (Corrected 2026-12-05, plan 015 unit 015-F1, the owner's answer f7-stored-test; before, this test said the difference came only from rain on the land, which the code contradicts.)",
      "actions": [
       "pointAt",
       "pulse"

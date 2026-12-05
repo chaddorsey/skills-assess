@@ -23,6 +23,7 @@ import { writeFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { PNG } from "pngjs";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 interface Point { x: number; y: number }
 interface Rect { x: number; y: number; width: number; height: number }
@@ -149,7 +150,7 @@ test("the graph: Hazbot opens it (attributed), points at a line, and lights it i
     await sim.locator('[data-testid="spark-button"]').click();
     await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
     const at = await h<Point>(page, "bridge.projectCell", spark);
-    await page.mouse.click(at.x, at.y);
+    await clickAsStudent(page, at.x, at.y);
     if (OUT) await page.screenshot({ path: `${OUT}/spark-${spark.x}.png` });
     // Placed within a cell of where the student clicked (the click lands on the cell's vertex).
     await expect
@@ -283,9 +284,15 @@ test("the graph: Hazbot opens it (attributed), points at a line, and lights it i
 
   // ---- Unit E11 (plan amendment 58): setGraphRange presses the range control ----
   // Back to the recent view, as a student; then Hazbot shows all the data.
+  const togglesBeforeRecent = (await rangeToggles()).length;
   await sim.getByText("Show Recent Data", { exact: true }).click();
   await expect.poll(async () => (await h<any>(page, "bridge.graph.range")).range).toBe("recent");
   await expect.poll(async () => (await h<any>(page, "bridge.graph.read")).allData).toBe(false);
+  // The press's own GraphDataRangeToggled reaches the record after the chart
+  // has changed. With Chrome running natively it had not arrived when
+  // togglesBefore was counted below (2026-12-05: then 3 toggles where 2 were
+  // expected; docs/completion/E2E-SPEED-2026-12-05.md), so wait for it here.
+  await expect.poll(async () => (await rangeToggles()).length).toBe(togglesBeforeRecent + 1);
   expect((await rangeToggles()).at(-1), "the student's second press is the student's too").toMatchObject({ actor: "student", causeSeq: null });
   const togglesBefore = (await rangeToggles()).length;
   // Dispatch, and read the graph in the same task as the press (for E11.md:

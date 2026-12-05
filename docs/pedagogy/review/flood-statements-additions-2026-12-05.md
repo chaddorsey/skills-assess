@@ -30,6 +30,9 @@ statements; use option 3 for now, ..." ("Owner's approval of the new statements,
   line as a decided row of a statement in the store, and it accepts only `approve`, `edit` and `drop`, none of
   which is the owner's answer. The row now stands, with its wording unchanged, under "Held" below, and ST-F-040
   is out of the store. ST-F-041 stays as entered.
+- **ST-F-041's wording is confirmed by the owner** (2026-12-05, `docs/completion/OWNER-ANSWERS-2026-12-05.md`,
+  item f1-st041, "ST-F-041 wording: 'The bigger a flood is, the less often a flood that big happens.'": Approve).
+  The reviewer cell says so; the wording is unchanged (plan 015 unit 015-F1, `docs/completion/015-F1.md`).
 
 The ids continue flood's sequence (ST-F-032 was the last). The node, pages and responses are the store's
 (`docs/pedagogy/store/authored/statements-flood.json`) and the claim column is
@@ -53,7 +56,7 @@ Date: 2026-12-05
 | ST-F-037 | A 500-year flood has a small chance of happening every year, so two can come close together. | K-LP-F-C5 |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey |
 | ST-F-038 | A 500-year flood comes once every 500 years, so another one cannot come soon. | MC-F-100yr-schedule |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey |
 | ST-F-039 | If there has not been a big flood for a long time, one is due soon. | MC-R-event-due |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey |
-| ST-F-041 | The bigger a flood is, the less often a flood that big happens. | K-LP-F-C5 |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey (the owner's "Add the first two of the three", read by the orchestrator as approving the wording shown; for the owner to correct) |
+| ST-F-041 | The bigger a flood is, the less often a flood that big happens. | K-LP-F-C5 |  | agree and support, disagree and refute, wonder and test | none | about: variation | approve |  | Chad Dorsey (the owner's "Add the first two of the three", read by the orchestrator as approving the wording shown; confirmed by the owner 2026-12-05, f1-st041: Approve) |
 
 ## Held (1): not approved, not in the store
 

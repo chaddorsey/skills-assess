@@ -175,7 +175,7 @@ export const MOVE_CHANNELS: readonly MoveChannel[] = ["rule", "proposal", "scrip
 export const PAGE_SWITCHES: readonly PageSwitch[] = ["engine=causal", "family", "tour=1", "statements=1", "opening", "script", "model=recorded", "nextbutton"];
 const HEADINGS = ["predicted", "produced", "consulted", "stated"] as const;
 const PRESENCE = ["pieces", "empty", "not-derivable"] as const;
-const REVEALS = ["in-full", "separate-page-piece", "in-part-only", "not-offered", "cannot-show", "no-page"] as const;
+const REVEALS = ["in-full", "separate-page-piece", "in-part-only", "instruction-cannot-reveal", "not-offered", "cannot-show", "no-page"] as const;
 const DETECTABLE = ["today", "after", "never"] as const;
 
 // The ids of one simulation's claim table, each list sorted, so the schema is
@@ -276,7 +276,7 @@ export function claimsPartSchema(input: Pick<ClaimsInput, "map" | "paths" | "mov
         obj({ kind: { const: "zones" }, via: claimOrNull, run: ref("claims-run-ref"), zones: { ...arr(zone), maxItems: 2 }, differsOn: arr(difference) }),
         obj({ kind: { const: "runs" }, via: claimOrNull, runs: { ...arr(ref("claims-run-ref")), maxItems: 2 }, zones: arr(zone), differsOn: arr(difference) }),
         obj({ kind: { const: "within-run" }, via: claimOrNull, run: ref("claims-run-ref"), tools: arr(ref("claims-setting-or-tool")) }),
-        obj({ kind: { const: "separate-page-run" }, via: claimOrNull, run: ref("claims-run-ref"), values: arr(obj({ id: ref("claims-setting-or-tool"), value })) }),
+        obj({ kind: { const: "separate-page-run" }, via: claimOrNull, run: ref("claims-run-ref"), arm: value, values: arr(obj({ id: ref("claims-setting-or-tool"), value })) }),
       ],
     },
     "claims-prediction-piece": {

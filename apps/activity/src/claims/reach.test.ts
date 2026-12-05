@@ -125,7 +125,10 @@ describe("hand-written: flood, the synthetic record (ends on a4p5)", () => {
     expect(r.page).toBe("a4p5");
     // Plan 015 A2c (2026-12-05): + ST-F-034 (saturation, revealed on a4p5 through the gauge water-table line; its edge
     // DE-F-24 to ST-F-011 awaits the owner's review and so does not gate, decision D4).
-    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-020", "ST-F-023", "ST-F-034"]);
+    // Plan 015 015-F1 (f6, 2026-12-05): - ST-F-020 and ST-F-023, now evidenced (run 2's levee is on one bank).
+    // Plan 015 015-F1 (f5, 2026-12-05): + ST-F-015. It compares past, present and future; this record has runs in the
+    // present and future arms only, so it is no longer evidenced (a claim needs every arm).
+    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-015", "ST-F-034"]);
   });
   it("ST-F-011 requires ST-F-008 (DE-F-08), not yet evidenced", () => {
     expect(claim(r, "ST-F-011").outOfReachBecause).toEqual([{ kind: "requires", edge: "DE-F-08", to: "ST-F-008", status: "not-observed" }]);
@@ -137,9 +140,14 @@ describe("hand-written: flood, the synthetic record (ends on a4p5)", () => {
     expect(connections.edges).toMatchObject([{ edge: "DE-F-06", to: "EXP-F-met-flood-diamond", status: "cannot-observe" }]);
     expect(c.notGating.map((e) => e.edge)).toEqual(["DE-F-05"]);
   });
-  it("ST-F-020 and ST-F-023 are within reach although G6 cannot derive their produced heading (a levee's bank)", () => {
-    expect(claim(r, "ST-F-020").evidence).toEqual({ predicted: "empty", produced: "not-derivable", consulted: "pieces", stated: "empty" });
-    expect(claim(r, "ST-F-020").inReach).toBe(true);
+  // Plan 015 015-F1 (f6, 2026-12-05): until then G6 could not derive their produced heading (a levee's bank) and both
+  // were within reach ("produced: not-derivable").
+  it("ST-F-020 and ST-F-023 are evidenced by run 2's levee on one bank, and so out of reach", () => {
+    expect(claim(r, "ST-F-020").evidence).toEqual({ predicted: "empty", produced: "pieces", consulted: "pieces", stated: "empty" });
+    for (const id of ["ST-F-020", "ST-F-023"]) {
+      expect(claim(r, id).evidence.produced, id).toBe("pieces");
+      expect(claim(r, id).outOfReachBecause, id).toEqual([{ kind: "evidenced", headings: ["produced"] }]);
+    }
   });
   it("on a5p4, ST-F-027 (time period) is a separate-page piece: the page offers one time period", () => {
     const on = reachOf("flooding-model", fixture("claims-flood-synthetic").entries(), "a5p4");
@@ -220,4 +228,19 @@ describe("existing outputs are byte-identical whether or not within reach and th
       expect(existing()).toEqual(before);
     });
   }
+});
+
+// Plan 015 015-F1, item f4 (the owner's answer f4-reveal-026 of 2026-12-05: "Record the page as unable to reveal the
+// claim; do not loosen the condition."): a5p2's instruction changes the storm length with the rain, so it cannot reveal
+// ST-F-026; a5p4 and a5p5 still can.
+describe("ST-F-026 on a5p2: the page's instruction cannot reveal it (015-F1, f4)", () => {
+  const entries = fixture("flood-facts-synthetic-a5p2-unknown-days-open-run").entries();
+  it("on a5p2 the page fact is instruction-cannot-reveal and the claim is out of reach for that reason alone", () => {
+    const c = claim(reachOf("flooding-model", entries, "a5p2"), "ST-F-026");
+    expect(c.page).toMatchObject({ page: "a5p2", reveals: "instruction-cannot-reveal", inFullOn: ["a5p2", "a5p4", "a5p5"] });
+    expect(c.outOfReachBecause).toEqual([{ kind: "page", reveals: "instruction-cannot-reveal" }]);
+  });
+  it("on a5p4 the same record leaves it in full", () => {
+    expect(claim(reachOf("flooding-model", entries, "a5p4"), "ST-F-026").page.reveals).toBe("in-full");
+  });
 });

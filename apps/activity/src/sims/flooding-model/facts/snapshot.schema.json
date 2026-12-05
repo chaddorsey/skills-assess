@@ -2298,6 +2298,7 @@
         "in-full",
         "separate-page-piece",
         "in-part-only",
+        "instruction-cannot-reveal",
         "not-offered",
         "cannot-show",
         "no-page"
@@ -2508,6 +2509,7 @@
             "kind",
             "via",
             "run",
+            "arm",
             "values"
           ],
           "additionalProperties": false,
@@ -2527,6 +2529,9 @@
             },
             "run": {
               "$ref": "#/$defs/claims-run-ref"
+            },
+            "arm": {
+              "$ref": "#/$defs/claims-value"
             },
             "values": {
               "type": "array",

@@ -1,0 +1,900 @@
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import {
+  FLOOD_CLAIM_MAP,
+  FLOOD_CLAIM_PATHS,
+  FLOOD_PAGE_IDS,
+  FLOOD_STORM_LENGTHS,
+  type AffordanceUseFacts,
+  type ClaimEvidenceStates,
+  type ClaimHeading,
+  type ClaimRunPiece,
+  type EvidenceEntry,
+  type ExperienceFacts,
+  type StudentEventEntry,
+} from "@hazbot/contracts";
+import { deriveAffordanceUse } from "../../../claims/affordances";
+import { deriveExperiences } from "../../../claims/experiences";
+import { deriveTransitionMenu } from "../../../claims/menu";
+import { deriveClaimsWithinReach } from "../../../claims/reach";
+import { deriveClaimStates } from "../../../claims/state";
+import { parseExport } from "../../../evidence/export";
+import { deriveFloodFacts } from "../facts/fold";
+import { createFloodRunTracker } from "../run-lifecycle";
+
+// Plan 015, unit E2: the OFFLINE CHECK of the flood engine design
+// (docs/design/2026-12-05-flood-engine-and-scaffolding-design.md, as revised 2026-12-05 after the owner's answers,
+// docs/completion/OWNER-ANSWERS-2026-12-05.md). The design's situations (section 7), its new triggers, the budget, the
+// interface's "Why?" prompt and evidence request (answers e1, e2), the path positions (section 6), and plan 014's
+// chooser check (the claims menu: reach, on the menu, usable now) are run over every converted cohort record (unit B0)
+// with the coded answers (unit C1, as far as it went) standing in for stances. Method and results:
+// docs/analysis/flood-data/E2-offline-check.md; the repository tables are written by tools/flood-data/e2-render.mjs.
+//
+// Gated, as units B0 to B2: runs only when HAZBOT_FLOOD_DATA names the data root
+//   HAZBOT_FLOOD_DATA=/Users/chaddorsey/hazbot-data/flood npx vitest run --maxWorkers=3 src/sims/flooding-model/data-replay/e2-offline.test.ts
+// Needs, on the data side: analysis/records/ (B0), analysis/b1-out/curves.json (B1), analysis/codes/merged/answer-codes.jsonl
+// (C1 merge), analysis/c3-out/page-visits.csv (C3). Otherwise it reports itself skipped and reads and writes nothing.
+//
+// PRIVACY: records and codes are pseudonymous student data, read in place. Nothing is printed per student. It writes
+// only under <root>/analysis/e2-out/: students.jsonl (per student, keyed by B0's opaque id) and e2-aggregates.json
+// (counts only, no id). No answer text is read: only codes (claims, support, reports_observation, mechanism_stated).
+//
+// EVERYTHING HERE IS ANALYSIS ONLY. No product reader is changed. The new facts and triggers of the design are
+// computed in this file from the record, using the product readers where they exist (the facts fold, the run
+// lifecycle, claim state, experiences, affordance use, reach, the menu).
+
+const ROOT = process.env.HAZBOT_FLOOD_DATA;
+const REPO = fileURLToPath(new URL("../../../../../../", import.meta.url));
+const MAP = FLOOD_CLAIM_MAP;
+const PATHS = FLOOD_CLAIM_PATHS;
+const PAGES: readonly string[] = FLOOD_PAGE_IDS;
+
+// ---- Seen-enough groups: B1's (b1-replay.test.ts CLAIM_SEEN; B1-replay.md section 2), unchanged.
+type Group = "A" | "B" | "C" | "D" | "E";
+const GROUPS: readonly Group[] = ["A", "B", "C", "D", "E"];
+const CLAIM_SEEN: Readonly<Record<string, Group>> = {
+  "ST-F-001": "B", "ST-F-002": "B", "ST-F-004": "A", "ST-F-005": "A", "ST-F-006": "A", "ST-F-008": "A",
+  "ST-F-009": "C", "ST-F-010": "E", "ST-F-011": "E", "ST-F-014": "A", "ST-F-015": "D", "ST-F-019": "A",
+  "ST-F-020": "E", "ST-F-021": "A", "ST-F-023": "A", "ST-F-026": "D", "ST-F-027": "A", "ST-F-028": "A",
+  "ST-F-029": "E", "ST-F-030": "A", "ST-F-031": "A", "ST-F-032": "C",
+};
+// A claim is revealable here when it has a seen-enough group. ST-F-034 to 036 have none the logs can show (the
+// water-table line is not logged; runoff and the levee-as-bank are not modelled). Whether its produced heading can be
+// derived is read from the readers themselves (B1 found ST-F-020 and ST-F-023 not derivable; unit 015-F1 f6, commit
+// ebeb14a, made them derivable), so no list is kept here; a claim whose heading is not derivable simply has no moments.
+const revealable = (c: string): boolean => CLAIM_SEEN[c] !== undefined;
+const FLOODED_ACRES = 1;
+const QUIET_MS = 20_000; // design section 7: a quiet interval of 20 s after any student act
+const MAX_MOVES = 2; // at most two engine-initiated moves per page visit
+const MAX_CARDS = 1; // at most one of them a card
+const POINTER = new Set(["SimulationMouseEnter", "SimulationMouseLeave"]);
+const RESETS = new Set(["SimulationRestarted", "SimulationReloaded", "TopBarReloadButtonClicked"]);
+
+// Coding coverage (plan 015, "Coding held part-way"; tools/flood-data/c2-lib.mjs).
+const FULLY = new Set(["22247", "22250", "22255", "22256", "22258", "22260", "22268", "22269", "22276", "22293", "22301", "22305", "22320", "22355", "22357", "22360", "22362"]);
+const PARTLY = new Set(["22295", "22361", "22327", "22358", "22326", "22332", "22348", "22329", "22367", "22379", "22370", "22376", "22384", "22390", "22368", "22392", "22393", "22397", "22403"]);
+const codingOf = (q: string): "fully" | "partly" | "other" => (FULLY.has(q) ? "fully" : PARTLY.has(q) ? "partly" : "other");
+
+type Obj = Record<string, unknown>;
+const outcomeOf = (e: StudentEventEntry | undefined): Obj | null => {
+  const o = (e?.data as { outcome?: unknown } | undefined)?.outcome;
+  return typeof o === "object" && o !== null ? (o as Obj) : null;
+};
+const numOf = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const strOf = (v: unknown): string | null => (typeof v === "string" ? v : null);
+const stopHourOf = (days: number | null): number | null => (days === null ? null : (FLOOD_STORM_LENGTHS.find((l) => l.days === days)?.rainStopHour ?? null));
+const pageEvents = (entries: readonly EvidenceEntry[], page: string) => entries.filter((e): e is StudentEventEntry => e.kind === "student-event" && e.rung === page);
+const keyOf = (page: string, start: StudentEventEntry | undefined | null): string | null => {
+  const d = (start?.data ?? null) as Obj | null;
+  if (!d) return null;
+  const r = strOf(d.rainIntensity);
+  const s = numOf(d.stormDuration);
+  const w = strOf(d.startingWaterLevel);
+  return r === null || s === null || w === null ? null : `${page}|${r}|${s}|${w}`;
+};
+const settingsOf = (start: StudentEventEntry): [unknown, unknown, unknown] => {
+  const d = (start.data ?? {}) as Obj;
+  return [d.rainIntensity, d.stormDuration, d.startingWaterLevel];
+};
+const gaugeUp = (o: Obj | null): boolean => {
+  if (!o) return false;
+  const base = (o.baselineGaugeReadings as { gaugeIndex?: number; riverDepth?: number }[] | undefined) ?? [];
+  const fin = (o.finalGaugeReadings as { gaugeIndex?: number; riverDepth?: number }[] | undefined) ?? [];
+  return fin.some((f) => {
+    const b = base.find((x) => x.gaugeIndex === f.gaugeIndex)?.riverDepth;
+    return typeof f.riverDepth === "number" && typeof b === "number" && f.riverDepth > b;
+  });
+};
+
+// ---- B1's curves (analysis/b1-out/curves.json) and its seen-enough test, unchanged.
+interface Curve { readonly key: string; readonly peakHour: number; readonly peakArea: number; readonly bracketed: boolean }
+function seenOf(o: Obj | null, key: string | null, stormDays: number | null, curves: ReadonlyMap<string, Curve>): Record<Group, boolean> {
+  const none = { A: false, B: false, C: false, D: false, E: false };
+  const h = numOf(o?.timeInHours);
+  const area = numOf(o?.floodAreaAcres);
+  if (!o || h === null || area === null) return none;
+  const stop = stopHourOf(stormDays);
+  const c = key === null ? undefined : curves.get(key);
+  let past = false;
+  if (c) {
+    if (c.peakArea <= FLOODED_ACRES) past = stop !== null && h >= stop;
+    else past = h >= (c.bracketed ? c.peakHour : Math.max(c.peakHour, stop ?? Number.POSITIVE_INFINITY));
+  }
+  const flooded = area > FLOODED_ACRES;
+  return { A: past, B: past && flooded, C: stop !== null && h >= stop && flooded, D: past && !flooded && (c?.peakArea ?? 0) > FLOODED_ACRES, E: past && gaugeUp(o) };
+}
+
+// ---- Abandoned runs and their cut (B1's cutsOf, unchanged in substance).
+interface Cut { readonly page: string; readonly startedSeq: number; readonly endedSeq: number; readonly outcome: Obj | null; readonly seen: Record<Group, boolean> }
+function cutsOf(entries: readonly EvidenceEntry[], curves: ReadonlyMap<string, Curve>): Cut[] {
+  const out: Cut[] = [];
+  const bySeq = new Map(entries.map((e) => [e.seq, e]));
+  for (const page of PAGES) {
+    const events = pageEvents(entries, page);
+    for (const ab of deriveFloodFacts(entries, page).abandoned) {
+      const end = bySeq.get(ab.endedSeq) as StudentEventEntry;
+      const start = bySeq.get(ab.startedSeq) as StudentEventEntry;
+      let o = end.name === "SimulationEnded" ? outcomeOf(end) : null;
+      if (!o) o = outcomeOf([...events].reverse().find((x) => x.seq > ab.startedSeq && x.seq < ab.endedSeq && x.name === "SimulationStopped"));
+      const stormDays = numOf((start.data as Obj | undefined)?.stormDuration);
+      out.push({ page, startedSeq: ab.startedSeq, endedSeq: ab.endedSeq, outcome: o, seen: seenOf(o, keyOf(page, start), stormDays, curves) });
+    }
+  }
+  return out;
+}
+type Variant = "L1" | Group;
+function lensEntries(entries: readonly EvidenceEntry[], cuts: readonly Cut[], v: Variant): EvidenceEntry[] {
+  if (v === "L1") return [...entries];
+  const before = new Map(cuts.filter((c) => c.outcome !== null && c.seen[v]).map((c) => [c.endedSeq, c.outcome!]));
+  const out: EvidenceEntry[] = [];
+  for (const e of entries) {
+    if (e.kind === "abandoned") continue;
+    const o = before.get(e.seq);
+    if (o) out.push({ seq: 2 * e.seq - 1, at: e.at, rung: e.rung, kind: "student-event", name: "SimulationEnded", data: { reason: "ByItself", outcome: o }, actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null } as unknown as EvidenceEntry);
+    out.push({ ...e, seq: 2 * e.seq } as EvidenceEntry);
+  }
+  return out;
+}
+const runPieceRuns = (p: ClaimRunPiece) => (p.kind === "runs" ? [p.runs[0], p.runs[1]] : [p.run]);
+const runPieceT = (p: ClaimRunPiece): number => Math.max(...runPieceRuns(p).map((r) => r.endedSeq));
+const seqT = (p: { seq: number }) => p.seq;
+const hAt = <P,>(h: ClaimHeading<P>, tOf: (p: P) => number, t: number): ClaimHeading<P> => (h.derivable ? { ...h, pieces: h.pieces.filter((p) => tOf(p) <= t) } : h);
+
+// ---- The claims each page can reveal (the store's reveal `availableOn`, a misconception reading its counterpart's).
+const claimRow = (id: string) => MAP.claims.find((c) => c.id === id);
+function availableOn(id: string): string[] {
+  let r = claimRow(id)?.reveal as { kind: string; counterpart?: string; availableOn?: { page: string }[] } | undefined;
+  if (r?.kind === "see-counterpart") r = claimRow(r.counterpart!)?.reveal as typeof r;
+  return r?.kind === "conditions" ? (r.availableOn ?? []).map((a) => a.page) : [];
+}
+const PAGE_CLAIMS: Readonly<Record<string, string[]>> = Object.fromEntries(PAGES.map((p) => [p, MAP.claims.map((c) => c.id).filter((id) => revealable(id) && availableOn(id).includes(p)).sort()]));
+function displaysOf(id: string): string[] {
+  let r = claimRow(id)!.reveal;
+  if (r.kind === "see-counterpart") r = claimRow((r as { counterpart: string }).counterpart)!.reveal;
+  return r.kind === "conditions" ? [...new Set(r.read.map((x) => x.display))].sort() : [];
+}
+
+// ---- Data-side inputs
+const readJsonl = (f: string): Obj[] => readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Obj);
+function readCsv(f: string): Record<string, string>[] {
+  const [h, ...ls] = readFileSync(f, "utf8").trim().split("\n");
+  const H = h!.split(",");
+  return ls.map((l) => {
+    const v = l.split(",");
+    return Object.fromEntries(H.map((k, i) => [k, v[i] ?? ""]));
+  });
+}
+
+// ---- Output shapes
+type MoveKind = "pose-card-S7" | "revisit-S9b" | "suggest-S2" | "point-display-S4" | "point-slider-S1" | "offer-first-run-P0";
+const CARD: ReadonlySet<MoveKind> = new Set(["pose-card-S7", "revisit-S9b", "suggest-S2"]);
+// The menu move each kind would be carried as (plan 014's chooser), or null for a move the menu does not have yet.
+const MENU_MOVE: Readonly<Record<MoveKind, string | null>> = {
+  "pose-card-S7": "pose:flood-card",
+  "point-display-S4": "attend:hazbot",
+  "point-slider-S1": "attend:hazbot",
+  "revisit-S9b": null,
+  "suggest-S2": null,
+  "offer-first-run-P0": null,
+};
+const PRIORITY: readonly MoveKind[] = ["revisit-S9b", "pose-card-S7", "suggest-S2", "point-display-S4", "point-slider-S1", "offer-first-run-P0"];
+const POSITIONS = ["P0", "P1", "P2", "P3", "P4", "P5", "P6"] as const;
+type Position = (typeof POSITIONS)[number];
+
+interface Candidate {
+  readonly kind: MoveKind;
+  readonly claim: string | null;
+  readonly at: number; // trigger time (client ms)
+  readonly situation: string;
+  readonly contradicted?: boolean;
+}
+
+const bump = (o: Record<string, number>, k: string, by = 1) => (o[k] = (o[k] ?? 0) + by);
+const sorted = <T,>(o: Record<string, T>): Record<string, T> => Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]!]));
+const dist = (xs: readonly number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const q = (p: number) => (s.length === 0 ? null : s[Math.floor((s.length - 1) * p)]!);
+  const hist: Record<string, number> = {};
+  for (const x of s) bump(hist, String(Math.min(x, 5)));
+  return { n: s.length, sum: s.reduce((a, b) => a + b, 0), q1: q(0.25), median: q(0.5), q3: q(0.75), max: s[s.length - 1] ?? null, hist };
+};
+
+describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the converted records (HAZBOT_FLOOD_DATA)", () => {
+  it("runs the situations, triggers, budget, interface prompts and the chooser check; writes on the data side only", () => {
+    const AN = path.join(ROOT!, "analysis");
+    const recDir = path.join(AN, "records");
+    const outDir = path.join(AN, "e2-out");
+    for (const f of [path.join(AN, "b1-out", "curves.json"), path.join(AN, "codes", "merged", "answer-codes.jsonl"), path.join(AN, "c3-out", "page-visits.csv")]) {
+      if (!existsSync(f)) throw new Error(`E2 needs ${path.relative(ROOT!, f)} (run B1, the C1 merge and C3 first)`);
+    }
+    const curves = new Map((JSON.parse(readFileSync(path.join(AN, "b1-out", "curves.json"), "utf8")) as Curve[]).map((c) => [c.key, c]));
+
+    // Student id <-> opaque id (B0's key; used only to join, never written).
+    const keyRows = readCsv(path.join(recDir, "key.csv"));
+    const opaqueOf = new Map(keyRows.map((r) => [r.student_id!, r.opaque!]));
+    const opaques = [...new Set(keyRows.map((r) => r.opaque!))].sort();
+
+    // Rubric candidate claims per question, aliases applied; the question's own page and placement.
+    const aliases = (JSON.parse(readFileSync(path.join(REPO, "tools/flood-data/rubrics/prov-aliases.json"), "utf8")) as { aliases: Record<string, { id: string }> }).aliases;
+    const alias = (id: string) => aliases[id]?.id ?? id;
+    const rubricCache = new Map<string, { claims: string[]; page: string | null; placement: string | null } | null>();
+    const rubric = (q: string) => {
+      if (!rubricCache.has(q)) {
+        const f = path.join(REPO, "tools/flood-data/rubrics", `managed_interactive_${q}.json`);
+        if (!existsSync(f)) rubricCache.set(q, null);
+        else {
+          const j = JSON.parse(readFileSync(f, "utf8")) as { claims?: { id?: string; claim?: string }[]; page_id?: string; placement?: { page_id?: string } | null };
+          rubricCache.set(q, { claims: (j.claims ?? []).map((c) => alias(String(c.id ?? c.claim))), page: j.page_id ?? null, placement: j.placement?.page_id ?? null });
+        }
+      }
+      return rubricCache.get(q)!;
+    };
+    const kinds = JSON.parse(readFileSync(path.join(REPO, "docs/pedagogy/store/authored/claim-kinds.json"), "utf8")) as { classified: Record<string, { kind: string }> };
+    const kindOf = (c: string): string => (claimRow(c) as { claimKind?: string } | undefined)?.claimKind ?? kinds.classified[c]?.kind ?? "no kind (an about statement)";
+    const isMisc = (c: string) => claimRow(c)?.nodeKind === "misconception";
+
+    // Stances: settled coded answers (C1's settled episodes: typing in progress is not a stance), per student.
+    interface Stance { readonly q: string; readonly t: number; readonly coding: string; readonly claims: Record<string, string>; readonly obs: boolean; readonly reason: boolean; readonly page: string | null; readonly placement: string | null }
+    const stancesBy = new Map<string, Stance[]>();
+    let settledRows = 0;
+    let settledCoded = 0;
+    for (const r of readJsonl(path.join(AN, "codes", "merged", "answer-codes.jsonl"))) {
+      if (r.role !== "settled") continue;
+      settledRows++;
+      const src = String(r.code_source);
+      const codes = r.codes as Obj | null;
+      if (src === "missing" || !codes || src === "auto-blank" || src === "auto-image-text-absent") continue;
+      if (codes.response_status !== "substantive") continue;
+      settledCoded++;
+      const q = String(r.question_id).replace("managed_interactive_", "");
+      const rb = rubric(q);
+      const claims: Record<string, string> = {};
+      for (const [k, v] of Object.entries((codes.claims ?? {}) as Record<string, string>)) if (v !== "not-addressed") claims[alias(k)] = v;
+      const support = String(codes.support ?? "none");
+      const st: Stance = {
+        q, t: Number(Date.parse(String(r.t))), coding: codingOf(q), claims, obs: codes.reports_observation === true,
+        reason: ["cites-comparison", "cites-own-run", "cites-given-material", "mechanism-only"].includes(support) || codes.mechanism_stated === true,
+        page: rb?.page ?? null, placement: rb?.placement ?? null,
+      };
+      const s = String(r.student_id);
+      (stancesBy.get(s) ?? stancesBy.set(s, []).get(s)!).push(st);
+    }
+    const studentOfOpaque = new Map([...opaqueOf].map(([s, o]) => [o, s]));
+    const visitsCsv = new Map<string, { page: string; t0: number; t1: number }[]>();
+    for (const r of readCsv(path.join(AN, "c3-out", "page-visits.csv"))) {
+      const l = visitsCsv.get(r.student_id!) ?? visitsCsv.set(r.student_id!, []).get(r.student_id!)!;
+      l.push({ page: r.page!, t0: Number(r.t0), t1: Number(r.t1) });
+    }
+    for (const l of visitsCsv.values()) l.sort((a, b) => a.t0 - b.t0);
+
+    // ---- Aggregates
+    const A = {
+      triggers: {} as Record<string, Record<string, { fires: number; visits: number; students: number }>>,
+      situations: {} as Record<string, Record<string, { fires: number; visits: number; students: number }>>,
+      visitsPerPage: {} as Record<string, number>,
+      studentsPerPage: {} as Record<string, number>,
+      candidatesPerVisit: [] as number[],
+      deliveredPerVisit: [] as number[],
+      deliveredPerVisitByPage: {} as Record<string, number[]>,
+      candidates: {} as Record<string, Record<string, number>>, // kind -> outcome
+      cardsDuringRun: 0,
+      periodArmMoments: 0,
+      priorityDelivered: {} as Record<string, Record<string, number>>,
+      priorityPerVisit: [] as number[],
+      chooser: {} as Record<string, Record<string, Record<string, number>>>, // lens -> kind -> result
+      deliveredByKindClaimKind: {} as Record<string, Record<string, number>>,
+      deliveredByKindPosition: {} as Record<string, Record<string, number>>,
+      deliveredByClaim: {} as Record<string, Record<string, number>>,
+      perStudent: { situations: [] as number[], delivered: [] as number[], why: [] as number[], evidence: [] as number[], whyFully: [] as number[] },
+      why: {} as Record<string, Record<string, number>>,
+      evidence: {} as Record<string, Record<string, number>>,
+      positionsAtExit: {} as Record<string, Record<string, Record<string, number>>>, // page -> claim -> position
+      statedNothing: {} as Record<string, Record<string, number>>, // page -> claim -> students
+      kindPaths: {} as Record<string, Record<string, number>>,
+      s4Variant: { proposed: { visits: 0, fires: 0 }, refined: { visits: 0, fires: 0 } },
+      seenHow: {} as Record<string, Record<string, number>>,
+      stanceCoverage: { settledRows: 0, settledCodedSubstantive: 0, stances: 0, stancesFully: 0, stancesPartly: 0, onPage: 0, offPage: 0 },
+      studentsWithEvents: 0,
+      records: 0,
+      refusals: 0,
+    };
+    const tally = (bag: Record<string, Record<string, { fires: number; visits: number; students: number }>>, page: string, name: string, fires: number, studentSet: Map<string, Set<string>>, o: string): void => {
+      if (fires === 0) return;
+      if (page !== "all") tally(bag, "all", name, fires, studentSet, o);
+      const row = ((bag[page] ??= {})[name] ??= { fires: 0, visits: 0, students: 0 });
+      row.fires += fires;
+      row.visits += 1;
+      const k = `${page}|${name}`;
+      const set = studentSet.get(k) ?? studentSet.set(k, new Set()).get(k)!;
+      if (!set.has(o)) {
+        set.add(o);
+        row.students += 1;
+      }
+    };
+    const trigStudents = new Map<string, Set<string>>();
+    const sitStudents = new Map<string, Set<string>>();
+    const studentsLines: string[] = [];
+
+    for (const o of opaques) {
+      const file = path.join(recDir, o, "record.jsonl");
+      if (!existsSync(file)) continue;
+      const text = readFileSync(file, "utf8");
+      if (text.trim() === "") continue;
+      let entries: EvidenceEntry[];
+      try {
+        entries = [...parseExport(text).entries];
+      } catch {
+        A.refusals++;
+        continue;
+      }
+      A.records++;
+      const student = studentOfOpaque.get(o)!;
+      const bySeq = new Map(entries.map((e) => [e.seq, e]));
+      const atOf = (seq: number) => bySeq.get(seq)?.at ?? 0;
+      const seqAt = (t: number): number => {
+        let s = 0;
+        for (const e of entries) if (e.at <= t) s = e.seq;
+        return s;
+      };
+
+      // Readers: L1 (as built) and L3 (B1's seen-enough lens).
+      const cuts = cutsOf(entries, curves);
+      const derived = new Map<Variant, ClaimEvidenceStates>();
+      const variants = new Map<Variant, EvidenceEntry[]>();
+      for (const v of ["L1", ...GROUPS] as Variant[]) {
+        const le = lensEntries(entries, cuts, v);
+        variants.set(v, le);
+        derived.set(v, deriveClaimStates(le, MAP)!);
+      }
+      const l3States: ClaimEvidenceStates = { ...derived.get("A")!, claims: derived.get("A")!.claims.map((c) => (CLAIM_SEEN[c.id] ? { ...c, produced: derived.get(CLAIM_SEEN[c.id]!)!.claims.find((x) => x.id === c.id)!.produced } : c)) };
+      const lens = {
+        L1: { states: derived.get("L1")!, exps: deriveExperiences(variants.get("L1")!, MAP)!, aff: deriveAffordanceUse(variants.get("L1")!, "flooding-model"), scale: 1 },
+        L3: { states: l3States, exps: deriveExperiences(variants.get("A")!, MAP)!, aff: deriveAffordanceUse(variants.get("A")!, "flooding-model"), scale: 2 },
+      } as const;
+      const chooserCheck = (which: "L1" | "L3", page: string, claim: string | null, move: string | null, seq: number): string => {
+        const L = lens[which];
+        const t = seq * L.scale;
+        const states: ClaimEvidenceStates = { ...L.states, claims: L.states.claims.map((c) => ({ ...c, predicted: hAt(c.predicted, seqT, t), produced: hAt(c.produced, runPieceT, t), consulted: hAt(c.consulted, seqT, t), stated: hAt(c.stated, seqT, t) })) };
+        const exps: ExperienceFacts = { ...L.exps, experiences: L.exps.experiences.map((x) => (x.observable ? { ...x, pieces: x.pieces.filter((p) => Math.max(...p.seqs) <= t) } : x)), skills: L.exps.skills.map((x) => (x.observable ? { ...x, pieces: x.pieces.filter((p) => Math.max(...p.seqs) <= t) } : x)) };
+        const aff: AffordanceUseFacts = { ...L.aff, affordances: L.aff.affordances.map((a) => (a.observable ? { ...a, pieces: a.pieces.filter((p) => p.seq <= t), used: a.pieces.some((p) => p.seq <= t) } : a)) };
+        const reach = deriveClaimsWithinReach(MAP, PATHS, states, exps, page);
+        const tryClaim = (c: string): string => {
+          if (!reach.withinReach.includes(c)) {
+            const why = reach.claims.find((x) => x.id === c)?.outOfReachBecause ?? [];
+            return `not-within-reach: ${[...new Set(why.map((w) => w.kind))].sort().join("+") || "unknown"}`;
+          }
+          if (move === null) return "new-move-claim-in-reach";
+          const m = deriveTransitionMenu(MAP, PATHS, reach, c, { affordanceUse: aff, experiences: exps, floodProposals: true });
+          const item = m.items.find((i) => i.move === move);
+          if (!item) return "not-on-menu";
+          return item.notNow.length === 0 ? "accepted" : `not-now:${item.notNow.map((n) => n.kind).sort().join("+")}`;
+        };
+        if (claim !== null) return tryClaim(claim);
+        // No claim named by the situation: the chooser could pick any claim the page can reveal.
+        const results = PAGE_CLAIMS[page]!.map(tryClaim);
+        if (results.includes("accepted")) return "accepted";
+        if (results.includes("new-move-claim-in-reach")) return "new-move-claim-in-reach";
+        return results.find((r) => !r.startsWith("not-within-reach")) ?? (results.length ? "not-within-reach: no page claim in reach" : "not-within-reach: the page reveals no claim");
+      };
+
+      // ---- Visits (B0's rung entries) and their leave time.
+      interface Visit { page: string; startSeq: number; endSeq: number; startAt: number; lastAt: number; leaveAt: number; n: number }
+      const visits: Visit[] = [];
+      const pvRows = visitsCsv.get(student) ?? [];
+      const nOf: Record<string, number> = {};
+      for (let i = 0; i < entries.length; i++) {
+        const e = entries[i]!;
+        if (e.kind !== "rung") continue;
+        let j = i + 1;
+        while (j < entries.length && entries[j]!.kind !== "rung") j++;
+        const last = entries[j - 1]!;
+        const page = e.enteredRung;
+        if (!PAGES.includes(page)) continue;
+        const nextRungAt = j < entries.length ? entries[j]!.at : Number.POSITIVE_INFINITY;
+        const other = pvRows.find((r) => r.page !== page && r.t0 > last.at);
+        const leaveAt = Math.min(nextRungAt, other?.t0 ?? last.at);
+        visits.push({ page, startSeq: e.seq, endSeq: last.seq, startAt: e.at, lastAt: last.at, leaveAt: Math.max(leaveAt, last.at), n: (nOf[page] = (nOf[page] ?? 0) + 1) });
+      }
+      const visitOfSeq = (seq: number) => visits.find((v) => v.startSeq <= seq && seq <= v.endSeq) ?? null;
+      const visitOfTime = (page: string, t: number) => visits.find((v) => v.page === page && v.startAt <= t && t < v.leaveAt) ?? null;
+
+      // ---- Runs per page (the facts' rule: one lifecycle per page, across visits).
+      interface Run { page: string; startedSeq: number; endSeq: number | null; how: "natural" | "cut" | "open"; settings: [unknown, unknown, unknown]; pastPeakPauseSeq: number | null; seenAtEndA: boolean }
+      const runs: Run[] = [];
+      const running: Record<string, { from: number; to: number }[]> = {};
+      const pauses: { page: string; seq: number; runStart: number; seen: Record<Group, boolean> }[] = [];
+      for (const page of PAGES) {
+        const tr = createFloodRunTracker();
+        let open: Run | null = null;
+        let runAt: number | null = null;
+        const iv = (running[page] = [] as { from: number; to: number }[]);
+        for (const e of entries) {
+          if (e.kind === "rung") {
+            if (runAt !== null) iv.push({ from: runAt, to: e.at });
+            runAt = null;
+            continue;
+          }
+          if (e.kind !== "student-event" || e.rung !== page) continue;
+          const t = tr.observe(e.name, e.data, e.seq);
+          if (t.kind === "started") {
+            open = { page, startedSeq: e.seq, endSeq: null, how: "open", settings: settingsOf(e), pastPeakPauseSeq: null, seenAtEndA: false };
+            runs.push(open);
+          }
+          if (e.name === "SimulationStarted" && tr.openSeq !== null && runAt === null) runAt = e.at;
+          if (e.name === "SimulationStopped" || e.name === "SimulationEnded" || RESETS.has(e.name)) {
+            if (runAt !== null) iv.push({ from: runAt, to: e.at });
+            runAt = null;
+          }
+          if (e.name === "SimulationStopped" && open && tr.openSeq === open.startedSeq) {
+            const start = bySeq.get(open.startedSeq) as StudentEventEntry;
+            const seen = seenOf(outcomeOf(e), keyOf(page, start), numOf((start.data as Obj | undefined)?.stormDuration), curves);
+            pauses.push({ page, seq: e.seq, runStart: open.startedSeq, seen });
+            if (seen.A && open.pastPeakPauseSeq === null) open.pastPeakPauseSeq = e.seq;
+          }
+          if (t.kind === "completed" && open) {
+            open.endSeq = e.seq;
+            open.how = "natural";
+            open.seenAtEndA = true;
+            open = null;
+          } else if (t.kind === "abandoned" && open) {
+            open.endSeq = e.seq;
+            open.how = "cut";
+            open.seenAtEndA = cuts.find((c) => c.startedSeq === open!.startedSeq)?.seen.A ?? false;
+            open = null;
+          }
+        }
+        if (runAt !== null) iv.push({ from: runAt, to: Number.POSITIVE_INFINITY });
+      }
+      const runningAt = (page: string, t: number) => (running[page] ?? []).some((r) => r.from <= t && t < r.to);
+      const nextNotRunning = (page: string, t: number) => (running[page] ?? []).find((r) => r.from <= t && t < r.to)?.to ?? t;
+
+      // ---- Seen-enough moments: every L3 produced piece, timed at the first pause that met the claim's group
+      // during its run(s), else the run's end or cut. One per claim per run.
+      interface Moment { claim: string; page: string; seq: number; at: number; how: "pause" | "natural end" | "cut"; runStarts: number[]; attended: boolean; attendedRefined: boolean }
+      const moments: Moment[] = [];
+      const seenKey = new Set<string>();
+      for (const c of l3States.claims) {
+        if (!revealable(c.id) || !c.produced.derivable) continue;
+        const g = CLAIM_SEEN[c.id]!;
+        // Answer f5 (unit 015-F1, commit 5ab4f59): a time-period piece is listed only once every arm has a run, but it
+        // carries its own run's time. So such a moment is no earlier than the time the last arm was first met.
+        const firstByArm = new Map<string, number>();
+        for (const p of c.produced.pieces) {
+          if (p.kind !== "separate-page-run") continue;
+          const k = JSON.stringify((p as { arm?: unknown }).arm ?? null);
+          const t = Math.ceil(p.run.endedSeq / 2);
+          firstByArm.set(k, Math.min(firstByArm.get(k) ?? Number.POSITIVE_INFINITY, t));
+        }
+        const armsComplete = firstByArm.size > 0 ? Math.max(...firstByArm.values()) : 0;
+        if (armsComplete > 0) A.periodArmMoments++;
+        for (const p of c.produced.pieces) {
+          const rs = runPieceRuns(p).map((r) => ({ page: r.page, start: Math.ceil(r.startedSeq / 2), end: Math.ceil(r.endedSeq / 2) }));
+          let seq = 0;
+          let how: Moment["how"] = "cut";
+          for (const r of rs) {
+            const pz = pauses.find((x) => x.page === r.page && x.runStart === r.start && x.seq < r.end && x.seen[g]);
+            const endE = bySeq.get(r.end) as StudentEventEntry | undefined;
+            const natural = endE?.name === "SimulationEnded" && (endE.data as Obj | undefined)?.reason === "ByItself";
+            const s = pz ? pz.seq : r.end;
+            if (s >= seq) {
+              seq = s;
+              how = pz ? "pause" : natural ? "natural end" : "cut";
+            }
+          }
+          let collapsed = false;
+          if (p.kind === "separate-page-run" && armsComplete > seq) {
+            seq = armsComplete;
+            collapsed = true;
+            const endE = bySeq.get(armsComplete) as StudentEventEntry | undefined;
+            how = endE?.name === "SimulationEnded" && (endE.data as Obj | undefined)?.reason === "ByItself" ? "natural end" : "cut";
+          }
+          const last = rs.reduce((a, b) => (b.end > a.end ? b : a));
+          const k = collapsed ? `${c.id}|arms-complete` : `${c.id}|${last.start}`;
+          if (seenKey.has(k)) continue;
+          seenKey.add(k);
+          // Attention before the moment within the run (B1's signals: the claim's display, the time slider, a pause
+          // that met the group) and, refined, the claim's display already showing (the graph is open on load).
+          const disp = displaysOf(c.id);
+          let attended = false;
+          let tab: string | null = null;
+          const v = visitOfSeq(seq);
+          for (const e of entries) {
+            if (v && e.seq < v.startSeq) continue;
+            if (e.seq > seq) break;
+            if (e.kind !== "student-event" || e.rung !== last.page) continue;
+            const value = (e.data as { value?: unknown } | null | undefined)?.value;
+            if (e.name === "SidePanelTabChanged" && typeof value === "string") tab = value;
+            if (e.seq <= last.start) continue;
+            if (e.name === "SidePanelTabChanged" && typeof value === "string" && disp.includes(value)) attended = true;
+            if (e.name === "MapLayerChanged" && disp.includes("maps")) attended = true;
+            if (e.name === "TimeSliderChanged") attended = true;
+            if (e.name === "SimulationStopped" && pauses.some((x) => x.seq === e.seq && x.seen[g])) attended = true;
+          }
+          const showing = tab ?? "graph";
+          // The moment happens on the page where the last arm was completed when that is later than the piece's run.
+          const momentPage = collapsed ? ((bySeq.get(seq)?.rung as string | null) ?? last.page) : last.page;
+          moments.push({ claim: c.id, page: momentPage, seq, at: atOf(seq), how, runStarts: rs.map((r) => r.start), attended, attendedRefined: attended || disp.includes(showing) });
+        }
+      }
+      moments.sort((a, b) => a.seq - b.seq || a.claim.localeCompare(b.claim));
+      for (const m of moments) bump((A.seenHow[m.page] ??= {}), m.how);
+      const exposedBefore = (c: string, t: number) => moments.some((m) => m.claim === c && m.at <= t);
+
+      // ---- Stances (coded settled answers), placed on the page visit they were saved in.
+      const myStances = (stancesBy.get(student) ?? []).slice().sort((a, b) => a.t - b.t || a.q.localeCompare(b.q));
+      interface PlacedStance extends Stance { visit: Visit | null }
+      const placed: PlacedStance[] = myStances.map((s) => ({ ...s, visit: s.page && PAGES.includes(s.page) ? visitOfTime(s.page, s.t) : null }));
+      const saves = readJsonl(path.join(recDir, o, "answers.jsonl")).map((s) => ({ at: Number(s.at), page: strOf(s.page) }));
+
+      // ---- Path position of a claim on a page at time t.
+      const runsOn = (page: string, t: number) => runs.filter((r) => r.page === page && atOf(r.startedSeq) <= t);
+      const severalTogether = (page: string, t: number): boolean => {
+        const rs = runsOn(page, t);
+        let several = false;
+        let one = false;
+        for (let i = 0; i < rs.length; i++)
+          for (let j = i + 1; j < rs.length; j++) {
+            const d = rs[i]!.settings.filter((x, k) => x !== rs[j]!.settings[k]).length;
+            if (d === 1) one = true;
+            if (d >= 2 && j === i + 1) several = true;
+          }
+        return several && !one;
+      };
+      const attestedBy = (c: string, t: number, page: string) =>
+        placed.some((s) => s.claims[c] === "asserted" && s.obs && s.t <= t && (s.page === page || s.placement === page) && exposedBefore(c, s.t));
+      const positionOf = (c: string, page: string, t: number, attestCutoff = t): Position => {
+        if (attestedBy(c, attestCutoff, page)) return "P6";
+        const ms = moments.filter((m) => m.claim === c && m.page === page && m.at <= t);
+        if (ms.length > 0) return ms.some((m) => m.attended) ? "P5" : "P4";
+        const rs = runsOn(page, t);
+        if (rs.length === 0) return "P0";
+        if (severalTogether(page, t)) return "P3";
+        const anySeen = rs.some((r) => (r.endSeq !== null && atOf(r.endSeq) <= t && r.seenAtEndA) || (r.pastPeakPauseSeq !== null && atOf(r.pastPeakPauseSeq) <= t));
+        return anySeen ? "P2" : "P1";
+      };
+
+      // ---- Interface prompts at every stance (answers e1, e2): "Why?" always; the evidence request after agree or
+      // disagree. Not engine moves: they belong to the surface where the stance was taken.
+      let whyN = 0;
+      let whyFullyN = 0;
+      let evidenceN = 0;
+      for (const s of placed) {
+        const ids = Object.keys(s.claims).sort();
+        if (ids.length === 0) continue;
+        A.stanceCoverage.stances += ids.length;
+        if (s.coding === "fully") A.stanceCoverage.stancesFully += ids.length;
+        if (s.coding === "partly") A.stanceCoverage.stancesPartly += ids.length;
+        if (s.visit) A.stanceCoverage.onPage += 1;
+        else A.stanceCoverage.offPage += 1;
+        whyN += 1;
+        if (s.coding === "fully") whyFullyN += 1;
+        const w = (A.why[`answers|${s.coding}`] ??= {});
+        bump(w, "answers");
+        if (s.reason) bump(w, "alreadyGivesAReason");
+        if (s.visit) bump(w, "onSimulationPage");
+        for (const c of ids) {
+          const v = s.claims[c]!;
+          bump((A.why[`byKind|${s.coding}`] ??= {}), kindOf(c));
+          bump((A.why[`byStance|${s.coding}`] ??= {}), v);
+          bump((A.why[`byClaim|${s.coding}`] ??= {}), c);
+          const onPage = s.page && PAGES.includes(s.page) ? s.page : s.placement && PAGES.includes(s.placement) ? s.placement : null;
+          if (revealable(c) && onPage && PAGE_CLAIMS[onPage]!.includes(c)) bump((A.why[`byPosition|${s.coding}`] ??= {}), positionOf(c, onPage, s.t));
+          else bump((A.why[`byPosition|${s.coding}`] ??= {}), "no page that can reveal it");
+          if (v !== "asserted" && v !== "denied") continue;
+          evidenceN += 1;
+          const ev = (A.evidence[s.coding] ??= {});
+          bump(ev, "asked");
+          bump((A.evidence[`byKind|${s.coding}`] ??= {}), kindOf(c));
+          if (!revealable(c)) bump(ev, "claimNoRunHereCanShow");
+          else if (exposedBefore(c, s.t)) {
+            bump(ev, "exposedBefore");
+            if (s.obs) bump(ev, "exposedBeforeAndReportsObservation");
+          } else {
+            bump(ev, "nothingBehindIt");
+            if (onPage) {
+              const pos = positionOf(c, onPage, s.t);
+              bump((A.evidence[`nothingBehindIt|position|${s.coding}`] ??= {}), pos);
+            }
+          }
+        }
+      }
+      A.perStudent.why.push(whyN);
+      A.perStudent.whyFully.push(whyFullyN);
+      A.perStudent.evidence.push(evidenceN);
+
+      // ---- Per visit: triggers, situations, candidate moves, the budget, the chooser.
+      const studentLine: Obj = { opaque: o, visits: [] as Obj[] };
+      let sitTotal = 0;
+      let deliveredTotal = 0;
+      const pagesSeen = new Set<string>();
+      const leftOpenBefore = new Set<string>(); // pages left with a run open, not past the peak (S1 at the next entry)
+      for (const v of visits) {
+        pagesSeen.add(v.page);
+        const ev = entries.filter((e) => e.seq >= v.startSeq && e.seq <= v.endSeq);
+        const studentEv = ev.filter((e): e is StudentEventEntry => e.kind === "student-event" && e.rung === v.page);
+        const acts = [
+          ...studentEv.filter((e) => !POINTER.has(e.name)).map((e) => e.at),
+          ...saves.filter((s) => s.page === v.page && s.at >= v.startAt && s.at < v.leaveAt).map((s) => s.at),
+        ].sort((a, b) => a - b);
+        const trig: Record<string, number> = { "page-entered": 1, "page-left": 1 };
+        if (v.n >= 2) trig.returned = 1;
+        const vRuns = runs.filter((r) => r.page === v.page && r.startedSeq >= v.startSeq && r.startedSeq <= v.endSeq);
+        trig["run-started"] = vRuns.length;
+        const ended = runs.filter((r) => r.page === v.page && r.endSeq !== null && r.endSeq >= v.startSeq && r.endSeq <= v.endSeq);
+        trig["run-ended"] = ended.filter((r) => r.how === "natural").length;
+        const cutsHere = ended.filter((r) => r.how === "cut");
+        trig["run-cut"] = cutsHere.length;
+        trig["run-cut, a condition met"] = cutsHere.filter((r) => r.seenAtEndA || r.pastPeakPauseSeq !== null).length;
+        trig["paused-past-peak"] = pauses.filter((p) => p.page === v.page && p.seq >= v.startSeq && p.seq <= v.endSeq && p.seen.A).length;
+        const vMoments = moments.filter((m) => m.page === v.page && m.seq >= v.startSeq && m.seq <= v.endSeq);
+        trig["seen-enough"] = vMoments.length;
+        const vStances = placed.filter((s) => s.visit === v && Object.keys(s.claims).length > 0);
+        trig["stance-given"] = vStances.reduce((n, s) => n + Object.keys(s.claims).length, 0);
+        for (const [k, n] of Object.entries(trig)) tally(A.triggers, v.page, k, n, trigStudents, o);
+
+        // Situations and the moves they propose (design section 7, narrowed to once per claim per visit).
+        const sit: Record<string, number> = {};
+        const cands: Candidate[] = [];
+        const once = new Set<string>();
+        const add = (c: Candidate) => {
+          const k = `${c.kind}|${c.claim ?? ""}`;
+          if (once.has(k)) return;
+          once.add(k);
+          cands.push(c);
+        };
+        const latestStance = (c: string, t: number) => [...placed].reverse().find((s) => s.t <= t && s.claims[c] !== undefined) ?? null;
+        for (const m of vMoments) {
+          const st = latestStance(m.claim, m.at);
+          if (st) {
+            const val = st.claims[m.claim]!;
+            const contradicted = (!isMisc(m.claim) && val === "denied") || (isMisc(m.claim) && val === "asserted");
+            bump(sit, "S9b");
+            if (contradicted) bump(sit, "S9");
+            add({ kind: "revisit-S9b", claim: m.claim, at: m.at, situation: contradicted ? "S9" : "S9b", contradicted });
+          } else {
+            bump(sit, "S7");
+            add({ kind: "pose-card-S7", claim: m.claim, at: m.at, situation: "S7" });
+          }
+          if (!m.attended) {
+            bump(sit, "S4");
+            A.s4Variant.proposed.fires++;
+            add({ kind: "point-display-S4", claim: m.claim, at: m.at, situation: "S4" });
+          }
+          if (!m.attendedRefined) A.s4Variant.refined.fires++;
+        }
+        if (vMoments.some((m) => !m.attended)) A.s4Variant.proposed.visits++;
+        if (vMoments.some((m) => !m.attendedRefined)) A.s4Variant.refined.visits++;
+        // S1: a run cut before any condition; or the page left last time with a run open, not past the peak.
+        for (const r of cutsHere) {
+          if (r.seenAtEndA || r.pastPeakPauseSeq !== null) continue;
+          bump(sit, "S1");
+          add({ kind: "point-slider-S1", claim: null, at: atOf(r.endSeq!), situation: "S1" });
+        }
+        if (leftOpenBefore.has(v.page)) {
+          bump(sit, "S1 (left open, acted on at return)");
+          add({ kind: "point-slider-S1", claim: null, at: v.startAt, situation: "S1" });
+          leftOpenBefore.delete(v.page);
+        }
+        const openAtLeave = runs.find((r) => r.page === v.page && r.startedSeq <= v.endSeq && (r.endSeq === null || r.endSeq > v.endSeq));
+        if (openAtLeave && openAtLeave.pastPeakPauseSeq === null) {
+          bump(sit, "left a run open, not past the peak");
+          leftOpenBefore.add(v.page);
+        }
+        // S2: a run ended or cut with no seen-enough moment for the claim the student last took a stance on.
+        for (const r of ended) {
+          const t = atOf(r.endSeq!);
+          const last = [...placed].reverse().find((s) => s.t <= t && Object.keys(s.claims).some((c) => PAGE_CLAIMS[v.page]!.includes(c)));
+          if (!last) continue;
+          const c = Object.keys(last.claims).filter((x) => PAGE_CLAIMS[v.page]!.includes(x)).sort()[0]!;
+          if (moments.some((m) => m.claim === c && m.runStarts.includes(r.startedSeq))) continue;
+          bump(sit, "S2");
+          add({ kind: "suggest-S2", claim: c, at: t, situation: "S2" });
+        }
+        // S5, S8, S6 at a stance on this visit (their move is the interface's evidence request: counted, not budgeted).
+        for (const s of vStances) {
+          for (const c of Object.keys(s.claims)) {
+            const val = s.claims[c]!;
+            if (val === "asserted" && !exposedBefore(c, s.t)) bump(sit, "S8");
+            if (val === "asserted" && severalTogether(v.page, s.t) && ["effect", "condition"].includes(kindOf(c))) bump(sit, "S6");
+          }
+          if (runsOn(v.page, s.t).length === 0) bump(sit, "S5");
+        }
+        // S3: several settings moved together (recorded; no move).
+        if (severalTogether(v.page, v.leaveAt)) bump(sit, "S3");
+        // P0: no run on this page yet, at the student's first act: offer a first run (wordless).
+        const runBefore = runs.some((r) => r.page === v.page && r.startedSeq < v.startSeq);
+        if (!runBefore && acts.length > 0) {
+          const firstRun = vRuns[0] ? atOf(vRuns[0].startedSeq) : Number.POSITIVE_INFINITY;
+          if (acts[0]! < firstRun) {
+            bump(sit, "P0 (no run yet, after a first act)");
+            add({ kind: "offer-first-run-P0", claim: null, at: acts[0]!, situation: "P0" });
+          }
+        }
+        for (const [k, n] of Object.entries(sit)) tally(A.situations, v.page, k, n, sitStudents, o);
+        sitTotal += Object.entries(sit).filter(([k]) => /^S\d/.test(k)).reduce((s, [, n]) => s + n, 0);
+
+        // The budget: each candidate waits for 20 s of quiet after any act; a card also waits for no run in progress;
+        // a wordless point is dropped when the student does the thing (a run start for S1 and P0, a look for S4);
+        // nothing is delivered after the student left. Then at most two a visit, at most one card, first come first.
+        const timed: { c: Candidate; T: number | null; why: string }[] = [];
+        for (const c of cands) {
+          let T = c.at;
+          let why = "";
+          for (let guard = 0; guard < 1000; guard++) {
+            const lastAct = acts.filter((a) => a <= T).pop() ?? v.startAt;
+            if (T < lastAct + QUIET_MS) T = lastAct + QUIET_MS;
+            if (acts.some((a) => a > lastAct && a <= T)) continue;
+            if (CARD.has(c.kind) && runningAt(v.page, T)) {
+              const nt = nextNotRunning(v.page, T);
+              if (!Number.isFinite(nt)) {
+                T = Number.POSITIVE_INFINITY;
+                break;
+              }
+              T = nt;
+              continue;
+            }
+            break;
+          }
+          const startsBetween = vRuns.some((r) => atOf(r.startedSeq) > c.at && atOf(r.startedSeq) <= Math.min(T, v.leaveAt));
+          if ((c.kind === "point-slider-S1" || c.kind === "offer-first-run-P0") && startsBetween) why = "student did it unaided first (a run started)";
+          else if (c.kind === "point-display-S4") {
+            const disp = displaysOf(c.claim!);
+            const looked = studentEv.some((e) => {
+              if (e.at <= c.at || e.at > Math.min(T, v.leaveAt)) return false;
+              const value = (e.data as { value?: unknown } | null | undefined)?.value;
+              return (e.name === "SidePanelTabChanged" && typeof value === "string" && disp.includes(value)) || e.name === "TimeSliderChanged" || (e.name === "MapLayerChanged" && disp.includes("maps"));
+            });
+            if (looked) why = "student did it unaided first (looked)";
+          }
+          if (!why && !(T < v.leaveAt)) why = CARD.has(c.kind) && runningAt(v.page, Math.max(c.at, v.leaveAt - 1)) ? "a run in progress until the student left" : "no quiet moment before the student left";
+          timed.push({ c, T: why ? null : T, why });
+        }
+        // Variant "priority" (not in the design; tested as a proposal): when the budget cannot take every candidate,
+        // the order of preference is the PRIORITY list below, then time.
+        {
+          const ok = timed.filter((x) => x.T !== null).sort((a, b) => PRIORITY.indexOf(a.c.kind) - PRIORITY.indexOf(b.c.kind) || a.T! - b.T!);
+          let d = 0;
+          let k = 0;
+          for (const x of ok) {
+            if (d >= MAX_MOVES || (CARD.has(x.c.kind) && k >= MAX_CARDS)) continue;
+            d++;
+            if (CARD.has(x.c.kind)) k++;
+            bump((A.priorityDelivered[x.c.kind] ??= {}), "delivered");
+          }
+          A.priorityPerVisit.push(d);
+        }
+        timed.sort((a, b) => (a.T ?? Infinity) - (b.T ?? Infinity) || a.c.at - b.c.at || a.c.kind.localeCompare(b.c.kind));
+        let delivered = 0;
+        let cards = 0;
+        for (const x of timed) {
+          const row = (A.candidates[x.c.kind] ??= {});
+          bump(row, "candidates");
+          if (x.T === null) {
+            bump(row, `suppressed: ${x.why}`);
+            continue;
+          }
+          if (delivered >= MAX_MOVES) {
+            bump(row, "suppressed: budget (two moves already this visit)");
+            continue;
+          }
+          if (CARD.has(x.c.kind) && cards >= MAX_CARDS) {
+            bump(row, "suppressed: budget (one card already this visit)");
+            continue;
+          }
+          delivered++;
+          if (CARD.has(x.c.kind)) cards++;
+          bump(row, "delivered");
+          if (CARD.has(x.c.kind) && runningAt(v.page, x.T)) A.cardsDuringRun++;
+          const seq = Math.max(v.startSeq, Math.min(v.endSeq, seqAt(x.T)));
+          for (const L of ["L1", "L3"] as const) bump(((A.chooser[L] ??= {})[x.c.kind] ??= {}), chooserCheck(L, v.page, x.c.claim, MENU_MOVE[x.c.kind], seq));
+          bump((A.deliveredByKindClaimKind[x.c.kind] ??= {}), x.c.claim ? kindOf(x.c.claim) : "no claim named");
+          bump((A.deliveredByKindPosition[x.c.kind] ??= {}), x.c.claim ? positionOf(x.c.claim, v.page, x.T) : "no claim named");
+          if (x.c.claim) bump((A.deliveredByClaim[x.c.kind] ??= {}), x.c.claim);
+        }
+        A.candidatesPerVisit.push(cands.length);
+        A.deliveredPerVisit.push(delivered);
+        (A.deliveredPerVisitByPage[v.page] ??= []).push(delivered);
+        bump(A.visitsPerPage, v.page);
+        deliveredTotal += delivered;
+        (studentLine.visits as Obj[]).push({ page: v.page, n: v.n, trig, sit, delivered, timed: timed.map((x) => ({ kind: x.c.kind, claim: x.c.claim, situation: x.c.situation, delivered: x.T !== null, why: x.why })) });
+      }
+      for (const p of pagesSeen) bump(A.studentsPerPage, p);
+      if (pagesSeen.size > 0) A.studentsWithEvents++;
+      A.perStudent.situations.push(sitTotal);
+      A.perStudent.delivered.push(deliveredTotal);
+
+      // ---- Path positions at page exit (the end of the last visit to the page), and paths by claim kind.
+      const kindBest: Record<string, Position> = {};
+      for (const page of [...pagesSeen].sort()) {
+        const lastV = visits.filter((v) => v.page === page).pop()!;
+        for (const c of PAGE_CLAIMS[page]!) {
+          const pos = positionOf(c, page, lastV.leaveAt, Number.POSITIVE_INFINITY);
+          bump(((A.positionsAtExit[page] ??= {})[c] ??= {}), pos);
+          const nothing = placed.some((s) => s.claims[c] === "asserted" && (s.page === page || s.placement === page) && !exposedBefore(c, s.t));
+          if (nothing) bump((A.statedNothing[page] ??= {}), c);
+          const k = kindOf(c);
+          if (kindBest[k] === undefined || POSITIONS.indexOf(pos) > POSITIONS.indexOf(kindBest[k]!)) kindBest[k] = pos;
+        }
+      }
+      for (const [k, pos] of Object.entries(kindBest)) bump((A.kindPaths[k] ??= {}), POSITIONS.indexOf(pos) >= 4 ? `followed (best ${pos})` : `left at ${pos}`);
+      studentsLines.push(JSON.stringify(studentLine));
+    }
+    A.stanceCoverage.settledRows = settledRows;
+    A.stanceCoverage.settledCodedSubstantive = settledCoded;
+
+    const out = {
+      unit: "015-E2",
+      records: A.records,
+      refusals: A.refusals,
+      studentsWithEvents: A.studentsWithEvents,
+      budget: { quietMs: QUIET_MS, maxMoves: MAX_MOVES, maxCards: MAX_CARDS },
+      pageClaims: PAGE_CLAIMS,
+      claimKinds: Object.fromEntries(MAP.claims.map((c) => [c.id, kindOf(c.id)])),
+      visitsPerPage: sorted(A.visitsPerPage),
+      studentsPerPage: sorted(A.studentsPerPage),
+      triggers: sorted(A.triggers),
+      situations: sorted(A.situations),
+      seenHow: sorted(A.seenHow),
+      s4Variant: A.s4Variant,
+      candidatesPerVisit: dist(A.candidatesPerVisit),
+      deliveredPerVisit: dist(A.deliveredPerVisit),
+      deliveredPerVisitByPage: Object.fromEntries(Object.entries(A.deliveredPerVisitByPage).sort().map(([p, xs]) => [p, dist(xs)])),
+      candidates: sorted(Object.fromEntries(Object.entries(A.candidates).map(([k, v]) => [k, sorted(v)]))),
+      cardsDuringRun: A.cardsDuringRun,
+      periodClaimsWithArms: A.periodArmMoments,
+      priorityDelivered: sorted(A.priorityDelivered),
+      priorityPerVisit: dist(A.priorityPerVisit),
+      chooser: Object.fromEntries(Object.entries(A.chooser).sort().map(([l, v]) => [l, sorted(Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sorted(x)])))])),
+      deliveredByKindClaimKind: sorted(Object.fromEntries(Object.entries(A.deliveredByKindClaimKind).map(([k, v]) => [k, sorted(v)]))),
+      deliveredByKindPosition: sorted(Object.fromEntries(Object.entries(A.deliveredByKindPosition).map(([k, v]) => [k, sorted(v)]))),
+      deliveredByClaim: sorted(Object.fromEntries(Object.entries(A.deliveredByClaim).map(([k, v]) => [k, sorted(v)]))),
+      perStudent: { situations: dist(A.perStudent.situations), delivered: dist(A.perStudent.delivered), why: dist(A.perStudent.why), whyFully: dist(A.perStudent.whyFully), evidence: dist(A.perStudent.evidence) },
+      why: sorted(Object.fromEntries(Object.entries(A.why).map(([k, v]) => [k, sorted(v)]))),
+      evidence: sorted(Object.fromEntries(Object.entries(A.evidence).map(([k, v]) => [k, sorted(v)]))),
+      stanceCoverage: A.stanceCoverage,
+      positionsAtExit: Object.fromEntries(Object.entries(A.positionsAtExit).sort().map(([p, v]) => [p, sorted(Object.fromEntries(Object.entries(v).map(([c, x]) => [c, sorted(x)])))])),
+      statedNothing: sorted(Object.fromEntries(Object.entries(A.statedNothing).map(([k, v]) => [k, sorted(v)]))),
+      kindPaths: sorted(Object.fromEntries(Object.entries(A.kindPaths).map(([k, v]) => [k, sorted(v)]))),
+    };
+    // The design's hard rule: never a card while a run is in progress.
+    expect(out.cardsDuringRun).toBe(0);
+    expect(out.refusals).toBe(0);
+    mkdirSync(outDir, { recursive: true });
+    const agg = JSON.stringify(out, null, 2) + "\n";
+    expect(agg).not.toMatch(/"opaque"|\b\d{6,7}\b/);
+    writeFileSync(path.join(outDir, "e2-aggregates.json"), agg);
+    const stu = studentsLines.join("\n") + "\n";
+    writeFileSync(path.join(outDir, "students.jsonl"), stu);
+    const sha = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 16);
+    console.log(`[e2] records ${out.records}, refusals ${out.refusals}; sha256 aggregates ${sha(agg)}, students ${sha(stu)}`);
+  }, 3_600_000);
+});
+
+describe.skipIf(!!ROOT)("E2: offline check of the flood engine design", () => {
+  it("is skipped: HAZBOT_FLOOD_DATA is not set", () => {
+    console.log("[e2] skipped: set HAZBOT_FLOOD_DATA to the flood data root to run it");
+  });
+});

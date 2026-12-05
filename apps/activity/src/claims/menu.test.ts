@@ -2,13 +2,15 @@
 // within reach on every fixture are pinned in reach.test.ts (the expected
 // files); here, hand-written menus for one claim per simulation, the guard
 // rules (no hold, cover or operation; no words), interest, and refusals.
-import { MOVES, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, WILDFIRE_STATEMENTS, FLOOD_STATEMENTS, type TransitionMenu } from "@hazbot/contracts";
+import { MOVES, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, FLOOD_LEVEE_BANKS, WILDFIRE_STATEMENTS, FLOOD_STATEMENTS, type EvidenceEntry, type StreamEvent, type TransitionMenu } from "@hazbot/contracts";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ROOT, loadedFixtures } from "./load.testkit";
 import { deriveExperiences } from "./experiences";
 import { deriveTransitionMenu } from "./menu";
 import { mapOf, menusOf, pathsOf, reachOf } from "./reach-fixtures.testkit";
+import { floodRecord } from "./fixtures.testkit";
+import { SyntheticStream } from "../sims/flooding-model/facts-fixtures.testkit";
 
 const fixture = (name: string) => loadedFixtures().find((f) => f.name === name)!;
 const wf = reachOf("wildfire-model", fixture("claims-wildfire-synthetic").entries());
@@ -171,10 +173,9 @@ describe("refusals", () => {
 describe("the approved experience mapping, read by the menu", () => {
   const mappingOf = (short: string) =>
     (JSON.parse(readFileSync(new URL(`docs/pedagogy/store/authored/triads-${short}.json`, ROOT), "utf8")) as { experienceMapping: { status: string; approval?: { date: string }; entries: { name: string; targets: string[] }[] } }).experienceMapping;
-  const withFacts = (name: string, sim: "wildfire-model" | "flooding-model", claim: string) => {
-    const entries = fixture(name).entries();
-    return deriveTransitionMenu(mapOf(sim), pathsOf(sim), reachOf(sim, entries), claim, { experiences: deriveExperiences(entries, mapOf(sim))! });
-  };
+  const withEntries = (entries: readonly EvidenceEntry[], sim: "wildfire-model" | "flooding-model", claim: string) =>
+    deriveTransitionMenu(mapOf(sim), pathsOf(sim), reachOf(sim, entries), claim, { experiences: deriveExperiences(entries, mapOf(sim))! });
+  const withFacts = (name: string, sim: "wildfire-model" | "flooding-model", claim: string) => withEntries(fixture(name).entries(), sim, claim);
   it("both mappings are approved (2026-12-04), and the generated paths carry exactly their rows", () => {
     for (const [short, paths] of [["wildfire", WILDFIRE_CLAIM_PATHS], ["flood", FLOOD_CLAIM_PATHS]] as const) {
       const m = mappingOf(short);
@@ -192,8 +193,26 @@ describe("the approved experience mapping, read by the menu", () => {
       ["saw-fire-cross-fireline"],
     ]);
   });
-  it("flood a4p5 (a levee placed mid-run, kept to the natural end): placed-levees is observed for TR-F-09; saw-levee-worsen-other-bank stays not evaluated", () => {
-    const t = withFacts("flood-facts-synthetic-a4p5-levee-mid-run", "flooding-model", "ST-F-020").triads.find((x) => x.triad === "TR-F-09")!;
+  // Plan 015 015-F1 (f6, 2026-12-05): this used the fixture flood-facts-synthetic-a4p5-levee-mid-run, whose levee at
+  // segment 24 is on one bank of the present map (packages/contracts/src/sims/flood-levee-banks.ts), so ST-F-020 is now
+  // evidenced there and out of reach, and the menu is asked only for a claim within reach. The same record here places
+  // its two levees mid-run on two banks, so ST-F-020 stays within reach; the assertion is unchanged.
+  it("flood a4p5 (levees placed mid-run on two banks, kept to the natural end): placed-levees is observed for TR-F-09; saw-levee-worsen-other-bank stays not evaluated", () => {
+    const present = FLOOD_LEVEE_BANKS.find((m) => m.period === "present")!;
+    const at = (i: number) => [present.segments[i]!.cellX / 300, present.segments[i]!.cellY / 300, i] as const;
+    const r = floodRecord("menu-levees-two-banks");
+    r.setRung("a4p5");
+    const storm = { rain: "heavy", storm: 3, water: "high", period: "present" } as const;
+    const s = new SyntheticStream()
+      .run(storm)
+      .start(storm)
+      .ev("AddRemoveLeveeModeEnabled")
+      .ev("LeveeAdded", { x: at(24)[0], y: at(24)[1] })
+      .ev("LeveeAdded", { x: at(40)[0], y: at(40)[1] })
+      .end({ period: "present", levees: [at(24), at(40)] })
+      .restart();
+    for (const e of s.events as StreamEvent[]) r.appendStreamEvent(e);
+    const t = withEntries(r.entries(), "flooding-model", "ST-F-020").triads.find((x) => x.triad === "TR-F-09")!;
     expect([t.holdsExperiences, t.notYetExperiences, t.experiencesNotEvaluated]).toEqual([
       [{ name: "placed-levees", targets: ["EXP-F-ran-with-levee"], status: "observed" }],
       [],

@@ -28,6 +28,7 @@ import { writeFileSync } from "node:fs";
 import type { FrameLocator, Page } from "@playwright/test";
 import { PNG } from "pngjs";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 interface Point { x: number; y: number }
 interface Rect { x: number; y: number; width: number; height: number }
@@ -69,7 +70,7 @@ async function placeSparks(page: Page, sim: FrameLocator): Promise<void> {
     await sim.locator('[data-testid="spark-button"]').click();
     await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
     const at = await h<Point>(page, "bridge.projectCell", spark);
-    await page.mouse.click(at.x, at.y);
+    await clickAsStudent(page, at.x, at.y);
     await expect.poll(has, { timeout: 60_000 }).toBe(true);
   }
 }
@@ -109,6 +110,20 @@ async function setUpFairTest(page: Page, sim: FrameLocator): Promise<void> {
   }));
   expect(set.droughts[1], "zone 2's drought is higher than zone 1's").toBeGreaterThan(set.droughts[0]);
   expect(set.wind, "wind is on").toBeGreaterThan(0);
+  // The cells are rebuilt after the terrain changes, and until then the bridge
+  // reads no sparks although the simulation still holds them (measured
+  // 2026-12-05 with Chrome running natively: none read right after OK, both
+  // again 3 s later; docs/completion/E2E-SPEED-2026-12-05.md). placeSparks
+  // looks for the sparks through the bridge, so wait for the rebuild first.
+  await page.waitForFunction(
+    () => {
+      const frame = document.querySelector('[data-testid="sim-frame"]') as HTMLIFrameElement;
+      const held = ((frame.contentWindow as any).sim.sparks ?? []).length;
+      return ((window as any).__hazbot.bridge.readCellState()?.sparks ?? []).length === held;
+    },
+    undefined,
+    { timeout: 60_000, polling: 250 },
+  );
 }
 
 // A fair test of drought whose fire is large enough for the graph to show a slope
