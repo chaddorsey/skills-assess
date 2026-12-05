@@ -470,6 +470,13 @@ distances follow the simulation (ids keep the drawn spelling, e.g. "Theater"; co
 simulation's own image and data). With these answers N1, N2 and N4 may run. D5 and D6 were still not put to the owner
 as separate questions; N1 and N4 change only what D5 lists, and N4 leaves the map row's owner column empty for D6.
 
+**Progress, 2026-12-05 (read the notes for detail):** N1 committed except one held step — making `floodMapLocator`
+flood's adapter `regions` needs `apps/activity/src/sims/flooding-model/surface.test.ts:29,36` changed, which D5 does
+not list (bail-out; `docs/completion/013-N1.md`, "The held step"). N2's spec `apps/activity/e2e/flood-places.spec.ts`
+is written, not run (`docs/completion/013-N2.md`). N4 held: an empty owner answer fails the generator on an APPROVED
+file, and the regenerated sheet is an owner's review sheet (`docs/completion/013-N4.md`, with the exact proposed
+entry); its spec `apps/activity/e2e/flood-map-tour.spec.ts` is written, not run.
+
 ## Owner decisions needed first
 
 Each with the recommendation first.
