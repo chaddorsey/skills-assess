@@ -410,6 +410,23 @@ Changes to units:
   to the record, which scaffolding move raises which tier, and a proposal for the owner on how the product readers
   (facts fold, `run-data.ts`, the triggers) should change. No product reader is changed in this plan.
 
+## Owner's decision on how the product reads seen-enough evidence, 2026-12-05 (recorded by the orchestrator)
+
+Put to the owner with unit B1's numbers (`docs/analysis/flood-data/B1-replay.md`: our readers as built read 1,071 of
+4,586 runs; a seen-enough rule, cut after the flood had peaked, reads 2,453), as three options that can be combined:
+(1) add an "exposed" evidence tier fed by seen-enough cuts and pauses, each piece stamped with its tier, so nothing
+already built changes meaning; (2) make the facts read a seen-enough cut as a run, so every reader gains at once but
+every pinned fixture holding an abandoned run changes and the distinction between tiers is lost; (3) add a
+seen-enough moment as a fact and a trigger, so the chooser can act at a cut or a pause past the peak. The orchestrator
+recommended 1 and 3 together. The owner's answer, verbatim: "agreed on 1 and 3 together".
+
+So the design (E1) and the later build plan take as settled: runs keep their present meaning (a completed run is one
+that ended by itself); seen-enough cuts and pauses feed a separate **exposed** tier of claim evidence, stamped with its
+tier and with the condition that was met; and a **seen-enough moment** exists as a fact and as a trigger for the
+chooser. Option 2 is rejected: it would erase the certainty distinction the owner asked for. Still open for E1: the
+exact per-claim conditions as product rules (B1 section 2 has the analysis versions), the record shape of an exposed
+piece, and whether `run-ended` and the seen-enough trigger are one trigger with a reason or two.
+
 ## Completion metrics (checkable without judgment)
 
 - A0: the four headline counts equal ORIENTATION's or each difference has a query that explains it.
