@@ -23,6 +23,7 @@ import {
   type Intent,
   type LadderRung,
   type LadderStartRefusal,
+  type SimRunLifecycle,
   type Source,
   type SupportEntry,
 } from "@hazbot/contracts";
@@ -32,13 +33,13 @@ import { createBudget, type BudgetLimits, type BudgetSnapshot } from "./budget";
 import { createEpisode, firstAvailable, type Episode, type EpisodeSnapshot } from "./episode";
 import { fadeStart, memoryFromHistory, NO_MEMORY, type TargetMemory } from "./fade";
 import type { LadderPorts, LadderSubject } from "./ports";
-import { IDEA_RUNG, ideaTarget, isIdeaTarget, isLadderTarget, LADDER_TARGETS, LADDER_TARGET_IDS, wordsProblem, type LadderTarget, type LadderTargetId, type LadderWords } from "./targets";
+import { IDEA_RUNG, ideaTarget, isIdeaTarget, WILDFIRE_LADDER_TARGET_TABLE, wordsProblem, type LadderTarget, type LadderTargetId, type LadderTargetTable, type LadderWords } from "./targets";
 
 export type { LadderPorts, LadderSubject, LadderDispatchHandle, LadderDispatchOutcome, LadderCard, Cancel } from "./ports";
-export type { LadderWords, LadderTargetId } from "./targets";
+export type { LadderWords, LadderTargetId, LadderTargetTable } from "./targets";
 export type { EpisodeSnapshot, EpisodeEndReason } from "./episode";
 export type { BudgetLimits, BudgetSnapshot } from "./budget";
-export { LADDER_TARGETS, LADDER_TARGET_IDS, isUptake, uptakeIn, realisation, isIdeaTarget, IDEA_RUNG } from "./targets";
+export { LADDER_TARGETS, LADDER_TARGET_IDS, WILDFIRE_LADDER_TARGET_TABLE, isUptake, uptakeIn, realisation, isIdeaTarget, IDEA_RUNG } from "./targets";
 
 // What `start` takes: an intent on an engine target, or (plan 007, unit T5;
 // amendment 15) the same on an idea target, the statement's id. An idea
@@ -88,25 +89,30 @@ export type StartResult =
   | { readonly ok: true; readonly episode: number; readonly rung: LadderRung }
   | { readonly ok: false; readonly reason: LadderStartRefusal; readonly detail: string };
 
-export interface LadderOptions extends LadderPorts {
+export interface LadderOptions<Id extends string = LadderTargetId> extends LadderPorts {
   readonly budget?: Partial<BudgetLimits>;
   readonly waits?: Partial<{ readonly [R in LadderRung]: number }>;
   readonly graceMs?: number;
   readonly continuationWindowMs?: number;
+  // Plan 018 unit L1 (plan 014 "Step 3 without step 4", L1; the owner's answer e7): the targets this ladder works
+  // over (default wildfire's LADDER_TARGETS) and the simulation's run lifecycle, which says when a run is in
+  // progress for the budget's rung cap (default wildfire's createRunTracker). Absent, the ladder is exactly as before.
+  readonly targets?: LadderTargetTable<Id>;
+  readonly runLifecycle?: SimRunLifecycle;
 }
 
-export interface LadderState {
+export interface LadderState<Id extends string = LadderTargetId> {
   readonly open: EpisodeSnapshot | null;
   // The most recently ended episode (any target).
   readonly last: EpisodeSnapshot | null;
   readonly runInProgress: boolean;
   readonly budget: BudgetSnapshot;
   readonly targets: {
-    readonly [T in LadderTargetId]: TargetMemory & { readonly fadeStart: LadderRung | null };
+    readonly [T in Id]: TargetMemory & { readonly fadeStart: LadderRung | null };
   };
 }
 
-export interface Ladder {
+export interface Ladder<Id extends string = LadderTargetId> {
   start(intent: LadderIntent, opts?: StartOptions): StartResult;
   // Ends the open episode (`uptake` outcome `superseded`); false if none was open.
   cancel(reason: string): boolean;
@@ -114,7 +120,7 @@ export interface Ladder {
   onEntry(entry: EvidenceEntry): void;
   // For createRecord({ assist }). Never throws.
   readonly assist: (subject: LadderSubject) => AssistanceStamp;
-  state(): LadderState;
+  state(): LadderState<Id>;
   // Unsubscribes, and ends an open episode as cancelled ("disposed").
   dispose(): void;
 }
@@ -126,15 +132,18 @@ const NOT_A_RUNG = new Set(["elicit", "holdBack"]);
 const isRung = (r: unknown): r is LadderRung =>
   typeof r === "number" && Number.isInteger(r) && r >= 0 && r <= LADDER_TOP_RUNG;
 
-export function createLadder(opts: LadderOptions): Ladder {
+export function createLadder<Id extends string = LadderTargetId>(opts: LadderOptions<Id>): Ladder<Id> {
   const ports = opts;
+  // Plan 018 unit L1: the target table and the run lifecycle, wildfire's unless given.
+  const table = (opts.targets ?? WILDFIRE_LADDER_TARGET_TABLE) as LadderTargetTable<Id>;
+  const isLadderTarget = (t: string): t is Id => (table.ids as readonly string[]).includes(t);
   const budget = createBudget({ ...ENGINE_BUDGET, ...opts.budget });
   const waits = { ...LADDER_WAIT_MS, ...opts.waits };
   const graceMs = opts.graceMs ?? LADDER_TIMING.uptakeGraceMs;
 
   const history = opts.history ?? [];
-  const memory = memoryFromHistory(history);
-  const tracker = createRunTracker();
+  const memory = memoryFromHistory<Id>(history, isLadderTarget);
+  const tracker: { observe(name: string, data: unknown, seq: number): unknown; readonly openSeq: number | null } = opts.runLifecycle ? opts.runLifecycle.create() : createRunTracker();
   for (const e of history) if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
   const runInProgress = () => tracker.openSeq !== null;
 
@@ -166,7 +175,7 @@ export function createLadder(opts: LadderOptions): Ladder {
 
   let open: Episode | null = null;
   let last: Episode | null = null;
-  const lastEnded = new Map<LadderTargetId, Episode>();
+  const lastEnded = new Map<Id, Episode>();
   let nextId = 1;
 
   const refuse = (reason: LadderStartRefusal, detail: string): StartResult => ({ ok: false, reason, detail });
@@ -183,7 +192,7 @@ export function createLadder(opts: LadderOptions): Ladder {
     if (open === ep) open = null;
   };
 
-  const ladder: Ladder = {
+  const ladder: Ladder<Id> = {
     start(intent, o = {}) {
       const t = intent?.target;
       const isIdea = typeof t === "string" && isIdeaTarget(t);
@@ -208,7 +217,7 @@ export function createLadder(opts: LadderOptions): Ladder {
       if (!isRung(ceiling)) return refuse("invalid-request", `ceiling ${String(ceiling)} is not a ladder rung`);
       if (!isRung(intent.rung)) return refuse("invalid-request", `rung ${String(intent.rung)} is not a ladder rung`);
 
-      const target: LadderTarget = isIdea ? ideaTarget(t) : LADDER_TARGETS[t as LadderTargetId];
+      const target: LadderTarget = isIdea ? ideaTarget(t) : table.targets[t as Id];
       const mem = (isLadderTarget(target.id) ? memory.get(target.id) : undefined) ?? NO_MEMORY;
       const faded = o.fade ? fadeStart(mem) : null;
       // A faded start above the caller's ceiling starts AT the ceiling.
@@ -301,15 +310,15 @@ export function createLadder(opts: LadderOptions): Ladder {
 
     assist(subject) {
       try {
-        return assistFor(subject, { open, lastEnded, memory, now: ports.now(), graceMs });
+        return assistFor(subject, { open, lastEnded, memory, now: ports.now(), graceMs, table });
       } catch {
         return UNAIDED;
       }
     },
 
     state() {
-      const targets = {} as { [T in LadderTargetId]: TargetMemory & { fadeStart: LadderRung | null } };
-      for (const t of LADDER_TARGET_IDS) {
+      const targets = {} as { [T in Id]: TargetMemory & { fadeStart: LadderRung | null } };
+      for (const t of table.ids) {
         const m = memory.get(t) ?? NO_MEMORY;
         targets[t] = { ...m, fadeStart: fadeStart(m) };
       }

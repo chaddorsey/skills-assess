@@ -247,6 +247,16 @@ export const LADDER_TARGETS: { readonly [T in LadderTargetId]: LadderTarget } = 
   },
 };
 
+// Plan 018 unit L1 (plan 014 "Step 3 without step 4", L1; the owner's answer e7): the table a ladder works
+// over, its target ids in order and each id's target. createLadder takes one (LadderOptions.targets); without
+// it, wildfire's, exactly as before. The ids key the ladder's memory, its assistance stamps and state().targets.
+export interface LadderTargetTable<Id extends string = string> {
+  readonly ids: readonly Id[];
+  readonly targets: { readonly [T in Id]: LadderTarget };
+}
+
+export const WILDFIRE_LADDER_TARGET_TABLE: LadderTargetTable<LadderTargetId> = { ids: LADDER_TARGET_IDS, targets: LADDER_TARGETS };
+
 // The ask rung, the only rung of an idea target (plan 007, owner decision E6:
 // statements stop at `ask`).
 export const IDEA_RUNG = 6 as const;
