@@ -800,7 +800,40 @@
         "pieces": []
       },
       "produced": {
-        "derivable": false
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "kind": "runs",
+            "via": null,
+            "runs": [
+              {
+                "page": "a4p5",
+                "run": 1,
+                "startedSeq": 32,
+                "endedSeq": 33,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              {
+                "page": "a4p5",
+                "run": 2,
+                "startedSeq": 35,
+                "endedSeq": 38,
+                "assistance": "unaided",
+                "supportSeq": null
+              }
+            ],
+            "zones": [],
+            "differsOn": [
+              {
+                "id": "levees",
+                "from": "none",
+                "to": "placed on one bank"
+              }
+            ]
+          }
+        ]
       },
       "consulted": {
         "derivable": true,
@@ -895,7 +928,40 @@
         "pieces": []
       },
       "produced": {
-        "derivable": false
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "kind": "runs",
+            "via": null,
+            "runs": [
+              {
+                "page": "a4p5",
+                "run": 1,
+                "startedSeq": 32,
+                "endedSeq": 33,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              {
+                "page": "a4p5",
+                "run": 2,
+                "startedSeq": 35,
+                "endedSeq": 38,
+                "assistance": "unaided",
+                "supportSeq": null
+              }
+            ],
+            "zones": [],
+            "differsOn": [
+              {
+                "id": "levees",
+                "from": "none",
+                "to": "placed on one bank"
+              }
+            ]
+          }
+        ]
       },
       "consulted": {
         "derivable": false
@@ -2158,8 +2224,6 @@
       "ST-F-005",
       "ST-F-006",
       "ST-F-008",
-      "ST-F-020",
-      "ST-F-023",
       "ST-F-034"
     ],
     "claims": [
@@ -2366,15 +2430,22 @@
       },
       {
         "id": "ST-F-020",
-        "inReach": true,
+        "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "not-derivable",
+          "produced": "pieces",
           "consulted": "pieces",
           "stated": "empty"
         },
         "reveals": "in-full",
-        "outOfReachBecause": []
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
       },
       {
         "id": "ST-F-021",
@@ -2397,15 +2468,22 @@
       },
       {
         "id": "ST-F-023",
-        "inReach": true,
+        "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "not-derivable",
+          "produced": "pieces",
           "consulted": "not-derivable",
           "stated": "empty"
         },
         "reveals": "in-full",
-        "outOfReachBecause": []
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
       },
       {
         "id": "ST-F-026",

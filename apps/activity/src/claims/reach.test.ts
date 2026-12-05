@@ -125,7 +125,8 @@ describe("hand-written: flood, the synthetic record (ends on a4p5)", () => {
     expect(r.page).toBe("a4p5");
     // Plan 015 A2c (2026-12-05): + ST-F-034 (saturation, revealed on a4p5 through the gauge water-table line; its edge
     // DE-F-24 to ST-F-011 awaits the owner's review and so does not gate, decision D4).
-    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-020", "ST-F-023", "ST-F-034"]);
+    // Plan 015 015-F1 (f6, 2026-12-05): - ST-F-020 and ST-F-023, now evidenced (run 2's levee is on one bank).
+    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-034"]);
   });
   it("ST-F-011 requires ST-F-008 (DE-F-08), not yet evidenced", () => {
     expect(claim(r, "ST-F-011").outOfReachBecause).toEqual([{ kind: "requires", edge: "DE-F-08", to: "ST-F-008", status: "not-observed" }]);
@@ -137,9 +138,14 @@ describe("hand-written: flood, the synthetic record (ends on a4p5)", () => {
     expect(connections.edges).toMatchObject([{ edge: "DE-F-06", to: "EXP-F-met-flood-diamond", status: "cannot-observe" }]);
     expect(c.notGating.map((e) => e.edge)).toEqual(["DE-F-05"]);
   });
-  it("ST-F-020 and ST-F-023 are within reach although G6 cannot derive their produced heading (a levee's bank)", () => {
-    expect(claim(r, "ST-F-020").evidence).toEqual({ predicted: "empty", produced: "not-derivable", consulted: "pieces", stated: "empty" });
-    expect(claim(r, "ST-F-020").inReach).toBe(true);
+  // Plan 015 015-F1 (f6, 2026-12-05): until then G6 could not derive their produced heading (a levee's bank) and both
+  // were within reach ("produced: not-derivable").
+  it("ST-F-020 and ST-F-023 are evidenced by run 2's levee on one bank, and so out of reach", () => {
+    expect(claim(r, "ST-F-020").evidence).toEqual({ predicted: "empty", produced: "pieces", consulted: "pieces", stated: "empty" });
+    for (const id of ["ST-F-020", "ST-F-023"]) {
+      expect(claim(r, id).evidence.produced, id).toBe("pieces");
+      expect(claim(r, id).outOfReachBecause, id).toEqual([{ kind: "evidenced", headings: ["produced"] }]);
+    }
   });
   it("on a5p4, ST-F-027 (time period) is a separate-page piece: the page offers one time period", () => {
     const on = reachOf("flooding-model", fixture("claims-flood-synthetic").entries(), "a5p4");

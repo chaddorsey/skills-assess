@@ -451,7 +451,7 @@
         "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "not-derivable",
+          "produced": "empty",
           "consulted": "pieces",
           "stated": "empty"
         },
@@ -547,7 +547,7 @@
         "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "not-derivable",
+          "produced": "empty",
           "consulted": "not-derivable",
           "stated": "empty"
         },

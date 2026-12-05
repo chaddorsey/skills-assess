@@ -1,8 +1,10 @@
 // Plan 012, unit G6: how G3's reveal conditions are read over runs
 // (./reveal.ts), on small records built here through the app's own record.
-import { FLOOD_CLAIM_MAP, WILDFIRE_CLAIM_MAP, type ClaimEvidenceStates, type ClaimRunPiece, type ClaimMapSim } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, FLOOD_LEVEE_BANKS, WILDFIRE_CLAIM_MAP, type ClaimEvidenceStates, type ClaimRunPiece, type ClaimMapSim, type StreamEvent } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import { RESULTS, SPARK_A, SPARK_B, Session, endPayload, startPayload, type Zone } from "../../../../fixtures/wildfire-model/engine/generate";
+import { SyntheticStream } from "../sims/flooding-model/facts-fixtures.testkit";
+import { floodRecord } from "./fixtures.testkit";
 import { loadedFixtures } from "./load.testkit";
 import { deriveClaimStates } from "./state";
 
@@ -97,10 +99,11 @@ describe("what is derivable, per claim", () => {
   // Plan 015 A2c (2026-12-05): + ST-F-035, ST-F-036 and ST-F-040, which G3 marks cannotShow (the owner's option 3:
   // runoff and the levee claim stateable and askable, not testable).
   // Plan 015 A2d (2026-12-05): - ST-F-040, held by the owner and taken out of the store; two remain.
-  it("flood: ST-F-020 and ST-F-023 (a levee on one bank is not in the record), and the two claims not posed as testable", () => {
+  // Plan 015 015-F1 (2026-12-05, the owner's f6-levee-banks): ST-F-020 and ST-F-023 are derivable now that a table
+  // gives each levee position's bank (packages/contracts/src/sims/flood-levee-banks.ts); until then they led this list
+  // with the reason "levees placed on one bank".
+  it("flood: the two claims not posed as testable (ST-F-020 and ST-F-023 derivable since 015-F1)", () => {
     expect(notDerivable("flooding-model")).toEqual([
-      ["ST-F-020", ["levees placed on one bank"]],
-      ["ST-F-023", ["levees placed on one bank"]],
       ["ST-F-035", ["reveal"]],
       ["ST-F-036", ["reveal"]],
     ]);
@@ -249,6 +252,50 @@ describe("any two drought levels (reading 3: ST-W-001)", () => {
     expect(produced(st, "ST-W-001").map((p) => (p.kind === "zones" ? [p.run.run, p.differsOn] : p.kind === "runs" ? [p.runs.map((r) => r.run), p.zones, p.differsOn] : null))).toEqual([
       [1, [{ id: "drought", from: "Mild Drought", to: "Medium Drought" }]],
       [[1, 2], [0], [{ id: "drought", from: "Mild Drought", to: "Medium Drought" }]],
+    ]);
+  });
+});
+
+// Plan 015 015-F1, item f6 (the owner's answer f6-levee-banks of 2026-12-05, "Build a table of which bank each levee
+// position is on."): "placed on one bank" is read from FLOOD_LEVEE_BANKS (scripts/flood-levee-banks.mjs).
+describe("levees on one bank (015-F1, f6)", () => {
+  const present = FLOOD_LEVEE_BANKS.find((m) => m.period === "present")!;
+  // A levee as a run records it: [cellX / 300, cellY / 300, segmentIndex] of the segment's second cell.
+  const at = (i: number) => {
+    const s = present.segments[i]!;
+    return [s.cellX / present.gridWidth, s.cellY / present.gridHeight, s.segmentIndex] as const;
+  };
+  it("the table holds 48 present-map segments (INVENTORY.md measured 48), each on one of the map's banks", () => {
+    expect(present.segments.length).toBe(48);
+    expect(present.segments.map((s) => s.segmentIndex)).toEqual(present.segments.map((_, i) => i));
+    expect(present.segments[24]!.bank).toBe(present.segments[26]!.bank);
+    expect(present.segments[24]!.bank).not.toBe(present.segments[40]!.bank);
+  });
+  it("ST-F-020 and ST-F-023: no levee against levees all on one bank is a piece; levees on two banks are not; a levee the table does not hold is named in a limit", () => {
+    const r = floodRecord("reveal-levee-banks");
+    r.setRung("a4p5");
+    const storm = { rain: "heavy", storm: 3, water: "high", period: "present" } as const;
+    const s = new SyntheticStream()
+      .run(storm) // 1: no levee
+      .run({ ...storm, levees: [at(24), at(26)] }) // 2: two levees, one bank
+      .run({ ...storm, levees: [at(24), at(40)] }) // 3: two levees, two banks
+      .run({ ...storm, levees: [[0.61, 0.52, 31]] }); // 4: no segment of the present map has this cell
+    for (const e of s.events as StreamEvent[]) r.appendStreamEvent(e);
+    const st = deriveClaimStates(r.entries(), FLOOD_CLAIM_MAP)!;
+    for (const id of ["ST-F-020", "ST-F-023"]) {
+      const h = st.claims.find((c) => c.id === id)!.produced;
+      if (!h.derivable) throw new Error(`${id}: not derivable`);
+      expect(h.pieces.map((p) => (p.kind === "runs" ? [p.runs.map((x) => x.run), p.differsOn] : p.kind)), id).toEqual([
+        [[1, 2], [{ id: "levees", from: "none", to: "placed on one bank" }]],
+      ]);
+      const started4 = r.entries().filter((e) => e.kind === "student-event" && e.name === "SimulationStarted")[3]!.seq;
+      expect(h.limits.find((l) => l.what === "levee bank not known")?.seqs, id).toEqual([started4]);
+    }
+    // ST-F-019 (none against placed) is unchanged: every run with a levee pairs with the run without.
+    expect(produced(st, "ST-F-019").map((p) => (p.kind === "runs" ? p.runs.map((x) => x.run) : null))).toEqual([
+      [1, 2],
+      [1, 3],
+      [1, 4],
     ]);
   });
 });

@@ -574,12 +574,46 @@
           "limits": []
         },
         "produced": {
-          "derivable": false,
-          "reasons": [
+          "derivable": true,
+          "pieces": [
             {
-              "what": "levees placed on one bank",
-              "reason": "A run records each levee's x, y and river-bank segment index (plan 011 D3), not which bank of the river it is on; no table in the code maps a position or segment to a bank (G3's question 11 left reading positions as these descriptions to G6).",
-              "seqs": []
+              "kind": "runs",
+              "via": null,
+              "runs": [
+                {
+                  "page": "a4p5",
+                  "run": 1,
+                  "startedSeq": 3,
+                  "endedSeq": 4,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                },
+                {
+                  "page": "a4p5",
+                  "run": 2,
+                  "startedSeq": 7,
+                  "endedSeq": 11,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                }
+              ],
+              "zones": [],
+              "differsOn": [
+                {
+                  "id": "levees",
+                  "from": "none",
+                  "to": "placed on one bank"
+                }
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "what": "levee bank not known",
+              "reason": "These runs placed a levee at a position that is no river-bank segment of their map in packages/contracts/src/sims/flood-levee-banks.ts (or on a map with no levees), so whether their levees are on one bank cannot be read; they are not in the \"placed on one bank\" arm.",
+              "seqs": [
+                16
+              ]
             }
           ]
         },
@@ -673,12 +707,46 @@
           "limits": []
         },
         "produced": {
-          "derivable": false,
-          "reasons": [
+          "derivable": true,
+          "pieces": [
             {
-              "what": "levees placed on one bank",
-              "reason": "A run records each levee's x, y and river-bank segment index (plan 011 D3), not which bank of the river it is on; no table in the code maps a position or segment to a bank (G3's question 11 left reading positions as these descriptions to G6).",
-              "seqs": []
+              "kind": "runs",
+              "via": null,
+              "runs": [
+                {
+                  "page": "a4p5",
+                  "run": 1,
+                  "startedSeq": 3,
+                  "endedSeq": 4,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                },
+                {
+                  "page": "a4p5",
+                  "run": 2,
+                  "startedSeq": 7,
+                  "endedSeq": 11,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                }
+              ],
+              "zones": [],
+              "differsOn": [
+                {
+                  "id": "levees",
+                  "from": "none",
+                  "to": "placed on one bank"
+                }
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "what": "levee bank not known",
+              "reason": "These runs placed a levee at a position that is no river-bank segment of their map in packages/contracts/src/sims/flood-levee-banks.ts (or on a map with no levees), so whether their levees are on one bank cannot be read; they are not in the \"placed on one bank\" arm.",
+              "seqs": [
+                16
+              ]
             }
           ]
         },
