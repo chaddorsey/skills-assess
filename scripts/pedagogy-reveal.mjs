@@ -441,6 +441,22 @@ export function checkReveal(doc, ctx) {
       if (present && !(basis[f] || []).length) e(`${id} has ${f} with no basis`);
       for (const b of basis[f] || []) checkBasis(`${id} basis.${f}`, b);
     }
+    // instructionCannotReveal (plan 015 unit 015-F1, the owner's answer f4-reveal-026 of 2026-12-05: "Record the page
+    // as unable to reveal the claim; do not loosen the condition."): pages that offer what the conditions need but
+    // whose own instruction cannot meet them. Each names a page the tables list for the claim, says why, and quotes the
+    // instruction (a data basis).
+    if (x.instructionCannotReveal !== undefined) {
+      if (!Array.isArray(x.instructionCannotReveal) || !x.instructionCannotReveal.length) e(`${id} instructionCannotReveal is not a non-empty list`);
+      const listed = new Set((x.availableOn || []).map((a) => a.page));
+      for (const [i, c] of (Array.isArray(x.instructionCannotReveal) ? x.instructionCannotReveal : []).entries()) {
+        const where = `${id} instructionCannotReveal[${i}]`;
+        if (x.seeCounterpart || x.cannotShow) e(`${where}: the entry has no conditions of its own`);
+        if (!listed.has(c.page)) e(`${where}: page ${c.page} is not in the entry's availableOn`);
+        if (!c.why || !String(c.why).trim()) e(`${where}: no why`);
+        if (!(c.basis || []).some((b) => b?.kind === 'data')) e(`${where}: the instruction is not quoted (no data basis)`);
+        for (const b of c.basis || []) checkBasis(where, b);
+      }
+    }
     if (x.partCannotShow) { if (!x.partCannotShow.what || !x.partCannotShow.reason) e(`${id} partCannotShow needs what and reason`); for (const b of x.partCannotShow.basis || []) checkBasis(`${id} partCannotShow`, b); if (!(x.partCannotShow.basis || []).some((b) => b.kind === 'data')) e(`${id} partCannotShow is not quoted from a source`); }
   }
   for (const s of strings(doc)) for (const w of FORBIDDEN) if (s.toLowerCase().includes(w)) e(`forbidden word "${w}" in "${s.slice(0, 80)}"`);
@@ -556,6 +572,7 @@ export function renderSheet(doc, ctx) {
       const part = (x.availableOn || []).filter((a) => a.offers === 'part');
       L.push(`- **Offered in full on:** ${all.map((a) => a.page + (a.timePeriod ? ` (${a.timePeriod})` : '')).join(', ') || 'no page'}`);
       for (const a of part) L.push(`  - in part on ${a.page}${a.timePeriod ? ` (${a.timePeriod})` : ''}: ${a.authored ? a.why : 'missing ' + a.missing.join('; ')}`);
+      for (const c of x.instructionCannotReveal || []) L.push(`- **The page's own instruction cannot reveal it (the owner's ruling of 2026-12-05):** ${c.page}: ${c.why} (${fmtBasis(c.basis)})`);
     }
     if (x.partCannotShow) L.push(`- **Part the simulation cannot show:** ${x.partCannotShow.what}: ${x.partCannotShow.reason} (${fmtBasis(x.partCannotShow.basis)})`);
     if (x.settles) L.push(`- **Would settle it (a measurement, not a prediction):** ${x.settles.measure}${x.basis.settles ? ` (${fmtBasis(x.basis.settles)})` : ''}`);

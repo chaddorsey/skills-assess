@@ -229,3 +229,18 @@ describe("existing outputs are byte-identical whether or not within reach and th
     });
   }
 });
+
+// Plan 015 015-F1, item f4 (the owner's answer f4-reveal-026 of 2026-12-05: "Record the page as unable to reveal the
+// claim; do not loosen the condition."): a5p2's instruction changes the storm length with the rain, so it cannot reveal
+// ST-F-026; a5p4 and a5p5 still can.
+describe("ST-F-026 on a5p2: the page's instruction cannot reveal it (015-F1, f4)", () => {
+  const entries = fixture("flood-facts-synthetic-a5p2-unknown-days-open-run").entries();
+  it("on a5p2 the page fact is instruction-cannot-reveal and the claim is out of reach for that reason alone", () => {
+    const c = claim(reachOf("flooding-model", entries, "a5p2"), "ST-F-026");
+    expect(c.page).toMatchObject({ page: "a5p2", reveals: "instruction-cannot-reveal", inFullOn: ["a5p2", "a5p4", "a5p5"] });
+    expect(c.outOfReachBecause).toEqual([{ kind: "page", reveals: "instruction-cannot-reveal" }]);
+  });
+  it("on a5p4 the same record leaves it in full", () => {
+    expect(claim(reachOf("flooding-model", entries, "a5p4"), "ST-F-026").page.reveals).toBe("in-full");
+  });
+});

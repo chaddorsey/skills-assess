@@ -14,7 +14,6 @@
       "ST-F-010",
       "ST-F-014",
       "ST-F-015",
-      "ST-F-026",
       "ST-F-032",
       "ST-F-034"
     ],
@@ -582,7 +581,7 @@
       },
       {
         "id": "ST-F-026",
-        "inReach": true,
+        "inReach": false,
         "evidence": {
           "predicted": "empty",
           "produced": "empty",
@@ -604,7 +603,7 @@
         ],
         "page": {
           "page": "a5p2",
-          "reveals": "in-full",
+          "reveals": "instruction-cannot-reveal",
           "via": null,
           "missing": [],
           "inFullOn": [
@@ -613,7 +612,12 @@
             "a5p5"
           ]
         },
-        "outOfReachBecause": []
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "instruction-cannot-reveal"
+          }
+        ]
       },
       {
         "id": "ST-F-027",
@@ -2783,177 +2787,6 @@
           "id": "cannot-test-answer",
           "unit": "G15"
         },
-        {
-          "id": "system-view-question",
-          "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
-          "id": "flood-posing-rule",
-          "unit": "owner-plan-010-C13"
-        }
-      ]
-    },
-    "ST-F-026": {
-      "sim": "flooding-model",
-      "page": "a5p2",
-      "claim": "ST-F-026",
-      "interestSupplied": false,
-      "order": "least-help-then-moves-table",
-      "items": [
-        {
-          "move": "attend:hazbot",
-          "rung": null,
-          "feeds": [
-            {
-              "heading": "produced",
-              "now": "empty"
-            },
-            {
-              "heading": "consulted",
-              "now": "empty"
-            }
-          ],
-          "about": [
-            "rain-amount",
-            "graph"
-          ],
-          "addresses": [],
-          "triads": [],
-          "channels": [
-            "script"
-          ],
-          "needsSwitches": [],
-          "notNow": []
-        },
-        {
-          "move": "attend:sibling",
-          "rung": null,
-          "feeds": [
-            {
-              "heading": "produced",
-              "now": "empty"
-            },
-            {
-              "heading": "consulted",
-              "now": "empty"
-            }
-          ],
-          "about": [
-            "rain-amount",
-            "graph"
-          ],
-          "addresses": [],
-          "triads": [],
-          "channels": [
-            "script"
-          ],
-          "needsSwitches": [
-            "family"
-          ],
-          "notNow": []
-        },
-        {
-          "move": "tour:affordance",
-          "rung": null,
-          "feeds": [
-            {
-              "heading": "produced",
-              "now": "empty"
-            },
-            {
-              "heading": "consulted",
-              "now": "empty"
-            }
-          ],
-          "about": [
-            "rain-amount",
-            "starting-water-level",
-            "graph"
-          ],
-          "addresses": [],
-          "triads": [],
-          "channels": [
-            "script"
-          ],
-          "needsSwitches": [],
-          "notNow": []
-        },
-        {
-          "move": "pose:flood-card",
-          "rung": null,
-          "feeds": [
-            {
-              "heading": "stated",
-              "now": "empty"
-            },
-            {
-              "heading": "predicted",
-              "now": "empty"
-            }
-          ],
-          "about": [
-            "ST-F-026"
-          ],
-          "addresses": [],
-          "triads": [
-            "TR-F-15"
-          ],
-          "channels": [
-            "debug-handle"
-          ],
-          "needsSwitches": [
-            "statements=1"
-          ],
-          "notNow": [
-            {
-              "kind": "no-chooser-channel",
-              "channels": [
-                "debug-handle"
-              ]
-            }
-          ]
-        }
-      ],
-      "triads": [
-        {
-          "triad": "TR-F-15",
-          "kind": "two-rivals",
-          "interestSettings": [],
-          "interestStatements": [],
-          "holds": [
-            {
-              "statement": "ST-F-008",
-              "status": "not-observed"
-            }
-          ],
-          "notYet": [
-            {
-              "statement": "ST-F-026",
-              "status": "not-observed"
-            }
-          ],
-          "holdsExperiences": [
-            {
-              "name": "read-the-graph",
-              "targets": [
-                "EXP-F-opened-graph"
-              ],
-              "status": "not-observed"
-            }
-          ],
-          "notYetExperiences": [],
-          "experiencesNotEvaluated": [],
-          "onPage": true,
-          "signsNotInTable": [],
-          "needs": [],
-          "openExplorationOnly": false
-        }
-      ],
-      "notBuilt": [
         {
           "id": "system-view-question",
           "unit": "G16"

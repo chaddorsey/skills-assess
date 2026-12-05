@@ -332,3 +332,26 @@ test('the owner\'s rulings of 2026-12-03 (plan 012 G10b): either tool, tools hel
   delete entry(d5, 'ST-W-001').vary[0].anyTwo;
   has(checkReveal(d5, ctxW), /ST-W-001 minimumRuns 2 is fewer than the 4 combinations/);
 });
+
+// Plan 015 015-F1, item f4 (the owner's answer f4-reveal-026 of 2026-12-05: "Record the page as unable to reveal the
+// claim; do not loosen the condition.").
+test('f4: ST-F-026 records a5p2 as a page whose instruction cannot reveal it, and its condition still holds storm length', () => {
+  const x = entry(docOf(F), 'ST-F-026');
+  assert.deepEqual(x.instructionCannotReveal.map((c) => c.page), ['a5p2']);
+  assert.ok(x.hold.some((h) => h.setting === 'storm-length' && h.same === true));
+  assert.deepEqual(x.vary.map((v) => [v.setting, v.compare, !!v.together]), [['rain-amount', [['heavy'], ['extreme']], false]]);
+  assert.ok(fullOn(docOf(F), 'ST-F-026').includes('a5p2'));
+  assert.match(renderSheet(docOf(F), ctxF), /The page's own instruction cannot reveal it[^\n]*a5p2/);
+});
+
+test('f4: instructionCannotReveal must name a listed page, say why and quote the instruction', () => {
+  const d = docOf(F);
+  entry(d, 'ST-F-026').instructionCannotReveal = [{ page: 'a9p9', why: '', basis: [{ kind: 'reading', reason: 'r' }] }];
+  const errs = checkReveal(d, ctxF);
+  has(errs, /ST-F-026 instructionCannotReveal\[0\]: page a9p9 is not in the entry's availableOn/);
+  has(errs, /ST-F-026 instructionCannotReveal\[0\]: no why/);
+  has(errs, /ST-F-026 instructionCannotReveal\[0\]: the instruction is not quoted/);
+  const d2 = docOf(F);
+  entry(d2, 'ST-F-026').instructionCannotReveal[0].basis[0].quote = 'Set the Amount of Rain to light';
+  has(checkReveal(d2, ctxF), /ST-F-026 instructionCannotReveal\[0\]: quote not in docs\/pedagogy\/flooding-model\/PAGES.md/);
+});

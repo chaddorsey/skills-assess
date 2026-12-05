@@ -2298,6 +2298,7 @@
         "in-full",
         "separate-page-piece",
         "in-part-only",
+        "instruction-cannot-reveal",
         "not-offered",
         "cannot-show",
         "no-page"

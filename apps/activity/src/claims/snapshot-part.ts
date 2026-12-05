@@ -175,7 +175,7 @@ export const MOVE_CHANNELS: readonly MoveChannel[] = ["rule", "proposal", "scrip
 export const PAGE_SWITCHES: readonly PageSwitch[] = ["engine=causal", "family", "tour=1", "statements=1", "opening", "script", "model=recorded", "nextbutton"];
 const HEADINGS = ["predicted", "produced", "consulted", "stated"] as const;
 const PRESENCE = ["pieces", "empty", "not-derivable"] as const;
-const REVEALS = ["in-full", "separate-page-piece", "in-part-only", "not-offered", "cannot-show", "no-page"] as const;
+const REVEALS = ["in-full", "separate-page-piece", "in-part-only", "instruction-cannot-reveal", "not-offered", "cannot-show", "no-page"] as const;
 const DETECTABLE = ["today", "after", "never"] as const;
 
 // The ids of one simulation's claim table, each list sorted, so the schema is

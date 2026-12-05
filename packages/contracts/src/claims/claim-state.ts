@@ -86,6 +86,11 @@ export type ClaimReveal =
       readonly minimumRuns: number;
       readonly availableOn: readonly ClaimRevealOffer[];
       readonly partCannotShow: ClaimPartCannotShow | null;
+      // Pages of availableOn whose own instruction cannot meet the conditions
+      // (plan 015 unit 015-F1, the owner's answer f4-reveal-026 of 2026-12-05:
+      // "Record the page as unable to reveal the claim; do not loosen the
+      // condition."). Empty for every claim but ST-F-026 (a5p2).
+      readonly instructionCannotReveal: readonly string[];
     }
   | { readonly kind: "see-counterpart"; readonly counterpart: string; readonly partCannotShow: ClaimPartCannotShow | null }
   | { readonly kind: "cannot-show"; readonly reason: string };
