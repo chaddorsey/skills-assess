@@ -239,6 +239,10 @@ converter, careful coding), **Sonnet** (SQL through `cc-data`, tabulation, runni
   - **the running record of critical thinking** (which student acts and choices write which evidence items of plan
     010's rubric, including the new moments this design adds);
   - **the family** (which triads and sign wordings serve which situations).
+  - **how Hazbot indicates a control** (carried from plan 014's review gate, the owner on 2026-12-05: "let's revisit
+    the ring and walk over as we refine the scaffolding and the relatie run-completion integration into our
+    frameworks"): whether the chooser's pointing uses a ring or a walk over, since pointing from home was not clear in
+    plan 014's pictures; and how run completion (natural ends, seen-enough cuts) enters the triggers and the facts.
   - **claim-testing paths** (added on the owner's answer of 2026-12-05, see "Owner's answers"): for each claim the
     likely and possible routes to testing it, how the engine places a student on them from the record and their stated
     claims as both evolve, and the scaffolding for each position; for our own open-ended environment, not the guided

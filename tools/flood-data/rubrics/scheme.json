@@ -1,0 +1,33 @@
+{
+  "_about": "Plan 015 unit C0 (drafting half), 2026-12-05: the closed lists of the common code scheme, machine-readable. SCHEME.md is the readable definition and governs the meaning of every value; this file only fixes the spellings so tools/flood-data/rubrics/check.mjs can test every rubric against them. Written from curriculum sources only; no student answer was read. NOT reviewed by the owner.",
+  "version": "C0-draft-1",
+  "response_status": ["substantive", "blank", "dont-know", "copied-prompt", "refers-elsewhere", "joke-or-refusal", "non-english", "image-text-absent"],
+  "claim_stance": ["asserted", "denied", "hedged", "not-addressed"],
+  "correctness": ["correct", "partially-correct", "incorrect", "off-topic-or-blank", "cannot-tell"],
+  "support": ["cites-comparison", "cites-own-run", "cites-given-material", "mechanism-only", "assertion-only", "none"],
+  "support_evidence_level": {"cites-comparison": 3, "cites-own-run": 2, "cites-given-material": 1, "mechanism-only": 0, "assertion-only": 0, "none": 0},
+  "single_cause_for_multi_factor": ["yes", "no", "not-applicable"],
+  "factors": ["rain-amount", "storm-length", "water-table", "land-shape", "ground-cover", "levees", "map-or-time-period", "people-and-property", "river-flow-upstream", "climate"],
+  "reasoning": ["predict", "observe-report", "explain-cause", "compare-runs", "interpret-display", "design-decide", "opinion-values", "recall", "explain-consequence", "judge-risk", "rate-certainty", "pose-question", "self-report"],
+  "coder_confidence": ["high", "low"],
+  "flag_personal_info": [true, false],
+  "ct_evidence_kinds_allowed": ["E2", "E4", "E5", "E6"],
+  "ct_indicator_prefixes": {"CT-": "critical-thinking", "SR-": "systems-reasoning"},
+  "rubric_tiers": ["tier-1", "tier-2", "optional-off-placement", "mc-fill-in"],
+  "correctness_modes": ["single", "two-readings", "key", "key-two-readings", "no-key"],
+  "mc_option_key": ["correct", "incorrect", "no-key"],
+  "indication_as": ["asserted", "denied", "shown", "experience"],
+  "indication_strength": ["direct", "partial", "loose"],
+  "provisional_status": ["owner-approved-awaiting-store-id", "proposal-not-approved"],
+  "revision": {
+    "claim_change": ["same", "added", "dropped", "reversed", "firmed", "softened"],
+    "misconception_change": ["same", "appeared", "disappeared"],
+    "correctness_change": ["up", "down", "same", "from-blank", "to-blank", "unclassifiable"],
+    "support_change": ["strengthened", "weakened", "same", "mixed"],
+    "completeness_change": ["more", "fewer", "same", "different"],
+    "summary": ["claim-reversed", "claim-added-or-dropped", "claim-firmed-or-softened", "misconception-changed", "correctness-changed", "support-changed", "completeness-changed", "other-field-changed", "no-code-change"]
+  },
+  "certainty_stated": ["certain", "uncertain", "mixed", "not-stated"],
+  "certainty_reason_kinds": ["model-evidence", "given-material-evidence", "personal", "structural", "metrical", "temporal", "translational", "none-given"],
+  "m2_justification_basis": ["population-only", "exposure-or-extent-based", "both", "neither-or-other", "cannot-tell"]
+}

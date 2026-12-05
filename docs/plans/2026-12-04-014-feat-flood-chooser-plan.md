@@ -1,7 +1,7 @@
 ---
 title: "feat: a chooser on flood: flood triggers, and a recorded proposer that picks from the flood claims menu and poses the flood card (steps 1 and 2), then a review gate"
 type: feat
-status: approved for steps 1 and 2 (owner, 2026-12-04; see "Owner's answers"); step 3 not approved
+status: completed 2026-12-05 (steps 1 and 2 built and verified; review gate closed by the owner); step 3 not approved
 date: 2026-12-04
 ---
 
@@ -467,7 +467,16 @@ one run on the machine at a time, `--workers=1`, one spec per invocation, a dist
 `pgrep -f "node .*bin/playwrigh[t] test"` prints nothing and the 1-minute load is at most 20 (owner ruling 7,
 2026-12-04), both checked twice 5 s apart; each run's start time, load and result in the note.
 
-### - [ ] R1: REVIEW GATE (stop here)
+### - [x] R1: REVIEW GATE (stop here)
+
+*Closed 2026-12-05 on the owner's word. The orchestrator reported E1's three passing runs and the two pictures, noted
+that Hazbot's pointing from home with no ring does not make clear which control it means and that a card waiting for
+a natural end would rarely fire on real sessions (23% of runs end by themselves, plan 015 unit B0), and proposed
+skipping the fixed demos on a4p5 and a3p4 and treating the gate as passed on the mechanism, with when and about what
+the chooser acts to be settled in plan 015's design. The owner, verbatim: "skip the extra demos, yes; let's revisit
+the ring and walk over as we refine the scaffolding and the relatie run-completion integration into our frameworks."
+So: the demos on a4p5 and a3p4 and the R1 sheet were not made; a ring or a walk over for the chooser's pointing, and
+how run completion enters the frameworks, are carried into plan 015 (stage E). Step 3 (L1, L2) stays not approved.*
 
 **Goal.** Show the owner what the chooser did on three flood pages, then stop.
 **Dependencies.** E1.
