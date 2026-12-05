@@ -71,3 +71,19 @@ needed, bail out and report.
 4. `npm run upstream:sync` twice; the two HEAD shas must match. `npm run build:sim`.
 
 Full API semantics are recorded in `docs/completion/U0.md`.
+
+## lab (agentscript-models, pin `bf713f1392aaf3da13dbe8cde1f3790b4fc5a84e`)
+
+The Lab water model (plan 016, unit L0, option A; `docs/sims/lab/INVENTORY.md`). The lock entry also names the three
+submodules the water page loads (`lib/agentscript`, `lib/iframe-phone`, `lib/shutterbug.js`), each checked out at the
+commit the pin records.
+
+| Patch | What | Files |
+|---|---|---|
+| `0001-local-jquery.patch` | A build patch: `water/lab-embeddable.html` loads jQuery, jQuery UI and the jQuery UI theme from the copies the repository already carries under `air-pollution/bower_components` (jQuery 1.11.1, jQuery UI 1.10.3, theme 1.10.4) instead of `code.jquery.com` and `ajax.googleapis.com` (jQuery 1.11.3, jQuery UI 1.10.3 and its theme). Without it the page makes requests outside localhost, which the network guard refuses. The version difference touches nothing a student sees: every jQuery UI widget on the page is hidden by the interactive's `controls` | `water/lab-embeddable.html` |
+
+Named and justified in `docs/completion/016-L0.md` (plan 016's L0 allows `patches/lab/` "only if a build patch is
+needed"). `scripts/build-sim.mjs` refuses to copy a model page that still names a CDN. HEAD with the series applied:
+`21ab4cb0ef9cad54babb9711203827871f9bd715` (two syncs on 2026-12-05 gave this sha both times). The patch exposing model
+state that plan 016 names conditionally (`0001-expose-model.patch`) was NOT written: the state is readable without it
+(INVENTORY section 6). No further patch is planned: if one seems needed, bail out and report.

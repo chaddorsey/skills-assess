@@ -136,3 +136,12 @@ differ, this section is the current state for that branch.
 | Saved items' content (picture, model state, replay record) | Browser IndexedDB `hazbot.content.v1`, store `pieces` | `apps/activity/src/evidence/saved.ts`. Not in the evidence record; exported with it by the inspector |
 | Replay viewer | `apps/activity/src/features/replay.ts` | A second frame of the simulation (test id `replay-frame`), wired to no record. Wildfire only |
 | Flood and Connected Bio saved runs | none | Not built. Neither simulation has a run hook; an item saved there would be not reproducible |
+
+## State after plan 016, unit L0 (added 2026-12-05)
+
+| What | Path | State on 2026-12-05 (branch `lab-model`) |
+|---|---|---|
+| Lab water model, key `lab` | `upstream/lab/` = `concord-consortium/agentscript-models` `bf713f1` plus submodules `lib/agentscript`, `lib/iframe-phone`, `lib/shutterbug.js` (named in the lock entry's `submodules`) | Pinned; patch series `patches/lab/` (one build patch). Bundle: a static copy plus our shell (`apps/activity/src/sims/lab/shell/`), `npm run build:sim -- lab` (no install, no build) |
+| Pinned references, not simulations | `lab-interactives-site` (`d1942de`), `lab-framework` (`concord-consortium/lab`, `79ef76b`) | In the lock, cloned on demand; `build-sim` refuses them as it refuses `coachmarks` |
+| Inventory, licences, curriculum | `docs/sims/lab/INVENTORY.md` (section 2: licences), `docs/sims/lab/CURRICULUM.md` | Written |
+| Adapter | `apps/activity/src/sims/lab/` (`?sim=lab&page=a2p5` or `a3p2`) | Pages, empty vocabulary, layout; no run lifecycle yet (unit L1) |
