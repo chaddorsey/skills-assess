@@ -321,6 +321,36 @@ What follows from it:
   section "Claim-testing paths", and E2's offline check also reports, per path, how many students in the data followed
   it, left it, and where.
 
+## Owner's answers after unit A1, 2026-12-05 (recorded by the orchestrator)
+
+Put to the owner with A1's findings (`docs/analysis/flood-data/A1-questions-to-claims.md`): (a) on questions 22325
+and 22327 (page a3p4) the module's own teacher explanation justifies "Silver City is at more risk" by population
+alone, which our framework treats as the rival idea ST-F-016: code a population-only justification as the
+misconception (the orchestrator's recommendation) or as correct per the module's key (A1's item M2); (b) as
+"mismatch 4", the claims the module targets that our store lacks: a flood affects people beyond the flooded places;
+saturation; runoff on pavement; a levee raises the bank; and recurrence ("500-year" is a likelihood, not a
+schedule), which the store has only as a misconception with no true claim (A1's proposals C1 to C5). The owner's
+answer, verbatim:
+
+"coding as misconception is okay -- we'll monitor how that progresses through our framework in case we need to change
+it later; and re: the statements in 4), those are all quite important and should be integrated into / influence our
+claims and scaffolding."
+
+What follows:
+
+- **M2:** a population-only justification on 22325 and 22327 is coded as the misconception (ST-F-016's rival idea).
+  The rubrics keep the descriptive field (population-only, exposure or extent based, both) so the ruling can be
+  changed later without recoding; C1's report gives the counts for each so the owner can "monitor how that
+  progresses".
+- **C1 to C5 are to be integrated** into the claims framework and to shape the scaffolding. New unit **A2b**: add
+  them to `docs/pedagogy/store/authored/` (claims, statements, the misconception links, dependency edges, reveal
+  conditions where the simulation can reveal them, pages) through the generators, with every pinned fixture that
+  legitimately changes listed. The statements' student-facing wording is new text and goes to the owner for wording
+  review before any student sees it; until then they are usable by the analysis (rubrics already carry them as
+  codable) and by the design. A2b runs after plan 014's browser runs finish (it changes generated tables those runs
+  are serving). A1's C6 to C9, E1 to E3, M1, M3 and P1 were not put to the owner in this exchange and stay proposals
+  for the review page.
+
 ## Completion metrics (checkable without judgment)
 
 - A0: the four headline counts equal ORIENTATION's or each difference has a query that explains it.
