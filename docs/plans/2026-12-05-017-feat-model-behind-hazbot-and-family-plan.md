@@ -1,7 +1,7 @@
 ---
 title: "feat: the model behind Hazbot and the family (skills layer, generated page matrices, the read and act ports, the model as chooser and reader)"
 type: feat
-status: draft, awaiting the owner
+status: draft, on hold by the owner (2026-12-05: "Holding on the model integration for the time being.")
 date: 2026-12-05
 ---
 
