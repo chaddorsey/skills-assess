@@ -21,6 +21,10 @@
 #                     starts a fresh one as usual
 #   WORKERS           Playwright workers (default 1)
 #   EXTRA             further Playwright flags, e.g. "--grep=pass"
+#   GROUP=1           run all the listed specs in ONE Playwright invocation (one summary
+#                     line named "group:<spec>+<spec>..."), e.g. with WORKERS=2 to run
+#                     files in parallel. Playwright runs one file's tests in one worker,
+#                     so workers only help across files.
 #   HAZBOT_RENDERER, HAZBOT_GL, HAZBOT_NATIVE   passed through (tools/e2e/fixtures.ts)
 set -u
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
@@ -33,6 +37,10 @@ OUT=$OUTDIR/e2e-$LABEL-summary.txt; : > "$OUT"
 cd "$REPO/apps/activity" || { echo "DONE no apps/activity in $REPO" >> "$OUT"; exit 1; }
 [ "${WARM:-0}" = "1" ] && export HAZBOT_REUSE_SERVER=1
 load(){ sysctl -n vm.loadavg 2>/dev/null | awk '{print $2}' || echo 0; }
+if [ "${GROUP:-0}" = "1" ]; then
+  NAME="group:$(IFS=+; echo "$*")"; FILES=(); for s in "$@"; do FILES+=("e2e/$s.spec.ts"); done
+  set -- "$NAME"
+fi
 for spec in "$@"; do
   waited=0; ok=0
   while [ $waited -lt 14400 ]; do
@@ -47,9 +55,13 @@ for spec in "$@"; do
   done
   if [ $ok = 0 ]; then echo "$spec NOT RUN: waited 4 h (load $(load))" >> "$OUT"; continue; fi
   L0=$(load); T0=$(date +%s); START=$(date +%H:%M)
+  if [ "${GROUP:-0}" = "1" ]; then TARGETS=("${FILES[@]}"); TAG=group; else TARGETS=("e2e/$spec.spec.ts"); TAG=$spec; fi
   # shellcheck disable=SC2086
-  HAZBOT_PORT=$PORT npx playwright test "e2e/$spec.spec.ts" --workers="${WORKERS:-1}" ${EXTRA:-} --output="$OUTDIR/out-$LABEL-$spec" > "$OUTDIR/log-$LABEL-$spec.txt" 2>&1; RC=$?
+  HAZBOT_PORT=$PORT npx playwright test "${TARGETS[@]}" --workers="${WORKERS:-1}" ${EXTRA:-} --output="$OUTDIR/out-$LABEL-$TAG" > "$OUTDIR/log-$LABEL-$TAG.txt" 2>&1; RC=$?
   rm -rf "$LOCK"
-  echo "$spec exit=$RC start=$START waited=${waited}s dur=$(( $(date +%s)-T0 ))s commit=$(git rev-parse --short HEAD) renderer=${HAZBOT_RENDERER:-default} warm=${WARM:-0} workers=${WORKERS:-1} load=$L0 -> $(load) :: $(grep -E '^\s+[0-9]+ (passed|failed|skipped|flaky|did not run)' "$OUTDIR/log-$LABEL-$spec.txt" | tr '\n' ';')" >> "$OUT"
+  echo "$spec exit=$RC start=$START waited=${waited}s dur=$(( $(date +%s)-T0 ))s commit=$(git rev-parse --short HEAD) renderer=${HAZBOT_RENDERER:-default} warm=${WARM:-0} workers=${WORKERS:-1} load=$L0 -> $(load) :: $(grep -E '^\s+[0-9]+ (passed|failed|skipped|flaky|did not run)' "$OUTDIR/log-$LABEL-$TAG.txt" | tr '\n' ';')" >> "$OUT"
+  # Give another waiting queue its turn before this one takes the lock again
+  # (waiting queues look every 4 s).
+  [ "$spec" != "${*: -1}" ] && sleep 6
 done
 echo "DONE" >> "$OUT"
