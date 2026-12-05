@@ -83,6 +83,7 @@ markdown, run `check-no-ids.mjs` on it (section above).
 | C0 rubrics | `rubrics/content-open.mjs`, `content-mc.mjs`, `build.mjs`, `check.mjs`, `SCHEME.md`, `scheme.json` | `node tools/flood-data/rubrics/build.mjs && node tools/flood-data/rubrics/check.mjs` (exit 0; no data root) | `rubrics/managed_interactive_*.json`; `docs/analysis/flood-data/C0-rubrics.md` |
 | C0b extract, dev sample, keyed items, sizing | `c1-answers.sql`, `c1-prepare.mjs`, `c1-lib.mjs`, `c0b-dev-sample.mjs`, `c0b-tally.mjs`, `c1-keyed.mjs`, `c1-text-sizing.mjs` | `node tools/flood-data/c1-prepare.mjs`; `node tools/flood-data/c0b-dev-sample.mjs`; `node tools/flood-data/c0b-tally.mjs`; `node tools/flood-data/c1-keyed.mjs`; `node tools/flood-data/c1-text-sizing.mjs` | `analysis/c1-text/`, `analysis/c0-dev/`, `analysis/c1-mc/`; `C0b-rubric-revision.md`, `C1-keyed-items.md`, `C1-text-sizing.md` |
 | C1 coding harness | `c1-batch.mjs`, `c1-coder-instructions.md`, `c1-validate.mjs`, `c1-agreement.mjs`, `c1-merge.mjs`, `c1-smoke.mjs` | see below | `analysis/c1-batches/`, `analysis/codes/`, `analysis/c1-agreement/` |
+| E2 offline check | `data-replay/e2-offline.test.ts` (in `apps/activity`), `e2-render.mjs` | `cd apps/activity && HAZBOT_FLOOD_DATA=/Users/chaddorsey/hazbot-data/flood npx vitest run --maxWorkers=3 src/sims/flooding-model/data-replay/e2-offline.test.ts`; `node tools/flood-data/e2-render.mjs --report` (after B1, the C1 merge and C3) | `analysis/e2-out/`; `docs/analysis/flood-data/E2-offline-check.md` |
 
 ### C1 coding harness (details: `docs/completion/015-C1-harness.md`)
 
