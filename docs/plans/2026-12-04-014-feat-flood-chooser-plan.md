@@ -437,7 +437,7 @@ with `claims=1`: null and `floodChooserRefused` states the reason; both on a wil
 `flood-facts-claims.test.ts`, `engine.test.ts`, `engine-claims.test.ts` and the inspector tests pass UNEDITED; the
 gates pass.
 
-### - [ ] E1: the end-to-end flood moment
+### - [x] E1: the end-to-end flood moment
 
 **Goal.** `apps/activity/e2e/flood-chooser.spec.ts`, modelled on `claims-demo.spec.ts` and `flood-statement.spec.ts`
 (same `boot`, `LOAD_MS`, `RUN_MS`, frame helpers; `slideTo` from `flood-runs.spec.ts`), viewport 1440 x 900.
