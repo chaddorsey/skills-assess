@@ -19,6 +19,39 @@ with both models on one stage, one record, and Hazbot and the family supporting 
 operating either model.
 
 
+**Where the Lab water model's source is (found 2026-12-05 by the orchestrator, after the owner wrote "*probably*
+it's inside here: https://github.com/concord-consortium/lab").** Read from GitHub's public pages without signing in
+(repository listings, three files, `git ls-remote`); nothing was cloned or built. It is three layers in three public
+repositories of `concord-consortium`:
+
+1. **The Lab framework**: `lab` (licence MIT; `master` and `production` both at `79ef76bbc0f8`, tag `v1.17.5`). It
+   provides `embeddable.html` and the model type `iframe-model` (`src/lab/models/iframe`). It does NOT hold the water
+   interactives (`src/interactives/` there has ten others).
+2. **The interactive definitions**: `lab-interactives-site` (licence MIT per its `license.md`; `master` at
+   `d1942de00d4b`, last pushed 2025-09-17): `src/interactives/water/water-table.json` and
+   `src/interactives/water/water-permeability.json` (beside `water-1..8.json` and `water-master.json`). Both declare one
+   model of type `iframe-model` whose `modelOptions.url` is
+   `//models-resources.concord.org/agentscript/water/lab-embeddable.html#greenSoil=true`, with
+   `rainProbability: 0.5`, `evapProbability: 0`, `controls: {wells, water, draw, remove: false}`, and `template`
+   `state/low-res/water-table-low.json` (water-table) or `state/low-res/permeability.json` (water-permeability).
+   Components: `followRainButton`, `rainSlider`, `playback`, and on water-table only `templatePulldown`: the same ids
+   the logs hold (B4).
+3. **The water model itself**: `agentscript-models` (`master` at `bf713f1392aa`, last pushed 2022-10-19), directory
+   `water/`: `lab-embeddable.html`, `js/water-model.coffee`, `js/lab-integration.coffee`, `js/water-controls.coffee`,
+   and `state/low-res/water-table-low.json`, `water-table-medium.json`, `water-table-high.json`, `permeability.json`.
+   It is CoffeeScript on the AgentScript library, a git submodule (`lib/agentscript` →
+   `concord-consortium/agentscript`, default branch `gh-pages`, **licence GPL-3.0**, last pushed 2014), with
+   `lib/iframe-phone` as the channel to the Lab frame.
+
+Not established: **`agentscript-models` shows no licence** (no licence file found at its root; GitHub reports none),
+and its engine is GPL-3.0: the owner's call before it is pinned (decision O1). Which commits the production site and
+the `branch/no-fingerprint` build of activity 3 were built from; whether `models-resources.concord.org` serves
+`agentscript-models` at `bf713f1392aa`; whether the 2014 CoffeeScript toolchain still builds. Unit L0 measures these.
+So L0 pins three repositories, not one, and the thing our record must read (water-table height, where water goes) is
+in `water-model.coffee`, behind two nested frames (our page → Lab's `embeddable.html` → the AgentScript page), unless
+we embed the AgentScript page directly and drive it over `iframe-phone` ourselves, which L0 should evaluate first: it
+would drop two of the three layers.
+
 **Orchestrator's note, 2026-12-05 (Claude Fable 5.2), added when placing this draft.** The draft was written before
 `docs/analysis/flood-data/B4-lab-model.md` existed (commit `0426a4e`); wherever the text below marks a use of B4 as
 pending, read B4 first. Its measured facts that bear on this plan: the Lab model's controls as students used them are a
