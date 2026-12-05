@@ -1,7 +1,7 @@
 ---
 title: "feat: flood scaffolding designed from student data (framework check, log replay, response coding, revision analysis, engine design)"
 type: feat
-status: draft, started on the owner's instruction of 2026-12-05; units A0 and A1 running; owner decisions Q1 to Q5 open
+status: active; owner decisions answered 2026-12-05 (see "Owner's answers")
 date: 2026-12-05
 ---
 
@@ -239,6 +239,10 @@ converter, careful coding), **Sonnet** (SQL through `cc-data`, tabulation, runni
   - **the running record of critical thinking** (which student acts and choices write which evidence items of plan
     010's rubric, including the new moments this design adds);
   - **the family** (which triads and sign wordings serve which situations).
+  - **claim-testing paths** (added on the owner's answer of 2026-12-05, see "Owner's answers"): for each claim the
+    likely and possible routes to testing it, how the engine places a student on them from the record and their stated
+    claims as both evolve, and the scaffolding for each position; for our own open-ended environment, not the guided
+    module.
   Every rule or threshold cites a finding and its strength (measured, coded, inferred). What the data could not settle
   is listed as a question for a study with the engine on.
 - **E2: Offline check.** Model: Opus builds, Fable reads. The proposed triggers and rules, and plan 014's chooser, run
@@ -277,6 +281,45 @@ converter, careful coding), **Sonnet** (SQL through `cc-data`, tabulation, runni
 - **Q5. What "open-ended inquiry" is the target.** The module is guided. Recommended: design for the freer placements
   A1 identifies and for the open-exploration page that plans 010 and 012 anticipate, and say in E1 which findings
   transfer from guided pages by inference only.
+
+## Owner's answers, 2026-12-05 (recorded by the orchestrator, Claude Fable 5.2)
+
+The questions were put to the owner as four numbered items: (1) may agents in this session read students' free-text
+answers in order to code them (this plan's Q1; recommended yes); (2) which questions to code first (Q3; recommended
+the open-response and drawing questions on or just after the nine simulation pages, everything else scored from the
+answer key only); (3) who settles "correct" (Q4; recommended rubrics drafted from the answer keys, the teacher guide
+and our claims, approved by the owner on a review page, with the owner adjudicating where the two coding passes
+disagree most); (4) what counts as "open-ended inquiry" (Q5; recommended designing for the freest of the nine pages
+and for the open-exploration page our plans anticipate, saying which findings carry over from guided pages only by
+inference). Q2 (per-student files only beside the data; aggregates with no cell under 5 in the repository) was stated
+as how the plan works, not asked. The owner's answer, verbatim:
+
+"1) yes; 2) go with your recommendation, though note that richer claim-related information is more likely to come
+from the open response items; 3) that sounds like a good approach; 4) yes -- we want to extract the learning goals,
+claims, and paths from the current modules and activities as a structure to inform us, then design our own open-ended
+environment, as we have done before, with scaffolding and monitoring that makes it able to identify students' likely
+and possible claim-testing paths and respond with appropriate scaffolding based on their evolving pathways and
+reasoning."
+
+What follows from it:
+
+- **Q1 yes.** Units C0 (development sample), C1, C2, C3, D1 and D2 may read answer text under the handling rules:
+  text is read on the data side, never written to the repository, never quoted in a report, never sent to any other
+  service. Handling rule 4's hold is lifted for those units only; A0 and B-stage units still need no text.
+- **Q3 as recommended, weighted toward open responses.** The orchestrator's reading of the owner's note: when coding
+  effort has to be ranked, open-response items come first, including open responses away from the simulation pages
+  where A1 ties them to a claim; multiple-choice and fill-in items are scored from the key.
+- **Q4 as recommended.**
+- **Q5, and a sharpening of Stage E.** The module is mined for its learning goals, claims and paths as a structure;
+  the thing designed is **our own open-ended environment**, "as we have done before" (the wildfire open pages and
+  engine). Stage E must therefore deliver, beyond the layers already listed, a **model of claim-testing paths**: for
+  each claim, the likely and possible routes by which a student comes to test it (which earlier claims and
+  experiences, which runs and comparisons, which displays, in which orders), taken from the framework (dependencies,
+  reveal conditions) and weighted by what students actually did (B1, B3, C3, D2); a way for the engine to place a
+  student on those paths from their record and their stated claims as both evolve; and the scaffolding response for
+  each position (what to elicit, what to point at, which statement or triad to pose). Unit E1's document gains a
+  section "Claim-testing paths", and E2's offline check also reports, per path, how many students in the data followed
+  it, left it, and where.
 
 ## Completion metrics (checkable without judgment)
 
