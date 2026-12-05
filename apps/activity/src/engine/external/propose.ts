@@ -81,7 +81,7 @@ import {
   type MenuInterest,
   type MenuPick,
 } from "@hazbot/contracts";
-import { checkPick, pointingTarget, type Carried } from "../../claims/pick";
+import { checkPick, pointingTarget, type Carried, type PickRejection } from "../../claims/pick";
 import { buildClaimsPart, type ClaimsInput } from "../../claims/snapshot-part";
 import { checkPermission } from "../../actions/permissions";
 import { validateAction } from "../../actions/validate";
@@ -183,19 +183,8 @@ function validateUnsafe(input: unknown, opts: ValidateOptions): Validated {
   const extra = Object.keys(input).filter((k) => k !== "intent" && k !== "words" && k !== "actions" && !(k === "pick" && opts.claims !== undefined));
   if (extra.length > 0) return rejected("unknown-key", `unknown key(s): ${extra.map((k) => shown(k)).join(", ")}`);
   if (opts.claims !== undefined && input.pick !== undefined) {
-    const carried: Carried =
-      input.intent !== undefined && input.actions === undefined
-        ? { form: "intent", target: isPlain(input.intent) ? input.intent.target : undefined }
-        : input.actions !== undefined && input.intent === undefined
-          ? {
-              form: "actions",
-              types: Array.isArray(input.actions) ? input.actions.map((a) => (isPlain(a) ? a.type : undefined)) : [],
-              // Plan 012, G14: each action's pointing target, checked against the exact affordance table.
-              targets: Array.isArray(input.actions) ? input.actions.map(pointingTarget) : [],
-            }
-          : { form: "none" };
-    const p = checkPick(opts.claims, input.pick, carried);
-    if (!p.ok) return { ok: false, form: carried.form === "none" ? null : carried.form, code: p.code, reason: p.reason };
+    const p = checkProposalPick(opts.claims, input);
+    if (!p.ok) return p;
     const { pick: _pick, ...rest } = input;
     return validateUnsafe(rest, { ...opts, claims: undefined });
   }
@@ -241,6 +230,28 @@ function validateUnsafe(input: unknown, opts: ValidateOptions): Validated {
   return validateActions(input);
 }
 
+// Plan 012, G11 (moved here unchanged by plan 014, unit X1, and exported so
+// the flood external, flood.ts, holds a flood pick to the same check): the
+// proposal's `pick` against the claims part taken now (claims/pick.ts,
+// channel `proposal`), with what the proposal carries read raw.
+export type PickChecked = { readonly ok: true } | { readonly ok: false; readonly form: ProposalForm | null; readonly code: PickRejection; readonly reason: string };
+export function checkProposalPick(claims: ClaimsSnapshot, input: Record<string, unknown>): PickChecked {
+  const carried: Carried =
+    input.intent !== undefined && input.actions === undefined
+      ? { form: "intent", target: isPlain(input.intent) ? input.intent.target : undefined }
+      : input.actions !== undefined && input.intent === undefined
+        ? {
+            form: "actions",
+            types: Array.isArray(input.actions) ? input.actions.map((a) => (isPlain(a) ? a.type : undefined)) : [],
+            // Plan 012, G14: each action's pointing target, checked against the exact affordance table.
+            targets: Array.isArray(input.actions) ? input.actions.map(pointingTarget) : [],
+          }
+        : { form: "none" };
+  const p = checkPick(claims, input.pick, carried);
+  if (!p.ok) return { ok: false, form: carried.form === "none" ? null : carried.form, code: p.code, reason: p.reason };
+  return { ok: true };
+}
+
 // Plan 009, M1: an intent on an idea target. The id names an approved
 // statement; the page shows that statement's approved words, so a proposal
 // may carry none (any `words`, whatever they say, rejects it whole).
@@ -257,7 +268,11 @@ function validateStatement(input: Record<string, unknown>, i: Record<string, unk
   return { ok: true, form: "intent", statement: { id, intent: i.name as StatementIntent } };
 }
 
-function validateActions(input: Record<string, unknown>): Validated {
+// Plan 014, unit X1: exported, with the action validator a parameter
+// (default: wildfire's, as before), so the flood external validates a flood
+// proposal's actions with flood's vocabulary (actions/validate.ts
+// createValidator) and otherwise exactly as here.
+export function validateActions(input: Record<string, unknown>, validate: (raw: unknown) => ReturnType<typeof validateAction> = validateAction): Validated {
   const list = input.actions;
   if (!Array.isArray(list)) return rejected("no-actions", `actions must be a list, got ${shown(list)}`, "actions");
   if (list.length === 0) return rejected("no-actions", "actions is empty", "actions");
@@ -267,7 +282,7 @@ function validateActions(input: Record<string, unknown>): Validated {
   const valid: Action[] = [];
   const failing: ActionsRejected["failing"][number][] = [];
   list.forEach((raw, index) => {
-    const v = validateAction(raw);
+    const v = validate(raw);
     if (!v.ok) {
       failing.push({ action: raw, code: v.code, reason: `action ${index}: ${v.reason}` });
       return;
@@ -322,7 +337,7 @@ export interface External {
 
 const RECORDED_LIMIT = 2_000;
 // The proposal as received, reduced to something the record can hold.
-function recordable(x: unknown): unknown {
+export function recordable(x: unknown): unknown {
   try {
     const json = JSON.stringify(x);
     if (json === undefined) return `<${typeof x}>`;
@@ -331,6 +346,54 @@ function recordable(x: unknown): unknown {
   } catch {
     return "<unserialisable>";
   }
+}
+
+// Plan 014, unit X1: this module's handling of a rejected proposal and of an
+// actions proposal, exported unchanged as two named functions so the flood
+// external (flood.ts) records and carries out exactly as here.
+export interface ProposalPorts {
+  readonly record: { append(draft: EvidenceDraft): EvidenceEntry };
+  dispatch(request: ActionRequest): LadderDispatchHandle;
+}
+
+// A proposal that failed validation: ONE `action-rejected` entry of this
+// module's, or, for a list of actions of which some failed, the failing ones
+// handed to the dispatcher (which records its own rejection) or recorded here.
+export async function settleRejected(v: Extract<Validated, { ok: false }>, input: unknown, ports: ProposalPorts): Promise<ProposalResult> {
+  const { record } = ports;
+  if ("failing" in v) {
+    // None of the proposal's other actions runs. A failing action the
+    // dispatcher would reject is handed to it, so its own record has the
+    // rejection (code and reason); one this module refuses is recorded here.
+    let code = v.code;
+    for (const f of v.failing) {
+      if (f.own) {
+        record.append({ kind: "action-rejected", source: "model", action: recordable(f.action), code: PROPOSAL_REJECTIONS[f.own], reason: f.reason });
+      } else {
+        const out = await ports.dispatch({ source: "model", action: f.action as Action }).accepted;
+        if (f === v.failing[0] && !out.ok) code = out.code;
+      }
+    }
+    return { ok: false, form: "actions", stage: v.failing[0]!.own ? "proposal" : "dispatcher", code, reason: v.reason };
+  }
+  record.append({
+    kind: "action-rejected",
+    source: "model",
+    action: { proposal: recordable(input) },
+    code: PROPOSAL_REJECTIONS[v.code],
+    reason: v.reason,
+  });
+  return { ok: false, form: v.form, stage: "proposal", code: v.code, reason: v.reason, ...(v.rule ? { rule: v.rule } : {}) };
+}
+
+// Every action, as source `model`, in order. The dispatcher validates and
+// checks permissions again (it trusts nobody) and records each.
+export async function dispatchActions(actions: readonly Action[], ports: Pick<ProposalPorts, "dispatch">, picked: { readonly pick?: MenuPick }): Promise<ProposalResult> {
+  const handles = actions.map((action) => ports.dispatch({ source: "model", action }));
+  const outcomes = await Promise.all(handles.map((h) => h.accepted));
+  const failed = outcomes.find((o) => !o.ok);
+  if (failed && !failed.ok) return { ok: false, form: "actions", stage: "dispatcher", code: failed.code, reason: failed.reason };
+  return { ok: true, form: "actions", seqs: outcomes.map((o) => o.seq), ...picked };
 }
 
 export function createExternal(opts: ExternalOptions): External {
@@ -382,16 +445,6 @@ export function createExternal(opts: ExternalOptions): External {
     return facts === null ? true : !facts.runs.some((r) => r.zonesDifferOn.length > 0);
   };
 
-  const recordRejection = (r: Rejected, input: unknown) => {
-    record.append({
-      kind: "action-rejected",
-      source: "model",
-      action: { proposal: recordable(input) },
-      code: PROPOSAL_REJECTIONS[r.code],
-      reason: r.reason,
-    });
-  };
-
   async function proposeUnsafe(input: unknown): Promise<ProposalResult> {
     const rawPick = isPlain(input) ? input.pick : undefined;
     const claimsPart = opts.claims !== undefined && rawPick !== undefined ? partForPick(rawPick) : undefined;
@@ -399,25 +452,7 @@ export function createExternal(opts: ExternalOptions): External {
     // A pick that passed: what was picked, returned with the result (not recorded).
     const picked: { pick?: MenuPick } = claimsPart && v.ok && isPlain(rawPick) ? { pick: { claim: String(rawPick.claim), move: String(rawPick.move) } } : {};
 
-    if (!v.ok) {
-      if ("failing" in v) {
-        // None of the proposal's other actions runs. A failing action the
-        // dispatcher would reject is handed to it, so its own record has the
-        // rejection (code and reason); one this module refuses is recorded here.
-        let code = v.code;
-        for (const f of v.failing) {
-          if (f.own) {
-            record.append({ kind: "action-rejected", source: "model", action: recordable(f.action), code: PROPOSAL_REJECTIONS[f.own], reason: f.reason });
-          } else {
-            const out = await opts.dispatch({ source: "model", action: f.action as Action }).accepted;
-            if (f === v.failing[0] && !out.ok) code = out.code;
-          }
-        }
-        return { ok: false, form: "actions", stage: v.failing[0]!.own ? "proposal" : "dispatcher", code, reason: v.reason };
-      }
-      recordRejection(v, input);
-      return { ok: false, form: v.form, stage: "proposal", code: v.code, reason: v.reason, ...(v.rule ? { rule: v.rule } : {}) };
-    }
+    if (!v.ok) return settleRejected(v, input, opts);
 
     if (v.form === "intent" && "statement" in v) {
       const { id, intent } = v.statement;
@@ -440,13 +475,7 @@ export function createExternal(opts: ExternalOptions): External {
       return { ok: true, form: "intent", episode: started.episode, rung: started.rung, ...picked };
     }
 
-    // Every action, as source `model`, in order. The dispatcher validates and
-    // checks permissions again (it trusts nobody) and records each.
-    const handles = v.actions.map((action) => opts.dispatch({ source: "model", action }));
-    const outcomes = await Promise.all(handles.map((h) => h.accepted));
-    const failed = outcomes.find((o) => !o.ok);
-    if (failed && !failed.ok) return { ok: false, form: "actions", stage: "dispatcher", code: failed.code, reason: failed.reason };
-    return { ok: true, form: "actions", seqs: outcomes.map((o) => o.seq), ...picked };
+    return dispatchActions(v.actions, opts, picked);
   }
 
   return {

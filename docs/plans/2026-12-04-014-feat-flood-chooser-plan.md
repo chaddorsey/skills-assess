@@ -373,7 +373,7 @@ file), `attend:hazbot` for ST-F-008 has `notNow: []` and channel `proposal`.
 edits are to an enumeration of `pose:flood-card`'s channels, each listed in the note with old and new value; the
 gates pass (fixtures diff empty; both schema sha1s unchanged).
 
-### - [ ] X1: the flood external (step 2, pure)
+### - [x] X1: the flood external (step 2, pure)
 
 **Goal.** `createFloodExternal` per D-E and D-F, and `fixtures/claims-map/proposals/flood-demo-a2p1.json` and
 `flood-rejections.json`.
