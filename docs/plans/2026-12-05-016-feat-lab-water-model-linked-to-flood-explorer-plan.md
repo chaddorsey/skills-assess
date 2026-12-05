@@ -1,7 +1,7 @@
 ---
 title: "feat: the Lab water model beside the Flood Explorer, linked: a mechanism tested in one model, its consequence in the other (adapter, stage and switching, recording, facts, claims, tours, scaffolding)"
 type: feat
-status: draft, awaiting the owner
+status: draft; unit L0 started on the owner's go-ahead of 2026-12-05; decisions O2 to O6 open
 date: 2026-12-05
 ---
 
@@ -51,6 +51,19 @@ So L0 pins three repositories, not one, and the thing our record must read (wate
 in `water-model.coffee`, behind two nested frames (our page → Lab's `embeddable.html` → the AgentScript page), unless
 we embed the AgentScript page directly and drive it over `iframe-phone` ourselves, which L0 should evaluate first: it
 would drop two of the three layers.
+
+**The owner's go-ahead for unit L0, 2026-12-05.** After the orchestrator reported the three repositories, that the
+water model's repository shows no licence and its engine is GPL-3.0, and that embedding the AgentScript page directly
+(skipping the Lab shell) might drop two of the three layers, the owner wrote, verbatim: "Are we done with browser work
+on the rest of our integration? If the queue is open, then we might want to pugh forward with this lab model work.
+We're fine to use the code for this work. Definitely investigate the direct embedding if that will save time/effort
+and still meet our goals." So: decision O1 is answered for the purpose of this work (the code may be used; pin it
+from the three public repositories); **unit L0 may start**, and its first task is to evaluate direct embedding of the
+AgentScript water page against embedding Lab's `embeddable.html`, choosing direct embedding if it saves effort and
+still meets the goals (the same controls a student had; our record can see what the student did and, if possible,
+what the model showed; Hazbot can point at its controls). The other owner decisions (O2 to O6) are still open, so
+units after L0 do not start. L0 runs in its own worktree `~/.hazbot-worktrees/lab-model`, branch `lab-model`, cut from
+`flood-chooser`.
 
 **Orchestrator's note, 2026-12-05 (Claude Fable 5.2), added when placing this draft.** The draft was written before
 `docs/analysis/flood-data/B4-lab-model.md` existed (commit `0426a4e`); wherever the text below marks a use of B4 as
