@@ -470,12 +470,23 @@ distances follow the simulation (ids keep the drawn spelling, e.g. "Theater"; co
 simulation's own image and data). With these answers N1, N2 and N4 may run. D5 and D6 were still not put to the owner
 as separate questions; N1 and N4 change only what D5 lists, and N4 leaves the map row's owner column empty for D6.
 
-**Progress, 2026-12-05 (read the notes for detail):** N1 committed except one held step — making `floodMapLocator`
-flood's adapter `regions` needs `apps/activity/src/sims/flooding-model/surface.test.ts:29,36` changed, which D5 does
-not list (bail-out; `docs/completion/013-N1.md`, "The held step"). N2's spec `apps/activity/e2e/flood-places.spec.ts`
-is written, not run (`docs/completion/013-N2.md`). N4 held: an empty owner answer fails the generator on an APPROVED
-file, and the regenerated sheet is an owner's review sheet (`docs/completion/013-N4.md`, with the exact proposed
-entry); its spec `apps/activity/e2e/flood-map-tour.spec.ts` is written, not run.
+## Amendment 2026-12-05, by the orchestrator
+
+Ruling on N1's bail-out (`docs/completion/013-N1.md`): apply the held step. Flood's adapter `regions` becomes
+`floodMapLocator` (`apps/activity/src/sims/flooding-model/layout.ts`), and
+`apps/activity/src/sims/flooding-model/surface.test.ts` lines 29 and 36 are repinned to `floodMapLocator`, because the
+pinned value is the thing N1 intends to change. D5's list is extended by exactly that test. The guarantee the old pin
+gave is kept: a new assertion in that test that the gauge regions returned through the adapter are identical to
+`floodGaugeLocator`'s. No other existing test changes. The orchestrator also asked that the bridge's rounded river cell
+(186, 222) be checked as a river cell in the simulation's own data (it is; `docs/completion/013-N1.md`, "Update").
+N4's held items (the map tour entry, its approval state, the owner's review sheet) are the owner's and stay as they
+are.
+
+**Progress, 2026-12-05 (read the notes for detail):** N1 complete as amended: the adapter switch is applied
+(`docs/completion/013-N1.md`). N2's spec `apps/activity/e2e/flood-places.spec.ts` is written, not run
+(`docs/completion/013-N2.md`). N4 held for the owner: an empty owner answer fails the generator on an APPROVED file, and
+the regenerated sheet is an owner's review sheet (`docs/completion/013-N4.md`, with the exact proposed entry); its spec
+`apps/activity/e2e/flood-map-tour.spec.ts` is written, not run.
 
 ## Owner decisions needed first
 
