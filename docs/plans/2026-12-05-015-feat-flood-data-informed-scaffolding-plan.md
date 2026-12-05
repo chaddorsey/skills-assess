@@ -427,6 +427,41 @@ chooser. Option 2 is rejected: it would erase the certainty distinction the owne
 exact per-claim conditions as product rules (B1 section 2 has the analysis versions), the record shape of an exposed
 piece, and whether `run-ended` and the seen-enough trigger are one trigger with a reason or two.
 
+## Owner's answers on the five new claims (unit A2b), 2026-12-05 (recorded by the orchestrator)
+
+Put to the owner with A2b's review sheet (`docs/pedagogy/review/flood-new-claims-2026-12-05.md`): seven drafted
+statement wordings (ST-F-033 to ST-F-039, reserved ids) for approval, and three decisions: (1) mechanisms the
+simulation cannot show (runoff, the levee raising the bank; saturation only through the water-table line): keep all
+three as statements a student can state and be asked about, but never put them on a family sign as something to test
+until a run can show them (the orchestrator's recommendation, citing the owner's earlier ruling on TR-F-05, "Take out
+mechanism that can't be proven correct"); (2) does the water-table line in the gauge cross-sections count as showing
+saturation (the orchestrator said it would check it in the simulation before saying yes); (3) three optional extra
+statements, in this order: "A flood can come from the river overflowing, or from rain that stays on the land."; "The
+bigger a flood is, the less often a flood that big happens."; "When big floods keep coming close together, something
+about the rain or the land has changed." The owner's answer, verbatim:
+
+"1) agreed, I think, but where do those statements come from? The curriculum? If so, let's think a bit more about it;
+2) yes - it's intended as a proxy for that; 3) Add the first two of the three."
+
+What follows:
+
+- **(2)** The water-table line counts as showing saturation: "it's intended as a proxy for that". ST-F-034's reveal
+  condition may read the gauge cross-section's water table (a high starting water level run). Still to do before it
+  is entered: run it and record what the display shows (A2b did not run the simulation).
+- **(3)** Two more statements are to be drafted into the set: "A flood can come from the river overflowing, or from
+  rain that stays on the land." and "The bigger a flood is, the less often a flood that big happens." The third is
+  not added.
+- **(1)** Agreed provisionally ("agreed, I think"), with a question the orchestrator answered in the conversation and
+  the owner wants to think about further: the claims come from the curriculum (the module asks for each, mostly on
+  pages with no Flood Explorer: saturation and runoff with the Lab water model on a2p5 and a3p2, the levee as
+  topography on a4p4, recurrence on a2p2 and a2p7; evidence per claim in A1 section 6), while the statement wording
+  is ours. **Open until the owner says more:** whether these mechanisms should be testable in our open environment by
+  some other means (for example the module's second simulation, the Lab water model, which does show soaking in and
+  runoff), rather than only stated. Until then the recommendation stands: stateable and askable, not posed on a sign
+  as testable.
+- **The seven wordings themselves were not explicitly approved or changed in this answer.** They stay drafts; the
+  entering unit does not run until the owner approves or edits each (asked again on 2026-12-05).
+
 ## Completion metrics (checkable without judgment)
 
 - A0: the four headline counts equal ORIENTATION's or each difference has a query that explains it.
