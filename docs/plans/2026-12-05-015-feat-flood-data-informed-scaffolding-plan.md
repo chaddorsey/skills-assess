@@ -462,6 +462,39 @@ What follows:
 - **The seven wordings themselves were not explicitly approved or changed in this answer.** They stay drafts; the
   entering unit does not run until the owner approves or edits each (asked again on 2026-12-05).
 
+## Owner's approval of the new statements, and the Lab water model, 2026-12-05 (recorded by the orchestrator)
+
+The orchestrator had asked again for the wording of the seven drafted statements (ST-F-033 to ST-F-039, as listed in
+`docs/pedagogy/review/flood-new-claims-2026-12-05.md`), and had set out three choices for mechanisms the Flood
+Explorer cannot show: (1) state only; (2) bring in the module's Lab water model as a second place to test, linked to
+a Flood Explorer run that shows the effect; (3) use what the Flood Explorer already draws as a proxy (the water-table
+line for saturation). It recommended option 3 now for saturation, the other two state-only, option 2 as a design
+question, and offered to measure from the logs whether students who used the Lab water model stated the mechanisms
+better. The owner's answer, verbatim:
+
+"approve all the seven drafted statements; use option 3 for now, but do the measuring and also draft a plan for
+including and linking the Lab model to the flood explorer including design and integration of Hazbot and family
+tour/supports/claims/scaffolding derived from what we know from the curriculum and logs and plans for how to
+integrate comparison and switching into the UI."
+
+What follows:
+
+- **The seven statements are approved as drafted** (ST-F-033 to ST-F-039; wording in the review sheet). With the
+  owner's earlier "Add the first two of the three", the two extra statements are entered too, with the wording the
+  owner was shown ("A flood can come from the river overflowing, or from rain that stays on the land."; "The bigger a
+  flood is, the less often a flood that big happens."): the orchestrator reads "add" as approving that wording, and
+  marks the two rows so in the store for the owner to correct if not. New unit **A2c** enters all nine (statements,
+  claim records for the mechanism claims, links, pages, the saturation reveal condition through the water-table
+  display once it has been observed in a run), renames the rubrics' provisional ids, and measures what changes in
+  flood reach and menus.
+- **Option 3 for now:** saturation by the water-table proxy; runoff and the levee claim are stateable and askable,
+  not posed as testable.
+- **The measuring:** new unit **B4**: profile the Lab water model logs (two placements, a2p5 and a3p2) into
+  interaction features, and after C1, set Lab-model use against how students stated saturation and runoff.
+- **A new plan (016), drafted now, not started:** including the Lab water model beside the Flood Explorer and linking
+  the two: design, Hazbot and family tours, supports, claims and scaffolding, and how comparison and switching enter
+  the interface, from the curriculum and the logs. A document only; the owner reviews it before anything is built.
+
 ## Completion metrics (checkable without judgment)
 
 - A0: the four headline counts equal ORIENTATION's or each difference has a query that explains it.
