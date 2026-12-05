@@ -351,6 +351,61 @@ What follows:
   are serving). A1's C6 to C9, E1 to E3, M1, M3 and P1 were not put to the owner in this exchange and stay proposals
   for the review page.
 
+## Owner's direction on evidence from unfinished runs, 2026-12-05 (recorded by the orchestrator)
+
+Context put to the owner (unit B0, `docs/analysis/flood-data/B0-converter.md`): 1,071 of 4,586 runs (23%) ended
+naturally and our flood facts read only those; half the abandoned runs were cut after day 4.8 of 14; 1,724 abandoned
+runs carry a full outcome at the cut and 57% of those were cut while the map was flooded; students mostly watch until
+they have seen what they came for, then restart. The orchestrator said it would report every count two ways and let
+the owner decide whether "natural ends only" (ruling 2 of 2026-12-04) should hold on flood. The owner's answer,
+verbatim:
+
+"This is quite important -- we want to identify students' evidence in the most true and informative way; if students
+have been exposed to / seen something that can or should be counted as evidence, we want to be noting that for the
+record and ensuring that we capture it overall -- and for our scaffolding and criticial thinking work, we want to
+also make sure of it by creating conditions that make both us and the student more sure, e.g., by requiring evidence
+for claims in a way that would reinforce the inferences we're making around whether a student had actually seen and
+processed the "seen-enough moments" or not."
+
+What follows (the principle is the owner's; the terms and the tiers below are the orchestrator's wording for it):
+
+1. **Unfinished runs are evidence when the student saw enough.** "Natural ends only" no longer decides what counts as
+   evidence on flood. A run cut short counts for a claim when, before the cut, the simulation had shown what that
+   claim needs (a "seen-enough moment"): defined per claim from `reveal-flood.json` and the outcome at the cut (for
+   example flooded area above the page's threshold; the rain had stopped and the flood persisted; a gauge above
+   baseline), never from elapsed time alone. Ruling 2 of 2026-12-04 was about when a *trigger* fires; whether triggers
+   should also fire at a seen-enough cut is a design question for E1, to be answered with B1's numbers.
+2. **Evidence is recorded in tiers of certainty, and all of it is kept.** At least: **exposed** (the revealing state
+   was on screen while the student's run was in progress: inferred from the record); **attended** (the student also
+   did something that points at it: opened the display that reads it, moved the time slider to it, paused there);
+   **attested** (the student said so: cited the run for a claim, saved it, answered about it in words that match).
+   The record keeps the lower tiers rather than discarding them, each stamped with its tier and its assistance.
+3. **The scaffolding's job includes raising the tier.** The engine and the family create moments that make "both us
+   and the student more sure": asking for the evidence behind a claim (which run, what did it show), so that an
+   inferred exposure becomes an attested one or is shown not to have been processed. The existing mechanisms are the
+   starting point: a statement card's Agree and Disagree already cite runs (plan 007), saved runs and attachments
+   with a stance (plan 005), the thinking box, the system-view question (G16). E1 specifies which of them is used at
+   which seen-enough moment, and what the engine concludes when a student cannot produce the evidence.
+4. **For the critical-thinking record,** a claim with attested evidence, a claim with only exposure behind it, and a
+   claim with nothing behind it are three different entries, not one.
+
+Changes to units:
+
+- **B1** reports three lenses, not two: L1 our readers as built; L2 every abandoned run with an outcome; and **L3
+  seen-enough**: per claim, an unfinished run counts only if its outcome at the cut (and, where the claim needs a
+  pair, the other run's) meets that claim's reveal condition as far as the logged outcome can show it. For each claim
+  B1 states what "seen enough" means in terms of the logged outcome, what the logs cannot show (no time course), and
+  gives the counts under each lens. It also reports, per claim, how many students with exposure show an "attended"
+  signal (tab, layer, time slider, pause) around the moment.
+- **C1** gains nothing new in its codes (the scheme's `support` field already separates citing one's own run from
+  asserting), but **D1** and **D2** must report, per claim, the three-way table: exposed in the simulation or not, by
+  stated in an answer or not, by cited as evidence or not. The cell "exposed and stated but not cited" is the engine's
+  main opportunity; "stated, not exposed" is the unsupported claim; "exposed, not stated" is evidence that may not
+  have been processed.
+- **E1** gains a section "Evidence tiers and seen-enough moments": the definition per claim, how each tier is written
+  to the record, which scaffolding move raises which tier, and a proposal for the owner on how the product readers
+  (facts fold, `run-data.ts`, the triggers) should change. No product reader is changed in this plan.
+
 ## Completion metrics (checkable without judgment)
 
 - A0: the four headline counts equal ORIENTATION's or each difference has a query that explains it.
