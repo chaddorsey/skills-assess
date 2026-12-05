@@ -9,6 +9,7 @@
       "ST-F-005",
       "ST-F-006",
       "ST-F-008",
+      "ST-F-011",
       "ST-F-015",
       "ST-F-034"
     ],
@@ -309,26 +310,26 @@
       },
       {
         "id": "ST-F-011",
-        "inReach": false,
+        "inReach": true,
         "evidence": {
           "predicted": "empty",
           "produced": "empty",
           "consulted": "pieces",
           "stated": "empty"
         },
-        "requires": [
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
           {
             "edge": "DE-F-08",
             "to": "ST-F-008",
             "toKind": "claim",
-            "strength": "requires",
-            "gates": true,
+            "strength": "order-only",
+            "gates": false,
             "status": "not-observed",
             "reason": null
           }
         ],
-        "anyOf": [],
-        "notGating": [],
         "page": {
           "page": "a4p5",
           "reveals": "in-full",
@@ -344,14 +345,7 @@
             "a5p5"
           ]
         },
-        "outOfReachBecause": [
-          {
-            "kind": "requires",
-            "edge": "DE-F-08",
-            "to": "ST-F-008",
-            "status": "not-observed"
-          }
-        ]
+        "outOfReachBecause": []
       },
       {
         "id": "ST-F-014",
@@ -650,19 +644,19 @@
             "gates": true,
             "status": "observed",
             "reason": null
-          },
-          {
-            "edge": "DE-F-15",
-            "to": "EXP-F-changed-one-setting",
-            "toKind": "experience",
-            "strength": "requires",
-            "gates": true,
-            "status": "observed",
-            "reason": null
           }
         ],
         "anyOf": [],
         "notGating": [
+          {
+            "edge": "DE-F-15",
+            "to": "EXP-F-changed-one-setting",
+            "toKind": "experience",
+            "strength": "order-only",
+            "gates": false,
+            "status": "observed",
+            "reason": null
+          },
           {
             "edge": "DE-F-22",
             "to": "ST-F-026",
@@ -750,21 +744,13 @@
               },
               {
                 "route": "connections-first",
-                "edges": [
-                  {
-                    "edge": "DE-F-06",
-                    "to": "EXP-F-met-flood-diamond",
-                    "toKind": "experience",
-                    "strength": "requires",
-                    "gates": true,
-                    "status": "cannot-observe",
-                    "reason": "A1P4 is a page with no simulation; nothing on it is in the record (plan 012 decision D8)."
-                  }
-                ],
-                "complete": false
+                "edges": [],
+                "complete": true
               }
             ],
-            "completeRoutes": []
+            "completeRoutes": [
+              "connections-first"
+            ]
           }
         ],
         "notGating": [
@@ -776,6 +762,15 @@
             "gates": false,
             "status": "observed",
             "reason": null
+          },
+          {
+            "edge": "DE-F-06",
+            "to": "EXP-F-met-flood-diamond",
+            "toKind": "experience",
+            "strength": "order-only",
+            "gates": false,
+            "status": "cannot-observe",
+            "reason": "A1P4 is a page with no simulation; nothing on it is in the record (plan 012 decision D8)."
           }
         ],
         "page": {
@@ -791,10 +786,6 @@
             "headings": [
               "produced"
             ]
-          },
-          {
-            "kind": "any-of",
-            "group": "ANY-F-028-routes"
           },
           {
             "kind": "page",
@@ -1919,6 +1910,184 @@
           "id": "cannot-test-answer",
           "unit": "G15"
         },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        },
+        {
+          "id": "flood-posing-rule",
+          "unit": "owner-plan-010-C13"
+        }
+      ]
+    },
+    "ST-F-011": {
+      "sim": "flooding-model",
+      "page": "a4p5",
+      "claim": "ST-F-011",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "starting-water-level",
+            "rain-amount",
+            "graph",
+            "gauge1"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "starting-water-level",
+            "rain-amount",
+            "graph",
+            "gauge1"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "rain-amount",
+            "starting-water-level"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "pose:flood-card",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-011"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-06"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "statements=1"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-011",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-F-06",
+          "kind": "rival-pair-plus-third",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-F-011",
+              "status": "not-observed"
+            }
+          ],
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "observed"
+            }
+          ],
+          "notYetExperiences": [
+            {
+              "name": "read-a-gauge",
+              "targets": [
+                "EXP-F-opened-gauge"
+              ],
+              "status": "observed"
+            }
+          ],
+          "experiencesNotEvaluated": [],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
         {
           "id": "system-view-question",
           "unit": "G16"

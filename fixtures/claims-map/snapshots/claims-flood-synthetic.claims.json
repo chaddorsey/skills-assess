@@ -2111,6 +2111,7 @@
       "ST-F-005",
       "ST-F-006",
       "ST-F-008",
+      "ST-F-011",
       "ST-F-015",
       "ST-F-034"
     ],
@@ -2241,7 +2242,7 @@
       },
       {
         "id": "ST-F-011",
-        "inReach": false,
+        "inReach": true,
         "evidence": {
           "predicted": "empty",
           "produced": "empty",
@@ -2249,14 +2250,7 @@
           "stated": "empty"
         },
         "reveals": "in-full",
-        "outOfReachBecause": [
-          {
-            "kind": "requires",
-            "edge": "DE-F-08",
-            "to": "ST-F-008",
-            "status": "not-observed"
-          }
-        ]
+        "outOfReachBecause": []
       },
       {
         "id": "ST-F-014",
@@ -2424,10 +2418,6 @@
             "headings": [
               "produced"
             ]
-          },
-          {
-            "kind": "any-of",
-            "group": "ANY-F-028-routes"
           },
           {
             "kind": "page",

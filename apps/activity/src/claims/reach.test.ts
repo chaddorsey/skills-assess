@@ -76,10 +76,17 @@ describe("a claim with an unmet dependency is never within reach (every fixture,
     expect(checked).toBeGreaterThan(1000);
   });
 
-  it("no route of any group in the data is made only of non-gating edges (such a route would be complete at once)", () => {
+  // Plan 018 unit P1 (the owner's answer c8, 2026-12-05: "remove three existing gates"; docs/completion/018-P1.md): DE-F-06, the only edge of
+  // ANY-F-028-routes' route connections-first, is order-only, so that route is now made only of non-gating edges and
+  // is complete at once (the rule stated in reach.ts). It is the one such route; every other route still has a gating
+  // edge (until then this test asserted there was none).
+  it("the only route made only of non-gating edges is ANY-F-028-routes / connections-first (c8); every other route has a gating edge", () => {
+    const allNonGating: string[] = [];
     for (const p of [WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_PATHS]) {
-      for (const g of p.anyOf) for (const route of g.routes) expect(p.edges.some((e) => e.gates && e.route?.group === g.id && e.route.route === route)).toBe(true);
+      for (const g of p.anyOf) for (const route of g.routes) if (!p.edges.some((e) => e.gates && e.route?.group === g.id && e.route.route === route)) allNonGating.push(`${g.id}/${route}`);
     }
+    expect(allNonGating).toEqual(["ANY-F-028-routes/connections-first"]);
+    expect(FLOOD_CLAIM_PATHS.edges.filter((e) => e.route?.route === "connections-first").map((e) => [e.id, e.strength, e.gates])).toEqual([["DE-F-06", "order-only", false]]);
   });
 });
 
@@ -128,17 +135,26 @@ describe("hand-written: flood, the synthetic record (ends on a4p5)", () => {
     // Plan 015 015-F1 (f6, 2026-12-05): - ST-F-020 and ST-F-023, now evidenced (run 2's levee is on one bank).
     // Plan 015 015-F1 (f5, 2026-12-05): + ST-F-015. It compares past, present and future; this record has runs in the
     // present and future arms only, so it is no longer evidenced (a claim needs every arm).
-    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-015", "ST-F-034"]);
+    // Plan 018 unit P1 (the owner's answer c8, 2026-12-05: "remove three existing gates"; docs/completion/018-P1.md): + ST-F-011, whose edge DE-F-08 to
+    // ST-F-008 is order-only (it was its only reason for being out of reach here).
+    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-011", "ST-F-015", "ST-F-034"]);
   });
-  it("ST-F-011 requires ST-F-008 (DE-F-08), not yet evidenced", () => {
-    expect(claim(r, "ST-F-011").outOfReachBecause).toEqual([{ kind: "requires", edge: "DE-F-08", to: "ST-F-008", status: "not-observed" }]);
+  // Plan 018 unit P1 (the owner's answer c8, 2026-12-05: "remove three existing gates"; docs/completion/018-P1.md): DE-F-08 no longer gates. Until then:
+  // "ST-F-011 requires ST-F-008 (DE-F-08), not yet evidenced", outOfReachBecause [requires DE-F-08 not-observed].
+  it("ST-F-011: DE-F-08 to ST-F-008 is order-only (c8), reported as not gating and not observed; nothing keeps it out", () => {
+    expect(claim(r, "ST-F-011").outOfReachBecause).toEqual([]);
+    expect(claim(r, "ST-F-011").notGating).toMatchObject([{ edge: "DE-F-08", to: "ST-F-008", strength: "order-only", gates: false, status: "not-observed" }]);
   });
-  it("ST-F-028: evidenced, its any-of group has no complete route, and a4p5 does not offer it", () => {
+  // Plan 018 unit P1 (the owner's answer c8, 2026-12-05: "remove three existing gates"; docs/completion/018-P1.md): DE-F-06 is order-only, so the route
+  // connections-first has no gating edge and is complete at once. Until then the group had no complete route and was a
+  // reason ("any-of"), connections-first held DE-F-06 (cannot-observe) and notGating was ["DE-F-05"].
+  it("ST-F-028: evidenced and a4p5 does not offer it; its any-of group is met by connections-first, which no longer gates (c8)", () => {
     const c = claim(r, "ST-F-028");
-    expect(c.outOfReachBecause).toEqual([{ kind: "evidenced", headings: ["produced"] }, { kind: "any-of", group: "ANY-F-028-routes" }, { kind: "page", reveals: "not-offered" }]);
+    expect(c.outOfReachBecause).toEqual([{ kind: "evidenced", headings: ["produced"] }, { kind: "page", reveals: "not-offered" }]);
     const connections = c.anyOf[0]!.routes.find((x) => x.route === "connections-first")!;
-    expect(connections.edges).toMatchObject([{ edge: "DE-F-06", to: "EXP-F-met-flood-diamond", status: "cannot-observe" }]);
-    expect(c.notGating.map((e) => e.edge)).toEqual(["DE-F-05"]);
+    expect(connections).toEqual({ route: "connections-first", edges: [], complete: true });
+    expect(c.anyOf[0]!.completeRoutes).toEqual(["connections-first"]);
+    expect(c.notGating.map((e) => e.edge)).toEqual(["DE-F-05", "DE-F-06"]);
   });
   // Plan 015 015-F1 (f6, 2026-12-05): until then G6 could not derive their produced heading (a levee's bank) and both
   // were within reach ("produced: not-derivable").
@@ -187,15 +203,18 @@ describe("an any-of group is satisfied by either route", () => {
     expect(neither.outOfReachBecause).toEqual([{ kind: "any-of", group: "ANY-W-044-tools" }]);
   });
 
-  it("flood ST-F-028 on a5p4: the each-factor route complete once ST-F-001, 008, 011 and 014 are observed; the connections-first route never", () => {
+  // Plan 018 unit P1 (the owner's answer c8, 2026-12-05: "remove three existing gates"; docs/completion/018-P1.md): the connections-first route is
+  // complete at once (DE-F-06 order-only), so ST-F-028 is within reach on a5p4 before the factors. Until then: not within
+  // reach until ST-F-008 and 011 were stated, and then through each-factor-first only.
+  it("flood ST-F-028 on a5p4: the each-factor route complete once ST-F-001, 008, 011 and 014 are observed; the connections-first route complete at once (c8)", () => {
     const entries = fixture("claims-flood-synthetic").entries();
     let states = unevidenced(deriveClaimStates(entries, FLOOD_CLAIM_MAP)!, "ST-F-028");
     const exp = deriveExperiences(entries, FLOOD_CLAIM_MAP)!;
     const at = () => claim(deriveClaimsWithinReach(FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, states, exp, "a5p4"), "ST-F-028");
     expect(at().anyOf[0]!.routes.find((r) => r.route === "each-factor-first")!.edges.filter((e) => e.status !== "observed").map((e) => e.to)).toEqual(["ST-F-008", "ST-F-011"]);
-    expect(at().inReach).toBe(false);
+    expect(at()).toMatchObject({ inReach: true, anyOf: [{ completeRoutes: ["connections-first"] }], page: { reveals: "separate-page-piece" } });
     states = withClaimStated(withClaimStated(states, "ST-F-008"), "ST-F-011");
-    expect(at()).toMatchObject({ inReach: true, anyOf: [{ completeRoutes: ["each-factor-first"] }], page: { reveals: "separate-page-piece" } });
+    expect(at()).toMatchObject({ inReach: true, anyOf: [{ completeRoutes: ["each-factor-first", "connections-first"] }], page: { reveals: "separate-page-piece" } });
   });
 });
 

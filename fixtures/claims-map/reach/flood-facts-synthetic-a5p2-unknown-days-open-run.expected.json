@@ -12,8 +12,10 @@
       "ST-F-008",
       "ST-F-009",
       "ST-F-010",
+      "ST-F-011",
       "ST-F-014",
       "ST-F-015",
+      "ST-F-028",
       "ST-F-032",
       "ST-F-034"
     ],
@@ -293,26 +295,26 @@
       },
       {
         "id": "ST-F-011",
-        "inReach": false,
+        "inReach": true,
         "evidence": {
           "predicted": "empty",
           "produced": "empty",
           "consulted": "empty",
           "stated": "empty"
         },
-        "requires": [
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
           {
             "edge": "DE-F-08",
             "to": "ST-F-008",
             "toKind": "claim",
-            "strength": "requires",
-            "gates": true,
+            "strength": "order-only",
+            "gates": false,
             "status": "not-observed",
             "reason": null
           }
         ],
-        "anyOf": [],
-        "notGating": [],
         "page": {
           "page": "a5p2",
           "reveals": "in-full",
@@ -328,14 +330,7 @@
             "a5p5"
           ]
         },
-        "outOfReachBecause": [
-          {
-            "kind": "requires",
-            "edge": "DE-F-08",
-            "to": "ST-F-008",
-            "status": "not-observed"
-          }
-        ]
+        "outOfReachBecause": []
       },
       {
         "id": "ST-F-014",
@@ -637,19 +632,19 @@
             "gates": true,
             "status": "not-observed",
             "reason": null
-          },
-          {
-            "edge": "DE-F-15",
-            "to": "EXP-F-changed-one-setting",
-            "toKind": "experience",
-            "strength": "requires",
-            "gates": true,
-            "status": "not-observed",
-            "reason": null
           }
         ],
         "anyOf": [],
         "notGating": [
+          {
+            "edge": "DE-F-15",
+            "to": "EXP-F-changed-one-setting",
+            "toKind": "experience",
+            "strength": "order-only",
+            "gates": false,
+            "status": "not-observed",
+            "reason": null
+          },
           {
             "edge": "DE-F-22",
             "to": "ST-F-026",
@@ -675,18 +670,12 @@
             "edge": "DE-F-14",
             "to": "ST-F-014",
             "status": "not-observed"
-          },
-          {
-            "kind": "requires",
-            "edge": "DE-F-15",
-            "to": "EXP-F-changed-one-setting",
-            "status": "not-observed"
           }
         ]
       },
       {
         "id": "ST-F-028",
-        "inReach": false,
+        "inReach": true,
         "evidence": {
           "predicted": "empty",
           "produced": "empty",
@@ -742,21 +731,13 @@
               },
               {
                 "route": "connections-first",
-                "edges": [
-                  {
-                    "edge": "DE-F-06",
-                    "to": "EXP-F-met-flood-diamond",
-                    "toKind": "experience",
-                    "strength": "requires",
-                    "gates": true,
-                    "status": "cannot-observe",
-                    "reason": "A1P4 is a page with no simulation; nothing on it is in the record (plan 012 decision D8)."
-                  }
-                ],
-                "complete": false
+                "edges": [],
+                "complete": true
               }
             ],
-            "completeRoutes": []
+            "completeRoutes": [
+              "connections-first"
+            ]
           }
         ],
         "notGating": [
@@ -768,6 +749,15 @@
             "gates": false,
             "status": "not-observed",
             "reason": null
+          },
+          {
+            "edge": "DE-F-06",
+            "to": "EXP-F-met-flood-diamond",
+            "toKind": "experience",
+            "strength": "order-only",
+            "gates": false,
+            "status": "cannot-observe",
+            "reason": "A1P4 is a page with no simulation; nothing on it is in the record (plan 012 decision D8)."
           }
         ],
         "page": {
@@ -779,12 +769,7 @@
           ],
           "inFullOn": []
         },
-        "outOfReachBecause": [
-          {
-            "kind": "any-of",
-            "group": "ANY-F-028-routes"
-          }
-        ]
+        "outOfReachBecause": []
       },
       {
         "id": "ST-F-029",
@@ -2495,6 +2480,190 @@
         }
       ]
     },
+    "ST-F-011": {
+      "sim": "flooding-model",
+      "page": "a5p2",
+      "claim": "ST-F-011",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "starting-water-level",
+            "rain-amount",
+            "graph",
+            "gauge1"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "starting-water-level",
+            "rain-amount",
+            "graph",
+            "gauge1"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "rain-amount",
+            "starting-water-level",
+            "graph",
+            "gauge1"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "pose:flood-card",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-011"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-06"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "statements=1"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-011",
+              "page": "a5p2"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-F-06",
+          "kind": "rival-pair-plus-third",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [],
+          "notYet": [
+            {
+              "statement": "ST-F-011",
+              "status": "not-observed"
+            }
+          ],
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "not-observed"
+            }
+          ],
+          "notYetExperiences": [
+            {
+              "name": "read-a-gauge",
+              "targets": [
+                "EXP-F-opened-gauge"
+              ],
+              "status": "not-observed"
+            }
+          ],
+          "experiencesNotEvaluated": [],
+          "onPage": true,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": false
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        },
+        {
+          "id": "flood-posing-rule",
+          "unit": "owner-plan-010-C13"
+        }
+      ]
+    },
     "ST-F-014": {
       "sim": "flooding-model",
       "page": "a5p2",
@@ -2825,6 +2994,190 @@
           "id": "cannot-test-answer",
           "unit": "G15"
         },
+        {
+          "id": "system-view-question",
+          "unit": "G16"
+        },
+        {
+          "id": "dispute-triad",
+          "unit": "G13-posing"
+        },
+        {
+          "id": "flood-posing-rule",
+          "unit": "owner-plan-010-C13"
+        }
+      ]
+    },
+    "ST-F-028": {
+      "sim": "flooding-model",
+      "page": "a5p2",
+      "claim": "ST-F-028",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "rain-amount",
+            "starting-water-level",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "rain-amount",
+            "starting-water-level",
+            "graph",
+            "map"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "rain-amount",
+            "starting-water-level",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "pose:flood-card",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-028"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-16"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "statements=1"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-028",
+              "page": "a5p2"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-F-16",
+          "kind": "whole-and-parts",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [
+            {
+              "statement": "ST-F-008",
+              "status": "not-observed"
+            },
+            {
+              "statement": "ST-F-014",
+              "status": "not-observed"
+            }
+          ],
+          "notYet": [
+            {
+              "statement": "ST-F-028",
+              "status": "not-observed"
+            }
+          ],
+          "holdsExperiences": [
+            {
+              "name": "compared-two-runs",
+              "targets": [
+                "EXP-F-changed-one-setting"
+              ],
+              "status": "not-observed"
+            }
+          ],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [],
+          "onPage": false,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": true
+        }
+      ],
+      "notBuilt": [
         {
           "id": "system-view-question",
           "unit": "G16"

@@ -40,7 +40,8 @@ test('every authored edge, group and triad is carried, in order; only reviewed r
   assert.equal(w.edges.filter((e) => e.strength === 'requires').length, 14);
   assert.equal(w.edges.filter((e) => e.gates).length, 14);
   assert.ok(!w.edges.some((e) => e.id === 'DE-W-26'));
-  assert.equal(f.edges.filter((e) => e.gates).length, 16);
+  // Plan 018 unit P1 (the owner's answer c8, 2026-12-05): 16 -> 13, DE-F-06, DE-F-08 and DE-F-15 order-only (three gates removed).
+  assert.equal(f.edges.filter((e) => e.gates).length, 13);
   assert.equal(f.edges.find((e) => e.id === 'DE-F-05').gates, false);
   const text = readFileSync(DEFAULT_OUT, 'utf8');
   for (const word of ['"quote"', '"reasoning"', '"plain"', '"leadsTo"', '"needsReader"', 'downhill']) assert.ok(!text.includes(word), word);

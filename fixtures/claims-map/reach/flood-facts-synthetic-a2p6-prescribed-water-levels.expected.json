@@ -299,19 +299,19 @@
           "consulted": "pieces",
           "stated": "empty"
         },
-        "requires": [
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
           {
             "edge": "DE-F-08",
             "to": "ST-F-008",
             "toKind": "claim",
-            "strength": "requires",
-            "gates": true,
+            "strength": "order-only",
+            "gates": false,
             "status": "not-observed",
             "reason": null
           }
         ],
-        "anyOf": [],
-        "notGating": [],
         "page": {
           "page": "a2p6",
           "reveals": "in-full",
@@ -333,12 +333,6 @@
             "headings": [
               "produced"
             ]
-          },
-          {
-            "kind": "requires",
-            "edge": "DE-F-08",
-            "to": "ST-F-008",
-            "status": "not-observed"
           }
         ]
       },
@@ -644,19 +638,19 @@
             "gates": true,
             "status": "not-observed",
             "reason": null
-          },
-          {
-            "edge": "DE-F-15",
-            "to": "EXP-F-changed-one-setting",
-            "toKind": "experience",
-            "strength": "requires",
-            "gates": true,
-            "status": "observed",
-            "reason": null
           }
         ],
         "anyOf": [],
         "notGating": [
+          {
+            "edge": "DE-F-15",
+            "to": "EXP-F-changed-one-setting",
+            "toKind": "experience",
+            "strength": "order-only",
+            "gates": false,
+            "status": "observed",
+            "reason": null
+          },
           {
             "edge": "DE-F-22",
             "to": "ST-F-026",
@@ -743,21 +737,13 @@
               },
               {
                 "route": "connections-first",
-                "edges": [
-                  {
-                    "edge": "DE-F-06",
-                    "to": "EXP-F-met-flood-diamond",
-                    "toKind": "experience",
-                    "strength": "requires",
-                    "gates": true,
-                    "status": "cannot-observe",
-                    "reason": "A1P4 is a page with no simulation; nothing on it is in the record (plan 012 decision D8)."
-                  }
-                ],
-                "complete": false
+                "edges": [],
+                "complete": true
               }
             ],
-            "completeRoutes": []
+            "completeRoutes": [
+              "connections-first"
+            ]
           }
         ],
         "notGating": [
@@ -769,6 +755,15 @@
             "gates": false,
             "status": "not-observed",
             "reason": null
+          },
+          {
+            "edge": "DE-F-06",
+            "to": "EXP-F-met-flood-diamond",
+            "toKind": "experience",
+            "strength": "order-only",
+            "gates": false,
+            "status": "cannot-observe",
+            "reason": "A1P4 is a page with no simulation; nothing on it is in the record (plan 012 decision D8)."
           }
         ],
         "page": {
@@ -779,10 +774,6 @@
           "inFullOn": []
         },
         "outOfReachBecause": [
-          {
-            "kind": "any-of",
-            "group": "ANY-F-028-routes"
-          },
           {
             "kind": "page",
             "reveals": "not-offered"

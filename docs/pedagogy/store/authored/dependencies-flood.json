@@ -6,12 +6,12 @@
   "reveal": "docs/pedagogy/store/authored/reveal-flood.json",
   "gaps": "docs/pedagogy/store/authored/gaps-flood.json",
   "reviewed_by_owner": true,
-  "review": { "date": "2026-12-03", "by": "the owner", "how": "Eight questions put by the orchestrator with a recommendation on each, a condensed form of the nine in docs/completion/012-G4.md; the sheet was not marked line by line. Recorded in docs/completion/012-G4.md, The owner's review (2026-12-03).", "answer": "1) yes; 2) agree; 3) approve; 4) approve; 5) keep -- and explain further; 6) accept; 7) keep; 8) add to the facts unit, yes.", "applied": "The review lists stand: every listed requires edge is kept as requires, except DE-F-05 (the whole claim ST-F-028 requiring the map claim ST-F-027), which is now order-only. Prerequisite met by produced runs (including per-page evidence) or stated or agreed, not a prediction alone; a rival does not inherit its counterpart's edges; derived display and tool needs never gate; the connections-first route to ST-F-028 is kept (owner answer 5); ST-F-008 stands for the rain factor (owner answer 6). Applied in plan 012 G13b. Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26 (ST-F-034 requires ST-F-011, ST-F-035 requires ST-F-014, ST-F-036 requires ST-F-019, each inferred), which entered with plan 015 unit A2c on 2026-12-05 after that answer; they are on the sheet's review list and gate nothing until the owner reviews them (decision D4)." },
+  "review": { "date": "2026-12-03", "by": "the owner", "how": "Eight questions put by the orchestrator with a recommendation on each, a condensed form of the nine in docs/completion/012-G4.md; the sheet was not marked line by line. Recorded in docs/completion/012-G4.md, The owner's review (2026-12-03).", "answer": "1) yes; 2) agree; 3) approve; 4) approve; 5) keep -- and explain further; 6) accept; 7) keep; 8) add to the facts unit, yes.", "applied": "The review lists stand: every listed requires edge is kept as requires, except DE-F-05 (the whole claim ST-F-028 requiring the map claim ST-F-027), which is now order-only. Prerequisite met by produced runs (including per-page evidence) or stated or agreed, not a prediction alone; a rival does not inherit its counterpart's edges; derived display and tool needs never gate; the connections-first route to ST-F-028 is kept (owner answer 5); ST-F-008 stands for the rain factor (owner answer 6). Applied in plan 012 G13b. Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26 (ST-F-034 requires ST-F-011, ST-F-035 requires ST-F-014, ST-F-036 requires ST-F-019, each inferred), which entered with plan 015 unit A2c on 2026-12-05 after that answer; they are on the sheet's review list and gate nothing until the owner reviews them (decision D4). On 2026-12-05 the owner approved removing three gates (docs/completion/OWNER-ANSWERS-2026-12-05.md, c8-prereq-layer: Approve): DE-F-06, DE-F-08 and DE-F-15 are order-only since (plan 018 unit P1, docs/completion/018-P1.md), each with the reason on the edge." },
   "conventions": [
     "As dependencies-wildfire.json: kinds, bases and strengths; conceptual edges only where a claim's own content presupposes another claim's; rival ideas (misconception statements) are not given their counterpart's edges; pushedDown marks a statement-level mapping that is the drafting agent's reading; displays and tools a reveal uses are derived (order-only); curricular-order edges join each true claim to a true claim of an earlier simulation page.",
     "Flood's page-side facts (plan 011 F3) are on branch flood-facts, not here. An experience is 'today' when the record holds the student's event and a report descriptor already derives it from the record (packages/reporting/src/descriptors.ts, flood's extractor); the note says what F3's page-side fold would add.",
     "Every claim with reveal conditions needs a completed run (EXP-F-ran); that is not written as an edge per claim.",
-    "Provisional edges (ids PE-F-NN) are keyed by the gap id of a statement the owner has marked to author and that has no statement id yet. On 2026-12-03 (plan 012 G2b, docs/completion/012-G2b.md) GAP-F-06 was entered as ST-F-032. Its two provisional edges, PE-F-01 (to the time slider) and PE-F-02 (to the graph), were not re-keyed but dropped: ST-F-032's reveal conditions (G3) read the graph and the time slider, so the script now derives the same two edges (DD-ST-F-032-graph, DD-ST-F-032-time-slider), and an authored copy would repeat them. No edge is provisional now."
+    "The prerequisite layer (plan 018 unit P1, the owner's answer c8 of 2026-12-05: \"Add the 59 missing concepts as prerequisite and display-reading ideas linked to claims, never gating within reach\"): prerequisites lists the concept map's 59 candidate concepts (tools/flood-data/concept-map.json, plan 015 E1b) as nodes K-F-PRE-<name>, kind reading for a display-reading concept (class R) and idea for the rest; needs lists the map's prerequisite-for edges from a concept to an approved flood statement as needs-idea or needs-reading edges NE-F-NN, from the statement to the node, each with gates false. They never gate: nothing in the record can show that a student holds a reading or an outside idea (E1b Part 5 P1), so they rank and trigger, never block; reach (apps/activity/src/claims/reach.ts) reads only edges, never needs. Two map edges have no approved statement at their end and were not entered: CN-F-two-ways-floods to the held ST-F-040, and CN-F-river-flood-phenomenon to the learning point K-LP-F-C1. A node's own needs (the water table before reading the gauge cross-section) is on the node.", "Provisional edges (ids PE-F-NN) are keyed by the gap id of a statement the owner has marked to author and that has no statement id yet. On 2026-12-03 (plan 012 G2b, docs/completion/012-G2b.md) GAP-F-06 was entered as ST-F-032. Its two provisional edges, PE-F-01 (to the time slider) and PE-F-02 (to the graph), were not re-keyed but dropped: ST-F-032's reveal conditions (G3) read the graph and the time slider, so the script now derives the same two edges (DD-ST-F-032-graph, DD-ST-F-032-time-slider), and an authored copy would repeat them. No edge is provisional now."
   ],
   "picture": [
     "- **The four factors of the Flood Diamond, each first** (TE line 113, the main route): the land, topography (ST-F-001, a1p7); the rain, amount and length together (ST-F-008, a2p1; the source's first rain page already asks about combinations, so there is no single rain claim beneath it); the water table (ST-F-011, a2p6, a condition that rests on ST-F-008); the ground, permeability (ST-F-014, a3p4).",
@@ -209,10 +209,10 @@
       "pushedDown": { "lpEdge": "K-LP-F-R5 requires K-LP-F-R4", "note": "R4 holds ST-F-027 alone among claim records (ST-F-015 is its rival)." }
     },
     {
-      "id": "DE-F-06", "from": "ST-F-028", "to": "EXP-F-met-flood-diamond", "kind": "needs-experience", "basis": "stated", "strength": "requires",
+      "id": "DE-F-06", "from": "ST-F-028", "to": "EXP-F-met-flood-diamond", "kind": "needs-experience", "basis": "stated", "strength": "order-only",
       "route": { "group": "ANY-F-028-routes", "route": "connections-first" },
       "source": { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 135, te:F:17848 (A1P4)", "quote": "Have students explain their thinking about how the four main factors are connected to one another before they investigate each one individually." },
-      "reasoning": "The second order the teacher edition gives: the connections are elicited before each factor is investigated, so the whole is approached as a conjecture."
+      "reasoning": "The second order the teacher edition gives: the connections are elicited before each factor is investigated, so the whole is approached as a conjecture. Order-only since the owner's answer c8 of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md, c8-prereq-layer: \"remove three existing gates\": Approve; plan 018 unit P1, docs/completion/018-P1.md): no channel in our environment creates the experience (E1b Part 5 P4: unsatisfiable; B3: never detectable), so it gated permanently; requires until then. Its idea is now the prerequisite K-F-PRE-flood-diamond (needs-idea NE-F-17), which never gates. With this edge order-only the route connections-first has no gating edge, so it is complete at once (reach.ts: a route whose edges are all non-gating is complete) and the group ANY-F-028-routes no longer keeps ST-F-028 out of reach."
     },
     {
       "id": "DE-F-07", "from": "ST-F-004", "to": "ST-F-001", "kind": "conceptual", "basis": "inferred", "strength": "requires",
@@ -220,8 +220,8 @@
       "support": [{ "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 245, A1P7 exemplar", "quote": "The other areas that flooded had similar topography to the area that I chose. They were all low-lying flat areas next to the river." }]
     },
     {
-      "id": "DE-F-08", "from": "ST-F-011", "to": "ST-F-008", "kind": "conceptual", "basis": "inferred", "strength": "requires",
-      "reasoning": "ST-F-011 (a condition) says a high water table lets even a smaller storm flood; that presupposes that the size of the storm matters (ST-F-008, a2p1). G3 reveals it by changing the starting level with the rain amount.",
+      "id": "DE-F-08", "from": "ST-F-011", "to": "ST-F-008", "kind": "conceptual", "basis": "inferred", "strength": "order-only",
+      "reasoning": "ST-F-011 (a condition) says a high water table lets even a smaller storm flood; that presupposes that the size of the storm matters (ST-F-008, a2p1). G3 reveals it by changing the starting level with the rain amount. Order-only since the owner's answer c8 of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md, c8-prereq-layer: \"remove three existing gates\": Approve; plan 018 unit P1, docs/completion/018-P1.md): the concept map finds ST-F-011's real prerequisites to be the water table and what the Starting Water Level sets, not the rain interaction (E1b Part 5 P4); they are now the non-gating needs-idea NE-F-06 (K-F-PRE-water-table) and needs-reading NE-F-07 (K-F-PRE-starting-water-level-control); requires until then.",
       "support": [{ "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 229, te:F:18027 (A1P7)", "quote": "The module introduces the variables in stages will reveal additional features of the model in later activities." }]
     },
     {
@@ -257,8 +257,8 @@
       "support": [{ "file": "docs/pedagogy/flooding-model/PAGES.md", "locator": "line 2017, A5P4 text block", "quote": "Let's compare Silver Metropolis to Silver City to see the effect increased urbanization has on flooding!" }]
     },
     {
-      "id": "DE-F-15", "from": "ST-F-027", "to": "EXP-F-changed-one-setting", "kind": "needs-experience", "basis": "inferred", "strength": "requires",
-      "reasoning": "ST-F-027 holds the storm and changes the map, which is the control of variables the store's edge names; the experience is having changed one setting with the rest held, on any page.",
+      "id": "DE-F-15", "from": "ST-F-027", "to": "EXP-F-changed-one-setting", "kind": "needs-experience", "basis": "inferred", "strength": "order-only",
+      "reasoning": "ST-F-027 holds the storm and changes the map, which is the control of variables the store's edge names; the experience is having changed one setting with the rest held, on any page. Order-only since the owner's answer c8 of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md, c8-prereq-layer: \"remove three existing gates\": Approve; plan 018 unit P1, docs/completion/018-P1.md): an across-period claim needs the period maps read, not a procedure, and gating it on a one-setting change contradicted rulings S2 and S7 (E1b Part 5 P4); replaced by the non-gating needs-reading NE-F-16 (K-F-PRE-time-period-maps); requires until then.",
       "pushedDown": { "lpEdge": "K-LP-F-R4 requires K-LP-F-R3", "note": "Lands on an experience, not on a claim: R3 holds no claim record." }
     },
     {
@@ -310,6 +310,1485 @@
       "id": "DE-F-26", "from": "ST-F-036", "to": "ST-F-019", "kind": "conceptual", "basis": "inferred", "strength": "requires",
       "reasoning": "ST-F-036 (a mechanism: a levee raises the bank) explains the effect ST-F-019 states (a levee keeps water away from the place it protects, a4p5). Drafted in plan 015 A2b, entered in A2c (2026-12-05); awaiting the owner's review (D4: it gates nothing until then).",
       "support": [{ "file": "docs/pedagogy/review/flood-new-claims-2026-12-05.md", "locator": "C4 (GAP-F-18), Edges (draft)", "quote": "C4 requires ST-F-019 (conceptual, inferred)" }]
+    }
+  ],
+  "prerequisites": [
+    {
+      "id": "K-F-PRE-river-flood-phenomenon",
+      "concept": "CN-F-river-flood-phenomenon",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "A river flood: a river overflows its banks onto normally dry land, here a town on a river with a storm coming",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-river-flood-phenomenon",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-flood-diamond",
+      "concept": "CN-F-flood-diamond",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "The Flood Diamond: scientists consider four factors (precipitation, topography, permeability, water table)",
+      "factOrClaim": "doubtful",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-flood-diamond",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-models-as-tools",
+      "concept": "CN-F-models-as-tools",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Models are tools scientists use to predict where floods occur",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-about"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-models-as-tools",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-phenomenon-vs-hazard",
+      "concept": "CN-F-phenomenon-vs-hazard",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "A flood is a natural phenomenon; it becomes a hazard when it reaches people and property",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-phenomenon-vs-hazard",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-about-this-model",
+      "concept": "CN-F-about-this-model",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "What the Flood Explorer does not model: rain landing on the land (runoff), flow speed and currents, levee failure, damage and people, water from upstream, climate",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-about-this-model",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-water-table",
+      "concept": "CN-F-water-table",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "The water table: the top of the water-saturated ground; seen in a river, hidden underground; it rises with rain",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-gauge-cross-section",
+        "SIM-FE-starting-water-level"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-water-table",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-water-in-ground",
+      "concept": "CN-F-water-in-ground",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "Ground holds water in the spaces between grains; below the water table those spaces are full (saturated)",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-LAB-water-table"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-water-in-ground",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-starting-water-level-control",
+      "concept": "CN-F-starting-water-level-control",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Reading the Starting Water Level control: it sets how full of water the ground and river are at the start (the water table's starting height)",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-starting-water-level",
+        "SIM-LAB-start-level"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-starting-water-level-control",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-permeability",
+      "concept": "CN-F-permeability",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "Permeability: how easily water passes through a surface; high on farms and fields, low on pavement and roofs",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-perm-key"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-permeability",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-impermeable-surfaces",
+      "concept": "CN-F-impermeable-surfaces",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "Development covers land with pavement, roofs and roads, which are low-permeability surfaces",
+      "factOrClaim": "doubtful",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-impermeable-surfaces",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-where-rain-goes",
+      "concept": "CN-F-where-rain-goes",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Rain that falls may soak in, run downhill, evaporate or freeze",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-where-rain-goes",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-two-ways-floods",
+      "concept": "CN-F-two-ways-floods",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Floods come two ways: the river overflows, or rain stays on ground that cannot absorb it",
+      "factOrClaim": "claim to reason toward",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-two-ways-floods",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-flash-flood",
+      "concept": "CN-F-flash-flood",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Flash floods: fast floods where water cannot soak in, commoner in developed areas",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-flash-flood",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-storm-amount-duration",
+      "concept": "CN-F-storm-amount-duration",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Reading the rain controls: storms differ in how much rain falls (Light to Extreme) and how long (Short 1 day to Very Long 4 days)",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-rain-amount",
+        "SIM-FE-storm-duration"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-storm-amount-duration",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-extreme-rain-setting",
+      "concept": "CN-F-extreme-rain-setting",
+      "kind": "reading",
+      "class": "R",
+      "plain": "The Extreme setting stands for the heavier downpours a warmer climate brings",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-rain-amount"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-extreme-rain-setting",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-upstream-water",
+      "concept": "CN-F-upstream-water",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "Rivers gather water from far upstream (tributaries), which keeps arriving after local rain stops",
+      "factOrClaim": "claim to reason toward",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-upstream-water",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-water-flows-downhill",
+      "concept": "CN-F-water-flows-downhill",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "Water flows downhill under gravity, so rivers and low land collect it",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-water-flows-downhill",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-flow-speed-slope",
+      "concept": "CN-F-flow-speed-slope",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Water flows faster down steep slopes",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-flow-speed-slope",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-river-flow-direction",
+      "concept": "CN-F-river-flow-direction",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "Which way the river flows: upstream and downstream on the map",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-river-flow-direction",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-warming-heavier-rain",
+      "concept": "CN-F-warming-heavier-rain",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "Warmer air holds more water vapour (about 4% per °F), so downpours get heavier",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-warming-heavier-rain",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-climate-vs-weather",
+      "concept": "CN-F-climate-vs-weather",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Climate is long-term weather; one year or one storm is weather",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-climate-vs-weather",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-temp-anomaly",
+      "concept": "CN-F-temp-anomaly",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Reading a temperature anomaly graph (difference from a long-term average)",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-temp-anomaly",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-real-flood-trends",
+      "concept": "CN-F-real-flood-trends",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Real data: more large floods in the Midwest and Northeast, fewer in the Southwest; more precipitation in the Midwest",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-real-flood-trends",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-other-flood-causes",
+      "concept": "CN-F-other-flood-causes",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Floods also come from snowmelt and storm surges",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-other-flood-causes",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-topography",
+      "concept": "CN-F-topography",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "Topography: the shape and height of the land",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-map-terrain"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-topography",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-read-relief-shading",
+      "concept": "CN-F-read-relief-shading",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Reading relief: darker shading is steeper; flat land is light",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-map-terrain",
+        "SIM-FE-maps-tab",
+        "SIM-FE-topo-key"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-read-relief-shading",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-floodplain",
+      "concept": "CN-F-floodplain",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Floodplain: the low land beside a river that floods",
+      "factOrClaim": "doubtful",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-floodplain",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-time-period-maps",
+      "concept": "CN-F-time-period-maps",
+      "kind": "reading",
+      "class": "R",
+      "plain": "The three maps are the same place at three times: Silverton (1800s, farms), Silver City (today), Silver Metropolis (100 years on)",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-place-labels",
+        "SIM-FE-presets"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-time-period-maps",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-urbanization",
+      "concept": "CN-F-urbanization",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Towns grow along rivers: more people, buildings and roads, less natural land",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-urbanization",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-why-live-near-rivers",
+      "concept": "CN-F-why-live-near-rivers",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "People live by rivers for trade, jobs, farming soil and family",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-why-live-near-rivers",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-green-space",
+      "concept": "CN-F-green-space",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "A permeable green buffer between river and city lowers damage",
+      "factOrClaim": "claim to reason toward",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-green-space",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-levee",
+      "concept": "CN-F-levee",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "A levee: a high bank or wall of earth or concrete along a river; real levees can be breached",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-levee-button"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-levee",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-levee-tool",
+      "concept": "CN-F-levee-tool",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Using the levee tool: choose bank segments, a limited number (levees are expensive)",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-about",
+        "SIM-FE-levee-button",
+        "SIM-FE-levee-line"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-levee-tool",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-mitigation-options",
+      "concept": "CN-F-mitigation-options",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Other ways to reduce flood harm: dams, spillways, warnings, green space, not building in floodplains",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-mitigation-options",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-hazard-impact-risk",
+      "concept": "CN-F-hazard-impact-risk",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "The words hazard (what can harm), impact (the harm done) and risk (how likely a hazard is to cause an impact)",
+      "factOrClaim": "doubtful",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-hazard-impact-risk",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-flood-impacts",
+      "concept": "CN-F-flood-impacts",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "What floods do: ruin homes and belongings, cut roads, ruin farms, pollute water, endanger health",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-flood-impacts",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-vulnerability",
+      "concept": "CN-F-vulnerability",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "Some people and places are more vulnerable: the elderly, the sick, schools, hospitals, people who cannot afford to leave",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-poi-labels"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-vulnerability",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-place-functions",
+      "concept": "CN-F-place-functions",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Reading the street map's places: what each labelled place is and who uses it (hospital, school, retirement village, airport, university, fields, park, Route 8)",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-highway-shields",
+        "SIM-FE-place-labels",
+        "SIM-FE-poi-labels"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-place-functions",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-inundation",
+      "concept": "CN-F-inundation",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Inundation: water over normally dry ground; deeper is more dangerous",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-inundation",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-strong-currents",
+      "concept": "CN-F-strong-currents",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Strong currents: fast flood water that erodes, knocks down and sweeps away",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-strong-currents",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-flood-benefits",
+      "concept": "CN-F-flood-benefits",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Floods also benefit land and ecosystems: soil nutrients, moisture, water",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-flood-benefits",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-recurrence-interval",
+      "concept": "CN-F-recurrence-interval",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "A '500-year flood' is a river level with about a 1-in-500 chance each year, from the historical record",
+      "factOrClaim": "doubtful",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-recurrence-interval",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-hazard-map",
+      "concept": "CN-F-hazard-map",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Reading a flood hazard map (100- and 500-year zones; inundation maps)",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-hazard-map",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-river-stage",
+      "concept": "CN-F-river-stage",
+      "kind": "idea",
+      "class": "O-critical",
+      "plain": "River stage: the water level at a gauge",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-river-stage-graph"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-river-stage",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-flood-stage",
+      "concept": "CN-F-flood-stage",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Reading the Flood Stage line: water above it means flooding at that gauge",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-river-stage-graph"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-flood-stage",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-stream-gauge-warning",
+      "concept": "CN-F-stream-gauge-warning",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Stream gauges measure rivers so communities can warn, close roads and evacuate",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-stream-gauge-warning",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-discharge",
+      "concept": "CN-F-discharge",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Discharge: volume of water passing per unit time; above normal signals flooding",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-discharge",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-risk-communication",
+      "concept": "CN-F-risk-communication",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "How warnings reach people ('Turn Around, Don't Drown')",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-risk-communication",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-socioeconomic-equity",
+      "concept": "CN-F-socioeconomic-equity",
+      "kind": "idea",
+      "class": "O-enriching",
+      "plain": "Preparing, evacuating and protection cost money; poorer communities are hit first and worst (teacher materials)",
+      "factOrClaim": "claim to reason toward",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-socioeconomic-equity",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-flood-size-measures",
+      "concept": "CN-F-flood-size-measures",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Flood size is measured as area flooded (acres) and how long land stays flooded (days)",
+      "factOrClaim": "fact to give",
+      "reads": [],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-flood-size-measures",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-read-flood-graph",
+      "concept": "CN-F-read-flood-graph",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Reading the Total Flood Area graph: acres over days; the peak; how long it stays above zero; hover and rewind",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-graph"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-read-flood-graph",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-acre-unit",
+      "concept": "CN-F-acre-unit",
+      "kind": "reading",
+      "class": "R",
+      "plain": "An acre is a unit of land area (about a football field)",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-graph"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-acre-unit",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-model-time",
+      "concept": "CN-F-model-time",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Model time: days and hours on the clock; rain starts on day 1 and stops after the storm's days (the sun shows); runs last 14 days; the slider rewinds",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-clock-weather",
+        "SIM-FE-run-buttons",
+        "SIM-FE-storm-duration",
+        "SIM-FE-time-slider"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-model-time",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-read-map-water",
+      "concept": "CN-F-read-map-water",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Reading water on the map or a satellite picture: blue is water; flooded land is blue outside the river's usual course",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-map-water"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-read-map-water",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-gauge-locations",
+      "concept": "CN-F-gauge-locations",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Where the gauges are: 1 on undeveloped land, 2 near Hidden Valley Farm, 3 at the edge of town",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-gauge-markers"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-gauge-locations",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-read-gauge-cross-section",
+      "concept": "CN-F-read-gauge-cross-section",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Reading a gauge cross-section: a side slice of banks and river; blue fill is water underground, the dark line its top (the water table); water above the ground is flooding",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-about",
+        "SIM-FE-gauge-cross-section"
+      ],
+      "needs": [
+        "K-F-PRE-water-table"
+      ],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-read-gauge-cross-section",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-read-permeability-layer",
+      "concept": "CN-F-read-permeability-layer",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Reading the Permeability layer: green high (rural), yellow medium (suburban), orange low (urban)",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-FE-maps-tab",
+        "SIM-FE-perm-key"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-read-permeability-layer",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-read-lab-water-table",
+      "concept": "CN-F-read-lab-water-table",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Reading the Lab water-table model: a side view of ground and river; drops are water; rain and starting level controls",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-LAB-rain-slider",
+        "SIM-LAB-start-level",
+        "SIM-LAB-water-table"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-read-lab-water-table",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    },
+    {
+      "id": "K-F-PRE-read-lab-permeability",
+      "concept": "CN-F-read-lab-permeability",
+      "kind": "reading",
+      "class": "R",
+      "plain": "Reading the Lab permeability model: green is farm, black is pavement; follow a droplet",
+      "factOrClaim": "fact to give",
+      "reads": [
+        "SIM-LAB-droplet",
+        "SIM-LAB-permeability"
+      ],
+      "needs": [],
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "node": "CN-F-read-lab-permeability",
+        "unit": "plan 015 E1b (docs/analysis/flood-data/E1b-concept-map.md, Part 2, candidate nodes)"
+      }
+    }
+  ],
+  "needs": [
+    {
+      "id": "NE-F-01",
+      "from": "ST-F-001",
+      "to": "K-F-PRE-water-flows-downhill",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-water-flows-downhill prerequisite-for ST-F-001",
+        "basis": "module text",
+        "note": "a1p5"
+      }
+    },
+    {
+      "id": "NE-F-02",
+      "from": "ST-F-001",
+      "to": "K-F-PRE-topography",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-topography prerequisite-for ST-F-001",
+        "basis": "module text",
+        "note": "a1p4 to a1p6 before a1p7"
+      }
+    },
+    {
+      "id": "NE-F-03",
+      "from": "ST-F-001",
+      "to": "K-F-PRE-read-relief-shading",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-read-relief-shading prerequisite-for ST-F-001",
+        "basis": "module text",
+        "note": "a1p6"
+      }
+    },
+    {
+      "id": "NE-F-04",
+      "from": "ST-F-008",
+      "to": "K-F-PRE-read-flood-graph",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-read-flood-graph prerequisite-for ST-F-008",
+        "basis": "our store",
+        "note": "reveal-flood.json reads the graph peak"
+      }
+    },
+    {
+      "id": "NE-F-05",
+      "from": "ST-F-010",
+      "to": "K-F-PRE-starting-water-level-control",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-starting-water-level-control prerequisite-for ST-F-010",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-06",
+      "from": "ST-F-011",
+      "to": "K-F-PRE-water-table",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-water-table prerequisite-for ST-F-011",
+        "basis": "inferred",
+        "note": "the claim is about the water table"
+      },
+      "takesThePlaceOf": "DE-F-08"
+    },
+    {
+      "id": "NE-F-07",
+      "from": "ST-F-011",
+      "to": "K-F-PRE-starting-water-level-control",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-starting-water-level-control prerequisite-for ST-F-011",
+        "basis": "inferred",
+        "note": "the control is how the student sets the table"
+      },
+      "takesThePlaceOf": "DE-F-08"
+    },
+    {
+      "id": "NE-F-08",
+      "from": "ST-F-014",
+      "to": "K-F-PRE-permeability",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-permeability prerequisite-for ST-F-014",
+        "basis": "module text",
+        "note": "a3p2 then a3p3, a3p4"
+      }
+    },
+    {
+      "id": "NE-F-09",
+      "from": "ST-F-014",
+      "to": "K-F-PRE-time-period-maps",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-time-period-maps prerequisite-for ST-F-014",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-10",
+      "from": "ST-F-014",
+      "to": "K-F-PRE-flood-size-measures",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-flood-size-measures prerequisite-for ST-F-014",
+        "basis": "inferred",
+        "note": "A1 C9: duration"
+      }
+    },
+    {
+      "id": "NE-F-11",
+      "from": "ST-F-014",
+      "to": "K-F-PRE-read-permeability-layer",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-read-permeability-layer prerequisite-for ST-F-014",
+        "basis": "our store",
+        "note": "reveal reads the Permeability layer"
+      }
+    },
+    {
+      "id": "NE-F-12",
+      "from": "ST-F-019",
+      "to": "K-F-PRE-levee",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-levee prerequisite-for ST-F-019",
+        "basis": "module text",
+        "note": "a4p4 before a4p5"
+      }
+    },
+    {
+      "id": "NE-F-13",
+      "from": "ST-F-019",
+      "to": "K-F-PRE-levee-tool",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-levee-tool prerequisite-for ST-F-019",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-14",
+      "from": "ST-F-026",
+      "to": "K-F-PRE-warming-heavier-rain",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-warming-heavier-rain prerequisite-for ST-F-026",
+        "basis": "module text",
+        "note": "a5p1 before a5p2"
+      }
+    },
+    {
+      "id": "NE-F-15",
+      "from": "ST-F-026",
+      "to": "K-F-PRE-read-flood-graph",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-read-flood-graph prerequisite-for ST-F-026",
+        "basis": "our store"
+      }
+    },
+    {
+      "id": "NE-F-16",
+      "from": "ST-F-027",
+      "to": "K-F-PRE-time-period-maps",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-time-period-maps prerequisite-for ST-F-027",
+        "basis": "inferred"
+      },
+      "takesThePlaceOf": "DE-F-15"
+    },
+    {
+      "id": "NE-F-17",
+      "from": "ST-F-028",
+      "to": "K-F-PRE-flood-diamond",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-flood-diamond prerequisite-for ST-F-028",
+        "basis": "our store",
+        "note": "dependencies-flood.json: ST-F-028 needs EXP-F-met-flood-diamond (stated)"
+      },
+      "takesThePlaceOf": "DE-F-06"
+    },
+    {
+      "id": "NE-F-18",
+      "from": "ST-F-030",
+      "to": "K-F-PRE-river-flow-direction",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-river-flow-direction prerequisite-for ST-F-030",
+        "basis": "inferred",
+        "note": "downstream must be found on the map"
+      }
+    },
+    {
+      "id": "NE-F-19",
+      "from": "ST-F-031",
+      "to": "K-F-PRE-time-period-maps",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-time-period-maps prerequisite-for ST-F-031",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-20",
+      "from": "ST-F-032",
+      "to": "K-F-PRE-read-flood-graph",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-read-flood-graph prerequisite-for ST-F-032",
+        "basis": "our store",
+        "note": "reveal reads graph after the rain ends"
+      }
+    },
+    {
+      "id": "NE-F-21",
+      "from": "ST-F-032",
+      "to": "K-F-PRE-model-time",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-model-time prerequisite-for ST-F-032",
+        "basis": "inferred",
+        "note": "the student must see when the rain stops"
+      }
+    },
+    {
+      "id": "NE-F-22",
+      "from": "ST-F-034",
+      "to": "K-F-PRE-water-table",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-water-table prerequisite-for ST-F-034",
+        "basis": "module text"
+      }
+    },
+    {
+      "id": "NE-F-23",
+      "from": "ST-F-034",
+      "to": "K-F-PRE-water-in-ground",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-water-in-ground prerequisite-for ST-F-034",
+        "basis": "module text",
+        "note": "a2p5 text and diagram before 22292"
+      }
+    },
+    {
+      "id": "NE-F-24",
+      "from": "ST-F-034",
+      "to": "K-F-PRE-read-gauge-cross-section",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-read-gauge-cross-section prerequisite-for ST-F-034",
+        "basis": "our store",
+        "note": "reveal reads the water-table line (A2c)"
+      }
+    },
+    {
+      "id": "NE-F-25",
+      "from": "ST-F-034",
+      "to": "K-F-PRE-read-lab-water-table",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-read-lab-water-table prerequisite-for ST-F-034",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-26",
+      "from": "ST-F-035",
+      "to": "K-F-PRE-permeability",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-permeability prerequisite-for ST-F-035",
+        "basis": "module text"
+      }
+    },
+    {
+      "id": "NE-F-27",
+      "from": "ST-F-035",
+      "to": "K-F-PRE-impermeable-surfaces",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-impermeable-surfaces prerequisite-for ST-F-035",
+        "basis": "module text"
+      }
+    },
+    {
+      "id": "NE-F-28",
+      "from": "ST-F-035",
+      "to": "K-F-PRE-read-lab-permeability",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-read-lab-permeability prerequisite-for ST-F-035",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-29",
+      "from": "ST-F-036",
+      "to": "K-F-PRE-topography",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-topography prerequisite-for ST-F-036",
+        "basis": "module text",
+        "note": "22354"
+      }
+    },
+    {
+      "id": "NE-F-30",
+      "from": "ST-F-036",
+      "to": "K-F-PRE-levee",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-levee prerequisite-for ST-F-036",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-31",
+      "from": "ST-F-013",
+      "to": "K-F-PRE-phenomenon-vs-hazard",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-phenomenon-vs-hazard prerequisite-for ST-F-013",
+        "basis": "module text",
+        "note": "a4p1"
+      }
+    },
+    {
+      "id": "NE-F-32",
+      "from": "ST-F-013",
+      "to": "K-F-PRE-hazard-impact-risk",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-hazard-impact-risk prerequisite-for ST-F-013",
+        "basis": "module text",
+        "note": "a2p1 text; 22300, 22309, 22327 prompts"
+      }
+    },
+    {
+      "id": "NE-F-33",
+      "from": "ST-F-013",
+      "to": "K-F-PRE-flood-impacts",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-flood-impacts prerequisite-for ST-F-013",
+        "basis": "inferred",
+        "note": "'more to lose'"
+      }
+    },
+    {
+      "id": "NE-F-34",
+      "from": "ST-F-013",
+      "to": "K-F-PRE-place-functions",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-place-functions prerequisite-for ST-F-013",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-35",
+      "from": "ST-F-022",
+      "to": "K-F-PRE-vulnerability",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-vulnerability prerequisite-for ST-F-022",
+        "basis": "teacher edition",
+        "note": "a4p7 22366 explanation"
+      }
+    },
+    {
+      "id": "NE-F-36",
+      "from": "ST-F-022",
+      "to": "K-F-PRE-place-functions",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-place-functions prerequisite-for ST-F-022",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-37",
+      "from": "ST-F-025",
+      "to": "K-F-PRE-about-this-model",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-about-this-model prerequisite-for ST-F-025",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-38",
+      "from": "ST-F-033",
+      "to": "K-F-PRE-flood-impacts",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-flood-impacts prerequisite-for ST-F-033",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-39",
+      "from": "ST-F-033",
+      "to": "K-F-PRE-place-functions",
+      "kind": "needs-reading",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-place-functions prerequisite-for ST-F-033",
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "NE-F-40",
+      "from": "ST-F-037",
+      "to": "K-F-PRE-recurrence-interval",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-recurrence-interval prerequisite-for ST-F-037",
+        "basis": "module text",
+        "note": "a2p2"
+      }
+    },
+    {
+      "id": "NE-F-41",
+      "from": "ST-F-041",
+      "to": "K-F-PRE-recurrence-interval",
+      "kind": "needs-idea",
+      "gates": false,
+      "source": {
+        "file": "tools/flood-data/concept-map.json",
+        "edge": "CN-F-recurrence-interval prerequisite-for ST-F-041",
+        "basis": "module text",
+        "note": "a2p2"
+      }
     }
   ],
   "learningPointEdges": [

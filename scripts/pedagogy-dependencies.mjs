@@ -58,6 +58,13 @@ export const DETECTABLE = ['today', 'after', 'never'];
 // The plans and units an experience may wait on (the brief for G4; plan 011's F8 adds flood's thinking box).
 export const AFTER_UNITS = ['011 F3', '011 F7', '011 F8', '012 G5b', '012 G6', '012 G7'];
 export const SHOWN_BY_KINDS = ['process-fact', 'view-fact', 'run-fact', 'entry', 'event', 'report'];
+// Plan 018 unit P1 (the owner's answer c8 of 2026-12-05): the prerequisite layer. Nodes K-<L>-PRE-<name> of kind idea
+// or reading (a display-reading concept, class R), and needs edges NE-<L>-NN from an approved statement to a node,
+// of kind needs-idea or needs-reading. A needs edge NEVER gates: `gates` must be false, and it is not an edge of
+// `edges`, so reach (apps/activity/src/claims/reach.ts), which reads only `edges`, never sees it.
+export const PRE_KINDS = ['idea', 'reading'];
+export const NEEDS_KINDS = ['needs-idea', 'needs-reading'];
+export const PRE_CLASSES = ['O-critical', 'O-enriching', 'R'];
 // Displays every page shows as the simulation itself; reading them needs no affordance.
 export const NOT_A_NEED = ['map'];
 export const OWNER_CHOICES = 'Owner: keep as requires | make order-only | drop';
@@ -393,6 +400,44 @@ export function checkDependencies(doc, ctx) {
   }
   for (const l of ctx.lpEdges) if (!disp.has(l)) e(`learning-point edge "${l}" of knowledge.json is not disposed of`);
 
+  // the prerequisite layer (plan 018 P1): nodes and needs edges, which never gate
+  const pre = new Map();
+  for (const x of doc.prerequisites || []) {
+    const w = `prerequisite ${x.id}`;
+    if (pre.has(x.id)) e(`${w} is declared twice`);
+    pre.set(x.id, x);
+    if (!new RegExp(`^K-${S.letter}-PRE-[a-z0-9-]+$`).test(x.id)) e(`${w}: id is not K-${S.letter}-PRE-<name>`);
+    if (!PRE_KINDS.includes(x.kind)) e(`${w}: kind "${x.kind}" is not one of ${PRE_KINDS.join(', ')}`);
+    if (!PRE_CLASSES.includes(x.class)) e(`${w}: class "${x.class}" is not one of ${PRE_CLASSES.join(', ')}`);
+    if ((x.class === 'R') !== (x.kind === 'reading')) e(`${w}: kind ${x.kind} does not match class ${x.class} (reading is class R)`);
+    if (!x.plain) e(`${w} has no plain description`);
+    if (!x.source?.file || !x.source?.node) e(`${w} has no source node`);
+  }
+  for (const x of doc.prerequisites || []) for (const n of x.needs || []) if (!pre.has(n)) e(`prerequisite ${x.id} needs ${n}, which is no prerequisite`);
+  const statementIds = new Set([...(ctx.claims.claims || []), ...(ctx.claims.about || [])].map((c) => c.id));
+  const neSeen = new Set(), neTriples = new Set();
+  for (const x of doc.needs || []) {
+    const w = `needs ${x.id}`;
+    if (neSeen.has(x.id)) e(`${w} is declared twice`);
+    neSeen.add(x.id);
+    if (!new RegExp(`^NE-${S.letter}-\\d{2}$`).test(x.id)) e(`${w}: id is not NE-${S.letter}-NN`);
+    if (!NEEDS_KINDS.includes(x.kind)) e(`${w}: kind "${x.kind}" is not one of ${NEEDS_KINDS.join(', ')}`);
+    if (x.gates !== false) e(`${w}: a needs edge never gates (gates must be false)`);
+    if (x.strength !== undefined || x.route !== undefined) e(`${w}: a needs edge has no strength and no route`);
+    if (!statementIds.has(x.from)) e(`${w}: from "${x.from}" is not an approved statement of ${CLAIM_SIMS[sim].claims}`);
+    const node = pre.get(x.to);
+    if (!node) e(`${w}: to "${x.to}" is not a prerequisite node`);
+    else if (x.kind !== `needs-${node.kind}`) e(`${w}: kind ${x.kind} but ${x.to} is of kind ${node.kind}`);
+    const key = `${x.from} ${x.to}`;
+    if (neTriples.has(key)) e(`${w} repeats ${key}`);
+    neTriples.add(key);
+    if (x.takesThePlaceOf !== undefined) {
+      const g = edges.find((y) => y.id === x.takesThePlaceOf);
+      if (!g || g.from !== x.from || g.strength !== 'order-only') e(`${w}: takes the place of ${x.takesThePlaceOf}, which is not an order-only edge from ${x.from}`);
+    }
+  }
+  for (const x of edges) if (KINDS.includes(x.kind) && /^K-.-PRE-/.test(String(x.to))) e(`edge ${x.id}: a prerequisite node is reached only by a needs edge, never by an edge that can gate`);
+
   // systems record
   for (const side of ['for', 'against']) for (const [i, x] of (doc.systems?.[side] || []).entries()) {
     if (!x.source && !x.reading) e(`systems.${side}[${i}] has neither a source nor a reading`);
@@ -597,6 +642,22 @@ export function renderSheet(doc, ctx) {
     L.push('');
   }
   // learning-point edges
+  if ((doc.prerequisites || []).length) {
+    const pre = doc.prerequisites;
+    const needs = doc.needs || [];
+    L.push('## The prerequisite layer: ideas and readings a claim needs (never gating)');
+    L.push('');
+    L.push(`Plan 018 unit P1 (the owner's answer c8 of 2026-12-05). ${pre.length} nodes (${pre.filter((x) => x.kind === 'idea').length} ideas, ${pre.filter((x) => x.kind === 'reading').length} display readings) and ${needs.length} needs edges (${needs.filter((x) => x.kind === 'needs-idea').length} needs-idea, ${needs.filter((x) => x.kind === 'needs-reading').length} needs-reading). **None of them gates what is within reach**: they rank and trigger (a gloss, a key, a card), never block.`);
+    L.push('');
+    L.push('| Node | Kind | Class | What | Needed by |');
+    L.push('|---|---|---|---|---|');
+    for (const x of pre) {
+      const by = needs.filter((y) => y.to === x.id).map((y) => `${y.from}${y.takesThePlaceOf ? ` (instead of ${y.takesThePlaceOf})` : ''}`);
+      const also = (x.needs || []).length ? ` Needs ${x.needs.join(', ')}.` : '';
+      L.push(`| ${x.id} | ${x.kind} | ${x.class} | ${x.plain}${also} | ${by.join(', ') || 'none'} |`);
+    }
+    L.push('');
+  }
   L.push('## The store\'s learning-point edges, and what became of each');
   L.push('');
   L.push('| Store edge (basis inferred) | Became | Edges or reason |');
