@@ -1916,6 +1916,38 @@ with its scope put to the owner.
 The owner, on reading that flood needs its own patch and mount: "If we can lean on common architecture or a common
 engine in some way that would be great, as we want this across different models including the lab model in flood."
 
+### Unit RR1: saved runs and replay on one common architecture; flood first (build now)
+
+Worktree `/Users/chaddorsey/.hazbot-worktrees/rr1`, branch `rr1`, from `flood-engine`.
+
+- **Why common:** the owner wants saved runs and replay "across different models including the lab model in flood".
+  Already generic: the bridge's `Replayer` (`packages/sim-host/src/bridge/index.ts`: `load`, `advanceTo`,
+  `modelState`, `read`), the `saved` / `unsaved` / `replay` entries (contracts), the content store
+  (`evidence/content.ts`), the digest (`evidence/digest.ts`), `createReplayFrame` (`sim-frame.ts`). Wildfire-bound:
+  `features/saved-runs.ts` and `features/replay.ts` import `packRun`, `replayQuery`, `unpackRun`
+  (`@hazbot/sim-host/sims/wildfire-model`) and `wildfireRunData` / `deriveRuns`; and `main.ts` mounts them only under
+  the engine.
+- **Build:** (1) one per-simulation member, declared by the adapter as the camera and graph reader are (for example
+  `runRecord`: pack, unpack, the replay frame's query, run data for the shelf's cards), checked by `bridgeParts`;
+  wildfire's member wraps today's functions unchanged. (2) `saved-runs.ts` and `replay.ts` read only that member.
+  (3) mount the shelf on any page whose simulation declares the member, not only under the engine; flood's shelf in our
+  column below the thinking box as on wildfire (picture for the owner). (4) flood: a patch
+  `patches/flooding-model/0002-run-record-and-replay.patch` exposing `window.hazbotRun` and `window.hazbotReplay` as
+  wildfire's 0005 does, recording what a flood run depends on (settings at Start, time period, levees, the state it
+  started from) and replaying by recomputation (the model is deterministic: see the feasibility section above); the
+  flood adapter's member.
+- **The lab model is not built here**; its random rain is unseeded (`docs/sims/lab/INVENTORY.md`, section 5: drops "at
+  random x"), so it needs a seeding patch like wildfire's 0004 before replay; the member is designed so plan 016 can
+  add it. Plan 016 L6 builds on this member.
+- **Done when:** wildfire's `saved-runs`, `replay`, `replay-exact`, `saved-probe` specs and the saved-runs and replay
+  unit tests pass UNEDITED; a new spec `flood-saved-runs.spec.ts` (with the defaults profile ON via `defaults=on`):
+  run a flood scenario, save it, Restart, run a different one, open Replay on the first, reach its last tick with the
+  digest equal (`replay` checked entry exact), pictures to `docs/completion/018-RR1-shots/`; the standard gates; replay
+  sha1 `2ffbf03f…` and H2 `49b21b12…` unchanged, or bail out and report.
+- **Bail-outs:** the flood model does not reproduce a run exactly (report the first differing tick); a change to an
+  approved wording; any network use (the flood mirror with `node_modules` is at
+  `/Users/chaddorsey/Dropbox/dev/hazbot/upstream/flooding-model`; clone it locally, never fetch).
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
