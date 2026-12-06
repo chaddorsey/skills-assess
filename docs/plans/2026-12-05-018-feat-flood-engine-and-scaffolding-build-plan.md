@@ -1913,6 +1913,9 @@ with its scope put to the owner.
 - Plan 016 L6 ("held items": non-reproducible flood moments, a picture and the settings) is superseded for flood by
   this finding, if the owner approves real replay.
 
+The owner, on reading that flood needs its own patch and mount: "If we can lean on common architecture or a common
+engine in some way that would be great, as we want this across different models including the lab model in flood."
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
