@@ -1107,6 +1107,46 @@ check-no-notify 0; pedagogy-check 21; surface check 0; gate C fixture diff empty
 3. Not verified: overlap with Hazbot or the siblings; glosses on the open page (no moments exist there until the claims
    maps know that page, P2 amendment item 5); gauge2 and gauge3; other viewports.
 
+## Amendment 2026-12-05 (R1 bail-out), by the orchestrator (Claude Opus 5.5)
+
+Unit R1 bailed out correctly (branch `flood-r1`: `e1bbc86` built two facets, `9957d99` reverts them, `3d2698b` is the
+note `docs/completion/018-R1.md`; the branch's code equals `eb0191e`). **R1 is blocked on the owner.** Evidence, from
+R1's throwaway probes and checked by the orchestrator in `apps/activity/src/sims/reporting-replay/replay.ts` (the
+"descriptors" table prints every row of `DESCRIPTORS`, including rows that fired zero times):
+
+1. An item's kind and what it bears on come only from its descriptor. No descriptor exists for E5 (other than the
+   opening answer), E6, a cued E4 or the S6 case R1 names, so each needs a new descriptor.
+2. A new row in `DESCRIPTORS`, even one that never fires, adds a row to the replay's descriptor table: the replay sha1
+   went from `12bd3575…` to `52e017cc…` (a bail-out in this plan; the replay is pinned and the rule set `ct-rules@2`
+   is marked reviewed).
+3. A new row in `RECORDED_DESCRIPTORS` fails `packages/reporting`'s `opening.test.ts` line 33, which pins that list
+   (reporting tests must pass unedited), and such items reach neither lens.
+4. Nothing stamps a testing run `cued` after "I haven't seen it yet" (only the ladder writes that stamp). **Orchestrator
+   ruling:** whichever option the owner picks, the extractor derives that stamp from the record (an uncited answer,
+   then the next run that bears on the claim); no live writer is added.
+5. The S6 case ("I haven't seen it yet" on a claim no run can show) does not arise live: I2 offers no picker there (D6).
+6. Two traps for the next attempt: the extractor must not import `facts/snapshot` (its imports reach `pages.json`,
+   and Playwright's loader refuses the JSON import, so `ct-report.spec.ts` finds no tests); and any new facet changes
+   the systems profile's "distinct pieces" count (not its ratings).
+7. **R1's gloss ruling, accepted:** the record does not note that a gloss was shown. When a gloss fell due can be
+   worked out from the record (`glossesDue`); an entry could be misread as help given; and it would need a new entry
+   kind.
+
+**Owner question (asked 2026-12-05):** (a) add the descriptors to `DESCRIPTORS` and re-pin the replay sha1, accepted
+only if the replay's diff is new descriptor rows alone and every indicator and profile rating is unchanged (otherwise
+bail out again); (b) add them to `RECORDED_DESCRIPTORS`, extend the pinned list in `opening.test.ts`, and accept that
+the items reach neither lens; (c) a third descriptor list outside the rule inputs; or hold R1 until G1. Recommended:
+(a). R1 does not block S2, L2 or P4; H2 and X1 run without R1's items until it is answered.
+
+**The owner's answer, 2026-12-05 (verbatim):** "I'm fine with changing the rules if we're just adding a row in a way
+that comports with our goals". **Applied as option (a):** R1 adds its descriptors to `DESCRIPTORS` and re-pins the
+replay sha1 (and any other pin that lists descriptors), only under these conditions, each checked and recorded in
+R1's note: (1) the diff of the replay output, old against new, consists only of new descriptor rows and, if a new
+descriptor fires on a flood fixture, that row's counts; (2) every critical-thinking indicator row and every systems
+profile rating in the replay output is byte-identical; (3) no wildfire item changes; (4) the new descriptors are
+unscored and never negative (S4), a skipped "Why?" is no item, and no reply text is read. If any condition fails,
+bail out and report — do not decide. Every re-pinned value is listed old and new in R1's note and here.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
