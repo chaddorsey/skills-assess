@@ -1966,6 +1966,13 @@ starters in flood too, good point. And you'll likely need to inventory wildfire 
 Both go into plan 019: sentence starters on flood (and every simulation), and a wildfire resource inventory made as
 flood's was.
 
+The owner, on plan 019's direction: "Common framework as much as we can, so we can later pull another
+simulation/curriculum in, create a generalized API to run things, etc. Suggest things for me to approve when needed,
+but make your best guesses as well." Plan 019 therefore designs for an N-th simulation and curriculum (a generalized
+API for adding one), and carries the orchestrator's best guess beside every owner decision, so work can proceed on the
+guess where the decision is not one only the owner can make (approved wording and student-facing content stay the
+owner's).
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
