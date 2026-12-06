@@ -1307,6 +1307,10 @@ with `2f3153e4…`; a difference is reported, not absorbed. The owner did not ch
 delivered stay at 286 against the harness's 342, and D5 stays at the recommendation unless the owner says otherwise at
 G1.
 
+**The owner's answer on D5, 2026-12-05 (verbatim):** "keep D5 as is; revisits don't need to win". D5 stays
+`"priority"` as built in `FLOOD_SCAFFOLD_DEFAULTS`; the 286 revisits delivered (against the harness's 342) are
+accepted. D5 is settled and comes off the G1 list.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
