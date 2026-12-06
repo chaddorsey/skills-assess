@@ -40,6 +40,8 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
   ],
   "wildfire-model": [
     ["engine", "causal"],
+    // Unit DF2: the owner, 2026-12-06, "yes, turn wildfire claims on by default".
+    ["claims", "1"],
     ["triads", "1"],
     ["family", "1"],
   ],

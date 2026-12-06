@@ -4,7 +4,7 @@
 // Test 1, flood A2P1: every flood switch of the profile together (family, triads, resources, situations, the flood
 // ladder, drafts and the rest), a combination no earlier spec booted. The family is present (loaded once), the
 // resource tray and our column render, no page error, no feature refused, no `action-rejected` at boot.
-// Test 2, wildfire A2P5: `engine=causal` with the family and triads, also never booted together by a spec before
+// Test 2, wildfire A2P5: `engine=causal` and `claims=1` (DF2) with the family and triads, also never booted together by a spec before
 // FT2's own URL. The family, the thinking box in our column, no tray (resources are flood's), no error, no refusal,
 // no `action-rejected` at boot.
 // Test 3, the URL names a family (wildfire, `family=chick,rabbit`): the URL's family wins, the profile's `family=1`
@@ -25,7 +25,7 @@ const FLOOD_ADDED = [
   "claims=1", "statements=1", "facts=1", "tiers=1", "situations=1", "ask=1", "revisit=1", "glosses=1", "resources=1",
   "flood-ladder=1", "triads=1", "drafts=1", "open=1", "family=1",
 ];
-const WILDFIRE_ADDED = ["engine=causal", "triads=1", "family=1"];
+const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1"];
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
   page.evaluate(([f, a]) => {
@@ -139,7 +139,7 @@ test("the URL's family wins over the profile's, and the family is mounted once",
   await bootWildfire(page, "/?page=a2p5&defaults=on&family=chick,rabbit");
   await page.waitForTimeout(SETTLE_MS);
   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
-  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "triads=1"] });
+  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1"] });
   expect(new URLSearchParams(defaults.search).getAll("family")).toEqual(["chick,rabbit"]);
   expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "rabbit"]);
   expect(await familyMounts(page)).toBe(1);
