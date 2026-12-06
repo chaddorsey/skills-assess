@@ -1260,6 +1260,43 @@ now on: no module under `apps/activity/src/claims/`, `engine/` or a simulation's
 fix, and its intermittent wildfire test passed this time); `flood-chooser` 2 passed; `flood-situations` 1 passed;
 `flood-revisit` 1 passed; `flood-resources` 2 passed; `ct-report` 1 passed. Every spec unedited by this check.
 
+## Amendment 2026-12-05 (H2 bail-out), by the orchestrator (Claude Opus 5.5)
+
+H2 bailed out correctly (`ff68907`, `86dfabb`; note `docs/completion/018-H2.md`; aggregates-only document
+`docs/analysis/flood-data/E3-regression.md`, check-no-ids exit 0, rerun by the orchestrator). **H2's Done-when is not
+met, and the decision is the owner's, at G1.**
+
+1. With `HAZBOT_E2_FIXES=all,D8-strict`: the harness's own copy gives `e2-aggregates.json` sha1
+   `e675bb9a9c460ef51f11f6cc20d1eb9a94a099f9` (exactly H1's value: the store's changes since `bbd6dfe` moved nothing);
+   the product's code (`HAZBOT_E2_PRODUCT=1`) gives `2f3153e4b8ae390248531c3874e4b4982b82894d`. Each was identical on
+   two runs.
+2. **First differing cell:** table E2.3, row `revisit-S9b`, column "delivered": 342 (harness) against 286 (product).
+   Tables E2.0 to E2.2, E2.6 and E2.7 are identical. Moves delivered, all kinds: 1,698 against 1,731, over 3,400
+   visits.
+3. **Causes, from H2's diagnostics (`E3-regression.md` H2.3):** not the moment check (`checkMomentPick` agrees with the
+   harness on all 696 delivered moment picks per lens). Priority without hindsight (S1 predicted it): first-run offers
+   delivered 457 → 503, and the revisit row's "two moves already" 0 → 83, so revisits lose budget to earlier
+   first-run offers. Held cards: the product holds a blocked card at every leave (554 against the harness's 88, which
+   knew who returned), and offers 94 again on a later entry. Smaller shifts: S2 candidates 1,105 → 1,129 (no
+   look-ahead), S1 663 → 682 (the "left open" reading at a return), S4 462 → 473 (not traced).
+4. Regression checks on the product run: M1, M3, M4, M5, M6 hold; M7 and M9 hold where readable with every fix on; M2
+   and M8 need a single-fix run the product cannot make.
+5. Adapter risk: the converted records hold no time-course or statement entries, so H2 injected synthetic ones from the
+   harness's own facts, with each statement answer moved to the next run end (placed at its own time, the product
+   counts an answer as a student act and 250 false first-run offers appeared). How far the adapter matches a live
+   page is not verified.
+6. **Owner question for G1, with the orchestrator's recommendation.** The harness decided with hindsight that no live
+   page has, so its numbers cannot be reached exactly. Recommended: take the product's run (`2f3153e4…`) as E3's
+   regression reference, with the harness's figures kept beside it, and judge the one behavioural difference that
+   matters, **about 16% fewer revisits delivered (286 against 342) because first-run offers take the budget first**. If
+   revisits should win, that is a configuration change to D5's priority option in `FLOOD_SCAFFOLD_DEFAULTS`, not a
+   rebuild. *Rejected without the owner:* changing the harness or the product to match; choosing a priority order.
+7. Data written, all under `/Users/chaddorsey/hazbot-data/flood/analysis/`: `h2-out/` (a copy of `e3-out`, with
+   `all+D8-strict/`, `none/` and `all+D8-strict+product/`) and `h2-root/` (a shadow root). `e3-out/` is untouched.
+8. Housekeeping found during H2: `claims-demo.spec.ts` and `flood-chooser.spec.ts` overwrite committed pictures in
+   `docs/completion/012-G12-shots/` and `014-E1-shots/` on every run. The orchestrator restored them with
+   `git checkout`. For G1: point those specs at a scratch directory.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
