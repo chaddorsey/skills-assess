@@ -849,7 +849,13 @@ the simulation as possible." (The card-graph reading is withdrawn.)
   the run up to the scrubbed tick (the simulation's own datasets fill as the replay advances; a backward seek rebuilds
   them: from tick 0 today, from N2's checkpoint after N2, which must then restore the datasets too). On flood the
   replay frame offers all three gauge tabs, as the open page does, even where the original page hid some (best guess;
-  the owner may prefer the page's own tabs). Events from the replay frame still reach no record (R14); one `replay`
+  the owner may prefer the page's own tabs). **The owner:** "all three gauges is fine for now, but save the state of what was visible (tabs/controls) and
+not visible during a run as metadata so we can change that later." So each saved item also stores, as metadata, the
+live page's display state during the run: which tabs and controls the page showed and which it hid (from the page's
+params, e.g. flood's `tabs=`, and the simulation's own availability flags such as wildfire's `helitackAvailable`,
+`fireLineAvailable`, `showBurnIndex`), plus which tab was open at save; a common optional field on the saved item,
+filled by each simulation's member; the replay ignores it for now (all three gauges), and a later change can restrict
+the replay to it. Unit test: the stored state equals the page's params for one flood and one wildfire page. Events from the replay frame still reach no record (R14); one `replay`
   entry per tab change is added only if the inspector needs it (stated by the unit).
 - **Done when:** a spec `replay-views.spec.ts` (flood with `defaults=on`, and wildfire): open Replay on a saved run,
   click each tab of the simulation inside the viewer and see its graph or gauge for that run; scrub back and forth and
