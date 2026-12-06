@@ -828,29 +828,34 @@ checkpoints on the common replay viewer. The owner: "yes, add checkpoints after 
   replay sha1 and H2 unchanged. **Bail-out:** a restored checkpoint does not reproduce the digest → report the first
   differing tick, do not decide.
 
-## 6d. Feature N3: each saved flood run keeps its graphs, flippable on the card (the owner, 2026-12-06)
+## 6d. Feature N3: the replay is the simulation, with its own tabs to flip (the owner, 2026-12-06)
 
 The owner: "For flood, we should also be saving and allowing access to the individual gauge graphs for each run so the
-student cal flip through." (verbatim; "cal" read as "can".)
+student cal flip through." Read first by the orchestrator as graphs on the saved card; **corrected by the owner:** "I
+mean flip between them on the replay screen, like you can in the running simulation. So the replay is as similar to
+the simulation as possible." (The card-graph reading is withdrawn.)
 
-### N3 (after N1 is merged; may run alongside N2)
+### N3 (after N1 is merged; may run alongside N2, with which it shares `features/replay.ts`)
 
-- **Today:** flood's saved cards show a picture and a title only (RR1 departure 4: no graph, to avoid new wording);
-  flood's run data keeps only the gauges' baseline and final depths (`sims/flooding-model/run-data.ts`,
-  `baselineGaugeReadings`, `finalGaugeReadings`), not their series.
-- **Build (best guesses; proceed):** at a save, the flood member stores the run's series for the flood-area graph and
-  each gauge (the simulation's own datasets, `flood-area-dataset.ts`, `gauge-reading-dataset.ts`, read through the
-  bridge as the facts reader does, at the simulation's 1-hour resolution); the card shows a small graph with the
-  simulation's own tab names (Graph, Gauge 1, Gauge 2, Gauge 3: no new words) to flip between, same axes and units as
-  the simulation shows (feet on screen); on the common card as an optional member (`runGraphs`), which wildfire's
-  existing single graph can later adopt. Stored in the content store with the item (not in the record), so no fixture
-  changes. Nothing reacts to the student's flipping except one record entry per flip if the inspector needs it (the
-  unit decides and states it).
-- **Done when:** unit tests (series stored at save, each tab renders, a run saved mid-way keeps its partial series); a
-  spec `flood-run-graphs.spec.ts` (with `defaults=on`): two runs with different rain saved, each card flipped through
-  all four graphs, the values at the last hour equal the live simulation's readings at save; pictures to
-  `docs/completion/019-N3-shots/`; `flood-saved-runs`, `run-notes`, `saved-runs`, `replay` pass UNEDITED; standard
-  gates; replay sha1 and H2 unchanged.
+- **Today:** the replay frame is a full second instance of the simulation, but `inert` (`sim-frame.ts`
+  `createReplayFrame`: `iframe.inert = true`, `tabIndex = -1`, plan 005 R14), so the student can look but not click:
+  no tab can be changed, no gauge opened. It loads the page's query, so it shows the page's own tabs.
+- **Build (best guesses; proceed):** the replay frame accepts the student's clicks on the simulation's **viewing**
+  controls (its tabs: Maps, Graph, Gauge 1..3 on flood, Graph on wildfire; map zoom and pan; opening a gauge by its map
+  marker) exactly as in the live simulation, while every control that would change the run (Start, Restart, Reload,
+  sliders, menus, levees, the Time slider, sparks, zones) is disabled in the replay instance by a small patch per
+  simulation (`replayMode` in the URL the replay frame already loads; flood patch 0003, wildfire patch 0006 or 0007 as
+  N2 numbers them), so the replay can never be altered and its digest check stays exact. The graphs and gauges show
+  the run up to the scrubbed tick (the simulation's own datasets fill as the replay advances; a backward seek rebuilds
+  them: from tick 0 today, from N2's checkpoint after N2, which must then restore the datasets too). On flood the
+  replay frame offers all three gauge tabs, as the open page does, even where the original page hid some (best guess;
+  the owner may prefer the page's own tabs). Events from the replay frame still reach no record (R14); one `replay`
+  entry per tab change is added only if the inspector needs it (stated by the unit).
+- **Done when:** a spec `replay-views.spec.ts` (flood with `defaults=on`, and wildfire): open Replay on a saved run,
+  click each tab of the simulation inside the viewer and see its graph or gauge for that run; scrub back and forth and
+  the open graph matches the scrubbed tick; every run-changing control is disabled; the "exact" check still passes;
+  pictures to `docs/completion/019-N3-shots/`; `replay`, `replay-exact`, `saved-runs`, `flood-saved-runs`, `run-notes`
+  pass UNEDITED; standard gates; replay sha1 and H2 unchanged.
 
 ## 7. Standing rules, boundaries, bail-outs
 
