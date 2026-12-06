@@ -63,7 +63,9 @@
 //    `pointAt`; Hazbot goes home (`goHome`) at the student's next act (a tray item's click, or a student act in the
 //    record) or USHER_HOLD_MS after the point, whichever comes first.
 //  - THE LARGER VIEW IS A LARGE MODAL (answer 5): centred over the page, 80% of the viewport's width and height
-//    (index.html `.resource-view`), its text scaled to fill it (`fitText`). Still opened only by the student's click.
+//    (index.html `.resource-view`), its text at a reading size from the top (title 32 px, lines 23 px, about 70
+//    characters a line; the orchestrator's RC2 review: "scaled to fill" was meant for pictures, and no card has one).
+//    Still opened only by the student's click.
 //
 // The Lab model route (design 6a, "effect → mechanism") is not offered: plan 016's `companion=lab:<page>` does not
 // exist yet (plan 018, "Plan 016": "P4 offers the Lab model only when companion=lab:<page> exists").
@@ -526,27 +528,6 @@ export const USHER_TARGET = { kind: "surface", id: "tray-card" } as const;
 // RC2: how long Hazbot stays beside the tray, pointing, when the student does nothing: L2's ring is cleared at the
 // student's next act or 10 s later (engine/external/flood.ts, LADDER_WAIT_MS[2]); the usher's return home is the same.
 export const USHER_HOLD_MS = 10_000;
-// RC2: the larger view's text sizes, in px: scaled between these to fill the modal (`fitText`).
-export const VIEW_FONT_MIN = 16;
-export const VIEW_FONT_MAX = 96;
-
-// RC2: the largest font size in [min, max] (whole px) at which `fits()` holds, found by halving; `min` when none does.
-// Pure: `apply` sets a size, `fits` measures (tests pass their own).
-export function fitText(apply: (px: number) => void, fits: () => boolean, min = VIEW_FONT_MIN, max = VIEW_FONT_MAX): number {
-  let lo = min;
-  let hi = max;
-  apply(hi);
-  if (fits()) return hi;
-  while (hi - lo > 1) {
-    const mid = Math.floor((lo + hi) / 2);
-    apply(mid);
-    if (fits()) lo = mid;
-    else hi = mid;
-  }
-  apply(lo);
-  return lo;
-}
-
 export function mountResources(
   ctx: Pick<FeatureContext, "sim" | "debug" | "surface">,
   record: Pick<EvidenceRecord, "entries" | "subscribe">,
@@ -663,15 +644,12 @@ export function mountResources(
       if (view !== null && view.el === d) closeView();
     });
     // RC2: a large modal over the page (index.html `.resource-view`: 80% of the viewport's width and height, centred;
-    // RC1's was a 560 px dialog over the simulation), its text scaled to fill it once it is shown.
+    // RC1's was a 560 px dialog over the simulation), its text at a reading size (index.html).
     ctx.surface.root.appendChild(d);
     view = { el: d, offer: o.id, opener };
     opener.setAttribute("aria-expanded", "true");
     if (typeof d.showModal === "function") d.showModal();
     else d.setAttribute("open", "");
-    if (d.clientHeight > 0 && d.clientWidth > 0) {
-      d.dataset.fontPx = String(fitText((px) => (body.style.fontSize = `${px}px`), () => body.scrollHeight <= d.clientHeight && body.scrollWidth <= d.clientWidth));
-    }
     t.focus();
   };
 

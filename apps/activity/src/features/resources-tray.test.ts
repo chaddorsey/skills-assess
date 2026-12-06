@@ -17,7 +17,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createFloodSituationsSource } from "../engine/external/flood-situations-source";
 import { LiveRecord, idle } from "../engine/external/flood-situations.testkit";
 import { createSurface } from "../surface";
-import { FLOOD_RESOURCES, NOT_BUILT, USHER_HOLD_MS, USHER_TARGET, VIEW_FONT_MAX, VIEW_FONT_MIN, fitText, mountResources, type ExposedOf } from "./resources";
+import { FLOOD_RESOURCES, NOT_BUILT, USHER_HOLD_MS, USHER_TARGET, mountResources, type ExposedOf } from "./resources";
 
 const DRAFTS = "?resources=1&drafts=1";
 const nothingExposed: ExposedOf = () => new Set();
@@ -448,8 +448,8 @@ describe("RC2: Hazbot walks to the tray, points, and goes home", () => {
   });
 });
 
-describe("RC2: the larger view is a large modal, its text scaled to fill it", () => {
-  it("index.html sizes it at 80% of the viewport's width and height (at least 70%), centred, its text in em of the body", () => {
+describe("RC2: the larger view is a large modal, its text at a reading size", () => {
+  it("index.html sizes it at 80% of the viewport's width and height (at least 70%), centred", () => {
     const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
     const rule = html.slice(html.indexOf("      .resource-view {"), html.indexOf("}", html.indexOf("      .resource-view {")));
     const w = Number(/\bwidth: (\d+)vw;/.exec(rule)![1]);
@@ -458,7 +458,6 @@ describe("RC2: the larger view is a large modal, its text scaled to fill it", ()
     expect(w).toBeGreaterThanOrEqual(70);
     expect(rule).toContain("inset: 0;");
     expect(rule).toContain("margin: auto;");
-    expect(html).toContain("font: 700 1.2em/1.3 system-ui, sans-serif;");
   });
 
   it("opened by the click, it carries no RC1 inline placement (no fixed 560 px width over the simulation)", async () => {
@@ -472,19 +471,14 @@ describe("RC2: the larger view is a large modal, its text scaled to fill it", ()
     expect(view.style.left).toBe("");
   });
 
-  it("fitText: the largest whole size in [min, max] that fits; max when it fits at once; min when nothing does", () => {
-    const sizes: number[] = [];
-    let size = 0;
-    const apply = (px: number) => {
-      size = px;
-      sizes.push(px);
-    };
-    expect(fitText(apply, () => size <= 37)).toBe(37);
-    expect(size).toBe(37);
-    expect(fitText(apply, () => true)).toBe(VIEW_FONT_MAX);
-    expect(fitText(apply, () => false)).toBe(VIEW_FONT_MIN);
-    expect(size).toBe(VIEW_FONT_MIN);
-    expect([VIEW_FONT_MIN, VIEW_FONT_MAX]).toEqual([16, 96]);
+  it("its text is at a reading size from the top: title 32 px, lines 23 px, about 70 characters a line (the RC2 review)", () => {
+    const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
+    const rule = (sel: string) => html.slice(html.indexOf(`      ${sel} {`), html.indexOf("}", html.indexOf(`      ${sel} {`)));
+    expect(rule(".resource-view")).toContain("font: 400 23px/1.5 system-ui, sans-serif;");
+    expect(rule(".resource-view-title")).toContain("font: 700 32px/1.25 system-ui, sans-serif;");
+    expect(rule(".resource-view-body > p")).toContain("max-width: 70ch;");
+    expect(html).not.toContain("fitText");
+    expect(readFileSync(join(process.cwd(), "src", "features", "resources.ts"), "utf8")).not.toContain("fontSize");
   });
 });
 
