@@ -47,7 +47,22 @@ import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
 import { floodRunLifecycle } from "../run-lifecycle";
 import { deriveFloodFacts } from "./fold";
-import { buildClaimTiersPart, buildClaimsPart, deriveSeenEnough, type ClaimsInput } from "../../../claims/snapshot-part";
+import {
+  buildClaimTiersPart,
+  buildClaimsPart,
+  deriveRevisits,
+  deriveSeenEnough,
+  revisitBasis,
+  type ClaimsInput,
+  type RevisitBasis,
+  type RevisitLink,
+} from "../../../claims/snapshot-part";
+
+// Plan 018, unit I4: bringing a claim back (claims/stances.ts), passed through
+// for the flood card (features/flood-statement.ts), which may not import
+// src/claims itself (claims/unchanged.test.ts). Not part of any snapshot: no
+// snapshot's bytes or schema change.
+export { deriveRevisits, revisitBasis, type RevisitBasis, type RevisitLink };
 
 // Plan 018, unit F2: options that add parts. `tiers: true` adds `seenEnough`
 // (claims/seen-enough-moments.ts via claims/snapshot-part.ts, on

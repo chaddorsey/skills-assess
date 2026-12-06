@@ -1155,6 +1155,51 @@ statement entry); nothing else moved (full diff in `docs/completion/018-R1.md`).
 replay test (`replay.test.ts`) pins only descriptors that fired, `packages/reporting`'s tests are unedited, and no
 script reads `descriptors.ts`. The flood schemas are unchanged.
 
+## Amendment 2026-12-05 (S1 and I4 reviews), by the orchestrator (Claude Opus 5.5)
+
+S1 (`1f98606`, note `docs/completion/018-S1.md`) and I4 (`38bd499`, branch `flood-i4`, note `018-I4.md`, picture
+`docs/completion/018-I4-shots/revisit-card.png`) are accepted; `flood-i4` is merged into `flood-engine`. The
+orchestrator reran every gate on the merge: tsc 0 in all five packages; vitest 53 / 167 / 336 / 148; activity 3016
+passed, 6 skipped (2955 + 41 S1 + 20 I4); test:scripts 247 (245 pass, 2 skipped); check-no-notify 0; pedagogy-check
+21; surface check 0; gate C fixture diff empty; replay `12bd3575…`; schemas facts `e1e16651…`, tiers `4c98852a…`,
+claim-tiers `a66afffe…` unchanged.
+
+**S1, what S2 and G1 must know:**
+1. Rows R-revisit, R-card, R-suggest, R-display, R-slider, R-first-run in
+   `apps/activity/src/engine/external/flood-situations.ts`; the scheduler in `flood-scheduler.ts`; decisions D3 to D10
+   as options in `FLOOD_SCAFFOLD_DEFAULTS` (defaults: D3 `"moment"`, the owner's (a); D4 2 moves, 1 card, 20 s quiet,
+   interface prompts not counted; D5 `"priority"`; D6 `"run-can-bear"`; D7 knowledge side with signs preferred; D8
+   paused past peak, held to the next entry; D9 `"first-act"`; D10 `"approved"` with the menu option `floodRules`).
+   D3 (b) is not built because it would change reach's rule.
+2. **The new moves are in a separate table `FLOOD_RULE_MOVES`**, not in `MOVES`, because the snapshot schemas list
+   `MOVES`. S2 adds them to whichever schema its snapshot needs, and records each sha1 old and new.
+3. **The scheduler's quiet interval:** a moment inside the 20 s quiet interval is held, not refused. It acts once 20 s
+   pass with no student act (each act restarts the wait), and is dropped only if the budget is spent, the student
+   does the thing unaided, or the student leaves. This is the scheduler's rule for its own situations. The open
+   question about a recorded or model proposer's proposal refused inside the interval (handoff, "Open faults") is
+   not decided by it.
+4. **D7's sign preference is inert on flood** until `pose:sibling-sign` is offered on flood pages and a flood sign
+   poser exists. Listed for G1 with D7.
+5. **D6 in S1 is a predicate only.** The live card follows I2's `floodBearsOnRuns`. S2 checks the two agree on every
+   flood fixture (a test), or reports where they differ.
+6. Likely differences from E2's harness, for H2: priority orders only candidates due at the same moment (the harness
+   sorted a whole visit with hindsight), and S2's "no moment yet" check cannot look ahead.
+
+**I4, rulings:**
+1. The link is `deriveRevisits(entries, map)` in `apps/activity/src/claims/stances.ts`:
+   `{claim, earlierSeq, seq, posedSeq, startedSeq, run, momentSeq, condition, how}`. **The record does not mark a
+   posing as a revisit, and the link is derived:** a plain posing made in the same situation is linked too. Accepted:
+   it changes no record contract. Once S2 is in, a revisit posed by the rules carries its situation in the support's
+   `decisionKey` (row R-revisit).
+2. The link is not in the `claimTiers` snapshot part (its schema is unchanged). R1's E6 is built to match
+   `deriveRevisits`.
+3. D8 strict, as the opt-in `pausedPastPeak`: a paused open run whose pause meets condition A does not block a
+   revisit. A plain posing keeps the old rule.
+4. No ring: `pulse` takes only simulation anchors, and the card is on our own surface, so nothing is dispatched (the
+   plan's "else nothing").
+5. Not verified: D8's pause path in a browser; a cut or open run has no number, so the card shows no new-run line for
+   it; after a reload an unanswered revisit returns as a plain card.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).

@@ -57,6 +57,8 @@
 // it is a menu entry, carried out only by a chooser.
 import {
   FLOOD_CLAIM_AFFORDANCES,
+  FLOOD_RULE_CHANNEL_MOVES,
+  FLOOD_RULE_MOVES,
   FLOOD_STATEMENTS,
   MOVES,
   MOVES_NOT_BUILT,
@@ -104,6 +106,21 @@ export interface MenuOptions {
   // or false: exactly the filtering before plan 014 (`rule` and `proposal`).
   // Read on flood only.
   readonly floodProposals?: boolean;
+  // Plan 018, unit S1 (owner decision D10): the flood situations table is on
+  // (`situations=1`, wired by unit S2). On a flood page: the moves table gains
+  // the situations' new rows (contracts FLOOD_RULE_MOVES: revisit-stance,
+  // suggest-comparison, offer-first-run) after its own, unless `moves` is
+  // given; `rule` is kept in a move's channels; and the moves the table sets
+  // going by rule (FLOOD_RULE_CHANNEL_MOVES) gain the `rule` channel. Absent
+  // or false: exactly the menu before S1 (every menu fixture keeps its bytes).
+  // Read on flood only.
+  readonly floodRules?: boolean;
+  // Plan 018, unit S1 (TD6, the owner's D3 (a)): the menu of a claim at its
+  // seen-enough moment. Only the within-reach assertion is skipped, and only
+  // for this claim; every other reason a move cannot be used now stands. The
+  // caller (claims/pick.ts checkMomentPick) holds the claim to the moment and
+  // to a page that can reveal it. Absent or false: as before.
+  readonly atMoment?: boolean;
 }
 
 // Plan 012 R1: a triad experience name against G7's facts through the approved
@@ -168,10 +185,11 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
   const facts = reach.claims.find((c) => c.id === claim);
   const record = map.claims.find((c) => c.id === claim);
   if (!facts || !record) throw new Error(`deriveTransitionMenu: ${claim} is not a claim of the ${map.sim} map`);
-  if (!facts.inReach) throw new Error(`deriveTransitionMenu: ${claim} is not within reach (${facts.outOfReachBecause.map((r) => r.kind).join(", ")})`);
+  if (!facts.inReach && options.atMoment !== true) throw new Error(`deriveTransitionMenu: ${claim} is not within reach (${facts.outOfReachBecause.map((r) => r.kind).join(", ")})`);
   const sim = map.sim;
   const page = reach.page;
-  const moves = options.moves ?? MOVES;
+  const floodRules = map.sim === "flooding-model" && options.floodRules === true;
+  const moves = options.moves ?? (floodRules ? [...MOVES, ...FLOOD_RULE_MOVES] : MOVES);
   const interest = options.interest;
   if (options.experiences !== undefined && options.experiences.sim !== sim) throw new Error(`deriveTransitionMenu: the experience facts are of ${options.experiences.sim}, the map of ${sim}`);
   const fitsOf = (names: readonly string[]): { evaluated: MenuExperienceFit[]; not: string[] } => {
@@ -254,8 +272,16 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
     // Flood has no engine (its adapter names none): the engine's rules never
     // reach a flood page, and an external proposal reaches one only through
     // the flood chooser (plan 014, `floodProposals`).
+    // Plan 018 S1 (D10): with `floodRules`, the situations table's rule channel.
     const channels =
-      sim === "flooding-model" ? move.channels.filter((c) => c !== "rule" && (c !== "proposal" || options.floodProposals === true)) : move.channels;
+      sim !== "flooding-model"
+        ? move.channels
+        : floodRules
+          ? [
+              ...move.channels.filter((c) => c !== "proposal" || options.floodProposals === true),
+              ...(FLOOD_RULE_CHANNEL_MOVES.includes(move.id) && !move.channels.includes("rule") ? (["rule"] as const) : []),
+            ]
+          : move.channels.filter((c) => c !== "rule" && (c !== "proposal" || options.floodProposals === true));
     if (!channels.some((c) => CHOOSER_CHANNELS.includes(c))) notNow.push({ kind: "no-chooser-channel", channels });
     items.push({
       index,

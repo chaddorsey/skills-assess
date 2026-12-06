@@ -1095,6 +1095,110 @@ export const MOVES_NOT_BUILT: readonly MoveNotBuilt[] = [
   },
 ];
 
+// ---- Plan 018, unit S1 (owner decision D10, approved as recommended 2026-12-05) ------------
+//
+// The flood situations table's new moves (plan 018, "The situations table, and the fix for each
+// E2 misfire"; apps/activity/src/engine/external/flood-situations.ts). Kept OUT of MOVES on
+// purpose: every menu derived without the menu option `floodRules` (claims/menu.ts) keeps its
+// bytes, and so does every snapshot schema (they enumerate MOVES' ids). A menu derived WITH
+// `floodRules` on a flood page appends these rows to the moves table and keeps the `rule` channel
+// (D10: "the `rule` channel on flood behind situations=1"). Nothing here is shown to a student;
+// every move is an approved statement on the card or a wordless point.
+const S1_FILES = {
+  situations: "apps/activity/src/engine/external/flood-situations.ts",
+  scheduler: "apps/activity/src/engine/external/flood-scheduler.ts",
+} as const;
+
+export const FLOOD_RULE_MOVES: readonly MoveEntry[] = [
+  {
+    id: "revisit-stance",
+    kind: "statement-posing",
+    who: "activity",
+    what: "Bring a claim back: the flood card shows the student's earlier stance on an approved statement beside the run that has just shown enough (plan 018 I4's revisit view), then the evidence request and \"Why?\".",
+    tier: null,
+    actions: [],
+    rung: null,
+    channels: ["rule"],
+    trigger: "The situations table's row R-revisit (S9b, S9 folded in): a seen-enough moment for a claim with an earlier stance, once per claim per page visit, priority 1. Under the scheduler's budget (flood-scheduler.ts). Checked by the moment check (claims/pick.ts checkMomentPick).",
+    switches: ["statements=1"],
+    writes: ["support", "statement"],
+    assistance: "prompted-content",
+    assistanceNote: "The new answer is stamped prompted-content with the posing's support, as any card answer.",
+    words: "approved-table",
+    where: [ALL_FLOOD],
+    aimsAt: ["stated"],
+    aimsAtNone: null,
+    scope: "statement",
+    reaches: [],
+    reachesBasis: "Matched by the claim's own statement id.",
+    menu: { offered: true },
+    limits: ["On a menu only with the menu option floodRules (situations=1, D10).", "The card's revisit view is unit I4's; the wording W3 is a draft until the owner approves it (TD5)."],
+    code: [
+      { file: S1_FILES.situations, symbol: "FLOOD_SITUATION_ROWS" },
+      { file: S1_FILES.scheduler, symbol: "createFloodScheduler" },
+    ],
+  },
+  {
+    id: "suggest-comparison",
+    kind: "statement-posing",
+    who: "activity",
+    what: "After a run ended or was cut without showing enough for the claim of the student's last card answer, the flood card poses an approved statement about that claim (no new words).",
+    tier: null,
+    actions: [],
+    rung: null,
+    channels: ["rule"],
+    trigger: "The situations table's row R-suggest (S2): run-ended or run-cut with no seen-enough moment in that run for the claim of the last card answer, a claim the page reveals in full or as a separate page piece (M9), once per claim per page visit, priority 3. Under the scheduler's budget.",
+    switches: ["statements=1"],
+    writes: ["support", "statement"],
+    assistance: "prompted-content",
+    assistanceNote: "Answers are stamped prompted-content with the posing's support.",
+    words: "approved-table",
+    where: [ALL_FLOOD],
+    aimsAt: ["stated", "produced"],
+    aimsAtNone: null,
+    scope: "statement",
+    reaches: [],
+    reachesBasis: "Matched by the claim's own statement id.",
+    menu: { offered: true },
+    limits: ["On a menu only with the menu option floodRules (situations=1, D10).", "Which approved statement of the claim the card poses (its own, or a rival naming the second run) is unit S2's to wire; no new wording."],
+    code: [{ file: S1_FILES.situations, symbol: "FLOOD_SITUATION_ROWS" }],
+  },
+  {
+    id: "offer-first-run",
+    kind: "action",
+    who: "hazbot",
+    what: "Wordless: Hazbot looks at the Start button, points at it with a ring, then clears the ring and goes home.",
+    tier: "indicate",
+    actions: ["lookAt", "pointAt", "pulse", "clearPulse", "goHome"],
+    rung: null,
+    channels: ["rule"],
+    trigger: "The situations table's row R-first-run (P0): no run yet on the page at the student's first act (D9), priority 6; dropped if the student starts a run first.",
+    switches: [],
+    writes: ["action-dispatched", "action-rejected"],
+    assistance: null,
+    assistanceNote: NO_STAMP_OUTSIDE_EPISODE,
+    words: "none",
+    where: [ALL_FLOOD],
+    aimsAt: ["produced"],
+    aimsAtNone: null,
+    scope: "any-claim",
+    reaches: [],
+    reachesBasis: "Points only at the Start button (anchor start-stop-button, FLOOD_BAR_ANCHORS), checked by claims/pick.ts (FLOOD_FIRST_RUN_TARGET).",
+    menu: { offered: true },
+    limits: ["On a menu only with the menu option floodRules (situations=1, D10).", "Never presses Start: tier indicate only."],
+    code: [{ file: S1_FILES.situations, symbol: "FLOOD_SITUATION_ROWS" }],
+  },
+];
+
+// D10, the `rule` channel on flood: the existing flood moves the situations table sets going by
+// rule (R-card poses pose:flood-card; R-display and R-slider point with attend:hazbot). With the
+// menu option `floodRules` a flood menu adds `rule` to these moves' channels; without it, nothing
+// changes (claims/menu.ts).
+export const FLOOD_RULE_CHANNEL_MOVES: readonly string[] = ["pose:flood-card", "attend:hazbot"];
+
+// The only target offer-first-run may point at (FLOOD_BAR_ANCHORS "start-stop-button").
+export const FLOOD_FIRST_RUN_TARGET = { kind: "anchor", id: "start-stop-button" } as const;
+
 export const CONCORD_MOVES: readonly ConcordMoveMapping[] = [
   { concord: "frame", moves: ["opening"], avatarCannot: null, note: "The opening frames the scenario before the simulation; no move frames a page's task mid-activity." },
   { concord: "elicit a prediction", moves: ["policy:row-1", "ladder:thinking-box", "pose:card", "pose:sibling-sign"], avatarCannot: null, note: "Row 1 asks for a prediction before the first run; a Wonder on the card takes one." },

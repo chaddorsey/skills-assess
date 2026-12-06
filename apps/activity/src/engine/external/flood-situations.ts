@@ -1,0 +1,598 @@
+// Plan 018, unit S1: the flood situations table (the plan's section "The
+// situations table, and the fix for each E2 misfire"; the design's section 7;
+// the owner's answer e3, "A situations table over the menu whose rows are
+// about claims and evidence, applying to any claim, every move an approved
+// statement or a wordless point"). Pure: no DOM, no clock, no timer; every
+// time is an entry's `at`. Nothing here writes words: a candidate carries ids,
+// closed names and numbers only. Mounted nowhere (unit S2 wires it behind
+// `situations=1`).
+//
+// THE ROWS (FLOOD_SITUATION_ROWS), each a rule over facts and claim state that
+// raises CANDIDATES; the scheduler (flood-scheduler.ts) decides which are
+// delivered (budget, priority, quiet, held cards, dropped when done unaided):
+//
+//   R-revisit   S9b (S9 folded in, M7): a seen-enough moment for a claim with
+//               an earlier stance -> revisit-stance (a card). Priority 1.
+//   R-card      S7: a seen-enough moment, no stance on the claim or on its
+//               counterpart (M4) -> pose:flood-card. Priority 2.
+//   R-suggest   S2: a run ended or cut with no seen-enough moment in that run
+//               for the claim of the last card answer (M9), a claim the page
+//               reveals in full or as a separate page piece (M9, reach's page
+//               test as reach has it) -> suggest-comparison (a card).
+//               Priority 3.
+//   R-display   S4: a seen-enough moment with no attention signal and the
+//               claim's display not already showing (M5) -> attend:hazbot
+//               pointing at the display. Priority 4. Dropped if the student
+//               looks first.
+//   R-slider    S1: a run cut before condition A, or a return to a page left
+//               with a run open not past the peak -> attend:hazbot pointing at
+//               the time slider. Priority 5. Dropped if the student starts a
+//               run first.
+//   R-first-run P0: no run yet on the page at the student's first act (D9) ->
+//               offer-first-run (a wordless point at Start). Priority 6.
+//               Dropped if the student starts a run first.
+// Narrowing: one candidate per row and claim per page visit (R-slider and
+// R-first-run name no claim: one per visit). Facts only, no move: S3 (several
+// settings moved together), S5 (a stance on a page with no run), S6 (folded,
+// M7), S8 (a stance with nothing behind it), S9 (folded into S9b, M7). The
+// interface's evidence request and "Why?" (S8, S5, S6) are not engine moves
+// (answer e1); `evidenceRequestAsked` gives D6's rule for them.
+//
+// Exactly, per row (each decided as the plan's E2 harness decides it,
+// apps/activity/src/sims/flooding-model/data-replay/e2-offline.test.ts, so
+// that unit H2 compares like with like):
+//  - A MOMENT is a `seen-enough` trigger (flood-triggers.ts readAll, T1). All
+//    moments on one entry are one moment group. A stance is any answer to the
+//    claim's statement (claims/stances.ts through the flood snapshot's
+//    `claimTiers` part, the plan's "(F4 and P3 reviews)" amendment) with a seq
+//    before the moment's entry.
+//  - M4 (the owner's D7, read as a rule): a claim and its counterpart
+//    (`see-counterpart` in FLOOD_CLAIM_MAP, either direction) are ONE target
+//    per moment group: a revisit for each member with an earlier stance; if
+//    neither has one, ONE card, on the knowledge side when it is poseable on
+//    the page (its statement's pages), else the side that is, else the
+//    knowledge side (D7 option `side: "rival"` swaps the preference); ONE
+//    point if any member is unattended, at the knowledge side. Where the
+//    option `signs: "preferred"` holds, a sibling sign pair exists for the
+//    card's claim on the page (a triad of FLOOD_CLAIM_PATHS, not retired,
+//    serving the claim, on the page, with two or more signs of approved
+//    wording, one of them the claim's) AND the caller says signs can be posed
+//    on the page (`signPoseable`, default: never, since no flood sign poser
+//    exists and `pose:sibling-sign` is wildfire's), the card's move is
+//    `pose:sibling-sign`. Every R-card candidate records `signPair`.
+//  - S4's attention (B1's signals, as E2): within the moment's run and visit,
+//    up to the moment's entry, a student's SidePanelTabChanged naming one of
+//    the claim's displays, a MapLayerChanged when it reads "maps", a
+//    TimeSliderChanged, or the moment made at a pause (the pause met it). M5:
+//    the tab showing at the moment (set by every SidePanelTabChanged in the
+//    visit, whoever caused it; at entry the page's load tab, pages.json
+//    `activeTab`) is attention when it is one of the claim's displays (TD7:
+//    for pointing, a display already showing counts).
+//  - S1 and S2 are decided when the run's close is complete: `run-cut` and
+//    `run-ended` fire on the end entry, and the page writes the run's kept or
+//    natural series on the NEXT entry (`time-course` with that `endedSeq`).
+//    So both rows wait for that entry (passing over the record's `abandoned`
+//    entry, written between a cut and its series; or for any other entry, when
+//    no series follows) before deciding (the plan's "(T1 and F3 reviews)" amendment,
+//    item 3). S1: no read of the run (pause, cut or end) meets condition A
+//    (E2's rule, as unit F4's positions use A; the orchestrator's F4 ruling 3).
+//    S2: the claim of the last card answer before the close whose claim the
+//    page can reveal (a claim with a seen-enough condition available on the
+//    page, a counterpart's for a misconception that points at one); its
+//    reach page fact `in-full` or `separate-page-piece` (M9; reach's rule
+//    unchanged); no moment for it in that run (the moment's run or `with`).
+//  - P0: at the visit's first student act, when no run was ever started on
+//    the page before it and the act is not itself a run's start. D9's
+//    alternative `returned-only`: only on a page's second or later visit.
+//  - ST-F-040 is never a candidate's claim (held, answer f2).
+import {
+  FLOOD_CLAIM_MAP,
+  FLOOD_CLAIM_PATHS,
+  FLOOD_STATEMENTS,
+  type ClaimMapRecord,
+  type EvidenceEntry,
+  type FloodClaimTiers,
+  type FloodSeenEnough,
+  type FloodSeenEnoughMoment,
+} from "@hazbot/contracts";
+import { buildFloodSnapshot } from "../../sims/flooding-model/facts/snapshot";
+import pages from "../../sims/flooding-model/pages.json";
+import type { FloodTriggerFired } from "./flood-triggers";
+
+// ---- The owner's decisions D3 to D10 as options (plan 018, "Owner decisions needed"; answers of
+// 2026-12-05). Each default is the recommendation, or the owner's answer where it differs; the
+// other value is the alternative, so a different answer is a configuration change.
+export interface FloodScaffoldDecisions {
+  // D3 (M1): how picks at a seen-enough moment are checked. "moment" = TD6's moment check
+  // (claims/pick.ts checkMomentPick), the owner's (a). "reach" = (c), leave reach as it is: the
+  // pick goes to checkPick, which refuses a claim already evidenced. (b), widening reach itself, is
+  // not built: it changes reach's rule (a Boundary of plan 018).
+  readonly d3: "moment" | "reach";
+  // D4: the budget, and whether the interface's prompts count against it.
+  readonly d4: { readonly maxMoves: number; readonly maxCards: number; readonly quietMs: number; readonly promptsCount: boolean };
+  // D5 (M2): "priority" = revisit, card, S2, S4, S1, P0 among candidates due at one time;
+  // "first-come" = by due time only (E2's design as first written).
+  readonly d5: "priority" | "first-come";
+  // D6 (M3): the evidence request only after a stance on a claim a Flood Explorer run can bear on
+  // ("run-can-bear"), or after every agree or disagree ("always").
+  readonly d6: "run-can-bear" | "always";
+  // D7 (M4, read as a rule by the orchestrator): which side of a pair the card poses, and whether
+  // an approved sibling sign pair is preferred over the card where signs can be posed.
+  readonly d7: { readonly side: "knowledge" | "rival"; readonly signs: "preferred" | "never" };
+  // D8 (M6): a card may be shown while the run is paused past the peak; a card still held by an
+  // open run when the student leaves is offered at the next entry to that page.
+  readonly d8: { readonly pausedPastPeak: boolean; readonly heldToNextEntry: boolean };
+  // D9 (M8): the first-run offer at the first act ("first-act"), or only on a return ("returned-only").
+  readonly d9: "first-act" | "returned-only";
+  // D10: the new moves (revisit-stance, suggest-comparison, offer-first-run) and the rule
+  // channel. "withheld": R-revisit, R-suggest and R-first-run raise nothing.
+  readonly d10: "approved" | "withheld";
+}
+
+export const FLOOD_SCAFFOLD_DEFAULTS: FloodScaffoldDecisions = {
+  d3: "moment",
+  d4: { maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false },
+  d5: "priority",
+  d6: "run-can-bear",
+  d7: { side: "knowledge", signs: "preferred" },
+  d8: { pausedPastPeak: true, heldToNextEntry: true },
+  d9: "first-act",
+  d10: "approved",
+};
+
+export type FloodScaffoldDecisionsInput = {
+  readonly [K in keyof FloodScaffoldDecisions]?: FloodScaffoldDecisions[K] extends string ? FloodScaffoldDecisions[K] : Partial<FloodScaffoldDecisions[K]>;
+};
+
+export function floodScaffoldDecisions(input: FloodScaffoldDecisionsInput = {}): FloodScaffoldDecisions {
+  const d = FLOOD_SCAFFOLD_DEFAULTS;
+  return {
+    d3: input.d3 ?? d.d3,
+    d4: { ...d.d4, ...(input.d4 ?? {}) },
+    d5: input.d5 ?? d.d5,
+    d6: input.d6 ?? d.d6,
+    d7: { ...d.d7, ...(input.d7 ?? {}) },
+    d8: { ...d.d8, ...(input.d8 ?? {}) },
+    d9: input.d9 ?? d.d9,
+    d10: input.d10 ?? d.d10,
+  };
+}
+
+// ---- The rows (data).
+
+export type FloodSituationRowId = "R-revisit" | "R-card" | "R-suggest" | "R-display" | "R-slider" | "R-first-run";
+
+export interface FloodSituationRow {
+  readonly id: FloodSituationRowId;
+  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0";
+  // Situations folded into this row (M7); kept as recorded facts.
+  readonly folds: readonly string[];
+  // What raises it: trigger names (contracts FLOOD_SCAFFOLD_TRIGGERS, FLOOD_PROPOSAL_TRIGGERS),
+  // or "first-act" (the student's first act on a page visit).
+  readonly when: readonly string[];
+  // The menu move (contracts MOVES or FLOOD_RULE_MOVES).
+  readonly move: string;
+  // A card (counted against the budget's one card; waits while a run is in progress).
+  readonly card: boolean;
+  readonly priority: number;
+  // How a pick of it is checked: at a moment (D3) or by reach (checkPick).
+  readonly check: "moment" | "reach";
+  // What the student doing first drops it (a wordless point only).
+  readonly dropWhen: "looked" | "run-started" | null;
+  // A move the owner approved under D10 (raised only with d10 "approved").
+  readonly newMove: boolean;
+}
+
+export const FLOOD_SITUATION_ROWS: readonly FloodSituationRow[] = [
+  { id: "R-revisit", situation: "S9b", folds: ["S9"], when: ["seen-enough"], move: "revisit-stance", card: true, priority: 1, check: "moment", dropWhen: null, newMove: true },
+  { id: "R-card", situation: "S7", folds: [], when: ["seen-enough"], move: "pose:flood-card", card: true, priority: 2, check: "moment", dropWhen: null, newMove: false },
+  { id: "R-suggest", situation: "S2", folds: [], when: ["run-ended", "run-cut"], move: "suggest-comparison", card: true, priority: 3, check: "reach", dropWhen: null, newMove: true },
+  { id: "R-display", situation: "S4", folds: [], when: ["seen-enough"], move: "attend:hazbot", card: false, priority: 4, check: "moment", dropWhen: "looked", newMove: false },
+  { id: "R-slider", situation: "S1", folds: [], when: ["run-cut", "returned"], move: "attend:hazbot", card: false, priority: 5, check: "reach", dropWhen: "run-started", newMove: false },
+  { id: "R-first-run", situation: "P0", folds: [], when: ["first-act"], move: "offer-first-run", card: false, priority: 6, check: "reach", dropWhen: "run-started", newMove: true },
+];
+
+// Recorded facts with no row (rulings S4 and S7; M7 folds S6 and S9).
+export const FLOOD_SITUATION_FACT_IDS = ["S3", "S5", "S6", "S8", "S9"] as const;
+export type FloodSituationFactId = (typeof FLOOD_SITUATION_FACT_IDS)[number];
+
+// The interface's row: not an engine move (answer e1), not counted against the budget unless D4's
+// alternative is chosen.
+export const FLOOD_INTERFACE_ROW = { situations: ["S8", "S5", "S6"], when: ["stance-given"], move: null, prompts: ["evidence request (D1, D6)", "Why?"] } as const;
+
+// Held by the owner (answer f2): never a candidate's claim.
+export const FLOOD_NEVER_POSED: readonly string[] = ["ST-F-040"];
+
+export const rowOf = (id: FloodSituationRowId): FloodSituationRow => FLOOD_SITUATION_ROWS.find((r) => r.id === id)!;
+
+// ---- What the rows raise.
+
+export interface FloodCandidate {
+  readonly row: FloodSituationRowId;
+  readonly situation: FloodSituationRow["situation"];
+  // The folded situation the facts showed (M7): "S9" for a revisit whose earlier stance the run
+  // contradicts; the move still names S9b.
+  readonly folded: "S9" | null;
+  readonly move: string;
+  readonly claim: string | null;
+  readonly page: string;
+  // The entry that raised it (its decisionKey is "<row>:<triggerSeq>", as wildfire's policy).
+  readonly triggerSeq: number;
+  readonly at: number;
+  readonly card: boolean;
+  // D3: "moment" picks go to checkMomentPick with `moment`; "reach" picks to checkPick.
+  readonly check: "moment" | "reach";
+  readonly moment: { readonly claim: string } | null;
+  // For a wordless point: the affordance ids it would point at (the claim's displays; the time
+  // slider; Start). Empty for a card.
+  readonly points: readonly string[];
+  // R-card only: an approved sibling sign pair exists for the claim on the page (D7, second half).
+  readonly signPair: boolean | null;
+}
+
+export interface FloodSituationFact {
+  readonly fact: FloodSituationFactId;
+  readonly seq: number;
+  readonly page: string;
+  readonly claim: string | null;
+}
+
+// The facts the rows read, as the flood snapshot gives them (seen-enough with `tiers: true`;
+// stances and positions with `claimTiers: true`).
+export interface FloodSituationFacts {
+  readonly seenEnough: FloodSeenEnough;
+  readonly claimTiers: FloodClaimTiers;
+}
+
+export interface FloodSituationsOptions {
+  readonly decisions?: FloodScaffoldDecisionsInput;
+  // Default: buildFloodSnapshot(entries, page, undefined, { tiers: true, claimTiers: true }).
+  readonly facts?: (entries: readonly EvidenceEntry[], page: string) => FloodSituationFacts;
+  // Reach's page fact of a claim on a page (`in-full`, `in-part-only`, ...). Default: the flood
+  // snapshot's claims part of the record so far, read once per page (the page fact depends only on
+  // the map and the page; unit H1 cached it the same way).
+  readonly pageReveals?: (page: string, claim: string, entries: readonly EvidenceEntry[]) => string | null;
+  // Whether a sibling sign can be posed on the page (D7's second half). Default: never.
+  readonly signPoseable?: (page: string) => boolean;
+}
+
+// ---- Static reads of the map (pure, computed once).
+
+const recordOf = (id: string): ClaimMapRecord | undefined => FLOOD_CLAIM_MAP.claims.find((c) => c.id === id);
+
+export function floodCounterpart(id: string): string | null {
+  for (const c of FLOOD_CLAIM_MAP.claims) {
+    if (c.reveal.kind !== "see-counterpart") continue;
+    if (c.id === id) return c.reveal.counterpart;
+    if (c.reveal.counterpart === id) return c.id;
+  }
+  return null;
+}
+
+const ownReveal = (id: string): ClaimMapRecord["reveal"] | undefined => {
+  let r = recordOf(id)?.reveal;
+  if (r?.kind === "see-counterpart") r = recordOf(r.counterpart)?.reveal;
+  return r;
+};
+
+// The displays a claim reads (its counterpart's for a misconception that points at one).
+export function floodClaimDisplays(id: string): string[] {
+  const r = ownReveal(id);
+  return r?.kind === "conditions" ? [...new Set(r.read.map((x) => x.display))].sort() : [];
+}
+
+// The claims a page can reveal for the rows: a seen-enough condition, available on the page.
+export function floodPageClaims(page: string): string[] {
+  return FLOOD_CLAIM_MAP.claims
+    .filter((c) => c.seenEnough !== undefined && !FLOOD_NEVER_POSED.includes(c.id))
+    .filter((c) => {
+      const r = ownReveal(c.id);
+      return r?.kind === "conditions" && (r.availableOn ?? []).some((a) => a.page === page);
+    })
+    .map((c) => c.id)
+    .sort();
+}
+
+const isMisconception = (id: string): boolean => recordOf(id)?.nodeKind === "misconception";
+const poseableOnPage = (id: string, page: string): boolean => (FLOOD_STATEMENTS as readonly { id: string; pages: readonly string[] }[]).find((s) => s.id === id)?.pages.includes(page) ?? false;
+
+// D7: the side of a pair the card poses.
+export function pairCardClaim(a: string, b: string, page: string, side: "knowledge" | "rival"): string {
+  const [k, m] = isMisconception(a) ? [b, a] : [a, b];
+  const [first, second] = side === "knowledge" ? [k, m] : [m, k];
+  if (poseableOnPage(first, page)) return first;
+  if (poseableOnPage(second, page)) return second;
+  return first;
+}
+const knowledgeSide = (a: string, b: string): string => (isMisconception(a) ? b : a);
+
+// D7, second half: an approved sibling sign pair for a claim on a page (the definition of
+// unit H1's D7-signs switch).
+export function floodSignPair(claim: string, page: string): boolean {
+  return FLOOD_CLAIM_PATHS.triads.some(
+    (t) => !t.retired && t.serves.includes(claim) && t.fits.pages.includes(page) && t.positions.filter((p) => p.wordsInTable).length >= 2 && t.positions.some((p) => p.ref === claim && p.wordsInTable),
+  );
+}
+
+// D6 (M3): whether the stance surface asks the evidence request after an agree or disagree on a
+// claim: "run-can-bear" = the statement has a claim record whose reveal (its counterpart's) is not
+// cannot-show (the rule unit I2 built, features/flood-statement.ts floodBearsOnRuns); "always".
+export function evidenceRequestAsked(claim: string, d6: FloodScaffoldDecisions["d6"]): boolean {
+  if (d6 === "always") return true;
+  const r = ownReveal(claim);
+  return r !== undefined && r.kind !== "cannot-show";
+}
+
+const loadTab = (page: string): string => (pages as readonly { id: string; params: Record<string, string> }[]).find((p) => p.id === page)?.params.activeTab ?? "graph";
+
+const POINTER: ReadonlySet<string> = new Set(["SimulationMouseEnter", "SimulationMouseLeave"]);
+
+// A student act, for the quiet interval and P0 (E2's harness: every simulation event but a pointer
+// move, and every answer saved): a student's student-event other than a pointer move; a statement
+// answer; a thinking save; a "Why?" reply; an opening answer.
+export function isFloodStudentAct(e: EvidenceEntry): boolean {
+  if (e.kind === "student-event") return e.actor === "student" && !POINTER.has(e.name);
+  if (e.kind === "statement") return e.response !== null;
+  if (e.kind === "opening") return e.phase === "answer";
+  return e.kind === "thinking" || e.kind === "rationale";
+}
+
+const defaultFacts = (entries: readonly EvidenceEntry[], page: string): FloodSituationFacts => {
+  const s = buildFloodSnapshot(entries, page, undefined, { tiers: true, claimTiers: true });
+  return { seenEnough: s.seenEnough!, claimTiers: s.claimTiers! };
+};
+
+const revealsCache = new Map<string, ReadonlyMap<string, string>>();
+const defaultPageReveals = (page: string, claim: string, entries: readonly EvidenceEntry[]): string | null => {
+  let m = revealsCache.get(page);
+  if (m === undefined) {
+    const part = buildFloodSnapshot(entries, page, { map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS }).claims!;
+    revealsCache.set(page, (m = new Map(part.reach.claims.map((c) => [c.id, c.reveals]))));
+  }
+  return m.get(claim) ?? null;
+};
+
+// E2's severalTogether (unit F4's P3): two consecutive runs differ in two or more settings, and no
+// two runs differ in exactly one.
+export function severalTogether(runs: readonly (readonly unknown[])[]): boolean {
+  let several = false;
+  let one = false;
+  for (let i = 0; i < runs.length; i++)
+    for (let j = i + 1; j < runs.length; j++) {
+      const d = runs[i]!.filter((x, k) => x !== runs[j]![k]).length;
+      if (d === 1) one = true;
+      if (d >= 2 && j === i + 1) several = true;
+    }
+  return several && !one;
+}
+
+// ---- The stateful reader of the rows. `observe(e, fired)` is shown every record entry in order,
+// with the triggers the scaffold trigger reader fired for it (readAll), and returns what the rows
+// raise at that entry. `reoffer` takes the cards the scheduler held at a leave (D8) at the next
+// entry to their page, under the same narrowing.
+
+export interface FloodSituations {
+  // `early`: raised by a run's close decided at this entry BEFORE its own triggers (they belong to
+  // the visit that was open before the entry); `candidates`: raised by the entry itself.
+  observe(e: EvidenceEntry, fired: readonly FloodTriggerFired[]): { readonly early: readonly FloodCandidate[]; readonly candidates: readonly FloodCandidate[]; readonly facts: readonly FloodSituationFact[] };
+  reoffer(held: readonly FloodCandidate[], e: EvidenceEntry): readonly FloodCandidate[];
+}
+
+interface PendingClose {
+  readonly kind: "run-ended" | "run-cut";
+  readonly seq: number;
+  readonly at: number;
+  readonly page: string;
+  readonly startedSeq: number;
+}
+
+interface Signal {
+  readonly seq: number;
+  readonly name: string;
+  readonly value: string | null;
+}
+
+export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodSituations {
+  const dec = floodScaffoldDecisions(opts.decisions);
+  const factsOf = opts.facts ?? defaultFacts;
+  const revealsOf = opts.pageReveals ?? defaultPageReveals;
+  const signPoseable = opts.signPoseable ?? (() => false);
+  const rowOn = (r: FloodSituationRow) => dec.d10 === "approved" || !r.newMove;
+
+  const seen: EvidenceEntry[] = [];
+  const moments: FloodSeenEnoughMoment[] = [];
+  let page: string | null = null;
+  let visitNo = 0;
+  let visitStartSeq = 0;
+  let tab: string | null = null;
+  let actedThisVisit = false;
+  let once = new Set<string>();
+  const runEver = new Set<string>(); // pages with a run started
+  const openRun = new Map<string, number>(); // page -> startedSeq of its open run
+  const signals = new Map<number, Signal[]>(); // run startedSeq -> the student's attention events
+  let pending: PendingClose | null = null;
+  const runSettings = new Map<string, unknown[][]>(); // page -> each run's [rain, storm, water]
+
+  const make = (row: FloodSituationRow, claim: string | null, e: EvidenceEntry, p: string, extra: Partial<FloodCandidate> = {}): FloodCandidate => ({
+    row: row.id,
+    situation: row.situation,
+    folded: null,
+    move: row.move,
+    claim,
+    page: p,
+    triggerSeq: e.seq,
+    at: e.at,
+    card: row.card,
+    check: row.check === "moment" && dec.d3 === "moment" ? "moment" : "reach",
+    moment: null,
+    points: [],
+    signPair: null,
+    ...extra,
+  });
+  const add = (out: FloodCandidate[], c: FloodCandidate): void => {
+    if (!rowOn(rowOf(c.row))) return;
+    if (c.claim !== null && FLOOD_NEVER_POSED.includes(c.claim)) return;
+    const k = `${c.row}|${c.claim ?? ""}`;
+    if (once.has(k)) return;
+    once.add(k);
+    out.push(c);
+  };
+
+  const momentGroup = (e: EvidenceEntry, p: string, group: readonly FloodSeenEnoughMoment[], out: FloodCandidate[], facts: FloodSituationFact[]): void => {
+    const tiers = factsOf(seen, p).claimTiers;
+    const latestStance = (c: string) => {
+      const st = tiers.claims.find((r) => r.id === c)?.stances.filter((s) => s.seq < e.seq) ?? [];
+      return st.length > 0 ? st[st.length - 1]! : null;
+    };
+    const showing = tab ?? loadTab(p);
+    const attended = (m: FloodSeenEnoughMoment): { proposed: boolean; refined: boolean } => {
+      const disp = floodClaimDisplays(m.claim);
+      const sig = (signals.get(m.startedSeq) ?? []).filter((s) => s.seq > visitStartSeq && s.seq <= e.seq);
+      const proposed =
+        m.how === "pause" ||
+        sig.some((s) => (s.name === "SidePanelTabChanged" && s.value !== null && disp.includes(s.value)) || (s.name === "MapLayerChanged" && disp.includes("maps")) || s.name === "TimeSliderChanged");
+      return { proposed, refined: proposed || disp.includes(showing) };
+    };
+    const revisit = (m: FloodSeenEnoughMoment, response: string) => {
+      const contradicted = (!isMisconception(m.claim) && response === "disagree") || (isMisconception(m.claim) && response === "agree");
+      if (contradicted) facts.push({ fact: "S9", seq: e.seq, page: p, claim: m.claim });
+      add(out, make(rowOf("R-revisit"), m.claim, e, p, { folded: contradicted ? "S9" : null, moment: { claim: m.claim } }));
+    };
+    const card = (claim: string, m: FloodSeenEnoughMoment) => {
+      const pair = floodSignPair(claim, p);
+      const signs = dec.d7.signs === "preferred" && pair && signPoseable(p);
+      add(out, make(rowOf("R-card"), claim, e, p, { moment: { claim: m.claim }, signPair: pair, ...(signs ? { move: "pose:sibling-sign" } : {}) }));
+    };
+    const point = (claim: string, m: FloodSeenEnoughMoment) => add(out, make(rowOf("R-display"), claim, e, p, { moment: { claim: m.claim }, points: floodClaimDisplays(claim) }));
+    const done = new Set<string>();
+    for (const m of group) {
+      if (FLOOD_NEVER_POSED.includes(m.claim)) continue;
+      const cp = floodCounterpart(m.claim);
+      if (cp !== null) {
+        const key = [m.claim, cp].sort().join("~");
+        if (done.has(key)) continue;
+        done.add(key);
+        const members = group.filter((x) => x.claim === m.claim || x.claim === cp);
+        let stanced = false;
+        for (const x of members) {
+          const st = latestStance(x.claim);
+          if (st) {
+            stanced = true;
+            revisit(x, st.response);
+          }
+        }
+        if (!stanced && !latestStance(m.claim) && !latestStance(cp)) card(pairCardClaim(m.claim, cp, p, dec.d7.side), m);
+        if (members.some((x) => !attended(x).refined)) point(knowledgeSide(m.claim, cp), m);
+        continue;
+      }
+      const st = latestStance(m.claim);
+      if (st) revisit(m, st.response);
+      else card(m.claim, m);
+      if (!attended(m).refined) point(m.claim, m);
+    }
+  };
+
+  // S1 and S2 at a run's close, once its series (if any) is in.
+  const close = (pc: PendingClose, out: FloodCandidate[]): void => {
+    const f = factsOf(seen, pc.page);
+    const e = seen.find((x) => x.seq === pc.seq)!;
+    if (pc.kind === "run-cut") {
+      const pastPeak = f.seenEnough.reads.some((r) => r.startedSeq === pc.startedSeq && r.conditions.includes("A"));
+      if (!pastPeak) add(out, make(rowOf("R-slider"), null, e, pc.page, { points: ["time-slider"] }));
+    }
+    const onPage = floodPageClaims(pc.page);
+    const answers = seen.filter((x) => x.kind === "statement" && x.response !== null && x.seq < pc.seq && onPage.includes(x.statementId));
+    const last = answers[answers.length - 1];
+    if (last === undefined || last.kind !== "statement") return;
+    const c = last.statementId;
+    const rv = revealsOf(pc.page, c, seen);
+    if (rv !== "in-full" && rv !== "separate-page-piece") return;
+    if (moments.some((m) => m.claim === c && (m.startedSeq === pc.startedSeq || m.with.includes(pc.startedSeq)))) return;
+    add(out, make(rowOf("R-suggest"), c, e, pc.page));
+  };
+
+  const observe = (e: EvidenceEntry, fired: readonly FloodTriggerFired[]) => {
+    seen.push(e);
+    const early: FloodCandidate[] = [];
+    const out: FloodCandidate[] = [];
+    const facts: FloodSituationFact[] = [];
+    // A run's close waits for its series: decide it now unless this entry is that series, or the
+    // record's own `abandoned` entry for the cut (written between the cut and its series).
+    const isItsSeries = pending !== null && e.kind === "time-course" && e.endedSeq === pending.seq;
+    if (pending !== null && !isItsSeries && e.kind !== "abandoned") {
+      const pc = pending;
+      pending = null;
+      close(pc, early);
+    }
+    for (const f of fired) {
+      if (f.trigger === "page-left") {
+        // S3 (a fact, no move): several settings moved together on the visit's page, with no pair
+        // of runs one setting apart (E2's severalTogether, as unit F4's P3).
+        if (severalTogether(runSettings.get(f.page) ?? [])) facts.push({ fact: "S3", seq: e.seq, page: f.page, claim: null });
+      } else if (f.trigger === "page-entered") {
+        page = f.page;
+        visitNo = f.visit;
+        visitStartSeq = f.seq;
+        tab = null;
+        actedThisVisit = false;
+        once = new Set();
+      } else if (f.trigger === "returned") {
+        if (f.leftOpen !== null && !f.leftOpen.conditionsMet.includes("A")) add(out, make(rowOf("R-slider"), null, e, f.page, { points: ["time-slider"] }));
+      }
+    }
+    const p = e.rung ?? page;
+    if (p !== null && page !== null) {
+      // The student's first act on the visit: P0 (D9).
+      if (!actedThisVisit && isFloodStudentAct(e)) {
+        actedThisVisit = true;
+        const startsHere = fired.some((f) => f.trigger === "run-started");
+        const allowed = dec.d9 === "first-act" || visitNo >= 2;
+        if (!runEver.has(p) && !startsHere && allowed) add(out, make(rowOf("R-first-run"), null, e, p, { points: ["start-stop-button"] }));
+      }
+      if (e.kind === "student-event") {
+        const value = (e.data as { value?: unknown } | null | undefined)?.value;
+        if (e.name === "SidePanelTabChanged" && typeof value === "string") tab = value;
+        const run = openRun.get(p);
+        if (run !== undefined && e.actor === "student" && (e.name === "SidePanelTabChanged" || e.name === "MapLayerChanged" || e.name === "TimeSliderChanged")) {
+          (signals.get(run) ?? signals.set(run, []).get(run)!).push({ seq: e.seq, name: e.name, value: typeof value === "string" ? value : null });
+        }
+      }
+      for (const f of fired) {
+        if (f.trigger === "run-started") {
+          runEver.add(p);
+          openRun.set(p, f.seq);
+          const d = (e.kind === "student-event" ? e.data : null) as Record<string, unknown> | null;
+          (runSettings.get(p) ?? runSettings.set(p, []).get(p)!).push([d?.rainIntensity ?? null, d?.stormDuration ?? null, d?.startingWaterLevel ?? null]);
+        } else if (f.trigger === "run-ended" || f.trigger === "run-cut") {
+          const startedSeq = f.trigger === "run-cut" ? f.startedSeq : openRun.get(p);
+          openRun.delete(p);
+          if (startedSeq !== undefined) pending = { kind: f.trigger, seq: e.seq, at: e.at, page: p, startedSeq };
+        } else if (f.trigger === "stance-given" && f.source === "statement") {
+          const row = factsOf(seen, p).claimTiers.claims.find((r) => r.id === f.statementId);
+          if (!runEver.has(p)) facts.push({ fact: "S5", seq: e.seq, page: p, claim: f.statementId });
+          if (row?.position.position === "stated-nothing-behind" && (f.response === "agree" || f.response === "disagree")) facts.push({ fact: "S8", seq: e.seq, page: p, claim: f.statementId });
+          if (row?.position.path === "P3" && f.response === "agree" && row.kind !== null && "claim" in row.kind && (row.kind.claim === "effect" || row.kind.claim === "condition")) facts.push({ fact: "S6", seq: e.seq, page: p, claim: f.statementId });
+        }
+      }
+      const group = fired.flatMap((f) => (f.trigger === "seen-enough" ? [f.moment] : []));
+      if (group.length > 0) {
+        moments.push(...group);
+        momentGroup(e, p, group, out, facts);
+      }
+    }
+    if (isItsSeries && pending !== null) {
+      const pc = pending;
+      pending = null;
+      close(pc, out);
+    }
+    return { early, candidates: out, facts };
+  };
+
+  const reoffer = (held: readonly FloodCandidate[], e: EvidenceEntry): FloodCandidate[] => {
+    const out: FloodCandidate[] = [];
+    for (const c of held) add(out, { ...c, at: e.at });
+    return out;
+  };
+
+  return { observe, reoffer };
+}

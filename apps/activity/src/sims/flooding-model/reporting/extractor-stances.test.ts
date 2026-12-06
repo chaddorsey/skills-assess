@@ -6,7 +6,8 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import type { EvidenceEntry } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, type EvidenceEntry } from "@hazbot/contracts";
+import { deriveRevisits } from "../../../claims/stances";
 import { DESCRIPTORS, possibleDescriptors, runsCanShowClaim, type ActivityOffer, type EvidenceItem } from "@hazbot/reporting";
 import { wildfireOffer } from "../../wildfire-model/reporting/offers";
 import { createFloodExtractor, floodExtractor, type RevisitLinkRow } from "./extractor";
@@ -136,8 +137,7 @@ describe("the testing run's stamp is derived here (the orchestrator's ruling: no
   });
 });
 
-// E6 from unit I4's linked pairs (`deriveRevisits`, claims/stances.ts on branch
-// flood-engine; not on this branch). The records are I4's own synthetic ones
+// E6 from unit I4's linked pairs (`deriveRevisits`, claims/stances.ts; merged into this branch at the R1 merge). The records are I4's own synthetic ones
 // (flood-engine:apps/activity/src/claims/revisits.test.ts), rebuilt with unit F2's
 // live record, and each source returns the row I4's test pins for that record.
 describe("revision: the linked stance pair (unit I4's rows, passed in)", () => {
@@ -167,8 +167,11 @@ describe("revision: the linked stance pair (unit I4's rows, passed in)", () => {
     ]);
   });
 
-  it("the default extractor (and so the replay) has no source and makes no E6 item", () => {
-    expect(r1Lines(floodExtractor.extract(floodRecord(broughtBack(), "fixture-i4-revisit", "a2p1"))).filter((l) => l.startsWith("revised"))).toEqual([]);
+  // Plan 018, R1 merge (the owner allowed extractor.ts -> claims/stances, 2026-12-05): the default extractor (and so
+  // the replay) takes its pairs from unit I4's deriveRevisits, which gives I4's literal row on this record.
+  it("the default extractor takes I4's deriveRevisits: its pair on this record is I4's row, and the items are the same", () => {
+    expect(deriveRevisits(broughtBack(), FLOOD_CLAIM_MAP)).toEqual([I4_ROW]);
+    expect(r1Lines(floodExtractor.extract(floodRecord(broughtBack(), "fixture-i4-revisit", "a2p1")))).toEqual(r1Of(withRows([I4_ROW]), broughtBack(), "a2p1"));
   });
 
   it("agree after agree is linked like any reply (I4), and the item names both answers without judging them", () => {

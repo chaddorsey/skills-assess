@@ -50,6 +50,8 @@ import {
   type RecordRead,
   type RunView,
 } from "@hazbot/reporting";
+import { FLOOD_CLAIM_MAP } from "@hazbot/contracts";
+import { deriveRevisits } from "../../../claims/stances";
 import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
 import { createFloodRunTracker, floodRunLifecycle } from "../run-lifecycle";
@@ -329,4 +331,7 @@ export function createFloodExtractor(o: { readonly revisits?: RevisitSource } = 
   return { sim: FLOOD_SIM, extract: (record) => extract(record, revisits) };
 }
 
-export const floodExtractor: Extractor = createFloodExtractor();
+// Plan 018, R1 merge (the owner allowed this module to import claims/stances,
+// 2026-12-05): the extractor reports use takes unit I4's linked stance pairs, so
+// E6 reaches reports. Tests may still pass their own source.
+export const floodExtractor: Extractor = createFloodExtractor({ revisits: (e) => deriveRevisits(e, FLOOD_CLAIM_MAP) });

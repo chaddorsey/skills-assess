@@ -1,0 +1,287 @@
+// Plan 018, unit S1: the flood scheduler. It takes the situations table's
+// candidates (flood-situations.ts) and decides which are delivered, under the
+// budget (design section 7; the owner's D4, approved with E2's numbers): at
+// most `maxMoves` engine moves per page visit (2), at most `maxCards` of them
+// a card (1), `quietMs` (20 s) with no student act before any move, no card
+// while a run is in progress (D8: a run paused past the peak lets a card
+// through), and a wordless point dropped if the student does the thing first.
+// Pure: no DOM, no clock, no timer. Every time is an entry's `at`, or a due
+// time this module computed from them: the caller asks `nextDue()` and calls
+// `deliver(at)` with that value (unit S2 sets its own timer for it; an
+// offline replay calls it before the next entry, `replayFloodScaffold`).
+// Nothing here writes words.
+//
+// Exactly:
+//  - A candidate is PENDING from the entry that raised it until it is
+//    delivered or suppressed. Its due time is the latest of: its `at`; the
+//    last student act seen + quietMs (at entry, the visit's start counts as
+//    the last act, as E2's harness has it); and, for a card, the `at` of the
+//    entry at which the page's run stopped blocking cards. A card has no due
+//    time while blocked: a run running; or a run open (paused, or left open)
+//    that was not paused past the peak (D8 `pausedPastPeak`; its alternative
+//    `false` blocks a card for as long as a run is open, C4).
+//  - `deliver(at)` takes every pending candidate due at or before `at`, in
+//    D5's order: "priority" = the row's priority (revisit, card, S2, S4, S1,
+//    P0), then due time, then the order raised; "first-come" = due time, then
+//    `at`, then row id. Each is delivered unless the visit already has
+//    maxMoves deliveries ("budget: two moves already this visit") or it is a
+//    card and the visit has maxCards ("budget: one card already this visit").
+//    An offline replay calls deliver at one due time at a time, so the
+//    priority order decides only among candidates due at the same time (an
+//    online scheduler cannot know which candidates a visit will raise later;
+//    E2's priority variant sorted a whole visit's candidates with hindsight).
+//  - A point is dropped before delivery when the student does it first
+//    (row.dropWhen): "run-started" for R-slider and R-first-run; "looked"
+//    for R-display (a student's SidePanelTabChanged naming one of the
+//    candidate's displays, a TimeSliderChanged, or a MapLayerChanged when the
+//    displays include "maps").
+//  - At a leave (`page-left`), every pending candidate of the page is
+//    suppressed ("no quiet moment before the student left"), except a card
+//    blocked by an open run: with D8 `heldToNextEntry` it is HELD for that
+//    page ("held: offered at the next entry") and handed back at the next
+//    `page-entered` of that page, with that entry's `at`; without it,
+//    "a run in progress until the student left".
+//  - D4 `promptsCount` (the alternative): each `stance-given` uses one of the
+//    visit's moves.
+//  - A moment that falls inside the quiet interval is NOT refused: the
+//    candidate stays pending and is delivered when the interval has passed,
+//    unless the budget is spent, the student does the thing first, a card is
+//    blocked, or the student leaves first. (The open question in
+//    docs/completion/HANDOFF-2026-12-05.md, "Open faults", is about a
+//    proposal from the recorded or model proposer arriving inside wildfire's
+//    quiet interval; it is not decided here.)
+// The decision key of a delivered move is "<row>:<triggerSeq>" (wildfire's
+// policy form, contracts SupportEntry.decisionKey).
+import type { EvidenceEntry } from "@hazbot/contracts";
+import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
+import {
+  createFloodSituations,
+  floodScaffoldDecisions,
+  isFloodStudentAct,
+  rowOf,
+  type FloodCandidate,
+  type FloodScaffoldDecisions,
+  type FloodScaffoldDecisionsInput,
+  type FloodSituationFact,
+  type FloodSituationsOptions,
+} from "./flood-situations";
+
+export type FloodSuppression =
+  | "budget: two moves already this visit"
+  | "budget: one card already this visit"
+  | "did it unaided first (a run started)"
+  | "did it unaided first (looked)"
+  | "no quiet moment before the student left"
+  | "a run in progress until the student left"
+  | "held: offered at the next entry";
+
+export interface FloodDecision {
+  readonly candidate: FloodCandidate;
+  readonly outcome: "delivered" | "suppressed";
+  readonly why: FloodSuppression | null;
+  // The time the decision was taken (an entry's `at`, or a due time).
+  readonly at: number;
+  readonly decisionKey: string;
+}
+
+export interface FloodScheduler {
+  // Show the scheduler an entry, the triggers it fired, and the candidates the situations raised at
+  // it (`early` before the entry's own triggers, `candidates` after). Returns the decisions the
+  // entry caused (drops and leaves), and the cards held at a leave that the entry's
+  // `page-entered` hands back (the caller passes them through FloodSituations.reoffer and then to
+  // `add`).
+  observe(e: EvidenceEntry, fired: readonly FloodTriggerFired[], early: readonly FloodCandidate[], candidates: readonly FloodCandidate[]): { readonly decisions: readonly FloodDecision[]; readonly reoffer: readonly FloodCandidate[] };
+  add(candidates: readonly FloodCandidate[]): void;
+  // The earliest due time of a pending candidate, or null.
+  nextDue(): number | null;
+  deliver(at: number): readonly FloodDecision[];
+  pending(): readonly FloodCandidate[];
+}
+
+interface Pending {
+  readonly c: FloodCandidate;
+  readonly order: number;
+}
+
+export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}): FloodScheduler {
+  const dec: FloodScaffoldDecisions = floodScaffoldDecisions(decisions);
+  let page: string | null = null;
+  let lastAct = 0;
+  let delivered = 0;
+  let cards = 0;
+  let pend: Pending[] = [];
+  let order = 0;
+  const held = new Map<string, FloodCandidate[]>();
+  // Per page: the open run, whether it is running, whether it was paused past the peak, and the
+  // `at` at which cards were last unblocked.
+  const run = new Map<string, { open: boolean; running: boolean; pastPeak: boolean; unblockedAt: number }>();
+  const runOf = (p: string) => run.get(p) ?? run.set(p, { open: false, running: false, pastPeak: false, unblockedAt: 0 }).get(p)!;
+  const blocked = (p: string): boolean => {
+    const r = runOf(p);
+    if (r.running) return true;
+    return r.open && !(dec.d8.pausedPastPeak && r.pastPeak);
+  };
+  const key = (c: FloodCandidate) => `${c.row}:${c.triggerSeq}`;
+  const decide = (c: FloodCandidate, outcome: FloodDecision["outcome"], why: FloodSuppression | null, at: number): FloodDecision => ({ candidate: c, outcome, why, at, decisionKey: key(c) });
+
+  const dueOf = (x: Pending): number | null => {
+    if (x.c.card && blocked(x.c.page)) return null;
+    let t = Math.max(x.c.at, lastAct + dec.d4.quietMs);
+    if (x.c.card) t = Math.max(t, runOf(x.c.page).unblockedAt);
+    return t;
+  };
+
+  const add = (cs: readonly FloodCandidate[]) => {
+    for (const c of cs) if (page !== null && c.page === page) pend.push({ c, order: order++ });
+  };
+
+  const observe = (e: EvidenceEntry, fired: readonly FloodTriggerFired[], early: readonly FloodCandidate[], candidates: readonly FloodCandidate[]) => {
+    const out: FloodDecision[] = [];
+    let reoffer: FloodCandidate[] = [];
+    add(early);
+    const p = e.rung ?? page;
+    // Drops: the student did the thing first.
+    if (p !== null && e.kind === "student-event" && e.actor === "student") {
+      const started = fired.some((f) => f.trigger === "run-started");
+      const value = (e.data as { value?: unknown } | null | undefined)?.value;
+      pend = pend.filter((x) => {
+        const drop = rowOf(x.c.row).dropWhen;
+        if (drop === "run-started" && started) return out.push(decide(x.c, "suppressed", "did it unaided first (a run started)", e.at)), false;
+        if (drop === "looked") {
+          const looked = (e.name === "SidePanelTabChanged" && typeof value === "string" && x.c.points.includes(value)) || e.name === "TimeSliderChanged" || (e.name === "MapLayerChanged" && x.c.points.includes("maps"));
+          if (looked) return out.push(decide(x.c, "suppressed", "did it unaided first (looked)", e.at)), false;
+        }
+        return true;
+      });
+    }
+    for (const f of fired) {
+      if (f.trigger === "page-left") {
+        for (const x of pend) {
+          if (x.c.card && blocked(x.c.page)) {
+            if (dec.d8.heldToNextEntry) {
+              (held.get(x.c.page) ?? held.set(x.c.page, []).get(x.c.page)!).push(x.c);
+              out.push(decide(x.c, "suppressed", "held: offered at the next entry", e.at));
+            } else out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
+          } else out.push(decide(x.c, "suppressed", "no quiet moment before the student left", e.at));
+        }
+        pend = [];
+      } else if (f.trigger === "page-entered") {
+        page = f.page;
+        lastAct = e.at;
+        delivered = 0;
+        cards = 0;
+        reoffer = held.get(f.page) ?? [];
+        held.delete(f.page);
+      }
+    }
+    // Run state, for cards.
+    if (p !== null) {
+      const r = runOf(p);
+      const wasBlocked = blocked(p);
+      for (const f of fired) {
+        if (f.trigger === "run-started") Object.assign(r, { open: true, running: true, pastPeak: false });
+        else if (f.trigger === "run-ended" || f.trigger === "run-cut") Object.assign(r, { open: false, running: false, pastPeak: false });
+        else if (f.trigger === "paused-past-peak") r.pastPeak = true;
+      }
+      if (e.kind === "student-event" && r.open && !fired.some((f) => f.trigger === "run-started")) {
+        if (e.name === "SimulationStopped") r.running = false;
+        else if (e.name === "SimulationStarted") r.running = true;
+      }
+      if (wasBlocked && !blocked(p)) r.unblockedAt = e.at;
+      // D4's alternative: an interface prompt uses one of the visit's moves.
+      if (dec.d4.promptsCount) delivered += fired.filter((f) => f.trigger === "stance-given").length;
+    }
+    if (isFloodStudentAct(e)) lastAct = Math.max(lastAct, e.at);
+    add(candidates);
+    return { decisions: out, reoffer };
+  };
+
+  const nextDue = (): number | null => {
+    let best: number | null = null;
+    for (const x of pend) {
+      const t = dueOf(x);
+      if (t !== null && (best === null || t < best)) best = t;
+    }
+    return best;
+  };
+
+  const deliver = (at: number): FloodDecision[] => {
+    const due = pend.map((x) => ({ x, t: dueOf(x) })).filter((d): d is { x: Pending; t: number } => d.t !== null && d.t <= at);
+    if (dec.d5 === "priority") due.sort((a, b) => rowOf(a.x.c.row).priority - rowOf(b.x.c.row).priority || a.t - b.t || a.x.order - b.x.order);
+    else due.sort((a, b) => a.t - b.t || a.x.c.at - b.x.c.at || a.x.c.row.localeCompare(b.x.c.row) || a.x.order - b.x.order);
+    const out: FloodDecision[] = [];
+    const taken = new Set<Pending>();
+    for (const { x, t } of due) {
+      taken.add(x);
+      if (delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", "budget: two moves already this visit", t));
+      else if (x.c.card && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", "budget: one card already this visit", t));
+      else {
+        delivered++;
+        if (x.c.card) cards++;
+        out.push(decide(x.c, "delivered", null, t));
+      }
+    }
+    pend = pend.filter((x) => !taken.has(x));
+    return out;
+  };
+
+  return { observe, add, nextDue, deliver, pending: () => pend.map((x) => x.c) };
+}
+
+// ---- The three together: the scaffold trigger reader (T1), the situations and the scheduler.
+
+export interface FloodScaffoldStep {
+  readonly fired: readonly FloodTriggerFired[];
+  readonly candidates: readonly FloodCandidate[];
+  readonly facts: readonly FloodSituationFact[];
+  readonly decisions: readonly FloodDecision[];
+}
+
+export interface FloodScaffold {
+  observe(e: EvidenceEntry): FloodScaffoldStep;
+  nextDue(): number | null;
+  deliver(at: number): readonly FloodDecision[];
+  pending(): readonly FloodCandidate[];
+}
+
+export interface FloodScaffoldDriverOptions extends FloodSituationsOptions {
+  readonly seenEnough?: FloodScaffoldOptions["seenEnough"];
+}
+
+export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): FloodScaffold {
+  const reader = createFloodTriggerReader({ scaffold: true, ...(opts.seenEnough ? { seenEnough: opts.seenEnough } : {}) });
+  const situations = createFloodSituations(opts);
+  const scheduler = createFloodScheduler(opts.decisions);
+  return {
+    observe(e) {
+      const fired = reader.readAll(e);
+      const { early, candidates, facts } = situations.observe(e, fired);
+      const { decisions, reoffer } = scheduler.observe(e, fired, early, candidates);
+      const again = situations.reoffer(reoffer, e);
+      scheduler.add(again);
+      return { fired, candidates: [...early, ...candidates, ...again], facts, decisions };
+    },
+    nextDue: () => scheduler.nextDue(),
+    deliver: (at) => scheduler.deliver(at),
+    pending: () => scheduler.pending(),
+  };
+}
+
+// An offline replay of a whole record: before each entry, every candidate due before it (at or
+// before it, for an entry that is not a student act) is delivered; then the entry is observed.
+// Pending candidates at the end stay pending (the student is still on the page).
+export function replayFloodScaffold(entries: readonly EvidenceEntry[], opts: FloodScaffoldDriverOptions = {}): { readonly decisions: readonly FloodDecision[]; readonly facts: readonly FloodSituationFact[]; readonly candidates: readonly FloodCandidate[]; readonly pending: readonly FloodCandidate[] } {
+  const s = createFloodScaffold(opts);
+  const decisions: FloodDecision[] = [];
+  const facts: FloodSituationFact[] = [];
+  const candidates: FloodCandidate[] = [];
+  for (const e of entries) {
+    const act = isFloodStudentAct(e);
+    for (let t = s.nextDue(); t !== null && (t < e.at || (!act && t <= e.at)); t = s.nextDue()) decisions.push(...s.deliver(t));
+    const step = s.observe(e);
+    decisions.push(...step.decisions);
+    facts.push(...step.facts);
+    candidates.push(...step.candidates);
+  }
+  return { decisions, facts, candidates, pending: s.pending() };
+}

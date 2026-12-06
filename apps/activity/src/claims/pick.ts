@@ -46,9 +46,13 @@ import {
   ACTION_SPECS,
   FLOOD_AFFORDANCES,
   FLOOD_CLAIM_AFFORDANCES,
+  FLOOD_CLAIM_MAP,
+  FLOOD_FIRST_RUN_TARGET,
+  FLOOD_RULE_MOVES,
   MOVES,
   WILDFIRE_AFFORDANCES,
   WILDFIRE_CLAIM_AFFORDANCES,
+  WILDFIRE_CLAIM_MAP,
   type ActionType,
   type AffordanceTarget,
   type ClaimsSnapshot,
@@ -56,6 +60,7 @@ import {
   type MoveChannel,
   type MoveEntry,
   type ProposalRejection,
+  type TransitionMenu,
 } from "@hazbot/contracts";
 
 export type PickRejection = Extract<ProposalRejection, "invalid-pick" | "pick-not-within-reach" | "pick-not-on-menu" | "pick-not-available" | "pick-mismatch">;
@@ -106,7 +111,11 @@ function allowedFor(part: ClaimsSnapshot, claim: string, entry: MoveEntry, about
 // The engine target a ladder-target move names (its id is `ladder:<target>`).
 const ladderTarget = (m: MoveEntry): string | null => (m.kind === "ladder-target" && m.id.startsWith("ladder:") ? m.id.slice("ladder:".length) : null);
 
-export function checkPick(part: ClaimsSnapshot, pick: unknown, carried: Carried, moves: readonly MoveEntry[] = MOVES, channel: Extract<MoveChannel, "proposal" | "script"> = "proposal"): PickCheck {
+// The channels a pick may be checked for. `rule` (plan 018 S1, D10): a pick of
+// the flood situations table (engine/external/flood-situations.ts).
+export type PickChannel = Extract<MoveChannel, "proposal" | "script" | "rule">;
+
+export function checkPick(part: ClaimsSnapshot, pick: unknown, carried: Carried, moves: readonly MoveEntry[] = MOVES, channel: PickChannel = "proposal"): PickCheck {
   if (!isPlain(pick)) return no("invalid-pick", `pick must be an object {claim, move}, got ${q(pick)}`);
   const extra = Object.keys(pick).filter((k) => k !== "claim" && k !== "move");
   if (extra.length > 0) return no("invalid-pick", `pick has unknown key(s): ${extra.map(q).join(", ")}`);
@@ -121,6 +130,13 @@ export function checkPick(part: ClaimsSnapshot, pick: unknown, carried: Carried,
   }
   const menu = part.menus.find((m) => m.claim === claim);
   if (!menu) return no("pick-not-on-menu", `no menu was computed for ${claim} (the part's menusFor: ${part.menusFor.join(", ") || "none"})`);
+  return checkItem(part, claim, move, menu, carried, moves, channel);
+}
+
+// The part of the check that follows finding the claim's menu: the move is an
+// item of it, usable now, set going by `channel`, and what is carried is that
+// move. Shared by checkPick and checkMomentPick (plan 018 S1), unchanged.
+function checkItem(part: ClaimsSnapshot, claim: string, move: string, menu: TransitionMenu, carried: Carried, moves: readonly MoveEntry[], channel: PickChannel): PickCheck {
   const item = menu.items.find((i) => i.move === move);
   const entry = moves.find((m) => m.id === move);
   if (!item) {
@@ -165,7 +181,71 @@ export function checkPick(part: ClaimsSnapshot, pick: unknown, carried: Carried,
         );
       }
     }
+    // Plan 018 S1: offer-first-run points at the Start button and nothing else.
+    if (carried.targets !== undefined && entry.id === "offer-first-run") {
+      const wrong = carried.targets.map((t, i) => ({ t, i })).filter(({ t }) => t !== null && t !== undefined && !matches(t, [FLOOD_FIRST_RUN_TARGET]));
+      if (wrong.length > 0) return no("pick-mismatch", `${wrong.map(({ t, i }) => `action ${i} points at ${(JSON.stringify(t) ?? String(t)).slice(0, 80)}`).join(", ")}: offer-first-run points only at anchor:${FLOOD_FIRST_RUN_TARGET.id}`);
+    }
     return { ok: true, pick: { claim, move } };
   }
   return no("pick-not-available", `${move} has no proposal form`);
+}
+
+// ---- Plan 018, unit S1: the moment check (TD6; the owner's D3, answered (a)) ----------------
+//
+// A pick made at a seen-enough moment about that moment's claim is checked here, not by reach
+// (E2's misfire M1: every such claim has just become evidenced, which reach excludes). Accepted
+// only when, in order:
+//  - the pick has checkPick's shape;
+//  - its claim is the moment's own claim or that claim's counterpart (a see-counterpart pair of
+//    the map, either direction: M4's one target), else `pick-not-within-reach`;
+//  - the page can reveal it: the part's reach gives `in-full`, `in-part-only` or
+//    `separate-page-piece` for it, else `pick-not-within-reach` naming the page reason;
+//  - a menu derived for it at the moment (claims/menu.ts option `atMoment`, so the within-reach
+//    assertion only is skipped) is given, else `pick-not-on-menu`;
+//  - then exactly checkPick's item check: on that menu, no reason it cannot be used now, set going
+//    by `channel` (default `rule`: the situations table), and what is carried is that move.
+// No new rejection code: each refusal is one of checkPick's. Reach's rule is not changed (D17):
+// every pick that is not at a moment keeps checkPick. Pure: no clock, no record.
+export interface PickMoment {
+  // The moment's own claim (F2's FloodSeenEnoughMoment.claim).
+  readonly claim: string;
+}
+
+export const MOMENT_PAGE_REVEALS: readonly string[] = ["in-full", "in-part-only", "separate-page-piece"];
+
+// A claim's counterpart in a see-counterpart pair of the map (either direction), or null.
+export function counterpartOf(sim: ClaimsSnapshot["sim"], claim: string): string | null {
+  const map = sim === "flooding-model" ? FLOOD_CLAIM_MAP : WILDFIRE_CLAIM_MAP;
+  for (const c of map.claims) {
+    if (c.reveal.kind !== "see-counterpart") continue;
+    if (c.id === claim) return c.reveal.counterpart;
+    if (c.reveal.counterpart === claim) return c.id;
+  }
+  return null;
+}
+
+export function checkMomentPick(
+  part: ClaimsSnapshot,
+  pick: unknown,
+  carried: Carried,
+  moment: PickMoment,
+  momentMenus: readonly TransitionMenu[],
+  moves: readonly MoveEntry[] = [...MOVES, ...FLOOD_RULE_MOVES],
+  channel: PickChannel = "rule",
+): PickCheck {
+  if (!isPlain(pick)) return no("invalid-pick", `pick must be an object {claim, move}, got ${q(pick)}`);
+  const extra = Object.keys(pick).filter((k) => k !== "claim" && k !== "move");
+  if (extra.length > 0) return no("invalid-pick", `pick has unknown key(s): ${extra.map(q).join(", ")}`);
+  const { claim, move } = pick;
+  if (typeof claim !== "string" || typeof move !== "string") return no("invalid-pick", "pick.claim and pick.move must be strings");
+
+  const counterpart = counterpartOf(part.sim, moment.claim);
+  if (claim !== moment.claim && claim !== counterpart) return no("pick-not-within-reach", `${q(claim)} is not the moment's claim ${moment.claim}${counterpart ? ` or its counterpart ${counterpart}` : ""}`);
+  const reach = part.reach.claims.find((c) => c.id === claim);
+  if (!reach) return no("pick-not-within-reach", `${q(claim)} is not a claim of the ${part.sim} map`);
+  if (!MOMENT_PAGE_REVEALS.includes(reach.reveals)) return no("pick-not-within-reach", `${claim} at its moment: page ${part.page ?? "none"} ${reach.reveals}`);
+  const menu = momentMenus.find((m) => m.claim === claim && m.page === part.page);
+  if (!menu) return no("pick-not-on-menu", `no moment menu was computed for ${claim} on page ${part.page ?? "none"}`);
+  return checkItem(part, claim, move, menu, carried, moves, channel);
 }
