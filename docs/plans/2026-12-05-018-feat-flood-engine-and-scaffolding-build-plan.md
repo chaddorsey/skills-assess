@@ -1973,6 +1973,14 @@ API for adding one), and carries the orchestrator's best guess beside every owne
 guess where the decision is not one only the owner can make (approved wording and student-facing content stay the
 owner's).
 
+## Amendment 2026-12-06 (owner: plan 019 answered; flood's saved-runs shelf placement)
+
+Plan 019 (`docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md`, branch `plan019`) answered, the
+owner: "yes on your recommendation for plan 019 questions" (recorded in plan 019, section 6a). On RR1's shelf, put to
+the owner as "a 124-pixel strip squeezed between Hazbot and the simulation ... My suggestion is to put it under 'What
+I think' in the left column, which has empty space", the owner: "Shelf should go where you suggest." Unit RR1b moves
+flood's shelf under the thinking region in our column (picture to `docs/completion/018-RR1-shots/`).
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
