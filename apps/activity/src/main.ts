@@ -31,6 +31,7 @@ import { mountFloodStatement } from "./features/flood-statement";
 import { mountFloodFacts } from "./features/flood-facts";
 import { mountFloodWords } from "./features/flood-words";
 import { mountGlosses } from "./features/glosses";
+import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
 
 export interface FeatureContext {
@@ -225,6 +226,12 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // the wording table (none without drafts=1 while every row is a draft). It
   // writes nothing and dispatches nothing. Debug: __hazbot.glosses.
   mountGlosses(ctx, bridge, actions.record, page.id, window.location.search);
+  // Plan 018, unit P4: resource cards, the "about this model" note, and the family's risk and recurrence claims,
+  // only when the URL carries resources=1 on a flood page (features/resources.ts): cards and the note in the page's
+  // column, the family (with family=) looking at the column or holding approved statements on signs through the
+  // dispatcher; words only through the wording table (none without drafts=1 while every row is a draft). Never
+  // Hazbot, never a correction. Debug: __hazbot.resources.
+  mountResources(ctx, actions.record, page.id, window.location.search, family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : {});
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }
