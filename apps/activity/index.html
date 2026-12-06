@@ -947,6 +947,73 @@
       .saved-card-differs {
         font-weight: 600;
       }
+      /* Plan 019, unit N1: a card's note, at its bottom, outside the
+         <details> (it shows whether the card is open or closed): the note
+         itself (pressing it edits it), or the owner's text link "Add a note"
+         (quiet, as "Remove from shelf"), or the field. While the field is
+         open the card takes the whole row, as an opened card does, and its
+         picture the opened card's height, so the field is wide enough to
+         type in on wildfire's narrow shelf. */
+      .saved-card-note {
+        padding: 0 6px 5px;
+        font-size: 10.5px;
+        line-height: 1.25;
+      }
+      .saved-card-add-note,
+      .saved-card-note-text {
+        display: block;
+        width: 100%;
+        padding: 2px 0;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+      }
+      .saved-card-add-note {
+        color: #5a5147;
+        font: 500 11px/1.2 system-ui, sans-serif;
+        text-decoration: underline;
+      }
+      .saved-card-add-note:hover {
+        color: #2f2a24;
+      }
+      .saved-card-note-text {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        color: #2f2a24;
+        font: 400 10.5px/1.25 system-ui, sans-serif;
+        overflow-wrap: anywhere;
+        cursor: text;
+      }
+      .saved-card-note-text:hover {
+        background: #f6f2ec;
+      }
+      .saved-card-note-prompt {
+        display: block;
+        margin: 2px 0;
+        font-weight: 600;
+      }
+      .saved-card-note-input {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        margin: 2px 0 0;
+        padding: 3px 5px;
+        border: 1px solid rgba(52, 44, 34, 0.45);
+        border-radius: 4px;
+        background: #fff;
+        color: #2f2a24;
+        font: 400 11px/1.25 system-ui, sans-serif;
+      }
+      .saved-card.saved-card-noting {
+        grid-column: 1 / -1;
+      }
+      .saved-card.saved-card-noting .saved-card-thumb {
+        height: 60px;
+        aspect-ratio: auto;
+      }
       /* Plan 005, unit V8: the replay viewer. A modal dialog over the live
          simulation's box (its position and size are set when it opens); the
          rest of the page is inert under it (amendment 75: everything else

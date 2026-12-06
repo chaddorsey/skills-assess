@@ -31,7 +31,8 @@
 // right of Hazbot's home (grid column 1, row 1, bottom), OUTSIDE the thinking
 // region (so that region's controls and rectangle are unchanged, as plan 009
 // M5 kept them), clear of the "Next page" control and "Back to my view" (row
-// 2) and never over the simulation's frame. No text input.
+// 2) and never over the simulation's frame. No text input, except a card's
+// note field (plan 019, N1, below).
 //
 // Plan 005, unit V7 (K9, K11, K12): a save also reads the simulation's run
 // record through the bridge (`bridge.run`, patch 0005) and, when K12 is met,
@@ -59,9 +60,25 @@
 // cycle with wildfire's adapter, and an entry at the adapter would build the
 // registry before the adapter exists.
 //
+// Plan 019, unit N1 (the owner, 2026-12-06): "The student should be able to
+// annotate run cards with a brief text note (Prompt them to add a note on
+// saving, allow the note to be edited once created, and add a text "Add a
+// note" link to the bottom of a card that doesn't yet have a note." Every
+// saved item (run or moment), on every simulation with this feature. At the
+// bottom of each card, outside its <details> (so it shows open or closed):
+//  - after a save, the new card opens its note field with the prompt (the
+//    prompt's words are drafts, shown only with drafts=1); Enter or leaving
+//    the field keeps what was typed; Escape, or leaving it empty, skips;
+//  - a card with a note shows the note; pressing it opens the field to edit;
+//  - a card with no note shows the owner's text link "Add a note".
+// One line, at most NOTE_MAX_CHARS characters, plain text. Each change is one
+// `note` entry (evidence/note.ts); an empty note removes the note; a skip or
+// an unchanged note writes nothing. Nothing reacts to a note: no policy,
+// ladder, situation, family member or engine fact reads `note` entries.
+//
 // The first half of the file is pure (no DOM, no clock) and is what the unit
 // tests cover; the mounted half follows.
-import type { ContentPiece, EvidenceEntry, ReplayRead, SavedEntry, SimRunLifecycle, SimRunPhase, SimRunRead, SimRunTracker } from "@hazbot/contracts";
+import { NOTE_MAX_CHARS, type ContentPiece, type EvidenceEntry, type ReplayRead, type SavedEntry, type SimRunLifecycle, type SimRunPhase, type SimRunRead, type SimRunTracker } from "@hazbot/contracts";
 import type { Bridge, CaptureResult } from "@hazbot/sim-host";
 import type { EvidenceRecord } from "../evidence/record";
 import { openContentStore, saveItem, type ContentStore } from "../evidence/content";
@@ -78,7 +95,10 @@ import {
   type Reproducibility,
   type StatePosition,
 } from "../evidence/saved";
+import { noteOf, noteText } from "../evidence/note";
+import { pageSearch } from "../defaults";
 import { simUrl } from "../sim-frame";
+import { draftsOn } from "./scaffold-words";
 import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayViewer } from "./replay";
 import { runLifecycleOf, runRecordOf, type CardStatus, type Graph, type RunPiece, type RunsSim, type SimRunRecord } from "./run-record";
 import type { FeatureContext } from "../main";
@@ -111,6 +131,52 @@ export const SAVED_RUNS_WORDS = {
   noEndState: "No end state was kept.",
   graphLabel: "Area burned over time",
 } as const;
+
+// Plan 019, N1: the words of a card's note. "Add a note" is the owner's own
+// wording (plan 019 section 6b), shown always. The prompt and the field's
+// placeholder are drafts (the plan's best guesses, not yet approved): shown
+// only when the page's search has drafts=1, and then marked as the flood
+// wording table's drafts are (features/scaffold-words.ts): a visible
+// "[draft]", and data-wording="draft" on the element. They are kept here, in
+// this feature's own table beside SAVED_RUNS_WORDS, not as rows of the flood
+// wording table: the note is on every simulation's shelf, and that table is
+// flood's. Without drafts=1 the field opens with no prompt and no placeholder.
+export const RUN_NOTE_WORDS = {
+  addNote: { text: "Add a note", status: "approved" },
+  prompt: { text: "A note about this run?", status: "draft" },
+  placeholder: { text: "What did you try, or what did you see?", status: "draft" },
+} as const;
+export type RunNoteWordId = keyof typeof RUN_NOTE_WORDS;
+export const DRAFT_MARK = "[draft]";
+
+// The words of one row on a page with this search, and whether they are a
+// draft; null when they may not be shown there.
+export function runNoteWording(id: RunNoteWordId, search: string): { readonly text: string; readonly draft: boolean } | null {
+  const row = RUN_NOTE_WORDS[id];
+  if (row.status === "approved") return { text: row.text, draft: false };
+  return draftsOn(search) ? { text: row.text, draft: true } : null;
+}
+// As shown: a draft carries its visible mark.
+export const shownText = (w: { readonly text: string; readonly draft: boolean }): string => (w.draft ? `${w.text} ${DRAFT_MARK}` : w.text);
+
+// What a card's note area shows: the field (opened by a save, with the
+// prompt, or by the student, without it), the note, or the "Add a note" link.
+export type NoteView =
+  | { readonly mode: "editing"; readonly prompt: boolean; readonly text: string | null }
+  | { readonly mode: "note"; readonly text: string }
+  | { readonly mode: "add" };
+export function noteView(entries: readonly EvidenceEntry[], item: string, editing: { readonly prompt: boolean } | null): NoteView {
+  const text = noteOf(entries, item);
+  if (editing) return { mode: "editing", prompt: editing.prompt, text };
+  return text === null ? { mode: "add" } : { mode: "note", text };
+}
+
+// The `note` entry a finished edit appends, or null when it changes nothing
+// (a skipped prompt, an empty field on a card with no note, the same words).
+export function noteChange(entries: readonly EvidenceEntry[], item: string, typed: string): { readonly kind: "note"; readonly item: string; readonly text: string | null } | null {
+  const text = noteText(typed);
+  return text === noteOf(entries, item) ? null : { kind: "note", item, text };
+}
 
 export const runTitle = (n: number): string => `Run ${n}`;
 export const runStartedTitle = (time: string): string => `Run started ${time}`;
@@ -289,6 +355,9 @@ export interface MountSavedRunsOptions {
   readonly host?: HTMLElement;
   // The run hook (V7). Without it every item is saved not reproducible.
   readonly run?: RunPort;
+  // Plan 019, N1: the page's search, for the note's draft words (drafts=1).
+  // Defaults to the merged parameters (defaults.ts pageSearch()).
+  readonly search?: string;
 }
 
 // The page's simulation parameters as the frame was given them: its `src`
@@ -353,6 +422,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const lifecycle = ctx.sim.runLifecycle ?? null;
   const content = o.content ?? openContentStore(ctx.sim.key);
   const host = o.host ?? ctx.surface.root;
+  const search = o.search ?? pageSearch();
   const W = SAVED_RUNS_WORDS;
 
   // This load's `session` entry (the record appends it as it is created).
@@ -488,9 +558,11 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     });
     body.append(setup);
     // Opened: the shelf's list scrolls so the card's top is at the list's top
-    // (no animation). Presentation only; nothing is recorded.
+    // (no animation). Presentation only; nothing is recorded. Plan 019, N1: the
+    // card's <li> is kept across renders and this <details> moved into it, so
+    // the card is read from where the <details> is now.
     details.addEventListener("toggle", () => {
-      if (details.open) list.scrollTop = li.offsetTop;
+      if (details.open) list.scrollTop = (details.parentElement ?? li).offsetTop;
     });
     const remove = el("button", { type: "button", class: "saved-card-remove", "data-testid": "saved-card-remove" }, W.remove);
     remove.addEventListener("click", () => {
@@ -501,6 +573,86 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     details.append(summary, body);
     li.append(details);
     return li;
+  };
+
+  // ---- Plan 019, N1: the card's note (its field, the note, or "Add a note")
+  // The card whose field is open, and whether a save opened it (the prompt).
+  const editing = new Map<string, { prompt: boolean }>();
+  // The card whose field takes the focus at the next render.
+  let focusNote: string | null = null;
+  const noteShown = new Map<string, { el: HTMLDivElement; key: string }>();
+  const noteFailures: { item: string; detail: string }[] = [];
+  const openNote = (item: string, prompt: boolean): void => {
+    editing.set(item, { prompt });
+    focusNote = item;
+    later();
+  };
+  const noteAreaOf = (item: string, view: NoteView): HTMLDivElement => {
+    const box = el("div", { class: `saved-card-note saved-card-note-${view.mode}`, "data-testid": "saved-card-note", "data-mode": view.mode });
+    if (view.mode === "add") {
+      const add = el("button", { type: "button", class: "saved-card-add-note", "data-testid": "saved-card-add-note" }, shownText(runNoteWording("addNote", search)!));
+      add.addEventListener("click", () => openNote(item, false));
+      box.append(add);
+      return box;
+    }
+    if (view.mode === "note") {
+      // The note itself; pressing it opens the field to edit it.
+      const note = el("button", { type: "button", class: "saved-card-note-text", "data-testid": "saved-card-note-text" }, view.text);
+      note.addEventListener("click", () => openNote(item, false));
+      box.append(note);
+      return box;
+    }
+    const input = el("input", {
+      type: "text",
+      class: "saved-card-note-input",
+      "data-testid": "saved-card-note-input",
+      maxlength: String(NOTE_MAX_CHARS),
+      autocomplete: "off",
+    });
+    input.value = view.text ?? "";
+    const prompt = view.prompt ? runNoteWording("prompt", search) : null;
+    if (prompt) {
+      input.id = `saved-card-note-input-${noteShown.size}-${item}`;
+      const label = el("label", { class: "saved-card-note-prompt", "data-testid": "saved-card-note-prompt", for: input.id }, shownText(prompt));
+      if (prompt.draft) label.dataset.wording = "draft";
+      box.append(label);
+    }
+    const placeholder = runNoteWording("placeholder", search);
+    if (placeholder) {
+      input.placeholder = shownText(placeholder);
+      if (placeholder.draft) input.dataset.wording = "draft";
+    }
+    // Enter, or leaving the field, keeps what was typed (empty: no note);
+    // Escape leaves the note as it was. Either way the field closes.
+    let done = false;
+    const finish = (keep: boolean): void => {
+      if (done) return;
+      done = true;
+      editing.delete(item);
+      const change = keep ? noteChange(record.entries(), item, input.value) : null;
+      if (change) {
+        try {
+          // The student's act: one `note` entry (evidence/note.ts).
+          record.append(change);
+        } catch (err) {
+          noteFailures.push({ item, detail: String(err) });
+        }
+      }
+      later();
+    };
+    input.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        finish(true);
+      } else if (ev.key === "Escape") {
+        ev.preventDefault();
+        ev.stopPropagation();
+        finish(false);
+      }
+    });
+    input.addEventListener("blur", () => finish(true));
+    box.append(input);
+    return box;
   };
 
   const renderShelf = (): void => {
@@ -517,17 +669,58 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       const replay = cardReplay(entries, saved, cache.has(saved.item) ? got.replay : undefined);
       const key = JSON.stringify([model, got.picture !== null, got.picture?.length ?? 0, cache.has(saved.item), replay]);
       const prev = shown.get(saved.item);
-      if (prev && prev.key === key) {
-        ordered.push(prev.li);
-        continue;
+      let li: HTMLLIElement;
+      if (prev && prev.key === key) li = prev.li;
+      else {
+        const open = prev?.li.querySelector("details")?.open ?? false;
+        const fresh = cardOf(saved, model, got.picture, open, replay);
+        li = fresh;
+        if (prev) {
+          // Plan 019, N1: the card's <li> stays (so a note field being typed
+          // in is never taken out of the document); its attributes and its
+          // <details> are the fresh card's.
+          li = prev.li;
+          for (const a of [...li.attributes]) if (!fresh.hasAttribute(a.name)) li.removeAttribute(a.name);
+          for (const a of [...fresh.attributes]) li.setAttribute(a.name, a.value);
+          const details = fresh.querySelector(":scope > details")!;
+          const was = li.querySelector(":scope > details");
+          if (was) was.replaceWith(details);
+          else li.prepend(details);
+        }
+        shown.set(saved.item, { li, key });
       }
-      const open = prev?.li.querySelector("details")?.open ?? false;
-      const li = cardOf(saved, model, got.picture, open, replay);
-      shown.set(saved.item, { li, key });
+      // The note area, last in the card; rebuilt only when what it shows changes.
+      const view = noteView(entries, saved.item, editing.get(saved.item) ?? null);
+      const noteKey = JSON.stringify(view);
+      let note = noteShown.get(saved.item);
+      if (!note || note.key !== noteKey) {
+        note?.el.remove();
+        note = { el: noteAreaOf(saved.item, view), key: noteKey };
+        noteShown.set(saved.item, note);
+      }
+      if (li.lastElementChild !== note.el) li.append(note.el);
+      li.classList.toggle("saved-card-noting", view.mode === "editing");
       ordered.push(li);
     }
     for (const item of [...shown.keys()]) if (!keep.has(item)) shown.delete(item);
-    list.replaceChildren(...ordered);
+    for (const item of [...noteShown.keys()]) {
+      if (keep.has(item)) continue;
+      noteShown.delete(item);
+      editing.delete(item);
+    }
+    const same = ordered.length === list.children.length && ordered.every((li, i) => list.children[i] === li);
+    if (!same) list.replaceChildren(...ordered);
+    // A field just opened takes the focus; the list scrolls to its card.
+    if (focusNote !== null) {
+      const input = noteShown.get(focusNote)?.el.querySelector("input") ?? null;
+      const li = shown.get(focusNote)?.li ?? null;
+      focusNote = null;
+      if (input && li) {
+        if (li.offsetTop < list.scrollTop || li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = li.offsetTop;
+        input.focus({ preventScroll: true });
+        input.setSelectionRange(input.value.length, input.value.length);
+      }
+    }
   };
 
   const renderControl = (): void => {
@@ -690,6 +883,9 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     if (outcome.ok) {
       cache.set(id.item, { picture, state: state ?? null });
       statusText = W.saved;
+      // Plan 019, N1: the new card opens its note field, with the prompt.
+      editing.clear();
+      openNote(id.item, true);
     } else {
       statusText = kind === "run" ? W.notSavedRun : W.notSavedMoment;
       saveFailures.push({ item: id.item, reason: outcome.reason, detail: outcome.detail });
@@ -729,6 +925,13 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
         }),
       ),
     heldPicture: () => held?.picture ?? null,
+    // Plan 019, N1: each card's note area as shown, newest card first, and
+    // any note the record refused (read only).
+    notes: () => {
+      const entries = record.entries();
+      return [...shelf(entries)].reverse().map((s) => ({ item: s.item, ...noteView(entries, s.item, editing.get(s.item) ?? null) }));
+    },
+    noteFailures: () => noteFailures.map((f) => ({ ...f })),
     cards: () => {
       const entries = record.entries();
       return JSON.parse(JSON.stringify([...shelf(entries)].reverse().map((s) => cardModel(entries, s, cache.get(s.item)?.state ?? null, cardContext()))));
