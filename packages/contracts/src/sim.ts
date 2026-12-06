@@ -115,6 +115,9 @@ export interface SimRunTracker {
   observe(name: string, data: unknown, seq: number): SimRunTransition;
   // The seq that opened the run in progress, or null when none is open.
   readonly openSeq: number | null;
+  // Optional (plan 018, X1 Defect 1): the activity's page was loaded, a `session` entry with seq `seq`. The
+  // simulation's frame starts afresh at a load. A tracker without it ignores loads (wildfire's).
+  observeSession?(seq: number): void;
 }
 
 // A tracker holds state, so the adapter hands out a fresh one per derivation.

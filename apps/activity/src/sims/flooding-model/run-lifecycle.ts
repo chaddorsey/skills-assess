@@ -28,10 +28,18 @@
 //    (a levee change mid-run neither opens nor closes a run, K6), input and
 //    tab changes, TimeSliderChanged, mouse events.
 //
-// What this tracker cannot see (docs/completion/S5.md, "What was not
-// verified"): a browser reload of our page appends a `session` entry, which
-// is not a student event, so it neither abandons an open run nor ends the
-// "finished" state.
+//  - A load of the activity's page (a `session` entry, `observeSession`; plan
+//    018, X1 Defect 1) ends the "finished" state: the simulation's frame
+//    starts afresh, so the next Start opens a new run. Without this, a run
+//    started after a natural end and a reload (with no Restart between) was
+//    no run at all: no time-course entry, no moment, no revisit (X1's scratch
+//    run `x1-try5`). Every reader feeds its tracker each `session` entry of
+//    the record, whatever its page: a load reloads every page's frame.
+//
+// What this tracker still does not do (docs/completion/S5.md, "What was not
+// verified"; docs/completion/018-X1.md, "Defects fixed"): a load does not
+// abandon a run left OPEN at the reload; the next Start is read as a resume
+// of it.
 
 import type { SimRunLifecycle, SimRunTracker, SimRunTransition } from "@hazbot/contracts";
 
@@ -76,6 +84,9 @@ export function createFloodRunTracker(): SimRunTracker {
       }
       if (RESETS.has(name)) return reset();
       return NONE;
+    },
+    observeSession() {
+      finished = false;
     },
   };
 }

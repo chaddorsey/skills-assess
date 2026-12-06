@@ -222,6 +222,8 @@ export function deriveLiveReads(entries0: readonly EvidenceEntry[], page: string
       visit = e.enteredRung === page ? { page, enteredSeq: e.seq, runsStarted: 0, displayOpened: false, settingTouched: false } : null;
       continue;
     }
+    // Plan 018, X1 Defect 1: a load of the page reaches every page's lifecycle (run-lifecycle.ts).
+    if (e.kind === "session") for (const t of trackers.values()) t.observeSession?.(e.seq);
     if (e.kind === "student-event" && e.rung !== null) {
       const p = e.rung;
       const tracker = trackerOf(p);

@@ -133,6 +133,7 @@ function extract(record: RecordRead, revisits: RevisitSource): EvidenceItem[] {
   // Seqs of the student's events that consulted a time course (graph, gauge, slider).
   const timeCourse: number[] = [];
   for (const e of entries) {
+    if (e.kind === "session") tracker.observeSession?.(e.seq); // plan 018, X1 Defect 1 (run-lifecycle.ts)
     if (e.kind !== "student-event") continue;
     const openSeq = tracker.openSeq;
     tracker.observe(e.name, e.data, e.seq);

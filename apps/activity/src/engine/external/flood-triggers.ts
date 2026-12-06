@@ -158,6 +158,8 @@ function createPlainFloodTriggerReader(): FloodTriggerReader {
         return null;
       }
       if (e.kind === "thinking") return "thinking-saved";
+      // Plan 018, X1 Defect 1: a load of the page reaches every page's lifecycle (run-lifecycle.ts).
+      if (e.kind === "session") for (const t of trackers.values()) t.observeSession?.(e.seq);
       if (e.kind !== "student-event") return null;
       const t = tracker.observe(e.name, e.data, e.seq);
       if (t.kind === "started") return "run-started";
@@ -261,6 +263,7 @@ export function createFloodTriggerReader(opts?: FloodScaffoldOptions): FloodTrig
       if (n >= 2) out.push({ trigger: "returned", seq: e.seq, page, visit: n, leftOpen: lastLeftOpen.get(page) ?? null });
       return out;
     }
+    if (e.kind === "session") for (const t of trackers.values()) t.observeSession?.(e.seq); // X1 Defect 1, as the plain reader
     if (e.kind === "student-event") {
       const t = tracker.observe(e.name, e.data, e.seq);
       if (t.kind !== "abandoned") return [];

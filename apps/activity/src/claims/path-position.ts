@@ -83,6 +83,8 @@ function runsOf(entries: readonly EvidenceEntry[], page: string): { runs: PageRu
   const completed = new Set<number>();
   const pageOf = new Map<number, string>();
   for (const e of entries) {
+    // Plan 018, X1 Defect 1: a load of the page reaches every page's lifecycle (run-lifecycle.ts).
+    if (e.kind === "session") for (const t of trackers.values()) t.observeSession?.(e.seq);
     if (e.kind !== "student-event" || e.rung === null) continue;
     let t = trackers.get(e.rung);
     if (t === undefined) trackers.set(e.rung, (t = createFloodRunTracker()));

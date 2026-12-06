@@ -240,6 +240,8 @@ function scan(entries: readonly EvidenceEntry[]): RecordScan {
       layer = null;
       continue;
     }
+    // Plan 018, X1 Defect 1: a load of the page reaches every page's lifecycle (run-lifecycle.ts).
+    if (e.kind === "session") for (const t of trackers.values()) t.observeSession?.(e.seq);
     if (e.kind !== "student-event" || e.rung === null) continue;
     const p = e.rung;
     const tracker = trackerOf(p);

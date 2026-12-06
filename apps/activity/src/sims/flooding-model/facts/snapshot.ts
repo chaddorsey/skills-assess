@@ -146,7 +146,10 @@ function statementsOf(pageEntries: readonly EvidenceEntry[], page: string): Floo
 // completed-run check are over the whole record).
 function conditionsOf(entries: readonly EvidenceEntry[], pageEntries: readonly EvidenceEntry[]): FloodSnapshotConditions {
   const tracker = floodRunLifecycle.create();
-  for (const e of entries) if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+  for (const e of entries) {
+    if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+    else if (e.kind === "session") tracker.observeSession?.(e.seq); // plan 018, X1 Defect 1 (run-lifecycle.ts)
+  }
   let latest: StatementPosedEntry | null = null;
   for (const e of pageEntries) if (isPosing(e)) latest = e;
   const answered = latest !== null && pageEntries.some((e) => isAnswer(e) && e.posedSeq === latest!.seq);

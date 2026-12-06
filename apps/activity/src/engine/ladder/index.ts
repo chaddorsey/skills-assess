@@ -147,8 +147,12 @@ export function createLadder<Id extends string = LadderTargetId>(opts: LadderOpt
 
   const history = opts.history ?? [];
   const memory = memoryFromHistory<Id>(history, isLadderTarget);
-  const tracker: { observe(name: string, data: unknown, seq: number): unknown; readonly openSeq: number | null } = opts.runLifecycle ? opts.runLifecycle.create() : createRunTracker();
-  for (const e of history) if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+  const tracker: { observe(name: string, data: unknown, seq: number): unknown; observeSession?(seq: number): void; readonly openSeq: number | null } = opts.runLifecycle ? opts.runLifecycle.create() : createRunTracker();
+  // Plan 018, X1 Defect 1: a load of the page is fed too (flood's lifecycle reads it; wildfire's has no observeSession).
+  for (const e of history) {
+    if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+    else if (e.kind === "session") tracker.observeSession?.(e.seq);
+  }
   const runInProgress = () => tracker.openSeq !== null;
 
   // Questions seen on this page visit (plan amendment 48), by questionId.
@@ -299,6 +303,9 @@ export function createLadder<Id extends string = LadderTargetId>(opts: LadderOpt
         case "student-event":
           tracker.observe(e.name, e.data, e.seq);
           open?.observe(e);
+          return;
+        case "session":
+          tracker.observeSession?.(e.seq);
           return;
         case "thinking":
         case "statement":

@@ -9,6 +9,7 @@ import type {
   StudentEventEntry,
   ThinkingEntry,
   SimRunLifecycle,
+  SimRunTracker,
   UnsavedEntry,
 } from "@hazbot/contracts";
 import { createRunTracker, trackerOf } from "./runs";
@@ -131,7 +132,7 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
   // they are read as student / unaided (upgrade.ts). Storage is not rewritten.
   const log: EvidenceEntry[] = store.load().map(upgradeEntry);
   const listeners = new Set<(e: EvidenceEntry) => void>();
-  const tracker = opts.runLifecycle === undefined ? createRunTracker() : trackerOf(opts.runLifecycle);
+  const tracker: SimRunTracker = opts.runLifecycle === undefined ? createRunTracker() : trackerOf(opts.runLifecycle);
 
   let seq = 0;
   let rung: string | null = null;
@@ -141,6 +142,8 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
     if (e.seq > seq) seq = e.seq;
     if (e.kind === "rung") rung = e.enteredRung;
     else if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+    // Plan 018, X1 Defect 1: each earlier load of the page, as the derivation reads it (runs.ts).
+    else if (e.kind === "session") tracker.observeSession?.(e.seq);
   }
 
   const assistFor = (subject: AssistSubject): AssistanceStamp => {
@@ -400,6 +403,8 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
 
   // `sim` only for a simulation other than the default (plan 004, K8), last,
   // so wildfire's session entry keeps its keys and bytes.
-  append({ kind: "session", sessionId, persisted: store.persisted, ...(store.sim !== undefined ? { sim: store.sim } : {}) });
+  const loaded = append({ kind: "session", sessionId, persisted: store.persisted, ...(store.sim !== undefined ? { sim: store.sim } : {}) });
+  // Plan 018, X1 Defect 1: this load starts the simulation's frame afresh (run-lifecycle.ts).
+  tracker.observeSession?.(loaded.seq);
   return self;
 }

@@ -117,7 +117,10 @@ export function floodRunChoices(entries: readonly EvidenceEntry[]): RunChoice[] 
 // own lifecycle over the record's student events.
 export function floodRunOpen(entries: readonly EvidenceEntry[]): boolean {
   const t = floodRunLifecycle.create();
-  for (const e of entries) if (e.kind === "student-event") t.observe(e.name, e.data, e.seq);
+  for (const e of entries) {
+    if (e.kind === "student-event") t.observe(e.name, e.data, e.seq);
+    else if (e.kind === "session") t.observeSession?.(e.seq); // plan 018, X1 Defect 1 (run-lifecycle.ts)
+  }
   return t.openSeq !== null;
 }
 
@@ -133,6 +136,7 @@ export function floodPausedPastPeak(entries: readonly EvidenceEntry[]): boolean 
   const t = floodRunLifecycle.create();
   let lastStop: number | null = null;
   for (const e of entries) {
+    if (e.kind === "session") t.observeSession?.(e.seq); // plan 018, X1 Defect 1 (run-lifecycle.ts)
     if (e.kind !== "student-event") continue;
     t.observe(e.name, e.data, e.seq);
     if (t.openSeq === null) lastStop = null;

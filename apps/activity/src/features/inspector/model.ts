@@ -407,7 +407,10 @@ export function genericRuns(entries: readonly EvidenceEntry[], sim: InspectedSim
     lines: runData ? runData.format(runData.record(core, runData.readSetup(start.data), runData.readOutcome(end.data))) : [],
   }));
   const tracker = trackerOf(lifecycle);
-  for (const e of entries) if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+  for (const e of entries) {
+    if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+    else if (e.kind === "session") tracker.observeSession?.(e.seq); // plan 018, X1 Defect 1
+  }
   const abandoned: { seq: number; startedSeq: number }[] = [];
   for (const e of entries) if (e.kind === "abandoned") abandoned.push({ seq: e.seq, startedSeq: e.startedSeq });
   return { lifecycle: lifecycle !== null, runs, inProgress: tracker.openSeq, abandoned };

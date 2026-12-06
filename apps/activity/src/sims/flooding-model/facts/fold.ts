@@ -68,8 +68,11 @@ function outcomeFacts(o: FloodOutcome, timeCourse: FloodRunOutcomeFacts["timeCou
 }
 
 export function deriveFloodFacts(entries: readonly EvidenceEntry[], page: string): FloodFacts {
-  const mine = entries.map(upgradeEntry).filter((e) => e.rung === page);
+  // Plan 018, X1 Defect 1: every `session` entry too, whatever its rung: a load of the page starts every page's
+  // simulation frame afresh, and flood's lifecycle reads it (run-lifecycle.ts, `observeSession`).
+  const mine = entries.map(upgradeEntry).filter((e) => e.rung === page || e.kind === "session");
   const events = mine.filter((e): e is StudentEventEntry => e.kind === "student-event");
+  const lifecycleEntries = mine.filter((e) => e.kind === "student-event" || e.kind === "session");
   // Plan 011, F7: each run's time-course entry, by the seq of its natural end
   // (the first one, should a record ever hold two). Plan 018, F2: a series
   // read at a pause or kept until a cut (`readAt`) is not a finished run's and
@@ -114,7 +117,12 @@ export function deriveFloodFacts(entries: readonly EvidenceEntry[], page: string
   const tracker = floodRunLifecycle.create();
   const starts = new Map<number, StudentEventEntry>();
   const abandoned: FloodAbandonedRunFacts[] = [];
-  for (const e of events) {
+  for (const e of lifecycleEntries) {
+    if (e.kind === "session") {
+      tracker.observeSession?.(e.seq);
+      continue;
+    }
+    if (e.kind !== "student-event") continue;
     const t = tracker.observe(e.name, e.data, e.seq);
     if (t.kind === "started") starts.set(t.startedSeq, e);
     else if (t.kind === "abandoned") {
@@ -143,7 +151,7 @@ export function deriveFloodFacts(entries: readonly EvidenceEntry[], page: string
     inProgress,
     coverage: coverage(runs, row),
     consulted: floodConsulted(
-      events,
+      lifecycleEntries,
       runs.map((r) => [r.run, r.endedSeq] as const),
     ),
     thinking: floodThinkingFact(mine, page),

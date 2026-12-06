@@ -299,6 +299,8 @@ export function pairState(
   const tracker = lifecycle.create();
   const closedBy: ({ startedSeq: number; endedSeq: number } | null)[] = [];
   for (const e of entries) {
+    // Plan 018, X1 Defect 1: a load of the page (runs.ts, run-lifecycle.ts).
+    if (e.kind === "session") tracker.observeSession?.(e.seq);
     if (e.kind !== "student-event") continue;
     const t = tracker.observe(e.name, e.data, e.seq);
     if (e.seq <= loadSeq || e.name !== endEvent) continue;
