@@ -1,0 +1,12 @@
+{
+  "id": "open",
+  "title": "Flood Explorer",
+  "params": {
+    "preset": "present",
+    "timePeriodButtons": "true",
+    "tabs": "[maps,graph,gauge1,gauge2,gauge3]",
+    "mapType": "street",
+    "activeTab": "graph",
+    "view3d": "true"
+  }
+}

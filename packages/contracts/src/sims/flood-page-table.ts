@@ -408,3 +408,66 @@ export const FLOOD_PAGE_TABLE = [
     ],
   },
 ] as const satisfies readonly FloodPageRow[];
+
+// ---- Plan 018, unit P2: the open flood page (decision D15) ---------------------
+//
+// One page for our own environment, not a curriculum page, so it has no row in
+// FLOOD_PAGE_TABLE (whose rows are the nine pages of sequence 678, each cited to
+// PAGES.md) and no entry in pages.json (which five generators read as the
+// curriculum's page list: adding it there changes the reveal store's
+// `availableOn` for every flood claim; docs/completion/018-P2.md, "Where the page
+// lives"). Its parameters are apps/activity/src/sims/flooding-model/open-page.json;
+// it exists only when the URL carries `open=1` (SimPages.behindSwitch).
+// Nothing here prescribes or targets anything: the page asks nothing of its own.
+
+export const FLOOD_OPEN_PAGE_ID = "open";
+export type FloodOpenPageId = typeof FLOOD_OPEN_PAGE_ID;
+// The page switch, off by default (plan 018 TD4's proposed name).
+export const FLOOD_OPEN_PAGE_SWITCH = "open";
+
+export interface FloodOpenPageRow {
+  readonly id: FloodOpenPageId;
+  readonly title: string;
+  // The URL parameter that must be "1" for the page to exist.
+  readonly switch: typeof FLOOD_OPEN_PAGE_SWITCH;
+  // The owner's decision the page is built from, verbatim where quoted.
+  readonly source: string;
+  // The map the page opens on.
+  readonly startPeriod: FloodTimePeriod;
+  // Values the student can choose; for time-period, through the simulation's own
+  // Time Period buttons, between runs only.
+  readonly offered: FloodPageOffered;
+  readonly leveesAvailable: boolean;
+  // The most levees on the map the page opens on.
+  readonly leveesMax: number;
+  // The most levees per map: the simulation's own presets (presets.ts
+  // `getSilverCityPreset`: `maxLevees: time === "past" ? 0 : 10`), which the
+  // page leaves in force by setting no `maxLevees` (a URL value would override
+  // every map's).
+  readonly leveesMaxByPeriod: { readonly [P in FloodTimePeriod]: number };
+  readonly displays: readonly FloodDisplay[];
+  readonly flags: readonly FloodPageFlag[];
+}
+
+export const FLOOD_OPEN_PAGE_ROW = {
+  id: FLOOD_OPEN_PAGE_ID,
+  title: "Flood Explorer",
+  switch: FLOOD_OPEN_PAGE_SWITCH,
+  source: "plan 018 decision D15, approved as recommended by the owner on 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md, row i1-open-page: \"One open page: present map first; rain, storm length, starting water level free; up to 10 levees; graph and three gauges; map switching only when no run is running\")",
+  startPeriod: "present",
+  offered: {
+    "rain-amount": ["light", "medium", "heavy", "extreme"],
+    "storm-length": ["short", "medium", "long", "very long"],
+    "starting-water-level": ["low", "medium", "high"],
+    "time-period": ["past", "present", "future"],
+  },
+  leveesAvailable: true,
+  leveesMax: 10,
+  leveesMaxByPeriod: { past: 0, present: 10, future: 10 },
+  displays: ["maps", "graph", "gauge1", "gauge2", "gauge3"],
+  flags: [
+    { kind: "note", field: "offered", text: "\"Free\" (D15) is read as every value the simulation has: open-page.json sets no extremeRain or veryLongStorm, so the upstream defaults (true, INV:84-85) offer Extreme and Very Long. a4p5 does not offer them; D15 names a4p5 only for its 10 levees." },
+    { kind: "note", field: "offered", text: "The map is switched with the simulation's own Time Period buttons (open-page.json `timePeriodButtons=true`; the named presets hide them). The simulation refuses a switch once a run has started, until Restart or Reload (docs/completion/018-M0.md section 3; docs/completion/018-P2.md)." },
+    { kind: "note", field: "leveesAvailable", text: "Levees: 10 on the present and future maps, none on the past map (the simulation's own presets). A map switch removes every placed levee (docs/completion/018-P2.md, measured)." },
+  ],
+} as const satisfies FloodOpenPageRow;

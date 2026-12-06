@@ -972,6 +972,36 @@ hand-merge them). What M0 measured, on page a2p1 unless said, and what it change
    them, or must set `timePeriodButtons=true`. **Not measured, and so P2's first task:** the host and record side of
    a switch (measured only on the simulation alone), and what happens to levees and the starting water level.
 
+## Amendment 2026-12-05 (P2), by the orchestrator (Claude Opus 5.5)
+
+Unit P2 is built on branch `flood-open` (commit `0ad6d8a`, note `docs/completion/018-P2.md`, data
+`docs/completion/018-P2-data/open-switch.json`). The orchestrator reran the activity suite there: 2822 passed,
+6 skipped (`d39e038`: 2813). What changes in this plan:
+
+1. **Map switching uses the simulation's own Time Period buttons** (the page sets `timePeriodButtons=true`), not a
+   control in our page's column. *Rejected:* a column control. It works only while the simulation's Maps tab is
+   shown, so it would mean opening that tab for the student (standing rule: "no tab is opened to make anything
+   possible") and adding a third press function to `reach-in.ts`. Every W14 row is also still draft. The W14 labels
+   are therefore unused for now. Listed for the owner at G1.
+2. **The open page lives in `apps/activity/src/sims/flooding-model/open-page.json` and `FLOOD_OPEN_PAGE_ROW`**, not in
+   `pages.json` and not as a tenth row of `FLOOD_PAGE_TABLE`. It is found through `SimPages.behindSwitch` with
+   `open=1`. Evidence: adding it to `pages.json` made `pedagogy-check` exit 1 (23 reveal-store problems) and
+   `test:scripts` fail 5 tests, because those read every page as a curriculum page. Params:
+   `preset=present`, `timePeriodButtons=true`, tabs maps, graph and three gauges.
+3. **A switch is refused from Start until Restart or Reload** (4 of 4 refused: 3 while running, 1 after a natural end
+   before Restart), which is stricter than D15's "only when no run is running". Accepted as the simulation's
+   behaviour.
+4. **A switch clears every levee without logging `LeveeRemoved`** (measured on present to past: the record kept 2
+   `LeveeAdded` and 0 `LeveeRemoved`; the next run's `SimulationStarted.levees` was `[]`). Rule for any unit that
+   turns facts, claims or statements on for the open page (F2's facts, `claims/fold.ts`, P3, P4, R1): a
+   `TimePeriodChanged` entry clears the levee state, and a run's levees come from its `SimulationStarted.levees`,
+   never from counting added and removed events. Not verified on future to present or present to future.
+5. **Not yet supported:** the open page with `facts=1`, `claims=1` or `statements=1`. `fold.ts` and the claims maps
+   know only the nine page ids. Whichever later unit first needs the open page with these switches adds it and
+   applies item 4. Not one of P2's Done-when metrics.
+6. For G1: "rain free" was built as every rain amount and storm length, including Extreme and Very Long. The owner has
+   not seen that reading.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).

@@ -97,7 +97,12 @@ export function resolveFrame(search: string, lookup: (key?: string | null) => Si
   const { adapter } = sim;
   const list = adapter.pages.list;
   const wanted = q.get("page");
-  const page = wanted === null ? list[0] : list.find((p) => p.id === wanted);
+  // Plan 018, unit P2: a page behind a switch exists only with `<param>=1`.
+  const page =
+    wanted === null
+      ? list[0]
+      : (list.find((p) => p.id === wanted) ??
+        adapter.pages.behindSwitch?.find((s) => s.page.id === wanted && q.get(s.param) === "1")?.page);
   if (page === undefined) {
     const known = list.map((p) => p.id).join(", ");
     return {
