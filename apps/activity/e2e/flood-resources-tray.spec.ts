@@ -168,6 +168,14 @@ test("RC1, RC2: a card arrives in the tray, Hazbot walks beside the tray and poi
     while (firstRow < node.length && Math.abs(topOf(firstRow) - top0) < 2) firstRow++;
     return { titlePx: px(t), linePx: px(p), firstRowChars: firstRow, titleTop: t.getBoundingClientRect().top - d.getBoundingClientRect().top };
   });
+  console.log(`RC2 large modal: ${JSON.stringify(v)} (viewport 1440x900: ${((100 * v.width) / 1440).toFixed(1)}% x ${((100 * v.height) / 900).toFixed(1)}%), text ${JSON.stringify(text)}`);
+  expect(v.width).toBeGreaterThanOrEqual(0.7 * 1440);
+  expect(v.height).toBeGreaterThanOrEqual(0.7 * 900);
+  expect(Math.abs(text.titlePx - 32)).toBeLessThanOrEqual(2);
+  expect(text.linePx).toBeGreaterThanOrEqual(22);
+  expect(text.linePx).toBeLessThanOrEqual(24);
+  expect(text.firstRowChars).toBeLessThanOrEqual(78);
+  expect(text.titleTop).toBeLessThanOrEqual(64);
   await expect.poll(async () => (await dispatched(page, "goHome")).length, { timeout: STEP_MS }).toBe(1);
   await page.waitForTimeout(800);
   await shot(page, "3-large-modal");
