@@ -1,7 +1,7 @@
 ---
 title: "feat: one common framework for every page affordance, across simulations and curricula (a generalized simulation-and-curriculum API; wildfire and flood retrofitted onto it; then sentence starters, the interface's evidence request and \"Why?\", brought-back claims, glosses, resource cards with a wildfire resource inventory, the open flood page, and the Lab model and Connected Bio declared)"
 type: feat
-status: DRAFT, awaiting the owner. Nothing in it has been started. It governs nothing until the owner approves it.
+status: APPROVED (2026-12-06; see section 6a), awaiting the owner. Nothing in it has been started. It governs nothing until the owner approves it.
 date: 2026-12-06
 ---
 
@@ -758,6 +758,23 @@ wording or student-facing content are the owner's alone: the machinery may be bu
 15. **OD15. The inspector's Ideas tab on flood.** **Best guess:** yes. **Proceed on the guess: yes.**
 
 ---
+
+## 6a. The owner's answers (2026-12-06, verbatim) and what they settle
+
+Put to the owner by the orchestrator: (1) "Wildfire's engine: should it eventually move onto the same offer-rules
+framework as flood? My guess is yes, as a later unit: it changes wildfire's behaviour, and the fixed replay value
+would need re-pinning with your approval." (2) "Open page: offer the statements of the curriculum pages that use the
+map in view, at the same moments a2p1 uses (seen-enough moments, pauses past the peak)." And the orchestrator's two
+changes to this draft: put `open-statements=1` and `nextpage=1` in the defaults for internal testing; and the
+two-engine question above. The owner: "yes on your recommendation for plan 019 questions."
+
+- **OD6 reversed:** wildfire moves onto the common situations framework (unit F4 is built), as a later unit after the
+  retrofit; it changes wildfire's behaviour, so its replay sha1 changes and the re-pin goes to the owner as a bail-out
+  ("bail out and report — do not decide") with the old and new values and the first differing entry.
+- **OD2 confirmed** as read in item 2 above ("at a2p1's moments" = the situations the table raises on a2p1).
+- **OD13 amended:** `open-statements=1` and `nextpage=1` join flood's defaults profile for internal testing (DF3).
+- **Status of this plan:** approved as drafted with these answers; no longer a draft. Student-facing content (OD3,
+  OD5, OD8, the words of OD10) still waits for the owner's approval, as section 6 says.
 
 ## 7. Standing rules, boundaries, bail-outs
 
