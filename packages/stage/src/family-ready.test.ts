@@ -172,6 +172,38 @@ describe("A4: entrances carry the character (sidecar travel)", () => {
     });
   }
 
+  // docs/completion/FAMILY-LANDING-FIX.md: the rabbit's entrance has no
+  // follow-up, so after landing enter-hop fades out over 0.2 s under the base
+  // clip. That fade is not a hop: the root must stay on the mark through it,
+  // at any frame rate (apps/activity/e2e/family.spec.ts allows 1 px).
+  for (const hz of [240, 120, 60, 30, 10]) {
+    it(`rabbit: stays on its mark after enter() resolves, while enter-hop fades out (${hz} frames a second)`, async () => {
+      const c = await load("rabbit");
+      const p = c.enter(900, 600);
+      let settled = false;
+      let value: boolean | undefined;
+      void p.then((v) => ((settled = true), (value = v)));
+      for (let i = 0; i < 4800 && !settled; i++) {
+        c.update(1 / hz);
+        await Promise.resolve();
+        await Promise.resolve();
+      }
+      expect({ settled, value }).toEqual({ settled: true, value: true });
+      const at = c.footPoint();
+      expect(Math.hypot(at.x - 900, at.y - 600)).toBeLessThan(1e-6);
+      let worst = 0;
+      for (let i = 0; i < hz; i++) {
+        c.update(1 / hz); // one second: the 0.2 s fade and well past it
+        const f = c.footPoint();
+        worst = Math.max(worst, Math.hypot(f.x - 900, f.y - 600));
+      }
+      if (process.env.FAMILY_LANDING_PRINT) console.log(`[family-landing] ${hz} Hz: worst drift ${worst.toFixed(3)} px, final x ${c.footPoint().x.toFixed(3)}`);
+      expect(worst).toBeLessThan(1);
+      // the fade is over: the entrance clip no longer plays, the base clip does
+      expect(c.actions["enter-hop"]!.getEffectiveWeight()).toBe(0);
+    });
+  }
+
   it("rabbit: play('hop-back') carries it back half a body width (0.6167 GLB units), and back means away from its facing", async () => {
     const c = await load("rabbit");
     c.faceToward(0); // face left (toward smaller x)
