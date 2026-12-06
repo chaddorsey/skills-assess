@@ -804,6 +804,30 @@ text "Add a note" link to the bottom of a card that doesn't yet have a note."
   `docs/completion/019-N1-shots/`; `saved-runs`, `replay`, `replay-exact`, `saved-probe`, `flood-saved-runs` pass
   UNEDITED; the standard gates; replay `2ffbf03f…` and H2 `49b21b12…` unchanged.
 
+## 6c. Feature N2: replay checkpoints, fast scrubbing both ways (the owner, 2026-12-06)
+
+Asked "How does wildfire save runs? Can they easily be scrubbed back and forth without re-running the simulation?",
+the owner was told: a saved item holds a recipe (seeds, start cells, tick lengths, inputs, a picture, a model-state
+digest), Replay recomputes it in a second frame, a forward seek advances, a backward seek "loads the record again and
+advances from the first tick" (`features/replay.ts`, K13), so a backward seek near a long run's end recomputes almost
+all of it; flood's model already keeps `simulation.snapshot()` every 6 model hours (`snapshots-manager.ts`). Recommended:
+checkpoints on the common replay viewer. The owner: "yes, add checkpoints after the notes feature".
+
+### N2 (after N1 is merged)
+
+- **Design:** the per-simulation replay member (RR1) gains optional `checkpoint()` / `restore(checkpoint)` on the
+  replay instance; the common viewer keeps checkpoints as a replay advances (every K ticks, a memory cap stated) and a
+  backward seek restores the nearest earlier checkpoint and advances from there; with no member, today's behaviour.
+  Flood: its own snapshots (`snapshot()` / `restoreSnapshot()`, plus the engine state a snapshot does not hold, found
+  and stated by the unit). Wildfire: a patch `patches/wildfire-model/0006-replay-checkpoints.patch` capturing what a
+  tick depends on (cells, the seeded draws' position, time), on 0005's pattern. Lab: later, with its seeding patch.
+- **Done when:** a backward seek to any tick gives the same model-state digest as a seek from tick 0 (unit test per
+  simulation, and in a spec at three points of one run on each simulation); the "exact" check at the last tick still
+  passes; `replay`, `replay-exact`, `saved-runs`, `saved-probe`, `flood-saved-runs`, `run-notes` pass UNEDITED; a
+  measured time for a backward seek from the end to the middle, before and after, written in the note; standard gates;
+  replay sha1 and H2 unchanged. **Bail-out:** a restored checkpoint does not reproduce the digest → report the first
+  differing tick, do not decide.
+
 ## 7. Standing rules, boundaries, bail-outs
 
 ### Standing rules (carried from plan 018, unchanged)
