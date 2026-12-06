@@ -12,13 +12,19 @@
 // Run lengths: a full flood run took 821-930 s headless on a loaded machine (docs/completion/S3.md), so each
 // run here is paused after RUN_TICKS ticks of the model rather than waiting for its natural end.
 //
+// Unit RR1b (the owner's placement, plan 018 "Amendment 2026-12-06 (owner: plan 019 answered; flood's saved-runs
+// shelf placement)"): the shelf sits directly under the thinking region ("What I think") at the column's full width.
+// Both tests check, at their viewport (1440x900, then 1280x800), that it does: under the thinking region, as wide as
+// it, clear of Hazbot's home, the simulation, the resource tray and the statement card; every card's words shown
+// whole (nothing cut off inside the card, the first card wholly inside the shelf's visible list). Test 2 poses an
+// approved statement (ST-F-005, as flood-statement.spec.ts does) so the card is open in the column beside the shelf.
+//
 // Pictures to docs/completion/018-RR1-shots/.
 import { mkdirSync } from "node:fs";
 import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
 
 const SIM = '[data-testid="sim-frame"]';
-const FLOOD_FRAME = "/sim/flooding-model/index.html";
 const URL_A2P1 = "/?sim=flooding-model&page=a2p1&defaults=on";
 const LOAD_MS = 900_000;
 const RUN_TICKS = 240;
@@ -85,12 +91,41 @@ async function openCard(page: Page, item: string): Promise<Locator> {
   return c;
 }
 
-test.use({ viewport: { width: 1440, height: 900 } });
+type Box = { x: number; y: number; width: number; height: number };
+const apart = (a: Box, b: Box): boolean => a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;
+const boxOf = async (l: Locator): Promise<Box | null> => ((await l.count()) > 0 && (await l.first().isVisible()) ? l.first().boundingBox() : null);
 
-test("flood A2P1, defaults on: run A saved, Restart, run B; Replay of run A reaches its last tick, exact", async ({ page }) => {
-  test.setTimeout(3_000_000);
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+// RR1b: where the shelf is, and that its cards are shown whole.
+async function checkShelf(page: Page, label: string): Promise<Record<string, unknown>> {
+  const shelf = (await boxOf(page.getByTestId("saved-runs")))!;
+  const thinking = (await boxOf(page.getByTestId("thinking-region")))!;
+  const home = (await boxOf(page.getByTestId("hazbot-home")))!;
+  const slot = (await boxOf(page.getByTestId("sim-slot")))!;
+  const tray = await boxOf(page.getByTestId("resource-tray"));
+  const card = await boxOf(page.getByTestId("statement-card"));
+  const vp = page.viewportSize()!;
+  expect(shelf, label).not.toBeNull();
+  expect(Math.abs(shelf.x - thinking.x), `${label}: the shelf's left edge is the thinking region's`).toBeLessThanOrEqual(1);
+  expect(Math.abs(shelf.width - thinking.width), `${label}: the shelf is as wide as the thinking region`).toBeLessThanOrEqual(1);
+  expect(shelf.y, `${label}: the shelf is under the thinking region`).toBeGreaterThanOrEqual(thinking.y + thinking.height);
+  expect(shelf.y - (thinking.y + thinking.height), `${label}: directly under it`).toBeLessThanOrEqual(12);
+  expect(apart(shelf, home), `${label}: clear of Hazbot's home`).toBe(true);
+  expect(apart(shelf, slot), `${label}: clear of the simulation`).toBe(true);
+  if (tray) expect(apart(shelf, tray), `${label}: clear of the tray`).toBe(true);
+  if (card) expect(apart(shelf, card), `${label}: clear of the statement card`).toBe(true);
+  expect(shelf.y + shelf.height, `${label}: inside the viewport`).toBeLessThanOrEqual(vp.height);
+  // Every card's words whole (no text cut off inside a card), and the first card wholly visible in the list.
+  const cut = await page.locator('[data-testid="saved-card"] .saved-card-words, [data-testid="saved-card"] .saved-card-body').evaluateAll((els) =>
+    els.filter((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1).map((e) => e.className),
+  );
+  expect(cut, `${label}: no card's words cut off`).toEqual([]);
+  const list = (await boxOf(page.getByTestId("saved-runs-shelf")))!;
+  const first = await boxOf(page.getByTestId("saved-card"));
+  if (first) expect(first.y + first.height, `${label}: the first card wholly inside the shelf`).toBeLessThanOrEqual(list.y + list.height + 1);
+  return { shelf, thinking, home, slot, tray, card, list, first };
+}
+
+async function boot(page: Page): Promise<FrameLocator> {
   await page.goto(URL_A2P1, { waitUntil: "commit" });
   const sim = page.frameLocator(SIM);
   const start = sim.locator('[data-testid="start-stop-button"]');
@@ -101,6 +136,17 @@ test("flood A2P1, defaults on: run A saved, Restart, run B; Replay of run A reac
   await expect(page.getByTestId("surface")).toHaveAttribute("data-saved", "flood");
   await expect(page.locator(".saved-runs")).toBeVisible();
   await page.waitForTimeout(2_000);
+  return sim;
+}
+
+test.describe("1440x900", () => {
+test.use({ viewport: { width: 1440, height: 900 } });
+
+test("flood A2P1, defaults on: run A saved, Restart, run B; Replay of run A reaches its last tick, exact", async ({ page }) => {
+  test.setTimeout(3_000_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const sim = await boot(page);
 
   // ---- Run A: the settings as the page opens them.
   const startA = await pressStart(page, sim);
@@ -115,6 +161,7 @@ test("flood A2P1, defaults on: run A saved, Restart, run B; Replay of run A reac
   await page.getByTestId("saved-runs-save-run").click();
   await expect.poll(async () => (await record(page)).find((e) => e.kind === "saved" && e.item === itemA) ?? null, { timeout: 60_000 }).not.toBeNull();
   await expect(card(page, itemA)).toBeVisible({ timeout: 60_000 });
+  notes.layoutSaved = await checkShelf(page, "run A saved");
   await shot(page, "01-run-a-saved");
 
   // ---- Restart; run B: heavy rain.
@@ -127,7 +174,12 @@ test("flood A2P1, defaults on: run A saved, Restart, run B; Replay of run A reac
   await pressPause(page, sim);
   const liveB = await liveRun(page);
   notes.runB = { ticks: liveB.ticks, time: liveB.time, started: startB.data };
+  notes.layoutB = await checkShelf(page, "run B paused");
   await shot(page, "02-run-b-paused");
+  // Run A's card opened: its whole body shown.
+  await openCard(page, itemA);
+  notes.layoutOpen = await checkShelf(page, "run A's card open");
+  await shot(page, "02b-card-open");
 
   // ---- Replay run A, to its last tick.
   const c = await openCard(page, itemA);
@@ -167,4 +219,47 @@ test("flood A2P1, defaults on: run A saved, Restart, run B; Replay of run A reac
   await expect(page.locator('[data-testid="replay-frame"]')).toHaveCount(0);
   expect(errors).toEqual([]);
   test.info().annotations.push({ type: "notes", description: JSON.stringify(notes) });
+});
+});
+
+test.describe("1280x800", () => {
+test.use({ viewport: { width: 1280, height: 800 } });
+
+test("flood A2P1, defaults on, 1280x800: the shelf under the thinking region, with the statement card open beside it", async ({ page }) => {
+  test.setTimeout(LOAD_MS + 2_400_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const sim = await boot(page);
+  notes.layoutEmpty800 = await checkShelf(page, "1280x800, empty shelf");
+  await shot(page, "05-1280x800-empty");
+
+  // A run to its natural end (a statement is posed only after a completed run: flood-statement.ts
+  // `floodPoseProblem`), saved.
+  const startA = await pressStart(page, sim);
+  await expect
+    .poll(async () => (await events(page, "SimulationEnded")).some((e) => e.seq > startA.seq && e.data?.reason === "ByItself"), { timeout: 1_800_000, intervals: [2000] })
+    .toBe(true);
+  const sessionId = (await record(page)).filter((e) => e.kind === "session" && e.seq < startA.seq).at(-1).sessionId as string;
+  const itemA = `run:${sessionId}:${startA.seq}`;
+  await expect(page.getByTestId("saved-runs-save-run")).toBeVisible({ timeout: 60_000 });
+  await page.getByTestId("saved-runs-save-run").click();
+  await expect(card(page, itemA)).toBeVisible({ timeout: 60_000 });
+  notes.layoutSaved800 = await checkShelf(page, "1280x800, a run saved");
+  await shot(page, "06-1280x800-run-saved");
+
+  // The statement card open in the column, posed through the debug handle as flood-statement.spec.ts poses it; with
+  // the profile's family a sibling poses it (the handle returns a promise of the posing).
+  notes.whyNot800 = await h(page, "statement.whyNot", "ST-F-005");
+  expect(notes.whyNot800, "ST-F-005 may be posed now").toBeNull();
+  await h(page, "statement.pose", "ST-F-005");
+  await expect(page.getByTestId("statement-card")).toBeVisible({ timeout: 120_000 });
+  await page.waitForTimeout(1_000);
+  notes.layoutStatement800 = await checkShelf(page, "1280x800, statement card open");
+  await shot(page, "07-1280x800-statement-card-open");
+  await openCard(page, itemA);
+  notes.layoutStatementOpen800 = await checkShelf(page, "1280x800, statement card and run card open");
+  await shot(page, "08-1280x800-statement-and-run-card-open");
+  expect(errors).toEqual([]);
+  test.info().annotations.push({ type: "notes", description: JSON.stringify(notes) });
+});
 });

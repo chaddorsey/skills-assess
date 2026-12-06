@@ -646,16 +646,51 @@
         font: 400 11.5px/1.3 system-ui, sans-serif;
         color: #2f2a24;
       }
-      /* Plan 018, unit RR1: flood's shelf (a flood page with our column:
-         statements=1 or facts=1). The same place as on wildfire, right of
-         Hazbot's home at the bottom of our column, below the thinking region;
-         Hazbot's home keeps its flood width (168 px), so the panel is
-         narrower and its cards sit one to a row. */
-      .surface[data-saved="flood"] .saved-runs {
-        width: 124px;
+      /* Plan 018, units RR1 and RR1b: flood's shelf (a flood page with our
+         column: statements=1 or facts=1). The owner (plan 018, "Amendment
+         2026-12-06 (owner: plan 019 answered; flood's saved-runs shelf
+         placement)"): under "What I think" in the left column. main.ts puts
+         the thinking region and the shelf in one stack, .surface-left, in the
+         column's top cell above Hazbot's home (which keeps its place and
+         168 px): the stack ends a gap above the home, so nothing in it
+         reaches Hazbot. The shelf takes the column's full width and the
+         height left below the thinking region (never less than
+         --saved-min-height); when the statement card makes the thinking
+         region taller than its share, the region scrolls, as it already did
+         at its own limit. The shelf's list of cards scrolls inside it as on
+         wildfire. Wildfire's shelf (above) is unchanged. */
+      .surface-left {
+        /* The heading, the save row and one closed card, whole. */
+        --saved-min-height: 230px;
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap);
+        height: calc(100% - var(--home-height) - var(--gap));
+        min-height: 0;
+        margin-left: 12px;
       }
-      .surface[data-saved="flood"] .saved-runs-shelf {
-        grid-template-columns: minmax(0, 1fr);
+      .surface-left > .surface-thinking {
+        flex: 0 1 auto;
+        align-self: stretch;
+        min-height: 0;
+        max-height: none;
+        margin-left: 0;
+      }
+      .surface-left .saved-runs-save {
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+      }
+      .surface-left > .saved-runs {
+        flex: 1 1 auto;
+        width: auto;
+        height: auto;
+        min-height: var(--saved-min-height);
+        margin-right: 0;
+        align-self: stretch;
       }
       .saved-runs-heading {
         flex: none;
