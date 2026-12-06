@@ -93,7 +93,7 @@ import { upgradeEntry } from "../evidence/upgrade";
 import { ideaState, type Ideas } from "../engine/state/ideas";
 import { floodRunData } from "../sims/flooding-model/run-data";
 import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
-import { deriveLiveReads } from "../sims/flooding-model/facts/seen-enough";
+import { floodPausedPastPeak } from "../sims/flooding-model/paused-past-peak";
 import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
@@ -158,25 +158,8 @@ export function floodRunOpen(entries: readonly EvidenceEntry[]): boolean {
 export const FLOOD_REVISIT_PARAM = "revisit";
 export const floodRevisitOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_REVISIT_PARAM) === "1";
 
-// Plan 018, D8 (approved; its strict reading, plan 018 "Amendment 2026-12-05 (H1)", `D8-strict`): whether the open run
-// is paused now and that pause's read is past the flood's peak (condition A, as T1's `paused-past-peak`). A pause is
-// SimulationStopped; a resume is SimulationStarted while the run is open (run-lifecycle.ts). The read is the page's
-// series at the pause (`time-course` with `readAt: "pause"`, written with `tiers=1`); with no such read, false.
-export function floodPausedPastPeak(entries: readonly EvidenceEntry[]): boolean {
-  const t = floodRunLifecycle.create();
-  let lastStop: number | null = null;
-  for (const e of entries) {
-    if (e.kind === "session") t.observeSession?.(e.seq); // plan 018, X1 Defect 1 (run-lifecycle.ts)
-    if (e.kind !== "student-event") continue;
-    t.observe(e.name, e.data, e.seq);
-    if (t.openSeq === null) lastStop = null;
-    else if (e.name === "SimulationStopped") lastStop = e.seq;
-    else if (e.name === "SimulationStarted") lastStop = null;
-  }
-  const open = t.openSeq;
-  if (open === null || lastStop === null) return false;
-  return deriveLiveReads(entries, "").reads.some((r) => r.how === "pause" && r.startedSeq === open && r.seq === lastStop && r.conditions.includes("A"));
-}
+// Plan 018, D8 (strict reading): sims/flooding-model/paused-past-peak.ts (moved there by unit SC1, unchanged).
+export { floodPausedPastPeak };
 
 export interface FloodPoseRules {
   // Amendment 19: with the opening switch on, amendment 11 does not apply.
@@ -350,9 +333,11 @@ export function mountFloodStatement(
         signWordings: FLOOD_SIGN_WORDINGS,
         triads: FLOOD_TRIADS,
         runOpen: floodRunOpen,
-        whyNot: (id) => floodPoseProblem(record.entries(), id, page, rules),
+        // Plan 018, SC1: a rule's triad at a pause past the peak (D8, strict), as a card's (`extra.pausedPastPeak`).
+        pausedPastPeak: floodPausedPastPeak,
+        whyNot: (id, extra) => floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),
         // Plan 018, FT2 (answer 1): a rival opens on this page through the triad only.
-        rivalWhyNot: (id) => floodTriadSignProblem(record.entries(), id, rules),
+        rivalWhyNot: (id, extra) => floodTriadSignProblem(record.entries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),
         targetOnPage: (id) => (FLOOD_STATEMENTS.find((s) => s.id === id)?.pages as readonly string[] | undefined)?.includes(page) === true,
       });
       triadPoser = triads;

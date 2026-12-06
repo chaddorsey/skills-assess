@@ -101,6 +101,17 @@
 // peak (the owner's T8, "never raised during a run"; the triad poser refuses an open run): it waits until the run
 // has ended or been cut (due no earlier than that entry's `at`), and at a leave with a run open it is held as a card
 // (D8). Its decision key is "R-triad:<triggerSeq>:<triad>" (two triads can be raised at one entry).
+//
+// Plan 018, unit SC1 (the plan's amendment "(triad timing; unit SC1: triad timing, G1-6, G1-13)"; the owner, verbatim:
+// "yes, make both changes"; docs/completion/018-SC1.md), replacing FT2's timing above:
+//  - a triad is due at a pause past the peak EXACTLY as a card is (D8 `pausedPastPeak`): it is blocked while a run is
+//    running, or open and not paused past the peak, and due no earlier than the entry at which the run stopped
+//    blocking cards; at a leave with a run still blocking it, it is held as a card (D8). The owner's T8 ("never
+//    during a run") is read as never while the run is playing. FT2's rule (blocked by any open run, due no earlier
+//    than the run's close) is kept as the option `triadWaitsForClose` (default false);
+//  - a triad goes AHEAD of a plain card when both are due for the visit's one card: in D5's "priority" order a triad
+//    sorts between R-revisit (1) and R-card (2) (FLOOD_TRIAD_ROW keeps its priority 2 as data); in "first-come" a
+//    triad sorts first among the candidates due at the same time.
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
@@ -164,6 +175,9 @@ export interface FloodSchedulerOptions {
   // "budget: two moves already this visit" and its delivery uses one of the moves). Default false (the owner's
   // answer 2 of 2026-12-06: resource offers do not count against maxMoves).
   readonly resourcesUseMoves?: boolean;
+  // Plan 018, unit SC1: FT2's triad timing, a triad blocked by any open run (even paused past the peak) and due no
+  // earlier than the run's close. Default false (the owner's "yes, make both changes": a triad is due as a card is).
+  readonly triadWaitsForClose?: boolean;
 }
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
@@ -185,6 +199,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const refusedUsesBudget = options.refusedUsesBudget === true;
   const maxResources = options.maxResources ?? 1;
   const resourcesUseMoves = options.resourcesUseMoves === true;
+  const triadWaitsForClose = options.triadWaitsForClose === true;
   // RC2: whether this candidate counts against (and uses) the visit's maxMoves.
   const usesMoves = (c: FloodCandidate): boolean => !isResource(c) || resourcesUseMoves;
   let page: string | null = null;
@@ -204,9 +219,12 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     if (r.running) return true;
     return r.open && !(dec.d8.pausedPastPeak && r.pastPeak);
   };
-  // Plan 018 FT2: a triad is blocked by any open run.
+  // Plan 018 FT2: a triad is blocked by any open run. SC1: only with `triadWaitsForClose`; otherwise as a card (D8).
   const isTriad = (c: FloodCandidate): boolean => c.row === "R-triad";
-  const blockedFor = (c: FloodCandidate): boolean => (isTriad(c) ? runOf(c.page).open : blockedPage(c.page));
+  const strictTriad = (c: FloodCandidate): boolean => triadWaitsForClose && isTriad(c);
+  const blockedFor = (c: FloodCandidate): boolean => (strictTriad(c) ? runOf(c.page).open : blockedPage(c.page));
+  // Plan 018 SC1: the order among candidates due together; a triad ahead of a plain card (between R-revisit and R-card).
+  const rank = (c: FloodCandidate): number => (isTriad(c) ? 1.5 : rowOf(c.row).priority);
   const key = (c: FloodCandidate) =>
     isResource(c) ? `${c.row}:${c.triggerSeq}:${c.resource ?? ""}` : isTriad(c) ? `${c.row}:${c.triggerSeq}:${c.triad ?? ""}` : `${c.row}:${c.triggerSeq}`;
   // A card, or a resource offer (RC1): waits while a run blocks it.
@@ -216,7 +234,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const dueOf = (x: Pending): number | null => {
     if (waitsForRun(x.c) && blockedFor(x.c)) return null;
     let t = Math.max(x.c.at, lastAct + dec.d4.quietMs);
-    if (waitsForRun(x.c)) t = Math.max(t, isTriad(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
+    if (waitsForRun(x.c)) t = Math.max(t, strictTriad(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
     return t;
   };
 
@@ -298,8 +316,8 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
 
   const deliver = (at: number, carry?: FloodCarry): FloodDecision[] => {
     const due = pend.map((x) => ({ x, t: dueOf(x) })).filter((d): d is { x: Pending; t: number } => d.t !== null && d.t <= at);
-    if (dec.d5 === "priority") due.sort((a, b) => rowOf(a.x.c.row).priority - rowOf(b.x.c.row).priority || a.t - b.t || a.x.order - b.x.order);
-    else due.sort((a, b) => a.t - b.t || Number(isResource(a.x.c)) - Number(isResource(b.x.c)) || a.x.c.at - b.x.c.at || a.x.c.row.localeCompare(b.x.c.row) || a.x.order - b.x.order);
+    if (dec.d5 === "priority") due.sort((a, b) => rank(a.x.c) - rank(b.x.c) || a.t - b.t || a.x.order - b.x.order);
+    else due.sort((a, b) => a.t - b.t || Number(isResource(a.x.c)) - Number(isResource(b.x.c)) || Number(!isTriad(a.x.c)) - Number(!isTriad(b.x.c)) || a.x.c.at - b.x.c.at || a.x.c.row.localeCompare(b.x.c.row) || a.x.order - b.x.order);
     const out: FloodDecision[] = [];
     const taken = new Set<Pending>();
     for (const { x, t } of due) {
@@ -357,6 +375,7 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
     ...(opts.refusedUsesBudget === undefined ? {} : { refusedUsesBudget: opts.refusedUsesBudget }),
     ...(opts.maxResources === undefined ? {} : { maxResources: opts.maxResources }),
     ...(opts.resourcesUseMoves === undefined ? {} : { resourcesUseMoves: opts.resourcesUseMoves }),
+    ...(opts.triadWaitsForClose === undefined ? {} : { triadWaitsForClose: opts.triadWaitsForClose }),
   });
   // Plan 018, unit RC1: the visit's page, for resource candidates (T1's page-entered).
   let page: string | null = null;

@@ -134,6 +134,9 @@
 // `taken` at the first answer to that posing; `superseded` if the showing fails, if a `rung` entry or another posing
 // comes first, or if a run starts with nothing picked (the signs come down then). Without `poseTriad` a pick of
 // pose:triad is refused `statement-refused` (the page has no triad poser).
+// Plan 018, unit SC1: with `rules.pausedPastPeak` (the situations' D8), the page's rule for the triad and its putting
+// up are asked with that allowance: a triad may come up while the open run is paused past the peak, as a card may;
+// such a triad's support is not superseded while that pause lasts, and is at the student's next Start (a resume).
 import {
   FLOOD_CLAIM_MAP,
   ACTION_SPECS,
@@ -168,6 +171,7 @@ import {
 } from "@hazbot/contracts";
 import { createValidator } from "../../actions/validate";
 import { buildFloodSnapshot, buildMomentMenus, checkMomentPick, checkPick, pointingTarget, type Carried, type PickCheck } from "../../sims/flooding-model/facts/snapshot";
+import { floodPausedPastPeak } from "../../sims/flooding-model/paused-past-peak";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
 import { createLadder, type Ladder } from "../ladder/index";
 import { FLOOD_LADDER_CEILING, FLOOD_LADDER_TARGET_TABLE, isFloodLadderTarget } from "../ladder/flood-targets";
@@ -204,8 +208,9 @@ export interface FloodPoser {
   poseBySibling?(id: string, supportSeq: number): Promise<{ readonly statementId: string; readonly posedSeq: number } | null>;
   // Plan 018, FT2 (only with triads=1 and a family): why triad `triad` may not be put up now, or null; and putting it up
   // with the rule's support (resolves true once the signs are up, false when nothing was shown).
-  triadWhyNot?(triad: string): string | null;
-  poseTriad?(triad: string, supportSeq: number): Promise<boolean>;
+  // Plan 018, SC1: `rules` (the situations' D8) lets a triad come up at a pause past the peak, as a card may.
+  triadWhyNot?(triad: string, rules?: FloodRulePoseRules): string | null;
+  poseTriad?(triad: string, supportSeq: number, rules?: FloodRulePoseRules): Promise<boolean>;
 }
 
 // Plan 018, S2: D8 (strict reading) for the situations' cards.
@@ -353,8 +358,9 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
 
   // Supports awaiting their uptake: support seq -> the posing's seq.
   const open = new Map<number, number>();
-  // Plan 018, FT2: a triad's support awaiting the student's pick (its posing), by support seq.
-  const triadOpen = new Set<number>();
+  // Plan 018, FT2: a triad's support awaiting the student's pick (its posing), by support seq. SC1: the value says
+  // whether it was put up at a pause past the peak (D8); then the pause does not supersede it, a resume does.
+  const triadOpen = new Map<number, boolean>();
   const uptake = (supportSeq: number, outcome: "taken" | "superseded") => {
     open.delete(supportSeq);
     triadOpen.delete(supportSeq);
@@ -363,11 +369,11 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
   const unsubscribeTriads = record.subscribe((e) => {
     if (triadOpen.size === 0) return;
     if (e.kind === "rung") {
-      for (const s of [...triadOpen]) uptake(s, "superseded");
+      for (const s of [...triadOpen.keys()]) uptake(s, "superseded");
       return;
     }
     if (e.kind === "statement" && e.response === null) {
-      for (const s of [...triadOpen]) {
+      for (const s of [...triadOpen.keys()]) {
         if (e.supportSeq === s) {
           triadOpen.delete(s);
           open.set(s, e.seq);
@@ -376,7 +382,11 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
       return;
     }
     // The signs come down at the next Start when nothing was picked (statement-family.ts).
-    if (e.kind === "student-event" && runIsOpen(record.entries())) for (const s of [...triadOpen]) uptake(s, "superseded");
+    // Plan 018, SC1: one put up at a pause past the peak is not superseded while that pause lasts (statement-family.ts).
+    if (e.kind === "student-event" && runIsOpen(record.entries())) {
+      const paused = [...triadOpen.values()].some((v) => v) && floodPausedPastPeak(record.entries());
+      for (const [s, atPause] of [...triadOpen]) if (!(atPause && paused)) uptake(s, "superseded");
+    }
   });
   const unsubscribe = record.subscribe((e) => {
     if (open.size === 0) return;
@@ -605,11 +615,13 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
       if (triad === undefined || !FLOOD_TRIADS.some((t) => t.id === triad && t.target === id)) return refuseRule(input, meta, "invalid-intent", `pose:triad for ${id} names no triad whose target it is (${shown(triad)})`);
       const p = opts.poser;
       if (!p || !p.poseTriad || !p.triadWhyNot) return refuseRule(input, meta, "statement-refused", "statement-refused: the page has no triad poser (triads=1 with family= is off)");
-      const problem = p.triadWhyNot(triad);
+      // Plan 018, SC1: the situations' D8 (a pause past the peak), as for a card.
+      const triadRules = opts.rules?.pausedPastPeak === true ? { pausedPastPeak: true } : undefined;
+      const problem = p.triadWhyNot(triad, triadRules);
       if (problem !== null) return refuseRule(input, meta, "statement-refused", `statement-refused: ${problem}`);
       const support = record.append({ kind: "support", intent: name, target: id, ladderRung: FLOOD_POSING_RUNG, source: "rules", presenter: "sibling", decisionKey: meta.decisionKey });
-      triadOpen.add(support.seq);
-      void p.poseTriad(triad, support.seq).then(
+      triadOpen.set(support.seq, triadRules !== undefined);
+      void p.poseTriad(triad, support.seq, triadRules).then(
         (ok) => {
           if (!ok && triadOpen.has(support.seq)) uptake(support.seq, "superseded");
         },

@@ -228,7 +228,9 @@ export const FLOOD_RESOURCE_ROW: FloodSituationRow = { id: "R-resource", situati
 // triads=1 with a family on the page; default never, so without it nothing here changes). Not a row of
 // FLOOD_SITUATION_ROWS (the table and its tests are unchanged, as RC1's R-resource). A card: one card of the budget,
 // priority 2 (the card's), the quiet interval, and NEVER while a run is open, not even paused past the peak
-// (flood-scheduler.ts; the triad poser refuses an open run). Two ways it is raised (T1 (a) and (c)):
+// (flood-scheduler.ts; the triad poser refuses an open run). Plan 018 SC1 (the owner: "yes, make both changes"): a
+// triad is now due at a pause past the peak exactly as a card is (D8), and it goes ahead of a plain card due at the
+// same time (the scheduler's order; its priority here stays 2). Two ways it is raised (T1 (a) and (c)):
 //  (a) IN PLACE OF AN R-CARD: the card's claim is the target of an unretired triad (FLOOD_TRIADS, authored order:
 //      the first that fits) and the student was at P2 or P3 for the claim on the page just BEFORE the moment's entry
 //      (unit F4's path position over the entries before it; read at the moment itself the claim is P4 or above,

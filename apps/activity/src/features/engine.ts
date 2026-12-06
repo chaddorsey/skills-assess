@@ -574,8 +574,9 @@ function mountFloodSituations(
     // Plan 018, FT2: only with triads=1 and a family (the flood card's triad poser).
     ...(fs.triads
       ? {
-          triadWhyNot: (triad: string) => fs.triads!.whyNot(triad)?.reason ?? null,
-          poseTriad: async (triad: string, supportSeq: number) => (await fs.triads!.pose(triad, { supportSeq })).ok,
+          // Plan 018, SC1: with the situations' D8 (`rules.pausedPastPeak`), a triad may come up at a pause past the peak.
+          triadWhyNot: (triad: string, rules?: { readonly pausedPastPeak: boolean }) => fs.triads!.whyNot(triad, rules?.pausedPastPeak === true ? { pausedPastPeak: true } : undefined)?.reason ?? null,
+          poseTriad: async (triad: string, supportSeq: number, rules?: { readonly pausedPastPeak: boolean }) => (await fs.triads!.pose(triad, { supportSeq, ...(rules?.pausedPastPeak === true ? { pausedPastPeak: true } : {}) })).ok,
         }
       : {}),
   };
