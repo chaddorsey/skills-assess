@@ -81,10 +81,12 @@ import {
   type MoveChannel,
   type MoveEntry,
   type PageSwitch,
+  type TransitionMenu,
 } from "@hazbot/contracts";
 import { affordancesOf, deriveAffordanceUse } from "./affordances";
 import { deriveExperiences } from "./experiences";
 import { deriveTransitionMenu } from "./menu";
+import { MOMENT_PAGE_REVEALS } from "./pick";
 import { deriveClaimsWithinReach } from "./reach";
 import { deriveClaimStates } from "./state";
 import { deriveLiveReads } from "../sims/flooding-model/facts/seen-enough";
@@ -112,6 +114,12 @@ export interface ClaimsInput {
   // Plan 014, D-D: the flood chooser is on; the menus offer flood moves'
   // `proposal` channel (G10 MenuOptions.floodProposals). Absent: as before.
   readonly floodProposals?: boolean;
+  // Plan 018, S1 (D10): the flood situations table is on; the menus carry its
+  // moves and its `rule` channel (G10 MenuOptions.floodRules). Absent: as
+  // before. A part built with it may name moves the schemas do not list
+  // (FLOOD_RULE_MOVES are not in MOVES): the unit that first carries such a
+  // part on a page (S2) names the schema it changes.
+  readonly floodRules?: boolean;
 }
 
 const heading = <P>(h: ClaimHeading<P>): ClaimSnapshotHeading<P> =>
@@ -158,6 +166,7 @@ export function buildClaimsPart(entries: readonly EvidenceEntry[], page: string 
     ...(input.switches ? { switches: input.switches } : {}),
     ...(input.moves ? { moves: input.moves } : {}),
     ...(input.floodProposals === true ? { floodProposals: true } : {}),
+    ...(input.floodRules === true ? { floodRules: true } : {}),
   };
   const part: ClaimsSnapshot = {
     sim: map.sim,
@@ -182,6 +191,38 @@ export function buildClaimsPart(entries: readonly EvidenceEntry[], page: string 
   };
   // Plain JSON (drops undefined, copies everything).
   return JSON.parse(JSON.stringify(part)) as ClaimsSnapshot;
+}
+
+// Plan 018, unit S1 (TD6): the menus of claims at a seen-enough moment, for
+// claims/pick.ts checkMomentPick. For each named claim (deduplicated, in the
+// order given) whose page fact is one a moment may use (MOMENT_PAGE_REVEALS:
+// in-full, in-part-only, separate-page-piece), its menu derived as the part's
+// menus are, with the menu option `atMoment` (only the within-reach assertion
+// skipped). A claim the page cannot reveal gets no menu. Not carried in any
+// snapshot; nothing here changes `buildClaimsPart`.
+export function buildMomentMenus(entries: readonly EvidenceEntry[], page: string | null, claims: readonly string[], input: ClaimsInput): TransitionMenu[] {
+  const { map, paths } = input;
+  const states = deriveClaimStates(entries, map)!;
+  const experiences = deriveExperiences(entries, map)!;
+  const reach = deriveClaimsWithinReach(map, paths, states, experiences, page);
+  const affordanceUse = deriveAffordanceUse(entries, map.sim);
+  const options = {
+    affordanceUse,
+    experiences,
+    atMoment: true,
+    ...(input.interest ? { interest: input.interest } : {}),
+    ...(input.switches ? { switches: input.switches } : {}),
+    ...(input.moves ? { moves: input.moves } : {}),
+    ...(input.floodProposals === true ? { floodProposals: true } : {}),
+    ...(input.floodRules === true ? { floodRules: true } : {}),
+  };
+  const out: TransitionMenu[] = [];
+  for (const id of [...new Set(claims)]) {
+    const facts = reach.claims.find((c) => c.id === id);
+    if (!facts || !MOMENT_PAGE_REVEALS.includes(facts.page.reveals)) continue;
+    out.push(deriveTransitionMenu(map, paths, reach, id, options));
+  }
+  return JSON.parse(JSON.stringify(out)) as TransitionMenu[];
 }
 
 // ---- The schema ------------------------------------------------------------------------
