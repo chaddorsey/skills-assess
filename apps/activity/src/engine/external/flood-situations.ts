@@ -531,7 +531,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
     t !== undefined && !t.retired && triadPoseable !== null && triadPoseable(p, t.id) && !once.has(`R-triad|${t.id}`) && !shownOf(seen).has(t.id);
   // T1 (a): the triad in place of the R-card for `claim` at the moment on entry `e`, or null.
   const triadInPlaceOf = (claim: string, e: EvidenceEntry, p: string): string | null => {
-    if (triadPoseable === null) return null;
+    if (triadPoseable === null || once.has(`R-card|${claim}`)) return null;
     const ts = FLOOD_TRIADS.filter((t) => t.target === claim && eligible(t, p));
     if (ts.length === 0) return null;
     const before = factsOf(
@@ -587,6 +587,9 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
       const t = triadInPlaceOf(claim, e, p);
       if (t !== null) {
         add(out, make(FLOOD_TRIAD_ROW, claim, e, p, { moment: { claim: m.claim }, triad: t }));
+        // The triad took the claim's card for this visit: a later moment of the claim on this visit raises neither
+        // another triad nor the card (as the R-card's own once-key would).
+        once.add(`R-card|${claim}`);
         return;
       }
       const pair = floodSignPair(claim, p);

@@ -67,6 +67,21 @@ describe("T1 (a): a triad in place of the card", () => {
   });
 });
 
+describe("one triad or card per claim per visit", () => {
+  it("a later moment on the same visit raises neither another triad for ST-F-032 (TR-F-04 and others are not its) nor its card: the candidates are the triads-off run's with ST-F-032's card replaced", () => {
+    const es = confoundedThenPaused((x) => {
+      idle(x, 30_000).resume().cut("restart", 150, prefixOf(LONG, 140));
+      idle(x, 30_000);
+      x.start({ rain: "light", storm: 1 }).pause(101, LONG);
+      idle(x, 30_000).tab("maps");
+    });
+    const on = run(es, ALL).candidates.map(cand);
+    const off = run(es).candidates.map(cand);
+    expect(on).toEqual(off.map((c) => (c === "R-card ST-F-032 @14" ? "R-triad ST-F-032 TR-F-05 @14" : c)));
+    expect(on.filter((c) => c.includes("ST-F-032"))).toEqual(["R-triad ST-F-032 TR-F-05 @14"]);
+  });
+});
+
 describe("T8: the budget", () => {
   it("never during a run, not even paused past the peak: the card of another claim goes at the pause, the triad waits for the cut and then takes no second card", () => {
     const r = run(confoundedThenPaused((x) => idle(x, 30_000).resume().cut("restart", 150, prefixOf(LONG, 140)) && idle(x, 30_000).tab("maps")), ALL);

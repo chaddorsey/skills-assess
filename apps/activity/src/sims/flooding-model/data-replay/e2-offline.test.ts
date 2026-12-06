@@ -9,6 +9,8 @@ import {
   FLOOD_PAGE_IDS,
   FLOOD_STATEMENTS,
   FLOOD_STORM_LENGTHS,
+  FLOOD_TRIAD_STATEMENTS,
+  FLOOD_TRIADS,
   type AffordanceUseFacts,
   type ClaimEvidenceStates,
   type ClaimHeading,
@@ -104,6 +106,29 @@ if (PRODUCT && ROOT && FIXES_LABEL === null) throw new Error("HAZBOT_E2_PRODUCT=
 // H2's pinned outputs are not touched). Without the switch nothing here changes.
 const RESOURCES = process.env.HAZBOT_E2_RESOURCES === "1";
 if (RESOURCES && ROOT && !PRODUCT) throw new Error("HAZBOT_E2_RESOURCES=1 needs HAZBOT_E2_PRODUCT=1 (plan 018 RC1: the measure runs on the product path)");
+// ---- Plan 018, unit FT2 (the measure, reported, not a gate): HAZBOT_E2_TRIADS=1 (needs HAZBOT_E2_PRODUCT=1) hands
+// the product's scaffold the triad rule (flood-situations.ts FLOOD_TRIAD_ROW): `triadPoseable` as the page's poser
+// decides it for a family of three (contracts FLOOD_TRIADS: the target a statement of the page; every sign in
+// FLOOD_TRIAD_STATEMENTS; no more signs than three siblings), and the facts' claim rows gain the two reads the rule
+// takes: `position.path` (the harness's own positionOf rules, with a moment counted once its time-course entry is in
+// the entries shown, so "before the moment" is read by seq as the product reads it) for every claim the page can
+// reveal, and `attested` (the harness's attestedBy). R-triad decisions are tallied apart (ft2-triads.json: raised,
+// delivered, suppressed by reason, by situation and by triad; counts only, no id) and never enter the move tables,
+// so e2-aggregates.json shows what the triads cost the other moves (a replaced R-card is not in the tables). Output
+// to analysis/e3-out/<fixes>+product+triads/ (H2's pinned outputs are not touched). Without the switch nothing here
+// changes.
+const TRIADS = process.env.HAZBOT_E2_TRIADS === "1";
+if (TRIADS && ROOT && !PRODUCT) throw new Error("HAZBOT_E2_TRIADS=1 needs HAZBOT_E2_PRODUCT=1 (plan 018 FT2: the measure runs on the product path)");
+if (TRIADS && RESOURCES) throw new Error("HAZBOT_E2_TRIADS=1 is measured alone (without HAZBOT_E2_RESOURCES)");
+// The page's family in the measure: three siblings (family=1).
+const FT2_FAMILY = 3;
+const ft2TriadPoseable = (page: string, id: string): boolean => {
+  const t = FLOOD_TRIADS.find((x) => x.id === id);
+  if (!t || t.retired || t.signs.length > FT2_FAMILY) return false;
+  const target = FLOOD_TRIAD_STATEMENTS.find((r) => r.id === t.target);
+  if (!target || !(target.pages as readonly string[]).includes(page)) return false;
+  return t.signs.every((x) => FLOOD_TRIAD_STATEMENTS.some((r) => r.id === x.ref));
+};
 // Reach's page fact depends only on the map and the page (reach.ts pageFact), so it is cached across students.
 const PAGE_REVEAL = new Map<string, string>();
 
@@ -309,7 +334,9 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
   it("runs the situations, triggers, budget, interface prompts and the chooser check; writes on the data side only", () => {
     const AN = path.join(ROOT!, "analysis");
     const recDir = path.join(AN, "records");
-    const outDir = FIXES_LABEL === null ? path.join(AN, "e2-out") : path.join(AN, "e3-out", PRODUCT ? `${FIXES_LABEL}+product${RESOURCES ? "+resources" : ""}` : FIXES_LABEL);
+    const outDir = FIXES_LABEL === null ? path.join(AN, "e2-out") : path.join(AN, "e3-out", PRODUCT ? `${FIXES_LABEL}+product${RESOURCES ? "+resources" : ""}${TRIADS ? "+triads" : ""}` : FIXES_LABEL);
+    // FT2 only: the triads' tallies (counts, no id).
+    const TR: Record<string, Record<string, number>> = {};
     // RC1 only: the resource offers' tallies (counts, no id).
     const RC: Record<string, Record<string, number>> = {};
     // H2 only: what the adapter did (counts, no id), written beside the aggregates, never into them.
@@ -914,7 +941,36 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
             if (s.t > t) continue;
             for (const c of Object.keys(s.claims)) (rows.get(c) ?? rows.set(c, []).get(c)!).push({ seq: -1e9 + n++, response: s.claims[c] === "asserted" ? "agree" : s.claims[c] === "denied" ? "disagree" : "wonder" });
           }
+          if (TRIADS) return triadRows(rows, t, page);
           return { page, claims: [...rows].map(([id, stances]) => ({ id, stances, kind: null, position: { pageCanReveal: false, path: null, position: null } })) } as unknown as FloodSituationFacts["claimTiers"];
+        };
+        // FT2: the triads delivered to this student so far (see `triadsShown` below).
+        const triadsDelivered = new Set<string>();
+        // FT2: the rows the triad rule reads (see the switch's header). `lastSeqOf` is set by `facts` before each call.
+        let lastSeqOf = 0;
+        const triadPath = (c: string, page: string, t: number): Position => {
+          if (attestedBy(c, t, page)) return "P6";
+          const ms = pendingMoments.filter((x) => x.m.claim === c && x.m.page === page && x.courseSeq <= lastSeqOf);
+          if (ms.length > 0) return ms.some((x) => x.m.attended) ? "P5" : "P4";
+          const rs = runsOn(page, t);
+          if (rs.length === 0) return "P0";
+          if (severalTogether(page, t)) return "P3";
+          const anySeen = rs.some((r) => (r.endSeq !== null && atOf(r.endSeq) <= t && r.seenAtEndA) || (r.pastPeakPauseSeq !== null && atOf(r.pastPeakPauseSeq) <= t));
+          return anySeen ? "P2" : "P1";
+        };
+        const triadRows = (rows: Map<string, { seq: number; response: string }[]>, t: number, page: string): FloodSituationFacts["claimTiers"] => {
+          const ids = [...new Set([...rows.keys(), ...MAP.claims.map((c) => c.id)])].sort();
+          const canReveal = PAGE_CLAIMS[page] ?? [];
+          return {
+            page,
+            claims: ids.map((id) => ({
+              id,
+              stances: rows.get(id) ?? [],
+              kind: null,
+              attested: PAGES.includes(page) && attestedBy(id, t, page) ? [{ harness: true }] : [],
+              position: { pageCanReveal: canReveal.includes(id), path: canReveal.includes(id) ? triadPath(id, page, t) : null, position: null },
+            })),
+          } as unknown as FloodSituationFacts["claimTiers"];
         };
         const seenEnoughOf = (es: readonly EvidenceEntry[], page: string): FloodSituationFacts["seenEnough"] => {
           const last = es[es.length - 1]?.seq ?? 0;
@@ -945,7 +1001,13 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         const scaffold = createFloodScaffold({
           ...(RESOURCES ? { resources: resourceOffers } : {}),
           seenEnough: seenEnoughOf,
-          facts: (es, page) => ({ seenEnough: seenEnoughOf(es, page), claimTiers: stanceRows(es[es.length - 1]?.at ?? 0, page) }),
+          facts: (es, page) => {
+            lastSeqOf = es[es.length - 1]?.seq ?? 0;
+            return { seenEnough: seenEnoughOf(es, page), claimTiers: stanceRows(es[es.length - 1]?.at ?? 0, page) };
+          },
+          // FT2: a delivered triad is put up on the live page (a showSigns in the record, which the rule reads as
+          // shown: once per student); the converted records hold none, so the harness tells the rule what it delivered.
+          ...(TRIADS ? { triadPoseable: ft2TriadPoseable, triadsShown: () => triadsDelivered } : {}),
           pageReveals: (page, claim) => pageRevealOf(claim, page) ?? null,
         });
         // Drive it; attribute decisions to harness visits.
@@ -962,6 +1024,19 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
               const k = !inVisit ? "outside a harness visit (not counted)" : d.outcome === "delivered" ? "delivered" : `${d.outcome}: ${d.why ?? ""}`;
               bump((RC.resourceDecisions ??= {}), k);
               if (inVisit) bump((RC[`offer:${c.resource}`] ??= {}), d.outcome === "delivered" ? "delivered" : `${d.outcome}: ${d.why ?? ""}`);
+              continue;
+            }
+            if (c.row === "R-triad") {
+              // FT2: tallied apart, never in the move tables.
+              const inVisit = cur !== null && PAGES.includes(c.page) && visits[cur]!.page === c.page;
+              const k = !inVisit ? "outside a harness visit (not counted)" : d.outcome === "delivered" ? "delivered" : `${d.outcome}: ${d.why ?? ""}`;
+              bump((TR.triadDecisions ??= {}), k);
+              if (inVisit) {
+                bump((TR[`situation:${c.situation}`] ??= {}), d.outcome === "delivered" ? "delivered" : `${d.outcome}: ${d.why ?? ""}`);
+                bump((TR[`triad:${c.triad}`] ??= {}), d.outcome === "delivered" ? "delivered" : `${d.outcome}: ${d.why ?? ""}`);
+                if (d.outcome === "delivered") bump((TR.deliveredByPage ??= {}), c.page);
+                if (d.outcome === "delivered" && c.triad !== undefined) triadsDelivered.add(c.triad);
+              }
               continue;
             }
             if (cur === null || !PAGES.includes(c.page) || visits[cur]!.page !== c.page) {
@@ -1443,6 +1518,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
     writeFileSync(path.join(outDir, "students.jsonl"), stu);
     if (PRODUCT) {
       writeFileSync(path.join(outDir, "h2-diag.json"), JSON.stringify(sorted(H2D), null, 2) + "\n");
+      if (TRIADS) writeFileSync(path.join(outDir, "ft2-triads.json"), JSON.stringify(sorted(Object.fromEntries(Object.entries(TR).map(([k, v]) => [k, sorted(v)]))), null, 2) + "\n");
       if (RESOURCES) writeFileSync(path.join(outDir, "rc1-resources.json"), JSON.stringify(sorted(Object.fromEntries(Object.entries(RC).map(([k, v]) => [k, sorted(v)]))), null, 2) + "\n");
       expect(out.cardsDuringRun).toBe(0);
     }
