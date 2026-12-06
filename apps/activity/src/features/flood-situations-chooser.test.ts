@@ -199,14 +199,15 @@ describe("the synthetic expectation for flood-situations.spec.ts (a2p1, Heavy, 3
     expect(source.status()).toEqual({ delivered: 1, refused: 1, suppressed: 0, pending: 0 });
   });
 
-  it("without opening=beside the card is refused by plan 007 amendment 11 (no run completed): no support, two action-rejected", () => {
+  // Plan 018 SC1, G1-6 (the owner: "yes"): this case asserted that amendment 11 refused ST-F-042's card ("no support,
+  // two action-rejected", the second "statement-refused: no run has been completed yet (plan 007 amendment 11)"). With
+  // situations=1 a run paused past the peak now lifts amendment 11, so the same record poses ST-F-042's card; amendment
+  // 11 still stands without situations=1 (flood-first-run-pause.test.ts).
+  it("(SC1, G1-6) without opening=beside, a run paused past the peak lifts plan 007 amendment 11 (no run completed): ST-F-042's card is posed; one action-rejected (ST-F-001, not of the page)", () => {
     const { r, c, pauseAt } = paused(ON);
     c.to(pauseAt + 20_000);
-    expect(of(r, "support")).toEqual([]);
-    expect(of(r, "action-rejected").map((e) => [e.action.proposal.pick.claim, e.reason])).toEqual([
-      ["ST-F-001", expect.stringMatching(/^pick-not-available: /)],
-      ["ST-F-042", "statement-refused: no run has been completed yet (plan 007 amendment 11)"],
-    ]);
+    expect(of(r, "support").map((s) => s.target)).toEqual(["ST-F-042"]);
+    expect(of(r, "action-rejected").map((e) => [e.action.proposal.pick.claim, e.reason])).toEqual([["ST-F-001", expect.stringMatching(/^pick-not-available: /)]]);
   });
 
   it("with refusedUsesBudget the refused card spends the visit's one card: no support", () => {

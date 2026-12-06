@@ -82,9 +82,14 @@ describe("one triad or card per claim per visit", () => {
   });
 });
 
+// Plan 018 SC1: these three cases are FT2's timing, kept behind the scheduler's option `triadWaitsForClose` (the
+// owner's "yes, make both changes" made a triad due at a pause past the peak as a card is, and ahead of a plain card:
+// flood-triad-timing.test.ts). Each case gained the option and "(triadWaitsForClose)" in its title; no expected value
+// changed.
+const FT2_TIMING = { ...ALL, triadWaitsForClose: true } as const;
 describe("T8: the budget", () => {
-  it("never during a run, not even paused past the peak: the card of another claim goes at the pause, the triad waits for the cut and then takes no second card", () => {
-    const r = run(confoundedThenPaused((x) => idle(x, 30_000).resume().cut("restart", 150, prefixOf(LONG, 140)) && idle(x, 30_000).tab("maps")), ALL);
+  it("(triadWaitsForClose) never during a run, not even paused past the peak: the card of another claim goes at the pause, the triad waits for the cut and then takes no second card", () => {
+    const r = run(confoundedThenPaused((x) => idle(x, 30_000).resume().cut("restart", 150, prefixOf(LONG, 140)) && idle(x, 30_000).tab("maps")), FT2_TIMING);
     expect(dec(r)).toEqual([
       "R-first-run:3 suppressed: did it unaided first (a run started)",
       "R-slider:5 suppressed: did it unaided first (a run started)",
@@ -94,21 +99,21 @@ describe("T8: the budget", () => {
     ]);
   });
 
-  it("with room in the budget (maxCards 3, maxMoves 4, as options) the two R-cards go at the pause and the triad is delivered after the run is cut and the quiet interval has passed", () => {
+  it("(triadWaitsForClose) with room in the budget (maxCards 3, maxMoves 4, as options) the two R-cards go at the pause and the triad is delivered after the run is cut and the quiet interval has passed", () => {
     const es = confoundedThenPaused((x) => idle(x, 30_000).resume().cut("restart", 150, prefixOf(LONG, 140)) && idle(x, 30_000).tab("maps"));
-    const r = run(es, { ...ALL, decisions: { d4: { maxCards: 3, maxMoves: 4 } } });
+    const r = run(es, { ...FT2_TIMING, decisions: { d4: { maxCards: 3, maxMoves: 4 } } });
     const t = r.decisions.find((d) => d.candidate.row === "R-triad")!;
     const cut = es.find((e) => e.kind === "student-event" && e.name === "SimulationEnded")!;
     expect([t.decisionKey, t.outcome]).toEqual(["R-triad:14:TR-F-05", "delivered"]);
     expect(t.at).toBeGreaterThanOrEqual(cut.at + 20_000);
   });
 
-  it("a leave with the run still open holds the triad as a card (D8) and offers it at the next entry to the page", () => {
+  it("(triadWaitsForClose) a leave with the run still open holds the triad as a card (D8) and offers it at the next entry to the page", () => {
     const es = confoundedThenPaused((x) => {
       idle(x, 30_000);
       x.rung("a2p2");
     });
-    const r = run(es, ALL);
+    const r = run(es, FT2_TIMING);
     expect(dec(r)).toContain("R-triad:14:TR-F-05 suppressed: held: offered at the next entry");
   });
 });

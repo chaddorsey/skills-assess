@@ -30,7 +30,8 @@ import { isFloodStudentAct, type FloodCandidate, type FloodSituationFacts, type 
 import { parseExport } from "../../../evidence/export";
 import { createResourceReader, FLOOD_RESOURCES } from "../../../features/resources";
 import { deriveFloodFacts } from "../facts/fold";
-import { createFloodRunTracker } from "../run-lifecycle";
+import { createFloodRunTracker, floodRunLifecycle } from "../run-lifecycle";
+import { deriveRunCores } from "../../../evidence/runs";
 
 // Plan 015, unit E2: the OFFLINE CHECK of the flood engine design
 // (docs/design/2026-12-05-flood-engine-and-scaffolding-design.md, as revised 2026-12-05 after the owner's answers,
@@ -126,6 +127,15 @@ if (RESOURCES && ROOT && !PRODUCT) throw new Error("HAZBOT_E2_RESOURCES=1 needs 
 const TRIADS = process.env.HAZBOT_E2_TRIADS === "1";
 if (TRIADS && ROOT && !PRODUCT) throw new Error("HAZBOT_E2_TRIADS=1 needs HAZBOT_E2_PRODUCT=1 (plan 018 FT2: the measure runs on the product path)");
 if (TRIADS && RESOURCES) throw new Error("HAZBOT_E2_TRIADS=1 is measured alone (without HAZBOT_E2_RESOURCES)");
+// ---- Plan 018, unit SC1, G1-6 (the measure, reported, not a gate): HAZBOT_E2_FIRSTRUN=1 (needs HAZBOT_E2_PRODUCT=1)
+// tallies the cards the product's scheduler delivers (R-card, R-revisit, R-suggest, and R-triad with
+// HAZBOT_E2_TRIADS=1) by whether the record had a completed run then (evidence/runs.ts deriveRunCores, as plan 007
+// amendment 11 reads it) and whether a run was open (flood's lifecycle): a card delivered before the first completed
+// run while a run is open is one the live page refused by amendment 11 before G1-6 (the harness does not model the
+// page's posing rules) and poses with situations=1 after it. Counts only, no id, to sc1-first-run.json; output to
+// analysis/e3-out/<fixes>+product[+triads]+firstrun/. Without the switch nothing here changes.
+const FIRSTRUN = process.env.HAZBOT_E2_FIRSTRUN === "1";
+if (FIRSTRUN && ROOT && !PRODUCT) throw new Error("HAZBOT_E2_FIRSTRUN=1 needs HAZBOT_E2_PRODUCT=1 (plan 018 SC1: the measure runs on the product path)");
 // The page's family in the measure: three siblings (family=1).
 const FT2_FAMILY = 3;
 const ft2TriadPoseable = (page: string, id: string): boolean => {
@@ -340,9 +350,11 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
   it("runs the situations, triggers, budget, interface prompts and the chooser check; writes on the data side only", () => {
     const AN = path.join(ROOT!, "analysis");
     const recDir = path.join(AN, "records");
-    const outDir = FIXES_LABEL === null ? path.join(AN, "e2-out") : path.join(AN, "e3-out", PRODUCT ? `${FIXES_LABEL}+product${RESOURCES ? (RESOURCES_PER_VISIT ? "+resources+per-visit" : "+resources") : ""}${TRIADS ? "+triads" : ""}` : FIXES_LABEL);
+    const outDir = FIXES_LABEL === null ? path.join(AN, "e2-out") : path.join(AN, "e3-out", PRODUCT ? `${FIXES_LABEL}+product${RESOURCES ? (RESOURCES_PER_VISIT ? "+resources+per-visit" : "+resources") : ""}${TRIADS ? "+triads" : ""}${FIRSTRUN ? "+firstrun" : ""}` : FIXES_LABEL);
     // FT2 only: the triads' tallies (counts, no id).
     const TR: Record<string, Record<string, number>> = {};
+    // SC1 only: cards delivered, by the record's completed runs and an open run then (counts, no id).
+    const FR: Record<string, Record<string, number>> = {};
     // RC1 only: the resource offers' tallies (counts, no id).
     const RC: Record<string, Record<string, number>> = {};
     // H2 only: what the adapter did (counts, no id), written beside the aggregates, never into them.
@@ -1024,9 +1036,19 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         let cur: number | null = null;
         const heldBy = new Map<string, number>();
         const slot = (i: number) => prod.get(i) ?? prod.set(i, { decided: [], heldOffered: 0, held: 0 }).get(i)!;
+        // SC1 (HAZBOT_E2_FIRSTRUN=1): the record's first completed run (amendment 11's reading), and flood's run
+        // lifecycle over the entries observed so far.
+        const firstEnd = FIRSTRUN ? (deriveRunCores(aug, floodRunLifecycle)[0]?.core.endedSeq ?? null) : null;
+        let completedSeen = false;
+        const frTracker = floodRunLifecycle.create();
         const take = (ds: readonly FloodDecision[]) => {
           for (const d of ds) {
             const c: FloodCandidate = d.candidate;
+            if (FIRSTRUN && c.card && d.outcome === "delivered" && cur !== null && PAGES.includes(c.page) && visits[cur]!.page === c.page) {
+              const k = completedSeen ? "after a completed run" : frTracker.openSeq !== null ? "before any completed run, a run open (paused past the peak)" : "before any completed run, no run open";
+              bump((FR[`delivered:${c.row}`] ??= {}), k);
+              bump((FR.deliveredCards ??= {}), k);
+            }
             if (c.row === "R-resource") {
               // RC1: tallied apart, never in the move tables.
               const inVisit = cur !== null && PAGES.includes(c.page) && visits[cur]!.page === c.page;
@@ -1072,6 +1094,11 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
           deliverBefore(e, isFloodStudentAct(e));
           const step = scaffold.observe(e);
           take(step.decisions);
+          if (FIRSTRUN) {
+            if (e.kind === "session") frTracker.observeSession?.(e.seq);
+            else if (e.kind === "student-event") frTracker.observe(e.name, e.data, e.seq);
+            if (e.seq === firstEnd) completedSeen = true;
+          }
           if (e.kind === "rung") {
             cur = visitOfRung.get(e.seq) ?? null;
             if (cur !== null) {
@@ -1532,6 +1559,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
     writeFileSync(path.join(outDir, "students.jsonl"), stu);
     if (PRODUCT) {
       writeFileSync(path.join(outDir, "h2-diag.json"), JSON.stringify(sorted(H2D), null, 2) + "\n");
+      if (FIRSTRUN) writeFileSync(path.join(outDir, "sc1-first-run.json"), JSON.stringify(sorted(Object.fromEntries(Object.entries(FR).map(([k, v]) => [k, sorted(v)]))), null, 2) + "\n");
       if (TRIADS) writeFileSync(path.join(outDir, "ft2-triads.json"), JSON.stringify(sorted(Object.fromEntries(Object.entries(TR).map(([k, v]) => [k, sorted(v)]))), null, 2) + "\n");
       if (RESOURCES) writeFileSync(path.join(outDir, "rc1-resources.json"), JSON.stringify(sorted(Object.fromEntries(Object.entries(RC).map(([k, v]) => [k, sorted(v)]))), null, 2) + "\n");
       expect(out.cardsDuringRun).toBe(0);

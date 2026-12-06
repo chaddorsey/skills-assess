@@ -134,6 +134,9 @@
 // `taken` at the first answer to that posing; `superseded` if the showing fails, if a `rung` entry or another posing
 // comes first, or if a run starts with nothing picked (the signs come down then). Without `poseTriad` a pick of
 // pose:triad is refused `statement-refused` (the page has no triad poser).
+// Plan 018, unit SC1: with `rules.pausedPastPeak` (the situations' D8), the page's rule for the triad and its putting
+// up are asked with that allowance: a triad may come up while the open run is paused past the peak, as a card may;
+// such a triad's support is not superseded while that pause lasts, and is at the student's next Start (a resume).
 import {
   FLOOD_CLAIM_MAP,
   ACTION_SPECS,
@@ -168,11 +171,12 @@ import {
 } from "@hazbot/contracts";
 import { createValidator } from "../../actions/validate";
 import { buildFloodSnapshot, buildMomentMenus, checkMomentPick, checkPick, pointingTarget, type Carried, type PickCheck } from "../../sims/flooding-model/facts/snapshot";
+import { floodPausedPastPeak } from "../../sims/flooding-model/paused-past-peak";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
 import { createLadder, type Ladder } from "../ladder/index";
 import { FLOOD_LADDER_CEILING, FLOOD_LADDER_TARGET_TABLE, isFloodLadderTarget } from "../ladder/flood-targets";
 import type { LadderDispatchHandle, LadderSubject } from "../ladder/ports";
-import { checkProposalPick, dispatchActions, recordable, settleRejected, validateActions, type ProposalResult } from "./propose";
+import { checkProposalPick, dispatchActions, recordable, settleRejected, validateActions, type ProposalHeld, type ProposalResult } from "./propose";
 
 // Plan 018, FT2: whether a flood run is open in the record (flood's lifecycle; features/flood-statement.ts floodRunOpen,
 // the same reading: engine/external does not import the page's modules).
@@ -204,8 +208,9 @@ export interface FloodPoser {
   poseBySibling?(id: string, supportSeq: number): Promise<{ readonly statementId: string; readonly posedSeq: number } | null>;
   // Plan 018, FT2 (only with triads=1 and a family): why triad `triad` may not be put up now, or null; and putting it up
   // with the rule's support (resolves true once the signs are up, false when nothing was shown).
-  triadWhyNot?(triad: string): string | null;
-  poseTriad?(triad: string, supportSeq: number): Promise<boolean>;
+  // Plan 018, SC1: `rules` (the situations' D8) lets a triad come up at a pause past the peak, as a card may.
+  triadWhyNot?(triad: string, rules?: FloodRulePoseRules): string | null;
+  poseTriad?(triad: string, supportSeq: number, rules?: FloodRulePoseRules): Promise<boolean>;
 }
 
 // Plan 018, S2: D8 (strict reading) for the situations' cards.
@@ -302,6 +307,10 @@ export interface FloodExternal {
   snapshot(menusFor?: readonly string[]): FloodSnapshot;
   // Never throws. Settles when the proposal's fate is in the record.
   propose(input: unknown): Promise<FloodProposalResult>;
+  // Plan 018, unit SC1 (G1-13): as `propose`, except that a proposal stopped only by the quiet interval (a ladder start
+  // refused `quiet-interval`, with flood-ladder=1; nothing else on flood has a quiet interval) is held: nothing is
+  // recorded, and the proposer hands it again at `until` (propose.ts ProposalHeld).
+  proposeOrHold(input: unknown): Promise<FloodProposalResult | ProposalHeld>;
   // Plan 018, S2: a rule's proposal from the situations table. Never throws; synchronous.
   carryRule(input: { readonly pick: MenuPick; readonly intent?: unknown; readonly actions?: readonly unknown[] }, meta: FloodRuleMeta): FloodRuleResult;
   // Plan 018, L2: the flood ladder's state (plain JSON), or null without the option `ladder`.
@@ -353,8 +362,9 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
 
   // Supports awaiting their uptake: support seq -> the posing's seq.
   const open = new Map<number, number>();
-  // Plan 018, FT2: a triad's support awaiting the student's pick (its posing), by support seq.
-  const triadOpen = new Set<number>();
+  // Plan 018, FT2: a triad's support awaiting the student's pick (its posing), by support seq. SC1: the value says
+  // whether it was put up at a pause past the peak (D8); then the pause does not supersede it, a resume does.
+  const triadOpen = new Map<number, boolean>();
   const uptake = (supportSeq: number, outcome: "taken" | "superseded") => {
     open.delete(supportSeq);
     triadOpen.delete(supportSeq);
@@ -363,11 +373,11 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
   const unsubscribeTriads = record.subscribe((e) => {
     if (triadOpen.size === 0) return;
     if (e.kind === "rung") {
-      for (const s of [...triadOpen]) uptake(s, "superseded");
+      for (const s of [...triadOpen.keys()]) uptake(s, "superseded");
       return;
     }
     if (e.kind === "statement" && e.response === null) {
-      for (const s of [...triadOpen]) {
+      for (const s of [...triadOpen.keys()]) {
         if (e.supportSeq === s) {
           triadOpen.delete(s);
           open.set(s, e.seq);
@@ -376,7 +386,11 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
       return;
     }
     // The signs come down at the next Start when nothing was picked (statement-family.ts).
-    if (e.kind === "student-event" && runIsOpen(record.entries())) for (const s of [...triadOpen]) uptake(s, "superseded");
+    // Plan 018, SC1: one put up at a pause past the peak is not superseded while that pause lasts (statement-family.ts).
+    if (e.kind === "student-event" && runIsOpen(record.entries())) {
+      const paused = [...triadOpen.values()].some((v) => v) && floodPausedPastPeak(record.entries());
+      for (const [s, atPause] of [...triadOpen]) if (!(atPause && paused)) uptake(s, "superseded");
+    }
   });
   const unsubscribe = record.subscribe((e) => {
     if (open.size === 0) return;
@@ -462,7 +476,9 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     pick: MenuPick,
     source: "model" | "rules",
     decisionKey: string | null,
-  ): { ok: true; target: FloodLadderTargetId; episode: number; rung: LadderRung; supportSeq: number | null } | { ok: false; code: string; reason: string; stage: "proposal" | "ladder" } {
+    // Plan 018 SC1 (G1-13): a quiet-interval refusal is held (nothing recorded) instead of refused.
+    hold = false,
+  ): { ok: true; target: FloodLadderTargetId; episode: number; rung: LadderRung; supportSeq: number | null } | { ok: false; code: string; reason: string; stage: "proposal" | "ladder" } | ProposalHeld {
     const reject = (code: string, reason: string, stage: "proposal" | "ladder") => {
       record.append({
         kind: "action-rejected",
@@ -486,21 +502,24 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
       { name: i.name as IntentName, target, rung: i.rung },
       { fade: true, ceiling: FLOOD_LADDER_CEILING, source, ...(decisionKey !== null ? { decisionKey } : {}) },
     );
+    if (!started.ok && hold && started.reason === "quiet-interval" && started.until !== undefined) {
+      return { ok: false, held: true, until: started.until, form: "intent", stage: "ladder", code: "quiet-interval", reason: `held: ladder ${started.reason}: ${started.detail}` };
+    }
     if (!started.ok) return reject(started.reason, `ladder ${started.reason}: ${started.detail}`, "ladder");
     const st = ladder!.state();
     const ep = st.open !== null && st.open.id === started.episode ? st.open : st.last !== null && st.last.id === started.episode ? st.last : null;
     return { ok: true, target, episode: started.episode, rung: started.rung, supportSeq: ep?.supportSeqs[0] ?? null };
   }
 
-  function ladderProposal(input: Record<string, unknown>): FloodProposalResult {
+  function ladderProposal(input: Record<string, unknown>, hold = false): FloodProposalResult | ProposalHeld {
     const entries = record.entries();
     const raw = input.pick as Record<string, unknown>;
     const claim = typeof raw.claim === "string" && FLOOD_CLAIM_MAP.claims.some((c) => c.id === raw.claim) ? [raw.claim] : [];
     const part = buildFloodSnapshot(entries, page, { ...claimsInput(claim), moves: LADDER_PROPOSAL_MOVES }).claims!;
     const checked = checkPick(part, input.pick, carriedOf(input as { intent?: unknown; actions?: readonly unknown[] }), LADDER_PROPOSAL_MOVES, "proposal");
     if (!checked.ok) return refuse(input, checked.code, checked.reason, input.intent !== undefined ? "intent" : input.actions !== undefined ? "actions" : null);
-    const r = startLadder(input, checked.pick, "model", null);
-    if (!r.ok) return { ok: false, form: "intent", stage: r.stage, code: r.code, reason: r.reason };
+    const r = startLadder(input, checked.pick, "model", null, hold);
+    if (!r.ok) return "held" in r ? r : { ok: false, form: "intent", stage: r.stage, code: r.code, reason: r.reason };
     return { ok: true, form: "ladder", target: r.target, episode: r.episode, rung: r.rung, supportSeq: r.supportSeq, pick: checked.pick };
   }
 
@@ -533,13 +552,13 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     return { ok: true, form: "intent", statementId: id, supportSeq: support.seq, posedSeq: posed.posedSeq, rung: FLOOD_POSING_RUNG, pick };
   }
 
-  async function proposeUnsafe(input: unknown): Promise<FloodProposalResult> {
+  async function proposeUnsafe(input: unknown, hold = false): Promise<FloodProposalResult | ProposalHeld> {
     if (!isPlain(input)) return refuse(input, "not-an-object", `a proposal must be an object, got ${shown(input)}`, null);
     if (input.pick === undefined) return refuse(input, "invalid-pick", "a flood proposal must carry pick {claim, move}", null);
     const extra = Object.keys(input).filter((k) => !KEYS.has(k));
     if (extra.length > 0) return refuse(input, "unknown-key", `unknown key(s): ${extra.map(shown).join(", ")}`, null);
     // Plan 018, L2: a ladder move, only with the ladder on (without it, the move is in no moves table: refused below).
-    if (isLadderPick(input.pick)) return ladderProposal(input);
+    if (isLadderPick(input.pick)) return ladderProposal(input, hold);
     const checked = checkProposalPick(partForPick(input.pick), input);
     if (!checked.ok) return refuse(input, checked.code, checked.reason, checked.form === null ? null : checked.form);
     const pick = input.pick as Record<string, unknown>;
@@ -605,11 +624,13 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
       if (triad === undefined || !FLOOD_TRIADS.some((t) => t.id === triad && t.target === id)) return refuseRule(input, meta, "invalid-intent", `pose:triad for ${id} names no triad whose target it is (${shown(triad)})`);
       const p = opts.poser;
       if (!p || !p.poseTriad || !p.triadWhyNot) return refuseRule(input, meta, "statement-refused", "statement-refused: the page has no triad poser (triads=1 with family= is off)");
-      const problem = p.triadWhyNot(triad);
+      // Plan 018, SC1: the situations' D8 (a pause past the peak), as for a card.
+      const triadRules = opts.rules?.pausedPastPeak === true ? { pausedPastPeak: true } : undefined;
+      const problem = p.triadWhyNot(triad, triadRules);
       if (problem !== null) return refuseRule(input, meta, "statement-refused", `statement-refused: ${problem}`);
       const support = record.append({ kind: "support", intent: name, target: id, ladderRung: FLOOD_POSING_RUNG, source: "rules", presenter: "sibling", decisionKey: meta.decisionKey });
-      triadOpen.add(support.seq);
-      void p.poseTriad(triad, support.seq).then(
+      triadOpen.set(support.seq, triadRules !== undefined);
+      void p.poseTriad(triad, support.seq, triadRules).then(
         (ok) => {
           if (!ok && triadOpen.has(support.seq)) uptake(support.seq, "superseded");
         },
@@ -689,7 +710,21 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     },
     async propose(input) {
       try {
-        return await proposeUnsafe(input);
+        return (await proposeUnsafe(input)) as FloodProposalResult;
+      } catch (e) {
+        return {
+          ok: false,
+          form: null,
+          stage: "proposal",
+          code: "not-an-object",
+          reason: `not-an-object: the proposal could not be handled (${e instanceof Error ? e.message.slice(0, 100) : "error"})`,
+        };
+      }
+    },
+    // Plan 018 SC1 (G1-13).
+    async proposeOrHold(input) {
+      try {
+        return await proposeUnsafe(input, true);
       } catch (e) {
         return {
           ok: false,

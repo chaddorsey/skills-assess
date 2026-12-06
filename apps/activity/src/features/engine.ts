@@ -44,7 +44,7 @@ import { SOMETHING_ELSE, CARD_WORDS, type QuestionOption } from "../engine/polic
 import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
 import type { StatementPoser } from "./statement";
-import { floodStatementsOn, type FloodStatement } from "./flood-statement";
+import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type FloodStatement } from "./flood-statement";
 import { pauseForViewer } from "./replay";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
@@ -321,6 +321,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
         // Plan 005, V8: its debounce waits out the replay viewer too.
         schedule: paused.schedule,
         debounceMs: ENGINE_TIMING.debounceMs,
+        // Plan 018, SC1 (G1-13, the owner's "yes"): a proposal stopped only by the quiet interval is held until it ends.
+        hold: { now: Date.now },
       });
     }
   } else if (model.kind === "invalid") {
@@ -400,8 +402,8 @@ export type FloodChooserState =
 // (FLOOD_SCAFFOLD_DEFAULTS); D8 (a card at a pause past the peak) reaches the
 // card's posing rules here. Without `situations=1` nothing of this exists and
 // the recorded path below is exactly as before.
-export const FLOOD_SITUATIONS_PARAM = "situations";
-export const floodSituationsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_SITUATIONS_PARAM) === "1";
+// Plan 018, SC1: defined in features/flood-statement.ts (the card's rules read it for G1-6), re-exported here.
+export { FLOOD_SITUATIONS_PARAM, floodSituationsOn };
 
 // facts=1 and tiers=1, read as features/flood-facts.ts reads them (floodFactsOn, floodTiersOn); not imported, because
 // that module reaches the simulation host, which a page without a simulation frame (and engine.test.ts) cannot load.
@@ -511,6 +513,8 @@ export function mountFloodChooser(
     },
     debounceMs: ENGINE_TIMING.debounceMs,
     triggers: createFloodTriggerReader,
+    // Plan 018, SC1 (G1-13, the owner's "yes"): a proposal stopped only by the quiet interval is held until it ends.
+    hold: { now: Date.now },
   });
   const name = model.name;
   const status = () => {
@@ -574,8 +578,9 @@ function mountFloodSituations(
     // Plan 018, FT2: only with triads=1 and a family (the flood card's triad poser).
     ...(fs.triads
       ? {
-          triadWhyNot: (triad: string) => fs.triads!.whyNot(triad)?.reason ?? null,
-          poseTriad: async (triad: string, supportSeq: number) => (await fs.triads!.pose(triad, { supportSeq })).ok,
+          // Plan 018, SC1: with the situations' D8 (`rules.pausedPastPeak`), a triad may come up at a pause past the peak.
+          triadWhyNot: (triad: string, rules?: { readonly pausedPastPeak: boolean }) => fs.triads!.whyNot(triad, rules?.pausedPastPeak === true ? { pausedPastPeak: true } : undefined)?.reason ?? null,
+          poseTriad: async (triad: string, supportSeq: number, rules?: { readonly pausedPastPeak: boolean }) => (await fs.triads!.pose(triad, { supportSeq, ...(rules?.pausedPastPeak === true ? { pausedPastPeak: true } : {}) })).ok,
         }
       : {}),
   };

@@ -61,6 +61,11 @@
 //    strict reading, as `revisit` already uses it), set only by the flood situations table's cards (features/engine.ts
 //    mountFloodChooser with situations=1). Absent, the page's posing rules are exactly as before; the debug handle
 //    passes none.
+//  - Plan 018, unit SC1, G1-6 (the owner: "yes"; docs/completion/018-SC1.md): with `situations=1` on the page, a card
+//    asked for with `extra.pausedPastPeak` (the situations' cards and triads, and a revisit) while the open run is
+//    paused past the peak is not refused by amendment 11 (`FloodPoseRules.pauseLiftsFirstRun`). Without
+//    `situations=1`, or without the allowance (the debug handle, a recorded proposal, a sibling's posing), amendment 11
+//    stands as above.
 //  - Plan 018, unit FS1 (docs/completion/018-FS1.md; plan 018 "Amendment 2026-12-06", FS1): with `signs=1` AND a
 //    family on the page (`family=`, at least one sibling), every flood statement the page poses (the debug handle, a
 //    recorded proposal, the situations table) is posed by a sibling holding a sign, exactly as wildfire's family path
@@ -93,7 +98,7 @@ import { upgradeEntry } from "../evidence/upgrade";
 import { ideaState, type Ideas } from "../engine/state/ideas";
 import { floodRunData } from "../sims/flooding-model/run-data";
 import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
-import { deriveLiveReads } from "../sims/flooding-model/facts/seen-enough";
+import { floodPausedPastPeak } from "../sims/flooding-model/paused-past-peak";
 import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
@@ -158,25 +163,13 @@ export function floodRunOpen(entries: readonly EvidenceEntry[]): boolean {
 export const FLOOD_REVISIT_PARAM = "revisit";
 export const floodRevisitOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_REVISIT_PARAM) === "1";
 
-// Plan 018, D8 (approved; its strict reading, plan 018 "Amendment 2026-12-05 (H1)", `D8-strict`): whether the open run
-// is paused now and that pause's read is past the flood's peak (condition A, as T1's `paused-past-peak`). A pause is
-// SimulationStopped; a resume is SimulationStarted while the run is open (run-lifecycle.ts). The read is the page's
-// series at the pause (`time-course` with `readAt: "pause"`, written with `tiers=1`); with no such read, false.
-export function floodPausedPastPeak(entries: readonly EvidenceEntry[]): boolean {
-  const t = floodRunLifecycle.create();
-  let lastStop: number | null = null;
-  for (const e of entries) {
-    if (e.kind === "session") t.observeSession?.(e.seq); // plan 018, X1 Defect 1 (run-lifecycle.ts)
-    if (e.kind !== "student-event") continue;
-    t.observe(e.name, e.data, e.seq);
-    if (t.openSeq === null) lastStop = null;
-    else if (e.name === "SimulationStopped") lastStop = e.seq;
-    else if (e.name === "SimulationStarted") lastStop = null;
-  }
-  const open = t.openSeq;
-  if (open === null || lastStop === null) return false;
-  return deriveLiveReads(entries, "").reads.some((r) => r.how === "pause" && r.startedSeq === open && r.seq === lastStop && r.conditions.includes("A"));
-}
+// Plan 018, D8 (strict reading): sims/flooding-model/paused-past-peak.ts (moved there by unit SC1, unchanged).
+export { floodPausedPastPeak };
+
+// Plan 018, unit S2's switch (features/engine.ts FLOOD_SITUATIONS_PARAM, which re-exports these): the situations table
+// as the flood chooser's source. Defined here so the card's rules can read it (features/engine.ts imports this module).
+export const FLOOD_SITUATIONS_PARAM = "situations";
+export const floodSituationsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_SITUATIONS_PARAM) === "1";
 
 export interface FloodPoseRules {
   // Amendment 19: with the opening switch on, amendment 11 does not apply.
@@ -184,6 +177,18 @@ export interface FloodPoseRules {
   // Plan 018, D8 (strict reading): an open run paused past the peak does not hold the card. Absent or false, any open
   // run holds it, as before. Only a revisit (unit I4) sets it today.
   readonly pausedPastPeak?: boolean;
+  // Plan 018, unit SC1, G1-6 (the owner: "yes", the recommendation of docs/completion/018-G1.md item 6): with
+  // `situations=1` on the page, D8's strict reading lifts amendment 11 too: a card asked for with `pausedPastPeak`
+  // while the open run is paused past the peak is not refused for "no run has been completed yet". Set from the
+  // page's switch only (mountFloodStatement); absent or false (no situations=1), amendment 11 stands.
+  readonly pauseLiftsFirstRun?: boolean;
+}
+
+// Plan 018, SC1 (G1-6): whether amendment 11 refuses now: no completed run, the opening switch off, and not lifted by a
+// run paused past the peak (situations=1 with D8 asked for).
+function firstRunRefuses(entries: readonly EvidenceEntry[], rules: FloodPoseRules): boolean {
+  if (rules.beforeFirstRun || deriveRunCores(entries, floodRunLifecycle).length > 0) return false;
+  return !(rules.pauseLiftsFirstRun === true && rules.pausedPastPeak === true && floodPausedPastPeak(entries));
 }
 
 // Why statement `id` may not be posed on flood page `page` now, or null when
@@ -193,9 +198,7 @@ export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown,
   if (row === undefined) return `${String(id)} is not an approved flood statement`;
   if (!(row.pages as readonly string[]).includes(page)) return `${row.id} is not a statement of this page (${page})`;
   if (floodRunOpen(entries) && !(rules.pausedPastPeak === true && floodPausedPastPeak(entries))) return "a run is in progress";
-  if (!rules.beforeFirstRun && deriveRunCores(entries, floodRunLifecycle).length === 0) {
-    return "no run has been completed yet (plan 007 amendment 11)";
-  }
+  if (firstRunRefuses(entries, rules)) return "no run has been completed yet (plan 007 amendment 11)";
   return null;
 }
 
@@ -206,9 +209,7 @@ export function floodTriadSignProblem(entries: readonly EvidenceEntry[], id: unk
   const row = typeof id === "string" ? FLOOD_TRIAD_STATEMENTS.find((s) => s.id === id) : undefined;
   if (row === undefined) return `${String(id)} is not an approved flood statement or proposal`;
   if (floodRunOpen(entries) && !(rules.pausedPastPeak === true && floodPausedPastPeak(entries))) return "a run is in progress";
-  if (!rules.beforeFirstRun && deriveRunCores(entries, floodRunLifecycle).length === 0) {
-    return "no run has been completed yet (plan 007 amendment 11)";
-  }
+  if (firstRunRefuses(entries, rules)) return "no run has been completed yet (plan 007 amendment 11)";
   return null;
 }
 
@@ -312,7 +313,8 @@ export function mountFloodStatement(
     ...(signs ? { signWordings: FLOOD_SIGN_WORDINGS } : {}),
   });
   const form = openingForm(search);
-  const rules: FloodPoseRules = { beforeFirstRun: form === "modal" || form === "beside" };
+  // Plan 018, SC1 (G1-6): with situations=1, a run paused past the peak lifts amendment 11 for the rules' cards.
+  const rules: FloodPoseRules = { beforeFirstRun: form === "modal" || form === "beside", ...(floodSituationsOn(search) ? { pauseLiftsFirstRun: true } : {}) };
   const whyNot = (id: unknown, extra?: FloodPoseExtra): string | null =>
     floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules);
   const pose = (id: unknown, supportSeq: number | null = null, extra?: FloodPoseExtra) => (whyNot(id, extra) === null ? card.pose(id as string, supportSeq) : null);
@@ -350,9 +352,11 @@ export function mountFloodStatement(
         signWordings: FLOOD_SIGN_WORDINGS,
         triads: FLOOD_TRIADS,
         runOpen: floodRunOpen,
-        whyNot: (id) => floodPoseProblem(record.entries(), id, page, rules),
+        // Plan 018, SC1: a rule's triad at a pause past the peak (D8, strict), as a card's (`extra.pausedPastPeak`).
+        pausedPastPeak: floodPausedPastPeak,
+        whyNot: (id, extra) => floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),
         // Plan 018, FT2 (answer 1): a rival opens on this page through the triad only.
-        rivalWhyNot: (id) => floodTriadSignProblem(record.entries(), id, rules),
+        rivalWhyNot: (id, extra) => floodTriadSignProblem(record.entries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),
         targetOnPage: (id) => (FLOOD_STATEMENTS.find((s) => s.id === id)?.pages as readonly string[] | undefined)?.includes(page) === true,
       });
       triadPoser = triads;

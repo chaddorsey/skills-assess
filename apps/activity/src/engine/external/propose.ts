@@ -112,6 +112,24 @@ export type ProposalResult =
   // Plan 009, M1: a statement posed by id.
   | { readonly ok: true; readonly form: "intent"; readonly statementId: IdeaTargetId; readonly episode: number; readonly rung: LadderRung; readonly pick?: MenuPick };
 
+// Plan 018, unit SC1, G1-13 (the owner: "yes" to docs/completion/018-G1.md item 13: "hold the proposal until the
+// interval ends, as the scheduler does"): what `proposeOrHold` returns instead of a refusal when the ONLY thing that
+// stopped the proposal now is the quiet interval (a ladder start or a statement refused `quiet-interval`). NOTHING is
+// recorded: the proposal is not refused. The proposer (recorded.ts) hands the same proposal to `proposeOrHold` again
+// at `until`, where every check runs again (the budget, the run rules, an open episode); a refusal then is recorded
+// as before. `propose` itself is unchanged: it records a quiet-interval refusal as it always has.
+export interface ProposalHeld {
+  readonly ok: false;
+  readonly held: true;
+  // When the quiet interval ends (the record's clock).
+  readonly until: number;
+  readonly form: "intent";
+  readonly stage: "ladder" | "statement";
+  readonly code: "quiet-interval";
+  readonly reason: string;
+}
+export const isProposalHeld = (r: unknown): r is ProposalHeld => typeof r === "object" && r !== null && (r as { held?: unknown }).held === true;
+
 // ---- Pure validation -------------------------------------------------------------------
 
 interface Rejected {
@@ -333,6 +351,9 @@ export interface External {
   snapshot(): EngineSnapshot;
   // Never throws, whatever it is handed. Settles when the proposal's fate is in the record.
   propose(input: unknown): Promise<ProposalResult>;
+  // Plan 018 SC1 (G1-13): as `propose`, except that a proposal stopped only by the quiet interval is held (nothing
+  // recorded; see ProposalHeld). Optional, so a stand-in external need not have it (the proposer then uses `propose`).
+  proposeOrHold?(input: unknown): Promise<ProposalResult | ProposalHeld>;
 }
 
 const RECORDED_LIMIT = 2_000;
@@ -445,7 +466,7 @@ export function createExternal(opts: ExternalOptions): External {
     return facts === null ? true : !facts.runs.some((r) => r.zonesDifferOn.length > 0);
   };
 
-  async function proposeUnsafe(input: unknown): Promise<ProposalResult> {
+  async function proposeUnsafe(input: unknown, hold = false): Promise<ProposalResult | ProposalHeld> {
     const rawPick = isPlain(input) ? input.pick : undefined;
     const claimsPart = opts.claims !== undefined && rawPick !== undefined ? partForPick(rawPick) : undefined;
     const v = validateProposal(input, { steering: steering(), ideas: opts.statements !== undefined, ...(claimsPart ? { claims: claimsPart } : {}) });
@@ -457,6 +478,10 @@ export function createExternal(opts: ExternalOptions): External {
     if (v.form === "intent" && "statement" in v) {
       const { id, intent } = v.statement;
       const started = engine.startStatement(id, intent, { source: "model" });
+      // Plan 018 SC1 (G1-13): held, not refused, when only the quiet interval stopped it.
+      if (!started.ok && hold && started.reason === "quiet-interval" && "until" in started && started.until !== undefined) {
+        return { ok: false, held: true, until: started.until, form: "intent", stage: "statement", code: "quiet-interval", reason: `held: ${started.detail}` };
+      }
       if (!started.ok) {
         const reason = `statement-refused: ${started.reason}: ${started.detail}`;
         record.append({ kind: "action-rejected", source: "model", action: { proposal: recordable(input) }, code: PROPOSAL_REJECTIONS["statement-refused"], reason });
@@ -468,6 +493,10 @@ export function createExternal(opts: ExternalOptions): External {
     if (v.form === "intent") {
       const words = v.words === null ? {} : v.intent.rung === LADDER_TOP_RUNG ? { tell: { presenter: "activity" as const, text: v.words } } : { ask: { presenter: "activity" as const, text: v.words } };
       const started = engine.startIntent(v.intent, { source: "model", ...words });
+      // Plan 018 SC1 (G1-13): held, not refused, when only the quiet interval stopped it.
+      if (!started.ok && hold && started.reason === "quiet-interval" && started.until !== undefined) {
+        return { ok: false, held: true, until: started.until, form: "intent", stage: "ladder", code: "quiet-interval", reason: `held: ${started.detail}` };
+      }
       if (!started.ok) {
         record.append({ kind: "intent-refused", intent: v.intent.name, target: v.intent.target, reason: started.reason });
         return { ok: false, form: "intent", stage: "ladder", code: started.reason, reason: started.detail };
@@ -482,7 +511,21 @@ export function createExternal(opts: ExternalOptions): External {
     snapshot,
     async propose(input) {
       try {
-        return await proposeUnsafe(input);
+        return (await proposeUnsafe(input)) as ProposalResult;
+      } catch (e) {
+        return {
+          ok: false,
+          form: null,
+          stage: "proposal",
+          code: "not-an-object",
+          reason: `not-an-object: the proposal could not be handled (${e instanceof Error ? e.message.slice(0, 100) : "error"})`,
+        };
+      }
+    },
+    // Plan 018 SC1 (G1-13).
+    async proposeOrHold(input) {
+      try {
+        return await proposeUnsafe(input, true);
       } catch (e) {
         return {
           ok: false,

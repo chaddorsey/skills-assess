@@ -29,10 +29,22 @@
 // which is stateless; flood's, flood-triggers.ts, follows flood's run
 // lifecycle). A reader is made once and sees every entry of the page visit in
 // order, the visit's `rung` entry first.
+//
+// Plan 018, unit SC1, G1-13 (the owner: "yes" to docs/completion/018-G1.md item
+// 13, "hold the proposal until the interval ends, as the scheduler does"):
+// with the option `hold` (its clock) and an external that has `proposeOrHold`,
+// a proposal stopped only by the 20 s quiet interval is HELD, not refused and
+// lost: nothing is recorded, and the same proposal is handed to
+// `proposeOrHold` again when the interval ends (the external's `until`), one at
+// a time with the others, where every check runs again (the budget, the run
+// rules, an open episode); a refusal then is recorded as any other. A held
+// proposal is dropped at the next page change (it belonged to that visit). Its
+// result enters `status().results` when it is finally carried out or refused.
+// Without `hold` nothing here changes.
 import { PROPOSAL_TRIGGERS, type EvidenceEntry, type FloodProposalTrigger, type ProposalTrigger } from "@hazbot/contracts";
 import type { Cancel } from "../ladder/ports";
 import type { FloodProposalResult } from "./flood";
-import type { ProposalResult } from "./propose";
+import { isProposalHeld, type ProposalHeld, type ProposalResult } from "./propose";
 
 export interface RecordedProposal {
   // Plan 014, T1: a flood file's items name flood's triggers.
@@ -118,12 +130,15 @@ export interface RecordedProposerOptions {
     subscribe(listener: (entry: EvidenceEntry) => void): () => void;
   };
   // Plan 014, P1: or the flood external (flood.ts), whose results include a flood posing.
-  readonly external: { propose(input: unknown): Promise<ProposalResult | FloodProposalResult> };
+  readonly external: { propose(input: unknown): Promise<ProposalResult | FloodProposalResult>; proposeOrHold?(input: unknown): Promise<ProposalResult | FloodProposalResult | ProposalHeld> };
   readonly items: readonly RecordedProposal[];
   schedule(fn: () => void, ms: number): Cancel;
   readonly debounceMs: number;
   // Plan 014, T1: makes the trigger reader (default: wildfire's triggerOf).
   readonly triggers?: () => TriggerReader;
+  // Plan 018, SC1 (G1-13): hold a proposal stopped only by the quiet interval until it ends (see the header). The
+  // record's clock, to turn the external's `until` into a delay. Absent: as before (such a proposal is refused).
+  readonly hold?: { now(): number };
 }
 
 export interface RecordedProposerStatus {
@@ -147,6 +162,28 @@ export function createRecordedProposer(opts: RecordedProposerOptions): RecordedP
   let chain: Promise<void> = Promise.resolve();
   let disposed = false;
   const pending = new Set<Cancel>();
+  // Plan 018, SC1 (G1-13): the held proposals' timers, dropped at a page change.
+  const held = new Set<Cancel>();
+  const hold = opts.hold !== undefined && opts.external.proposeOrHold !== undefined ? opts.hold : null;
+
+  // One proposal through the external, in turn; a held one is handed again at its `until`.
+  const carry = (item: RecordedProposal) => {
+    chain = chain.then(async () => {
+      if (disposed) return;
+      const result = hold ? await opts.external.proposeOrHold!(item.proposal) : await opts.external.propose(item.proposal);
+      if (isProposalHeld(result)) {
+        if (disposed) return;
+        const cancel = opts.schedule(() => {
+          held.delete(cancel);
+          carry(item);
+        }, Math.max(0, result.until - hold!.now()));
+        held.add(cancel);
+        return;
+      }
+      results.push({ when: item.when, index: item.index, result });
+      if (results.length > 20) results.shift();
+    });
+  };
 
   // An occurrence of a trigger; returns the items it makes due, in file order.
   const occurred = (t: string): number[] => {
@@ -178,6 +215,9 @@ export function createRecordedProposer(opts: RecordedProposerOptions): RecordedP
     if (e.kind === "rung") {
       counts.clear();
       fired.clear();
+      // Plan 018 SC1: a held proposal belonged to the visit that has ended.
+      for (const c of held) c();
+      held.clear();
     }
     const t = reader.read(e);
     if (t === null) return;
@@ -185,12 +225,7 @@ export function createRecordedProposer(opts: RecordedProposerOptions): RecordedP
       const item = opts.items[i]!;
       const cancel = opts.schedule(() => {
         pending.delete(cancel);
-        chain = chain.then(async () => {
-          if (disposed) return;
-          const result = await opts.external.propose(item.proposal);
-          results.push({ when: item.when, index: item.index, result });
-          if (results.length > 20) results.shift();
-        });
+        carry(item);
       }, opts.debounceMs);
       pending.add(cancel);
     }
@@ -203,6 +238,8 @@ export function createRecordedProposer(opts: RecordedProposerOptions): RecordedP
       unsubscribe();
       for (const c of pending) c();
       pending.clear();
+      for (const c of held) c();
+      held.clear();
     },
   };
 }

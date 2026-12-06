@@ -213,6 +213,14 @@ export function createFamilyPoser(o: {
 //  - `triadsShown(entries, triads)`: which triads the record shows were put up (an `action-dispatched` showSigns whose
 //    ideas are exactly a triad's signs, in order), for "each triad once per student".
 
+// Plan 018, unit SC1 (the plan's amendment "(triad timing; unit SC1: ...)"; the owner: "yes, make both changes"): the
+// open-run refusal is relaxed for a run PAUSED PAST THE PEAK only (D8's strict reading, as a card's), and only when the
+// caller asks for it (`whyNot(id, { pausedPastPeak: true })`, `pose(id, { pausedPastPeak: true })`: the flood
+// situations' R-triad) and the poser was given the simulation's reading (`pausedPastPeak`, flood's
+// floodPausedPastPeak). Then the target's and the rivals' page rules are asked with the same allowance, and a
+// showing made so is not blocked while that pause lasts: the student's pick opens the card, and the signs come down
+// at the next Start (a resume ends the pause). Without the option, or without the reading (wildfire), nothing changes.
+
 // The switch (TD4: one switch per feature, off by default; it needs `family=`), on flood and on wildfire.
 // Plan 018, unit FT2: wildfire's single sibling sign (plan 007 T6) is retired as a product path (the owner,
 // 2026-12-06: "yes retire it"); it stays behind this test switch, as FS1's flood sign does (flood-statement.ts
@@ -270,11 +278,19 @@ export type TriadPoseResult = { readonly ok: true; readonly showing: TriadShowin
 export interface TriadPoseOptions {
   // Plan 018 FT2: the rule's support, written before the showing; the pick's posing names it (no second support).
   readonly supportSeq?: number;
+  // Plan 018 SC1: D8's strict reading: an open run paused past the peak does not refuse the triad (see above).
+  readonly pausedPastPeak?: boolean;
+}
+
+// Plan 018 SC1: the allowance a page rule is asked with.
+export interface TriadRuleExtra {
+  readonly pausedPastPeak?: boolean;
 }
 
 export interface TriadPoser {
   // Why `id` may not be posed now (step 1 above, before anything is dispatched), or null.
-  whyNot(id: unknown): { readonly code: TriadRefusal; readonly reason: string } | null;
+  // Plan 018 SC1: `extra.pausedPastPeak` relaxes the open-run refusal for a run paused past the peak only.
+  whyNot(id: unknown, extra?: TriadRuleExtra): { readonly code: TriadRefusal; readonly reason: string } | null;
   // Plan 018 FT2: the checks that do not change while the student works, or null when the triad can come up on this
   // page at a quiet moment.
   fits(id: unknown): { readonly code: TriadRefusal; readonly reason: string } | null;
@@ -292,14 +308,23 @@ export function createTriadPoser(o: {
   readonly signWordings: SignWordings;
   readonly triads: readonly TriadLike[];
   readonly runOpen: (entries: readonly EvidenceEntry[]) => boolean;
+  // Plan 018 SC1: whether the open run is paused past the peak now (flood: floodPausedPastPeak). Absent: never.
+  readonly pausedPastPeak?: (entries: readonly EvidenceEntry[]) => boolean;
   // The page's rule for posing one statement now (as the card's), or null when it may. Applied to the target.
-  readonly whyNot: (statementId: string) => string | null;
+  // Plan 018 SC1: `extra` is the caller's allowance (D8), passed on.
+  readonly whyNot: (statementId: string, extra?: TriadRuleExtra) => string | null;
   // Plan 018 FT2: the same rule without the page (a rival opens on this page through the triad only). Default whyNot.
-  readonly rivalWhyNot?: (statementId: string) => string | null;
+  readonly rivalWhyNot?: (statementId: string, extra?: TriadRuleExtra) => string | null;
   // Plan 018 FT2: whether the target is a statement of this page (for `fits`). Default: whyNot(target) === null.
   readonly targetOnPage?: (statementId: string) => boolean;
 }): TriadPoser {
-  let current: (TriadShowing & { picked: boolean; supportSeq: number | null }) | null = null;
+  let current: (TriadShowing & { picked: boolean; supportSeq: number | null; pausedPastPeak: boolean }) | null = null;
+  // Plan 018 SC1: a run blocks the triad: open, unless the allowance is given and the run is paused past the peak.
+  const blocked = (pausedPastPeak: boolean): boolean => {
+    const entries = o.record.entries();
+    if (!o.runOpen(entries)) return false;
+    return !(pausedPastPeak && o.pausedPastPeak !== undefined && o.pausedPastPeak(entries));
+  };
   const rowOf = (id: string) => o.table.find((r) => r.id === id) ?? null;
   const rivalWhyNot = o.rivalWhyNot ?? o.whyNot;
   const targetOnPage = o.targetOnPage ?? ((id: string) => o.whyNot(id) === null);
@@ -321,25 +346,27 @@ export function createTriadPoser(o: {
     return null;
   };
 
-  const whyNot = (id: unknown): { code: TriadRefusal; reason: string } | null => {
+  const whyNot = (id: unknown, extra?: TriadRuleExtra): { code: TriadRefusal; reason: string } | null => {
     const { t, no } = structural(id);
     if (no || !t) return no;
-    const target = o.whyNot(t.target);
+    const allow = extra?.pausedPastPeak === true;
+    const target = allow ? o.whyNot(t.target, { pausedPastPeak: true }) : o.whyNot(t.target);
     if (target !== null) return { code: "statement-refused", reason: `${t.id}: ${target}` };
     for (const s of t.signs) {
       if (s.ref === t.target) continue;
-      const p = rivalWhyNot(s.ref);
+      const p = allow ? rivalWhyNot(s.ref, { pausedPastPeak: true }) : rivalWhyNot(s.ref);
       if (p !== null) return { code: "statement-refused", reason: `${t.id}: ${p}` };
     }
-    if (o.runOpen(o.record.entries())) return { code: "run-open", reason: "a run is in progress" };
+    if (blocked(allow)) return { code: "run-open", reason: "a run is in progress" };
     return null;
   };
 
   const unsubscribe = o.record.subscribe((e) => {
     const sh = current;
     if (!sh || sh.picked) return;
-    // Plan 018 FT2 (T3): with no pick, the signs come down at the next Start.
-    if (e.kind === "student-event" && o.runOpen(o.record.entries())) {
+    // Plan 018 FT2 (T3): with no pick, the signs come down at the next Start. SC1: a showing made at a pause past the
+    // peak is not blocked while that pause lasts (a resume ends it).
+    if (e.kind === "student-event" && blocked(sh.pausedPastPeak)) {
       sh.picked = true;
       o.dispatch({ source: "rules", action: { type: "lowerSigns", siblings: sh.signs.map((s) => s.sibling) } });
       return;
@@ -348,7 +375,7 @@ export function createTriadPoser(o: {
     const sign = sh.signs.find((s) => s.sibling === e.sibling && s.statementId === e.idea);
     if (!sign) return;
     sh.picked = true;
-    if (o.runOpen(o.record.entries())) return;
+    if (blocked(sh.pausedPastPeak)) return;
     const row = rowOf(sign.statementId)!;
     const supportSeq =
       sh.supportSeq ??
@@ -370,7 +397,8 @@ export function createTriadPoser(o: {
     whyNot,
     fits,
     async pose(id, options = {}) {
-      const no = whyNot(id);
+      const allow = options.pausedPastPeak === true;
+      const no = whyNot(id, allow ? { pausedPastPeak: true } : undefined);
       if (no) return { ok: false, ...no };
       const t = o.triads.find((x) => x.id === id)!;
       const signs = t.signs.map((s, i) => {
@@ -379,13 +407,13 @@ export function createTriadPoser(o: {
       });
       const enter = await o.dispatch({ source: "rules", action: { type: "familyEnter", siblings: signs.map((s) => s.sibling) } }).completed;
       if (!enter.ok) return { ok: false, code: "dispatch-refused", reason: "familyEnter was refused" };
-      if (o.runOpen(o.record.entries())) return { ok: false, code: "run-open", reason: "a run started while the family entered" };
+      if (blocked(allow)) return { ok: false, code: "run-open", reason: "a run started while the family entered" };
       const shown = await o.dispatch({
         source: "rules",
         action: { type: "showSigns", presenter: "sibling", signs: signs.map((s) => ({ sibling: s.sibling, idea: s.statementId, text: s.text })), layout: "stagger" },
       }).accepted;
       if (!shown.ok) return { ok: false, code: "dispatch-refused", reason: "showSigns was refused" };
-      current = { triad: t.id, shownSeq: shown.seq, signs, picked: false, supportSeq: options.supportSeq ?? null };
+      current = { triad: t.id, shownSeq: shown.seq, signs, picked: false, supportSeq: options.supportSeq ?? null, pausedPastPeak: allow };
       return { ok: true, showing: { triad: t.id, shownSeq: shown.seq, signs } };
     },
     showing: () => (current ? { triad: current.triad, shownSeq: current.shownSeq, signs: current.signs.map((s) => ({ ...s })) } : null),

@@ -426,7 +426,9 @@ export function createEngine(opts: EngineOptions): Engine {
     // spent, the ladder) leaves nothing posed on this visit. It is not
     // recorded as `intent-refused`: that entry's target stays an engine
     // target (amendment 15 widens only the support's).
-    if (!started.ok && started.reason === "quiet-interval" && "until" in started) wakeAt(started.until);
+    // (Plan 018 SC1: the ladder's own quiet-interval refusal now carries `until` too; it cannot occur here, since the
+    // engine's quietUntil above covers the ladder's interval with the same limits.)
+    if (!started.ok && started.reason === "quiet-interval" && "until" in started && started.until !== undefined) wakeAt(started.until);
     else fired.add(s.key);
     return false;
   };
@@ -598,7 +600,8 @@ export function createEngine(opts: EngineOptions): Engine {
         }
         const started = startStatement(d.decision, o.source);
         if (started.ok) return started;
-        return { ok: false, reason: started.reason, detail: started.detail };
+        // Plan 018 SC1 (G1-13): a quiet-interval refusal keeps its `until` (when the interval ends).
+        return { ok: false, reason: started.reason, detail: started.detail, ...(started.reason === "quiet-interval" && started.until !== undefined ? { until: started.until } : {}) };
       } catch (e) {
         return { ok: false, reason: "invalid-request", detail: e instanceof Error ? e.message : "could not start" };
       }
