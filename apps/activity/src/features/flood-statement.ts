@@ -45,6 +45,18 @@
 //    (`floodBearsOnRuns`: no claim record, or its reveal cannot-show) gets no picker (M3, D6). D6's link to the
 //    "about this model" note is not drawn: the note is unit P4's, and neither its wording row nor its target exists
 //    yet. Without `ask=1` the flood card is exactly as before.
+//  - Plan 018, unit I4 (docs/completion/018-I4.md; design section 5, "Bringing a claim back"): with `revisit=1` as
+//    well, `revisit(id, runRef, supportSeq)` brings a claim back beside a later run: the card (statement.ts
+//    `poseRevisit`) shows the student's earlier stance beside the new run (W3, drawn only when its words may be
+//    shown), then the card's own answers, evidence request and "Why?" (with `ask=1`). It poses only when the page's
+//    posing rules allow (`floodPoseProblem`, with D8's strict reading: a run that is open is no bar while it is paused
+//    and the pause's read is past the flood's peak, condition A) AND the record holds the basis
+//    (claims/stances.ts `revisitBasis`: a stance on the claim, then a seen-enough moment for it on this page) AND
+//    `runRef` is the start seq of that moment's run. So every revisit posing yields a link in `deriveRevisits`. In this
+//    unit a revisit is posed only through the debug handle (`window.__hazbot.statement.revisit(id, runRef)`); plan
+//    018's S2 wires the flood external. Hazbot does nothing: a ring on the card is not possible, because `pulse` takes
+//    only a simulation anchor and the card is on our own surface (no action type or target kind is added). Without
+//    `revisit=1` nothing of this exists (no handle key, no method).
 import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
 import type { EvidenceRecord } from "../evidence/record";
@@ -52,9 +64,11 @@ import { upgradeEntry } from "../evidence/upgrade";
 import { ideaState, type Ideas } from "../engine/state/ideas";
 import { floodRunData } from "../sims/flooding-model/run-data";
 import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
+import { deriveLiveReads } from "../sims/flooding-model/facts/seen-enough";
+import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
-import { certaintyOn, createStatementCard, type CardView, type RunChoice, type StatementCard } from "./statement";
+import { certaintyOn, createStatementCard, type CardView, type RevisitView, type RunChoice, type StatementCard } from "./statement";
 import { runLabel } from "./thinking";
 
 // ---- Pure ---------------------------------------------------------------------------------
@@ -103,9 +117,35 @@ export function floodRunOpen(entries: readonly EvidenceEntry[]): boolean {
   return t.openSeq !== null;
 }
 
+// Plan 018, unit I4: bringing a claim back (TD4: one switch per feature, off by default).
+export const FLOOD_REVISIT_PARAM = "revisit";
+export const floodRevisitOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_REVISIT_PARAM) === "1";
+
+// Plan 018, D8 (approved; its strict reading, plan 018 "Amendment 2026-12-05 (H1)", `D8-strict`): whether the open run
+// is paused now and that pause's read is past the flood's peak (condition A, as T1's `paused-past-peak`). A pause is
+// SimulationStopped; a resume is SimulationStarted while the run is open (run-lifecycle.ts). The read is the page's
+// series at the pause (`time-course` with `readAt: "pause"`, written with `tiers=1`); with no such read, false.
+export function floodPausedPastPeak(entries: readonly EvidenceEntry[]): boolean {
+  const t = floodRunLifecycle.create();
+  let lastStop: number | null = null;
+  for (const e of entries) {
+    if (e.kind !== "student-event") continue;
+    t.observe(e.name, e.data, e.seq);
+    if (t.openSeq === null) lastStop = null;
+    else if (e.name === "SimulationStopped") lastStop = e.seq;
+    else if (e.name === "SimulationStarted") lastStop = null;
+  }
+  const open = t.openSeq;
+  if (open === null || lastStop === null) return false;
+  return deriveLiveReads(entries, "").reads.some((r) => r.how === "pause" && r.startedSeq === open && r.seq === lastStop && r.conditions.includes("A"));
+}
+
 export interface FloodPoseRules {
   // Amendment 19: with the opening switch on, amendment 11 does not apply.
   readonly beforeFirstRun: boolean;
+  // Plan 018, D8 (strict reading): an open run paused past the peak does not hold the card. Absent or false, any open
+  // run holds it, as before. Only a revisit (unit I4) sets it today.
+  readonly pausedPastPeak?: boolean;
 }
 
 // Why statement `id` may not be posed on flood page `page` now, or null when
@@ -114,11 +154,34 @@ export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown,
   const row = typeof id === "string" ? FLOOD_STATEMENTS.find((s) => s.id === id) : undefined;
   if (row === undefined) return `${String(id)} is not an approved flood statement`;
   if (!(row.pages as readonly string[]).includes(page)) return `${row.id} is not a statement of this page (${page})`;
-  if (floodRunOpen(entries)) return "a run is in progress";
+  if (floodRunOpen(entries) && !(rules.pausedPastPeak === true && floodPausedPastPeak(entries))) return "a run is in progress";
   if (!rules.beforeFirstRun && deriveRunCores(entries, floodRunLifecycle).length === 0) {
     return "no run has been completed yet (plan 007 amendment 11)";
   }
   return null;
+}
+
+// Plan 018, unit I4: why statement `id` may not be brought back beside the run that started at `runRef` on flood page
+// `page` now, or null when it may. The posing rules with D8's strict reading, then the basis (claims/stances.ts).
+export function floodRevisitProblem(entries: readonly EvidenceEntry[], id: unknown, runRef: unknown, page: string, rules: FloodPoseRules): string | null {
+  const pose = floodPoseProblem(entries, id, page, { ...rules, pausedPastPeak: true });
+  if (pose !== null) return pose;
+  const claim = id as string;
+  if (!FLOOD_CLAIM_MAP.claims.some((c) => c.id === claim)) return `${claim} has no claim record, so no run can bring it back`;
+  if (!entries.some((e) => e.kind === "statement" && e.response !== null && e.statementId === claim)) return `there is no earlier stance on ${claim}`;
+  const basis = revisitBasis(entries, claim, page, FLOOD_CLAIM_MAP);
+  if (basis === null) return `no run on ${page} has met ${claim}'s seen-enough moment since the latest stance on it`;
+  if (runRef !== basis.moment.startedSeq) return `the run that last met ${claim}'s seen-enough moment started at seq ${basis.moment.startedSeq}, not ${String(runRef)}`;
+  return null;
+}
+
+// Plan 018, unit I4: what the brought-back card shows, from the record (the basis must hold).
+export function floodRevisitView(entries: readonly EvidenceEntry[], id: string, page: string): RevisitView | null {
+  const basis = revisitBasis(entries, id, page, FLOOD_CLAIM_MAP);
+  if (basis === null) return null;
+  const run = basis.moment.run;
+  const newRun = run === null ? null : (floodRunChoices(entries).find((c) => c.run === run) ?? null);
+  return { earlier: { response: basis.earlier.response, citedRuns: basis.earlier.citedRuns }, newRun };
 }
 
 // The idea state of flood page `page`: plan 007's `ideas`, with the flood table.
@@ -139,6 +202,10 @@ export interface FloodStatement {
   pose(id: unknown, supportSeq?: number | null): { readonly statementId: string; readonly posedSeq: number } | null;
   // Plan 014, unit P1: why `id` may not be posed now (floodPoseProblem), or null.
   whyNot(id: unknown): string | null;
+  // Plan 018, unit I4, only with `revisit=1`: brings `id` back beside the run that started at `runRef`, when
+  // `floodRevisitProblem` allows it; else records nothing and returns null.
+  readonly revisit?: (id: unknown, runRef: unknown, supportSeq?: number | null) => { readonly statementId: string; readonly posedSeq: number } | null;
+  readonly revisitWhyNot?: (id: unknown, runRef: unknown) => string | null;
 }
 
 // Called from main.ts on every page. Returns null, and creates nothing, unless
@@ -164,6 +231,8 @@ export function mountFloodStatement(
     runChoices: floodRunChoices,
     // Plan 018, I2: only with ask=1.
     ...(ask ? { evidenceChoices: { search, bearsOnRuns: floodBearsOnRuns }, askWhy: { search } } : {}),
+    // Plan 018, I4: only with revisit=1.
+    ...(floodRevisitOn(search) ? { revisit: { search } } : {}),
   });
   const form = openingForm(search);
   const rules: FloodPoseRules = { beforeFirstRun: form === "modal" || form === "beside" };
@@ -177,5 +246,18 @@ export function mountFloodStatement(
     ideas: () => JSON.parse(JSON.stringify(floodIdeas(record.entries(), page))) as Ideas,
     runs: () => floodRunChoices(record.entries()),
   };
-  return { card, pose, whyNot };
+  if (!floodRevisitOn(search)) return { card, pose, whyNot };
+  // Plan 018, unit I4: bringing a claim back, behind revisit=1.
+  const revisitWhyNot = (id: unknown, runRef: unknown): string | null => floodRevisitProblem(record.entries(), id, runRef, page, rules);
+  const revisit = (id: unknown, runRef: unknown, supportSeq: number | null = null) => {
+    if (revisitWhyNot(id, runRef) !== null) return null;
+    const view = floodRevisitView(record.entries(), id as string, page);
+    return view === null ? null : card.poseRevisit(id as string, view, supportSeq);
+  };
+  Object.assign(ctx.debug.statement as object, {
+    revisit: (id: unknown, runRef: unknown) => revisit(id, runRef),
+    revisitWhyNot,
+    revisits: (): RevisitLink[] => JSON.parse(JSON.stringify(deriveRevisits(record.entries(), FLOOD_CLAIM_MAP))) as RevisitLink[],
+  });
+  return { card, pose, whyNot, revisit, revisitWhyNot };
 }
