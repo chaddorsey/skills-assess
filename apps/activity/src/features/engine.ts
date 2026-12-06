@@ -321,6 +321,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
         // Plan 005, V8: its debounce waits out the replay viewer too.
         schedule: paused.schedule,
         debounceMs: ENGINE_TIMING.debounceMs,
+        // Plan 018, SC1 (G1-13, the owner's "yes"): a proposal stopped only by the quiet interval is held until it ends.
+        hold: { now: Date.now },
       });
     }
   } else if (model.kind === "invalid") {
@@ -511,6 +513,8 @@ export function mountFloodChooser(
     },
     debounceMs: ENGINE_TIMING.debounceMs,
     triggers: createFloodTriggerReader,
+    // Plan 018, SC1 (G1-13, the owner's "yes"): a proposal stopped only by the quiet interval is held until it ends.
+    hold: { now: Date.now },
   });
   const name = model.name;
   const status = () => {

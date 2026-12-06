@@ -176,7 +176,7 @@ import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
 import { createLadder, type Ladder } from "../ladder/index";
 import { FLOOD_LADDER_CEILING, FLOOD_LADDER_TARGET_TABLE, isFloodLadderTarget } from "../ladder/flood-targets";
 import type { LadderDispatchHandle, LadderSubject } from "../ladder/ports";
-import { checkProposalPick, dispatchActions, recordable, settleRejected, validateActions, type ProposalResult } from "./propose";
+import { checkProposalPick, dispatchActions, recordable, settleRejected, validateActions, type ProposalHeld, type ProposalResult } from "./propose";
 
 // Plan 018, FT2: whether a flood run is open in the record (flood's lifecycle; features/flood-statement.ts floodRunOpen,
 // the same reading: engine/external does not import the page's modules).
@@ -307,6 +307,10 @@ export interface FloodExternal {
   snapshot(menusFor?: readonly string[]): FloodSnapshot;
   // Never throws. Settles when the proposal's fate is in the record.
   propose(input: unknown): Promise<FloodProposalResult>;
+  // Plan 018, unit SC1 (G1-13): as `propose`, except that a proposal stopped only by the quiet interval (a ladder start
+  // refused `quiet-interval`, with flood-ladder=1; nothing else on flood has a quiet interval) is held: nothing is
+  // recorded, and the proposer hands it again at `until` (propose.ts ProposalHeld).
+  proposeOrHold(input: unknown): Promise<FloodProposalResult | ProposalHeld>;
   // Plan 018, S2: a rule's proposal from the situations table. Never throws; synchronous.
   carryRule(input: { readonly pick: MenuPick; readonly intent?: unknown; readonly actions?: readonly unknown[] }, meta: FloodRuleMeta): FloodRuleResult;
   // Plan 018, L2: the flood ladder's state (plain JSON), or null without the option `ladder`.
@@ -472,7 +476,9 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     pick: MenuPick,
     source: "model" | "rules",
     decisionKey: string | null,
-  ): { ok: true; target: FloodLadderTargetId; episode: number; rung: LadderRung; supportSeq: number | null } | { ok: false; code: string; reason: string; stage: "proposal" | "ladder" } {
+    // Plan 018 SC1 (G1-13): a quiet-interval refusal is held (nothing recorded) instead of refused.
+    hold = false,
+  ): { ok: true; target: FloodLadderTargetId; episode: number; rung: LadderRung; supportSeq: number | null } | { ok: false; code: string; reason: string; stage: "proposal" | "ladder" } | ProposalHeld {
     const reject = (code: string, reason: string, stage: "proposal" | "ladder") => {
       record.append({
         kind: "action-rejected",
@@ -496,21 +502,24 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
       { name: i.name as IntentName, target, rung: i.rung },
       { fade: true, ceiling: FLOOD_LADDER_CEILING, source, ...(decisionKey !== null ? { decisionKey } : {}) },
     );
+    if (!started.ok && hold && started.reason === "quiet-interval" && started.until !== undefined) {
+      return { ok: false, held: true, until: started.until, form: "intent", stage: "ladder", code: "quiet-interval", reason: `held: ladder ${started.reason}: ${started.detail}` };
+    }
     if (!started.ok) return reject(started.reason, `ladder ${started.reason}: ${started.detail}`, "ladder");
     const st = ladder!.state();
     const ep = st.open !== null && st.open.id === started.episode ? st.open : st.last !== null && st.last.id === started.episode ? st.last : null;
     return { ok: true, target, episode: started.episode, rung: started.rung, supportSeq: ep?.supportSeqs[0] ?? null };
   }
 
-  function ladderProposal(input: Record<string, unknown>): FloodProposalResult {
+  function ladderProposal(input: Record<string, unknown>, hold = false): FloodProposalResult | ProposalHeld {
     const entries = record.entries();
     const raw = input.pick as Record<string, unknown>;
     const claim = typeof raw.claim === "string" && FLOOD_CLAIM_MAP.claims.some((c) => c.id === raw.claim) ? [raw.claim] : [];
     const part = buildFloodSnapshot(entries, page, { ...claimsInput(claim), moves: LADDER_PROPOSAL_MOVES }).claims!;
     const checked = checkPick(part, input.pick, carriedOf(input as { intent?: unknown; actions?: readonly unknown[] }), LADDER_PROPOSAL_MOVES, "proposal");
     if (!checked.ok) return refuse(input, checked.code, checked.reason, input.intent !== undefined ? "intent" : input.actions !== undefined ? "actions" : null);
-    const r = startLadder(input, checked.pick, "model", null);
-    if (!r.ok) return { ok: false, form: "intent", stage: r.stage, code: r.code, reason: r.reason };
+    const r = startLadder(input, checked.pick, "model", null, hold);
+    if (!r.ok) return "held" in r ? r : { ok: false, form: "intent", stage: r.stage, code: r.code, reason: r.reason };
     return { ok: true, form: "ladder", target: r.target, episode: r.episode, rung: r.rung, supportSeq: r.supportSeq, pick: checked.pick };
   }
 
@@ -543,13 +552,13 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     return { ok: true, form: "intent", statementId: id, supportSeq: support.seq, posedSeq: posed.posedSeq, rung: FLOOD_POSING_RUNG, pick };
   }
 
-  async function proposeUnsafe(input: unknown): Promise<FloodProposalResult> {
+  async function proposeUnsafe(input: unknown, hold = false): Promise<FloodProposalResult | ProposalHeld> {
     if (!isPlain(input)) return refuse(input, "not-an-object", `a proposal must be an object, got ${shown(input)}`, null);
     if (input.pick === undefined) return refuse(input, "invalid-pick", "a flood proposal must carry pick {claim, move}", null);
     const extra = Object.keys(input).filter((k) => !KEYS.has(k));
     if (extra.length > 0) return refuse(input, "unknown-key", `unknown key(s): ${extra.map(shown).join(", ")}`, null);
     // Plan 018, L2: a ladder move, only with the ladder on (without it, the move is in no moves table: refused below).
-    if (isLadderPick(input.pick)) return ladderProposal(input);
+    if (isLadderPick(input.pick)) return ladderProposal(input, hold);
     const checked = checkProposalPick(partForPick(input.pick), input);
     if (!checked.ok) return refuse(input, checked.code, checked.reason, checked.form === null ? null : checked.form);
     const pick = input.pick as Record<string, unknown>;
@@ -701,7 +710,21 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     },
     async propose(input) {
       try {
-        return await proposeUnsafe(input);
+        return (await proposeUnsafe(input)) as FloodProposalResult;
+      } catch (e) {
+        return {
+          ok: false,
+          form: null,
+          stage: "proposal",
+          code: "not-an-object",
+          reason: `not-an-object: the proposal could not be handled (${e instanceof Error ? e.message.slice(0, 100) : "error"})`,
+        };
+      }
+    },
+    // Plan 018 SC1 (G1-13).
+    async proposeOrHold(input) {
+      try {
+        return await proposeUnsafe(input, true);
       } catch (e) {
         return {
           ok: false,

@@ -91,7 +91,9 @@ export interface StartOptions {
 
 export type StartResult =
   | { readonly ok: true; readonly episode: number; readonly rung: LadderRung }
-  | { readonly ok: false; readonly reason: LadderStartRefusal; readonly detail: string };
+  // Plan 018, unit SC1 (G1-13): `until`, only on a `quiet-interval` refusal: when the interval ends (the last episode's
+  // end + minQuietIntervalMs), so a proposer may hold a proposal until then instead of losing it.
+  | { readonly ok: false; readonly reason: LadderStartRefusal; readonly detail: string; readonly until?: number };
 
 export interface LadderOptions<Id extends string = LadderTargetId> extends LadderPorts {
   readonly budget?: Partial<BudgetLimits>;
@@ -141,7 +143,8 @@ export function createLadder<Id extends string = LadderTargetId>(opts: LadderOpt
   // Plan 018 unit L1: the target table and the run lifecycle, wildfire's unless given.
   const table = (opts.targets ?? WILDFIRE_LADDER_TARGET_TABLE) as LadderTargetTable<Id>;
   const isLadderTarget = (t: string): t is Id => (table.ids as readonly string[]).includes(t);
-  const budget = createBudget({ ...ENGINE_BUDGET, ...opts.budget });
+  const limits = { ...ENGINE_BUDGET, ...opts.budget };
+  const budget = createBudget(limits);
   const waits = { ...LADDER_WAIT_MS, ...opts.waits };
   const graceMs = opts.graceMs ?? LADDER_TIMING.uptakeGraceMs;
 
@@ -257,6 +260,8 @@ export function createLadder<Id extends string = LadderTargetId>(opts: LadderOpt
         isCounted = false;
       } else if (isCounted) {
         const why = budget.check(rung, ports.now(), runInProgress(), open !== null);
+        // Plan 018 SC1 (G1-13): a quiet-interval refusal says when the interval ends.
+        if (why === "quiet-interval") return { ok: false, reason: why, detail: `start at rung ${rung} refused: ${why}`, until: (budget.snapshot().lastEndedAt ?? 0) + limits.minQuietIntervalMs };
         if (why) return refuse(why, `start at rung ${rung} refused: ${why}`);
       }
       if (open) open.end("superseded", "superseded");
