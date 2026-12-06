@@ -1948,6 +1948,19 @@ Worktree `/Users/chaddorsey/.hazbot-worktrees/rr1`, branch `rr1`, from `flood-en
   approved wording; any network use (the flood mirror with `node_modules` is at
   `/Users/chaddorsey/Dropbox/dev/hazbot/upstream/flooding-model`; clone it locally, never fetch).
 
+## Amendment 2026-12-06 (owner: wildfire claims on by default; affordances mirrored across simulations)
+
+Told that wildfire's claim table (`claims=1`) is not in the DF1 profile, the owner: "yes, turn wildfire claims on by
+default -- and we want to mirror the affordances across all of the simulations, again by leveraging a common framework
+as much as possible."
+- **Unit DF2 (build now, orchestrator):** `DEFAULTS_PROFILE["wildfire-model"]` gains `claims=1`; branch `df2`.
+- **Mirroring affordances:** a plan of its own (plan 019, draft, for the owner), starting from an inventory of every
+  feature's coupling to one simulation (flood-only: situations and scheduler, facts and tiers, ask, revisit, glosses,
+  resource tray, wordless ladder, open page; wildfire-only: the thinking box's sentence frames, saved runs and replay
+  until RR1) and a common framework for each, as RR1 does for saved runs. The open page question (asked of the owner
+  2026-12-06: what Hazbot, the family and statements do on flood's open page; recommended: the curriculum pages'
+  statements for the map in view) folds into it.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
