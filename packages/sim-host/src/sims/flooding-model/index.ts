@@ -15,3 +15,20 @@ export { floodMapLocator, floodPlaceLocator, isFloodPlace, FLOOD_PLACE_TABLE, FL
 export { floodCamera, floodControls, FLOOD_CAMERA_LIMITS, FLOOD_CAMERA_READ_ONLY_REASON, type FloodCamera } from "./camera";
 // Plan 011, unit F7: the run's time course from the simulation's own datasets (read only).
 export { readFloodTimeCourse, readFloodTimeCourseSince, type FloodTimeCourseRead, type FloodTimeCourseRefusal, type FloodTimeCourseSinceRead } from "./time-course";
+// Plan 018, unit RR1: the run hook (patch 0002) and the packing of its record.
+export {
+  floodRunHook,
+  packFloodRun,
+  unpackFloodRun,
+  toFloodModelState,
+  toFloodRunRead,
+  toFloodRunRecord,
+  FLOOD_CELL_VALUES,
+  FLOOD_RUN_HOOK_FORMAT,
+  type FloodModelState,
+  type FloodRunInput,
+  type FloodRunRead,
+  type FloodRunRecord,
+  type FloodRunStart,
+  type PackedFloodRunRecord,
+} from "./run-hook";

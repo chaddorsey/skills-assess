@@ -35,6 +35,7 @@ import { SIM_TITLE } from "../../sim-frame";
 import { wildfireLayout, wildfireSurface, type WildfireLayout } from "./layout";
 import { wildfireRunData } from "./run-data";
 import { wildfireRunLifecycle, wildfireRunPhases } from "./run-lifecycle";
+import { wildfireRunRecord } from "./run-record";
 import { wildfireScripts } from "./scripts";
 
 export const WILDFIRE_KEY = "wildfire-model";
@@ -59,6 +60,7 @@ export interface WildfireParts extends SimParts {
   readonly predicates: typeof PREDICATES;
   readonly engine: WildfireEngine;
   readonly runCapture: typeof wildfireRunHook;
+  readonly runRecord: typeof wildfireRunRecord;
 }
 
 export const wildfireAdapter: SimAdapter<WildfireParts> = {
@@ -77,6 +79,9 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   // Plan 005, V7 (K9, K12): patch 0005's run hook, which the bridge reads as
   // `bridge.run` (the live run's record) and uses to drive a replay frame.
   runCapture: wildfireRunHook,
+  // Plan 018, RR1: saved runs, the shelf and the replay viewer read only this
+  // member (features/run-record.ts); it wraps plan 005's functions unchanged.
+  runRecord: wildfireRunRecord,
   runData: wildfireRunData,
   graphRead: wildfireGraphRead,
   graphControl: wildfireSurface.graphControl,

@@ -235,6 +235,12 @@ export interface SimParts {
   // a picture of the simulation and reads its state for a saved item. Its
   // type lives in sim-host's bridge (plan 005, V2).
   readonly runCapture: unknown;
+  // Plan 018, unit RR1: the simulation's saved-runs and replay member (how a
+  // run read through `runCapture` is stored, unpacked, replayed, digested and
+  // shown on a shelf card). Its type lives in apps/activity
+  // (`src/evidence/run-record.ts`, `SimRunRecord`); the bridge checks its shape
+  // (sim-host `bridgeParts`).
+  readonly runRecord: unknown;
 }
 
 // Members, by name, are those of K7 and the design sketch. Not members (S1):
@@ -266,4 +272,7 @@ export interface SimAdapter<T extends SimParts = SimParts> {
   // them still type-checks. Absent: nothing can be saved on that simulation.
   readonly runPhase?: SimRunPhases;
   readonly runCapture?: T["runCapture"];
+  // Plan 018, unit RR1: optional. Saved runs, the shelf and the replay viewer
+  // mount on a page whose simulation declares it (with `runPhase`).
+  readonly runRecord?: T["runRecord"];
 }

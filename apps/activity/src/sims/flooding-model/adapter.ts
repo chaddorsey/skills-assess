@@ -32,7 +32,9 @@ import data from "./pages.json";
 import openPage from "./open-page.json";
 import { floodLayout, floodSurface } from "./layout";
 import { floodRunData } from "./run-data";
-import { floodRunLifecycle } from "./run-lifecycle";
+import { floodRunLifecycle, floodRunPhases } from "./run-lifecycle";
+import { floodRunHook } from "@hazbot/sim-host/sims/flooding-model";
+import { floodRunRecord } from "./run-record";
 
 export { FLOOD_KEY };
 
@@ -71,6 +73,8 @@ export interface FloodParts extends SimParts {
   readonly page: FloodPage;
   readonly layout: SimLayout;
   readonly runData: NonNullable<typeof floodRunData>;
+  readonly runCapture: typeof floodRunHook;
+  readonly runRecord: typeof floodRunRecord;
 }
 
 export const floodAdapter: SimAdapter<FloodParts> = {
@@ -86,4 +90,10 @@ export const floodAdapter: SimAdapter<FloodParts> = {
   ...(floodRunLifecycle ? { runLifecycle: floodRunLifecycle } : {}),
   ...(floodRunData ? { runData: floodRunData } : {}),
   ...floodSurface,
+  // Plan 018, unit RR1: saved runs, the shelf and the replay viewer (plan 005,
+  // V1, V7, V8) on flood: the run phase, patch 0002's run hook (`bridge.run`)
+  // and flood's saved-runs member (run-record.ts).
+  runPhase: floodRunPhases,
+  runCapture: floodRunHook,
+  runRecord: floodRunRecord,
 };

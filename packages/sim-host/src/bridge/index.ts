@@ -41,9 +41,7 @@ import type {
   Region,
   RegionRef,
   ReplayProgress,
-  RunModelState,
-  ReplayRead,
-  ReplayRecord,
+  SimRunRead,
 } from "@hazbot/contracts";
 import { anchorRect } from "./anchors";
 import { createBlocking } from "./blocking";
@@ -167,9 +165,11 @@ export interface Bridge {
   // 0005): the live run's record and model state, read only, and a replayer
   // for a SEPARATE frame holding a replay instance. Without a run hook every
   // read says `no-run-hook` and `replayer` is null.
+  // Plan 018, unit RR1: any simulation's (contracts `SimRunRead`); the
+  // adapter's `runRecord` member reads what a run and a state hold.
   readonly run: {
-    read(): { readonly ok: true; readonly run: ReplayRead | null } | { readonly ok: false; readonly reason: NotReadyReason };
-    modelState(): RunModelState | null;
+    read(): { readonly ok: true; readonly run: SimRunRead | null } | { readonly ok: false; readonly reason: NotReadyReason };
+    modelState(): unknown;
     // The simulation's build identity (run.ts, `build`), or null.
     build(): string | null;
     // Null for the bridge's own (live) frame: the live simulation is never driven.
@@ -194,18 +194,20 @@ export interface BridgeSim {
   readonly regions?: unknown;
   readonly camera?: unknown;
   readonly runCapture?: unknown;
+  // Plan 018, unit RR1: checked by `bridgeParts` (its shape only).
+  readonly runRecord?: unknown;
 }
 
 // A replay instance in a frame of its own (plan 005, V7; K13).
 export interface Replayer {
   // True once the instance can take a record.
   ready(): boolean;
-  load(record: ReplayRecord): Promise<string | null>;
+  load(record: unknown): Promise<string | null>;
   // To `to` ticks: in one go, or in slices with a yield between (K13).
   advanceTo(to: number, options?: DriveOptions): Promise<DriveResult>;
-  modelState(): RunModelState | null;
+  modelState(): unknown;
   // The instance's own record of what it replayed.
-  read(): ReplayRead | null;
+  read(): SimRunRead | null;
 }
 
 // The parts, checked.
@@ -225,12 +227,26 @@ export function bridgeParts(sim: BridgeSim): SimBridgeParts {
     if (!is(value)) throw new Error(`${who} has a ${name} member that is not ${shape}`);
     return value;
   };
+  // Plan 018, unit RR1: the saved-runs member is checked here too, but is not
+  // a bridge part (apps/activity reads it from the adapter).
+  check("runRecord", sim.runRecord, isRunRecordMember, `a saved-runs member ({${RUN_RECORD_MEMBERS.join(", ")}})`);
   return {
     anchors: sim.vocabulary.anchors,
     graphRead: check("graphRead", sim.graphRead, isGraphReader, "a graph reader ({read(reach)})"),
     regions: check("regions", sim.regions, isRegionLocator, "a region locator ({key(reach), locate(reach)})"),
     camera: check("camera", sim.camera, isSimCamera, "camera access ({camera(reach), controls(reach), limits})"),
   };
+}
+
+// Plan 018, unit RR1: the functions a saved-runs member has (its type is
+// apps/activity's `SimRunRecord`, src/evidence/run-record.ts), and `card`.
+export const RUN_RECORD_MEMBERS = ["reproducibility", "piece", "isPiece", "unpack", "replayQuery", "digest", "continues", "tickMinutes", "sameRecord", "checkFacts"] as const;
+
+export function isRunRecordMember(x: unknown): x is Record<(typeof RUN_RECORD_MEMBERS)[number], (...args: never[]) => unknown> & { readonly card: object } {
+  const m = x as Record<string, unknown> | null;
+  if (!m || typeof m !== "object") return false;
+  const card = m.card as Record<string, unknown> | null | undefined;
+  return RUN_RECORD_MEMBERS.every((k) => typeof m[k] === "function") && !!card && typeof card === "object" && typeof card.setup === "function";
 }
 
 // Plan 005, V7: the adapter's `runCapture` member as a run hook (run.ts), or

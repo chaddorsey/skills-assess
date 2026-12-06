@@ -41,7 +41,7 @@
 //    `session` entry of the record, whatever its page: a load reloads every
 //    page's frame.
 
-import type { SimRunLifecycle, SimRunTracker, SimRunTransition } from "@hazbot/contracts";
+import type { SimRunLifecycle, SimRunPhase, SimRunPhases, SimRunPhaseTracker, SimRunTracker, SimRunTransition } from "@hazbot/contracts";
 
 const NONE: SimRunTransition = { kind: "none" };
 
@@ -92,3 +92,69 @@ export function createFloodRunTracker(): SimRunTracker {
 }
 
 export const floodRunLifecycle: SimRunLifecycle = { create: createFloodRunTracker };
+
+// Plan 018, unit RR1: flood's run PHASE (contracts `SimRunPhases`; plan 005,
+// V1), the adapter's `runPhase`, so saved runs and the shelf mount on flood.
+// It wraps flood's run tracker above, so which entry opened a run (and so an
+// item's id) is the record's own answer, and adds what the tracker does not say,
+// as wildfire's phase does (sims/wildfire-model/run-lifecycle.ts):
+//  - paused: a `SimulationStopped` while a run is open (flood's Pause). A
+//    second stop while paused keeps the first.
+//  - running again: a `SimulationStarted` while a run is open (a resume).
+//  - ended: the tracker completed or abandoned the run.
+//  - idle: a reset (Restart, Reload, the top bar's reload) with no run open, a
+//    handshake, a page change, a page load.
+// The save window is wildfire's (B5): the open run, or after it ends that run,
+// until a new run starts, the page changes or the page loads. A page load also
+// tells the tracker (`observeSession`: flood abandons a run open at a load).
+// A Time slider move stops a running run without a `SimulationStopped`; the
+// phase stays "running" until the next stream event says otherwise.
+const IDLE: SimRunPhase = { phase: "idle", startedSeq: null, pausedSeq: null, ended: null, saveable: null };
+
+export function createFloodPhase(): SimRunPhaseTracker {
+  const runs = createFloodRunTracker();
+  let current: SimRunPhase = IDLE;
+  const idle = (keepWindow: boolean): SimRunPhase => (current = { ...IDLE, saveable: keepWindow ? current.saveable : null });
+  const open = (startedSeq: number, pausedSeq: number | null): SimRunPhase =>
+    (current = {
+      phase: pausedSeq === null ? "running" : "paused",
+      startedSeq,
+      pausedSeq,
+      ended: null,
+      saveable: { startedSeq, endedSeq: null, ended: null },
+    });
+  const ended = (t: SimRunTransition, seq: number): SimRunPhase | null => {
+    if (t.kind !== "completed" && t.kind !== "abandoned") return null;
+    const how = t.kind;
+    return (current = { phase: "ended", startedSeq: t.startedSeq, pausedSeq: null, ended: how, saveable: { startedSeq: t.startedSeq, endedSeq: seq, ended: how } });
+  };
+
+  return {
+    get current() {
+      return current;
+    },
+    observe(name, data, seq) {
+      const t = runs.observe(name, data, seq);
+      if (t.kind === "started") return open(t.startedSeq, null);
+      const end = ended(t, seq);
+      if (end) return end;
+      const openSeq = runs.openSeq;
+      if (openSeq !== null) {
+        if (name === "SimulationStarted") return open(openSeq, null);
+        if (name === "SimulationStopped") return open(openSeq, current.phase === "paused" && current.startedSeq === openSeq ? current.pausedSeq : seq);
+        return current;
+      }
+      if (RESETS.has(name)) return idle(true);
+      return current;
+    },
+    handshake: () => idle(true),
+    pageChanged: () => idle(false),
+    newSession: () => {
+      // The tracker's page-load rule (its seq is not used by flood's tracker).
+      runs.observeSession?.(-1);
+      return idle(false);
+    },
+  };
+}
+
+export const floodRunPhases: SimRunPhases = { create: createFloodPhase };

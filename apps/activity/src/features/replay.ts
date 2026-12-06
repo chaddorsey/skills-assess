@@ -45,15 +45,19 @@
 // Seeking forward advances; seeking backward loads the record again and
 // advances from the first tick. Closing destroys the frame, mid-seek too.
 //
+// Plan 018, unit RR1: the piece's check and unpacking, the replay frame's
+// query, the model time per tick and the digest come from the simulation's
+// `runRecord` member (features/run-record.ts); this file imports nothing of
+// any one simulation. The viewer works for any simulation that declares one.
+//
 // The first half of the file is pure (no DOM, no clock) and is what the unit
 // tests cover; the mounted half follows.
 import type { EvidenceDraft, EvidenceEntry, ReplayCheckedEntry, ReplayResult, SavedEntry } from "@hazbot/contracts";
 import type { Bridge, Replayer } from "@hazbot/sim-host";
-import { replayQuery, unpackRun } from "@hazbot/sim-host/sims/wildfire-model";
 import type { ContentStore } from "../evidence/content";
-import { browserEngine, digestOf, sameEngine, type BrowserEngine } from "../evidence/digest";
-import { isReplayPiece, type ReplayPiece } from "../evidence/saved";
+import { browserEngine, sameEngine, type BrowserEngine } from "../evidence/digest";
 import { createReplayFrame } from "../sim-frame";
+import { runRecordOf, type RunPiece, type RunPieceCommon, type SimRunRecord } from "./run-record";
 
 // ---- Pure: the words -----------------------------------------------------------------------
 
@@ -252,14 +256,18 @@ export interface ReplayOfferInput {
   readonly build: string | null;
   // The live run is running (not paused, not ended).
   readonly running: boolean;
+  // Plan 018, RR1: the simulation's member; absent, the default simulation's.
+  readonly member?: SimRunRecord | null;
 }
 
 export function replayOffer(x: ReplayOfferInput): ReplayOffer {
   if (!x.saved.reproducible) return { shown: false, why: notReproducibleWords(x.saved.reason) };
   if (x.piece === undefined || x.build === null) return { shown: false, why: null };
-  if (!isReplayPiece(x.piece)) return { shown: false, why: REPLAY_WORDS.noRecord };
+  const member = x.member ?? runRecordOf();
+  const piece: unknown = x.piece;
+  if (!member || !member.isPiece(piece)) return { shown: false, why: REPLAY_WORDS.noRecord };
   // V7: the patch series' identity is the build's script name (a content hash).
-  if (x.piece.build !== x.build) return { shown: false, why: REPLAY_WORDS.otherBuild };
+  if ((piece as RunPiece).build !== x.build) return { shown: false, why: REPLAY_WORDS.otherBuild };
   if (x.running) return { shown: true, enabled: false, why: REPLAY_WORDS.whileRunning };
   return { shown: true, enabled: true, why: null };
 }
@@ -285,7 +293,7 @@ export type CheckOutcome =
   // Another browser engine than the save's: nothing compared, nothing recorded.
   | { readonly kind: "not-checked" };
 
-export function checkOutcome(digest: string, piece: Pick<ReplayPiece, "digest" | "engine">, here: BrowserEngine): CheckOutcome {
+export function checkOutcome(digest: string, piece: Pick<RunPieceCommon, "digest" | "engine">, here: BrowserEngine): CheckOutcome {
   if (!sameEngine(here, piece.engine)) return { kind: "not-checked" };
   return { kind: "checked", result: digest === piece.digest ? "exact" : "differs" };
 }
@@ -294,13 +302,7 @@ export function checkOutcome(digest: string, piece: Pick<ReplayPiece, "digest" |
 // tick (its record ends there). The scrubber spans 0..last either way.
 export const openingTick = (itemKind: "run" | "moment", lastTick: number): number => (itemKind === "moment" ? lastTick : 0);
 
-// Model minutes after each count of ticks: times[0] = 0, times[n] = the sum of the first n steps.
-export function tickTimes(steps: readonly number[]): number[] {
-  const out = [0];
-  let t = 0;
-  for (const s of steps) out.push((t += s));
-  return out;
-}
+export { tickTimes } from "../evidence/run-card";
 
 const hourOf = (minutes: number): number => Math.floor(minutes / 60);
 
@@ -342,6 +344,8 @@ export interface ReplayViewerOptions {
   // True when the viewer may not open now (saved-runs.ts: the live run is
   // running; amendment 75). Checked again at the press.
   readonly blocked?: () => boolean;
+  // Plan 018, RR1: the simulation's member; absent, that of `simKey`'s adapter.
+  readonly member?: SimRunRecord;
 }
 
 export interface ReplayViewerStatus {
@@ -382,6 +386,7 @@ const PLAY_MAX_TICKS = 4;
 export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   const W = REPLAY_WORDS;
   const ua = o.userAgent ?? navigator.userAgent;
+  const member: SimRunRecord | null = o.member ?? runRecordOf({ key: o.simKey });
 
   // ---- the dialog (built once, filled per opening)
   const dialog = el("dialog", { class: "replay-viewer", "data-testid": "replay-viewer", "aria-labelledby": "replay-viewer-title" });
@@ -402,8 +407,8 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   // ---- one opening's state
   interface Opening {
     readonly saved: SavedEntry;
-    readonly piece: ReplayPiece;
-    readonly record: NonNullable<ReturnType<typeof unpackRun>>;
+    readonly piece: RunPiece;
+    readonly record: { readonly ticks: number };
     readonly frame: HTMLIFrameElement;
     readonly replayer: Replayer;
     readonly times: number[];
@@ -482,7 +487,7 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   const checkAtEnd = async (c: Opening): Promise<void> => {
     if (c.tick !== c.lastTick) return;
     const state = c.replayer.modelState();
-    const digest = state ? await digestOf(state).catch(() => null) : null;
+    const digest = state && member ? await member.digest(state).catch(() => null) : null;
     if (c.closed) return;
     if (digest === null) {
       c.text = W.stopped;
@@ -592,11 +597,11 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   const failures: string[] = [];
 
   async function open(saved: SavedEntry, cardTitle: string): Promise<boolean> {
-    if (cur || viewerOpen(o.record.entries())) return false;
+    if (cur || viewerOpen(o.record.entries()) || !member) return false;
     const line = await o.content.get(saved.item, "replay").catch(() => null);
     const piece = line?.value;
-    if (!isReplayPiece(piece)) return false;
-    const record = unpackRun(piece);
+    if (!member.isPiece(piece)) return false;
+    const record = member.unpack(piece);
     if (!record) return false;
     // Checked again at the press: never while the live run is running, and
     // never a piece of another build (K12; V7: the build's script name).
@@ -616,7 +621,7 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
       dialog.style.width = `${Math.round(box.width)}px`;
       dialog.style.height = `${Math.round(box.height)}px`;
     }
-    const frame = createReplayFrame(stage, replayQuery(piece.params, piece), o.simKey, o.frameTitle);
+    const frame = createReplayFrame(stage, member.replayQuery(piece.params, piece), o.simKey, o.frameTitle);
     const replayer = o.run.replayer(frame);
     const c: Opening = {
       saved,
@@ -624,7 +629,7 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
       record,
       frame,
       replayer: replayer!,
-      times: tickTimes(record.steps),
+      times: member.tickMinutes(record),
       lastTick,
       tick: null,
       phase: "loading",
