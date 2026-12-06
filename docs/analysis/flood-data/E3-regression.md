@@ -1,6 +1,11 @@
 # E3 regression: the offline check through the product's situations, scheduler and moment check (plan 018, unit H2)
 
-**Reference (the owner, 2026-12-05):** the product's run, `e2-aggregates.json` sha1 `2f3153e4b8ae390248531c3874e4b4982b82894d`, is E3's regression reference. The harness's own figures (`e675bb9a…`) below are the hindsight comparison.
+**Reference (re-pinned 2026-12-06, owner's yes to G1-14; unit GF1):** the product's run, `e2-aggregates.json` sha1
+`5952831609515132622ed80854351798e275e767`, is E3's regression reference: the same run
+(`HAZBOT_E2_FIXES=all,D8-strict`, `HAZBOT_E2_PRODUCT=1`) after the X1 reload fix `e5fd730`. It was
+`2f3153e4b8ae390248531c3874e4b4982b82894d` from the owner's ruling of 2026-12-05 until then. The tables below were
+measured by H2 against `2f3153e4…`; what moved to `59528316…` is in "Re-pin (G1-14)" at the end. The harness's own
+figures (`e675bb9a…`) are the hindsight comparison.
 
 Written 2026-12-05 by a build agent (Claude Opus 5.5) for the orchestrator, in worktree
 `/Users/chaddorsey/.hazbot-worktrees/engine`, branch `flood-engine`. Plan:
@@ -177,3 +182,16 @@ cd ../.. && node tools/flood-data/e2-render.mjs --dir h2-out/all+D8-strict && no
   `e2-aggregates.json` is compared.
 - S2's live path (moves with `floodRules`, channel `rule`, a refused pick not using the budget) is not what E2.4
   measures and is not exercised here.
+
+## Re-pin (G1-14), 2026-12-06 (unit GF1, `docs/completion/018-GF1.md`)
+
+Reproduced at `529f4ec` (branch `reload-fix`) through a fresh shadow root
+(`/Users/chaddorsey/hazbot-data/flood/analysis/gf1-root`, `e3-out -> gf1-out`, a copy of `h2-out`): the product run gives
+`5952831609515132622ed80854351798e275e767`, identical on two runs. Against `2f3153e4…`, rendered tables, first
+differing cell E2.1, row `seen-enough`, "fires (n)": 2,879 → 2,884 (visits 613 → 617, of 3,400). Other moved cells in
+E2.3 (old → new): `pose-card-S7` candidates 957 → 961, delivered 175 → 178; `suggest-S2` candidates 1,129 → 1,136,
+delivered 382 → 384; `point-display-S4` candidates 473 → 475, delivered 235 → 237; `point-slider-S1` candidates
+682 → 684, delivered 150 → 151. `revisit-S9b` (512 candidates, 286 delivered) and `offer-first-run-P0` (1,730, 503) did
+not move. Cause (X1's note, "Defects fixed" 1): 14 runs of 14 students that start after a natural end and a reload are
+now counted as runs.
+
