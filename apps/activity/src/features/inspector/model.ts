@@ -853,10 +853,19 @@ export function ideasView(entries: readonly EvidenceEntry[], table: readonly Sta
 // is mounted (features/engine.ts mountFloodChooser): its file and how many of
 // its items have fired on this page visit. Empty without it, so the header
 // reads exactly as before.
-export interface FloodChooserStatus {
-  readonly name: string;
-  readonly fired: number;
-  readonly total: number;
-}
+// Plan 018, unit S2: with situations=1 the chooser's source is the situations
+// table; the header then names it, with how many of its moves were delivered,
+// refused by their check or the page's rules, suppressed, and pending.
+export type FloodChooserStatus =
+  | {
+      readonly name: string;
+      readonly fired: number;
+      readonly total: number;
+    }
+  | { readonly source: "situations"; readonly delivered: number; readonly refused: number; readonly suppressed: number; readonly pending: number };
 export const floodChooserNote = (status: FloodChooserStatus | null | undefined): string =>
-  status ? ` · flood chooser: replaying recorded proposals ${status.name} (fired ${status.fired} of ${status.total})` : "";
+  !status
+    ? ""
+    : "source" in status
+      ? ` · flood chooser: situations table (delivered ${status.delivered}, refused ${status.refused}, suppressed ${status.suppressed}, pending ${status.pending})`
+      : ` · flood chooser: replaying recorded proposals ${status.name} (fired ${status.fired} of ${status.total})`;

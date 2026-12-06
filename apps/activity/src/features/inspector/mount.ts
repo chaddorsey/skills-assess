@@ -67,6 +67,7 @@ export interface InspectorDeps {
   readonly content?: ContentStore;
   // Plan 014, unit P1: the flood chooser's status, given only when it is
   // mounted; the header then names its file and how many items fired.
+  // Plan 018, unit S2: or, with situations=1, names the situations table and its counts.
   readonly floodChooser?: () => FloodChooserStatus;
 }
 

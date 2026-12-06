@@ -52,6 +52,17 @@
 //    quiet interval; it is not decided here.)
 // The decision key of a delivered move is "<row>:<triggerSeq>" (wildfire's
 // policy form, contracts SupportEntry.decisionKey).
+//
+// Plan 018, unit S2: `deliver(at, carry)`. Without `carry` (S1's tests, the
+// offline replay `replayFloodScaffold`, unit H2) nothing changes. With it, the
+// page carries each candidate out at the moment it is delivered (after the
+// budget checks, in the same order): `carry` returns true when the pick passed
+// its check and the page's rules and was carried out, false when it was
+// refused (the page recorded one `action-rejected`). A refused candidate is
+// decided "refused" and does NOT use the visit's budget, so the next due
+// candidate may still be delivered: a refusal is no move the student saw
+// (docs/completion/018-S2.md, departure 1; the alternative, counting it, is
+// the option `refusedUsesBudget`).
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
@@ -77,7 +88,8 @@ export type FloodSuppression =
 
 export interface FloodDecision {
   readonly candidate: FloodCandidate;
-  readonly outcome: "delivered" | "suppressed";
+  // "refused" (unit S2): delivered by the budget, then refused by its pick check or the page's rules.
+  readonly outcome: "delivered" | "suppressed" | "refused";
   readonly why: FloodSuppression | null;
   // The time the decision was taken (an entry's `at`, or a due time).
   readonly at: number;
@@ -94,8 +106,18 @@ export interface FloodScheduler {
   add(candidates: readonly FloodCandidate[]): void;
   // The earliest due time of a pending candidate, or null.
   nextDue(): number | null;
-  deliver(at: number): readonly FloodDecision[];
+  deliver(at: number, carry?: FloodCarry): readonly FloodDecision[];
   pending(): readonly FloodCandidate[];
+}
+
+// Plan 018, unit S2: carries a delivered candidate out on the page; true when it was, false when it was refused.
+export type FloodCarry = (candidate: FloodCandidate, decisionKey: string) => boolean;
+
+// Plan 018, unit S2: options of the scheduler beyond the owner's decisions.
+export interface FloodSchedulerOptions {
+  // A refused candidate uses the visit's budget as a delivered one does (E2's harness counts a
+  // refused move against the budget). Default false.
+  readonly refusedUsesBudget?: boolean;
 }
 
 interface Pending {
@@ -103,8 +125,9 @@ interface Pending {
   readonly order: number;
 }
 
-export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}): FloodScheduler {
+export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}, options: FloodSchedulerOptions = {}): FloodScheduler {
   const dec: FloodScaffoldDecisions = floodScaffoldDecisions(decisions);
+  const refusedUsesBudget = options.refusedUsesBudget === true;
   let page: string | null = null;
   let lastAct = 0;
   let delivered = 0;
@@ -205,7 +228,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     return best;
   };
 
-  const deliver = (at: number): FloodDecision[] => {
+  const deliver = (at: number, carry?: FloodCarry): FloodDecision[] => {
     const due = pend.map((x) => ({ x, t: dueOf(x) })).filter((d): d is { x: Pending; t: number } => d.t !== null && d.t <= at);
     if (dec.d5 === "priority") due.sort((a, b) => rowOf(a.x.c.row).priority - rowOf(b.x.c.row).priority || a.t - b.t || a.x.order - b.x.order);
     else due.sort((a, b) => a.t - b.t || a.x.c.at - b.x.c.at || a.x.c.row.localeCompare(b.x.c.row) || a.x.order - b.x.order);
@@ -215,7 +238,13 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
       taken.add(x);
       if (delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", "budget: two moves already this visit", t));
       else if (x.c.card && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", "budget: one card already this visit", t));
-      else {
+      else if (carry !== undefined && !carry(x.c, key(x.c))) {
+        if (refusedUsesBudget) {
+          delivered++;
+          if (x.c.card) cards++;
+        }
+        out.push(decide(x.c, "refused", null, t));
+      } else {
         delivered++;
         if (x.c.card) cards++;
         out.push(decide(x.c, "delivered", null, t));
@@ -240,18 +269,18 @@ export interface FloodScaffoldStep {
 export interface FloodScaffold {
   observe(e: EvidenceEntry): FloodScaffoldStep;
   nextDue(): number | null;
-  deliver(at: number): readonly FloodDecision[];
+  deliver(at: number, carry?: FloodCarry): readonly FloodDecision[];
   pending(): readonly FloodCandidate[];
 }
 
-export interface FloodScaffoldDriverOptions extends FloodSituationsOptions {
+export interface FloodScaffoldDriverOptions extends FloodSituationsOptions, FloodSchedulerOptions {
   readonly seenEnough?: FloodScaffoldOptions["seenEnough"];
 }
 
 export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): FloodScaffold {
   const reader = createFloodTriggerReader({ scaffold: true, ...(opts.seenEnough ? { seenEnough: opts.seenEnough } : {}) });
   const situations = createFloodSituations(opts);
-  const scheduler = createFloodScheduler(opts.decisions);
+  const scheduler = createFloodScheduler(opts.decisions, opts.refusedUsesBudget === undefined ? {} : { refusedUsesBudget: opts.refusedUsesBudget });
   return {
     observe(e) {
       const fired = reader.readAll(e);
@@ -262,7 +291,7 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
       return { fired, candidates: [...early, ...candidates, ...again], facts, decisions };
     },
     nextDue: () => scheduler.nextDue(),
-    deliver: (at) => scheduler.deliver(at),
+    deliver: (at, carry) => scheduler.deliver(at, carry),
     pending: () => scheduler.pending(),
   };
 }

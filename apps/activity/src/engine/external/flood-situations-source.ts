@@ -1,0 +1,223 @@
+// Plan 018, unit S2: the situations table as the flood chooser's source (the
+// plan's S2: "the flood external takes its picks from S1 at T1's triggers
+// instead of a recorded file, records each pick's situation, and carries it
+// out through the single gate"). Mounted only by features/engine.ts
+// mountFloodChooser, behind situations=1 (with claims=1, statements=1,
+// facts=1 and tiers=1; docs/completion/018-S2.md, "How the switches combine").
+//
+// What it does, exactly:
+//  - Every record entry, in order, goes to unit S1's scaffold
+//    (flood-scheduler.ts createFloodScaffold: T1's scaffold trigger reader
+//    `readAll`, the situations table, the scheduler).
+//  - At mount, the entries already in the record are shown to the scaffold as
+//    the offline replay shows them (replayFloodScaffold): a candidate that fell
+//    due before an entry is decided before it, and nothing of it is carried out
+//    again (a reload: decided "replayed", see Not verified in the note).
+//  - After each entry, one timer (the injected `schedule`) is set for the
+//    scaffold's `nextDue()`. When it fires, the scaffold delivers what is due
+//    at that time, in its order and under its budget, and each delivered
+//    candidate is carried out at once through the flood external's rule path
+//    (flood.ts `carryRule`): a card move as an intent with no words; a pointing
+//    move as lookAt + pointAt at the candidate's first display (an anchor, or
+//    a region) through the single gate as source `rules`. A pick refused by its
+//    check or by the page's rules is ONE `action-rejected` (flood.ts) and does
+//    not use the visit's budget (flood-scheduler.ts `deliver(at, carry)`).
+//  - A row that names no claim (R-slider, R-first-run) needs one for the
+//    menu's check: the first claim within reach on the page now (the order of
+//    reach's `withinReach`, the claims file's) whose path needs the affordance pointed at (R-slider: the time
+//    slider; R-first-run: any claim, the move's scope is any-claim). With none
+//    the pick names no claim and is refused (`pick-not-within-reach`).
+//  - The situation of a pick is in the record: a card's `support` carries
+//    `decisionKey` "<row>:<triggerSeq>"; a refusal's `action-rejected` carries
+//    it in `action.decisionKey`. A pointing move writes no support (as a model
+//    proposal's actions form; a flood display is not a SupportEntry target
+//    until plan 018 L2), so its situation is the scaffold's, re-derived from
+//    the record (the scaffold is deterministic on the record) and on the debug
+//    handle (`decisions()`).
+// Pure (the engine/external rule): no DOM, no clock, no timer of its own; the
+// caller gives `schedule` and `now`.
+import { FLOOD_AFFORDANCES, FLOOD_CLAIM_AFFORDANCES, type EvidenceEntry, type MenuPick } from "@hazbot/contracts";
+import { FLOOD_POSING_RUNG, FLOOD_RULE_CARD_MOVES, floodPosingIntent, type FloodExternal, type FloodRuleResult } from "./flood";
+import { createFloodScaffold, type FloodCarry, type FloodDecision, type FloodScaffoldDriverOptions } from "./flood-scheduler";
+import { isFloodStudentAct, type FloodCandidate, type FloodScaffoldDecisionsInput } from "./flood-situations";
+
+export interface FloodSituationsSourceOptions {
+  readonly record: {
+    entries(): readonly EvidenceEntry[];
+    subscribe(listener: (entry: EvidenceEntry) => void): () => void;
+  };
+  readonly external: Pick<FloodExternal, "carryRule" | "snapshot">;
+  // Sets a timer; returns its cancel. (features/engine.ts: window.setTimeout.)
+  schedule(fn: () => void, ms: number): () => void;
+  // The record's clock (features/engine.ts: Date.now, as the record's own `at`).
+  now(): number;
+  readonly decisions?: FloodScaffoldDecisionsInput;
+  // flood-scheduler.ts FloodSchedulerOptions (default false: a refused pick uses no budget).
+  readonly refusedUsesBudget?: boolean;
+  // Tests only: the scaffold's facts functions.
+  readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;
+}
+
+// One decision as the debug handle and the inspector show it: ids, closed words and numbers only.
+export interface FloodSourceDecision {
+  readonly decisionKey: string;
+  readonly row: string;
+  readonly situation: string;
+  readonly claim: string | null;
+  readonly move: string;
+  readonly outcome: FloodDecision["outcome"] | "replayed";
+  readonly why: string | null;
+  readonly at: number;
+  // What carrying it out gave: the support's seq for a card, the number of actions dispatched, or the refusal's reason.
+  readonly result: { readonly ok: true; readonly supportSeq?: number; readonly dispatched?: number } | { readonly ok: false; readonly reason: string } | null;
+}
+
+export interface FloodSituationsSourceStatus {
+  readonly delivered: number;
+  readonly refused: number;
+  readonly suppressed: number;
+  readonly pending: number;
+}
+
+export interface FloodSituationsSource {
+  status(): FloodSituationsSourceStatus;
+  decisions(): readonly FloodSourceDecision[];
+  dispose(): void;
+}
+
+type Proposal = { readonly pick: MenuPick; readonly intent?: unknown; readonly actions?: readonly unknown[] };
+
+// The action target of a candidate's point: an affordance's first anchor, else its first region; an id that is no
+// affordance is an anchor id (R-first-run's "start-stop-button", FLOOD_FIRST_RUN_TARGET), checked by the validator.
+function targetOf(affordance: string): unknown {
+  const a = FLOOD_AFFORDANCES.find((x) => x.id === affordance);
+  if (a === undefined) return { kind: "anchor", id: affordance };
+  const anchor = a.targets.find((t) => t.kind === "anchor");
+  if (anchor !== undefined && anchor.kind === "anchor") return { kind: "anchor", id: anchor.id };
+  const region = a.targets.find((t) => t.kind === "region");
+  if (region !== undefined && region.kind === "region") return { kind: "region", region: { name: region.name } };
+  return null;
+}
+
+export function createFloodSituationsSource(opts: FloodSituationsSourceOptions): FloodSituationsSource {
+  const { record, external } = opts;
+  const scaffold = createFloodScaffold({
+    ...(opts.scaffold ?? {}),
+    ...(opts.decisions ? { decisions: opts.decisions } : {}),
+    ...(opts.refusedUsesBudget !== undefined ? { refusedUsesBudget: opts.refusedUsesBudget } : {}),
+  });
+  const log: FloodSourceDecision[] = [];
+  const results = new Map<string, FloodRuleResult>();
+  let cancel: (() => void) | null = null;
+  let carrying = false;
+  const queue: EvidenceEntry[] = [];
+
+  // The claim a claimless row's pick names (see the header).
+  const claimFor = (c: FloodCandidate): string => {
+    if (c.claim !== null) return c.claim;
+    const reach = external.snapshot([]).claims?.reach;
+    if (!reach) return "";
+    const within = reach.withinReach;
+    const needs = c.row === "R-slider" ? "time-slider" : null;
+    const hit = within.find((id) => needs === null || (FLOOD_CLAIM_AFFORDANCES.find((x) => x.claim === id)?.needs ?? []).some((n) => n.affordance === needs));
+    return hit ?? "";
+  };
+
+  const proposalOf = (c: FloodCandidate): Proposal => {
+    const claim = claimFor(c);
+    const pick = { claim, move: c.move };
+    if (FLOOD_RULE_CARD_MOVES.includes(c.move)) return { pick, intent: { name: floodPosingIntent(claim), target: claim, rung: FLOOD_POSING_RUNG } };
+    const target = c.points.map(targetOf).find((t) => t !== null) ?? null;
+    return { pick, actions: target === null ? [] : [{ type: "lookAt", target }, { type: "pointAt", target }] };
+  };
+
+  const carry: FloodCarry = (c, decisionKey) => {
+    const result = external.carryRule(proposalOf(c), { decisionKey, check: c.check, moment: c.moment });
+    results.set(decisionKey + "|" + (c.claim ?? ""), result);
+    return result.ok;
+  };
+
+  const logged = (d: FloodDecision, replayed = false): FloodSourceDecision => {
+    const r = results.get(d.decisionKey + "|" + (d.candidate.claim ?? ""));
+    return {
+      decisionKey: d.decisionKey,
+      row: d.candidate.row,
+      situation: d.candidate.situation,
+      claim: d.candidate.claim,
+      move: d.candidate.move,
+      outcome: replayed ? "replayed" : d.outcome,
+      why: d.why,
+      at: d.at,
+      result:
+        r === undefined
+          ? null
+          : r.ok
+            ? r.form === "intent"
+              ? { ok: true, supportSeq: r.supportSeq }
+              : { ok: true, dispatched: r.dispatched }
+            : { ok: false, reason: r.reason },
+    };
+  };
+
+  const observe = (e: EvidenceEntry) => {
+    const step = scaffold.observe(e);
+    for (const d of step.decisions) log.push(logged(d));
+  };
+
+  const reschedule = () => {
+    cancel?.();
+    cancel = null;
+    const t = scaffold.nextDue();
+    if (t === null) return;
+    cancel = opts.schedule(fire, Math.max(0, t - opts.now()));
+  };
+
+  function fire() {
+    cancel = null;
+    const t = scaffold.nextDue();
+    if (t === null) return;
+    if (t > opts.now()) return reschedule();
+    carrying = true;
+    try {
+      for (const d of scaffold.deliver(t, carry)) log.push(logged(d));
+    } finally {
+      carrying = false;
+    }
+    // What carrying out appended (supports, posings, actions, refusals, uptakes), in record order.
+    while (queue.length > 0) observe(queue.shift()!);
+    reschedule();
+  }
+
+  // The record so far, as the offline replay reads it; nothing is carried out again.
+  for (const e of record.entries()) {
+    const act = isFloodStudentAct(e);
+    for (let t = scaffold.nextDue(); t !== null && (t < e.at || (!act && t <= e.at)); t = scaffold.nextDue()) {
+      for (const d of scaffold.deliver(t)) log.push(logged(d, d.outcome === "delivered"));
+    }
+    observe(e);
+  }
+  const unsubscribe = record.subscribe((e) => {
+    if (carrying) {
+      queue.push(e);
+      return;
+    }
+    observe(e);
+    reschedule();
+  });
+  reschedule();
+
+  return {
+    status: () => ({
+      delivered: log.filter((d) => d.outcome === "delivered").length,
+      refused: log.filter((d) => d.outcome === "refused").length,
+      suppressed: log.filter((d) => d.outcome === "suppressed").length,
+      pending: scaffold.pending().length,
+    }),
+    decisions: () => JSON.parse(JSON.stringify(log)) as FloodSourceDecision[],
+    dispose() {
+      unsubscribe();
+      cancel?.();
+      cancel = null;
+    },
+  };
+}

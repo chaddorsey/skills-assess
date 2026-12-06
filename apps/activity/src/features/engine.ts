@@ -28,13 +28,16 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
-import { ENGINE_TIMING, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { createExternal } from "../engine/external/propose";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
-import { createFloodExternal } from "../engine/external/flood";
+import { createFloodExternal, type FloodPoser } from "../engine/external/flood";
+import { createFloodSituationsSource } from "../engine/external/flood-situations-source";
+import { FLOOD_SCAFFOLD_DEFAULTS } from "../engine/external/flood-situations";
+import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
 import { FLOOD_RECORDED_PROPOSALS } from "../engine/external/flood-library";
 import { createFloodTriggerReader } from "../engine/external/flood-triggers";
 import { SOMETHING_ELSE, CARD_WORDS, type QuestionOption } from "../engine/policy/words";
@@ -351,8 +354,54 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
 export interface FloodChooser {
   readonly name: string;
   // Items of the file fired on this page visit, and the file's length.
-  status(): { readonly name: string; readonly fired: number; readonly total: number };
+  // Plan 018, S2: with situations=1, the situations table's counts instead.
+  status(): FloodChooserState;
   dispose(): void;
+}
+
+export type FloodChooserState =
+  | { readonly name: string; readonly fired: number; readonly total: number }
+  | { readonly source: "situations"; readonly delivered: number; readonly refused: number; readonly suppressed: number; readonly pending: number };
+
+// ---- Plan 018, unit S2: the situations table drives the flood chooser, behind `situations=1` ----
+//
+// With `situations=1` on a flood page the chooser's source is the situations
+// table (engine/external/flood-situations-source.ts, on unit S1's scaffold)
+// instead of a recorded file. HOW THE SWITCHES COMBINE (docs/completion/018-S2.md):
+// `situations=1` needs `claims=1` (the claims menu every pick is held to),
+// `statements=1` (the card a card move poses), `facts=1` and `tiers=1` (the
+// page's live reads at pauses and cuts, which make the seen-enough moments:
+// unit F2's periodic read exists only with tiers=1, and tiers=1 only with
+// facts=1). With any of them missing, or with `model=` as well (two sources),
+// nothing is mounted and the reason is on window.__hazbot.floodChooserRefused.
+// `revisit=1` (the card's revisit) and `ask=1` (the evidence request, "Why?")
+// are optional: without revisit=1 a revisit pick is refused by the page's
+// rules (one action-rejected). The owner's D3 to D10 are S1's defaults
+// (FLOOD_SCAFFOLD_DEFAULTS); D8 (a card at a pause past the peak) reaches the
+// card's posing rules here. Without `situations=1` nothing of this exists and
+// the recorded path below is exactly as before.
+export const FLOOD_SITUATIONS_PARAM = "situations";
+export const floodSituationsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_SITUATIONS_PARAM) === "1";
+
+// facts=1 and tiers=1, read as features/flood-facts.ts reads them (floodFactsOn, floodTiersOn); not imported, because
+// that module reaches the simulation host, which a page without a simulation frame (and engine.test.ts) cannot load.
+const floodFactsOn = (search: string): boolean => new URLSearchParams(search).get("facts") === "1";
+const floodTiersOn = (search: string): boolean => new URLSearchParams(search).get("tiers") === "1";
+
+// The switches situations=1 needs, and those missing from `search`.
+export function floodSituationsMissing(search: string): string[] {
+  const missing: string[] = [];
+  if (!claimsOn(search)) missing.push("claims=1");
+  if (!floodStatementsOn(search)) missing.push("statements=1");
+  if (!floodFactsOn(search)) missing.push("facts=1");
+  if (!floodTiersOn(search)) missing.push("tiers=1");
+  return missing;
+}
+
+// The page switches the situations' page knows, as G10's menu names them (no recorded file).
+export function floodSituationsKnownSwitches(search: string): Partial<Record<PageSwitch, boolean>> {
+  const q = new URLSearchParams(search);
+  return { "statements=1": floodStatementsOn(search), family: q.get("family") !== null, "model=recorded": false };
 }
 
 // The page switches the flood chooser's page knows, as G10's menu names them.
@@ -368,6 +417,7 @@ export function mountFloodChooser(
   search: string,
   floodStatement: Pick<FloodStatement, "pose" | "whyNot"> | null,
 ): FloodChooser | null {
+  if (ctx.sim.key === "flooding-model" && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement);
   if (ctx.sim.key !== "flooding-model" || !claimsOn(search)) return null;
   const model = modelParam(search);
   if (model.kind === "none") return null;
@@ -416,6 +466,74 @@ export function mountFloodChooser(
     status,
     dispose() {
       proposer.dispose();
+      external.dispose();
+    },
+  };
+}
+
+// Plan 018, unit S2 (see above): the chooser with the situations table as its source.
+function mountFloodSituations(
+  ctx: Pick<FeatureContext, "sim" | "debug">,
+  actions: Pick<Actions, "record" | "dispatcher">,
+  page: string,
+  search: string,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot" | "revisit" | "revisitWhyNot"> | null,
+): FloodChooser | null {
+  const refuse = (reason: string): null => {
+    ctx.debug.floodChooserRefused = reason;
+    console.warn(reason);
+    return null;
+  };
+  const missing = floodSituationsMissing(search);
+  if (missing.length > 0) return refuse(`situations=1 is refused: it needs ${missing.join(", ")} as well`);
+  if (modelParam(search).kind !== "none") return refuse("situations=1 is refused with model=: the flood chooser takes one source, the situations table or a recorded file");
+  if (floodStatement === null) return refuse("situations=1 is refused: the page has no flood card");
+  const fs = floodStatement;
+  const poser: FloodPoser = {
+    whyNot: (id, rules) => fs.whyNot(id, rules),
+    pose: (id, supportSeq, rules) => fs.pose(id, supportSeq, rules),
+    // Unit I4's revisit (revisit=1): beside the run that last met the claim's seen-enough moment on this page.
+    ...(fs.revisit && fs.revisitWhyNot
+      ? {
+          revisitWhyNot: (id: string) => {
+            const basis = revisitBasis(actions.record.entries(), id, page, FLOOD_CLAIM_MAP);
+            return fs.revisitWhyNot!(id, basis === null ? null : basis.moment.startedSeq);
+          },
+          revisit: (id: string, supportSeq: number) => {
+            const basis = revisitBasis(actions.record.entries(), id, page, FLOOD_CLAIM_MAP);
+            return fs.revisit!(id, basis === null ? null : basis.moment.startedSeq, supportSeq);
+          },
+        }
+      : {}),
+  };
+  const external = createFloodExternal({
+    record: actions.record,
+    dispatch: (request) => actions.dispatcher.dispatch(request),
+    page,
+    vocabulary: ctx.sim.vocabulary,
+    switches: floodSituationsKnownSwitches(search),
+    poser,
+    rules: { pausedPastPeak: FLOOD_SCAFFOLD_DEFAULTS.d8.pausedPastPeak },
+  });
+  const source = createFloodSituationsSource({
+    record: actions.record,
+    external,
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    now: Date.now,
+  });
+  ctx.debug.floodChooser = {
+    snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
+    decisions: () => source.decisions(),
+    status: () => plain({ source: "situations", ...source.status() }),
+  };
+  return {
+    name: "situations",
+    status: () => ({ source: "situations", ...source.status() }),
+    dispose() {
+      source.dispose();
       external.dispose();
     },
   };

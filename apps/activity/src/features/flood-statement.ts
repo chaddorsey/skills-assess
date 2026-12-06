@@ -57,6 +57,10 @@
 //    018's S2 wires the flood external. Hazbot does nothing: a ring on the card is not possible, because `pulse` takes
 //    only a simulation anchor and the card is on our own surface (no action type or target kind is added). Without
 //    `revisit=1` nothing of this exists (no handle key, no method).
+//  - Plan 018, unit S2 (docs/completion/018-S2.md): `pose` and `whyNot` take an optional `extra.pausedPastPeak` (D8's
+//    strict reading, as `revisit` already uses it), set only by the flood situations table's cards (features/engine.ts
+//    mountFloodChooser with situations=1). Absent, the page's posing rules are exactly as before; the debug handle
+//    passes none.
 import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
 import type { EvidenceRecord } from "../evidence/record";
@@ -194,14 +198,21 @@ export function floodIdeas(entries: readonly EvidenceEntry[], page: string): Ide
 
 // ---- Mount --------------------------------------------------------------------------------
 
+// Plan 018, unit S2: what a caller may add to the page's posing rules for one posing (D8, strict reading).
+export interface FloodPoseExtra {
+  readonly pausedPastPeak?: boolean;
+}
+
 export interface FloodStatement {
   readonly card: StatementCard;
   // Poses `id` when the page's rules allow it; else records nothing and returns null.
   // Plan 014, unit P1: `supportSeq` is the flood chooser's `support` for the
   // posing (its answers then carry it); absent (the debug handle), none.
-  pose(id: unknown, supportSeq?: number | null): { readonly statementId: string; readonly posedSeq: number } | null;
+  // Plan 018, unit S2: `extra.pausedPastPeak` (D8's strict reading) is set only by the flood situations table's cards
+  // (features/engine.ts mountFloodChooser with situations=1); absent, the page's rules are exactly as before.
+  pose(id: unknown, supportSeq?: number | null, extra?: FloodPoseExtra): { readonly statementId: string; readonly posedSeq: number } | null;
   // Plan 014, unit P1: why `id` may not be posed now (floodPoseProblem), or null.
-  whyNot(id: unknown): string | null;
+  whyNot(id: unknown, extra?: FloodPoseExtra): string | null;
   // Plan 018, unit I4, only with `revisit=1`: brings `id` back beside the run that started at `runRef`, when
   // `floodRevisitProblem` allows it; else records nothing and returns null.
   readonly revisit?: (id: unknown, runRef: unknown, supportSeq?: number | null) => { readonly statementId: string; readonly posedSeq: number } | null;
@@ -236,12 +247,13 @@ export function mountFloodStatement(
   });
   const form = openingForm(search);
   const rules: FloodPoseRules = { beforeFirstRun: form === "modal" || form === "beside" };
-  const whyNot = (id: unknown): string | null => floodPoseProblem(record.entries(), id, page, rules);
-  const pose = (id: unknown, supportSeq: number | null = null) => (whyNot(id) === null ? card.pose(id as string, supportSeq) : null);
+  const whyNot = (id: unknown, extra?: FloodPoseExtra): string | null =>
+    floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules);
+  const pose = (id: unknown, supportSeq: number | null = null, extra?: FloodPoseExtra) => (whyNot(id, extra) === null ? card.pose(id as string, supportSeq) : null);
   ctx.debug.statement = {
     // One argument, as before plan 014: the debug handle poses with no support.
     pose: (id: unknown) => pose(id),
-    whyNot,
+    whyNot: (id: unknown) => whyNot(id),
     card: () => JSON.parse(JSON.stringify(card.shown())) as CardView | null,
     ideas: () => JSON.parse(JSON.stringify(floodIdeas(record.entries(), page))) as Ideas,
     runs: () => floodRunChoices(record.entries()),

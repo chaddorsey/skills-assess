@@ -45,11 +45,44 @@
 // it appends is an id, a closed word, a code or the proposal's bounded copy.
 // Pure: no DOM, no clock, no timer, no network (the engine/external rule,
 // actions/import-graph.test.ts).
+//
+// Plan 018, unit S2: `carryRule(input, meta)`, the situations table's path
+// (engine/external/flood-situations-source.ts; features/engine.ts
+// mountFloodChooser with situations=1). The same holding as a model proposal,
+// with these differences, and nothing else:
+//  - synchronous (the scheduler counts a move only once it is carried out:
+//    flood-scheduler.ts `deliver(at, carry)`);
+//  - the source is `rules` everywhere: the `action-rejected` of a refusal,
+//    the `support` of a posing, and every action through the single gate
+//    `dispatch({ source: "rules" })`;
+//  - the pick is checked on a claims part built with `floodRules` (the
+//    situations' moves and the `rule` channel, D10), against
+//    [...MOVES, ...FLOOD_RULE_MOVES], channel `rule`: by `checkMomentPick`
+//    (TD6, with the moment menus of `buildMomentMenus`) when the candidate's
+//    check is "moment", else by `checkPick`. A refusal is ONE
+//    `action-rejected`, source `rules`, `action: { proposal, decisionKey }`,
+//    with checkPick's code and reason (no new code);
+//  - a card move (pose:flood-card, revisit-stance, suggest-comparison) is an
+//    intent with no words, posed through the poser with D8's strict reading
+//    (`rules.pausedPastPeak`); revisit-stance through the poser's `revisit`
+//    (plan 018 I4; refused `statement-refused` when the page has none,
+//    revisit=1 off). An accepted posing writes ONE `support` { intent, target,
+//    ladderRung 6, source "rules", presenter "activity", decisionKey }, then
+//    its ONE `uptake` exactly as a model posing;
+//  - an action move (attend:hazbot, offer-first-run) is validated with the
+//    flood vocabulary and every action dispatched with source `rules`; no
+//    support (as a model proposal's actions form). An action whose tier is
+//    not `indicate` is refused here before the gate (`pick-mismatch`), so
+//    nothing of tier gate, operate or edit is ever dispatched by the rules.
 import {
   FLOOD_CLAIM_MAP,
+  ACTION_SPECS,
   FLOOD_CLAIM_PATHS,
+  FLOOD_RULE_MOVES,
   FLOOD_STATEMENTS,
+  MOVES,
   PROPOSAL_REJECTIONS,
+  type Action,
   type ActionRequest,
   type ClaimsSnapshot,
   type EvidenceDraft,
@@ -59,20 +92,51 @@ import {
   type MenuPick,
   type PageSwitch,
   type ProposalRejection,
+  type RejectionCode,
   type SimVocabulary,
 } from "@hazbot/contracts";
 import { createValidator } from "../../actions/validate";
-import { buildFloodSnapshot } from "../../sims/flooding-model/facts/snapshot";
+import { buildFloodSnapshot, buildMomentMenus, checkMomentPick, checkPick, pointingTarget, type Carried, type PickCheck } from "../../sims/flooding-model/facts/snapshot";
 import type { LadderDispatchHandle } from "../ladder/ports";
 import { checkProposalPick, dispatchActions, recordable, settleRejected, validateActions, type ProposalResult } from "./propose";
 
 // The card, as the flood external needs it (features/flood-statement.ts).
+const FLOOD_POSING_MOVE_ID = "pose:flood-card";
+
 export interface FloodPoser {
   // Why `id` may not be posed now (the page's rules, floodPoseProblem), or null.
-  whyNot(id: string): string | null;
+  // Plan 018, S2: `rules` only on the situations' path (D8, strict reading).
+  whyNot(id: string, rules?: FloodRulePoseRules): string | null;
   // Poses `id` on the card with `supportSeq`; null when the card did not.
-  pose(id: string, supportSeq: number): { readonly statementId: string; readonly posedSeq: number } | null;
+  pose(id: string, supportSeq: number, rules?: FloodRulePoseRules): { readonly statementId: string; readonly posedSeq: number } | null;
+  // Plan 018, S2 (unit I4's revisit, only with revisit=1): why `id` may not be brought back now, or null;
+  // and bringing it back beside the run that last met its seen-enough moment.
+  revisitWhyNot?(id: string): string | null;
+  revisit?(id: string, supportSeq: number): { readonly statementId: string; readonly posedSeq: number } | null;
 }
+
+// Plan 018, S2: D8 (strict reading) for the situations' cards.
+export interface FloodRulePoseRules {
+  readonly pausedPastPeak: boolean;
+}
+
+// Plan 018, S2: what the situations table hands with a rule's proposal.
+export interface FloodRuleMeta {
+  // "<row>:<triggerSeq>" (flood-scheduler.ts).
+  readonly decisionKey: string;
+  // How the pick is checked (flood-situations.ts FloodCandidate.check).
+  readonly check: "moment" | "reach";
+  // The moment's claim, for the moment check.
+  readonly moment: { readonly claim: string } | null;
+}
+
+export type FloodRuleResult =
+  | { readonly ok: true; readonly form: "intent"; readonly statementId: string; readonly supportSeq: number; readonly posedSeq: number; readonly pick: MenuPick }
+  | { readonly ok: true; readonly form: "actions"; readonly dispatched: number; readonly pick: MenuPick }
+  | { readonly ok: false; readonly code: string; readonly reason: string };
+
+// Plan 018, S2: the card moves of the situations table.
+export const FLOOD_RULE_CARD_MOVES: readonly string[] = [FLOOD_POSING_MOVE_ID, "revisit-stance", "suggest-comparison"];
 
 export interface FloodExternalOptions {
   readonly record: {
@@ -90,9 +154,11 @@ export interface FloodExternalOptions {
   readonly switches?: Partial<Readonly<Record<PageSwitch, boolean>>>;
   // The card; absent (no `statements=1`), every posing is refused.
   readonly poser?: FloodPoser;
+  // Plan 018, S2: D8 for the situations' cards (default: not set, any open run holds a card).
+  readonly rules?: FloodRulePoseRules;
 }
 
-export const FLOOD_POSING_MOVE = "pose:flood-card";
+export const FLOOD_POSING_MOVE = FLOOD_POSING_MOVE_ID;
 export const FLOOD_POSING_RUNG = 6;
 
 export type FloodProposalResult =
@@ -113,6 +179,8 @@ export interface FloodExternal {
   snapshot(menusFor?: readonly string[]): FloodSnapshot;
   // Never throws. Settles when the proposal's fate is in the record.
   propose(input: unknown): Promise<FloodProposalResult>;
+  // Plan 018, S2: a rule's proposal from the situations table. Never throws; synchronous.
+  carryRule(input: { readonly pick: MenuPick; readonly intent?: unknown; readonly actions?: readonly unknown[] }, meta: FloodRuleMeta): FloodRuleResult;
   // Stops watching the record for answers.
   dispose(): void;
 }
@@ -223,8 +291,83 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     return (await dispatchActions(v.actions, opts, { pick: picked })) as FloodProposalResult;
   }
 
+  // ---- Plan 018, S2: the situations table's path.
+  const RULE_MOVES = [...MOVES, ...FLOOD_RULE_MOVES];
+  const ruleInput = (menusFor: readonly string[]) => ({ ...claimsInput(menusFor), floodRules: true });
+  const refuseRule = (input: unknown, meta: FloodRuleMeta, code: ProposalRejection, reason: string): FloodRuleResult => {
+    const full = reason.startsWith(`${code}: `) ? reason : `${code}: ${reason}`;
+    record.append({ kind: "action-rejected", source: "rules", action: { proposal: recordable(input), decisionKey: meta.decisionKey }, code: PROPOSAL_REJECTIONS[code], reason: full });
+    return { ok: false, code, reason: full };
+  };
+  const carriedOf = (input: { readonly intent?: unknown; readonly actions?: readonly unknown[] }): Carried =>
+    input.intent !== undefined && input.actions === undefined
+      ? { form: "intent", target: isPlain(input.intent) ? input.intent.target : undefined }
+      : input.actions !== undefined && input.intent === undefined
+        ? { form: "actions", types: input.actions.map((a) => (isPlain(a) ? a.type : undefined)), targets: input.actions.map(pointingTarget) }
+        : { form: "none" };
+
+  function carryRuleUnsafe(input: { readonly pick: MenuPick; readonly intent?: unknown; readonly actions?: readonly unknown[] }, meta: FloodRuleMeta): FloodRuleResult {
+    const pick = input.pick;
+    const entries = record.entries();
+    const claim = FLOOD_CLAIM_MAP.claims.some((c) => c.id === pick.claim) ? [pick.claim] : [];
+    const part = buildFloodSnapshot(entries, page, ruleInput(claim)).claims!;
+    const carried = carriedOf(input);
+    const checked: PickCheck =
+      meta.check === "moment" && meta.moment !== null
+        ? checkMomentPick(part, pick, carried, meta.moment, buildMomentMenus(entries, page, claim, ruleInput(claim)), RULE_MOVES, "rule")
+        : checkPick(part, pick, carried, RULE_MOVES, "rule");
+    if (!checked.ok) return refuseRule(input, meta, checked.code, checked.reason);
+    if (FLOOD_RULE_CARD_MOVES.includes(pick.move)) {
+      const id = pick.claim as FloodIdeaTargetId;
+      const name = floodPosingIntent(id);
+      const i = input.intent;
+      if (name === null) return refuseRule(input, meta, "invalid-intent", `${shown(id)} is not an approved flood statement`);
+      if (!isPlain(i) || i.name !== name || i.rung !== FLOOD_POSING_RUNG || i.target !== id) return refuseRule(input, meta, "invalid-intent", `${id} is posed with intent {name: ${name}, target: ${id}, rung: ${FLOOD_POSING_RUNG}}`);
+      const revisit = pick.move === "revisit-stance";
+      const rules = opts.rules ?? { pausedPastPeak: false };
+      const problem = !opts.poser
+        ? "the page has no statement card (statements=1 is off)"
+        : revisit
+          ? opts.poser.revisitWhyNot && opts.poser.revisit
+            ? opts.poser.revisitWhyNot(id)
+            : "the page cannot bring a claim back (revisit=1 is off)"
+          : opts.poser.whyNot(id, rules);
+      if (problem !== null) return refuseRule(input, meta, "statement-refused", `statement-refused: ${problem}`);
+      const support = record.append({ kind: "support", intent: name, target: id, ladderRung: FLOOD_POSING_RUNG, source: "rules", presenter: "activity", decisionKey: meta.decisionKey });
+      const posed = revisit ? opts.poser!.revisit!(id, support.seq) : opts.poser!.pose(id, support.seq, rules);
+      if (posed === null) {
+        uptake(support.seq, "superseded");
+        return { ok: false, code: "statement-refused", reason: "statement-refused: the card did not pose it" };
+      }
+      open.set(support.seq, posed.posedSeq);
+      return { ok: true, form: "intent", statementId: id, supportSeq: support.seq, posedSeq: posed.posedSeq, pick };
+    }
+    // An action move: the flood vocabulary's validation; indicate tier only; each through the single gate as `rules`.
+    if (input.intent !== undefined || input.actions === undefined) return refuseRule(input, meta, "invalid-pick", `${pick.move} is carried as actions`);
+    const v = validateActions(input as Record<string, unknown>, validator.validateAction);
+    if (!v.ok) {
+      if (!("failing" in v)) return refuseRule(input, meta, v.code, v.reason);
+      // An action the flood vocabulary refuses (a target not on this page): one entry, the validator's own code.
+      const own = v.failing[0]?.own;
+      record.append({ kind: "action-rejected", source: "rules", action: { proposal: recordable(input), decisionKey: meta.decisionKey }, code: own ? PROPOSAL_REJECTIONS[own] : (v.code as RejectionCode), reason: v.reason });
+      return { ok: false, code: v.code, reason: v.reason };
+    }
+    if (v.form !== "actions") return refuseRule(input, meta, "invalid-pick", `${pick.move} is not carried as ${v.form}`);
+    const above = v.actions.find((a: Action) => ACTION_SPECS[a.type].tier !== "indicate");
+    if (above !== undefined) return refuseRule(input, meta, "pick-mismatch", `${above.type} is of tier ${ACTION_SPECS[above.type].tier}; the situations table only indicates`);
+    for (const action of v.actions) opts.dispatch({ source: "rules", action });
+    return { ok: true, form: "actions", dispatched: v.actions.length, pick };
+  }
+
   return {
     snapshot,
+    carryRule(input, meta) {
+      try {
+        return carryRuleUnsafe(input, meta);
+      } catch (e) {
+        return { ok: false, code: "not-an-object", reason: `not-an-object: the rule's proposal could not be handled (${e instanceof Error ? e.message.slice(0, 100) : "error"})` };
+      }
+    },
     async propose(input) {
       try {
         return await proposeUnsafe(input);

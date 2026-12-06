@@ -101,6 +101,10 @@ export { deriveSeenEnough } from "./seen-enough-moments";
 // flood card (features/flood-statement.ts), which reaches src/claims only
 // through the flood snapshot builder (./unchanged.test.ts).
 export { deriveRevisits, revisitBasis, type RevisitBasis, type RevisitLink } from "./stances";
+// Plan 018, unit S2: the pick checks (./pick.ts), re-exported for the flood
+// external's rule path (engine/external/flood.ts), which reaches src/claims
+// only through the flood snapshot builder (./unchanged.test.ts).
+export { checkMomentPick, checkPick, pointingTarget, type Carried, type PickCheck } from "./pick";
 
 // The claim table a caller supplies, and the optional inputs of the menu.
 export interface ClaimsInput {

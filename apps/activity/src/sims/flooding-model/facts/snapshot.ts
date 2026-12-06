@@ -50,6 +50,12 @@ import { deriveFloodFacts } from "./fold";
 import {
   buildClaimTiersPart,
   buildClaimsPart,
+  buildMomentMenus,
+  checkMomentPick,
+  checkPick,
+  pointingTarget,
+  type Carried,
+  type PickCheck,
   deriveRevisits,
   deriveSeenEnough,
   revisitBasis,
@@ -63,6 +69,10 @@ import {
 // src/claims itself (claims/unchanged.test.ts). Not part of any snapshot: no
 // snapshot's bytes or schema change.
 export { deriveRevisits, revisitBasis, type RevisitBasis, type RevisitLink };
+// Plan 018, unit S2: the moment menus and the pick checks, passed through for
+// the flood external's rule path (engine/external/flood.ts), which may not
+// import src/claims itself. Not part of any snapshot.
+export { buildMomentMenus, checkMomentPick, checkPick, pointingTarget, type Carried, type PickCheck };
 
 // Plan 018, unit F2: options that add parts. `tiers: true` adds `seenEnough`
 // (claims/seen-enough-moments.ts via claims/snapshot-part.ts, on
