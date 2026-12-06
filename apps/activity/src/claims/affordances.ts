@@ -14,8 +14,6 @@
 // events as G7 reads them. Pure: entries in, plain data out. A fact is pieces
 // (page and seq), never a count standing for a level.
 import {
-  FLOOD_AFFORDANCES,
-  WILDFIRE_AFFORDANCES,
   type AffordanceEntry,
   type AffordanceUseFact,
   type AffordanceUseFacts,
@@ -27,8 +25,10 @@ import {
 import { upgradeEntry } from "../evidence/upgrade";
 import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
 import { pagesOf, recordSim } from "./runs";
+import { claimsOf } from "./curriculum";
 
-export const affordancesOf = (sim: ClaimMapSim): readonly AffordanceEntry[] => (sim === "wildfire-model" ? WILDFIRE_AFFORDANCES : FLOOD_AFFORDANCES);
+// Plan 019, unit A3: the simulation's curriculum's affordances (claims member).
+export const affordancesOf = (sim: ClaimMapSim): readonly AffordanceEntry[] => claimsOf(sim).affordances;
 
 const hasKey = (data: unknown, key: string): boolean => typeof data === "object" && data !== null && Object.hasOwn(data, key);
 
@@ -40,7 +40,8 @@ export function deriveAffordanceUse(entries0: readonly EvidenceEntry[], sim: Cla
   const pages: string[] = [];
   for (const e of entries) if (e.kind === "student-event" && e.rung !== null && known.includes(e.rung) && !pages.includes(e.rung)) pages.push(e.rung);
   const events = entries.filter((e): e is StudentEventEntry => e.kind === "student-event" && e.actor === "student" && e.rung !== null && known.includes(e.rung));
-  const consulted = sim === "flooding-model" ? pages.map((page) => ({ page, facts: deriveFloodFacts(entries, page).consulted })) : [];
+  // Plan 019, unit A3: the consulted fold is read when the table has an affordance whose use rule needs it.
+  const consulted = affordancesOf(sim).some((a) => a.use.kind === "flood-consulted") ? pages.map((page) => ({ page, facts: deriveFloodFacts(entries, page).consulted })) : [];
 
   const factOf = (a: AffordanceEntry): AffordanceUseFact => {
     const u = a.use;

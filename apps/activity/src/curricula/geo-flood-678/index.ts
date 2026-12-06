@@ -12,6 +12,11 @@ import {
   FLOOD_CLAIM_PATHS,
   FLOOD_OPENING,
   FLOOD_PAGE_IDS,
+  FLOOD_RULE_CHANNEL_MOVES,
+  FLOOD_RULE_MOVES,
+  FLOOD_SIGN_WORDINGS,
+  FLOOD_STATEMENT_IDS,
+  FLOOD_STATEMENTS,
   type Curriculum,
 } from "@hazbot/contracts";
 
@@ -23,8 +28,19 @@ export const floodCurriculum: Curriculum = {
   // K1 (unit A2): the nine pages that embed the Flood Explorer. The Lab model's two pages are not among them yet
   // (plan 016 L5), so this curriculum does not reach the Lab model (curricula/index.ts `reaches`).
   pages: { ids: FLOOD_PAGE_IDS },
-  // K4 (unit A2, for the affordance tours; unit A3 makes the claims machinery read it).
-  claims: { map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS, affordances: FLOOD_AFFORDANCES, claimAffordances: FLOOD_CLAIM_AFFORDANCES },
+  // K2 (unit A3): the approved statements (contracts' generated tables, unchanged) and the sign wordings.
+  statements: { table: FLOOD_STATEMENTS, ids: FLOOD_STATEMENT_IDS, signWordings: FLOOD_SIGN_WORDINGS },
+  // K4 (unit A2 for the affordance tours; unit A3 for the claims machinery, read with the "flood-fold" set, and the
+  // situations table's rule moves, plan 018 S1).
+  claims: {
+    map: FLOOD_CLAIM_MAP,
+    paths: FLOOD_CLAIM_PATHS,
+    affordances: FLOOD_AFFORDANCES,
+    claimAffordances: FLOOD_CLAIM_AFFORDANCES,
+    reading: "flood-fold",
+    ruleMoves: FLOOD_RULE_MOVES,
+    ruleChannelMoves: FLOOD_RULE_CHANNEL_MOVES,
+  },
   // K11 (unit A2): contracts' FLOOD_OPENING, unchanged (page a1p7; its captions and questions are the owner's).
   opening: FLOOD_OPENING,
 };

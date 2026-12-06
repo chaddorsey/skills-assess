@@ -78,7 +78,9 @@ export const CURRICULUM_SHAPES: { readonly [M in CurriculumMember]: { readonly i
       Array.isArray((x.map as { claims?: unknown }).claims) &&
       isObject(x.paths) &&
       isArrayOf(x.affordances, hasId) &&
-      Array.isArray(x.claimAffordances),
+      Array.isArray(x.claimAffordances) &&
+      // Plan 019, unit A3: the reading set's name (the error's shape text is A1's, unchanged).
+      typeof x.reading === "string",
     shape: "a claims member ({map, paths, affordances, claimAffordances})",
   },
   wording: { is: (x) => isArrayOf(x, (r) => hasId(r) && typeof (r as { status?: unknown }).status === "string"), shape: "a list of wording rows ([{id, status}])" },

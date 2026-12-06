@@ -50,6 +50,7 @@ import type {
   ReachOutReason,
   ReachPageFact,
 } from "@hazbot/contracts";
+import { readingFlags } from "./curriculum";
 
 const presence = (h: ClaimHeading<unknown>): HeadingPresence => (!h.derivable ? "not-derivable" : h.pieces.length > 0 ? "pieces" : "empty");
 
@@ -92,7 +93,7 @@ function pageFact(record: ClaimMapRecord, byId: ReadonlyMap<string, ClaimMapReco
   if (offer.offers === "all") return { page, reveals: "in-full", via, missing: [], inFullOn };
   const variesTime = reveal.vary.some((v) => v.id === "time-period");
   const onlyTime = offer.missing.length > 0 && offer.missing.every((m) => m.startsWith("time-period"));
-  return { page, reveals: sim === "flooding-model" && variesTime && onlyTime ? "separate-page-piece" : "in-part-only", via, missing: offer.missing, inFullOn };
+  return { page, reveals: readingFlags(sim).fixedPerPage.includes("time-period") && variesTime && onlyTime ? "separate-page-piece" : "in-part-only", via, missing: offer.missing, inFullOn };
 }
 
 export function deriveClaimsWithinReach(

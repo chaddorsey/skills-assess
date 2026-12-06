@@ -26,7 +26,8 @@ import type { ClaimOpenAnswerPiece } from "./claim-reading";
 
 // ---- The map (inputs; generated data in ./claim-map.ts) ---------------------------------
 
-export type ClaimMapSim = "wildfire-model" | "flooding-model";
+// Plan 019, unit A3: any simulation key whose curriculum declares a claims map (was the two keys of wildfire and flood).
+export type ClaimMapSim = string;
 
 // A value of a setting or a tool in G3's vocabulary: a label as the run spells
 // it, wind speed in miles per hour, or a tool value ("not used", "used", "used

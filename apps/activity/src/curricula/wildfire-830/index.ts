@@ -11,6 +11,9 @@ import {
   WILDFIRE_CLAIM_PATHS,
   WILDFIRE_OPENING,
   WILDFIRE_PAGE_TABLE,
+  WILDFIRE_SIGN_WORDINGS,
+  WILDFIRE_STATEMENT_IDS,
+  WILDFIRE_STATEMENTS,
   type Curriculum,
 } from "@hazbot/contracts";
 
@@ -26,8 +29,17 @@ export const wildfireCurriculum: Curriculum = {
   title: "Wildfire Explorer (Concord sequence 830)",
   // K1 (unit A2): the wildfire page table's pages.
   pages: { ids: WILDFIRE_PAGE_TABLE.map((r) => r.id) },
-  // K4 (unit A2, for the affordance tours; unit A3 makes the claims machinery read it).
-  claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, affordances: WILDFIRE_AFFORDANCES, claimAffordances: WILDFIRE_CLAIM_AFFORDANCES },
+  // K2 (unit A3): the approved statements (contracts' generated tables, unchanged) and the sign wordings.
+  statements: { table: WILDFIRE_STATEMENTS, ids: WILDFIRE_STATEMENT_IDS, signWordings: WILDFIRE_SIGN_WORDINGS },
+  // K4 (unit A2 for the affordance tours; unit A3 for the claims machinery, read with the "wildfire-fold" set).
+  claims: {
+    map: WILDFIRE_CLAIM_MAP,
+    paths: WILDFIRE_CLAIM_PATHS,
+    affordances: WILDFIRE_AFFORDANCES,
+    claimAffordances: WILDFIRE_CLAIM_AFFORDANCES,
+    reading: "wildfire-fold",
+    engine: "causal",
+  },
   // K11 (unit A2): contracts' WILDFIRE_OPENING, unchanged (page a2p3).
   opening: WILDFIRE_OPENING,
   // K12 (unit A2).

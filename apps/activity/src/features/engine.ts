@@ -28,7 +28,7 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
-import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_CLAIM_MAP, WILDFIRE_TRIADS, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { createExternal } from "../engine/external/propose";
@@ -47,6 +47,7 @@ import type { StatementPoser } from "./statement";
 import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type FloodStatement } from "./flood-statement";
 import { pauseForViewer } from "./replay";
 import { pageSearch } from "../defaults";
+import { curriculumFor } from "../curricula/index";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
 
@@ -295,6 +296,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     if (entry.kind === "replay" && entry.op === "closed") paused.schedule(() => engine?.evaluate(), ENGINE_TIMING.debounceMs);
   });
   const e = engine;
+  // Plan 019, unit A3: the claim table is the page's curriculum's claims member (wildfire's map and paths).
+  const curriculumClaims = curriculumFor(ctx.sim)?.claims;
   const external = createExternal({
     record: actions.record,
     engine: e,
@@ -304,7 +307,7 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // carries `ideas` and a proposal may name an approved statement by id.
     statements: WILDFIRE_STATEMENT_POLICY,
     // Plan 012, unit G12: wildfire's claim table, only with `claims=1`.
-    ...(claimsOn(pageSearch()) ? { claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, switches: knownSwitches(pageSearch()) } } : {}),
+    ...(claimsOn(pageSearch()) && curriculumClaims ? { claims: { map: curriculumClaims.map, paths: curriculumClaims.paths, switches: knownSwitches(pageSearch()) } } : {}),
   });
   // `model=recorded:<name>`: the bundled file's proposals, replayed on their triggers. No network.
   let proposer: RecordedProposer | null = null;

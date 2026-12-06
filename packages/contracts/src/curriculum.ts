@@ -15,7 +15,7 @@
 import type { OpeningContent } from "./opening";
 import type { AffordanceEntry, ClaimAffordances } from "./claims/claim-affordance";
 import type { ClaimMap } from "./claims/claim-state";
-import type { ClaimPaths } from "./claims/claim-reach";
+import type { ClaimPaths, MoveEntry } from "./claims/claim-reach";
 import type { TriadRow } from "./statements/triads";
 import type { ScaffoldWordRow } from "./statements/scaffold-wording-flood";
 
@@ -27,6 +27,18 @@ export interface CurriculumClaims {
   readonly affordances: readonly AffordanceEntry[];
   // Per claim, the affordances its path needs.
   readonly claimAffordances: readonly ClaimAffordances[];
+  // Plan 019, unit A3: which of the claims machinery's reading sets reads this map's settings, tools, displays and
+  // experiences from the record (apps/activity/src/claims/curriculum.ts, `CLAIMS_READINGS`): "wildfire-fold" (zones,
+  // fire lines, helitack, the engine's facts) or "flood-fold" (page settings, levees, flood's consulted fold). A new
+  // curriculum names one, or adds its own set there.
+  readonly reading: string;
+  // Plan 019, unit A3: the engine whose policy poses this curriculum's statements ("causal", wildfire's; the adapter
+  // names the same engine). Absent: the chooser is external (plan 014) or the situations table (plan 018 S1).
+  readonly engine?: string;
+  // Plan 019, unit A3: the rule moves a chooser without the causal engine adds to the moves table (flood's situations
+  // table, plan 018 S1), and the moves that gain its rule channel. Absent: no such rules.
+  readonly ruleMoves?: readonly MoveEntry[];
+  readonly ruleChannelMoves?: readonly string[];
 }
 
 // K2: the approved statements, as the common features read them (id and the pages each may be posed on).

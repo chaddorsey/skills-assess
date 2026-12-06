@@ -75,7 +75,6 @@ const KEYED: { readonly [F in Feature]?: { readonly where: string; readonly keys
   "facts-tiers": { where: "features/flood-facts.ts", keys: ["flooding-model"] },
   "words-box": { where: "features/flood-words.ts", keys: ["flooding-model"] },
   glosses: { where: "features/glosses.ts", keys: ["flooding-model"] },
-  claims: { where: "claims/*.ts (ClaimMapSim)", keys: ["wildfire-model", "flooding-model"] },
   wording: { where: "features/scaffold-words.ts FLOOD_SCAFFOLD_WORDS", keys: ["flooding-model"] },
 };
 
@@ -128,6 +127,8 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
         return needs([member("claims")]);
       case "page-change":
         return needs([member("pageOrder")]);
+      case "claims":
+        return needs([member("claims")]);
       case "inspector":
         return engine === null ? ON : part("engine");
       case "defaults":

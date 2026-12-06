@@ -56,14 +56,8 @@
 // an affordance varied or held, consulted for one read. Nothing fires a tour:
 // it is a menu entry, carried out only by a chooser.
 import {
-  FLOOD_CLAIM_AFFORDANCES,
-  FLOOD_RULE_CHANNEL_MOVES,
-  FLOOD_RULE_MOVES,
-  FLOOD_STATEMENTS,
   MOVES,
   MOVES_NOT_BUILT,
-  WILDFIRE_CLAIM_AFFORDANCES,
-  WILDFIRE_STATEMENTS,
   type AffordanceUseFacts,
   type ClaimMap,
   type ClaimMapRecord,
@@ -84,6 +78,7 @@ import {
 } from "@hazbot/contracts";
 import { poseableOn, WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { affordancesOf } from "./affordances";
+import { claimsOf, hasEngine, statementsOf } from "./curriculum";
 
 export interface MenuOptions {
   // What the student has shown interest in (G13 `fits.interest.detectable`).
@@ -142,7 +137,7 @@ function toursFor(sim: ClaimMap["sim"], claim: string, page: string | null, use:
   const none = { about: [], produced: false, consulted: false };
   if (use === undefined || page === null) return none;
   if (use.sim !== sim) throw new Error(`deriveTransitionMenu: the affordance facts are of ${use.sim}, the map of ${sim}`);
-  const needs = (sim === "wildfire-model" ? WILDFIRE_CLAIM_AFFORDANCES : FLOOD_CLAIM_AFFORDANCES).find((c) => c.claim === claim)?.needs ?? [];
+  const needs = claimsOf(sim).claimAffordances.find((c) => c.claim === claim)?.needs ?? [];
   const table = affordancesOf(sim);
   const offered = needs.filter((n) => {
     const a = table.find((x) => x.id === n.affordance);
@@ -176,7 +171,7 @@ function onPage(move: MoveEntry, sim: ClaimMap["sim"], page: string | null): boo
 }
 
 const statementPages = (sim: ClaimMap["sim"], id: string): readonly string[] =>
-  ((sim === "wildfire-model" ? WILDFIRE_STATEMENTS : FLOOD_STATEMENTS) as readonly { readonly id: string; readonly pages: readonly string[] }[]).find((s) => s.id === id)?.pages ?? [];
+  statementsOf(sim).table.find((s) => s.id === id)?.pages ?? [];
 
 const STATEMENT_ROW_MOVES = new Set(["pose:card", "pose:sibling-sign", "pose:triad"]);
 // Plan 018, unit FT2: the family dispute is offered only for a claim that is the target of an unretired triad serving it
@@ -191,8 +186,12 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
   if (!facts.inReach && options.atMoment !== true) throw new Error(`deriveTransitionMenu: ${claim} is not within reach (${facts.outOfReachBecause.map((r) => r.kind).join(", ")})`);
   const sim = map.sim;
   const page = reach.page;
-  const floodRules = map.sim === "flooding-model" && options.floodRules === true;
-  const moves = options.moves ?? (floodRules ? [...MOVES, ...FLOOD_RULE_MOVES] : MOVES);
+  // Plan 019, unit A3: the rule moves are the curriculum's (claims.ruleMoves; flood's situations table, plan 018 S1).
+  const curriculumClaims = claimsOf(map.sim);
+  const ruleMoves = curriculumClaims.ruleMoves;
+  const ruleChannelMoves = curriculumClaims.ruleChannelMoves ?? [];
+  const floodRules = ruleMoves !== undefined && options.floodRules === true;
+  const moves = options.moves ?? (floodRules ? [...MOVES, ...ruleMoves] : MOVES);
   const interest = options.interest;
   if (options.experiences !== undefined && options.experiences.sim !== sim) throw new Error(`deriveTransitionMenu: the experience facts are of ${options.experiences.sim}, the map of ${sim}`);
   const fitsOf = (names: readonly string[]): { evaluated: MenuExperienceFit[]; not: string[] } => {
@@ -241,7 +240,8 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
     (f) => f.status === "not-observed" && f.toKind !== "claim",
   );
   const affordancesOf = (id: string): readonly string[] => [...map.experiences, ...map.skills].find((x) => x.id === id)?.affordances ?? [];
-  const poseable = sim === "wildfire-model" && page !== null ? new Set(poseableOn(WILDFIRE_STATEMENT_POLICY, page).map((p) => p.statementId)) : null;
+  // Plan 019, unit A3: the causal engine's policy, where the simulation has that engine.
+  const poseable = hasEngine(sim) && page !== null ? new Set(poseableOn(WILDFIRE_STATEMENT_POLICY, page).map((p) => p.statementId)) : null;
 
   const items: { readonly item: MenuItem; readonly index: number }[] = [];
   moves.forEach((move, index) => {
@@ -278,12 +278,12 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
     // the flood chooser (plan 014, `floodProposals`).
     // Plan 018 S1 (D10): with `floodRules`, the situations table's rule channel.
     const channels =
-      sim !== "flooding-model"
+      hasEngine(sim)
         ? move.channels
         : floodRules
           ? [
               ...move.channels.filter((c) => c !== "proposal" || options.floodProposals === true),
-              ...(FLOOD_RULE_CHANNEL_MOVES.includes(move.id) && !move.channels.includes("rule") ? (["rule"] as const) : []),
+              ...(ruleChannelMoves.includes(move.id) && !move.channels.includes("rule") ? (["rule"] as const) : []),
             ]
           : move.channels.filter((c) => c !== "rule" && (c !== "proposal" || options.floodProposals === true));
     if (!channels.some((c) => CHOOSER_CHANNELS.includes(c))) notNow.push({ kind: "no-chooser-channel", channels });
@@ -316,7 +316,8 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
       case "system-view-question":
         return true;
       case "flood-posing-rule":
-        return sim === "flooding-model";
+        // Plan 019, unit A3: a simulation without an engine has no posing rule of its own (flood's, not built).
+        return !hasEngine(sim);
       default:
         return false;
     }
