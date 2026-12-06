@@ -87,8 +87,8 @@ describe("the wildfire external: proposeOrHold", () => {
 // Moment 1: the proposal is made by hand (a first episode); it climbs and ends. Then a run-ended trigger fires the
 // recorded item inside the quiet interval.
 const ITEM: RecordedProposal[] = [{ when: "run-ended", index: 1, proposal: NOTICE_GRAPH }];
-async function insideTheInterval(o: { hold: boolean; extra?: Parameters<typeof load>[0]["extra"] }) {
-  const w = load({ policy: false, ...(o.extra ? { extra: o.extra } : {}) });
+async function insideTheInterval(o: { hold: boolean }) {
+  const w = load({ policy: false });
   const p = createRecordedProposer({ record: w.record, external: w.external, items: ITEM, schedule: w.clock.schedule, debounceMs: DEBOUNCE, ...(o.hold ? { hold: { now: w.clock.now } } : {}) });
   await w.external.propose(NOTICE_SETUP);
   await climbAndWait(w);
