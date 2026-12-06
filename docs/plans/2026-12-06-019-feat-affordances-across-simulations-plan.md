@@ -828,6 +828,30 @@ checkpoints on the common replay viewer. The owner: "yes, add checkpoints after 
   replay sha1 and H2 unchanged. **Bail-out:** a restored checkpoint does not reproduce the digest → report the first
   differing tick, do not decide.
 
+## 6d. Feature N3: each saved flood run keeps its graphs, flippable on the card (the owner, 2026-12-06)
+
+The owner: "For flood, we should also be saving and allowing access to the individual gauge graphs for each run so the
+student cal flip through." (verbatim; "cal" read as "can".)
+
+### N3 (after N1 is merged; may run alongside N2)
+
+- **Today:** flood's saved cards show a picture and a title only (RR1 departure 4: no graph, to avoid new wording);
+  flood's run data keeps only the gauges' baseline and final depths (`sims/flooding-model/run-data.ts`,
+  `baselineGaugeReadings`, `finalGaugeReadings`), not their series.
+- **Build (best guesses; proceed):** at a save, the flood member stores the run's series for the flood-area graph and
+  each gauge (the simulation's own datasets, `flood-area-dataset.ts`, `gauge-reading-dataset.ts`, read through the
+  bridge as the facts reader does, at the simulation's 1-hour resolution); the card shows a small graph with the
+  simulation's own tab names (Graph, Gauge 1, Gauge 2, Gauge 3: no new words) to flip between, same axes and units as
+  the simulation shows (feet on screen); on the common card as an optional member (`runGraphs`), which wildfire's
+  existing single graph can later adopt. Stored in the content store with the item (not in the record), so no fixture
+  changes. Nothing reacts to the student's flipping except one record entry per flip if the inspector needs it (the
+  unit decides and states it).
+- **Done when:** unit tests (series stored at save, each tab renders, a run saved mid-way keeps its partial series); a
+  spec `flood-run-graphs.spec.ts` (with `defaults=on`): two runs with different rain saved, each card flipped through
+  all four graphs, the values at the last hour equal the live simulation's readings at save; pictures to
+  `docs/completion/019-N3-shots/`; `flood-saved-runs`, `run-notes`, `saved-runs`, `replay` pass UNEDITED; standard
+  gates; replay sha1 and H2 unchanged.
+
 ## 7. Standing rules, boundaries, bail-outs
 
 ### Standing rules (carried from plan 018, unchanged)
