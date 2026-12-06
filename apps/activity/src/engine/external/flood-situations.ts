@@ -215,6 +215,8 @@ export const FLOOD_NEVER_POSED: readonly string[] = ["ST-F-040"];
 // Priority 7, after every row of the table: a statement card due at the same time goes first. Not a row of
 // FLOOD_SITUATION_ROWS (the table and its tests are unchanged); raised only when the page hands the scaffold its
 // resource offers (resources=1 with situations=1).
+// Plan 018, unit RC2 (the owner's answer 2 of 2026-12-06): it no longer counts against maxMoves (flood-scheduler.ts,
+// option `resourcesUseMoves` for RC1's rule); the rest stands.
 export const FLOOD_RESOURCE_ROW: FloodSituationRow = { id: "R-resource", situation: "P4", folds: [], when: ["resource-due"], move: "usher:resource", card: false, priority: 7, check: "reach", dropWhen: null, newMove: false };
 
 export const rowOf = (id: FloodCandidateRowId): FloodSituationRow => (id === "R-resource" ? FLOOD_RESOURCE_ROW : FLOOD_SITUATION_ROWS.find((r) => r.id === id)!);

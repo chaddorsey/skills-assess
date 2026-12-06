@@ -51,6 +51,20 @@
 // the card (018-P4.md). RC1 adds one surface id to the vocabulary, `tray-card` (the ushered item), so Hazbot's point
 // lands on the card itself. No action type or target kind is added.
 //
+// PLAN 018, UNIT RC2 (the plan's amendment "(owner's answers on triad pages, budget, re-pin, recurrence, tray polish;
+// units FT2, RC2)"; docs/completion/018-RC2.md):
+//  - RECURRENCE REMOVED (answer 4): the `recurrence-claims` dispute and the `recurrence` (Elkader) card are no longer
+//    in FLOOD_RESOURCES; they are in NOT_BUILT with the owner's ruling. Their W5 and W13 rows stay in the wording
+//    store, unused; ST-F-037, 038, 039 and 041 stay in the statement table. Where this header names the recurrence
+//    claims, the recurrence card or its `contradicts` rows, read "removed by RC2". The risk dispute and the note are
+//    unchanged.
+//  - HAZBOT WALKS TO THE TRAY (answer 5): an usher is `lookAt`, `moveTo` (Hazbot stands beside the tray: the walk L2's
+//    rung 3 uses, the existing action, with RC1's `tray-card` target; features/actions.ts has the standing spot),
+//    `pointAt`; Hazbot goes home (`goHome`) at the student's next act (a tray item's click, or a student act in the
+//    record) or USHER_HOLD_MS after the point, whichever comes first.
+//  - THE LARGER VIEW IS A LARGE MODAL (answer 5): centred over the page, 80% of the viewport's width and height
+//    (index.html `.resource-view`), its text scaled to fill it (`fitText`). Still opened only by the student's click.
+//
 // The Lab model route (design 6a, "effect → mechanism") is not offered: plan 016's `companion=lab:<page>` does not
 // exist yet (plan 018, "Plan 016": "P4 offers the Lab model only when companion=lab:<page> exists").
 import {
@@ -138,7 +152,6 @@ export type ResourceOffer = ResourceCard | ResourceNoteSpec | ResourceDispute;
 // The four factor claims (plan 018 D19: "the four factor claims (ST-F-001, 008, 011, 014)").
 export const FACTOR_CLAIMS = ["ST-F-001", "ST-F-008", "ST-F-011", "ST-F-014"] as const;
 const RISK_STATEMENTS = ["ST-F-012", "ST-F-013", "ST-F-016"] as const;
-const RECURRENCE_STATEMENTS = ["ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041"] as const;
 const ST_F_016_PAGES = FLOOD_STATEMENTS.find((s) => s.id === "ST-F-016")!.pages as readonly string[];
 
 export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
@@ -182,23 +195,6 @@ export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
     contradicts: [],
   },
   {
-    kind: "card",
-    id: "recurrence",
-    titleRow: "W5-recurrence",
-    textRows: ["W5-recurrence"],
-    pictures: [{ ref: "CI-a2p2-22270, CI-a2p2-22271 (IFIS maps)", licence: "third-party: not established", established: false }],
-    textOnlyBecause: "no picture's licence is established; the row says \"Text only\"",
-    // Also with the recurrence dispute (its `card`). A stance on a recurrence statement can arise only where one is
-    // posed; no flood page poses them today (their `pages` are empty).
-    triggers: [{ answer: { statements: RECURRENCE_STATEMENTS, responses: ["agree", "disagree", "wonder", "opinion"] } }],
-    // Five 500-year floods in 25 years bears against "another one cannot come soon" and against disagreeing that "two
-    // can come close together".
-    contradicts: [
-      { statement: "ST-F-038", response: "agree" },
-      { statement: "ST-F-037", response: "disagree" },
-    ],
-  },
-  {
     kind: "dispute",
     id: "risk-claims",
     signs: [
@@ -209,19 +205,6 @@ export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
     // "When the student's path reaches risk (first risk card)" (W13-risk-013's where).
     triggers: [{ posed: RISK_STATEMENTS }],
     card: null,
-  },
-  {
-    kind: "dispute",
-    id: "recurrence-claims",
-    signs: [
-      { statement: "ST-F-037", row: "W13-recurrence-037" },
-      { statement: "ST-F-038", row: "W13-recurrence-038" },
-    ],
-    // "At the route's end" (E1b, CN-F-recurrence-interval), read as the end of the risk route: the student's first
-    // answer on a risk statement card (risk is "where a flood is likely", ST-F-013). A reading, listed for the
-    // orchestrator in docs/completion/018-P4.md; a Wonder "about how often floods come" is free text and unread.
-    triggers: [{ answer: { statements: RISK_STATEMENTS, responses: ["agree", "disagree", "wonder", "opinion"] } }],
-    card: "recurrence",
   },
   // Last, so that at one entry the family raises a dispute before it looks at the note.
   {
@@ -244,8 +227,14 @@ export const NOT_BUILT: readonly { readonly row: string; readonly why: string }[
   { row: "W9-risk", why: "as W9-hazard (its picture, a still of the simulation's map, is not established)" },
   { row: "W9-hazard-near-people", why: "not drafted (how hazard and risk combine is the claim d1 leaves to the family)" },
   { row: "W13-vulnerability", why: "a value sign in new words, not an approved statement; not one of P4's disputes (risk and recurrence)" },
-  { row: "W13-recurrence-039", why: "optional third sign; the recurrence dispute is ST-F-037 against ST-F-038 (d5: \"siblings hold the two readings\")" },
-  { row: "W13-recurrence-041", why: "optional, later on the strand; not one of the two readings" },
+  // Plan 018, unit RC2: recurrence removed by the owner (answer 4 of 2026-12-06, "4) Yes": "remove recurrence: P4's
+  // `recurrence-claims` dispute and the `recurrence` (Elkader) card; ST-F-037, 038, 039, 041 stay in the store,
+  // unposed"). The rows stay in the wording store, unused; the four statements stay in the statement table.
+  { row: "W5-recurrence", why: "the recurrence (Elkader) card was removed by the owner's ruling of 2026-12-06 (plan 018, answer 4: \"remove recurrence\"); the row stays in the wording store, unused" },
+  { row: "W13-recurrence-037", why: "the recurrence-claims dispute (ST-F-037 against ST-F-038) was removed by the owner's ruling of 2026-12-06 (plan 018, answer 4: \"remove recurrence\"); the row stays in the wording store, unused" },
+  { row: "W13-recurrence-038", why: "as W13-recurrence-037 (removed by the owner's ruling of 2026-12-06)" },
+  { row: "W13-recurrence-039", why: "optional third sign of the recurrence dispute, which the owner's ruling of 2026-12-06 removed (plan 018, answer 4); before it: not built, the dispute was ST-F-037 against ST-F-038 (d5)" },
+  { row: "W13-recurrence-041", why: "optional, later on the strand; the recurrence strand was removed by the owner's ruling of 2026-12-06 (plan 018, answer 4)" },
 ];
 
 // ---- When: the pure reader ---------------------------------------------------------------------------------------
@@ -476,11 +465,12 @@ export function disputeSigns(
 //    run can bear on), the item is marked as ushered and Hazbot looks and points at it (`lookAt`, `pointAt`, target
 //    `{ kind: "surface", id: "tray-card" }`, source `rules`, through the single gate): wordless, no `say`, no
 //    `setPrompt`. A ring (`pulse`) takes a simulation anchor, so on our own surface Hazbot points only.
-//  - THE FAMILY: no longer looks at cards or the note; P4's two disputes stay as built (signs), and the recurrence
-//    dispute's card arrives through the tray like any card.
+//  - THE FAMILY: no longer looks at cards or the note; P4's risk dispute stays as built (signs). (RC1: "and the
+//    recurrence dispute's card arrives through the tray"; RC2 removed the recurrence dispute and its card.)
 //  - WHEN: with the situations table on the page (situations=1, features/engine.ts mountFloodSituations), the offers
 //    that fall due are handed to its scheduler as R-resource candidates (`offers`, engine/external/flood-scheduler.ts:
-//    an engine move under maxMoves, its own limit maxResources 1, quietMs, never during a run, a statement card first),
+//    its own limit maxResources 1, quietMs, never during a run, a statement card first; RC1 counted it against maxMoves,
+//    RC2 does not, the owner's answer 2),
 //    and a card arrives when the scheduler delivers it. Without it, P4's own timing stands: a card arrives when it falls
 //    due. "Never as a correction" (`contradicts`) stands either way.
 //  - Words only through the wording table, as P4: without drafts=1 (every row a draft) nothing renders, no tray is
@@ -533,6 +523,29 @@ export interface ResourcesOptions extends ResourceReaderOptions {
 
 // RC1: the vocabulary's one target for the ushered tray card (packages/contracts SURFACE_IDS).
 export const USHER_TARGET = { kind: "surface", id: "tray-card" } as const;
+// RC2: how long Hazbot stays beside the tray, pointing, when the student does nothing: L2's ring is cleared at the
+// student's next act or 10 s later (engine/external/flood.ts, LADDER_WAIT_MS[2]); the usher's return home is the same.
+export const USHER_HOLD_MS = 10_000;
+// RC2: the larger view's text sizes, in px: scaled between these to fill the modal (`fitText`).
+export const VIEW_FONT_MIN = 16;
+export const VIEW_FONT_MAX = 64;
+
+// RC2: the largest font size in [min, max] (whole px) at which `fits()` holds, found by halving; `min` when none does.
+// Pure: `apply` sets a size, `fits` measures (tests pass their own).
+export function fitText(apply: (px: number) => void, fits: () => boolean, min = VIEW_FONT_MIN, max = VIEW_FONT_MAX): number {
+  let lo = min;
+  let hi = max;
+  apply(hi);
+  if (fits()) return hi;
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    apply(mid);
+    if (fits()) lo = mid;
+    else hi = mid;
+  }
+  apply(lo);
+  return lo;
+}
 
 export function mountResources(
   ctx: Pick<FeatureContext, "sim" | "debug" | "surface">,
@@ -591,7 +604,11 @@ export function mountResources(
     b.setAttribute("aria-haspopup", "dialog");
     b.setAttribute("aria-expanded", "false");
     // The ONE place the larger view is opened: the student's click on the item.
-    b.addEventListener("click", () => openView(o, b));
+    b.addEventListener("click", () => {
+      // RC2: the student's click is their next act: Hazbot goes home.
+      sendHome();
+      openView(o, b);
+    });
     return b;
   };
 
@@ -645,17 +662,16 @@ export function mountResources(
     d.addEventListener("close", () => {
       if (view !== null && view.el === d) closeView();
     });
-    // Over the simulation (the larger view the student asked for).
-    const sim = typeof ctx.surface.rectOf === "function" ? ctx.surface.rectOf("sim") : null;
-    if (sim !== null && sim.width > 0 && sim.height > 0) {
-      const width = Math.max(240, Math.min(560, sim.width - 48));
-      Object.assign(d.style, { left: `${Math.round(sim.x + (sim.width - width) / 2)}px`, top: `${Math.round(sim.y + 40)}px`, width: `${Math.round(width)}px`, maxHeight: `${Math.round(Math.max(160, sim.height - 80))}px` });
-    }
+    // RC2: a large modal over the page (index.html `.resource-view`: 80% of the viewport's width and height, centred;
+    // RC1's was a 560 px dialog over the simulation), its text scaled to fill it once it is shown.
     ctx.surface.root.appendChild(d);
     view = { el: d, offer: o.id, opener };
     opener.setAttribute("aria-expanded", "true");
     if (typeof d.showModal === "function") d.showModal();
     else d.setAttribute("open", "");
+    if (d.clientHeight > 0 && d.clientWidth > 0) {
+      d.dataset.fontPx = String(fitText((px) => (body.style.fontSize = `${px}px`), () => body.scrollHeight <= d.clientHeight && body.scrollWidth <= d.clientWidth));
+    }
     t.focus();
   };
 
@@ -676,7 +692,21 @@ export function mountResources(
   const enqueue = (f: () => Promise<void>): void => {
     queue = queue.then(f).catch((e: unknown) => console.warn("resources: an act failed:", e));
   };
-  // Hazbot ushers: the item is marked (the `tray-card` target), then Hazbot looks and points at it. Wordless.
+  // RC2: Hazbot is away from home (beside the tray) from an usher until it is sent home, once: at the student's next
+  // act or USHER_HOLD_MS after its point. `goHome` is queued behind the usher's own acts.
+  let away = false;
+  let homeTimer: ReturnType<typeof setTimeout> | null = null;
+  const sendHome = (): void => {
+    if (homeTimer !== null) clearTimeout(homeTimer);
+    homeTimer = null;
+    if (!away || dispatch === null) return;
+    away = false;
+    enqueue(async () => {
+      await dispatch({ source: "rules", action: { type: "goHome" } }).completed;
+    });
+  };
+  // Hazbot ushers: the item is marked (the `tray-card` target), then Hazbot looks at it, walks to stand beside the
+  // tray (RC2), and points at it. Wordless.
   const usher = (el: HTMLElement): string => {
     for (const x of ensureTray().querySelectorAll("[data-ushered]")) x.removeAttribute("data-ushered");
     el.dataset.ushered = "";
@@ -684,12 +714,17 @@ export function mountResources(
     void el.offsetWidth;
     el.classList.add("tray-arrived");
     if (dispatch === null) return "no gate on the page: nobody points";
+    away = true;
     enqueue(async () => {
       const look = await dispatch({ source: "rules", action: { type: "lookAt", target: USHER_TARGET } }).completed;
       if (!look.ok) return;
+      await dispatch({ source: "rules", action: { type: "moveTo", target: USHER_TARGET } }).completed;
       await dispatch({ source: "rules", action: { type: "pointAt", target: USHER_TARGET } }).completed;
+      if (!away) return;
+      if (homeTimer !== null) clearTimeout(homeTimer);
+      homeTimer = setTimeout(sendHome, USHER_HOLD_MS);
     });
-    return "Hazbot looks and points at it in the tray";
+    return "Hazbot walks beside the tray and points at it";
   };
 
   // A card arrives in the tray, or the note is ushered. False when it cannot be shown.
@@ -759,6 +794,8 @@ export function mountResources(
   const handle = (entry: EvidenceEntry): void => {
     if (entry.seq <= handledSeq) return;
     handledSeq = entry.seq;
+    // RC2: the student's next act sends Hazbot home from beside the tray (flood.ts `studentActed`'s reading).
+    if (away && (entry.kind === "rung" || entry.kind === "thinking" || (entry.kind === "student-event" && entry.actor === "student") || (entry.kind === "statement" && entry.response !== null))) sendHome();
     if (entry.kind === "rung") {
       closeView();
       for (const el of cards.values()) el.remove();

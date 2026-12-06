@@ -85,6 +85,16 @@
 //    resource sorts after every other candidate due at the same time.
 // Its decision key is "R-resource:<triggerSeq>:<offer>" (two offers can fall
 // due at one entry). Without the option nothing here changes.
+//
+// Plan 018, unit RC2 (the plan's amendment "(owner's answers on triad pages,
+// budget, re-pin, recurrence, tray polish; units FT2, RC2)", answer 2, the
+// owner: "Yes"): a resource offer NO LONGER COUNTS AGAINST maxMoves. It is not
+// suppressed by "budget: two moves already this visit" and its delivery uses
+// none of the visit's moves, so the statement moves are delivered exactly as
+// without resource offers. It keeps everything else above: its own limit
+// maxResources (1 per visit), quietMs, never during a run, never maxCards, and
+// a statement card due at the same time goes first. RC1's rule (an engine move
+// under maxMoves) is kept as the option `resourcesUseMoves` (default false).
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
@@ -144,6 +154,10 @@ export interface FloodSchedulerOptions {
   readonly refusedUsesBudget?: boolean;
   // Plan 018, unit RC1: at most this many resource offers delivered per page visit. Default 1.
   readonly maxResources?: number;
+  // Plan 018, unit RC2: RC1's rule, a resource offer counted against the visit's maxMoves (it is suppressed by
+  // "budget: two moves already this visit" and its delivery uses one of the moves). Default false (the owner's
+  // answer 2 of 2026-12-06: resource offers do not count against maxMoves).
+  readonly resourcesUseMoves?: boolean;
 }
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
@@ -164,6 +178,9 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const dec: FloodScaffoldDecisions = floodScaffoldDecisions(decisions);
   const refusedUsesBudget = options.refusedUsesBudget === true;
   const maxResources = options.maxResources ?? 1;
+  const resourcesUseMoves = options.resourcesUseMoves === true;
+  // RC2: whether this candidate counts against (and uses) the visit's maxMoves.
+  const usesMoves = (c: FloodCandidate): boolean => !isResource(c) || resourcesUseMoves;
   let page: string | null = null;
   let lastAct = 0;
   let delivered = 0;
@@ -277,18 +294,18 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     const taken = new Set<Pending>();
     for (const { x, t } of due) {
       taken.add(x);
-      if (delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", "budget: two moves already this visit", t));
+      if (usesMoves(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", "budget: two moves already this visit", t));
       else if (x.c.card && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", "budget: one card already this visit", t));
       else if (isResource(x.c) && resources >= maxResources) out.push(decide(x.c, "suppressed", "budget: one resource offer already this visit", t));
       else if (carry !== undefined && !carry(x.c, key(x.c))) {
         if (refusedUsesBudget) {
-          delivered++;
+          if (usesMoves(x.c)) delivered++;
           if (x.c.card) cards++;
           if (isResource(x.c)) resources++;
         }
         out.push(decide(x.c, "refused", null, t));
       } else {
-        delivered++;
+        if (usesMoves(x.c)) delivered++;
         if (x.c.card) cards++;
         if (isResource(x.c)) resources++;
         out.push(decide(x.c, "delivered", null, t));
@@ -329,6 +346,7 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
   const scheduler = createFloodScheduler(opts.decisions, {
     ...(opts.refusedUsesBudget === undefined ? {} : { refusedUsesBudget: opts.refusedUsesBudget }),
     ...(opts.maxResources === undefined ? {} : { maxResources: opts.maxResources }),
+    ...(opts.resourcesUseMoves === undefined ? {} : { resourcesUseMoves: opts.resourcesUseMoves }),
   });
   // Plan 018, unit RC1: the visit's page, for resource candidates (T1's page-entered).
   let page: string | null = null;

@@ -98,7 +98,8 @@ if (PRODUCT && ROOT && FIXES_LABEL === null) throw new Error("HAZBOT_E2_PRODUCT=
 // ---- Plan 018, unit RC1 (the measure, reported, not a gate): HAZBOT_E2_RESOURCES=1 (needs HAZBOT_E2_PRODUCT=1) also
 // hands the product's scaffold the resource offers (features/resources.ts createResourceReader, one reader per module
 // page, as the page mounts one; the flood-diamond card's "exposed" trigger is not fed: no exposed tier is derived here,
-// so that card never falls due) as R-resource candidates under the RC1 budget (flood-scheduler.ts). R-resource
+// so that card never falls due) as R-resource candidates under the scheduler's budget (flood-scheduler.ts; plan 018 RC2:
+// a resource offer no longer counts against maxMoves, and the recurrence card is no longer offered). R-resource
 // decisions are tallied apart (rc1-resources.json) and never enter the move tables, so e2-aggregates.json shows what
 // the resource offers cost the statement moves. Output to analysis/e3-out/<fixes>+product+resources/ (a new directory:
 // H2's pinned outputs are not touched). Without the switch nothing here changes.
