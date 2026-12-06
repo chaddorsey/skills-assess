@@ -162,9 +162,14 @@ export function floodScaffoldDecisions(input: FloodScaffoldDecisionsInput = {}):
 
 export type FloodSituationRowId = "R-revisit" | "R-card" | "R-suggest" | "R-display" | "R-slider" | "R-first-run";
 
+// Plan 018, unit RC1: a candidate's row is a row of the situations table, or the resource row (FLOOD_RESOURCE_ROW),
+// which is not a situation of the table: its candidates come from the resource reader (features/resources.ts),
+// handed to the scaffold by the page (flood-scheduler.ts FloodResourceOffers).
+export type FloodCandidateRowId = FloodSituationRowId | "R-resource";
+
 export interface FloodSituationRow {
-  readonly id: FloodSituationRowId;
-  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0";
+  readonly id: FloodCandidateRowId;
+  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4";
   // Situations folded into this row (M7); kept as recorded facts.
   readonly folds: readonly string[];
   // What raises it: trigger names (contracts FLOOD_SCAFFOLD_TRIGGERS, FLOOD_PROPOSAL_TRIGGERS),
@@ -203,12 +208,21 @@ export const FLOOD_INTERFACE_ROW = { situations: ["S8", "S5", "S6"], when: ["sta
 // Held by the owner (answer f2): never a candidate's claim.
 export const FLOOD_NEVER_POSED: readonly string[] = ["ST-F-040"];
 
-export const rowOf = (id: FloodSituationRowId): FloodSituationRow => FLOOD_SITUATION_ROWS.find((r) => r.id === id)!;
+// Plan 018, unit RC1 (the plan's "Amendment 2026-12-06 (resource cards: placement and budget; unit RC1)"): a resource
+// offer that Hazbot ushers in (a card arriving in the tray, or the "about this model" note when it is relevant) is an
+// engine move: it counts against the visit's maxMoves, waits out quietMs, waits while a run blocks a card (never during
+// a run), and has its own limit (flood-scheduler.ts FloodSchedulerOptions.maxResources, default 1), never maxCards.
+// Priority 7, after every row of the table: a statement card due at the same time goes first. Not a row of
+// FLOOD_SITUATION_ROWS (the table and its tests are unchanged); raised only when the page hands the scaffold its
+// resource offers (resources=1 with situations=1).
+export const FLOOD_RESOURCE_ROW: FloodSituationRow = { id: "R-resource", situation: "P4", folds: [], when: ["resource-due"], move: "usher:resource", card: false, priority: 7, check: "reach", dropWhen: null, newMove: false };
+
+export const rowOf = (id: FloodCandidateRowId): FloodSituationRow => (id === "R-resource" ? FLOOD_RESOURCE_ROW : FLOOD_SITUATION_ROWS.find((r) => r.id === id)!);
 
 // ---- What the rows raise.
 
 export interface FloodCandidate {
-  readonly row: FloodSituationRowId;
+  readonly row: FloodCandidateRowId;
   readonly situation: FloodSituationRow["situation"];
   // The folded situation the facts showed (M7): "S9" for a revisit whose earlier stance the run
   // contradicts; the move still names S9b.
@@ -228,6 +242,8 @@ export interface FloodCandidate {
   readonly points: readonly string[];
   // R-card only: an approved sibling sign pair exists for the claim on the page (D7, second half).
   readonly signPair: boolean | null;
+  // R-resource only (plan 018 RC1): the resource offer's id (features/resources.ts FLOOD_RESOURCES).
+  readonly resource?: string;
 }
 
 export interface FloodSituationFact {

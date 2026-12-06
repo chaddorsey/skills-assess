@@ -35,7 +35,7 @@ import { createExternal } from "../engine/external/propose";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
-import { createFloodSituationsSource } from "../engine/external/flood-situations-source";
+import { createFloodSituationsSource, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
 import { FLOOD_SCAFFOLD_DEFAULTS } from "../engine/external/flood-situations";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
 import { FLOOD_RECORDED_PROPOSALS } from "../engine/external/flood-library";
@@ -443,8 +443,11 @@ export function mountFloodChooser(
   page: string,
   search: string,
   floodStatement: Pick<FloodStatement, "pose" | "whyNot"> | null,
+  // Plan 018, unit RC1: the page's resource offers (features/resources.ts, resources=1 only), scheduled by the
+  // situations table's scaffold when situations=1 mounts; ignored by the recorded path.
+  resources: FloodResourcePresenter | null = null,
 ): FloodChooser | null {
-  if (ctx.sim.key === "flooding-model" && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement);
+  if (ctx.sim.key === "flooding-model" && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources);
   if (ctx.sim.key !== "flooding-model" || !claimsOn(search)) return null;
   const model = modelParam(search);
   if (model.kind === "none") return null;
@@ -509,6 +512,7 @@ function mountFloodSituations(
   page: string,
   search: string,
   floodStatement: Pick<FloodStatement, "pose" | "whyNot" | "revisit" | "revisitWhyNot"> | null,
+  resources: FloodResourcePresenter | null = null,
 ): FloodChooser | null {
   const refuse = (reason: string): null => {
     ctx.debug.floodChooserRefused = reason;
@@ -558,6 +562,8 @@ function mountFloodSituations(
     now: Date.now,
     // Plan 018, L2: R-display and R-slider start the flood ladder (only with flood-ladder=1).
     ...(floodLadderOn(search) ? { ladder: true } : {}),
+    // Plan 018, RC1: resource offers as candidates (only with resources=1).
+    ...(resources !== null ? { resources } : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),

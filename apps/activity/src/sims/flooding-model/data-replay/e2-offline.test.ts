@@ -23,9 +23,10 @@ import { deriveTransitionMenu } from "../../../claims/menu";
 import { checkMomentPick, MOMENT_PAGE_REVEALS, type Carried, type PickCheck } from "../../../claims/pick";
 import { deriveClaimsWithinReach } from "../../../claims/reach";
 import { deriveClaimStates } from "../../../claims/state";
-import { createFloodScaffold, type FloodDecision } from "../../../engine/external/flood-scheduler";
+import { createFloodScaffold, type FloodDecision, type FloodResourceOffers } from "../../../engine/external/flood-scheduler";
 import { isFloodStudentAct, type FloodCandidate, type FloodSituationFacts, type FloodSituationRowId } from "../../../engine/external/flood-situations";
 import { parseExport } from "../../../evidence/export";
+import { createResourceReader, FLOOD_RESOURCES } from "../../../features/resources";
 import { deriveFloodFacts } from "../facts/fold";
 import { createFloodRunTracker } from "../run-lifecycle";
 
@@ -94,6 +95,15 @@ const FIXES_ON = FIXES.size > 0;
 // byte for byte), plus h2-diag.json there (adapter counts only).
 const PRODUCT = process.env.HAZBOT_E2_PRODUCT === "1";
 if (PRODUCT && ROOT && FIXES_LABEL === null) throw new Error("HAZBOT_E2_PRODUCT=1 needs HAZBOT_E2_FIXES (plan 018 H2: all,D8-strict)");
+// ---- Plan 018, unit RC1 (the measure, reported, not a gate): HAZBOT_E2_RESOURCES=1 (needs HAZBOT_E2_PRODUCT=1) also
+// hands the product's scaffold the resource offers (features/resources.ts createResourceReader, one reader per module
+// page, as the page mounts one; the flood-diamond card's "exposed" trigger is not fed: no exposed tier is derived here,
+// so that card never falls due) as R-resource candidates under the RC1 budget (flood-scheduler.ts). R-resource
+// decisions are tallied apart (rc1-resources.json) and never enter the move tables, so e2-aggregates.json shows what
+// the resource offers cost the statement moves. Output to analysis/e3-out/<fixes>+product+resources/ (a new directory:
+// H2's pinned outputs are not touched). Without the switch nothing here changes.
+const RESOURCES = process.env.HAZBOT_E2_RESOURCES === "1";
+if (RESOURCES && ROOT && !PRODUCT) throw new Error("HAZBOT_E2_RESOURCES=1 needs HAZBOT_E2_PRODUCT=1 (plan 018 RC1: the measure runs on the product path)");
 // Reach's page fact depends only on the map and the page (reach.ts pageFact), so it is cached across students.
 const PAGE_REVEAL = new Map<string, string>();
 
@@ -299,7 +309,9 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
   it("runs the situations, triggers, budget, interface prompts and the chooser check; writes on the data side only", () => {
     const AN = path.join(ROOT!, "analysis");
     const recDir = path.join(AN, "records");
-    const outDir = FIXES_LABEL === null ? path.join(AN, "e2-out") : path.join(AN, "e3-out", PRODUCT ? `${FIXES_LABEL}+product` : FIXES_LABEL);
+    const outDir = FIXES_LABEL === null ? path.join(AN, "e2-out") : path.join(AN, "e3-out", PRODUCT ? `${FIXES_LABEL}+product${RESOURCES ? "+resources" : ""}` : FIXES_LABEL);
+    // RC1 only: the resource offers' tallies (counts, no id).
+    const RC: Record<string, Record<string, number>> = {};
     // H2 only: what the adapter did (counts, no id), written beside the aggregates, never into them.
     const H2D: Record<string, number> = {};
     for (const f of [path.join(AN, "b1-out", "curves.json"), path.join(AN, "codes", "merged", "answer-codes.jsonl"), path.join(AN, "c3-out", "page-visits.csv")]) {
@@ -913,7 +925,25 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
             leftOpen: leftOpen.filter((l) => l.leftSeq <= last),
           } as unknown as FloodSituationFacts["seenEnough"];
         };
+        // RC1: one resource reader per module page, as the page mounts one (its `entries` argument feeds only the
+        // exposed trigger, which is not fed here).
+        const readers = RESOURCES ? PAGES.map((pg) => createResourceReader(pg, FLOOD_RESOURCES, { exposedOf: () => new Set() })) : [];
+        const resourceOffers: FloodResourceOffers = {
+          observe(e) {
+            const ids: string[] = [];
+            for (const r of readers) {
+              const got = r.observe(e, []);
+              for (const d of got.due) {
+                if (d.kind === "dispute") bump((RC.disputesRaised ??= {}), d.offer);
+                else ids.push(d.offer);
+              }
+              for (const w of got.withheld) bump((RC.withheldAsContradicting ??= {}), w.offer);
+            }
+            return ids;
+          },
+        };
         const scaffold = createFloodScaffold({
+          ...(RESOURCES ? { resources: resourceOffers } : {}),
           seenEnough: seenEnoughOf,
           facts: (es, page) => ({ seenEnough: seenEnoughOf(es, page), claimTiers: stanceRows(es[es.length - 1]?.at ?? 0, page) }),
           pageReveals: (page, claim) => pageRevealOf(claim, page) ?? null,
@@ -926,6 +956,14 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         const take = (ds: readonly FloodDecision[]) => {
           for (const d of ds) {
             const c: FloodCandidate = d.candidate;
+            if (c.row === "R-resource") {
+              // RC1: tallied apart, never in the move tables.
+              const inVisit = cur !== null && PAGES.includes(c.page) && visits[cur]!.page === c.page;
+              const k = !inVisit ? "outside a harness visit (not counted)" : d.outcome === "delivered" ? "delivered" : `${d.outcome}: ${d.why ?? ""}`;
+              bump((RC.resourceDecisions ??= {}), k);
+              if (inVisit) bump((RC[`offer:${c.resource}`] ??= {}), d.outcome === "delivered" ? "delivered" : `${d.outcome}: ${d.why ?? ""}`);
+              continue;
+            }
             if (cur === null || !PAGES.includes(c.page) || visits[cur]!.page !== c.page) {
               bump(H2D, "decisions outside a harness visit (not counted)");
               continue;
@@ -935,7 +973,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
               slot(cur).held++;
               heldBy.set(c.page, (heldBy.get(c.page) ?? 0) + 1);
             }
-            slot(cur).decided.push({ c: { kind: KIND[c.row], claim: c.claim, at: c.at, situation: c.situation }, delivered: d.outcome === "delivered", why, T: d.at, momentClaim: c.check === "moment" ? (c.moment?.claim ?? c.claim) : null });
+            slot(cur).decided.push({ c: { kind: KIND[c.row as FloodSituationRowId], claim: c.claim, at: c.at, situation: c.situation }, delivered: d.outcome === "delivered", why, T: d.at, momentClaim: c.check === "moment" ? (c.moment?.claim ?? c.claim) : null });
           }
         };
         const deliverBefore = (e: { at: number } | null, act: boolean) => {
@@ -1405,6 +1443,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
     writeFileSync(path.join(outDir, "students.jsonl"), stu);
     if (PRODUCT) {
       writeFileSync(path.join(outDir, "h2-diag.json"), JSON.stringify(sorted(H2D), null, 2) + "\n");
+      if (RESOURCES) writeFileSync(path.join(outDir, "rc1-resources.json"), JSON.stringify(sorted(Object.fromEntries(Object.entries(RC).map(([k, v]) => [k, sorted(v)]))), null, 2) + "\n");
       expect(out.cardsDuringRun).toBe(0);
     }
     const sha = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 16);

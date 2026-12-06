@@ -63,6 +63,28 @@
 // candidate may still be delivered: a refusal is no move the student saw
 // (docs/completion/018-S2.md, departure 1; the alternative, counting it, is
 // the option `refusedUsesBudget`).
+//
+// Plan 018, unit RC1 (the plan's "Amendment 2026-12-06 (resource cards:
+// placement and budget; unit RC1)"): RESOURCE OFFERS as candidates. When the
+// page hands the scaffold its resource offers (`createFloodScaffold`'s option
+// `resources`, FloodResourceOffers: resources=1 with situations=1), each offer
+// that falls due at an entry (a card arriving in the tray, the "about this
+// model" note when it is relevant; features/resources.ts decides when) becomes
+// a candidate of row R-resource (flood-situations.ts FLOOD_RESOURCE_ROW):
+//  - it is an engine move: it counts against the visit's maxMoves and waits
+//    out quietMs like any move;
+//  - it waits while a run blocks a card (never during a run; D8's pause past
+//    the peak lets it through as it lets a card), but it is never a card: it
+//    never takes maxCards and is never held to the next entry (at a leave it is
+//    suppressed, "a run in progress until the student left" when a run still
+//    blocked it);
+//  - its own limit `maxResources` per visit (option, default 1):
+//    "budget: one resource offer already this visit";
+//  - when a statement card and a resource offer are due at once, the card goes
+//    first: priority 7 (after every row), and in D5's "first-come" order a
+//    resource sorts after every other candidate due at the same time.
+// Its decision key is "R-resource:<triggerSeq>:<offer>" (two offers can fall
+// due at one entry). Without the option nothing here changes.
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
@@ -84,7 +106,9 @@ export type FloodSuppression =
   | "did it unaided first (looked)"
   | "no quiet moment before the student left"
   | "a run in progress until the student left"
-  | "held: offered at the next entry";
+  | "held: offered at the next entry"
+  // Plan 018, unit RC1.
+  | "budget: one resource offer already this visit";
 
 export interface FloodDecision {
   readonly candidate: FloodCandidate;
@@ -118,7 +142,18 @@ export interface FloodSchedulerOptions {
   // A refused candidate uses the visit's budget as a delivered one does (E2's harness counts a
   // refused move against the budget). Default false.
   readonly refusedUsesBudget?: boolean;
+  // Plan 018, unit RC1: at most this many resource offers delivered per page visit. Default 1.
+  readonly maxResources?: number;
 }
+
+// Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
+// entry the scaffold is shown, in order, and returns the ids of the offers that fall due at it
+// (each becomes an R-resource candidate on the visit's page).
+export interface FloodResourceOffers {
+  observe(e: EvidenceEntry): readonly string[];
+}
+
+const isResource = (c: FloodCandidate): boolean => c.row === "R-resource";
 
 interface Pending {
   readonly c: FloodCandidate;
@@ -128,10 +163,12 @@ interface Pending {
 export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}, options: FloodSchedulerOptions = {}): FloodScheduler {
   const dec: FloodScaffoldDecisions = floodScaffoldDecisions(decisions);
   const refusedUsesBudget = options.refusedUsesBudget === true;
+  const maxResources = options.maxResources ?? 1;
   let page: string | null = null;
   let lastAct = 0;
   let delivered = 0;
   let cards = 0;
+  let resources = 0;
   let pend: Pending[] = [];
   let order = 0;
   const held = new Map<string, FloodCandidate[]>();
@@ -144,13 +181,15 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     if (r.running) return true;
     return r.open && !(dec.d8.pausedPastPeak && r.pastPeak);
   };
-  const key = (c: FloodCandidate) => `${c.row}:${c.triggerSeq}`;
+  const key = (c: FloodCandidate) => (isResource(c) ? `${c.row}:${c.triggerSeq}:${c.resource ?? ""}` : `${c.row}:${c.triggerSeq}`);
+  // A card, or a resource offer (RC1): waits while a run blocks it.
+  const waitsForRun = (c: FloodCandidate): boolean => c.card || isResource(c);
   const decide = (c: FloodCandidate, outcome: FloodDecision["outcome"], why: FloodSuppression | null, at: number): FloodDecision => ({ candidate: c, outcome, why, at, decisionKey: key(c) });
 
   const dueOf = (x: Pending): number | null => {
-    if (x.c.card && blocked(x.c.page)) return null;
+    if (waitsForRun(x.c) && blocked(x.c.page)) return null;
     let t = Math.max(x.c.at, lastAct + dec.d4.quietMs);
-    if (x.c.card) t = Math.max(t, runOf(x.c.page).unblockedAt);
+    if (waitsForRun(x.c)) t = Math.max(t, runOf(x.c.page).unblockedAt);
     return t;
   };
 
@@ -185,7 +224,8 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
               (held.get(x.c.page) ?? held.set(x.c.page, []).get(x.c.page)!).push(x.c);
               out.push(decide(x.c, "suppressed", "held: offered at the next entry", e.at));
             } else out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
-          } else out.push(decide(x.c, "suppressed", "no quiet moment before the student left", e.at));
+          } else if (isResource(x.c) && blocked(x.c.page)) out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
+          else out.push(decide(x.c, "suppressed", "no quiet moment before the student left", e.at));
         }
         pend = [];
       } else if (f.trigger === "page-entered") {
@@ -193,6 +233,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         lastAct = e.at;
         delivered = 0;
         cards = 0;
+        resources = 0;
         reoffer = held.get(f.page) ?? [];
         held.delete(f.page);
       }
@@ -231,22 +272,25 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const deliver = (at: number, carry?: FloodCarry): FloodDecision[] => {
     const due = pend.map((x) => ({ x, t: dueOf(x) })).filter((d): d is { x: Pending; t: number } => d.t !== null && d.t <= at);
     if (dec.d5 === "priority") due.sort((a, b) => rowOf(a.x.c.row).priority - rowOf(b.x.c.row).priority || a.t - b.t || a.x.order - b.x.order);
-    else due.sort((a, b) => a.t - b.t || a.x.c.at - b.x.c.at || a.x.c.row.localeCompare(b.x.c.row) || a.x.order - b.x.order);
+    else due.sort((a, b) => a.t - b.t || Number(isResource(a.x.c)) - Number(isResource(b.x.c)) || a.x.c.at - b.x.c.at || a.x.c.row.localeCompare(b.x.c.row) || a.x.order - b.x.order);
     const out: FloodDecision[] = [];
     const taken = new Set<Pending>();
     for (const { x, t } of due) {
       taken.add(x);
       if (delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", "budget: two moves already this visit", t));
       else if (x.c.card && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", "budget: one card already this visit", t));
+      else if (isResource(x.c) && resources >= maxResources) out.push(decide(x.c, "suppressed", "budget: one resource offer already this visit", t));
       else if (carry !== undefined && !carry(x.c, key(x.c))) {
         if (refusedUsesBudget) {
           delivered++;
           if (x.c.card) cards++;
+          if (isResource(x.c)) resources++;
         }
         out.push(decide(x.c, "refused", null, t));
       } else {
         delivered++;
         if (x.c.card) cards++;
+        if (isResource(x.c)) resources++;
         out.push(decide(x.c, "delivered", null, t));
       }
     }
@@ -275,20 +319,49 @@ export interface FloodScaffold {
 
 export interface FloodScaffoldDriverOptions extends FloodSituationsOptions, FloodSchedulerOptions {
   readonly seenEnough?: FloodScaffoldOptions["seenEnough"];
+  // Plan 018, unit RC1: the page's resource offers, as R-resource candidates. Absent: none.
+  readonly resources?: FloodResourceOffers;
 }
 
 export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): FloodScaffold {
   const reader = createFloodTriggerReader({ scaffold: true, ...(opts.seenEnough ? { seenEnough: opts.seenEnough } : {}) });
   const situations = createFloodSituations(opts);
-  const scheduler = createFloodScheduler(opts.decisions, opts.refusedUsesBudget === undefined ? {} : { refusedUsesBudget: opts.refusedUsesBudget });
+  const scheduler = createFloodScheduler(opts.decisions, {
+    ...(opts.refusedUsesBudget === undefined ? {} : { refusedUsesBudget: opts.refusedUsesBudget }),
+    ...(opts.maxResources === undefined ? {} : { maxResources: opts.maxResources }),
+  });
+  // Plan 018, unit RC1: the visit's page, for resource candidates (T1's page-entered).
+  let page: string | null = null;
+  const resourceCandidates = (e: EvidenceEntry): FloodCandidate[] => {
+    if (opts.resources === undefined || page === null) return [];
+    const row = rowOf("R-resource");
+    return opts.resources.observe(e).map((offer) => ({
+      row: row.id,
+      situation: row.situation,
+      folded: null,
+      move: row.move,
+      claim: null,
+      page: page!,
+      triggerSeq: e.seq,
+      at: e.at,
+      card: row.card,
+      check: row.check,
+      moment: null,
+      points: [],
+      signPair: null,
+      resource: offer,
+    }));
+  };
   return {
     observe(e) {
       const fired = reader.readAll(e);
+      for (const f of fired) if (f.trigger === "page-entered") page = f.page;
       const { early, candidates, facts } = situations.observe(e, fired);
-      const { decisions, reoffer } = scheduler.observe(e, fired, early, candidates);
+      const resourced = resourceCandidates(e);
+      const { decisions, reoffer } = scheduler.observe(e, fired, early, resourced.length === 0 ? candidates : [...candidates, ...resourced]);
       const again = situations.reoffer(reoffer, e);
       scheduler.add(again);
-      return { fired, candidates: [...early, ...candidates, ...again], facts, decisions };
+      return { fired, candidates: [...early, ...candidates, ...resourced, ...again], facts, decisions };
     },
     nextDue: () => scheduler.nextDue(),
     deliver: (at, carry) => scheduler.deliver(at, carry),

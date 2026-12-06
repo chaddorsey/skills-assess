@@ -1,0 +1,361 @@
+// @vitest-environment jsdom
+// Plan 018, unit RC1 (docs/completion/018-RC1.md; the plan's amendments "(resource cards: who presents them)" and
+// "(resource cards: placement and budget; unit RC1)"): the interface presents resource cards in a TRAY opposite our
+// column, a card opens in a LARGER VIEW only on the student's click, HAZBOT ushers each arrival with a wordless point
+// at the card (`surface: tray-card`), the FAMILY dispatches nothing for cards or the note, and with situations=1 the
+// offers are the scheduler's candidates (the card arrives when the budget delivers it). SYNTHETIC records only.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { ACTION_SPECS, SIBLINGS, type ActionRequest, type ActionType, type EvidenceEntry } from "@hazbot/contracts";
+import { beforeEach, describe, expect, it } from "vitest";
+import { createFloodSituationsSource } from "../engine/external/flood-situations-source";
+import { LiveRecord, idle } from "../engine/external/flood-situations.testkit";
+import { createSurface } from "../surface";
+import { USHER_TARGET, mountResources, type ExposedOf } from "./resources";
+
+const DRAFTS = "?resources=1&drafts=1";
+const nothingExposed: ExposedOf = () => new Set();
+const flood = { key: "flooding-model" } as Parameters<typeof mountResources>[0]["sim"];
+const FAMILY = new Set(["familyEnter", "familyLeave", "siblingLookAt", "siblingPointAt", "siblingSay", "showSigns", "clearSigns"]);
+
+let app: HTMLElement;
+beforeEach(() => {
+  document.body.replaceChildren();
+  app = document.createElement("div");
+  document.body.append(app);
+});
+
+function fakeDispatch() {
+  const requests: ActionRequest[] = [];
+  let seq = 5000;
+  const dispatch = (request: ActionRequest) => {
+    requests.push(request);
+    const outcome = Promise.resolve({ ok: true, seq: ++seq });
+    return { accepted: outcome, completed: outcome };
+  };
+  return { requests, dispatch };
+}
+
+function mount(search = DRAFTS, family = true, r = new LiveRecord("a2p6", "rc1-tray")) {
+  const surface = createSurface(app);
+  const gate = fakeDispatch();
+  const h = mountResources({ sim: flood, debug: {} as never, surface }, r.record, "a2p6", search, { ...(family ? { siblings: [...SIBLINGS] } : {}), dispatch: gate.dispatch, exposedOf: nothingExposed })!;
+  return { r, surface, h, ...gate };
+}
+const words = (r: LiveRecord, id: string) => r.record.append({ kind: "statement", statementId: id, presenter: "activity", words: "w", response: null, supportSeq: null } as never).seq;
+const agree = (r: LiveRecord, id: string) => {
+  const p = words(r, id);
+  return r.record.append({ kind: "statement", statementId: id, posedSeq: p, response: "agree", evidence: [], noEvidence: "not-seen-yet", prediction: null, assistance: "prompted-content", supportSeq: null } as never);
+};
+const usher = [
+  { source: "rules", action: { type: "lookAt", target: { kind: "surface", id: "tray-card" } } },
+  { source: "rules", action: { type: "pointAt", target: { kind: "surface", id: "tray-card" } } },
+];
+
+describe("the tray", () => {
+  it("is made only when something may be shown: with drafts=1 it holds the note from the start; without, no tray and nothing is dispatched", async () => {
+    const plain = mount("?resources=1");
+    plain.r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await plain.h.idle();
+    expect(app.querySelector('[data-testid="resource-tray"]')).toBeNull();
+    expect(app.dataset.tray).toBeUndefined();
+    expect(plain.requests).toEqual([]);
+
+    document.body.replaceChildren((app = document.createElement("div")));
+    const { h } = mount();
+    const tray = app.querySelector('[data-testid="resource-tray"]')!;
+    expect(app.dataset.tray).toBe("flood");
+    expect(tray.className).toBe("surface-tray");
+    // A sibling of the simulation's slot, not inside our column (surface-thinking) or the simulation.
+    expect(tray.parentElement).toBe(app);
+    expect(app.querySelector(".surface-thinking")!.contains(tray)).toBe(false);
+    expect(h.tray()).toEqual({ items: [{ id: "about-model", kind: "note", ushered: false }], view: null, scheduled: false });
+  });
+
+  it("a card arrives as its title only (its text is for the larger view), newest first under the note, and is marked as ushered", async () => {
+    const { r, h } = mount();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    r.ev("AddRemoveLeveeModeEnabled");
+    await h.idle();
+    const items = [...app.querySelectorAll<HTMLElement>(".tray-item")];
+    expect(items.map((el) => el.textContent)).toEqual(["About this model [draft]", "Levees [draft]", "The water table [draft]"]);
+    expect(items.every((el) => el.tagName === "BUTTON" && el.dataset.wording === "draft")).toBe(true);
+    expect(app.querySelectorAll('[data-row="W5-water-table"]').length).toBe(1);
+    expect(h.tray().items).toEqual([
+      { id: "about-model", kind: "note", ushered: false },
+      { id: "levees", kind: "card", ushered: true },
+      { id: "water-table", kind: "card", ushered: false },
+    ]);
+    expect(app.querySelectorAll("img").length).toBe(0);
+  });
+
+  it("the surface's tray-card is the ushered item; with no tray (or none marked) its rectangle is empty", async () => {
+    const surface = createSurface(app);
+    expect(surface.rectOf("tray-card")).toEqual({ x: 0, y: 0, width: 0, height: 0 });
+    document.body.replaceChildren((app = document.createElement("div")));
+    const { r, surface: s, h } = mount();
+    expect(s.rectOf("tray-card")).toEqual({ x: 0, y: 0, width: 0, height: 0 });
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await h.idle();
+    const card = app.querySelector<HTMLElement>('[data-card="water-table"]')!;
+    card.getBoundingClientRect = () => ({ left: 1300, top: 40, width: 150, height: 30, right: 1450, bottom: 70, x: 1300, y: 40, toJSON: () => ({}) }) as DOMRect;
+    expect(s.rectOf("tray-card")).toEqual({ x: 1300, y: 40, width: 150, height: 30 });
+  });
+});
+
+describe("Hazbot ushers; the family dispatches nothing for cards or the note", () => {
+  it("on a card's arrival Hazbot looks and points at it (surface tray-card, source rules, tier indicate); nothing speaks", async () => {
+    const { r, h, requests } = mount();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await h.idle();
+    expect(requests).toEqual(usher);
+    expect(USHER_TARGET).toEqual({ kind: "surface", id: "tray-card" });
+    expect(requests.every((q) => ACTION_SPECS[q.action.type as ActionType].tier === "indicate")).toBe(true);
+    expect(h.log().find((l) => l.offer === "water-table")).toMatchObject({ shown: true, who: "Hazbot looks and points at it in the tray" });
+  });
+
+  it("when the note is relevant (an agree on a statement no run can bear on) Hazbot points at the note; no sibling looks", async () => {
+    const { r, h, requests } = mount("?resources=1&drafts=1", true);
+    agree(r, "ST-F-035");
+    await h.idle();
+    expect(requests).toEqual(usher);
+    expect(h.tray().items).toEqual([{ id: "about-model", kind: "note", ushered: true }]);
+  });
+
+  it("with a family on the page, every card and note act is Hazbot's: no family action for them (only a dispute's signs are the family's)", async () => {
+    const { r, h, requests } = mount();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    r.ev("AddRemoveLeveeModeEnabled");
+    agree(r, "ST-F-035");
+    await h.idle();
+    expect(requests.map((q) => q.action.type)).toEqual(["lookAt", "pointAt", "lookAt", "pointAt", "lookAt", "pointAt"]);
+    expect(requests.filter((q) => FAMILY.has(q.action.type))).toEqual([]);
+    // A risk card posed: the family's dispute (signs), and nothing else of the family's.
+    requests.length = 0;
+    words(r, "ST-F-013");
+    await h.idle();
+    expect(requests.map((q) => q.action.type)).toEqual(["familyEnter", "showSigns"]);
+    expect(requests.some((q) => q.action.type === "siblingLookAt")).toBe(false);
+  });
+
+  it("no gate on the page: the card still arrives and nobody points", async () => {
+    const r = new LiveRecord("a2p6", "rc1-no-gate");
+    const h = mountResources({ sim: flood, debug: {} as never, surface: createSurface(app) }, r.record, "a2p6", DRAFTS, { exposedOf: nothingExposed })!;
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await h.idle();
+    expect(h.showing().cards).toEqual(["water-table"]);
+    expect(h.log().find((l) => l.offer === "water-table")).toMatchObject({ shown: true, who: "no gate on the page: nobody points" });
+  });
+});
+
+describe("the larger view: opened only by the student's click, closed by the student", () => {
+  it("arrivals, Hazbot's points and every trigger open nothing over the simulation", async () => {
+    const { r, h } = mount();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    r.ev("AddRemoveLeveeModeEnabled");
+    words(r, "ST-F-013");
+    agree(r, "ST-F-013");
+    await h.idle();
+    expect(h.showing().cards).toEqual(["water-table", "levees", "recurrence"]);
+    expect(document.querySelector("dialog")).toBeNull();
+    expect(h.tray().view).toBeNull();
+  });
+
+  it("a click on a tray card opens its larger view (title and text); the view's title, Escape, or a click outside closes it", async () => {
+    const { r, h } = mount();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await h.idle();
+    const item = app.querySelector<HTMLButtonElement>('[data-card="water-table"]')!;
+    expect(item.getAttribute("aria-expanded")).toBe("false");
+    item.click();
+    let view = document.querySelector<HTMLDialogElement>('[data-testid="resource-view"]')!;
+    expect(view.open).toBe(true);
+    expect(view.dataset.offer).toBe("water-table");
+    expect(view.querySelector('[data-testid="resource-view-title"]')!.textContent).toBe("The water table [draft]");
+    expect(view.querySelector('p[data-row="W5-water-table"]')!.textContent).toBe("The water table is the top of the water in the ground. You can see it in a river, but not underground. [draft]");
+    expect(item.getAttribute("aria-expanded")).toBe("true");
+    expect(h.tray().view).toBe("water-table");
+    // A click inside the body keeps it open; the title closes it.
+    view.querySelector("p")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(h.tray().view).toBe("water-table");
+    view.querySelector<HTMLButtonElement>('[data-testid="resource-view-title"]')!.click();
+    expect(document.querySelector("dialog")).toBeNull();
+    expect(h.tray().view).toBeNull();
+    expect(item.getAttribute("aria-expanded")).toBe("false");
+    // Escape (the dialog's own close) and a click on the backdrop (the dialog itself) close it too.
+    item.click();
+    view = document.querySelector<HTMLDialogElement>("dialog")!;
+    view.dispatchEvent(new Event("close"));
+    expect(document.querySelector("dialog")).toBeNull();
+    item.click();
+    view = document.querySelector<HTMLDialogElement>("dialog")!;
+    view.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(document.querySelector("dialog")).toBeNull();
+  });
+
+  it("the note opens the same way, with all its lines", () => {
+    const { h } = mount();
+    app.querySelector<HTMLButtonElement>('[data-note="about-model"]')!.click();
+    const view = document.querySelector<HTMLDialogElement>("dialog")!;
+    expect([...view.querySelectorAll("p")].map((p) => p.dataset.row)).toEqual(["W6-intro", "W6-no-damage", "W6-levees-hold", "W6-no-rain-on-land", "W6-no-upstream", "W6-one-storm"]);
+    expect(h.tray().view).toBe("about-model");
+  });
+
+  it("opening the view dispatches nothing and writes nothing to the record", async () => {
+    const { r, h, requests } = mount();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await h.idle();
+    requests.length = 0;
+    const n = r.entries().length;
+    app.querySelector<HTMLButtonElement>('[data-card="water-table"]')!.click();
+    await h.idle();
+    expect(requests).toEqual([]);
+    expect(r.entries().length).toBe(n);
+  });
+
+  it("a new visit closes an open view and empties the tray of cards", async () => {
+    const { r, h } = mount();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await h.idle();
+    app.querySelector<HTMLButtonElement>('[data-card="water-table"]')!.click();
+    r.rung("a2p6");
+    expect(document.querySelector("dialog")).toBeNull();
+    expect(h.tray().items.map((i) => i.id)).toEqual(["about-model"]);
+  });
+
+  it("in the source, the view is opened in one function, called from one place: the tray item's click listener", () => {
+    const src = readFileSync(join(process.cwd(), "src", "features", "resources.ts"), "utf8");
+    // The name twice: its definition and the one call.
+    expect(src.match(/\bopenView\b/g)!.length).toBe(2);
+    expect(src).toContain('b.addEventListener("click", () => openView(o, b));');
+    expect(src.match(/showModal\(\)/g)!.length).toBe(1);
+  });
+});
+
+// ---- With the situations table: the offers are the scheduler's candidates. --------------------------------------
+
+function clock(start: number) {
+  let now = start;
+  let timers: { fn: () => void; due: number }[] = [];
+  return {
+    now: () => now,
+    schedule(fn: () => void, ms: number) {
+      const t = { fn, due: now + ms };
+      timers.push(t);
+      return () => {
+        timers = timers.filter((x) => x !== t);
+      };
+    },
+    to(at: number) {
+      now = Math.max(now, at);
+      for (;;) {
+        const due = timers.filter((t) => t.due <= now).sort((a, b) => a.due - b.due)[0];
+        if (!due) break;
+        timers = timers.filter((x) => x !== due);
+        due.fn();
+      }
+    },
+  };
+}
+
+// A flood external that refuses every pick of the table's own rows (they are not under test here).
+const refusingExternal = {
+  carryRule: () => ({ ok: false as const, reason: "not under test" }),
+  snapshot: () => ({}) as never,
+};
+
+function scheduled() {
+  const r = new LiveRecord("a2p6", "rc1-scheduled");
+  const m = mount(DRAFTS, true, r);
+  const c = clock(r.entries().at(-1)!.at);
+  const source = createFloodSituationsSource({ record: r.record, external: refusingExternal as never, schedule: c.schedule, now: c.now, resources: m.h.offers });
+  return { ...m, c, source };
+}
+const lastAt = (r: LiveRecord) => r.entries().at(-1)!.at;
+
+describe("with situations=1: the scheduler delivers the offers (RC1's budget)", () => {
+  it("the source connects the offers; a due card waits for the quiet interval, then arrives and Hazbot points", async () => {
+    const { r, h, requests, c, source } = scheduled();
+    expect(h.tray().scheduled).toBe(true);
+    const gauge = r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await h.idle();
+    expect(h.showing().cards).toEqual([]);
+    expect(requests).toEqual([]);
+    c.to(gauge.at + 19_999);
+    await h.idle();
+    expect(h.showing().cards).toEqual([]);
+    c.to(gauge.at + 20_000);
+    await h.idle();
+    expect(h.showing().cards).toEqual(["water-table"]);
+    expect(requests).toEqual(usher);
+    const d = source.decisions().filter((x) => x.row === "R-resource");
+    expect(d).toMatchObject([{ decisionKey: `R-resource:${gauge.seq}:water-table`, resource: "water-table", outcome: "delivered", move: "usher:resource" }]);
+    expect(h.log().find((l) => l.offer === "water-table")).toMatchObject({ shown: true, seq: gauge.seq, decisionKey: `R-resource:${gauge.seq}:water-table` });
+    source.dispose();
+  });
+
+  it("a second offer in the visit is suppressed by maxResources: it never arrives and Hazbot does not point", async () => {
+    const { r, h, requests, c, source } = scheduled();
+    const gauge = r.ev("SidePanelTabChanged", { value: "gauge1" });
+    c.to(gauge.at + 20_000);
+    await h.idle();
+    idle(r, 5_000);
+    const levee = r.ev("AddRemoveLeveeModeEnabled");
+    c.to(levee.at + 20_000);
+    await h.idle();
+    expect(h.showing().cards).toEqual(["water-table"]);
+    expect(requests).toEqual(usher);
+    expect(source.decisions().filter((x) => x.row === "R-resource").map((x) => [x.resource, x.outcome, x.why])).toEqual([
+      ["water-table", "delivered", null],
+      ["levees", "suppressed", "budget: one resource offer already this visit"],
+    ]);
+    source.dispose();
+  });
+
+  it("an act inside the quiet interval pushes the arrival back", async () => {
+    const { r, h, c, source } = scheduled();
+    const gauge = r.ev("SidePanelTabChanged", { value: "gauge1" });
+    c.to(gauge.at + 10_000);
+    idle(r, 9_000);
+    const tab = r.ev("SidePanelTabChanged", { value: "graph" });
+    c.to(gauge.at + 20_000);
+    await h.idle();
+    expect(h.showing().cards).toEqual([]);
+    c.to(tab.at + 20_000);
+    await h.idle();
+    expect(h.showing().cards).toEqual(["water-table"]);
+    expect(lastAt(r)).toBe(tab.at);
+    source.dispose();
+  });
+
+  it("the record as it stands when the source mounts is never presented again", async () => {
+    const r = new LiveRecord("a2p6", "rc1-mount");
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    const m = mount(DRAFTS, true, r);
+    const c = clock(lastAt(r) + 60_000);
+    const source = createFloodSituationsSource({ record: r.record, external: refusingExternal as never, schedule: c.schedule, now: c.now, resources: m.h.offers });
+    c.to(lastAt(r) + 120_000);
+    await m.h.idle();
+    expect(m.h.showing().cards).toEqual([]);
+    expect(m.requests).toEqual([]);
+    source.dispose();
+  });
+});
+
+describe("the switch off", () => {
+  it("without resources=1 nothing is mounted: the page's DOM is the surface alone", () => {
+    const r = new LiveRecord("a2p6", "rc1-off");
+    createSurface(app);
+    const before = app.outerHTML;
+    expect(mountResources({ sim: flood, debug: {} as never, surface: createSurface(app) }, r.record, "a2p6", "?drafts=1&situations=1")).toBeNull();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    expect(app.outerHTML).toBe(before);
+    expect(app.dataset.tray).toBeUndefined();
+  });
+  it("entries are untouched by a mounted tray (no entry kind is written)", async () => {
+    const { r, h } = mount();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await h.idle();
+    expect(new Set(r.entries().map((e: EvidenceEntry) => e.kind))).toEqual(new Set(["session", "rung", "student-event"]));
+  });
+});

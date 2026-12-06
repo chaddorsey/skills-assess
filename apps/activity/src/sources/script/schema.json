@@ -111,7 +111,8 @@
         "home",
         "prompt",
         "sim",
-        "thinking"
+        "thinking",
+        "tray-card"
       ]
     },
     "regionRef": {

@@ -32,8 +32,8 @@ describe("vocabulary", () => {
       expect(Object.keys(PREDICATE_NEEDS)).not.toContain(p);
     }
   });
-  it("names four places on our own surface, the thinking box among them (Unit E4)", () => {
-    expect(contracts.SURFACE_IDS).toEqual(["home", "prompt", "sim", "thinking"]);
+  it("names five places on our own surface, the thinking box (Unit E4) and the ushered tray card (plan 018 RC1) among them", () => {
+    expect(contracts.SURFACE_IDS).toEqual(["home", "prompt", "sim", "thinking", "tray-card"]);
   });
   it("gives every action exactly one tier", () => {
     expect(Object.keys(ACTION_SPECS).sort()).toEqual([...ACTION_TYPES].sort());

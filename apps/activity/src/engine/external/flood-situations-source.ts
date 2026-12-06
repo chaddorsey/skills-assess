@@ -43,12 +43,19 @@
 //    and writes a support per rung; its first support carries the decisionKey.
 //    A point at anything else (R-first-run's Start, a display with no ladder
 //    target) stays lookAt + pointAt, and the flood external adds the ring.
+//  - Plan 018, unit RC1: with the option `resources` (features/engine.ts: only
+//    with resources=1, from features/resources.ts), the page's resource offers
+//    are R-resource candidates of the scaffold (flood-scheduler.ts, "RESOURCE
+//    OFFERS"), and a delivered one is carried out by the page's presenter
+//    (`present`: the card arrives in the tray and Hazbot points at it, wordless)
+//    instead of the flood external. `connect()` is called once, at creation, so
+//    the page knows its offers are scheduled here.
 // Pure (the engine/external rule): no DOM, no clock, no timer of its own; the
 // caller gives `schedule` and `now`.
 import { FLOOD_AFFORDANCES, FLOOD_CLAIM_AFFORDANCES, type EvidenceEntry, type MenuPick } from "@hazbot/contracts";
 import { floodLadderTargetId } from "../ladder/flood-targets";
 import { FLOOD_POSING_RUNG, FLOOD_RULE_CARD_MOVES, floodPosingIntent, type FloodExternal, type FloodRuleResult } from "./flood";
-import { createFloodScaffold, type FloodCarry, type FloodDecision, type FloodScaffoldDriverOptions } from "./flood-scheduler";
+import { createFloodScaffold, type FloodCarry, type FloodDecision, type FloodResourceOffers, type FloodScaffoldDriverOptions } from "./flood-scheduler";
 import { isFloodStudentAct, type FloodCandidate, type FloodScaffoldDecisionsInput } from "./flood-situations";
 
 export interface FloodSituationsSourceOptions {
@@ -66,8 +73,18 @@ export interface FloodSituationsSourceOptions {
   readonly refusedUsesBudget?: boolean;
   // Plan 018, L2: pointing rows on a flood ladder target start the flood ladder (flood-ladder=1). Default false.
   readonly ladder?: boolean;
+  // Plan 018, RC1: the page's resource offers and their presenter (resources=1). Absent: none.
+  readonly resources?: FloodResourcePresenter;
   // Tests only: the scaffold's facts functions.
   readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;
+}
+
+// Plan 018, unit RC1: the page's resource offers (features/resources.ts), scheduled here.
+export interface FloodResourcePresenter extends FloodResourceOffers {
+  // Called once when this source is created: the page's offers are now scheduled by the scaffold.
+  connect(): void;
+  // Carries a delivered offer out (the card into the tray, Hazbot's point); false when it could not be shown.
+  present(offer: string, decisionKey: string): boolean;
 }
 
 // One decision as the debug handle and the inspector show it: ids, closed words and numbers only.
@@ -77,6 +94,8 @@ export interface FloodSourceDecision {
   readonly situation: string;
   readonly claim: string | null;
   readonly move: string;
+  // Plan 018, RC1: the resource offer of an R-resource decision.
+  readonly resource?: string;
   readonly outcome: FloodDecision["outcome"] | "replayed";
   readonly why: string | null;
   readonly at: number;
@@ -117,7 +136,9 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     ...(opts.scaffold ?? {}),
     ...(opts.decisions ? { decisions: opts.decisions } : {}),
     ...(opts.refusedUsesBudget !== undefined ? { refusedUsesBudget: opts.refusedUsesBudget } : {}),
+    ...(opts.resources !== undefined ? { resources: opts.resources } : {}),
   });
+  opts.resources?.connect();
   const log: FloodSourceDecision[] = [];
   const results = new Map<string, FloodRuleResult>();
   let cancel: (() => void) | null = null;
@@ -149,6 +170,8 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
   };
 
   const carry: FloodCarry = (c, decisionKey) => {
+    // Plan 018, RC1: a resource offer is the page's to present, not the flood external's.
+    if (c.row === "R-resource") return opts.resources !== undefined && c.resource !== undefined && opts.resources.present(c.resource, decisionKey);
     const result = external.carryRule(proposalOf(c), { decisionKey, check: c.check, moment: c.moment });
     results.set(decisionKey + "|" + (c.claim ?? ""), result);
     return result.ok;
@@ -162,6 +185,7 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
       situation: d.candidate.situation,
       claim: d.candidate.claim,
       move: d.candidate.move,
+      ...(d.candidate.resource !== undefined ? { resource: d.candidate.resource } : {}),
       outcome: replayed ? "replayed" : d.outcome,
       why: d.why,
       at: d.at,
