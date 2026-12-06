@@ -749,7 +749,7 @@
                   },
                   "idea": {
                     "type": "string",
-                    "pattern": "^(ST-[A-Z]+-\\d{3}|idea-\\d+)$"
+                    "pattern": "^(ST-[A-Z]+-\\d{3}|PROP-[A-Z]+-[A-Z]\\d+|idea-\\d+)$"
                   },
                   "text": {
                     "type": "string",
@@ -802,7 +802,7 @@
                   },
                   "idea": {
                     "type": "string",
-                    "pattern": "^(ST-[A-Z]+-\\d{3}|idea-\\d+)$"
+                    "pattern": "^(ST-[A-Z]+-\\d{3}|PROP-[A-Z]+-[A-Z]\\d+|idea-\\d+)$"
                   },
                   "text": {
                     "type": "string",
@@ -850,7 +850,7 @@
             },
             "idea": {
               "type": "string",
-              "pattern": "^(ST-[A-Z]+-\\d{3}|idea-\\d+)$"
+              "pattern": "^(ST-[A-Z]+-\\d{3}|PROP-[A-Z]+-[A-Z]\\d+|idea-\\d+)$"
             },
             "text": {
               "type": "string",
