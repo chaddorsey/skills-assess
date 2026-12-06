@@ -1200,6 +1200,61 @@ claim-tiers `a66afffe…` unchanged.
 5. Not verified: D8's pause path in a browser; a cut or open run has no number, so the card shows no new-run line for
    it; after a reload an unanswered revisit returns as a plain card.
 
+## Amendment 2026-12-05 (S2, R1, P4 reviews and the JSON-import fix), by the orchestrator (Claude Opus 5.5)
+
+S2 (`960250b`, `59bf6c9`, note `docs/completion/018-S2.md`), R1 (branch `flood-r1`: `7dc22f5`, `94d8c7f`, and the
+orchestrator's merge `65df6b6` wiring E6) and P4 (branch `flood-p4`: `b147e47`, note `018-P4.md`) are accepted and on
+`flood-engine` (`7339b77`, `d0d9100`). The orchestrator reran every gate on `d0d9100`: tsc 0 in all five packages;
+vitest 53 / 167 / 336 / 148; activity 3086 passed, 6 skipped; test:scripts 245 pass, 0 fail; check-no-notify 0;
+pedagogy-check 21; surface check 0; gate C fixture diff empty; schemas facts `e1e16651…`, tiers `4c98852a…`,
+claim-tiers `a66afffe…`. **The replay baseline is now `2ffbf03f03320221154b8e06492be1657bc37c1d`** (R1's re-pin under
+the owner's answer; the old `12bd3575…` is no longer the gate value).
+
+**A regression found by S2, and fixed (`32736d1`).** `claims-demo.spec.ts` found no tests ("pages.json needs an import
+attribute of type: json") from F4 onward: `claims/snapshot-part.ts` → `claims/tiers.ts` (F4) → `pages.json` (F3).
+S2 reproduced it on `6698b8f`'s source (queued run `018-S2base`). S1's `flood-situations.ts` imported `pages.json` the
+same way. Both read only each page's load tab; they now read `FLOOD_LOAD_TABS`
+(`apps/activity/src/sims/flooding-model/load-tabs.ts`), kept equal to `pages.json` by `load-tabs.test.ts`. **Rule from
+now on: no module under `apps/activity/src/claims/`, `engine/` or a simulation's `reporting/` imports a JSON file**
+(Playwright loads them). The unit gates did not catch this; X1's full browser run is the check.
+
+**S2, rulings:**
+1. Switches: `situations=1` needs `claims=1`, `statements=1`, `facts=1` and `tiers=1`; if one is missing, or `model=`
+   is given, nothing mounts and the reason is on `floodChooserRefused`. `revisit=1` and `ask=1` are optional.
+2. **A refused pick does not use the visit's budget** (accepted: nothing reached the student). S1's counting is kept as
+   the option `refusedUsesBudget: true`.
+3. `flood-situations.spec.ts`, `flood-ask` and `flood-revisit` use `opening=beside`, because plan 007 amendment 11
+   refuses any card before a completed run. Whether D8 should lift that rule: **for the owner at G1.**
+4. R-display can never fire at a pause, because S1 counts a pause as attention. For G1 and H2.
+5. A pointing move writes no support, so its situation is derived (debug handle, or re-derived from the record).
+   Card supports and refusals carry `decisionKey` (`R-card:<seq>`, `R-revisit:<seq>`).
+6. D6: S1's predicate and I2's `floodBearsOnRuns` agree on every flood fixture holding statements and on every id in
+   the statement and claim tables.
+
+**R1, rulings:**
+1. Four rows at the end of `DESCRIPTORS`, all flood-only and unscored: `gave-a-reason-for-a-stance` (E5, CT 3.2),
+   `ran-after-saying-not-seen-yet` (E4, 1.1 and 1.3, stamped `cued` by the extractor), `revised-a-stance-after-a-run`
+   (E6, 1.3), `said-not-seen-yet-on-a-claim-no-run-can-show` (E3, S6). The owner's four conditions were met on the
+   replay (four added `0 | 0` rows; every rating line byte-identical; no wildfire change; no reply text read).
+2. **The owner allowed `extractor.ts -> claims/stances`** ("adding that line is ok", 2026-12-05). The default
+   `floodExtractor` takes I4's `deriveRevisits`, and `claims/unchanged.test.ts`'s pinned list gained that one line.
+3. **For the owner at G1:** with the statement card on (`statements=1`), CT 3.2 reads "not-enough-evidence" instead of
+   "no-opportunity" on a2p1 and a4p5 when a student gives no reason, and S6 gains an opportunity on a4p5. This is a
+   change of rating state beyond the replay. It is behind switches that stay off until G1.
+4. Not checked: whether the E4 testing run exposes the claim (F3's tiers are out of the extractor's reach).
+
+**P4, rulings:**
+1. Behind `resources=1`. Text-only cards (water table, levees, factor names with W11, recurrence), the "about this
+   model" note, and two disputes on signs (ST-F-013 against ST-F-012, plus ST-F-016 on its pages; ST-F-037 against
+   ST-F-038). Not built: impacts and warming cards and the three risk words (picture licences not established),
+   upstream, vulnerability, the levees card's stance trigger, the Lab route, the note link on the statement card. No
+   triads added (the generator needs a claim record, and ST-F-013 and ST-F-037 have none).
+2. **The family looks at the column (`siblingLookAt`, target `surface: thinking`), not at the card:** measured 150 px
+   above the water-table card. Accepted as a look toward the column; aiming at a card needs a new surface id in the
+   vocabulary. **For the owner at G1.**
+3. Readings for G1: resource offers do not count against S1's budget; the recurrence trigger is the first answer on a
+   risk card; cards appear when there is no family.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
