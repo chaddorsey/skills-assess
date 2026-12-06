@@ -1592,6 +1592,24 @@ test and tweak unless there's a good reason not to; 10) yes."
   comes up from the rule on a flood page and its pick opens a card; H2's product path rerun with triads on (aggregates:
   triads raised, cards replaced), reported, not a gate; standard gates.
 
+## Amendment 2026-12-06 (wildfire single signs retired; family on by default; recurrence questioned), by the orchestrator (Claude Opus 5.5)
+
+**The owner's words, verbatim (conversation of 2026-12-06):** "yes retire it, and yes family on by default -- I don't
+understand the recurrence, though: what's that? I think we shouldn't have it. And all on means family by default, yes."
+"It" is wildfire's single-sign posing (plan 007 T6: with `family=`, every engine statement posed by one sibling on a
+sign), asked in the previous amendment's "Open" item.
+
+- **Wildfire single signs retired.** With the family on a wildfire page, statements are presented on the interface's
+  card unless a triad is posed. Done in FT2 together with the wildfire triad rule (or, if FT1 shows wildfire is not
+  equipped for a rule, the card alone), with the specs that assert a sibling's single sign (`statement` family cases,
+  family specs) changed in the open: each changed assertion listed in FT2's note with this ruling as its reason.
+- **Family on by default, both sims** (G1-1 "all on" includes `family=`). Done in DF1.
+- **Recurrence: the owner's earlier answers were c7 "Keep as recommended" and d5 "Split, as recommended" (2026-12-05).**
+  The owner now says "I think we shouldn't have it", after asking what it is. The orchestrator explained it on
+  2026-12-06 and asked to confirm removal before anything changes (P4's `recurrence-claims` dispute and `recurrence`
+  card behind `resources=1`; ST-F-037, 038, 039, 041 stay in the store unposed either way). Recorded here when
+  answered.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
