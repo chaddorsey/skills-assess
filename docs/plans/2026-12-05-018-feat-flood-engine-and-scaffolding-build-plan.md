@@ -1070,6 +1070,43 @@ check-no-notify 0; pedagogy-check 21; surface check 0; gate C fixture diff empty
 3. Not covered by a fixture: claims no run can show, runs across time periods, runs left open across a leave and
    return; a map layer chosen at load is not matched to `pages.json`'s layer names. No browser check (none required).
 
+## Amendment 2026-12-05 (F4 and P3 reviews), by the orchestrator (Claude Opus 5.5)
+
+F4 (`42ad3f0`, note `docs/completion/018-F4.md`) and P3 (`432503b`, branch `flood-p3`, note `018-P3.md`) are
+accepted; `flood-p3` is merged into `flood-engine`. The orchestrator reran every gate on the merge: tsc 0 in all five
+packages; vitest 53 / 167 / 336 / 148; activity 2955 passed, 6 skipped; test:scripts 247 (245 pass, 2 skipped);
+check-no-notify 0; pedagogy-check 21; surface check 0; gate C fixture diff empty; replay `12bd3575…`; facts schema
+`e1e16651…`, tiers schema `4c98852a…`, new claim-tiers schema `a66afffe…`.
+
+**F4, rulings:**
+1. **The stance, position and kind part sits behind its own snapshot option `claimTiers: true`**, with its own schema
+   `apps/activity/src/sims/flooding-model/facts/snapshot.claim-tiers.schema.json` (sha1 `a66afffe…`), not under
+   `tiers: true`. *Rejected:* putting it under `tiers`, because two tests in F2's `seen-enough.test.ts` pin that
+   `tiers: true` adds only `seenEnough`, and they would need edited expected values. A consumer that needs positions
+   (S1, S2, I4, P4, R1, H2) asks for both options. T1's trigger reader asks only for `tiers` and does not pay for
+   positions.
+2. Claim kinds reach the activity through a generated `packages/contracts/src/claims/claim-kinds.ts` (no
+   `@hazbot/reporting` import; `reporting-boundary.test.ts` unedited).
+3. **Positions as built:** P1 and P2 use E2's coded rule (condition A, or a natural end), not the design's "any
+   condition", so that H2 compares like with like. P3 is E2's `severalTogether`, copied. f5: an across-period claim
+   with one arm is P2, checked before P0 and P3. **P6 = a stance F3 counts as attested; for mechanism claims the cited
+   piece must also be attended** (the design's kinds table, "state reached and attended"). This is the orchestrator's
+   reading, listed for the owner at G1. Agree and disagree both count. "Stated, nothing behind it" = a stance on any
+   page with nothing exposed anywhere, kept beside the underlying path. Positions are per page.
+4. Not built in F4: the rule for ST-F-028 (the whole-system claim, D19 at G1), and the link to what prompted a revision
+   (I4 builds the link in `claims/stances.ts`). Cost measured only on the 38-entry fixture (2.3 ms warm).
+
+**P3, rulings:**
+1. Eleven glosses behind `glosses=1`, each at its first matching student event and once per visit; W10-floodplain only
+   after a seen-enough moment with flooded area (d2); W12-permeability beside the Maps tab (d4); W11 is P4's card
+   (d3). The bottom bar and top strip are no-go areas besides every anchor's rectangle (0 overlaps in 12 of 12
+   captions, smallest gap 4 px, at 1440×900).
+2. **A gloss writes nothing to the record and does not stamp later acts `cued`:** it explains what the student has just
+   used and asks for nothing. Whether the record should note that a gloss was shown (for reading a student's later
+   words, such as their use of "floodplain") is **R1's to decide**, and is recorded in R1's note either way.
+3. Not verified: overlap with Hazbot or the siblings; glosses on the open page (no moments exist there until the claims
+   maps know that page, P2 amendment item 5); gauge2 and gauge3; other viewports.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
