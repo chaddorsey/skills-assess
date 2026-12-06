@@ -1678,6 +1678,52 @@ Picture `018-FT1-shots/01-flood-three-signs.png` viewed: three signs readable, n
   posed, and its rival signs' cards may open there too (a triad-scoped exception to the statements' page lists, not a
   change to them).
 
+## Amendment 2026-12-06 (owner's answers on triad pages, budget, re-pin, recurrence, tray polish; units FT2, RC2), by the orchestrator (Claude Opus 5.5)
+
+**The owner's words, verbatim (conversation of 2026-12-06):** "Go with your recommendation on the FT2 limit; 1) Yes;
+2) Yes; 3) Yes; 4) Yes; 5) Yes." The questions, as asked: (1) a triad may come up on any page where its target
+statement can be posed, its rival signs' cards opening there too (a triad-scoped exception, the statements' page lists
+unchanged); (2) resource offers stop counting against `maxMoves` (keeping `maxResources` 1, the quiet interval, never
+during a run); (3) re-pin the H2 reference to `49b21b124590002e4793c5cac5ae95dcadf5c4a8` (the product run after GF1);
+(4) remove recurrence: P4's `recurrence-claims` dispute and the `recurrence` (Elkader) card; ST-F-037, 038, 039, 041
+stay in the store, unposed; (5) Hazbot walks to the tray when it ushers a card, and the larger view is made larger.
+
+**Re-pin (3):** done by the orchestrator after reproducing `49b21b12…` on the merged tree (recorded in
+`docs/analysis/flood-data/E3-regression.md`, "Re-pin (owner, 2026-12-06, after GF1)").
+
+### FT2 (final scope; build now, worktree `/Users/chaddorsey/.hazbot-worktrees/ft2`, branch `ft2`)
+
+As "FT2 (restated)" in the amendment "(owner's triad answers T1-T10; FT2 restated)", plus:
+- **Page rule (answer 1):** a triad may come up wherever its target statement can be posed; a pick of a rival sign
+  opens that rival's card on that page even when the rival's own `pages` exclude it (only through a triad). The
+  statement tables' pages are not changed.
+- **Proposals and the opinion answer (T4):** PROP-F-O1, O2, O3 and PROP-F-R1 into the flood statement table through
+  `authored/` and the generators, words unchanged; the opinion answer on the three opinion statements.
+- **Wildfire:** single-sign posing retired (amendment "(wildfire single signs retired ...)"): with the family on a
+  wildfire page, statements go on the interface's card unless a triad is posed; a wildfire rule choosing triads in
+  `engine/policy/causal.ts` as FT1's note describes, behind `triads=1`; specs asserting the single sign changed in the
+  open, each listed with this ruling as the reason.
+- **Cleanup:** `MOVES_NOT_BUILT` "dispute-triad" removed and `pose:triad` in MOVES with the `rule` channel; the
+  schema enums, reach fixtures and the pinned menu test re-pinned, each listed with old and new values.
+- Done when: as restated, with H2's product path (triads on) reported against `49b21b12…`.
+
+### RC2 (build now, worktree `/Users/chaddorsey/.hazbot-worktrees/rc2`, branch `rc2`)
+
+- **Budget (answer 2):** resource offers do not count against `maxMoves`; `maxResources` 1 per visit, `quietMs`, never
+  during a run, a statement card first when both are due. The RC1 measure rerun (`HAZBOT_E2_RESOURCES=1`) shows the
+  statement cards delivered equal to the run without resource offers (on the `49b21b12…` reference).
+- **Recurrence removed (answer 4):** the `recurrence-claims` dispute and the `recurrence` card leave `FLOOD_RESOURCES`
+  (kept in `NOT_BUILT` with the owner's ruling as the reason); their W5 and W13 rows stay in the wording store,
+  unused. The "about this model" note is unchanged.
+- **Tray polish (answer 5):** Hazbot walks to stand beside the tray (the existing walk action, as L2's rung 3 walks)
+  before pointing at the arrived card, and returns home after; the larger view is a large modal (at least 70% of the
+  viewport's width and height at 1440×900, its picture or text scaled to fill), still opened only by the student.
+- Done when: unit tests; `flood-resources-tray.spec.ts` and `flood-resources.spec.ts` updated in the open; pictures in
+  `docs/completion/018-RC2-shots/`; standard gates.
+
+**Then:** G1-6 and G1-13 (scheduler), after FT2 and RC2 merge; then DF1 (defaults on, family included, draft words
+visible); then G1-16.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
