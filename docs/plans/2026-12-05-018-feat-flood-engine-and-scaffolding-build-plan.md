@@ -1459,6 +1459,55 @@ established). **Open, for the owner:** where they appear (the other side of the 
 whether they count against the card budget (G1-10). Nothing is built until the placement is answered; the unit
 (RC1) will be written then.
 
+## Amendment 2026-12-06 (resource cards: placement and budget; unit RC1), by the orchestrator (Claude Opus 5.5)
+
+**The owner's words, verbatim (conversation of 2026-12-06):** "Go with option 3, and yes, count them I believe, as long
+as that won't limit what we want to do in problematic ways." Option 3, as offered: "Both: the card arrives in the
+tray as a title (and a thumbnail where there is a picture), Hazbot points at it; clicking opens the larger view, closed
+to return. Nothing covers the simulation unless the student asks." This also confirms the previous amendment's
+reading (interface presents, Hazbot ushers wordlessly, the family presents claims only).
+
+**Budget, and why not the card limit as it stands:** the budget allows one card per page visit (D4: `maxMoves` 2,
+`maxCards` 1). The water-table card's trigger is the first gauge tab or Starting Water Level change (018-P4, its
+table), commonly early in a visit before any seen-enough moment; sharing `maxCards` would let it take the visit's only
+card and suppress the R-card at the first moment, the move the data argues for most (design 5). That is the
+"problematic" limit the owner excluded. So, the orchestrator's reading of "count them": a resource offer that Hazbot
+ushers in is an engine move (counts against `maxMoves`, waits out `quietMs`, never during a run, at most one per
+visit), under its own limit `maxResources` 1, not `maxCards`; when a statement card and a resource offer are due at
+once, the statement card goes first. RC1 measures what this costs (below), and the owner can change it by option.
+
+### RC1: resource cards presented by the interface, ushered by Hazbot (build now)
+
+- **Placement (option 3):** a tray on the side of the simulation opposite our column. A card arrives in the tray as a
+  title (and a thumbnail when a picture exists; none does today, no licence established, P4); clicking it opens a
+  larger view over the simulation, closed by the student to return to the tray. Never opened over the simulation by
+  anything but the student. The "about this model" note lives in the tray too, openable from the start.
+- **Hazbot:** when a card arrives (and when the note is relevant, P4's trigger), Hazbot points at or rings the card in
+  the tray, wordless (L2's point and ring). A target for one card in the tray is added to the actions vocabulary
+  (one target, or one surface id per tray card; the owner allowed vocabulary rows that comport with the goals, and
+  this direction asks for it). A new ACTION TYPE is a bail-out (bail out and report — do not decide).
+- **The family:** no longer looks at cards or the note. P4's two disputes (claims on signs) stay as built; the
+  recurrence dispute's data card is offered through the tray like any card.
+- **Scheduler:** resource offers become candidates of the flood scheduler (`engine/external/flood-scheduler.ts`) under
+  the budget above, behind `resources=1` (and `situations=1` for the scheduling; without `situations=1`, P4's own
+  timing stands but the interface presents and Hazbot ushers). "Never as a correction" (P4's `contradicts`) stands.
+- **Words:** only through the wording table; any new interface string (for example the larger view's close label) is
+  a new DRAFT row in `docs/pedagogy/store/authored/scaffold-wording-flood.json` through its generator, never approved
+  wording altered.
+- **Done when:** unit tests (the tray, the larger view opened only by a student click, Hazbot's point dispatched on
+  arrival, the family dispatches nothing for cards or the note, the budget: a resource offer never takes `maxCards`,
+  counts against `maxMoves`, a statement card first when both are due; the switch off gives the old bytes); P4's spec
+  `apps/activity/e2e/flood-resources.spec.ts` updated only where P4's family behaviour is replaced (record each change
+  and why) and a new spec showing arrival, Hazbot's point, the larger view and closing (pictures to
+  `docs/completion/018-RC1-shots/`); standard gates with replay sha1 `2ffbf03f03320221154b8e06492be1657bc37c1d`
+  unchanged and gate C's fixture diff empty. **The measure (reported, not a gate):** H2's offline replay on the product
+  path with resource offers included (aggregates only, the repository's data rules), giving the number of statement
+  cards delivered with and without resource offers counted, and the number of resource offers suppressed by the
+  budget, so the owner can judge the limit.
+- **Worktree:** `/Users/chaddorsey/.hazbot-worktrees/resource-cards`, branch `resource-cards` from `flood-engine` at
+  this amendment; it runs beside FS1 and FT1 (`fam-signs`), whose files it shares only in `main.ts` and the situations
+  module; the orchestrator merges.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
