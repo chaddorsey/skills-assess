@@ -51,6 +51,22 @@
 // the card (018-P4.md). RC1 adds one surface id to the vocabulary, `tray-card` (the ushered item), so Hazbot's point
 // lands on the card itself. No action type or target kind is added.
 //
+// PLAN 018, UNIT RC2 (the plan's amendment "(owner's answers on triad pages, budget, re-pin, recurrence, tray polish;
+// units FT2, RC2)"; docs/completion/018-RC2.md):
+//  - RECURRENCE REMOVED (answer 4): the `recurrence-claims` dispute and the `recurrence` (Elkader) card are no longer
+//    in FLOOD_RESOURCES; they are in NOT_BUILT with the owner's ruling. Their W5 and W13 rows stay in the wording
+//    store, unused; ST-F-037, 038, 039 and 041 stay in the statement table. Where this header names the recurrence
+//    claims, the recurrence card or its `contradicts` rows, read "removed by RC2". The risk dispute and the note are
+//    unchanged.
+//  - HAZBOT WALKS TO THE TRAY (answer 5): an usher is `lookAt`, `moveTo` (Hazbot stands beside the tray: the walk L2's
+//    rung 3 uses, the existing action, with RC1's `tray-card` target; features/actions.ts has the standing spot),
+//    `pointAt`; Hazbot goes home (`goHome`) at the student's next act (a tray item's click, or a student act in the
+//    record) or USHER_HOLD_MS after the point, whichever comes first.
+//  - THE LARGER VIEW IS A LARGE MODAL (answer 5): centred over the page, 80% of the viewport's width and height
+//    (index.html `.resource-view`), its text at a reading size from the top (title 32 px, lines 23 px, about 70
+//    characters a line; the orchestrator's RC2 review: "scaled to fill" was meant for pictures, and no card has one).
+//    Still opened only by the student's click.
+//
 // The Lab model route (design 6a, "effect → mechanism") is not offered: plan 016's `companion=lab:<page>` does not
 // exist yet (plan 018, "Plan 016": "P4 offers the Lab model only when companion=lab:<page> exists").
 import {
@@ -138,7 +154,6 @@ export type ResourceOffer = ResourceCard | ResourceNoteSpec | ResourceDispute;
 // The four factor claims (plan 018 D19: "the four factor claims (ST-F-001, 008, 011, 014)").
 export const FACTOR_CLAIMS = ["ST-F-001", "ST-F-008", "ST-F-011", "ST-F-014"] as const;
 const RISK_STATEMENTS = ["ST-F-012", "ST-F-013", "ST-F-016"] as const;
-const RECURRENCE_STATEMENTS = ["ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041"] as const;
 const ST_F_016_PAGES = FLOOD_STATEMENTS.find((s) => s.id === "ST-F-016")!.pages as readonly string[];
 
 export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
@@ -182,23 +197,6 @@ export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
     contradicts: [],
   },
   {
-    kind: "card",
-    id: "recurrence",
-    titleRow: "W5-recurrence",
-    textRows: ["W5-recurrence"],
-    pictures: [{ ref: "CI-a2p2-22270, CI-a2p2-22271 (IFIS maps)", licence: "third-party: not established", established: false }],
-    textOnlyBecause: "no picture's licence is established; the row says \"Text only\"",
-    // Also with the recurrence dispute (its `card`). A stance on a recurrence statement can arise only where one is
-    // posed; no flood page poses them today (their `pages` are empty).
-    triggers: [{ answer: { statements: RECURRENCE_STATEMENTS, responses: ["agree", "disagree", "wonder", "opinion"] } }],
-    // Five 500-year floods in 25 years bears against "another one cannot come soon" and against disagreeing that "two
-    // can come close together".
-    contradicts: [
-      { statement: "ST-F-038", response: "agree" },
-      { statement: "ST-F-037", response: "disagree" },
-    ],
-  },
-  {
     kind: "dispute",
     id: "risk-claims",
     signs: [
@@ -209,19 +207,6 @@ export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
     // "When the student's path reaches risk (first risk card)" (W13-risk-013's where).
     triggers: [{ posed: RISK_STATEMENTS }],
     card: null,
-  },
-  {
-    kind: "dispute",
-    id: "recurrence-claims",
-    signs: [
-      { statement: "ST-F-037", row: "W13-recurrence-037" },
-      { statement: "ST-F-038", row: "W13-recurrence-038" },
-    ],
-    // "At the route's end" (E1b, CN-F-recurrence-interval), read as the end of the risk route: the student's first
-    // answer on a risk statement card (risk is "where a flood is likely", ST-F-013). A reading, listed for the
-    // orchestrator in docs/completion/018-P4.md; a Wonder "about how often floods come" is free text and unread.
-    triggers: [{ answer: { statements: RISK_STATEMENTS, responses: ["agree", "disagree", "wonder", "opinion"] } }],
-    card: "recurrence",
   },
   // Last, so that at one entry the family raises a dispute before it looks at the note.
   {
@@ -244,8 +229,14 @@ export const NOT_BUILT: readonly { readonly row: string; readonly why: string }[
   { row: "W9-risk", why: "as W9-hazard (its picture, a still of the simulation's map, is not established)" },
   { row: "W9-hazard-near-people", why: "not drafted (how hazard and risk combine is the claim d1 leaves to the family)" },
   { row: "W13-vulnerability", why: "a value sign in new words, not an approved statement; not one of P4's disputes (risk and recurrence)" },
-  { row: "W13-recurrence-039", why: "optional third sign; the recurrence dispute is ST-F-037 against ST-F-038 (d5: \"siblings hold the two readings\")" },
-  { row: "W13-recurrence-041", why: "optional, later on the strand; not one of the two readings" },
+  // Plan 018, unit RC2: recurrence removed by the owner (answer 4 of 2026-12-06, "4) Yes": "remove recurrence: P4's
+  // `recurrence-claims` dispute and the `recurrence` (Elkader) card; ST-F-037, 038, 039, 041 stay in the store,
+  // unposed"). The rows stay in the wording store, unused; the four statements stay in the statement table.
+  { row: "W5-recurrence", why: "the recurrence (Elkader) card was removed by the owner's ruling of 2026-12-06 (plan 018, answer 4: \"remove recurrence\"); the row stays in the wording store, unused" },
+  { row: "W13-recurrence-037", why: "the recurrence-claims dispute (ST-F-037 against ST-F-038) was removed by the owner's ruling of 2026-12-06 (plan 018, answer 4: \"remove recurrence\"); the row stays in the wording store, unused" },
+  { row: "W13-recurrence-038", why: "as W13-recurrence-037 (removed by the owner's ruling of 2026-12-06)" },
+  { row: "W13-recurrence-039", why: "optional third sign of the recurrence dispute, which the owner's ruling of 2026-12-06 removed (plan 018, answer 4); before it: not built, the dispute was ST-F-037 against ST-F-038 (d5)" },
+  { row: "W13-recurrence-041", why: "optional, later on the strand; the recurrence strand was removed by the owner's ruling of 2026-12-06 (plan 018, answer 4)" },
 ];
 
 // ---- When: the pure reader ---------------------------------------------------------------------------------------
@@ -275,6 +266,14 @@ const exposedFromSnapshot: ExposedOf = (entries, page) => {
 export interface ResourceReaderOptions {
   readonly exposedOf?: ExposedOf;
   readonly bearsOnRuns?: (statementId: string) => boolean;
+  // Plan 018, unit RC2 (the owner, 2026-12-06, verbatim: "yes to once per student and then remain in the tray"): the
+  // cards and the note that have already ARRIVED for this student (on any page, in any session of the record). With
+  // `once` "student" (the default) such an offer is never due again; a dispute is not affected. Absent: none arrived
+  // (so `resourcesDue` over a record, with no arrivals given, reads each visit as P4 and RC1 did).
+  readonly arrived?: () => ReadonlySet<string>;
+  // "student" (RC2, default): a card or the note arrives once per student. "visit": P4 and RC1's rule (at most once per
+  // page visit, again in every visit), kept for the measure's comparison.
+  readonly once?: "student" | "visit";
 }
 
 export interface ResourceReader {
@@ -293,6 +292,9 @@ const isAnswer = (e: EvidenceEntry): e is Extract<EvidenceEntry, { kind: "statem
 export function createResourceReader(page: string, table: readonly ResourceOffer[] = FLOOD_RESOURCES, opts: ResourceReaderOptions = {}): ResourceReader {
   const exposedOf = opts.exposedOf ?? exposedFromSnapshot;
   const bearsOnRuns = opts.bearsOnRuns ?? floodBearsOnRuns;
+  // RC2: an offer that has arrived for the student is never due again (cards and the note only).
+  const none: ReadonlySet<string> = new Set();
+  const hasArrived = (o: ResourceOffer): boolean => o.kind !== "dispute" && opts.once !== "visit" && (opts.arrived?.() ?? none).has(o.id);
   const byId = new Map(table.map((o) => [o.id, o]));
   if (byId.size !== table.length) throw new Error("resources: offer ids must be unique");
   let active = true;
@@ -350,13 +352,14 @@ export function createResourceReader(page: string, table: readonly ResourceOffer
         return exposedMemo;
       };
       for (const o of table) {
-        if (offered.has(o.id) || pending.has(o.id)) continue;
+        if (offered.has(o.id) || pending.has(o.id) || hasArrived(o)) continue;
         if (o.triggers.some((t) => fires(t, entry, exposed))) pending.set(o.id, entry.seq);
       }
       const due: ResourceDue[] = [];
       const withheld: ResourceWithheld[] = [];
       if (run.openSeq !== null || pending.size === 0) return { due, withheld };
       const offer = (o: ResourceOffer, triggerSeq: number): void => {
+        if (hasArrived(o)) return;
         const why = contradiction(o);
         if (why !== null) return void withheld.push({ offer: o.id, seq: entry.seq, why });
         offered.add(o.id);
@@ -392,6 +395,41 @@ export function resourcesDue(
     withheld.push(...r.withheld);
   });
   return { due, withheld };
+}
+
+// Plan 018, unit RC2: the cards and the note that have ARRIVED for the student, in arrival order, read from the record
+// (which persists across pages and reloads). Nothing new is written to the record: an arrival is read as an usher,
+// Hazbot's `lookAt` at `surface: tray-card` from source rules (features/resources.ts is the only thing that dispatches
+// at that target). In each visit the k-th usher is matched to the k-th card or note that fell due in that visit
+// (each page's reader, given the arrivals so far). That matching is exact on P4's timing (every due offer arrives,
+// in order) and under the scheduler with maxResources 1 (one arrival a visit, the first due: R-resource candidates
+// share one priority and no drop rule, so the first raised is the first delivered). Assumptions, listed in
+// docs/completion/018-RC2.md: maxResources above 1 with suppressions between arrivals could mismatch; an usher
+// whose lookAt was rejected leaves no trace, so that arrival is not read back; without a gate (no dispatch) no
+// arrival is recorded.
+export function resourcesArrived(entries: readonly EvidenceEntry[], table: readonly ResourceOffer[] = FLOOD_RESOURCES, opts: ResourceReaderOptions = {}): string[] {
+  const arrived = new Set<string>();
+  const readers = new Map<string, ResourceReader>();
+  const ropts: ResourceReaderOptions = { ...opts, once: "student", arrived: () => arrived };
+  let due: string[] = [];
+  let ushers = 0;
+  const close = (): void => {
+    for (const id of due.slice(0, ushers)) arrived.add(id);
+    due = [];
+    ushers = 0;
+  };
+  const seen: EvidenceEntry[] = [];
+  for (const e of entries) {
+    seen.push(e);
+    if (e.kind === "rung") {
+      close();
+      if (!readers.has(e.enteredRung)) readers.set(e.enteredRung, createResourceReader(e.enteredRung, table, ropts));
+    }
+    if (e.kind === "action-dispatched" && e.source === "rules" && e.action.type === "lookAt" && e.action.target.kind === "surface" && e.action.target.id === USHER_TARGET.id) ushers++;
+    for (const r of readers.values()) for (const d of r.observe(e, seen).due) if (d.kind !== "dispute" && !due.includes(d.offer)) due.push(d.offer);
+  }
+  close();
+  return [...arrived];
 }
 
 // ---- What: the words ---------------------------------------------------------------------------------------------
@@ -476,11 +514,12 @@ export function disputeSigns(
 //    run can bear on), the item is marked as ushered and Hazbot looks and points at it (`lookAt`, `pointAt`, target
 //    `{ kind: "surface", id: "tray-card" }`, source `rules`, through the single gate): wordless, no `say`, no
 //    `setPrompt`. A ring (`pulse`) takes a simulation anchor, so on our own surface Hazbot points only.
-//  - THE FAMILY: no longer looks at cards or the note; P4's two disputes stay as built (signs), and the recurrence
-//    dispute's card arrives through the tray like any card.
+//  - THE FAMILY: no longer looks at cards or the note; P4's risk dispute stays as built (signs). (RC1: "and the
+//    recurrence dispute's card arrives through the tray"; RC2 removed the recurrence dispute and its card.)
 //  - WHEN: with the situations table on the page (situations=1, features/engine.ts mountFloodSituations), the offers
 //    that fall due are handed to its scheduler as R-resource candidates (`offers`, engine/external/flood-scheduler.ts:
-//    an engine move under maxMoves, its own limit maxResources 1, quietMs, never during a run, a statement card first),
+//    its own limit maxResources 1, quietMs, never during a run, a statement card first; RC1 counted it against maxMoves,
+//    RC2 does not, the owner's answer 2),
 //    and a card arrives when the scheduler delivers it. Without it, P4's own timing stands: a card arrives when it falls
 //    due. "Never as a correction" (`contradicts`) stands either way.
 //  - Words only through the wording table, as P4: without drafts=1 (every row a draft) nothing renders, no tray is
@@ -533,7 +572,9 @@ export interface ResourcesOptions extends ResourceReaderOptions {
 
 // RC1: the vocabulary's one target for the ushered tray card (packages/contracts SURFACE_IDS).
 export const USHER_TARGET = { kind: "surface", id: "tray-card" } as const;
-
+// RC2: how long Hazbot stays beside the tray, pointing, when the student does nothing: L2's ring is cleared at the
+// student's next act or 10 s later (engine/external/flood.ts, LADDER_WAIT_MS[2]); the usher's return home is the same.
+export const USHER_HOLD_MS = 10_000;
 export function mountResources(
   ctx: Pick<FeatureContext, "sim" | "debug" | "surface">,
   record: Pick<EvidenceRecord, "entries" | "subscribe">,
@@ -552,7 +593,9 @@ export function mountResources(
   const siblings = opts.siblings ?? [];
   const dispatch = opts.dispatch ?? null;
   const log: ResourceLogLine[] = [];
-  const reader = createResourceReader(page, FLOOD_RESOURCES, readerOpts);
+  // RC2: the cards and the note already arrived for this student, read from the record; added to as they arrive.
+  const arrived = new Set<string>(resourcesArrived(record.entries(), FLOOD_RESOURCES, readerOpts));
+  const reader = createResourceReader(page, FLOOD_RESOURCES, { ...readerOpts, once: "student", arrived: () => arrived });
   // The record as it stands at mount belongs to earlier visits (or this one's start): read, never shown.
   let handledSeq = 0;
   {
@@ -591,7 +634,11 @@ export function mountResources(
     b.setAttribute("aria-haspopup", "dialog");
     b.setAttribute("aria-expanded", "false");
     // The ONE place the larger view is opened: the student's click on the item.
-    b.addEventListener("click", () => openView(o, b));
+    b.addEventListener("click", () => {
+      // RC2: the student's click is their next act: Hazbot goes home.
+      sendHome();
+      openView(o, b);
+    });
     return b;
   };
 
@@ -645,12 +692,8 @@ export function mountResources(
     d.addEventListener("close", () => {
       if (view !== null && view.el === d) closeView();
     });
-    // Over the simulation (the larger view the student asked for).
-    const sim = typeof ctx.surface.rectOf === "function" ? ctx.surface.rectOf("sim") : null;
-    if (sim !== null && sim.width > 0 && sim.height > 0) {
-      const width = Math.max(240, Math.min(560, sim.width - 48));
-      Object.assign(d.style, { left: `${Math.round(sim.x + (sim.width - width) / 2)}px`, top: `${Math.round(sim.y + 40)}px`, width: `${Math.round(width)}px`, maxHeight: `${Math.round(Math.max(160, sim.height - 80))}px` });
-    }
+    // RC2: a large modal over the page (index.html `.resource-view`: 80% of the viewport's width and height, centred;
+    // RC1's was a 560 px dialog over the simulation), its text at a reading size (index.html).
     ctx.surface.root.appendChild(d);
     view = { el: d, offer: o.id, opener };
     opener.setAttribute("aria-expanded", "true");
@@ -670,13 +713,45 @@ export function mountResources(
   const cards = new Map<string, HTMLElement>();
   let disputes: string[] = [];
   let markers: HTMLElement[] = [];
+  // RC2 ("…and then remain in the tray"): a card that has arrived for the student is in the tray on every page where
+  // the tray shows, openable, newest first, and is not ushered again.
+  const placeCard = (el: HTMLElement): void => {
+    const t = ensureTray();
+    const first = t.querySelector('[data-testid="resource-card"]');
+    if (first !== null) t.insertBefore(el, first);
+    else if (markers.length > 0) t.insertBefore(el, markers[0]!);
+    else t.appendChild(el);
+  };
+  for (const id of arrived) {
+    const o = FLOOD_RESOURCES.find((x) => x.id === id);
+    if (o === undefined || o.kind !== "card") continue;
+    const words = cardLines(o, search);
+    if (words === null) continue;
+    const el = trayItem("resource-card", o, words.title);
+    placeCard(el);
+    cards.set(id, el);
+  }
 
   // ---- Acts through the gate, one after another.
   let queue: Promise<void> = Promise.resolve();
   const enqueue = (f: () => Promise<void>): void => {
     queue = queue.then(f).catch((e: unknown) => console.warn("resources: an act failed:", e));
   };
-  // Hazbot ushers: the item is marked (the `tray-card` target), then Hazbot looks and points at it. Wordless.
+  // RC2: Hazbot is away from home (beside the tray) from an usher until it is sent home, once: at the student's next
+  // act or USHER_HOLD_MS after its point. `goHome` is queued behind the usher's own acts.
+  let away = false;
+  let homeTimer: ReturnType<typeof setTimeout> | null = null;
+  const sendHome = (): void => {
+    if (homeTimer !== null) clearTimeout(homeTimer);
+    homeTimer = null;
+    if (!away || dispatch === null) return;
+    away = false;
+    enqueue(async () => {
+      await dispatch({ source: "rules", action: { type: "goHome" } }).completed;
+    });
+  };
+  // Hazbot ushers: the item is marked (the `tray-card` target), then Hazbot looks at it, walks to stand beside the
+  // tray (RC2), and points at it. Wordless.
   const usher = (el: HTMLElement): string => {
     for (const x of ensureTray().querySelectorAll("[data-ushered]")) x.removeAttribute("data-ushered");
     el.dataset.ushered = "";
@@ -684,12 +759,17 @@ export function mountResources(
     void el.offsetWidth;
     el.classList.add("tray-arrived");
     if (dispatch === null) return "no gate on the page: nobody points";
+    away = true;
     enqueue(async () => {
       const look = await dispatch({ source: "rules", action: { type: "lookAt", target: USHER_TARGET } }).completed;
       if (!look.ok) return;
+      await dispatch({ source: "rules", action: { type: "moveTo", target: USHER_TARGET } }).completed;
       await dispatch({ source: "rules", action: { type: "pointAt", target: USHER_TARGET } }).completed;
+      if (!away) return;
+      if (homeTimer !== null) clearTimeout(homeTimer);
+      homeTimer = setTimeout(sendHome, USHER_HOLD_MS);
     });
-    return "Hazbot looks and points at it in the tray";
+    return "Hazbot walks beside the tray and points at it";
   };
 
   // A card arrives in the tray, or the note is ushered. False when it cannot be shown.
@@ -703,11 +783,7 @@ export function mountResources(
       if (words === null || cards.has(id)) return false;
       el = trayItem("resource-card", o, words.title);
       // Newest first, under the note.
-      const t = ensureTray();
-      const first = t.querySelector('[data-testid="resource-card"]');
-      if (first !== null) t.insertBefore(el, first);
-      else if (markers.length > 0) t.insertBefore(el, markers[0]!);
-      else t.appendChild(el);
+      placeCard(el);
       cards.set(id, el);
       rows = [words.title.row, ...words.lines.map((l) => l.row)];
     } else {
@@ -715,6 +791,8 @@ export function mountResources(
       el = note;
       rows = [o.titleRow, ...o.lineRows];
     }
+    // RC2: arrived for the student, once.
+    arrived.add(id);
     const who = usher(el);
     log.push({ offer: id, seq, shown: true, rows, who, ...(decisionKey !== null ? { decisionKey } : {}) });
     return true;
@@ -759,11 +837,13 @@ export function mountResources(
   const handle = (entry: EvidenceEntry): void => {
     if (entry.seq <= handledSeq) return;
     handledSeq = entry.seq;
+    // RC2: the student's next act sends Hazbot home from beside the tray (flood.ts `studentActed`'s reading).
+    if (away && (entry.kind === "rung" || entry.kind === "thinking" || (entry.kind === "student-event" && entry.actor === "student") || (entry.kind === "statement" && entry.response !== null))) sendHome();
     if (entry.kind === "rung") {
       closeView();
-      for (const el of cards.values()) el.remove();
+      // RC2: the arrived cards remain in the tray (RC1 emptied it of cards at each new visit); the usher's mark goes.
+      for (const el of cards.values()) el.removeAttribute("data-ushered");
       for (const m of markers) m.remove();
-      cards.clear();
       markers = [];
       disputes = [];
       waiting.clear();

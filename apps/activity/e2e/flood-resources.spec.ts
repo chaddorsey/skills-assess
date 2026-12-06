@@ -23,6 +23,12 @@
 // larger view on a click, and Hazbot (not a sibling) looks and points at each arrival (`lookAt`/`pointAt`, target
 // `surface: tray-card`); no sibling looks at anything. The disputes, the words and the log are P4's, unchanged.
 // Where Hazbot's point lands is asserted inside the card (P4 measured the sibling's look outside it).
+//
+// PLAN 018, UNIT RC2 changed this spec in the open (docs/completion/018-RC2.md; the owner's answers 4 and 5 of
+// 2026-12-06): the recurrence claims and the Elkader card were removed, so the answer on ST-F-013 raises no second
+// dispute and brings no card (only Hazbot's usher of the note); Hazbot walks (moveTo, target `surface: tray-card`)
+// between its look and its point, and goes home (goHome) at the student's next act. The test's title drops "and
+// recurrence".
 import type { Page } from "@playwright/test";
 import { ACTION_SPECS, type ActionType } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -79,7 +85,7 @@ async function pointAgainst(page: Page, card: string) {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("resources=1 with drafts=1 and a family: the note, the water-table card, the risk and recurrence claims; Hazbot points at the arrivals, the family holds the signs", async ({ page }) => {
+test("resources=1 with drafts=1 and a family: the note, the water-table card, the risk claims; Hazbot points at the arrivals, the family holds the signs", async ({ page }) => {
   test.setTimeout(LOAD_MS + 180_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -101,12 +107,16 @@ test("resources=1 with drafts=1 and a family: the note, the water-table card, th
   await expect(card).toHaveText("The water table [draft]", { timeout: STEP_MS });
   await expect.poll(async () => (await dispatched(page, "pointAt")).length, { timeout: STEP_MS }).toBe(1);
   expect((await dispatched(page, "lookAt"))[0]).toMatchObject({ source: "rules", action: { type: "lookAt", target: TRAY_CARD } });
+  // RC2: the walk beside the tray.
+  expect((await dispatched(page, "moveTo"))[0]).toMatchObject({ source: "rules", action: { type: "moveTo", target: TRAY_CARD } });
   expect((await dispatched(page, "pointAt"))[0]).toMatchObject({ source: "rules", action: { type: "pointAt", target: TRAY_CARD } });
   const where1 = await pointAgainst(page, "water-table");
   console.log(`RC1 point at the water-table card: ${JSON.stringify(where1)}`);
   expect(where1.insideCard).toBe(true);
   await card.click();
   await expect(page.locator('[data-testid="resource-view"] p[data-row="W5-water-table"]')).toContainText("[draft]");
+  // RC2: the student's click sends Hazbot home.
+  await expect.poll(async () => (await dispatched(page, "goHome")).length, { timeout: STEP_MS }).toBe(1);
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("resource-view")).toHaveCount(0);
 
@@ -123,14 +133,12 @@ test("resources=1 with drafts=1 and a family: the note, the water-table card, th
   // The student answers the card (ST-F-013: no run can bear on it, so no picker; "Why?" skipped).
   await page.getByTestId("statement-agree").click();
   await page.getByTestId("statement-why-skip").click();
-  await expect.poll(async () => (await dispatched(page, "showSigns")).length, { timeout: STEP_MS }).toBe(2);
-  expect((await dispatched(page, "showSigns"))[1]!.action.signs.map((s: any) => [s.sibling, s.idea])).toEqual([
-    ["chick", "ST-F-037"],
-    ["crocodile", "ST-F-038"],
-  ]);
-  await expect(page.locator('[data-testid="resource-card"][data-card="recurrence"]')).toHaveText("Elkader, Iowa [draft]");
-  // RC1: Hazbot points at the recurrence card, then at the note (ST-F-013: no run can bear on it); no sibling looks.
-  await expect.poll(async () => (await dispatched(page, "pointAt")).length, { timeout: STEP_MS }).toBe(3);
+  // RC2: no recurrence claims and no Elkader card (removed by the owner); Hazbot walks to and points at the note
+  // (ST-F-013: no run can bear on it); no sibling looks.
+  await expect.poll(async () => (await dispatched(page, "pointAt")).length, { timeout: STEP_MS }).toBe(2);
+  expect(await dispatched(page, "showSigns")).toHaveLength(1);
+  expect(await page.locator('[data-testid="resource-card"][data-card="recurrence"]').count()).toBe(0);
+  expect((await dispatched(page, "moveTo")).length).toBe(2);
   expect((await dispatched(page, "pointAt")).every((e) => e.source === "rules" && e.action.target.kind === "surface" && e.action.target.id === "tray-card")).toBe(true);
   expect(await dispatched(page, "siblingLookAt")).toEqual([]);
   expect(await page.locator('[data-testid="resource-note"][data-ushered]').count()).toBe(1);
@@ -146,7 +154,7 @@ test("resources=1 with drafts=1 and a family: the note, the water-table card, th
   expect(JSON.stringify(rec)).not.toContain("ST-F-040");
   expect(await page.locator("[data-testid=resource-tray] img").count()).toBe(0);
   const log = await h<any[]>(page, "resources.log");
-  expect(log.filter((l) => l.shown).map((l) => l.offer)).toEqual(["water-table", "risk-claims", "recurrence-claims", "recurrence", "about-model"]);
+  expect(log.filter((l) => l.shown).map((l) => l.offer)).toEqual(["water-table", "risk-claims", "about-model"]);
   console.log(`P4 log: ${JSON.stringify(log)}`);
   expect(errors).toEqual([]);
 });
