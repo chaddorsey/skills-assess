@@ -1034,6 +1034,42 @@ a test that must pass unedited, or by the M0 amendment):
 7. Not verified in a browser: a cut 1 to 14 hours after the peak (unit cases only), the pause path, a leave and a
    return. Levee changes during a run are not read into its settings (see the P2 amendment, item 4).
 
+## Amendment 2026-12-05 (T1 and F3 reviews), by the orchestrator (Claude Opus 5.5)
+
+T1 (`4d206f6`, branch `flood-t1`, note `docs/completion/018-T1.md`) and F3 (`ab30d84`, note `018-F3.md`) are accepted;
+`flood-t1` is merged into `flood-engine`. The orchestrator reran every gate on the merge: tsc 0 in all five packages;
+vitest 53 / 167 / 336 / 148; activity 2914 passed, 6 skipped (2869 + 20 F3 + 25 T1); test:scripts 243 pass, 0 fail;
+check-no-notify 0; pedagogy-check 21; surface check 0; gate C fixture diff empty; replay `12bd3575…`; facts schema
+`e1e16651…` and tiers schema `4c98852a…` unchanged.
+
+**T1, what later units must know:**
+1. `createFloodTriggerReader({ scaffold: true })` adds `readAll(e)`, which returns every trigger an entry fires, with
+   its payload. One pause can fire several `seen-enough` moments and `paused-past-peak`. `read(e)` returns only the
+   first one's name. S1 and S2 use `readAll`.
+2. `paused-past-peak` = a pause whose read meets condition A (as E2's harness counted it).
+3. **`run-cut` fires on the cut entry, before the cut's kept series is written.** What a cut run showed arrives next as
+   `seen-enough` with how `cut`. **S1's "run cut before any condition" row must look at the triggers that follow the
+   cut in the same run, not at `run-cut`'s `conditionsMet` alone.**
+4. A moment's `run` is null until the run's number is known; visit numbers count from the first entry the reader is
+   shown (the recorded proposer replays from the last page entry).
+5. Cost (measured by the orchestrator): the reader rebuilds the snapshot at time-course, page-entry and cut entries.
+   On a synthetic 1,300-entry record (the a2p1 cut fixture repeated 50 times) the worst single entry took 4.1 ms and
+   the whole record 0.9 s (10 copies: 1.3 ms and 75 ms). Acceptable for live use. If H2's offline regression over the
+   student records is slow, make the reader incremental there; do not change its output.
+
+**F3, departures and rulings:**
+1. The fixture is `fixtures/claims-map/tiers-a2p1.entries.json` (not `.jsonl`: `stance-uncited.test.ts` pins 29
+   `.jsonl` files); the expectation keeps the name `tiers-a2p1.expected.json`. F3 adds no snapshot part (that is F4).
+2. **"Attended", as built:** only the student's own events, on the run's page; a run's window is from its Start to
+   the first reset (Restart, Reload, cut), or to the leave once the run has closed. *Rejected:* B1's window to the
+   next Start, because after a reset the screen no longer shows the run. A tab or map layer counts only if the claim's
+   reveal reads that display. TD7: the page's load tab (`pages.json`, "graph") is showing at each visit, so naming it
+   is not attention. The time slider counts only after the run's end state was reached, never after a cut. A pause
+   counts at or after the condition's first hour in that run's series. Undoing TD7 or the reset rule fails 7 of 14
+   tests in `tiers.test.ts`.
+3. Not covered by a fixture: claims no run can show, runs across time periods, runs left open across a leave and
+   return; a map layer chosen at load is not matched to `pages.json`'s layer names. No browser check (none required).
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
